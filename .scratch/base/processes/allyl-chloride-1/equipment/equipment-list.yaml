@@ -1,0 +1,48 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures and temperatures are not set yet (basic
+# engineering). All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: e101
+    TagName: E-101
+    EquipmentDescription: "Feed-effluent exchanger: recycle and fresh propylene against the chlorinator effluent"
+    note: "Propylene 6.89 t/h from 327 K to 613 K (the preheat of US 6 011 186 A); effluent 9.43 t/h from 778 K to 573 K; 1.19 MW (Q1, scripts/balance.py). Carbon deposits on the effluent side (D-005): a spare or cleanable bundle; nickel alloy on the hot chloride side (D-011)."
+  - id: e103
+    TagName: E-103
+    EquipmentDescription: "Chlorine heater on LP steam"
+    note: "2.54 t/h of chlorine from 313 K to 343 K, 10 kW (Q2). Dry chlorine only; steam leaks into chlorine must be excluded (D-011)."
+  - id: r101
+    TagName: R-101
+    EquipmentDescription: "Adiabatic chlorinator: jet-mixed loop reactor with a pipe reactor"
+    note: "As US 6 011 186 A, Example 1: loop of 0.3 m inside diameter with a propylene ejector and seven groups of radial chlorine inlets, pipe reactor of 0.15 m with three groups; 1.8 s in the loop and 0.2 s in the pipe; outlet 778 K at 320 kPa(a). No duty (adiabatic, D-005); carbon is removed in periodic shutdowns (D-011)."
+  - id: e104
+    TagName: E-104
+    EquipmentDescription: "Effluent cooler on cooling water"
+    note: "Effluent from 573 K to 313 K, 1.14 MW to cooling water (Q3). A waste-heat boiler on its hot end is an option (D-008)."
+  - id: c101
+    TagName: C-101
+    EquipmentDescription: "Prefractionator with a refrigerated partial condenser at 233 K and an LP steam reboiler"
+    note: "Propylene, propane and HCl overhead (6.73 t/h) under a propylene reflux; the chlorides (2.70 t/h) at the bottom at 356 K and 310 kPa(a). Reboiler 73 kW, condenser 459 kW by a propylene refrigeration unit (306 kW of power, Q5 to cooling water) (D-006)."
+  - id: a101
+    TagName: A-101
+    EquipmentDescription: "HCl absorber (graphite or lined, with a cooled acid circuit)"
+    note: "1.28 t/h of HCl absorbed in 2.78 t/h of demineralised water to 4.01 t/h of 32 wt% hydrochloric acid at 313 K; 344 kW to cooling water at the NBS tables' heat of solution (Q6) (D-006)."
+  - id: d101
+    TagName: D-101
+    EquipmentDescription: "Propylene chiller (278 K) and twin molecular-sieve driers"
+    note: "Wet propylene 5.49 t/h; 50 kg/h of condensate with the HCl slip to wastewater treatment; chiller 104 kW (26 kW of power). The sieves' regeneration is not modelled (D-006)."
+  - id: k101
+    TagName: K-101
+    EquipmentDescription: "Recycle propylene compressor"
+    note: "5.41 t/h from 250 to 700 kPa(a), 278 to 333 K; 136 kW (P3). Its pressure feeds the propylene jets of R-101 (ASSUMED, D-005)."
+  - id: c201
+    TagName: C-201
+    EquipmentDescription: "Lights column (300 kPa(a), partial condenser on cooling water)"
+    note: "Feed 2.70 t/h; light chlorides 0.14 t/h overhead as vapour to the thermal oxidiser; R about 53 (1.3 x Underwood's minimum for 80 % of the 1-chloropropene at a relative volatility of 1.31); reboiler 808 kW on LP steam, condenser 799 kW (Q8, Q9) (D-007)."
+  - id: c202
+    TagName: C-202
+    EquipmentDescription: "Allyl chloride column (130 kPa(a))"
+    note: "Feed 2.56 t/h; allyl chloride 2.29 t/h overhead at 325 K; crude dichlorides 0.28 t/h at the bottom at 374 K; R = 0.42; reboiler 266 kW, condenser and product cooler 312 kW (Q10, Q11) (D-007)."

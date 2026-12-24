@@ -1,0 +1,240 @@
+# Markets of soda ash (sodium carbonate): production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Sources: U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash (public domain, a US
+# Government work): its world totals by source (natural, synthetic) and the countries it lists as
+# natural only; the China Soda Industry Association via Dagong Global (2025 capacity); the
+# German Informative Inventory Report 2026 (Germany).
+#
+# Routes: synthetic soda ash is soda-ash-1 (the Solvay ammonia-soda process). USGS does not split
+# synthetic production into the Solvay and the combined (Hou, with ammonium chloride) processes,
+# so the whole synthetic share is mapped to soda-ash-1 and the statistic's note says so. Natural
+# soda ash (trona and sodium carbonate brines) has no Atlas process: a gap.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: sodium-carbonate
+    region: GLO
+    layer: production-mix
+    title: Soda ash, world production mix (natural and synthetic)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no
+        trade data is needed.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        USGS counts Turkey's production as natural and China's as synthetic, though each also
+        makes some of the other kind (its footnotes 8 and 9). USGS gives synthetic soda ash as one
+        total, without splitting the Solvay and the combined (Hou) processes: the whole synthetic
+        share is mapped to soda-ash-1, the Solvay process.
+    suppliers:
+      - process: soda-ash-1
+        technology: synthetic
+        share: &usgs-glo
+          value: 0.739377
+          status: calculated
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash, World Mine
+            Production and Reserves: world total synthetic 52,200 kt in 2024 divided by the world
+            total natural and synthetic (rounded) 70,600 kt, rounded to six decimals.
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: "p. 2, table World Mine Production and Reserves, column 2024, rows World total synthetic and World total natural and synthetic"
+          accessed: "2026-12-12"
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore and sodium carbonate brines (mining, calcination,
+          dissolution, crystallisation): no Atlas process. Add one to cover this route.
+        share:
+          <<: *usgs-glo
+          value: 0.260623
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash, World Mine
+            Production and Reserves: world total natural (rounded) 18,400 kt in 2024 divided by
+            the world total natural and synthetic (rounded) 70,600 kt, rounded to six decimals.
+          locator: "p. 2, table World Mine Production and Reserves, column 2024, rows World total natural and World total natural and synthetic"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+      - "The co-products of the routes (calcium chloride of the Solvay process, ammonium chloride of the combined process): allocated in the supplier's dataset, not in the market."
+
+  - product: sodium-carbonate
+    region: US
+    layer: production-mix
+    title: Soda ash, production mix of the United States (natural only)
+    consumption:
+      equals_production: false
+      reason: >-
+        More than half of US soda ash production is exported (USGS, Mineral Commodity Summaries
+        2026); no trade data is packaged, so the market stands for production, not consumption.
+    statistic: {basis: production, year: 2024}
+    suppliers:
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore (Wyoming) and sodium carbonate brines (California): no
+          Atlas process. Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash: US production is
+            natural only (footnote 2 of Salient Statistics; the producers are trona operations in
+            Wyoming and a brine operation in California), and the United States is listed under
+            natural in the world table.
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: "p. 1, Domestic Production and Use and Salient Statistics (Production); p. 2, footnote 2 (natural only) and World Mine Production, Natural: United States"
+          accessed: "2026-12-12"
+    planned: >-
+      Every route of the US is natural soda ash, which no Atlas process makes (soda-ash-1 is the
+      Solvay process). The sourced share is kept; the market is exported once a natural soda ash
+      process exists.
+
+  - product: sodium-carbonate
+    region: CN
+    layer: production-mix
+    title: Soda ash, production mix of China (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2025
+      note: >-
+        The China Soda Industry Association's shares of 2025 capacity, as reported by Dagong Global.
+    suppliers:
+      - process: soda-ash-1
+        technology: ammonia-soda
+        share:
+          value: 0.3114
+          status: cited
+          source: >-
+            Dagong Global Credit Rating Co. (大公国际), citing China Soda Industry Association
+            (中国纯碱工业协会) statistics, 大公国际：盐化工行业全景与趋势展望——产能过剩与结构增长并存 (Dagong Global: salt chemical
+            industry overview and outlook), by 陈杰.
+          url: https://www.dagongcredit.com/dggj/uploads/M00/02/02/CtwqcWoVFTCAe6IjAA3wu-RqbnM827.pdf
+          locator: section 1.3 '主要产品体系', 纯碱 paragraph, p. 2
+          accessed: "2026-12-12"
+      - technology: combined-hou
+        gap: >-
+          Soda ash by the combined (Hou) process, which co-produces ammonium chloride: no Atlas
+          process (soda-ash-1 is the Solvay process). Add one to cover this route.
+        share:
+          value: 0.4632
+          status: cited
+          source: >-
+            Dagong Global Credit Rating Co. (大公国际), citing China Soda Industry Association
+            (中国纯碱工业协会) statistics, 大公国际：盐化工行业全景与趋势展望——产能过剩与结构增长并存 (Dagong Global: salt chemical
+            industry overview and outlook), by 陈杰.
+          url: https://www.dagongcredit.com/dggj/uploads/M00/02/02/CtwqcWoVFTCAe6IjAA3wu-RqbnM827.pdf
+          locator: section 1.3 '主要产品体系', 纯碱 paragraph, p. 2
+          accessed: "2026-12-12"
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore and sodium carbonate brines (mining, calcination,
+          dissolution, crystallisation): no Atlas process. Add one to cover this route.
+        share:
+          value: 0.2254
+          status: cited
+          source: >-
+            Dagong Global Credit Rating Co. (大公国际), citing China Soda Industry Association
+            (中国纯碱工业协会) statistics, 大公国际：盐化工行业全景与趋势展望——产能过剩与结构增长并存 (Dagong Global: salt chemical
+            industry overview and outlook), by 陈杰.
+          url: https://www.dagongcredit.com/dggj/uploads/M00/02/02/CtwqcWoVFTCAe6IjAA3wu-RqbnM827.pdf
+          locator: section 1.3 '主要产品体系', 纯碱 paragraph, p. 2
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+
+  - product: sodium-carbonate
+    region: DE
+    layer: production-mix
+    title: Soda ash, production mix of Germany (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+    suppliers:
+      - process: soda-ash-1
+        technology: ammonia-soda
+        share:
+          value: 1
+          status: cited
+          source: >-
+            Umweltbundesamt (German Environment Agency), German Informative Inventory Report (IIR)
+            2026, 2.B.7 Soda Ash Production.
+          url: https://iir.umweltbundesamt.de/2026/sector/ippu/chemical_industry/soda_ash_production/start
+          locator: 2.B.7 Soda Ash Production, short description
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+
+  - product: sodium-carbonate
+    region: KE
+    layer: production-mix
+    title: Soda ash, production mix of Kenya (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore and sodium carbonate brines (mining, calcination,
+          dissolution, crystallisation): no Atlas process. Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: "U.S. Geological Survey, Mineral Commodity Summaries 2026: Soda Ash."
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: p. 2, 'World Mine Production and Reserves', 2025e column, and footnotes 2, 8, 9
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Kenya's soda ash has an Atlas process. The sourced shares are kept; the market is
+      exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+
+  - product: sodium-carbonate
+    region: BW
+    layer: production-mix
+    title: Soda ash, production mix of Botswana (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore and sodium carbonate brines (mining, calcination,
+          dissolution, crystallisation): no Atlas process. Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: "U.S. Geological Survey, Mineral Commodity Summaries 2026: Soda Ash."
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: p. 2, 'World Mine Production and Reserves', 2025e column, and footnotes 2, 8, 9
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Botswana's soda ash has an Atlas process. The sourced shares are kept; the market
+      is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."

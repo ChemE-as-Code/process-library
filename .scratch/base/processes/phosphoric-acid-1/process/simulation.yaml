@@ -1,0 +1,15 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers a concentrated phosphoric acid slurry
+# with solids and dissolved fluorides (an electrolyte with solids, DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps (D-008): the attack tanks R201 and
+# R202 are adiabatic (their heat leaves with the flash cooler's vapour S10, which the condenser C201
+# rejects to cooling water, Q1, scripts/balance.py); the evaporator's SiF4 release R401 and the
+# fluorine scrubber R402 are adiabatic (their small heats are left out of the evaporator's duty Q2
+# and the condenser's Q3, L-2).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R201: {mode: adiabatic}
+  R202: {mode: adiabatic}
+  R401: {mode: adiabatic}
+  R402: {mode: adiabatic}

@@ -1,0 +1,31 @@
+# ibuprofen-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-010): the acetic anhydride to acetic-anhydride-1, the hydrogen to
+# hydrogen-1, the 33 wt% hydrochloric acid to hydrogen-chloride-1, and the MP steam counted as
+# heat delivered (kWh), as paracetamol-1 does. The shared lci/mappings.yaml links the wash water,
+# the electricity, the cooling water and the wastewater. The build reports the rest as gaps
+# (lci/gaps.json): isobutylbenzene, HF, CO and hexane (no library process exports them), the
+# brine, the catalysts and the wastes' treatment (CONTRIBUTING, "Gaps").
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:AC2OF": {dataset: {path: processes/acetic-anhydride-1/lca/dataset.yaml, product: "product:AC2O"}, source: "the Atlas producer acetic-anhydride-1, acetic anhydride 99.5 wt% by the ketene route, the grade this feed takes; kg for kg (D-004)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen by steam methane reforming and PSA; kg for kg (D-004)"}
+  "feed:HCLF": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade this make-up takes; kg for kg (D-004)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to R-101's heat-up (Q2), the reboilers (Q3, Q5, Q10, Q15), the dryer (Q13), the wash water (Q17), the dissolver (Q19) and the dose (Q20), counted as heat delivered (kWh), D-009"}
+  "feed:COF": {atlas: false, source: "Merchant carbon monoxide: not the pilot-skid CO of co2-electrolysis-bpm-1 (0.1 kg/h bench cells)."}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:HFS": {use: wastewater, source: "HF neutralised in the caustic scrubber, the fluoride solution to wastewater treatment (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c45, source: "thermal oxidiser: hydrogen and CO burnt; 42.5 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "product:RES": {use: incineration-c75, source: "hazardous-waste incineration of the organic residues; 68.9 wt% fossil carbon by the stream's stated composition, the nearest level c75 (ADR 0054)"}
+  "disposal:consumable.raney-nickel": {use: material-recovery, source: "spent nickel catalyst to metal recovery (the first route named): cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.triphenylphosphine": {use: incineration-c75, source: "with the residues to hazardous-waste incineration; the carbon of PPh3 (82 wt%); level c75 (ADR 0054)"}
+  "feed:HFF": {dataset: {path: processes/hydrogen-fluoride-1/lca/dataset.yaml, product: "product:AHF"}, source: "the Atlas producer hydrogen-fluoride-1, anhydrous hydrogen fluoride (99.997 wt% HF)"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:raney-nickel": {use: raney-nickel-catalyst, source: "Raney nickel lost from the charge as nickel, the alloy's aluminium and the leaching caustic soda"}
+  "consumable:palladium-chloride": {use: palladium, source: "palladium lost as PdCl2 (0.87 g) counted as its palladium, kg for kg: the salt is 60 wt% Pd, so the metal is overstated by 1.7 (ASSUMED to offset the salt's own manufacture); HIGH IMPACT per kg of palladium"}

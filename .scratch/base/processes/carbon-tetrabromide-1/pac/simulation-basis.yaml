@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:16573d1631387bfd6df475ff4c6548f288ef8cc0b845b3c03375d7d1c565e1ef
+# cheme-derived-from: process/flowsheet.yaml sha256:c9cf5aee8d2cdadbe095c3c9e0ac71f99b6abf61489d978f3b6e6f0823cbfe79
+# cheme-derived-from: process/materials.yaml sha256:3a371ebb6aec7d618a59f2b164f95f1adb08b17b8e0c69cc681572b1aa1e73a1
+#
+# The header of process/simulation.yaml:
+# Simulation specs of carbon-tetrabromide-1 (`cheme schema process-simulation`). The flowsheet is
+# not solved in DWSIM: no property package covers the alkaline hypobromite and bromide liquor,
+# and a semi-batch is not coupled to DWSIM (core ADR 0050). Only the heat boundary is declared:
+# the precipitation hold CR101 (inside R-101, on its brine jacket) and the reslurry wash W101 are
+# core crystallizers (DESIGN.md D-007) without an energy: block: CBr4's heat of crystallisation
+# is counted in HALO's heat of reaction (to the solid, D-005) and the wash's is small, so they
+# have no utility energy port (adiabatic, DESIGN.md D-009).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: dried CBr4 crystals, year averages of the batches in 7920 h on a dedicated train (D-002, D-003)'
+    default: true
+
+specs:
+  CR101: {}
+  W101: {}

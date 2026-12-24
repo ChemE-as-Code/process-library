@@ -1,0 +1,12 @@
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not run (DESIGN.md D-011): as for sodium-cyanide-1, no property package is qualified by core
+# for the converter gas with HCN at 1430 K or for the aqueous HCN/NH3 absorption with its
+# ammonium phosphate loop (an electrolyte, refused by the DWSIM route), so `cheme process
+# simulate` is not used; scripts/hcn_balance.py supplies the separations and duties under the
+# balance-output contract (library ADR 0027). The file records what is decided already: the
+# Andrussow converter R-101 is adiabatic (D-004), so it exchanges no heat with a utility; its
+# outlet temperature comes from the energy balance.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}

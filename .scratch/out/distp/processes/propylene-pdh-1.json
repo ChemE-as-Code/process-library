@@ -1,0 +1,735 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "480 kt/a of polymer-grade propylene (60 t/h in 8000 h), ASSUMED (DESIGN.md D-002), the scale of the one open design read",
+    "location": "generic site with a propane supply, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a",
+      "expression": "emission:CO2 / product:propylene",
+      "family": "olefins",
+      "kpi": "pdh-direct-co2",
+      "no_open_reference": "No open source read with a direct CO2 figure (2026-11-05). A process study in J. Clean. Prod. (2022) appeared only in a search-engine summary and was not read, so its figure is not recorded. The design report the dataset uses lists no direct emission from burning its own fuel gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value (419 kg/t, unallocated) is the flowsheet's combustion of the PSA tail gas and the deethaniser off-gas in the fired heaters and of the coke in the regenerator; the hydrogen is exported, not burnt.",
+      "per": "product:propylene",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Direct CO2 per t of propylene",
+      "unit": "kg/t",
+      "value": 418.958109613
+    },
+    {
+      "dataset": "propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a",
+      "expression": "product:propylene / feed:propane",
+      "family": "olefins",
+      "kpi": "pdh-propylene-yield",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey",
+          "year": 2022
+        },
+        "id": "ceyhan-2022-pdh-yield",
+        "note": "The design's two propane figures converted to a yield on propylene with its own production rates (section 3.1 prints \"59,981 t/h\" of propylene and \"59,062.5 t/h\" of polypropylene, read as kg/h, a unit misprint): 1236 kg propane per t of polypropylene (Table 4.1) gives 0.8216 kg/kg, 556,000 t/a of propane over about 8000 h (section 3.1) gives 0.8630 kg/kg. One preliminary design, not plant data.",
+        "range": [
+          0.8216,
+          0.863
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1",
+          "kind": "other",
+          "locator": "section 3.1 (pp. 11-12) and Table 4.1 (p. 15)",
+          "url": "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Propylene per mass of propane fed",
+      "unit": "kg/kg",
+      "value": 0.842008063577
+    },
+    {
+      "dataset": "propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a",
+      "expression": "feed:POWER / product:propylene",
+      "family": "olefins",
+      "kpi": "pdh-specific-electricity",
+      "per": "product:propylene",
+      "reason": "809 kWh/t, 4.5 % below the design's 847 (755 before the splitter's reflux was raised to 20.5, DESIGN.md D-014): the concept counts the effluent compressor, the cold box's refrigeration, the splitter's heat pump and the small drives (DESIGN.md D-010), but not the PDH unit's share of cooling-water pumping and fans (in the shared cooling-water proxy), the feed treatment, the nitrogen and instrument air, the buildings and lighting; the refrigeration and heat-pump powers rest on ASSUMED efficiencies.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey",
+          "year": 2022
+        },
+        "id": "ceyhan-2022-pdh-electricity",
+        "note": "The PDH unit's electricity of one preliminary design, 0.860 MWh per t of polypropylene (Table 4.1), converted to propylene with the design's production rates (x 59,062.5 / 59,981); one value, recorded as a zero-width range and not widened. The utilities and off-sites shared with the polypropylene plant (0.269 MWh/t PP) are not in it. No second open source with a PDH unit's electricity was found (LVOC BREF sections 2.2.7 and 3.2.1 name PDH without data; the Honeywell UOP 2019 white paper and 2017 datasheet give no utility figures; searched 2026-11-05 and 2026-12-03).",
+        "range": [
+          846.8,
+          846.8
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1",
+          "kind": "other",
+          "locator": "Table 4.1 (p. 15) and section 3.1 (pp. 11-12)",
+          "url": "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per t of propylene",
+      "unit": "kWh/t",
+      "value": 808.661275591
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "propane",
+        "grade": null,
+        "inventory_key": "feed:propane",
+        "note": "C3 LPG taken as pure propane, 1.188 kg per kg of propylene; no library producer (a gap)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "note": "combustion air of the fired heaters and regeneration air, free (feed:AIR, feed:RAIR)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "note": "caustic soda 50 wt% for the regenerator vent scrubber, 2.1 g per kg (consumable:caustic-50, linked to chlor-alkali-1 in lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "chlorine",
+        "grade": null,
+        "note": "chloride make-up of the catalyst regeneration, 0.16 g per kg (consumable:chlorine, linked to chlor-alkali-1 in lca/mappings.yaml)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "product:propylene",
+        "note": "Polymer-grade propylene, 99.6 mol% (0.39 mol% propane), 60 t/h; allocated about 89 % of the burdens by energy content (D-011)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "product:H2",
+        "note": "PSA hydrogen at 1150 kPa(a), counted as pure, 0.040 kg/kg; allocated about 9 % by energy content (D-011)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "HP steam raised in the heaters' convection sections and exported (product:HPS), 0.30 kWh/kg; allocated about 2 % by energy (D-011)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "from the fired heaters (0.413 kg/kg) and the coke burn (0.006 kg/kg), before allocation",
+        "role": "emission"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "emission:H2O",
+        "note": "combustion water vapour",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.809 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.209 (reflux 20.5, D-014), pumps, fans, blower and the deethaniser's condenser 0.015",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "1.54 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Propane is dehydrogenated to propylene and hydrogen, C3H8 <=> C3H6 + H2 (about +125 kJ/mol),\nover platinum-tin on alumina in four radial-flow moving-bed reactors; a charge heater and three\ninterheaters supply the heat, and the catalyst flows down through the reactors and on to a\ncontinuous regenerator, where the coke is burnt off with air. The reactor feed holds 0.40 mol\nof hydrogen per mol of hydrocarbon (the reduced ratio of a UOP patent, US 10,843,984 B2). The\ndehydrogenation is limited by its equilibrium: core solves it as an ideal-gas equilibrium at the\nlast bed's outlet, 873 K and 150 kPa(a), with an approach of -10 K, and 31 % of the propane is\nconverted per pass. The side reactions (cracking to ethylene and methane, hydrogenolysis to\nethane and methane, coke) are ASSUMED so that 90 % of the propane converted becomes propylene,\nthe middle of the 89 to 91 % an open review gives for the process. The effluent heats the feed,\nis compressed to 1.3 MPa(a), dried and chilled in a cold box; part of the hydrogen-rich gas\nreturns to the reactors, the rest goes to a PSA that exports 88 % of its hydrogen. The liquid\npasses a deethaniser and a heat-pumped propane-propylene splitter; the propane returns to the\nreactors. The PSA tail gas and the deethaniser off-gas fire the heaters; the heat the reactors\ndo not need raises steam for the deethaniser and HP steam for export.\n\nThe material balance is solved by cheme-as-code (core ADRs 0060, 0070): four design\nspecifications (480 kt/a, the hydrogen ratio, the combustion and regeneration air) with two\ntears. Core writes the heaters' convection-section steam and the regenerator's duty; a balance\nscript gives the dehydrogenation heat (core writes none for an equilibrium step), the\nexchangers, compressors, refrigeration and heat pump on ideal-gas enthalpies and Raoult's law.\nPer kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.809 kWh electricity, 0.30\nkWh of HP steam exported, 0.419 kg of fossil CO2 from the heaters and the regenerator (before\nallocation). Propylene, hydrogen and steam are allocated by energy content. See DESIGN.md for\nevery assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Four radial-flow moving-bed reactors of platinum-tin on alumina with a charge heater and three interheaters, lumped into two steps: the side reactions as conversions (ASSUMED) and the dehydrogenation as core's ideal-gas equilibrium at the last bed's outlet, 873.15 K and 150 kPa(a), with an approach of -10 K (D-004, D-005).",
+      "Hydrogen to hydrocarbon 0.40 mol/mol at the reactor inlet, the reduced ratio of US 10,843,984 B2 (D-005).",
+      "Cold box, PSA, deethaniser and C3 splitter as component splits with ASSUMED shares; their duties and machine powers from scripts/balance.py on Raoult's law and ideal-gas enthalpies (D-008 to D-010, L-1, L-2).",
+      "All of the PSA tail gas and the deethaniser off-gas fired in the heaters; the heat they do not need for the reactor train raises HP steam that is exported (D-007).",
+      "Coke make 0.05 % of the propane entering the train, burnt to CO2 in the regenerator; the chloride and sulfur chemistry of the catalyst is outside the balance (D-006, D-012).",
+      "Electric drives for every machine; no heat integration beyond the combined feed exchanger and the splitter's heat pump (D-010)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Polymer-grade propylene by catalytic dehydrogenation of propane over platinum-tin on alumina in four moving-bed reactors with a charge heater and three interheaters and continuous catalyst regeneration, effluent compression and drying, cold box with hydrogen recycle and PSA hydrogen export, deethaniser and heat-pumped propane-propylene splitter with the propane recycled, continuous, concept stage (issue ChemE-as-Code/process-library#624)",
+    "name": "Propylene by propane dehydrogenation",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "cryogenic-distillation",
+      "distillation",
+      "adsorption",
+      "combustion"
+    ]
+  },
+  "families": [
+    "olefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "propylene-pdh-1",
+  "issues": null,
+  "keywords": [
+    "propylene",
+    "propene",
+    "propane dehydrogenation",
+    "PDH",
+    "Oleflex",
+    "moving bed",
+    "continuous catalyst regeneration",
+    "CCR",
+    "platinum-tin catalyst",
+    "equilibrium",
+    "hydrogen",
+    "PSA",
+    "cold box",
+    "deethaniser",
+    "C3 splitter",
+    "heat pump",
+    "on-purpose propylene",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": "energy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.371515,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "propylene",
+      "grade": null,
+      "label": "1 kg propylene",
+      "product": "propylene",
+      "product_name": "Propylene",
+      "product_title": "Propylene, polymer grade, to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of polymer-grade propylene made by catalytic propane dehydrogenation in moving-bed reactors with continuous catalyst regeneration, at the concept stage: which raw materials, utilities, emissions and co-products the plant exchanges per kg of propylene, as the producer the library's propylene consumers link (acrylic-acid-1, acrylonitrile-1, 2-ethylhexanol-1, propylene-oxide-1).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:propane",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.05315,
+        "title": "Propane (C3 LPG taken as pure propane), liquid",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.55388,
+        "title": "Combustion air to the fired heaters",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:RAIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0170837,
+        "title": "Air to the catalyst regenerator",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.717088,
+        "title": "Electric power (machine drives, refrigeration, pumps)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:propylene",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Propylene, polymer grade, to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:H2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0397307,
+        "title": "Hydrogen from the PSA, to export",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.68368,
+        "title": "Flue gas of the fired heaters to the stacks",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RVENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0184352,
+        "title": "Regenerator vent gas (after its scrubber) to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.300141,
+        "title": "HP steam raised in the heaters' convection sections, exported",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMBIENT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0275337,
+        "title": "Heat lost from the heaters' casings to the ambient air",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.36418,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.371515,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:COKE",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "COKE to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.266027,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.97214,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0924402,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:dehydrogenation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.27046e-05,
+        "title": "Platinum-tin dehydrogenation catalyst make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.dehydrogenation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.27046e-05,
+        "title": "Disposal: Platinum-tin dehydrogenation catalyst make-up (spent catalyst to a precious-metal refiner for its platinum (D-012))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:activated-alumina",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00161537,
+        "title": "Activated alumina (dryers and guard beds)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.activated-alumina",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00161537,
+        "title": "Disposal: Activated alumina (dryers and guard beds) (spent adsorbent to landfill (D-012))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:dmds",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000403399,
+        "title": "Dimethyl disulfide (sulfur injection)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:caustic-50",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00188601,
+        "title": "Caustic soda 50 wt% (regenerator vent scrubber)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:phosphate",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000116996,
+        "title": "Phosphate (boiler-water treatment, our reading)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:chlorine",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000140587,
+        "title": "Chlorine (chloride make-up of the catalyst regeneration)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.371515
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "8bab76313291ae5f2d13c30753d393c8d0b6beac"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Marsh, M., Wery, J. (2019) Filling the propylene gap: shaping the future with on-purpose technologies. Honeywell UOP white paper UOP8395 (manufacturer literature): PDH propylene yield 85 %, the Oleflex unit's sections, positive reactor pressure, no steam added, sulfur injection, recoverable platinum",
+      "url": "https://pages2.honeywell.com/rs/828-DHL-685/images/Filling%20the%20Propylene%20Gap%20On%20purpose%20technologies.pdf"
+    },
+    {
+      "title": "UOP LLC (2017) UOP Oleflex process for propylene production, datasheet UOP4524-2c (manufacturer literature): four radial-flow reactors with charge and interstage heaters and a feed-effluent exchanger, effluent cooled, compressed, dried and sent to a cryogenic separation, hydrogen recycle and net gas, selective hydrogenation, deethaniser and P-P splitter, propane recycle",
+      "url": "https://www.honeywell.com/content/dam/uop/en-us/documents/industry-solutions/petrochemicals/olefins/uop-oleflex-process-for-propylene-production-datasheet.pdf"
+    },
+    {
+      "title": "US 4,376,225 A (1983) Dehydrogenation process utilizing indirect heat exchange and direct combustion heating (UOP Inc., B. V. Vora): propane dehydrogenation at about 600 to 700 degC and 1.0 to 3.0 atm, platinum-tin-alkali catalyst, moving bed",
+      "url": "https://patents.google.com/patent/US4376225A/en"
+    },
+    {
+      "doi": "10.3390/molecules28083594",
+      "title": "Zuo, C., Su, Q. (2023) Research progress on propylene preparation by propane dehydrogenation. Molecules 28, 3594, Table 1 (CC BY 4.0): Oleflex moving bed, 3 to 4 reactors, Pt-Sn/Al2O3, regeneration cycle 2 to 7 d, 550 to 620 degC, H2 diluent, propylene selectivity 89 to 91 %"
+    },
+    {
+      "title": "US 10,843,984 B2 (2020) Dehydrogenation process at reduced hydrogen to hydrocarbon ratios (UOP LLC): base case H2/HC 0.50 at 635 degC, the invention's 0.40 at about 630 degC, 3 to 4 reactors in series",
+      "url": "https://patents.google.com/patent/US10843984B2/en"
+    },
+    {
+      "title": "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1, sections 3.1 and 4.1, Table 4.1 (published by the US International Development Finance Corporation, February 2023): propane, electricity and consumables of a PDH unit design (benchmarks, consumables)",
+      "url": "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+    },
+    {
+      "title": "Ceyhan PDH-PP Project ESIA Final Draft Report (February 2023), Chapter 2 Project Description, section 2.1.1: four reactors and four fired heaters (one charge heater, three interheaters), recycle gas, combined feed exchanger, adsorbents, PSA and hydrogen booster compressors, depropaniser, CCR section",
+      "url": "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Main_Body_ESIA%5CCeyhan_ESIA_Final_Report_Part1.pdf"
+    },
+    {
+      "title": "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan PDH-PP Project, BAT-BREF Evaluation (ESIA Annex P): air emission sources of the PDH unit named, not quantified per t",
+      "url": "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-P%20BAT-BREF%20Evaluation_final.pdf"
+    },
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), sections 2.2.7 and 3.2.1 (PDH named, not described)"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies, entropies and heat capacities, critical constants, vapour pressures and heats of vaporization; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: graphite (condensed phase), entropy and heat capacity, the stand-in for coke",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782425&Mask=2"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/propylene-pdh-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Propane dehydrogenation of the Oleflex type, from open sources: Pt-Sn moving beds with interheaters and continuous regeneration, cold box, PSA hydrogen, heat-pumped C3 splitter. Concept stage, equilibrium solved by core, preliminary LCI.",
+  "title": "Propylene by catalytic propane dehydrogenation (moving bed with continuous catalyst regeneration)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 6 blocks and 18 steps within tolerance). cheme process propagate solves the feeds with four design specifications (480 kt/a of propylene; 0.40 mol hydrogen per mol hydrocarbon at the reactor inlet after US 10,843,984 B2; 3 mol% oxygen in the flue gas; 2 mol% in the regenerator's vent) together with two tears (recycle gas and recycle propane), the dehydrogenation as core's ideal-gas equilibrium (R102), the side reactions, the fireboxes and the regenerator as conversion steps and seven component separators with ASSUMED splits. Core writes the duties of the fireboxes (the exported steam) and the regenerator and checks the side-reaction step's duty against the balance script's; scripts/balance.py (balance-output contract) gives the dehydrogenation heat (core#403), the exchangers, the compressors, the refrigeration and the heat pump on the ideal-gas data of process/materials.yaml, thermo 0.6.1's heats of vaporization and Raoult's law (no property package of core covers these hydrocarbons with hydrogen, L-2). Preliminary gate-to-gate LCI, allocated by energy between propylene, hydrogen and the exported steam: caustic soda and chlorine linked to chlor-alkali-1, electricity and cooling water through the shared entries; propane, the catalyst, alumina, DMDS and phosphate are gaps. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

@@ -1,0 +1,24 @@
+# isopropanol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the C3 cut's converted propylene to propylene-pdh-1 (polymer-grade propylene by
+# propane dehydrogenation, the library's propylene producer; the cut of the patent is a
+# refinery or cracker stream of 92 mol% propylene, for which no producer is in the library,
+# D-003, D-010), both steam levels counted as heat delivered (kWh), the process water to
+# deionised water, the cyclohexane make-up (6.34 g/kg, the make-up for the entrainer purge,
+# D-012) to the library's producer cyclohexane-1 and the residual gas and the light ends with the
+# entrainer purge to the energy-recovery exclusion. Electricity
+# and cooling water are linked by the shared lci/mappings.yaml. The passing propylene and the
+# propane are free (outside the system by subdivision, lca/lca.yaml).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:PRC": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, polymer-grade propylene by propane dehydrogenation, kg for kg (D-003, D-010); polypropylene-1 and propylene-oxide-1 link it too; the steam cracker's and the refinery's propylene are not in the library, and the C3 cut of 92 mol% would carry a share of their burden by allocation, so the link is a conservative stand-in"}
+  "feed:DMW": {use: water, source: "demineralised process water by mass: the shared entry is water, deionised (D-005)"}
+  "feed:CYH": {dataset: {path: processes/cyclohexane-1/lca/dataset.yaml, product: "product:CYHP"}, source: "cyclohexane make-up, 6.34 g/kg of product: the cyclohexane of the entrainer purge X301/S27 (calculated on an ASSUMED C6 rate, an ASSUMED worst-case routing and an ASSUMED 5 wt% C6 limit in the loop, D-012) and about 4 wppm in the product; the Atlas producer cyclohexane-1 (benzene hydrogenation, 99.86 wt%), kg for kg; it replaces the shared generic organic chemical estimate used while the library had no cyclohexane producer (D-007, D-010, D-012)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-101 and C-301 (Q2, Q4), counted as the heat it delivers (kWh), D-008"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the trim heater E-102 (Q1), counted as the heat it delivers (kWh), D-008"}
+  "product:RGAS": {use: energy-recovery, source: "residual gas burnt in the site's fuel-gas system: cut-off at the point of energy recovery, no credit (ADR 0054), D-010"}
+  "product:LTE": {use: energy-recovery, source: "light ends and the entrainer purge (S28) burnt in the site's fuel system: cut-off at the point of energy recovery, no credit (ADR 0054), D-010, D-012"}

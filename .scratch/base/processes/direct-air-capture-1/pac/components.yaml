@@ -1,0 +1,75 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:c11ecff651645e892508a6cb237d74a38031b88b67940a0668aed6126a4724f8
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol.
+#
+# Direct air capture of CO2 with aqueous KOH and a calcium caustic recovery loop (DESIGN.md
+# D-001). The capture liquor is carried as dissolved KOH and K2CO3 in water, an inventory basis,
+# not a speciation (no K+, OH-, CO3-- or HCO3- ions; limit L-1). The calcium species are solids.
+# Natural gas is carried as methane, as SRC-1 (Keith et al. 2018, Fig. 2) models it (D-007), and
+# the oxidant from the air separation unit as O2 and N2 (its argon lumped with the N2, as SRC-1
+# Fig. 2 gives the oxidant). Air is carried as N2, O2, H2O and CO2 in the mass fractions of SRC-1
+# Fig. 2 (its argon lumped with N2 there too).
+#
+# Molar masses from the formulas with the standard atomic weights H 1.008, C 12.011, N 14.007,
+# O 15.999, K 39.098, Ca 40.078 (IUPAC abridged values, as scripts/dac_balance.py uses them);
+# CAS numbers from PubChem. No heat capacities: the flowsheet's duties are not calculated by
+# core (no conversion duties, D-009, limit L-4).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: n2
+    Label: Nitrogen (with the argon of air and of the oxidant lumped)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+  - id: koh
+    Label: Potassium hydroxide (dissolved in the liquor; solid as make-up)
+    CASRegistryNumber: 1310-58-3
+    MolecularFormula: KOH
+    MolecularWeight: {value: 56.105, unit: kg/kmol}
+  - id: k2co3
+    Label: Potassium carbonate (dissolved in the liquor; carried with the solids)
+    CASRegistryNumber: 584-08-7
+    MolecularFormula: K2CO3
+    MolecularWeight: {value: 138.204, unit: kg/kmol}
+  - id: calcium_hydroxide_slaked_lime
+    Label: Calcium hydroxide (slaked lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: CaH2O2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: caco3
+    Label: Calcium carbonate (pellets and seed)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: calcium_oxide_quicklime
+    Label: Calcium oxide (quicklime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: ch4
+    Label: 'Methane (natural gas, as SRC-1 models it)'
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}

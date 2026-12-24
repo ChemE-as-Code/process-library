@@ -1,0 +1,47 @@
+; tdi-1, case design: drafted by cheme process aspen-input from
+; process/flowsheet.yaml and process/simulation.yaml (simulator model 685bcf16212c57d6).
+; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
+
+TITLE 'tdi-1 case design'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG'
+COMPONENTS
+    H2O H2O /
+    TOL C7H8 /
+    HNO3 HNO3 /
+    H2SO4 H2SO4 /
+    MNT P-NITROTOLUENE /
+    DNT '2,4-DINITROTOLUENE' /
+    ODNT '3,4-DINITROTOLUENE' /
+    DNOC DNOC /
+    NO NO /
+    NAOH NAOH /
+    H2 H2 /
+    TDA C7H10N2 /
+    OTDA OTDA /
+    TOLD O-TOLUIDINE /
+    NH3 H3N /
+    HB HB /
+    COCL2 CCL2O /
+    HCL HCL /
+    ODCB O-DICHLOROBENZENE /
+    TDI C9H6N2O2 /
+    TAR TAR
+PROPERTIES PENG-ROB
+; hand edit: components that are in no databank (no flow in the simulated part) carry their molecular weight only
+PROP-DATA MW-USER
+    IN-UNITS SI
+    PROP-LIST MW
+    PVAL DNOC 198.134
+    PVAL OTDA 122.171
+    PVAL HB 227.311
+    PVAL TAR 348.318
+FLOWSHEET
+    BLOCK E102 IN=S18 OUT=S18B
+STREAM S18
+    SUBSTREAM MIXED TEMP=298.15 PRES=300000. MASS-FLOW=1.692786111
+    MASS-FRAC H2O 1.
+BLOCK E102 HEATER
+    PARAM TEMP=353.15 PRES=0.

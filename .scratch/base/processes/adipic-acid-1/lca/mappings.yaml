@@ -1,0 +1,24 @@
+# adipic-acid-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the cyclohexanone to cyclohexanone-1 (the KA source, DESIGN.md D-002) and the 60
+# wt% nitric acid to nitric-acid-1, the LP steam counted as heat delivered (kWh) and both process
+# waters to deionised water. Electricity, cooling water and the effluent are linked by the shared
+# lci/mappings.yaml (its electricity, cooling-water and wastewater proxies). The dibasic acid
+# residue stays a gap; lca/lca.yaml names the activity it should connect to (D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:KAF": {dataset: {path: processes/cyclohexanone-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer cyclohexanone-1, cyclohexanone 99.95 wt% (510 ppm cyclohexanol) by gas-phase hydrogenation of phenol, the KA of this plant; kg for kg (D-002)"}
+  "feed:HNF": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this make-up takes (D-002)"}
+  "feed:PWA": {use: water, source: "process water to the NOx absorber by mass: the shared entry is water, deionised (D-007)"}
+  "feed:DMW": {use: water, source: "demineralised water to the dissolver by mass: the shared entry is water, deionised (D-010)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the water column, the purge evaporator, the dissolver and the dryer (Q4, Q7, Q9, Q11), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:DBA": {use: incineration-c45, source: "dibasic acid melt (glutaric, succinic, adipic acid); the design leaves its route unchosen between workup with sale (SRC-3) and incineration (D-011), so the build takes the route that counts its carbon: hazardous-waste incineration, 44 wt% fossil carbon by the stream's stated composition, level c45 (ADR 0054)"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:cu-v-catalyst-loss": {use: copper-vanadium-metals, source: "copper and vanadium lost from the oxidation catalyst, counted by their metals (1.2 wt% Cu and 0.14 wt% V of the melt)"}

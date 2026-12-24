@@ -1,0 +1,334 @@
+# Open background activities for heat and steam beyond the site steam market (#1811 batch 1, ADR 0063):
+# steam per kg at low and high pressure, fuel burned in a direct-fired kiln or furnace (natural gas,
+# hard coal), district heat from a boiler and from a gas CHP (with the CHP's electricity), heat from an
+# electric heat pump and from a hydrogen furnace. Hand-written; standalone screening products that the
+# open build exports whether or not an Atlas process consumes them (ADR 0063).
+#
+# Climate change only (screening, #1791): CO2, CH4 and N2O of combustion from single IPCC 2006 factors,
+# the supply chains of the fuels, the grid and the steam from the existing open entries (`use:`), which
+# follow the site where the entry does. Infrastructure, flue-gas cleaning and auxiliaries are not counted
+# unless a row says so. Every other impact category is zero here, which is not a result for them.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: steam-low-pressure
+    name: "steam, saturated, 4.5 bar(a), per kg, from the site steam market (open)"
+    reference_product: "steam, saturated, 4.5 bar(a)"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-from-steam
+        amount: 2.680309
+        source: >-
+          h of saturated vapour at 4.5 bar(a) 2743.386 kJ/kg minus h of liquid water at 15 degC and 1.01325
+          bar 63.077 kJ/kg (IAPWS-95 via CoolProp 8.1.0) = 2.680309 MJ: the heat the steam carries above
+          make-up water, the basis of the steam-mp unit proxy (lci/mappings.yaml, 2.717571 MJ at 11 bar(a)).
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IAPWS-95 formulation (Wagner and Pruss 2002) evaluated with CoolProp 8.1.0: the enthalpies of saturated steam and of liquid water"
+          licence: own-work
+          terms: "Computed by this library from the IAPWS-95 equation of state (CoolProp, MIT); published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "The site's steam market (heat-from-steam follows the site, GLO the fallback)"
+      notes: >-
+        A unit conversion of the site steam market (lci/open/steam.yaml, ADR 0058) to kg of low-pressure
+        steam: the burden per MJ is that of the market's boilers, whatever pressure they raise. Condensate
+        return, distribution loss and letdown from a higher level are not counted (a lower bound where
+        condensate is lost).
+    source: >-
+      Low-pressure process steam (4.5 bar(a), saturated) per kg, as the heat it carries above make-up water
+      at 15 degC, taken from the site steam market. A screening product for studies outside the Atlas
+      chains; an Atlas process names its own steam (`steam`, `steam-heat`).
+
+  - id: steam-high-pressure
+    name: "steam, saturated, 41 bar(a), per kg, from the site steam market (open)"
+    reference_product: "steam, saturated, 41 bar(a)"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-from-steam
+        amount: 2.737246
+        source: >-
+          h of saturated vapour at 41 bar(a) (40 bar(g)) 2800.323 kJ/kg minus h of liquid water at 15 degC
+          63.077 kJ/kg (IAPWS-95 via CoolProp 8.1.0) = 2.737246 MJ, the basis of the steam-mp unit proxy.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IAPWS-95 formulation (Wagner and Pruss 2002) evaluated with CoolProp 8.1.0: the enthalpies of saturated steam and of liquid water"
+          licence: own-work
+          terms: "Computed by this library from the IAPWS-95 equation of state (CoolProp, MIT); published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "The site's steam market (heat-from-steam follows the site, GLO the fallback)"
+      notes: >-
+        As steam-low-pressure. High-pressure steam is usually superheated; its superheat (about 0.1 to 0.3 MJ
+        per kg) is not counted, and the market's burden per MJ does not depend on the pressure raised
+        (ASSUMED): a lower bound of a few per cent.
+    source: >-
+      High-pressure process steam (41 bar(a), saturated) per kg, as the heat it carries above make-up water
+      at 15 degC, taken from the site steam market.
+
+  - id: heat-natural-gas-kiln
+    name: "natural gas burned in a direct-fired kiln or furnace, per MJ of fuel (LHV) (open)"
+    reference_product: "heat, direct-fired, natural gas, fuel input"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: natural-gas-m3
+        amount: 0.027689
+        source: >-
+          1 MJ of fuel on the net calorific value divided by 36.116 MJ per m3, the calorific value of DESNZ's
+          cubic metre (as heat-natural-gas-furnace, lci/open/fuels-waste.yaml) = 0.027689 m3; the site's gas
+          supply chain.
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.0561
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3 (manufacturing industries and construction), natural gas, 56,100 kg CO2 per TJ (net) = 0.0561 kg per MJ"
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 1.0e-6
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, natural gas, 1 kg CH4 per TJ = 1.0e-6 kg per MJ"
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 1.0e-7
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, natural gas, 0.1 kg N2O per TJ = 1.0e-7 kg per MJ"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.3 (default emission factors for stationary combustion in manufacturing industries and construction)"
+          licence: cited-facts
+          terms: "Single emission factors used with their table cited; no table is copied (IPCC's reuse terms were not readable automatically, #1758). Re-read from the text of the chapter PDF on 2026-12-13."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026: the calorific value of the natural gas cubic metre (2.02231 kg CO2 per m3 / 0.20158 kg CO2 per kWh net CV), as heat-natural-gas-furnace"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "Global combustion factors; the gas supply chain of the site's country (natural-gas-m3 follows the site, GLO the fallback)"
+      notes: >-
+        Per MJ of fuel burned, the basis of kiln and furnace energy figures (GJ per tonne of clinker, lime,
+        glass or ceramics), not per MJ of heat absorbed: the user's specific energy carries the efficiency.
+        For heat delivered at a stated furnace efficiency use heat-natural-gas-furnace. Process CO2 of the
+        charge (calcination) is the user's.
+    source: >-
+      Natural gas burned in a direct-fired kiln, dryer or furnace, per MJ of fuel on the net calorific value:
+      the site's gas supply chain plus the combustion CO2, CH4 and N2O of the IPCC 2006 defaults.
+
+  - id: heat-coal-kiln
+    name: "hard coal burned in a direct-fired kiln or furnace, per MJ of fuel (LHV) (open)"
+    reference_product: "heat, direct-fired, hard coal, fuel input"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: hard-coal
+        amount: 0.0387597
+        source: >-
+          1 MJ of fuel divided by the net calorific value of other bituminous coal, 25.8 MJ per kg (IPCC 2006
+          Vol 2 Ch 1 Table 1.2, 25.8 TJ/Gg, as steam-boiler-coal) = 0.0387597 kg; the hard-coal supply chain
+          (lci/open/steel-feeds.yaml, DESNZ 2026).
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.0946
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3 (manufacturing industries and construction), other bituminous coal, 94,600 kg CO2 per TJ (net) = 0.0946 kg per MJ"
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 1.0e-5
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, other bituminous coal, 10 kg CH4 per TJ = 1.0e-5 kg per MJ"
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 1.5e-6
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, other bituminous coal, 1.5 kg N2O per TJ = 1.5e-6 kg per MJ"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.3, and Ch 1 Introduction, Table 1.2 (default net calorific values)"
+          licence: cited-facts
+          terms: "Single emission factors and one calorific value used with their tables cited; no table is copied (IPCC's reuse terms were not readable automatically, #1758). Re-read from the text of the chapter PDFs on 2026-12-13."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      reference_year: 2026
+      geography: "Global combustion factors; the hard-coal supply chain is the UK average of DESNZ, used as a proxy everywhere"
+      notes: >-
+        Per MJ of fuel burned (kiln and furnace energy figures), other bituminous coal. Petroleum coke
+        (97,500 kg CO2 per TJ in the same table, about 3 % more per MJ) and lignite (101,000 kg CO2 per TJ)
+        are not separate activities here. Process CO2 of the charge is the user's.
+    source: >-
+      Hard coal burned in a direct-fired kiln or furnace (cement, lime, ceramics, metallurgy), per MJ of
+      fuel on the net calorific value: the coal supply chain plus the combustion CO2, CH4 and N2O of the
+      IPCC 2006 defaults.
+
+  - id: heat-district-boiler
+    name: "district heat from a natural gas boiler, per MJ delivered to the building (open)"
+    reference_product: "heat, district, natural gas boiler"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: natural-gas-m3
+        amount: 0.033501
+        source: >-
+          1 MJ delivered / 0.95 (a 5 % network loss) / 0.87 (boiler efficiency on the net calorific value) =
+          1.209921 MJ of fuel, divided by 36.116 MJ per m3 (DESNZ's cubic metre) = 0.033501 m3.
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.067877
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2 (energy industries), natural gas, 56,100 kg CO2 per TJ times 1.209921 MJ of fuel"
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 1.20992e-6
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 1 kg CH4 per TJ times 1.209921 MJ of fuel"
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 1.20992e-7
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ times 1.209921 MJ of fuel"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)"
+          licence: cited-facts
+          terms: "Single emission factors used with their table cited; no table is copied (IPCC's reuse terms were not readable automatically, #1758)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "Commission Delegated Regulation (EU) 2015/2402, Annex II, reference efficiency of heat production from natural gas, 87 % on the net calorific value (the value steam-boilers.yaml uses, read at eur-lex.europa.eu 2026-12-13; the regulation was not readable again in this session)"
+          licence: cited-facts
+          terms: "EU legal act, reuse under Commission Decision 2011/833/EU with acknowledgement; one value only."
+          url: "https://eur-lex.europa.eu/eli/reg_del/2015/2402/oj"
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, WTT- heat and steam, district heat and steam distribution, labelled '5% loss' (id 16_920_4004_5_1): the network loss DESNZ assumes for district heat"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "A natural gas heating plant; the gas supply chain of the site's country (natural-gas-m3 follows the site)"
+      notes: >-
+        Natural gas only: district networks fired by coal (China, Russia, Poland) or biomass (Nordic
+        countries) differ by a factor of two in either direction, and their fuel mix is not modelled. The
+        steam-boiler reference efficiency is used for a hot-water boiler (hot-water boilers reach a few points
+        more; ASSUMED). Network pumping electricity is not counted.
+    source: >-
+      District heat from a natural gas boiler plant per MJ delivered at the building: fuel at 87 % boiler
+      efficiency and a 5 % network loss, with the combustion emissions of the IPCC 2006 defaults.
+
+  - id: heat-district-chp
+    name: "district heat from a natural gas CHP plant, exergy allocation, per MJ (open)"
+    reference_product: "heat, district, natural gas CHP"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: natural-gas-m3
+        amount: 0.0115109
+        source: >-
+          The CHP's gas per kWh of electricity, 10.285714 MJ (3.6 / 0.35) = 0.284797 m3 (36.116 MJ per m3),
+          times the heat's exergy share 0.187077, divided by the heat per kWh of electricity, 1.285714 kWh =
+          4.628571 MJ: 0.0115109 m3 per MJ of heat. Allocation: see data_quality notes.
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.0233223
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 56,100 kg CO2 per TJ times 10.285714 MJ of fuel per kWh of electricity (0.577029 kg), times 0.187077 / 4.628571 MJ"
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 4.15727e-7
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 1 kg CH4 per TJ, allocated as the CO2"
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 4.15727e-8
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ, allocated as the CO2"
+    data_quality:
+      status: screening
+      sources: &chp-sources
+        - citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)"
+          licence: cited-facts
+          terms: "Single emission factors used with their table cited; no table is copied (IPCC's reuse terms were not readable automatically, #1758)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "Library estimate: a gas-engine CHP plant with 35 % electrical and 45 % thermal efficiency on the net calorific value (ASSUMED, typical of gas engines and gas turbines with heat recovery; no single source read), heat supplied at 90 degC, allocated by exergy (Carnot factor, T0 = 298.15 K) as the library allocates exported steam (ADR 0056)"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "A natural gas CHP plant; the gas supply chain of the site's country (natural-gas-m3 follows the site)"
+      notes: >-
+        One plant, two products: per kWh of electricity 1.285714 kWh of heat at 90 degC. Carnot factor
+        1 - 298.15 / 363.15 = 0.178989, so the heat carries 0.230129 kWh of exergy per kWh of electricity:
+        electricity 0.812923, heat 0.187077 of the fuel and its emissions (electricity-chp-gas is the other
+        product). Energy allocation would give the heat 0.5625 instead (three times as much per MJ). No
+        network loss counted (the heat is at the plant's fence).
+    source: >-
+      Heat from a natural gas CHP plant per MJ at the plant: the exergy share of the gas and its combustion
+      emissions (IPCC 2006 defaults). With electricity-chp-gas the two products sum to the plant's fuel.
+
+  - id: electricity-chp-gas
+    name: "electricity from a natural gas CHP plant, exergy allocation, per kWh (open)"
+    reference_product: "electricity, from natural gas CHP"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - use: natural-gas-m3
+        amount: 0.231518
+        source: >-
+          10.285714 MJ of fuel per kWh (3.6 / 0.35) / 36.116 MJ per m3 = 0.284797 m3, times the electricity's
+          exergy share 0.812923 = 0.231518 m3 (see heat-district-chp).
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.46908
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 56,100 kg CO2 per TJ times 10.285714 MJ = 0.577029 kg, times 0.812923"
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 8.36149e-6
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 1 kg CH4 per TJ times 10.285714 MJ, times 0.812923"
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 8.36149e-7
+        source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ times 10.285714 MJ, times 0.812923"
+    data_quality:
+      status: screening
+      sources: *chp-sources
+      reference_year: 2026
+      geography: "A natural gas CHP plant; the gas supply chain of the site's country (natural-gas-m3 follows the site)"
+      notes: >-
+        The electricity of the plant of heat-district-chp (see its notes for the allocation). At the plant's
+        connection: no grid loss. Ember's grid mixes count CHP electricity within their gas share at the
+        combined-cycle factor.
+    source: >-
+      Electricity from a natural gas CHP plant per kWh at the plant: the exergy share of the gas and its
+      combustion emissions (IPCC 2006 defaults); the heat is heat-district-chp.
+
+  - id: heat-heat-pump
+    name: "heat from an electric air-to-water heat pump, average climate, per MJ (open)"
+    reference_product: "heat, from electric heat pump"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: electricity-low-voltage
+        amount: 0.106838
+        source: >-
+          1 MJ of heat / 3.6 MJ per kWh / a seasonal performance factor of 2.6 = 0.106838 kWh at low voltage
+          of the site's grid. SPF: Commission Decision 2013/114/EU, Table 1, default SPF (SCOPnet) of an
+          electrically driven air-water heat pump in average climate conditions (Strasbourg), 2.6 (ground-water
+          3.5); read at legislation.gov.uk 2026-12-13.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Commission Decision 2013/114/EU of 1 March 2013 establishing the guidelines for Member States on calculating renewable energy from heat pumps, Annex, point 3.6, Table 1 (default HHP and SPF values), air-water, average climate: SPF 2.6"
+          licence: cited-facts
+          terms: "EU legal act, reuse under Commission Decision 2011/833/EU with acknowledgement; one value only."
+          url: "https://www.legislation.gov.uk/eudn/2013/114/annex/division/3/division/3.6"
+      reference_year: 2013
+      geography: "An average European climate; the low-voltage grid of the site's country (electricity-low-voltage follows the site)"
+      notes: >-
+        The Decision's default is conservative (meant as a lower bound of renewable heat); modern units in
+        mild climates reach 3 to 4. Refrigerant leakage and the unit's manufacture are not counted.
+    source: >-
+      Heat from an electric air-to-water heat pump per MJ delivered: the low-voltage grid electricity at a
+      seasonal performance factor of 2.6.
+
+  - id: heat-hydrogen-furnace
+    name: "heat from a hydrogen-fired industrial furnace, per MJ delivered (open)"
+    reference_product: "heat, industrial furnace, hydrogen"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: hydrogen
+        amount: 0.0095825
+        source: >-
+          1 MJ of heat / 0.87 (furnace efficiency, ASSUMED as heat-natural-gas-furnace) / 119.95 MJ per kg (the
+          registry's lower heating value of hydrogen, chemicals/chemicals.yaml) = 0.0095825 kg of hydrogen
+          from the open hydrogen entry (the Atlas production mix).
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate: the hydrogen of 1 MJ of heat at the efficiency of the natural gas furnace (0.87, ASSUMED) and the registry's lower heating value of hydrogen"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and its own registry; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "Global: the hydrogen of the open hydrogen entry (the Atlas production mix of its location)"
+      notes: >-
+        Burning hydrogen emits no CO2 or methane; NOx (and its N2O share) is not counted. The result is the
+        hydrogen's supply chain: grey hydrogen from reforming gives about as much per MJ as natural gas burned
+        directly; electrolytic hydrogen from low-carbon power much less.
+    source: >-
+      Heat from a hydrogen-fired furnace per MJ delivered: hydrogen at 0.87 furnace efficiency, no
+      combustion emissions.

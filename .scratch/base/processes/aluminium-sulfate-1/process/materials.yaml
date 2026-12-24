@@ -1,0 +1,65 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Molar masses from the IUPAC 2021 abridged standard atomic weights applied to the formulas
+# (water and sulfuric acid as the chemicals 1.5.2 package gives them, as ammonium-sulfate-1 does).
+#
+# The liquors and the product are written as aluminium sulfate, unreacted aluminium hydroxide and
+# water: an inventory basis, not a speciation (no ions, no basic sulfates, no hydrates as
+# components; DESIGN.md L-1). The water of crystallization of the product (nominally
+# Al2(SO4)3.14H2O) is counted as H2O.
+#
+# liquid_heat_capacity, kJ/(kmol K): the constants of core's liquid-basis duty of the conversion
+# step R101 (core ADR 0059), which scripts/balance.py takes over (DESIGN.md D-007):
+# - aluminium hydroxide (gibbsite, a solid): half the Cp of Al2O3.3H2O gibbsite, 183.47 J/(mol K)
+#   at 298.15 K, in the NBS tables (Wagman et al. 1982, p. 2-127, Table 29:Al);
+# - aluminium sulfate: the Cp of crystalline anhydrous Al2(SO4)3, 259.41 J/(mol K) at 298.15 K,
+#   NBS tables p. 2-129 (Table 29:Al); the hydrate's water carries water's own value, so the
+#   product's apparent heat capacity is 259.41 + 14 x 75.49 = 1316 kJ/(kmol K), 2.21 kJ/(kg K),
+#   ASSUMED for the melt and the crystalline product alike (L-2);
+# - sulfuric acid: CRC's standard liquid value (chemicals 1.5.2, CRCSTD) at 298.15 K; the 98.5 wt%
+#   acid is counted as an ideal mixture of H2SO4 and water (its heat of dilution is inside the
+#   heat of reaction, which starts from liquid H2SO4, D-004);
+# - water: thermo 0.6.1 HeatCapacityLiquid at 343.15 K (HEOS_FIT), as ammonium-sulfate-1.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: ATH
+    name: Aluminium hydroxide (gibbsite)
+    formula: AlH3O3
+    cas: 21645-51-2
+    inchikey: WNROFYMDJYEPJX-UHFFFAOYSA-K
+    molar_mass: 78.003
+    phase: solid
+    liquid_heat_capacity: 91.74
+  - id: H2SO4
+    name: Sulfuric acid
+    formula: H2O4S
+    cas: 7664-93-9
+    inchikey: QAOWNCQODCNURD-UHFFFAOYSA-N
+    molar_mass: 98.078
+    normal_boiling_point: 610.15
+    liquid_heat_capacity: 138.9
+  - id: ALS
+    name: Aluminium sulfate
+    formula: Al2O12S3
+    cas: 10043-01-3
+    inchikey: DIZPMCHEQGEION-UHFFFAOYSA-H
+    molar_mass: 342.132
+    liquid_heat_capacity: 259.41
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.49
+templates:
+  - id: mixture
+    title: Process streams (aluminium hydroxide, sulfuric acid, aluminium sulfate, water)
+    components: [ATH, H2SO4, ALS, H2O]
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,182 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7c240bc7f02d559798144b41bc150df496c1fc7347df64fe65177d37b8d45c46
+#
+# The header of process/materials.yaml:
+# Components and templates of hydrotreating-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the formula (IUPAC 2021 conventional atomic
+# weights as chemicals 1.5.2 applies them), normal_boiling_point in K (thermo 0.6.1, single
+# values with the package named, library ADR 0037).
+#
+# The gas oil is a mixture of thousands of molecules. Core takes defined components only in a
+# flowsheet, and its assay characterisation refuses this cut (L-1, DESIGN.md D-003), so the feed
+# is lumped into eight defined surrogate components: four hydrocarbon types and four
+# heteroatom lumps that carry the sourced sulfur and the assumed nitrogen. Each surrogate stands
+# for a family; its formula sets the hydrogen and the stoichiometry, not the boiling curve.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.096, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: n_butane
+    Label: n-Butane
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 272.66, unit: K}
+  - id: hydrogen_sulfide
+    Label: Hydrogen sulfide
+    CASRegistryNumber: 7783-06-4
+    MolecularFormula: H2S
+    MolecularWeight: {value: 34.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 212.85, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: n_heptane_wild_naphtha_lump
+    Label: n-Heptane (wild naphtha lump)
+    CASRegistryNumber: 142-82-5
+    MolecularFormula: C7H16
+    MolecularWeight: {value: 100.202, unit: kg/kmol}
+    NormalBoilingPoint: {value: 371.55, unit: K}
+  - id: n_nonane_wild_naphtha_lump
+    Label: n-Nonane (wild naphtha lump)
+    CASRegistryNumber: 111-84-2
+    MolecularFormula: C9H20
+    MolecularWeight: {value: 128.255, unit: kg/kmol}
+    NormalBoilingPoint: {value: 423.91, unit: K}
+  - id: c16
+    Label: n-Hexadecane (paraffin lump of the gas oil)
+    CASRegistryNumber: 544-76-3
+    MolecularFormula: C16H34
+    MolecularWeight: {value: 226.441, unit: kg/kmol}
+    NormalBoilingPoint: {value: 559.9, unit: K}
+  - id: bch
+    Label: Bicyclohexyl (naphthene lump of the gas oil)
+    CASRegistryNumber: 92-51-3
+    MolecularFormula: C12H22
+    MolecularWeight: {value: 166.303, unit: kg/kmol}
+    NormalBoilingPoint: {value: 512.15, unit: K}
+  - id: db
+    Label: n-Decylbenzene (monoaromatic lump of the gas oil)
+    CASRegistryNumber: 104-72-3
+    MolecularFormula: C16H26
+    MolecularWeight: {value: 218.378, unit: kg/kmol}
+    NormalBoilingPoint: {value: 571.15, unit: K}
+  - id: mn
+    Label: 1-Methylnaphthalene (diaromatic lump of the gas oil)
+    CASRegistryNumber: 90-12-0
+    MolecularFormula: C11H10
+    MolecularWeight: {value: 142.197, unit: kg/kmol}
+    NormalBoilingPoint: {value: 517.55, unit: K}
+  - id: mt
+    Label: 1-Methyltetralin (product of the diaromatic saturation)
+    CASRegistryNumber: 1559-81-5
+    MolecularFormula: C11H14
+    MolecularWeight: {value: 146.229, unit: kg/kmol}
+    NormalBoilingPoint: {value: 494.15, unit: K}
+  - id: pbt
+    Label: '2-Propylbenzothiophene (benzothiophene, sulfide and thiol sulfur lump)'
+    CASRegistryNumber: 16587-32-9
+    MolecularFormula: C11H12S
+    MolecularWeight: {value: 176.278, unit: kg/kmol}
+    NormalBoilingPoint: {value: 546.32, unit: K}
+  - id: pb
+    Label: n-Pentylbenzene (product of the benzothiophene lump)
+    CASRegistryNumber: 538-68-1
+    MolecularFormula: C11H16
+    MolecularWeight: {value: 148.245, unit: kg/kmol}
+    NormalBoilingPoint: {value: 476.15, unit: K}
+  - id: dbt
+    Label: 'Dibenzothiophene (dibenzothiophene lump without 4,6-substitution)'
+    CASRegistryNumber: 132-65-0
+    MolecularFormula: C12H8S
+    MolecularWeight: {value: 184.257, unit: kg/kmol}
+    NormalBoilingPoint: {value: 604.75, unit: K}
+  - id: bp
+    Label: Biphenyl (product of DBT by direct desulfurisation)
+    CASRegistryNumber: 92-52-4
+    MolecularFormula: C12H10
+    MolecularWeight: {value: 154.208, unit: kg/kmol}
+    NormalBoilingPoint: {value: 528.35, unit: K}
+  - id: dmdbt
+    Label: '4,6-Dimethyldibenzothiophene (refractory sulfur lump)'
+    CASRegistryNumber: 1207-12-1
+    MolecularFormula: C14H12S
+    MolecularWeight: {value: 212.31, unit: kg/kmol}
+    NormalBoilingPoint: {value: 613.15, unit: K}
+  - id: dmbp
+    Label: '3,3''-Dimethylbiphenyl (product of 4,6-DMDBT)'
+    CASRegistryNumber: 612-75-9
+    MolecularFormula: C14H14
+    MolecularWeight: {value: 182.261, unit: kg/kmol}
+    NormalBoilingPoint: {value: 562.75, unit: K}
+  - id: carbazole_nitrogen_lump
+    Label: Carbazole (nitrogen lump)
+    CASRegistryNumber: 86-74-8
+    MolecularFormula: C12H9N
+    MolecularWeight: {value: 167.207, unit: kg/kmol}
+    NormalBoilingPoint: {value: 627.75, unit: K}
+  - id: chb
+    Label: Cyclohexylbenzene (product of the carbazole denitrogenation)
+    CASRegistryNumber: 827-52-1
+    MolecularFormula: C12H16
+    MolecularWeight: {value: 160.255, unit: kg/kmol}
+    NormalBoilingPoint: {value: 512.15, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.3, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}

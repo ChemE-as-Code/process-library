@@ -1,0 +1,122 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo hydrogen ethane benzene toluene
+# ethylbenzene p-xylene m-xylene o-xylene 1,2,4-trimethylbenzene 1,4-diethylbenzene --fit
+# 298.15,800` (cheme-as-code 1.17.0 with the chemicals 1.5.2 and thermo 0.6.1 packages: formation
+# enthalpies ATcT/CRC/API-TDB, entropies CRC/Yaws/WebBook as each line names, heat capacities
+# fitted to thermo's correlations, critical constants HEOS/IUPAC/PSRK). Molar masses and normal
+# boiling points: chemicals 1.5.2 (MW, Tb). Single values with the package and method named
+# (library ADR 0037). Melting points: chemicals 1.5.2 (Tm), for the condenser-freezing check;
+# p-xylene's 286.15 K sits below the cooling-water supply (D-010).
+#
+# Components (D-003, D-005):
+# - H2: the make-up hydrogen, counted pure (its 0.1 mol% nitrogen is left out, D-004);
+#   hydrocracking to methane and propane is not modelled (D-005);
+# - C2H6, BZ: the products of the ethylbenzene dealkylation in the isomerisation reactor;
+# - TOL, C9A: toluene and the C9 aromatics of xylene disproportionation, C9A as
+#   1,2,4-trimethylbenzene (the main C9 isomer named for it is ASSUMED);
+# - EB, PX, MX, OX: the C8 aromatics of the mixed xylenes;
+# - PDEB: the desorbent of the adsorptive separation, p-diethylbenzene (D-006).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    melting_point: 13.99
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.65667, 0.0059255, -1.51667e-05, 1.69621e-08, -6.86071e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.08%)"}
+  - id: C2H6
+    name: Ethane
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.069
+    normal_boiling_point: 184.57
+    melting_point: 90.3
+    critical: {Tc: 305.322, Pc: 4872.2, omega: 0.0995, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [2.9985, 0.00348641, 3.9123e-05, -5.18803e-08, 2.13283e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)"}
+  - id: BZ
+    name: Benzene
+    formula: C6H6
+    cas: 71-43-2
+    molar_mass: 78.112
+    normal_boiling_point: 353.22
+    melting_point: 278.65
+    critical: {Tc: 562.02, Pc: 4907.28, omega: 0.211, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 83180.0, S_298: 269.2, cp_R: [-4.15483, 0.0532689, -1.37596e-05, -2.7343e-08, 1.77774e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%)"}
+  - id: TOL
+    name: Toluene
+    formula: C7H8
+    cas: 108-88-3
+    molar_mass: 92.138
+    normal_boiling_point: 383.75
+    melting_point: 179.2
+    critical: {Tc: 591.75, Pc: 4126.3, omega: 0.2657, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 50410.0, S_298: 321.08, cp_R: [-0.899403, 0.0386746, 4.6033e-05, -9.93284e-08, 4.78011e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)"}
+  - id: EB
+    name: Ethylbenzene
+    formula: C8H10
+    cas: 100-41-4
+    molar_mass: 106.165
+    normal_boiling_point: 409.31
+    melting_point: 178.2
+    critical: {Tc: 617.12, Pc: 3622.4, omega: 0.305, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 29900.0, S_298: 360.6, cp_R: [0.0767995, 0.0419533, 6.28826e-05, -1.25331e-07, 5.92396e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)"}
+  - id: PX
+    name: p-Xylene
+    formula: C8H10
+    cas: 106-42-3
+    molar_mass: 106.165
+    normal_boiling_point: 411.47
+    melting_point: 286.15
+    critical: {Tc: 616.168, Pc: 3531.5, omega: 0.324, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 18000.0, S_298: 352.18, cp_R: [-0.248742, 0.0467224, 4.02686e-05, -9.19194e-08, 4.33861e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)"}
+  - id: MX
+    name: m-Xylene
+    formula: C8H10
+    cas: 108-38-3
+    molar_mass: 106.165
+    normal_boiling_point: 412.21
+    melting_point: 225.35
+    critical: {Tc: 616.89, Pc: 3534.6, omega: 0.326, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 17300.0, S_298: 358.2, cp_R: [0.494836, 0.0423827, 4.73474e-05, -9.66843e-08, 4.45275e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)"}
+  - id: OX
+    name: o-Xylene
+    formula: C8H10
+    cas: 95-47-6
+    molar_mass: 106.165
+    normal_boiling_point: 417.52
+    melting_point: 248.15
+    critical: {Tc: 630.259, Pc: 3737.5, omega: 0.312, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 19100.0, S_298: 353.6, cp_R: [2.16338, 0.0401671, 4.17577e-05, -8.43446e-08, 3.82935e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: C9A
+    name: C9 aromatics (as 1,2,4-trimethylbenzene)
+    formula: C9H12
+    cas: 95-63-6
+    molar_mass: 120.192
+    normal_boiling_point: 442.55
+    melting_point: 229.25
+    critical: {Tc: 649.1, Pc: 3232, omega: 0.3771, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -13800.0, S_298: 395.76, cp_R: [2.3904, 0.038653, 8.31404e-05, -1.43386e-07, 6.4186e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)"}
+  - id: PDEB
+    name: p-Diethylbenzene (desorbent)
+    formula: C10H14
+    cas: 105-05-5
+    molar_mass: 134.218
+    normal_boiling_point: 457.15
+    melting_point: 230.15
+    critical: {Tc: 657.9, Pc: 2803, omega: 0.409, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -20370.0, S_298: 433.94, cp_R: [2.23501, 0.0527296, 7.44267e-05, -1.48742e-07, 7.05943e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.11%)"}
+templates:
+  - {id: mixture, title: "Hydrogen, light ends, aromatics and desorbent", components: [H2, C2H6, BZ, TOL, EB, PX, MX, OX, C9A, PDEB]}
+# No benchmarked property package of core covers aromatics with hydrogen (`cheme process props
+# --coverage`): stream temperatures, pressures and duties come from `cheme process simulate`
+# (DWSIM, Peng-Robinson, process/simulation.yaml, D-011), not from `props --fill`.
+property_method:
+  adapter: thermo
+  status: placeholder

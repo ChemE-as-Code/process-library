@@ -1,0 +1,15 @@
+# nitromethane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys (<kind>:<id>).
+#
+# Linked here (DESIGN.md D-009): the nitric acid to nitric-acid-1, the propane to the NGL of
+# natural-gas-processing-1 as a documented proxy, the steam counted as heat delivered (kWh), and the
+# wastewater kept out of the Atlas utility. The shared lci/mappings.yaml links the electricity, the process
+# water and the cooling water. The allocation between the four nitroalkanes is the entry
+# `allocation.nitromethane-1` of lci/mappings.yaml (mass, D-008).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HNO3": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% (1.667 kg of solution per kg HNO3); this plant's fresh feed is that acid as produced, so the link is kg for kg of solution (D-003). The concentration to 70 wt% is inside this plant (acid concentrator C-501)"}
+  "feed:C3": {dataset: {path: processes/natural-gas-processing-1/lca/dataset.yaml, product: "product:NGL"}, source: "PROXY (D-009): propane taken as the NGL of natural-gas-processing-1 (C2+ ethane-propane mix, mass allocated with the sales gas), kg for kg; an ethane-propane mix is a poor stand-in for fractionated propane, whose own fractionation is not in the NGL dataset"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to all columns, the acid concentrator and the strippers, counted as heat delivered (kWh), D-007"}
+  "feed:PW": {use: water, source: "process water make-up to the NOx absorber (S26), counted by mass; the shared deionised-water entry (D-006)"}
+  "product:WW": {atlas: false, source: "PROXY (D-009): the cited practice for this waste stream is deep-well injection (WO2009129099A1), for which no open dataset exists, and the Atlas utility-wwtp (biological treatment) is not linked because the source says biotreatment is not practical for it; the build therefore falls back to the shared average wastewater treatment entry, a stand-in that does not represent about 90 g O2/kg of aldehydes and acetone (I-13)"}

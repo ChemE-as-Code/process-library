@@ -1,0 +1,18 @@
+# linear-alkylbenzene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the
+# flowsheet-derived dataset lca/dataset.yaml (DESIGN.md D-015).
+#
+# Linked here: the fired heat as heat from natural gas (kWh absorbed, as hda-1's feed heater), the
+# steam as heat delivered. Electricity and cooling water link by their registry slugs and the
+# shared entries. The n-paraffins have no library producer and no shared background: a gap. The
+# benzene supplier is not chosen (cumene-1's precedent): a gap.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BZF":
+    atlas: false
+    source: "The supplier is not decided: hda-1, btx-1 and styrene-1's by-product benzene are candidates. Link one explicitly once chosen (D-015)."
+  "feed:FUEL": {use: heat-natural-gas, source: "charge heater H-101 and the hot-oil heater of the reboilers, counted as the heat absorbed (kWh), as hda-1 counts its feed heater; refinery fuel gas in practice, natural-gas heat as the background proxy with its combustion inside (D-013)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as heat delivered (kWh), D-013"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a), counted as heat delivered (kWh), D-013"}
+  "product:NETGAS":
+    properties_reason: "S14 is 99.07 mol% hydrogen with 0.93 mol% propane, about 17 wt% propane, so its LHV of 107 362 kJ/kg (D-015) lies below pure hydrogen's; the allocation takes the stream's own value."

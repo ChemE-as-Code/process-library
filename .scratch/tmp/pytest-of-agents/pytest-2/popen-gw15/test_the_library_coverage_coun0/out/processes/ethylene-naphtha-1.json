@@ -1,0 +1,784 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "3000 kt/a naphtha feed (Rotterdam node O1), 963 kt/a polymer-grade ethylene",
+    "location": "generic (feed basis of a Port of Rotterdam cracker; site not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "ethylene-and-propylene-by-naphtha-steam-cracking-3000-kt-a-naphtha",
+      "expression": "emission:CO2 / product:ETHYLENE",
+      "family": "olefins",
+      "kpi": "sc-naphtha-direct-co2",
+      "no_open_reference": "No open source read with a cracker's direct CO2 per tonne of ethylene on a stated basis (2026-12-17): the LVOC BREF (2017) gives specific energy (26 GJ/t ethylene, 12 GJ/t HVC, section 3.3.4) but no CO2 figure, and the Rotterdam node O1 flue gas (Tan et al. 2024) also carries the aromatics and C4 units' firing and is not comparable with the cracker alone.",
+      "per": "product:ETHYLENE",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Direct CO2 (furnace flue gas) per t of ethylene by naphtha steam cracking",
+      "unit": "t/t",
+      "value": 1.23591515274
+    },
+    {
+      "dataset": "ethylene-and-propylene-by-naphtha-steam-cracking-3000-kt-a-naphtha",
+      "expression": "product:ETHYLENE / feed:NAPHTHA",
+      "family": "olefins",
+      "kpi": "sc-naphtha-ethylene-yield",
+      "reason": "0.321, 10 % above the Rotterdam model's 0.293: the dataset cracks the BREF LVOC light-naphtha once-through slate (0.284 kg/kg, 3 % below the Rotterdam value; applied to the full-range Rotterdam feed, ASSUMED, as no open full-range slate was read) and recycles its ethane to extinction in a separate coil, which adds 0.032 kg/kg, and its acetylene is hydrogenated to ethylene (ethylene-naphtha-1 DESIGN.md D-005, D-010, D-011); the Rotterdam node's own cracker model has its own slate and conditions.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "naphtha steam cracking with ethylene, propylene, C4 and aromatics recovery, Port of Rotterdam",
+          "year": 2024
+        },
+        "id": "tan-2024-rotterdam-o1-ethylene",
+        "note": "Our ratio of node O1 (the Port of Rotterdam naphtha cracker with its aromatics and C4 units) of the dataset: 878.2 kt/a of ethylene in its four ethylene streams (FS-ETHY to CL5 and E1, FS-ETHYL to E2, PS-C2) over the 3000 kt/a naphtha feed (FS-NAP). One value of a representative model of one site, recorded as a zero-width range and not widened. The model is independent of the dataset's yields (BREF LVOC Table 3.3 slate); the dataset takes its feed rate and cuts, steam ratio and pressure, caustic dose, annual hours and aromatics split from it, not its ethylene or propylene yields.",
+        "range": [
+          0.2927,
+          0.2927
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0",
+          "kind": "other",
+          "locator": "material links of node O1 (FS-NAP, FS-ETHY, FS-ETHYL, PS-C2)",
+          "url": "https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+        }
+      },
+      "status": "explained",
+      "title": "Ethylene per mass of naphtha fed to a steam cracker",
+      "unit": "kg/kg",
+      "value": 0.321122933333
+    },
+    {
+      "dataset": "ethylene-and-propylene-by-naphtha-steam-cracking-3000-kt-a-naphtha",
+      "expression": "product:PROPYLENE / feed:NAPHTHA",
+      "family": "olefins",
+      "kpi": "sc-naphtha-propylene-yield",
+      "reason": "0.170, 2.5 % above the Rotterdam model's 0.166: the BREF LVOC light-naphtha slate the dataset cracks (applied to the full-range feed, ASSUMED) gives 0.165 kg/kg once through, within 1 % of the Rotterdam value; the MAPD hydrogenation (ASSUMED 90 % to propylene) and the ethane coil add the rest (ethylene-naphtha-1 DESIGN.md D-005, D-011).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "naphtha steam cracking with ethylene, propylene, C4 and aromatics recovery, Port of Rotterdam",
+          "year": 2024
+        },
+        "id": "tan-2024-rotterdam-o1-propylene",
+        "note": "Our ratio of node O1 of the dataset: 497.4 kt/a of propylene in its three PS-C3 streams (to P1, P6 and P7) over the 3000 kt/a naphtha feed (FS-NAP). One value of a representative model of one site, recorded as a zero-width range and not widened.",
+        "range": [
+          0.1658,
+          0.1658
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0",
+          "kind": "other",
+          "locator": "material links of node O1 (FS-NAP, PS-C3)",
+          "url": "https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+        }
+      },
+      "status": "explained",
+      "title": "Propylene per mass of naphtha fed to a steam cracker",
+      "unit": "kg/kg",
+      "value": 0.1700248
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "naphtha",
+        "grade": null,
+        "inventory_key": "feed:NAPHTHA",
+        "note": "Full-range straight-run naphtha, 3000 kt/a (Rotterdam node O1), 3.114 kg/kg ethylene unallocated (1.172 kg/kg with the exergy allocation, D-020)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:CAUSTIC",
+        "note": "Caustic soda 50 wt% (chlor-alkali-1), counted by mass of the solution, 18.5 g/kg ethylene unallocated (6.95 g/kg allocated, D-020)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Combustion air of the cracking furnaces",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:BFW",
+        "note": "Boiler feed water make-up to the dilution steam system",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "product:ETHYLENE",
+        "note": "Polymer-grade ethylene, 963 kt/a",
+        "role": "main-product"
+      },
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "product:PROPYLENE",
+        "note": "Polymer-grade propylene, 510 kt/a",
+        "role": "co-product"
+      },
+      {
+        "chemical": "crude-c4",
+        "grade": null,
+        "inventory_key": "product:CRUDEC4",
+        "note": "Crude C4 cut (butadiene 46 mol%), 336 kt/a",
+        "role": "co-product"
+      },
+      {
+        "chemical": "pyrolysis-gasoline",
+        "grade": null,
+        "inventory_key": "product:PYGAS",
+        "note": "Raw pyrolysis gasoline (C5 dienes, benzene, toluene, xylenes, C7 non-aromatics), 471 kt/a, to hydrotreating outside the boundary",
+        "role": "co-product"
+      },
+      {
+        "chemical": "pyrolysis-fuel-oil",
+        "grade": null,
+        "inventory_key": "product:PFO",
+        "note": "Pyrolysis fuel oil from the primary fractionator bottom, 258 kt/a",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "Fossil CO2 of the furnace flue gas: 1.24 kg/kg ethylene unallocated (148.8 t/h over 120.4 t/h ethylene), 0.47 kg/kg with the exergy allocation (ethylene share 37.6 %, D-020)",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BLOWDOWN",
+        "note": "Process water blowdown; the spent caustic (product:SPENTCAUSTIC) is a second wastewater",
+        "role": "waste"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "SHP steam 11500 kPa(a), 520 C, raised in the TLEs and convection sections (454 MW, ASSUMED export, D-015), lca key product:HPS; a co-product of the exergy allocation, 5.0 % of the burdens (D-020); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam (library ADR 0056)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Cracked gas and refrigeration compressor drives, 130 MW (ASSUMED electric, D-015)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "MP steam 1800 kPa(a) topping up the dilution steam generator",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) to the column reboilers",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "A 3000 kt/a naphtha feed, with the cut distribution of node O1 of the open Port of Rotterdam\ncluster model (Tan et al. 2024, CC BY 4.0), is cracked with 0.5 kg dilution steam per kg at a\ncoil outlet of 840 C; the ethane made is recycled to extinction in its own coil. The furnace is\none lumped conversion step to the once-through light-naphtha yields of the EU BREF on large\nvolume organic chemicals (2017, Table 3.3), the aromatics split as the Rotterdam node makes\nthem: a sourced light-naphtha yield model applied to the full-range feed (ASSUMED, no open\nfull-range slate read), not kinetics. The naphtha is a surrogate of n-paraffins,\nmethylcyclohexane and toluene whose naphthene share is fitted so that the reaction is\nelement-balanced.\n\nThe cracked gas raises SHP steam in the transfer line exchangers, gives up its fuel oil and\nquench-oil heat (dilution steam) in the primary fractionator, is quenched with water (the\ncondensate becomes dilution steam again, the heavy gasoline is drawn off), compressed in five\nstages with a caustic wash for the H2S, dried and separated at low temperature: demethaniser\n(tail gas and hydrogen), deethaniser, acetylene converter, C2 splitter, depropaniser, MAPD\nconverter, C3 splitter (propane to fuel) and debutaniser. The plant's own tail gas, vents and\npropane fire the furnaces; no natural gas is bought. Compressors are counted as electric\ndrives. The separations are specified splits from an independent balance script, the energy\nfigures rest on ideal-gas enthalpies: core has no qualified property package for the cracked\ngas. See DESIGN.md for every assumption and the deviations from the Rotterdam node.\n",
+  "design_basis": {
+    "assumptions": [
+      "Furnace: one lumped conversion step to the BREF LVOC 2017 Table 3.3 light-naphtha once-through yields, aromatics split as the Rotterdam node makes them; coil outlet 840 C, 200 kPa(a), 0.5 kg steam/kg naphtha (D-004, D-005). A sourced light-naphtha slate applied to a full-range feed (ASSUMED: no open full-range slate read), not kinetics.",
+      "Ethane is recycled to extinction in its own coil (BREF ethane yields at 70 % conversion); propane goes to fuel (D-010).",
+      "Separations are specified splits (recoveries, purities) in scripts/balance.py, not rigorous columns (D-006, D-010).",
+      "Firebox: complete combustion of the plant's own fuel gas, 15 % excess air, stack 120 C, casing loss 1.5 % of the LHV (D-013).",
+      "Compressor isentropic efficiency 0.78; refrigeration COP 60 % of Carnot (D-008, D-014).",
+      "All values are concept estimates; accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Naphtha steam cracker, concept: 3000 kt/a naphtha to ethylene, propylene, crude C4, pyrolysis gasoline and pyrolysis fuel oil (issue #1905)",
+    "name": "Ethylene and propylene by naphtha steam cracking",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "cryogenic-distillation",
+      "distillation",
+      "absorption",
+      "adsorption",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "olefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "ethylene-naphtha-1",
+  "issues": null,
+  "keywords": [
+    "ethylene",
+    "propylene",
+    "steam cracking",
+    "naphtha",
+    "olefins",
+    "high value chemicals",
+    "pyrolysis gasoline",
+    "pyrolysis fuel oil",
+    "crude C4",
+    "primary fractionator",
+    "cracked gas compression",
+    "demethaniser",
+    "C2 splitter",
+    "acetylene hydrogenation",
+    "Port of Rotterdam"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.465258,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.9988,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000290969,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0006,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (10024-97-2, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000266559,
+        "key": "emission:N2O",
+        "phase": "operation",
+        "share": 0.0006,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "ethylene",
+      "grade": null,
+      "label": "1 kg ethylene",
+      "product": "ETHYLENE",
+      "product_name": "Ethylene",
+      "product_title": "Polymer-grade ethylene",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of polymer-grade ethylene from naphtha steam cracking at concept stage: every foreground exchange per kg ethylene from the balanced flowsheet, the burdens shared with propylene, the crude C4 cut, pyrolysis gasoline, pyrolysis fuel oil and the exported SHP steam by exergy (DESIGN.md D-016, D-020).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:NAPHTHA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.17229,
+        "title": "Naphtha feed",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.74868,
+        "title": "Combustion air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:BFW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0182005,
+        "title": "Boiler feed water make-up to the dilution steam system",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CAUSTIC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 0.00694963,
+        "title": "Caustic soda solution 50 wt%",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.405762,
+        "title": "Electric power (machine drives, D-015)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.142648,
+        "title": "MP steam 1800 kPa(a) to the dilution steam generator",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.409213,
+        "title": "LP steam 450 kPa(a) to the column reboilers",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:ETHYLENE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "Polymer-grade ethylene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PROPYLENE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.52947,
+        "title": "Polymer-grade propylene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CRUDEC4",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.349171,
+        "title": "Crude C4 cut",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PYGAS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.488906,
+        "title": "Raw pyrolysis gasoline (C5 to C8)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PFO",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.267738,
+        "title": "Pyrolysis fuel oil",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.92869,
+        "title": "Cracking furnace flue gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BLOWDOWN",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0182005,
+        "title": "Process water blowdown to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:SPENTCAUSTIC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00717409,
+        "title": "Spent caustic to treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.77277,
+        "title": "SHP steam raised in the TLEs and convection sections (11500 kPa(a), 520 C)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMBIENT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0406843,
+        "title": "Heat lost from the furnace fireboxes' casings to the ambient air",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.72173,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 9.76406e-06,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.465258,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.474002,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.87555,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.113888,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NOx",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.000262458,
+        "title": "NOx to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.000131229,
+        "title": "CO to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.86494e-05,
+        "title": "PM to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 9.76406e-07,
+        "title": "N2O to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.465816
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "cdec8a92ff1f86b82f4b0f73e8123ee38c393bad"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 3 Lower olefins"
+    },
+    {
+      "doi": "10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545",
+      "title": "Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0 (node O1, see NOTICE.md)"
+    },
+    {
+      "doi": "10.1007/s43615-024-00410-5",
+      "title": "Tan, M. et al. (2024) The paper describing the Port of Rotterdam cluster model whose input data node O1 is used here. Circular Economy and Sustainability"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, Ch. 2 Stationary Combustion"
+    },
+    {
+      "title": "Szargut, J.; Morris, D. R.; Steward, F. R. (1988) Exergy analysis of thermal, chemical, and metallurgical processes. Hemisphere (standard chemical exergies of the elements, reference model II)"
+    },
+    {
+      "title": "ChemE-as-Code process-library issue #1905 (naphtha steam cracker) and tracker #1887 (Port of Rotterdam cluster)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1905"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/ethylene-naphtha-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Naphtha steam cracking (3000 kt/a, feed basis of a Port of Rotterdam cracker in an open cluster model) with BREF yields, oil and water quench, cracked-gas compression and cold fractionation to 963 kt/a ethylene, propylene, crude C4, pyrolysis gasoline, fuel oil and SHP steam. Concept stage, preliminary gate-to-gate LCI.",
+  "title": "Ethylene and propylene by naphtha steam cracking (3000 kt/a naphtha, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate: 0 errors, 0 warnings). The furnace coils, hydrogenation reactors, firebox outlet and mixers are calculated by cheme (conversion reactors; the naphtha coil reaction is the BREF LVOC 2017 Table 3.3 light-naphtha slate as one lumped, element-balanced step, applied to the full-range feed: ASSUMED, no open full-range slate read, DESIGN.md D-005). Feed rate, feed cut distribution, dilution steam ratio and caustic rate are given by the Rotterdam cluster model node O1; the aromatics content of the feed, splits, purities, efficiencies and utility levels are ASSUMED; separations and duties come from scripts/balance.py on ideal-gas enthalpies, reproduced by scripts/check_balance_scripts.py. Fired duty 25.9 GJ/t ethylene (11.9 GJ/t HVC on the BREF's HVC definition with the butylenes, against its 12 GJ/t; 12.9 GJ/t without them) against the BREF's 13.5 to 16.2 GJ/t ethylene for the cracking section alone: the furnace figure includes the SHP steam raised (454 MW exported), see DESIGN.md D-013, D-018. Refrigeration power and cooling water are upper estimates: the C2 splitter and demethaniser reboilers are left out (D-014). Ethylene yield 32.1 wt% of the naphtha against 29.3 wt% of the Rotterdam node (DESIGN.md D-005). Preliminary gate-to-gate LCI with exergy allocation; backgrounds linked by the library's Atlas build. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

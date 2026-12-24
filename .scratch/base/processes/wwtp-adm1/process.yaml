@@ -1,0 +1,27 @@
+schema: cheme-as-code/process/v1
+id: wwtp-adm1
+title: ADM1 anaerobic digestion of municipal wastewater sludge
+summary: >
+  A single stirred anaerobic digester fed with the constant post-interface sludge
+  from the IWA BSM2 benchmark. The QSDsan worker reports wet biogas flow, wet
+  and dry methane mole percentages, and digestate pH.
+families: [wastewater-treatment, biogas]
+keywords: [ADM1, BSM2, QSDsan, sludge, anaerobic-digestion]
+maturity: concept
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/wwtp-adm1, access: public}
+publication: {status: public, license: CC-BY-4.0}
+lca: {source: none, notes: "Standalone simulation benchmark without an LCI dataset."}
+validation:
+  status: unreviewed
+  notes: "The example compares published benchmark outputs and software execution, with no site data."
+chemistry:
+  inputs:
+    - {chemical: wastewater, role: feedstock, note: "Municipal wastewater sludge at the ADM1 inlet."}
+  outputs:
+    - {chemical: methane, role: main-product, note: "Methane in raw wet biogas with carbon dioxide, hydrogen and water vapor."}
+    - {chemical: digestate, role: by-product, note: "Liquid digestate leaving the ADM1 reactor."}
+basis:
+  capacity: "178.467444 m3/day benchmark sludge feed; 3400 m3 liquid and 300 m3 headspace"
+references:
+  - {title: "IWA BSM2 R2019b software and benchmark results", url: "https://github.com/wwtmodels/Benchmark-Simulation-Models/releases/tag/BSM2_vR2019b"}
+  - {title: "QSDsan process modeling and dynamic simulation", doi: "10.1039/D2EW00455K"}

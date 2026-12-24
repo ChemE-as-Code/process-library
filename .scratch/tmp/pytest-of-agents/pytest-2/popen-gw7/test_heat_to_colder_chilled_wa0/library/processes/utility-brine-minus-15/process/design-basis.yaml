@@ -1,0 +1,35 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Glycol brine at -15 degC from a water-cooled two-stage ammonia plant, a library utility
+# (library ADR 0049). Values marked ASSUMED are engineering choices of this concept study, not
+# client or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: cold delivered to the consumers as glycol brine at the battery limit
+  cold_power: {value: 1000, unit: kW, provenance: assumed}       # ASSUMED (D-002): 1 h = the 1000 kWh functional unit
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}  # ASSUMED (D-002)
+  cold: {value: 8000, unit: MW.h/a}                              # from the two above
+feeds:
+  - name: Refrigerant ammonia make-up
+    terminal: NH3
+    source_of_values: "ASSUMED (D-005): the annualised losses of a 200 kg charge (7 %/a leakage, 1 % at installation, 15 % at end of life, over 20 a; inside the GHG Protocol / IPCC GPG 2000 ranges for industrial refrigeration, SRC-3)"
+    composition: "anhydrous ammonia, refrigerant grade"
+products:
+  - name: Cold (glycol brine)
+    terminal: cold
+    purity: "40 wt% ethylene glycol brine supplied at -15 degC, returned at -10 degC (ASSUMED, D-002, D-004)"
+    delivery: {battery_limit: site brine header, supply_temperature: {value: 258.15, unit: K, provenance: assumed}, return_temperature: {value: 263.15, unit: K, provenance: assumed}}
+  - name: Ammonia lost to the atmosphere
+    terminal: LEAK
+    note: "leaks, installation and end-of-life losses, annualised (D-005)"
+utilities:
+  - {name: Electricity, note: "low-stage compressor 152.7 kW, high-stage compressor 205.1 kW and brine pump 24.4 kW at full load (D-003, D-004)"}
+  - {name: Cooling water, note: "25/35 degC from utility-cooling-tower: 1382.2 kW of condenser and oil-cooler heat (D-003)"}
+site:
+  location: generic (not chosen); a site with a cooling-water system at 25/35 degC
+assumptions:
+  - "Each stage's overall compressor efficiency (0.745) is the one the ASHRAE 90.1 Path A full-load minimum for a water-cooled positive-displacement chiller of 150 to 300 tons (0.628 kW/ton, SRC-2) gives on the ammonia cycle at AHRI 550/590 conditions; each stage's pressure ratio (2.74) is close to the rating cycle's (2.81) (D-003), ASSUMED."
+  - "Evaporator approach 5 K, condenser approach 2 K, no superheat or subcooling, intermediate pressure at the geometric mean (D-003), ASSUMED."
+  - "Brine pump head 300 kPa, efficiency 0.70; 40 wt% ethylene glycol (D-004), ASSUMED."
+  - "Charge 0.20 kg/kW, leakage 7 %/a, installation loss 1 %, end-of-life recovery 85 %, life 20 a (D-005), ASSUMED inside SRC-3's ranges."
+  - "Design (full) load all year: part-load operation is not modelled (L-6)."

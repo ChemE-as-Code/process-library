@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:8e78261cafd6efc6de1f7a9250478009b0a9afe7fdc617e62332215fb071015f
+# cheme-derived-from: process/flowsheet.yaml sha256:1534590c424172beae08d952ac5b6cabd7b558c6d21d6c8155cecbd5e3036737
+# cheme-derived-from: process/materials.yaml sha256:c5c706de1cef9244eba9ad2bbfc4af0e642fb11440274eeabb2b90a40a76a059
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core covers the aqueous formaldehyde, amine,
+# hydroxyaldehyde and glycol liquids (DESIGN.md L-2).
+# This file only records the energy mode of R201, the first conversion step of R-201: the
+# side reactions take place in the same bed as the main hydrogenation (R202), and the step is
+# adiabatic; its outlet temperature (S12) is that of scripts/balance.py, and the bed's whole
+# heat leaves through R202's energy streams (Q3, Q5, Q6), D-009.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 80 kt/a neopentyl glycol (10 t/h in 8000 h), the route and yields of US 4 855 515 A (D-002)'
+    default: true
+
+specs:
+  R201: {}

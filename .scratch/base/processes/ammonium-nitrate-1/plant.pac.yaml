@@ -1,0 +1,15 @@
+# The shared manifest (pac/plant/0.1) of Ammonium nitrate, written by `cheme migrate --to
+# plant-formats`. cheme-as-code's own manifest stays plant.yaml: the strict pac/plant
+# refuses its fields, so the two are separate files for now (ADR 0080 of cheme-as-code).
+# Validate the shared documents with `plant-formats validate plant.pac.yaml`; `cheme
+# validate` runs the same checks before its own.
+schema: pac/plant/0.1
+name: Ammonium nitrate
+documents:
+  components: pac/components.yaml
+  design_basis: process/design-basis.yaml
+  equipment_list: equipment/equipment-list.yaml
+  line_list: piping/line-list.yaml
+  instrument_list: control/instrument-list.yaml
+# Upstream first: a reference may only point to its own or an earlier document.
+order: [components, design_basis, equipment_list, line_list, instrument_list]

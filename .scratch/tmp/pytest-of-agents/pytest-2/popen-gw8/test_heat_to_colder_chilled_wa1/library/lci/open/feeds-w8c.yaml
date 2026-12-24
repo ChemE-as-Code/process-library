@@ -1,0 +1,97 @@
+# Open background activities for the remaining chemical feeds and consumables of wave 8C (ADR 0052; umbrella #309, open
+# background tracker #1755). Three elements, each the global production-weighted cradle-to-gate GWP of Nuss and Eckelman
+# (2014), PLOS ONE 9(7): e101298 (CC BY 4.0), Supporting Information S1 Table S38 (TOTAL row of the element, GWP 100a,
+# kg CO2-eq per kg; read 2026-12-13 from the paper's S1 file), carried as one flow of fossil CO2 (screening, climate
+# change only; every other category is missing). Single figures, no table copied; see NOTICE.md. The columns of the
+# TOTAL row are: production, share, energy demand (three values), water, GWP (three values); the GWP is the second
+# triplet. Lithium stands in for caesium, which the paper does not cover (ASSUMED, stated in the proxy that uses it).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: tungsten
+  name: "tungsten, primary and secondary production mix, cradle to gate (open)"
+  reference_product: "tungsten"
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 12.6
+    source: >-
+      Nuss and Eckelman 2014 Table S38, W TOTAL: 12.6 kg CO2-eq per kg (95 % interval 9.6 to 16.3). Carried as fossil CO2 (screening, climate change only).
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted cradle-to-gate GWP 100a, TOTAL rows)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008
+    notes: >-
+      Climate change only: every other impact category is zero.
+  source: >-
+    Tungsten, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only).
+- id: boron
+  name: "boron (as contained in boric acid and borates), production mix, cradle to gate (open)"
+  reference_product: "boron"
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 1.5
+    source: >-
+      Nuss and Eckelman 2014 Table S38, B TOTAL: 1.5 kg CO2-eq per kg (95 % interval 0.9 to 2.4). Carried as fossil CO2 (screening, climate change only). The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted cradle-to-gate GWP 100a, TOTAL rows)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008
+    notes: >-
+      Climate change only: every other impact category is zero. The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
+  source: >-
+    Boron, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only). The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
+- id: boric-acid-by-its-boron
+  name: "boric acid, by its boron content, cradle to gate (open screening estimate)"
+  reference_product: "boric acid"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: boron
+    amount: 0.17484
+    source: 'B 10.811 / H3BO3 61.833 kg per kg (IUPAC 2021 atomic weights): the acid counted by its boron at the element''s figure (activity boron of this file).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the boron of boric acid by stoichiometry, on the boron activity of this file'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; a screening estimate
+    notes: 'The paper models boron through borax and boric acid, so the acid is its boron; refining beyond that boundary is not counted.'
+  source: Boric acid per kg, by its boron content at Nuss and Eckelman 2014's boron figure.
+- id: lithium
+  name: "lithium, primary and secondary production mix, cradle to gate (open), used as the stand-in of caesium"
+  reference_product: "lithium"
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 7.1
+    source: >-
+      Nuss and Eckelman 2014 Table S38, Li TOTAL: 7.1 kg CO2-eq per kg (95 % interval 5.7 to 8.9). Carried as fossil CO2 (screening, climate change only). Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted cradle-to-gate GWP 100a, TOTAL rows)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008
+    notes: >-
+      Climate change only: every other impact category is zero. Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.
+  source: >-
+    Lithium, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only). Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.

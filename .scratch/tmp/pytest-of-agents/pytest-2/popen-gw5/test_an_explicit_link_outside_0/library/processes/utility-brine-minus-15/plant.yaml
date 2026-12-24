@@ -1,0 +1,17 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Ammonia brine chiller: glycol brine at -15 degC (two-stage, water-cooled)"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.17
+description: "Glycol brine at -15 degC from a water-cooled two-stage ammonia (R-717) refrigeration plant (oil-injected screw compressors, open flash intercooler, flooded evaporator), 1000 kW of cold, condenser on the site's cooling water, a library utility at a concept stage (library ADR 0049)"
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
+# `status: planned` (no file needed); `cheme sheet new P-01` starts it.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}

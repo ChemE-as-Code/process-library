@@ -1,0 +1,54 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# n-Butyraldehyde (n-butanal) by propylene hydroformylation and n/iso-butanal distillation, issue
+# ChemE-as-Code/process-library#1735: the oxo section of processes/2-ethylhexanol-1 as a plant of
+# its own. Values marked ASSUMED are engineering choices of this concept study, not owner,
+# licensor or vendor data; every decision is in DESIGN.md. The capacity is a per-unit-product
+# normalisation for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: n-butanal from the n/iso column C-102's bottoms, cooled to storage
+  product: {value: 365, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 15.2 t/h of product, 15.0 t/h of n-butanal in it
+  product_kg_per_h: 15194               # 120 kt/a of n-butanal into C-102 in 8000 h, as product with its heavies
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propylene (chemical grade)
+    terminal: C3
+    source_of_values: "library process propylene-pdh-1, taken at chemical grade with 0.5 mol% propane as acrylic-acid-1 and 2-ethylhexanol-1 take it (ASSUMED grade, D-003)"
+    composition: {basis: mole, unit: "%", values: {propylene: 99.5, c3h8: 0.5}}
+    conditions: {pressure: {value: 5200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped liquid
+  - name: Synthesis gas H2/CO about 1:1
+    terminal: SYN
+    source_of_values: "US 4 684 750 A uses CO/H2 1:1 (SRC-1); 2 % hydrogen-rich for the propane formed and 1 mol% inerts, ASSUMED (D-003)"
+    composition: {basis: mole, unit: "%", values: {hydrogen: 50.0, carbon_monoxide: 49.0, n2: 1.0}}
+    conditions: {pressure: {value: 5100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED, delivered compressed
+  - name: Demineralised water (catalyst-phase make-up)
+    terminal: DMW
+    source_of_values: "the site's demineralised water; its flow replaces the water the crude takes out of the catalyst phase (1.0 wt% of the crude, ASSUMED, D-004)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+products:
+  - name: n-Butanal
+    terminal: NBAL
+    purity: "98.7 wt% n-butanal with 0.2 wt% isobutanal and 1.1 wt% heavies, the n/iso column's bottoms as US 4 684 750 A gives them (98.8, 0.2 and 1.0 wt%, SRC-1), D-005"
+  - name: Isobutanal
+    terminal: IBAL
+    purity: "99.9 wt% isobutanal, 0.1 wt% n-butanal (US 4 684 750 A, SRC-1), D-005"
+  - name: Off-gas
+    terminal: OFFGAS
+    use: "the oxo purge and C-102's vent, to the site's fuel gas (ASSUMED, D-005)"
+  - name: Decanted water
+    terminal: WW
+    use: "the water decanted from C-102's overhead, to biological treatment (ASSUMED, D-005)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-007)}
+  - {name: Electric power, use: "cycle-gas compressor and pumps (electric drives ASSUMED, D-007)"}
+site:
+  location: ASSUMED generic site with propylene and synthesis gas supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Hydroformylation at 5 MPa and 393 K with CO/H2 about 1:1 and about 30 min (US 4 684 750 A); 90 % of the inlet propylene to aldehydes per pass at the source's 94.0 : 5.0 : 1.0 n : iso : heavies crude, ASSUMED per-pass conversion, D-004 (as 2-ethylhexanol-1)."
+  - "1.5 mol CO per mol propylene in the reactor feed, 5 % of the oxo cycle gas purged, 99.5 % of the dissolved propylene stripped back by the synthesis gas (US 4 523 036 A), all ASSUMED, D-004 (as 2-ethylhexanol-1)."
+  - "The n-butanal product is the n/iso column's bottoms with the heavies the source leaves in them; no rerun column (D-005)."
+  - "No property package of core covers the oxo crude and gas: the oxo section's duties come from scripts/balance.py on a constant heat capacity and formation-enthalpy basis, ASSUMED (D-007, L-2); the n/iso column and the coolers are simulated in DWSIM with NRTL (D-008)."

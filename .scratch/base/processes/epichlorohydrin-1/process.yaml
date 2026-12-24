@@ -1,0 +1,118 @@
+# Process Atlas manifest of epichlorohydrin-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: epichlorohydrin-1
+title: Epichlorohydrin by hypochlorination of allyl chloride and ring closure with lime (one train, 50 kt/a)
+summary: >-
+  A continuous plant: allyl chloride and chlorine react in a dilute aqueous liquor to the
+  dichlorohydrins, the organic phase (1,2,3-trichloropropane, chloroethers) is decanted, milk of
+  lime closes the ring, the epichlorohydrin is stripped with steam, dried and finished. A calcium
+  chloride brine is the main effluent. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Allyl chloride (from allyl-chloride-1) and chlorine, equimolar, react in a large excess of
+  water (4.0 wt% dichlorohydrin in the liquor): Cl2 + H2O gives hypochlorous acid, which adds to
+  the double bond, C3H5Cl + Cl2 + H2O -> C3H6Cl2OH (2,3-dichloro-1-propanol and
+  1,3-dichloro-2-propanol, taken 70:30) + HCl. The dilution keeps the allyl chloride from forming an
+  organic phase, which would turn it into 1,2,3-trichloropropane and chloroethers. The reaction is
+  adiabatic and warms the liquor from 298 K to 317 K; the small organic phase (0.18 kg per kg of
+  product) is decanted. The liquor is heated to 363 K against the hot brine and meets a 15 wt% milk
+  of lime (slaked from quicklime) at 1.05 equivalents: the lime neutralises the hydrochloric acid
+  and closes the ring of the dichlorohydrins, C3H6Cl2O + 0.5 Ca(OH)2 -> C3H5ClO + 0.5 CaCl2 +
+  H2O, the 1,3-isomer about 30 times as fast as the 2,3-isomer. The epichlorohydrin is stripped
+  from the liquor with steam at 101.3 kPa(a) as its heterogeneous azeotrope with water, dried in
+  a column, and finished at 40 kPa(a) to above 99.9 wt%. The brine (about 3 wt% CaCl2, 42 kg per
+  kg of product) goes to wastewater treatment, the organic by-products to a thermal oxidiser.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design specifications
+  set the chlorine for 6250 kg/h of product, the allyl chloride equimolar to it, the water for the
+  dilution, the quicklime for 1.05 equivalents and the slaking water for the milk of lime. The
+  selectivities and splits are ASSUMED where no open source gives them; every temperature that
+  follows from a heat and every duty comes from scripts/balance.py on formation enthalpies
+  (no property package of core covers the brine), except the finishing column, which DWSIM
+  simulates (Peng-Robinson with user-defined compounds, DESIGN.md D-012). Per kg of epichlorohydrin: 0.984 kg allyl
+  chloride (84.1 mol% yield on allyl chloride), 0.911 kg chlorine, 0.693 kg CaO, 35 kg process
+  water and 5.4 kg slaking water, 1.81 kWh of LP steam, 0.025 kWh of power, and 2.57 kWh of heat to
+  cooling water; out 42 kg brine and 0.18 kg organic waste. The glycerol route is recorded as the
+  alternative in DESIGN.md. See DESIGN.md for every assumption.
+families: [chlorinated-organics]
+keywords: [epichlorohydrin, ECH, 1-chloro-2,3-epoxypropane, allyl chloride, hypochlorination, chlorohydrination, dichlorohydrin, "1,3-dichloro-2-propanol", "2,3-dichloro-1-propanol", dichloropropanol, "1,2,3-trichloropropane", saponification, ring closure, milk of lime, calcium chloride brine, steam stripping, epoxy resin, glycerol route, Epicerol, continuous]
+facets:
+  feedstock_basis: [fossil, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, decantation, heat-exchange, stripping, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, selectivities of the
+# hypochlorination, the separators' splits, the temperatures and the duties' basis are assumed
+# (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 2 blocks and 16 steps within tolerance). cheme process propagate
+    solves the feeds with five design specifications (6250 kg/h product, equimolar chlorine,
+    4.0 wt% dichlorohydrin, 1.05 equivalents of lime, a 15 wt% milk of lime; the first three
+    and the milk are ASSUMED, the ratio of US 2 858 345 A), the conversion steps (hypochlorination
+    with ASSUMED selectivities, the slaker, the neutralisation and the two ring closures with the
+    97.0 % selectivity of US 4 634 784 A's example) and five component separators with ASSUMED
+    splits. scripts/balance.py gives every duty and the temperatures that follow from a heat of
+    reaction on formation enthalpies of chemicals 1.5.2 and the NBS aqueous values, constant
+    liquid heat capacities (ASSUMED) and a steam to epichlorohydrin ratio of 1.5 in the
+    stripper's overhead (ASSUMED). The vacuum finishing column C-302 is simulated in DWSIM
+    (cheme process simulate, a rigorous column of 24 stages at 1.3 times the minimum reflux;
+    Peng-Robinson without interaction parameters, unqualified for this system; epichlorohydrin,
+    the dichloropropanols and the chloroether are user-defined compounds with estimated heat
+    capacities, DESIGN.md D-012), whose reboiler and condenser duties and heavy-ends temperature
+    the flowsheet carries as calculated values; the energy balance of that column closes
+    and the script's Underwood estimate agrees within 5 %. The hypochlorination, the
+    ring-closure section, the stripper and the drying column are not simulated: no package of
+    core covers the aqueous hydrochloric acid and calcium chloride brine, and the
+    water-epichlorohydrin azeotrope is not given by PR (DESIGN.md D-012, L-2). Preliminary gate-to-gate LCI; in the Atlas
+    build the allyl chloride, chlorine and quicklime are linked to allyl-chloride-1, chlor-alkali-1
+    and lime-1, the steam counted as heat, both waters as deionised water, the organic wastes to
+    thermal oxidation and the brine to wastewater treatment. Single product, no allocation.
+    cheme maturity reaches no level (assumed splits and selectivities); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.17.
+chemistry:
+  inputs:
+    - {chemical: allyl-chloride, role: feedstock, inventory_key: "feed:ALCF", note: "Allyl chloride (allyl-chloride-1), 0.984 kg/kg, taken as pure; 84.1 mol% of it ends in the product"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Chlorine gas (chlor-alkali-1), taken free of oxygen, 0.911 kg/kg, equimolar to the allyl chloride; all of it reacts"}
+    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:CAO", note: "Quicklime (lime-1) counted as pure CaO, 0.693 kg/kg, slaked on site to a 15 wt% milk of lime; 1.05 equivalents of the acid and dichlorohydrin"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WAT", note: "Process water of the chlorine water, 35.4 kg/kg (4.0 wt% dichlorohydrin in the liquor)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:SLW", note: "Slaking water, 5.41 kg/kg"}
+  outputs:
+    - {chemical: epichlorohydrin, role: main-product, inventory_key: "product:ECHP", note: "Epichlorohydrin above 99.9 wt% (modelled), to storage"}
+    - {chemical: 1-2-3-trichloropropane, role: waste, inventory_key: "product:OIL", note: "Decanted organic phase of the hypochlorination (79 mol% 1,2,3-trichloropropane, 17 mol% chloroether), 0.182 kg/kg, to the thermal oxidiser with HCl recovery"}
+    - {chemical: 1-2-3-trichloropropane, role: waste, inventory_key: "product:HEAVY", note: "Heavy ends of the finishing column (epichlorohydrin, dichlorohydrin, trichloropropane), 3.8 g/kg, to the thermal oxidiser"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BRINE", note: "Calcium chloride brine (about 3.1 wt% CaCl2) with the dryer water, 42.2 kg/kg, to wastewater treatment; the chloride is discharged"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.81 kWh/kg of LP steam 450 kPa(a) to the three reboilers (the stripper 1.55)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.025 kWh/kg: pumps and lime agitators"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.57 kWh/kg removed by cooling water: the stripper's condenser (1.08), the brine cooler (1.22), the drying and finishing columns and the product cooler (0.27)"}
+basis:
+  capacity: "50 kt/a epichlorohydrin (6.25 t/h in 8000 h), one train, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with allyl chloride, chlorine and quicklime delivered, a thermal oxidiser with HCl recovery and a wastewater treatment (not chosen)
+references:
+  - {title: "US 4 634 784 A: Process for production of epichlorohydrin: background of the allyl chloride route (dichloropropanol mixture, the 1,3-isomer's saponification about 30 times faster than the 2,3-isomer's, dilute hypochlorination against trichloropropane), saponification with lime or alkali at 60-100 C and 1.03-1.3 equivalents, an example with 88.2 % conversion of 2,3-dichloropropanol and 97.0 % selectivity to epichlorohydrin", url: "https://patents.google.com/patent/US4634784A/en"}
+  - {title: "US 5 344 945 A: Process for the production of epichlorohydrin (hypochlorination at 20-70 C to a 2-12 wt% dichloropropanol solution, 1,2,3-trichloropropane as the by-product and extraction solvent, the base for the ring closure, epichlorohydrin recovered by steam distillation)", url: "https://patents.google.com/patent/US5344945A/en"}
+  - {title: "US 2 858 345 A: Glycerol production (dichlorohydrin solutions of 3.3-4.3 wt% from allyl chloride and equimolar chlorine in dilute aqueous feed, about 93 % of the allyl chloride converted to dichlorohydrin, below 5 wt% for the best yield, reactions in the organic phase give water-insoluble by-products)", url: "https://patents.google.com/patent/US2858345A/en"}
+  - {title: "US 2 860 146 A (1958): Manufacture of epihalohydrins (ring closure with lime or sodium hydroxide at 70-100 C for 5-25 min, 95.5-96 % epoxide yield on dichlorohydrin, steam distillation; the allyl chloride route consumes about two moles of chlorine per mole of product)", url: "https://patents.google.com/patent/US2860146"}
+  - {title: "JP 2002-532450 A: Method for producing chlorohydrin (allyl chloride and chlorine in water with an olefin sulfonate surfactant: 85.8-95.6 % chlorohydrin, 3.8-10 % trichloropropane and 0.7-3.9 % dichloropropyl ether of the products; 61-74 % chlorohydrin and 18-34 % trichloropropane without surfactant)", url: "https://patents.google.com/patent/JP2002532450A/en"}
+  - {title: "US 2008/0015369 A1: Hydrochlorination of glycerin (the glycerol route: anhydrous HCl, carboxylic acid catalyst, above 90 % yield and selectivity to dichlorohydrin; states the allyl chloride route's two equivalents of chlorine and one of caustic per molecule of epichlorohydrin)", url: "https://patents.google.com/patent/US20080015369A1/en"}
+  - {title: "PubChem CID 7835, Epichlorohydrin (National Library of Medicine): HSDB Methods of Manufacturing (allyl chloride route via hypochlorous acid and dehydrochlorination; by-products 1,2,3-trichloropropane)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/7835"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 (MIT): formation enthalpies, boiling points, critical constants, Riedel and Watson relations; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Wagman, D. D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2 (aqueous formation enthalpies of HCl and CaCl2 at infinite dilution, single values)", doi: 10.1063/1.555845}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/epichlorohydrin-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

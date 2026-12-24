@@ -1,0 +1,97 @@
+# Goal and scope of the ammonium-sulfate-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of ammonium sulfate crystals from the design case of
+# process/flowsheet.yaml. This study links no background, so every feed, utility and waste carries
+# `missing:` with the activity it should connect to, never zero. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the ammonia to ammonia-1, the sulfuric acid to
+# sulfuric-acid-1 and the LP steam as heat; the shared lci/mappings.yaml links electricity,
+# cooling water, process water and the surplus condensate through its entries. The cleaned dryer
+# exhaust and the vacuum vent are emissions, counted by their components: ammonia and ammonium
+# sulfate dust; air and water vapour are free.
+#
+# The crystals are the one product: no co-product, so no allocation (D-001). The hand-written
+# Tier 0 dataset this entry had (lca/datasets/ammonium-sulfate-neutralisation.yaml) is replaced
+# by this dataset (D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of crystalline ammonium sulfate made by direct
+  neutralisation of gaseous ammonia with 98.5 wt% sulfuric acid in a vacuum saturator-crystallizer,
+  centrifuging, fluid-bed drying and screening, at the concept stage: which raw materials,
+  utilities, wastes and emissions the plant exchanges per kg of crystals, as the foreground for a
+  cradle-to-gate study with the library's ammonia (ammonia-1) and sulfuric acid (sulfuric-acid-1).
+  It is the synthetic route only; most of the world's ammonium sulfate is a by-product of
+  caprolactam and coke-oven gas (D-001).
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of ammonium sulfate crystals (99.88 wt% (NH4)2SO4, 21.2 % N, 0.12 wt% water, no anticaking agent) at the plant gate to storage, stream S34 (D-001, D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Vacuum saturator-crystallizer (Oslo type) at 343 K and 25 kPa(a): gaseous ammonia (0.1 % excess) and 98.5 wt% sulfuric acid react in the circulating liquor, the heat of neutralisation evaporates water (no steam to the crystallizer); vapour condensed in a surface condenser that also vaporises the ammonia; pusher centrifuge with a water wash; steam-heated fluid-bed dryer and cooler with a venturi scrubber (AP-42 controlled factor); screens, fines redissolved; vacuum vent through an acid scrubber; 150 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:NHF
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
+    source: "flowsheet stream S01, 0.2575 kg/kg (0.2578 kg per kg (NH4)2SO4 in the product, D-003)"
+  - key: feed:ACF
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass of the acid; connect otherwise to: sulfuric acid, 98.5 wt%, at the plant gate"
+    source: "flowsheet stream S03, 0.7528 kg/kg of 98.5 wt% acid (0.7415 kg H2SO4), the saturator's and the vent scrubber's (D-003, D-007)"
+  - key: feed:PWF
+    missing: "linked in the Atlas LCI by the shared mapping of process water; connect to: demineralised or decarbonised water at the plant, per kg"
+    source: "flowsheet stream S24, 0.058 kg/kg, the centrifuge wash (D-006). Not counted: the make-up water the venturi scrubber's humidification of the exhaust would need, about 24 kg/t more, which the flowsheet does not model (L-3, D-007)"
+  - {key: feed:AIR, free: true, source: "ambient air through the fluid-bed dryer and cooler, stream S29: a resource taken from nature without burden; its nitrogen and oxygen leave unchanged in S32"}
+  - {key: feed:LEAK, free: true, source: "air leaking into the vacuum system, stream S12, returned unchanged in S22"}
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 700 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q04, the fluid-bed dryer's air heater, 0.0532 kWh/kg (about 93 kg of steam per t, D-006, D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (circulation and other pumps, vacuum pump), P2 (centrifuge) and P3 (fluid-bed and scrubber fans, screens, conveyors), 0.0279 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy stream Q03, the surface condenser E-201 (the heat of neutralisation less what vaporises the ammonia), 0.464 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "the surplus process condensate (clean water with about 0.25 g/kg ammonia) to the site's water treatment; reuse as make-up water is the alternative (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with a small nitrogen load, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S20, 0.0459 kg/kg (D-007). The venturi scrubber's humidification of the exhaust (about 70 kg/t) is not modelled (L-3): counted, this surplus would vanish and the plant would import about 24 kg/t of make-up water instead"
+  # --- emissions: the cleaned dryer exhaust and vacuum vent, counted by their components
+  - {key: product:EXH, emission: true, source: "fluid-bed dryer exhaust after the venturi scrubber, stream S32 (D-006)"}
+  - {key: product:VENT, emission: true, source: "vacuum vent after the acid scrubber, stream S22 (D-007)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "the ammonia slip the vent scrubber does not take up: 0.5 g per t, about 800 ppm(mol) in 20 kg/h of air (D-007, ASSUMED shares)"}
+  - {key: emission:AS_s, missing: "elementary flow to name later: particulate matter (ammonium sulfate dust) to air; no particulate identity in the packaged crosswalk (as ammonium-nitrate-1's and ethylene-1's dust)", source: "ammonium sulfate dust after the venturi scrubber: 0.14 kg per t, US EPA AP-42 Table 8.4-1, fluidized-bed dryer with wet scrubber, rating C (D-006)"}
+  - {key: emission:AS, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: no dissolved salt in the gases (the dust is emission:AS_s); listed because propagate carries every component of the template"}
+  - {key: emission:H2SO4, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the vent scrubber's acid stays in its liquor (D-007); listed because propagate carries every component of the template"}
+  - {key: emission:N2, free: true, source: "nitrogen of the fluid-bed air and the in-leakage, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the fluid-bed air and the in-leakage, returned unchanged"}
+  - {key: emission:H2O, free: true, source: "the dryer's water vapour in the exhaust (22 kg per t); the scrubber's humidification is not modelled (L-3)"}
+emission_exclusions:
+  - {id: scrubber-humidification, method: non-routine, reason: "A continuous emission, listed here because the schema has no process-vent method: the venturi scrubber saturates the exhaust and evaporates about 70 kg of water per t into it (scripts/balance.py's estimate), which the flowsheet does not carry (L-3); water vapour would be free (D-010)."}
+  - {id: handling-dust, method: non-routine, reason: "Dust from screening, conveying and loading: AP-42 8.4.3 calls these sources not significant and the dryer exhaust carries nearly all the emitted ammonium sulfate; screening is enclosed (AP-42 8.4.2); not estimated (D-006, D-010)."}
+  - {id: purges, method: non-routine, reason: "Mother-liquor purge against impurities brought by the acid (iron, other metals) and the scrubbers' blowdowns: the flowsheet recycles every liquor (the sources read describe them as recycled and give no purge); an occasional purge is not estimated (D-005, D-010)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia from flanges, seals and valves and liquor losses to drain are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Ammonia and acid tank breathing belongs to the producers' storage; this flowsheet has no tank (D-010)."}
+cutoff:
+  - {id: anticaking-agent, title: "Anticaking agent added to the dried product", unit: kg, reason: "About 0.05 % of a heavy organic at synthetic plants (US EPA AP-42 8.4.2), identity not stated; below the library's 1 % mass rule; not in the flowsheet, so the crystals are counted without it; should connect to the agent's manufacture per kg (D-006, D-010)"}
+  - {id: crystal-modifiers, title: "Crystal habit modifiers and corrosion inhibitors", unit: kg, reason: "Small amounts of trivalent metal salts or traces of phosphoric acid named by UNIDO chapter VIII without amounts; cut off without an amount (D-005, D-010)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside an ammonia and a sulfuric acid plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #613, unreviewed"

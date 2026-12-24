@@ -1,0 +1,99 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e062fc2e009a7f1c18cd44316ca33c4313b4642084489ded0f2286a99a36c95d
+#
+# The header of process/materials.yaml:
+# Components and templates of iodomethane-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-3 to SRC-6):
+# - normal boiling points, liquid densities, liquid and solid heat capacities from the CRC
+#   Handbook tables packaged in the `chemicals` 1.5.2 package (chemicals.miscdata.CRC_organic_data,
+#   CRC_inorganic_data, chemicals.heat_capacity.CRC_standard_data), not the printed handbook;
+#   iodomethane's and methanol's boiling points agree with the NIST WebBook (315.7 +/- 0.2 K and
+#   337.8 +/- 0.3 K, averages);
+# - Antoine constants and heats of vaporization from the NIST Chemistry WebBook, SRD 69:
+#   log10(P/bar) = A - B/(T/K + C), each fitted by NIST (iodomethane above its boiling point and
+#   iodine to Stull 1947; methanol to Ambrose and Sprake 1970; water to Stull 1947); heats of
+#   vaporization in kJ/kmol (NIST's kJ/mol times 1000);
+# - red phosphorus's density 2.34 g/cm3 (HSDB via PubChem CID 5462309), iodomethane's water
+#   solubility (HSDB via PubChem CID 6328) and iodine's solubility in methanol (HSDB via PubChem
+#   CID 807) are used in scripts/balance.py, not here.
+# The liquid data the semi-batch R101 needs (DESIGN.md D-005):
+# - liquid_molar_volume, m3/kmol, at R101's 316.15 K: the molar mass over the density (CRC:
+#   methanol 791.42, iodomethane 2278.92 kg/m3), each raised by 2 % for the 18 K above about 298 K
+#   (ASSUMED, a thermal expansion of about 0.1 %/K); red phosphorus (a solid in the slurry, as
+#   methylmagnesium-bromide-1 takes magnesium) from 2340 kg/m3; iodine from the solid's 4933 kg/m3
+#   (CRC), ASSUMED as its partial volume dissolved; phosphorous acid from the solid's 1650 kg/m3
+#   (CRC), ASSUMED as its partial volume in the solution; water 991 kg/m3. Ideal mixing.
+# - liquid_heat_capacity, kJ/(kmol K): methanol 81.1, iodomethane 126.0, water 75.3 (CRC liquid);
+#   iodine 54.4 and phosphorus 23.8 (CRC solid; the white form's value taken for red phosphorus,
+#   ASSUMED); phosphorous acid 110 (ASSUMED, as acetyl-chloride-1: no open liquid value).
+# - iodine dissolves as it enters (D-004): the dose is the iodine the reflux carries in.
+# The stills ST101 and ST102 (core ADR 0055, Raoult's law, an ideal liquid ASSUMED, DESIGN.md
+# D-007, D-010): iodomethane's NIST fit for 315.6 to 521 K is the one used (both stills run
+# above its normal boiling point; the script takes NIST's 218 to 315.6 K fit for the vent
+# condenser at 278 K); iodine's fit (Stull, 311.9 to 456 K) spans the solid's sublimation and the
+# liquid; phosphorus, phosphorous acid and the sodium salts are non-volatile.
+# Melting points (core 1.12.0's freezing check of the condensers, `cheme.process-condenser-freezing`,
+# ADR 0071; DESIGN.md D-017), K: methanol 175.65, iodomethane 207.15, iodine 386.85, water 273.15,
+# phosphorous acid 347.55, the CRC Handbook tables packaged in `chemicals` 1.5.2
+# (`chemicals.phase_change.Tm`, methods CRC_ORG and CRC_INORG; SRC-4), not the printed handbook.
+# The wash salts (D-008) need no liquid data in core: they appear only in the conversion step W101
+# and the specified splits; their heat capacities are ASSUMED orders for the script's mixing
+# temperatures.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.8, unit: K}
+  - id: iodomethane_methyl_iodide
+    Label: Iodomethane (methyl iodide)
+    CASRegistryNumber: 74-88-4
+    MolecularFormula: CH3I
+    MolecularWeight: {value: 141.939, unit: kg/kmol}
+    NormalBoilingPoint: {value: 315.7, unit: K}
+  - id: iodine_dissolved
+    Label: Iodine (dissolved)
+    CASRegistryNumber: 7553-56-2
+    MolecularFormula: I2
+    MolecularWeight: {value: 253.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 457.55, unit: K}
+  - id: phosphorus_red
+    Label: Phosphorus (red)
+    CASRegistryNumber: 7723-14-0
+    MolecularFormula: P
+    MolecularWeight: {value: 30.974, unit: kg/kmol}
+  - id: phosphorous_acid_phosphonic_acid
+    Label: Phosphorous acid (phosphonic acid)
+    CASRegistryNumber: 13598-36-2
+    MolecularFormula: H3O3P
+    MolecularWeight: {value: 81.996, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_thiosulfate_dissolved
+    Label: Sodium thiosulfate (dissolved)
+    CASRegistryNumber: 7772-98-7
+    MolecularFormula: Na2O3S2
+    MolecularWeight: {value: 158.097, unit: kg/kmol}
+  - id: sodium_iodide_dissolved
+    Label: Sodium iodide (dissolved)
+    CASRegistryNumber: 7681-82-5
+    MolecularFormula: INa
+    MolecularWeight: {value: 149.894, unit: kg/kmol}
+  - id: sodium_tetrathionate_dissolved
+    Label: Sodium tetrathionate (dissolved)
+    CASRegistryNumber: 13721-29-4
+    MolecularFormula: Na2O6S4
+    MolecularWeight: {value: 270.214, unit: kg/kmol}

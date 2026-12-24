@@ -1,0 +1,72 @@
+# Reactions of hydrotreating-1. Schema: `cheme schema process-reactions`. The gas oil's
+# chemistry is written on its surrogate lumps (process/materials.yaml, DESIGN.md D-003, D-004):
+# one reaction per sulfur lump, the nitrogen lump, the diaromatic saturation and three lumped
+# cracking reactions that make the light ends and the wild naphtha. The conversions are given on
+# the reactor step R101 (process/flowsheet.yaml). Heats of reaction at 298.15 K from the ideal-gas
+# formation enthalpies of thermo 0.6.1 (chemicals 1.5.2 data; single values, library ADR 0037);
+# scripts/balance.py takes the reactor's heat release from the same data.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HDS_PBT
+    equation: "C11H12S + 3 H2 -> C11H16 + H2S"
+    stoichiometry: {"PBT": -1, "H2": -3, "PB": 1, "H2S": 1}
+    reversible: false
+    conversion: {key: PBT, value: 0.9998, provenance: assumed, source: "D-004: set with HDS_DBT and HDS_DMDBT so that the stabilised ULSD carries about 10 mg/kg S, the EU diesel limit the REF BREF names (SRC-1 2.13: 8 ppm reachable); nearly all of the reactive sulfur converts, ASSUMED"}
+    heat_of_reaction: {value: -193900.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): hydrodesulfurisation of the benzothiophene lump (ring opening and saturation of the side chain, the direct route of benzothiophenes; SRC-1 2.13: benzothiophenes and lighter sulfur react readily)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: HDS_DBT
+    equation: "C12H8S + 2 H2 -> C12H10 + H2S"
+    stoichiometry: {"DBT": -1, "H2": -2, "BP": 1, "H2S": 1}
+    reversible: false
+    conversion: {key: DBT, value: 0.999, provenance: assumed, source: "D-004: as HDS_PBT, ASSUMED"}
+    heat_of_reaction: {value: -44300.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): direct desulfurisation of dibenzothiophene to biphenyl, the main route over CoMo (SRC-1 2.13; Miki et al. 2002, SRC-6)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: HDS_DMDBT
+    equation: "C14H12S + 2 H2 -> C14H14 + H2S"
+    stoichiometry: {"DMDBT": -1, "H2": -2, "DMBP": 1, "H2S": 1}
+    reversible: false
+    conversion: {key: DMDBT, value: 0.984, provenance: assumed, source: "D-004: the refractory lump carries the sulfur left in the product: 98.4 % converted leaves about 10 mg/kg S in the ULSD, ASSUMED"}
+    heat_of_reaction: {value: -109710.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): desulfurisation of 4,6-dimethyldibenzothiophene, the least reactive sulfur compound that sets the depth of deep HDS (SRC-1 2.13); written as direct desulfurisation, the hydrogenation route is not modelled (L-3)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: HDN_CBZ
+    equation: "C12H9N + 5 H2 -> C12H16 + NH3"
+    stoichiometry: {"CBZ": -1, "H2": -5, "CHB": 1, "NH3": 1}
+    reversible: false
+    conversion: {key: CBZ, value: 0.9, provenance: assumed, source: "D-004: 90 % denitrogenation, ASSUMED (no open source found for this feed; deep HDS needs most of the nitrogen removed, SRC-1 2.13)"}
+    heat_of_reaction: {value: -262958.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): hydrodenitrogenation of carbazole to cyclohexylbenzene and ammonia (lumped; the NH3 forms the ammonium salts that the wash water removes, SRC-1 2.13)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: HYD_MN
+    equation: "C11H10 + 2 H2 -> C11H14"
+    stoichiometry: {"MN": -1, "H2": -2, "MT": 1}
+    reversible: false
+    conversion: {key: MN, value: 0.6, provenance: assumed, source: "D-004: 60 % of the diaromatics saturated to monoaromatics, ASSUMED (no open source found for this feed and pressure); it sets most of the chemical hydrogen consumption"}
+    heat_of_reaction: {value: -95530.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): saturation of one ring of the diaromatics (SRC-1 2.13: mid-distillate units desulfurise and partly saturate aromatics)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: CRK_N
+    equation: "C16H34 + H2 -> C7H16 + C9H20"
+    stoichiometry: {"C16": -1, "H2": -1, "NC7": 1, "NC9": 1}
+    reversible: false
+    conversion: {key: C16, value: 0.022516, provenance: assumed, source: "D-005: about 1.0 wt-% of the feed to wild naphtha (with the C9 of CRK_G1 and CRK_G2), ASSUMED; no open yield found"}
+    heat_of_reaction: {value: -40740.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): mild hydrocracking to naphtha (lumped side reaction, D-005)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: CRK_G1
+    equation: "C16H34 + 3 H2 -> CH4 + C2H6 + C4H10 + C9H20"
+    stoichiometry: {"C16": -1, "H2": -3, "CH4": 1, "C2H6": 1, "NC4": 1, "NC9": 1}
+    reversible: false
+    conversion: {key: C16, value: 0.006631, provenance: assumed, source: "D-005: with CRK_G2, C1-C4 hydrocarbons of 0.2 wt-% of the feed (PRELIM v1.0, section 4.2.4.2, after Parkash 2003: hydrocarbon fuel gas of hydrotreaters 0.2 wt-% of the liquid feed, SRC-5)"}
+    heat_of_reaction: {value: -137564.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): light-ends formation (lumped side reaction, D-005)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: CRK_G2
+    equation: "C16H34 + 2 H2 -> C3H8 + C4H10 + C9H20"
+    stoichiometry: {"C16": -1, "H2": -2, "C3H8": 1, "NC4": 1, "NC9": 1}
+    reversible: false
+    conversion: {key: C16, value: 0.006631, provenance: assumed, source: "D-005: as CRK_G1"}
+    heat_of_reaction: {value: -83640.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): light-ends formation (lumped side reaction, D-005)"}
+    catalyst: CoO-MoO3 on alumina, sulfided
+  - id: COMB
+    equation: "CH4 + 2 O2 -> CO2 + 2 H2O"
+    stoichiometry: {"CH4": -1, "O2": -2, "CO2": 1, "H2O": 2}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-009: complete combustion, ASSUMED"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): complete combustion of the heater fuel (natural gas taken as methane, D-009)"}

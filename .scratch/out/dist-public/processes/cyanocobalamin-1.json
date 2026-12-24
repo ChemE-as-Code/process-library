@@ -1,0 +1,1543 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "9.8 t/a of dried crystalline cyanocobalamin (9.45 t/a as cyanocobalamin), 1.169 kg/h on average; 16 production fermenters of 120 m3 (105 m3 final volume, 190 h fed batch, 214 h occupancy), 628 batches in 8400 h on one downstream train (ASSUMED 350 operating days, DESIGN.md D-002, D-003)",
+    "location": "Base case: a Chinese site (grid and coal-heavy steam in the LCA factors); an EU27 variant in the sensitivity (not chosen)",
+    "operating_hours_per_year": 8400
+  },
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "beet-molasses",
+        "grade": null,
+        "inventory_key": "feed:MOLF",
+        "note": "Beet molasses 80 Brix (sucrose 0.50, non-sugar organics 0.17, ash 0.10, water 0.23 kg/kg, ASSUMED), 2.02 t per kg of product; the carbon source and the largest mass input; no library process",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "corn-steep-liquor",
+        "grade": null,
+        "inventory_key": "feed:CSLF",
+        "note": "Corn steep liquor 31 mL/L of broth (CN102453740B), 250 kg per kg of product; no library process",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "betaine",
+        "grade": null,
+        "inventory_key": "feed:BETF",
+        "note": "Betaine 2.5 g/L (CN102453740B), 16.8 kg per kg of product; no library process",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "dimethylbenzimidazole",
+        "grade": null,
+        "inventory_key": "feed:DMBF",
+        "note": "5,6-Dimethylbenzimidazole 90 mg/L (CN102453740B), 0.60 kg per kg of product, about 6 times the stoichiometric need; no library process",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "cobalt-chloride",
+        "grade": null,
+        "inventory_key": "feed:COF",
+        "note": "Cobalt chloride hexahydrate, cobalt for 45 % incorporation into the corrinoid (ASSUMED), 0.56 kg per kg of product (0.139 kg of cobalt); no library process",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "diammonium-hydrogen-phosphate",
+        "grade": null,
+        "inventory_key": "feed:DAPF",
+        "note": "Diammonium phosphate 2 g/L (ASSUMED), 13.4 kg per kg of product; in the Atlas build linked to the fertiliser-grade granules of diammonium-phosphate-1 (grade note: a fermentation plant would buy a purer grade, which no library process makes)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:AMHF",
+        "note": "Aqueous ammonia 25 wt% (ammonium-hydroxide-1), the nitrogen source and pH control, 106 kg per kg of product",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-cyanide",
+        "grade": null,
+        "inventory_key": "feed:NACNF",
+        "note": "Sodium cyanide (sodium-cyanide-1), 1.25 mol per mol of corrinoid (US5026640A), 61 g per kg of product",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHF",
+        "note": "Sodium hydroxide 32 wt% for the cyanidation pH and 1 wt% for the resin cleaning (chlor-alkali-1), 64 kg of solution per kg of product (feed:NAOHF) and 317 kg of the 1 wt% solution (feed:CIPNF)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-peroxide",
+        "grade": null,
+        "inventory_key": "feed:H2O2F",
+        "note": "Hydrogen peroxide 50 wt% for the cyanide destruction (hydrogen-peroxide-1), 26 g per kg of product",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "acetone",
+        "grade": null,
+        "inventory_key": "feed:ACEF",
+        "note": "Acetone make-up (acetone-1): 81 kg per kg of product, the loss of a recovery column at 95 % ASSUMED; the gross use is 1.6 t per kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sulfuric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACIDF",
+        "note": "Sulfuric acid 98 wt% (sulfuric-acid-1) to pH 4 for the corrinoid release (US4657859A), 6.8 kg per kg of product; neutralised with the sodium hydroxide",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRF",
+        "note": "Ambient air for the fermenters and the seed train, 41.0 t per kg of product, and feed:AIRB, the boiler's combustion air, 2.2 t; no burden, left out of the PMI",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ferric-chloride",
+        "grade": null,
+        "inventory_key": "consumable:effluent-ferric-chloride",
+        "note": "Ferric chloride (anhydrous basis) for the phosphorus precipitation of the effluent's activated-sludge treatment, 9.4 kg per kg of product (lca consumable, screening, D-010)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WATP",
+        "note": "Process water for the medium and the column buffers, 7.5 t per kg of product",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "cyanocobalamin",
+        "grade": null,
+        "inventory_key": "product:B12P",
+        "note": "Crystalline cyanocobalamin, dried and unpackaged: 96.2 wt% cyanocobalamin, 3.5 wt% water, 0.3 wt% acetone as sold (99.7 % on the dried basis; the other corrinoids and impurities are not modelled), 9.8 t/a; 9.45 t/a as cyanocobalamin",
+        "role": "main-product"
+      },
+      {
+        "chemical": "biogas",
+        "grade": null,
+        "inventory_key": "product:BGX",
+        "note": "Surplus biogas (product:BGX), 74 kg per kg of product (about 19 % of the methane), flared on site (lca consumable surplus-biogas-flared, with its unburnt methane and its fossil carbon): none exported, no credit; product:FUG is the fugitive biogas, 5.8 kg per kg (1.5 % of the digester methane, ASSUMED)",
+        "role": "by-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:EFF",
+        "note": "Digester effluent 8.9 t per kg of product (cobalt 11 mg/L, COD 48 g/L, nitrogen 7.9 g/L, sulfate 1.0 g/L; 0.097 kg Co, 430 kg COD, 71 kg N, 3.1 kg P per kg of product), to activated-sludge treatment with nitrification, denitrification and ferric chloride (screening, lca factor effluent-treatment and consumables effluent-*): the cobalt and the sulfate are NOT treated as designed; not credited",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "2.14 MWh per kg of product: the fermenters' agitators and compressors with the seed train 2.10 MWh (core's fermenter model's terms, scripts/b12_build.py), the downstream 0.04 MWh",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "no purchased steam in the flowsheet's base case: its 0.98 MWh of heat per kg (sterilisation, extraction, acetone column reboiler, dryer) comes from the plant's own biogas boiler (feed:BGS; feed:LPS is the purchased-steam sensitivity case); the 0.28 MWh of finishing-suite air heating and steam-in-place come from the boiler's spare heat (lca consumable gmp-sip-heat-boiler), no purchased steam",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "6.3 MWh of heat rejected per kg: the fermenters' metabolic and agitation heat and the acetone condenser",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "A beet-molasses medium with corn steep liquor, betaine, 5,6-dimethylbenzimidazole, a cobalt salt\nand phosphate is sterilised continuously and fed to a 1 m3 and a 10 m3 seed stage and to sixteen\n120 m3 production fermenters, each run fed batch for 190 h at 303 K with the dissolved oxygen\nheld low (CN102453740B, CN101748177B, Li et al. 2008). A fermentation kinetics set for this\nstrain is not published: the culture is modelled as yield stages (growth at Y_x/s 0.5 kg/kg to\n29 kg/m3 of cells, product formation at an ASSUMED Y_p/s of 0.01 kg/kg to 0.213 kg/m3 of\ncorrinoid, maintenance by Pirt's equation), closed by element balances, and checked by core's\nfermenter model for the oxygen uptake (peak 36 mmol/(L h)), the required kLa (125 per h), the\nair (0.4 vvm), the gassed power and the metabolic heat. The broth is acidified to pH 4 and heated to 383 K to release the\ncorrinoids, the cells are removed by decanter and ceramic ultrafiltration, the extract is neutralised and taken to pH 10.5 with sodium hydroxide, sodium cyanide (1.25\nmol per mol of corrinoid) converts the corrinoid pool to cyanocobalamin, the extract\nis loaded on a macroporous adsorbent resin and eluted with 70 wt% aqueous acetone, polished on\nalumina, and crystallised from the aqueous eluate by adding acetone, filtered and dried. The\nflow-through goes through cyanide destruction (alkaline peroxide) with the other wastes to a\nhigh-rate anaerobic digester (not demonstrated for this effluent: 11 mg/L of cobalt) and an activated-sludge treatment with nitrification, denitrification and ferric chloride for phosphorus (a screening by the library's utility-wwtp method); the biogas boiler covers all the site heat, the process heat and the finishing-suite air and steam-in-place, the surplus fifth of the methane is flared; 1.5 % is lost as fugitive methane and none is exported, so there is no credit.\n\nThe flowsheet is solved by cheme-as-code's propagate from the boundary feeds of\nscripts/b12_build.py (library ADR 0027): the reactions' conversions, the recoveries of the\nseparators, the column model for the two chromatography steps, the recycle of the acetone as a\ntorn stream. Per kg of dried product (96.2 wt% cyanocobalamin): 2.0 t of molasses, 7.5 t of\nprocess water, 2.14 MWh of electricity of which the fermenters take 2.10 MWh with the seed train, 0.26 MWh more for the effluent treatment, 1.25 MWh of heat from the plant's own biogas, 81 kg of fresh acetone, 0.06 kg of sodium cyanide, 0.56 kg of cobalt\nchloride hexahydrate; PMI 10 424 kg/kg; 3288.5 kg CO2-eq (screening and unvalidated: ASSUMED proxy factors, base case a Chinese\ngrid, no surplus-biogas credit, the acetone's carbon counted as fossil CO2, the effluent treatment's N2O at IPCC 2019's factor; one-at-a-time sensitivity 2488-4171; no published B12 LCA exists to compare with). See DESIGN.md for every assumption and the open items.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: aerobic fed batch of Ensifer adhaerens at 303 K for 190 h to 0.2135 kg/m3 as cyanocobalamin (0.2132 as the hydroxocobalamin the broth holds) and 29 kg/m3 of cells (CN101748177B), 16 x 120 m3 fermenters at 105 m3 (D-001, D-005).",
+      "No kinetic parameter set of the strain is published: the culture is three yield stages (growth, product formation, maintenance) with ASSUMED Y_x/s 0.5, Y_p/s 0.01 and m_s 0.02 (D-005).",
+      "Downstream yields: heat extraction and clarification 94 %, cyanidation 99 %, resin 86 % (US4657859A: 77.7-88 % per stage), alumina 92 %, crystallisation 92 %, filter and dryer 99 %: overall 67 % (the dossier's 60-75 %); all but the resin's ASSUMED (D-006 to D-008).",
+      "Columns are the stated-capacity model of core (ADR 0083): resin 10 g/L, alumina 6 g/L, both ASSUMED; the buffers follow from the column volumes (D-007).",
+      "The effluent treatment is conversion steps at ASSUMED removals; wwtp-adm1 (a BSM2 sludge benchmark without a COD-to-biogas model) was not reused (D-010)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "",
+    "name": "Cyanocobalamin (vitamin B12) by aerobic fermentation",
+    "requires": "cheme-as-code>=1.14",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "biogenic",
+      "mineral",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "fermentation",
+      "centrifugation",
+      "ultrafiltration",
+      "adsorption",
+      "chromatography",
+      "crystallization",
+      "drying",
+      "distillation",
+      "anaerobic-digestion"
+    ]
+  },
+  "families": [
+    "bio-based-chemicals",
+    "biopharmaceuticals"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "cyanocobalamin-1",
+  "issues": null,
+  "keywords": [
+    "vitamin B12",
+    "cyanocobalamin",
+    "fermentation",
+    "Ensifer adhaerens",
+    "Pseudomonas denitrificans",
+    "molasses",
+    "fed batch",
+    "aerobic",
+    "kLa",
+    "oxygen uptake",
+    "cobalt",
+    "cyanide",
+    "resin adsorption",
+    "alumina",
+    "antisolvent crystallisation",
+    "acetone recovery",
+    "anaerobic digestion",
+    "biogas",
+    "batch recipe",
+    "PMI",
+    "GMP"
+  ],
+  "lca": {
+    "allocation": "none",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "electricity-site",
+        "category": "climate-change",
+        "impact": 1123.33,
+        "key": "feed:POWER",
+        "phase": "operation",
+        "share": 0.3416,
+        "status": "PROXY"
+      },
+      {
+        "basis": "beet-molasses",
+        "category": "climate-change",
+        "impact": 605.22,
+        "key": "feed:MOLF",
+        "phase": "operation",
+        "share": 0.184,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "effluent-treatment",
+        "category": "climate-change",
+        "impact": 562.203,
+        "key": "product:EFF",
+        "phase": "operation",
+        "share": 0.171,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 173.114,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.0526,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "acetone",
+        "category": "climate-change",
+        "impact": 155.076,
+        "key": "feed:ACEF",
+        "phase": "operation",
+        "share": 0.0472,
+        "status": "PROXY"
+      },
+      {
+        "basis": "electricity-site",
+        "category": "climate-change",
+        "impact": 138.354,
+        "key": "consumable:effluent-aeration",
+        "phase": "operation",
+        "share": 0.0421,
+        "status": "PROXY"
+      },
+      {
+        "basis": "corn-steep-liquor",
+        "category": "climate-change",
+        "impact": 124.858,
+        "key": "feed:CSLF",
+        "phase": "operation",
+        "share": 0.038,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "ammonium-hydroxide-25",
+        "category": "climate-change",
+        "impact": 87.7469,
+        "key": "feed:AMHF",
+        "phase": "operation",
+        "share": 0.0267,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, biogenic)",
+        "category": "climate-change",
+        "impact": 70.0777,
+        "key": "emission:CH4.biogenic",
+        "phase": "operation",
+        "share": 0.0213,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "betaine",
+        "category": "climate-change",
+        "impact": 50.346,
+        "key": "feed:BETF",
+        "phase": "operation",
+        "share": 0.0153,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "cooling-water",
+        "category": "climate-change",
+        "impact": 33.326,
+        "key": "product:CW",
+        "phase": "operation",
+        "share": 0.0101,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "flare-surplus-biogas",
+        "category": "climate-change",
+        "impact": 25.0388,
+        "key": "consumable:surplus-biogas-flared",
+        "phase": "operation",
+        "share": 0.0076,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "electricity-site",
+        "category": "climate-change",
+        "impact": 23.9423,
+        "key": "consumable:gmp-fans",
+        "phase": "operation",
+        "share": 0.0073,
+        "status": "PROXY"
+      },
+      {
+        "basis": "naoh-32",
+        "category": "climate-change",
+        "impact": 22.4258,
+        "key": "feed:NAOHF",
+        "phase": "operation",
+        "share": 0.0068,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "diammonium-phosphate",
+        "category": "climate-change",
+        "impact": 21.4809,
+        "key": "feed:DAPF",
+        "phase": "operation",
+        "share": 0.0065,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "electricity-site",
+        "category": "climate-change",
+        "impact": 20.1384,
+        "key": "consumable:wfi",
+        "phase": "operation",
+        "share": 0.0061,
+        "status": "PROXY"
+      },
+      {
+        "basis": "mineral-salts",
+        "category": "climate-change",
+        "impact": 10.0692,
+        "key": "feed:SALF",
+        "phase": "operation",
+        "share": 0.0031,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 8.87479,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0027,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "electricity-site",
+        "category": "climate-change",
+        "impact": 7.18268,
+        "key": "consumable:gmp-cool",
+        "phase": "operation",
+        "share": 0.0022,
+        "status": "PROXY"
+      },
+      {
+        "basis": "dmbi",
+        "category": "climate-change",
+        "impact": 6.04151,
+        "key": "feed:DMBF",
+        "phase": "operation",
+        "share": 0.0018,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "ferric-chloride",
+        "category": "climate-change",
+        "impact": 5.64989,
+        "key": "consumable:effluent-ferric-chloride",
+        "phase": "operation",
+        "share": 0.0017,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "naoh-1",
+        "category": "climate-change",
+        "impact": 3.4896,
+        "key": "feed:CIPNF",
+        "phase": "operation",
+        "share": 0.0011,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "cobalt-chloride-hexahydrate",
+        "category": "climate-change",
+        "impact": 3.25441,
+        "key": "feed:COF",
+        "phase": "operation",
+        "share": 0.001,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "resin-polymer",
+        "category": "climate-change",
+        "impact": 2.04162,
+        "key": "consumable:resin-adsorbent",
+        "phase": "operation",
+        "share": 0.0006,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "water-kg",
+        "category": "climate-change",
+        "impact": 1.44001,
+        "key": "feed:WATP",
+        "phase": "operation",
+        "share": 0.0004,
+        "status": "PROXY"
+      },
+      {
+        "basis": "incineration-kg",
+        "category": "climate-change",
+        "impact": 1.27601,
+        "key": "disposal:consumable.resin-adsorbent",
+        "phase": "operation",
+        "share": 0.0004,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "sulfuric-acid",
+        "category": "climate-change",
+        "impact": 1.23115,
+        "key": "feed:ACIDF",
+        "phase": "operation",
+        "share": 0.0004,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "alumina-activated",
+        "category": "climate-change",
+        "impact": 0.968646,
+        "key": "consumable:alumina-adsorbent",
+        "phase": "operation",
+        "share": 0.0003,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "chilled-water",
+        "category": "climate-change",
+        "impact": 0.231474,
+        "key": "product:CHW",
+        "phase": "operation",
+        "share": 0.0001,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "landfill-kg",
+        "category": "climate-change",
+        "impact": 0.043051,
+        "key": "disposal:consumable.alumina-adsorbent",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "sodium-cyanide",
+        "category": "climate-change",
+        "impact": 0.0300269,
+        "key": "feed:NACNF",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PROXY"
+      },
+      {
+        "basis": "h2o2-50",
+        "category": "climate-change",
+        "impact": 0.0158364,
+        "key": "feed:H2O2F",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "heat-biogas",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "consumable:gmp-sip-heat-boiler",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "ASSUMED"
+      },
+      {
+        "basis": "heat-gas-steam",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "consumable:gmp-sip-heat-purchased",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "heat-surplus-biogas",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "consumable:gmp-sip-heat-surplus",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, biogenic)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CO2.biogenic",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [
+      {
+        "attribution": "ChemE-as-Code process library, processes/cyanocobalamin-1, CC BY 4.0",
+        "id": "b12-concept-assumptions",
+        "licence": "CC-BY-4.0",
+        "provider": "ChemE-as-Code process library (this entry)",
+        "publication": "public",
+        "title": "Assumed and proxy factors of cyanocobalamin-1",
+        "url": "https://github.com/ChemE-as-Code/process-library",
+        "version": "0.1.0"
+      },
+      {
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "id": "desnz-ghg-2026",
+        "licence": "OGL-3.0",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "publication": "public",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)"
+      }
+    ],
+    "factors_status": "mixed",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "cyanocobalamin",
+      "grade": null,
+      "label": "1 kg cyanocobalamin (vitamin B12)",
+      "product": "B12P",
+      "product_name": "Cyanocobalamin (vitamin B12)",
+      "product_title": "Cyanocobalamin crystals, dried (product)",
+      "unit": "kg"
+    },
+    "goal": "Cradle-to-gate screening life cycle assessment of 1 kg of crystalline cyanocobalamin (vitamin B12, dried, unpackaged) by aerobic fed-batch fermentation, from molasses and the other purchased inputs to the plant gate at the concept stage: a climate-change result with every background a stated proxy, the cobalt and cyanide flows as inventory, and the sensitivity of the result to the assumptions that drive it. Not a multi-impact LCA: the packaged methods are climate change only (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:MOLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2017.4,
+        "title": "Beet molasses 80 Brix (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CSLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 249.715,
+        "title": "Corn steep liquor (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WATP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7527.51,
+        "title": "Process water (demineralised, demineralised-water-1 proxy)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:BETF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 16.782,
+        "title": "Betaine (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMBF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.604151,
+        "title": "5,6-Dimethylbenzimidazole (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:COF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.559085,
+        "title": "Cobalt(II) chloride hexahydrate (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DAPF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 13.4255,
+        "title": "Diammonium hydrogen phosphate (fertiliser grade)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SALF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 10.0692,
+        "title": "Mineral salts and trace metals (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AMHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 106.36,
+        "title": "Ammonium hydroxide 25 wt% (ammonium-hydroxide-1), nitrogen source and pH control",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NACNF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0609437,
+        "title": "Sodium cyanide (sodium-cyanide-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 64.0738,
+        "title": "Sodium hydroxide 32 wt% (chlor-alkali-1), cyanidation pH",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CIPNF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 317.237,
+        "title": "Sodium hydroxide 1 wt% cleaning solution for the resin bed (made up from chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2O2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.026394,
+        "title": "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), cyanide destruction",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACEF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 81.1914,
+        "title": "Acetone make-up (acetone-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACIDF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 6.83971,
+        "title": "Sulfuric acid 98 wt% (sulfuric-acid-1), release acid",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:BGS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 976.949,
+        "title": "Steam from the on-site biogas boiler (internal, D-010)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2139.67,
+        "title": "Electric power (grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 40957.6,
+        "title": "Sterile-filtered compressed air (fermenters; ambient air, left out of the PMI)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRB",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2229.16,
+        "title": "Combustion air of the biogas boiler (ambient air)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:B12P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Cyanocobalamin crystals, dried (product)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 42035.1,
+        "title": "Fermenter and seed off-gas through the exhaust filters",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2538.53,
+        "title": "Boiler flue gas",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BGX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 74.5752,
+        "title": "Surplus biogas (flared on site, D-010)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:EFF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8943.55,
+        "title": "Digester effluent to activated-sludge treatment and discharge",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FUG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.84686,
+        "title": "Fugitive biogas (1.5 % of the digester methane, ASSUMED)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BGSTEAM",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1282.17,
+        "title": "Heat of the biogas boiler to the sterilisers and extraction heater (internal)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 6347.8,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.76361,
+        "title": "Chilled water return (crystalliser)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACE",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "ACE to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ASH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "ASH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:B12",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "B12 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:B12S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "B12S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:BET",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "BET to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.297812,
+        "title": "CH4 to the environment, fossil",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4.biogenic",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.59547,
+        "title": "CH4 to the environment, biogenic",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 173.114,
+        "title": "CO2 to the environment, fossil",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2.biogenic",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1508.71,
+        "title": "CO2 to the environment, biogenic",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:COCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "COCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CSLO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CSLO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "DAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DMBI",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "DMBI to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 964.95,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2SO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2SO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HOCBL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HOCBL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 33128.6,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NA2SO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NA2SO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACNO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACNO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH4CL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NH4CL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NSM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NSM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8801.28,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SUC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SUC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:X",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "X to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-fans",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 45.6043,
+        "title": "Fans of the finishing suite's air handling (grade D, 20 air changes per hour)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-sip-heat-boiler",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 275.168,
+        "title": "Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-sip-heat-surplus",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "Finishing-suite air heating and steam-in-place: surplus biogas fired",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-sip-heat-purchased",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:surplus-biogas-flared",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 335.369,
+        "title": "Surplus biogas the site heat does not need, flared on site (kWh of its methane, LHV)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-cool",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 13.6813,
+        "title": "Cooling and humidification of the finishing suite's air",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:wfi",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 38.3588,
+        "title": "Water for injection (vapour compression) for the finishing steps and the cleaning rinses",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:effluent-aeration",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 263.531,
+        "title": "Aeration, recycle pumps and mixers of the effluent's activated-sludge treatment (nitrification and denitrification)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:effluent-ferric-chloride",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 9.41649,
+        "title": "Ferric chloride for the effluent's phosphorus precipitation (anhydrous basis)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:resin-adsorbent",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.510406,
+        "title": "Macroporous adsorbent resin consumed by AD201",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.resin-adsorbent",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.510406,
+        "title": "Disposal: Macroporous adsorbent resin consumed by AD201 (incineration with energy recovery)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:alumina-adsorbent",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.15255,
+        "title": "Chromatographic alumina consumed by PL401",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.alumina-adsorbent",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.15255,
+        "title": "Disposal: Chromatographic alumina consumed by PL401 (landfill of spent alumina, ASSUMED)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "unit": "kg CO2-eq",
+        "value": 3218.44
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 70.0777
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "unit": "kg CO2-eq",
+        "value": 3288.51
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "unit": "kg CO2-eq",
+        "value": -1.6555
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "unit": "kg CO2-eq",
+        "value": -750.013
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "unit": "kg CO2-eq",
+        "value": 2536.85
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.53878
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.451821
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0869591
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 1508.71
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "screening",
+      "gaps": 0,
+      "label": "screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md",
+      "lca/sensitivity.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 3288.51
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "212ec08ff86511223a7bef344e172f5e83fe1123"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "CN102453740B, Ningxia Duowei Pharmaceutical: culture medium and fermentation method for vitamin B12 by Pseudomonas denitrificans, examples with a 1 m3 and a 10 m3 seed stage (about 25 h and 71 h) and 177-185 h fed batches in 100 m3 (189 h in a comparative example); checked on Google Patents",
+      "url": "https://patents.google.com/patent/CN102453740B"
+    },
+    {
+      "title": "CN101748177B, East China University of Science and Technology: optimised fermentation and synthetic medium (glucose, betaine, DMBI, cobalt feed, 29 g/L cells, 5 L scale; dossier)",
+      "url": "https://patents.google.com/patent/CN101748177B"
+    },
+    {
+      "title": "US4657859A and US5026640A, Richter Gedeon: treatment of B12-containing broth, resin adsorption and elution, cyanide conversion 1.1-2.0 mol per mol (dossier)",
+      "url": "https://patents.google.com/patent/US4657859A"
+    },
+    {
+      "title": "Li K-T et al. (2008) pH-stat control for industrial vitamin B12 by Pseudomonas denitrificans, Bioprocess Biosyst Eng 31:605-610 (214.3 mg/L at 120 m3; abstract level)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18320234/"
+    },
+    {
+      "doi": "10.3390/bioengineering9080365",
+      "title": "Calvillo A, Pellicer T, Carnicer M, Planas A (2022) Bioprocess strategies for vitamin B12 production by microbial fermentation and its market applications. Bioengineering 9(8):365"
+    },
+    {
+      "doi": "10.2903/j.efsa.2023.7972",
+      "title": "EFSA FEEDAP Panel (2023) Safety and efficacy of vitamin B12 (cyanocobalamin) produced by Ensifer adhaerens CGMCC 19596. EFSA Journal 21(4):e07972 (specification: at least 96.0 % on the dried basis, loss on drying up to 12 %, acetone up to 0.5 %)"
+    },
+    {
+      "doi": "10.1098/rspb.1965.0069",
+      "title": "Pirt SJ (1965) The maintenance energy of bacteria in growing cultures. Proc. R. Soc. Lond. B 163:224-231 (the maintenance term of core's fermenter model)"
+    },
+    {
+      "doi": "10.1002/cjce.5450580412",
+      "title": "Luong JHT, Volesky B (1980) Heat evolution during the microbial process: estimation, measurement and applications. Can. J. Chem. Eng. 58:497-504 (0.461 MJ per mol O2: the heat of reaction used)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/cyanocobalamin-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Beet molasses fermented fed batch in sixteen 120 m3 aerobic fermenters, the corrinoids released by acid and heat, converted to cyanocobalamin with cyanide, purified on resin and alumina, crystallised with acetone and dried. Concept stage, 9.8 t/a, screening cradle-to-gate LCA with ASSUMED proxies.",
+  "title": "Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation on molasses (9.8 t/a)",
+  "validation": {
+    "notes": "Concept PFD of a batch plant with closed mass, component and element balances (cheme validate clean; cheme process streams: every block and step within tolerance, the acetone recycle torn at S60 converged; cobalt, carbon and phosphorus close to 1e-5, checks/balances.md). The feeds of the fermentation are the arithmetic of scripts/b12_calc.py (sugar 15.1 t, 105 m3 final volume, titre 0.2135 kg/m3 as cyanocobalamin, cells 29 kg/m3); the fermenter check of core (cheme process fermenter) gives the oxygen uptake, the required kLa 125 per h against 276 declared, the air and the electricity (1.39 MWh per kg of corrinoid formed) from the yields; the columns, the crystalliser, the dryer and the batch recipe (16 fermenters, a batch every 13.375 h, 628 batches in 8400 h) are core's models. No kinetic parameter set of the strain is published: the yields Y_x/s, Y_p/s and m_s, the downstream yields (the resin's 86 % included: US4657859A gives only overall yields), the column capacities and the crystallisation yield are ASSUMED. No property package covers the broth. The reactor-hazard screen cannot assign a Stoessel class: the conversion steps have no TD24 (limit L-6). The LCA is a screening carbon footprint with ASSUMED proxy factors for the molasses, the cobalt salt and most other inputs; no toxicity category exists in the packaged methods, so the cobalt and cyanide flows are inventory only. Not reviewed. Reproduces with the library's pinned core, cheme 1.14.0 (067587fa), with the command sequence of README.md.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

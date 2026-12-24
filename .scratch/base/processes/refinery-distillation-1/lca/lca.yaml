@@ -1,0 +1,172 @@
+# Goal and scope of the refinery-distillation-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011, D-012): every exchange of the
+# crude and vacuum units with its amount per kg of gas oil from the design case of
+# process/flowsheet.yaml, all cuts co-products allocated by energy. This study links no
+# background, so every purchased input carries `missing:` with the activity it should connect to,
+# never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the heater fuel to natural gas and the steam by mass; the crude oil stays
+# a reported gap (no crude production entry).
+#
+# What the energy balance leaves out is listed under `cutoff:` below with the size of the gap
+# against the REF BREF's utility ranges (DESIGN.md D-013): the model's heater fuel and the crude
+# unit's electricity and steam are below those ranges, and the cut-offs say by how much and why.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of the straight-run cuts of crude oil (LPG,
+  naphtha, kerosene, gas oil, vacuum gas oil, vacuum residue) from desalting and atmospheric and
+  vacuum distillation at the concept stage: which inputs, co-products and emissions the units
+  exchange per kg of gas oil, as the first step of the library's refinery chain (hydrotreating-1,
+  fcc-1, hydrocracking-1, catalytic-reforming-1).
+functional_unit: {product: gas-oil, amount: 1, unit: kg, source: "1 kg of straight-run gas oil (240 to 360 degC) to storage, stream S14; every cut is a co-product allocated by energy (D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as hydrotreating-1.
+boundary: cradle-to-gate
+case: design
+year: 2026
+# RER: a generic design on EU sources for its data and comparisons, the location of the Tier 1
+# datasets it superseded. It was GLO only while they were kept beside it (the installer needs
+# distinct locations for datasets of one process with the same products, ADR 0034; D-014).
+location: RER
+technology: "Atmospheric and vacuum distillation of Johan Sverdrup crude, 1000 t/h (8 Mt/a): single-stage electrostatic desalter at 145 degC with 8.5 % v/v wash water, cold and hot preheat trains to 280 degC on pumparounds and hot products, crude heater to 350 degC, atmospheric column at 1 barg with kerosene and gas oil side strippers and three pumparounds, overhead drum, off-gas compressor and naphtha stabiliser, vacuum heater to 400 degC, wet vacuum column at 70 mbar with steam ejectors; natural-gas-fired heaters"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# D-011: the cuts are co-produced fuels and refinery feedstocks, so energy content (LHV) is the
+# physical relationship (hierarchy step 2), the curated rule allocation.refinery-distillation-1 of
+# lci/mappings.yaml, as the Tier 1 datasets and the library's other refining entries.
+allocation:
+  method: energy
+  coproducts: [gas-oil, lpg, naphtha, kerosene, vacuum-gas-oil, vacuum-residue]
+  source: "DESIGN.md D-011: energy (LHV) allocation between the co-produced cuts, the library's rule for refinery products (docs/system-model.md section 2, step 2); IPCC 2006 category defaults per cut, as the Tier 1 datasets"
+  properties:
+    gas-oil: {energy: 43000, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: gas/diesel oil 43.0 TJ/Gg; the category is ASSUMED for the cut"}
+    lpg: {energy: 47300, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: liquefied petroleum gases 47.3 TJ/Gg; the category is ASSUMED for the cut (with the crude's ethane, 8 mol-%)"}
+    naphtha: {energy: 44500, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: naphtha 44.5 TJ/Gg"}
+    kerosene: {energy: 43800, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: other kerosene 43.8 TJ/Gg; the category is ASSUMED for the cut"}
+    vacuum-gas-oil: {energy: 43000, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: refinery feedstocks 43.0 TJ/Gg; the category is ASSUMED for the cut"}
+    vacuum-residue: {energy: 40400, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: residual fuel oil 40.4 TJ/Gg; the category is ASSUMED for the cut"}
+flows:
+  # --- raw materials
+  - key: feed:crude-oil
+    missing: "no crude oil production process in the library and no shared background entry (a reported gap, as in the Tier 1 entry); connect to: crude oil, Norwegian North Sea, at the refinery, per kg (production and transport)"
+    source: "flowsheet stream S1, 1000 t/h of Johan Sverdrup crude as received with 0.2 wt-% water (D-002, D-003, D-005)"
+  - key: feed:water
+    missing: "linked in the Atlas LCI by the shared mapping of water; connect to: process water or stripped sour water as desalter wash water, per kg"
+    source: "flowsheet stream S3, 8.5 % v/v on crude (D-005)"
+  - key: feed:steam
+    missing: "linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure (1000 kPa(a)), at the refinery, per kg"
+    source: "flowsheet streams S11 (atmospheric stripping), S27 (vacuum stripping and coil) and S29 (ejectors), 38.4 kg/t of crude (D-006, D-008)"
+  - key: feed:heater-fuel
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: refinery fuel gas or natural gas, at the heaters, per kg (the library has no refinery fuel gas producer, D-009)"
+    source: "flowsheet streams S35 and S38, the heater fuels from scripts/balance.py (D-009)"
+  - {key: feed:air, free: true, source: "combustion air of the two heaters, streams S36 and S39: taken from nature without burden"}
+  # --- utilities
+  - key: feed:electricity
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 to P8: pumps, off-gas compressor, air cooler fans, desalter transformers (D-010)"
+  - key: product:cooling-water
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q9, Q10, Q11 and Q14 (D-010)"
+  - {key: product:air-cooling, free: true, source: "heat rejected to air by the overhead, product and pumparound air coolers (Q8, Q12); their fan power is in P4 and P8 (D-010)"}
+  # product:gas-oil, lpg, naphtha, kerosene, vacuum-gas-oil and vacuum-residue are the co-products (allocation above, D-011)
+  # --- wastes
+  - key: product:brine
+    treatment: {kind: waste, route: "desalter effluent with the crude's salt, dissolved hydrocarbons and suspended solids, to the refinery's wastewater treatment (SRC-1 section 3.9)"}
+    missing: "linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: refinery wastewater treatment of desalter brine, per kg"
+    source: "flowsheet stream S6, 95 kg/t of crude, inside the REF BREF's 30 to 100 l/t for desalters (SRC-1 section 3.9) (D-005)"
+  - key: product:sour-water
+    treatment: {kind: waste, route: "reflux drum water and ejector condensate with H2S and NH3 (not modelled) to the sour water stripper and wastewater treatment"}
+    missing: "linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg"
+    source: "flowsheet stream S34, 41 kg/t of crude (D-007, D-008)"
+  # --- emissions to air (heater stacks)
+  - {key: product:stack, emission: true, source: "flue gas of F-101 and F-102 (S37, S40) to atmosphere (D-009)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the heater fuel burnt completely, streams S37 and S40 (D-009)"
+  - {key: emission:H2O, free: true, source: "water vapour of the flue gas"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the heaters"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air"}
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "zero in the modelled flue gas (complete combustion); the IPCC default is added by emission_estimates ipcc-ch4-n2o"
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "heater NOx as NO2 (emission_estimates crude-heater-factors and vacuum-heater-factors, D-012)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "heater SO2 (emission_estimates, D-012)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "heater CO (emission_estimates, D-012)"}
+  - {key: emission:PM, missing: "elementary flow to name later: particulate matter (total dust, size not known) to air, high stack; no CAS-based identity in the packaged crosswalk (as ethylene-1); the Tier 1 dataset counted it as PM2.5", source: "heater particulates (emission_estimates, D-012)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "heater N2O (emission_estimates ipcc-ch4-n2o, D-012)"}
+emission_estimates:
+  - id: crude-heater-factors
+    title: Crude heater F-101 (NOx, SO2, CO, particulates per t of crude)
+    method: combustion
+    equipment: [F-101]
+    stream: S1
+    add: true
+    cas: {NOx: "10102-44-0", SO2: "7446-09-5", CO: "630-08-0"}
+    source: "D-012: REF BREF (2015) Table 3.78 (SRC-1), the crude unit of TOTAL Mitteldeutschland, 8 500 000 t/yr of crude, loads the source calculates from permit limit values (yearly average, 3 % O2 dry; its flue gas passes a Wellman-Lord FGD), as the Tier 1 dataset took them; per t of crude, the activity is the crude feed S1"
+    factors:
+      NOx: {value: 0.01181, unit: kg/t, source: "Table 3.78: 100.4 t/yr over 8 500 000 t/yr of crude (the table's kg/t row rounds it to 0.012)"}
+      SO2: {value: 0.00414, unit: kg/t, source: "Table 3.78: 35.2 t/yr over 8 500 000 t/yr (row: 0.004); the model's natural gas carries no sulfur, so this is the source plant's value, an upper bound here"}
+      CO: {value: 0.01181, unit: kg/t, source: "Table 3.78: 100.4 t/yr over 8 500 000 t/yr (row: 0.012)"}
+      PM: {value: 0.000588, unit: kg/t, source: "Table 3.78: 5 t/yr over 8 500 000 t/yr (row: 0.001)"}
+  - id: vacuum-heater-factors
+    title: Vacuum heater F-102 (NOx, SO2, CO, particulates per t of atmospheric residue)
+    method: combustion
+    equipment: [F-102]
+    stream: S15
+    add: true
+    cas: {NOx: "10102-44-0", SO2: "7446-09-5", CO: "630-08-0"}
+    source: "D-012: REF BREF (2015) Table 3.78 (SRC-1), the vacuum unit of TOTAL Mitteldeutschland, 4 500 000 t/yr of atmospheric residue, loads from permit limit values (yearly average, 3 % O2 dry); per t of residue, the activity is the atmospheric residue S15"
+    factors:
+      NOx: {value: 0.01258, unit: kg/t, source: "Table 3.78: 56.6 t/yr over 4 500 000 t/yr of atmospheric residue (row: 0.013)"}
+      SO2: {value: 0.0044, unit: kg/t, source: "Table 3.78: 19.8 t/yr over 4 500 000 t/yr (row: 0.004); the model's fuel carries no sulfur, as above"}
+      CO: {value: 0.01258, unit: kg/t, source: "Table 3.78: 56.6 t/yr over 4 500 000 t/yr (row: 0.013)"}
+      PM: {value: 0.000622, unit: kg/t, source: "Table 3.78: 2.8 t/yr over 4 500 000 t/yr (row: 0.001)"}
+  - id: ipcc-ch4-n2o
+    title: Both heaters (CH4 and N2O per GJ of natural gas)
+    method: combustion
+    equipment: [F-101, F-102]
+    exchange: feed:heater-fuel
+    add: true
+    cas: {N2O: "10024-97-2"}
+    lhv: {value: 50.01, unit: MJ/kg, source: "methane, chemicals/chemicals.yaml (as scripts/balance.py, D-009)"}
+    source: "D-012: IPCC (2006) Guidelines, Vol. 2, chapter 2, Table 2.2 (SRC-5), energy industries, natural gas defaults"
+    factors:
+      CH4: {value: 1.0, unit: g/GJ, source: "IPCC 2006 Vol. 2 Table 2.2: natural gas, 1 kg/TJ (range 0.3 to 3)"}
+      N2O: {value: 0.1, unit: g/GJ, source: "IPCC 2006 Vol. 2 Table 2.2: natural gas, 0.1 kg/TJ (range 0.03 to 0.3)"}
+emission_exclusions:
+  - {id: fugitive-hydrocarbons, method: equipment-leaks, reason: "No P&ID yet: fugitive hydrocarbons from pumps, valves and flanges are not estimated by component count. Their order of magnitude: the REF BREF gives 5 to 190 t/yr for the atmospheric and vacuum units of a refinery of 8.7 Mt/yr (0.6 to 22 g per t of crude; SRC-1 section 3.19, after API 1993); the Tier 1 dataset booked the midpoint, 11 g/t (D-012)."}
+  - {id: ejector-non-condensables, method: non-routine, equipment: [J-101], reason: "The REF BREF gives 50 to 200 kg/h of non-condensables (hydrocarbons and H2S from thermal cracking) from vacuum ejector condensers, sent to the sour fuel gas or a heater (SRC-1 section 3.19); the model has no cracking, so none (D-004, D-012)."}
+  - {id: overhead-h2s-nh3, method: effluent, reason: "H2S and NH3 in the sour water (10 to 200 mg/l and 10 to 300 mg/l in the reflux drum water, SRC-1 section 3.19) and in the overhead gas are not modelled: the assay gives no H2S in the crude and the model no cracking; they go to the sour water stripper (D-012)."}
+  - {id: heater-decoking, method: non-routine, equipment: [F-101, F-102], reason: "Furnace decoking once or twice a year (SRC-1 section 3.19): soot and spent decoking steam not quantified (D-012)."}
+  - {id: relief-and-flare, method: non-routine, reason: "Relief of the column overheads to the flare, start-up and upsets are not modelled at the concept stage (D-012)."}
+consumables:
+  - id: demulsifier
+    title: "Desalter demulsifier (surfactant blend, composition not stated)"
+    unit: t
+    per_year: 60
+    missing: "no background linked yet; connect to: demulsifier for crude desalting (ethoxylated resins or polyglycols), per kg"
+    source: "DESIGN.md D-005: 5 to 10 ppm of demulsifier (SRC-1 section 3.9); the midpoint 7.5 g/t x 8 Mt/a = 60 t/a"
+cutoff:
+  - {id: heater-losses-fouling-margin, title: "Heater fuel beyond the clean design case: heat losses of columns, transfer lines and piping, exchanger fouling, the heaters' margin and the stripping steam's superheat", unit: kWh, per_year: 262000000, reason: "the energy balance is a clean design case without heat losses or fouling: F-101 burns 333 MJ LHV per t of crude, below the REF BREF's 400 to 680 MJ/t for atmospheric units, and F-102 303 MJ per t of atmospheric residue, below its 400 to 800 MJ/t for vacuum units (SRC-1 Table 3.77); the gap to the lower ends is at least 67 MJ/t of crude and 97 MJ/t of residue, 262 GWh/a of fuel at 8 Mt/a (149 GWh/a crude unit plus 113 GWh/a vacuum unit, the amount given here). Against the one plant of Table 3.78 (1138.8 GWh/yr for 8.5 Mt/yr of crude, 482 MJ/t; 639.5 GWh/yr for 4.5 Mt/yr of residue, 512 MJ/t) the gaps are 149 and 209 MJ/t", source: "D-010, D-013"}
+  - {id: crude-unit-other-power, title: "Crude unit electricity not modelled: crude transfer from the tank farm, slop, sour water and wash water pumps, desalter mixing, instruments and lighting", unit: kWh, per_year: 7100000, reason: "the crude unit's modelled drives draw 3.11 kWh per t of crude (P1 to P6), below the REF BREF's 4 to 6 kWh/t (SRC-1 Table 3.77); the gap to the lower end is at least 0.89 kWh/t, 7.1 GWh/a at 8 Mt/a (the amount given). The vacuum unit's 2.0 kWh per t of residue is inside the REF BREF's 1.5 to 4.5 kWh/t", source: "D-010, D-013"}
+  - {id: crude-unit-other-steam, title: "Crude unit steam not modelled: tracing, atomising and purge steam, steam to the overhead system", unit: kg, per_year: 45600000, reason: "the modelled stripping steam is 19.3 kg per t of crude (PRELIM's ratios, SRC-4), below the REF BREF's 25 to 30 kg/t of steam consumed by atmospheric units (SRC-1 Table 3.77); the gap to the lower end is at least 5.7 kg/t, 45 600 t/a at 8 Mt/a (the amount given). The vacuum unit's 36.2 kg per t of residue is inside the REF BREF's 20 to 60 kg/t", source: "D-006, D-013"}
+  - {id: overhead-corrosion-chemicals, title: "Caustic after the desalter, neutralising amine or ammonia and filming inhibitor in the overheads", unit: kg, reason: "named by the REF BREF (sections 2.9, 3.19) and core's crude unit skill, not quantified in the sources read; no amount", source: "D-005, D-012, TODO a sourced dose"}
+  - {id: column-cleanout-sludge, title: "Oily sludge from cleaning out the columns, to hazardous waste treatment", direction: output, unit: kg, per_year: 4410000, reason: "the REF BREF gives 6.3 to 20 t/day for a crude unit of 8.7 Mt/yr (SRC-1 section 3.19); the midpoint at 365 days scaled to 8 Mt/a, 4410 t/a, 0.55 kg per t of crude, 0.05 % of the input mass; composition not stated, its treatment not modelled", source: "D-012"}
+  - {id: desalter-sludge, title: "Oily desalter sludge from clean-outs, to hazardous waste treatment", direction: output, unit: kg, per_year: 780000, reason: "the REF BREF gives 60 to 1500 t/yr of oily sludge from desalter clean-outs, depending on throughput and solids capture (SRC-1 section 3.9); the midpoint 780 t/a, 0.1 kg per t of crude; its treatment not modelled", source: "D-005, D-012"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 30 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products, as the Tier 1 datasets
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU refinery crude and vacuum unit, not a site; utilities and heater emissions compared with the REF BREF data collection"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), Tier 1 to Tier 2 upgrade of refinery-distillation-1, unreviewed"

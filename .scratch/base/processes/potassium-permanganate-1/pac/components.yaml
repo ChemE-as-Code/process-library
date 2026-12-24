@@ -1,0 +1,90 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:99f2318d6d410982423f229cccf5241968742321ca05f285519caccb11921a8f
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Potassium permanganate from MnO2 ore (DESIGN.md D-001). Dissolved salts are carried as neutral
+# molecules (KOH, K2MnO4, KMnO4, K2SiO3 in water): an inventory basis, not a speciation; core
+# does not speciate KOH-manganate liquors (DESIGN.md D-010). KMnO4 is one component
+# whether dissolved or crystalline: the crystal/liquor split is in the stream titles and in
+# scripts/kmno4_balance.py (the crystalliser model of core refuses several solutes, D-007).
+# The ore gangue is represented by Fe2O3 and SiO2 (D-003). Molar masses from IUPAC 2021 standard
+# atomic weights; CAS numbers from PubChem.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: potassium_hydroxide
+    Label: Potassium hydroxide
+    CASRegistryNumber: 1310-58-3
+    MolecularFormula: KOH
+    MolecularWeight: {value: 56.105, unit: kg/kmol}
+  - id: mno2
+    Label: Manganese dioxide (pyrolusite ore mineral)
+    CASRegistryNumber: 1313-13-9
+    MolecularFormula: MnO2
+    MolecularWeight: {value: 86.936, unit: kg/kmol}
+  - id: potassium_manganate
+    Label: Potassium manganate
+    CASRegistryNumber: 10294-64-1
+    MolecularFormula: K2MnO4
+    MolecularWeight: {value: 197.130, unit: kg/kmol}
+  - id: potassium_permanganate
+    Label: Potassium permanganate
+    CASRegistryNumber: 7722-64-7
+    MolecularFormula: KMnO4
+    MolecularWeight: {value: 158.032, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen_with_argon_of_the_air
+    Label: Nitrogen (with argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: iron_iii_oxide_ore_gangue
+    Label: Iron(III) oxide (ore gangue)
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: sio2
+    Label: 'Silica (ore gangue, stands for all acid-insoluble gangue)'
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.084, unit: kg/kmol}
+  - id: potassium_silicate_dissolved
+    Label: Potassium silicate (dissolved)
+    CASRegistryNumber: 10006-28-7
+    MolecularFormula: K2SiO3
+    MolecularWeight: {value: 154.278, unit: kg/kmol}
+  - id: calcium_hydroxide_hydrated_lime
+    Label: Calcium hydroxide (hydrated lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: Ca(OH)2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: calcium_silicate_precipitated
+    Label: Calcium silicate (precipitated)
+    CASRegistryNumber: 1344-95-2
+    MolecularFormula: CaSiO3
+    MolecularWeight: {value: 116.160, unit: kg/kmol}

@@ -1,0 +1,1032 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Crude steel by the integrated route: sinter plant, blast furnace with hot stoves, basic oxygen
+# furnace (BOF) with gas recovery, secondary metallurgy and continuous casting, and the works'
+# power plant that burns the surplus process gases (DESIGN.md D-001 to D-003). Coke and pellets
+# are bought (D-002). Where the values come from:
+# - ores, pellets, fluxes, coke and injection coal are stated compositions (D-004); their flows,
+#   the blast, the oxygen, the scrap and the converter's additions are solved by core's design
+#   specifications (`specs:`, core ADR 0070) for sourced rates per t of hot metal, sinter or
+#   liquid steel (Iron and Steel BREF, EUR 25521 EN, SRC-1) and for the hot metal's carbon;
+# - the conversion steps follow process/reactions.yaml (D-005 to D-008); conversions marked L-4
+#   are set by hand to a sourced or ASSUMED target; the separators' splits (`recovery:`) send
+#   metal, slag and gas apart;
+# - the BF gas burnt in the hot stoves (spec stove-gas) and every energy stream come from
+#   scripts/balance.py (D-009, D-010), iterated with `cheme process propagate --fill` until both
+#   agree; the reacting steps carry no duty from core (L-1, process/simulation.yaml);
+# - temperatures are the BREF's where it gives them, else ASSUMED.
+# Batch operation (BOF heats, BF casts, stove cycles) is averaged over the year (D-003).
+schema: cheme/process/v1
+kind: flowsheet
+title: Crude steel, integrated works (sinter plant, blast furnace, basic oxygen furnace, process-gas power plant), 500 t/h of liquid steel
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 500 t/h of crude (liquid) steel cast into slabs, 8000 h/a (4.0 Mt/a), one blast furnace and its converters, year averages (D-002, D-003)"
+    default: true
+    capacity: 500 t/h crude steel
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a plant claim; the hot metal (about 10 kt/d) is inside the BREF's 0.5 to 5.5 Mt/a per blast furnace (SRC-1 section 6.1.3)"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  # ---------------------------------------------------------------- rate and burden
+  - id: rate
+    vary: {stream: S1, initial: 460000}
+    target: {stream: S35, quantity: flow, value: 500000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 500 t/h of crude steel (ASSUMED basis); the ore fines to the sinter plant set the works' rate"
+  - id: pellets
+    vary: {stream: S9, initial: 150000}
+    target: {stream: S9, quantity: ratio, basis: mass, per: {stream: S7}, value: 0.32904}
+    provenance: given
+    source: "Iron and Steel BREF (SRC-1) Table 6.1, EU blast furnaces 2004, weighted averages: pellets 358 and sinter 1088 kg/t HM; 358/1088 (D-004)"
+  - id: lump-ore
+    vary: {stream: S10, initial: 76000}
+    target: {stream: S10, quantity: ratio, basis: mass, per: {stream: S7}, value: 0.16544}
+    provenance: given
+    source: "SRC-1 Table 6.1 weighted averages: iron ore (lump) 180 and sinter 1088 kg/t HM; 180/1088 (D-004)"
+  # ---------------------------------------------------------------- blast furnace reductants and blast
+  - id: coke
+    vary: {stream: S11, initial: 130000}
+    target: {stream: S11, quantity: ratio, basis: mass, per: {stream: S19}, value: 0.310}
+    provenance: given
+    source: "SRC-1 Table 6.25, typical pulverised coal injection: residual coke rate 310 kg/t HM, dry (D-006)"
+  - id: pci
+    vary: {stream: S12, initial: 71000}
+    target: {stream: S12, quantity: ratio, basis: mass, per: {stream: S19}, value: 0.170}
+    provenance: assumed
+    source: "D-006: 170 kg coal/t HM, inside SRC-1 Table 6.25's typical injection rate of 150 to 180 kg/t HM (our choice); coke plus coal 480 kg/t HM against the BREF's EU reducing agent demand of 453 to 514 kg/t HM in 2002 (section 6.2.2.4)"
+  - id: blast-oxygen
+    vary: {stream: S15, initial: 22800}
+    target: {stream: S15, quantity: ratio, basis: mass, per: {stream: S19}, value: 0.0544}
+    provenance: given
+    source: "SRC-1 Table 6.1: oxygen injected at the tuyeres, weighted average 54.4 kg/t HM (D-006)"
+  - id: blast
+    vary: {stream: S13, initial: 465000}
+    target: {stream: S19, component: C, quantity: fraction, basis: mass, value: 0.045}
+    provenance: assumed
+    source: "D-006: hot metal with 4.5 wt% carbon (ASSUMED; SRC-1 p. 11 gives approximately 4 %); the cold blast is the air that gasifies the carbon not dissolved in the metal"
+  - id: stove-gas
+    vary: {node: GS, port: hs, initial: 0.37, high: 0.9}
+    target: {stream: S22, quantity: flow, value: 356500, unit: kg/h}
+    provenance: assumed
+    source: "scripts/balance.py: D-009: the BF gas whose heat, at the stoves' ASSUMED 80 % efficiency, heats the cold blast to 1200 C"
+  - id: stove-air
+    vary: {stream: S23, initial: 350000}
+    target: {stream: S24, component: O2, quantity: fraction, basis: mole, value: 0.01}
+    provenance: assumed
+    source: "D-009: 1 vol% O2 in the stove flue gas (ASSUMED, near-stoichiometric firing of lean gas)"
+  - id: basicity
+    vary: {stream: S2, initial: 55000}
+    target: {stream: S20, component: CAO, quantity: ratio, basis: mass, per: {stream: S20, component: SIO2}, value: 1.15}
+    provenance: given
+    source: "SRC-1 Table 6.15: CaO/SiO2 1.1 to 1.2 for blast furnace slag of basicity above 1.0; 1.15 the midpoint (our choice). The flux goes to the sinter plant (fluxed sinter, D-005)"
+  # ---------------------------------------------------------------- sinter plant
+  - id: breeze
+    vary: {stream: S3, initial: 20700}
+    target: {stream: S3, quantity: ratio, basis: mass, per: {stream: S7}, value: 0.04527}
+    provenance: given
+    source: "SRC-1 Table 3.2: solid fuel 1276.6 MJ/t sinter (EU-25 average 2004) taken as coke breeze at the IPCC NCV of coke, 28.2 MJ/kg (SRC-3): 45.27 kg/t sinter, our arithmetic (D-005)"
+  - id: ignition-gas
+    vary: {stream: S4, initial: 610}
+    target: {stream: S4, quantity: ratio, basis: mass, per: {stream: S7}, value: 0.0013397}
+    provenance: given
+    source: "SRC-1 Table 3.2: gaseous fuels (COG, BF gas, natural gas) 67.0 MJ/t sinter, taken as natural gas at methane's LHV 50.01 MJ/kg: 1.34 kg/t sinter, our arithmetic (D-005)"
+  - id: sinter-air
+    vary: {stream: S5, initial: 1240000}
+    target: {stream: S8, quantity: ratio, basis: mass, per: {stream: S7}, value: 2.7114}
+    provenance: given
+    source: "SRC-1 Table 3.4 note 1: waste gas 2100 Nm3/t sinter on average (1500 to 2500); the mass ratio is that volume at the waste gas's density from scripts/balance.py (D-005)"
+  # ---------------------------------------------------------------- converter, secondary metallurgy, casting
+  - id: scrap
+    vary: {stream: S26, initial: 95000}
+    target: {stream: S26, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.190}
+    provenance: given
+    source: "SRC-1 section 7.1.3: usually approximately 190 kg/t LS is scrap (D-008)"
+  - id: lime
+    vary: {stream: S27, initial: 24250}
+    target: {stream: S27, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.0485}
+    provenance: given
+    source: "SRC-1 Table 7.3: lime 30 to 67 kg/t LS; 48.5 the midpoint (our choice), as the Tier 1 dataset (D-008)"
+  - id: bof-oxygen
+    vary: {stream: S28, initial: 39000}
+    target: {stream: S33, component: C, quantity: fraction, basis: mass, value: 0.0005}
+    provenance: assumed
+    source: "D-008: steel tapped with 0.05 wt% carbon (ASSUMED; SRC-1 p. 11: lowered to less than 1 %); the blown oxygen is what the converter's reactions need"
+  - id: stir-nitrogen
+    vary: {stream: S29, initial: 6400}
+    target: {stream: S29, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.012817}
+    provenance: given
+    source: "SRC-1 Table 7.3: nitrogen 2.3 to 18.2 m3/t LS; 10.25 the midpoint (our choice), read as Nm3 at 1.2504 kg/Nm3 (D-008)"
+  - id: stir-argon
+    vary: {stream: S30, initial: 736}
+    target: {stream: S30, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.0014718}
+    provenance: given
+    source: "SRC-1 Table 7.3: argon 0.55 to 1.1 m3/t LS; 0.825 the midpoint (our choice), read as Nm3 at 1.784 kg/Nm3 (D-008)"
+  - id: alloys
+    vary: {stream: S34, initial: 8575}
+    target: {stream: S34, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.01715}
+    provenance: given
+    source: "SRC-1 Table 7.3: alloys 1.3 to 33 kg/t LS; 17.15 the midpoint (our choice) (D-008)"
+  - id: ladle-gas
+    vary: {stream: S42, initial: 3870}
+    target: {stream: S42, quantity: ratio, basis: mass, per: {stream: S35}, value: 0.0077385}
+    provenance: given
+    source: "SRC-1 Table 7.3: natural gas 44 to 730 MJ/t LS; 387 the midpoint (our choice), at methane's LHV 50.01 MJ/kg: 7.74 kg/t LS (D-008)"
+  - id: ladle-air
+    vary: {stream: S43, initial: 70000}
+    target: {stream: S44, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-008: 3 vol% O2 in the ladle heaters' flue gas (ASSUMED)"
+  - id: flare-air
+    vary: {stream: S40, initial: 50000}
+    target: {stream: S41, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-007: 3 vol% O2 after the BOF gas flare (ASSUMED)"
+  # ---------------------------------------------------------------- power plant
+  - id: boiler-air
+    vary: {stream: S46, initial: 700000}
+    target: {stream: S47, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-010: 3 vol% O2 in the boiler's flue gas (ASSUMED)"
+
+feeds:
+  - {id: ORE, title: "Iron ore fines (sinter feed), as received", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LST, title: "Limestone (sinter flux)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: BRZ, title: "Coke breeze (sinter fuel), dry", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NGS, title: "Natural gas to the sinter ignition hood", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SAIR, title: "Air drawn through the sinter bed (waste gas fans)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PEL, title: "Iron ore pellets (bought)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LUMP, title: "Lump iron ore", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COKE, title: "Metallurgical coke (bought or from the works' coke ovens), dry", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PCI, title: "Pulverised injection coal", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: BAIR, title: "Cold blast air (turbo blower)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OXB, title: "Oxygen enriching the blast (air separation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: STAIR, title: "Combustion air of the hot stoves", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SCRAP, title: "Steel scrap to the converter", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LIME, title: "Quicklime (converter flux)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OXS, title: "Oxygen blown by the converter lance (air separation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: GAN, title: "Nitrogen for bottom stirring (air separation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ARG, title: "Argon for bottom stirring and ladle treatment", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALLOY, title: "Ferroalloys (secondary metallurgy)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NGL, title: "Natural gas to the ladle and tundish preheaters", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LAIR, title: "Combustion air of the ladle preheaters", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FAIR, title: "Air to the BOF gas flare", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAIR, title: "Combustion air of the power plant boiler", category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: STEEL, title: "Crude steel, cast slabs (product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: BFS, title: "Granulated blast furnace slag, sold to cement making", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: BOFS, title: "BOF slag, sold as aggregate", category: by_product, ports: [{id: in, direction: in}]}
+  - id: ELEC
+    title: Net electricity exported to the grid (generation less the works' own use)
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: in, direction: in, kind: energy}]
+  - {id: STKS, title: "Sinter strand waste gas to the stack (after the ESP)", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STKH, title: "Hot stove flue gas to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STKF, title: "BOF gas flare stack", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STKL, title: "Ladle preheater flue gas", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STKP, title: "Power plant boiler stack", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: SP
+    title: Sinter plant (mixing, strand with ignition hood, cooler and screen, waste gas ESP)
+    class: Agglomerating
+    ports:
+      - {id: ore, direction: in}
+      - {id: lst, direction: in}
+      - {id: brz, direction: in}
+      - {id: ngs, direction: in}
+      - {id: air, direction: in}
+      - {id: sinter, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: HS
+    title: Hot stoves (three or four regenerators per furnace, fired with BF gas)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: bair, direction: in}
+      - {id: gas, direction: in}
+      - {id: stair, direction: in}
+      - {id: blast, direction: out}
+      - {id: flue, direction: out}
+  - id: BF
+    title: Blast furnace with cast house and top gas cleaning
+    class: ReactingChemicals
+    ports:
+      - {id: sinter, direction: in}
+      - {id: pel, direction: in}
+      - {id: lump, direction: in}
+      - {id: coke, direction: in}
+      - {id: pci, direction: in}
+      - {id: blast, direction: in}
+      - {id: oxb, direction: in}
+      - {id: hm, direction: out}
+      - {id: slag, direction: out}
+      - {id: hsg, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: BOS
+    title: Basic oxygen steel plant (converter, gas cleaning, secondary metallurgy, continuous casting, ladle preheating)
+    class: ReactingChemicals
+    ports:
+      - {id: hm, direction: in}
+      - {id: scrap, direction: in}
+      - {id: lime, direction: in}
+      - {id: oxs, direction: in}
+      - {id: gan, direction: in}
+      - {id: ar, direction: in}
+      - {id: alloy, direction: in}
+      - {id: ngl, direction: in}
+      - {id: lair, direction: in}
+      - {id: steel, direction: out}
+      - {id: slag, direction: out}
+      - {id: gas, direction: out}
+      - {id: flr, direction: out}
+      - {id: lflue, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: FL
+    title: BOF gas flare
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: fair, direction: in}
+      - {id: flare, direction: out}
+  - id: PWR
+    title: Gas holders and the works' power plant (boiler, steam turbine, electrical bus)
+    class: ReactingChemicals
+    ports:
+      - {id: bfg, direction: in}
+      - {id: bofg, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+      - {id: pws, direction: out, kind: energy}
+      - {id: pwb, direction: out, kind: energy}
+      - {id: pwo, direction: out, kind: energy}
+      - {id: exp, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- sinter plant (D-005)
+  - id: SN1
+    block: SP
+    title: Sinter strand (ignition hood, coke breeze burnt, flux calcined, moisture driven off)
+    class: ReactingChemicals
+    reactions: [CCO2, CCOS, CH4OX, CALC, MCALC]
+    conversion: {CCO2: 0.754, CCOS: 0.246, CH4OX: 1.0, CALC: 1.0, MCALC: 1.0}   # CCOS set by hand to the BREF's midpoint CO of 22.9 kg/t sinter (L-4)
+    ports:
+      - {id: ore, direction: in, delegates: ore}
+      - {id: lst, direction: in, delegates: lst}
+      - {id: brz, direction: in, delegates: brz}
+      - {id: ngs, direction: in, delegates: ngs}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: SN2
+    block: SP
+    title: Sinter cooler and screen; waste gas through the ESP to the stack
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        sinter: {FE2O3: 1.0, FEO: 1.0, SIO2: 1.0, AL2O3: 1.0, CAO: 1.0, MGO: 1.0, CACO3: 1.0, MGCO3: 1.0, C: 1.0}
+      provenance: assumed
+      source: "D-005: every solid leaves as sinter; the return fines circulate inside the plant and the stack dust is an LCI estimate (lca/lca.yaml), ASSUMED"
+    ports:
+      - {id: in, direction: in}
+      - {id: sinter, direction: out, delegates: sinter}
+      - {id: gas, direction: out, delegates: gas}
+  # ---------------------------------------------------------------- hot stoves (D-009)
+  - id: HSA
+    block: HS
+    title: Hot stoves, blast side (cold blast heated on the hot checker bricks)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in, delegates: bair}
+      - {id: out, direction: out, delegates: blast}
+      - {id: q, direction: in, kind: energy}
+  - id: HSB
+    block: HS
+    title: Hot stoves, combustion side (BF gas burnt to heat the checker bricks)
+    class: ReactingChemicals
+    reactions: [COOX, H2OX]
+    conversion: {COOX: 1.0, H2OX: 1.0}
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: air, direction: in, delegates: stair}
+      - {id: out, direction: out, delegates: flue}
+      - {id: q, direction: out, kind: energy}
+  # ---------------------------------------------------------------- blast furnace (D-006)
+  - id: BF1
+    block: BF
+    title: "Blast furnace, tuyeres and raceway: carbon gasified to CO by the blast and the coal's oxygen"
+    class: ReactingChemicals
+    reactions: [RACE]
+    conversion: {RACE: 1.0}
+    ports:
+      - {id: sinter, direction: in, delegates: sinter}
+      - {id: pel, direction: in, delegates: pel}
+      - {id: lump, direction: in, delegates: lump}
+      - {id: coke, direction: in, delegates: coke}
+      - {id: pci, direction: in, delegates: pci}
+      - {id: blast, direction: in, delegates: blast}
+      - {id: oxb, direction: in, delegates: oxb}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: BF2
+    block: BF
+    title: "Blast furnace, shaft: indirect reduction of the hematite by CO and hydrogen"
+    class: ReactingChemicals
+    reactions: [HRED, IRED]
+    conversion: {HRED: 0.40, IRED: 0.60}   # IRED set by hand to the top gas of D-006 (L-4)
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: BF3
+    block: BF
+    title: "Blast furnace, bosh and hearth: direct reduction, silicon to the metal, iron to the slag"
+    class: ReactingChemicals
+    reactions: [DRED, FEOS, SIRED]
+    conversion: {DRED: 0.997, FEOS: 0.003, SIRED: 0.1064}   # FEOS and SIRED set by hand to slag FeO and hot metal Si (L-4)
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: BF4
+    block: BF
+    title: Hearth and cast house (hot metal and slag tapped and separated; top gas leaves the throat)
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        hm: {FE: 1.0, C: 1.0, SI: 1.0}
+        slag: {FE2O3: 1.0, FEO: 1.0, SIO2: 1.0, AL2O3: 1.0, CAO: 1.0, MGO: 1.0, CACO3: 1.0, MGCO3: 1.0}
+      provenance: assumed
+      source: "D-006: metal, slag and gas leave apart; the top gas dust and sludge (3.4 to 18 and 2 to 22 kg/t HM, SRC-1 Table 6.2) are not carried, ASSUMED returned to the sinter plant (L-2)"
+    ports:
+      - {id: in, direction: in}
+      - {id: hm, direction: out, delegates: hm}
+      - {id: slag, direction: out, delegates: slag}
+      - {id: gas, direction: out}
+  - id: GS
+    block: BF
+    title: Top gas cleaning (dust catcher, scrubber) and BF gas distribution to the stoves and the works
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: hs, direction: out, delegates: hsg}
+      - {id: exp, direction: out, delegates: gas}
+  # ---------------------------------------------------------------- converter (D-008)
+  - id: BOF1
+    block: BOS
+    title: "Converter, start of the blow: silicon and some iron oxidised, lime dissolved in the slag"
+    class: ReactingChemicals
+    reactions: [SIOX, FEOX, CALC]
+    conversion: {SIOX: 1.0, FEOX: 0.0125, CALC: 1.0}   # FEOX set by hand to 22 wt% FeO in the slag (L-4)
+    ports:
+      - {id: hm, direction: in, delegates: hm}
+      - {id: scrap, direction: in, delegates: scrap}
+      - {id: lime, direction: in, delegates: lime}
+      - {id: oxs, direction: in, delegates: oxs}
+      - {id: gan, direction: in, delegates: gan}
+      - {id: ar, direction: in, delegates: ar}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: BOF2
+    block: BOS
+    title: "Converter, main blow: decarburisation to CO and CO2"
+    class: ReactingChemicals
+    reactions: [DCO, DCO2]
+    conversion: {DCO: 0.6907, DCO2: 0.3093}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: BOF3
+    block: BOS
+    title: Converter tapping (steel to the ladle, slag to the slag pot, gas under the skirt)
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        steel: {FE: 1.0, C: 1.0, SI: 1.0}
+        slag: {FE2O3: 1.0, FEO: 1.0, SIO2: 1.0, AL2O3: 1.0, CAO: 1.0, MGO: 1.0, CACO3: 1.0, MGCO3: 1.0}
+      provenance: assumed
+      source: "D-008: metal, slag and gas leave apart; spittings, dusts and sludge (SRC-1 Table 7.3) not carried (L-2)"
+    ports:
+      - {id: in, direction: in}
+      - {id: steel, direction: out}
+      - {id: slag, direction: out, delegates: slag}
+      - {id: gas, direction: out}
+  - id: GSB
+    block: BOS
+    title: BOF gas cleaning (venturi scrubber) and switch-over to the gas holder or the flare
+    class: SplittingMaterial
+    split: {rec: 0.80}   # ASSUMED share recovered (D-007)
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out, delegates: gas}
+      - {id: flr, direction: out, delegates: flr}
+  - id: FLR
+    block: FL
+    title: BOF gas flare (gas of the start and end of each blow)
+    class: ReactingChemicals
+    reactions: [COOX]
+    conversion: {COOX: 1.0}
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: air, direction: in, delegates: fair}
+      - {id: out, direction: out, delegates: flare}
+  - id: SM
+    block: BOS
+    title: Secondary metallurgy (alloying in the ladle) and continuous casting
+    class: Mixing
+    ports:
+      - {id: steel, direction: in}
+      - {id: alloy, direction: in, delegates: alloy}
+      - {id: out, direction: out, delegates: steel}
+  - id: LH
+    block: BOS
+    title: Ladle and tundish preheating burners
+    class: ReactingChemicals
+    reactions: [CH4OX]
+    conversion: {CH4OX: 1.0}
+    ports:
+      - {id: ng, direction: in, delegates: ngl}
+      - {id: air, direction: in, delegates: lair}
+      - {id: out, direction: out, delegates: lflue}
+  # ---------------------------------------------------------------- gas holders and power plant (D-010)
+  - id: GM
+    block: PWR
+    title: Gas holders and mixed gas network (surplus BF gas and recovered BOF gas)
+    class: Mixing
+    ports:
+      - {id: bfg, direction: in, delegates: bfg}
+      - {id: bofg, direction: in, delegates: bofg}
+      - {id: out, direction: out}
+  - id: PP
+    block: PWR
+    title: Power plant boiler burning the process gases, with steam turbine and generator
+    class: ReactingChemicals
+    reactions: [COOX, H2OX]
+    conversion: {COOX: 1.0, H2OX: 1.0}
+    ports:
+      - {id: gas, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+      - {id: gen, direction: out, kind: energy}
+  - id: BUS
+    block: PWR
+    title: Electrical bus (the works' own use; the rest exported)
+    class: ProcessStep
+    symbol: box
+    ports:
+      - {id: gen, direction: in, kind: energy}
+      - {id: pws, direction: out, kind: energy, delegates: pws}
+      - {id: pwb, direction: out, kind: energy, delegates: pwb}
+      - {id: pwo, direction: out, kind: energy, delegates: pwo}
+      - {id: exp, direction: out, kind: energy, delegates: exp}
+
+streams:
+  # ---------------------------------------------------------------- sinter plant
+  - id: S1
+    title: Iron ore fines (sinter feed)
+    from: ORE.out
+    to: SN1.ore
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE2O3: 0.84444, SIO2: 0.04836, AL2O3: 0.0186, CAO: 0.00186, MGO: 0.00186, H2O: 0.08488}, provenance: assumed, source: "D-004: hematite fines of 63.5 wt% Fe dry (Fe2O3 90.8, SiO2 5.2, Al2O3 2.0, CaO 0.2, MgO 0.2, combined water 1.6 wt%, ASSUMED typical of traded sinter feed) with 7 wt% moisture as received (ASSUMED)"}
+        flow: {value: 440257.0, provenance: calculated, source: 'cheme process propagate: spec rate (S35 flow kg/h 500000)', fingerprint: 6a0f204544e9a09a}
+  - id: S2
+    title: Limestone (sinter flux)
+    from: LST.out
+    to: SN1.lst
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.953602, MGCO3: 0.018656, SIO2: 0.004214, AL2O3: 0.002646, FE2O3: 0.000882, H2O: 0.02}, provenance: assumed, source: "D-004: the EU limestone of lime-1's kiln feed (its stream S1: CLM BREF Table 6.29 as minerals, 2 wt% moisture), ASSUMED for the sinter flux"}
+        flow: {value: 72472.2, provenance: calculated, source: 'cheme process propagate: spec basicity (S20 CAO per S20 SIO2 (mass) 1.15)', fingerprint: 6a0f204544e9a09a}
+  - id: S3
+    title: Coke breeze (sinter fuel)
+    from: BRZ.out
+    to: SN1.brz
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.880, SIO2: 0.066, AL2O3: 0.0324, FE2O3: 0.0144, CAO: 0.0036, MGO: 0.0036}, provenance: assumed, source: "D-004: dry coke, C 88.0 wt% and ash 12.0 wt% (SRC-1 Table 3.1: C 82.0 to 88.1, ash 10 to 15 wt% of coke breeze); ash of SiO2 55, Al2O3 27, Fe2O3 12, CaO 3 % (inside the same table's ranges) and MgO 3 % for its other constituents (ASSUMED); its H, N and S not carried"}
+        flow: {value: 20155.8, provenance: calculated, source: 'cheme process propagate: spec breeze (S3 per S7 (mass) 0.04527)', fingerprint: 6a0f204544e9a09a}
+  - id: S4
+    title: Natural gas to the ignition hood
+    from: NGS.out
+    to: SN1.ngs
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 300, provenance: assumed, source: "works gas network (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "natural gas taken as methane (library convention)"}
+        flow: {value: 596.482, provenance: calculated, source: 'cheme process propagate: spec ignition-gas (S4 per S7 (mass) 0.0013397)', fingerprint: 6a0f204544e9a09a}
+  - id: S5
+    title: Air drawn through the sinter bed
+    from: SAIR.out
+    to: SN1.air
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric; the waste gas fans' suction is in the sinter plant's electricity"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934) normalised without its CO2, as lime-1"}
+        flow: {value: 1118970.0, provenance: calculated, source: 'cheme process propagate: spec sinter-air (S8 per S7 (mass) 2.7114)', fingerprint: 6a0f204544e9a09a}
+  - id: S6
+    title: Sinter strand discharge (sinter and waste gas)
+    from: SN1.out
+    to: SN2.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0514841, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.00843026, AL2O3: 0.00195741, CAO: 0.0156065, MGO: 0.000842933, CACO3: 0.0, MGCO3: 0.0, CO: 0.00802589, CO2: 0.0410306, H2: 0.0, H2O: 0.0492485, N2: 0.666777, O2: 0.148621, AR: 0.00797546, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor SN1 from S1 S2 S3 S4 S5', fingerprint: ed78bf88fe58fdc6}
+        flow: {value: 1652450.0, provenance: calculated, source: 'cheme process propagate: reactor SN1 from S1 S2 S3 S4 S5', fingerprint: 32e829b1ade258bc}
+  - id: S7
+    title: Sinter to the blast furnace
+    from: SN2.sinter
+    to: BF1.sinter
+    template: works
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: cooled sinter at 50 C (ASSUMED)"}
+        flow: {value: 445235.0, provenance: calculated, source: 'cheme process propagate: separator SN2 from S6', fingerprint: 9837031b68dadaf9}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.657346, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.107637, AL2O3: 0.0249921, CAO: 0.199263, MGO: 0.0107625, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SN2 from S6', fingerprint: 9837031b68dadaf9}
+  - id: S8
+    title: Sinter strand waste gas to the stack
+    from: SN2.gas
+    to: STKS.in
+    template: works
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005: waste gas at about 120 C after the ESP (ASSUMED)"}
+        flow: {value: 1207220.0, provenance: calculated, source: 'cheme process propagate: separator SN2 from S6', fingerprint: 9837031b68dadaf9}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.00870791, CO2: 0.0445173, H2: 0.0, H2O: 0.0534335, N2: 0.723438, O2: 0.16125, AR: 0.00865319, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SN2 from S6', fingerprint: 9837031b68dadaf9}
+  # ---------------------------------------------------------------- blast furnace feeds
+  - id: S9
+    title: Pellets to the blast furnace
+    from: PEL.out
+    to: BF1.pel
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE2O3: 0.934164, SIO2: 0.02475, AL2O3: 0.00594, CAO: 0.0198, MGO: 0.005346, H2O: 0.01}, provenance: assumed, source: "D-004: fluxed blast furnace pellets of 66.0 wt% Fe dry (Fe2O3 94.36, SiO2 2.5, Al2O3 0.6, CaO 2.0, MgO 0.54 wt%, ASSUMED typical) with 1 wt% moisture (ASSUMED)"}
+        flow: {value: 146500.0, provenance: calculated, source: 'cheme process propagate: spec pellets (S9 per S7 (mass) 0.32904)', fingerprint: 6a0f204544e9a09a}
+  - id: S10
+    title: Lump ore to the blast furnace
+    from: LUMP.out
+    to: BF1.lump
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE2O3: 0.88076, SIO2: 0.05044, AL2O3: 0.0194, CAO: 0.00194, MGO: 0.00194, H2O: 0.04552}, provenance: assumed, source: "D-004: the dry composition of the ore fines (S1) with 3 wt% moisture (ASSUMED)"}
+        flow: {value: 73659.8, provenance: calculated, source: 'cheme process propagate: spec lump-ore (S10 per S7 (mass) 0.16544)', fingerprint: 6a0f204544e9a09a}
+  - id: S11
+    title: Coke to the blast furnace
+    from: COKE.out
+    to: BF1.coke
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.880, SIO2: 0.066, AL2O3: 0.0324, FE2O3: 0.0144, CAO: 0.0036, MGO: 0.0036}, provenance: assumed, source: "D-004: dry coke of the coke breeze's analysis (S3); the BREF's coke rates count dry coke (SRC-1 Table 6.25)"}
+        flow: {value: 131364.0, provenance: calculated, source: 'cheme process propagate: spec coke (S11 per S19 (mass) 0.31)', fingerprint: 6a0f204544e9a09a}
+  - id: S12
+    title: Injection coal to the tuyeres
+    from: PCI.out
+    to: BF1.pci
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 500, provenance: assumed, source: "pneumatic injection above the blast pressure (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {C: 0.800, H2: 0.045, O2: 0.050, N2: 0.015, H2O: 0.010, SIO2: 0.045, AL2O3: 0.025, FE2O3: 0.006, CAO: 0.003, MGO: 0.001}, provenance: assumed, source: "D-004: a low-volatile bituminous injection coal by its ultimate analysis, C 80.0, H 4.5, O 5.0, N 1.5, moisture 1.0, ash 8.0 wt% (ASSUMED typical, open input); its sulfur not carried"}
+        flow: {value: 72038.1, provenance: calculated, source: 'cheme process propagate: spec pci (S12 per S19 (mass) 0.17)', fingerprint: 6a0f204544e9a09a}
+  - id: S13
+    title: Cold blast
+    from: BAIR.out
+    to: HSA.in
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient; the blower's compression heat is neglected (ASSUMED)"}
+        pressure: {value: 450, provenance: assumed, source: "D-006: blast pressure about 4.5 bar(a) (ASSUMED, for a top pressure inside the BREF's 0.25 to 2.5 bar gauge, section 6.1.2)"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976, as S5"}
+        flow: {value: 507236.0, provenance: calculated, source: 'cheme process propagate: spec blast (S19 C mass fraction 0.045)', fingerprint: 6a0f204544e9a09a}
+  - id: S14
+    title: Hot blast to the tuyeres
+    from: HSA.out
+    to: BF1.blast
+    template: works
+    state:
+      design:
+        temperature: {value: 1473.15, provenance: assumed, source: "D-006: hot blast at 1200 C, inside the BREF's 900 to 1350 C (SRC-1 section 6.1.4), ASSUMED"}
+        pressure: {value: 440, provenance: assumed, source: "D-006: the blast pressure less the stoves' pressure drop (ASSUMED)"}
+        flow: {value: 507236.0, provenance: calculated, source: 'cheme process propagate: pass-through HSA from S13', fingerprint: 05b10251c6245a0d}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: calculated, source: 'cheme process propagate: pass-through HSA from S13', fingerprint: 05b10251c6245a0d}
+  - id: S15
+    title: Oxygen enriching the blast
+    from: OXB.out
+    to: BF1.oxb
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 500, provenance: assumed, source: "into the blast main (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {O2: 1.0}, provenance: assumed, source: "gaseous oxygen from air separation, 99.5 % or purer, taken as pure (as asu-1's GOX)"}
+        flow: {value: 23052.2, provenance: calculated, source: 'cheme process propagate: spec blast-oxygen (S15 per S19 (mass) 0.0544)', fingerprint: 6a0f204544e9a09a}
+  - id: S16
+    title: Raceway gas with the descending burden
+    from: BF1.out
+    to: BF2.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.101497, FEO: 0.0, FE: 0.0, C: 0.152358, SI: 0.0, SIO2: 0.0197476, AL2O3: 0.00479765, CAO: 0.0217432, MGO: 0.00209994, CACO3: 0.0, MGCO3: 0.0, CO: 0.253346, CO2: 0.0, H2: 0.0452323, H2O: 0.00864793, N2: 0.385927, O2: 0.0, AR: 0.00460317, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BF1 from S7 S9 S10 S11 S12 S14 S15', fingerprint: c0febc83979b33c3}
+        flow: {value: 1399090.0, provenance: calculated, source: 'cheme process propagate: reactor BF1 from S7 S9 S10 S11 S12 S14 S15', fingerprint: 6a980fdb65b29cb4}
+  - id: S17
+    title: Shaft outlet (partly reduced burden, gas)
+    from: BF2.out
+    to: BF3.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0323994, FEO: 0.0, FE: 0.125461, C: 0.142801, SI: 0.0, SIO2: 0.0185088, AL2O3: 0.00449669, CAO: 0.0203792, MGO: 0.00196821, CACO3: 0.0, MGCO3: 0.0, CO: 0.0662194, CO2: 0.171234, H2: 0.0254369, H2O: 0.0250634, N2: 0.361718, O2: 0.0, AR: 0.00431441, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BF2 from S16', fingerprint: 2c3627a93531bc21}
+        flow: {value: 1399090.0, provenance: calculated, source: 'cheme process propagate: reactor BF2 from S16', fingerprint: 5f68ad8a4ad3b21b}
+  - id: S18
+    title: Bosh and hearth outlet (metal, slag, gas)
+    from: BF3.out
+    to: BF4.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 2.95999e-18, FEO: 0.000188296, FE: 0.184101, C: 0.0405449, SI: 0.00190753, SIO2: 0.0160204, AL2O3: 0.00435557, CAO: 0.0197396, MGO: 0.00190644, CACO3: 0.0, MGCO3: 0.0, CO: 0.161916, CO2: 0.16586, H2: 0.0246386, H2O: 0.0242768, N2: 0.350366, O2: 0.0, AR: 0.00417901, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BF3 from S17', fingerprint: c3c27473566a5037}
+        flow: {value: 1399090.0, provenance: calculated, source: 'cheme process propagate: reactor BF3 from S17', fingerprint: 36463e3bd34ade83}
+  - id: S19
+    title: Hot metal to the converter
+    from: BF4.hm
+    to: BOF1.hm
+    template: works
+    state:
+      design:
+        temperature: {value: 1743.15, provenance: assumed, source: "D-006: hot metal at 1470 C, inside the BREF's approximately 1440 to 1500 C at the cast house (SRC-1 section 6.1.5); the heat lost on the way to the converter is not modelled"}
+        flow: {value: 423755.0, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.812616, C: 0.178964, SI: 0.00841978, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+  - id: S20
+    title: Blast furnace slag to granulation
+    from: BF4.slag
+    to: BFS.in
+    template: works
+    state:
+      design:
+        temperature: {value: 1773.15, provenance: assumed, source: "D-006: slag tapped at 1500 C (ASSUMED, a little above the hot metal); granulated with water at the cast house"}
+        flow: {value: 101966.0, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+        composition: {basis: mole_fraction, values: {FE2O3: 7.01248e-17, FEO: 0.0044609, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.379538, AL2O3: 0.103187, CAO: 0.467649, MGO: 0.0451653, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+  - id: S21
+    title: Top gas (raw BF gas)
+    from: BF4.gas
+    to: GS.in
+    template: works
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-006: top gas at 120 C (ASSUMED)"}
+        flow: {value: 873369.0, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.221428, CO2: 0.226821, H2: 0.0336944, H2O: 0.0331997, N2: 0.479142, O2: 0.0, AR: 0.00571499, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BF4 from S18', fingerprint: c14a3a00bf9b4c3d}
+  - id: S22
+    title: BF gas to the hot stoves
+    from: GS.hs
+    to: HSB.gas
+    template: works
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: cleaned, scrubbed gas at 40 C (ASSUMED)"}
+        flow: {value: 356501.0, provenance: calculated, source: 'cheme process propagate: splitter GS from S21', fingerprint: a68a6ef5d61621c0}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.221428, CO2: 0.226821, H2: 0.0336944, H2O: 0.0331997, N2: 0.479142, O2: 0.0, AR: 0.00571499, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter GS from S21', fingerprint: 5eca79c8c23622c0}
+  - id: S23
+    title: Combustion air of the hot stoves
+    from: STAIR.out
+    to: HSB.air
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (no air preheating, ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air, as S5"}
+        flow: {value: 231178.0, provenance: calculated, source: 'cheme process propagate: spec stove-air (S24 O2 mole fraction 0.01)', fingerprint: 6a0f204544e9a09a}
+  - id: S24
+    title: Hot stove flue gas
+    from: HSB.out
+    to: STKH.in
+    template: works
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-009: flue gas at 250 C (ASSUMED)"}
+        flow: {value: 587679.0, provenance: calculated, source: 'cheme process propagate: reactor HSB from S22 S23', fingerprint: f8e3012b7c49ded8}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.288187, H2: 0.0, H2O: 0.0430074, N2: 0.651029, O2: 0.00999978, AR: 0.00777672, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor HSB from S22 S23', fingerprint: 7a45c8bb089a80c1}
+  - id: S25
+    title: Surplus BF gas to the gas holder
+    from: GS.exp
+    to: GM.bfg
+    template: works
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "cleaned gas at 40 C (ASSUMED)"}
+        flow: {value: 516868.0, provenance: calculated, source: 'cheme process propagate: splitter GS from S21 S22', fingerprint: 5155f3ccbf41deae}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.221428, CO2: 0.226821, H2: 0.0336944, H2O: 0.0331997, N2: 0.479142, O2: 0.0, AR: 0.00571499, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter GS from S21', fingerprint: 5eca79c8c23622c0}
+  # ---------------------------------------------------------------- converter
+  - id: S26
+    title: Scrap to the converter
+    from: SCRAP.out
+    to: BOF1.scrap
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE: 0.998, C: 0.002}, provenance: assumed, source: "D-008: carbon steel scrap, 0.2 wt% C (ASSUMED); its alloying and tramp elements not carried"}
+        flow: {value: 95000.0, provenance: calculated, source: 'cheme process propagate: spec scrap (S26 per S35 (mass) 0.19)', fingerprint: 6a0f204544e9a09a}
+  - id: S27
+    title: Quicklime to the converter
+    from: LIME.out
+    to: BOF1.lime
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {CAO: 0.936117, CACO3: 0.034097, MGO: 0.015944, SIO2: 0.007534, AL2O3: 0.004731, FE2O3: 0.001577}, provenance: assumed, source: "D-008: lime-1's quicklime (its stream S9) by mass, the producer it links to"}
+        flow: {value: 24250.0, provenance: calculated, source: 'cheme process propagate: spec lime (S27 per S35 (mass) 0.0485)', fingerprint: 6a0f204544e9a09a}
+  - id: S28
+    title: Oxygen to the converter lance
+    from: OXS.out
+    to: BOF1.oxs
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 1200, provenance: assumed, source: "lance supply pressure about 12 bar(a) (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {O2: 1.0}, provenance: assumed, source: "pure oxygen (>99 %, SRC-1 section 7.1.3), taken as pure"}
+        flow: {value: 34130.7, provenance: calculated, source: 'cheme process propagate: spec bof-oxygen (S33 C mass fraction 0.0005)', fingerprint: 6a0f204544e9a09a}
+  - id: S29
+    title: Stirring nitrogen
+    from: GAN.out
+    to: BOF1.gan
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 900, provenance: assumed, source: "works nitrogen network (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "gaseous nitrogen, taken as pure"}
+        flow: {value: 6408.5, provenance: calculated, source: 'cheme process propagate: spec stir-nitrogen (S29 per S35 (mass) 0.012817)', fingerprint: 6a0f204544e9a09a}
+  - id: S30
+    title: Stirring argon
+    from: ARG.out
+    to: BOF1.ar
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 900, provenance: assumed, source: "argon supply (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {AR: 1.0}, provenance: assumed, source: "argon, taken as pure"}
+        flow: {value: 735.9, provenance: calculated, source: 'cheme process propagate: spec stir-argon (S30 per S35 (mass) 0.0014718)', fingerprint: 6a0f204544e9a09a}
+  - id: S31
+    title: Bath after the start of the blow
+    from: BOF1.out
+    to: BOF2.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 1.96237e-05, FEO: 0.00912298, FE: 0.720716, C: 0.131392, SI: 0.0, SIO2: 0.00636984, AL2O3: 9.22015e-05, CAO: 0.0338484, MGO: 0.000786082, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.000676958, H2: 0.0, H2O: 0.0, N2: 0.0187451, O2: 0.0767215, AR: 0.00150949, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BOF1 from S19 S26 S27 S28 S29 S30', fingerprint: 99bea0a4f383491a}
+        flow: {value: 584280.0, provenance: calculated, source: 'cheme process propagate: reactor BOF1 from S19 S26 S27 S28 S29 S30', fingerprint: 951d18ffa54ba5f1}
+  - id: S32
+    title: Bath, slag and converter gas at the end of the blow
+    from: BOF2.out
+    to: BOF3.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 2.12544e-05, FEO: 0.00988107, FE: 0.780605, C: 0.00181848, SI: 0.0, SIO2: 0.00689915, AL2O3: 9.98631e-05, CAO: 0.0366611, MGO: 0.000851403, CACO3: 0.0, MGCO3: 0.0, CO: 0.11479, CO2: 0.0264351, H2: 0.0, H2O: 0.0, N2: 0.0203028, O2: 0.0, AR: 0.00163492, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BOF2 from S31', fingerprint: 3865b821fcf640ec}
+        flow: {value: 584280.0, provenance: calculated, source: 'cheme process propagate: reactor BOF2 from S31', fingerprint: 92b8f960c47d732a}
+  - id: S33
+    title: Liquid steel tapped to the ladle
+    from: BOF3.steel
+    to: SM.steel
+    template: works
+    state:
+      design:
+        temperature: {value: 1923.15, provenance: assumed, source: "D-008: tapping at 1650 C, inside the BREF's approximately 1600 to 1700 C (SRC-1 section 7.1.3)"}
+        flow: {value: 491426.0, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.997676, C: 0.00232416, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+  - id: S34
+    title: Ferroalloys
+    from: ALLOY.out
+    to: SM.alloy
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE: 1.0}, provenance: assumed, source: "D-008: ferroalloys carried as iron (ASSUMED; their alloying elements are not components of the model, L-2)"}
+        flow: {value: 8575.0, provenance: calculated, source: 'cheme process propagate: spec alloys (S34 per S35 (mass) 0.01715)', fingerprint: 6a0f204544e9a09a}
+  - id: S35
+    title: Crude steel (cast slabs)
+    from: SM.out
+    to: STEEL.in
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-002: slabs counted at ambient; their sensible heat is not recovered (ASSUMED)"}
+        flow: {value: 500001.0, provenance: calculated, source: 'cheme process propagate: mixer SM from S33 S34', fingerprint: 5fbc76da546b1301}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.997716, C: 0.00228437, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer SM from S33 S34', fingerprint: 04ce0b07ce4fa7df}
+  - id: S36
+    title: BOF slag
+    from: BOF3.slag
+    to: BOFS.in
+    template: works
+    state:
+      design:
+        temperature: {value: 1923.15, provenance: assumed, source: "D-008: slag tapped at the steel's temperature (ASSUMED)"}
+        flow: {value: 36373.0, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.000390607, FEO: 0.181591, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.12679, AL2O3: 0.00183525, CAO: 0.673746, MGO: 0.0156468, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+  - id: S37
+    title: Raw BOF gas (suppressed combustion under the skirt)
+    from: BOF3.gas
+    to: GSB.in
+    template: works
+    state:
+      design:
+        temperature: {value: 1923.15, provenance: assumed, source: "D-008: gas leaving the bath at the steel's temperature (ASSUMED); cooled in the hood and scrubbed"}
+        flow: {value: 56480.6, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.70353, CO2: 0.162017, H2: 0.0, H2O: 0.0, N2: 0.124433, O2: 0.0, AR: 0.0100202, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BOF3 from S32', fingerprint: 9a7b2a90c7bc6a61}
+  - id: S38
+    title: Recovered BOF gas to the gas holder
+    from: GSB.rec
+    to: GM.bofg
+    template: works
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scrubbed gas at 40 C (ASSUMED)"}
+        flow: {value: 45184.5, provenance: calculated, source: 'cheme process propagate: splitter GSB from S37', fingerprint: 485b511c44c8fd7c}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.70353, CO2: 0.162017, H2: 0.0, H2O: 0.0, N2: 0.124433, O2: 0.0, AR: 0.0100202, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter GSB from S37', fingerprint: 8cf3bef20aac81b9}
+  - id: S39
+    title: BOF gas to the flare
+    from: GSB.flr
+    to: FLR.gas
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.70353, CO2: 0.162017, H2: 0.0, H2O: 0.0, N2: 0.124433, O2: 0.0, AR: 0.0100202, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter GSB from S37', fingerprint: 8cf3bef20aac81b9}
+        flow: {value: 11296.1, provenance: calculated, source: 'cheme process propagate: splitter GSB from S37 S38', fingerprint: 3188ccdebf359165}
+  - id: S40
+    title: Air to the flare
+    from: FAIR.out
+    to: FLR.air
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air, as S5"}
+        flow: {value: 22015.1, provenance: calculated, source: 'cheme process propagate: spec flare-air (S41 O2 mole fraction 0.03)', fingerprint: 6a0f204544e9a09a}
+  - id: S41
+    title: Flare flue gas
+    from: FLR.out
+    to: STKF.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.318718, H2: 0.0, H2O: 0.0, N2: 0.64048, O2: 0.0299999, AR: 0.0108026, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor FLR from S39 S40', fingerprint: de368dd6ece69d98}
+        flow: {value: 33311.2, provenance: calculated, source: 'cheme process propagate: reactor FLR from S39 S40', fingerprint: 739b83794e0eb11b}
+  - id: S42
+    title: Natural gas to the ladle preheaters
+    from: NGL.out
+    to: LH.ng
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 300, provenance: assumed, source: "works gas network (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "natural gas taken as methane (library convention)"}
+        flow: {value: 3869.25, provenance: calculated, source: 'cheme process propagate: spec ladle-gas (S42 per S35 (mass) 0.0077385)', fingerprint: 6a0f204544e9a09a}
+  - id: S43
+    title: Combustion air of the ladle preheaters
+    from: LAIR.out
+    to: LH.air
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air, as S5"}
+        flow: {value: 78969.7, provenance: calculated, source: 'cheme process propagate: spec ladle-air (S44 O2 mole fraction 0.03)', fingerprint: 6a0f204544e9a09a}
+  - id: S44
+    title: Ladle preheater flue gas
+    from: LH.out
+    to: STKL.in
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.08126, H2: 0.0, H2O: 0.16252, N2: 0.717636, O2: 0.0300001, AR: 0.00858379, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor LH from S42 S43', fingerprint: 3f197d4f8e90a176}
+        flow: {value: 82838.9, provenance: calculated, source: 'cheme process propagate: reactor LH from S42 S43', fingerprint: fc80a9aa7113077f}
+  # ---------------------------------------------------------------- power plant
+  - id: S45
+    title: Mixed works gas to the power plant boiler
+    from: GM.out
+    to: PP.gas
+    template: works
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.259929, CO2: 0.221646, H2: 0.0310036, H2O: 0.0305484, N2: 0.450815, O2: 0.0, AR: 0.0060588, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer GM from S25 S38', fingerprint: bd3ecc6d263989f9}
+        flow: {value: 562052.0, provenance: calculated, source: 'cheme process propagate: mixer GM from S25 S38', fingerprint: 0efda56c9c6309fc}
+  - id: S46
+    title: Combustion air of the boiler
+    from: PAIR.out
+    to: PP.air
+    template: works
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air, as S5"}
+        flow: {value: 508257.0, provenance: calculated, source: 'cheme process propagate: spec boiler-air (S47 O2 mole fraction 0.03)', fingerprint: 6a0f204544e9a09a}
+  - id: S47
+    title: Boiler flue gas to the stack
+    from: PP.out
+    to: STKP.in
+    template: works
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-010: stack at 140 C (ASSUMED)"}
+        flow: {value: 1070310.0, provenance: calculated, source: 'cheme process propagate: reactor PP from S45 S46', fingerprint: 8f5db0dfe1e753ba}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, MGCO3: 0.0, CO: 0.0, CO2: 0.266433, H2: 0.0, H2O: 0.0340538, N2: 0.661236, O2: 0.0299997, AR: 0.00827792, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor PP from S45 S46', fingerprint: 901a9d3a9bc94ee2}
+  # ---------------------------------------------------------------- energy
+  - id: Q1
+    title: Heat of the stoves' checker bricks to the blast
+    kind: energy
+    from: HSB.q
+    to: HSA.q
+    state:
+      design:
+        duty: {value: 183903.4, provenance: assumed, source: "scripts/balance.py: D-009: the enthalpy rise of the blast S13 to S14 (298 to 1473 K, NASA data); the stoves burn the BF gas S22 whose LHV is this heat over their ASSUMED 80 % efficiency"}
+  - id: P1
+    title: Power plant generation (net of the power plant's own use)
+    kind: energy
+    from: PP.gen
+    to: BUS.gen
+    state:
+      design:
+        duty: {value: 145122.1, provenance: assumed, source: "scripts/balance.py: D-010: 35 % net electrical efficiency (ASSUMED, inside 24 to 41 % for existing gas-fired boilers on low calorific value gas, Iron and Steel BREF Table 2.1) times the LHV of the works gas S45"}
+  - id: P2
+    title: Sinter plant electricity
+    kind: energy
+    from: BUS.pws
+    to: SN1.pw
+    state:
+      design:
+        duty: {value: 15274.0, provenance: assumed, source: "scripts/balance.py: D-010: 123.5 MJ/t sinter, the midpoint of 92 to 155 MJ/t (Iron and Steel BREF Table 3.2, which gives no plausible average), our choice"}
+  - id: P3
+    title: Blast furnace electricity
+    kind: energy
+    from: BUS.pwb
+    to: BF1.pw
+    state:
+      design:
+        duty: {value: 31546.2, provenance: assumed, source: "scripts/balance.py: D-010: 268 MJ/t HM, the weighted average of EU blast furnaces in 2004 (Iron and Steel BREF Table 6.1), taken to include the blast blowers (ASSUMED)"}
+  - id: P4
+    title: BOF steel plant electricity (converter, secondary metallurgy, casting)
+    kind: energy
+    from: BUS.pwo
+    to: BOF1.pw
+    state:
+      design:
+        duty: {value: 17430.6, provenance: assumed, source: "scripts/balance.py: D-010: 125.5 MJ/t LS, the midpoint of 35 to 216 MJ/t LS (Iron and Steel BREF Table 7.3), our choice"}
+  - id: P5
+    title: Net electricity exported
+    kind: energy
+    from: BUS.exp
+    to: ELEC.in
+    state:
+      design:
+        duty: {value: 80871.3, provenance: assumed, source: "scripts/balance.py: D-010: generation P1 less the own use P2 to P4"}
+
+layout: {bfd: {}, pfd: {}}

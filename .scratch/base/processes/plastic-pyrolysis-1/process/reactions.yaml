@@ -1,0 +1,99 @@
+# Reactions of plastic-pyrolysis-1 (DESIGN.md D-005 to D-008). Schema: `cheme schema
+# process-reactions`. Model basis: conversions per step, not kinetics; core writes no duty for
+# these steps (process/simulation.yaml; the energy is scripts/balance.py's, L-2).
+#
+# - The polyolefins crack completely in the kiln (no polyolefin char: Genuino et al. 2023,
+#   Table 1, 0 wt% solid for PE and PP at 500 degC). A share goes to wax, which the hot condenser
+#   returns to the kiln until it cracks (D-005); the rest, and the cracked wax, give the same
+#   product slate per CH2: the non-condensable hydrocarbons in the proportions of Petrik et al.
+#   (2024) Table 2 and the oil lump C16H27, the gas 28.5 % of the polyolefin, so that the raw oil
+#   (with PET's benzoic acid and the organic chlorides) is 69 % of the dry feed, JRC 2026 Annex
+#   A.5 (D-005). The coefficients are scripts/balance.py's (crack_coefficients, exact decimals):
+#   the gas's carbon fixes the oil, and H2 closes the hydrogen (4.0 % below the source's H2 share,
+#   the lump's whole atoms; the oil becomes 0.6904 kg per kg of dry feed).
+# - PET gives benzoic acid, CO2, char and hydrogen (model stoichiometry, D-006); PVC gives HCl in
+#   the extruder's degassing zone and in the kiln, a polyene that chars, and organic chlorides
+#   (D-006).
+# - The scrubber neutralises HCl with caustic; the furnace burns the clean gas completely (D-007,
+#   D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- extruder X-102 (step X102)
+  - id: DHC
+    title: Dehydrochlorination of PVC in the extruder's degassing zone
+    equation: "-(CH2-CHCl)- -> HCl + -(CH=CH)-  (per repeat unit)"
+    stoichiometry: {PVC: -1, HCL: 1, PVCR: 1}
+    phase: liquid
+    conversion: {key: PVC, value: 0.9, provenance: assumed, source: "D-006: 90 % of the PVC's chlorine leaves as HCl in the extruder's degassing zone at 573 K, where PVC loses its HCl in its first decomposition step (ASSUMED share)"}
+  # ---------------------------------------------------------------- rotary kiln R-201 (step R201)
+  - id: CRACK_PE
+    title: Thermal cracking of polyethylene to oil and non-condensable gas (lumped)
+    equation: "PEU -> 0.0914484375 C16H27 + 0.12792809375 H2 + 0.074994 CH4 + 0.067056 C2H4 + 0.014338 C2H6 + 0.08832 C3H6 + 0.011361 C3H8"
+    stoichiometry: {PEU: -1, OIL: 0.0914484375, H2: 0.12792809375, CH4: 0.074994, C2H4: 0.067056, C2H6: 0.014338, C3H6: 0.08832, C3H8: 0.011361}
+    phase: vapor
+    conversion: {key: PEU, value: 0.75, provenance: assumed, source: "D-005: the polyethylene not going to wax in one pass (A_WAX 0.25 ASSUMED); the coefficients scripts/balance.py's from Petrik et al. 2024 Table 2 and JRC 2026 Annex A.5"}
+    sources: ["Petrik, J., Genuino, H.C., Kramer, G.J., Shen, L. (2024) Waste Manag. Res. 43(8):1219-1233, doi:10.1177/0734242X241306605, Table 2", "Gaudillat, P., Marschinski, R., Saveyn, H. (2026) JRC147061, EUR 40766, doi:10.2760/6105801, Annex A.5, p. 99"]
+  - id: WAX_PE
+    title: Polyethylene to wax (the heavy primary products)
+    equation: "15 PEU -> C30H60"
+    stoichiometry: {PEU: -15, WAX: 1}
+    phase: vapor
+    conversion: {key: PEU, value: 0.25, provenance: assumed, source: "D-005: one quarter of the polyolefin to wax per pass (ASSUMED); it sets the reflux, not the net yields"}
+  - id: CRACK_PP
+    title: Thermal cracking of polypropylene to oil and non-condensable gas (lumped, the slate of CRACK_PE per CH2)
+    equation: "PPU -> 1.5 x CRACK_PE products"
+    stoichiometry: {PPU: -1, OIL: 0.13717265625, H2: 0.191892140625, CH4: 0.112491, C2H4: 0.100584, C2H6: 0.021507, C3H6: 0.13248, C3H8: 0.0170415}
+    phase: vapor
+    conversion: {key: PPU, value: 0.75, provenance: assumed, source: "D-005: as CRACK_PE; PP's own slate (more C3, a little more gas in Genuino et al. 2023, Table 1) not resolved (ASSUMED the same per CH2)"}
+  - id: WAX_PP
+    title: Polypropylene to wax
+    equation: "10 PPU -> C30H60"
+    stoichiometry: {PPU: -10, WAX: 1}
+    phase: vapor
+    conversion: {key: PPU, value: 0.25, provenance: assumed, source: "D-005, as WAX_PE"}
+  - id: CRACK_WAX
+    title: Cracking of the refluxed wax (the slate of CRACK_PE per CH2)
+    equation: "C30H60 -> 15 x CRACK_PE products"
+    stoichiometry: {WAX: -1, OIL: 1.3717265625, H2: 1.91892140625, CH4: 1.12491, C2H4: 1.00584, C2H6: 0.21507, C3H6: 1.3248, C3H8: 0.170415}
+    phase: vapor
+    conversion: {key: WAX, value: 0.6, provenance: assumed, source: "D-005: 60 % of the refluxed wax cracked per pass (ASSUMED); with WAX_PE and WAX_PP it sets the reflux S9, not the net yields"}
+  - id: PET_PYR
+    title: Pyrolysis of PET to benzoic acid, CO2, char and hydrogen (model stoichiometry)
+    equation: "C10H8O4 -> C7H6O2 + CO2 + 2 C + H2"
+    stoichiometry: {PET: -1, BZA: 1, CO2: 1, CHR: 2, H2: 1}
+    phase: vapor
+    conversion: {key: PET, value: 1.0, provenance: assumed, source: "D-006: complete; the split (63.5 wt% condensable, 23.9 % gas, 12.5 % char) against Genuino et al. 2023, Table 1 (DKR-350 PET category: 54 % oil/wax, 18 % gas, 23 % solid) is a model choice, see D-006"}
+    sources: ["Genuino, H.C., Ruiz, M.P., Heeres, H.J., Kersten, S.R.A. (2023) Waste Manag. 156:208-215, doi:10.1016/j.wasman.2022.11.040, Table 1"]
+  - id: DHC_KILN
+    title: Dehydrochlorination and charring of the PVC reaching the kiln
+    equation: "C2H3Cl -> HCl + 2 C + H2"
+    stoichiometry: {PVC: -1, HCL: 1, CHR: 2, H2: 1}
+    phase: vapor
+    conversion: {key: PVC, value: 0.6, provenance: assumed, source: "D-006: the PVC left after the extruder, less what forms organic chlorides (OCL)"}
+  - id: OCL
+    title: Organic chlorides formed from the PVC reaching the kiln (counted as chloroprene)
+    equation: "2 C2H3Cl -> C4H5Cl + HCl"
+    stoichiometry: {PVC: -2, OCL: 1, HCL: 1}
+    phase: vapor
+    conversion: {key: PVC, value: 0.4, provenance: assumed, source: "D-006: 2 % of the feed's chlorine to the oil (ASSUMED), 173 mg/kg in the oil, the order of the > 150 ppm that Genuino et al. (2022) found in the oil/wax of washed DKR-350 (abstract)"}
+  - id: PVCR_CHAR
+    title: Charring of the polyene residue
+    equation: "C2H2 -> 2 C + H2"
+    stoichiometry: {PVCR: -1, CHR: 2, H2: 1}
+    phase: vapor
+    conversion: {key: PVCR, value: 1.0, provenance: assumed, source: "D-006: the polyene of dehydrochlorinated PVC chars (its aromatics not modelled)"}
+  # ---------------------------------------------------------------- caustic scrubber C-401
+  - id: NEUT
+    title: Neutralisation of HCl by caustic soda
+    equation: "HCl + NaOH -> NaCl + H2O"
+    stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HCL, value: 0.999, provenance: assumed, source: "D-007: 99.9 % of the HCl absorbed (ASSUMED); the rest is burnt with the fuel gas or leaves with the export gas"}
+  # ---------------------------------------------------------------- furnace H-201
+  - {id: COMB_H2, title: Combustion of hydrogen, equation: "H2 + 0.5 O2 -> H2O", stoichiometry: {H2: -1, O2: -0.5, H2O: 1}, phase: vapor, conversion: {key: H2, value: 1.0, provenance: assumed, source: "D-008: complete combustion (CO and unburnt hydrocarbons not modelled, an emission exclusion)"}}
+  - {id: COMB_CH4, title: Combustion of methane, equation: "CH4 + 2 O2 -> CO2 + 2 H2O", stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}, phase: vapor, conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-008"}}
+  - {id: COMB_C2H4, title: Combustion of ethylene, equation: "C2H4 + 3 O2 -> 2 CO2 + 2 H2O", stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}, phase: vapor, conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-008"}}
+  - {id: COMB_C2H6, title: Combustion of ethane, equation: "C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O", stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}, phase: vapor, conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-008"}}
+  - {id: COMB_C3H6, title: Combustion of propylene, equation: "C3H6 + 4.5 O2 -> 3 CO2 + 3 H2O", stoichiometry: {C3H6: -1, O2: -4.5, CO2: 3, H2O: 3}, phase: vapor, conversion: {key: C3H6, value: 1.0, provenance: assumed, source: "D-008"}}
+  - {id: COMB_C3H8, title: Combustion of propane, equation: "C3H8 + 5 O2 -> 3 CO2 + 4 H2O", stoichiometry: {C3H8: -1, O2: -5, CO2: 3, H2O: 4}, phase: vapor, conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "D-008"}}

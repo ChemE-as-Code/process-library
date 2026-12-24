@@ -1,0 +1,98 @@
+# Process Atlas manifest of isobutylbenzene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: isobutylbenzene-1
+title: Isobutylbenzene from toluene and propylene by side-chain alkylation over Na/K2CO3 (5 kt/a, concept)
+summary: >-
+  Liquid-phase side-chain alkylation of toluene with propylene over metallic sodium on potassium
+  carbonate (150 C, 50 bar), feed/effluent exchange, a light-ends column, a vacuum toluene column
+  with the toluene recycled and a vacuum isomer column for the n-butylbenzene by-product. Concept
+  stage from open patents, 5 kt/a, solved in DWSIM, preliminary gate-to-gate LCI; the feed of
+  ibuprofen-1.
+description: |
+  Toluene and propylene (2 mol toluene per mol propylene) are pumped to about 53 bar, heated against the reactor
+  effluent and a steam trim heater to 150 C and react in a cooled stirred slurry reactor over
+  metallic sodium dispersed on potassium carbonate, the catalyst of the side-chain alkylation of
+  toluene (US 4,952,546 A; US 3,291,847 A; US 2,995,610 A): the methyl group of toluene adds to the
+  double bond of propylene to give isobutylbenzene, with n-butylbenzene and propylene dimers
+  (lumped as 4-methyl-1-pentene) as the by-products. Per pass 99 % of the propylene converts
+  (ASSUMED), 73 % of it to isobutylbenzene, 8 % to n-butylbenzene and 19 % to dimers (the
+  selectivities of US 4,952,546 A Table 1; the dimer share ASSUMED from the hexenes of
+  US 3,291,847 A). The catalyst is consumed once (about 0.13 kg per kg of product, ASSUMED from
+  the activity of US 4,952,546 A) and stays outside the flowsheet.
+
+  The effluent is cooled to 40 C, let down to 250 kPa(a) and distilled in three columns: a
+  light-ends column takes the hexenes and the last propylene overhead, a vacuum toluene column
+  returns the toluene (the fresh toluene is the consumption of the reaction), and a vacuum isomer
+  column splits the isobutylbenzene (99.8 wt%) from the n-butylbenzene-rich bottoms.
+
+  The flowsheet is solved by DWSIM 9.0.5 (Peng-Robinson, one tear stream, shortcut columns) with
+  the toluene drum closed by hand: 0.762 kg toluene and 0.434 kg propylene per kg of product,
+  0.110 kg n-butylbenzene-rich heavy ends and 0.086 kg hexene light ends, 0.785 kWh MP steam and
+  0.0067 kWh power. The plant's mass closes. The selectivities, the conversion, the catalyst use
+  and the column specifications are assumed, and the shortcut columns, the propylene-in-liquid
+  model and the unqualified property package limit the accuracy (DESIGN.md).
+families: [aromatics]
+keywords: [isobutylbenzene, IBB, toluene, propylene, side-chain alkylation, sodium catalyst, potassium carbonate, n-butylbenzene, ibuprofen, 4-methyl-1-pentene, propylene dimer]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, heat-exchange, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD solved by DWSIM 9.0.5.0 (cheme process simulate, Peng-Robinson): the
+    feed/effluent loop converged, energy closure of the plant and of the reactor within
+    tolerance, 762.8 kg/h in and out. The alkylation is a conversion reactor on open patent
+    selectivities (US 4,952,546 A, US 3,291,847 A); the per-pass propylene conversion, the dimer
+    share, the catalyst use, the column key specifications and reflux ratios are ASSUMED. The
+    toluene loop is closed by hand (drum outflow assumed, fresh toluene set to the consumption).
+    Known limits: shortcut columns (the column outlets' mole fractions sum to 1 within 1e-4 only),
+    propylene dissolved in toluene near and above its critical temperature in a cubic equation of
+    state without interaction parameters, the catalyst and its quench outside the model,
+    DWSIM's formation enthalpy of toluene and propylene differing from the declared ones by about
+    1 % of the reaction heat. Preliminary gate-to-gate LCI: in the Atlas the toluene links to
+    btx-1 and the propylene to its shared entry, the steam, power and cooling water to the shared
+    backgrounds, the two organic by-product streams to the energy-recovery cut-off exclusion; the
+    catalyst by a screening proxy (D-016). Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF", note: "Fresh toluene, 0.762 kg/kg (stoichiometric 0.687): the consumption of the alkylation plus the losses to the by-product streams (btx-1)"}
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:PROPF", note: "Propylene, 0.434 kg/kg (stoichiometric 0.314): 99 % converted, 73 % to isobutylbenzene"}
+  outputs:
+    - {chemical: isobutylbenzene, role: main-product, inventory_key: "product:IBBP", note: "Liquid isobutylbenzene, 99.8 wt% (n-butylbenzene and toluene traces), 40 C, 30 kPa(a), stream S20"}
+    - {chemical: n-butylbenzene, role: waste, inventory_key: "product:NBBP", note: "n-Butylbenzene-rich heavy ends of C-203 (98 wt% n-butylbenzene), 0.110 kg/kg, burnt with heat recovery: the energy-recovery cut-off exclusion (D-012)"}
+    - {chemical: 4-methyl-1-pentene, role: waste, inventory_key: "product:HEXP", note: "Hexene light ends of C-201 (94 wt% 4-methyl-1-pentene with 5 wt% propylene), 0.086 kg/kg, burnt with heat recovery: the energy-recovery cut-off exclusion (D-012)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0067 kWh/kg: the toluene, propylene and recycle pumps (electric drives ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:MPS to steam-heat.
+    - {chemical: steam, role: utility, note: "MP steam 1000 kPa(a), 0.785 kWh/kg: the trim heater and the three column reboilers (feed:MPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.975 kWh/kg removed, 25/35 C (ASSUMED): the reactor, the effluent cooler, the column condensers and the product cooler"}
+basis:
+  capacity: "5 kt/a isobutylbenzene (625 kg/h target, 638 kg/h solved), ASSUMED: about 1.5 times the 3.4 kt/a that ibuprofen-1 (3500 t/a) takes"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Phillips Petroleum Company (1966) US 3,291,847 A, Catalytic alkylation of alkyl-substituted aromatics with monoolefins (potassium or sodium-potassium with graphite on soda ash, 177 C, about 3.2 MPa, toluene to isobutylbenzene)", url: "https://patents.google.com/patent/US3291847A/en"}
+  - {title: "Standard Oil Company (1961) US 2,995,610 A, Isobutylbenzene preparation (sodium or potassium on carbon, 140-300 C)", url: "https://patents.google.com/patent/US2995610A/en"}
+  - {title: "US 4,952,546 A (1990), Catalyst system for selective alkylation of toluene (sodium on potassium carbonate with CeO2, Dy2O3 and other promoters; 100-200 C, 10-100 bar; selectivities Table 1)", url: "https://patents.google.com/patent/US4952546A/en"}
+  - {title: "Mangalore Refinery and Petrochemicals Ltd (2025) US 12,312,290 B2, Isobutyl benzene and a process for synthesis of isobutyl benzene by using a catalyst (alkali metal on nano carbonate or mixed oxides, 130-190 C; catalyst reuse lowers conversion)", url: "https://patents.google.com/patent/US12312290B2/en"}
+  - {title: "ChemE-as-Code/process-library#1736: [candidate] Isobutylbenzene, source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1736"}
+  - {title: "PubChem CIDs 10870 (isobutylbenzene), 7705 (n-butylbenzene), 12724 (4-methyl-1-pentene), 1140 (toluene), 8252 (propylene) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): formation enthalpies, ideal-gas heat capacities, critical constants, boiling points", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/isobutylbenzene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

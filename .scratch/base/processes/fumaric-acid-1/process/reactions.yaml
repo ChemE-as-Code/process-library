@@ -1,0 +1,35 @@
+# Reactions of fumaric-acid-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1.
+# Two liquid-phase reactions in water, each a conversion step:
+# - HYD in the hydrolyser R-101: molten maleic anhydride and water to maleic acid, taken complete;
+# - ISO in the isomerisers R-102: maleic acid to fumaric acid (cis to trans) with thiourea as the
+#   catalyst, 97 % of the maleic acid converted (ASSUMED inside the 80 to 100 % of US 2,548,687 A).
+# The fumaric acid is written here as dissolved (FA); it crystallises already in the isomerisers,
+# which the model counts in the crystallizer CR-201 with the heat of crystallisation (D-006).
+# Thiourea is a catalyst: it is carried unchanged (its by-product with maleic acid at a higher dose,
+# pseudothiohydantoin acetic acid, US 2,548,687 A, is not modelled, D-005). No malic acid is formed in
+# the model (D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydrolysis of maleic anhydride to maleic acid
+    equation: C4H2O3 + H2O -> C4H4O4
+    stoichiometry: {MA: -1, H2O: -1, MAC: 1}
+    phase: liquid
+    conversion: {key: MA, value: 1.0, provenance: assumed, source: "D-004: the anhydride dissolves and hydrolyses completely in the excess of hot water before the catalyst is added; US 2,454,387 A runs the anhydride in water straight to the isomerisation (its only example: 60 g of anhydride in 40 g of water), ASSUMED complete"}
+    heat_of_reaction: {value: -34900, temperature: 303.15, provenance: given, source: "NIST WebBook, maleic acid (C110167), reaction thermochemistry: maleic anhydride + water to maleic acid, -34.9 +/- 0.8 kJ/mol in the liquid phase at 303 K (Conn, Kistiakowsky et al., 1942); D-004"}
+    sources:
+      - "NIST Chemistry WebBook, SRD 69: maleic acid, reaction thermochemistry data"
+      - "US 2,454,387 A (United States Rubber Co., 1948)"
+  - id: ISO
+    title: Isomerisation of maleic acid to fumaric acid (thiourea catalyst)
+    equation: C4H4O4 (cis) -> C4H4O4 (trans)
+    stoichiometry: {MAC: -1, FA: 1}
+    phase: liquid
+    catalyst: thiourea
+    conversion: {key: MAC, value: 0.97, provenance: assumed, source: "D-005: 97 % of the maleic acid isomerised in 3 h at 363 K with 0.027 mol of thiourea per mol, ASSUMED inside the 80 to 100 % yields that US 2,548,687 A states for 70 to 100 C, 2 to 6 h and 0.01 to 0.1 mol of thiourea per mol; the rest leaves in the mother liquor"}
+    heat_of_reaction: {value: -20460, temperature: 298.15, provenance: assumed, source: "D-005: -20.46 kJ/mol, the difference of the solids' standard enthalpies of formation in the NIST WebBook (fumaric acid -811.03, maleic acid -790.57 kJ/mol, Wilhoit and Shiao 1964), taken for the dissolved acids, ASSUMED: the two heats of solution are taken equal (no open value of maleic acid's read); the heats of hydrogenation in the NIST WebBook (Flitcroft et al. 1957) give -22.9 kJ/mol, 12 % more"}
+    sources:
+      - "US 2,548,687 A (Allied Chemical & Dye Corp., 1951): isomerisation of maleic acid liquor with thiourea"
+      - "DE 37 27 553 A1 (Nitrokemia, 1989): thiourea at 1.7 to 1.8 % of the maleic acid, 80 C"
+      - "NIST Chemistry WebBook, SRD 69: fumaric acid and maleic acid, condensed phase thermochemistry"

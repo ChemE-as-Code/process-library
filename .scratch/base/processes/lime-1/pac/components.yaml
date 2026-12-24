@@ -1,0 +1,97 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:81d899dfc82f03e50944a43950a8a0c9702a55589e8e08ae6789528638186e7b
+#
+# The header of process/materials.yaml:
+# Components and templates of lime-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Every component has a stable id; molar_mass in kg/kmol from the IUPAC 2021 abridged standard
+# atomic weights applied to the formula (as the Tier 1 dataset and the `chemicals` package do),
+# normal_boiling_point in K at 101.325 kPa where the component boils.
+#
+# The solids (CaCO3, MgCO3, CaO, MgO, SiO2, Al2O3, Fe2O3) carry no thermochemical data here: core's
+# flowsheet model has only ideal-gas formation data (DESIGN.md L-2), so the kiln's energy balance
+# is the condensed-phase one of `cheme process furnace` (process/furnaces.yaml, NASA Glenn
+# polynomials in Cantera), written by scripts/balance.py (D-007). SIO2 stands for every inert of the
+# stone that is not Al2O3 or Fe2O3 (SiO2, TiO2, K2O, Na2O, SO3, D-004).
+#
+# Two ids for carbon dioxide (DESIGN.md D-005): CO2P is the process CO2 released from the
+# carbonates (CaCO3, MgCO3), CO2F the CO2 of the burnt natural gas. Both are CO2; the split keeps
+# process and fuel CO2 apart in the stream table and in the LCI (emission:CO2P, emission:CO2F).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: calcium_carbonate
+    Label: Calcium carbonate
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: magnesium_carbonate
+    Label: Magnesium carbonate
+    CASRegistryNumber: 546-93-0
+    MolecularFormula: MgCO3
+    MolecularWeight: {value: 84.313, unit: kg/kmol}
+  - id: calcium_oxide
+    Label: Calcium oxide
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: magnesium_oxide
+    Label: Magnesium oxide
+    CASRegistryNumber: 1309-48-4
+    MolecularFormula: MgO
+    MolecularWeight: {value: 40.304, unit: kg/kmol}
+  - id: silica_and_minor_inerts
+    Label: Silica and minor inerts
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: alumina
+    Label: Alumina
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.961, unit: kg/kmol}
+  - id: iron_iii_oxide
+    Label: Iron(III) oxide
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: methane_natural_gas
+    Label: Methane (natural gas)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: co2_from_calcination
+    Label: CO2 from calcination
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: co2_from_the_fuel
+    Label: CO2 from the fuel
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}

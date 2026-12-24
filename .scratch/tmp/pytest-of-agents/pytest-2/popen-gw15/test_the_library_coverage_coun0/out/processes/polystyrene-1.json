@@ -1,0 +1,490 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "100 kt/a general-purpose polystyrene pellets in 8000 h (12.5 t/h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic EU petrochemical site integrated with a styrene plant, with a thermal oxidiser and wastewater treatment (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "general-purpose-polystyrene-by-continuous-bulk-polymerisation-100-kt-a-concept",
+      "expression": "(feed:POWER + feed:HOTOIL) / product:PELLETS",
+      "family": "polymers",
+      "kpi": "gpps-specific-energy",
+      "per": "product:PELLETS",
+      "reason": "D-012 in processes/polystyrene-1/DESIGN.md: the dataset counts the process line's electricity (660 kW) and the heat the hot oil delivers to E-101 (1044 kW), 0.49 GJ/t, below the BREF's lowest total of 1.08 GJ/t. Not counted: the hot-oil heater's losses (in its background), the cooling-water and chilled-water pumps and fans (in the cooling-water utility's background), the reactors' heat at start-up, tank, silo and line tracing, HVAC, nitrogen and buildings, and the BREF does not say how it adds fuel and power; the concept's powers are ASSUMED (D-009).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "GPPS plants in Europe, the variety of continuous technologies used (APME data, 2002)",
+          "year": 2002
+        },
+        "id": "bref-pol-gpps-energy",
+        "note": "Table 4.10's two values for total energy (1.08 and 1.80 GJ/t), read like its styrene row as the top-50 % average and the maximum; Table 13.6 gives 1.08 GJ/t as the BAT-associated level. The source does not say how it adds fuel and electricity (final or primary energy).",
+        "range": [
+          1.08,
+          1.8
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007",
+          "kind": "bref",
+          "locator": "Table 4.10, p. 84 (section 4.3.1), and Table 13.6, p. 263",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Total energy (fuel and power) per t of general-purpose polystyrene",
+      "unit": "GJ/t",
+      "value": 0.490439371527
+    },
+    {
+      "dataset": "general-purpose-polystyrene-by-continuous-bulk-polymerisation-100-kt-a-concept",
+      "expression": "feed:SM / product:PELLETS",
+      "family": "polymers",
+      "kpi": "gpps-specific-styrene",
+      "per": "product:PELLETS",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "GPPS plants in Europe, the variety of continuous technologies used (APME data, 2002)",
+          "year": 2002
+        },
+        "id": "bref-pol-gpps-styrene",
+        "note": "Table 4.10 gives two values for styrene, 0.985 and 1.020 t/t, in the columns 'average top 50 %', 'European average' and 'maximum value' without saying which two (our reading: the top-50 % average and the maximum, since Table 13.6 gives 0.985 t/t as the BAT-associated level). The source's GPPS carries mineral oil (0.02 t/t, up to 0.06) and additives (0.005 t/t) in its product mass; a product without them needs about 2 % more styrene per t.",
+        "range": [
+          0.985,
+          1.02
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007",
+          "kind": "bref",
+          "locator": "Table 4.10, p. 84 (section 4.3.1), and Table 13.6, p. 263",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Styrene per t of general-purpose polystyrene",
+      "unit": "t/t",
+      "value": 1.00600487746
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "styrene",
+        "grade": null,
+        "inventory_key": "feed:SM",
+        "note": "Styrene monomer from styrene-1 (99.85 wt%, with 0.15 wt% ethylbenzene), 1.006 kg/kg polystyrene",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Process water make-up of the pelletiser's water loop, 0.596 kg/kg (the POL BREF's figure)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "consumable:nitrogen",
+        "note": "Nitrogen (asu-1) for blanketing the tanks and silos and the purges, 0.022 kg/kg (the POL BREF's figure, ASSUMED for this plant)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "polystyrene",
+        "grade": null,
+        "inventory_key": "product:PELLETS",
+        "note": "General-purpose polystyrene pellets with about 520 ppm residual styrene and ethylbenzene, no mineral oil or additives, 12.5 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "styrene",
+        "grade": null,
+        "inventory_key": "product:PURGE",
+        "note": "Recycle purge, 5.9 g/kg (77 % styrene, 23 % ethylbenzene), to the site's thermal oxidiser or fuel",
+        "role": "waste"
+      },
+      {
+        "chemical": "styrene",
+        "grade": null,
+        "inventory_key": "product:VENT",
+        "note": "Vacuum vent, 86 mg/kg of styrene and ethylbenzene with the leak air, to the thermal oxidiser",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Pelletiser water purge, 0.596 kg/kg, to wastewater treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.053 kWh/kg: agitators, vacuum booster and pumps, melt gear pump, pelletiser, dryer, conveying and packing (ASSUMED powers)",
+        "role": "utility"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:HOTOIL",
+        "note": "0.083 kWh/kg of heat from a natural-gas-fired hot-oil heater to the devolatiliser preheater and jackets, counted as heat absorbed",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.292 kWh/kg removed by cooling water: R-101's reflux condenser and R-102's coils (core's conversion duties), the vapour condenser, the pelletiser's water loop with the gear pump's, cutter's and water pump's shaft work",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Fresh styrene (99.85 wt%, from styrene-1) is mixed with the recovered monomer to a reactor feed\nwith 7 wt% ethylbenzene, the diluent that the fresh styrene brings in and the purge holds at\nthat level. The feed is polymerised by heat, without initiator, in a stirred prepolymeriser at\n403 K that boils under 65 kPa(a): its vapour is condensed on cooling water and refluxed, which\nwith the cold feed removes the heat of polymerisation (710 kJ/kg, EU POL BREF) at 35 % conversion.\nThree liquid-full stirred tower reactors at 413 to 443 K take the conversion to 75 %, their heat\ntaken by oil-cooled coils. The solution (70 wt% polymer) is heated to 513 K on hot oil and\ndevolatilised at 4 and then 1 kPa(a); the vapours are condensed on cooling water and\nrecycled, 1.37 % purged to the site's thermal oxidiser; the melt, with about 520 ppm of\nvolatiles, is pumped through a die plate and pelletised under water, the pellets dried and\nconveyed to the silos.\n\nThe flowsheet is solved by cheme-as-code's propagation: two design specifications (100 kt/a of\npolymer; 7 wt% ethylbenzene in the reactor feed) set the fresh styrene and the purge fraction,\nthe recycle is converged at a tear stream, and the two conversion reactors write their own\nduties. The devolatilisers, the condenser and the pelletiser are specified splits; their heats\ncome from an independent balance script. There is no polymerisation kinetics and no polymer\nphase equilibrium in the model (the reactors are conversion steps, the devolatilisers\ncomponent separators), so the reactors are sized on assumed residence times and the thermal\nrunaway of the continuous reactors is screened by hand. See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: continuous bulk polymerisation initiated by heat in a stirred prepolymeriser and stirred tower reactors, two-stage vacuum devolatilisation at 513 K, recycle of the unreacted monomer with a purge, underwater pelletising (POL BREF sections 4.2.1 and 4.2.2; D-001).",
+      "One lumped reaction per repeat unit, styrene -> polystyrene, with the BREF's 710 kJ/kg; the conversions per pass (0.35 and 0.615, 0.75 overall) are ASSUMED inside the BREF's 60 to 90 %; no rate law, no molar-mass distribution (D-005, L-1).",
+      "The devolatilisers and the pelletiser are component separators with ASSUMED recoveries; no polymer-solvent phase equilibrium (D-007, L-3).",
+      "Constant liquid heat capacities at 298.15 K; the polymer's taken equal to the liquid monomer's per repeat unit (D-006).",
+      "The duties and powers are concept estimates; accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "General-purpose polystyrene by continuous bulk (mass) polymerisation of styrene: a stirred prepolymeriser, tower reactors, two-stage vacuum devolatilisation with monomer recycle and underwater pelletising, 100 kt/a, concept stage (issue ChemE-as-Code/process-library#467)",
+    "name": "General-purpose polystyrene by continuous bulk polymerisation",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "polymers"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "flash",
+      "heat-exchange",
+      "compression"
+    ]
+  },
+  "families": [
+    "polymers"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "polystyrene-1",
+  "issues": null,
+  "keywords": [
+    "polystyrene",
+    "GPPS",
+    "general-purpose polystyrene",
+    "crystal polystyrene",
+    "styrene",
+    "bulk polymerisation",
+    "mass polymerisation",
+    "thermal initiation",
+    "prepolymeriser",
+    "tower reactor",
+    "devolatilisation",
+    "vacuum",
+    "ethylbenzene",
+    "recycle",
+    "underwater pelletising",
+    "thermoplastics"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "polystyrene",
+      "grade": null,
+      "label": "1 kg polystyrene",
+      "product": "PELLETS",
+      "product_name": "Polystyrene",
+      "product_title": "General-purpose polystyrene pellets to the silos",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of general-purpose polystyrene pellets made by continuous bulk polymerisation of styrene (stirred prepolymeriser and tower reactors, two-stage vacuum devolatilisation with monomer recycle, underwater pelletising) at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of polystyrene, as the foreground for a cradle-to-gate study once the backgrounds are linked (D-011).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:SM",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.006,
+        "title": "Styrene monomer from styrene-1 (inhibited, from storage)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.595555,
+        "title": "Process water to the pelletiser's water loop",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0527726,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HOTOIL",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0834606,
+        "title": "Hot oil from a natural-gas-fired heater",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:PELLETS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "General-purpose polystyrene pellets to the silos",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PURGE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00591868,
+        "title": "Recycle purge (styrene, ethylbenzene) to the site's thermal oxidiser or fuel",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.66845e-05,
+        "title": "Vacuum system vent to the thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.595555,
+        "title": "Pelletiser water purge to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.291791,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:nitrogen",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0219886,
+        "title": "Nitrogen for blanketing the styrene and recycle tanks and the pellet silos, and the purges",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.nitrogen",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0219886,
+        "title": "Disposal: Nitrogen for blanketing the styrene and recycle tanks and the pellet silos, and the purges (with the tank, silo and vacuum vents through the site's thermal oxidiser to air, unchanged (D-011))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 10,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), chapter 4 (polystyrene: chemistry, raw materials, GPPS process and technical parameters, emission and consumption levels, Tables 4.4, 4.5, 4.10) and section 13.3 (BAT for polystyrene, Table 13.6)",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+    },
+    {
+      "title": "Bouquet, G.; Reifert, U.; Hermans, N. M. A. (Styron Europe, priority 2011) US 8 912 296 B1: Process for preparing polystyrene having a high melt flow rate (example: 95.8 wt% styrene with 4.2 wt% ethylbenzene, three plug-flow reactors at 122 to 170 C over about 2.9 h, 72 wt% conversion, devolatilisation and recycle)",
+      "url": "https://patents.google.com/patent/US8912296B1/en"
+    },
+    {
+      "title": "Hopkins, B. (Monsanto, 1975) US 4 017 498 A: Recycle control system for continuous polymerization (a stirred reactor of styrene at about 327 F and 21 psia cooled by boiling, its vapour condensed and returned; 65 wt% polymer in its effluent; a wiped-film devolatiliser at about 100 mm Hg leaving about 1 wt% monomer; the condensed monomer recycled)",
+      "url": "https://patents.google.com/patent/US4017498A/en"
+    },
+    {
+      "title": "Wikipedia, Polystyrene (CAS 9003-53-6; density, glass transition about 100 C, heat capacity of the solid 1.3 kJ/(kg K); suspension polymerisation for expandable beads; the 1 % styrene limit for food-contact polystyrene)",
+      "url": "https://en.wikipedia.org/wiki/Polystyrene"
+    },
+    {
+      "title": "ChEBI (EBI OLS), CHEBI:53276 poly(styrene): (C8H8)n, CAS 9003-53-6",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:53276"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/polystyrene-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Styrene from styrene-1 polymerised by heat in a stirred prepolymeriser boiling under vacuum and three tower reactors to 75 % conversion, the solution devolatilised at 513 K in two vacuum stages, the monomer recycled with a purge, the melt pelletised under water. Concept stage, 1.006 kg of styrene feed per kg of pellets, preliminary gate-to-gate LCI.",
+  "title": "General-purpose polystyrene by continuous bulk polymerisation of styrene (100 kt/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 13 steps within tolerance). cheme process propagate solves the fresh styrene and the purge fraction from two design specifications (100 kt/a of polystyrene in 8000 h; 7 wt% ethylbenzene in the reactor feed, inside the POL BREF's up to 10 %), converges the recycle at the tear S2 and writes the reactors' duties (conversion steps with the BREF's heat of polymerisation, 710 kJ/kg, and constant liquid heat capacities: R-101 366.7 kW, R-102 1056.7 kW to cooling water); scripts/ps_balance.py re-solves the mass balance independently (fresh styrene 12 581.6 kg/h, purge fraction 0.01366, both as propagate) and gives the reactor feed's temperature and the duties of the devolatiliser heater (1043.8 kW, hot oil), the vapour condenser (1108.7 kW) and the pelletiser's water loop (1117.2 kW, with 180 kW of shaft work); the plant's energy balance is left open by a stated 151 kW (D-008). The conversions per pass (0.35 and 0.615, 0.75 overall), the devolatilisers' recoveries, the polymer's heat capacity and the electric powers are ASSUMED; no rate law, no molar-mass distribution, no polymer-solvent phase equilibrium (core limits L-1 to L-3). Styrene feed 1.006 kg per kg of pellets, inside the BREF's 0.985 to 1.020 t/t; energy 0.49 GJ/t, below the BREF's 1.08 to 1.80 GJ/t (D-012). Thermal runaway of the continuous reactors screened by hand: adiabatic rises of 246 K (R-101's content) and 95 K (R-102's outlet) if the remaining styrene polymerised (D-010). Preliminary gate-to-gate LCI, one product; the styrene linked to styrene-1, the hot oil's heat to heat from natural gas, the nitrogen to asu-1, the process water to the shared `water` entry; the purge's and vent's oxidation and the nitrogen's release gaps. cheme maturity reaches no level (assumed conversions and separations); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

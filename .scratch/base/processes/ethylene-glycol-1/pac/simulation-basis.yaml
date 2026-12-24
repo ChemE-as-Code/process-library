@@ -1,0 +1,80 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:e8970ef9c9e96dcd9b9ab792d2d47681688f410b7f4b5bfac1000a32769f98c1
+# cheme-derived-from: process/flowsheet.yaml sha256:e510c22e20bc1cf5e0c8ef03312f2c735e0339ce0ce7ca697c6b69087f936f49
+# cheme-derived-from: process/materials.yaml sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of ethylene-glycol-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-013 in DESIGN.md. Scope: the drying, MEG and DEG columns with
+# their product coolers and pumps. The EO reaction loop with
+# its methane-ethylene-oxygen gas stays excluded and keeps the hand balance (D-007, D-013).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: NRTL
+  package: NRTL
+  selection:
+    facts:
+      pressure: {value: 2, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'With sourced interaction parameters absent for five of the six glycol and water pairs the tree recommends UNIFAC, which the DWSIM route does not run. NRTL is used instead, with the parameter sets DWSIM estimates for the missing pairs (D-013: water/MEG, water/TEG, MEG/DEG, DEG/TEG; printed `Estimated NRTL IP set`). Known weak spot: the estimated MEG/DEG set gives activity coefficients near 2.4 for a near-ideal pair, which halves the relative volatility of the MEG column (D-013). The units at 29-30 bar(a) and the EO loop gas are excluded.'
+
+cases:
+  - id: design
+    description: 'Design case: 50 t/h MEG (1200 t/d, 400 kt/a at 8000 h/a), fresh-catalyst selectivity 85 % (D-002, D-004)'
+    default: true
+
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603, P600]
+
+specs:
+  # Excluded step whose energy mode core's balance still reads (as vcm-1 X501/R202): the adiabatic pipe
+  # reactor, whose hydration heat warms the effluent (423 -> ~478 K) and is used by the evaporators
+  # (credited in Q3, D-008). Without it `cheme assess lca --check` reports the boundary as incomplete
+  # (cheme.boundary-utility-unassigned). DWSIM does not run R401 (D-013).
+  C501:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-005: 0.037 wt% water in the crude glycols S29, as mole fraction
+    # heavy_key_in_distillate (not carried): ASSUMED, D-013: the overhead water S28 is MEG-free in the hand balance; 1e-5 keeps the recycle water collection (M501, hand balance) closed
+    reflux_ratio: {value: 0.3, unit: "1"}  # ASSUMED, D-008 (the hand balance value; the shortcut minimum is 0.08, D-013)
+    condenser: total
+    condenser_pressure: {value: 20, unit: "kPa{a}", source: 'D-005: overhead S28 at 20 kPa(a)'}
+    reboiler_pressure: {value: 25, unit: "kPa{a}", source: 'D-005: bottoms S29 at 25 kPa(a)'}
+  C601:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-005: 0.2 wt% MEG in the bottoms S33, as mole fraction
+    # heavy_key_in_distillate (not carried): D-002: 0.06 wt% DEG in the MEG product, as mole fraction
+    reflux_ratio: {value: 1.2, unit: "1"}  # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 10, unit: "kPa{a}", source: 'ASSUMED, D-013: vacuum column, bottoms S33 at 15 kPa(a)'}
+    reboiler_pressure: {value: 15, unit: "kPa{a}", source: 'D-005: bottoms S33 at 15 kPa(a)'}
+  C602:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-005: 1.1 wt% DEG in the bottoms S35, as mole fraction
+    # heavy_key_in_distillate (not carried): D-005: DEG product 0.2 wt% TEG, as mole fraction
+    reflux_ratio: {value: 2.0, unit: "1"}  # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 3, unit: "kPa{a}", source: 'ASSUMED, D-013: vacuum column, bottoms S35 at 5 kPa(a)'}
+    reboiler_pressure: {value: 5, unit: "kPa{a}", source: 'D-005: bottoms S35 at 5 kPa(a)'}
+  # Product coolers and pumps (D-013): the vacuum columns deliver their products at condenser state.
+  E601:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-004: product to storage at 313 K, as the earlier hand balance'}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}
+  P601:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-004: storage feed pressure of the earlier hand balance'}
+    efficiency: {value: 0.7, unit: "1", source: 'D-008: pump efficiency'}
+  E602:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-004: product to storage at 313 K'}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}
+  P602:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-004: storage feed pressure of the earlier hand balance'}
+    efficiency: {value: 0.7, unit: "1", source: 'D-008: pump efficiency'}

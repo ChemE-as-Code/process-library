@@ -1,0 +1,24 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:6a8469cbd2f98be524ca489cb236f7182359f2bae5cb737721a187bed330060c
+# cheme-derived-from: process/flowsheet.yaml sha256:83c8f34cbf41d9f14cef746342e5922efa9b58f0351ff80d873ab15ab9c44223
+# cheme-derived-from: process/materials.yaml sha256:860e6384d5d21cf41d84188d20dbb9d513d2f3c111e9dcd1de7b82f74b21398c
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for phthalic or maleic anhydride
+# (DESIGN.md D-006, L-2). This file only records the energy mode of the recuperative thermal
+# oxidiser X301 (D-009): adiabatic, its outlet temperature from the hand calculation, which
+# `cheme process reactors` checks against core's ideal-gas data (duty near zero).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: one reactor of 15 000 tubes at 4 Nm3/h air and 80 g/Nm3 o-xylene each (D-002, D-004)'
+    default: true
+
+specs:
+  X301: {}

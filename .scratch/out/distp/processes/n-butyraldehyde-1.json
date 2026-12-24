@@ -1,0 +1,509 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "120 kt/a n-butanal to the n/iso column (15 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)",
+    "location": "generic site with propylene and synthesis gas supply (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "n-butyraldehyde-by-propylene-hydroformylation-aqueous-rh-tppts-and-n-iso-butanal-distillation-120-kt-a",
+      "expression": "feed:C3 / (product:NBAL + product:IBAL)",
+      "family": "oxygenates",
+      "kpi": "butanals-specific-propylene",
+      "reason": "Below the range (0.591 kg/kg): the oxo loop of DESIGN.md D-004 in processes/n-butyraldehyde-1 (2-ethylhexanol-1's basis) strips the dissolved propylene back to the reactor with the fresh synthesis gas and purges 5 % of the cycle gas, so 99.3 % of the propylene fed becomes aldehyde; the reference's balance at 99.5 mol% propylene converts about 94.6 % (9357 of 9895 kg/h) and loses the rest with its vent. The per-pass conversion and the purge are ASSUMED, not sourced: the difference is an open review item of both oxo datasets (process-library#1764), not a validated advantage. A 20 % purge would move this value only to 0.595 kg/kg (D-009 amendment): the gap lies in the conversion and the propylene recovery, not the purge.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "generic",
+          "technology": "low-pressure oxo, rhodium with a phosphine ligand (triphenylphosphine in its kinetic tests), gas recycle with a vent to fuel gas; syngas H2/CO 1.18 with 2 mol% methane and CO2; propylene 95.0 or 99.5 mol%",
+          "year": 2004
+        },
+        "id": "us7935850-lpo-propylene",
+        "note": "The propylene feed per kg of n- plus isobutyraldehyde recovered in a calculated plant material balance of a low-pressure Rh oxo plant, 0.642 kg/kg with 99.5 mol% propylene and 0.683 with 95.0 mol% (the rest mainly propane), the feed as bought with its propane. Two cases of one source, not a margin. The patent puts the loss mainly on the propane purged from the gas recycle, which takes propylene with it. Independent of n-butyraldehyde-1, which takes its oxo basis from Ruhrchemie's US 4 684 750 A and US 4 523 036 A. The stoichiometric floor is 0.5836 kg/kg (42.081 / 72.106).",
+        "range": [
+          0.642,
+          0.683
+        ],
+        "source": {
+          "accessed": "2026-12-12",
+          "citation": "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc.) (2011) Process for hydroformylation of propylene. US Patent 7,935,850 B2 (priority 2004-03-22)",
+          "kind": "other",
+          "locator": "Table 1, calculated plant material balance (propylene feed per kg)",
+          "url": "https://patents.google.com/patent/US7935850"
+        }
+      },
+      "status": "explained",
+      "title": "Propylene feed per kg of butyraldehydes (n + iso) recovered (propylene hydroformylation)",
+      "unit": "kg/kg",
+      "value": 0.591404467739
+    },
+    {
+      "dataset": "n-butyraldehyde-by-propylene-hydroformylation-aqueous-rh-tppts-and-n-iso-butanal-distillation-120-kt-a",
+      "expression": "product:OFFGAS / (product:NBAL + product:IBAL)",
+      "family": "oxygenates",
+      "kpi": "butanals-specific-vent",
+      "reason": "Below the range (0.031 kg/kg): the purge of 5 % of the cycle gas and C-102's vent are ASSUMED (DESIGN.md D-004 and D-005 in processes/n-butyraldehyde-1); the reference's vent removes the feed's propane, at a higher inert content of its synthesis gas (2 against 1 mol%), and the propylene that leaves with it. No open source gives this loop's purge fraction, and fitting it to this range (a 20 % purge gives 0.077 kg/kg) would only vent synthesis gas (D-009 amendment). The same open review item as butanals-specific-propylene (process-library#1764).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "generic",
+          "technology": "low-pressure oxo, rhodium with a phosphine ligand, gas recycle with a vent to fuel gas; syngas H2/CO 1.18 with 2 mol% methane and CO2; propylene 95.0 or 99.5 mol%",
+          "year": 2004
+        },
+        "id": "us7935850-lpo-vent",
+        "note": "The vent gas purged from the gas recycle to fuel gas per kg of n- plus isobutyraldehyde in the same calculated balance, 0.078 kg/kg with 99.5 mol% propylene and 0.120 with 95.0 mol%: it carries the feed's propane, the propylene vented with it, unconverted synthesis gas and the gas's inerts. Two cases of one source, not a margin; independent of n-butyraldehyde-1.",
+        "range": [
+          0.078,
+          0.12
+        ],
+        "source": {
+          "accessed": "2026-12-12",
+          "citation": "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc.) (2011) Process for hydroformylation of propylene. US Patent 7,935,850 B2 (priority 2004-03-22)",
+          "kind": "other",
+          "locator": "Table 1, calculated plant material balance (vent gas by-product per kg)",
+          "url": "https://patents.google.com/patent/US7935850"
+        }
+      },
+      "status": "explained",
+      "title": "Vent gas to fuel per kg of butyraldehydes (n + iso) recovered (propylene hydroformylation)",
+      "unit": "kg/kg",
+      "value": 0.0305121321074
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "feed:C3",
+        "note": "Chemical-grade propylene with 0.5 mol% propane (propylene-pdh-1), 0.622 kg/kg; 99.3 % of the propylene fed to aldehydes (the rest to propane and the off-gas)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "synthesis-gas",
+        "grade": "h2-co-1-1",
+        "inventory_key": "feed:SYN",
+        "note": "Synthesis gas 50 mol% H2, 49 mol% CO, 1 mol% inerts (ASSUMED), 0.462 kg/kg; no library producer of this grade: the estimate proxy synthesis-gas-h2-co-1-1 (D-009)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DMW",
+        "note": "Demineralised make-up water of the aqueous catalyst phase, 0.011 kg/kg",
+        "role": "utility"
+      },
+      {
+        "chemical": "rhodium",
+        "grade": null,
+        "inventory_key": "consumable:rhodium-loss",
+        "note": "Rhodium lost from the aqueous catalyst phase, about 1 ug/kg, an upper bound (< 1 ppb, basis ASSUMED; D-009)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "n-butyraldehyde",
+        "grade": null,
+        "inventory_key": "product:NBAL",
+        "note": "n-Butanal 98.7 wt% with 0.2 wt% isobutanal and 1.1 wt% heavies (the n/iso column's bottoms), to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "isobutyraldehyde",
+        "grade": null,
+        "inventory_key": "product:IBAL",
+        "note": "Isobutanal 99.9 wt% from C-102's overhead, 0.051 kg/kg; energy (LHV) allocation, 4.75 % of the burdens",
+        "role": "co-product"
+      },
+      {
+        "chemical": "oxo-off-gas",
+        "grade": null,
+        "inventory_key": "product:OFFGAS",
+        "note": "Oxo purge and C-102's vent (CO, hydrogen, inerts, propane), 0.032 kg/kg (LHV 21.7 MJ/kg), exported to the site's fuel gas; energy (LHV) allocation, 2.03 % of the burdens (D-009)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Water decanted from C-102's overhead, 0.011 kg/kg, to biological treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0050 kWh/kg: the cycle-gas compressor and the pumps",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.656 kWh/kg removed by cooling water: C-102's condenser, the product coolers and R-101's trim cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The n-butanal of processes/2-ethylhexanol-1 as its own product (issue #1735): the same\nhydroformylation, with the same sourced design basis, stops at the n/iso-butanal column\ninstead of going on to the aldol condensation. Propylene, carbon monoxide and hydrogen react in\na stirred reactor whose catalyst is rhodium with the water-soluble ligand TPPTS in an aqueous\nphase, as in Ruhrchemie's US 4 684 750 A: 5 MPa, 393 K, CO/H2 about 1:1. The crude holds\n94.0 wt% n-butanal, 5.0 wt% isobutanal and 1.0 wt% heavies (the patent's figures). The aqueous\ncatalyst phase is decanted and returned to the reactor; the propylene dissolved in the crude\nis stripped back by the fresh synthesis gas (US 4 523 036 A), and 5 % of the cycle gas is\npurged. A column of 100 theoretical plates takes 99.9 wt% isobutanal overhead, a co-product;\nits reboiler takes the reactor's heat. The bottoms, n-butanal with 0.2 wt% isobutanal and the\nheavies, are the product, the stream 2-ethylhexanol-1 sends to its aldol step.\n\nThe oxo section's material balance is solved by cheme-as-code (core ADRs 0060, 0070): design\nspecifications set the propylene, synthesis gas and water make-up feeds, two recycles are tear\nstreams, the separators are component splits (`recovery:`, ASSUMED inside the patents'\npurities). The n/iso column and the product coolers are simulated in DWSIM (NRTL, shortcut\ncolumn at 1.1 times the minimum reflux). Per kg of n-butanal product: 0.622 kg propylene,\n0.462 kg synthesis gas, 0.051 kg isobutanal co-produced; no steam (the reactor heats the\ncolumn), 0.656 kWh to cooling water, 0.005 kWh of electricity. See DESIGN.md for every\nassumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Hydroformylation at 5 MPa and 393 K with CO/H2 about 1:1 and about 30 min (US 4 684 750 A); 90 % of the inlet propylene to aldehydes per pass at the source's 94.0 : 5.0 : 1.0 n : iso : heavies crude, ASSUMED per-pass conversion, D-004 (as 2-ethylhexanol-1).",
+      "1.5 mol CO per mol propylene in the reactor feed, 5 % of the oxo cycle gas purged, 99.5 % of the dissolved propylene stripped back by the synthesis gas (US 4 523 036 A), all ASSUMED, D-004 (as 2-ethylhexanol-1).",
+      "The n-butanal product is the n/iso column's bottoms with the heavies the source leaves in them; no rerun column (D-005).",
+      "No property package of core covers the oxo crude and gas: the oxo section's duties come from scripts/balance.py on a constant heat capacity and formation-enthalpy basis, ASSUMED (D-007, L-2); the n/iso column and the coolers are simulated in DWSIM with NRTL (D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "n-Butyraldehyde (n-butanal) by propylene hydroformylation with an aqueous Rh/TPPTS catalyst, syngas stripping of the crude and n/iso-butanal distillation, the oxo section of 2-ethylhexanol-1 as a plant of its own, continuous, concept stage (issue ChemE-as-Code/process-library#1735)",
+    "name": "n-Butyraldehyde",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 1,
+  "estimated": true,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "separation",
+      "compression",
+      "stripping"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "n-butyraldehyde-1",
+  "issues": null,
+  "keywords": [
+    "n-butyraldehyde",
+    "n-butanal",
+    "butanal",
+    "butyraldehyde",
+    "isobutyraldehyde",
+    "isobutanal",
+    "oxo process",
+    "hydroformylation",
+    "propylene",
+    "synthesis gas",
+    "rhodium",
+    "TPPTS",
+    "aqueous biphasic catalysis",
+    "Ruhrchemie/Rhone-Poulenc",
+    "distillation",
+    "DWSIM",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "n-butyraldehyde",
+      "grade": null,
+      "label": "1 kg n-Butyraldehyde (butanal)",
+      "product": "NBAL",
+      "product_name": "n-Butyraldehyde (butanal)",
+      "product_title": "n-Butanal to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of n-butyraldehyde (n-butanal) made by propylene hydroformylation with an aqueous rhodium catalyst and an n/iso-butanal column, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of n-butanal, as the foreground for a cradle-to-gate study with the library's propylene and as the n-butanal supply of the library's consumers (trimethylolpropane-1).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:C3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.579496,
+        "title": "Propylene (chemical grade, propylene-pdh-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SYN",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.43026,
+        "title": "Synthesis gas H2/CO 1:1",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00992873,
+        "title": "Demineralised water, catalyst-phase make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00466901,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:NBAL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "n-Butanal to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:IBAL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0511299,
+        "title": "Isobutanal to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OFFGAS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0320722,
+        "title": "Purge and vent gases to the site's fuel gas",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00991848,
+        "title": "Decanted water to biological treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.61163,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:rhodium-loss",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 9.80123e-10,
+        "title": "Rhodium lost from the aqueous catalyst phase (upper bound)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 7,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [
+    {
+      "basis": "non-mass",
+      "chemical": "synthesis-gas",
+      "dataset": "n-butyraldehyde-by-propylene-hydroformylation-aqueous-rh-tppts-and-n-iso-butanal-distillation-120-kt-a",
+      "key": "feed:SYN",
+      "proxy": "proxy:synthesis-gas-h2-co-1-1"
+    }
+  ],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "0c3c1d8ffc6d3b29078da8b5e256bd0bb620b99c"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Kessen, G.; Cornils, B.; Gick, W.; Wiebus, E.; Hibbel, J.; Bach, H.; Zgorzelski, W. (Ruhrchemie AG, priority 1985) US 4 684 750 A: Process for the production of 2-ethyl-hexanol (hydroformylation with aqueous Rh/TPPTS at 50 bar and 115-125 C; crude composition; n/iso column of 100 plates and its products)",
+      "url": "https://patents.google.com/patent/US4684750A/en"
+    },
+    {
+      "title": "Cornils, B.; Hibbel, J.; Lieder, B.; Much, J.; Schmidt, V.; Wiebus, E.; Konkol, W. (Ruhrchemie AG, priority 1982) US 4 523 036 A: Process for the preparation of aldehydes (aqueous Rh catalyst; crude separated uncooled, its dissolved olefin stripped by synthesis gas; cycle gas compressor; reaction heat used for the aldehyde distillation)",
+      "url": "https://patents.google.com/patent/US4523036"
+    },
+    {
+      "title": "Pruett, R. L.; Smith, J. A. (Union Carbide, priority 1975) US 4 148 830 A: Hydroformylation of olefins (homogeneous Rh/triphenylphosphine at low pressure, the rejected alternative of D-001)",
+      "url": "https://patents.google.com/patent/US4148830A/en"
+    },
+    {
+      "title": "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc., priority 2004) US 7 935 850 B2: Process for hydroformylation of propylene (Table 1, a calculated low-pressure oxo plant balance: the benchmark of D-009)",
+      "url": "https://patents.google.com/patent/US7935850"
+    },
+    {
+      "title": "Wikipedia, Hydroformylation (the Ruhrchemie/Rhone-Poulenc process: less than 1 ppb rhodium lost over a catalyst charge's life, the upper bound of D-009's rhodium consumable; a secondary source, citing Baerns et al., Technische Chemie, 2006, not read)",
+      "url": "https://en.wikipedia.org/wiki/Hydroformylation"
+    },
+    {
+      "title": "Bibouche, B.; Peral, D.; Stehl, D.; Soederholm, V.; Schomaecker, R.; von Klitzing, R.; Vogt, D. (2018) Multiphasic aqueous hydroformylation of 1-alkenes with micelle-like polymer particles as phase transfer agents. RSC Advances 8, 23332-23338, doi:10.1039/C8RA04022B, open access CC BY-NC 3.0 (introduction: Rh leaching of the Ruhrchemie/Rhone-Poulenc process in the ppb range; secondary, corroborates D-009's order of magnitude)",
+      "url": "https://doi.org/10.1039/C8RA04022B"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, Yaws), heat capacities, vapour pressures, critical constants; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "DWSIM 9.0.5 (D. Medeiros, GPL-3.0): NRTL property package with its own compound data, shortcut column (Fenske-Underwood-Gilliland)",
+      "url": "https://dwsim.org"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/n-butyraldehyde-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "The oxo section of 2-ethylhexanol-1 as a plant of its own: propylene and synthesis gas react over a water-soluble rhodium catalyst to n- and isobutanal, and a 100-plate column heated by the reactor takes isobutanal overhead and leaves n-butanal (98.7 wt%) below. Concept, 120 kt/a, column in DWSIM, preliminary LCI.",
+  "title": "n-Butyraldehyde by propylene hydroformylation (aqueous Rh/TPPTS) and n/iso-butanal distillation (120 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 13 steps within tolerance). cheme process propagate solves the oxo section with three design specifications (120 kt/a of n-butanal to the column; 1.5 mol CO per mol propylene in R-101's feed; 1.0 wt% water in the crude) together with two tear streams (the strip gas S3 and the cycle gas S11), the conversion steps and three component separators with ASSUMED splits inside the purities of US 4 684 750 A, all taken from 2-ethylhexanol-1. DWSIM 9.0.5 (NRTL as a recorded substitution for the recommended UNIFAC, which the route does not run, accepted by the owner) solves the n/iso column as a shortcut column for the patent's product purities (minimum reflux 63.6, reflux 70, 84 theoretical stages) and the coolers. scripts/balance.py gives the oxo section's duties and powers on a formation-enthalpy basis (chemicals 1.5.2 and thermo 0.6.1, single facts) and checks that every step's energy balance closes. Preliminary gate-to-gate LCI with energy (LHV) allocation between n-butanal, isobutanal and the off-gas exported to the site's fuel gas; in the Atlas build the propylene is linked to propylene-pdh-1, the make-up water as deionised water, electricity, cooling water and the decanted water's treatment through the shared proxies, and the synthesis gas (no library producer of a 1:1 H2/CO gas) to a stoichiometric estimate from natural gas and CO2 with the reforming heat as fired natural gas, a lower bound (ADR 0039). The rhodium lost is a consumable at an open upper bound (< 1 ppb, a secondary source, its basis ASSUMED) linked to rhodium; the ligand make-up is an unsourced catalyst cut-off. No thermal screening by core applies to continuous conversion reactors without kinetics. Not reviewed. Needs cheme-as-code 1.17.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

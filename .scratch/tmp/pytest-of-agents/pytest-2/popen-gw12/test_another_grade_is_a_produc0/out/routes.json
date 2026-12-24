@@ -1,0 +1,300 @@
+{
+  "criteria": {
+    "allocation": "same allocation method",
+    "background": "same background data and boundary behind the impact numbers (only routes with a footprint)",
+    "boundary": "same system boundary of the inventory (the dataset's boundary)",
+    "dqr": "data quality: every route states a TfS DQR, none more than 1 above the best",
+    "functional_unit": "same functional unit (amount and unit of the reference product)",
+    "product": "same reference product: registry grade and state",
+    "system_model": "same system model (docs/system-model.md)"
+  },
+  "critical_review": "ISO 14044 requires a critical review (by a panel of interested parties, ISO/TS 14071) of a comparative assertion intended to be disclosed to the public. These routes are listed side by side for screening; a statement that one is better than another needs that review.",
+  "dqr_spread": 1.0,
+  "library": {
+    "commit": "fixture",
+    "dirty": null
+  },
+  "mode": "preview",
+  "products": [
+    {
+      "chemical": "hydrogen",
+      "comparability": {
+        "allocation": {
+          "description": "same allocation method",
+          "status": "same",
+          "values": [
+            "none (single product)"
+          ]
+        },
+        "background": {
+          "description": "same background data and boundary behind the impact numbers (only routes with a footprint)",
+          "status": "not-applicable"
+        },
+        "boundary": {
+          "description": "same system boundary of the inventory (the dataset's boundary)",
+          "status": "same",
+          "values": [
+            "gate-to-gate"
+          ]
+        },
+        "dqr": {
+          "description": "data quality: every route states a TfS DQR, none more than 1 above the best",
+          "range": {
+            "best": 2.3333,
+            "spread": 1.0
+          },
+          "status": "unknown"
+        },
+        "functional_unit": {
+          "description": "same functional unit (amount and unit of the reference product)",
+          "status": "same",
+          "values": [
+            "1 kg"
+          ]
+        },
+        "product": {
+          "description": "same reference product: registry grade and state",
+          "status": "differs",
+          "values": [
+            "hydrogen/gaseous-30bar (phase gas, pressure 30)",
+            "hydrogen/liquid (phase gas, pressure 30)"
+          ]
+        },
+        "system_model": {
+          "description": "same system model (docs/system-model.md)",
+          "status": "differs",
+          "values": [
+            "apos",
+            "cutoff"
+          ]
+        }
+      },
+      "comparable": false,
+      "functional_unit": "1 kg",
+      "markets": [
+        {
+          "code": "market:hydrogen/gaseous-30bar:GLO",
+          "layer": "production-mix",
+          "product": "hydrogen/gaseous-30bar",
+          "region": "GLO",
+          "source": "markets/hydrogen.yaml",
+          "title": "Fixture: hydrogen, gaseous, 30 bar, production mix"
+        }
+      ],
+      "name": "Hydrogen",
+      "reviewed_for_comparison": false,
+      "routes": [
+        {
+          "allocation": "none (single product)",
+          "background": "factors: fixture-grid (published factors); boundary cradle-to-gate",
+          "boundary": "gate-to-gate",
+          "data_quality": {
+            "GeR": 3.0,
+            "TeR": 2.0,
+            "TiR": 2.0,
+            "basis": "climate-change",
+            "dqr": 2.3333,
+            "source": "lca/manifest.json",
+            "weakest": "GeR"
+          },
+          "dataset": {
+            "basis": "1 h of operation",
+            "id": "route-electrolysis",
+            "path": "lca/dataset.yaml",
+            "reference": "product:H2"
+          },
+          "flags": [
+            {
+              "criterion": "product",
+              "message": "product is hydrogen/gaseous-30bar (phase gas, pressure 30); the routes state hydrogen/gaseous-30bar (phase gas, pressure 30), hydrogen/liquid (phase gas, pressure 30)",
+              "status": "differs"
+            },
+            {
+              "criterion": "system_model",
+              "message": "system model is cutoff; the routes state apos, cutoff",
+              "status": "differs"
+            }
+          ],
+          "footprint": {
+            "boundary": "cradle-to-gate",
+            "category": "climate-change",
+            "classification": "screening",
+            "factors_status": "published",
+            "functional_unit": "1 kg hydrogen, gaseous, 30 bar",
+            "interval": {
+              "high": 15.9,
+              "iterations": 500,
+              "level": 0.95,
+              "low": 8.2,
+              "median": 11.1,
+              "source": "lca/uncertainty.csv"
+            },
+            "not_computed": false,
+            "title": "Climate change",
+            "unit": "kg CO2-eq",
+            "value": 11.0
+          },
+          "functional_unit": {
+            "amount": 1,
+            "source": "lca/lca.yaml",
+            "unit": "kg"
+          },
+          "geography": "RER",
+          "geography_description": null,
+          "grade": "hydrogen/gaseous-30bar",
+          "inventory": {
+            "basis": "unallocated: the exchanges of the whole process per functional unit of this product",
+            "emissions": [
+              {
+                "amount": 0.00479616,
+                "cas": "1333-74-0",
+                "key": "emission:H2",
+                "title": "Hydrogen losses",
+                "unit": "kg"
+              }
+            ],
+            "energy": [
+              {
+                "amount": 55.0,
+                "carrier": "electricity",
+                "key": "feed:POWER",
+                "title": "Stack and balance-of-plant power",
+                "unit": "kWh"
+              }
+            ],
+            "feedstocks": [
+              {
+                "amount": 9.0,
+                "key": "feed:WATER",
+                "title": "Deionised water",
+                "unit": "kg"
+              }
+            ],
+            "functional_unit": "1 kg",
+            "reference": "product:H2"
+          },
+          "kpis": [],
+          "maturity": "concept",
+          "process": "route-electrolysis",
+          "region": "EU",
+          "review": [
+            "none"
+          ],
+          "roles": [
+            "main-product"
+          ],
+          "state": {
+            "phase": "gas",
+            "pressure": 30
+          },
+          "system_model": "cutoff",
+          "system_model_stated": true,
+          "technology": "PEM water electrolysis (fixture)",
+          "tier": null,
+          "tier_method": null,
+          "title": "Fixture route: water electrolysis",
+          "validation": "unreviewed",
+          "year": 2026
+        },
+        {
+          "allocation": "none (single product)",
+          "background": null,
+          "boundary": "gate-to-gate",
+          "data_quality": null,
+          "dataset": {
+            "basis": "1 t of hydrogen",
+            "id": "route-smr",
+            "path": "lca/datasets/smr.yaml",
+            "reference": "product:H2"
+          },
+          "flags": [
+            {
+              "criterion": "product",
+              "message": "product is hydrogen/liquid (phase gas, pressure 30); the routes state hydrogen/gaseous-30bar (phase gas, pressure 30), hydrogen/liquid (phase gas, pressure 30)",
+              "status": "differs"
+            },
+            {
+              "criterion": "system_model",
+              "message": "system model is apos; the routes state apos, cutoff",
+              "status": "differs"
+            },
+            {
+              "criterion": "dqr",
+              "message": "states no data quality rating (TfS DQR)",
+              "status": "unknown"
+            }
+          ],
+          "footprint": null,
+          "functional_unit": {
+            "amount": 1,
+            "source": "lca/datasets/smr.yaml (1 kg of product:H2)",
+            "unit": "kg"
+          },
+          "geography": "GLO",
+          "geography_description": null,
+          "grade": "hydrogen/liquid",
+          "inventory": {
+            "basis": "unallocated: the exchanges of the whole process per functional unit of this product",
+            "emissions": [
+              {
+                "amount": 8.8,
+                "cas": "124-38-9",
+                "key": "emission:CO2",
+                "title": "Carbon dioxide from reformer and shift",
+                "unit": "kg"
+              }
+            ],
+            "energy": [
+              {
+                "amount": 0.5,
+                "carrier": "energy",
+                "key": "feed:POWER",
+                "title": "Compressors and pumps",
+                "unit": "kWh"
+              }
+            ],
+            "feedstocks": [
+              {
+                "amount": 3.2,
+                "key": "feed:CH4",
+                "title": "Natural gas as methane",
+                "unit": "kg"
+              },
+              {
+                "amount": 4.5,
+                "key": "feed:H2O",
+                "title": "Process water",
+                "unit": "kg"
+              }
+            ],
+            "functional_unit": "1 kg",
+            "reference": "product:H2"
+          },
+          "kpis": [],
+          "maturity": "screening",
+          "process": "route-smr",
+          "region": "GLO",
+          "review": [
+            "none"
+          ],
+          "roles": [
+            "main-product"
+          ],
+          "state": {
+            "phase": "gas",
+            "pressure": 30
+          },
+          "system_model": "apos",
+          "system_model_stated": true,
+          "technology": "steam methane reforming with pressure swing adsorption (fixture)",
+          "tier": 1,
+          "tier_method": "sourced conceptual (fixture)",
+          "title": "Fixture route: steam methane reforming",
+          "validation": "unreviewed",
+          "year": 2025
+        }
+      ]
+    }
+  ],
+  "schema": "cheme-as-code/catalog/v1"
+}

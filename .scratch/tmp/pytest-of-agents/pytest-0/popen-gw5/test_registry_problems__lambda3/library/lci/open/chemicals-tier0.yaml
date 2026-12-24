@@ -1,0 +1,307 @@
+# Tier-0 open background activities for chemicals and materials (ADR 0052, #1756): screening
+# estimates of a substance from library products and open entries by its main industrial route,
+# stoichiometry and an energy figure. Written by hand from the library's own datasets and stated
+# assumptions; no value comes from a licensed database. Every energy figure not read from a library
+# dataset is ASSUMED, with its basis in its source text. Co-product credits are never taken (cut-off);
+# where a co-product shares a reaction (potassium hydroxide, chlorine and hydrogen), the burden is
+# allocated by mass, ASSUMED. Infrastructure, transport, losses beyond those stated and
+# the water and air of the reactions are not counted unless a row says so.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: potassium-hydroxide-kcl-electrolysis
+  name: "potassium hydroxide, as KOH 100 %, by membrane electrolysis of potassium chloride, energy allocated by mass (open Tier-0 estimate)"
+  reference_product: "potassium hydroxide"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/potassium-chloride-1/lca/dataset.yaml
+      product: product:KCLP
+    content:
+      component: KCl_s
+      fraction: 0.986276302
+    amount: 1.32872
+    source: "KCl 1.32872 kg per kg KOH (2 KCl + 2 H2O -> 2 KOH + Cl2 + H2, 74.548 / 56.105), the whole of it: the potassium, the reason the KCl is fed, all goes to KOH, so the KCl is not shared with the chlorine and hydrogen (physical causality, ASSUMED). As potash (MOP) of potassium-chloride-1 counted by its KCl_s fraction 0.986276: the amount is the KCl and the build takes 1/0.986276 kg of MOP per kg of it (the rest of the MOP is not credited). Brine purification not counted."
+  - use: water
+    amount: 0.32110
+    source: "Water of the reaction (2 H2O per 2 KOH, 18.015 / 56.105 = 0.32110 kg), the whole of it, as the KCl; the cell and brine make-up water beyond the reaction is not counted (screening)."
+  - use: electricity
+    amount: 0.987758
+    source: "Electricity of chlor-alkali-1 per kg of its chlorine (32502.9 kWh / 12602.31 kg = 2.57916 kWh/kg, processes/chlor-alkali-1 lca/dataset.yaml feed:POWER over product:CL2) times the Cl2 formed per kg KOH (0.63185) times the allocation 0.60613. ASSUMED that a KOH membrane cell needs the same electricity per kg of chlorine (the same charge per mole of Cl2; the higher cell voltage and the KOH evaporation of a potash plant are not scaled)."
+  - use: steam-heat
+    amount: 0.208426
+    source: "Steam heat of chlor-alkali-1 per kg of its chlorine (6858.4 kWh / 12602.31 kg = 0.54420 kWh/kg, feed:MPS, the caustic concentration) times 0.63185 times the allocation 0.60613; ASSUMED the same for KOH. The evaporation to a solid or to 100 % is not counted."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: KCl electrolysis by analogy with processes/chlor-alkali-1 (membrane cell), potassium-chloride-1 for the KCl; mass allocation of KOH, Cl2 and H2 ASSUMED"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic membrane-cell KCl electrolysis, a screening estimate"
+    notes: "Mass balance per kg KOH: KCl 1.32872 + water 0.32110 = KOH 1 + Cl2 0.63185 + H2 0.01797 = 1.64982. KCl and water are charged to KOH whole (the potassium goes to KOH); electricity and steam heat are shared by mass, KOH's share 0.60613 = 1 / (1 + 0.63185 + 0.01797), ASSUMED. The result (about 0.6 kg CO2e per kg on the open grid of the build) is a LOWER BOUND: published KOH figures are about two to four times higher, because a KOH cell is charged the whole electricity or allocated economically, and the evaporation to a solid is not counted here."
+  source: "Potassium hydroxide, counted as KOH 100 %, from the electrolysis of potassium chloride by the chlor-alkali route (KCl + water + electricity), per kg. Counted: KCl from the library's potassium-chloride-1, the reaction water, electricity and steam heat scaled from chlor-alkali-1 per kg of chlorine. Chlorine and hydrogen are co-products: electricity and steam heat are allocated by mass, ASSUMED, KCl and water are charged to KOH whole, and no co-product credit is taken; a lower bound (notes). Not counted: brine purification, the cells' and the plant's infrastructure, the KOH evaporation beyond the caustic concentration of chlor-alkali-1, losses, transport."
+- id: r134a-from-ethylene-chlorine-hf
+  name: "refrigerant R-134a, 1,1,1,2-tetrafluoroethane, from ethylene, chlorine and hydrogen fluoride via trichloroethylene (open Tier-0 estimate)"
+  reference_product: "1,1,1,2-tetrafluoroethane"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ethylene-1/lca/dataset.yaml
+      product: product:ETHYLENE
+    content:
+      component: C2H4
+      fraction: 0.999464091
+    amount: 0.27496
+    source: "C2H4 + 3 Cl2 -> C2HCl3 + 3 HCl (trichloroethylene) then C2HCl3 + 4 HF -> C2H2F4 + 3 HCl: 28.054 / 102.030 = 0.27496 kg ethylene per kg, as ethylene-1's polymer-grade ethylene counted by its C2H4 fraction 0.999464."
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 2.08468
+    source: "3 Cl2 per R-134a: 212.70 / 102.030 = 2.08468 kg Cl2, as chlor-alkali-1's chlorine counted by its Cl2 fraction 0.991881."
+  - dataset:
+      path: processes/hydrogen-fluoride-1/lca/dataset.yaml
+      product: product:AHF
+    content:
+      component: HF
+      fraction: 0.999971015
+    amount: 0.784341
+    source: "4 HF per R-134a: 80.024 / 102.030 = 0.78432 kg HF, as anhydrous HF of hydrogen-fluoride-1 counted by its HF fraction 0.999971."
+  - use: electricity
+    amount: 0.5
+    source: "ASSUMED 0.5 kWh of electricity per kg for the chlorination, the catalytic gas-phase fluorination, distillation and compression of a fluorocarbon plant: no open source was found, so the figure is an order of magnitude only."
+  - use: steam-heat
+    amount: 2.0
+    source: "ASSUMED 2.0 kWh of steam heat per kg for vaporisation, reactor preheat and the distillation train (about 3 passes over HCl, HF and product): no open source, order of magnitude only."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: ethylene-1, chlor-alkali-1 and hydrogen-fluoride-1 products with the stoichiometry of the industrial route; the energy ASSUMED"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic fluorocarbon plant, a screening estimate"
+    notes: "Mass balance per kg R-134a: ethylene 0.27496 + chlorine 2.08468 + HF 0.78432 = 3.14396 kg pure inputs = R-134a 1 + HCl 2.14396 (6 HCl, 6 x 36.458 / 102.030). The HCl is not credited and not counted as an emission or as a waste: ASSUMED sold or recycled as acid, so the burden of the chlorine is carried by R-134a alone (high if the HCl is neutralised, low in credit). Energy figures ASSUMED."
+  source: "R-134a per kg by the main industrial route (trichloroethylene fluorinated with HF over a chromium catalyst via R-133a), the trichloroethylene made from ethylene and chlorine in one step in this estimate. Counted: ethylene, chlorine and anhydrous HF at stoichiometry (no loss, no excess HF), electricity and heat ASSUMED. Not counted: the catalyst and its losses, the excess HF and its recycle, the by-products (R-133a loss, other HFCs), the HCl co-product (no credit, no treatment), the scrubbing and waste, packaging, infrastructure, transport. Low by an unknown amount."
+- id: ferric-chloride-scrap-iron-chlorine
+  name: "iron(III) chloride, counted as FeCl3 without water, from scrap iron and chlorine (open Tier-0 estimate)"
+  reference_product: "iron(III) chloride, as FeCl3"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 0.65569
+    source: "2 Fe + 3 Cl2 -> 2 FeCl3: 3 x 70.90 / (2 x 162.195) = 0.65569 kg Cl2 per kg FeCl3, as chlor-alkali-1's chlorine counted by its Cl2 fraction 0.991881."
+  - use: electricity
+    amount: 0.03
+    source: "ASSUMED 0.03 kWh per kg for the chlorinator, pumps, the off-gas scrubber and the solution handling; the reaction is exothermic and needs no heat. No open source."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: scrap iron and chlorine by stoichiometry, chlor-alkali-1 for the chlorine; the electricity ASSUMED"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic chlorination of scrap iron, a screening estimate"
+    notes: "Mass balance per kg FeCl3: iron 0.34431 (2 x 55.845 / 324.39) + Cl2 0.65569 = 1.00000. The iron is scrap steel taken burden-free (cut-off, docs/system-model.md), so there is no iron input row; chlorine as 0.66106 kg of chlor-alkali-1's product (99.19 % Cl2). Electricity ASSUMED."
+  source: "Iron(III) chloride counted as FeCl3 without water (the basis of the entry; the 40 % solution's water is not counted), from scrap iron and chlorine by 2 Fe + 3 Cl2 -> 2 FeCl3. Counted: the chlorine and an ASSUMED electricity. Not counted: the scrap's collection and shredding (cut-off: scrap carries no upstream burden), the route over hydrochloric acid and chlorine oxidation of FeCl2 that makes the solution (it needs less chlorine and some HCl), the off-gas treatment, losses, transport, infrastructure."
+- id: sodium-sulfite-soda-ash-sulfur-dioxide
+  name: "sodium sulfite, Na2SO3, from soda ash and sulfur dioxide made from sulfur (open Tier-0 estimate)"
+  reference_product: "sodium sulfite"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/soda-ash-1/lca/dataset.yaml
+      product: product:SODA
+    content:
+      component: Na2CO3
+      fraction: 0.995
+    amount: 0.84093
+    source: "Na2CO3 + SO2 -> Na2SO3 + CO2: 105.988 / 126.037 = 0.84093 kg Na2CO3 per kg, as the soda ash of soda-ash-1 counted by its Na2CO3 fraction 0.995 (the product is light soda ash by its process, ASSUMED to stand for the grade)."
+  - dataset:
+      path: processes/sulfur-recovery-1/lca/dataset.yaml
+      product: product:SULF
+    amount: 0.25437
+    source: "S + O2 -> SO2: 32.06 / 126.037 = 0.25437 kg sulfur per kg Na2SO3 (the SO2 is made on site by burning sulfur in air, no SO2 loss), sulfur of sulfur-recovery-1 (S8 1.0)."
+  - use: electricity
+    amount: 0.1
+    source: "ASSUMED 0.1 kWh per kg for the SO2 blower, the absorber, the pumps and the centrifuge. No open source."
+  - use: steam-heat
+    amount: 1.0
+    source: "ASSUMED 1.0 kWh of steam heat per kg for the crystalliser and the dryer (the sulfur burner's heat is not credited). No open source."
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.349175
+    source: "CO2 of the reaction, 44.009 / 126.037 = 0.34918 kg per kg Na2SO3, counted as fossil (the carbonate of the Solvay-process soda ash is limestone carbon)."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: soda-ash-1 and sulfur-recovery-1 products with the stoichiometry of sulfite making; energy ASSUMED"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic sulfite plant, a screening estimate"
+    notes: "Mass balance per kg Na2SO3: Na2CO3 0.84093 + SO2 0.50825 (S 0.25437 + O2 0.25388 from air, free) = 1.34918 = Na2SO3 1 + CO2 0.34918. The oxygen of the air is not an input row."
+  source: "Sodium sulfite per kg by absorbing SO2 (from burnt sulfur) in a soda ash solution, crystallising and drying. Counted: soda ash, sulfur, the CO2 of the reaction, and ASSUMED electricity and heat. Not counted: sodium sulfate formed by oxidation, the solution water and its recycle, anti-oxidant or bisulfite coproduction, SO2 slip, the heat of the sulfur burner, packaging, losses, transport."
+- id: sulfur-trioxide-contact-process
+  name: "sulfur trioxide, as SO3 100 %, by the contact process from sulfur (open Tier-0 estimate)"
+  reference_product: "sulfur trioxide"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/sulfur-recovery-1/lca/dataset.yaml
+      product: product:SULF
+    amount: 0.401728
+    source: "Sulfur per kg of SO3 in the product of sulfuric-acid-1: 13663.88 kg/h of sulfur over 42301.1 kg/h of acid x 0.985 x 80.057 / 98.072 = 34012 kg/h of SO3 gives 0.40173 kg (the stoichiometric 0.40046 plus the 0.3 % lost as SO2 to the stack, D-005 of that process). Sulfur of sulfur-recovery-1 (S8 1.0)."
+  - use: electricity
+    amount: 0.067827
+    source: "Electricity of sulfuric-acid-1 per kg of SO3 in its acid: 2307.0 kWh/h (feed:POWER, main blower and acid pump) / 34012 kg/h = 0.06783 kWh/kg; the acid pump is not needed here, ASSUMED to be negligible against the blower."
+  emissions:
+  - flow:
+      uuid: 78c3efe4-421c-4d30-82e4-b97ac5124993
+      name: Sulfur dioxide
+      categories:
+      - air
+      - non-urban air or from high stacks
+      unit: kilogram
+    amount: 0.002408
+    source: "Unconverted SO2 of the stack of sulfuric-acid-1 (86957.7 kg/h x 0.000941825 = 81.9 kg/h) per kg of its SO3 in the acid (34012 kg/h): 0.002408 kg; the SO3 of the stack (1.6 kg/h) is not counted."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: the inputs, energy and SO2 slip of processes/sulfuric-acid-1 per kg of SO3 of its acid, the absorption to acid replaced by the SO3 itself"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; scaled from the library's contact plant, a screening estimate"
+    notes: "Mass balance per kg SO3: sulfur 0.40173 + O2 0.60068 (air, free) = SO3 1 + SO2 to air 0.00241. Sulfuric-acid-1 exports high-pressure steam (1.031 kWh per kg acid): no credit is taken (cut-off)."
+  source: "Sulfur trioxide counted as SO3 100 %, by burning sulfur to SO2 and oxidising it over vanadium catalyst, on the basis of sulfuric-acid-1 per kg of the SO3 its acid contains. Counted: sulfur, the blower electricity, the SO2 slip. Not counted: the oleum absorption and the distillation or stripping of liquid SO3 from oleum, the process water of the acid dilution, the steam exported by the plant, the catalyst, the cooling water, transport, infrastructure. Low by the energy of the oleum stripping."
+- id: carbon-dioxide-liquid-capture-liquefaction
+  name: "carbon dioxide, liquid, from captured CO2 liquefied with electricity (open Tier-0 estimate)"
+  reference_product: "carbon dioxide, liquid"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/carbon-capture-1/lca/dataset.yaml
+      product: product:CO2P
+    content:
+      component: CO2
+      fraction: 0.999826234
+    amount: 1.0
+    source: "1 kg of CO2 per kg, as the dense-phase CO2 (153 bara) of carbon-capture-1 counted by its CO2 fraction 0.999826; no loss ASSUMED."
+  - use: electricity
+    amount: 0.0887
+    source: "Jackson S, Brodal E (2019), Applied Sciences 9(20): 4467, doi:10.3390/app9204467, Table 4: the lowest energy consumption of the optimised liquefaction cycles at 15 bara and 25 degC cooling, 88.7 kWh per tonne of CO2 (open CO2 cycle, 3 stages, expanders, case 6b) = 0.0887 kWh per kg. That figure includes the compression of a pure CO2 feed of about 1 bara (the paper is inconsistent: 0.1 bara in its Table 1) to the product of 15 bara and -28 degC and no purification; the library's feed is the dense phase at 153 bara, which needs no compression, so the figure is probably high for the refrigeration alone and low for purification and storage, which are not counted."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Jackson S, Brodal E (2019), Optimization of the CO2 Liquefaction Process-Performance Study with Varying Ambient Temperature, Applied Sciences 9(20): 4467, doi:10.3390/app9204467, Table 4 (88.7 kWh/t at 15 bara, 25 degC cooling)"
+      licence: CC-BY-4.0
+      terms: "Open access under CC BY 4.0 (footer of the article, checked on the journal page 2026-12-13); credit the authors (lci/open/NOTICE.md). The figure is the paper's published result, used as published."
+      url: https://www.mdpi.com/2076-3417/9/20/4467
+    - citation: "Library estimate: carbon-capture-1 CO2 product and the mass balance"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; the library's capture plant, a screening estimate"
+    notes: "Mass balance per kg: CO2 1.00017 kg of the capture product (99.98 wt-% CO2) = 1 kg liquid CO2 plus 0.00017 kg of water and ammonia in the stream, not counted as emission. The let-down of the dense phase recovers no energy."
+  source: "Liquefied CO2 per kg: captured CO2 of the library (post-combustion capture with an amine from a gas-fired flue gas, the whole capture burden of carbon-capture-1 carried by the CO2) plus the liquefaction electricity of Jackson and Brodal 2019. This is not a merchant fossil by-product's CO2 (a burden-free by-product CO2 in a cut-off model): the capture burden is higher. The CO2's own carbon accounting is not changed: no credit for the carbon captured, the CO2 is counted when it is released by the user. Not counted: delivery, storage losses, boil-off, infrastructure."
+- id: sodium-chloride-rock-salt
+  name: "sodium chloride, rock salt from underground mining, crushed and screened, counted as NaCl (open Tier-0 estimate)"
+  reference_product: "sodium chloride, powder"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.05
+    source: "ASSUMED 0.05 kWh of electricity per kg for room-and-pillar mining, hoisting, crushing, screening and ventilation: no open source was found, the figure is an order of magnitude (0.18 MJ/kg). The diesel of the mining machines and the explosives are not counted."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: an ASSUMED electricity for mined rock salt; the salt itself is a resource with no burden of its own in the cut-off system model"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic rock-salt mine, a screening estimate"
+    notes: "Mass balance per kg: salt 1 kg from the ground (a resource, not an input row here) = 1 kg product; the 1.2 % impurities of chlor-alkali-1's rock salt are counted as product (the entry counts the salt 1:1)."
+  source: "Rock salt (about 98.8 wt-% NaCl, chlor-alkali-1 feed:SALT) counted 1:1 as sodium chloride, per kg. Counted: an ASSUMED electricity of mining and crushing. Not counted: diesel, explosives, the land use and the salt resource, drying, packaging, transport to the plant, infrastructure. Low by the fuel of the mine; a vacuum salt (evaporated from brine) would take a lot more heat."
+- id: sodium-chloride-brine-solution-mining
+  name: "sodium chloride in saturated brine from solution mining, counted as NaCl (open Tier-0 estimate)"
+  reference_product: "sodium chloride, brine solution"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: water
+    amount: 2.846154
+    source: "Water per kg NaCl for a brine of 26 wt-% NaCl (soda-ash-1 feed:BRINE): (1 - 0.26) / 0.26 = 2.84615 kg. ASSUMED the water is supplied as the library's water entry (a treated water: the burden is high for a raw groundwater or river water)."
+  - use: electricity
+    amount: 0.01
+    source: "ASSUMED 0.01 kWh per kg NaCl for pumping the injection water and the brine: 3.846 kg of brine per kg NaCl (0.0032 m3), 3 MPa head, pumps at 0.6 efficiency, two passes: 2 x 3.2 L x 3 MPa / 0.6 = 0.0089 kWh, rounded up. Own estimate."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: the water of a 26 wt-% brine and a pumping energy computed from an ASSUMED head and efficiency"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic brine field, a screening estimate"
+    notes: "Mass balance per kg NaCl: salt 1 kg from the cavern (a resource, no row) + water 2.84615 kg = 3.84615 kg of brine at 26.0 wt-% NaCl; the activity's product is the NaCl of it (1 kg), so the water is an input of the NaCl by the unit proxy sodium-chloride-brine-26 (0.26 kg NaCl per kg of brine)."
+  source: "Salt as brine from solution mining, counted as NaCl (the entry's basis; the unit proxy sodium-chloride-brine-26 turns 1 kg of solution into 0.26 kg of it). Counted: the dissolution water of the brine at 26 wt-% and an ASSUMED pumping electricity. Not counted: the cavern's drilling and its infrastructure, subsidence, the insoluble residue and the brine purification (soda-ash-1 D-003), a water supply from a raw source, transport by pipeline other than the pumping."
+- id: zeolite-a-from-alumina-sodium-hydroxide-silica
+  name: "zeolite, sodium aluminosilicate powder (NaA type, anhydrous, binder not counted), from alumina, caustic soda and silica (open Tier-0 estimate)"
+  reference_product: "zeolite, powder"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/alumina-1/lca/dataset.yaml
+      product: product:ALU
+    content:
+      component: Al2O3
+      fraction: 0.99
+    amount: 0.35888
+    source: "Al2O3 0.35888 kg per kg of Na2O.Al2O3.2SiO2 (formula mass 61.979 + 101.961 + 2 x 60.084 = 284.108 g/mol; 101.961 / 284.108), as smelter-grade alumina of alumina-1 counted by its Al2O3 fraction 0.99 (the build takes 1/0.99 kg of it). ASSUMED that smelter-grade alumina stands for the aluminium hydroxide that real plants dissolve (the Bayer hydrate before calcination; the calcination energy is therefore counted, a small overcount); its 0.4 % Na2O is not credited."
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:NAOH
+    content:
+      component: NaOH
+      fraction: 0.5
+    amount: 0.28156
+    source: "NaOH 0.28156 kg per kg zeolite: 2 NaOH per formula unit (2 x 39.997 / 284.108), the sodium of the framework and its charge balance. As chlor-alkali-1's 50 wt-% caustic soda counted by its NaOH fraction 0.5 (the build takes 2 kg of solution per kg of NaOH), at its allocation share of the plant (chlor-alkali-1 D-013, by mass of contained products). ASSUMED that all sodium comes as NaOH (no soda ash or sodium silicate solution)."
+  - use: limestone
+    amount: 0.42298
+    source: "SiO2 0.42298 kg per kg zeolite (2 x 60.084 / 284.108), as quarried, sized silica sand. No open silica activity exists: ASSUMED that its quarrying and sizing take the burden of the crushed limestone of lci/open/metals-minerals.yaml per kg (one quarry's crushing electricity and diesel, a few g CO2e per kg); the sand's further purification, if any, is not counted. The silica is dissolved by the caustic soda in the crystalliser."
+  - use: heat-natural-gas-furnace
+    amount: 5.0
+    source: "ASSUMED 5.0 MJ of heat delivered per kg: crystalliser heating of about 4 kg slurry water from 20 to 95 degC (1.25 MJ), drying a filter cake of about 1 kg water per kg zeolite (2.5 MJ, evaporation plus heating) and activation to 550 degC with desorption of the zeolitic water (about 0.22 kg x 3.5 MJ/kg plus 0.45 MJ of sensible heat = 1.2 MJ), 4.95 MJ rounded to 5.0. The furnace efficiency is the activity's own (0.87). A calculation from physical properties, not from a plant."
+  - use: electricity
+    amount: 0.3
+    source: "ASSUMED 0.3 kWh per kg for mixing, pumping, filtration, washing and milling of the zeolite slurry and powder; medium voltage. Not read from a plant."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: stoichiometry of a sodium A-type zeolite (Na2O.Al2O3.2SiO2) by hydrothermal synthesis from aluminate, silica and caustic soda, from alumina-1 and chlor-alkali-1 of this library, with ASSUMED heat and electricity"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic hydrothermal zeolite plant, a screening estimate"
+    notes: "Mass balance per kg anhydrous zeolite: Al2O3 0.35888 + SiO2 0.42298 + NaOH 0.28156 = 1.06342 kg in; zeolite 1 + water of the reaction 0.06342 (2 NaOH -> Na2O + H2O: 0.28156 kg NaOH less 0.21815 kg Na2O in the zeolite = 0.06341 kg) out; closes to rounding. The alumina and the caustic soda are counted as their Al2O3 and NaOH, so the water of the 50 % caustic soda and the 1 % of the alumina are not in this balance. The zeolite is counted dry; the water of crystallisation (about 20 wt-% in the as-made form) is driven off in the activation. NaX (13X) has a higher SiO2:Al2O3 ratio (2.5 per the usual composition) than NaA (2.0): the silica is a small burden, so the figure stands for both. A 13X bead holds about 15 to 20 wt-% clay binder and an activated alumina is calcined aluminium hydroxide, neither modelled (ASSUMED the same burden per kg). The aluminium oxide, caustic soda and heat are the large parts. Not counted: infrastructure, mother-liquor treatment, losses, transport, water."
+  source: "Zeolite powder (sodium aluminosilicate of the NaA and NaX family, molecular sieves 3A, 4A, 13X, and the activated alumina of the TSA beds as a proxy), counted anhydrous, per kg. Counted: alumina and caustic soda of this library at the stoichiometry of Na2O.Al2O3.2SiO2, quarried silica (the limestone entry as a proxy), an ASSUMED 5 MJ of natural-gas heat and 0.3 kWh of electricity. Not counted: clay binder of formed beads, infrastructure, losses, transport."

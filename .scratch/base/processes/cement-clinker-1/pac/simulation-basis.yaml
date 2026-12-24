@@ -1,0 +1,30 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:2b86b39b2cacdcc6db0dc75813bfb48bd1f1abd65a877e0213e096bb0d2acf90
+# cheme-derived-from: process/flowsheet.yaml sha256:681345baeef25064810f8f73ead46ce7b86fb2f50926498c3409015d02e19060
+# cheme-derived-from: process/materials.yaml sha256:f2bb04c02e117063ed681993210960dcb4312233929f77336155a17de4afaf50
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package covers the carbonates, oxides and clinker phases (DESIGN.md L-1).
+# This file only records the energy mode of the direct-fired and reacting steps (D-008): the
+# preheater, the calciner, the SNCR and the rotary kiln exchange no heat with a utility; their fuel
+# heat, reaction heats and wall losses are in the kiln system's energy balance of scripts/balance.py,
+# which sets the coal (S14).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 3000 t/d of clinker (125 t/h), the CEMCAP reference kiln''s raw meal and coal, interconnected operation (raw mill on line), low false air (D-002)'
+    default: true
+
+specs:
+  PH1: {}
+  PC: {}
+  SNC: {}
+  RK1: {}
+  RK2: {}
+  RK3: {}

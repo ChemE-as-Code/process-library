@@ -1,0 +1,230 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "30 kt/a dodecylamine (ASSUMED)",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "feed:NH3",
+        "note": "feed:NH3: ammonia, nitrile section 0.099 kg/kg product plus hydrogenation make-up 0.008 kg/kg (e.g. from ammonia-1)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2",
+        "note": "feed:H2: make-up hydrogen, 0.025 kg/kg product",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "dodecylamine",
+        "grade": null,
+        "inventory_key": "product:DDA",
+        "note": "Dodecylamine (C12 primary fatty amine, representing the coco cut) to storage, 3757 kg/h, 99.8 wt% with 0.2 wt% ammonia (DWSIM)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "didodecylamine",
+        "grade": null,
+        "inventory_key": "product:DLA",
+        "note": "Didodecylamine (secondary amine), about 189 kg/h with 0.5 wt% primary amine",
+        "role": "by-product"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "product:PURGE",
+        "note": "Purge gas of the hydrogenation loop, 8 kg/h (hydrogen with 6 mol% ammonia)",
+        "role": "waste"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "product:FG",
+        "note": "Flash gas FG of the let-down drum (96 wt% ammonia, 4 wt% hydrogen), 31 kg/h, to fuel gas or ammonia recovery",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Reaction water with dissolved ammonia from the nitrile separator, 0.21 kg/kg product (stripping outside the boundary)",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Pumps and compressors",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "MP steam (hydrogenation feed preheater, 45 kW)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Fatty acid (a boundary feed, lauric acid as the C12 representative) reacts with excess ammonia\nin a liquid-phase reactor at 280 C and 0.33 MPa to the nitrile and water. The ammonia gas is\nseparated and recycled, the water leaves as ammoniacal water, and the crude nitrile is distilled\nunder vacuum (unconverted acid recycled). The nitrile is hydrogenated with recycled hydrogen\nand ammonia (suppressing secondary amine) at 120 C and 3.2 MPa; gas is separated, recycled with\na purge, the liquid is flashed (dissolved hydrogen and ammonia to flash gas) and distilled under\nvacuum to the primary amine and a secondary amine by-product.\n\nRoute and ranges of conditions are from the article; conversions, selectivity, splits, capacity\nand the nitrile-section duties are ASSUMED (DESIGN.md lists them). The hydrogenation loop and\nthe amine column are simulated in DWSIM (Peng-Robinson, the two amines as user-defined\ncompounds, D-011); the nitrile section (reaction, three-phase separator, nitrile column) stays on\n`cheme process propagate`. Unreviewed.\n",
+  "design_basis": {
+    "assumptions": [
+      "Nitrile formation at 280 C and 0.33 MPa, hydrogenation at 120 C and 3.2 MPa: chosen inside the ranges the article states (160-430 C and 0.03-0.7 MPa; 80-140 C and 1-4 MPa), D-005, D-007.",
+      "Per-pass acid conversion 0.99, nitrile conversion 1.0 and primary amine selectivity 0.95 are ASSUMED; the article gives no conversion or selectivity for these steps (D-004, D-007).",
+      "Ammonia 3 mol per mol acid at the nitrile reactor inlet; hydrogen 5 and ammonia 2 mol per mol nitrile at the hydrogenation inlet: all ASSUMED (D-005, D-007).",
+      "Nitrile section (reaction, three-phase separator, nitrile column): sharp splits ASSUMED (D-004 to D-006); no VLE, no solubility data, no duties (O-05 stays open for it).",
+      "Hydrogenation loop and amine column: DWSIM (Peng-Robinson, D-011); the separator split is a result (about 6 mol% ammonia in the loop gas), not an assumption (D-015, which replaces the earlier sharp split). The amine column is a shortcut column with ASSUMED key specs (1 mol% primary amine in the bottoms, 0.01 mol% secondary amine in the distillate) and reflux 0.115 = 1.3 x minimum, because a rigorous column did not converge (D-014).",
+      "Duties of the simulated part (DWSIM, screening level, D-016): hydrogenation heat 1095 kW, preheater 45 kW, effluent cooler 249 kW, amine column reboiler 743 kW and condenser 407 kW, power 18 kW. They rest on estimated vapour pressures of the two amines and are not design data."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Dodecylamine (primary fatty amine) by the nitrile route from lauric acid and ammonia, nitrile hydrogenation with ammonia loop and vacuum columns; 30 kt/a, concept",
+    "name": "Fatty amines (nitrile route)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "biogenic"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "compression",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "fatty-amines-1",
+  "issues": null,
+  "keywords": [
+    "fatty amines",
+    "dodecylamine",
+    "fatty nitrile",
+    "nitrile hydrogenation",
+    "lauric acid",
+    "surfactant intermediates"
+  ],
+  "lca": null,
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "150307d9c9372eefbf24b04e4f8b8a45611c9964"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.1002/14356007.a02_001.pub3",
+      "title": "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, Sec. 7 Fatty Amines, 7.2 Production (pp. 34-37), Sec. 7.1 (Table 3, p. 32), Sec. 7.5 (p. 40)"
+    },
+    {
+      "title": "ChemE-as-Code/process-library#1436 (candidate issue: Fatty amines, source the production route and process boundary)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1436"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/fatty-amines-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    }
+  ],
+  "summary": "Lauric acid and ammonia to lauronitrile at 280 C, distillation, hydrogenation to dodecylamine with ammonia as suppressant at 120 C and 3.2 MPa, gas recycle and a vacuum amine column. Concept from one encyclopedia article, mostly assumed values; C12 stands for the coco cut.",
+  "title": "Primary fatty amine (dodecylamine) by the nitrile route (30 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass and component balances on every block and step (cheme validate, cheme process streams). The hydrogenation loop and the amine column are a converged DWSIM simulation (Peng-Robinson; dodecylamine and didodecylamine are user-defined compounds with estimated vapour pressures); the nitrile section is calculated by cheme conversion and split models with ASSUMED splits and has no duties. Conversions, selectivity, key splits, reflux, pressures, temperatures and capacity are ASSUMED; DWSIM values are not validated. A hot-oil circuit (603/583 K, ASSUMED, D-010) heats the nitrile reactor, the nitrile preheater and both column reboilers (788 kW hot utility in the simulated part, among them the 743 kW amine column reboiler); it is not a chemistry.utilities entry because the registry has no heat-transfer-fluid entry and no fired heater is modelled, so its heat source is an open point (O-05). Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

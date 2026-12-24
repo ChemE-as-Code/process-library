@@ -1,0 +1,83 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:860e6384d5d21cf41d84188d20dbb9d513d2f3c111e9dcd1de7b82f74b21398c
+#
+# The header of process/materials.yaml:
+# Components and templates of phthalic-anhydride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Gas data printed by `cheme chemistry thermo` (chemicals 1.5.2 and thermo 0.6.1, the versions
+# core pins): formation enthalpies from ATcT (ATCT_G) or the CRC tables packaged in chemicals,
+# entropies from the CRC, WebBook or Yaws tables packaged in chemicals, cp/R fitted to thermo's
+# TRCIG or HEOS_FIT correlations. thermo has no ideal-gas heat capacity for phthalic and maleic
+# anhydride: their cp/R is the Joback group contribution (Joback and Reid 1987) evaluated by
+# thermo 0.6.1 (`thermo.group_contribution.Joback.Cpig_coeffs`) with the groups assigned by
+# hand (ring =CH-, ring =C<, ring >C=O, ring -O-), because thermo's own SMARTS matching counts
+# the anhydride ring as two esters (DESIGN.md SRC-8, L-2). Single values with their source,
+# not open data (library ADR 0037).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: o_xylene
+    Label: o-Xylene
+    CASRegistryNumber: 95-47-6
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.165, unit: kg/kmol}
+    NormalBoilingPoint: {value: 417.52, unit: K}
+  - id: phthalic_anhydride
+    Label: Phthalic anhydride
+    CASRegistryNumber: 85-44-9
+    MolecularFormula: C8H4O3
+    MolecularWeight: {value: 148.116, unit: kg/kmol}
+    NormalBoilingPoint: {value: 558.45, unit: K}
+  - id: maleic_anhydride
+    Label: Maleic anhydride
+    CASRegistryNumber: 108-31-6
+    MolecularFormula: C4H2O3
+    MolecularWeight: {value: 98.057, unit: kg/kmol}
+    NormalBoilingPoint: {value: 475.15, unit: K}
+  - id: benzoic_acid
+    Label: Benzoic acid
+    CASRegistryNumber: 65-85-0
+    MolecularFormula: C7H6O2
+    MolecularWeight: {value: 122.121, unit: kg/kmol}
+    NormalBoilingPoint: {value: 523.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}

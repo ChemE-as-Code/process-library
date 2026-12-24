@@ -1,0 +1,210 @@
+# Components and templates of catalytic-reforming-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+#
+# The naphtha and its products are carried as lumps by hydrocarbon class and carbon number
+# (paraffins P, naphthenes N, aromatics A, C6 to C9+), the lumping of the open CCR model of
+# Atarianshandiz, McAuley and Shahsavand (2023, DESIGN.md SRC-1), each lump represented by one
+# real compound (DESIGN.md D-003, L-1): its normal and iso members (P), its alkylcyclohexanes and
+# alkylcyclopentanes (N), the xylenes and ethylbenzene (A8), the C9 and heavier members (P9, N9,
+# A9) are counted as the named compound. Core has no petroleum pseudo-components in a flowsheet
+# (core#44: assays are characterised, but the phase and simulation routes refuse them), so real
+# compounds are the representatives, ASSUMED.
+#
+# Property sources (DESIGN.md SRC-7), single facts with the package named (library ADR 0037; no
+# table copied):
+# - ideal_gas: dHf_298 and S_298 as the `chemicals` 1.5.2 package gives them (the method named in
+#   each source: ATcT, the CRC Handbook, Yaws or the NIST WebBook as packaged there); cp_R the
+#   Poling et al. (5th ed.) polynomials packaged there; n-propylcyclohexane and
+#   tetrachloroethylene have none: their cp_R is a cubic fitted by us to thermo 0.6.1's ideal-gas
+#   heat capacity (the method and the largest deviation named), ASSUMED. Core writes no duty for
+#   R-101 to R-104 (adiabatic, no energy stream); scripts/balance.py computes their outlet
+#   temperatures and the heater duties from these data (DESIGN.md D-008).
+# - normal boiling points: the values `chemicals` 1.5.2 gives (CRC Handbook, or the HEOS
+#   reference equations for the light gases).
+# - Coke is taken as carbon (graphite): dHf_298 = 0 by definition, S_298 5.74 J/(mol K) (graphite,
+#   CODATA key values as packaged in chemicals 1.5.2), and a constant cp of 2.0 R (about the mean
+#   of graphite between 300 and 800 K), ASSUMED; real coke carries some hydrogen (DESIGN.md D-005).
+#   It rides on the catalyst, a solid; the ideal-gas data are only the enthalpy basis of the
+#   balance, and 0.28 kg/t of it moves no duty visibly.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: H2
+    name: "Hydrogen"
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CH4
+    name: "Methane (C1)"
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.042
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C2H6
+    name: "Ethane (C2)"
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.069
+    normal_boiling_point: 184.57
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [4.178, -0.004427, 5.66e-05, -6.651e-08, 2.487e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C3H8
+    name: "Propane (C3)"
+    formula: C3H8
+    cas: 74-98-6
+    molar_mass: 44.096
+    normal_boiling_point: 231.04
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [3.847, 0.005131, 6.011e-05, -7.893e-08, 3.079e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: NC4
+    name: "n-Butane (C4 lump: n- and isobutane)"
+    formula: C4H10
+    cas: 106-97-8
+    molar_mass: 58.122
+    normal_boiling_point: 272.66
+    ideal_gas: {dHf_298: -125850.0, S_298: 304.4, cp_R: [5.547, 0.005536, 8.057e-05, -1.0571e-07, 4.134e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R Poling et al. (5th ed.)"}
+  - id: NC5
+    name: "n-Pentane (C5 lump: n- and isopentane)"
+    formula: C5H12
+    cas: 109-66-0
+    molar_mass: 72.149
+    normal_boiling_point: 309.21
+    ideal_gas: {dHf_298: -146900.0, S_298: 347.82, cp_R: [7.554, -0.000368, 0.00011846, -1.4939e-07, 5.753e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: P6
+    name: "n-Hexane (C6 paraffins: n- and isohexanes)"
+    formula: C6H14
+    cas: 110-54-3
+    molar_mass: 86.175
+    normal_boiling_point: 341.87
+    ideal_gas: {dHf_298: -166940.0, S_298: 388.82, cp_R: [8.831, -0.000166, 0.00014302, -1.8314e-07, 7.124e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: P7
+    name: "n-Heptane (C7 paraffins)"
+    formula: C7H16
+    cas: 142-82-5
+    molar_mass: 100.202
+    normal_boiling_point: 371.55
+    ideal_gas: {dHf_298: -187340.0, S_298: 428.23, cp_R: [9.634, 0.004156, 0.00015494, -2.0066e-07, 7.77e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R Poling et al. (5th ed.)"}
+  - id: P8
+    name: "n-Octane (C8 paraffins)"
+    formula: C8H18
+    cas: 111-65-9
+    molar_mass: 114.229
+    normal_boiling_point: 398.79
+    ideal_gas: {dHf_298: -208220.0, S_298: 467.06, cp_R: [10.824, 0.004983, 0.00017751, -2.3137e-07, 8.98e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: P9
+    name: "n-Nonane (C9+ paraffins)"
+    formula: C9H20
+    cas: 111-84-2
+    molar_mass: 128.255
+    normal_boiling_point: 423.91
+    ideal_gas: {dHf_298: -228200.0, S_298: 506.5, cp_R: [12.152, 0.004575, 0.00020416, -2.6777e-07, 1.0465e-10], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: N6
+    name: "Cyclohexane (C6 naphthenes: alkylcyclohexanes and -pentanes)"
+    formula: C6H12
+    cas: 110-82-7
+    molar_mass: 84.159
+    normal_boiling_point: 353.86
+    ideal_gas: {dHf_298: -122080.0, S_298: 298.19, cp_R: [4.035, -0.004433, 0.00016834, -2.0775e-07, 7.746e-11], temperature_range: [100, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: N7
+    name: "Methylcyclohexane (C7 naphthenes)"
+    formula: C7H14
+    cas: 108-87-2
+    molar_mass: 98.186
+    normal_boiling_point: 374.01
+    ideal_gas: {dHf_298: -154700.0, S_298: 343.3, cp_R: [3.148, 0.018438, 0.00013624, -1.8793e-07, 7.364e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: N8
+    name: "trans-1,4-Dimethylcyclohexane (C8 naphthenes)"
+    formula: C8H16
+    cas: 2207-04-7
+    molar_mass: 112.213
+    normal_boiling_point: 392.45
+    ideal_gas: {dHf_298: -184500.0, S_298: 365.89, cp_R: [3.902, 0.020058, 0.00015345, -2.0707e-07, 7.974e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: N9
+    name: "n-Propylcyclohexane (C9+ naphthenes)"
+    formula: C9H18
+    cas: 1678-92-8
+    molar_mass: 126.239
+    normal_boiling_point: 429.86
+    ideal_gas: {dHf_298: -192300.0, S_298: 419.86, cp_R: [-8.2032, 0.12234, -7.9959e-05, 2.6296e-08], temperature_range: [298, 850], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R cubic fitted by us (298-850 K) to thermo 0.6.1's HEOS_FIT ideal-gas heat capacity, ASSUMED (max dev 1.50 %)"}
+  - id: A6
+    name: "Benzene"
+    formula: C6H6
+    cas: 71-43-2
+    molar_mass: 78.112
+    normal_boiling_point: 353.22
+    ideal_gas: {dHf_298: 83180.0, S_298: 269.2, cp_R: [3.551, -0.006184, 0.00014365, -1.9807e-07, 8.234e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: A7
+    name: "Toluene"
+    formula: C7H8
+    cas: 108-88-3
+    molar_mass: 92.138
+    normal_boiling_point: 383.75
+    ideal_gas: {dHf_298: 50410.0, S_298: 321.08, cp_R: [3.866, 0.003558, 0.00013356, -1.8659e-07, 7.69e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R Poling et al. (5th ed.)"}
+  - id: A8
+    name: "p-Xylene (C8 aromatics: xylenes and ethylbenzene)"
+    formula: C8H10
+    cas: 106-42-3
+    molar_mass: 106.165
+    normal_boiling_point: 411.47
+    ideal_gas: {dHf_298: 18000.0, S_298: 352.18, cp_R: [4.113, 0.014909, 0.0001181, -1.6724e-07, 6.736e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R Poling et al. (5th ed.)"}
+  - id: A9
+    name: "n-Propylbenzene (C9+ aromatics)"
+    formula: C9H12
+    cas: 103-65-1
+    molar_mass: 120.192
+    normal_boiling_point: 432.35
+    ideal_gas: {dHf_298: 7900.0, S_298: 397.86, cp_R: [4.759, 0.023956, 0.00011859, -1.7393e-07, 7.064e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: "Oxygen"
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: N2
+    name: "Nitrogen"
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: H2O
+    name: "Water"
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CO2
+    name: "Carbon dioxide"
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.01
+    normal_boiling_point: 194.67
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: HCL
+    name: "Hydrogen chloride"
+    formula: ClH
+    cas: 7647-01-0
+    molar_mass: 36.461
+    normal_boiling_point: 188.17
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.827, -0.002936, 8.79e-06, -1.031e-08, 4.39e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: PCE
+    name: "Tetrachloroethylene (chloriding agent)"
+    formula: C2Cl4
+    cas: 127-18-4
+    molar_mass: 165.833
+    normal_boiling_point: 394.35
+    ideal_gas: {dHf_298: -10900.0, S_298: 343.42, cp_R: [5.1951, 0.02939, -3.2305e-05, 1.308e-08], temperature_range: [298, 850], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R cubic fitted by us (298-850 K) to thermo 0.6.1's TRCIG ideal-gas heat capacity, ASSUMED (max dev 0.19 %)"}
+  - id: COKE
+    name: "Coke on the catalyst (taken as carbon)"
+    formula: C
+    cas: 7440-44-0
+    molar_mass: 12.011
+    ideal_gas: {dHf_298: 0.0, S_298: 5.74, cp_R: [2.0], provenance: assumed, source: "graphite as the reference state (dHf_298 = 0); S_298 CODATA key values as packaged in chemicals 1.5.2; constant cp of 2.0 R ASSUMED (header)"}
+templates:
+  - {id: hydrocarbon, title: "Naphtha, recycle gas, reactor effluent and products (lumps)", components: [H2, CH4, C2H6, C3H8, NC4, NC5, P6, P7, P8, P9, N6, N7, N8, N9, A6, A7, A8, A9, COKE]}
+  # the regeneration side carries the hydrocarbon lumps too (zero there): the coke stream S14 leaves
+  # L101 with the hydrocarbon template's components, and propagate writes them on downstream
+  - {id: regeneration, title: "Regeneration air, chloriding agent, regenerator vent, scrubber water and effluent", components: [COKE, O2, N2, H2O, CO2, HCL, PCE, H2, CH4, C2H6, C3H8, NC4, NC5, P6, P7, P8, P9, N6, N7, N8, N9, A6, A7, A8, A9]}

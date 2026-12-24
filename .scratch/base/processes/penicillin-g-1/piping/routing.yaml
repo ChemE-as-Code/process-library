@@ -1,0 +1,200 @@
+# Pipe routing intent (schema: cheme schema routing). DESIGN.md D-057; ASSUMED throughout.
+#
+# The router already knows the racks, the placements and the P&ID topology. What it cannot know
+# is where a line that leaves a sheet physically ends, and that is most of this file.
+#
+# Where the utilities come from is a design input this plant does not have: there is no boiler,
+# no chiller and no cooling tower on the plot (process/design-basis.yaml imports LP steam,
+# chilled water, cooling water, process water and instrument air across the battery limit). Each
+# utility header therefore starts at the end of the rack on which its sheet's piping arrives,
+# not at a plant-wide utility station. That is a layout assumption, not a given (D-057).
+#
+# Dead ends. Every distribution header on P-03, P-07, P-08 and P-09 ends at a blind flange just
+# past its last branch. The router places a line end from the line list only where the sheet ends
+# it at an off-page connector; a blind flange drawn on the sheet is a component, which it treats
+# as an open end, and an open end gives a battery limit at the other end of the same header
+# nothing to start from ("no other end to start from"). So the dead-end *stub* -- the one segment
+# between the last tee and the blind flange -- is pinned here, and only that segment: it fixes
+# where the header stops and lets the router generate the rest of the run. OI-30.
+schema: cheme/routing/v1
+rules:
+  # The pipe-way of an area, the bottom of pipe for a local run. 3.5 m is the default and is
+  # kept: it clears a walkway (2.2 m) and stays under the lowest rack tier (6 m).
+  local_elevation_m: 3.5
+
+  # Which service runs on which tier. Without a rule the router puts DN 300 and above on the
+  # lowest tier and everything else on the top one, which would hang the DN 1000 off-gas header
+  # and the DN 600 chilled water mains on the same steel as the DN 25 precursor line. The
+  # allocation below is the usual one and is ASSUMED (D-057):
+  #  - 6 m, the lowest tier: the process lines and the large gas headers, the heaviest pipe on
+  #    the shortest columns, and the ones whose branches drop into equipment;
+  #  - 8 m: the water services, which are the next heaviest and which cross the plant;
+  #  - 10 m, on the three-level racks only (PR-1A/B/C and PR-2): steam, condensate, process
+  #    water and the small dosing lines, the ones a man can carry and which have to cross
+  #    everything else to reach their users. PR-3, PR-4, PR-5 and PR-6 have two levels, so
+  #    their small bore stays on the top one of the two.
+  # PR-2 carries the whole fermenter farm -- ten headers and thirty-six branches, more pipe than
+  # any other rack on the plot -- so its three tiers are allocated by service rather than by the
+  # general rule: the off-gas and the harvest lowest, because both have to fall or rise clear of
+  # the vessels; the chilled water in the middle, where its DN 600 mains and eighteen DN 250
+  # branches have a tier to themselves; the sterile air and the five charge headers on top, which
+  # is also where they have to be to drop into a charge manifold at the vessel's top head.
+  tiers:
+    - {rack: PR-2, elevation: 6, fluids: [VT, HB]}
+    - {rack: PR-2, elevation: 8, fluids: [CHS, CHR]}
+    - {rack: PR-2, elevation: 10, fluids: [SA, SM, SB, OL, PA, NH, LS, SS, CD, PW]}
+    - {elevation: 6, fluids: [VT, VG, VP, SA, AR, AS, HB, MC, SM, SB, MD, GS, SU, FT, SL, PS, RA, ML, ME, SV, EX, KA, PU, AF, EF]}
+    - {elevation: 8, fluids: [CHS, CHR, CWS, CWR, CS, CA, CI, CR]}
+    - {rack: PR-1A, elevation: 10, fluids: [LS, SS, CD, PW, PA, NH, OL]}
+    - {rack: PR-1B, elevation: 10, fluids: [LS, SS, CD, PW, PA, NH, OL]}
+    - {rack: PR-1C, elevation: 10, fluids: [LS, SS, CD, PW, PA, NH, OL]}
+    - {rack: PR-2, elevation: 10, fluids: [LS, SS, CD, PW, PA, NH, OL]}
+
+  # Open vents and relief outlets (OI-6). Every one of these lines ends in the open air, and
+  # `cheme layout build` puts the hazardous or oxygen-deficient sphere of `layout/zones.yaml`
+  # around its outlet. The rule raises each outlet until that sphere clears the walking levels
+  # under it -- the platform, stair or grade the finding named. This is the rule OI-6 asked for
+  # and could not be written before the lines existed; the radius it works to is the zone's own,
+  # which is ASSUMED from cheme's release table (D-034), so the rise is only as good as that.
+  vent_rise_m: 1
+  vents:
+    # The three solvent tank breathers: primary releases, zone 1, 1.5 m radius (HZ-510).
+    - {lines: [50-VT-4015, 50-VT-5009, 50-VT-10020], max_rise_m: 8}
+    # The vessel and vacuum-set vents of the medium, filtration, crystallisation, CIP and
+    # harvest sections, each of which discharges beside a platform, a stair or the grade.
+    # These carry medium, sterile air, acid or cleaning vapour, not a flammable, so no zone of
+    # layout/zones.yaml sizes them and the rule needs a radius of its own. 1.5 m is the same
+    # figure the solvent breathers' zone uses: a vent that discharges within 1.5 m of a platform,
+    # a stair or the grade is taken above the headroom of it, whatever it is venting.
+    - {lines: ["80-VT-106*", 100-VT-1065, 100-VT-1066, 80-VT-9015, 50-VT-3022, 50-VT-5024,
+               50-VT-6011, 50-VT-6012], radius_m: 1.5, max_rise_m: 8}
+
+  battery_limits:
+    # ---- P-08, the nine production fermenters on PR-2 (y 165, x 160 .. 286) ----
+    # Everything the fermenters are fed with arrives at the west end of PR-2, where the rack
+    # meets the north-south spine PR-1C: the medium from A-100, the air from A-220, the seed
+    # from A-210, the oil, precursor and ammonia from the tank farm, and the chilled water from
+    # the plot's west boundary.
+    - {id: BL-208-W, lines: [600-SA-8097, 100-SM-8094, 150-SB-8093, 50-OL-8092, 25-PA-8091, 50-NH-8090, 600-CHS-8098, 600-CHR-8095], rack: PR-2, rack_end: start}
+    # The two headers that leave the fermenter farm eastwards: the off-gas at the foot of the
+    # exhaust tower ST-201, the harvest where it drops off the rack towards V-203. Each point is
+    # shared with the line that continues it on P-09, so the two sheets meet at one place.
+    - {id: BL-208-VT, lines: [1000-VT-8096, 1000-VT-9092], point: [238, 168, 20.6]}
+    - {id: BL-208-HB, lines: [150-HB-8099, 150-HB-9010], point: [266, 164, 6.08]}
+
+    # ---- P-09, the exhaust filter deck of ST-201 (x 240 .. 250, y 158 .. 172, deck at 20 m) ----
+    # The four headers of the filter house stand on the deck beside the two housings (x 243 and
+    # 247, 1.6 m across), not on a rack: the inlet header on the south side, the filtered gas on
+    # the north side, the clean steam above the inlet header and the condensate lowest of the
+    # four, so that it falls to the drain.
+    - {id: BL-209-SS, lines: [80-SS-9091], point: [238, 162.5, 10.03]}
+    - {id: BL-209-CD, lines: [50-CD-9094], point: [238, 167.5, 0.5]}
+    # The stack is D-035's: the common exhaust riser, standing between the two filters and
+    # 11 m above the 20 m deck, so that the oxygen-deficient zone around the discharge clears
+    # not only the deck but the filters' own access platforms, whose ladder heads reach 23.5 m
+    # (four egress-zone findings, 2026-12-16; the argument is in layout/zones.yaml OD-201).
+    - {id: BL-209-STACK, lines: [1000-VT-9093], point: [245, 165, 31]}
+    # The seed train exhaust joins the off-gas header at the foot of the tower.
+    - {id: BL-209-SEED, lines: [200-VT-9001], point: [236, 170, 6.5]}
+
+    # ---- P-02, the clean steam header of the sterile air filters (A-220, x 76, y 186 .. 192) ----
+    # 80-SS-2093 runs from the clean steam utility past the two sterile air filters F-202A/B and
+    # on to P-07 and P-08. Only its far end is a battery limit, so without this entry it was the
+    # only anchor the router had, and the rack convention above put the whole header on PR-2, the
+    # fermentation rack, 85 m east and 25 m south of the filters it serves. The two SIP branches
+    # 80-SS-2017/2018 then had to cross the plot back to A-220: 173 m for the first, and for the
+    # second a 267 m run over the top of the plant at 35.8 m, because no walkable path was left.
+    # The header leaves A-220 where the sterile air does, at the west end of PR-6, so that it
+    # runs on the rack that passes its users: 50 m on PR-6 tier 8 instead of 126 m on PR-2, and
+    # the two branches 45 m and 57 m back along the same rack instead of across the plot. The
+    # router spaces the two tees along the header's run, so they stand 33 m and 45 m east of the
+    # filters rather than above them; pinning the two segments either side of each tee would put
+    # them at the filters and shorten both branches to a local drop. Left generated: the run is
+    # walkable and on steel, and where a tee stands on a header is for the piping designer to
+    # pin, not for the router's spacing to decide (2026-12-16, D-057).
+    - {id: BL-202-SS, lines: [80-SS-2093], rack: PR-6, rack_end: start}
+
+    # ---- P-07, the six seed vessels on PR-6 (y 187, x 88 .. 138) ----
+    # The sterile air arrives from the filters F-202A/B at the west end of PR-6; the medium, the
+    # chilled water and the exhaust use its east end, where it meets the spine rack PR-1C.
+    - {id: BL-207-SA, lines: [200-SA-7094], rack: PR-6, rack_end: start}
+    - {id: BL-207-E, lines: [100-SM-7092, 150-CHS-7095, 150-CHR-7093, 200-VT-7091], rack: PR-6, rack_end: end}
+
+    # ---- P-03, the wash water header of the two drum filters ----
+    - {id: BL-203-PW, lines: [80-PW-3091], rack: PR-3, rack_end: start}
+
+lines:
+  # ======== P-08: the ten fermenter headers on PR-2 ========
+  # Each header runs the length of the vessel farm in a lane of its own. The pinned stub is the
+  # last segment, from the final tee to the blind flange: 6 m past the last vessel it serves
+  # (x 220, R-201E) for the headers fed from the west, and 6 m short of the first (x 172,
+  # R-201A) for the two that leave eastwards. Its elevation is the tier plus half the outside
+  # diameter, which is the bottom of pipe on the tier.
+  - {line: 600-SA-8097, rack: PR-2}
+  - {line: 600-SA-8097, segment: S10, route: [[220, 167, 10.31], [226, 167, 10.31]]}
+  - {line: 600-CHS-8098, rack: PR-2}
+  - {line: 600-CHS-8098, segment: S10, route: [[220, 167, 8.31], [226, 167, 8.31]]}
+  - {line: 600-CHR-8095, rack: PR-2}
+  - {line: 600-CHR-8095, segment: S10, route: [[220, 163, 8.31], [226, 163, 8.31]]}
+  # The off-gas header is the one line on PR-2 that is not on PR-2. Routed on the rack it fell
+  # 17 m from each vessel's top nozzle to the tier and rose 14 m again at the tower, which is the
+  # low point D-033 says the deck at 20 m exists to avoid: a sterile exhaust that pools
+  # condensate blinds the filter, and a blinded filter is the fermenters' governing relief case
+  # (D-026). It therefore runs level at 20.6 m, a little above the vessel top nozzles at 19.9 m,
+  # from its blind flange west of R-201A to the foot of the filter deck, so that every branch
+  # rises into it and the header itself falls nowhere. Its supports are not modelled (OI-7).
+  - {line: 1000-VT-8096, elevation: 20.6}
+  - {line: 1000-VT-8096, segment: S1, route: [[166, 168, 20.6], [172, 168, 20.6]]}
+  - {line: 150-HB-8099, rack: PR-2}
+  - {line: 150-HB-8099, segment: S1, route: [[166, 164, 6.08], [172, 164, 6.08]]}
+  # R-201E's harvest is the one of the nine whose vessel stands nearest the rack: its nozzle at
+  # 2.7 m is inside the vessel's own maintenance envelope, and left to the router it escaped the
+  # envelope upwards, over the top head at 21.1 m, to move the 1 m it needed sideways (56 m of
+  # DN 100 for an 11 m job; cheme.layout-pipe-rise reports it). The other eight harvests reach
+  # the header along PR-2 at tier 6, so this one says so too. A `rack:` intent alone does not
+  # reach it: its ends are 11 m apart, under `local_max_m`, so the route stays local whatever
+  # rack it names, and what the local route needs is the elevation to run at.
+  - {line: 100-HB-8505, rack: PR-2, elevation: 6}
+  # The five charge headers are drawn once as the typical branch to R-201A (D-047), so each has
+  # one tee on the sheet. The pinned stub carries the header from that tee to the blind flange
+  # past the last vessel, which keeps the length of pipe in the take-off right; the nine real
+  # branches are not drawn and the model shows one.
+  - {line: 100-SM-8094, rack: PR-2}
+  - {line: 100-SM-8094, segment: S2, route: [[172, 161.5, 10.06], [226, 161.5, 10.06]]}
+  - {line: 150-SB-8093, rack: PR-2}
+  - {line: 150-SB-8093, segment: S2, route: [[172, 162.5, 10.08], [226, 162.5, 10.08]]}
+  - {line: 50-OL-8092, rack: PR-2}
+  - {line: 50-OL-8092, segment: S2, route: [[172, 164, 10.03], [226, 164, 10.03]]}
+  - {line: 25-PA-8091, rack: PR-2}
+  - {line: 25-PA-8091, segment: S2, route: [[172, 165, 10.02], [226, 165, 10.02]]}
+  - {line: 50-NH-8090, rack: PR-2}
+  - {line: 50-NH-8090, segment: S2, route: [[172, 166, 10.03], [226, 166, 10.03]]}
+
+  # ======== P-07: the five seed train headers on PR-6 ========
+  - {line: 200-SA-7094, rack: PR-6}
+  - {line: 200-SA-7094, segment: S7, route: [[112, 186.5, 6.11], [118, 186.5, 6.11]]}
+  - {line: 100-SM-7092, rack: PR-6}
+  - {line: 100-SM-7092, segment: S7, route: [[100, 185.5, 6.06], [96, 185.5, 6.06]]}
+  - {line: 150-CHS-7095, rack: PR-6}
+  - {line: 150-CHS-7095, segment: S7, route: [[100, 186, 8.08], [96, 186, 8.08]]}
+  - {line: 150-CHR-7093, rack: PR-6}
+  - {line: 150-CHR-7093, segment: S1, route: [[96, 188, 8.08], [100, 188, 8.08]]}
+  - {line: 200-VT-7091, rack: PR-6}
+  - {line: 200-VT-7091, segment: S1, route: [[96, 188, 6.11], [100, 188, 6.11]]}
+
+  # ======== P-09: the four headers on the filter deck of ST-201 ========
+  - {line: 1000-VT-9092, segment: S4, route: [[247, 161.5, 21], [249.5, 161.5, 21]]}
+  - {line: 1000-VT-9093, segment: S1, route: [[240.5, 168.5, 21], [243, 168.5, 21]]}
+  - {line: 80-SS-9091, segment: S3, route: [[247, 162.5, 22.5], [249.5, 162.5, 22.5]]}
+  - {line: 50-CD-9094, segment: S1, route: [[240.5, 167.5, 20.3], [243, 167.5, 20.3]]}
+
+  # ======== P-03: the wash water header of the drum filters ========
+  - {line: 80-PW-3091, segment: S3, route: [[174, 34, 3.54], [174, 30, 3.54]]}
+
+notes: >-
+  ASSUMED throughout (D-057). The tier allocation, the pipe-way elevation, every battery limit
+  point and every pinned dead-end stub were chosen here; none of them comes from a utility
+  interconnection drawing, a stress check or a plot survey, because none of those exists. Only
+  the dead-end stubs are pinned, and only because the router cannot place a blind flange
+  (OI-30); every run between them is generated, so that what was reviewed and what was proposed
+  stay apart.

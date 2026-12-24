@@ -1,0 +1,119 @@
+# Process Atlas manifest of monoclonal-antibody-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: monoclonal-antibody-1
+title: Monoclonal antibody by CHO fed-batch culture and a Protein A platform purification (123 kg/a)
+summary: >-
+  A single-use biopharmaceutical batch plant: four 500 L CHO fed-batch bioreactors in staggered
+  mode at a harvest titre of 6.6 g/L, harvest by centrifuge and depth filtration, Protein A
+  capture, low-pH virus inactivation, cation- and anion-exchange polishing, virus filtration,
+  UF/DF and formulation. Concept stage, 2.05 kg of antibody per batch, 60 batches a year.
+description: |
+  The library's first biopharmaceutical entry. A generic IgG1 is made in chemically defined
+  medium by Chinese hamster ovary cells: a seed train of 15 days, then a 14-day fed batch in a
+  500 L single-use bioreactor at 310.15 K and pH 7.0 that reaches 6.6 g/L. Four bioreactors are
+  harvested in turn into one downstream train of two days: a hermetic disc-stack centrifuge and
+  a depth filter clarify the broth (92 % and 95 % of the antibody), Protein A affinity
+  chromatography captures it in four cycles on a 50 L column (90 %), the acidic eluate is held
+  at pH 3.5 for an hour to inactivate enveloped viruses and neutralised with Tris, a
+  cation-exchange column polishes it in bind-and-elute mode (90 %), an anion exchanger in
+  flow-through takes the remaining DNA and host-cell protein (95 %), a 20 nm filter removes
+  non-enveloped viruses (98 %), and ultrafiltration and diafiltration against the formulation
+  buffer (97 %) concentrate the batch to about 48 g/L before sterile filtration and filling
+  (98 %). The overall yield is 62.0 %, which is the yield the source models for this route, and
+  the plant makes 123 kg of antibody a year in 60 batches.
+
+  The balance is dominated by what surrounds the product: 6.3 t of water for injection per batch
+  (3082 kg per kg of antibody), 5305 L of chromatography buffers and 502 L of formulation buffer,
+  against 2.05 kg of product. Those buffers, their salts and the single-use consumables (bags,
+  filter capsules, resin and membranes) are the LCI, and the entry models them explicitly.
+  Core 1.13.0 has no cell-culture, chromatography, membrane or virus-filtration model, so the
+  culture is six lumped conversions calibrated to the source's titre and every separation is a
+  component separator with sourced step yields and assumed impurity clearances (DESIGN.md L-1 to
+  L-9). Nothing here is a validated GMP process: cell line, medium recipe, resin and membrane
+  selection, hold times, product quality (aggregates, charge and glycan variants, leached
+  Protein A, endotoxin) and the virus-clearance claims of a licence file are outside this concept
+  design, and the entry needs review by a bioprocess engineer.
+families: [biopharmaceuticals]
+keywords: [monoclonal antibody, mAb, IgG, antibody, CHO, Chinese hamster ovary, cell culture, fed batch, bioreactor, single use, seed train, upstream, downstream, harvest, disc-stack centrifuge, depth filtration, Protein A, affinity chromatography, virus inactivation, cation exchange, anion exchange, polishing, virus filtration, ultrafiltration, diafiltration, UF/DF, formulation, drug substance, buffers, water for injection, biopharmaceutical, biologics, batch]
+facets:
+  feedstock_basis: [biogenic, water, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, filtration, adsorption, membrane-separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The culture's stoichiometry and
+# conversions, the medium's composition, every buffer recipe, the column sizes and cycles, the
+# impurity clearances and all durations but the culture times and the downstream batch time are
+# ASSUMED; the titre, the scale, the campaign plan, the harvest yields and four step yields come
+# from the two open sources (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept batch PFD with closed mass and component balances (cheme validate 0 errors, 0
+    warnings; cheme process streams: 6 blocks and 25 steps within tolerance; no recycle). The
+    seed train and the production bioreactor are conversion reactors over six lumped culture
+    reactions (process/reactions.yaml), their vents phase separators, and the centrifuge, depth
+    filter, three chromatography steps, three filtrations and the UF/DF are component separators
+    with specified recoveries; cheme process propagate --fill writes every interior stream and
+    the two jacket duties. scripts/balance.py (library ADR 0027) holds the batch arithmetic core
+    cannot do: the medium charge, the air, the pH-control base, the column volumes and cycles,
+    the buffer volumes and recipes, the recoveries that give each eluate's volume, and the year
+    averages the flowsheet's boundary streams carry. The overall antibody yield, 62.0 %, and the
+    annual output, 122.8 kg, reproduce the source's 62 % and 123 kg for this route without being
+    fitted to them (the step yields are the inputs). The batch recipe gives a cycle of 134 h with
+    the production bioreactors as the bottleneck and 60 batches in 8040 h, which agrees with the
+    flowsheet (no cheme.recipe-basis finding). No property package covers these streams (cheme
+    process props --coverage: no package), so no density, enthalpy or phase is calculated, and
+    the energy balance is thin: the medium's warming, the metabolic heat and three assumed
+    electricity loads. Preliminary gate-to-gate LCI with the single-use consumables and the
+    resins per batch; in the Atlas build the water for injection, electricity, steam, cooling
+    water and wastewater link through the shared proxies and the sodium hydroxide, sodium
+    chloride and acetic acid to their library producers; the medium, the phosphate, Tris,
+    histidine, sucrose, polysorbate 80, the consumables and the clean-room HVAC are gaps.
+    cheme maturity reaches no level (assumed conversions, recoveries and consumables); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed:
+    the issue asks for a review by a person with bioprocess experience before the entry is
+    presented. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: cell-culture-medium, role: feedstock, inventory_key: "feed:MEDF", note: "Chemically defined CHO medium powder (basal and feed), 14.9 kg per batch, 7.30 kg per kg of antibody; composition ASSUMED (D-004)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WFIF", note: "Water for injection for the medium, the pH-control base and both buffers, 6308 kg per batch, 3082 kg per kg of antibody; generated outside the battery limit (D-004, D-008, D-012)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRF", note: "Sterile compressed air sparged into the seed and production bioreactors, 132 kg per batch at 0.01 vvm (ASSUMED, D-005)"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Sodium hydroxide (chlor-alkali-1) for the 1 M pH-control base and the 0.1 M regeneration and cleaning buffers, 3.38 kg per batch (D-005, D-008)"}
+    - {chemical: sodium-chloride, role: feedstock, inventory_key: "feed:NACLF", note: "Sodium chloride of the phosphate-saline, elution and regeneration buffers, 29.1 kg per batch (D-008)"}
+    - {chemical: sodium-dihydrogen-phosphate, role: feedstock, inventory_key: "feed:NAPHOSF", note: "Sodium dihydrogen phosphate of the Protein A equilibration and wash buffer, 5.81 kg per batch (D-008)"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:ACOHF", note: "Acetic acid (acetic-acid-1) of the Protein A elution buffer and the acetate buffers, 7.32 kg per batch (D-008)"}
+    - {chemical: tromethamine, role: feedstock, inventory_key: "feed:TRISF", note: "Tris base: the 1 M neutralisation of the low-pH hold and the anion-exchange buffer, 2.73 kg per batch (D-008)"}
+    - {chemical: histidine, role: feedstock, inventory_key: "feed:HISF", note: "L-Histidine of the formulation buffer, 1.56 kg per batch, 20 mM (ASSUMED, D-008)"}
+    - {chemical: sucrose, role: feedstock, inventory_key: "feed:SUCF", note: "Sucrose of the formulation buffer, 40.2 kg per batch, 8 wt% (ASSUMED, D-008)"}
+    - {chemical: polysorbate-80, role: feedstock, inventory_key: "feed:PS80F", note: "Polysorbate 80 of the formulation buffer, 0.10 kg per batch, 0.02 wt% (ASSUMED, D-008)"}
+  outputs:
+    - {chemical: monoclonal-antibody, role: main-product, inventory_key: "product:DS", note: "Formulated bulk drug substance, 48.27 kg per batch holding 2.047 kg of antibody (about 42 g/kg), to frozen storage; the LCA's functional unit is 1 kg of this drug substance, i.e. 1 kg of antibody is 23.58 kg of it (D-002, D-012)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WASTE", note: "Spent buffers, filtrates and permeates, 6.33 t per batch of dilute salt solutions with the medium's residues; inactivated, then to the site's biological treatment (D-010)"}
+    - {chemical: cell-mass, role: waste, inventory_key: "product:CELLS", note: "Cell concentrate and spent depth-filter solids, 33 kg per batch, to inactivation and disposal (D-010)"}
+    - {chemical: carbon-dioxide, role: by-product, inventory_key: "product:OFFGAS", note: "Bioreactor off-gas, 133 kg per batch of air carrying 4.3 kg of biogenic carbon dioxide from the culture (D-005, D-010)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "10.5 kWh per kg of drug substance (248 kWh per kg of antibody, 508 kWh per batch): bioreactor agitators and blowers, the centrifuge and the downstream skids; the clean-room HVAC is outside the boundary and not estimated (ASSUMED, D-009, D-012)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a) warming the medium to 310.15 K through the tank's hot-water loop, 0.207 kWh per kg of drug substance, 9.97 kWh per batch (D-009)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Heat removed by cooling water from the bioreactor jackets, 0.247 kWh per kg of drug substance, 11.9 kWh per batch: the metabolic heat and the agitator power (D-009)"}
+basis:
+  capacity: "123 kg/a of antibody in 48.27 kg per batch of formulated drug substance: 60 batches (4 bioreactors x 15) in 8040 h, cycle 134 h (Brechmann et al. 2024; DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 8040
+  location: generic single-use biopharmaceutical site with water-for-injection and clean-steam utilities (not chosen)
+references:
+  - {title: "Brechmann, N. A.; Stamatis, C.; Farid, S. S.; Chotteau, V.; Eriksson, K. (2024) Side-by-Side Economic Process Model for the Comparison and Evaluation of Magnetic Bead-Based Processes and Legacy Process for the Manufacturing of Monoclonal Antibodies, Processes 12, 2563 (CC BY 4.0; the CHROM legacy route: 500 L bioreactors, titre 6.6 and 10.8 g/L, 4 reactors x 15 batches, seed train 15 d, culture 14 d, 2 d downstream, centrifuge and depth-filter yields, overall yield and annual output)", doi: 10.3390/pr12112563}
+  - {title: "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0; a 15 000 L mAb platform process: Protein A binding capacity, column volumes per cycle for equilibration, wash, elution and regeneration, step yields of capture, ion exchange and UF/DF, and the water-for-injection and buffer amounts per batch)", doi: 10.3390/bioengineering1040154}
+  - {title: "PubChem compound records 5988 (sucrose), 6274 (L-histidine), 6503 (tromethamine) and 23672064 (sodium dihydrogen phosphate), and the EBI OLS ChEBI entries for them and for polysorbate 80 (identity of the buffer and formulation chemicals)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/monoclonal-antibody-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

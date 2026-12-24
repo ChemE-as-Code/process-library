@@ -1,0 +1,943 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "3000 t/d of clinker (125 t/h), 8000 h/a (the CEMCAP D3.2 reference kiln)"
+  },
+  "benchmarks": [
+    {
+      "dataset": "grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d",
+      "expression": "feed:POWER / product:CLK",
+      "family": "cement-lime",
+      "kpi": "clinker-electricity",
+      "no_open_reference": "No independent open range per t of clinker found (2026-11-05). Read: CLM BREF section 1.3.3.2 (90 to 150 kWh per t of cement only, which needs a split and a clinker factor to compare); CSI/ECRA 2017, Paper No. 2 (shares of the plant's electricity) and Annex II (70 kWh/t clinker, the dataset's own source, so not a check).",
+      "per": "product:CLK",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity of raw meal preparation and the kiln line per t of clinker",
+      "unit": "kWh/t",
+      "value": 70.0005600045
+    },
+    {
+      "constants": {
+        "coal-lhv": {
+          "provenance": "sourced",
+          "source": "CEMCAP D3.2 Table 3.3: coal, calorific value (LHV) 27,150 kJ/kg, the fuel of feed:COAL",
+          "unit": "MJ/kg",
+          "value": 27.15
+        }
+      },
+      "dataset": "grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d",
+      "expression": "feed:COAL * const:coal-lhv / product:CLK",
+      "family": "cement-lime",
+      "kpi": "clinker-fuel-energy",
+      "per": "product:CLK",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "dry kiln, five cyclone stages, preheater and precalciner, state of the art, yearly average"
+        },
+        "id": "csi-ecra-2017-five-stage",
+        "note": "Yearly average of a state-of-the-art kiln with five cyclone stages; the source gives 3200 to 3600 for four and 3000 to 3400 for six stages, and a GNR-2014 world average of 3510.",
+        "range": [
+          3100,
+          3500
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead, revision 2017. WBCSD Cement Sustainability Initiative and European Cement Research Academy, Duesseldorf and Geneva",
+          "kind": "other",
+          "locator": "State-of-the-art Paper No. 1, p. 10",
+          "url": "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"
+        }
+      },
+      "status": "inside",
+      "title": "Kiln fuel energy (net calorific value) per t of clinker",
+      "unit": "MJ/t",
+      "value": 3118.95179161
+    },
+    {
+      "dataset": "grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d",
+      "expression": "(emission:CO2 + emission:CO2F) / product:CLK",
+      "family": "cement-lime",
+      "kpi": "clinker-gross-co2",
+      "per": "product:CLK",
+      "reason": "823 kg/t (calcination 530, coal 290, the raw meal's organic carbon 2.3): below the BREF's 900 to 1000, which it relates to about 3500 to 5000 MJ/t of fuel; this kiln burns 3119 MJ/t of coal at 93.1 kg CO2/GJ. It is 3.2 % below the CEMCAP reference kiln's 850 kg/t and 2.3 % below the CSI/ECRA world-average plant's 842 (cement-clinker-1 DESIGN.md D-008, D-010).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "grey clinker"
+        },
+        "id": "bref-clm-co2",
+        "note": "The source relates the range to about 3500 to 5000 MJ/t of fuel and says it depends on the fuel type.",
+        "range": [
+          900,
+          1000
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850",
+          "kind": "bref",
+          "locator": "Section 1.3.4.4.1, p. 69",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Direct fossil CO2 (calcination and kiln fuel) per t of clinker",
+      "unit": "kg/t",
+      "value": 822.755922767
+    },
+    {
+      "dataset": "grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d",
+      "expression": "emission:CO2 / product:CLK",
+      "family": "cement-lime",
+      "kpi": "clinker-process-co2",
+      "per": "product:CLK",
+      "reason": "530 kg/t, 1.1 % below the world-average reference plant's 536: the CEMCAP raw meal's CaO and MgO from carbonates with no cement kiln dust leaving (all dust returned, D-006); the clinker holds 66.2 % CaO, of which 0.3 % comes from the coal ash. The reference's CaO content and dust losses are not stated (cement-clinker-1 DESIGN.md D-004).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "world average, 70 % dry kilns with preheater and precalciner",
+          "year": 2014
+        },
+        "id": "csi-ecra-2017-reference-plant-process-co2",
+        "note": "One value, the process CO2 of the GNR-2014 world-average reference plant, recorded as a zero-width range and not widened.",
+        "range": [
+          536,
+          536
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead, revision 2017. WBCSD Cement Sustainability Initiative and European Cement Research Academy, Duesseldorf and Geneva",
+          "kind": "other",
+          "locator": "Annex II, p. 168",
+          "url": "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"
+        }
+      },
+      "status": "explained",
+      "title": "Calcination CO2 per t of clinker",
+      "unit": "kg/t",
+      "value": 530.026727014
+    },
+    {
+      "constants": {
+        "raw-dry": {
+          "provenance": "assumed",
+          "source": "cement-clinker-1 D-003: the raw materials are counted as quarried with 6 wt% moisture (CEMCAP D3.2 section 3.2.1); 0.94 of their mass is dry",
+          "unit": "kg/kg",
+          "value": 0.94
+        }
+      },
+      "dataset": "grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d",
+      "expression": "(feed:LST + feed:CLY + feed:SND + feed:IRO) * const:raw-dry / product:CLK",
+      "family": "cement-lime",
+      "kpi": "clinker-raw-meal",
+      "per": "product:CLK",
+      "reason": "1.51 t/t of dry raw materials, 2.5 % below the reference plant's 1.55: the clay's combined water is not carried (L-2), no kiln dust leaves the kiln (D-006), and the coal ash (18 kg/t) replaces raw meal in the clinker. The CEMCAP reference kiln's 1.6, recorded beside it, may count the meal's moisture and the dust (cement-clinker-1 DESIGN.md D-003).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "world-average reference plant",
+          "year": 2014
+        },
+        "id": "csi-ecra-2017-raw-meal",
+        "note": "One value of the reference plant (raw meal/clinker factor), zero-width and not widened.",
+        "range": [
+          1.55,
+          1.55
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead, revision 2017. WBCSD Cement Sustainability Initiative and European Cement Research Academy, Duesseldorf and Geneva",
+          "kind": "other",
+          "locator": "Annex II, p. 168",
+          "url": "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"
+        }
+      },
+      "status": "explained",
+      "title": "Raw meal (dry) per t of clinker",
+      "unit": "t/t",
+      "value": 1.511124505
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "limestone",
+        "grade": null,
+        "inventory_key": "feed:LST",
+        "note": "crushed limestone as quarried, 6 wt% moisture (ASSUMED composition inside the CLM BREF ranges)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "clay",
+        "grade": null,
+        "inventory_key": "feed:CLY",
+        "note": "clay and shale, the Al2O3 and SiO2 source",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "clay",
+        "grade": null,
+        "inventory_key": "feed:SND",
+        "note": "sand, the silica corrective (the registry's clay entry covers the raw-meal correctives)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "iron-ore",
+        "grade": null,
+        "inventory_key": "feed:IRO",
+        "note": "iron ore, the Fe2O3 corrective",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hard-coal",
+        "grade": null,
+        "inventory_key": "feed:COAL",
+        "note": "bituminous coal, the only kiln fuel (CEMCAP D3.2 analysis, LHV 27.15 MJ/kg); 62 % of it to the calciner",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NH3W",
+        "note": "25 wt% ammonia water for the SNCR",
+        "role": "reactant"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:CAIR",
+        "note": "feed:CAIR, feed:PAIR, feed:FAP, feed:FAM: cooling air of the grate cooler (secondary and tertiary air come from it), primary air of the main burner, and the false air leaking into the preheater and the raw mill; free in the inventory",
+        "role": "reactant"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "cement-clinker",
+        "grade": null,
+        "inventory_key": "product:CLK",
+        "role": "main-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "process CO2 of calcination, about 0.53 t/t; with the combustion CO2 (emission:CO2F, about 0.29 t/t) the stream a carbon capture unit would treat",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "raw mill, fans, kiln drive, cooler fans and coal mill, 70 kWh/t (CSI/ECRA reference plant)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED: interconnected operation all year (raw mill on line, low false air of CEMCAP's BAT case); direct operation (mill stopped, about 10 % of the time) not modelled (D-006)",
+      "ASSUMED: the raw materials' compositions within the BREF ranges; the clay's combined water not carried in the mass balance, its dehydration heat counted (D-003, L-2)",
+      "ASSUMED: all filter and preheater dust returned to the kiln feed; no bypass, no cement kiln dust leaves (D-006)",
+      "ASSUMED: the wall losses of Kolip (2019) Table 4 for five stages, 420 kJ/kg clinker (D-008)",
+      "ASSUMED: the coal's sulfur bound in the clinker as CaSO4; the stack SO2 from raw-meal sulfides estimated in the LCI (D-006)",
+      "ASSUMED: uncontrolled NOx 800 mg/Nm3 and 400 mg/Nm3 after SNCR (dry, 10 % O2), CO 1 g/Nm3 from the raw meal's organic carbon (D-007)"
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Grey Portland cement clinker in a dry rotary kiln with a five-stage cyclone preheater, an in-line calciner with tertiary air duct and a grate cooler, coal-fired, SNCR with ammonia water, raw mill dried by the kiln gas and a bag filter; the CEMCAP D3.2 reference kiln, 3000 t/d of clinker, concept stage (issue ChemE-as-Code/process-library#626)",
+    "name": "Portland cement clinker",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "fossil"
+    ],
+    "product_classes": [
+      "materials"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "comminution",
+      "calcination",
+      "combustion",
+      "heat-exchange",
+      "reaction"
+    ]
+  },
+  "families": [
+    "cement-lime"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "cement-clinker-1",
+  "issues": null,
+  "keywords": [
+    "cement",
+    "clinker",
+    "rotary kiln",
+    "precalciner",
+    "cyclone preheater",
+    "grate cooler",
+    "calcination",
+    "Bogue",
+    "limestone",
+    "process CO2",
+    "coal",
+    "SNCR"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 530.027,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.6442,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 292.729,
+        "key": "emission:CO2F",
+        "phase": "operation",
+        "share": 0.3558,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "cement-clinker",
+      "grade": null,
+      "label": "1 t portland cement clinker",
+      "product": "CLK",
+      "product_name": "Portland cement clinker",
+      "product_title": "Cement clinker to the clinker silo",
+      "unit": "t"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of grey Portland cement clinker from a dry rotary kiln with a five-stage cyclone preheater, an in-line calciner and a grate cooler, coal-fired, with SNCR (the CEMCAP D3.2 reference kiln) at the concept stage: which raw materials, fuel, utilities and emissions the kiln line exchanges per t of clinker, with the calcination CO2 and the combustion CO2 kept apart, as the foreground for a cradle-to-gate study and for a carbon capture variant.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:LST",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1332.79,
+        "title": "Limestone, crushed, as quarried (6 wt% moisture)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CLY",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 224.476,
+        "title": "Clay and shale, crushed (6 wt% moisture)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SND",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 38.9703,
+        "title": "Sand (silica corrective)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:IRO",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 11.3461,
+        "title": "Iron ore (iron corrective)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:COAL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 114.879,
+        "title": "Coal, ground, as fired",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NH3W",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.91862,
+        "title": "Ammonia water 25 wt% (SNCR reagent)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PAIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 34.0128,
+        "title": "Primary air of the main burner",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CAIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2378.72,
+        "title": "Cooling air of the grate cooler",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 42.1311,
+        "title": "False air leaking into the preheater and kiln",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FAM",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 559.228,
+        "title": "False air leaking into the raw mill",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 70.0006,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CLK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1000.0,
+        "title": "Cement clinker to the clinker silo",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2574.48,
+        "title": "Kiln and raw mill gas to the main stack (after the bag filter)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CEX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1163.99,
+        "title": "Cooler exhaust air to atmosphere (after its dust filter)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AL2O3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "AL2O3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3A",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3A to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C4AF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C4AF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CACO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CACO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CAO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CAO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CASO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CASO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.04746,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 530.027,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2F",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 292.729,
+        "title": "CO2F to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:FE2O3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "FE2O3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 140.279,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MGCO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MGCO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MGO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MGO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MIN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MIN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2314.4,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00799418,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NOX",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.809791,
+        "title": "NOX to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 458.167,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SIO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SIO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.406003,
+        "title": "SO2 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCl",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.0101501,
+        "title": "HCl to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.00101501,
+        "title": "HF to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NMVOC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.101501,
+        "title": "NMVOC to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM2.5",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.0191937,
+        "title": "PM2.5 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM2.5-10",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.0153549,
+        "title": "PM2.5-10 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM10-plus",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.00383873,
+        "title": "PM10-plus to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:Hg",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 4.06003e-05,
+        "title": "Hg to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 11,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 822.756
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.5281/zenodo.1257112",
+      "title": "Anantharaman, R. et al. (2018) CEMCAP framework for comparative techno-economic analysis of CO2 capture from cement plants, D3.2, revision 2, SINTEF Energy Research (CC BY-SA 4.0), chapter 3 Reference cement kiln"
+    },
+    {
+      "doi": "10.2788/12850",
+      "title": "Schorcht, F., Kourti, I., Scalet, B. M., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN (JRC83006), chapter 1 and BAT conclusions section 4.2"
+    },
+    {
+      "doi": "10.14311/CEJ.2019.03.0029",
+      "title": "Kolip, A. (2019) Mathematical modelling of clinker production with serial flow preheater cyclones and precalciner. The Civil Engineering Journal 3-2019, article 29"
+    },
+    {
+      "title": "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead (CSI/ECRA Technology Papers 2017), WBCSD Cement Sustainability Initiative and European Cement Research Academy, Paper No. 2 and Annex II reference plant",
+      "url": "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 2 Mineral Industry Emissions, section 2.2 (cement)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"
+    },
+    {
+      "title": "McBride, B. J., Gordon, S., Reno, M. A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn polynomials Cantera ships)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/cement-clinker-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Grey clinker, 3000 t/d: five-stage preheater, in-line calciner, grate cooler, coal, SNCR (the CEMCAP reference kiln). Core solves the balance from a stated raw meal to Bogue clinker phases, calcination and combustion CO2 apart; a script closes the kiln's energy balance (3.1 GJ/t). Concept stage, not reviewed.",
+  "title": "Portland cement clinker in a dry rotary kiln with cyclone preheater and precalciner",
+  "validation": {
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

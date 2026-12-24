@@ -1,0 +1,22 @@
+# formaldehyde-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# The overrides below link the methanol feed to the Atlas producer methanol-1 and map the
+# catalysts, the oil and filters and their disposal to shared entries of lci/mappings.yaml (#309,
+# DESIGN.md D-013). The exported MP steam (product:MPS) has none on purpose: a positive
+# technosphere exchange is a consumption, so `use: steam-heat` would book the export as steam
+# bought in. It is a co-product, allocated by exergy (DESIGN.md D-012).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.oil-filters": {use: incineration-c75, source: "incineration of waste oil and filters; ASSUMED 75 wt% fossil carbon; level c75 (ADR 0054)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, which this feed names"}
+  "consumable:oil-filters": {use: lube-oil, source: "heat-transfer and lubricating oil top-up counted as lubricating oil; the filters not counted"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:femo-catalyst": {use: iron-molybdate-catalyst, source: "iron molybdate catalyst as MoO3 (Mo about 50 wt%) and iron ore (Fe about 10 wt%)"}
+  "consumable:ecs-catalyst": {use: pt-ceramic-catalyst, source: "noble-metal ECS catalyst as platinum (ASSUMED 0.2 wt%) on a ceramic carrier"}

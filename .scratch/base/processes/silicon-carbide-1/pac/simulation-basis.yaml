@@ -1,0 +1,23 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:b200dfb74b9d05650df0d58bd8f43238f2de34a213be465f2a3bc885b32dee06
+# cheme-derived-from: process/flowsheet.yaml sha256:5aa99e32a220803295871c6ecec6f4949ecccb2ce17b2c8075e5e4ee87ebaca7
+# cheme-derived-from: process/materials.yaml sha256:437fdbac630061ae7faf1031a37277f9f451d72c1f61e9e31a22a67961d8f1d2
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: DWSIM and the phase routes do not handle the solids, the
+# carbothermal furnace or the hot furnace gas of this process (DESIGN.md D-007). No reactor step
+# is declared adiabatic: the burn-off B101 releases its heat to the flue gas (S7) and to ambient
+# (Q6, scripts/sic_balance.py, D-008; review 2026-10-28-pfd-lci-review#3).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 5000 kg/h crushed crude crystalline SiC (98 wt% SiC) and 1250 kg/h metallurgical-grade SiC, 8000 h/a, time-averaged batch furnaces (D-002, D-003)'
+    default: true
+
+specs: {}

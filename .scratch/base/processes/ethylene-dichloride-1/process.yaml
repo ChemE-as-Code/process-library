@@ -1,0 +1,106 @@
+# Process Atlas manifest of ethylene-dichloride-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethylene-dichloride-1
+title: 1,2-Dichloroethane (EDC) by high-temperature direct chlorination of ethylene, merchant plant (400 kt/a)
+summary: >-
+  Merchant EDC plant: ethylene and chlorine react in boiling EDC with FeCl3 (high-temperature
+  direct chlorination, HTC) whose heat is raised as LP steam; the overhead is condensed, the crude
+  degassed and distilled in a heavy-ends column, and the vent and the heavy ends are incinerated
+  with caustic scrubbing. Concept stage, 400 kt/a, reactor and purification simulated in DWSIM,
+  preliminary LCI.
+description: |
+  Polymer-grade ethylene (ethylene-1) and dry chlorine gas (chlor-alkali-1) are fed at 1.005 mol of
+  ethylene per mol of chlorine to a loop reactor of boiling EDC with FeCl3 at 386 K and 250 kPa(a)
+  (the high-temperature direct chlorination of the EU LVOC BREF, 2017, chapter 11). The
+  reactor is a conversion reactor in the simulation: 99.2 % of the chlorine to EDC, 0.6 % to
+  1,1,2-trichloroethane (substitution) and 0.2 % to light and heavy by-products (ASSUMED splits
+  inside the BREF's "more than 99 % EDC"). The reaction heat, 27.4 MW, boils the EDC; the vapour condenses
+  in a steam generator raising 110 kPa(a) steam (10.7 K approach to the reactor), exported and not credited. The vapour is condensed on cooling water
+  to 343 K, the crude of the condenser and the reactor's liquid bleed is degassed at 150 kPa(a),
+  the gases are condensed to 263 K on chilled brine, and the crude is rectified in a vacuum
+  heavy-ends column (60 kPa(a), an LP-steam reboiler of 8.1 MW) to 99.7 mol% EDC with 0.02 mol%
+  1,1,2-trichloroethane and 0.09 mol% chloroethane. The vent gas and the heavy ends (5 mol% EDC)
+  are burnt at 1373 K with excess air (1100 C, Directive 2010/75/EU for waste with more than 1 %
+  halogenated organics) and a pilot fuel, and the flue gas is quenched with water and scrubbed
+  with 50 wt% caustic soda from chlor-alkali-1 into a brine. Per kg of EDC: 0.287 kg ethylene,
+  0.727 kg chlorine gas (0.721 kg Cl2; stoichiometry 0.717), 0.0127 kg caustic soda 50 wt%, 0.160 kWh LP steam,
+  0.250 kWh to cooling water, 0.00148 kWh electricity (the pumps, vacuum pump
+  and fan, calculated by scripts/edc_balance.py), 0.0114 kg CO2 from the stack.
+
+  The reactor and the purification train (condenser, degassing, vent condenser, heavy-ends
+  column, product cooler and pump) are simulated in DWSIM with Peng-Robinson, an unqualified
+  substitute, with energy closure of the reaction and of the plant; the heavy-ends column is a
+  shortcut column and the light-ends column of real plants is not modelled (the product keeps 0.09
+  mol% chloroethane and 0.15 mol% dissolved gases). The incinerator and the scrubber (hydrogen
+  chloride with water, an electrolyte system) are left to cheme process propagate and
+  scripts/edc_balance.py. The balanced EDC/VCM unit of vcm-1 contains the same direct
+  chlorination as an internal step; this entry is the stand-alone EDC plant that sells its product.
+  See DESIGN.md for every assumption and what the simulation could not do.
+families: [chlorinated-organics]
+keywords: ["1,2-dichloroethane", EDC, ethylene dichloride, direct chlorination, high-temperature chlorination, HTC, FeCl3, boiling reactor, ethylene, chlorine, heat recovery, heavy-ends column, "1,1,2-trichloroethane", vinyl chloride feed, incineration, caustic scrubber, DWSIM, merchant EDC]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, condensation, distillation, incineration, absorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The conversions to by-products, the
+# column specifications, the incineration and the capacity are assumed; the chemistry and operating
+# window come from the LVOC BREF (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme
+    process streams: 3 blocks and 16 steps within tolerance). cheme process simulate solves the
+    reactor (a conversion reactor on the chlorine, the by-products written as net reactions so
+    that DWSIM's single-pass conversion reproduces the selectivities) and the purification train
+    with DWSIM 9.0.5 and Peng-Robinson (an unqualified property method; the reaction energy
+    closes on the formation basis within 0.04 kW of 27 MW and the plant within 1.1 kW); the
+    heavy-ends column is a shortcut column (a rigorous column with the trace gases did not
+    converge in DWSIM, and a light-ends column could not be simulated, so it is left out and
+    the product keeps 0.09 mol% chloroethane and 0.15 mol% dissolved ethylene, ethane, oxygen and
+    HCl, which a real plant strips). The incinerator and the caustic scrubber (HCl with water, an
+    electrolyte the DWSIM route refuses) are solved by cheme process propagate (material balance,
+    one design specification for the caustic) and scripts/edc_balance.py (the air for 1373 K, the
+    scrubber's duty and the power of the drives DWSIM does not model; checked by scripts/check_balance_scripts.py). The direct chlorination
+    heat (-182.7 kJ/mol from the formation enthalpies of chemicals 1.5.2) is within 1.5 % of the
+    BREF's -180. Preliminary gate-to-gate LCI; in the Atlas build ethylene, chlorine and caustic
+    are linked to ethylene-1 and chlor-alkali-1, natural gas, LP steam, electricity, cooling
+    water, the brine and the effluent through the shared entries; the FeCl3 catalyst is a
+    declared cut-off. Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "Polymer-grade ethylene (ethylene-1), 0.287 kg/kg (stoichiometry 0.2835); 1.005 mol per mol of chlorine"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Dry chlorine gas (chlor-alkali-1, 0.81 wt% O2), 0.727 kg/kg of gas, 0.721 kg Cl2 (stoichiometry 0.717)"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.0127 kg/kg: the scrubber takes the incinerator's HCl at 5 % excess"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas (as methane), the incinerator's pilot fuel, 0.0004 kg/kg (ASSUMED 20 kg/h)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the incinerator, 0.115 kg/kg, free"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:QW", note: "Quench water of the flue-gas scrubber, 0.061 kg/kg, a water resource"}
+  outputs:
+    - {chemical: ethylene-dichloride, role: main-product, inventory_key: "product:EDCP", note: "EDC, modelled 99.7 mol% (99.9 wt%) with 0.02 mol% 1,1,2-trichloroethane, 0.09 mol% chloroethane and 0.15 mol% dissolved gases, liquid at 300 kPa(a), 313 K, to storage"}
+    - {chemical: steam, role: co-product, inventory_key: "product:STMX", note: "LP steam at 110 kPa(a) raised from the reaction heat, 0.544 kWh/kg (27.4 MW), allocation share 0, exported, not credited (D-009, D-011, D-017)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.0114 kg/kg from the incinerator's stack: the vent's ethylene and ethane, the heavy ends and the pilot fuel"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Scrubber brine to biological treatment, 0.050 kg/kg, about 17.5 wt% NaCl"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.00148 kWh/kg (74.3 kW): the product pump, the loop condensate pump, the reflux, heavy-ends and vacuum pumps, the combustion-air fan and the scrubber pump, from flows and ASSUMED pressure rises (D-016); the brine chiller's compressor is in the brine utility"}
+    - {chemical: steam, role: utility, inventory_key: "feed:STEAM", note: "0.160 kWh/kg of LP steam 300 kPa(a) to the heavy-ends column's reboiler (8.1 MW); the reactor's own steam is not used for it (not integrated, D-009)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.250 kWh/kg removed: the overhead condenser, the column condenser, the product cooler and the quench"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.0028 kWh/kg of heat removed at the vent condenser by brine supplied at 253 K (-20 degC) and returned at 258 K; the registry has chilled water, not brine, and the LCI links it to the -30 degC brine level (ADR 0049)"}
+basis:
+  capacity: "400 kt/a EDC (50.3 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with ethylene, chlorine and caustic supply by pipeline (not chosen)
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 11 (EDC/VCM: direct chlorination LTC and HTC, FeCl3, 35-120 C and up to 5 bar, more than 99 % EDC, reaction heat, purification, emissions and consumptions)", url: "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"}
+  - {title: "Directive 2010/75/EU on industrial emissions, Article 50(2): waste incineration at 1100 C for two seconds when more than 1 % halogenated organic substances", url: "https://www.legislation.gov.uk/eudr/2010/75/article/50"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: ethylene dichloride (explosive limits, flash point, carcinogen designation, exposure limits)", url: "https://www.cdc.gov/niosh/npg/npgd0271.html"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 (MIT): ideal-gas formation enthalpies (ATcT, CRC), entropies and heat capacities; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Brenneke, F. et al.: DWSIM 9.0.5 (GPL), Peng-Robinson property package, conversion reactor and shortcut column models used through cheme process simulate", url: "https://dwsim.org/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/ethylene-dichloride-1, access: public}

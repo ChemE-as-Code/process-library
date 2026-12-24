@@ -1,0 +1,137 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8bcb7ab9dae78022f3daad511eabe6e00ff9ddfe1a5094d3744641486926847c
+#
+# The header of process/materials.yaml:
+# Components and templates of ibuprofen-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# The liquids are carried as molecular pseudo-components, an inventory basis, not a speciation:
+# the ketone's HF complex in R-101, the Pd complex and the triphenylphosphine of R-301 and
+# the Raney nickel of R-201 are not resolved (DESIGN.md D-006). The ibuprofen crystals are a
+# separate solid component, IBU_S (phase: solid). Two lumps stand for by-products the sources
+# give only as percentages (D-005):
+# - ISO: the 19 % of the converted isobutylbenzene that US 4 981 995 A Example 1 does not
+#   report as 4-isobutylacetophenone, taken as its isomers (C12H16O, ASSUMED);
+# - HE: the "heavy ends" of the carbonylation (US 4 981 995 A Example 100), taken as the ether
+#   of two IBPE (C24H34O, ASSUMED).
+# Liquid data the semi-batch R101 needs (D-006), all at 298.15 K from thermo 0.6.1,
+# Chemical(...), its default methods (package values, ADR 0037 of the library; DESIGN.md SRC-4):
+# - liquid_molar_volume, m3/kmol (Vml): isobutylbenzene 0.16276 and 4-isobutylacetophenone
+#   0.19559 (MMSNM0, an estimation method); acetic anhydride 0.09495, acetic acid 0.05763 and
+#   hydrogen fluoride 0.02125 (DIPPR_PERRY_8E, Perry's 8th ed. drawing on DIPPR 801, not read);
+#   hexane 0.13157 and water 0.01807 (HEOS_FIT); ibuprofen 0.20727 (MMSNM0);
+# - liquid_heat_capacity, kJ/(kmol K) (Cplm): isobutylbenzene 242.84 (ZABRANSKY_SPLINE_SAT),
+#   acetic anhydride 152.37 and 4-isobutylacetophenone 315.32 (DADGOSTAR_SHAW, an estimation
+#   method), acetic acid 131.95 and hydrogen fluoride 61.53 (VDI_TABULAR, the VDI Heat Atlas,
+#   not read), ibuprofen 283.47 (ZABRANSKY_SPLINE_C; ZABRANSKY_* are fits to Zabransky et al.'s
+#   compilation of liquid heat capacities, not read), hexane 195.84 and water 75.33 (HEOS_FIT,
+#   fits to CoolProp's Helmholtz-energy equations of state);
+# - ISO, IBPE and IBPET take 4-isobutylacetophenone's volume and heat capacity, IPPA
+#   ibuprofen's and HE twice 4-isobutylacetophenone's (ASSUMED analogues: thermo 0.6.1 has no
+#   data for IBPE, IBPET or 3-IPPA);
+# - normal boiling points from chemicals 1.5.2, Tb, its default method: CRC_ORG (the CRC
+#   Handbook's organic table bundled in chemicals, not read) for isobutylbenzene 445.85, acetic
+#   anhydride 412.65 and acetic acid 391.05; CRC_INORG (its inorganic table, not read) for
+#   hydrogen fluoride 293.15; HEOS (CoolProp's Helmholtz-energy equations of state) for hexane
+#   341.87, water 373.12, hydrogen 20.37, carbon monoxide 81.64 and hydrogen chloride 188.17 K;
+#   the aromatics of the later steps have none here (their vapour pressures are not used);
+# - H2, CO and HCl carry their ideal-gas heat capacities at 298.15 K in liquid_heat_capacity
+#   (thermo 0.6.1, Cpgm, HEOS_FIT: 28.83, 29.14 and 29.13 kJ/(kmol K)), standing for the gas and
+#   the dissolved acid in the conversion steps' duties (ASSUMED; the HCl's heat of solution not
+#   counted, D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: isobutylbenzene
+    Label: Isobutylbenzene
+    CASRegistryNumber: 538-93-2
+    MolecularFormula: C10H14
+    MolecularWeight: {value: 134.222, unit: kg/kmol}
+    NormalBoilingPoint: {value: 445.85, unit: K}
+  - id: acetic_anhydride
+    Label: Acetic anhydride
+    CASRegistryNumber: 108-24-7
+    MolecularFormula: C4H6O3
+    MolecularWeight: {value: 102.089, unit: kg/kmol}
+    NormalBoilingPoint: {value: 412.65, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: hydrogen_fluoride_anhydrous
+    Label: Hydrogen fluoride (anhydrous)
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 293.15, unit: K}
+  - id: ibap
+    Label: 4-Isobutylacetophenone
+    CASRegistryNumber: 38861-78-8
+    MolecularFormula: C12H16O
+    MolecularWeight: {value: 176.259, unit: kg/kmol}
+  - id: iso
+    Label: Acylation by-products (isobutylacetophenone isomers; lump)
+    MolecularFormula: C12H16O
+    MolecularWeight: {value: 176.259, unit: kg/kmol}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: ibpe
+    Label: 1-(4-Isobutylphenyl)ethanol
+    CASRegistryNumber: 40150-92-3
+    MolecularFormula: C12H18O
+    MolecularWeight: {value: 178.275, unit: kg/kmol}
+  - id: ibpet
+    Label: 1-Ethyl-4-isobutylbenzene (over-reduction)
+    MolecularFormula: C12H18
+    MolecularWeight: {value: 162.276, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: hydrogen_chloride_dissolved
+    Label: Hydrogen chloride (dissolved)
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.17, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: ibuprofen_dissolved_or_molten
+    Label: Ibuprofen (dissolved or molten)
+    MolecularFormula: C13H18O2
+    MolecularWeight: {value: 206.285, unit: kg/kmol}
+  - id: ibuprofen_crystals
+    Label: Ibuprofen (crystals)
+    MolecularFormula: C13H18O2
+    MolecularWeight: {value: 206.285, unit: kg/kmol}
+  - id: ippa
+    Label: 3-(4-Isobutylphenyl)propionic acid (3-IPPA)
+    MolecularFormula: C13H18O2
+    MolecularWeight: {value: 206.285, unit: kg/kmol}
+  - id: carbonylation_heavy_ends_lump
+    Label: Carbonylation heavy ends (lump)
+    MolecularFormula: C24H34O
+    MolecularWeight: {value: 338.535, unit: kg/kmol}
+  - id: n_hexane
+    Label: n-Hexane
+    CASRegistryNumber: 110-54-3
+    MolecularFormula: C6H14
+    MolecularWeight: {value: 86.178, unit: kg/kmol}
+    NormalBoilingPoint: {value: 341.87, unit: K}

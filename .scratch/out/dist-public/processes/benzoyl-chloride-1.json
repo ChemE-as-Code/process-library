@@ -1,0 +1,483 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "2000 t/a distilled benzoyl chloride: 1627.1 batches/a of 1229.18 kg in 7920 h on a dedicated train (252.53 kg/h year average), ASSUMED (DESIGN.md D-002, D-003, D-013)",
+    "location": "generic fine-chemicals site with chlorine and toluene chemistry (not chosen)",
+    "operating_hours_per_year": 7920
+  },
+  "benchmarks": [
+    {
+      "dataset": "benzoyl-chloride-by-semi-batch-reaction-of-benzotrichloride-with-benzoic-acid-and-batch-vacuum-distillation-2000-t-a",
+      "expression": "feed:BTC / product:BZCL",
+      "family": "chlorinated-organics",
+      "kpi": "bzcl-specific-benzotrichloride",
+      "per": "product:BZCL",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "DE",
+          "technology": "benzotrichloride partly hydrolysed with benzoic acid and/or water over a Lewis-acid or protic catalyst, 120-160 C, vacuum distillation; batch and continuous",
+          "year": 1981
+        },
+        "id": "us4276231-yield-btc",
+        "note": "The patent's 96-98 % of theory converted at 2 mol of benzoyl chloride per mol of benzotrichloride (C7H5Cl3 + C7H6O2 -> 2 C7H5ClO + HCl): 195.467 / (2 x 140.566) = 0.6953 kg/kg at 100 %, divided by 0.98 and 0.96. The patent's yields include its water variant and runs with the bottoms re-reacted; its batch Example 1 without the recycle gives 96.7 % (0.719 kg/kg). Not independent of benzoyl-chloride-1, which takes its feed ratios from the same patent.",
+        "range": [
+          0.7095,
+          0.7243
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Bockmann, W.; Lipper, K.-A.; Bruhne, F. (Bayer AG) (1981) Process for preparing optionally substituted benzoyl chloride. US Patent 4,276,231 A",
+          "kind": "other",
+          "locator": "Description (yields and purity of the process) and Example 1",
+          "url": "https://patents.google.com/patent/US4276231A/en"
+        }
+      },
+      "status": "inside",
+      "title": "Benzotrichloride consumption per kg of benzoyl chloride (benzoic acid variant)",
+      "unit": "kg/kg",
+      "value": 0.715709669499
+    },
+    {
+      "dataset": "benzoyl-chloride-by-semi-batch-reaction-of-benzotrichloride-with-benzoic-acid-and-batch-vacuum-distillation-2000-t-a",
+      "expression": "product:RES / product:BZCL",
+      "family": "chlorinated-organics",
+      "kpi": "bzcl-specific-residue",
+      "no_open_reference": "No open source with the residue of a benzoyl chloride distillation on the benzoic acid route without recycle found (searched 2026-11-05: Google Patents US 4 276 231 A read; its Example 1 gives no bottoms mass, its Example 2, the water variant, 210 g of bottoms on 3255 g of product before they are re-reacted, one value on other conditions; NIST WebBook and PubChem have no plant data).",
+      "per": "product:BZCL",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Distillation residue per kg of benzoyl chloride",
+      "unit": "kg/kg",
+      "value": 0.0642915976969
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "benzotrichloride",
+        "grade": null,
+        "inventory_key": "feed:BTC",
+        "note": "Benzotrichloride (no library process; proxy: toluene side-chain photochlorination), 0.716 kg/kg benzoyl chloride",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "benzoic-acid",
+        "grade": null,
+        "inventory_key": "feed:BA",
+        "note": "Benzoic acid flakes (no library process; proxy: toluene air oxidation), 0.479 kg/kg, 7 % above the stoichiometric need",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "zinc-chloride",
+        "grade": null,
+        "inventory_key": "feed:ZNCL2",
+        "note": "Anhydrous zinc chloride catalyst, 3.6 g/kg, leaves with the still residue",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Process water to the HCl absorber, 0.311 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "consumable:nitrogen",
+        "note": "Nitrogen (asu-1) for inerting and breaking the still's vacuum, 10 kg per batch, 8.1 g/kg (ASSUMED)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "benzoyl-chloride",
+        "grade": null,
+        "inventory_key": "product:BZCL",
+        "note": "Distilled benzoyl chloride, 99.999 wt%, to storage under nitrogen",
+        "role": "main-product"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "product:HCLAQ",
+        "note": "Hydrochloric acid 30 wt%, 0.445 kg/kg (0.133 kg HCl), allocated no burden (shares 1/0, DESIGN.md D-012)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.028 kWh/kg: agitators of M-101, R-101 and the still, vacuum pump (ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "0.048 kWh/kg of MP steam 1100 kPa(a) to the benzoic acid melter",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.294 kWh/kg of LP steam 450 kPa(a) to the still's reboiler at the column's reflux ratio of 2",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.403 kWh/kg: R-101's jacket loop (heat-transfer oil, D-016) and its reflux condenser, the HCl absorber, the column's condenser and the product cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Benzoic acid flakes are melted with 0.74 wt% of anhydrous zinc chloride and heated to 413 K;\nbenzotrichloride (14 mol per 15 mol of acid) is dosed into the melt over 2 h and held until\n0.999 of it has reacted, C7H5Cl3 + C7H6O2 -> 2 C7H5ClO + HCl, the batch route of US 4 276 231 A\n(Bayer, Example 1). The HCl leaves the liquid as it forms, through a reflux condenser that\nreturns the benzoyl chloride vapour it carries, and is absorbed in water to 30 wt%\nhydrochloric acid, 0.445 kg per kg of product. The crude is distilled at 5 kPa(a) in a batch\nstill with a packed column (15 theoretical stages, reflux ratio 2): benzoyl chloride (99.999\nwt%, 11 ppm benzotrichloride) goes to storage, the residue (benzoic acid, benzoyl chloride,\nzinc chloride, 64 g per kg) to hazardous-waste incineration. Yield 97.1 % of theory on the\nbenzotrichloride (the patent's example: 96.7 %).\n\nThe batch is modelled with cheme-as-code's semi-batch reactor with a gas vent that carries the\nliquid's vapour through a partial vent condenser (reactor: semibatch, batch.vent with vapour\nand condenser, core ADRs 0050, 0054 and 0062), its batch still with a column on Diwekar's\nshortcut (still: with column, ADRs 0055 and 0061) and the batch recipe (process/recipe.yaml,\nADRs 0051 and 0052): the dosing, post-reaction and distillation times come from the models,\nthe reactor is the bottleneck (cycle 4.87 h, 1627 batches a year), the recipe sizes the\nreactor (1.6 m3) and checks its jacket, and the flowsheet's flows are the recipe's year\naverages. The kinetics and the heat of reaction are ASSUMED (no open data): the\nbenzotrichloride accumulates to 7.0 % at the end of the dosing and the cooling-failure\ntemperature stays 49 K below the boiling point of benzoyl chloride; a 100 times slower\nreaction would exceed it. See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route of US 4 276 231 A (Bayer, 1981), Example 1: benzotrichloride dosed over 2 h into molten benzoic acid with zinc chloride at 140 C, about 7 % acid excess, the HCl off-gas absorbed, the crude distilled at 50 mbar (D-001, D-004).",
+      "ASSUMED second-order rate law (first in benzotrichloride and in benzoic acid), k 2.7e-3 m3/(kmol s) at 413 K, Ea 60 kJ/mol, and a heat of reaction of -50 kJ/mol with HCl as gas: no open kinetics or calorimetry (D-005); the 7 % accumulation follows from them.",
+      "ASSUMED all HCl leaves the liquid as it forms (batch.vent fraction 1): none stays dissolved in the crude (D-005); it leaves saturated with the liquid's vapour (an ideal liquid, ASSUMED) through a reflux condenser at 308 K whose condensate returns to R-101 (D-010).",
+      "Still: a batch still at 5 kPa(a) with a packed column of 15 theoretical stages (the still included) at a constant reflux ratio of 2, ASSUMED, on core's batch shortcut and Raoult's law with NIST Antoine constants (an ideal liquid, ASSUMED), to 40 mol% benzoyl chloride in the residue (D-007, D-008).",
+      "All flows are year averages of the recipe (D-003); the duties and power concept estimates (scripts/balance.py, D-006, D-009); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Benzoyl chloride from benzotrichloride and benzoic acid over zinc chloride, semi-batch with HCl vent and batch vacuum distillation, a batch plant, concept stage (issue ChemE-as-Code/process-library#156)",
+    "name": "Benzoyl chloride",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "mineral",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "absorption",
+      "distillation"
+    ]
+  },
+  "families": [
+    "chlorinated-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "benzoyl-chloride-1",
+  "issues": null,
+  "keywords": [
+    "benzoyl chloride",
+    "benzotrichloride",
+    "benzoic acid",
+    "zinc chloride",
+    "acid chloride",
+    "semi-batch",
+    "batch",
+    "dosing",
+    "gas evolution",
+    "HCl off-gas",
+    "hydrochloric acid",
+    "batch distillation",
+    "vacuum distillation",
+    "thermal screening",
+    "fine chemicals"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "benzoyl-chloride",
+      "grade": null,
+      "label": "1 kg benzoyl chloride",
+      "product": "BZCL",
+      "product_name": "Benzoyl chloride",
+      "product_title": "Benzoyl chloride to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of benzoyl chloride made by the semi-batch reaction of benzotrichloride with molten benzoic acid over zinc chloride, the HCl off-gas absorbed to 30 wt% hydrochloric acid and the crude distilled under vacuum, at the concept stage: which raw materials, utilities and wastes the batch plant exchanges per kg of distilled benzoyl chloride, as the foreground for a later cradle-to-gate study. No impact results: most backgrounds are not mapped yet (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:BA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.479098,
+        "title": "Benzoic acid (flakes; no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ZNCL2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00355662,
+        "title": "Zinc chloride (anhydrous catalyst)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:BTC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.71571,
+        "title": "Benzotrichloride (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.311169,
+        "title": "Process water (HCl absorber)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0277199,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0480545,
+        "title": "MP steam 1100 kPa(a) (melter)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.294048,
+        "title": "LP steam 450 kPa(a) (still reboiler)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:BZCL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Benzoyl chloride to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HCLAQ",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.445245,
+        "title": "Hydrochloric acid 30 wt% (co-product)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RES",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0642916,
+        "title": "Still residue to hazardous-waste incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.403025,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:nitrogen",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00813544,
+        "title": "Nitrogen for inerting R-101 and the still and breaking the still's vacuum",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 10,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Bockmann, W.; Lipper, K.-A.; Bruhne, F. (Bayer AG, 1981) US 4 276 231 A, Process for preparing optionally substituted benzoyl chloride (description: catalysts, temperatures, excess, off-gas washing, bottoms recycle; Example 1: ZnCl2, benzoic acid, 140 C, 2 h dosing, 2 h hold, 50 mbar, 96.7 %)",
+      "url": "https://patents.google.com/patent/US4276231A/en"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: benzoyl chloride, benzotrichloride, benzoic acid (Antoine constants, heats of vaporization, boiling points, heat capacities, heat of fusion)",
+      "url": "https://webbook.nist.gov/chemistry/"
+    },
+    {
+      "title": "PubChem CID 7412, Benzoyl chloride (identity, density)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7412"
+    },
+    {
+      "doi": "10.1002/9783527621606",
+      "title": "Stoessel, F. (2008) Thermal Safety of Chemical Processes, Wiley-VCH (accumulation and MTSR of a semi-batch; method reference, not data)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/benzoyl-chloride-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A batch plant: benzotrichloride is dosed over 2 h into molten benzoic acid with zinc chloride at 140 C; the HCl it forms leaves as gas and is absorbed to 30 wt% hydrochloric acid, and the crude is distilled at 50 mbar through a packed column. Concept stage, 1229 kg per batch every 4.9 h on a dedicated train, thermal screening with a rate-constant sensitivity, preliminary gate-to-gate LCI.",
+  "title": "Benzoyl chloride by semi-batch reaction of benzotrichloride with benzoic acid and batch vacuum distillation (2000 t/a)",
+  "validation": {
+    "notes": "Concept batch PFD with closed mass, component and element balances (cheme validate, cheme process streams: 4 blocks and 5 steps within tolerance). The semi-batch R101 with its HCl vent (from its ASSUMED rate law), the liquid's vapour the HCl carries and the reflux condenser E-102 that returns it (Raoult, an ideal liquid ASSUMED), the batch still ST101 with its column (15 theoretical stages at reflux ratio 2, ASSUMED, on Diwekar's shortcut and Raoult's law with NIST Antoine constants, the ideal liquid ASSUMED: 99.9989 wt% product at 97.31 % recovery of the crude's benzoyl chloride), the mixers and the product cooler are calculated by cheme process propagate, which also writes the duties of R101, E-102 and the still's reboiler and condenser (core ADRs 0059, 0061, 0062); scripts/balance.py gives the feeds for 2000 t/a, the absorber water and the melter's, absorber's and product cooler's duties (no property package of core covers these liquids). The recipe's year-average rate of the product agrees with the flowsheet (no cheme.recipe-basis finding); the recipe sizes R-101 (1.6 m3), its jacket check passes, and the still's distillation time comes from its boil-up. Thermal screening (cheme process reactor-hazards): dT_ad 94.7 K, accumulation 7.04 %, MTSR 421.9 K against an MTT of 471.0 K (core's default since 1.12.0: the boiling point of the product benzoyl chloride); no criticality class without a TD24 (1 or 2 if the TD24 lies above the MTSR, 5 if below). At the MTSR the gas leaves at 107.2 m3/h with the liquid's vapour (0.239 of it), within R-101's off-gas capacity of 130 m3/h (ASSUMED, 1.2 times it, no condenser credited); the blocked-vent case needs a relief device (DESIGN.md D-014). With k/10 the MTSR is 443.3 K, with k/100 484.8 K, above the MTT (DESIGN.md D-011). The vent capacity holds for the assumed kinetics only: at k/10 the release at the MTSR is 273.2 m3/h (2.10 times it), at k/100 2951 m3/h (22.7 times), so the off-gas system is to be sized for the k/10 case (about 330 m3/h) or the dosing rate set from calorimetry (open, D-014); 164.3 m3/h and 200 m3/h were those figures for the HCl alone, before core 1.10.0 carried the vapour. With the vent blocked the accumulated benzotrichloride's HCl would raise R-101's head space by about 2.7 MPa (5.7 kPa/s at the largest release over the batch), so R-101 gets a relief device on its own line, its area open until a closed-cell test; the vent condenser E-102 can freeze with benzoic acid at the start of each dosing (core 1.12.0's freezing check, a warning kept open); R-101's jacket is a heat-transfer oil loop (no water on R-101), its head space has a nitrogen vacuum breaker against suck-back from the absorber, and the tail scrubber holds its own inventory for the accumulated HCl (DESIGN.md D-016). Preliminary gate-to-gate LCI with the per-batch nitrogen; the nitrogen linked to asu-1, the other backgrounds gaps; the hydrochloric acid a by-product with shares 1/0. cheme maturity reaches no level (assumed feeds, kinetics and separations); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

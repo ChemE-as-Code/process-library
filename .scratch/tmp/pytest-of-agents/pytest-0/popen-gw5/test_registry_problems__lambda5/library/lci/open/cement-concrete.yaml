@@ -1,0 +1,1167 @@
+# Open screening activities for cement, supplementary cementitious materials, lime, concrete, mortar and
+# the cement-bound products (#1811 batch 6, ADR 0063). Hand-written (generated once from a worksheet, now
+# maintained by hand); standalone screening products that the open build exports whether or not an Atlas
+# process consumes them.
+#
+# Method: clinker is the library's cement-clinker-1 (dataset input, per kg) and quicklime its lime-1; the
+# other constituents are open activities, the grid and kiln heat follow the site. Cement composition: the
+# EN 197-1 ranges as facts, with ASSUMED typical shares; grinding electricity ASSUMED. Mixes of concrete,
+# mortar and screed are ASSUMED typical designs per strength class (not a standard, not a data set).
+# Climate change only (#1791): every other category is zero here, which is not a result for them. Reinforcement,
+# admixtures, delivery to site, curing and placing are not counted unless a row says so.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: aggregates-sand-gravel
+  name: sand and gravel for construction, extracted and screened (open Tier-0)
+  reference_product: sand and gravel
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 0.5
+    source: >-
+      ASSUMED: dredging or pit extraction and screening need half the energy of drilling, blasting and crushing
+      a kilogram of rock, so 0.5 kg of the library's crushed-limestone quarry per kg (electricity and diesel of
+      one quarry, Kittipongvises 2017)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED 0.5 of the open crushed limestone quarry (lci/open/metals-minerals.yaml)'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: One quarry in Thailand (limestone proxy), used as a global Tier-0 value
+    notes: >-
+      A proxy, not a gravel-pit inventory: dredging, washing and drying are not counted; transport to the user is
+      the user's.
+  source: >-
+    Construction sand and gravel per kg: ASSUMED half the energy of the library's crushed limestone quarry. Tier-0
+    screening.
+
+- id: gypsum-natural
+  name: gypsum rock, natural, mined and crushed (open Tier-0)
+  reference_product: gypsum, natural
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 0.5
+    source: >-
+      ASSUMED: soft rock mined and crushed with half the energy of the library's crushed limestone quarry (no blasting
+      of hard rock), 0.5 kg per kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED 0.5 of the open crushed limestone quarry'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: One quarry in Thailand (limestone proxy), a global Tier-0 value
+    notes: >-
+      A proxy, not a gypsum mine inventory. FGD gypsum (a power-plant by-product, cut-off) would be near zero here
+      and is not a separate activity.
+  source: >-
+    Natural gypsum rock per kg: ASSUMED half the energy of the library's crushed limestone quarry. Tier-0 screening.
+
+- id: fly-ash
+  name: >-
+    fly ash from coal power plants, collected and delivered as supplementary cementitious material (open, cut-off)
+  reference_product: fly ash
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: electricity, amount: 0.002, source: ASSUMED 2 kWh per tonne for silo handling and pneumatic loading}
+  - {use: lorry, amount: 0.1, source: 'ASSUMED 100 km road haul: 0.1 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED handling energy of a by-product or a calcined clay'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Cut-off: the coal power plant carries none of its burden into the ash, which a system with an economic or
+      substitution allocation would not do. Drying and classification are not counted.
+  source: >-
+    Fly ash per kg at the cement plant gate: a burden-free by-product of the power plant (cut-off, no allocation
+    of the coal burden) plus ASSUMED handling electricity and a 100 km haul. Screening.
+
+- id: slag-ggbs
+  name: ground granulated blast furnace slag, dried and ground (open, cut-off)
+  reference_product: ground granulated blast furnace slag
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.07
+    source: >-
+      ASSUMED 70 kWh per tonne for grinding the granulated slag to cement fineness (a vertical roller mill)
+  - use: heat-natural-gas-kiln
+    amount: 0.4
+    source: >-
+      ASSUMED drying of slag at 10 wt-% moisture: 0.1 kg x 2.45 MJ/kg latent plus sensible heat = about 0.3 MJ,
+      at a dryer efficiency of 0.75 = 0.4 MJ of gas per kg
+  - {use: lorry, amount: 0.1, source: 'ASSUMED 100 km road haul: 0.1 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED handling energy of a by-product or a calcined clay'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Cut-off: the blast furnace (iron-steel-1) carries none of its burden into the slag, as the library's cut-off
+      model does with by-products; a mass or economic allocation would give it a share (about 0.1 to 0.2 kg CO2e
+      per kg in the literature, not used here).
+  source: >-
+    Ground granulated slag per kg: burden-free granulated slag (cut-off), ASSUMED drying heat, grinding electricity
+    and a haul. Screening.
+
+- id: silica-fume
+  name: silica fume, densified, from silicon and ferrosilicon smelters (open, cut-off)
+  reference_product: silica fume
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: electricity, amount: 0.03, source: ASSUMED 30 kWh per tonne for the densification and bagging}
+  - {use: lorry, amount: 0.3, source: 'ASSUMED 300 km road haul: 0.3 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED handling energy of a by-product or a calcined clay'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Cut-off as fly-ash; silica fume is sold at a high price, so an economic allocation would load it with a share
+      of the smelter's burden.
+  source: >-
+    Silica fume per kg: burden-free by-product of silicon smelting (cut-off), ASSUMED densification electricity
+    and a haul. Screening.
+
+- id: metakaolin-calcined-clay
+  name: calcined clay (metakaolin), flash-calcined at about 750 degC (open Tier-0)
+  reference_product: calcined clay
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 1.16279
+    source: >-
+      Kaolinite loses 14 wt-% of structural water on dehydroxylation (Al2Si2O5(OH)4 -> Al2Si2O7 + 2 H2O, 36.0/258.2
+      = 0.139): 1/0.86 = 1.163 kg of clay per kg; stoichiometry; ASSUMED a pure kaolinitic clay
+  - use: heat-natural-gas-kiln
+    amount: 3.0
+    source: >-
+      ASSUMED 3.0 MJ of gas per kg: about 2.1 MJ of sensible and dehydroxylation heat at an ASSUMED flash calciner
+      efficiency of 0.7
+  - {use: electricity, amount: 0.08, source: 'ASSUMED 80 kWh per tonne for crushing, grinding and the calciner fans'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED handling energy of a by-product or a calcined clay'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      A pure kaolinitic clay is assumed: LC3 clays of 40 to 50 % kaolinite need more clay per kg of useful metakaolin.
+  source: >-
+    Calcined clay per kg: clay by stoichiometry, ASSUMED kiln gas and electricity. No process CO2 (kaolinite has
+    no carbonate). Screening.
+
+- id: cement-cem-i
+  name: cement, Portland, CEM I 42.5, ground and packed (open screening)
+  reference_product: Portland cement CEM I
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: {path: processes/cement-clinker-1/lca/dataset.yaml, product: 'product:CLK'}
+    amount: 0.93
+    source: >-
+      ASSUMED clinker share 0.93 kg per kg cement (EN 197-1 CEM I: at least 95 % clinker of the main and minor constituents;
+      with 5 % gypsum added on top that is 0.90 or more per kg): the library's cement-clinker-1 (product:CLK, per
+      kg)
+  - use: gypsum-natural
+    amount: 0.05
+    source: >-
+      ASSUMED 0.05 kg natural gypsum per kg cement as the setting regulator (typically 4 to 6 %, added on top of
+      the EN 197-1 constituents)
+  - use: limestone
+    amount: 0.02
+    source: >-
+      ASSUMED 0.02 kg crushed limestone per kg cement as the main or minor constituent (EN 197-1 CEM II/A-LL: 6
+      to 20 % limestone)
+  - use: electricity
+    amount: 0.04
+    source: >-
+      ASSUMED 40 kWh per tonne of cement for the finish grinding, packing and handling (the CLM BREF puts the whole
+      plant at 90 to 150 kWh per tonne of cement, of which the library's clinker already counts raw milling, kiln
+      fans and coal mill, 70 kWh per tonne of clinker)
+  - use: lorry
+    amount: 0.1
+    source: >-
+      ASSUMED 100 km road haul of every constituent to the grinding plant: 0.1 tkm per kg of constituents; the clinker's
+      own plant is the Atlas process
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        EN 197-1 (CEN), cement types and the composition ranges of their main constituents (clinker, slag, fly ash,
+        limestone, as percent of the main and minor constituents; calcium sulfate added on top): used only as single
+        facts to choose ASSUMED typical shares
+      licence: cited-facts
+      terms: >-
+        A paywalled standard that was not re-read for this pass; the ranges quoted in the row are the widely published
+        type limits, used as facts in our own form, no table copied. Shares chosen are ASSUMED.
+      url: https://www.cencenelec.eu
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    - citation: >-
+        Library estimate: ASSUMED constituent shares and grinding electricity; the library's cement-clinker-1 (product:CLK)
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      Constituent shares and grinding electricity are ASSUMED (no data set); the energy and process CO2 of the clinker
+      are those of the library's reference kiln (CEMCAP dry precalciner kiln, coal), which may differ from a country's
+      average. Additives, grinding aids, packing and the dust of the grinding plant are not counted.
+  source: >-
+    Portland cement CEM I per kg: 0.93 kg clinker, 0.05 kg gypsum, 0.02 kg limestone, ASSUMED shares within EN 197-1
+    and ASSUMED grinding electricity. CEM I: nearly pure clinker. Screening.
+
+- id: cement-cem-ii-a-ll
+  name: cement, Portland-limestone, CEM II/A-LL 42.5, ground and packed (open screening)
+  reference_product: Portland-limestone cement CEM II/A-LL
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: {path: processes/cement-clinker-1/lca/dataset.yaml, product: 'product:CLK'}
+    amount: 0.78
+    source: >-
+      ASSUMED clinker share 0.78 kg per kg cement (EN 197-1 CEM II/A: 80 to 94 % clinker of the main constituents;
+      ASSUMED 0.82 of them, 0.78 per kg with the gypsum): the library's cement-clinker-1 (product:CLK, per kg)
+  - use: gypsum-natural
+    amount: 0.05
+    source: >-
+      ASSUMED 0.05 kg natural gypsum per kg cement as the setting regulator (typically 4 to 6 %, added on top of
+      the EN 197-1 constituents)
+  - use: limestone
+    amount: 0.17
+    source: >-
+      ASSUMED 0.17 kg crushed limestone per kg cement as the main or minor constituent (EN 197-1 CEM II/A-LL: 6
+      to 20 % limestone)
+  - use: electricity
+    amount: 0.04
+    source: >-
+      ASSUMED 40 kWh per tonne of cement for the finish grinding, packing and handling (the CLM BREF puts the whole
+      plant at 90 to 150 kWh per tonne of cement, of which the library's clinker already counts raw milling, kiln
+      fans and coal mill, 70 kWh per tonne of clinker)
+  - use: lorry
+    amount: 0.1
+    source: >-
+      ASSUMED 100 km road haul of every constituent to the grinding plant: 0.1 tkm per kg of constituents; the clinker's
+      own plant is the Atlas process
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        EN 197-1 (CEN), cement types and the composition ranges of their main constituents (clinker, slag, fly ash,
+        limestone, as percent of the main and minor constituents; calcium sulfate added on top): used only as single
+        facts to choose ASSUMED typical shares
+      licence: cited-facts
+      terms: >-
+        A paywalled standard that was not re-read for this pass; the ranges quoted in the row are the widely published
+        type limits, used as facts in our own form, no table copied. Shares chosen are ASSUMED.
+      url: https://www.cencenelec.eu
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    - citation: >-
+        Library estimate: ASSUMED constituent shares and grinding electricity; the library's cement-clinker-1 (product:CLK)
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      Constituent shares and grinding electricity are ASSUMED (no data set); the energy and process CO2 of the clinker
+      are those of the library's reference kiln (CEMCAP dry precalciner kiln, coal), which may differ from a country's
+      average. Additives, grinding aids, packing and the dust of the grinding plant are not counted.
+  source: >-
+    Portland-limestone cement CEM II/A-LL per kg: 0.78 kg clinker, 0.05 kg gypsum, 0.17 kg limestone, ASSUMED shares
+    within EN 197-1 and ASSUMED grinding electricity. CEM II/A-LL, the commonest CEM II type in Europe (CEM II is
+    58.6 % of the EU-25 deliveries, CLM BREF Table 1.3). Screening.
+
+- id: cement-cem-iii-a
+  name: cement, blast furnace slag, CEM III/A 42.5, ground and packed (open screening)
+  reference_product: blast furnace slag cement CEM III/A
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: {path: processes/cement-clinker-1/lca/dataset.yaml, product: 'product:CLK'}
+    amount: 0.45
+    source: >-
+      ASSUMED clinker share 0.45 kg per kg cement (EN 197-1 CEM III/A: 35 to 64 % clinker and 36 to 65 % slag; ASSUMED
+      0.47 and 0.53 of the main constituents): the library's cement-clinker-1 (product:CLK, per kg)
+  - use: gypsum-natural
+    amount: 0.05
+    source: >-
+      ASSUMED 0.05 kg natural gypsum per kg cement as the setting regulator (typically 4 to 6 %, added on top of
+      the EN 197-1 constituents)
+  - {use: slag-ggbs, amount: 0.5, source: ASSUMED 0.5 kg ground granulated blast furnace slag per kg cement}
+  - use: electricity
+    amount: 0.04
+    source: >-
+      ASSUMED 40 kWh per tonne of cement for the finish grinding, packing and handling (the CLM BREF puts the whole
+      plant at 90 to 150 kWh per tonne of cement, of which the library's clinker already counts raw milling, kiln
+      fans and coal mill, 70 kWh per tonne of clinker)
+  - use: lorry
+    amount: 0.1
+    source: >-
+      ASSUMED 100 km road haul of every constituent to the grinding plant: 0.1 tkm per kg of constituents; the clinker's
+      own plant is the Atlas process
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        EN 197-1 (CEN), cement types and the composition ranges of their main constituents (clinker, slag, fly ash,
+        limestone, as percent of the main and minor constituents; calcium sulfate added on top): used only as single
+        facts to choose ASSUMED typical shares
+      licence: cited-facts
+      terms: >-
+        A paywalled standard that was not re-read for this pass; the ranges quoted in the row are the widely published
+        type limits, used as facts in our own form, no table copied. Shares chosen are ASSUMED.
+      url: https://www.cencenelec.eu
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    - citation: >-
+        Library estimate: ASSUMED constituent shares and grinding electricity; the library's cement-clinker-1 (product:CLK)
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      Constituent shares and grinding electricity are ASSUMED (no data set); the energy and process CO2 of the clinker
+      are those of the library's reference kiln (CEMCAP dry precalciner kiln, coal), which may differ from a country's
+      average. Additives, grinding aids, packing and the dust of the grinding plant are not counted.
+  source: >-
+    blast furnace slag cement CEM III/A per kg: 0.45 kg clinker, 0.05 kg gypsum, 0.5 kg slag, ASSUMED shares within
+    EN 197-1 and ASSUMED grinding electricity. CEM III/A with ASSUMED 50 % slag (cut-off, see slag-ggbs). Screening.
+
+- id: cement-fly-ash-blended
+  name: cement, fly ash blended, CEM II/B-V or CEM IV/A type 32.5 (open screening)
+  reference_product: fly ash blended cement
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: {path: processes/cement-clinker-1/lca/dataset.yaml, product: 'product:CLK'}
+    amount: 0.6
+    source: >-
+      ASSUMED clinker share 0.6 kg per kg cement (EN 197-1 CEM II/B-V: 65 to 79 % clinker and 21 to 35 % fly ash;
+      CEM IV/A: 65 to 89 %; ASSUMED 0.63 of the main constituents): the library's cement-clinker-1 (product:CLK,
+      per kg)
+  - use: gypsum-natural
+    amount: 0.05
+    source: >-
+      ASSUMED 0.05 kg natural gypsum per kg cement as the setting regulator (typically 4 to 6 %, added on top of
+      the EN 197-1 constituents)
+  - {use: fly-ash, amount: 0.35, source: ASSUMED 0.35 kg fly ash per kg cement}
+  - use: electricity
+    amount: 0.04
+    source: >-
+      ASSUMED 40 kWh per tonne of cement for the finish grinding, packing and handling (the CLM BREF puts the whole
+      plant at 90 to 150 kWh per tonne of cement, of which the library's clinker already counts raw milling, kiln
+      fans and coal mill, 70 kWh per tonne of clinker)
+  - use: lorry
+    amount: 0.1
+    source: >-
+      ASSUMED 100 km road haul of every constituent to the grinding plant: 0.1 tkm per kg of constituents; the clinker's
+      own plant is the Atlas process
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        EN 197-1 (CEN), cement types and the composition ranges of their main constituents (clinker, slag, fly ash,
+        limestone, as percent of the main and minor constituents; calcium sulfate added on top): used only as single
+        facts to choose ASSUMED typical shares
+      licence: cited-facts
+      terms: >-
+        A paywalled standard that was not re-read for this pass; the ranges quoted in the row are the widely published
+        type limits, used as facts in our own form, no table copied. Shares chosen are ASSUMED.
+      url: https://www.cencenelec.eu
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    - citation: >-
+        Library estimate: ASSUMED constituent shares and grinding electricity; the library's cement-clinker-1 (product:CLK)
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      Constituent shares and grinding electricity are ASSUMED (no data set); the energy and process CO2 of the clinker
+      are those of the library's reference kiln (CEMCAP dry precalciner kiln, coal), which may differ from a country's
+      average. Additives, grinding aids, packing and the dust of the grinding plant are not counted.
+  source: >-
+    fly ash blended cement per kg: 0.6 kg clinker, 0.05 kg gypsum, 0.35 kg fly ash, ASSUMED shares within EN 197-1
+    and ASSUMED grinding electricity. Pozzolanic or fly ash blended cement with an ASSUMED 35 % fly ash (cut-off).
+    Screening.
+
+- id: cement-white
+  name: cement, white Portland, CEM I white, iron-free clinker, ground and packed (open Tier-0)
+  reference_product: white Portland cement
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.13602
+    source: >-
+      CaO 0.67 kg per kg of white clinker (ASSUMED, an iron-free alite-rich clinker) from CaCO3: 0.67 x 100.087
+      / 56.077 = 1.1958 kg per kg clinker, times 0.95 kg clinker per kg cement
+  - use: clay
+    amount: 0.1425
+    source: >-
+      ASSUMED 0.15 kg of low-iron kaolin per kg of clinker as the Al2O3 and SiO2 source (clay entry as proxy), times
+      0.95
+  - {use: silicon-dioxide, amount: 0.095, source: 'ASSUMED 0.10 kg of quartz sand per kg of clinker, times 0.95'}
+  - use: heat-natural-gas-kiln
+    amount: 4.18
+    source: >-
+      ASSUMED 4.4 MJ of fuel per kg of clinker: 1.3 times the library's grey kiln (3.1 GJ per tonne), a higher burning
+      temperature and no precalciner effect on the energy; natural gas as the usual fuel of white kilns, times 0.95
+  - use: electricity
+    amount: 0.1635
+    source: >-
+      ASSUMED 0.13 kWh per kg of clinker for milling, kiln and cooler fans (grey kiln: 0.07) times 0.95, plus 0.04
+      kWh for the finish grinding
+  - {use: gypsum-natural, amount: 0.05, source: ASSUMED 0.05 kg gypsum per kg cement}
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.499525
+    source: >-
+      Calcination of the CaCO3 for the clinker's CaO: 0.67 x 44.009 / 56.077 = 0.5258 kg per kg clinker, times 0.95
+      = 0.4995 kg per kg cement (IPCC 2006 Vol 3 default for clinker 0.52 kg per kg is the cross-check; kiln dust
+      not counted). Fuel CO2 is in heat-natural-gas-kiln.
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        EN 197-1 (CEN), cement types and the composition ranges of their main constituents (clinker, slag, fly ash,
+        limestone, as percent of the main and minor constituents; calcium sulfate added on top): used only as single
+        facts to choose ASSUMED typical shares
+      licence: cited-facts
+      terms: >-
+        A paywalled standard that was not re-read for this pass; the ranges quoted in the row are the widely published
+        type limits, used as facts in our own form, no table copied. Shares chosen are ASSUMED.
+      url: https://www.cencenelec.eu
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED white clinker composition and energy'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value; white cement is made in a few countries
+    notes: >-
+      ASSUMED composition and energy; no white-cement plant data at hand. The grey clinker is not used: white clinker
+      needs its own iron-free raw meal. Dust and kiln flue gas are not counted.
+  source: >-
+    White cement per kg: stoichiometric process CO2 of an ASSUMED clinker (0.67 CaO), limestone, kaolin and sand,
+    ASSUMED kiln gas at 1.3 times the grey kiln, electricity and gypsum. Screening.
+
+- id: cement-calcium-aluminate
+  name: cement, calcium aluminate (high-alumina), fused or sintered, ground (open Tier-0)
+  reference_product: calcium aluminate cement
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 0.633306
+    source: >-
+      CaO of CaO.Al2O3 (monocalcium aluminate) = 56.077 / (56.077 + 101.961) = 0.3548 kg per kg; from CaCO3: x 100.087
+      / 56.077 = 0.6333 kg
+  - use: bauxite
+    amount: 1.2
+    source: >-
+      ASSUMED: the Al2O3 of the cement (0.645 kg per kg) from a bauxite of about 55 wt-% Al2O3 (the open bauxite
+      activity) = 1.17, rounded to 1.2 kg; the bauxite's loss on ignition is not an extra CO2 here
+  - use: heat-natural-gas-kiln
+    amount: 5.0
+    source: >-
+      ASSUMED 5.0 MJ of fuel per kg: sintering or fusing at 1450 to 1600 degC, more than the grey kiln (3.1 MJ per
+      kg of clinker) because there is no precalciner and the product is hard
+  - {use: electricity, amount: 0.2, source: 'ASSUMED 0.2 kWh per kg for crushing, raw milling and the very hard
+      clinker''s grinding'}
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.278473
+    source: 'Calcination of the CaCO3 for the CaO: 0.3548 x 44.009 / 56.077 = 0.2785 kg per kg (stoichiometry)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: stoichiometry and ASSUMED energy'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      ASSUMED energy and bauxite; the iron and titanium oxides of the bauxite and the dust are not counted.
+  source: >-
+    Calcium aluminate cement per kg: limestone by stoichiometry, an ASSUMED bauxite input, ASSUMED kiln gas and
+    electricity. Screening.
+
+- id: dolomitic-lime
+  name: dolomitic quicklime, CaO.MgO, calcined in a shaft kiln (open Tier-0)
+  reference_product: dolomitic quicklime
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: dolomite
+    amount: 1.91324
+    source: >-
+      CaMg(CO3)2 -> CaO.MgO + 2 CO2: 184.401 / (56.077 + 40.304) = 1.9132 kg of dolomite per kg; ASSUMED a pure
+      dolomite and a complete calcination
+  - use: heat-natural-gas-kiln
+    amount: 4.5
+    source: >-
+      ASSUMED 4.5 MJ of fuel per kg: the upper part of the CLM BREF range of parallel-flow regenerative and annular
+      shaft kilns (3.2 to 4.2 and 3.3 to 4.9 GJ per tonne of lime, Table 2.23), dolime needs a higher burn
+  - use: electricity
+    amount: 0.03
+    source: >-
+      CLM BREF Table 2.23: kiln electricity 20 to 40 kWh per tonne for parallel-flow regenerative kilns, midpoint
+      30 kWh per tonne
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.913233
+    source: >-
+      Calcination of both carbonates: 2 x 44.009 / (56.077 + 40.304) = 0.9132 kg CO2 per kg of CaO.MgO (stoichiometry;
+      the IPCC 2006 default for dolomitic lime, Vol 3 Ch 2 Table 2.4, is lower because real products are not fully
+      calcined and carry impurities, and was not re-read: the PDF refused automated access)
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: stoichiometry and ASSUMED kiln heat'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2013
+    geography: Europe (BREF shaft kilns), a global Tier-0 screening value
+    notes: >-
+      Complete calcination is assumed, an upper bound of the process CO2 (real dolime keeps a few per cent of carbonate).
+      Crushed dolomite is the library's quarry activity; hydrating, grinding and flue-gas cleaning are not counted.
+  source: >-
+    Dolomitic lime per kg: dolomite by stoichiometry, complete calcination process CO2, ASSUMED kiln gas and the
+    BREF kiln electricity. The Atlas product lime-1 makes the high-calcium quicklime. Screening.
+
+- id: concrete-lean
+  name: concrete, lean C8/10, blinding and fill, ready mixed (open screening)
+  reference_product: lean concrete C8/10
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - {use: cement-cem-ii-a-ll, amount: 150.0, source: ASSUMED 150 kg of cement per m3 (C8/10)}
+  - {use: aggregates-sand-gravel, amount: 975.0, source: 'ASSUMED 1950 kg of aggregate per m3, half of it sand and
+      gravel (0.5 x 1950 = 975.0)'}
+  - use: limestone
+    amount: 975.0
+    source: >-
+      The other half of the 1950 kg of aggregate as crushed rock (ASSUMED; the library's crushed limestone quarry
+      stands for any rock)
+  - {use: water-tap, amount: 0.19, source: ASSUMED mixing water 190 kg per m3 (w/c 1.27) = 0.19 m3 of tap water}
+  - {use: electricity, amount: 3.0, source: ASSUMED 3 kWh per m3 for batching and mixing}
+  - use: lorry
+    amount: 73.5
+    source: >-
+      ASSUMED hauls to the batching plant: cement 100 km and aggregate 30 km: (150 kg x 100 km + 1950 kg x 30 km)
+      / 1000 = 73.5 tkm per m3
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of C8/10; cement content and water/cement ratio of the usual order
+        for the class (EN 206 limits and national annexes were not read: paywalled), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      The mix is ASSUMED, not a standard or a data set. Admixtures, fibres, reinforcement, placing, curing and delivery
+      to the site are not counted; the cement carries the clinker's burden of the library's reference kiln. Per
+      m3; a density of about 2.3 to 2.4 t per m3 converts it to the kg of the ranking.
+  source: >-
+    lean concrete C8/10 per m3: ASSUMED mix 150 kg cement, 1950 kg aggregate, 190 kg water (C8/10); the cement is
+    the open cement-cem-ii-a-ll. Lean concrete for blinding and fill. Screening.
+
+- id: concrete-c30-37
+  name: concrete, normal strength C30/37, ready mixed, CEM II/A-LL (open screening)
+  reference_product: concrete C30/37
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - {use: cement-cem-ii-a-ll, amount: 340.0, source: ASSUMED 340 kg of cement per m3 (C30/37)}
+  - {use: aggregates-sand-gravel, amount: 915.0, source: 'ASSUMED 1830 kg of aggregate per m3, half of it sand and
+      gravel (0.5 x 1830 = 915.0)'}
+  - use: limestone
+    amount: 915.0
+    source: >-
+      The other half of the 1830 kg of aggregate as crushed rock (ASSUMED; the library's crushed limestone quarry
+      stands for any rock)
+  - {use: water-tap, amount: 0.17, source: ASSUMED mixing water 170 kg per m3 (w/c 0.50) = 0.17 m3 of tap water}
+  - {use: electricity, amount: 3.0, source: ASSUMED 3 kWh per m3 for batching and mixing}
+  - use: lorry
+    amount: 88.9
+    source: >-
+      ASSUMED hauls to the batching plant: cement 100 km and aggregate 30 km: (340 kg x 100 km + 1830 kg x 30 km)
+      / 1000 = 88.9 tkm per m3
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of C30/37; cement content and water/cement ratio of the usual order
+        for the class (EN 206 limits and national annexes were not read: paywalled), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      The mix is ASSUMED, not a standard or a data set. Admixtures, fibres, reinforcement, placing, curing and delivery
+      to the site are not counted; the cement carries the clinker's burden of the library's reference kiln. Per
+      m3; a density of about 2.3 to 2.4 t per m3 converts it to the kg of the ranking.
+  source: >-
+    concrete C30/37 per m3: ASSUMED mix 340 kg cement, 1830 kg aggregate, 170 kg water (C30/37); the cement is the
+    open cement-cem-ii-a-ll. Typical structural concrete; C25/30 is the library's existing concrete. Screening.
+
+- id: concrete-high-strength
+  name: concrete, high strength C50/60, ready mixed, CEM I (open screening)
+  reference_product: concrete C50/60
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - {use: cement-cem-i, amount: 450.0, source: ASSUMED 450 kg of cement per m3 (C50/60)}
+  - {use: aggregates-sand-gravel, amount: 900.0, source: 'ASSUMED 1800 kg of aggregate per m3, half of it sand and
+      gravel (0.5 x 1800 = 900.0)'}
+  - use: limestone
+    amount: 900.0
+    source: >-
+      The other half of the 1800 kg of aggregate as crushed rock (ASSUMED; the library's crushed limestone quarry
+      stands for any rock)
+  - {use: water-tap, amount: 0.16, source: ASSUMED mixing water 160 kg per m3 (w/c 0.36) = 0.16 m3 of tap water}
+  - {use: electricity, amount: 3.0, source: ASSUMED 3 kWh per m3 for batching and mixing}
+  - use: lorry
+    amount: 99.0
+    source: >-
+      ASSUMED hauls to the batching plant: cement 100 km and aggregate 30 km: (450 kg x 100 km + 1800 kg x 30 km)
+      / 1000 = 99.0 tkm per m3
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of C50/60; cement content and water/cement ratio of the usual order
+        for the class (EN 206 limits and national annexes were not read: paywalled), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      The mix is ASSUMED, not a standard or a data set. Admixtures, fibres, reinforcement, placing, curing and delivery
+      to the site are not counted; the cement carries the clinker's burden of the library's reference kiln. Per
+      m3; a density of about 2.3 to 2.4 t per m3 converts it to the kg of the ranking.
+  source: >-
+    concrete C50/60 per m3: ASSUMED mix 450 kg cement, 1800 kg aggregate, 160 kg water (C50/60); the cement is the
+    open cement-cem-i. A superplasticiser is used in reality and is not counted. Screening.
+
+- id: concrete-precast-element
+  name: concrete, precast element C40/50, unreinforced, CEM I, heat cured (open screening)
+  reference_product: precast concrete element
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - {use: cement-cem-i, amount: 400.0, source: ASSUMED 400 kg of cement per m3 (C40/50)}
+  - {use: aggregates-sand-gravel, amount: 925.0, source: 'ASSUMED 1850 kg of aggregate per m3, half of it sand and
+      gravel (0.5 x 1850 = 925.0)'}
+  - use: limestone
+    amount: 925.0
+    source: >-
+      The other half of the 1850 kg of aggregate as crushed rock (ASSUMED; the library's crushed limestone quarry
+      stands for any rock)
+  - {use: water-tap, amount: 0.16, source: ASSUMED mixing water 160 kg per m3 (w/c 0.40) = 0.16 m3 of tap water}
+  - {use: electricity, amount: 8.0, source: 'ASSUMED 3 kWh per m3 for batching and mixing, plus 5.0 kWh for the
+      plant of a precast works'}
+  - use: lorry
+    amount: 95.5
+    source: >-
+      ASSUMED hauls to the batching plant: cement 100 km and aggregate 30 km: (400 kg x 100 km + 1850 kg x 30 km)
+      / 1000 = 95.5 tkm per m3
+  - use: heat-natural-gas-kiln
+    amount: 300.0
+    source: >-
+      ASSUMED curing heat of a precast works: 300.0 MJ of fuel per m3 (a heated bed, about 40 degC for 8 h)
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of C40/50; cement content and water/cement ratio of the usual order
+        for the class (EN 206 limits and national annexes were not read: paywalled), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      The mix is ASSUMED, not a standard or a data set. Admixtures, fibres, reinforcement, placing, curing and delivery
+      to the site are not counted; the cement carries the clinker's burden of the library's reference kiln. Per
+      m3; a density of about 2.3 to 2.4 t per m3 converts it to the kg of the ranking.
+  source: >-
+    precast concrete element per m3: ASSUMED mix 400 kg cement, 1850 kg aggregate, 160 kg water (C40/50); the cement
+    is the open cement-cem-i. Unreinforced: the rebar of a real element (50 to 150 kg per m3) is not counted. Screening.
+
+- id: shotcrete
+  name: shotcrete, wet mix, C30/37, sprayed, CEM I (open screening)
+  reference_product: shotcrete
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - {use: cement-cem-i, amount: 540.0, source: ASSUMED 540 kg of cement per m3 (wet-mix shotcrete C30/37)}
+  - {use: aggregates-sand-gravel, amount: 915.0, source: 'ASSUMED 1830 kg of aggregate per m3, half of it sand and
+      gravel (0.5 x 1830 = 915.0)'}
+  - use: limestone
+    amount: 915.0
+    source: >-
+      The other half of the 1830 kg of aggregate as crushed rock (ASSUMED; the library's crushed limestone quarry
+      stands for any rock)
+  - {use: water-tap, amount: 0.24, source: ASSUMED mixing water 240 kg per m3 (w/c 0.44) = 0.24 m3 of tap water}
+  - {use: electricity, amount: 3.0, source: ASSUMED 3 kWh per m3 for batching and mixing}
+  - use: lorry
+    amount: 108.9
+    source: >-
+      ASSUMED hauls to the batching plant: cement 100 km and aggregate 30 km: (540 kg x 100 km + 1830 kg x 30 km)
+      / 1000 = 108.9 tkm per m3
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of wet-mix shotcrete C30/37; cement content and water/cement ratio
+        of the usual order for the class (EN 206 limits and national annexes were not read: paywalled), not taken
+        from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      The mix is ASSUMED, not a standard or a data set. Admixtures, fibres, reinforcement, placing, curing and delivery
+      to the site are not counted; the cement carries the clinker's burden of the library's reference kiln. Per
+      m3; a density of about 2.3 to 2.4 t per m3 converts it to the kg of the ranking.
+  source: >-
+    shotcrete per m3: ASSUMED mix 540 kg cement, 1830 kg aggregate, 240 kg water (wet-mix shotcrete C30/37); the
+    cement is the open cement-cem-i. The ASSUMED mix is the in-place C30/37 of 450 kg cement, 200 kg water and 1525
+    kg aggregate times 1.2 for a rebound loss of 20 %; accelerator not counted. Screening.
+
+- id: mortar-cement
+  name: mortar, cement, masonry, factory dry mix, as used (open screening)
+  reference_product: cement mortar
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: cement-cem-ii-a-ll, amount: 0.16, source: ASSUMED 0.16 kg cement per kg of dry mortar product}
+  - {use: aggregates-sand-gravel, amount: 0.75, source: ASSUMED 0.75 kg sand per kg}
+  - {use: water-tap, amount: 0.00014, source: ASSUMED 0.14 kg mixing water per kg of dry mix (as used) = 0.00014000000000000001
+      m3}
+  - {use: electricity, amount: 0.003, source: ASSUMED 3 kWh per tonne for mixing and bagging}
+  - {use: lorry, amount: 0.0385, source: 'ASSUMED hauls: cement 100 km and sand 30 km: (0.16 x 100 + 0.75 x 30)/1000
+      = 0.038 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of the usual order (cement to sand 1:4 to 1:5 by mass for mortar
+        and screed), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      ASSUMED mix; additives (cellulose ethers, polymers), packaging and delivery are not counted. Dry-bagged product
+      on the cement plant's site or a factory.
+  source: >-
+    cement mortar per kg as used: ASSUMED 0.16 kg cement, 0.75 kg sand, 0.14 kg water. A 1:4.7 cement-to-sand mix
+    by mass. Screening.
+
+- id: screed-cement
+  name: screed, cement, floor, as used (open screening)
+  reference_product: cement screed
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: cement-cem-ii-a-ll, amount: 0.14, source: ASSUMED 0.14 kg cement per kg of dry mortar product}
+  - {use: aggregates-sand-gravel, amount: 0.81, source: ASSUMED 0.81 kg sand per kg}
+  - {use: water-tap, amount: 7.0e-05, source: ASSUMED 0.07 kg mixing water per kg of dry mix (as used) = 7.000000000000001e-05
+      m3}
+  - {use: electricity, amount: 0.003, source: ASSUMED 3 kWh per tonne for mixing and bagging}
+  - {use: lorry, amount: 0.0383, source: 'ASSUMED hauls: cement 100 km and sand 30 km: (0.14 x 100 + 0.81 x 30)/1000
+      = 0.038 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of the usual order (cement to sand 1:4 to 1:5 by mass for mortar
+        and screed), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      ASSUMED mix; additives (cellulose ethers, polymers), packaging and delivery are not counted. Dry-bagged product
+      on the cement plant's site or a factory.
+  source: >-
+    cement screed per kg as used: ASSUMED 0.14 kg cement, 0.81 kg sand, 0.07 kg water. A 1:5.8 mix, semi-dry. Screening.
+
+- id: grout-cementitious
+  name: grout, cementitious, non-shrink, as used (open screening)
+  reference_product: cementitious grout
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: cement-cem-i, amount: 0.35, source: ASSUMED 0.35 kg cement per kg of dry mortar product}
+  - {use: aggregates-sand-gravel, amount: 0.6, source: ASSUMED 0.6 kg sand per kg}
+  - {use: water-tap, amount: 0.00015, source: ASSUMED 0.15 kg mixing water per kg of dry mix (as used) = 0.00015
+      m3}
+  - {use: electricity, amount: 0.003, source: ASSUMED 3 kWh per tonne for mixing and bagging}
+  - {use: lorry, amount: 0.053, source: 'ASSUMED hauls: cement 100 km and sand 30 km: (0.35 x 100 + 0.6 x 30)/1000
+      = 0.053 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Library estimate: an ASSUMED typical mix of the usual order (cement to sand 1:4 to 1:5 by mass for mortar
+        and screed), not taken from a data set
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference
+        Document for the Production of Cement, Lime and Magnesium Oxide, JRC, EUR 26129 EN, doi:10.2791/94724: Section
+        1.4 (electricity 90 to 150 kWh per tonne of cement), Table 1.3 (EU-25 cement types) and Table 2.23 (heat
+        and electricity of lime kilns)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      ASSUMED mix; additives (cellulose ethers, polymers), packaging and delivery are not counted. Dry-bagged product
+      on the cement plant's site or a factory.
+  source: >-
+    cementitious grout per kg as used: ASSUMED 0.35 kg cement, 0.6 kg sand, 0.15 kg water. A rich mix with an ASSUMED
+    5 % of fine fillers counted as sand. Screening.
+
+- id: aerated-concrete-block
+  name: autoclaved aerated concrete block, about 500 kg per m3 (open screening)
+  reference_product: autoclaved aerated concrete
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: aggregates-sand-gravel, amount: 0.66, source: ASSUMED sand (ground) 0.66 kg per kg of dry block}
+  - dataset: {path: processes/lime-1/lca/dataset.yaml, product: 'product:quicklime'}
+    amount: 0.14
+    source: ASSUMED quicklime 0.14 kg per kg of dry block (the lime of the library's lime-1, product:quicklime)
+  - {use: cement-cem-i, amount: 0.15, source: ASSUMED cement 0.15 kg per kg}
+  - {use: gypsum-natural, amount: 0.04, source: ASSUMED gypsum 0.04 kg per kg}
+  - {use: heat-from-steam, amount: 1.0, source: 'ASSUMED autoclave steam: 1.0 MJ per kg of block (180 degC, 12 bar,
+      10 h)'}
+  - {use: electricity, amount: 0.05, source: 'ASSUMED 50 kWh per tonne for milling, mixing, cutting and the autoclave
+      plant'}
+  - {use: lorry, amount: 0.0528, source: 'ASSUMED hauls: cement, lime, gypsum 100 km and sand 30 km'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: an ASSUMED typical recipe of the usual order, not taken from a data set'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      ASSUMED recipe and steam; the aluminium paste (about 0.5 kg per m3), the hydrogen it releases and the cutting
+      waste are not counted. No process CO2 is emitted in the plant itself apart from the quicklime and cement (Atlas
+      processes).
+  source: >-
+    Autoclaved aerated concrete per kg of dry block: ASSUMED sand, quicklime (lime-1), cement, gypsum and autoclave
+    steam. The aluminium paste (0.1 %) is not counted. Screening.
+
+- id: brick-calcium-silicate
+  name: calcium silicate brick, autoclaved, per kg (open screening)
+  reference_product: calcium silicate brick
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: aggregates-sand-gravel, amount: 0.92, source: ASSUMED sand 0.92 kg per kg of dry brick}
+  - dataset: {path: processes/lime-1/lca/dataset.yaml, product: 'product:quicklime'}
+    amount: 0.085
+    source: >-
+      ASSUMED quicklime 0.085 kg per kg of brick (the lime of lime-1, product:quicklime; 8 wt-% CaO of the mix)
+  - {use: heat-from-steam, amount: 0.6, source: 'ASSUMED autoclave steam 0.6 MJ per kg of brick (162 degC, 8 h)'}
+  - {use: electricity, amount: 0.03, source: 'ASSUMED 30 kWh per tonne for milling, pressing and the autoclave plant'}
+  - {use: lorry, amount: 0.0361, source: 'ASSUMED hauls: sand 30 km, lime 100 km'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: an ASSUMED typical recipe of the usual order, not taken from a data set'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: >-
+      Global Tier-0 screening value: typical European-type mix and plant, not a regional average; the grid, gas
+      and clinker follow the site and the library's clinker
+    notes: >-
+      ASSUMED recipe and steam; no process CO2 in the plant (the lime's is in lime-1); pigments and packaging are
+      not counted.
+  source: >-
+    Calcium silicate brick per kg: ASSUMED 92 % sand and 8.5 % lime (lime-1) hardened in an autoclave. Screening.
+

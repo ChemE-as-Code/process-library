@@ -1,0 +1,607 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Metallurgical-grade silicon by carbothermic reduction of quartz in a semi-closed submerged-arc
+# furnace, with ladle refining, casting and crushing; the SiO that escapes the charge burns in the
+# hood to microsilica, which the bag filter collects as a co-product (DESIGN.md D-001 to D-003).
+# Where the values come from:
+# - the raw materials are stated compositions (D-004); their flows are solved by core's design
+#   specifications (`specs:`, core ADR 0070): the quartz for the product rate, the coal for the
+#   carbon coverage that leaves 5 % of the fixed carbon unused (SRC-2's carbon loss), the
+#   charcoal, the woodchips and the electrode per t of tapped metal (SRC-1 Table 8.7 ranges);
+# - the conversion steps follow process/reactions.yaml (D-005 to D-007); conversions marked L-4
+#   are set by hand to a target; the separators' splits (`recovery:`) send metal, slag, gas and
+#   microsilica apart;
+# - the hood air (spec hood-air) and every energy stream come from scripts/balance.py (D-008),
+#   iterated with `cheme process propagate --fill` until both agree; the reacting steps carry no
+#   duty from core (L-1, process/simulation.yaml);
+# - temperatures are SRC-2's where it gives them (tapping, hood off-gas, final off-gas), else
+#   ASSUMED.
+# The furnace is tapped at intervals and the ladles are refined and cast in batches: the
+# flowsheet carries year averages (D-003).
+schema: cheme/process/v1
+kind: flowsheet
+title: Metallurgical-grade silicon, submerged-arc furnace with ladle refining and microsilica recovery, 3.0 t/h of refined silicon
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 3000 kg/h of refined, cast and crushed silicon (99 wt% Si class), 8000 h/a (24 kt/a), one semi-closed submerged-arc furnace of about 35 MW, year averages (D-002, D-003)"
+    default: true
+    capacity: 3.0 t/h refined silicon
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a plant claim"
+tolerance: {abs: 0.5, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-8}}
+specs:
+  # ---------------------------------------------------------------- rate and charge
+  - id: rate
+    vary: {stream: S1, initial: 7900}
+    target: {stream: S22, quantity: flow, value: 3000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 3000 kg/h of refined silicon (ASSUMED basis); the quartz sets the furnace's rate"
+  - id: coverage
+    vary: {stream: S2, initial: 2800}
+    target: {stream: S5, component: C, quantity: ratio, basis: mole, per: {stream: S5, component: SIO2}, value: 1.76654}
+    provenance: assumed
+    source: "scripts/balance.py: D-005: the reductants' fixed carbon per mol of SiO2 in the charge (twice SRC-3's carbon coverage) that, with the electrode carbon, leaves 5 % of the fixed carbon unused in the reduction (SRC-2's carbon loss, ASSUMED for this furnace)"
+  - id: charcoal
+    vary: {stream: S3, initial: 920}
+    target: {stream: S3, quantity: ratio, basis: mass, per: {stream: S8}, value: 0.30}
+    provenance: assumed
+    source: "D-004: 300 kg charcoal per t of tapped metal (ASSUMED mix); coal plus charcoal 1.19 t/t sits inside the 1150 to 1500 kg/t of reducing agent of SRC-1 Table 8.7"
+  - id: woodchips
+    vary: {stream: S4, initial: 4300}
+    target: {stream: S4, quantity: ratio, basis: mass, per: {stream: S8}, value: 1.40}
+    provenance: assumed
+    source: "D-004: 1400 kg woodchips (45 wt% water) per t of tapped metal, inside the 1000 to 2000 kg/t of SRC-1 Table 8.7 (our choice)"
+  - id: electrode
+    vary: {stream: S6, initial: 308}
+    target: {stream: S6, quantity: ratio, basis: mass, per: {stream: S8}, value: 0.100}
+    provenance: given
+    source: "SRC-1 Table 8.7: electrode 100 kg/t for silicon metal; SRC-2 assumes the same 100 kg/t Si (D-004)"
+  - id: hood-air
+    vary: {stream: S10, initial: 400000}
+    target: {stream: S10, quantity: ratio, basis: mass, per: {stream: S8}, value: 55.152}
+    provenance: assumed
+    source: "scripts/balance.py: D-008: the air drawn into the hood that takes the burnt off-gas to 1023 K (750 C, SRC-2's off-gas temperature at the energy recovery inlet) after the cooling water and wall losses"
+  # ---------------------------------------------------------------- ladle refining
+  - id: refining-oxygen
+    vary: {stream: S13, initial: 80}
+    target: {stream: S16, component: O2, quantity: fraction, basis: mole, value: 0.25}
+    provenance: assumed
+    source: "D-007: 25 mol% O2 left in the ladle gas (ASSUMED oxygen utilisation)"
+  - id: refining-air
+    vary: {stream: S14, initial: 80}
+    target: {stream: S14, quantity: ratio, basis: mass, per: {stream: S13}, value: 1.0}
+    provenance: assumed
+    source: "D-007: oxygen-enriched air (SRC-2), 1 kg of air per kg of oxygen (ASSUMED)"
+
+feeds:
+  - {id: QTZ, title: "Lump quartz, washed and screened", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COAL, title: "Low-ash coal", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CHAR, title: "Charcoal", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WOOD, title: "Woodchips", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ELD, title: "Electrode (prebaked carbon or graphite), consumed", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRH, title: "Air drawn into the furnace hood", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OXR, title: "Oxygen to the refining ladle (air separation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRR, title: "Compressed air to the refining ladle", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (AC, high voltage)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: saf, direction: out, kind: energy}
+      - {id: fan, direction: out, kind: energy}
+      - {id: rmh, direction: out, kind: energy}
+      - {id: crush, direction: out, kind: energy}
+products:
+  - {id: MGSI, title: "Metallurgical-grade silicon, refined, cast and crushed (product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: MSIL, title: "Microsilica (silica fume) from the bag filter, sold to concrete and refractories", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: SLAG, title: "Refining slag", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Cleaned off-gas to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 313.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+  - id: AMB
+    title: Heat lost to the ambient (furnace walls and charge surface, off-gas cooler, ladle, casting)
+    category: utility
+    utility: {kind: other}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: z201, direction: in, kind: energy}
+
+blocks:
+  - id: RMH
+    title: Raw material handling (storage, screening, weighing and dosing of the charge)
+    class: Mixing
+    ports:
+      - {id: qtz, direction: in}
+      - {id: coal, direction: in}
+      - {id: char, direction: in}
+      - {id: wood, direction: in}
+      - {id: charge, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: SAF
+    title: Submerged-arc furnace (three electrodes, semi-closed hood, tapping)
+    class: ReactingChemicals
+    ports:
+      - {id: charge, direction: in}
+      - {id: eld, direction: in}
+      - {id: air, direction: in}
+      - {id: metal, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+  - id: OGT
+    title: Off-gas cooling, bag filter (microsilica recovery), fans and stack
+    class: Filtering
+    ports:
+      - {id: gas, direction: in}
+      - {id: ref, direction: in}
+      - {id: ms, direction: out}
+      - {id: stack, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+  - id: LRC
+    title: Ladle refining, casting and crushing
+    class: ReactingChemicals
+    ports:
+      - {id: metal, direction: in}
+      - {id: ox, direction: in}
+      - {id: air, direction: in}
+      - {id: product, direction: out}
+      - {id: slag, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+      - {id: cast, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- raw materials (D-004)
+  - id: M101
+    block: RMH
+    title: Charge weighing and dosing to the furnace bins
+    class: Mixing
+    ports:
+      - {id: qtz, direction: in, delegates: qtz}
+      - {id: coal, direction: in, delegates: coal}
+      - {id: char, direction: in, delegates: char}
+      - {id: wood, direction: in, delegates: wood}
+      - {id: out, direction: out, delegates: charge}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- furnace (D-005, D-006, D-008)
+  - id: R101
+    block: SAF
+    title: "Furnace reaction zone: carbothermic reduction (overall reactions), heated by the electrode arcs"
+    class: ReactingChemicals
+    reactions: [RSI, RSIO, RFE, RAL, RCA]
+    conversion: {RSI: 0.86, RSIO: 0.14, RFE: 1.0, RAL: 0.70, RCA: 0.50}
+    ports:
+      - {id: charge, direction: in, delegates: charge}
+      - {id: eld, direction: in, delegates: eld}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: X101
+    block: SAF
+    title: Tapping (liquid silicon with the furnace slag to the ladle; gas and unused carbon up through the charge)
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        metal: {SI: 1.0, FE: 1.0, AL: 1.0, CA: 1.0, AL2O3: 1.0, CAO: 1.0}
+      provenance: assumed
+      source: "D-005: the metal and the unreduced oxides (furnace slag) are tapped together; the gas, the volatiles, the water and the unused fixed carbon rise to the charge top"
+    ports:
+      - {id: in, direction: in}
+      - {id: metal, direction: out, delegates: metal}
+      - {id: gas, direction: out}
+  - id: R102
+    block: SAF
+    title: "Charge top and hood: CO, SiO, volatiles, unused carbon and sulfur burn in the air drawn in"
+    class: ReactingChemicals
+    reactions: [COX, SIOX, VCX, VWX, CBX, SX]
+    conversion: {COX: 1.0, SIOX: 1.0, VCX: 1.0, VWX: 1.0, CBX: 0.90, SX: 1.0}
+    ports:
+      - {id: gas, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: gas}
+  # ---------------------------------------------------------------- off-gas treatment (D-006, D-008)
+  - id: E101
+    block: OGT
+    title: Off-gas cooler (no energy recovery in the base case)
+    class: Cooling
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: loss}
+  - id: M102
+    block: OGT
+    title: Off-gas and ladle fume collection duct
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: ref, direction: in, delegates: ref}
+      - {id: out, direction: out}
+  - id: F101
+    block: OGT
+    title: Bag filter (microsilica) and off-gas fans
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        ms: {SIO2: 0.9985, C: 0.9985}
+      provenance: assumed
+      source: "D-006: 99.85 % of the dust caught (ASSUMED), giving a stack dust inside SRC-1 Table 8.12 (0.1 to 1.5 kg/t for Si smelting with a bag filter); SRC-2 assumes 99.96 %"
+    ports:
+      - {id: in, direction: in}
+      - {id: ms, direction: out, delegates: ms}
+      - {id: gas, direction: out, delegates: stack}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- refining, casting, crushing (D-007)
+  - id: R201
+    block: LRC
+    title: Ladle refining with oxygen-enriched air (Al and Ca oxidised to the slag)
+    class: ReactingChemicals
+    reactions: [ALOX, CAOX, SIOR]
+    conversion: {ALOX: 0.5572, CAOX: 0.8868, SIOR: 0.012}   # ALOX and CAOX set by hand to 0.20 wt% Al and 0.05 wt% Ca in the product (L-4)
+    ports:
+      - {id: metal, direction: in, delegates: metal}
+      - {id: ox, direction: in, delegates: ox}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: X201
+    block: LRC
+    title: Slag skimming; ladle gas to the fume hood
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        metal: {SI: 1.0, FE: 1.0, AL: 1.0, CA: 1.0}
+        slag: {SIO2: 1.0, AL2O3: 1.0, CAO: 1.0}
+      provenance: assumed
+      source: "D-007: metal and slag separate cleanly (ASSUMED; metal entrained in the slag not carried, L-2)"
+    ports:
+      - {id: in, direction: in}
+      - {id: metal, direction: out}
+      - {id: slag, direction: out, delegates: slag}
+      - {id: gas, direction: out, delegates: gas}
+  - id: Z201
+    block: LRC
+    title: Casting in moulds, cooling, crushing and screening to lump
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: product}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: q, direction: out, kind: energy, delegates: cast}
+
+streams:
+  # ---------------------------------------------------------------- raw materials
+  - id: S1
+    title: Lump quartz
+    from: QTZ.out
+    to: M101.qtz
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {SIO2: 0.98505, AL2O3: 0.002475, FE2O3: 0.00099, CAO: 0.001485, H2O: 0.01}, provenance: assumed, source: "D-004: quartz of 99.50 wt% SiO2 dry (SRC-2's assumed purity), the rest Al2O3 0.25, CaO 0.15, Fe2O3 0.10 wt% (ASSUMED), with 1 wt% moisture (ASSUMED)"}
+        flow: {value: 7575.93, provenance: calculated, source: 'cheme process propagate: spec rate (S22 flow kg/h 3000)', fingerprint: 50d0050ef5d9333a}
+  - id: S2
+    title: Low-ash coal
+    from: COAL.out
+    to: M101.coal
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.580, VOLC: 0.316, N2: 0.016, S: 0.008, SIO2: 0.010, AL2O3: 0.006, FE2O3: 0.0024, CAO: 0.0016, H2O: 0.060}, provenance: assumed, source: "D-004: washed low-ash coal as received, fixed carbon 58.0, volatile matter 34.0 (VOLC 31.6, N 1.6, S 0.8), ash 2.0, moisture 6.0 wt% (ASSUMED typical of the coals SRC-1 says silicon producers select for low ash); ash SiO2 50, Al2O3 30, Fe2O3 12, CaO 8 % (ASSUMED)"}
+        flow: {value: 2667.18, provenance: calculated, source: 'cheme process propagate: spec coverage (S5 C per S5 SIO2 (mole) 1.76654)', fingerprint: 50d0050ef5d9333a}
+  - id: S3
+    title: Charcoal
+    from: CHAR.out
+    to: M101.char
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.779, VOLW: 0.1425, CAO: 0.0171, SIO2: 0.007125, AL2O3: 0.001425, FE2O3: 0.00285, H2O: 0.05}, provenance: assumed, source: "D-004: charcoal with fixed carbon 82, volatile matter 15, ash 3 wt% dry and 5 wt% moisture (ASSUMED); ash CaO (with the alkalis and MgO) 60, SiO2 25, Fe2O3 10, Al2O3 5 % (ASSUMED)"}
+        flow: {value: 925.482, provenance: calculated, source: 'cheme process propagate: spec charcoal (S3 per S8 (mass) 0.3)', fingerprint: 50d0050ef5d9333a}
+  - id: S4
+    title: Woodchips
+    from: WOOD.out
+    to: M101.wood
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.088, VOLW: 0.4598, CAO: 0.00132, SIO2: 0.00055, AL2O3: 0.00011, FE2O3: 0.00022, H2O: 0.45}, provenance: assumed, source: "D-004: fresh woodchips with 45 wt% water; dry wood C 50.0, H 6.1, O 43.5, ash 0.4 wt% with fixed carbon 16 wt% (ASSUMED typical); ash as the charcoal's"}
+        flow: {value: 4318.92, provenance: calculated, source: 'cheme process propagate: spec woodchips (S4 per S8 (mass) 1.4)', fingerprint: 50d0050ef5d9333a}
+  - id: S5
+    title: Charge to the furnace
+    from: M101.out
+    to: R101.charge
+    template: plant
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {SIO2: 0.263733, SI: 0.0, FE2O3: 0.000231448, FE: 0.0, AL2O3: 0.000757494, AL: 0.0, CAO: 0.00139602, CA: 0.0, C: 0.465895, VOLC: 0.000772727, VOLW: 0.00151565, S: 0.00140647, H2O: 0.261073, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.00321921, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: 864a6f7c62d037f2}
+        flow: {value: 15487.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: e6729cc4af45797d}
+  - id: S6
+    title: Electrode consumed (column slipped into the furnace)
+    from: ELD.out
+    to: R101.eld
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.99, FE2O3: 0.01}, provenance: assumed, source: "D-004: carbon electrode, 99 wt% C, with 1 wt% ash and iron (counted as Fe2O3) (ASSUMED)"}
+        flow: {value: 308.494, provenance: calculated, source: 'cheme process propagate: spec electrode (S6 per S8 (mass) 0.1)', fingerprint: 50d0050ef5d9333a}
+  # ---------------------------------------------------------------- furnace
+  - id: S7
+    title: Reaction zone outlet (metal, furnace slag, gas, unused carbon)
+    from: R101.out
+    to: X101.in
+    template: plant
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {SIO2: 7.11925e-18, SI: 0.215072, FE2O3: 0.0, FE: 0.000516365, AL2O3: 0.000215487, AL: 0.00100561, CAO: 0.000661885, CA: 0.000661885, C: 0.0246363, VOLC: 0.000732736, VOLW: 0.00143721, S: 0.00133368, H2O: 0.247562, SIO: 0.0350117, CO: 0.468101, CO2: 0.0, SO2: 0.0, N2: 0.0030526, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: 7fab6c2bb7ee7670}
+        flow: {value: 15796.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: a8618a8a7b46e27a}
+  - id: S8
+    title: Liquid silicon tapped to the ladle (with the furnace slag)
+    from: X101.metal
+    to: R201.metal
+    template: plant
+    state:
+      design:
+        temperature: {value: 1873.15, provenance: assumed, source: "SRC-2: tapped into the refining ladle at approximately 1600 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        flow: {value: 3084.94, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: 39bd12b51c2dd871}
+        composition: {basis: mole_fraction, values: {SIO2: 0.0, SI: 0.985966, FE2O3: 0.0, FE: 0.0023672, AL2O3: 0.000987869, AL: 0.00461007, CAO: 0.00303432, CA: 0.00303432, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: 39bd12b51c2dd871}
+  - id: S9
+    title: Gas rising through the charge (CO, SiO, volatiles, water) with the unused carbon
+    from: X101.gas
+    to: R102.gas
+    template: plant
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {SIO2: 9.10545e-18, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.0315096, VOLC: 0.000937162, VOLW: 0.00183818, S: 0.00170576, H2O: 0.316629, SIO: 0.0447796, CO: 0.598696, CO2: 0.0, SO2: 0.0, N2: 0.00390424, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: 39bd12b51c2dd871}
+        flow: {value: 12711.1, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: 39bd12b51c2dd871}
+  - id: S10
+    title: Hood air
+    from: AIRH.out
+    to: R102.air
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934) normalised without its CO2, as lime-1"}
+        flow: {value: 170141.0, provenance: calculated, source: 'cheme process propagate: spec hood-air (S10 per S8 (mass) 55.152)', fingerprint: 50d0050ef5d9333a}
+  - id: S11
+    title: Burnt off-gas leaving the hood (with the microsilica)
+    from: R102.out
+    to: E101.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 1023.15, provenance: assumed, source: "SRC-2: off-gas at 750 C entering the energy recovery; the hood air is set to it (D-008)"}
+        pressure: {value: 101.0, provenance: assumed, source: "slight suction in the hood (ASSUMED)"}
+        flow: {value: 182852.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S9 S10', fingerprint: 91bca80cb3399b23}
+        composition: {basis: mole_fraction, values: {SIO2: 0.00279937, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.000196981, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0427815, SIO: 0.0, CO: 0.0, CO2: 0.0565499, SO2: 0.000106635, N2: 0.735498, O2: 0.153273, AR: 0.00879452}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S9 S10', fingerprint: d76a3a6cab905edd}
+  - id: S12
+    title: Cooled off-gas
+    from: E101.out
+    to: M102.gas
+    template: plant
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "SRC-2: final off-gas temperature 150 C (D-008)"}
+        pressure: {value: 100.5, provenance: assumed, source: "duct losses (ASSUMED)"}
+        flow: {value: 182852.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S11', fingerprint: aa1776c317e36490}
+        composition: {basis: mole_fraction, values: {SIO2: 0.00279937, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.000196981, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0427815, SIO: 0.0, CO: 0.0, CO2: 0.0565499, SO2: 0.000106635, N2: 0.735498, O2: 0.153273, AR: 0.00879452}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S11', fingerprint: aa1776c317e36490}
+  # ---------------------------------------------------------------- ladle refining
+  - id: S13
+    title: Oxygen to the ladle
+    from: OXR.out
+    to: R201.ox
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 600, provenance: assumed, source: "oxygen supply to the porous plug or lance (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {O2: 1.0}, provenance: assumed, source: "gaseous oxygen of an air separation unit (asu-1's GOX, 99.5 mol% O2 or more), taken as pure"}
+        flow: {value: 55.9415, provenance: calculated, source: 'cheme process propagate: spec refining-oxygen (S16 O2 mole fraction 0.25)', fingerprint: 50d0050ef5d9333a}
+  - id: S14
+    title: Compressed air to the ladle
+    from: AIRR.out
+    to: R201.air
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
+        pressure: {value: 600, provenance: assumed, source: "plant air (ASSUMED)"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air, as S10"}
+        flow: {value: 55.9415, provenance: calculated, source: 'cheme process propagate: spec refining-air (S14 per S13 (mass) 1)', fingerprint: 50d0050ef5d9333a}
+  - id: S15
+    title: Refined ladle contents (metal, slag, gas)
+    from: R201.out
+    to: X201.in
+    template: plant
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {SIO2: 0.011629, SI: 0.957458, FE2O3: 0.0, FE: 0.00232667, AL2O3: 0.00223333, AL: 0.00200639, CAO: 0.00562714, CA: 0.000337605, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0136237, O2: 0.00459554, AR: 0.000162956}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S8 S13 S14', fingerprint: 61eb4921161ede6a}
+        flow: {value: 3196.82, provenance: calculated, source: 'cheme process propagate: reactor R201 from S8 S13 S14', fingerprint: 944e70f5cb13fc2a}
+  - id: S16
+    title: Ladle gas to the fume hood
+    from: X201.gas
+    to: M102.ref
+    template: plant
+    state:
+      design:
+        temperature: {value: 1573.15, provenance: assumed, source: "D-007: gas leaving the melt surface, ASSUMED 1300 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        flow: {value: 59.2752, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+        composition: {basis: mole_fraction, values: {SIO2: 0.0, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.741136, O2: 0.25, AR: 0.00886488}, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+  - id: S17
+    title: Off-gas to the bag filter
+    from: M102.out
+    to: F101.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 423.55, provenance: assumed, source: "scripts/balance.py: D-008: adiabatic mixing of S12 (423 K) and the ladle gas S16 (1573 K), NASA data"}
+        pressure: {value: 100.5, provenance: assumed, source: "as S12"}
+        composition: {basis: mole_fraction, values: {SIO2: 0.00279846, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.000196917, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0427676, SIO: 0.0, CO: 0.0, CO2: 0.0565315, SO2: 0.0001066, N2: 0.7355, O2: 0.153305, AR: 0.00879454}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S12 S16', fingerprint: 65ed41a2f600ab18}
+        flow: {value: 182911.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S12 S16', fingerprint: 39e79178f0099aff}
+  - id: S18
+    title: Microsilica (co-product)
+    from: F101.ms
+    to: MSIL.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 423.55, provenance: assumed, source: "scripts/balance.py: D-008: the filter's inlet temperature S17"}
+        pressure: {value: 101.325, provenance: assumed, source: "discharged from the filter hoppers"}
+        composition: {basis: mole_fraction, values: {SIO2: 0.93426, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 0.0657403, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F101 from S17', fingerprint: 60277b12010fcc87}
+        flow: {value: 1062.93, provenance: calculated, source: 'cheme process propagate: separator F101 from S17', fingerprint: 60277b12010fcc87}
+  - id: S19
+    title: Cleaned off-gas to the stack
+    from: F101.gas
+    to: STACK.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 423.55, provenance: assumed, source: "scripts/balance.py: D-008: the filter's inlet temperature S17 (fan heat neglected)"}
+        pressure: {value: 101.325, provenance: assumed, source: "stack outlet"}
+        composition: {basis: mole_fraction, values: {SIO2: 4.21028e-06, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.0, AL: 0.0, CAO: 0.0, CA: 0.0, C: 2.96261e-07, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0428959, SIO: 0.0, CO: 0.0, CO2: 0.0567011, SO2: 0.00010692, N2: 0.737706, O2: 0.153765, AR: 0.00882092}, provenance: calculated, source: 'cheme process propagate: separator F101 from S17', fingerprint: 60277b12010fcc87}
+        flow: {value: 181848.0, provenance: calculated, source: 'cheme process propagate: separator F101 from S17', fingerprint: 60277b12010fcc87}
+  - id: S20
+    title: Refining slag
+    from: X201.slag
+    to: SLAG.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 1773.15, provenance: assumed, source: "D-007: skimmed at the end of refining, ASSUMED 1500 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        flow: {value: 137.549, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+        composition: {basis: mole_fraction, values: {SIO2: 0.596681, SI: 0.0, FE2O3: 0.0, FE: 0.0, AL2O3: 0.114592, AL: 0.0, CAO: 0.288727, CA: 0.0, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+  - id: S21
+    title: Refined liquid silicon to casting
+    from: X201.metal
+    to: Z201.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 1773.15, provenance: assumed, source: "D-007: cast after refining, ASSUMED 1500 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        flow: {value: 3000.0, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+        composition: {basis: mole_fraction, values: {SIO2: 0.0, SI: 0.995145, FE2O3: 0.0, FE: 0.00241825, AL2O3: 0.0, AL: 0.00208537, CAO: 0.0, CA: 0.000350894, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S15', fingerprint: 6d9f94a611db2cfa}
+  - id: S22
+    title: Refined silicon lump (product)
+    from: Z201.out
+    to: MGSI.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "cooled to ambient before crushing"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        flow: {value: 3000.0, provenance: calculated, source: 'cheme process propagate: pass-through Z201 from S21', fingerprint: 7ee54c7927cb5a0e}
+        composition: {basis: mole_fraction, values: {SIO2: 0.0, SI: 0.995145, FE2O3: 0.0, FE: 0.00241825, AL2O3: 0.0, AL: 0.00208537, CAO: 0.0, CA: 0.000350894, C: 0.0, VOLC: 0.0, VOLW: 0.0, S: 0.0, H2O: 0.0, SIO: 0.0, CO: 0.0, CO2: 0.0, SO2: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through Z201 from S21', fingerprint: 7ee54c7927cb5a0e}
+  # ---------------------------------------------------------------- energy
+  - id: P1
+    title: Furnace electricity (transformers and electrodes)
+    kind: energy
+    from: POWER.saf
+    to: R101.pw
+    state:
+      design:
+        duty: {value: 35168.3, provenance: assumed, source: "scripts/balance.py: D-008: 11 400 kWh per t of tapped metal (S8), the midpoint of the 10 800 to 12 000 kWh/t of SRC-1 Table 8.7 for the furnace process (our choice); SRC-2 gives 11 to 13 MWh/t Si"}
+  - id: P2
+    title: Off-gas fans and bag filter
+    kind: energy
+    from: POWER.fan
+    to: F101.pw
+    state:
+      design:
+        duty: {value: 348.0, provenance: assumed, source: "scripts/balance.py: D-008: the actual gas volume of S17 at its temperature times a 4.0 kPa fan pressure rise over a 0.70 efficiency (both ASSUMED)"}
+  - id: P3
+    title: Raw material handling, charging and woodchip handling
+    kind: energy
+    from: POWER.rmh
+    to: M101.pw
+    state:
+      design:
+        duty: {value: 154.9, provenance: assumed, source: "scripts/balance.py: D-008: 10 kWh per t of charge S5 (ASSUMED allowance for conveyors, screens, the charging system and woodchip handling)"}
+  - id: P4
+    title: Crushing and screening
+    kind: energy
+    from: POWER.crush
+    to: Z201.pw
+    state:
+      design:
+        duty: {value: 30.0, provenance: assumed, source: "scripts/balance.py: D-008: 10 kWh per t of product (ASSUMED allowance for jaw crushing and screening)"}
+  - id: Q1
+    title: Furnace cooling water (electrode holders, hood, roof, charging tubes)
+    kind: energy
+    from: R101.cw
+    to: CW.r101
+    state:
+      design:
+        duty: {value: 4571.9, provenance: assumed, source: "scripts/balance.py: D-008: 13 % of P1, SRC-2's assumed share of the furnace energy lost to cooling water (its basis read as the electricity, ASSUMED)"}
+  - id: Q2
+    title: Furnace heat losses (shell, bottom, charge surface radiation)
+    kind: energy
+    from: R101.loss
+    to: AMB.r101
+    state:
+      design:
+        duty: {value: 2813.5, provenance: assumed, source: "scripts/balance.py: D-008: 8 % of P1, SRC-2's assumed share lost as heat (basis read as the electricity, ASSUMED)"}
+  - id: Q3
+    title: Off-gas cooler heat to the ambient
+    kind: energy
+    from: E101.q
+    to: AMB.e101
+    state:
+      design:
+        duty: {value: 33932.9, provenance: assumed, source: "scripts/balance.py: D-008: S11 at 1023 K less S12 at 423 K (NASA data); in a plant with energy recovery this heat raises steam (D-003)"}
+  - id: Q4
+    title: Ladle losses
+    kind: energy
+    from: R201.loss
+    to: AMB.r201
+    state:
+      design:
+        duty: {value: 490.6, provenance: assumed, source: "scripts/balance.py: D-008: the closing term of the ladle (S8 at 1873 K, the gases at 298 K in; S16, S20, S21 out; the oxidation heat included), positive as it must be"}
+  - id: Q5
+    title: Casting and cooling of the silicon
+    kind: energy
+    from: Z201.q
+    to: AMB.z201
+    state:
+      design:
+        duty: {value: 2655.6, provenance: assumed, source: "scripts/balance.py: D-008: S21 at 1773 K less S22 at 298 K (heat of solidification included) plus the crushing electricity P4"}
+
+layout: {bfd: {}, pfd: {}}

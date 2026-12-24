@@ -1,0 +1,78 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:1658be543b4a3816362ad22a9d1078f66ee46e5eec8b4cbb07439ffe08077d64
+#
+# The header of process/materials.yaml:
+# Components and templates of benzyl-alcohol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula, the values the Tier 0 dataset used),
+# normal_boiling_point in K at 101.325 kPa, melting_point in K.
+#
+# Property sources (DESIGN.md source register SRC-6), single values with the package named, not
+# open data (library ADR 0037); no table copied:
+# - normal boiling and melting points: chemicals 1.5.2 (CRC organic table as packaged; toluene's
+#   and water's boiling points from the HEOS reference equations packaged there);
+# - liquid_heat_capacity, kJ/(kmol K), at 360 K, the middle of the 298-418 K the plant spans:
+#   thermo 0.6.1 methods DADGOSTAR_SHAW (benzyl chloride 205.2, benzyl alcohol 204.9, a
+#   correlation), ZABRANSKY_SPLINE_SAT (dibenzyl ether 348.9), HEOS_FIT (toluene 176.4, water
+#   75.7). Their spread over 298-418 K is about +-10 %: the duties propagate writes carry that.
+# - The dissolved salts carry almost no heat capacity of their own (1 kJ/(kmol K), ASSUMED; the
+#   schema needs a positive value): their apparent molar
+#   heat capacities in water are small or negative (NaCl(aq) at infinite dilution -90 J/(mol K)
+#   from the CRC aqueous-ion values packaged in chemicals 1.5.2: Na+ 46.4, Cl- -136.4), so the
+#   brine is counted at the heat capacity of its water, about 3.8 kJ/(kg K) for the spent brine.
+# - CO2 is dissolved in the organic phase at the column's pressure and leaves as gas at the
+#   degassing (D-006): it is given its ideal-gas heat capacity near 360 K (about 40 kJ/(kmol K),
+#   chemicals 1.5.2, Poling et al. polynomial as packaged), ASSUMED for the dissolved gas.
+# Benzaldehyde (at most 0.03 wt% in the product, SRC-1) and the impurities of commercial benzyl
+# chloride (benzal chloride, chlorotoluenes) are not modelled (D-003, D-004).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: benzyl_chloride
+    Label: Benzyl chloride
+    CASRegistryNumber: 100-44-7
+    MolecularFormula: C7H7Cl
+    MolecularWeight: {value: 126.583, unit: kg/kmol}
+    NormalBoilingPoint: {value: 447.15, unit: K}
+  - id: benzyl_alcohol
+    Label: Benzyl alcohol
+    CASRegistryNumber: 100-51-6
+    MolecularFormula: C7H8O
+    MolecularWeight: {value: 108.140, unit: kg/kmol}
+    NormalBoilingPoint: {value: 478.45, unit: K}
+  - id: dibenzyl_ether
+    Label: Dibenzyl ether
+    CASRegistryNumber: 103-50-4
+    MolecularFormula: C14H14O
+    MolecularWeight: {value: 198.265, unit: kg/kmol}
+    NormalBoilingPoint: {value: 571.15, unit: K}
+  - id: toluene_inert_solvent
+    Label: Toluene (inert solvent)
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: sodium_carbonate_dissolved
+    Label: Sodium carbonate (dissolved)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.440, unit: kg/kmol}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

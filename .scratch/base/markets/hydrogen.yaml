@@ -1,0 +1,328 @@
+# Markets of hydrogen: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Sources: IEA Global Hydrogen Review 2025 and 2026 (CC BY 4.0), the European Hydrogen
+# Observatory's production capacity dataset 2025 (Clean Hydrogen JU, reproduction authorised with
+# acknowledgement) and the US Department of Energy (public domain). Natural-gas reforming is
+# hydrogen-1; water electrolysis is hydrogen-pem-electrolysis-1 (PEM on onshore wind, standing for
+# every electrolysis technology of the route, alkaline included); coal gasification, by-product
+# hydrogen and reforming with carbon capture have no Atlas process (or, for by-product hydrogen, no
+# market link yet) and are gaps.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: hydrogen
+    region: GLO
+    layer: production-mix
+    title: Hydrogen, world production mix (by production route)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2025
+      note: Total hydrogen production including by-product hydrogen (about 100 Mt in 2025).
+    suppliers:
+      - process: hydrogen-1
+        technology: natural-gas-reforming
+        share:
+          value: 0.61
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, highlights infographic 'Hydrogen production 2025', p. 82
+            (PDF p. 83): natural gas without CCUS 61 %, coal without CCUS 22 %, by-product 15 %, oil
+            and low-emissions each below 1 %. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: coal-gasification
+        gap: >-
+          Hydrogen from coal gasification: no Atlas process (hydrogen-1 reforms natural gas). Add
+          one to cover this route.
+        share:
+          value: 0.22
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, highlights infographic 'Hydrogen production 2025', p. 82
+            (PDF p. 83): natural gas without CCUS 61 %, coal without CCUS 22 %, by-product 15 %, oil
+            and low-emissions each below 1 %. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: by-product
+        gap: >-
+          By-product hydrogen (steam crackers, catalytic reformers, chlor-alkali and other plants):
+          its burden belongs to the co-producing plants, and the market cannot yet draw it from
+          their datasets. A gap.
+        share:
+          value: 0.15
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, highlights infographic 'Hydrogen production 2025', p. 82
+            (PDF p. 83): natural gas without CCUS 61 %, coal without CCUS 22 %, by-product 15 %, oil
+            and low-emissions each below 1 %. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: "Production the source does not assign to a named route: no route can be linked."
+        share:
+          value: 0.02
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Global Hydrogen Review 2026. Calculated: 1 minus the
+            shares of natural gas without CCUS (61 %), coal without CCUS (22 %) and by-product (15
+            %): oil without CCUS and low-emissions hydrogen, each given only as less than 1 %.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, highlights infographic 'Hydrogen production 2025', p. 82
+            (PDF p. 83): natural gas without CCUS 61 %, coal without CCUS 22 %, by-product 15 %, oil
+            and low-emissions each below 1 %. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most hydrogen is used on the site that makes it."
+
+  - product: hydrogen
+    region: CN
+    layer: production-mix
+    title: Hydrogen, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        Corrected 2026-12-12: the 60 % coal share is stated in the Global Hydrogen Review 2025 (p.
+        97), whose latest data year is 2024; the record first cited the 2024 edition, which could
+        not be read to confirm it.
+    suppliers:
+      - technology: coal-gasification
+        gap: >-
+          Hydrogen from coal gasification: no Atlas process (hydrogen-1 reforms natural gas). Add
+          one to cover this route.
+        share:
+          value: 0.6
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2025.
+          url: https://iea.blob.core.windows.net/assets/12d92ecc-e960-40f3-aff5-b2de6690ab6b/GlobalHydrogenReview2025.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, p. 97: coal is used instead of natural gas in China, 60
+            % of domestic hydrogen production. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: "Production the source does not assign to a named route: no route can be linked."
+        share:
+          value: 0.4
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Global Hydrogen Review 2025. Calculated: 1 - 0.60
+            (stated coal share).
+          url: https://iea.blob.core.windows.net/assets/12d92ecc-e960-40f3-aff5-b2de6690ab6b/GlobalHydrogenReview2025.pdf
+          locator: >-
+            Chapter 3, Hydrogen production, p. 97: coal is used instead of natural gas in China, 60
+            % of domestic hydrogen production. Verified against the original on 2026-12-12.
+          accessed: "2026-12-12"
+    planned: >-
+      No route of China's hydrogen has an Atlas process. The sourced shares are kept; the market is
+      exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most hydrogen is used on the site that makes it."
+
+  - product: hydrogen
+    region: US
+    layer: production-mix
+    title: Hydrogen, production mix of the United States (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2026
+      note: >-
+        An undated statement of the US Department of Energy (the page last updated in 2026);
+        by-product hydrogen may not be counted in it.
+    suppliers:
+      - process: hydrogen-1
+        technology: natural-gas-reforming
+        share:
+          value: 0.95
+          status: cited
+          source: >-
+            US Department of Energy, Hydrogen and Fuel Cell Technologies Office, Hydrogen
+            Production: Natural Gas Reforming.
+          url: https://www.energy.gov/eere/fuelcells/hydrogen-production-natural-gas-reforming
+          locator: "first paragraph: the share of US hydrogen made by natural gas reforming"
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: "Production the source does not assign to a named route: no route can be linked."
+        share:
+          value: 0.05
+          status: calculated
+          source: >-
+            US Department of Energy, Hydrogen and Fuel Cell Technologies Office, Hydrogen
+            Production: Natural Gas Reforming. Calculated: 1 - 0.95.
+          url: https://www.energy.gov/eere/fuelcells/hydrogen-production-natural-gas-reforming
+          locator: "first paragraph: the share of US hydrogen made by natural gas reforming"
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most hydrogen is used on the site that makes it."
+
+  - product: hydrogen
+    region: RER
+    layer: production-mix
+    title: Hydrogen, production mix of Europe (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2025
+      area: >-
+        the 27 member states of the European Union (Cyprus, Latvia, Luxembourg and Malta have no
+        capacity rows)
+      note: >-
+        Installed capacity by process type; the observatory's output column is not used, since its
+        utilisation rates are partly estimated from a licensed database.
+    suppliers:
+      - process: hydrogen-1
+        technology: fossil-reforming
+        share:
+          value: 0.881429
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 8.757 Mt/a of conventional reforming capacity divided by the sum of
+            the four process types, 9.935 Mt/a, rounded to six decimals.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', column 'Production capacity T/year', EU27 rows summed by
+            'Process type'/'Subprocesstype'
+          accessed: "2026-12-12"
+      - technology: by-product
+        gap: >-
+          By-product hydrogen (steam crackers, catalytic reformers, chlor-alkali and other plants):
+          its burden belongs to the co-producing plants, and the market cannot yet draw it from
+          their datasets. A gap.
+        share:
+          value: 0.103875
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 1.032 Mt/a of by-product capacity (ethylene 0.457, chlor-alkali
+            0.313, styrene 0.188, sodium chlorate 0.055, propylene 0.019) divided by 9.935 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', column 'Production capacity T/year', EU27 rows summed by
+            'Process type'/'Subprocesstype'
+          accessed: "2026-12-12"
+      - process: hydrogen-pem-electrolysis-1
+        technology: electrolysis
+        share:
+          value: 0.009059
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 0.090 Mt/a of water electrolysis capacity divided by 9.935 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', column 'Production capacity T/year', EU27 rows summed by
+            'Process type'/'Subprocesstype'
+          accessed: "2026-12-12"
+      - technology: fossil-reforming-ccs
+        gap: "Hydrogen from fossil reforming with carbon capture: no Atlas process."
+        share:
+          value: 0.005637
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 0.056 Mt/a of reforming capacity with carbon capture divided by
+            9.935 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', column 'Production capacity T/year', EU27 rows summed by
+            'Process type'/'Subprocesstype'
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most hydrogen is used on the site that makes it."
+
+  - product: hydrogen
+    region: RAF
+    layer: production-mix
+    title: Hydrogen, production mix of Africa (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      area: Africa, the IEA's regional chapter (3.1 Mt of hydrogen used in 2024)
+      note: >-
+        Shares of the hydrogen demand of 2024 by the route that produced it; Africa trades little
+        hydrogen, so demand stands for production. 'Nearly 90 %' from natural gas is taken as 90 %;
+        the by-product share is the rest.
+    suppliers:
+      - process: hydrogen-1
+        technology: natural-gas-reforming
+        share:
+          value: 0.9
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 8, Africa in focus, p. 216: nearly 90 % of the 2024 demand met with hydrogen
+            from natural gas, 3 % from coal, the rest industrial by-product. Verified against the
+            original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: by-product
+        gap: >-
+          By-product hydrogen (steam crackers, catalytic reformers, chlor-alkali and other plants):
+          its burden belongs to the co-producing plants, and the market cannot yet draw it from
+          their datasets. A gap.
+        share:
+          value: 0.07
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Global Hydrogen Review 2026. Calculated: 1 minus the
+            natural gas (nearly 90 %) and coal (3 %) shares: the source gives the rest as industrial
+            by-product.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 8, Africa in focus, p. 216: nearly 90 % of the 2024 demand met with hydrogen
+            from natural gas, 3 % from coal, the rest industrial by-product. Verified against the
+            original on 2026-12-12.
+          accessed: "2026-12-12"
+      - technology: coal-gasification
+        gap: >-
+          Hydrogen from coal gasification: no Atlas process (hydrogen-1 reforms natural gas). Add
+          one to cover this route.
+        share:
+          value: 0.03
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 8, Africa in focus, p. 216: nearly 90 % of the 2024 demand met with hydrogen
+            from natural gas, 3 % from coal, the rest industrial by-product. Verified against the
+            original on 2026-12-12.
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most hydrogen is used on the site that makes it."

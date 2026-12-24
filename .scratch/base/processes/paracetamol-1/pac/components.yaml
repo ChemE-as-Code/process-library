@@ -1,0 +1,65 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b117fabff8fbf9ddd99f944ba72c9c8a5469954ea9df4db28c2a30da774537b1
+#
+# The header of process/materials.yaml:
+# Components and templates of paracetamol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# The aqueous liquor is carried as molecular pseudo-components (4-aminophenol, acetic
+# anhydride, acetic acid and paracetamol dissolved), an inventory basis, not a speciation: the
+# aminophenol's acetate salt, the suspended aminophenol before it reacts and the product
+# precipitating in R-101 are not resolved, and core has no property package for this liquor
+# (DESIGN.md D-006). The paracetamol crystals are a separate solid component, APAP_S (phase:
+# solid). The liquid data the semi-batch reactor and the duties need (D-005, D-006):
+# - liquid_molar_volume, m3/kmol: water 997.05, acetic anhydride 1075.15 and acetic acid
+#   1042.06 kg/m3 at 298.15 K (thermo 0.6.1, Chemical(...).rho: water HEOS_FIT, a fit to
+#   IAPWS-95; acetic anhydride and acetic acid DIPPR_PERRY_8E, Perry's Chemical Engineers'
+#   Handbook 8th ed. drawing on DIPPR 801, not read; DESIGN.md SRC-6); 4-aminophenol 1.290 and paracetamol 1.293 g/cm3, the crystals' densities
+#   (PubChem CIDs 403 and 1983, HSDB), taken as their volume in the solution (ideal mixing, no
+#   partial molar volumes; ASSUMED);
+# - liquid_heat_capacity, kJ/(kmol K): water 75.3, acetic anhydride 152.4 and acetic acid 132.0
+#   (thermo 0.6.1, Chemical(...).Cplm at 298.15 K: water HEOS_FIT; acetic anhydride
+#   DADGOSTAR_SHAW, an estimation method; acetic acid VDI_TABULAR, the VDI Heat Atlas, not read);
+#   4-aminophenol 131.5 and paracetamol 176.6 the solids' (thermo 0.6.1, Chemical(...).Cpsm at
+#   298.15 K, LASTOVKA_S, an estimation method), standing for the dissolved solutes (ASSUMED);
+# - normal boiling points: water 373.12 K; acetic acid 391.05 K and acetic anhydride 412.65 K
+#   (chemicals 1.5.2, Tb, its default method). The solids have none.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: pap
+    Label: 4-Aminophenol (dissolved)
+    CASRegistryNumber: 123-30-8
+    MolecularFormula: C6H7NO
+    MolecularWeight: {value: 109.128, unit: kg/kmol}
+  - id: acetic_anhydride
+    Label: Acetic anhydride
+    CASRegistryNumber: 108-24-7
+    MolecularFormula: C4H6O3
+    MolecularWeight: {value: 102.089, unit: kg/kmol}
+    NormalBoilingPoint: {value: 412.65, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: paracetamol_dissolved
+    Label: Paracetamol (dissolved)
+    MolecularFormula: C8H9NO2
+    MolecularWeight: {value: 151.165, unit: kg/kmol}
+  - id: paracetamol_crystals
+    Label: Paracetamol (crystals)
+    MolecularFormula: C8H9NO2
+    MolecularWeight: {value: 151.165, unit: kg/kmol}

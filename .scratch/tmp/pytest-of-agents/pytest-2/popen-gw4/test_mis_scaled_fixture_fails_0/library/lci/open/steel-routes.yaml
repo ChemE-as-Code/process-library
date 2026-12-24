@@ -1,0 +1,1286 @@
+# Open background activities for iron making, steel by route, rolled and finished steel products (#1811 batch 5, ADR 0063):
+# sinter, pig iron (hot metal), direct reduced iron and its briquettes, crude steel from scrap and from DRI in the electric arc
+# furnace, the world mix of routes, then rolled, cold-rolled, coated and fabricated steel products on the crude steel.
+# Route energy and carbon are the library's own models (the carbon balance of the fuels, with the energy of the Iron and Steel
+# BREF 2013 as read for iron-steel-1 and the ASSUMED round figures marked in each row); the finishing energy is the midpoint of
+# the single ranges of the European Commission's ferrous metals processing reference document (2001); the route shares and the
+# route CO2 for benchmarks come from worldsteel's Sustainability Indicators 2023. Hand-written Tier-0 estimates, screening,
+# climate change only. Grid electricity, gas and steam follow the site (ADR 0059): a plant in a country takes that country's
+# grid, so the arc furnace routes are per country through the site. Infrastructure, refractories, slag and transport are
+# not counted.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: iron-ore-sinter
+  name: sinter, iron ore, from ore fines, limestone and coke breeze on a strand (open Tier-0)
+  reference_product: iron ore sinter
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: iron-ore
+    amount: 0.989
+    source: 989 kg of ore fines per t of sinter (iron-steel-1 DESIGN.md D-004, from the Iron and Steel BREF 2013
+      sinter balance, as modelled there) = 0.989 kg per kg
+  - use: limestone
+    amount: 0.163
+    source: 163 kg of limestone per t of sinter (iron-steel-1 DESIGN.md D-004) = 0.163 kg per kg
+  - use: coke
+    amount: 0.0453
+    source: Coke breeze 45.3 kg per t of sinter (Iron and Steel BREF 2013 sinter plant, as in iron-steel-1) = 0.0453
+      kg per kg, counted as coke by mass
+  - use: electricity
+    amount: 0.03431
+    source: 123.5 MJ per t of sinter (midpoint of 92 to 155 MJ/t, Iron and Steel BREF 2013 Table 3.2, as in iron-steel-1
+      D-010) / 3.6 = 0.03431 kWh per kg; medium voltage is ASSUMED
+  - use: heat-natural-gas-furnace
+    amount: 0.067
+    source: Ignition hood gas 67.0 MJ per t of sinter (iron-steel-1 DESIGN.md D-004) = 0.067 MJ per kg
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.2083
+    source: 'Process CO2: coke breeze carbon 0.0453 kg x 0.8234 kg C per kg x 3.6641 = 0.1367 plus the limestone''s
+      CaCO3 0.163 kg x 0.4397 = 0.0717 (ASSUMED pure CaCO3) = 0.2083 kg per kg; for scale the IPCC 2006 Table 4.1
+      Tier 1 factor is 0.20 t per t of sinter (recalled, not re-read)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Remus R, Aguado-Monsonet MA, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT)
+        Reference Document for Iron and Steel Production, JRC EUR 25521 EN, doi:10.2791/97469: the sinter, blast
+        furnace and electric arc furnace figures as read for the library''s iron-steel-1 (processes/iron-steel-1/DESIGN.md
+        D-004 to D-010; Table 6.25 coke 310 kg and injected coal 170 kg per t of hot metal, Table 8.1 electric arc
+        furnace 404 to 748 kWh per t of liquid steel); not re-downloaded in this batch'
+      licence: cited-facts
+      terms: European Commission document; only single figures are used, each with its table cited, no table is
+        copied (reuse policy as for the other Commission documents).
+      url: https://doi.org/10.2791/97469
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2013
+    geography: Europe (the BREF's plants as modelled in iron-steel-1)
+    notes: Fuel and process CO2 of the strand, the ore, limestone and coke of the open activities. CH4 and CO of
+      the strand, the fume and the return fines (recycled in the plant) are not counted. The coke carbon fraction
+      is an ASSUMED IPCC default.
+  source: 'Sinter per kg: 0.989 kg ore, 0.163 kg limestone, 0.0453 kg coke breeze, 0.0343 kWh and 0.067 MJ ignition
+    gas, with the carbon of the breeze and the limestone as CO2 (arithmetic in the row). Tier-0 screening.'
+- id: pig-iron
+  name: pig iron, hot metal from a blast furnace on sinter, pellets, coke and injection coal (open Tier-0)
+  reference_product: pig iron (hot metal)
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: iron-ore-sinter
+    amount: 1.099
+    source: Sinter 0.890 t per t of crude steel (iron-steel-1 DESIGN.md D-004) / 0.8098 t of hot metal per t of
+      steel (steel 1000 kg = hot metal + scrap 190 kg, ASSUMED 4.5 wt% C hot metal, 0.81 t hot metal) = 1.099 kg
+      per kg of hot metal
+  - use: iron-ore
+    amount: 0.1673
+    source: Lump ore 135.46 kg per t of crude steel (iron-steel-1 lca results) / 0.8098 = 0.1673 kg per kg
+  - use: iron-ore-pellets
+    amount: 0.3327
+    source: Bought pellets 269.4 kg per t of crude steel (iron-steel-1 lca results) / 0.8098 = 0.3327 kg per kg
+  - use: coke
+    amount: 0.31
+    source: Coke 310 kg per t of hot metal (Iron and Steel BREF 2013 Table 6.25, as in iron-steel-1)
+  - use: hard-coal
+    amount: 0.17
+    source: Injected pulverised coal 170 kg per t of hot metal (Iron and Steel BREF 2013, as in iron-steel-1)
+  - use: oxygen
+    amount: 0.05
+    source: ASSUMED 50 kg of oxygen per t of hot metal for the blast enrichment (round engineering figure, not read
+      from a document); 1.0 kg of O2 is 1 kg of the library's gaseous oxygen
+  - use: electricity
+    amount: 0.03
+    source: ASSUMED 30 kWh per t for the cast house, the slag granulation and the auxiliaries; the blowers run on
+      the top gas turbine or steam (not counted); medium voltage is ASSUMED
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.185
+    source: 'Carbon balance, all furnace gas burnt inside the works and none exported: coke 0.310 x 0.8234 + coal
+      0.170 x 0.6656 = 0.3684 kg C in, minus 0.045 kg C in the hot metal (ASSUMED 4.5 wt%) = 0.3234 kg C x 3.6641
+      = 1.1850 kg CO2 per kg; the sinter''s, pellets'' and coke''s own burdens come with the inputs; the IPCC 2006
+      Table 4.1 BOF-route factor is 1.46 t per t of steel (recalled, not read again)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Remus R, Aguado-Monsonet MA, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT)
+        Reference Document for Iron and Steel Production, JRC EUR 25521 EN, doi:10.2791/97469: the sinter, blast
+        furnace and electric arc furnace figures as read for the library''s iron-steel-1 (processes/iron-steel-1/DESIGN.md
+        D-004 to D-010; Table 6.25 coke 310 kg and injected coal 170 kg per t of hot metal, Table 8.1 electric arc
+        furnace 404 to 748 kWh per t of liquid steel); not re-downloaded in this batch'
+      licence: cited-facts
+      terms: European Commission document; only single figures are used, each with its table cited, no table is
+        copied (reuse policy as for the other Commission documents).
+      url: https://doi.org/10.2791/97469
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2013
+    geography: Europe (the BREF's integrated works as modelled in iron-steel-1)
+    notes: 'Hot metal as the blast furnace''s product, not a market product; in the integrated works it goes to
+      the converter. All furnace gas is counted as burnt at the works with no credit for exported power (iron-steel-1
+      exports 162 kWh per t of steel as a co-product): the figure is HIGH if gas or power is exported. The lime
+      and the flux of the burden, the dust and the slag are not counted (the blast furnace slag leaves with no burden).
+      Compare worldsteel 2022: BF-BOF crude steel 2.33 t CO2 per t including the converter and the power plant.
+      Coke carbon content and NCV are ASSUMED IPCC defaults.'
+  source: 'Hot metal per kg: 1.10 kg sinter, 0.17 kg lump, 0.33 kg pellets, 0.31 kg coke, 0.17 kg coal, ASSUMED
+    oxygen and power; direct CO2 from the carbon balance. Tier-0 screening.'
+- id: direct-reduced-iron
+  name: direct reduced iron, natural gas shaft furnace, 94 % metallised (open Tier-0)
+  reference_product: direct reduced iron
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: iron-ore-pellets
+    amount: 1.4
+    source: 'ASSUMED 1.40 kg of DRI-grade pellets (66 wt% Fe, as the open pellets) per kg of DRI with 93 wt% total
+      Fe: 0.93 / 0.66 = 1.41, rounded; real plants run 1.4 to 1.5'
+  - use: natural-gas
+    amount: 0.21
+    source: 'ASSUMED 10.5 GJ of natural gas per t of DRI (reformer, reduction gas and heating of the shaft furnace;
+      typical plants 9.5 to 11.5 GJ/t; a round engineering figure, not read from a document) / 50 MJ/kg (library
+      convention: gas counted as methane by mass) = 0.210 kg per kg'
+  - use: electricity
+    amount: 0.11
+    source: ASSUMED 110 kWh per t of DRI for the compressors, pumps and the pellet handling; medium voltage is ASSUMED
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.5211
+    source: 'Fuel and process carbon of the gas: 0.210 kg of methane x 2.7432 = 0.5761 kg CO2, minus the carbon
+      kept in the product (0.015 kg C per kg, ASSUMED 1.5 wt%) x 3.6641 = 0.0550; the gas''s own supply chain comes
+      with the input; the IPCC 2006 Table 4.1 Tier 1 factor for DRI is 0.7 t per t (recalled, not read again)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Generic (GLO) gas-based shaft furnace
+    notes: 'Gas-based route only (coal-based rotary-kiln DRI of India, the remaining share, has about twice the
+      burden); no top gas export. Compare worldsteel 2022: DRI-EAF crude steel 1.37 t CO2 per t including the arc
+      furnace. ASSUMED gas and power.'
+  source: 'DRI per kg: 1.40 kg pellets, 0.21 kg of natural gas as methane (ASSUMED 10.5 GJ/t) and 0.11 kWh; CO2
+    from the gas carbon less the 1.5 % C kept. Tier-0 screening.'
+- id: hot-briquetted-iron
+  name: hot briquetted iron, from direct reduced iron (open Tier-0)
+  reference_product: hot briquetted iron
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: direct-reduced-iron
+    amount: 1.0
+    source: The DRI briquetted hot at the shaft furnace discharge, 1 kg per kg
+  - use: electricity
+    amount: 0.03
+    source: ASSUMED 30 kWh per t for the briquetting presses and the cooling (round engineering figure, not read
+      from a document); medium voltage is ASSUMED
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Generic (GLO) gas-based plant
+    notes: Briquetting only on top of the open direct reduced iron; fines recycling and the passivation are not
+      counted. ASSUMED.
+  source: 'HBI per kg: 1 kg DRI plus ASSUMED 0.03 kWh of briquetting. Tier-0 screening.'
+- id: crude-steel-eaf
+  name: crude steel, electric arc furnace on scrap, cast to billet or slab (open Tier-0)
+  reference_product: crude steel, electric arc furnace
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-scrap
+    amount: 1.1
+    source: ASSUMED metallic yield 0.91 (1.10 kg of scrap per kg of liquid steel; round engineering figure), scrap
+      at the cut-off burden of the open steel-scrap (collection and shredding only)
+  - use: electricity-high-voltage
+    amount: 0.576
+    source: 'Electric arc furnace 576 kWh per t of liquid steel (Iron and Steel BREF 2013 Table 8.1: 404 to 748
+      kWh/t, midpoint 576; DRI-charged furnaces at the top of the range; the IPCC and worldsteel energy intensity
+      of the route is 10.2 GJ/t, i.e. 2.8 MWh/t, including the scrap''s own and downstream use)'
+  - use: heat-natural-gas-furnace
+    amount: 0.35
+    source: ASSUMED 0.4 GJ of natural gas per t for the burners and ladle preheating = 0.4 x 0.87 = 0.35 MJ of heat
+      per kg (the heat entry's furnace efficiency 0.87); round engineering figure
+  - use: carbon-electrode
+    amount: 0.0025
+    source: ASSUMED 2.5 kg of graphite electrode per t of steel (round engineering figure, not read from a document)
+  - use: hard-coal
+    amount: 0.012
+    source: ASSUMED 12 kg of injected carbon (counted as hard coal) per t for the slag foaming and carburising
+  - use: oxygen
+    amount: 0.03
+    source: ASSUMED 30 kg of oxygen per t of steel for the lance (round engineering figure, not read from a document)
+  - dataset:
+      path: processes/lime-1/lca/dataset.yaml
+      product: product:quicklime
+    amount: 0.035
+    source: ASSUMED 35 kg of quicklime per t of steel for the slag (the library's lime-1 quicklime)
+  - use: ferroalloys
+    amount: 0.008
+    source: ASSUMED 8 kg of ferroalloys per t of steel for the deoxidation and alloying (the open ferroalloys mix)
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0382
+    source: 'Process CO2 of the carbon: injected coal 0.012 kg x 0.6656 kg C per kg + electrode 0.0025 kg x 0.98
+      = 0.01044 kg C x 3.6641 = 0.0382 kg CO2 per kg (the burners'' CO2 is in the heat input); for scale the IPCC
+      2006 Table 4.1 Tier 1 factor of the arc furnace is 0.08 t per t of steel (recalled, not read again)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Remus R, Aguado-Monsonet MA, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT)
+        Reference Document for Iron and Steel Production, JRC EUR 25521 EN, doi:10.2791/97469: the sinter, blast
+        furnace and electric arc furnace figures as read for the library''s iron-steel-1 (processes/iron-steel-1/DESIGN.md
+        D-004 to D-010; Table 6.25 coke 310 kg and injected coal 170 kg per t of hot metal, Table 8.1 electric arc
+        furnace 404 to 748 kWh per t of liquid steel); not re-downloaded in this batch'
+      licence: cited-facts
+      terms: European Commission document; only single figures are used, each with its table cited, no table is
+        copied (reuse policy as for the other Commission documents).
+      url: https://doi.org/10.2791/97469
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2013
+    geography: 'Generic (GLO) electric arc furnace shop; the grid follows the site (ADR 0059): a plant in a country
+      takes its grid'
+    notes: 'The grid dominates: at 0.5 kg CO2e per kWh the 0.576 kWh are 0.29 kg, at 0.05 (France) 0.03 kg. Scope
+      of worldsteel 2022: scrap-EAF 0.68 t CO2 per t including the direct and the power-related emissions and the
+      ladle and casting; this activity covers melting, the lance and the slag. Continuous casting, hot charging
+      and the scrap''s earlier life (cut-off) are not counted. ASSUMED yield and auxiliaries.'
+  source: 'Crude steel from scrap per kg: 1.10 kg scrap, 0.576 kWh of arc furnace electricity at the site grid (Iron
+    and Steel BREF Table 8.1 midpoint), 0.35 MJ of burner heat, ASSUMED carbon, oxygen, lime, ferroalloys. Tier-0
+    screening.'
+- id: crude-steel-dri-eaf
+  name: crude steel, electric arc furnace charged with direct reduced iron (open Tier-0)
+  reference_product: crude steel, DRI-based electric arc furnace
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: direct-reduced-iron
+    amount: 1.12
+    source: 'ASSUMED 1.12 kg of DRI per kg of liquid steel (DRI 93 % Fe, 5 % gangue, 94 % metallisation: 0.93 /
+      0.94 ..., metallic yield ~0.9; round engineering figure)'
+  - use: electricity-high-voltage
+    amount: 0.65
+    source: 'ASSUMED 650 kWh per t for a furnace charged with DRI (above the Iron and Steel BREF 2013 Table 8.1
+      range of 404 to 748 kWh/t for scrap: the oxide''s reduction heat and gangue slag)'
+  - use: heat-natural-gas-furnace
+    amount: 0.35
+    source: ASSUMED 0.4 GJ of natural gas per t for the burners and ladle preheating = 0.4 x 0.87 = 0.35 MJ of heat
+      per kg (the heat entry's furnace efficiency 0.87); round engineering figure
+  - use: carbon-electrode
+    amount: 0.0025
+    source: ASSUMED 2.5 kg of graphite electrode per t of steel (round engineering figure, not read from a document)
+  - use: hard-coal
+    amount: 0.0
+    source: ASSUMED 0 kg of injected carbon (counted as hard coal) per t for the slag foaming and carburising
+  - use: oxygen
+    amount: 0.03
+    source: ASSUMED 30 kg of oxygen per t of steel for the lance (round engineering figure, not read from a document)
+  - dataset:
+      path: processes/lime-1/lca/dataset.yaml
+      product: product:quicklime
+    amount: 0.035
+    source: ASSUMED 35 kg of quicklime per t of steel for the slag (the library's lime-1 quicklime)
+  - use: ferroalloys
+    amount: 0.008
+    source: ASSUMED 8 kg of ferroalloys per t of steel for the deoxidation and alloying (the open ferroalloys mix)
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.009
+    source: 'Process CO2 of the carbon: injected coal 0.0 kg x 0.6656 kg C per kg + electrode 0.0025 kg x 0.98 =
+      0.00245 kg C x 3.6641 = 0.0090 kg CO2 per kg (the burners'' CO2 is in the heat input); for scale the IPCC
+      2006 Table 4.1 Tier 1 factor of the arc furnace is 0.08 t per t of steel (recalled, not read again)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Remus R, Aguado-Monsonet MA, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT)
+        Reference Document for Iron and Steel Production, JRC EUR 25521 EN, doi:10.2791/97469: the sinter, blast
+        furnace and electric arc furnace figures as read for the library''s iron-steel-1 (processes/iron-steel-1/DESIGN.md
+        D-004 to D-010; Table 6.25 coke 310 kg and injected coal 170 kg per t of hot metal, Table 8.1 electric arc
+        furnace 404 to 748 kWh per t of liquid steel); not re-downloaded in this batch'
+      licence: cited-facts
+      terms: European Commission document; only single figures are used, each with its table cited, no table is
+        copied (reuse policy as for the other Commission documents).
+      url: https://doi.org/10.2791/97469
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2013
+    geography: 'Generic (GLO) electric arc furnace shop; the grid follows the site (ADR 0059): a plant in a country
+      takes its grid'
+    notes: 'Helper activity for the world mix of crude steel (no ranking row). Worldsteel 2022: DRI-EAF 1.37 t CO2
+      per t. ASSUMED charge and power.'
+  source: 'Crude steel from DRI per kg: 1.12 kg DRI, ASSUMED 0.65 kWh at the site grid, burners, carbon, oxygen,
+    lime. Tier-0 screening.'
+- id: crude-steel-world
+  name: 'crude steel, world production mix of routes: 72 % blast furnace and converter, 21 % scrap arc furnace,
+    7 % DRI arc furnace (open)'
+  reference_product: crude steel, world mix of routes
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/iron-steel-1/lca/dataset.yaml
+      product: product:STEEL
+    amount: 0.72
+    source: Share of BF-BOF steel 72 % of world crude steel 2022 (worldsteel Sustainability Indicators 2023, p.
+      3) as the library's iron-steel-1 crude steel (product:STEEL, the integrated works as modelled)
+  - use: crude-steel-eaf
+    amount: 0.21
+    source: Share of scrap-EAF steel 21 % (worldsteel 2023 p. 3) as the open crude-steel-eaf
+  - use: crude-steel-dri-eaf
+    amount: 0.07
+    source: Share of DRI-EAF steel 7 % (worldsteel 2023 p. 3) as the open crude-steel-dri-eaf
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2022
+    geography: World production mix of the routes in 2022; each route as modelled here (the site's grid)
+    notes: 'Route shares from worldsteel; the three routes are the library''s own models (iron-steel-1, crude-steel-eaf,
+      crude-steel-dri-eaf). The blast furnace route is the Atlas process (a European integrated works), whose gaps
+      are its own. Compare worldsteel 2022 global average 1.91 t CO2 per t (scope: direct plus power-related emissions
+      of the steel plant).'
+  source: 'Crude steel per kg: 0.72 iron-steel-1, 0.21 scrap-EAF, 0.07 DRI-EAF by the shares of worldsteel 2023.
+    Tier-0 screening.'
+- id: steel-hot-rolled-coil
+  name: steel, hot-rolled strip in coil, from crude steel of the world mix (open Tier-0)
+  reference_product: steel, hot-rolled coil
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-world
+    amount: 1.017
+    source: 'Crude steel of the world mix per kg of rolled product: 1 / (1 - 0.017) = 1.017, the scale lost in reheating
+      and rolling (the 17 kg/t of the Commission''s ferrous metals document, as in steel-sections); ASSUMED that
+      crops and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: heat-natural-gas-furnace
+    amount: 1.4355
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t (European Commission 2001 Table A.3-2) x
+      the heat entry's furnace efficiency 0.87 = 1.4355 MJ of heat per kg
+  - use: electricity-high-voltage
+    amount: 0.106
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t (European Commission 2001 Table A.3-4); high
+      voltage
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
+    notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
+      of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end.
+  source: 'Hot-rolled coil per kg: 1.017 kg world-mix crude steel plus reheating gas and rolling electricity (Commission
+    2001 midpoints). Tier-0 screening.'
+- id: steel-plate-heavy
+  name: steel, heavy plate, hot-rolled and normalised (open Tier-0)
+  reference_product: steel, heavy plate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-world
+    amount: 1.017
+    source: 'Crude steel of the world mix per kg of rolled product: 1 / (1 - 0.017) = 1.017, the scale lost in reheating
+      and rolling (the 17 kg/t of the Commission''s ferrous metals document, as in steel-sections); ASSUMED that
+      crops and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: heat-natural-gas-furnace
+    amount: 2.3355
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t (European Commission 2001 Table A.3-2) x
+      the heat entry's furnace efficiency 0.87 = 1.4355 MJ of heat per kg; plus ASSUMED 0.9 MJ for the heat treatment
+  - use: electricity-high-voltage
+    amount: 0.126
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t (European Commission 2001 Table A.3-4); plus
+      ASSUMED 0.02 kWh; high voltage
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
+    notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
+      of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Plate gets an ASSUMED
+      extra heat treatment (normalising) of 0.9 MJ/kg.
+  source: 'Heavy plate per kg: crude steel 1.017 kg, reheating and rolling as coil plus ASSUMED normalising heat.
+    Tier-0 screening.'
+- id: steel-low-alloy
+  name: steel, low-alloyed, hot rolled, world-mix crude steel with ferroalloy additions (open Tier-0)
+  reference_product: steel, low-alloyed, hot rolled (alloyed)
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-world
+    amount: 1.017
+    source: 'Crude steel of the world mix per kg of rolled product: 1 / (1 - 0.017) = 1.017, the scale lost in reheating
+      and rolling (the 17 kg/t of the Commission''s ferrous metals document, as in steel-sections); ASSUMED that
+      crops and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: heat-natural-gas-furnace
+    amount: 1.4355
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t (European Commission 2001 Table A.3-2) x
+      the heat entry's furnace efficiency 0.87 = 1.4355 MJ of heat per kg
+  - use: electricity-high-voltage
+    amount: 0.106
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t (European Commission 2001 Table A.3-4); high
+      voltage
+  - use: ferroalloys
+    amount: 0.02
+    source: ASSUMED 2 wt% alloying additions (Mn, Cr, Mo as the open ferroalloys mix) for a low-alloyed grade; round
+      engineering figure
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
+    notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
+      of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. The ferroalloys are
+      the open mix (Nuss and Eckelman figures), which is likely low for ferroalloys.
+  source: 'Low-alloy hot-rolled steel per kg: as hot-rolled coil plus ASSUMED 2 wt% ferroalloys. Tier-0 screening.'
+- id: steel-rebar
+  name: steel, reinforcing bar, hot-rolled from billet, half arc furnace steel (open Tier-0)
+  reference_product: steel, reinforcing bar
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-eaf
+    amount: 0.5085
+    source: '50% of the long product''s crude steel from scrap arc furnaces (ASSUMED: long products are mostly arc
+      furnace steel; round figure), per kg of product with the scale loss 1.017'
+  - dataset:
+      path: processes/iron-steel-1/lca/dataset.yaml
+      product: product:STEEL
+    amount: 0.5085
+    source: 50% from the library's iron-steel-1 (BF-BOF) crude steel per kg of product with the scale loss 1.017
+  - use: heat-natural-gas-furnace
+    amount: 1.1355
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t (European Commission 2001 Table A.3-2) x
+      the heat entry's furnace efficiency 0.87 = 1.4355 MJ of heat per kg; plus ASSUMED -0.3 MJ for the heat treatment
+  - use: electricity-high-voltage
+    amount: 0.106
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t (European Commission 2001 Table A.3-4); high
+      voltage
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
+    notes: 'Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
+      of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Long products are
+      charged hot or rolled in a short furnace: ASSUMED 0.3 MJ/kg less reheating (the hot-charging potential of
+      Table A.4-10 of the document is larger). The 50 % arc furnace share is ASSUMED.'
+  source: 'Rebar per kg: 0.5 arc furnace and 0.5 BF-BOF crude steel (x1.017), reheating and rolling as coil with
+    ASSUMED hot charging. Tier-0 screening.'
+- id: steel-wire-rod
+  name: steel, wire rod, hot-rolled from billet, half arc furnace steel (open Tier-0)
+  reference_product: steel, wire rod
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-eaf
+    amount: 0.5085
+    source: '50% of the long product''s crude steel from scrap arc furnaces (ASSUMED: long products are mostly arc
+      furnace steel; round figure), per kg of product with the scale loss 1.017'
+  - dataset:
+      path: processes/iron-steel-1/lca/dataset.yaml
+      product: product:STEEL
+    amount: 0.5085
+    source: 50% from the library's iron-steel-1 (BF-BOF) crude steel per kg of product with the scale loss 1.017
+  - use: heat-natural-gas-furnace
+    amount: 1.1355
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t (European Commission 2001 Table A.3-2) x
+      the heat entry's furnace efficiency 0.87 = 1.4355 MJ of heat per kg; plus ASSUMED -0.3 MJ for the heat treatment
+  - use: electricity-high-voltage
+    amount: 0.136
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t (European Commission 2001 Table A.3-4); plus
+      ASSUMED 0.03 kWh; high voltage
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy
+        intensity by production route, 2022 (tonnes CO2 per tonne of crude steel cast: BF-BOF 2.33, scrap-EAF 0.68,
+        DRI-EAF 1.37, global 1.91; GJ per tonne: 23.98, 10.20, 22.37, 20.99; shares 72 %, 21 %, 7 %); re-read 2026-12-13'
+      licence: cited-facts
+      terms: Association publication without a stated open licence; only single published figures are used as facts,
+        each with its page cited, no table is copied.
+      url: https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
+    notes: 'Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
+      of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Wire rod mills roll
+      to a small section at high speed: ASSUMED 0.03 kWh/kg more rolling energy and 0.3 MJ/kg less reheating.'
+  source: 'Wire rod per kg: as rebar with ASSUMED extra rolling energy. Tier-0 screening.'
+- id: steel-wire-drawn
+  name: steel wire, drawn from wire rod (open Tier-0)
+  reference_product: steel wire, drawn
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-wire-rod
+    amount: 1.01
+    source: 'Wire rod per kg of wire: ASSUMED 1 % loss in descaling and drawing'
+  - use: electricity-high-voltage
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh per kg for the drawing machines and the cooling (the Commission''s ferrous metals
+      document gives no figure: Tables A.3-30 and A.3-31 read ''n.a., huge variation with wire diameter''); round
+      engineering figure'
+  - use: electricity
+    amount: 0.02
+    source: ASSUMED 0.02 kWh per kg for descaling, soap carrier and the water and fume treatment (medium voltage)
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic wire mill (GLO)
+    notes: Mechanical descaling and dry drawing; pickling acid, lubricant (1 to 4 kg/t, Table A.3-30) and heat treatment
+      are not counted. Energy ASSUMED because the source has no figure.
+  source: 'Drawn wire per kg: 1.01 kg wire rod plus ASSUMED 0.17 kWh. Tier-0 screening.'
+- id: steel-reinforcing-mesh
+  name: steel, welded reinforcing mesh from drawn wire (open Tier-0)
+  reference_product: steel, reinforcing mesh
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-wire-drawn
+    amount: 1.0
+    source: Drawn wire (cold-rolled ribbed) per kg of mesh; the cutting scrap is remelted, ASSUMED 1.0
+  - use: electricity
+    amount: 0.04
+    source: ASSUMED 0.04 kWh per kg for the resistance welding and cutting of the mesh (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic mesh welding plant (GLO)
+    notes: Welding only on drawn wire; ASSUMED.
+  source: 'Mesh per kg: 1 kg drawn wire and ASSUMED 0.04 kWh. Tier-0 screening.'
+- id: steel-fasteners
+  name: steel fasteners, cold-headed from wire, heat-treated (open Tier-0)
+  reference_product: steel fasteners
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-wire-drawn
+    amount: 1.05
+    source: ASSUMED 5 % trimming and thread-rolling scrap (remelted off-site at the cut-off burden, not credited)
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 0.2 kWh per kg for cold heading, thread rolling and a quench and temper furnace (electric) (round
+      engineering figure)
+  - use: heat-natural-gas-furnace
+    amount: 0.8
+    source: ASSUMED 0.8 MJ of heat per kg for the hardening furnace (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic fastener works (GLO)
+    notes: Forming and heat treatment only; zinc or other plating, packaging and the coating line are not counted.
+      ASSUMED.
+  source: 'Fasteners per kg: 1.05 kg drawn wire, ASSUMED 0.2 kWh and 0.8 MJ. Tier-0 screening.'
+- id: steel-cold-rolled-coil
+  name: steel, cold-rolled strip, pickled, rolled, annealed and skin-passed (open Tier-0)
+  reference_product: steel, cold-rolled coil
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-hot-rolled-coil
+    amount: 1.03
+    source: 'Hot strip per kg of cold-rolled strip: Commission 2001 Table A.3-12 pickled strip 1.002 to 1.032 t/t,
+      with 30 kg/t of head and tail scrap (Table A.3-7): 1.03 (the scrap is remelted in the works, not credited)'
+  - use: electricity-high-voltage
+    amount: 0.1349
+    source: 'Electricity: tandem mill 0.2 to 0.3 GJ/t, midpoint 0.25 GJ/t = 0.0694 kWh/kg (Table A.3-12); continuous
+      annealing 0.173 to 0.239 GJ/t, midpoint 0.206 GJ/t = 0.0572 kWh/kg (Table A.3-17); finishing 0.02 to 0.04
+      GJ/t, midpoint 0.03 GJ/t = 0.0083 kWh/kg (Table A.3-21); sum 0.1349 kWh/kg; high voltage'
+  - use: heat-natural-gas-furnace
+    amount: 0.9822
+    source: Continuous annealing fuel 0.775 to 1.483 GJ/t, midpoint 1.129 GJ/t (Table A.3-17) x the heat entry's
+      furnace efficiency 0.87 = 0.982 MJ of heat per kg
+  - use: heat-from-steam
+    amount: 0.139
+    source: 'Pickling and annealing steam: 0.01 to 0.03 GJ/t (Table A.3-12, midpoint 0.02) + 0.119 GJ/t (Table A.3-17)
+      = 0.139 GJ/t = 0.139 MJ per kg, from the site steam market'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2001
+    geography: Europe (Commission 2001); the site's grid, gas and steam
+    notes: Pickling acid and its regeneration, rolling oil, protective gas (nitrogen-hydrogen), water treatment,
+      temper rolling and packaging are not counted (small in climate terms). The hot strip is the open steel-hot-rolled-coil.
+  source: 'Cold-rolled coil per kg: 1.03 kg hot coil plus tandem mill, annealing and finishing electricity, annealing
+    gas and steam from the Commission''s tables. Tier-0 screening.'
+- id: steel-galvanised-sheet
+  name: steel, hot-dip galvanised sheet on cold-rolled strip (open Tier-0)
+  reference_product: steel, galvanised sheet
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-cold-rolled-coil
+    amount: 1.0
+    source: 'Cold-rolled strip per kg of coated sheet (the plate scrap of the line, 1.5 to 36 kg/t, is remelted:
+      ASSUMED nil net)'
+  - use: zinc
+    amount: 0.0365
+    source: Zinc coating metal 25 to 48 kg/t, midpoint 36.5 kg/t (Commission 2001 Table B.3-1) at the existing open
+      zinc (Nuss and Eckelman 2014)
+  - use: heat-natural-gas-furnace
+    amount: 0.9135
+    source: Natural gas 800 to 1300 MJ/t, midpoint 1050 MJ/t (Table B.3-1) x 0.87 = 0.9135 MJ of heat per kg
+  - use: electricity-high-voltage
+    amount: 0.0256
+    source: Electricity 44 to 140 MJ/t, midpoint 92 MJ/t (Table B.3-1) / 3.6 = 0.0256 kWh per kg; high voltage
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2001
+    geography: Europe (Commission 2001); zinc production mix 2008; the site's grid and gas
+    notes: Dross, flux, chromate passivation, oiling, hydrogen and nitrogen are not counted.
+  source: 'Galvanised sheet per kg: 1 kg cold-rolled coil, 0.0365 kg zinc, line gas and electricity from Table B.3-1.
+    Tier-0 screening.'
+- id: tinplate
+  name: tinplate, tin-coated cold-reduced packaging steel (open Tier-0)
+  reference_product: tinplate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-cold-rolled-coil
+    amount: 1.02
+    source: 'Cold-reduced black plate per kg of tinplate: ASSUMED 2 % edge trim and coating-line scrap (second cold
+      reduction included in the ASSUMED electricity below)'
+  - use: tin
+    amount: 0.004
+    source: ASSUMED 2.8 g of tin per m2 on each side of a 0.2 mm sheet (1.57 kg/m2) = 5.6 / 1570 = 0.0036, rounded
+      to 0.004 kg per kg (a typical electrolytic tinplate coating; not read from a document) at the existing open
+      tin
+  - use: electricity-high-voltage
+    amount: 0.12
+    source: ASSUMED 0.12 kWh per kg for the second cold reduction, the electrolytic tinning line, flow-brightening
+      and oiling (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7):
+        e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted
+        cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12);
+        credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published;
+        the authors computed part of them on a licensed background database, which the maintainer accepted for a
+        cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: 'Europe (Commission 2001 for the cold rolling); tin: production mix 2008; the site''s grid'
+    notes: Chromium passivation, lacquer and the electrolyte chemicals are not counted. ASSUMED coating and energy.
+  source: 'Tinplate per kg: 1.02 kg cold-rolled coil, 0.004 kg tin, ASSUMED 0.12 kWh. Tier-0 screening.'
+- id: electrical-steel
+  name: electrical steel, 3 % silicon, cold-rolled and annealed (open Tier-0)
+  reference_product: steel, electrical
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-cold-rolled-coil
+    amount: 1.05
+    source: ASSUMED 5 % extra loss in the thin-gauge rolling, annealing and the edge trimming of the sheet
+  - use: ferrosilicon
+    amount: 0.04
+    source: 'ASSUMED 3 wt% Si as ferrosilicon of 75 % Si: 0.03 / 0.75 = 0.04 kg per kg'
+  - use: electricity-high-voltage
+    amount: 0.4
+    source: ASSUMED 0.4 kWh per kg for the extra decarburising and high-temperature annealing and the coating line
+      of the grade (round engineering figure)
+  - use: heat-natural-gas-furnace
+    amount: 1.5
+    source: ASSUMED 1.5 MJ of heat per kg for the extra annealing furnaces (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic electrical steel works (GLO)
+    notes: Grain-oriented grades (second cold rolling, high-temperature box annealing for 1 to 2 days) need more;
+      the coating (insulation varnish) is not counted. ASSUMED.
+  source: 'Electrical steel per kg: 1.05 kg cold coil, 0.04 kg ferrosilicon, ASSUMED annealing energy. Tier-0 screening.'
+- id: steel-tube-welded
+  name: steel tube, welded, from hot-rolled strip (open Tier-0)
+  reference_product: steel tube, welded
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-hot-rolled-coil
+    amount: 1.05
+    source: ASSUMED 5 % slitting and cut-off scrap (remelted, not credited)
+  - use: electricity-high-voltage
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh per kg for forming, high-frequency welding, sizing and cutting (the Commission''s
+      ferrous metals document has no per-tonne energy for welded tube: round engineering figure)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic tube mill (GLO)
+    notes: Forming and welding only; galvanising and heat treatment of the tube are not counted. ASSUMED.
+  source: 'Welded tube per kg: 1.05 kg hot coil plus ASSUMED 0.12 kWh. Tier-0 screening.'
+- id: steel-tube-seamless
+  name: steel tube, seamless, pierced and rolled from round billet (open Tier-0)
+  reference_product: steel tube, seamless
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-world
+    amount: 1.15
+    source: 'Crude steel of the world mix per kg of rolled product: 1 / (1 - 0.017) = 1.15, the scale lost in reheating
+      and rolling (the 17 kg/t of the Commission''s ferrous metals document, as in steel-sections); ASSUMED that
+      crops and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: heat-natural-gas-furnace
+    amount: 2.784
+    source: ASSUMED 3.2 MJ of fuel per kg for the rotary hearth and the reheat before sizing (two heatings; the
+      strip furnace figure of the Commission document is 1.65 MJ/kg)
+  - use: electricity-high-voltage
+    amount: 0.2
+    source: ASSUMED 0.2 kWh per kg for piercing, the mandrel mill and the stretch-reducing mill (round engineering
+      figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic seamless tube mill (GLO)
+    notes: Crude steel input 1.15 kg per kg (ASSUMED 13 % crop and hollow losses remelted in the works) on the world
+      mix; heat treatment and finishing not counted. ASSUMED.
+  source: 'Seamless tube per kg: 1.15 kg crude steel, ASSUMED 3.2 MJ fuel and 0.2 kWh. Tier-0 screening.'
+- id: steel-forgings
+  name: steel forgings, open- and closed-die, from billet (open Tier-0)
+  reference_product: steel forgings
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-world
+    amount: 1.3
+    source: 'Crude steel of the world mix per kg of rolled product: 1 / (1 - 0.017) = 1.3, the scale lost in reheating
+      and rolling (the 17 kg/t of the Commission''s ferrous metals document, as in steel-sections); ASSUMED that
+      crops and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: heat-natural-gas-furnace
+    amount: 3.48
+    source: ASSUMED 4.0 MJ of fuel per kg for forging heating and the heat treatment furnaces (round engineering
+      figure)
+  - use: electricity-high-voltage
+    amount: 0.12
+    source: ASSUMED 0.12 kWh per kg for the press or hammer, trimming and machining of flash (round engineering
+      figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic forge (GLO)
+    notes: Crude steel input 1.3 kg per kg (ASSUMED 23 % loss as flash, crop and scale, remelted off-site and not
+      credited); machining and surface treatment not counted. ASSUMED.
+  source: 'Forgings per kg: 1.3 kg crude steel, ASSUMED 4 MJ fuel and 0.12 kWh. Tier-0 screening.'
+- id: steel-casting
+  name: steel castings, from arc furnace steel (open Tier-0)
+  reference_product: steel castings
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-eaf
+    amount: 1.0
+    source: ASSUMED 1.0 kg of arc furnace liquid steel per kg of casting (the gates and risers, about 40 % of the
+      pour, are remelted in the foundry and counted in the electricity below)
+  - use: electricity-high-voltage
+    amount: 0.45
+    source: ASSUMED 0.45 kWh per kg for remelting the returns, moulding sand handling, fettling and heat treatment
+      (round engineering figure)
+  - use: heat-natural-gas-furnace
+    amount: 1.305
+    source: ASSUMED 1.5 MJ of fuel per kg for the heat treatment furnaces (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic steel foundry (GLO)
+    notes: Moulding sand, binders, pattern making and machining not counted. ASSUMED.
+  source: 'Steel castings per kg: 1 kg arc furnace steel, ASSUMED 0.45 kWh and 1.5 MJ. Tier-0 screening.'
+- id: steel-pressure-vessel-fabricated
+  name: steel, fabricated pressure vessel, from heavy plate (open Tier-0)
+  reference_product: steel, fabricated pressure vessel
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-plate-heavy
+    amount: 1.3
+    source: ASSUMED 1.3 kg of plate per kg of vessel (cutting and forming scrap 23 %, remelted off-site, not credited;
+      round engineering figure)
+  - use: electricity-high-voltage
+    amount: 0.25
+    source: ASSUMED 0.25 kWh per kg for cutting, rolling and welding of the shell and heads (round engineering figure)
+  - use: heat-natural-gas-furnace
+    amount: 0.87
+    source: ASSUMED 1.0 MJ of fuel per kg for the stress-relief heat treatment of the vessel (round engineering
+      figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic fabrication shop (GLO)
+    notes: Welding wire, flux, testing, nozzles and forged heads' extra losses not counted. ASSUMED.
+  source: 'Pressure vessel per kg: 1.3 kg plate, ASSUMED 0.25 kWh and 1.0 MJ. Tier-0 screening.'
+- id: cast-iron-foundry
+  name: cast iron, foundry products, induction-melted from scrap and pig iron (open Tier-0)
+  reference_product: cast iron castings
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-scrap
+    amount: 0.9
+    source: ASSUMED 0.9 kg of steel scrap per kg of molten iron (90 % scrap charge; round engineering figure)
+  - use: pig-iron
+    amount: 0.1
+    source: ASSUMED 0.1 kg of hot metal (as pig iron) per kg of charge (10 % pig iron)
+  - use: electricity-high-voltage
+    amount: 0.7
+    source: ASSUMED 0.7 kWh per kg for induction melting and holding (550 to 650 kWh/t melt plus fettling, sand
+      and heat treatment; a round engineering figure)
+  - use: coke
+    amount: 0.02
+    source: ASSUMED 20 kg per t of recarburiser (counted as coke) to bring the scrap to 3.4 % C and for the ferrosilicon-like
+      additions
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0483
+    source: 'Carbon of the recarburiser that burns off: 0.02 kg x 0.8234 x 3.6641 x 0.8 (ASSUMED 20 % retained)
+      = 0.0483 kg CO2'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    - citation: 'IPCC (2006), 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2 Tables 1.2 and 1.3
+        (net calorific value 28.2 MJ/kg and carbon content 29.2 kg C/GJ of coke oven coke; 25.8 kg C/GJ and 25.8
+        MJ/kg of other bituminous coal): recalled, NOT re-read (the IPCC site refused the download on 2026-12-13),
+        so the figures are ASSUMED'
+      licence: cited-facts
+      terms: IPCC guidelines; single emission factors are used as facts with the table cited, never a copied table
+        (CLAUDE.md, ADR 0037).
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    reference_year: 2026
+    geography: A generic iron foundry (GLO)
+    notes: Moulding sand, binders, magnesium treatment, casting losses (the gates are remelted) and machining not
+      counted. ASSUMED.
+  source: 'Cast iron per kg: 0.9 kg scrap, 0.1 kg pig iron, ASSUMED 0.7 kWh and 20 g recarburiser. Tier-0 screening.'
+- id: tool-steel
+  name: tool steel, alloyed with W, Mo, V, Cr, electroslag remelted (open Tier-0)
+  reference_product: tool steel
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-eaf
+    amount: 1.05
+    source: ASSUMED 1.05 kg of arc furnace steel per kg (the melt shop's 5 % loss)
+  - use: tungsten
+    amount: 0.06
+    source: 'ASSUMED 6 wt% W of a high-speed steel (M2-like grade: 6 W, 5 Mo, 2 V, 4 Cr) at the existing open tungsten'
+  - use: molybdenum
+    amount: 0.05
+    source: ASSUMED 5 wt% Mo at the open molybdenum (Nuss and Eckelman TOTAL)
+  - use: vanadium
+    amount: 0.02
+    source: ASSUMED 2 wt% V at the existing open vanadium
+  - use: chromium
+    amount: 0.04
+    source: ASSUMED 4 wt% Cr at the existing open chromium
+  - use: electricity-high-voltage
+    amount: 0.9
+    source: ASSUMED 0.9 kWh per kg for the secondary metallurgy, electroslag remelting, forging and annealing of
+      the grade (round engineering figure)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7):
+        e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted
+        cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12);
+        credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published;
+        the authors computed part of them on a licensed background database, which the maintainer accepted for a
+        cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: 'Global (alloying metals: production mix 2008); the site''s grid'
+    notes: The alloying elements as the element's global factor, not as ferroalloys. Machining, hardening and coating
+      are not counted. ASSUMED composition.
+  source: 'Tool steel per kg: 1.05 kg arc furnace steel, 0.06 W, 0.05 Mo, 0.02 V, 0.04 Cr and ASSUMED 0.9 kWh. Tier-0
+    screening.'
+- id: stainless-steel-ferritic
+  name: stainless steel, ferritic 17 % Cr, hot rolled (open Tier-0)
+  reference_product: steel, ferritic stainless, hot rolled
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: crude-steel-eaf
+    amount: 0.8
+    source: ASSUMED 0.80 kg of arc furnace melt per kg (scrap-based, as stainless is melted from scrap) of which
+      the iron units; the rest of the 0.17 kg Cr is the ferrochromium below
+  - use: ferrochrome
+    amount: 0.283
+    source: 0.17 kg Cr per kg of steel / 0.60 kg Cr per kg of ferrochrome (the open ferrochrome grade) = 0.283 kg
+  - use: argon
+    amount: 0.004
+    source: ASSUMED 4 kg of argon per t for the AOD (argon-oxygen decarburisation) stirring; round engineering figure
+  - use: oxygen
+    amount: 0.02
+    source: ASSUMED 20 kg of oxygen per t for the AOD decarburisation
+  - use: electricity-high-voltage
+    amount: 0.506
+    source: ASSUMED 0.4 kWh per kg for the AOD vessel, ladle furnace and casting beyond the arc furnace melt (round
+      engineering figure; for scale the Commission's document gives 0.6 to 0.8 GJ/t = 0.17 to 0.22 kWh/kg for the
+      cold rolling of stainless strip, Table A.3-13, which is not counted here) plus the hot strip rolling electricity
+      as for carbon steel (Table A.3-4 midpoint 106 kWh/t) = 0.506 kWh per kg
+  - use: heat-natural-gas-furnace
+    amount: 1.7226
+    source: Reheating as for carbon steel (Commission 2001 Table A.3-2 midpoint 1.65 GJ/t x 0.87), ASSUMED 20 %
+      higher for stainless slabs
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals
+        Processing Industry, Part A Chapter 3 (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21) and Part B Chapter 3
+        (Table B.3-1, continuous hot dip coating lines); ranges read 2026-12-13
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with its table
+        cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement (Decision 2011/833/EU);
+        not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7):
+        e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted
+        cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12);
+        credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published;
+        the authors computed part of them on a licensed background database, which the maintainer accepted for a
+        cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the amounts of this activity are stated assumptions or arithmetic of the library
+        (Tier-0 screening, ASSUMED where a row says so)'
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Europe for the rolling energy; the site's grid
+    notes: The existing open stainless-steel is the 18/8 austenitic grade on iron-steel-1's primary steel and the
+      chromium and nickel elements; this ferritic grade is a different model (scrap-based melt with ferrochrome)
+      so the two bracket the range. ASSUMED melt split and AOD consumption.
+  source: 'Ferritic stainless per kg: 0.80 kg arc furnace steel, 0.283 kg ferrochrome, ASSUMED AOD consumables and
+    power, hot strip reheating and rolling. Tier-0 screening.'

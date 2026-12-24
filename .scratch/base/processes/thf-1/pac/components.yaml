@@ -1,0 +1,47 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:867004ddebe375b15e7632dba3559c2bb9dc77a102475dd88eebc10cc92493fc
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Identities and molar masses: the `chemicals` package (thermo 0.6.1 as packaged with cheme 0.8.0)
+# and PubChem; DHBE and p-TSA are not in `chemicals`' property data (DESIGN.md D-005, D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: bdo
+    Label: '1,4-Butanediol'
+    CASRegistryNumber: 110-63-4
+    MolecularFormula: C4H10O2
+    MolecularWeight: {value: 90.121, unit: kg/kmol}
+    NormalBoilingPoint: {value: 502.65, unit: K}
+  - id: tetrahydrofuran
+    Label: Tetrahydrofuran
+    CASRegistryNumber: 109-99-9
+    MolecularFormula: C4H8O
+    MolecularWeight: {value: 72.10572, unit: kg/kmol}
+    NormalBoilingPoint: {value: 339.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.01528, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  # The BDO dimer ether, the lumped heavy by-product (D-005). PubChem CID 76946
+  # (4-(4-hydroxybutoxy)butan-1-ol); PubChem lists several registry numbers for it, 3403-82-5
+  # taken here (to confirm). No normal boiling point in an open source read yet.
+  - id: dhbe
+    Label: '4-(4-Hydroxybutoxy)butan-1-ol (BDO dimer ether, heavies)'
+    CASRegistryNumber: 3403-82-5
+    MolecularFormula: C8H18O3
+    MolecularWeight: {value: 162.23, unit: kg/kmol}
+  # Homogeneous acid catalyst (D-004); decomposes before boiling at atmospheric pressure.
+  - id: p_toluenesulfonic_acid
+    Label: p-Toluenesulfonic acid
+    CASRegistryNumber: 104-15-4
+    MolecularFormula: C7H8O3S
+    MolecularWeight: {value: 172.20162, unit: kg/kmol}

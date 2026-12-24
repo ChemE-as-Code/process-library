@@ -1,0 +1,125 @@
+# Equipment list. Schema: `cheme schema equipment`.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet).
+# Design pressure and temperature are ASSUMED concept values (D-009): highest operating value
+# of the balance (scripts/balance.py) + 10 % (at least + 2 bar) and + 25 K; one design pressure
+# for the whole HP loop. Sizes, dimensions and weights come at basic engineering (datasheets).
+# Materials: wet phosphoric-acid service downstream of the reactor needs stainless or lined
+# steel; the choice is an open basic-engineering input (D-007).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- hydration reaction loop (block REA)
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Reactor feed/effluent exchanger
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 293, unit: Cel}
+    MaterialOfConstructionCode: 'SS (acid carry-over on the effluent side, D-007)'
+    note: 'Feed 319 -> 477 K with the process water evaporating, effluent 541 -> 355 K with water condensing, ~41 MW at 10 K minimum approach (scripts/balance.py, D-006). ASSUMED.'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: Reactor feed superheater (HP steam)
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 265, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '477 -> 513 K, ~4.6 MW from HP steam 4200 kPa(a) (D-008). ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: 'Hydration reactor (adiabatic fixed bed, H3PO4 on silica)'
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 293, unit: Cel}
+    MaterialOfConstructionCode: 'CS with acid-resistant lining (open input, D-007)'
+    note: 'Inlet 513 K / 7050 kPa(a), outlet 541 K; 5 % ethylene conversion per pass (D-004). Catalyst volume not sized: no rate model chosen; US 5349096 reports ethanol space-time yields of about 0.1 kg per litre of catalyst and hour at its test conditions, which would put the bed at roughly 100-130 m3 (to be confirmed at basic engineering). ASSUMED.'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: Reactor effluent cooler / condenser
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 105, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '355 -> 313 K, ~8.8 MW to cooling water (D-006). ASSUMED.'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: HP separator
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '313 K, 6850 kPa(a); specified splits (D-005). Caustic injection for acid neutralisation upstream (D-007). ASSUMED.'
+  - id: eq_c101
+    TagName: C-101
+    type: ProcessColumn
+    EquipmentDescription: Recycle gas water scrubber
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '3600 kg/h wash water, recovers 99 % of the ethanol in the separator gas (D-005). ASSUMED.'
+  - id: eq_k101
+    TagName: K-101
+    type: CentrifugalCompressor
+    EquipmentDescription: Recycle gas compressor
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 70, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '6800 -> 7300 kPa(a), 166 t/h; ~0.40 MW shaft at isentropic efficiency 0.75 (D-006). Electric drive ASSUMED.'
+  - id: eq_k102
+    TagName: K-102
+    type: CentrifugalCompressor
+    EquipmentDescription: Flash gas compressor
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '300 -> 7300 kPa(a), 1.2 t/h, three stages intercooled; ~0.1 MW (D-006). A reciprocating machine is likely at this flow. ASSUMED.'
+  # ---- crude ethanol recovery and distillation (block PUR)
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: Crude ethanol let-down flash drum
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '300 kPa(a), 313 K (D-005). ASSUMED.'
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: Crude / column bottoms interchanger
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: 'Crude 313 -> 370 K against C-202 bottoms 398 -> 328 K, ~2.8 MW (D-006). ASSUMED.'
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: Light-ends column
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 155, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: 'Removes diethyl ether, butenes and dissolved gas overhead to the fuel-gas header; reboiler ~1.2 MW LP steam, condenser ~1.3 MW (D-005). Reboiler and condenser not listed separately at this stage. ASSUMED.'
+  - id: eq_c202
+    TagName: C-202
+    type: ProcessColumn
+    EquipmentDescription: Ethanol concentrating column
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: 'Top vapour 93 wt% ethanol at 200 kPa(a), bottoms 100 ppm(wt) ethanol; reflux ratio 3; reboiler ~16.6 MW LP steam, condenser ~12.4 MW (D-005). ASSUMED.'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Process water pump
+    UpperLimitDesignPressure: {value: 82, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '39 t/h, 200 -> 7350 kPa(a), ~0.12 MW at efficiency 0.65 (D-006). Multistage. ASSUMED.'
+  # ---- dehydration (block DEH)
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Molecular sieve dehydration (3A, vapour phase, two beds, vacuum regeneration)'
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: Hydrous vapour 93 wt% -> product 0.2 wt% water; regeneration return 18 % of the feed ethanol to C-202 (D-005); bed size and cycle not designed (adsorption not qualified). Product and regeneration condensers and the vacuum pump belong to this package. ASSUMED.

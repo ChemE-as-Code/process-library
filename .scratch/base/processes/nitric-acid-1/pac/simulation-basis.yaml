@@ -1,0 +1,76 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:acde506b7d17c3ef02024c8d97769fc255670a9487399fc6a93016cd4c415152
+# cheme-derived-from: process/flowsheet.yaml sha256:c59446c95d200003ca7c417a477165cd8dbfc1f8028d3bcd0944f5541ab35f14
+# cheme-derived-from: process/materials.yaml sha256:7866b399cd84c73e1914e5ad8d110a19c12b65638f58a5d7820cdbe0543c0ff0
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of nitric-acid-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-015 in DESIGN.md: what is simulated, what is left out and why.
+# Every spec repeats a design choice of DESIGN.md or of the concept balance
+# scripts/hno3_balance.py (source given) and is ASSUMED like the choice it repeats. Nothing here
+# is a simulation result. First run 2026-11-01 (D-016): converged with these specs unchanged;
+# the outlets and duties of the simulated part are filled in process/flowsheet.yaml and the run
+# is recorded in process/simulation-run.json.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 1150, unit: kPa}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: true
+
+cases:
+  - id: design
+    description: 'Design case: 1000 t/d HNO3 (100 %) as 60 wt% acid, tertiary N2O and NOx abatement in operation (D-009)'
+    default: true
+
+exclude: [E105, V101, P101, C101, C102, R102, K102, X101]
+
+specs:
+  # ---- PREP (D-004, D-009, D-011)
+  E101:
+    # liquid NH3 1600 kPa(a) to vapour at 600 kPa(a): the let-down valve ahead of the evaporator
+    # is not a flowsheet step, so its drop is put on E-101
+    outlet_temperature: {value: 288.15, unit: K, source: 'scripts/hno3_balance.py T_NH3V (D-010 balance): NH3 vapour to the mixer at 600 kPa(a)'}
+    pressure_drop: {value: 1000, unit: kPa, source: 'D-004 (1600 kPa(a) liquid) and scripts/hno3_balance.py P_NH3V (600 kPa(a) evaporation): let-down lumped into E-101'}
+  E108:
+    outlet_temperature: {value: 323.15, unit: K, source: 'scripts/hno3_balance.py T_NH3S (D-010 balance; D-009: SCR ammonia vapour above the tail-gas pressure)'}
+    pressure_drop: {value: 300, unit: kPa, source: 'D-004 (1600 kPa(a)) and D-009 (1300 kPa(a)): let-down lumped into E-108'}
+  K101:
+    outlet_pressure: {value: 520, unit: "kPa{a}", source: D-003}
+    efficiency: {value: 0.85, unit: "1", source: 'D-011: isentropic efficiency of K-101'}
+  # S102 and S101: split fractions on the flowsheet steps (scripts/hno3_balance.py, D-008, D-009)
+  # M101: DWSIM mixes at the lowest inlet pressure (520 kPa(a)); the 10 kPa the concept balance
+  # gave the mixer (520 -> 510) is put on R-101
+  # ---- OX (D-003, D-005, D-011)
+  R101:
+    pressure_drop: {value: 30, unit: kPa, source: 'D-003: 520 -> 490 kPa(a) over M-101 + R-101; split per scripts/hno3_balance.py P_K101 520 -> P_MIX 510 -> P_R101 490'}
+  E102:
+    outlet_temperature: {value: 793.15, unit: K, source: 'scripts/hno3_balance.py T_E102 (D-010 balance): boiler outlet set for the tail-gas heater approach'}
+    pressure_drop: {value: 5, unit: kPa, source: 'scripts/hno3_balance.py: P_R101 490 -> P_E102 485 kPa(a) (D-003: 5-20 kPa per exchanger)'}
+  E103: {}
+    # the tail gas is heated to the tertiary reactor inlet; the process-gas outlet follows
+  E104:
+    outlet_temperature: {value: 453.15, unit: K, source: 'scripts/hno3_balance.py T_E104 (D-010 balance): economiser outlet'}
+    pressure_drop: {value: 5, unit: kPa, source: 'scripts/hno3_balance.py: P_E103 480 -> P_E104 475 kPa(a) (D-003: 5-20 kPa per exchanger)'}
+  # ---- ABS, the gas side only (D-003, D-011); M102 mixes at the lowest inlet pressure
+  E106: {}
+    # the tail gas is heated to 30 K below the NOx compressor discharge of the concept balance
+    # (427.96 K); the NOx gas outlet follows
+  E107:
+    # water condenses here in the model (about 0.9 mol% at 1130 kPa(a), 313 K); the outlet is
+    # one stream, the condensate stays in it (D-015)
+    outlet_temperature: {value: 313.15, unit: K, source: 'scripts/hno3_balance.py T_E107 (D-010 balance): absorber gas inlet'}
+    pressure_drop: {value: 10, unit: kPa, source: 'scripts/hno3_balance.py: P_E106 1140 -> P_C101 1130 kPa(a) (D-003: 5-20 kPa per exchanger)'}

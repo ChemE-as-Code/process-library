@@ -1,0 +1,56 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:0e05580a0a1898e0e398a2d15d804377950f5e45755c5e69eecef497f8e04359
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 1634-04-4 115-11-7 67-56-1 115-10-6
+# 7732-18-5 107-39-1 --fit 298.15,700` (the `chemicals` package: ATcT/CRC formation enthalpies,
+# CRC/NIST WebBook/Yaws entropies, heat capacities fitted to thermo's TRC ideal-gas
+# correlations, HEOS/IUPAC critical constants). Normal boiling points: `chemicals` (Tb).
+# DIB stands for the C8 dimers of isobutene ("diisobutene", mainly 2,4,4-trimethylpentenes,
+# US 8,633,345 B2): represented by 2,4,4-trimethyl-1-pentene (ASSUMED lumping, D-005); its
+# heat capacity is a Joback estimate.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: methyl_tert_butyl_ether
+    Label: Methyl tert-butyl ether
+    CASRegistryNumber: 1634-04-4
+    MolecularFormula: C5H12O
+    MolecularWeight: {value: 88.148, unit: kg/kmol}
+    NormalBoilingPoint: {value: 328.25, unit: K}
+  - id: isobutene_2_methylpropene
+    Label: Isobutene (2-methylpropene)
+    CASRegistryNumber: 115-11-7
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.15, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: dimethyl_ether
+    Label: Dimethyl ether
+    CASRegistryNumber: 115-10-6
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.068, unit: kg/kmol}
+    NormalBoilingPoint: {value: 248.37, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: dib
+    Label: 'Diisobutene (2,4,4-trimethyl-1-pentene, lumped C8 dimers)'
+    CASRegistryNumber: 107-39-1
+    MolecularFormula: C8H16
+    MolecularWeight: {value: 112.21, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.45, unit: K}

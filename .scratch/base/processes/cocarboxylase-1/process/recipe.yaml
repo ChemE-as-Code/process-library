@@ -1,0 +1,76 @@
+# The batch recipe of cocarboxylase-1 (schema cheme/recipe/v1, `cheme process recipe`, DESIGN.md D-004).
+# One batch makes the dried tetrahydrate of stream S_PROD; the flowsheet's rates are the year
+# averages: the batch x the batches a year / 7920 h. Durations that no step model gives are
+# ASSUMED (D-004); the semi-batch dosing and the hydrolysis hold come from their models, the
+# column cycles from `column:`, the drying from the dryer model.
+schema: cheme/recipe/v1
+kind: recipe
+title: Cocarboxylase tetrahydrate from thiamine chloride hydrochloride
+batch_size: {value: 6.59867, unit: kg, stream: S_PROD, provenance: assumed, source: "one batch of dried product: rate x cycle of the bottleneck unit procedure (D-004)"}
+hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h on a dedicated train (D-002)"}
+unit_procedures:
+  - id: MELT
+    units: [FL101, R101, R102]
+    title: Recycled TMP syrup dried, polyphosphoric acid melt, phosphorylation with HCl off-gas (one vessel, glass-lined or Hastelloy)
+    vessel: {size_from: steps, fill_fraction: 0.6, aspect_ratio: 1.3, provenance: assumed, source: "a jacketed agitated reactor for an acid melt, 60 % filled (D-004)"}
+    operations:
+      - {id: charge-syrup, kind: charge, title: "Recycled TMP hydrochloride syrup", duration: {value: 0.5, provenance: assumed, source: D-004}}
+      - {id: dry, kind: other, title: "HCl and water (55 wt% of the syrup) driven off under vacuum at 393 K to the absorber, before any P2O5 is dosed", duration: {value: 2.0, provenance: assumed, source: "ASSUMED (D-004, D-005)"}}
+      - {id: charge-acid, kind: charge, title: "85 % phosphoric acid", duration: {value: 0.5, provenance: assumed, source: D-004}}
+      - {id: p2o5, kind: dose, title: "P2O5 added over 2.5 to 3 h (US 2,991,284 Ex.1), exotherm to the melt temperature", duration: {value: 3.0, provenance: given, source: "US 2,991,284 Ex.1: P2O5 added over 2.5 to 3 h"}}
+      - {id: cool, kind: cool, title: "Melt cooled to 403 K", duration: {value: 1.0, provenance: assumed, source: D-004}}
+      - {id: dose, kind: dose, title: "Thiamine chloride hydrochloride dosed at 403 K, HCl to the absorber (R102)", from: R102}
+      - {id: hold, kind: react, title: "Hold until chloride-free (AgNO3 test)", duration: {value: 1.0, provenance: assumed, source: "US 2,991,284 Ex.1: held until chloride-free; US 5,047,223 Ex.1A: 15 min after the last P2O5; 1 h ASSUMED (D-004)"}}
+      - {id: transfer, kind: transfer, title: "Melt to the quench vessel", duration: {value: 0.5, provenance: assumed, source: D-004}}
+  - id: HYDROLYSE
+    units: [M201, R201]
+    title: Quench in 2 parts of water and hydrolysis hold at 343 K
+    operations:
+      - {id: quench, kind: charge, title: "Melt run into the water, mass brought to 343 K", duration: {value: 1.0, provenance: assumed, source: D-004}}
+      - {id: hold, kind: react, title: "Hydrolysis hold (R201)", from: R201}
+      - {id: transfer, kind: transfer, title: "To the extraction", duration: {value: 0.5, provenance: assumed, source: D-004}}
+  - id: EXTRACT
+    units: [EX301, HX301, R301, SP301]
+    title: Phosphoric acid extracted into TOA / MIBC, extractant back-extracted with NaOH
+    operations:
+      - {id: extract, kind: other, title: "Two extractions at 343 K (US 5,047,223 Ex.1C)", duration: {value: 3.0, provenance: assumed, source: D-004}}
+      - {id: cool, kind: cool, title: "Raffinate cooled to 303 K", duration: {value: 1.0, provenance: assumed, source: D-004}}
+      - {id: regen, kind: other, title: "Back-extraction and phase split", duration: {value: 3.0, provenance: assumed, source: D-004}}
+  - id: WBA
+    unit: C401
+    title: Weak-base resin cycles (residual phosphoric acid)
+    operations:
+      - {id: cycles, kind: column, from: C401}
+  - id: SAC
+    unit: C402
+    title: Strong-acid resin cycles (ThDP cut, TMP strip)
+    operations:
+      - {id: cycles, kind: column, from: C402}
+  - id: CONCENTRATE
+    units: [E501]
+    title: ThDP cut evaporated at 303 K under vacuum
+    operations:
+      - {id: evaporate, kind: other, title: "Evaporation to about 29 wt% ThDP (about 40 mbar)", duration: {value: 6.0, provenance: assumed, source: "ASSUMED: the batch's water over the heat input of the evaporator (D-004)"}}
+  - id: TMPRECYCLE
+    units: [E502]
+    title: TMP strip eluate evaporated, syrup to the next melt
+    operations:
+      - {id: evaporate, kind: other, title: "Evaporation of the 10 % HCl eluate", duration: {value: 12.0, provenance: assumed, source: "ASSUMED: the batch's 0.3 m3 of eluate at about 25 kW (D-004)"}}
+  - id: CRYSTALLISE
+    units: [M601, SP601, CR601, F601]
+    title: Antisolvent crystallisation with 4 volumes of methanol, filtration and cake wash
+    operations:
+      - {id: charge, kind: charge, title: "Concentrate cooled, methanol added over time", duration: {value: 2.0, provenance: assumed, source: "ASSUMED (D-004)"}}
+      - {id: cool, kind: cool, title: "Crystallisation at 278 K, ageing", duration: {value: 6.0, provenance: assumed, source: "ASSUMED: seeded crystallisation, slow growth of the needles (D-004)"}}
+      - {id: filter, kind: other, title: "Nutsche filtration and methanol wash", duration: {value: 3.0, provenance: assumed, source: "ASSUMED (D-004)"}}
+  - id: DRY
+    units: [D601]
+    title: Vacuum drying at 298 K, hydrate water kept
+    operations:
+      - {id: dry, kind: dry, title: "Drying at 25 C and about 3 kPa (D601); the hydrate water is kept", duration: {value: 24.0, provenance: assumed, source: "ASSUMED: drying at 25 C under vacuum is slow (CN1887891A dries the tetrahydrate at 25 C or less); the dryer model has no sourced drying rate (D-004, L-5)"}}
+      - {id: discharge, kind: transfer, title: "Discharge, sieve and pack under nitrogen", duration: {value: 2.0, provenance: assumed, source: D-004}}
+  - id: RECOVER
+    units: [C701, M701]
+    title: Methanol recovery column, batchwise from the collected liquors
+    operations:
+      - {id: distil, kind: other, title: "Methanol distilled off the mother liquor and washes", duration: {value: 8.0, provenance: assumed, source: "ASSUMED (D-004)"}}

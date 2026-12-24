@@ -1,0 +1,773 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# 1,3-Butadiene from a steam cracker's crude C4 cut by extractive distillation with aqueous
+# N-methyl-2-pyrrolidone (NMP with 8.3 wt% water), the BASF arrangement (D-001), 100 kt/a
+# (D-002). Where the values come from:
+# - the crude C4 is US EPA (1996)'s typical naphtha-cracker cut, Table 4-3 (D-003);
+# - the extractive section is four component splits (`recovery:`, D-004 to D-006): C101 the
+#   main washer with the rectifier's upper part (raffinate-1 overhead), C102 the rectifier with
+#   the after-washer (crude butadiene overhead), C103 the degasser (lean solvent at the bottom,
+#   its gas back to C102 through the compressor K101, a side draw of the C4 acetylenes), C104
+#   the side draw's water wash; the side draw is diluted with raffinate-1 (X102, M103) ahead of
+#   the wash, and the washed, diluted acetylenes leave to the fuel system (D-006, D-009);
+# - the lean solvent's heat drives C102's rectifier reboiler (E104), C202's reboiler (E105) and
+#   the crude C4 vaporiser E101 (E106) before the trim cooler E107 (D-008);
+# - the purification is two component splits (D-007): the propyne column C201 and the
+#   butadiene column C202; TBC is dosed into the product (M201);
+# - five design specifications (core ADR 0070) with two tears (ADR 0060): the crude C4 for
+#   100 kt/a, the NMP make-up for 13.3 kg of lean solvent per kg of crude C4, the water make-up
+#   for 8.3 wt% water in the lean solvent, the TBC for 100 mg/kg in the product, and the raffinate
+#   that dilutes the C4 acetylenes to 17 mol% vinylacetylene; `cheme process propagate --fill`
+#   writes every flow and composition but the feeds';
+# - every duty and the temperatures marked so come from scripts/balance.py (D-008): the
+#   degasser's steam and the rectifier's reboiler scaled per kg of circulating solvent from the
+#   conventional design of US 9 744 475 B2, the columns' condensers and reboilers from reflux
+#   ratios of US 6 337 429 B1 and the heats of vaporization of thermo 0.6.1.
+schema: cheme/process/v1
+kind: flowsheet
+title: 1,3-Butadiene by extractive distillation of a crude C4 cut with aqueous NMP (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a of 1,3-butadiene in 8000 h (D-002)"
+    default: true
+    capacity: 12.5 t/h 1,3-butadiene product
+    provenance: assumed
+    source: "D-002: 100 kt/a ASSUMED, the size of a single-train extraction unit; the per-kg results do not depend on it"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S22
+    initial: {flow: 440000, unit: kg/h, basis: mass_fraction, composition: {NMP: 0.917, H2O: 0.083}}
+  - stream: S10
+    initial: {flow: 44000, unit: kg/h, basis: mass_fraction, composition: {BD: 1.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 32500}
+    target: {stream: S29, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of product in 8000 h, ASSUMED"
+  - id: solvent
+    vary: {stream: S21, initial: 1.0, low: 0.0}
+    target: {stream: S22, quantity: ratio, basis: mass, per: {stream: S1}, value: 13.3}
+    provenance: assumed
+    source: "D-005: 13.3 kg of lean solvent per kg of crude C4 in total, US 6 337 429 B1's example on a like basis (165 000 kg/h to its first extraction zone and 35 000 kg/h to its acetylene washing zone, 200 000 kg/h on 15 000 kg/h of C4), ASSUMED to carry over: the main washer then takes 11:1 (82.5 %), the example's first zone and inside the patent's 5:1 to 20:1; the NMP make-up that holds it equals the NMP leaving with the products"
+  - id: water
+    vary: {stream: S12, initial: 15.0, low: 0.0}
+    target: {stream: S22, component: H2O, quantity: fraction, basis: mass, value: 0.083}
+    provenance: given
+    source: "D-005: NMP with 8.3 wt% water, the solvent of US 6 337 429 B1's example and the particularly preferred water content of US 7 226 527 B2 (BASF); the wash water of C104 makes up the water leaving with the products"
+  - id: inhibitor
+    vary: {stream: S28, initial: 1.25, low: 0.0}
+    target: {stream: S29, component: TBC, quantity: fraction, basis: mass, value: 1.0e-4}
+    provenance: assumed
+    source: "D-007: 100 mg/kg of 4-tert-butylcatechol, ASSUMED inside the 50 to 250 mg/kg commonly added to commercial butadiene (ASTM D1157-23, section 4.1)"
+  - id: dilution
+    vary: {node: X102, port: dil, initial: 0.006, low: 0.0, high: 0.1}
+    target: {stream: S14, component: VA, quantity: fraction, basis: mole, value: 0.17}
+    provenance: assumed
+    source: "D-006, D-009: the C4 acetylenes side draw diluted with raffinate-1 ahead of the water wash C104, so that the washed gas holds 17 mol% vinylacetylene (about 24 mol% C4 acetylenes with the ethylacetylene), ASSUMED with a margin: below the 30 mol% acetylenes US 7 393 992 B2 calls generally sufficient against spontaneous decomposition, below the 20 mol% US 9 744 475 B2 keeps in a hot degasser, and at 27 kPa vinylacetylene partial pressure at C104's 160 kPa(a), 36 % of the 0.075 MPa (and well below the 50 %) of US 7 994 378 B2's safe condition for the vinylacetylene off-gas; US 7 994 378 B2 names butanes and butenes as the usual diluent"
+
+feeds:
+  - {id: CC4, title: "Crude C4 cut of a naphtha steam cracker", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NMPM, title: "NMP make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water (acetylene wash, solvent water make-up)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: TBCF, title: "4-tert-Butylcatechol inhibitor", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 424.98, provenance: assumed, source: "saturation at 500 kPa(a) (chemicals 1.5.2, IAPWS-95), D-008"}
+    ports:
+      - {id: c103, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+  - id: MPS
+    title: MP steam 1100 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1100, provenance: assumed, source: "design basis, D-008: the degasser bottoms at 423 K need more than LP steam's 425 K"}
+      supply_temperature: {value: 457.21, provenance: assumed, source: "saturation at 1100 kPa(a) (chemicals 1.5.2, IAPWS-95), D-008"}
+    ports:
+      - {id: c103, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: sol, direction: out, kind: energy}
+      - {id: pur, direction: out, kind: energy}
+products:
+  - {id: BDP, title: "1,3-Butadiene with TBC to pressure storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RAF1, title: "Raffinate-1 (butenes and butanes) to the C4 consumers", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: C4AC, title: "C4 acetylenes, diluted with raffinate-1, to the fuel system", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: C3L, title: "Propyne column overhead (propyne with butadiene) to the fuel system", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HVY, title: "Butadiene column bottoms (cis-2-butene, 1,2-butadiene, 2-butyne, butadiene) to the fuel system", category: by_product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+      - {id: c104, direction: in, kind: energy}
+      - {id: e107, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+
+blocks:
+  - id: EXT
+    title: Extractive distillation (C4 vaporiser, main washer and rectifier, after-washer)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: cc4, direction: in}
+      - {id: solv1, direction: in}
+      - {id: solv2, direction: in}
+      - {id: gas, direction: in}
+      - {id: raf, direction: out}
+      - {id: dil, direction: out}
+      - {id: rich, direction: out}
+      - {id: crude, direction: out}
+      - {id: qv, direction: in, kind: energy}
+      - {id: qr, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: DEG
+    title: Solvent degassing and recovery (degasser, recycle-gas compressor, acetylene wash, lean-solvent heat recovery)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: rich, direction: in}
+      - {id: dmw, direction: in}
+      - {id: nmp, direction: in}
+      - {id: dil, direction: in}
+      - {id: gas, direction: out}
+      - {id: solv1, direction: out}
+      - {id: solv2, direction: out}
+      - {id: ac, direction: out}
+      - {id: lps, direction: in, kind: energy}
+      - {id: mps, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: qr, direction: out, kind: energy}
+      - {id: qb, direction: out, kind: energy}
+      - {id: qv, direction: out, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: PUR
+    title: Butadiene purification (propyne column, butadiene column, inhibitor dosing)
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: tbc, direction: in}
+      - {id: bd, direction: out}
+      - {id: c3, direction: out}
+      - {id: hvy, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: qb, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- extractive distillation (D-004)
+  - id: E101
+    block: EXT
+    title: Crude C4 vaporiser (heated by the lean solvent)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in, delegates: cc4}
+      - {id: out, direction: out}
+      - {id: hx, direction: in, kind: energy, delegates: qv}
+  - id: C101
+    block: EXT
+    title: Main washer and rectifier top (raffinate-1 overhead, the butadiene and acetylenes into the solvent)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.0046, IB: 0.99993, B1: 0.99989, T2B: 0.99993, C2B: 0.978, NB: 0.99995, IBA: 0.99958, PD: 1.0, H2O: 0.000225, NMP: 1.5e-7}
+      provenance: assumed
+      source: "D-004: ASSUMED split. Butanes, butenes and propadiene overhead; 0.3 wt% butadiene in the raffinate, the bound US 7 994 378 B2 gives for the butane/butene stream; 2.2 % of the cis-2-butene and traces of the other butenes and butanes to the crude butadiene so that it carries them in the proportions of US 7 132 038 B2's crude butadiene (0.27 wt% cis-2-butene, 9 to 49 ppm each of the others); propyne, the C4 acetylenes, 1,2-butadiene and 2-butyne all into the solvent; about 400 ppm(wt) water and a few ppm NMP in the raffinate (ASSUMED)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: solv, direction: in, delegates: solv1}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X102
+    block: EXT
+    title: Raffinate-1 split (product, diluent for the C4 acetylenes)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: raf, direction: out, delegates: raf}
+      - {id: dil, direction: out, delegates: dil}
+  - id: C102
+    block: EXT
+    title: Rectifier and after-washer (crude butadiene overhead; reboiler heated by the lean solvent)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.226, IB: 1.0, B1: 1.0, T2B: 1.0, C2B: 1.0, NB: 1.0, IBA: 1.0, PD: 1.0, MA: 1.0, VA: 0.03, EA: 0.04, BD12: 1.0, DMA: 1.0, H2O: 1.465e-4}
+      provenance: assumed
+      source: "D-004: ASSUMED split. The crude butadiene takes the propyne, 1,2-butadiene, 2-butyne and the C4 hydrocarbons that reached the solvent (US 7 226 527 B2: the butadiene-rich vapour carries the C3 acetylenes, 1,2-butadiene and cis-2-butene), 3 % of the vinylacetylene and 4 % of the ethylacetylene (US 7 132 038 B2's crude butadiene: 82 ppm C4 acetylene, 49 ppm 1-butyne) and 405 ppm(wt) water (the same); the butadiene share 0.226 per pass sets the degasser gas recycled through K-101 at 0.10 kg per kg of solvent, the ratio of US 9 744 475 B2's conventional design (31 256 kg/h on 311 433 kg/h of solvent)"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: rich, direction: in}
+      - {id: solv, direction: in, delegates: solv2}
+      - {id: gas, direction: in, delegates: gas}
+      - {id: top, direction: out, delegates: crude}
+      - {id: bot, direction: out, delegates: rich}
+      - {id: reb, direction: in, kind: energy, delegates: qr}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- degassing and solvent loop (D-005, D-006)
+  - id: C103
+    block: DEG
+    title: Degasser (lean solvent at the bottom, gas to K-101, C4 acetylenes side draw)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.999305}
+        side: {BD: 0.000695, VA: 1.0, EA: 1.0, H2O: 0.00219, NMP: 9.9e-6}
+      provenance: assumed
+      source: "D-005, D-006: ASSUMED split. Every hydrocarbon leaves the solvent (the lean solvent's residual hydrocarbon is not modelled); the C4 acetylenes leave in the side draw with butadiene at 30 kg per 50 kg of acetylenes, the composition US 7 994 378 B2 gives for the conventional vinylacetylene off-gas (about 50 % vinylacetylene, 30 % butadiene), with about 1 kg of water vapour and 0.05 kg of NMP per kg of hydrocarbon (ASSUMED); the rest of the butadiene is the gas back to C102; the water vapour of the top is condensed and returned inside the degasser"
+    links: [{target: equipment, ref: C-103}]
+    ports:
+      - {id: in, direction: in, delegates: rich}
+      - {id: top, direction: out}
+      - {id: side, direction: out}
+      - {id: bot, direction: out}
+      - {id: lps, direction: in, kind: energy, delegates: lps}
+      - {id: mps, direction: in, kind: energy, delegates: mps}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: K101
+    block: DEG
+    title: Recycle-gas compressor (degasser gas to the rectifier)
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: gas}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M103
+    block: DEG
+    title: Dilution of the C4 acetylenes side draw with raffinate-1, ahead of the wash
+    class: Mixing
+    ports:
+      - {id: ac, direction: in}
+      - {id: dil, direction: in, delegates: dil}
+      - {id: out, direction: out}
+  - id: C104
+    block: DEG
+    title: Acetylene water wash and partial condenser (diluted acetylenes overhead, NMP back to the solvent)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 1.0, VA: 1.0, EA: 1.0, IB: 1.0, B1: 1.0, T2B: 1.0, C2B: 1.0, NB: 1.0, IBA: 1.0, PD: 1.0, H2O: 0.035, NMP: 0.0084}
+      provenance: assumed
+      source: "D-006: ASSUMED split. US 7 226 527 B2: the C4 acetylenes side draw is discharged through a small water scrub with partial condensation on cooling water to limit solvent losses; every hydrocarbon (the acetylenes, their butadiene and the diluting raffinate) overhead; the washed gas holds its water vapour at 313 K and 160 kPa(a) (about 3 kg/h) and about 160 ppm(wt) NMP, the content US 6 337 429 B1 reports after its comparable water wash (stream 70); the rest of the water and NMP back to the solvent"
+    links: [{target: equipment, ref: C-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: in, delegates: dmw}
+      - {id: top, direction: out, delegates: ac}
+      - {id: bot, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: E104
+    block: DEG
+    title: Lean solvent to the rectifier reboiler (C-102)
+    class: Cooling
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: out, kind: energy, delegates: qr}
+  - id: E105
+    block: DEG
+    title: Lean solvent to the butadiene column reboiler (C-202)
+    class: Cooling
+    links: [{target: equipment, ref: E-105}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: out, kind: energy, delegates: qb}
+  - id: E106
+    block: DEG
+    title: Lean solvent to the crude C4 vaporiser (E-101)
+    class: Cooling
+    links: [{target: equipment, ref: E-106}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: out, kind: energy, delegates: qv}
+  - id: E107
+    block: DEG
+    title: Lean solvent trim cooler (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-107}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: M102
+    block: DEG
+    title: Lean solvent with the wash water and the NMP make-up
+    class: Mixing
+    ports:
+      - {id: lean, direction: in}
+      - {id: wash, direction: in}
+      - {id: nmp, direction: in, delegates: nmp}
+      - {id: out, direction: out}
+  - id: X101
+    block: DEG
+    title: Lean solvent split (main washer, after-washer)
+    class: SplittingMaterial
+    split: {aw: 0.175}
+    ports:
+      - {id: in, direction: in}
+      - {id: mw, direction: out, delegates: solv1}
+      - {id: aw, direction: out, delegates: solv2}
+  # ---------------------------------------------------------------- purification (D-007)
+  - id: C201
+    block: PUR
+    title: Propyne column (propyne and water overhead with butadiene)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MA: 0.9995, PD: 1.0, H2O: 1.0, BD: 0.0309}
+      provenance: assumed
+      source: "D-007: ASSUMED split. Propyne to below 10 ppm(wt) in the product, the specification of US 6 337 429 B1's example; the water of the crude overhead (a decanter in the reflux drum, not modelled); butadiene overhead at 65 kg per 35 kg of propyne, the methylacetylene off-gas US 7 994 378 B2 describes (about 35 % propyne, 65 % butadiene), which puts the propyne at about 42 mol%, below the 50 vol% that US 6 337 429 B1 keeps at the top for safety"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: c3}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: PUR
+    title: Butadiene column (pure butadiene overhead; reboiler heated by the lean solvent)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.99792, IB: 1.0, B1: 1.0, T2B: 1.0, NB: 1.0, IBA: 1.0, MA: 1.0, C2B: 0.30, BD12: 0.01, VA: 0.02, EA: 0.02, DMA: 0.001}
+      provenance: assumed
+      source: "D-007: ASSUMED split. The product meets US 6 337 429 B1's specification (at least 99.6 wt% butadiene, below 50 ppm 1,2-butadiene and 5 ppm C4 acetylenes); 70 % of the cis-2-butene, 99 % of the 1,2-butadiene and the C4 acetylenes and nearly all 2-butyne to the bottoms, which hold 25 wt% butadiene, the concentration the example presets there"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: hvy}
+      - {id: reb, direction: in, kind: energy, delegates: qb}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M201
+    block: PUR
+    title: Inhibitor dosing (TBC into the product)
+    class: Mixing
+    ports:
+      - {id: bd, direction: in}
+      - {id: tbc, direction: in, delegates: tbc}
+      - {id: out, direction: out, delegates: bd}
+
+streams:
+  # ---------------------------------------------------------------- feeds
+  - id: S1
+    title: Crude C4 cut from the steam cracker
+    from: CC4.out
+    to: E101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003: liquid from pressure storage"}
+        pressure: {value: 700, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {BD: 0.3930, IB: 0.2900, B1: 0.0960, T2B: 0.0750, C2B: 0.0470, NB: 0.0680, IBA: 0.0160, PD: 0.0053, MA: 0.0065, VA: 0.0011, EA: 0.0005, BD12: 0.0008, DMA: 0.0008}, provenance: given, source: "US EPA (1996) EPA-454/R-96-008, Table 4-3, p. 4-6: typical C4 co-product of naphtha cracking (D-003)"}
+        flow: {value: 33084.1, provenance: calculated, source: 'cheme process propagate: spec rate (S29 t/a 100000)', fingerprint: dd136761cd84ab44}
+  - id: S12
+    title: Demineralised water to the acetylene wash
+    from: DMW.out
+    to: C104.wat
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 15.425, provenance: calculated, source: 'cheme process propagate: spec water (S22 H2O mass fraction 0.083)', fingerprint: dd136761cd84ab44}
+  - id: S21
+    title: NMP make-up
+    from: NMPM.out
+    to: M102.nmp
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-005: from the solvent tank"}
+        pressure: {value: 400, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {NMP: 1.0}, provenance: assumed, source: "D-005"}
+        flow: {value: 0.0831696, provenance: calculated, source: 'cheme process propagate: spec solvent (S22 per S1 (mass) 13.3)', fingerprint: dd136761cd84ab44}
+  - id: S28
+    title: TBC inhibitor to the product
+    from: TBCF.out
+    to: M201.tbc
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 600, provenance: assumed, source: "D-007: dosed by a metering pump"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: TBC dosed as a solution in practice; booked as pure TBC (the carrier not modelled)"}
+        composition: {basis: mass_fraction, values: {TBC: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 1.25, provenance: calculated, source: 'cheme process propagate: spec inhibitor (S29 TBC mass fraction 0.0001)', fingerprint: dd136761cd84ab44}
+  # ---------------------------------------------------------------- extractive distillation
+  - id: S2
+    title: Vaporised crude C4 to C-101
+    from: E101.out
+    to: C101.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.34, provenance: assumed, source: "scripts/balance.py: dew point at 500 kPa(a)"}
+        pressure: {value: 500, provenance: assumed, source: "D-004: C-101's feed stage, above its 450 kPa(a) top"}
+        phase: {value: vapor, provenance: assumed, source: "D-004: fed as vapour, as US 6 337 429 B1 and US 7 226 527 B2 describe"}
+        flow: {value: 33084.1, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S1', fingerprint: da0ddb53540c9a56}
+        composition: {basis: mass_fraction, values: {BD: 0.393, IB: 0.29, B1: 0.096, T2B: 0.075, C2B: 0.047, NB: 0.068, IBA: 0.016, PD: 0.0053, MA: 0.0065, VA: 0.0011, EA: 0.0005, BD12: 0.0008, DMA: 0.0008}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S1', fingerprint: da0ddb53540c9a56}
+  - id: S3
+    title: Raffinate-1 (C-101 overhead, condensed)
+    from: C101.top
+    to: X102.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 312.09, provenance: assumed, source: "scripts/balance.py: bubble point at 430 kPa(a), total condenser"}
+        pressure: {value: 430, provenance: assumed, source: "D-004: C-101's top at 450 kPa(a) (US 6 337 429 B1, plate 1 of its column 120: 4.5 bar, 41.5 degC), condenser 20 kPa below"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 19792.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S2 S23', fingerprint: e79493704d661543}
+        composition: {basis: mole_fraction, values: {BD: 0.00313605, IB: 0.484962, B1: 0.160533, T2B: 0.125421, C2B: 0.0768736, NB: 0.109773, IBA: 0.0258194, PD: 0.0124128, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 1.42859e-06, H2O: 0.00106729, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S2 S23', fingerprint: e79493704d661543}
+  - id: S4
+    title: Raffinate-1 to the battery limit
+    from: X102.raf
+    to: RAF1.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 312.09, provenance: assumed, source: "scripts/balance.py: as S3"}
+        pressure: {value: 1000, provenance: assumed, source: "D-004: pumped to the consumers"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 19664.9, provenance: calculated, source: 'cheme process propagate: splitter X102 from S3 S5', fingerprint: 6136bb908147b097}
+        composition: {basis: mole_fraction, values: {BD: 0.00313605, IB: 0.484962, B1: 0.160533, T2B: 0.125421, C2B: 0.0768736, NB: 0.109773, IBA: 0.0258194, PD: 0.0124128, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 1.42859e-06, H2O: 0.00106729, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S3', fingerprint: d2a07cd1c1488f3a}
+  - id: S5
+    title: Raffinate-1 to dilute the C4 acetylenes
+    from: X102.dil
+    to: M103.dil
+    template: mixture
+    state:
+      design:
+        temperature: {value: 312.09, provenance: assumed, source: "scripts/balance.py: as S3"}
+        pressure: {value: 430, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: vaporises into the acetylenes side draw ahead of the wash"}
+        flow: {value: 127.119, provenance: calculated, source: 'cheme process propagate: splitter X102 from S3', fingerprint: 3d23aab933c08124}
+        composition: {basis: mole_fraction, values: {BD: 0.00313605, IB: 0.484962, B1: 0.160533, T2B: 0.125421, C2B: 0.0768736, NB: 0.109773, IBA: 0.0258194, PD: 0.0124128, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 1.42859e-06, H2O: 0.00106729, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S3', fingerprint: d2a07cd1c1488f3a}
+  - id: S6
+    title: Rich solvent (C-101 bottoms) to C-102
+    from: C101.bot
+    to: C102.rich
+    template: mixture
+    state:
+      design:
+        temperature: {value: 316.27, provenance: assumed, source: "scripts/balance.py: C-101's energy balance, the C4 vapour absorbed into the lean solvent at 311.15 K"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: pumped to the rectifier"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 376308.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S2 S23', fingerprint: e79493704d661543}
+        composition: {basis: mole_fraction, values: {BD: 0.0453388, IB: 2.26821e-06, B1: 1.17992e-06, T2B: 5.86606e-07, C2B: 0.000115533, NB: 3.6672e-07, IBA: 7.24812e-07, PD: 0.0, MA: 0.00101708, VA: 0.000132422, EA: 5.79495e-05, BD12: 9.27192e-05, DMA: 9.27192e-05, NMP: 0.636301, H2O: 0.316846, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S2 S23', fingerprint: e79493704d661543}
+  - id: S7
+    title: Crude butadiene (C-102 overhead, condensed) to C-201
+    from: C102.top
+    to: C201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 317.49, provenance: assumed, source: "scripts/balance.py: bubble point at 500 kPa(a), total condenser"}
+        pressure: {value: 500, provenance: assumed, source: "D-004: the after-washer's top"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 13222.4, provenance: calculated, source: 'cheme process propagate: separator C102 from S6 S10 S24', fingerprint: 014914e57472872a}
+        composition: {basis: mole_fraction, values: {BD: 0.970274, IB: 4.86564e-05, B1: 2.5311e-05, T2B: 1.25835e-05, C2B: 0.00247835, NB: 7.86668e-06, IBA: 1.55483e-05, PD: 0.0, MA: 0.0218178, VA: 8.52193e-05, EA: 4.9724e-05, BD12: 0.00198896, DMA: 0.00198896, NMP: 0.0, H2O: 0.001207, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S6 S10 S24', fingerprint: 014914e57472872a}
+  - id: S8
+    title: Loaded solvent (C-102 bottoms) to the degasser
+    from: C102.bot
+    to: C103.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005: heated to 120 degC in the rectifier reboiler, US 9 744 475 B2's conventional design"}
+        pressure: {value: 580, provenance: assumed, source: "D-005: the rectifier's bottom, K-101's discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 484277.0, provenance: calculated, source: 'cheme process propagate: separator C102 from S6 S10 S24', fingerprint: 014914e57472872a}
+        composition: {basis: mole_fraction, values: {BD: 0.118215, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 9.80246e-05, EA: 4.24545e-05, BD12: 0.0, DMA: 0.0, NMP: 0.588588, H2O: 0.293056, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S6 S10 S24', fingerprint: 014914e57472872a}
+  # ---------------------------------------------------------------- degassing and solvent loop
+  - id: S9
+    title: Degasser gas to K-101
+    from: C103.top
+    to: K101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: the degasser's top gas (378 K) cooled and its water condensed back before the compressor"}
+        pressure: {value: 160, provenance: assumed, source: "D-005: the degasser at 170 kPa(a) (0.7 kg/cm2 gauge, US 9 744 475 B2's conventional design), less the cooler"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 44188.3, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+        composition: {basis: mole_fraction, values: {BD: 1.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.0, H2O: 0.0, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+  - id: S10
+    title: Compressed recycle gas to the rectifier
+    from: K101.out
+    to: C102.gas
+    template: mixture
+    state:
+      design:
+        temperature: {value: 368.89, provenance: assumed, source: "scripts/balance.py: K-101's discharge, the gas at S9 with the compressor's power P1"}
+        pressure: {value: 580, provenance: assumed, source: "D-005: 170 kPa(a) times 3.42, the compression ratio of US 9 744 475 B2's conventional design"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 44188.4, provenance: calculated, source: 'cheme process propagate: recycle K101 from S9 (tear, broyden)', fingerprint: 602944045908e8f1}
+        composition: {basis: mole_fraction, values: {BD: 1.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.0, H2O: 0.0, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S9 (tear, broyden)', fingerprint: 602944045908e8f1}
+  - id: S11
+    title: C4 acetylenes side draw (with water and NMP vapour) to the dilution
+    from: C103.side
+    to: M103.ac
+    template: mixture
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-006: a side draw between the degasser's 378 K top and 423 K bottom"}
+        pressure: {value: 175, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 165.864, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+        composition: {basis: mole_fraction, values: {BD: 0.0944081, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.112639, EA: 0.0487838, BD12: 0.0, DMA: 0.0, NMP: 0.00669574, H2O: 0.737474, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+  - id: S13
+    title: Diluted C4 acetylenes side draw to C-104
+    from: M103.out
+    to: C104.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 370.0, provenance: assumed, source: "D-006: the side draw at 383 K with the raffinate flashing into it, ASSUMED (not used by any duty: C-104's balance starts from S11 and S5)"}
+        pressure: {value: 170, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 292.983, provenance: calculated, source: 'cheme process propagate: mixer M103 from S5 S11', fingerprint: b0741d127a014d98}
+        composition: {basis: mole_fraction, values: {BD: 0.0694535, IB: 0.132593, B1: 0.043891, T2B: 0.0342911, C2B: 0.0210179, NB: 0.0300128, IBA: 0.00705924, PD: 0.00339376, MA: 0.0, VA: 0.0818425, EA: 0.0354459, BD12: 0.0, DMA: 0.0, NMP: 0.00486546, H2O: 0.536134, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S5 S11', fingerprint: 2b1017290027433f}
+  - id: S14
+    title: Washed, diluted C4 acetylenes to the fuel system
+    from: C104.top
+    to: C4AC.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: partial condenser on cooling water"}
+        pressure: {value: 160, provenance: assumed, source: "D-006, D-009: C-104's top; into the site's fuel gas header"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 212.362, provenance: calculated, source: 'cheme process propagate: separator C104 from S12 S13', fingerprint: 68ea508d23b995d1}
+        composition: {basis: mole_fraction, values: {BD: 0.144267, IB: 0.275418, B1: 0.091169, T2B: 0.0712284, C2B: 0.0436577, NB: 0.0623417, IBA: 0.0146632, PD: 0.00704941, MA: 0.0, VA: 0.170001, EA: 0.0736271, BD12: 0.0, DMA: 0.0, NMP: 8.48936e-05, H2O: 0.0464929, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S12 S13', fingerprint: 68ea508d23b995d1}
+  - id: S15
+    title: Wash water with NMP back to the solvent
+    from: C104.bot
+    to: M102.wash
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 96.0458, provenance: calculated, source: 'cheme process propagate: separator C104 from S12 S13', fingerprint: 68ea508d23b995d1}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.0077572, H2O: 0.992243, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S12 S13', fingerprint: 68ea508d23b995d1}
+  - id: S16
+    title: Hot lean solvent (degasser bottoms)
+    from: C103.bot
+    to: E104.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-005: 150 degC, the degasser bottoms of US 9 744 475 B2's conventional design and the bottom limit of US 6 337 429 B1's desorption column"}
+        pressure: {value: 600, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 439923.0, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.668087, H2O: 0.331913, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S8', fingerprint: d7b79ab2c6235ff6}
+  - id: S17
+    title: Lean solvent after the rectifier reboiler
+    from: E104.out
+    to: E105.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 358.14, provenance: assumed, source: "scripts/balance.py: S16 less E-104's duty"}
+        pressure: {value: 580, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 439923.0, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S16', fingerprint: 3dc28246596b23ee}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.668087, H2O: 0.331913, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S16', fingerprint: 3dc28246596b23ee}
+  - id: S18
+    title: Lean solvent after the butadiene column reboiler
+    from: E105.out
+    to: E106.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 344.67, provenance: assumed, source: "scripts/balance.py: S17 less E-105's duty"}
+        pressure: {value: 560, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 439923.0, provenance: calculated, source: 'cheme process propagate: pass-through E105 from S17', fingerprint: 458740f45f2a5b17}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.668087, H2O: 0.331913, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E105 from S17', fingerprint: 458740f45f2a5b17}
+  - id: S19
+    title: Lean solvent after the crude C4 vaporiser
+    from: E106.out
+    to: E107.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 330.63, provenance: assumed, source: "scripts/balance.py: S18 less E-106's duty"}
+        pressure: {value: 540, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 439923.0, provenance: calculated, source: 'cheme process propagate: pass-through E106 from S18', fingerprint: 500b31b23af8f4f8}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.668087, H2O: 0.331913, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E106 from S18', fingerprint: 500b31b23af8f4f8}
+  - id: S20
+    title: Cooled lean solvent
+    from: E107.out
+    to: M102.lean
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.15, provenance: assumed, source: "D-005: 38 degC, the solvent temperature of US 6 337 429 B1's example"}
+        pressure: {value: 520, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 439923.0, provenance: calculated, source: 'cheme process propagate: pass-through E107 from S19', fingerprint: b8ce181164ea7784}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.668087, H2O: 0.331913, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E107 from S19', fingerprint: b8ce181164ea7784}
+  - id: S22
+    title: Lean solvent to the washers
+    from: M102.out
+    to: X101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.15, provenance: assumed, source: "D-005: as S20; the make-ups are small"}
+        pressure: {value: 520, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 440019.0, provenance: calculated, source: 'cheme process propagate: recycle M102 from S15 S20 S21 (tear, broyden)', fingerprint: 602944045908e8f1}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.667529, H2O: 0.332471, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M102 from S15 S20 S21 (tear, broyden)', fingerprint: 602944045908e8f1}
+  - id: S23
+    title: Lean solvent to the main washer (C-101 top)
+    from: X101.mw
+    to: C101.solv
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 500, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 363016.0, provenance: calculated, source: 'cheme process propagate: splitter X101 from S22 S24', fingerprint: 2e1f9d5e1c67ad32}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.667529, H2O: 0.332471, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S22', fingerprint: bb0b906eb08b8dfb}
+  - id: S24
+    title: Lean solvent to the after-washer (C-102 top)
+    from: X101.aw
+    to: C102.solv
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 520, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 77003.3, provenance: calculated, source: 'cheme process propagate: splitter X101 from S22', fingerprint: 50c5582ffeb669cd}
+        composition: {basis: mole_fraction, values: {BD: 0.0, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.667529, H2O: 0.332471, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S22', fingerprint: bb0b906eb08b8dfb}
+  # ---------------------------------------------------------------- purification
+  - id: S25
+    title: Propyne column overhead to the fuel system
+    from: C201.top
+    to: C3L.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 322.02, provenance: assumed, source: "scripts/balance.py: dew point at 700 kPa(a), partial condenser with vapour product"}
+        pressure: {value: 700, provenance: assumed, source: "D-007: C-201 at 7 bar, US 6 337 429 B1's column 160"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 619.257, provenance: calculated, source: 'cheme process propagate: separator C201 from S7', fingerprint: 2933b7757d5b737d}
+        composition: {basis: mole_fraction, values: {BD: 0.565738, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.0, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.411487, VA: 0.0, EA: 0.0, BD12: 0.0, DMA: 0.0, NMP: 0.0, H2O: 0.0227756, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S7', fingerprint: 2933b7757d5b737d}
+  - id: S26
+    title: Butadiene with the heavies (C-201 bottoms) to C-202
+    from: C201.bot
+    to: C202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 332.61, provenance: assumed, source: "scripts/balance.py: bubble point at 720 kPa(a)"}
+        pressure: {value: 720, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12603.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S7', fingerprint: 2933b7757d5b737d}
+        composition: {basis: mole_fraction, values: {BD: 0.992912, IB: 5.13793e-05, B1: 2.67274e-05, T2B: 1.32877e-05, C2B: 0.00261704, NB: 8.30691e-06, IBA: 1.64184e-05, PD: 0.0, MA: 1.15194e-05, VA: 8.99883e-05, EA: 5.25066e-05, BD12: 0.00210026, DMA: 0.00210026, NMP: 0.0, H2O: 0.0, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S7', fingerprint: 2933b7757d5b737d}
+  - id: S27
+    title: Pure butadiene (C-202 overhead, condensed)
+    from: C202.top
+    to: M201.bd
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.83, provenance: assumed, source: "scripts/balance.py: bubble point at 420 kPa(a), total condenser"}
+        pressure: {value: 420, provenance: assumed, source: "D-007: C-202 at 4.2 bar, US 6 337 429 B1's column 170"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12498.8, provenance: calculated, source: 'cheme process propagate: separator C202 from S26', fingerprint: 6b5c5d399e62c9ff}
+        composition: {basis: mole_fraction, values: {BD: 0.999054, IB: 5.18049e-05, B1: 2.69488e-05, T2B: 1.33978e-05, C2B: 0.000791615, NB: 8.37571e-06, IBA: 1.65544e-05, PD: 0.0, MA: 1.16148e-05, VA: 1.81467e-06, EA: 1.05883e-06, BD12: 2.11766e-05, DMA: 2.11766e-06, NMP: 0.0, H2O: 0.0, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S26', fingerprint: 6b5c5d399e62c9ff}
+  - id: S29
+    title: 1,3-Butadiene with TBC to storage
+    from: M201.out
+    to: BDP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 311.83, provenance: assumed, source: "scripts/balance.py: as S27"}
+        pressure: {value: 800, provenance: assumed, source: "D-007: pumped to the pressure spheres"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S28 S27', fingerprint: 6befe5fa8d73ad68}
+        composition: {basis: mole_fraction, values: {BD: 0.999021, IB: 5.18032e-05, B1: 2.69479e-05, T2B: 1.33974e-05, C2B: 0.000791589, NB: 8.37543e-06, IBA: 1.65539e-05, PD: 0.0, MA: 1.16144e-05, VA: 1.81461e-06, EA: 1.0588e-06, BD12: 2.11759e-05, DMA: 2.11759e-06, NMP: 0.0, H2O: 0.0, TBC: 3.25449e-05}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S28 S27', fingerprint: 6823f14bc7639f3f}
+  - id: S30
+    title: Butadiene column bottoms to the fuel system
+    from: C202.bot
+    to: HVY.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 327.73, provenance: assumed, source: "scripts/balance.py: bubble point at 450 kPa(a)"}
+        pressure: {value: 450, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 104.334, provenance: calculated, source: 'cheme process propagate: separator C202 from S26', fingerprint: 6b5c5d399e62c9ff}
+        composition: {basis: mole_fraction, values: {BD: 0.251424, IB: 0.0, B1: 0.0, T2B: 0.0, C2B: 0.223018, NB: 0.0, IBA: 0.0, PD: 0.0, MA: 0.0, VA: 0.010736, EA: 0.0062643, BD12: 0.253128, DMA: 0.255429, NMP: 0.0, H2O: 0.0, TBC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S26', fingerprint: 6b5c5d399e62c9ff}
+  # energy streams: all from scripts/balance.py (D-008)
+  - {id: QX1, title: "Rectifier reboiler of C-102, heated by the lean solvent (E-104)", kind: energy, from: E104.hx, to: C102.reb, state: {design: {duty: {value: 18120.4, provenance: assumed, source: "scripts/balance.py: C-102's energy balance (15.0 % above US 9 744 475 B2's conventional rectifier reboiler, 9.588 x 10^6 kcal/h on 311 433 kg/h of solvent, per kg of this plant's solvent)"}}}}
+  - {id: QX2, title: "Butadiene column reboiler of C-202, heated by the lean solvent (E-105)", kind: energy, from: E105.hx, to: C202.reb, state: {design: {duty: {value: 3548.3, provenance: assumed, source: "scripts/balance.py: C-202's energy balance with its condenser Q10"}}}}
+  - {id: QX3, title: "Crude C4 vaporiser E-101, heated by the lean solvent (E-106)", kind: energy, from: E106.hx, to: E101.hx, state: {design: {duty: {value: 3619.3, provenance: assumed, source: "scripts/balance.py: the crude C4 from 303.15 K to vapour at its dew point"}}}}
+  - {id: Q1, title: "C-101 overhead condenser (raffinate-1)", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 2396.3, provenance: assumed, source: "scripts/balance.py: the raffinate at reflux 0.25, ASSUMED, condensed at its bubble point"}}}}
+  - {id: Q2, title: "C-102 overhead condenser (crude butadiene)", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 1672.8, provenance: assumed, source: "scripts/balance.py: the crude butadiene at reflux 0.25, ASSUMED, condensed at its bubble point"}}}}
+  - {id: Q3, title: "Degasser feed heating (LP steam)", kind: energy, from: LPS.c103, to: C103.lps, state: {design: {duty: {value: 1911.0, provenance: assumed, source: "scripts/balance.py: the 'degasser inlet flash' of US 9 744 475 B2's conventional design (1.163 x 10^6 kcal/h on 311 433 kg/h of solvent; no feed heater is named there, LP steam ASSUMED) per kg of this plant's solvent"}}}}
+  - {id: Q4, title: "Degasser reboiler (MP steam)", kind: energy, from: MPS.c103, to: C103.mps, state: {design: {duty: {value: 15064.7, provenance: assumed, source: "scripts/balance.py: US 9 744 475 B2's conventional degasser reboiler (9.168 x 10^6 kcal/h on 311 433 kg/h of solvent) per kg of this plant's solvent"}}}}
+  - {id: Q5, title: "Degasser top cooler (water condensed back, gas to K-101)", kind: energy, from: C103.cw, to: CW.c103, state: {design: {duty: {value: 5296.1, provenance: assumed, source: "scripts/balance.py: the degasser's energy balance"}}}}
+  - {id: Q6, title: "Acetylene wash partial condenser", kind: energy, from: C104.cw, to: CW.c104, state: {design: {duty: {value: 44.8, provenance: assumed, source: "scripts/balance.py: the energy balance of M-103 and C-104 (the diluting raffinate flashing into the side draw)"}}}}
+  - {id: Q7, title: "Lean solvent trim cooler E-107", kind: energy, from: E107.cw, to: CW.e107, state: {design: {duty: {value: 4879.8, provenance: assumed, source: "scripts/balance.py: S19 cooled to S20"}}}}
+  - {id: Q8, title: "Propyne column reboiler (LP steam)", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 1605.8, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q9"}}}}
+  - {id: Q9, title: "Propyne column condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 1403.7, provenance: assumed, source: "scripts/balance.py: a reflux of 1 kg per kg of feed (US 6 337 429 B1's column 160), condensed at the top's dew point"}}}}
+  - {id: Q10, title: "Butadiene column condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 3724.0, provenance: assumed, source: "scripts/balance.py: reflux 1.9 (US 6 337 429 B1's column 170), the distillate condensed at its bubble point"}}}}
+  - {id: P1, title: "Recycle-gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 1129.9, provenance: assumed, source: "scripts/balance.py: US 9 744 475 B2's conventional compressor (799.2 kW on 31 256 kg/h) per kg of this plant's recycle gas"}}}}
+  - {id: P2, title: "Solvent pumps (lean and rich solvent, wash water)", kind: energy, from: POWER.sol, to: C103.pw, state: {design: {duty: {value: 114.8, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: P3, title: "Pumps of the raffinate, the crude, the columns' reflux and the product", kind: energy, from: POWER.pur, to: C201.pw, state: {design: {duty: {value: 19.4, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

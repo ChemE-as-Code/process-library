@@ -1,0 +1,126 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# Concept stage: the main items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet).
+# Design pressure and temperature are ASSUMED concept values (D-011): the highest operating
+# value + 10 % (at least + 2 bar) and + 25 K. Duties and temperatures are the DWSIM run's for the
+# recovery section (D-012) and ASSUMED for the polymer-bearing steps (D-008, D-010). Sizes,
+# residence times, agitators and spares come at basic engineering. Carbon steel throughout
+# (hydrocarbon service, dry; the wet stripping section may need a corrosion allowance), ASSUMED.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- feed and polymerisation (block RXN)
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: Reactor feed drum (fresh butadiene and hexane, recycles of C-301)
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '450 kPa(a), 318 K, 50.8 t/h; holds 15 wt% butadiene in hexane (S5); the feed is dry (below 5 mg/kg water at the dryer outlet, ASSUMED). ASSUMED.'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Reactor feed pump
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '450 -> 700 kPa(a), 50.8 t/h; 9 kW (Q1, DWSIM). A spare at basic engineering. ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Polymerisation reactor cascade (stirred tanks in series, jacket and reflux cooling)'
+    UpperLimitDesignPressure: {value: 9, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '312 -> 373 K, 700/600 kPa(a), 98 % conversion of the butadiene, 15 wt% monomer in, about 13 wt% rubber out (S8); 815 kW to cooling water (Q2, core conversion duty from the assumed -73 MJ/kmol). Number, volume and agitators not sized (the residence time is not modelled, D-004). ASSUMED.'
+  # ---- finishing (block FIN)
+  - id: eq_x201
+    TagName: X-201
+    type: ProcessColumn
+    EquipmentDescription: 'Coagulation and steam stripping (two stripping vessels and a crumb slurry tank, lumped)'
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '120 kPa(a) top, about 372 K slurry; 22.4 t/h live LP steam, 3.0 kg per kg of butadiene (D-007); overhead 47.6 t/h (hexane 43.1 t/h, water 4.3 t/h). Hot slurry water is recirculated inside the unit (only the net purge is on the flowsheet). ASSUMED.'
+  - id: eq_v301
+    TagName: V-301
+    type: Filter
+    EquipmentDescription: Dewatering screen and expander extruder
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: '25.8 t/h slurry in, crumb at 12 wt% water out (8.5 t/h); 746 kW (Q9, ASSUMED 0.10 kWh/kg). ASSUMED.'
+  - id: eq_x301
+    TagName: X-301
+    type: Dryer
+    EquipmentDescription: Hot-air oven dryer (steam-heated closed air circuit)
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS
+    note: 'Crumb 8.5 t/h to rubber at 0.25 wt% water and 0.05 wt% hexane; 990 kW LP steam to the air heater (Q10), 150 kW fans (Q11); vent 1.0 t/h, mostly water (S26). ASSUMED.'
+  - id: eq_b401
+    TagName: B-401
+    type: Package
+    EquipmentDescription: Bale press, metal detector and wrapping (35 kg bales)
+    UpperLimitDesignPressure: {value: 0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 80, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '7.5 t/h of bales (about 214 bales/h); 75 kW (Q12, ASSUMED). ASSUMED.'
+  # ---- solvent and monomer recovery (block REC)
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: Stripper overhead condenser
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '348 -> 313 K at 120/110 kPa(a), 8.05 MW to cooling water (Q4, DWSIM). ASSUMED.'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: Decanter (water from hydrocarbon)
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '110 kPa(a), 313 K, 47.6 t/h; organic phase 43.3 t/h with about 0.01 wt% water, water phase 4.3 t/h (specified split, D-009). ASSUMED.'
+  - id: eq_v302
+    TagName: V-302
+    type: Vessel
+    EquipmentDescription: Solvent dryer (molecular sieve beds, regenerated)
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Removes the 4 kg/h of water dissolved in the organic phase (99.95 %); regeneration heat and gas not counted (D-010). ASSUMED.'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: Organic phase pump
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '110 -> 520 kPa(a), 43.2 t/h; 13 kW (Q5, DWSIM). A spare at basic engineering. ASSUMED.'
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: Column feed preheater (LP steam)
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '313 -> 373 K, 1.74 MW (Q13, DWSIM). No exchange with the bottoms is taken (a later heat-integration step, D-010). ASSUMED.'
+  - id: eq_c301
+    TagName: C-301
+    type: ProcessColumn
+    EquipmentDescription: Monomer column (butadiene overhead, dry hexane bottoms)
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '450/470 kPa(a); condenser 0.12 MW at 318 K, LP-steam reboiler 1.06 MW; reflux 5.6 (1.3 x the Underwood minimum 4.31), about 13 theoretical stages (DWSIM shortcut); distillate 173 kg/h (90 mol% butadiene) to M-101 (D-009). ASSUMED.'
+  - id: eq_e301
+    TagName: E-301
+    type: TubularHeatExchanger
+    EquipmentDescription: Recycle solvent cooler
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '390 -> 313 K, 2.68 MW to cooling water (Q8, DWSIM). ASSUMED.'

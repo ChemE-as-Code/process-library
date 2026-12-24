@@ -1,0 +1,22 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:FG,Flue gas from the NGCC heat recovery steam generator (power-generation-1 stack gas),operation,input,material,3.9274e+06,kg/h,17.5492,kg,given,free,S1
+feed:MEAF,"MEA make-up (ethanolamines-1, 99.7 wt%)",operation,input,material,358.006,kg/h,0.00159971,kg,assumed,"missing: linked to processes/ethanolamines-1 (lca/mappings.yaml): monoethanolamine 99.7 wt%, kg for kg",S20
+feed:NAOHF,Caustic soda 50 wt% (reclaimer),operation,input,material,15.5733,kg/h,6.95877e-05,kg,calculated,"missing: linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, by mass of the solution",S17
+feed:LPS,LP steam 400 kPa(a) (stripper reboiler),operation,input,energy,224998,kWh/h,1.00538,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml); connect to: LP steam from the NGCC's steam cycle (an extraction that lowers its power output, D-010) or a site boiler, per kWh of condensing heat",Q5
+feed:POWER,Electric power,operation,input,energy,30547.1,kWh/h,0.136497,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: the NGCC's own power or the grid of the (undecided) site country",P1 P2 P3 P4
+product:CO2P,"CO2 to the pipeline (dense phase, 15.3 MPa, 30 degC)",operation,output,material,223794,kg/h,1,kg,calculated,coproduct,S30
+product:TGAS,"Depleted flue gas to the stack (10 % of the CO2, ammonia, a trace of MEA)",operation,output,material,3.65699e+06,kg/h,16.3409,kg,calculated,emission,S7
+product:DCCW,Direct-contact cooler condensate to treatment,operation,output,material,38744.8,kg/h,0.173127,kg,calculated,"missing: linked in the Atlas LCI by the shared wastewater mapping (treatment by mass), a conservative screening link for a clean condensate (D-010)",S3
+product:WW,"Process condensate (water bleed, compressor knock-out, dryer water) to treatment",operation,output,material,7262.26,kg/h,0.0324506,kg,calculated,"missing: linked in the Atlas LCI by the shared wastewater mapping (treatment by mass), D-010",S31
+product:RW,"Reclaimer waste (degradation products, MEA, NaOH, water) to hazardous-waste incineration",operation,output,material,974.756,kg/h,0.00435559,kg,calculated,"missing: not mapped: the shared vocabulary has no hazardous-waste incineration entry with treatment: true (an Atlas gap, D-010); connect to: treatment of hazardous waste, hazardous waste incineration, per kg",S18
+product:CW,Cooling water return,operation,output,energy,349740,kWh/h,1.56278,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q1 Q2 Q3 Q6 Q7 Q8 Q9 Q10 Q11
+emission:AR,AR to the environment,operation,output,emission,48833.9,kg/h,0.218209,kg,calculated,free,S7
+emission:CO2,CO2 to the environment,operation,output,emission,24861.6,kg/h,0.111091,kg,calculated,free,S7
+emission:H2O,H2O to the environment,operation,output,emission,171710,kg/h,0.767267,kg,calculated,free,S7
+emission:HCOOH,HCOOH to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S7
+emission:MEA,MEA to the environment,operation,output,emission,0.0169097,kg/h,7.55592e-08,kg,calculated,"elementary:air, fossil",S7
+emission:N2,N2 to the environment,operation,output,emission,2.88041e+06,kg/h,12.8708,kg,calculated,free,S7
+emission:NAOH,NAOH to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S7
+emission:NH3,NH3 to the environment,operation,output,emission,64.6424,kg/h,0.000288848,kg,calculated,"elementary:air, fossil",S7
+emission:O2,O2 to the environment,operation,output,emission,531107,kg/h,2.37319,kg,calculated,free,S7
+consumable:teg,Triethylene glycol make-up of the TEG dryer DR-401,operation,input,material,223.28,kg/h,0.000997702,kg,assumed,missing: linked to processes/ethylene-glycol-1's product:TEG (lca/mappings.yaml); the spent TEG to disposal is not counted,

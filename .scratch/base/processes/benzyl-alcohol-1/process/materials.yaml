@@ -1,0 +1,43 @@
+# Components and templates of benzyl-alcohol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula, the values the Tier 0 dataset used),
+# normal_boiling_point in K at 101.325 kPa, melting_point in K.
+#
+# Property sources (DESIGN.md source register SRC-6), single values with the package named, not
+# open data (library ADR 0037); no table copied:
+# - normal boiling and melting points: chemicals 1.5.2 (CRC organic table as packaged; toluene's
+#   and water's boiling points from the HEOS reference equations packaged there);
+# - liquid_heat_capacity, kJ/(kmol K), at 360 K, the middle of the 298-418 K the plant spans:
+#   thermo 0.6.1 methods DADGOSTAR_SHAW (benzyl chloride 205.2, benzyl alcohol 204.9, a
+#   correlation), ZABRANSKY_SPLINE_SAT (dibenzyl ether 348.9), HEOS_FIT (toluene 176.4, water
+#   75.7). Their spread over 298-418 K is about +-10 %: the duties propagate writes carry that.
+# - The dissolved salts carry almost no heat capacity of their own (1 kJ/(kmol K), ASSUMED; the
+#   schema needs a positive value): their apparent molar
+#   heat capacities in water are small or negative (NaCl(aq) at infinite dilution -90 J/(mol K)
+#   from the CRC aqueous-ion values packaged in chemicals 1.5.2: Na+ 46.4, Cl- -136.4), so the
+#   brine is counted at the heat capacity of its water, about 3.8 kJ/(kg K) for the spent brine.
+# - CO2 is dissolved in the organic phase at the column's pressure and leaves as gas at the
+#   degassing (D-006): it is given its ideal-gas heat capacity near 360 K (about 40 kJ/(kmol K),
+#   chemicals 1.5.2, Poling et al. polynomial as packaged), ASSUMED for the dissolved gas.
+# Benzaldehyde (at most 0.03 wt% in the product, SRC-1) and the impurities of commercial benzyl
+# chloride (benzal chloride, chlorotoluenes) are not modelled (D-003, D-004).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: BCL, name: Benzyl chloride, formula: C7H7Cl, cas: 100-44-7, molar_mass: 126.583, normal_boiling_point: 447.15, melting_point: 230.15, liquid_heat_capacity: 205.2}
+  - {id: BNOH, name: Benzyl alcohol, formula: C7H8O, cas: 100-51-6, molar_mass: 108.140, normal_boiling_point: 478.45, melting_point: 258.15, liquid_heat_capacity: 204.9}
+  - {id: DBE, name: Dibenzyl ether, formula: C14H14O, cas: 103-50-4, molar_mass: 198.265, normal_boiling_point: 571.15, melting_point: 276.75, liquid_heat_capacity: 348.9}
+  - {id: TOL, name: Toluene (inert solvent), formula: C7H8, cas: 108-88-3, molar_mass: 92.141, normal_boiling_point: 383.75, melting_point: 179.2, liquid_heat_capacity: 176.4}
+  - {id: NA2CO3, name: Sodium carbonate (dissolved), formula: Na2CO3, cas: 497-19-8, molar_mass: 105.988, liquid_heat_capacity: 1.0}
+  - {id: NACL, name: Sodium chloride (dissolved), formula: NaCl, cas: 7647-14-5, molar_mass: 58.440, liquid_heat_capacity: 1.0}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009, liquid_heat_capacity: 40.0}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15, liquid_heat_capacity: 75.7}
+templates:
+  - id: liq
+    title: Process liquids (organic phase, soda solution, brine, product) with the dissolved CO2
+    components: [BCL, BNOH, DBE, TOL, NA2CO3, NACL, CO2, H2O]
+# property_method is a placeholder: no benchmarked package of core covers these liquids (an
+# aromatic organic phase with water and a sodium chloride and carbonate brine; limit L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

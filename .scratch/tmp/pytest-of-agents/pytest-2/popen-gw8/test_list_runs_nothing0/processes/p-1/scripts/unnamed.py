@@ -1,0 +1,2 @@
+# check-script:
+print('ok')

@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:b26b14b87301e4a585bbb12f622294c3b7be526102396ca1c49f838272919958
+# cheme-derived-from: process/flowsheet.yaml sha256:1327ad571f71ea9fb1ba81f310ec92020884fef9e96c4bdd0e9f4a6609b940e5
+# cheme-derived-from: process/materials.yaml sha256:74d9d05360f9adede3ebe503d3efbef51d03e17ae7614db7a1f530263b769d4d
+#
+# The header of process/simulation.yaml:
+# Step specifications for core's energy checks. Schema: `cheme schema process-simulation`.
+# Only the energy modes are declared: R-101 is an adiabatic fixed bed (DESIGN.md D-005) and the
+# flash stripper C-102 has no reboiler, its split set so that it closes on the feed's own heat
+# (D-006); no simulator is run for this flowsheet (no property package of core covers hydrogen,
+# ammonia, water and the amines, L-2).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 6.76 t/h of fresh MEA, about 50 kt/a of ethyleneamines formed in 8000 h; 10 mol NH3 per mol MEA, 4 mol% H2, 443 K and 12.6 MPa(a) at the bed, 44 % MEA conversion per pass (US 5 750 790 A, Example 41; D-002, D-004, D-005)'
+    default: true
+
+specs:
+  R101: {}
+  C102: {}

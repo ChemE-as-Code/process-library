@@ -1,0 +1,156 @@
+# Goal and scope of the pentaerythritol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of technical pentaerythritol from the design case of
+# process/flowsheet.yaml. This study links no background, so every feed, utility and waste
+# carries `missing:` with the activity it should connect to, never zero. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the formalin, the acetaldehyde, the caustic
+# soda and the formic acid to their library producers, the LP steam as heat and the process
+# water; the shared lci/mappings.yaml links electricity, cooling water and the wastewater. The
+# two streams to incineration and the activated carbon stay gaps.
+#
+# Two products (pentaerythritol and sodium formate) from one reaction: mass allocation (D-011),
+# recorded below with its deviation from the library hierarchy. Sodium formate is a co-product
+# of the allocation, never an output linked to a supply (ADR 0042).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of technical pentaerythritol (about 96 wt%
+  monopentaerythritol, the rest mainly dipentaerythritol) made from acetaldehyde and formaldehyde
+  with sodium hydroxide, with sodium formate as co-product, at the concept stage: which raw
+  materials, utilities and wastes the plant exchanges per kg of pentaerythritol, as the
+  foreground for a cradle-to-gate study with the library's formaldehyde, acetaldehyde, caustic
+  soda and formic acid producers.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of technical pentaerythritol (96.2 wt% monopentaerythritol, 3.6 wt% dipentaerythritol) at the plant gate, dry, stream S25 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Aldol additions and crossed Cannizzaro reaction of acetaldehyde with 6.0 mol formaldehyde and 1.20 mol NaOH per mol in water (15 wt% formaldehyde) in a cooled stirred cascade at 312 to 323 K, formic acid neutralisation, dealdehyding column with the formaldehyde recycled, two-effect evaporator heated by the column overhead, crude crystallisation at 308 K, dissolution, activated-carbon treatment and recrystallisation at 343 K, sodium formate by evaporative crystallisation of the mother liquor with a 10 % purge, steam-heated dryers; 20 kt/a of technical pentaerythritol in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [PROD, NAFP]
+  source: >-
+    D-011: mass allocation between technical pentaerythritol and sodium formate (58.9 and 41.1 %
+    of the product mass). Both come from one reaction in fixed proportion (one formate per
+    pentaerythritol in the main reaction, the rest from the Cannizzaro side reaction and the
+    neutralisation), so the reaction and its feeds cannot be subdivided; only the formate
+    evaporator-crystalliser and its dryer serve the formate alone, a small share of the plant's
+    steam that is not split off here.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of pentaerythritol and sodium formate were sourced in this
+    work (open input, DESIGN.md D-011); technical sodium formate is a lower-value salt, so an
+    economic allocation would very likely put a larger share on pentaerythritol than mass does.
+    The ratio of the two prices per kg is nonetheless likely below the WBCSD threshold of 5 (both
+    are bulk chemicals of the same order of price; an estimate, not a sourced price), in which
+    case the rule itself gives mass. Mass is used until open prices are sourced.
+flows:
+  # --- raw materials
+  - key: feed:FA
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt%, kg of solution for kg"
+    source: "flowsheet stream S1, 2.229 kg of formalin 50 wt% per kg of pentaerythritol before allocation (1.114 kg formaldehyde), D-003, D-004"
+  - key: feed:ACH
+    missing: "linked to processes/acetaldehyde-1 (lca/mappings.yaml): acetaldehyde 99.9 wt%, kg for kg"
+    source: "flowsheet stream S2, 0.363 kg per kg of pentaerythritol before allocation (D-003)"
+  - key: feed:NAOH
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, kg of solution for kg"
+    source: "flowsheet stream S3, 0.791 kg of caustic soda 50 wt% per kg of pentaerythritol before allocation (1.20 mol NaOH per mol acetaldehyde, D-004)"
+  - key: feed:FAC
+    missing: "linked to processes/formic-acid-1 (lca/mappings.yaml): formic acid 85 wt%, kg of solution for kg"
+    source: "flowsheet stream S8, 0.0156 kg per kg of pentaerythritol before allocation (D-005)"
+  - key: feed:PW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: process water of the site's water treatment, per kg"
+    source: "flowsheet streams S4 (dilution, 1.951 kg/kg) and S19 (dissolving, 2.114 kg/kg), 4.064 kg per kg of pentaerythritol (D-004, D-006)"
+    notes: "Condensate reuse for the dilution and the dissolving water (a zero-liquid-discharge plant reuses its treated effluent) is not modelled; with it most of this water and of the wastewater would fall away (D-010)."
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (150 kW) and P2 (450 kW), 0.24 kWh per kg of pentaerythritol, ASSUMED allowances (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (dealdehyding column 8987 kW), Q7 (dissolver 577 kW), Q9 (product dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.75 kWh (17.1 GJ/t) per kg of pentaerythritol before allocation (D-008)"
+    notes: "A concept estimate on ASSUMED steam economies (the column, at 250 kPa(a), drives a two-effect evaporator at 1.8 with its overhead; the formate evaporator is a single effect; dryer efficiency 0.65); no open plant figure for the steam of a pentaerythritol plant was found (D-008, D-012)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 5.2 kWh per kg of pentaerythritol (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the evaporator condensates (water with about 0.4 wt% formaldehyde and traces of methanol and formic acid)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet streams S15 and S27, 5.42 kg per kg of pentaerythritol (D-006, D-010)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration (or burning as boiler co-fuel) of the mother-liquor purge: water, polyols, formals and sodium formate"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: treatment of an aqueous organic residue with sodium salts, hazardous-waste incineration, per kg"
+    source: "flowsheet stream S31, 0.132 kg per kg of pentaerythritol (10 % purge of the formate mother liquor, ASSUMED, D-006)"
+  - key: product:MEOHP
+    treatment: {kind: waste, route: "incineration (or burning as boiler co-fuel) of the methanol-rich distillate"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: treatment of a spent solvent (methanol, formaldehyde, water) by incineration, per kg"
+    source: "flowsheet stream S13, 0.079 kg per kg of pentaerythritol (D-006)"
+  - key: product:VENT
+    free: true
+    source: >-
+      Dryer exhausts to atmosphere, streams S26 and S33: 0.131 kg of water vapour per kg of
+      pentaerythritol before allocation, a release of water without burden. Its traces of
+      formaldehyde and formic acid (0.009 kg/h each, about 7 mg per kg of product together) are
+      cut off with the stream (cutoff: dryer-traces, D-010).
+
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+
+consumables:
+  - id: activated-carbon
+    title: Activated carbon for the decolourisation (F-402)
+    unit: t
+    per_year: 18
+    missing: "no background chosen: production of activated carbon, per kg"
+    uncertainty: {gsd2: 2.0, source: "one plant's spent-carbon figures, used for consumption"}
+    source: "0.9 kg per t of pentaerythritol: the spent carbon of the Cuddalore plant in its public environmental clearance (2022), 7.78 t/a at 730 t per month (0.89 kg/t) and 16 t/a at 1500 t per month (0.89 kg/t), taken as the carbon used; x 20 000 t/a"
+    disposal: {kind: waste, route: "spent carbon to a waste-processing agency or co-processing in a cement kiln (as the clearance names)", missing: "no background chosen for spent activated carbon treatment", source: "public environmental clearance of the Cuddalore plant (2022), hazardous waste table"}
+
+# Left out, with their amounts (D-010).
+cutoff:
+  - id: dryer-traces
+    title: Formaldehyde and formic acid traces in the dryer exhausts
+    direction: output
+    unit: kg
+    per_year: 144
+    reason: "0.009 kg/h of formaldehyde and 0.009 kg/h of formic acid in the product dryer's exhaust (stream S26, core's balance) x 8000 h: about 7 mg per kg of product, far below 1 % of the product mass; a dryer scrubber would take them (not modelled)"
+    source: "process/flowsheet.yaml stream S26"
+
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of acetaldehyde, formaldehyde and methanol from the feed, reactor and column systems are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The acetaldehyde, formalin and methanol-distillate tanks are vented to a scrubber or the boiler in practice (ASSUMED); their breathing losses are not estimated (D-010)."}
+  - {id: vacuum-vents, method: non-routine, reason: "The vacuum systems' exhaust of the evaporator and the crude crystalliser (air leaked in, water, formaldehyde traces) is not modelled (D-010)."}
+  - {id: dryer-dust, method: non-routine, reason: "Pentaerythritol and sodium formate dust after the dryers' cyclones and scrubbers is not estimated (D-010)."}
+
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "feed mixing, the reactor cascade, the neutraliser, the dealdehyding and methanol columns with the formaldehyde recycle, the two-effect evaporator, the crude crystalliser and centrifuge, the dissolver and heater, the carbon treatment, the recrystalliser and centrifuge, the product dryer, the formate evaporator-crystalliser, its centrifuge and dryer, and the mother-liquor recycle with its purge"
+      - "the process duties of LP steam and cooling water, and the process drives as ASSUMED allowances"
+    excluded:
+      - "The LP steam is a concept estimate, not a plant figure: 17.1 GJ/t of pentaerythritol before allocation, three quarters of it the dealdehyding column's reboiler, on ASSUMED steam economies and without heats of solution and crystallisation (D-008, D-012, L-2). No open plant figure was found to compare with."
+      - "The electricity is an ASSUMED allowance of 600 kW for the drives (0.24 kWh/kg); the cooling water's pumps and fans are in the linked cooling-water service (D-008)."
+      - "Condensate and treated-effluent reuse (zero liquid discharge) is not modelled: the process water and the wastewater are upper values (D-010)."
+      - "Fugitive, storage, vacuum-vent and dryer-dust emissions (emission_exclusions, D-010)."
+    cutoff: "no flow is cut off by mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1422, unreviewed"

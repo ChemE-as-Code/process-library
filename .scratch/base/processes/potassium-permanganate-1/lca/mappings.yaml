@@ -1,0 +1,32 @@
+# potassium-permanganate-1's own exchange overrides for the Atlas LCI build (build_lci.py,
+# ADR 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange
+# keys (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml,
+# gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Only the unit conventions of the utilities are set here (steam and fired heat counted as heat
+# delivered in kWh, demineralised water by mass), as the other case processes do. The raw
+# materials and wastes stay UNMAPPED on purpose: each is a reported
+# gap of the build (ADR 0022), never 0. What each should connect to is in lca/lca.yaml
+# (`missing:`) and DESIGN.md D-011:
+#   feed:ORE      manganese ore concentrate (~78 wt% MnO2), no shared entry yet
+#   feed:KOH      potassium hydroxide 50 wt% solution (KCl electrolysis), no shared entry yet
+#   feed:LIME     hydrated lime: now the Atlas producer hydrated-lime-1 at its Ca(OH)2 content (below)
+#   product:RESIDUE  alkaline Mn-bearing mineral residue to landfill; `inert-waste-landfill` is
+#                 not assumed because the residue holds manganate traces (a residual-material
+#                 landfill may be needed): left open
+#   product:PURGE alkaline Mn(VI/VII) effluent; the average municipal treatment behind
+#                 `wastewater` does not represent Mn reduction and neutralisation: left open
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the leach, the KOH evaporator and the dryer, counted as heat delivered (kWh, condensate returned)"}
+  "feed:FUEL": {use: heat-natural-gas, source: "indirect natural gas firing of the roaster, counted as heat absorbed (kWh); combustion emissions in the background"}
+  "feed:PW": {use: water, chemical: water, source: "demineralised process water to the leach, by mass"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:RESIDUE": {use: inert-waste-landfill, source: "washed mineral leach residue to landfill; ASSUMED inert (ADR 0054)"}
+  "feed:LIME": {dataset: {path: processes/hydrated-lime-1/lca/dataset.yaml, product: "product:hydrated-lime"}, content: {component: CAOH2, fraction: 0.969028}, source: "the Atlas producer hydrated-lime-1 (Tier 2, EU atmospheric hydration of lime-1 quicklime), at its Ca(OH)2 content: this exchange counts pure Ca(OH)2 (dataset composition CaOH2 1.0), hydrated-lime-1's product is dry hydrated lime with 96.9 wt% Ca(OH)2 (CAOH2 0.969028 in its dataset's composition), so the build links 1/0.969028 = 1.032 kg of hydrated lime per kg of Ca(OH)2 (`content`, ADR 0043; process-library#1617, hydrated-lime-1 DESIGN.md D-013); an EU producer for a GLO consumer"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "feed:ORE": {use: manganese-ore, source: "manganese ore concentrate, about 78 wt% MnO2, by its contained manganese (ASSUMED, an upper bound)"}
+  "feed:KOH": {use: potassium-hydroxide-50, source: "potassium hydroxide make-up 50 wt% counted by mass of the solution (proxy potassium-hydroxide-50)"}

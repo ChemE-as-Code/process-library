@@ -1,0 +1,469 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Benzyl chloride by continuous photochlorination of toluene, 30 kt/a (D-001, D-002). Where the
+# values come from:
+# - the feeds' compositions are the library producers' products (btx-1's toluene, chlor-alkali-1's
+#   dry chlorine with its oxygen, D-003); their flows are solved by core's design specifications
+#   (`specs:`, core ADR 0070): the fresh toluene for 30 kt/a of benzyl chloride, the chlorine for
+#   the crude's 45 wt% benzyl chloride (the chlorination depth of CN 107473931 A, SRC-2), the
+#   absorber water for 32 wt% hydrochloric acid;
+# - R101 converts all the chlorine with the selectivities of process/reactions.yaml (D-004);
+#   the separators' splits (`recovery:`) are ASSUMED design specifications (D-005 to D-007): V101's
+#   toluene to the gas from toluene's vapour pressure at the vent condenser's 258 K
+#   (scripts/balance.py checks it), the columns' splits inside the purities CN 101219927 A states;
+# - the recycle toluene is torn (S10, core ADR 0060) and solved together with the specifications
+#   by `cheme process propagate --fill`, which writes every flow and composition but the feeds'
+#   compositions;
+# - temperatures and pressures are ASSUMED design values (D-005 to D-007), the columns' at the
+#   bubble points of their compositions (thermo 0.6.1, Raoult's law, D-007);
+# - R101's duty Q1 is written by propagate from the heats of reaction of process/reactions.yaml,
+#   the streams' sensible heat and the lamps' power P1 (core ADR 0059); every other duty and power
+#   comes from scripts/balance.py (D-008), which reads the propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Benzyl chloride by continuous photochlorination of toluene (30 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 30 kt/a benzyl chloride (3.75 t/h in 8000 h), the chlorination depth of CN 107473931 A (D-002, D-004)"
+    default: true
+    capacity: 3.75 t/h benzyl chloride
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 0.5, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 4230, unit: kg/h, basis: mass_fraction, composition: {TOL: 0.9991, BNCL: 0.0009}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 3000}
+    target: {stream: S12, component: BNCL, quantity: annual, value: 30000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 30 kt/a of benzyl chloride in 8000 h, ASSUMED normalisation basis"
+  - id: depth
+    vary: {stream: S2, initial: 2520}
+    target: {stream: S6, component: BNCL, quantity: fraction, basis: mass, value: 0.45}
+    provenance: given
+    source: "CN 107473931 A (SRC-2): chlorination depth benzyl chloride : benzal chloride : benzotrichloride = 45 : 4.5 : 0.45, read as wt% of the chlorinated liquid (D-004)"
+  - id: acid
+    vary: {stream: S7, initial: 2730}
+    target: {stream: S8, component: HCL, quantity: fraction, basis: mass, value: 0.32}
+    provenance: assumed
+    source: "D-006: hydrochloric acid of 32 wt%, the merchant grade chlor-alkali-1 buys (feed:HCL), ASSUMED product grade"
+
+feeds:
+  - {id: TOL, title: "Toluene (btx-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CL2, title: "Dry chlorine gas (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water for the HCl absorber", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: dis, direction: out, kind: energy}
+products:
+  - {id: BNCLP, title: Benzyl chloride to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: HCLAQ, title: "Hydrochloric acid 32 wt% (co-product)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: "Crude benzal chloride (co-product: benzal chloride with benzotrichloride)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Absorber tail gas to the site vent scrubber and thermal oxidiser, category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: a101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+  - id: BRINE
+    title: Brine return (refrigeration of the vent condenser)
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 253.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 258.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008: the vent gas leaves at 258.15 K, 5 K above the brine supply"}
+    ports:
+      - {id: v101, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Photochlorination with reflux and vent condensers
+    class: ReactingChemicals
+    ports:
+      - {id: tol, direction: in}
+      - {id: cl2, direction: in}
+      - {id: rec, direction: in}
+      - {id: gas, direction: out}
+      - {id: crude, direction: out}
+      - {id: lamp, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: brine, direction: out, kind: energy}
+  - id: HCL
+    title: HCl absorption to hydrochloric acid
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: acid, direction: out}
+      - {id: vent, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: DIS
+    title: Vacuum distillation (toluene column, benzyl chloride column)
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: rec, direction: out}
+      - {id: product, direction: out}
+      - {id: heavy, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- chlorination (D-004, D-005)
+  - id: M101
+    block: RXN
+    title: Fresh toluene into the recycle toluene
+    class: Mixing
+    ports:
+      - {id: tol, direction: in, delegates: tol}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Photochlorinators (glass-lined stirred cascade with mercury immersion lamps)
+    class: ReactingChemicals
+    reactions: [BNCL, BZCL2, BTC]
+    reactor: conversion
+    selectivity: {key: CL2, conversion: 1.0, products: {BNCL: 0.849872, BZCL2: 0.066808, BTC: 0.005504}, provenance: given, source: "CN 107473931 A (SRC-2): chlorination depth 45 : 4.5 : 0.45 (benzyl chloride : benzal chloride : benzotrichloride), converted to kmol per kmol of chlorine in process/reactions.yaml; all the chlorine reacts (D-004, ASSUMED)"}
+    # Q1: the heat of the chlorinations and the lamps, less the warming of the feeds, to cooling
+    # water through the jackets, the loop coolers and the reflux condensers (D-005, D-008)
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cl2, direction: in, delegates: cl2}
+      - {id: out, direction: out}
+      - {id: lamp, direction: in, kind: energy, delegates: lamp}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V101
+    block: RXN
+    title: Vent condenser on brine and crude degassing
+    class: Separating
+    recovery:
+      outlets:
+        gas: {HCL: 1.0, O2: 1.0, CL2: 1.0, TOL: 0.002369}
+      provenance: assumed
+      source: "D-005: all the HCl and oxygen to the gas (the crude degassed), the toluene that saturates the gas at the vent condenser's 258.15 K and 110 kPa(a) (toluene's vapour pressure 0.327 kPa, thermo 0.6.1; scripts/balance.py checks the share), the chlorinated toluenes condensed (below 0.01 kPa at 258 K)"
+    links: [{target: equipment, ref: E-101}, {target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: crude}
+      - {id: brine, direction: out, kind: energy, delegates: brine}
+  # ---------------------------------------------------------------- HCl absorption (D-006)
+  - id: A101
+    block: HCL
+    title: Falling-film HCl absorber with tail scrubber
+    class: Absorbing
+    recovery:
+      outlets:
+        acid: {HCL: 0.9995, H2O: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED 99.95 % of the HCl absorbed in the falling film and its tail column; the oxygen and the toluene leave with the tail gas (their solution in the acid not modelled)"
+    links: [{target: equipment, ref: A-101}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: water, direction: in, delegates: water}
+      - {id: acid, direction: out, delegates: acid}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- distillation (D-007)
+  - id: C201
+    block: DIS
+    title: Toluene column (15 kPa(a), packed)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 0.999, BNCL: 0.001}
+      provenance: assumed
+      source: "D-007: ASSUMED split; recycle toluene above 99.8 wt% (CN 101219927 A: above 98 %) at 15 kPa(a) (CN 107473931 A: -0.086 MPa(g)); relative volatility toluene/benzyl chloride 8 to 15 (thermo 0.6.1)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Benzyl chloride column (5 kPa(a), packed)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 1.0, BNCL: 0.99, BZCL2: 0.003}
+      provenance: assumed
+      source: "D-007: ASSUMED split; benzyl chloride overhead above 99.5 wt% (CN 101219927 A, CN 107473931 A) at 5 kPa(a) (CN 107473931 A: -0.096 MPa(g)); 1 % of the benzyl chloride left in the heavies; relative volatility benzyl chloride/benzal chloride 2.34 (thermo 0.6.1)"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: product}
+      - {id: bot, direction: out, delegates: heavy}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+
+streams:
+  - id: S1
+    title: Fresh toluene
+    from: TOL.out
+    to: M101.tol
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: pumped from storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {TOL: 1.0}, provenance: assumed, source: "D-003: btx-1's toluene, taken as pure (its impurities not stated)"}
+        flow: {value: 3006.07, provenance: calculated, source: 'cheme process propagate: spec rate (S12 BNCL t/a 30000)', fingerprint: 0fbae2af16cd7c24}
+  - id: S2
+    title: Dry chlorine gas
+    from: CL2.out
+    to: R101.cl2
+    template: chlorine
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: chlor-alkali-1's product at 40 C"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's product at 400 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {CL2: 0.991881, O2: 0.008119}, provenance: assumed, source: "D-003: chlor-alkali-1's product CL2 (stream S42), 99.19 wt% chlorine, the rest oxygen"}
+        flow: {value: 2516.83, provenance: calculated, source: 'cheme process propagate: spec depth (S6 BNCL mass fraction 0.45)', fingerprint: 0fbae2af16cd7c24}
+  - id: S3
+    title: Toluene to the chlorinators
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 315.52, provenance: assumed, source: "scripts/balance.py: the fresh toluene S1 and the recycle S10 mixed adiabatically (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 7223.25, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S10', fingerprint: 8c8e40611076afa6}
+        composition: {basis: mole_fraction, values: {TOL: 0.999618, BNCL: 0.000382154, BZCL2: 0.0, BTC: 0.0, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S10', fingerprint: 2b5b10032023aec4}
+  - id: S4
+    title: Chlorinator effluent (crude with HCl gas)
+    from: R101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-005: 90 C, inside the 65-100 C of SRC-3"}
+        pressure: {value: 115, provenance: assumed, source: "D-005: slight overpressure for the HCl to flow to the absorber"}
+        flow: {value: 9740.08, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S3', fingerprint: fd09565da690d3b9}
+        composition: {basis: mole_fraction, values: {CL2: 0.0, O2: 0.00559049, TOL: 0.401661, BNCL: 0.262223, BZCL2: 0.0205926, BTC: 0.00169653, HCL: 0.308236}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S3', fingerprint: 778ed0aae05d76ed}
+  - id: S5
+    title: HCl gas to the absorber
+    from: V101.gas
+    to: A101.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 258.15, provenance: assumed, source: "D-005: the vent condenser's outlet, 5 K above the brine"}
+        pressure: {value: 110, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 1314.14, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 93fb315096a75eba}
+        composition: {basis: mole_fraction, values: {TOL: 0.00302288, BNCL: 0.0, BZCL2: 0.0, BTC: 0.0, HCL: 0.979217, CL2: 0.0, O2: 0.0177601}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 93fb315096a75eba}
+  - id: S6
+    title: Degassed crude to the toluene column
+    from: V101.liq
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-005: the chlorinators' temperature"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 8425.94, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 93fb315096a75eba}
+        composition: {basis: mole_fraction, values: {TOL: 0.584788, BNCL: 0.382684, BZCL2: 0.0300525, BTC: 0.00247589, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 93fb315096a75eba}
+  - id: S7
+    title: Demineralised water to the absorber
+    from: DMW.out
+    to: A101.water
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 2726.48, provenance: calculated, source: 'cheme process propagate: spec acid (S8 HCL mass fraction 0.32)', fingerprint: 0fbae2af16cd7c24}
+  - id: S8
+    title: Hydrochloric acid 32 wt% to storage
+    from: A101.acid
+    to: HCLAQ.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the falling film's acid outlet on cooling water"}
+        pressure: {value: 105, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4009.53, provenance: calculated, source: 'cheme process propagate: separator A101 from S5 S7', fingerprint: 36ddc9842aa4882b}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BNCL: 0.0, BZCL2: 0.0, BTC: 0.0, HCL: 0.188662, CL2: 0.0, O2: 0.0, H2O: 0.811338}, provenance: calculated, source: 'cheme process propagate: separator A101 from S5 S7', fingerprint: 36ddc9842aa4882b}
+  - id: S9
+    title: Absorber tail gas
+    from: A101.vent
+    to: VENT.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006: the tail column's top on the cold water feed"}
+        pressure: {value: 103, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 31.0913, provenance: calculated, source: 'cheme process propagate: separator A101 from S5 S7', fingerprint: 36ddc9842aa4882b}
+        composition: {basis: mole_fraction, values: {TOL: 0.142102, BNCL: 0.0, BZCL2: 0.0, BTC: 0.0, HCL: 0.0230159, CL2: 0.0, O2: 0.834882, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S5 S7', fingerprint: 36ddc9842aa4882b}
+  - id: S10
+    title: Recycle toluene
+    from: C201.top
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 327.91, provenance: assumed, source: "D-007: bubble point of toluene at 15 kPa(a), thermo 0.6.1; returned without subcooling"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4217.18, provenance: calculated, source: 'cheme process propagate: recycle C201 from S6 (tear, broyden)', fingerprint: 42764f5ee785f4e1}
+        composition: {basis: mole_fraction, values: {TOL: 0.999345, BNCL: 0.000654625, BZCL2: 0.0, BTC: 0.0, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S6 (tear, broyden)', fingerprint: 42764f5ee785f4e1}
+  - id: S11
+    title: Toluene column bottoms to the benzyl chloride column
+    from: C201.bot
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 394.74, provenance: assumed, source: "D-007: bubble point at 17 kPa(a), Raoult's law with thermo 0.6.1 vapour pressures"}
+        pressure: {value: 17, provenance: assumed, source: "D-007: C-201's bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4208.76, provenance: calculated, source: 'cheme process propagate: separator C201 from S6', fingerprint: 9627bdbfed8fa76e}
+        composition: {basis: mole_fraction, values: {TOL: 0.00140772, BNCL: 0.920289, BZCL2: 0.0723434, BTC: 0.00596005, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S6', fingerprint: 9627bdbfed8fa76e}
+  - id: S12
+    title: Benzyl chloride product to storage
+    from: C202.top
+    to: BNCLP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed at 362.0 K (5 kPa(a)) and cooled to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 3755.36, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: 94bc480a5bec27d3}
+        composition: {basis: mole_fraction, values: {TOL: 0.00154235, BNCL: 0.99822, BZCL2: 0.000237786, BTC: 0.0, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: 94bc480a5bec27d3}
+  - id: S13
+    title: Crude benzal chloride (column bottoms)
+    from: C202.bot
+    to: HEAVY.in
+    template: process
+    state:
+      design:
+        temperature: {value: 387.34, provenance: assumed, source: "D-007: bubble point at 6.5 kPa(a), Raoult's law with thermo 0.6.1 vapour pressures; to the heavies tank without a cooler (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 453.405, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: 94bc480a5bec27d3}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BNCL: 0.10543, BZCL2: 0.826291, BTC: 0.0682793, HCL: 0.0, CL2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: 94bc480a5bec27d3}
+  # ---------------------------------------------------------------- energy streams
+  - id: P1
+    title: Mercury immersion lamps of R-101
+    kind: energy
+    from: POWER.r101
+    to: R101.lamp
+    state:
+      design:
+        duty: {value: 61.2, provenance: assumed, source: "scripts/balance.py: lamp power scaled on the chlorine converted from US 3 816 287 A's cascade, 1.74 kWh per kmol of chlorine (D-005, D-008)"}
+  - id: Q1
+    title: R-101 cooling (jackets, loop coolers and reflux condensers)
+    kind: energy
+    from: R101.cw
+    to: CW.r101
+    state:
+      design:
+        duty: {value: 1186.09, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S2 S3 S4', fingerprint: bac3f6b237b63d08}
+  - id: Q2
+    title: Vent condenser E-101 on brine
+    kind: energy
+    from: V101.brine
+    to: BRINE.v101
+    state:
+      design:
+        duty: {value: 40.3, provenance: assumed, source: "scripts/balance.py: the HCl gas cooled from the reflux condensers' 308 K to 258 K and its toluene condensed to saturation (D-005, D-008)"}
+  - id: Q3
+    title: HCl absorber A-101 cooling
+    kind: energy
+    from: A101.cw
+    to: CW.a101
+    state:
+      design:
+        duty: {value: 548.3, provenance: assumed, source: "scripts/balance.py: the HCl's integral heat of solution to 32 wt% acid (-61.56 kJ/mol, NBS tables, SRC-9) and the streams' sensible heat (D-006, D-008)"}
+  - id: Q4
+    title: C-201 reboiler
+    kind: energy
+    from: LPS.c201
+    to: C201.reb
+    state:
+      design:
+        duty: {value: 539.1, provenance: assumed, source: "scripts/balance.py: the column's energy balance at R = 1.3 Rmin (Underwood, relative volatility 11.1) (D-007, D-008)"}
+  - id: Q5
+    title: C-201 condenser
+    kind: energy
+    from: C201.cond
+    to: CW.c201
+    state:
+      design:
+        duty: {value: 559.5, provenance: assumed, source: "scripts/balance.py: the top vapour (R + 1) D condensed at 327.9 K (D-007, D-008)"}
+  - id: Q6
+    title: C-202 reboiler
+    kind: energy
+    from: LPS.c202
+    to: C202.reb
+    state:
+      design:
+        duty: {value: 718.1, provenance: assumed, source: "scripts/balance.py: the column's energy balance at R = 1.3 Rmin (Underwood, relative volatility 2.34) (D-007, D-008)"}
+  - id: Q7
+    title: C-202 condenser and product cooler
+    kind: energy
+    from: C202.cond
+    to: CW.c202
+    state:
+      design:
+        duty: {value: 858.2, provenance: assumed, source: "scripts/balance.py: the top vapour (R + 1) D condensed at 362.0 K and the product cooled to 313.15 K (D-007, D-008)"}
+  - id: P2
+    title: Vacuum pumps and liquid pumps
+    kind: energy
+    from: POWER.dis
+    to: C202.pw
+    state:
+      design:
+        duty: {value: 33.8, provenance: assumed, source: "scripts/balance.py: two vacuum pumps of 15 kW (ASSUMED) and the liquid pumps (D-008)"}

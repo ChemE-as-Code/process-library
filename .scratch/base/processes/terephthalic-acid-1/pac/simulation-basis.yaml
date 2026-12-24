@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:934171b0bd031bae62e91455b0e0e066cf26e9a0bbdc1ba67f8d46ab9f32873a
+# cheme-derived-from: process/flowsheet.yaml sha256:e57d8c773164bb110df4ad922304fa6fe08b7646fd91bbd14082b1b856f62b52
+# cheme-derived-from: process/materials.yaml sha256:aa9bfe8e87d8ace1574b864c2bae5aa957eb7ed63e3d893fd5ba84a5f9e0abce
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for the oxidation liquor (acetic
+# acid, water, aromatic acids, metal bromides) or hot aqueous terephthalic acid (DESIGN.md L-2).
+# This file only records the energy mode of two steps (D-007): the catalytic oxidiser R102 is
+# adiabatic (its preheat S25 is solved by scripts/balance.py so that the outlet reaches 673 K);
+# the caustic scrubber R103's neutralisation heat (a few kW) stays in its circulating liquor.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 1000 kt/a of PTA in 8000 h (D-002)'
+    default: true
+
+specs:
+  R102: {}
+  R103: {}

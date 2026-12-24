@@ -1,0 +1,32 @@
+# lldpe-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
+# Linked here: the ethylene, the 1-hexene, the nitrogen and the pellet water to their Atlas
+# producers, the hydrogen to the shared background. Electricity, cooling water and the
+# wastewater link through the shared lci/mappings.yaml by their chemical slugs in process.yaml.
+# Isopentane is counted as isobutane, a stated proxy: no Atlas process makes it and the shared
+# vocabulary has no entry.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (99.95 mol%) by ethane steam cracking, kg for kg, the feed this flowsheet's S1 takes (its composition and pressure, D-003), as polyethylene-1 links it"}
+  "feed:C6E": {dataset: {path: processes/linear-alpha-olefins-1/lca/dataset.yaml, product: "product:C6"}, source: "the Atlas producer linear-alpha-olefins-1, its 1-hexene cut (about 99.6 mol%, a co-product allocated by mass there), kg for kg, the comonomer of S18 (D-003)"}
+  "feed:H2F":
+    atlas: false
+    source: "The supplier is not decided: several Atlas processes make the slug (hydrogen-1 by SMR with PSA as its main product; chlor-alkali-1, catalytic-reforming-1 and hda-1 as a co-product). The shared background entry until one is linked explicitly (D-010)."
+  "feed:N2F": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), kg for kg, the cycle gas make-up and the purge bin's nitrogen (D-004, D-006)"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, the pellet water make-up (D-006), as pet-1 links its cutter water"}
+  "feed:IC5F":
+    use: isobutane
+    source: "PROXY: no Atlas producer of isopentane and no entry for it in the shared vocabulary, so the make-up (1.3 g/kg of pellets) is counted as isobutane, the neighbouring light alkane (refinery LPG split with ASSUMED distillation energy); an isopentane burden from a refinery naphtha split would be a little higher per kg. Replace it when a C5 producer exists (D-010)."
+  # consumables, catalysts and factor ids, each by a screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:zn-catalyst": {use: ziegler-natta-catalyst, source: "Ziegler-Natta catalyst as titanium (ASSUMED 3 wt%) and a chloride support by analogy"}
+  "consumable:teal": {use: triethylaluminium, source: "triethylaluminium cocatalyst as its aluminium and ethylene"}
+  "consumable:additives": {use: specialty-organic-additive, source: "stabilisers and acid scavenger: ASSUMED the generic organic chemical"}
+  # wastes of chemical outputs (ADR 0054): by the first route the dataset states, to a treatment entry or a cut-off exclusion.
+  "product:PWASTE": {use: incineration-c90, source: "incineration of polyethylene lumps, purges and fines; 85.6 wt% carbon by the stream's stated composition, the nearest level c90 (ADR 0054)"}
+  # the polymer dust is estimated (lca.yaml emission_estimates polymer-dust, D-010); the dataset states no
+  # particle size, so the dust entry of lci/mappings.yaml biosphere splits it by size.
+  "emission:PEU":
+    biosphere: "dust.polymer-fines-fabric-filter"
+    source: "LLDPE dust of the powder dryer, conveying and silos to air after dust filters (estimate polymer-dust, 11 g/t, D-010); the dataset states no compartment or particle size."

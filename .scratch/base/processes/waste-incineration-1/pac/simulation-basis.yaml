@@ -1,0 +1,30 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:56876122dad337b0e88195174fe685ba6461295937196bacc830e8f5107bda66
+# cheme-derived-from: process/flowsheet.yaml sha256:bfd0ad3aaf72c9f7d362b7ab3548f5f5b58c9500bf6c272c49a57867f46fc561
+# cheme-derived-from: process/materials.yaml sha256:f0e7ea9200d31b7a03dce96b6a58e043183f2724f210e8d1c9eacfb8221d6d5d
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers the lumped waste, the ash and the salts
+# (DESIGN.md L-1, L-2).
+# This file only records the energy mode of four steps (D-004, D-006, D-007): the furnace F101 and
+# the SNCR zone R102 are adiabatic (their heat leaves with the flue gas, which the boiler H101
+# cools); the lime slaker R302 and the spray absorber R301 are adiabatic (the slaking and
+# neutralisation heats stay in the gas and the slurry, which the absorber's evaporating water
+# cools; scripts/balance.py leaves them out).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 20 t/h of mixed municipal solid waste at 9 GJ/t (160 kt/a in 8000 h), full district-heating load, every turbine exhaust to the district-heating condenser (D-002, D-009)'
+    default: true
+
+specs:
+  F101: {}
+  R102: {}
+  R302: {}
+  R301: {}

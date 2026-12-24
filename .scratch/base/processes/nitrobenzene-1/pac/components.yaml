@@ -1,0 +1,83 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:febe8e6a46101fcd175d00d3d01f494b5a3ce1cd1f209c72cb6d5853acd59e48
+#
+# The header of process/materials.yaml:
+# Components and templates of nitrobenzene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa
+# where the substance has one (the chemicals 1.5.2 package's values, DESIGN.md SRC-8).
+#
+# The model components (DESIGN.md D-004):
+# - the main reaction's benzene, nitric acid, nitrobenzene and water;
+# - the by-products of the mixed-acid nitration: 1,3-dinitrobenzene stands for the
+#   dinitrobenzenes (the meta isomer is the main one), 2,4-dinitrophenol and picric acid
+#   (2,4,6-trinitrophenol) for the nitrophenols, nitric oxide for the nitrous gases the
+#   oxidation to phenols releases (US 9 227 909 B2 and US 4 091 042 A, SRC-1, SRC-3);
+# - sulfuric acid, the catalyst and water binder that circulates in the acid loop;
+# - sodium hydroxide, the alkaline wash. The neutralisation of the nitrophenols to their sodium
+#   salts is not written as a reaction (D-007): the phenols and the caustic leave together in the
+#   alkaline wash water, which is the same mass.
+# No ideal-gas data: no step of this flowsheet asks core for a duty from formation enthalpies
+# (the nitrator is adiabatic; every duty comes from scripts/balance.py, D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.114, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: nitrobenzene
+    Label: Nitrobenzene
+    CASRegistryNumber: 98-95-3
+    MolecularFormula: C6H5NO2
+    MolecularWeight: {value: 123.111, unit: kg/kmol}
+    NormalBoilingPoint: {value: 483.85, unit: K}
+  - id: dnb
+    Label: '1,3-Dinitrobenzene (for the dinitrobenzenes)'
+    CASRegistryNumber: 99-65-0
+    MolecularFormula: C6H4N2O4
+    MolecularWeight: {value: 168.108, unit: kg/kmol}
+    NormalBoilingPoint: {value: 569.15, unit: K}
+  - id: dnp
+    Label: '2,4-Dinitrophenol'
+    CASRegistryNumber: 51-28-5
+    MolecularFormula: C6H4N2O5
+    MolecularWeight: {value: 184.107, unit: kg/kmol}
+  - id: picric_acid_2_4_6_trinitrophenol
+    Label: 'Picric acid (2,4,6-trinitrophenol)'
+    CASRegistryNumber: 88-89-1
+    MolecularFormula: C6H3N3O7
+    MolecularWeight: {value: 229.104, unit: kg/kmol}
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.012, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nox
+    Label: Nitric oxide (for the nitrous gases)
+    CASRegistryNumber: 10102-43-9
+    MolecularFormula: 'NO'
+    MolecularWeight: {value: 30.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 121.41, unit: K}
+  - id: sodium_hydroxide
+    Label: Sodium hydroxide
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}

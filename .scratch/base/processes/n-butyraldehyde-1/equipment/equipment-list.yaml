@@ -1,0 +1,50 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); materials named are usual choices, to be confirmed. All values ASSUMED
+# unless a source is named (DESIGN.md). The oxo section's items are those of
+# processes/2-ethylhexanol-1 at this plant's rate.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Hydroformylation reactor: stirred, aqueous Rh/TPPTS catalyst phase, synthesis gas and propylene at 5 MPa and 393 K, internal cooling register'
+    note: 'As US 4 684 750 A''s example (SRC-1): about 400 mg Rh per litre of the aqueous catalyst solution with TPPTS, 50 bar CO/H2, 115-125 C, about 30 min, 8.75 volumes of catalyst solution per volume of liquid propylene and hour. At 9.4 t/h of propylene (18.7 m3/h at 506 kg/m3, thermo''s HEOS fit) that is about 163 m3/h of catalyst solution and about 82 m3 of liquid in the reactor (ASSUMED one or two vessels, D-004), so about 33 kg of rhodium in the reactor''s catalyst phase. Its heat, 7.68 MW, goes through the cooling register to C-102''s whole reboiler (4.83 MW, Q1; US 4 523 036 A, SRC-2) and the rest, 2.85 MW, to a trim cooler on cooling water (Q17, Q18; D-007). R-101 holds the heavies-forming step R102 too. Stainless steel (to be confirmed).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Phase separator after R-101: gas, crude aldehyde and the aqueous catalyst phase returned to R-101'
+    note: 'Separated uncooled (SRC-2) at 4950 kPa(a), adiabatic (391 K, D-007); the catalyst phase circulates between R-101 and V-101 and is not a flowsheet stream (L-3).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Crude pump: V-101''s liquid up to C-101''s head'
+    note: '23.2 t/h (33 m3/h at 703 kg/m3) from 4950 to 5100 kPa(a) (D-004), 2.4 kW (P6, efficiency 0.60 and drive 0.95, ASSUMED).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Crude stripper: the dissolved propylene stripped by the fresh synthesis gas in countercurrent'
+    note: 'As US 4 523 036 A (SRC-2); 99.5 % of the dissolved propylene and propane back to R-101 with the synthesis gas (ASSUMED split, D-004). Head 5050 kPa(a), bottom 5080 kPa(a), the synthesis gas fed at 5100; adiabatic, 373 K (D-007).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Oxo cycle-gas compressor
+    note: '8.6 t/h from 4950 to 5100 kPa(a), 18 kW (P1, isentropic efficiency 0.75, drive 0.95, ASSUMED); 5 % of the cycle gas purged ahead of it to the fuel gas (X101, D-004).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'n/iso-Butanal column with overhead decanter, 100 theoretical plates, head about 100 kPa(a)'
+    note: 'As US 4 684 750 A''s example (SRC-1): head 60-70 C, bottom 90-100 C, overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. DWSIM shortcut column (NRTL, D-008): minimum reflux 63.6, minimum stages 36.5, at reflux 70 (1.1 x the minimum, ASSUMED) 84 theoretical stages, within the source''s 100; head 100 kPa(a) at 337 K, bottom 170 kPa(a) at 366 K (D-005). Reboiler 4.83 MW, all from R-101 (Q1); condenser 6.56 MW to cooling water (Q5). The dissolved gases leave through its vent to the fuel gas and the water, carried overhead, is decanted from its reflux drum (C102V, L-5). The bottoms are the n-butanal product (S20).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Isobutanal product cooler to 313 K
+    note: 35 kW to cooling water (Q6, DWSIM).
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: n-Butanal product cooler to 313 K
+    note: 0.51 MW to cooling water (Q7, DWSIM).

@@ -1,0 +1,60 @@
+# Reactions of benzyl-chloride-1 (DESIGN.md D-004). Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`).
+#
+# The free-radical side-chain chlorination of toluene, started by light (mercury immersion
+# lamps), in the liquid at 363 K: chlorine dissolves in the toluene and each chlorine atom
+# abstracts a benzylic hydrogen. The three steps run in series on the same chain carrier
+# (SRC-1, SRC-2, SRC-3): toluene to benzyl chloride (BNCL), benzyl chloride on to benzal chloride
+# (BZCL2), benzal chloride on to benzotrichloride (BTC). Each releases one HCl, which leaves the
+# liquid as gas.
+#
+# Model basis (D-004): not kinetics but the product distribution of the source. R101 converts
+# the chlorine fed (all of it, D-004) with a `selectivity:` keyed on CL2: kmol of each product
+# per kmol of chlorine converted, from the chlorination depth that CN 107473931 A (SRC-2) states
+# for a continuous photochlorinator making benzyl chloride, benzyl chloride : benzal chloride :
+# benzotrichloride = 45 : 4.5 : 0.45 (read as wt% of the chlorinated liquid, the rest toluene,
+# ASSUMED):
+#   kmol per 100 kg: BNCL 45/126.583 = 0.355498, BZCL2 4.5/161.025 = 0.027946,
+#                    BTC 0.45/195.467 = 0.002302
+#   Cl2 converted   = 0.355498 + 2 x 0.027946 + 3 x 0.002302 = 0.418297
+#   per kmol Cl2    : BNCL 0.849869, BZCL2 0.066808, BTC 0.005504; BNCL rounded to 0.849872 so
+#                     that the three close the chlorine exactly (BNCL + 2 BZCL2 + 3 BTC = 1),
+#                     as core's selectivity model requires
+# The core solves the three series extents from these; the toluene conversion follows from the
+# chlorine fed (41.5 % per pass at the crude's 45 wt% benzyl chloride, below the "about 50 %"
+# of SRC-3).
+#
+# Heats of reaction at 298.15 K, liquid basis with HCl as gas (the gas leaves the liquid as it
+# forms), J/mol, negative = exothermic:
+#   BNCL: dHf benzyl chloride (l) -32.5 kJ/mol (CRC, chemicals 1.5.2), toluene (l) 12.36 (ATcT,
+#         chemicals 1.5.2), HCl (g) -92.173 (ATcT, chemicals 1.5.2), Cl2 0:
+#         -32.5 - 92.173 - 12.36 = -137.0 kJ/mol
+#   BZCL2, BTC: no measured formation enthalpy of the liquids is open (chemicals 1.5.2 has only
+#         Yaws and Joback gas estimates, which give about -98 and -118 kJ/mol in the gas), so
+#         BNCL's -137.0 kJ/mol is ASSUMED for both, the largest of the three (not optimistic
+#         for the cooling). They carry 15 % of the chlorine (D-004).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: BNCL
+    title: Toluene to benzyl chloride (side-chain photochlorination)
+    equation: C7H8 + Cl2 -> C7H7Cl + HCl
+    stoichiometry: {TOL: -1, CL2: -1, BNCL: 1, HCL: 1}
+    phase: liquid
+    catalyst: none; light of mercury immersion lamps starts the radical chain (SRC-2, SRC-4)
+    heat_of_reaction: {value: -137030, provenance: given, source: "formation enthalpies at 298.15 K, HCl as gas: benzyl chloride (l) -32.5 kJ/mol (CRC), toluene (l) 12.36 (ATcT), HCl (g) -92.173 (ATcT), as chemicals 1.5.2 packages them (SRC-6); header"}
+    sources: ["PubChem CID 7503, HSDB Methods of Manufacturing: thermal or photochemical chlorination of toluene at 65-100 C, to no more than about 50 % toluene conversion (SRC-3)", "CN 107473931 A (2017): continuous photochlorination, chlorination depth 45 : 4.5 : 0.45 (SRC-2)"]
+  - id: BZCL2
+    title: Benzyl chloride to benzal chloride (series chlorination)
+    equation: C7H7Cl + Cl2 -> C7H6Cl2 + HCl
+    stoichiometry: {BNCL: -1, CL2: -1, BZCL2: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -137030, provenance: assumed, source: "ASSUMED equal to BNCL's (header): no open formation enthalpy of liquid benzal chloride"}
+    sources: ["CN 107473931 A (2017): benzal chloride the main over-chlorinated product, held near 4.5 % (SRC-2)"]
+  - id: BTC
+    title: Benzal chloride to benzotrichloride (series chlorination)
+    equation: C7H6Cl2 + Cl2 -> C7H5Cl3 + HCl
+    stoichiometry: {BZCL2: -1, CL2: -1, BTC: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -137030, provenance: assumed, source: "ASSUMED equal to BNCL's (header): no open formation enthalpy of liquid benzotrichloride"}
+    sources: ["US 3 816 287 A (Bayer, 1974): the stepwise photochlorination of toluene through benzyl and benzal chloride to benzotrichloride (SRC-4)"]

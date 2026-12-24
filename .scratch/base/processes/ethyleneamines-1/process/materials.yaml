@@ -1,0 +1,55 @@
+# Components and templates of ethyleneamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8), single facts with the package named, not
+# open data (library ADR 0037); no table copied: the normal boiling points as the `chemicals`
+# 1.5.2 package gives them (EDA, PIP, DETA, AEEA, AEP and TETA from its CRC and Yaws-type
+# collections), except HEP's: 519.2 K from the NIST Chemistry WebBook (CAS 103-76-4, after Weast
+# and Grasselli 1989), within 4 K of AEEA's, so that HEP and AEEA hardly separate (DESIGN.md D-008).
+#
+# The "others" of the source split (1.23 wt% of the amines, unidentified in US 5 750 790 A)
+# are carried as TETA, the heavy linear amine they most resemble in boiling range (ASSUMED,
+# DESIGN.md D-004); TETA therefore stands for "TETA and heavier amines" in this flowsheet.
+#
+# Ideal-gas data (for core's reactor checks and the reactor-hazard screen; the bed is a dense
+# supercritical/vapour phase): the formation enthalpies and entropies as `chemicals` 1.5.2 gives
+# them (ATcT, CRC, API TDB, NIST WebBook and Yaws-type collection values, HEP's by Joback groups,
+# the least certain) and cp/R fitted by us to thermo 0.6.1's ideal-gas heat capacities (HEOS fits
+# for H2, NH3, H2O and MEA, Joback estimates for the amines). No core conversion step takes its
+# duty from them: R101 is adiabatic, its outlet temperature and every duty and power come from
+# scripts/balance.py on a Peng-Robinson basis built from thermo 0.6.1 (DESIGN.md D-009, L-2).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37,
+     ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.568, 0.00637, -1.572e-05, 1.68e-08, -6.439e-12], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo's HEOS_FIT ideal-gas heat capacity (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83,
+     ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.827, -0.001436, 1.409e-05, -1.598e-08, 6.417e-12], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo's HEOS_FIT (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12,
+     ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.264, -0.002591, 8.174e-06, -7.558e-09, 2.693e-12], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo's HEOS_FIT (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: MEA, name: Monoethanolamine (2-aminoethanol), formula: C2H7NO, cas: 141-43-5, molar_mass: 61.084, normal_boiling_point: 443.56,
+     ideal_gas: {dHf_298: -210180.0, S_298: 320.74, cp_R: [-5.809, 0.08455, -0.0001368, 1.191e-07, -3.909e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 API TDB, S_298 Yaws-type collection, cp_R fitted to thermo's HEOS_FIT (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: EDA, name: Ethylenediamine, formula: C2H8N2, cas: 107-15-3, molar_mass: 60.100, normal_boiling_point: 390.05,
+     ideal_gas: {dHf_298: -18000.0, S_298: 321.52, cp_R: [1.78, 0.03754, -1.893e-05, 2.214e-09, 7.908e-13], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 CRC, S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: PIP, name: Piperazine, formula: C4H10N2, cas: 110-85-0, molar_mass: 86.138, normal_boiling_point: 421.78,
+     ideal_gas: {dHf_298: 24300.0, S_298: 322.27, cp_R: [-1.866, 0.04145, 2.395e-05, -5.25e-08, 2.123e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 NIST WebBook, S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: DETA, name: Diethylenetriamine, formula: C4H13N3, cas: 111-40-0, molar_mass: 103.169, normal_boiling_point: 479.65,
+     ideal_gas: {dHf_298: -5860.0, S_298: 444.88, cp_R: [4.76, 0.04606, 2.176e-05, -5.868e-08, 2.661e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: AEEA, name: "N-(2-Aminoethyl)ethanolamine", formula: C4H12N2O, cas: 111-41-1, molar_mass: 104.153, normal_boiling_point: 515.15,
+     ideal_gas: {dHf_298: -191000.0, S_298: 447.83, cp_R: [3.14, 0.05288, -2.106e-06, -3.145e-08, 1.585e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: AEP, name: "N-(2-Aminoethyl)piperazine", formula: C6H15N3, cas: 140-31-8, molar_mass: 129.208, normal_boiling_point: 498.15,
+     ideal_gas: {dHf_298: 25100.0, S_298: 450.37, cp_R: [3.667, 0.0377, 0.000106, -1.706e-07, 7.332e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: HEP, name: "N-(2-Hydroxyethyl)piperazine", formula: C6H14N2O, cas: 103-76-4, molar_mass: 130.191, normal_boiling_point: 519.2,
+     ideal_gas: {dHf_298: -133240.0, S_298: 450.0, cp_R: [0.6153, 0.05314, 6.316e-05, -1.252e-07, 5.615e-11], temperature_range: [250, 900], provenance: assumed, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and cp_R Joback group estimates as thermo packages them; S_298 not in the package, ASSUMED equal to AEP's (450.4) rounded, the same piperazine-ethyl skeleton (4th-order fit over 250-900 K, within 0.5 %)"}}
+  - {id: TETA, name: "Triethylenetetramine (and the heavier amines, D-004)", formula: C6H18N4, cas: 112-24-3, molar_mass: 146.238, normal_boiling_point: 539.65,
+     ideal_gas: {dHf_298: 3350.0, S_298: 565.27, cp_R: [13.72, 0.01871, 0.0001413, -1.951e-07, 7.904e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
+templates:
+  - id: process
+    title: Reaction mixture, recycles and amines (hydrogen, ammonia, water, MEA and the ethyleneamines)
+    components: [H2, NH3, H2O, MEA, EDA, PIP, DETA, AEEA, AEP, HEP, TETA]
+# property_method is a placeholder: no benchmarked package of core covers ammonia, hydrogen,
+# water and the amines (DESIGN.md L-2); scripts/balance.py uses its own Peng-Robinson basis.
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,71 @@
+# Goal and scope of the utility-brine-minus-30 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-006): every exchange of the two-stage
+# ammonia plant per 1000 kWh of cold delivered as glycol brine at -30 degC. One hour of operation
+# of the 1000 kW design is that basis, so lca/dataset.yaml (per hour) holds the amounts per 1000
+# kWh. The electricity links the shared grid entry and the condenser heat the Atlas cooling tower
+# in the library build; the ammonia make-up links ammonia-1 (or its shared background); the
+# ammonia lost is an emission to air. Here, in the plant's own assessment, the inputs stay gaps
+# (`missing:` with what each connects to): never zero, and no values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of cold delivered as glycol brine at -30 degC by
+  a water-cooled two-stage ammonia refrigeration plant at the concept stage: the compressor and
+  brine pump electricity, the condenser heat to cooling water and the refrigerant make-up and
+  losses (leakage, installation and end of life, annualised) per 1000 kWh of cold, as the
+  foreground of the library's -30 degC brine utility. No impact results in the plant's own
+  assessment: its backgrounds are linked in the Atlas build only (D-006).
+functional_unit: {product: cold, amount: 1000, unit: kWh, source: "1000 kWh of cold delivered to the consumers as glycol brine supplied at -30 degC and returned at -25 degC, energy stream E3 (D-002, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as utility-chiller does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Water-cooled two-stage ammonia (R-717) refrigeration plant with oil-injected open-drive screw compressors, an open flash intercooler, a flooded shell-and-tube evaporator and a shell-and-tube condenser; 1000 kW of cold, 55 wt% ethylene glycol brine -25 to -30 degC, cooling water 25 to 35 degC; evaporating -35 degC, intermediate -4.3 degC, condensing 37 degC; each stage at the overall efficiency ASHRAE 90.1 Path A's full-load minimum (0.628 kW/ton at AHRI 550/590 conditions) gives on the ammonia cycle, COP 2.04; brine pump inside the boundary; 200 kg charge, 7 %/a leakage, 1 % lost at installation and 15 % at end of life over 20 a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - key: feed:electricity
+    missing: "linked to the shared grid entry `electricity` in the Atlas build (process.yaml inventory_key): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams E1 (low-stage compressor, 203.6 kW), E5 (high-stage compressor, 300.6 kW) and E2 (brine pump, 27.7 kW), D-003, D-004"
+  - key: feed:NH3
+    missing: "linked to the library's ammonia (ammonia-1, or the shared technosphere entry `ammonia`) in the Atlas build (process.yaml inventory_key): anhydrous liquid ammonia, per kg"
+    source: "flowsheet stream S7: 1.95 g/h, the annualised losses replaced (D-005)"
+  - key: product:heat-rejected
+    missing: "linked to processes/utility-cooling-tower in the Atlas build (process.yaml inventory_key, registry slug cooling-water): heat rejected to cooling water at 25/35 degC, per kWh"
+    source: "flowsheet energy stream E4: 1532.0 kW, the evaporator duty plus both compressors' electric input (D-003)"
+  - {key: product:LEAK, emission: true, source: "flowsheet stream S8: the ammonia lost to the atmosphere, 1.95 g per 1000 kWh of cold (D-005)"}
+  - key: emission:NH3
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "Ammonia (CAS 7664-41-7) to air: operating leakage 7 %/a of the 200 kg charge, 1 % lost at installation and 15 % not recovered at end of life, each over 20 a, from SRC-3's ranges for industrial refrigeration (D-005). No GWP; it counts in acidification and eutrophication with the background method in the Atlas build"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED (D-005)"
+# What the flowsheet does not hold (D-006), ASSUMED for the concept stage. The closed brine loop's
+# glycol make-up (losses at service and from seals) is left out; see DESIGN.md D-006.
+consumables:
+  - id: lube-oil
+    title: Mineral refrigeration oil of the two screw compressors (K-101, K-102)
+    unit: kg
+    per_year: 20
+    missing: "linked to the shared technosphere entry `lube-oil` in the Atlas build (lca/mappings.yaml): lubricating oil, as utility-chiller's compressor; refrigeration oil has no own entry"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED oil inventory and change interval: wide"}
+    source: "ASSUMED (D-006), as utility-chiller's compressor for each of the two: about 20 kg of oil per compressor and separator, half replaced a year at service and drained from the low points; 2.5 g per 1000 kWh of cold"
+    disposal:
+      kind: recyclable
+      route: "used oil drained at service, collected for re-refining: cut-off at the point of recycling, burden-free (D-006)"
+      source: "the oil drained, its mass as charged (D-006)"
+dataset:
+  version: 0.1.0
+  classification: {isic: "3530"}   # ISIC Rev.4 3530 Steam and air conditioning supply
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a cooling-water system at 25/35 degC (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), unreviewed"

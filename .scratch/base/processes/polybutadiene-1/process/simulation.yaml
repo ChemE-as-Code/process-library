@@ -1,0 +1,88 @@
+# The DWSIM model of polybutadiene-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-012 in DESIGN.md. Scope: the polymer-free sections only, the
+# reactor feed section (M101, E101, P101) and the solvent and monomer recovery (E201 overhead
+# condenser, V202 decanter, P201, E202, the monomer column C301, E301, the V302 solvent dryer).
+# The polymer cannot enter DWSIM (no polymer compound, no property data for a 100 000 g/mol
+# chain): the polymerisation (R101), the stabiliser mixer (M201), the coagulation and stripping
+# (X201), the dewatering (V301), the dryer (X301), the baler (B401) and the waste water header
+# (M301) are excluded; their streams keep their propagated flows and compositions and their
+# assumed temperatures, their duties are ASSUMED in the flowsheet (D-008, D-010). The stripper
+# overhead S13 is the boundary stream of the simulated part. The decanter and the dryer are
+# specified splits (the same recoveries as process/flowsheet.yaml), not predictions: the
+# water-hexane liquid-liquid equilibrium is not predicted by Peng-Robinson with the package's
+# default parameters. Every spec repeats a design choice of DESIGN.md or is ASSUMED with its
+# reason.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 7                 # the highest pressure of the simulated part: the reactor feed pump discharge S7, 700 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: false                   # butadiene and hexane; water only in the condensed overhead, where the split is specified
+    is_electrolyte: false
+    has_pseudocomponents: false       # three pure compounds with CAS numbers (process/materials.yaml); the polymer is outside
+    interaction_parameters_available: false  # uncertain: no sourced kij for butadiene-hexane or water-hexane is recorded in this project; the conservative answer
+    liquid_liquid_expected: true      # water and hexane separate in the decanter V202 (a specified split, not predicted)
+    vapor_association_expected: false
+  substitution: >-
+    The selection recommends an activity-coefficient model for a hydrocarbon-water system with a
+    liquid-liquid split; the DWSIM route runs Peng-Robinson as the executable substitute. The
+    simulated vapour-liquid separations are hydrocarbon-hydrocarbon (butadiene and hexane in the
+    monomer column, relative volatility about 8, a wide margin), so the equation of state is
+    adequate for them; the only water-hydrocarbon phase split, the decanter, is a specified
+    split (D-009), and the water that dissolves in the organic phase (about 0.01 wt%) is carried
+    through the column and removed by the specified dryer. The package is not qualified for this
+    system (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only), so the simulated duties are
+    an unqualified estimate. Proposed by the agent under the maintainer's authorisation of
+    reasonable engineering decisions (D-012).
+exclude: [R101, M201, X201, V301, X301, B401, M301]
+specs:
+  # ---- stripper (D-007): heated by direct injection of the live steam S12, whose heat is the STM feed,
+  # no heat exchange with a utility; the step is excluded from DWSIM (polymer-bearing)
+  X201:
+    mode: adiabatic
+  # ---- feed section (D-004)
+  P101:
+    unit: pump
+    outlet_pressure: {value: 700, provenance: assumed, source: "D-004: reactor feed pressure 700 kPa(a), the cascade outlet 600 kPa(a)"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: centrifugal pump"}
+    drive_efficiency: {value: 0.92, provenance: assumed, source: "D-010: motor"}
+  # ---- recovery (D-009)
+  E201:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-009: overhead condensed and subcooled to 40 C with cooling water"}
+    pressure_drop: {value: 10, unit: kPa, provenance: assumed, source: "D-009"}
+  V202:
+    unit: component_separator
+    recovery_outlet: aq
+    recoveries: {H2O: 0.999, HEX: 0.0001, BD: 0.0}
+    basis_source: "D-009 (ASSUMED): the recoveries of process/flowsheet.yaml's V202; the organic phase keeps the water that dissolves in hexane at about 0.01 wt%"
+    operating_basis: "decanter at about 105 kPa(a), 40 C, two liquid phases (D-009)"
+  P201:
+    unit: pump
+    outlet_pressure: {value: 520, provenance: assumed, source: "D-009: column feed 500 kPa(a) after the preheater's drop, column top 450 kPa(a)"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010"}
+    drive_efficiency: {value: 0.92, provenance: assumed, source: "D-010"}
+  E202:
+    outlet_temperature: {value: 373.15, provenance: assumed, source: "D-009: column feed at 100 C (below its bubble point at 400 kPa(a)), LP steam"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "D-009"}
+  C301:
+    unit: distillation_column         # D-014: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24                        # D-014: ASSUMED; the seed was 16 (1.1 x Gilliland + condenser), raised for the purities
+    feed_stage: 12                    # D-014: ASSUMED; Kirkbride's seed 8, scaled with the stages
+    condenser: total
+    condenser_spec: {reflux_ratio: 32}  # D-014: ASSUMED; the shortcut's 5.6 (1.3 x DWSIM's minimum 4.31) misses the purities, 32 meets them
+    reboiler_spec: {flow: {value: 500.653, unit: kmol/h, provenance: assumed, source: "D-014: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
+    condenser_pressure: {value: 450, provenance: assumed, source: "D-009: butadiene-rich distillate condensed against cooling water (return 35 C), about 49 C at 450 kPa(a)"}
+    reboiler_pressure: {value: 470, provenance: assumed, source: "D-009"}
+    outlets: {top: distillate, bot: bottoms}
+  E301:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-009: solvent to the dryer and the reactor feed at 40 C"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "D-009"}
+  V302:
+    unit: component_separator
+    recovery_outlet: wat
+    recoveries: {H2O: 0.9995, HEX: 0.0001, BD: 0.0}
+    basis_source: "D-009 (ASSUMED): the recoveries of process/flowsheet.yaml's V302, a molecular sieve bed adsorbing the water of the recycle solvent"
+    operating_basis: "adsorption of the decanted organic phase at 40 C and about 110 kPa(a), regeneration heat not counted (D-010)"

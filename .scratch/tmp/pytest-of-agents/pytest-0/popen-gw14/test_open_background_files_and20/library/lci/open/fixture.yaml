@@ -1,0 +1,112 @@
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: grid-electricity-mv
+  name: electricity, medium voltage, grid mix (fixture open background)
+  reference_product: electricity, medium voltage
+  unit: kilowatt hour
+  location: DE
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.4
+    source: 'fixture: synthetic factor'
+  data_quality:
+    status: screening
+    sources:
+    - citation: fixture, synthetic
+      licence: CC0-1.0
+    reference_year: 2024
+    geography: 'fixture: Germany'
+  source: 'fixture: generation emissions only'
+- id: grid-electricity-mv
+  name: electricity, medium voltage, grid mix (fixture open background)
+  reference_product: electricity, medium voltage
+  unit: kilowatt hour
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.5
+    source: 'fixture: synthetic factor'
+  data_quality:
+    status: screening
+    sources:
+    - citation: fixture, synthetic
+      licence: CC0-1.0
+    reference_year: 2024
+    geography: 'fixture: world'
+  source: 'fixture: generation emissions only'
+- id: water-deionised
+  name: water, deionised, ion exchange (fixture open background)
+  reference_product: water, deionised
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: unknown-entry
+    amount: 0.001
+    source: 'fixture: synthetic pumping'
+  resources:
+  - flow:
+      uuid: 8c75e7ab-8ab8-41e4-b394-c166ff5b050d
+      name: Water, river
+      categories:
+      - natural resource
+      - in water
+      unit: cubic meter
+    amount: 0.0011
+    source: 'fixture: synthetic intake'
+  data_quality:
+    status: sourced
+    sources:
+    - citation: fixture, synthetic
+      licence: CC-BY-4.0
+    reference_year: 2023
+    geography: 'fixture: world'
+  source: 'fixture: raw water and pumping'
+- id: wastewater-treatment
+  name: wastewater treatment, per m3 (fixture open background)
+  reference_product: wastewater, treated
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.5
+    source: 'fixture: synthetic aeration'
+  data_quality:
+    status: screening
+    sources:
+    - citation: fixture, synthetic
+      licence: CC0-1.0
+    reference_year: 2024
+    geography: 'fixture: world'
+  source: 'fixture: aeration only'
+- id: steel
+  name: steel, low-alloyed, hot rolled (fixture open background)
+  reference_product: steel, low-alloyed
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.0
+    source: 'fixture: synthetic factor'
+  data_quality:
+    status: screening
+    sources:
+    - citation: fixture, synthetic
+      licence: CC0-1.0
+    reference_year: 2024
+    geography: 'fixture: world'
+  source: 'fixture: one factor'

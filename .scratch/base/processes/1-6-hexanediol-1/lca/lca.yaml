@@ -1,0 +1,97 @@
+# Goal and scope of the 1-6-hexanediol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of 1,6-hexanediol from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the adipic acid to adipic-acid-1, the
+# methanol to methanol-1, the hydrogen to hydrogen-1 and the three steam levels as heat, and the
+# shared lci/mappings.yaml links electricity, cooling water and the esterification water's
+# treatment through its proxies; there the purge (fuel gas), the light ends and the residue
+# (incineration) stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of 1,6-hexanediol made from adipic acid:
+  esterification with methanol over a sulfonic-acid ion exchanger, distillation of the dimethyl
+  adipate, its gas-phase hydrogenation over a copper catalyst at 6 MPa with the methanol
+  recycled, and vacuum distillation of the hexanediol, at the concept stage: which raw
+  materials, utilities, wastes and emissions the plant exchanges per kg of 1,6-hexanediol, as
+  the foreground for a cradle-to-gate study with the library's adipic acid, methanol and
+  hydrogen.
+functional_unit: {product: HDOP, amount: 1, unit: kg, source: "1 kg of 1,6-hexanediol (modelled 99.91 wt%), molten at the plant gate to storage, stream S33 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Adipic acid esterified with methanol (1.5 kg per kg acid) over a sulfonic-acid ion exchanger at 383 K, methanol and water distilled off and recovered, dimethyl adipate distilled at 1.8 kPa(a) with the half ester recycled; gas-phase hydrogenation over a copper catalyst at 6000 kPa(a) and 473-481 K with 349 mol hydrogen per mol ester and a feed/effluent exchanger (BASF US 8 124 815 B2 Example 1); methanol column, light-ends and hexanediol vacuum columns; 30 kt/a in 8000 h, 97.4 % yield on adipic acid (an upper bound of the modelled losses)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:AAF
+    missing: "linked to processes/adipic-acid-1 (lca/mappings.yaml): adipic acid crystals 99.87 wt% by nitric acid oxidation of cyclohexanone"
+    source: "flowsheet stream S1, 1.268 kg/kg (D-003, D-004)"
+  - key: feed:MEOHF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol grade AA from natural gas"
+    source: "flowsheet stream S2, 0.0310 kg/kg: the methanol lost to the light ends, the water and the purge (D-003, D-006)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
+    source: "flowsheet stream S12, 0.0798 kg/kg (D-003, D-005)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1, Q2 and Q4 (R-101's feed heater, the reboilers of C-101 and C-102), 1.298 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), per kWh of condensing heat"
+    source: "flowsheet energy streams Q7 and Q12 (the reboilers of C-103 and C-301), 0.535 kWh/kg (D-008)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), per kWh of condensing heat"
+    source: "flowsheet energy streams Q10, Q14 and Q16 (the feed superheater E-202, the reboilers of C-302 and C-303), 0.914 kWh/kg (D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5: the two hydrogen compressors, the feed pumps, the vacuum and column pumps, 0.315 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q6, Q8, Q11, Q13, Q15, Q17 and Q18: the condensers, the effluent cooler and the coolers, 3.30 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the esterification water (C-102's bottoms, water with 0.4 wt% methanol)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S35, 0.314 kg/kg (D-004)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the hydrogen loop's purge (84 wt% hydrogen, 10 wt% nitrogen, 5 wt% methanol) to the site's fuel gas"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrogen-rich off-gas in the site's boiler with its heat recovered, per kg"
+    source: "flowsheet stream S22, 0.0106 kg/kg (D-005)"
+  - key: product:LIGHTS
+    treatment: {kind: waste, route: "C-302's light ends (62 wt% methanol, 16 wt% methyl 6-hydroxyhexanoate, 10 wt% hexanol, 7 wt% hexanediol, 3 wt% DMA, 2 wt% water) burnt with heat recovery"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a non-halogenated liquid organic waste with heat recovery, per kg"
+    source: "flowsheet stream S30, 0.0432 kg/kg (D-007)"
+  - key: product:RESID
+    treatment: {kind: waste, route: "C-303's residue (92 wt% hexanediol, 8 wt% C12 esters) burnt in an incinerator or the site's boiler with heat recovery"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a non-halogenated liquid organic residue with heat recovery, per kg"
+    source: "flowsheet stream S34, 0.0110 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of methanol, hydrogen and the esters from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the methanol, ester, crude and product tanks (nitrogen-blanketed, ASSUMED) is not estimated (D-010)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [C-103, C-302, C-303], reason: "The vacuum pumps' vents (the air leaking in with the vapour it carries) are not estimated: no P&ID and no leak rates at the concept stage (D-010)."}
+# Not inventoried, and not cut off: the replacement of the ion exchanger of R-101 and of the
+# copper catalyst of R-201 (no open life or loss read). An amount would be a guess; they are
+# added as consumables once a rate is sourced (DESIGN.md D-010, Open inputs).
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with adipic acid, methanol, hydrogen and steam supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1423, unreviewed"

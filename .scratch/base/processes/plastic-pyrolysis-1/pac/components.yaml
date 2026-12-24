@@ -1,0 +1,152 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:5d4aa2b37004e322e8eb7e5c120ad1383f46f2b65184e2bc0d3f1aee47a4dc8d
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula).
+#
+# Sorted mixed polyolefin packaging waste (DESIGN.md D-003) and its pyrolysis products are
+# represented by model components with a nominal formula so that the elements balance:
+# - PEU, PPU: the polymers per repeat unit (C2H4, C3H6), as polyethylene-1 and polypropylene-1
+#   carry them; the chain ends are left out (a chain of some thousand units, core#410); PET and
+#   PVC per repeat unit too (C10H8O4, C2H3Cl), as pet-1 and the registry's polymer rule;
+# - PVCR: the polyene left by PVC after its HCl is split off in the extruder (C2H2 per unit);
+# - ASH: the inerts of the bales (metals, glass, fillers), lumped as silica, as
+#   waste-incineration-1 carries its mineral matter;
+# - OIL: the raw pyrolysis oil's hydrocarbons, one lump C16H27 (a C5 to C30 mixture of paraffins,
+#   olefins, dienes and naphthenes; its H/C 1.69 from the element balance, D-005);
+# - WAX: the heavy fraction condensed in the hot condenser and refluxed to the kiln, one lump
+#   C30H60 (D-005);
+# - BZA: benzoic acid, standing for PET's oxygenated condensables (D-006);
+# - OCL: organic chlorides of the oil, counted as chloroprene C4H5Cl (D-006);
+# - CHR: the char's carbon.
+# No CAS is given for lumped components. Phase: solid for what core must not treat as a fluid.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: peu
+    Label: 'Polyethylene, per ethylene repeat unit (HDPE and LDPE of the bales)'
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+  - id: ppu
+    Label: 'Polypropylene, per propylene repeat unit'
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+  - id: pet
+    Label: 'Polyethylene terephthalate, per repeat unit (a contaminant of the bales)'
+    MolecularFormula: C10H8O4
+    MolecularWeight: {value: 192.17, unit: kg/kmol}
+  - id: pvc
+    Label: 'Polyvinyl chloride, per repeat unit (a contaminant of the bales)'
+    MolecularFormula: C2H3Cl
+    MolecularWeight: {value: 62.496, unit: kg/kmol}
+  - id: pvcr
+    Label: 'Dehydrochlorinated PVC (polyene residue), per C2H2 unit (lumped model component)'
+    MolecularFormula: C2H2
+    MolecularWeight: {value: 26.038, unit: kg/kmol}
+  - id: ash
+    Label: 'Inerts of the bales: metals, glass, mineral fillers (lumped as silica)'
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: oil
+    Label: 'Raw pyrolysis oil hydrocarbons, C5 to C30 (lumped model component, D-005)'
+    MolecularFormula: C16H27
+    MolecularWeight: {value: 219.392, unit: kg/kmol}
+  - id: wax
+    Label: 'Pyrolysis wax, the heavy hydrocarbons refluxed to the kiln (lumped model component, D-005)'
+    MolecularFormula: C30H60
+    MolecularWeight: {value: 420.81, unit: kg/kmol}
+  - id: bza
+    Label: 'Benzoic acid (PET''s oxygenated condensables, D-006)'
+    CASRegistryNumber: 65-85-0
+    MolecularFormula: C7H6O2
+    MolecularWeight: {value: 122.123, unit: kg/kmol}
+  - id: ocl
+    Label: 'Organic chlorides of the oil, counted as chloroprene (lumped, D-006)'
+    MolecularFormula: C4H5Cl
+    MolecularWeight: {value: 88.534, unit: kg/kmol}
+  - id: char_counted_as_carbon
+    Label: 'Char, counted as carbon'
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.070, unit: kg/kmol}
+  - id: propylene
+    Label: Propylene
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+  - id: ar
+    Label: Argon (with the other trace gases of the air)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+  - id: sodium_hydroxide
+    Label: Sodium hydroxide
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_chloride
+    Label: Sodium chloride
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.44, unit: kg/kmol}
+  # in no stream: the furnace's N2O comes from an emission estimate (lca/lca.yaml, D-008)
+  - id: dinitrogen_monoxide
+    Label: Dinitrogen monoxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.013, unit: kg/kmol}

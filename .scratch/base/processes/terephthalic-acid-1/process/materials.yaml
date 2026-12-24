@@ -1,0 +1,154 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 106-42-3 64-19-7 7732-18-5 7782-44-7
+# 7727-37-9 124-38-9 630-08-0 79-20-9 74-83-9 10035-10-6 1333-74-0 1310-73-2 7647-15-6 --fit
+# 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1), single values with the package
+# named (library ADR 0037; DESIGN.md SRC-9). Terephthalic acid, 4-carboxybenzaldehyde and
+# p-toluic acid have no ideal-gas heat capacity or formation data in the packages: they are
+# solids or solutes everywhere in this plant and never enter a gas-phase step.
+# Normal boiling points: chemicals (Tb); terephthalic acid sublimes, its Tb is chemicals' value.
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 420 K, between the
+# oxidation feed (about 400 K) and the reactor (473 K) (HEOS_FIT for p-xylene and water,
+# VDI_TABULAR for acetic acid, ZABRANSKY_SPLINE for methyl acetate). For the three aromatic acids,
+# which are solids or dissolved, it holds thermo's HeatCapacitySolid instead (LASTOVKA_S at 420 K
+# for terephthalic acid and 4-carboxybenzaldehyde, CRCSTD at 298 K for p-toluic acid): core's
+# conversion-step duty takes the field as the condensed-phase heat capacity (DESIGN.md D-008,
+# L-3). The gases (O2, N2, CO2, CO, methyl bromide, HBr, H2) have none: core takes their
+# ideal-gas enthalpy. Sodium hydroxide and sodium bromide appear only in the caustic scrubber,
+# which has no energy stream.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PX
+    name: p-Xylene
+    formula: C8H10
+    cas: 106-42-3
+    molar_mass: 106.165
+    normal_boiling_point: 411.47
+    liquid_heat_capacity: 227.76
+    critical: {Tc: 616.168, Pc: 3531.5, omega: 0.324, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 18000.0, S_298: 352.18, cp_R: [-0.464213, 0.0484974, 3.5662e-05, -8.76787e-08, 4.251e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.03%)"}
+  - id: HAC
+    name: Acetic acid
+    formula: C2H4O2
+    cas: 64-19-7
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    liquid_heat_capacity: 153.13
+    critical: {Tc: 590.7, Pc: 5780, omega: 0.4218, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [2.24683, 0.0127909, 3.20192e-05, -5.616e-08, 2.67042e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 77.45
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.98614, -0.00469774, 1.49109e-05, -1.60893e-08, 6.17144e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: N2
+    name: Nitrogen (with the air's argon)
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.01
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.04415, 0.0114051, -1.36698e-05, 9.90015e-09, -3.1788e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: CO
+    name: Carbon monoxide
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.01
+    normal_boiling_point: 81.64
+    critical: {Tc: 132.86, Pc: 3494, omega: 0.0497, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.48489, 0.000486958, -3.34481e-06, 7.94214e-09, -4.84065e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: TA
+    name: Terephthalic acid (benzene-1,4-dicarboxylic acid)
+    formula: C8H6O4
+    cas: 100-21-0
+    molar_mass: 166.131
+    normal_boiling_point: 832.0
+    liquid_heat_capacity: 235.03
+    critical: {Tc: 883.6, Pc: 3486, omega: 1.059, provenance: given, source: "chemicals 1.5.2 (estimates; not used by any model here)"}
+  - id: CBA
+    name: 4-Carboxybenzaldehyde (4-formylbenzoic acid)
+    formula: C8H6O3
+    cas: 619-66-9
+    molar_mass: 150.131
+    liquid_heat_capacity: 219.81
+  - id: PT
+    name: p-Toluic acid (4-methylbenzoic acid)
+    formula: C8H8O2
+    cas: 99-94-5
+    molar_mass: 136.148
+    normal_boiling_point: 547.7
+    liquid_heat_capacity: 169.0
+  - id: MA
+    name: Methyl acetate
+    formula: C3H6O2
+    cas: 79-20-9
+    molar_mass: 74.079
+    normal_boiling_point: 329.85
+    liquid_heat_capacity: 168.25
+    critical: {Tc: 506.5, Pc: 4750, omega: 0.32, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -413300.0, S_298: 324.4, cp_R: [6.59624, -0.00597207, 9.66387e-05, -1.33311e-07, 5.97471e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: MB
+    name: Methyl bromide (bromomethane)
+    formula: CH3Br
+    cas: 74-83-9
+    molar_mass: 94.939
+    normal_boiling_point: 276.55
+    critical: {Tc: 467, Pc: 8265.79, omega: 0.1642, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -36380.0, S_298: 246.4, cp_R: [3.13383, 0.00145249, 2.83989e-05, -4.34784e-08, 2.08142e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%)"}
+  - id: HBR
+    name: Hydrogen bromide (the bromide promoter, as HBr)
+    formula: HBr
+    cas: 10035-10-6
+    molar_mass: 80.912
+    normal_boiling_point: 206.77
+    critical: {Tc: 363.2, Pc: 8551.83, omega: 0.063, provenance: given, source: "chemicals 1.5.2: Tc MATTHEWS, Pc MATTHEWS, omega PSRK"}
+    ideal_gas: {dHf_298: -35850.0, S_298: 198.7, cp_R: [3.1328, 0.0032541, -1.06298e-05, 1.50929e-08, -7.15433e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.4108, 0.0080766, -2.2027e-05, 2.64233e-08, -1.16288e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: NAOH
+    name: Sodium hydroxide
+    formula: NaOH
+    cas: 1310-73-2
+    molar_mass: 39.997
+  - id: NABR
+    name: Sodium bromide
+    formula: NaBr
+    cas: 7647-15-6
+    molar_mass: 102.894
+templates:
+  - {id: mixture, title: "Every component of the plant", components: [PX, HAC, H2O, O2, N2, CO2, CO, TA, CBA, PT, MA, MB, HBR, H2, NAOH, NABR]}
+# property_method is a placeholder: no property package of core covers the oxidation liquor
+# (acetic acid, water, dissolved and solid aromatic acids, the metal bromides) or hot aqueous
+# terephthalic acid, so `props --fill` and `simulate --fill` are not used. The duties core does
+# not derive come from scripts/balance.py (DESIGN.md D-008, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

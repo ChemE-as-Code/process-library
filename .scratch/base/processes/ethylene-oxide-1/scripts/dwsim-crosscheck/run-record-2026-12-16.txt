@@ -1,0 +1,142 @@
+Run record, 2026-12-16 (cheme-as-code 1.17.0 = core b20bbcc, DWSIM 9.0.5.0 in the cheme-dwsim:9.0.5 container).
+Plain output of the four runs DESIGN.md D-012 to D-014 rest on. No CI job produces or checks this file;
+it is current only as of its date. Re-run by hand and compare. process/simulation-run.json does not
+exist because --fill is never run on this plant (cross-check only).
+
+##### 1. cheme process simulate --check   (in the plant, as drawn; cwd processes/ethylene-oxide-1)
+cheme process simulate: DWSIM 9.0.5.0, NRTL; case design
+C103: -4646.21 kW
+C105: condenser 1873.89 kW, reboiler 2198.28 kW, minimum reflux ratio 0.0331098, minimum stages 3.89971, stages 14.2075
+energy closure (plant): ok, residual 0.00825 kW (tolerance 122.7 kW)
+utilities: hot 2198 kW, cold 6520 kW, power in 0 kW, power out 0 kW; recovered between process streams 0 kW
+process/simulation-run.json: info cheme.process-sim-run-missing [design]: case design: no run recorded in process/simulation-run.json -- run cheme process simulate --fill (it records the run)
+process/flowsheet.yaml:823: warning cheme.process-composition-sum [S33, C105]: stream S33 (design): the mole fractions C105 returned sum to 0.99992973, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:835: warning cheme.process-composition-sum [S34, C105]: stream S34 (design): the mole fractions C105 returned sum to 1.0009725, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:590: warning cheme.process-sim-deviation [S13]: stream S13 (design): flow simulated 5285.32 kg/h, calculated 837.084 kg/h -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:590: warning cheme.process-sim-deviation [S13]: stream S13 (design): composition simulated x(EO) 0.8243, calculated 0.1768 (mole fraction) -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:722: warning cheme.process-sim-deviation [S24]: stream S24 (design): temperature simulated 319.26 K, assumed 316.96 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:722: warning cheme.process-sim-deviation [S24]: stream S24 (design): pressure simulated 320 kPa(a), assumed 400 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:794: warning cheme.process-sim-deviation [S30]: stream S30 (design): pressure simulated 240 kPa(a), assumed 400 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:794: warning cheme.process-sim-deviation [S30]: stream S30 (design): flow simulated 18547.8 kg/h, calculated 22996 kg/h -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:794: warning cheme.process-sim-deviation [S30]: stream S30 (design): composition simulated x(EO) 0.6831, calculated 0.7334 (mole fraction) -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:830: warning cheme.process-sim-deviation [S33]: stream S33 (design): temperature simulated 373.13 K, assumed 318.15 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:830: warning cheme.process-sim-deviation [S33]: stream S33 (design): pressure simulated 101.3 kPa(a), assumed 300 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:842: warning cheme.process-sim-deviation [S34]: stream S34 (design): temperature simulated 392.00 K, assumed 403.15 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:842: warning cheme.process-sim-deviation [S34]: stream S34 (design): pressure simulated 110 kPa(a), assumed 300 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:852: warning cheme.process-sim-deviation [Q4]: stream Q4 (design): duty simulated 2198.28 kW, assumed 1615.6 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:858: warning cheme.process-sim-deviation [Q10]: stream Q10 (design): duty simulated 4646.21 kW, assumed 5561.5 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+
+##### 2. python scripts/dwsim-crosscheck/run.py gas-loop
+cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR); case design
+R101: -26502.8 kW, extents EOX 458.65, COMB 80.9383 kmol/h, conversions EOX 0.0765, COMB 0.0135
+E102+E101: 37584.7 kW
+K101: 2981.18 kW, shaft 2832.12 kW
+K102: 55.2008 kW, cooling 59.3093 kW, shaft 52.4408 kW
+energy closure (R101, formation basis): ok, residual 2.183e-11 kW (tolerance 275.3 kW)
+energy closure (plant): ok, residual 0.003164 kW (tolerance 301.4 kW)
+utilities: hot 0 kW, cold 2.656e+04 kW, power in 3036 kW, power out 0 kW; recovered between process streams 3.758e+04 kW
+process/simulation.yaml:37: info cheme.process-sim-default [R101]: R101 (conversion_reactor): pressure_drop not given, 0 used -- give specs.R101.pressure_drop
+process/flowsheet.yaml:229: info cheme.process-sim-default [E102]: E102 (hot side of E102+E101): pressure_drop not given, 0 used -- give specs.E102.pressure_drop
+process/simulation.yaml:35: info cheme.process-sim-default [E101]: E101 (cold side of E102+E101): pressure_drop not given, 0 used -- give specs.E101.pressure_drop
+process/flowsheet.yaml:852: info cheme.process-sim-energy-ignored [Q7]: energy stream Q7 at E102 (heat_exchanger): the unit has no duty; not simulated -- attach it to a unit with a duty or power, or give specs.E102.unit
+process/simulation.yaml:43: info cheme.process-sim-default [K102, S14]: K102 (compressor): outlet pressure from its outlet stream S14 (1700, assumed) -- give specs.K102.outlet_pressure or pressure_increase to simulate it otherwise
+process/simulation.yaml:40: info cheme.process-sim-default [K101, S16]: K101 (compressor): outlet pressure from its outlet stream S16 (1970, assumed) -- give specs.K101.outlet_pressure or pressure_increase to simulate it otherwise
+process/flowsheet.yaml:523: info cheme.process-sim-recycle [S8]: recycle loop torn at stream S8: solved iteratively (DWSIM Recycle), chosen by cheme-as-code -- its values in the flowsheet, if any, are the first guess; tear_streams chooses another stream
+process/simulation-run.json: info cheme.process-sim-run-missing [design]: case design: no run recorded in process/simulation-run.json -- run cheme process simulate --fill (it records the run)
+process/simulation.yaml: info cheme.process-sim-approach-undeclared [E102+E101]: E102+E101: least approach 57 K; no min_approach declared, only temperature crosses are checked -- give specs.E102+E101.min_approach (or min_approach for all exchangers) in process/simulation.yaml
+process/simulation.yaml:37: info cheme.process-sim-formation-data [R101]: R101: the simulated reaction heat differs by -12.61 kW from the project's formation enthalpies, within the data tolerance 431 kW: C2H4 52560 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)), 52510 in DWSIM (ChemSep): +50 kJ/kmol, -7.494 kW; CO2 -393474 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)), -393510 in DWSIM (ChemSep): +36 kJ/kmol, +1.619 kW; H2O -241822 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)), -241814 in DWSIM (ChemSep): -8 kJ/kmol, -0.3597 kW; EO -52680 kJ/kmol declared in process/materials.yaml (assumed; chemicals 1.5.2: dHf_298 ATcT, S_298 CRC; cp_R a cubic fitted by us to thermo 0.6.1 TRCIG over 298-700 K (within 0.4 %), ASSUMED), -52630 in DWSIM (ChemSep): -50 kJ/kmol, -6.37 kW -- declare ideal_gas.dHf_298 with its source in process/materials.yaml; a difference within the tolerance is a limitation of the simulated reaction heat, say so in the review
+process/flowsheet.yaml:506: warning cheme.process-sim-deviation [S6]: stream S6 (design): pressure simulated 1950 kPa(a), assumed 1930 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:518: warning cheme.process-sim-deviation [S7]: stream S7 (design): pressure simulated 1950 kPa(a), given 1870 kPa(a) -- review the given value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:530: warning cheme.process-sim-deviation [S8]: stream S8 (design): pressure simulated 1950 kPa(a), assumed 1770 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:542: warning cheme.process-sim-deviation [S9]: stream S9 (design): temperature simulated 397.10 K, assumed 318.15 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:542: warning cheme.process-sim-deviation [S9]: stream S9 (design): pressure simulated 1950 kPa(a), assumed 1720 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:849: warning cheme.process-sim-deviation [Q1]: stream Q1 (design): duty simulated 26502.8 kW, calculated 12691.1 kW -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:851: warning cheme.process-sim-deviation [Q6]: stream Q6 (design): duty simulated 37584.7 kW, assumed 36314.2 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:860: warning cheme.process-sim-deviation [Q15]: stream Q15 (design): duty simulated 59.3093 kW, assumed 57.5 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:861: warning cheme.process-sim-deviation [P1]: stream P1 (design): duty simulated 2981.18 kW, assumed 3145 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:862: warning cheme.process-sim-deviation [P2]: stream P2 (design): duty simulated 55.2008 kW, assumed 60.6 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+comparison (flowsheet duties summed, as D-013 does): Q1 + Q2 + Q3 + Q4 = 26702 kW vs DWSIM R101 shell duty 26503 kW (-0.7 %); specified conversions: this checks arithmetic and the gas's sensible heat, not the reaction heat
+NOTE: Q7 (E-102's trim cooling, 19226 kW) is not simulated (the info line above): the hot side stops at the exchanger's own outlet, so S9's simulated temperature is that intermediate temperature and the warning on S9 is an artefact of the dropped trim duty, not a difference (DESIGN.md D-012, D-013).
+(run on a temporary copy without Q2, Q3, Q4; exit code 1: 1 is normal, it only reports deviations)
+
+##### 3. python scripts/dwsim-crosscheck/run.py columns
+cheme process simulate: DWSIM 9.0.5.0, NRTL; case design
+C102: condenser 44074.5 kW, reboiler 53409.7 kW, minimum reflux ratio 4.76889, minimum stages 5.30456, stages 16.1126
+C104: condenser 6048.2 kW, reboiler 6899 kW, minimum reflux ratio 0.0348411, minimum stages 4.39642, stages 6.2313
+E104: -1125.31 kW
+energy closure (plant): ok, residual -0.006785 kW (tolerance 128.2 kW)
+utilities: hot 6.031e+04 kW, cold 5.125e+04 kW, power in 0 kW, power out 0 kW; recovered between process streams 0 kW
+process/simulation.yaml:68: info cheme.process-sim-default [E104]: E104 (heater): pressure_drop not given, 0 used -- give specs.E104.pressure_drop
+process/simulation-run.json: info cheme.process-sim-run-missing [design]: case design: no run recorded in process/simulation-run.json -- run cheme process simulate --fill (it records the run)
+process/simulation.yaml:68: warning cheme.process-sim-utility-level [E104, CW]: E104 (energy): CW (cooling_water, 298.15 -> 308.15 K) comes within -15 K of the process side (283.15 K) -- use a hotter (or colder) utility level, or change the process temperatures
+process/flowsheet.yaml:703: warning cheme.process-composition-sum [S23, C104]: stream S23 (design): the mole fractions C104 returned sum to 1.0000073, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:739: warning cheme.process-composition-sum [S26, C102]: stream S26 (design): the mole fractions C102 returned sum to 1.0000537, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:751: warning cheme.process-composition-sum [S27, C102]: stream S27 (design): the mole fractions C102 returned sum to 0.99999898, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:799: warning cheme.process-composition-sum [S31, C104]: stream S31 (design): the mole fractions C104 returned sum to 0.99999733, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:811: warning cheme.process-composition-sum [S32, E104]: stream S32 (design): the mole fractions E104 returned sum to 0.99999733, not 1 within 1e-06 (kept as returned, not normalised) -- the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6
+process/flowsheet.yaml:746: warning cheme.process-sim-deviation [S26]: stream S26 (design): temperature simulated 187.04 K, assumed 368.15 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:806: warning cheme.process-sim-deviation [S31]: stream S31 (design): temperature simulated 314.31 K, assumed 313.15 K -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:806: warning cheme.process-sim-deviation [S31]: stream S31 (design): pressure simulated 300 kPa(a), assumed 400 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:818: warning cheme.process-sim-deviation [S32]: stream S32 (design): pressure simulated 300 kPa(a), assumed 400 kPa(a) -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:849: warning cheme.process-sim-deviation [Q1]: stream Q1 (design): duty simulated 53409.7 kW, calculated 12691.1 kW -- review the calculated value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:851: warning cheme.process-sim-deviation [Q3]: stream Q3 (design): duty simulated 6899 kW, assumed 6528.1 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:858: warning cheme.process-sim-deviation [Q11]: stream Q11 (design): duty simulated 6048.2 kW, assumed 6192.5 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+process/flowsheet.yaml:861: warning cheme.process-sim-deviation [Q14]: stream Q14 (design): duty simulated 1125.31 kW, assumed 519.6 kW -- review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it
+comparison (flowsheet duties summed, as D-013 does): Q1 + Q5 = 15416 kW vs DWSIM C102 reboiler 53410 kW (x3.5); at a TUNED reflux of 5.0 with a total condenser on the dissolved gases: not a duty claim (DESIGN.md D-014 item 1)
+NOTE: the cheme.process-sim-utility-level [E104, CW] warning comes from modelling a refrigerated chiller as a cooling-water cooler; the composition-sum warnings are shortcut columns that do not re-close their outlets (DESIGN.md D-013).
+(run on a temporary copy without Q5, P5, P6; exit code 1: 1 is normal, it only reports deviations)
+
+##### 4. python scripts/dwsim-crosscheck/independent_checks.py   (thermo, scipy; no DWSIM)
+== 1. ethylene oxide vapour pressure, seven methods of thermo (kPa)
+   283.66 K: min 101.3  max 102.0  spread 0.7 %
+   313.15 K: min 286.0  max 290.5  spread 1.6 %
+   314.31 K: min 296.6  max 301.4  spread 1.6 %
+== 2. C103 (stripper condenser, equipment E-203/V-201) at 313.15 K, 240 kPa(a)
+   Raoult (gamma 1) is a LOWER bound: gamma(EO) >= 1 in this positive-deviation pair, so the real partial pressure can only be higher.
+   design liquid S30: x(EO) 0.7334; partial pressures EO 210 + water 2.0 kPa = 212 kPa before any dissolved gas, against 240 kPa total
+   the vapour in equilibrium holds at least y(EO) = 0.876; the design's lights S13 has y(EO) = 0.177
+   S30 stays a liquid at 313 K / 240 kPa(a) only while gamma(EO) < 1.13 at x(EO) 0.73 (no room left for gas); bubble pressure at gamma(EO) 1.2 (ILLUSTRATIVE, ASSUMED, not measured): 254 kPa
+   Raoult-bound lights flow if the design's gases (21.2 kmol/h) all stay in the vapour: at least 183 kmol/h = 7.7 t/h with 160 kmol/h of EO (design S13: 26.0 kmol/h, 0.84 t/h)
+== 3. EO stripper C102 (equipment C-201): what a reboiled stripper with no reflux can do
+   feed S25: 34523 kmol/h; heating it from 388 to 403 K takes 11.5 MW (thermo liquid cp of water, EO, glycol) - this is part of the reboiler duty and the boil-up below is not
+   at 300 kPa(a): K(EO) at 388 K, gamma 1 = 6.23; single contact with the feed, gas-free: y(EO) = 0.077
+      the design's overhead S26 (y(EO) 0.711) needs K = y(1-x)/(x(1-y)) = 183, i.e. gamma = 29.3 against a measured 6 to 7
+      gamma 1.0: bubble point of the feed 404.1 K, vapour y(EO)/(y(EO)+y(H2O)) = 0.11
+      gamma 6.5: bubble point of the feed 385.3 K, vapour y(EO)/(y(EO)+y(H2O)) = 0.51
+      gamma 6.0: minimum boil-up 924 kmol/h = 10.0 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 21.5 MW total reboiler minimum (published 15.4 MW: x1.40)
+      gamma 6.5: minimum boil-up 853 kmol/h = 9.3 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 20.8 MW total reboiler minimum (published 15.4 MW: x1.35)
+      gamma 7.0: minimum boil-up 792 kmol/h = 8.6 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 20.1 MW total reboiler minimum (published 15.4 MW: x1.30)
+      (gamma 1, for the record: boil-up 60.3 MW - that is the latent heat of the boil-up ONLY, not a reboiler duty to set beside the published total)
+   at 270 kPa(a): K(EO) at 388 K, gamma 1 = 6.92; single contact with the feed, gas-free: y(EO) = 0.085
+      the design's overhead S26 (y(EO) 0.711) needs K = y(1-x)/(x(1-y)) = 183, i.e. gamma = 26.4 against a measured 6 to 7
+      gamma 1.0: bubble point of the feed 400.4 K, vapour y(EO)/(y(EO)+y(H2O)) = 0.12
+      gamma 6.5: bubble point of the feed 381.4 K, vapour y(EO)/(y(EO)+y(H2O)) = 0.52
+      gamma 6.0: minimum boil-up 831 kmol/h = 9.0 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 20.5 MW total reboiler minimum (published 15.4 MW: x1.33)
+      gamma 6.5: minimum boil-up 767 kmol/h = 8.3 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 19.8 MW total reboiler minimum (published 15.4 MW: x1.29)
+      gamma 7.0: minimum boil-up 712 kmol/h = 7.8 MW (water's latent heat at 403 K, a slight overestimate for a vapour that is half EO) + feed heating 11.5 MW = 19.2 MW total reboiler minimum (published 15.4 MW: x1.25)
+      (gamma 1, for the record: boil-up 54.3 MW - that is the latent heat of the boil-up ONLY, not a reboiler duty to set beside the published total)
+   Underwood minimum reflux of the same split as a column with a condenser (alpha EO/H2O, saturated feed q 1; constant alpha, ASSUMED):
+      gamma 1.0 T 388 K alpha(EO/H2O) 11.0 q 1.00: Rmin 4.86
+      gamma 1.0 T 388 K alpha(EO/H2O) 11.0 q 1.04: Rmin 3.13
+      gamma 1.0 T 403 K alpha(EO/H2O) 9.2 q 1.00: Rmin 5.99
+      gamma 1.0 T 403 K alpha(EO/H2O) 9.2 q 1.04: Rmin 4.18
+      gamma 6.5 T 388 K alpha(EO/H2O) 71.8 q 1.00: Rmin 0.46
+      gamma 6.5 T 388 K alpha(EO/H2O) 71.8 q 1.04: Rmin -0.04
+      gamma 6.5 T 403 K alpha(EO/H2O) 60.0 q 1.00: Rmin 0.60
+      gamma 6.5 T 403 K alpha(EO/H2O) 60.0 q 1.04: Rmin 0.02
+== 4. EO column C104 (equipment C-202): Underwood minimum reflux, feed S30, distillate S31
+   alpha(EO/H2O) 38.8 at 313.15 K: Rmin 0.036 (design reflux 1.0)
+   alpha(EO/H2O) 33.6 at 320.0 K: Rmin 0.042 (design reflux 1.0)
+== 5. E104 (equipment E-204): sensible heat of the product, S31 313 K -> S32 283 K
+   inlet 313.15 K: liquid cp 89.1 J/(mol K) at 298 K -> 337 kW (published Q14 - P5 = 390 kW)
+   inlet 314.31 K: liquid cp 89.2 J/(mol K) at 299 K -> 350 kW (published Q14 - P5 = 390 kW)
+   published 389.7 kW over 20000.4 kg/h and 30 K implies cp 2.338 kJ/(kg K) (thermo 2.022): x1.16
+   DWSIM 1125.31 kW over 20000.4 kg/h and 30 K implies cp 6.752 kJ/(kg K) (thermo 2.022): x3.34
+   full condensation of the same flow at 313 K would be 3014 kW - DWSIM's figure is not condensation either
+== 6. C105 concentrator (equipment C-203): latent heat of the condensate S33 (water at 373 K)
+   2717 kg/h x 2256 kJ/kg = 1703 kW of latent heat (published Q13 1886 kW incl. subcooling to 318 K, Q4 1616 kW)
+   published energy balance: Q4 - Q13 = -270.3 kW; cooling 150.8 kmol/h of condensate from 403 to 318 K = -270.0 kW (they close)
+   DWSIM's product temperatures (S33 373.13 K, S34 392.00 K from a 403.15 K feed) require Q_reb - Q_cond = -100 kW; DWSIM reports 2198.28 - 1873.89 = +324.4 kW: an inconsistency of 424 kW
+== 7. E-201 (Q8): sensible heat of the rich absorbent S24 -> S25 (liquid heat capacities of thermo)
+   NOT an independent check of the duty: Q8 is `calculated` by propagate from the same thermo liquid heat capacities by the same formula; this verifies propagate's arithmetic.
+   53574 kW of sensible heat for the three condensables (the dissolved gases are below 0.1 mol%); published Q8 53694 kW

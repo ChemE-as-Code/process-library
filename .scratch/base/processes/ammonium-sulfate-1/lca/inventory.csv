@@ -1,0 +1,20 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:NHF,Liquid ammonia (refrigerated),operation,input,material,4828.51,kg/h,0.257522,kg,assumed,"missing: linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate",S01
+feed:ACF,Sulfuric acid 98.5 wt%,operation,input,material,14114.3,kg/h,0.752767,kg,assumed,"missing: linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass of the acid; connect otherwise to: sulfuric acid, 98.5 wt%, at the plant gate",S03
+feed:PWF,Process water to the centrifuge wash,operation,input,material,1087.48,kg/h,0.0579992,kg,assumed,"missing: linked in the Atlas LCI by the shared mapping of process water; connect to: demineralised or decarbonised water at the plant, per kg",S24
+feed:AIR,Ambient air to the fluid-bed dryer and cooler,operation,input,material,76401.9,kg/h,4.07479,kg,assumed,free,S29
+feed:LEAK,Air leaking into the vacuum system,operation,input,material,20,kg/h,0.00106667,kg,assumed,free,S12
+feed:LPS,LP steam 700 kPa(a),operation,input,energy,997.5,kWh/h,0.0532003,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 700 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat",Q04
+feed:POWER,Electric power,operation,input,energy,523.8,kWh/h,0.0279361,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country",P1 P2 P3
+product:PROD,Ammonium sulfate crystals to storage,operation,output,material,18749.9,kg/h,1,kg,calculated,coproduct,S34
+product:WW,Surplus process condensate to the site's water treatment,operation,output,material,859.707,kg/h,0.0458513,kg,calculated,"missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with a small nitrogen load, per kg (processes/utility-wwtp)",S20
+product:EXH,"Fluid-bed dryer exhaust after the venturi scrubber, to atmosphere",operation,output,material,76822.4,kg/h,4.09722,kg,calculated,emission,S32
+product:VENT,"Vacuum vent after the acid scrubber, to atmosphere",operation,output,material,20.0096,kg/h,0.00106718,kg,calculated,emission,S22
+product:CW,Cooling water return,operation,output,energy,8692.6,kWh/h,0.463608,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q03
+emission:AS,AS to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S32 S22
+emission:AS_s,AS_s to the environment,operation,output,emission,2.6195,kg/h,0.000139707,kg,calculated,missing: elementary flow to name later: particulate matter (ammonium sulfate dust) to air; no particulate identity in the packaged crosswalk (as ammonium-nitrate-1's and ethylene-1's dust),S32 S22
+emission:H2O,H2O to the environment,operation,output,emission,417.925,kg/h,0.0222894,kg,calculated,free,S32 S22
+emission:H2SO4,H2SO4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S32 S22
+emission:N2,N2 to the environment,operation,output,emission,58621.6,kg/h,3.1265,kg,calculated,free,S32 S22
+emission:NH3,NH3 to the environment,operation,output,emission,0.00963195,kg/h,5.13707e-07,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S32 S22
+emission:O2,O2 to the environment,operation,output,emission,17800.3,kg/h,0.949353,kg,calculated,free,S32 S22

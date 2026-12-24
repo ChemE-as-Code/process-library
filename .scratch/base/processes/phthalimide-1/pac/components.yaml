@@ -1,0 +1,56 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:30cdbbc879963a1c35e2bba3c8b40a03f7c9324fe5936515985a702d127cd07d
+#
+# The header of process/materials.yaml:
+# Components and templates of phthalimide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (as the Tier 0 dataset had them); normal boiling and melting
+# points in K at 101.325 kPa.
+#
+# What core uses these data for: only the duty of the conversion step R101 (core ADR 0059), from
+# the declared heat of reaction at 533.15 K (reactions.yaml) and each outlet component's
+# sensible heat from 533.15 to 538.15 K: the melt components (PA, PI) at their
+# liquid_heat_capacity, ammonia and water (vapour in the tube) at their ideal-gas enthalpy. All
+# other duties are scripts/balance.py's, on its own enthalpy table (DESIGN.md D-008).
+#
+# Property sources (DESIGN.md source register; single values with the package and its method
+# named, library ADR 0037):
+# - phthalic anhydride (PA): melting point 404.55 K and normal boiling point 558.45 K (chemicals
+#   1.5.2, methods OPEN_NTBKM and CRC_ORG); liquid heat capacity 258.0 kJ/(kmol K) at 535.65 K
+#   (thermo 0.6.1, method DADGOSTAR_SHAW, an estimation from the formula, not a measurement).
+# - phthalimide (PI): melting point 511.15 K (NIST WebBook, Cowley and Partington 1936); liquid
+#   heat capacity 271.4 kJ/(kmol K) at 535.65 K (thermo 0.6.1, DADGOSTAR_SHAW, an estimation).
+#   No measured normal boiling point was found (it sublimes; thermo's 609.9 K is a Joback
+#   estimate), so none is given.
+# - ammonia and water: ideal-gas data printed by `cheme chemistry thermo` (chemicals 1.5.2:
+#   dHf_298 ATcT, S_298 CRC, cp/R Poling et al., 5th ed.); no liquid heat capacity is given on
+#   purpose, so that core takes both at their ideal-gas enthalpy in R101 (they are vapour there).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: phthalic_anhydride
+    Label: Phthalic anhydride
+    CASRegistryNumber: 85-44-9
+    MolecularFormula: C8H4O3
+    MolecularWeight: {value: 148.117, unit: kg/kmol}
+    NormalBoilingPoint: {value: 558.45, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: phthalimide
+    Label: Phthalimide
+    CASRegistryNumber: 85-41-6
+    MolecularFormula: C8H5NO2
+    MolecularWeight: {value: 147.133, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

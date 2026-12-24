@@ -1,0 +1,81 @@
+# Reactions of allyl-chloride-1 (DESIGN.md D-004). Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`).
+#
+# High-temperature gas-phase chlorination of propylene, a free-radical substitution at the allyl
+# position (SRC-1 to SRC-4, SRC-6): above about 400 C the chlorine atom abstracts an allylic
+# hydrogen instead of adding to the double bond. Side reactions: substitution at the vinyl
+# carbons (2-chloropropene, 1-chloropropene), addition (1,2-dichloropropane, favoured at lower
+# temperature, SRC-3) and the further substitution of the allyl chloride to the
+# dichloropropenes. Each substitution releases one HCl.
+#
+# Model basis (D-004): not kinetics but the product distribution of SRC-1 (US 6 011 186 A,
+# Example 1, a loop reactor at 505 C outlet, propene : chlorine 4.2 mol/mol), as selectivities
+# in mol per mol of propene converted: allyl chloride 89.37, 2-chloropropene 2.81,
+# 1,2-dichloropropane 1.38, cis-1,3-dichloropropene 1.95, trans-1,3-dichloropropene 1.76,
+# others 2.73. The "others" are not named there; they are split (ASSUMED) into light
+# monochlorides (CP1, 0.79) and heavy dichlorides (D23, 1.94) in the proportion of the light and
+# heavy species that SRC-3 (US 4 319 062 A, Table II, a commercial plant's distillation cuts)
+# lists and SRC-1 does not (1-chloropropene and 2-chloropropane against 2,3- and
+# 3,3-dichloropropene and the other heavies: 0.29 : 0.71).
+#
+# All the chlorine reacts (SRC-2: chlorine conversion usually about 100 %). The dichloropropenes
+# are written as formed from propylene (two chlorine each); the series path through allyl
+# chloride has the same overall stoichiometry. In mol per mol of chlorine (as R101's
+# `selectivity:` keys them), dividing by the 1.0565 mol of chlorine each mol of propene
+# converted takes:
+#   ALC 0.845905, CP2 0.026597, CP1 0.007478, DCP 0.013062, D13 0.035116, D23 0.018363
+#   (ALC rounded so that ALC + CP2 + CP1 + DCP + 2 (D13 + D23) = 1 exactly)
+#
+# Heats of reaction at 298.15 K, all gases, J/mol, negative = exothermic, from the formation
+# enthalpies as chemicals 1.5.2 packages them (SRC-8): propylene 20.37 kJ/mol (ATcT), HCl
+# -92.173 (ATcT), allyl chloride -5.6 (NIST WebBook), 2-chloropropene -21.0 (CRC),
+# 1-chloropropene -4.6 (NIST WebBook), 1,2-dichloropropane -165.69 (API TDB),
+# 2,3-dichloropropene -47.9 (Yaws, an estimate, ASSUMED), 1,3-dichloropropene -19.51 (Joback,
+# a group-contribution estimate, ASSUMED). The reactor is adiabatic; the heats are used by
+# scripts/balance.py for its energy check (D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ALC
+    title: Propylene to allyl chloride (allylic substitution)
+    equation: C3H6 + Cl2 -> C3H5Cl + HCl
+    stoichiometry: {C3H6: -1, CL2: -1, ALC: 1, HCL: 1}
+    phase: vapor
+    catalyst: none (thermal, free radical)
+    heat_of_reaction: {value: -118143, provenance: given, source: "formation enthalpies of the gases at 298.15 K: allyl chloride -5.6 kJ/mol (NIST WebBook), propylene 20.37 (ATcT), HCl -92.173 (ATcT), as chemicals 1.5.2 packages them (SRC-8)"}
+    sources: ["US 6 011 186 A (Shell, 2000), Example 1: 89.37 mol% of the propene converted to allyl chloride at 505 C (SRC-1)", "US 6 004 517 A (Dow, 1999): 84-86 mol% at 444-504 C, chlorine conversion about 100 % (SRC-2)"]
+  - id: CP2
+    title: Propylene to 2-chloropropene (vinylic substitution)
+    equation: C3H6 + Cl2 -> C3H5Cl + HCl
+    stoichiometry: {C3H6: -1, CL2: -1, CP2: 1, HCL: 1}
+    phase: vapor
+    heat_of_reaction: {value: -133543, provenance: given, source: "formation enthalpies: 2-chloropropene -21.0 kJ/mol (CRC), propylene 20.37, HCl -92.173 (ATcT), chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 6 011 186 A, Example 1: 2.81 mol% (SRC-1)"]
+  - id: CP1
+    title: Propylene to 1-chloropropene (vinylic substitution; with the light others)
+    equation: C3H6 + Cl2 -> C3H5Cl + HCl
+    stoichiometry: {C3H6: -1, CL2: -1, CP1: 1, HCL: 1}
+    phase: vapor
+    heat_of_reaction: {value: -117143, provenance: given, source: "formation enthalpies: 1-chloropropene -4.6 kJ/mol (NIST WebBook), propylene 20.37, HCl -92.173 (ATcT), chemicals 1.5.2 (SRC-8)"}
+    sources: ["ASSUMED 0.79 of the 2.73 mol% others of US 6 011 186 A, Example 1, in the light share of US 4 319 062 A, Table II (header)"]
+  - id: DCP
+    title: Propylene to 1,2-dichloropropane (addition)
+    equation: C3H6 + Cl2 -> C3H6Cl2
+    stoichiometry: {C3H6: -1, CL2: -1, DCP: 1}
+    phase: vapor
+    heat_of_reaction: {value: -186060, provenance: given, source: "formation enthalpies: 1,2-dichloropropane -165.69 kJ/mol (API TDB), propylene 20.37 (ATcT), chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 6 011 186 A, Example 1: 1.38 mol% (SRC-1)", "US 4 319 062 A, Table I: the addition falls from 14.8 to 4.5 % as the temperature rises from 431 to 528 C (SRC-3)"]
+  - id: D13
+    title: Propylene to 1,3-dichloropropene (substitution of the allyl chloride)
+    equation: C3H6 + 2 Cl2 -> C3H4Cl2 + 2 HCl
+    stoichiometry: {C3H6: -1, CL2: -2, D13: 1, HCL: 2}
+    phase: vapor
+    heat_of_reaction: {value: -224226, provenance: assumed, source: "formation enthalpies: 1,3-dichloropropene -19.51 kJ/mol (Joback estimate, ASSUMED: no measured value packaged), propylene 20.37, HCl -92.173 (ATcT), chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 6 011 186 A, Example 1: cis 1.95 and trans 1.76 mol% (SRC-1)"]
+  - id: D23
+    title: Propylene to 2,3-dichloropropene (with the heavy others)
+    equation: C3H6 + 2 Cl2 -> C3H4Cl2 + 2 HCl
+    stoichiometry: {C3H6: -1, CL2: -2, D23: 1, HCL: 2}
+    phase: vapor
+    heat_of_reaction: {value: -252616, provenance: assumed, source: "formation enthalpies: 2,3-dichloropropene -47.9 kJ/mol (Yaws estimate, ASSUMED), propylene 20.37, HCl -92.173 (ATcT), chemicals 1.5.2 (SRC-8)"}
+    sources: ["ASSUMED 1.94 of the 2.73 mol% others of US 6 011 186 A, Example 1, in the heavy share of US 4 319 062 A, Table II (header)"]

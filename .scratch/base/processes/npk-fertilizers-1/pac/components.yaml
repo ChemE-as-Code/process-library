@@ -1,0 +1,158 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b29af67226a80504a9cccf29a4a20b359ea722baac1ec54e964adec678882491
+#
+# The header of process/materials.yaml:
+# Components and templates of npk-fertilizers-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the formula with the IUPAC 2021 abridged standard
+# atomic weights (H 1.008, C 12.011, N 14.007, O 15.999, F 18.998, Na 22.990, Mg 24.305, Si 28.085,
+# P 30.974, Cl 35.45, K 39.098, Ca 40.078).
+#
+# The rock is a defined mixture of minerals (DESIGN.md D-003), the same five-mineral model of the
+# Khouribga analysis (LVIC-AAF BREF Table 5.2) that phosphoric-acid-1's flowsheet uses:
+# fluorapatite for all its P2O5, fluorite for the rest of its fluorine, calcite for its CO2, quartz
+# for its SiO2 and one inert lump (GANG) for the other gangue (Al, Fe, Mg, Na, K oxides, SO3,
+# organics), written as SiO2 so that the element balances close. In nitric acid the minor oxides
+# dissolve and stay in the nitrophosphoric acid and the product (EFMA BAT booklet No. 7, 2.2.3: only
+# "mostly quartz sand" is suspended), so GANG is a dissolved lump here, not a solid (unlike
+# phosphoric-acid-1, where it leaves with the gypsum).
+#
+# The liquors are neutral species in water (HNO3, H3PO4, HF, Ca(NO3)2, NH4NO3, NH4H2PO4), an
+# inventory basis and not a speciation (DESIGN.md L-2). The solids are separate components with
+# phase: solid (core ADR 0025): the rock minerals, calcium nitrate tetrahydrate (CNTH), the
+# precipitated calcium carbonate (lime, the same component as the rock's calcite), calcium fluoride
+# and dicalcium phosphate, the potash and the dolomite filler. Monoammonium phosphate and ammonium
+# nitrate stay non-solid: in the NPK they are crystallised in the granules, but no step separates
+# them as solids, and the dust taken by the air is a share of every product component (D-009).
+#
+# No energy data are given here: core computes no conversion-step duty in this flowsheet (no
+# energy_port on the reactors); the duties come from scripts/balance.py on its own formation
+# enthalpies and heat capacities (DESIGN.md D-008), and the CNTH crystalliser's from core's
+# crystallizer energy balance (process/flowsheet.yaml, K201).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  # --- the rock's minerals (solids)
+  - id: fap
+    Label: Fluorapatite (the rock's phosphate mineral)
+    CASRegistryNumber: 1306-05-4
+    MolecularFormula: Ca5P3O12F
+    MolecularWeight: {value: 504.298, unit: kg/kmol}
+  - id: caf2
+    Label: Calcium fluoride (the rock's excess fluorine; fluoride precipitated in the neutralisations)
+    CASRegistryNumber: 7789-75-5
+    MolecularFormula: CaF2
+    MolecularWeight: {value: 78.074, unit: kg/kmol}
+  - id: caco3
+    Label: Calcium carbonate (the rock's calcite; the lime precipitated in the CNTH conversion)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: sio2
+    Label: 'Quartz (the rock''s SiO2, removed as sand)'
+    CASRegistryNumber: 14808-60-7
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: gang
+    Label: 'Other constituents of the rock (Al, Fe, Mg, Na, K oxides, SO3, organics), dissolved, inert, written as SiO2'
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  # --- acids, water and dissolved salts
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.012, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+  - id: phosphoric_acid_dissolved
+    Label: Phosphoric acid (dissolved)
+    CASRegistryNumber: 7664-38-2
+    MolecularFormula: H3PO4
+    MolecularWeight: {value: 97.994, unit: kg/kmol}
+  - id: hydrogen_fluoride
+    Label: Hydrogen fluoride
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+  - id: calcium_nitrate_dissolved
+    Label: Calcium nitrate (dissolved)
+    CASRegistryNumber: 10124-37-5
+    MolecularFormula: CaN2O6
+    MolecularWeight: {value: 164.086, unit: kg/kmol}
+  - id: cnth
+    Label: Calcium nitrate tetrahydrate (crystals)
+    CASRegistryNumber: 13477-34-4
+    MolecularFormula: CaN2O10H8
+    MolecularWeight: {value: 236.146, unit: kg/kmol}
+  - id: ammonium_nitrate
+    Label: Ammonium nitrate
+    CASRegistryNumber: 6484-52-2
+    MolecularFormula: N2H4O3
+    MolecularWeight: {value: 80.043, unit: kg/kmol}
+  - id: monoammonium_phosphate
+    Label: Monoammonium phosphate
+    CASRegistryNumber: 7722-76-1
+    MolecularFormula: NH6PO4
+    MolecularWeight: {value: 115.025, unit: kg/kmol}
+  - id: dcp
+    Label: 'Dicalcium phosphate (CaHPO4, precipitated)'
+    CASRegistryNumber: 7757-93-9
+    MolecularFormula: CaHPO4
+    MolecularWeight: {value: 136.056, unit: kg/kmol}
+  # --- potash and filler (solids)
+  - id: potassium_chloride
+    Label: Potassium chloride
+    CASRegistryNumber: 7447-40-7
+    MolecularFormula: KCl
+    MolecularWeight: {value: 74.548, unit: kg/kmol}
+  - id: sodium_chloride_in_the_potash
+    Label: Sodium chloride (in the potash)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.44, unit: kg/kmol}
+  - id: dol
+    Label: 'Dolomite filler, CaMg(CO3)2 (ASSUMED filler)'
+    CASRegistryNumber: 16389-88-1
+    MolecularFormula: CaMgC2O6
+    MolecularWeight: {value: 184.399, unit: kg/kmol}
+  # --- gases
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: no2
+    Label: 'Nitrogen dioxide (the NOx, counted as NO2)'
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.005, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: methane_natural_gas_assumed_pure
+    Label: 'Methane (natural gas, ASSUMED pure)'
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}

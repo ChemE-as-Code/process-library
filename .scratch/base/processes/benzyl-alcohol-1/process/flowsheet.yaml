@@ -1,0 +1,646 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Benzyl alcohol by continuous countercurrent hydrolysis of benzyl chloride with aqueous sodium
+# carbonate, toluene as inert solvent, and two vacuum columns, after EP 0 064 486 A1 (SRC-1),
+# 10 000 t/a (D-001, D-002). Where the values come from:
+# - the benzyl chloride feed S1 is solved by core's design specification `rate` (core ADR 0070)
+#   for 10 000 t/a of product; the soda ash, the solution water and the wash water follow it at
+#   the ratios of the source's Example 1 (D-003); the toluene make-up S5 is solved by the
+#   specification `toluene` for 1 kg of toluene per kg of benzyl chloride into the reactor
+#   column (the same example), with the recycled toluene S19 torn (core ADR 0060);
+# - R101 converts the fractions of process/reactions.yaml (99.90 % of the benzyl chloride,
+#   0.55 wt% dibenzyl ether on the alcohol; D-004); the phase split, the washing zone, the
+#   degassing, both columns and the decanter are component splits (`recovery:`), ASSUMED design
+#   specifications checked against the source's flows and grades (D-005 to D-008);
+# - temperatures and pressures are ASSUMED design values inside the source's ranges (D-005);
+#   the temperatures of the soda solution (S6, S7), the washing zone's water (S12), the brine
+#   (S13, S14), the toluene to the column (S20) and the effluent (S25) come from
+#   scripts/balance.py (D-009);
+# - R101's duty Q2, the reactor column's steam, is written by `cheme process propagate` from the
+#   heats of reaction and the liquids' heat capacities (core ADR 0059), net of the feed pumps'
+#   power P1; every other duty and power comes from scripts/balance.py (D-009), which reads the
+#   propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Benzyl alcohol by continuous hydrolysis of benzyl chloride with soda solution (10 000 t/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 10 000 t/a of reagent-grade benzyl alcohol in 8000 h (1250 kg/h), the conditions of EP 0 064 486 A1 Example 1 (D-002, D-004)"
+    default: true
+    capacity: 1.25 t/h benzyl alcohol
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 0.5, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S19
+    initial: {flow: 1500, unit: kg/h, basis: mass_fraction, composition: {TOL: 0.996, BCL: 0.0010, BNOH: 0.0025, H2O: 0.0005}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 1.0e-6, rel: 1.0e-8}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 1490, with: {S2: 0.46051, S3: 3.76428, S4: 1.24224}}
+    target: {stream: S23, quantity: annual, value: 10000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 10 000 t/a in 8000 h, ASSUMED normalisation basis. Followers at the ratios of EP 0 064 486 A1 Example 1 (SRC-1, Table 1): soda ash 0.46051 kg/kg of benzyl chloride (10 % molar excess, 1.1 x 0.5 x 105.988 / 126.583), its solution water 3.76428 kg/kg (10.9 wt% soda solution), cold wash water 1.24224 kg/kg (60 against 48.3 kg/h), D-003"
+  - id: toluene
+    vary: {stream: S5, initial: 10}
+    target: {stream: S20, component: TOL, quantity: ratio, per: {stream: S1, component: BCL}, basis: mass, value: 1.0}
+    provenance: given
+    source: "EP 0 064 486 A1 (SRC-1), Table 1, Example 1: 48.3 kg/h of toluene with 48.3 kg/h of benzyl chloride (the description prefers 0.8 to 1.2 parts per part); the make-up replaces what the brine, the vent and the product carry out (D-005)"
+
+feeds:
+  - {id: BCLF, title: "Benzyl chloride (purchased, benzyl-chloride-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SODA, title: "Soda ash, light (soda-ash-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: PW
+    title: Process water (soda solution and cold wash water)
+    category: raw_material
+    ports:
+      - {id: soda, direction: out}
+      - {id: wash, direction: out}
+  - {id: TOLF, title: "Toluene make-up (btx-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1100 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1100, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 457.0, provenance: assumed, source: "saturation at 1100 kPa(a), D-009"}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: prep, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+products:
+  - {id: BA, title: "Benzyl alcohol, reagent grade (at least 99.8 wt%), to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Dibenzyl ether residue of the product column, to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Spent brine and decanter water to the site's wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Degassing vent (CO2 with toluene) to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+    ports:
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 273.15, provenance: assumed, source: "design basis, D-006"}
+      return_temperature: {value: 283.15, provenance: assumed, source: "design basis, D-006"}
+    ports:
+      - {id: v101, direction: in, kind: energy}
+
+blocks:
+  - id: PREP
+    title: Soda solution preparation
+    class: Mixing
+    ports:
+      - {id: soda, direction: in}
+      - {id: water, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: RXN
+    title: Reactor column (extraction, hydrolysis and washing zones) and degassing
+    class: ReactingChemicals
+    ports:
+      - {id: soda, direction: in}
+      - {id: bcl, direction: in}
+      - {id: tol, direction: in}
+      - {id: wash, direction: in}
+      - {id: org, direction: out}
+      - {id: brine, direction: out}
+      - {id: vent, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+  - id: DIS
+    title: Vacuum distillation (solvent and product columns) and toluene recycle
+    class: Distilling
+    ports:
+      - {id: org, direction: in}
+      - {id: brine, direction: in}
+      - {id: tolmu, direction: in}
+      - {id: tol, direction: out}
+      - {id: ba, direction: out}
+      - {id: res, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- soda solution (D-003)
+  - id: M101
+    block: PREP
+    title: Soda dissolving tank (10.9 wt% sodium carbonate solution)
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: soda, direction: in, delegates: soda}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- reactor column (D-004 to D-006)
+  - id: E101
+    block: RXN
+    title: Soda solution heated by the spent brine in the extraction zone's tubes
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: soda}
+      - {id: out, direction: out}
+      - {id: he, direction: in, kind: energy}
+  - id: R101
+    block: RXN
+    title: Hydrolysis zone of the reactor column (countercurrent, 418 K, 1900 kPa(a))
+    class: ReactingChemicals
+    reactions: [HYD, ETH]
+    reactor: conversion
+    # Q2: MP steam to the soda solution heater (the source's exchanger 9) and the zone, written
+    # by propagate from the heats of reaction and the streams' sensible heat, less P1 (D-009)
+    energy_port: stm
+    links: [{target: equipment, ref: C-101}, {target: equipment, ref: E-101}]
+    ports:
+      - {id: soda, direction: in}
+      - {id: bcl, direction: in, delegates: bcl}
+      - {id: tol, direction: in, delegates: tol}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C101
+    block: RXN
+    title: Phase separation of the hydrolysis zone, the brine extracted with the rising toluene
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        org: {BCL: 1.0, BNOH: 0.996, DBE: 1.0, TOL: 0.9975, CO2: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split. The brine (water, NaCl, the excess carbonate) leaves the extraction zone after the toluene has extracted its benzyl alcohol (SRC-1): 0.4 % of the alcohol stays in it, so that the organic phase holds the alcohol of the source's First Product (41.0 kg/h in Example 1, within its rounding); toluene dissolved in the brine 0.25 % of the toluene (about 0.05 wt% of the brine, its solubility in water, SRC-7); the CO2 stays dissolved in the organic phase at 1900 kPa(a) until the degassing (SRC-1)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out}
+      - {id: brine, direction: out}
+  - id: W101
+    block: RXN
+    title: Washing zone (cold water against the organic phase)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        out: {BCL: 1.0, BNOH: 1.0, DBE: 1.0, TOL: 1.0, CO2: 1.0, H2O: 0.0192}
+      provenance: assumed
+      source: "D-005: ASSUMED split. The washed organic phase leaves with the water that makes up the source's crude to the first column: 90.7 kg/h in Example 1 less 48.3 kg/h toluene and the alcohol, ether and chloride of the balance leave about 1.1 kg/h, 1.3 wt% (SRC-1, Table 1), here 1.92 % of the wash water; the rest of the wash water runs down into the hydrolysis zone and leaves with the brine"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: org, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: out, direction: out}
+      - {id: aq, direction: out}
+  - id: M102
+    block: RXN
+    title: Spent brine with the wash water, to the extraction zone's tubes
+    class: Mixing
+    ports:
+      - {id: brine, direction: in}
+      - {id: wash, direction: in}
+      - {id: out, direction: out}
+  - id: E102
+    block: RXN
+    title: Spent brine cooled against the incoming soda solution
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: brine}
+      - {id: he, direction: out, kind: energy}
+  - id: V101
+    block: RXN
+    title: Degassing tank at atmospheric pressure with the vent condenser
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vent: {CO2: 1.0, TOL: 0.0042, H2O: 0.024}
+      provenance: assumed
+      source: "D-006: ASSUMED split. The organic phase is let down to atmospheric pressure and the CO2 vented (SRC-1); the vent leaves the condenser E-103 at 278 K saturated with toluene and water: 1.24 kPa toluene and 0.87 kPa water over a toluene-rich condensate at 110 kPa(a) (thermo 0.6.1 vapour pressures, SRC-6), 0.0115 and 0.008 mol per mol of the vent, 0.42 % of the toluene and 2.4 % of the water fed"
+    links: [{target: equipment, ref: V-101}, {target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: org}
+      - {id: cond, direction: out, kind: energy, delegates: chw}
+  # ---------------------------------------------------------------- distillation (D-007, D-008)
+  - id: C201
+    block: DIS
+    title: Solvent column under vacuum (toluene, water and benzyl chloride overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 0.9999, BCL: 0.97, H2O: 1.0, CO2: 1.0, BNOH: 0.002}
+      provenance: assumed
+      source: "D-007: ASSUMED split. Column 17 of the source (SRC-1): toluene and unreacted benzyl chloride overhead to the toluene tank, the First Product (at least 99.0 wt% alcohol, at most 0.003 wt% chlorine) at the bottom; 97 % of the chloride overhead keeps the product's chlorine at 17 ppm (relative volatility to the alcohol about 2.5 at 425 K, thermo 0.6.1 vapour pressures); 0.2 % of the alcohol and 0.01 % of the toluene cross, ASSUMED"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: org}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: V201
+    block: DIS
+    title: Reflux drum and decanter of the solvent column (water phase off)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        aq: {H2O: 0.98, BNOH: 0.05, TOL: 0.00002}
+      provenance: assumed
+      source: "D-007: ASSUMED split. The condensed overhead splits into toluene and water at 313 K; the water phase leaves with toluene at its solubility (about 0.05 wt%, SRC-7) and 5 % of the overhead's alcohol, ASSUMED; the toluene phase keeps 2 % of the water (about 0.05 wt%)"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out}
+  - id: M201
+    block: DIS
+    title: Toluene tank (recycled toluene and make-up)
+    class: Mixing
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: rec, direction: in}
+      - {id: mu, direction: in, delegates: tolmu}
+      - {id: out, direction: out, delegates: tol}
+  - id: C202
+    block: DIS
+    title: Product column under vacuum (benzyl alcohol overhead, dibenzyl ether at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BNOH: 0.9934, DBE: 0.01, BCL: 1.0, TOL: 1.0, H2O: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-008: ASSUMED split. Column 31 of the source (SRC-1): the reagent-grade alcohol overhead (at least 99.8 wt%, at most 0.01 wt% dibenzyl ether), the ether at the bottom; Example 1 gives 41.0 kg/h First and 40.5 kg/h Second Product, so the bottoms (0.5 kg/h) hold the ether (0.23 kg/h) and about 0.27 kg/h of alcohol, 0.66 % of it; 1 % of the ether overhead keeps it at 55 ppm in the product"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: res}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: E201
+    block: DIS
+    title: Product cooler
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ba}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: M202
+    block: DIS
+    title: Effluent collection (spent brine and decanter water)
+    class: Mixing
+    ports:
+      - {id: brine, direction: in, delegates: brine}
+      - {id: dec, direction: in}
+      - {id: out, direction: out, delegates: ww}
+
+streams:
+  - id: S1
+    title: Benzyl chloride
+    from: BCLF.out
+    to: R101.bcl
+    template: liq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage"}
+        pressure: {value: 2000, provenance: assumed, source: "D-005: pumped into the reactor column"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {BCL: 1.0}, provenance: assumed, source: "D-003: commercial benzyl chloride taken as pure; its impurities (benzal chloride, chlorotoluenes, toluene) not modelled"}
+        flow: {value: 1487.59, provenance: calculated, source: 'cheme process propagate: spec rate (S23 t/a 10000)', fingerprint: a4cef5cd1475ab28}
+  - id: S2
+    title: Soda ash
+    from: SODA.out
+    to: M101.soda
+    template: liq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from the silo"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {NA2CO3: 1.0}, provenance: assumed, source: "D-003: soda-ash-1's light soda ash taken as pure sodium carbonate"}
+        flow: {value: 685.05, provenance: calculated, source: 'cheme process propagate: spec rate (0.46051 x S1)', fingerprint: a4cef5cd1475ab28}
+  - id: S3
+    title: Process water for the soda solution
+    from: PW.soda
+    to: M101.water
+    template: liq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: process water"}
+        flow: {value: 5599.71, provenance: calculated, source: 'cheme process propagate: spec rate (3.76428 x S1)', fingerprint: a4cef5cd1475ab28}
+  - id: S4
+    title: Cold wash water to the washing zone
+    from: PW.wash
+    to: W101.wash
+    template: liq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: cold water (SRC-1)"}
+        pressure: {value: 2000, provenance: assumed, source: "D-005: pumped into the reactor column"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: process water"}
+        flow: {value: 1847.94, provenance: calculated, source: 'cheme process propagate: spec rate (1.24224 x S1)', fingerprint: a4cef5cd1475ab28}
+  - id: S5
+    title: Toluene make-up
+    from: TOLF.out
+    to: M201.mu
+    template: liq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {TOL: 1.0}, provenance: assumed, source: "D-003: btx-1's toluene taken as pure"}
+        flow: {value: 10.1285, provenance: calculated, source: 'cheme process propagate: spec toluene (S20 TOL per S1 BCL (mass) 1)', fingerprint: a4cef5cd1475ab28}
+  - id: S6
+    title: Soda solution 10.9 wt%
+    from: M101.out
+    to: E101.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 305.45, provenance: assumed, source: "scripts/balance.py: the soda dissolved adiabatically, heat of solution -26.6 kJ/mol (D-009)"}
+        pressure: {value: 2000, provenance: assumed, source: "D-005: pumped into the reactor column"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 6284.76, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: b605726204266fd2}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.0, DBE: 0.0, TOL: 0.0, NA2CO3: 0.0203702, NACL: 0.0, CO2: 0.0, H2O: 0.97963}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 95053641ca1537b3}
+  - id: S7
+    title: Soda solution heated by the spent brine
+    from: E101.out
+    to: R101.soda
+    template: liq
+    state:
+      design:
+        temperature: {value: 395.23, provenance: assumed, source: "scripts/balance.py: 10 K below the brine entering the extraction zone's tubes, ASSUMED approach (D-009)"}
+        pressure: {value: 1950, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 6284.76, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: d3db114e85511a6d}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.0, DBE: 0.0, TOL: 0.0, NA2CO3: 0.0203702, NACL: 0.0, CO2: 0.0, H2O: 0.97963}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: d3db114e85511a6d}
+  - id: S8
+    title: Hydrolysis zone outlet (organic and aqueous phases)
+    from: R101.out
+    to: C101.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 418.15, provenance: given, source: "EP 0 064 486 A1 (SRC-1), Table 1, Example 1: 145 C"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005: 18 bar of the source's Example 1 read as gauge, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: two liquid phases, the CO2 dissolved"}
+        flow: {value: 9264.47, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S7 S20', fingerprint: a387ccfb781c248f}
+        composition: {basis: mole_fraction, values: {BCL: 3.35e-05, BNOH: 0.0333299, DBE: 9.97964e-05, TOL: 0.0459774, NA2CO3: 0.00167362, NACL: 0.0334665, CO2: 0.0167332, H2O: 0.868686}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S7 S20', fingerprint: c194be519228a9bb}
+  - id: S9
+    title: Organic phase to the washing zone
+    from: C101.org
+    to: W101.org
+    template: liq
+    state:
+      design:
+        temperature: {value: 418.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3011.46, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 7b8274e439666ae6}
+        composition: {basis: mole_fraction, values: {BCL: 0.000349229, BNOH: 0.346066, DBE: 0.00104035, TOL: 0.478105, NA2CO3: 0.0, NACL: 0.0, CO2: 0.174439, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 7b8274e439666ae6}
+  - id: S10
+    title: Spent brine from the hydrolysis zone (extracted)
+    from: C101.brine
+    to: M102.brine
+    template: liq
+    state:
+      design:
+        temperature: {value: 418.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 6253.01, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 7b8274e439666ae6}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.000147465, DBE: 0.0, TOL: 0.000127139, NA2CO3: 0.0018512, NACL: 0.0370174, CO2: 0.0, H2O: 0.960857}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 7b8274e439666ae6}
+  - id: S11
+    title: Washed organic phase to the degassing tank
+    from: W101.out
+    to: V101.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: cooled by the cold wash water in the washing zone, ASSUMED"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3046.94, provenance: calculated, source: 'cheme process propagate: separator W101 from S4 S9', fingerprint: 5a8f04f79a68147c}
+        composition: {basis: mole_fraction, values: {BCL: 0.000329938, BNOH: 0.326949, DBE: 0.000982881, TOL: 0.451695, NA2CO3: 0.0, NACL: 0.0, CO2: 0.164803, H2O: 0.0552403}, provenance: calculated, source: 'cheme process propagate: separator W101 from S4 S9', fingerprint: 5a8f04f79a68147c}
+  - id: S12
+    title: Wash water warmed in the washing zone
+    from: W101.aq
+    to: M102.wash
+    template: liq
+    state:
+      design:
+        temperature: {value: 366.0, provenance: assumed, source: "scripts/balance.py: the washing zone adiabatic, the wash water takes the organic phase's heat (D-009)"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 1812.46, provenance: calculated, source: 'cheme process propagate: separator W101 from S4 S9', fingerprint: 5a8f04f79a68147c}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.0, DBE: 0.0, TOL: 0.0, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator W101 from S4 S9', fingerprint: 5a8f04f79a68147c}
+  - id: S13
+    title: Spent brine to the extraction zone's tubes
+    from: M102.out
+    to: E102.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 405.23, provenance: assumed, source: "scripts/balance.py: S10 and S12 mixed adiabatically (D-009)"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 8065.47, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S12', fingerprint: 70d598f4b453c98e}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.000111977, DBE: 0.0, TOL: 9.65429e-05, NA2CO3: 0.00140571, NACL: 0.0281091, CO2: 0.0, H2O: 0.970277}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S12', fingerprint: 53479480253e1d91}
+  - id: S14
+    title: Spent brine to the effluent
+    from: E102.out
+    to: M202.brine
+    template: liq
+    state:
+      design:
+        temperature: {value: 336.48, provenance: assumed, source: "scripts/balance.py: S13 less the heat Q1 given to the soda solution (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: let down"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 8065.47, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S13', fingerprint: 5eb11263712ba420}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.000111977, DBE: 0.0, TOL: 9.65429e-05, NA2CO3: 0.00140571, NACL: 0.0281091, CO2: 0.0, H2O: 0.970277}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S13', fingerprint: 5eb11263712ba420}
+  - id: S15
+    title: Degassing vent to atmosphere
+    from: V101.vent
+    to: VENT.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-006: the vent condenser's outlet on chilled water"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 265.67, provenance: calculated, source: 'cheme process propagate: separator V101 from S11', fingerprint: 1589a9fccedfa4b8}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.0, DBE: 0.0, TOL: 0.0112906, NA2CO3: 0.0, NACL: 0.0, CO2: 0.980819, H2O: 0.00789026}, provenance: calculated, source: 'cheme process propagate: separator V101 from S11', fingerprint: 1589a9fccedfa4b8}
+  - id: S16
+    title: Degassed crude to the solvent column
+    from: V101.liq
+    to: C201.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: the washed organic phase let down; the flash's cooling and the condensate's return not counted (D-009)"}
+        pressure: {value: 110, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2781.27, provenance: calculated, source: 'cheme process propagate: separator V101 from S11', fingerprint: 1589a9fccedfa4b8}
+        composition: {basis: mole_fraction, values: {BCL: 0.000396572, BNOH: 0.39298, DBE: 0.00118138, TOL: 0.540639, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.0648031}, provenance: calculated, source: 'cheme process propagate: separator V101 from S11', fingerprint: 1589a9fccedfa4b8}
+  - id: S17
+    title: Solvent column distillate (toluene, water, benzyl chloride)
+    from: C201.top
+    to: V201.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed at 20 kPa(a) (toluene boils at 335 K) and subcooled"}
+        pressure: {value: 20, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1516.09, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0e8066d11d269274}
+        composition: {basis: mole_fraction, values: {BCL: 0.000634192, BNOH: 0.00129577, DBE: 0.0, TOL: 0.891233, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.106837}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0e8066d11d269274}
+  - id: S18
+    title: First Product (crude benzyl alcohol) to the product column
+    from: C201.bot
+    to: C202.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 432.2, provenance: assumed, source: "D-007: benzyl alcohol boils at 432.2 K at 25 kPa(a) (thermo 0.6.1 vapour pressure)"}
+        pressure: {value: 25, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1265.18, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0e8066d11d269274}
+        composition: {basis: mole_fraction, values: {BCL: 3.02387e-05, BNOH: 0.99683, DBE: 0.00300268, TOL: 0.000137413, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0e8066d11d269274}
+  - id: S19
+    title: Recycled toluene
+    from: V201.org
+    to: M201.rec
+    template: liq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to the tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1481.99, provenance: calculated, source: 'cheme process propagate: recycle V201 from S17 (tear, broyden)', fingerprint: c5028bb29fb22799}
+        composition: {basis: mole_fraction, values: {BCL: 0.000708422, BNOH: 0.00137507, DBE: 0.0, TOL: 0.99553, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.00238686}, provenance: calculated, source: 'cheme process propagate: recycle V201 from S17 (tear, broyden)', fingerprint: c5028bb29fb22799}
+  - id: S20
+    title: Toluene to the extraction zone of the reactor column
+    from: M201.out
+    to: R101.tol
+    template: liq
+    state:
+      design:
+        temperature: {value: 313.05, provenance: assumed, source: "scripts/balance.py: S19 and the make-up S5 mixed adiabatically (D-009)"}
+        pressure: {value: 2000, provenance: assumed, source: "D-005: pumped into the reactor column"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 1492.12, provenance: calculated, source: 'cheme process propagate: mixer M201 from S5 S19', fingerprint: 356ad6d6f4388fe6}
+        composition: {basis: mole_fraction, values: {BCL: 0.00070362, BNOH: 0.00136575, DBE: 0.0, TOL: 0.99556, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.00237068}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S5 S19', fingerprint: a5bcc1b2cf673d22}
+  - id: S21
+    title: Water phase of the solvent column's decanter
+    from: V201.aq
+    to: M202.dec
+    template: liq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 34.0919, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: ae1347058e361caa}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.000618312, DBE: 0.0, TOL: 0.00017011, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.999212}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: ae1347058e361caa}
+  - id: S22
+    title: Second Product (reagent-grade benzyl alcohol) from the condenser
+    from: C202.top
+    to: E201.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 390.2, provenance: assumed, source: "D-008: benzyl alcohol condensing at 5 kPa(a), 390.2 K (thermo 0.6.1 vapour pressure)"}
+        pressure: {value: 5, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 1250.0, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cfbe7c68e0b1b65a}
+        composition: {basis: mole_fraction, values: {BCL: 3.05303e-05, BNOH: 0.9998, DBE: 3.03164e-05, TOL: 0.000138738, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cfbe7c68e0b1b65a}
+  - id: S23
+    title: Benzyl alcohol, reagent grade
+    from: E201.out
+    to: BA.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled on cooling water to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 1250.0, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S22', fingerprint: f6113ac05ce4d5a1}
+        composition: {basis: mole_fraction, values: {BCL: 3.05303e-05, BNOH: 0.9998, DBE: 3.03164e-05, TOL: 0.000138738, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S22', fingerprint: f6113ac05ce4d5a1}
+  - id: S24
+    title: Dibenzyl ether residue
+    from: C202.bot
+    to: RES.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 408.0, provenance: assumed, source: "D-008: the residue's bubble point at 7 kPa(a), about half ether and half alcohol by mass (thermo 0.6.1 vapour pressures, Raoult's law)"}
+        pressure: {value: 7, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 15.1813, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cfbe7c68e0b1b65a}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.688784, DBE: 0.311216, TOL: 0.0, NA2CO3: 0.0, NACL: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cfbe7c68e0b1b65a}
+  - id: S25
+    title: Effluent to wastewater treatment
+    from: M202.out
+    to: WW.in
+    template: liq
+    state:
+      design:
+        temperature: {value: 336.37, provenance: assumed, source: "scripts/balance.py: S14 and S21 mixed adiabatically (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 8099.56, provenance: calculated, source: 'cheme process propagate: mixer M202 from S14 S21', fingerprint: 17abfcbb682e3013}
+        composition: {basis: mole_fraction, values: {BCL: 0.0, BNOH: 0.00011425, DBE: 0.0, TOL: 9.68731e-05, NA2CO3: 0.0013994, NACL: 0.0279829, CO2: 0.0, H2O: 0.970407}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S14 S21', fingerprint: b3efaf44cda934c6}
+  # energy streams: Q2 written by propagate (R101's conversion duty, core ADR 0059); the rest
+  # from scripts/balance.py (D-009)
+  - {id: Q1, title: "Spent brine to the soda solution (extraction zone's tubes)", kind: energy, from: E102.he, to: E101.he, state: {design: {duty: {value: 586.9, provenance: assumed, source: "scripts/balance.py: the soda solution S6 heated to S7"}}}}
+  - {id: Q2, title: "MP steam to the reactor column (soda solution heater and hydrolysis zone)", kind: energy, from: MPS.r101, to: R101.stm, state: {design: {duty: {value: 262.636, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S1 S7 S20 S8', fingerprint: 502b3a87e4ad81fd}}}}
+  - {id: Q3, title: "Vent condenser E-103 to chilled water", kind: energy, from: V101.cond, to: CHW.v101, state: {design: {duty: {value: 16.6, provenance: assumed, source: "scripts/balance.py: the vent cooled to 278 K, its toluene and water condensed above saturation"}}}}
+  - {id: Q4, title: "MP steam to the solvent column's reboiler", kind: energy, from: MPS.c201, to: C201.reb, state: {design: {duty: {value: 449.7, provenance: assumed, source: "scripts/balance.py: C-201's balance with its condenser Q5"}}}}
+  - {id: Q5, title: "Solvent column condenser", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 385.4, provenance: assumed, source: "scripts/balance.py: the distillate S17 at reflux 1, ASSUMED"}}}}
+  - {id: Q6, title: "MP steam to the product column's reboiler", kind: energy, from: MPS.c202, to: C202.reb, state: {design: {duty: {value: 339.2, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q7"}}}}
+  - {id: Q7, title: "Product column condenser", kind: energy, from: C202.cond, to: CW.c202, state: {design: {duty: {value: 367.0, provenance: assumed, source: "scripts/balance.py: the distillate S22 at reflux 1, ASSUMED"}}}}
+  - {id: Q8, title: "Product cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 50.7, provenance: assumed, source: "scripts/balance.py: S22 cooled to S23"}}}}
+  - {id: P1, title: "Soda solution, benzyl chloride, toluene and wash water pumps to the reactor column", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 9.3, provenance: assumed, source: "scripts/balance.py: hydraulic power to 2000 kPa(a), pump efficiency 0.6 and drive 0.95, ASSUMED"}}}}
+  - {id: P2, title: "Soda ash conveying and dissolving-tank agitator", kind: energy, from: POWER.prep, to: M101.pw, state: {design: {duty: {value: 4.0, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+  - {id: P3, title: "Solvent column vacuum pump and reflux, bottoms and toluene pumps", kind: energy, from: POWER.c201, to: C201.pw, state: {design: {duty: {value: 9.5, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+  - {id: P4, title: "Product column vacuum pump and reflux, product and residue pumps", kind: energy, from: POWER.c202, to: C202.pw, state: {design: {duty: {value: 7.5, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

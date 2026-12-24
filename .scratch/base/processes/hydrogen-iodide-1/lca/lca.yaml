@@ -1,0 +1,102 @@
+# Goal and scope of the hydrogen-iodide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant per
+# kg of anhydrous HI, from the flowsheet's design case. It replaces the hand-written Tier 0 dataset
+# of the manifest-only entry (lca/datasets/hydrogen-iodide-catalytic-gas-phase.yaml, removed; its
+# figures stay the comparison in DESIGN.md D-010). The backgrounds are left unmapped here
+# (`missing:` with the activity each should connect to); lca/mappings.yaml links the library
+# producers and shared entries for the Atlas build: a gap, never zero, and no values from licensed
+# databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of anhydrous hydrogen iodide made from hydrogen
+  and iodine vapour over nickel on alumina with iodine and hydrogen recycle, at the concept stage:
+  which raw materials, utilities, wastes and emissions the plant exchanges per kg of HI, as the
+  foreground for a later cradle-to-gate study.
+functional_unit: {product: HIP, amount: 1, unit: kg, source: "1 kg of anhydrous hydrogen iodide, stream S20 (liquefied, modelled 99.9999 wt% HI) at the plant gate to storage (D-002, D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as other entries do.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous plant: iodine flakes melted and dried at 120 C, vaporised at 170 C into hydrogen (2.7 mol H2 per mol I2), reacted over nickel on alumina in a multitubular reactor at 350 C and 110 kPag to equilibrium (96 % of the iodine per pass), iodine frozen out in alternating traps and recycled, loop gas compressed to 1000 kPag, HI condensed at -35 C and distilled at 1300 kPa(a), hydrogen-rich gas recycled with a caustic-scrubbed purge (US 11 554 956 B2)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: none
+  source: "D-010: one product; the wastewaters and the vent are wastes and emissions"
+flows:
+  # raw materials
+  - key: feed:IOD
+    missing: "linked to processes/iodine-1 (lca/mappings.yaml): iodine flakes 99.8 wt% I2, per kg of flakes"
+    source: "flowsheet stream S1, set by the design specification rate (D-002, D-003)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% from PSA, per kg of gas"
+    source: "flowsheet stream S5, set by the design specification ratio (D-003, D-004)"
+  - key: feed:NAOH
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%"
+    source: "flowsheet stream S25, set by the design specification caustic (D-008)"
+  - key: feed:PW
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water"
+    source: "flowsheet stream S26 (D-008)"
+  # utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (iodine melter), Q8 (trap melt-out) and Q11 (column reboiler), D-009"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml), per kWh of condensing heat"
+    source: "flowsheet energy stream Q3 (iodine vaporiser, the part R-101's hot oil does not cover), D-009"
+  - key: feed:POWER
+    missing: "not mapped yet in this folder (the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (loop gas compressor), P2 and P3 (pumps) and P4 (refrigeration package U-101), D-009"
+  - key: product:CW
+    missing: "heat rejected to a recirculating cooling-water system (prefer_atlas: processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2, Q6, Q9, Q12 and Q13 (the refrigeration package's condenser), D-009"
+  # wastes and emissions
+  - key: product:WW
+    treatment: {kind: waste, route: "the iodine melter's vent condensate (water with dissolved iodine) to the site's waste-water treatment"}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml), per kg"
+    source: "flowsheet stream S4 (D-006)"
+  - key: product:EFF
+    treatment: {kind: waste, route: "caustic scrubber liquor (about 20 wt% sodium iodide, excess caustic) to the site's waste-water treatment; iodide recovery (e.g. by iodine-1's blowing-out) is an option not credited"}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml), per kg; its iodide load is not characterised"
+    source: "flowsheet stream S28 (D-008)"
+  - key: product:VENT
+    emission: true
+    source: "flowsheet stream S29: the scrubbed loop purge to atmosphere (D-008)"
+  - key: emission:H2
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "hydrogen of the loop purge after the scrubber, 0.136 g per kg of HI (D-008)"
+  - {key: emission:N2, free: true, source: "the nitrogen hydrogen-1's gas brings, purged (D-008)"}
+  - {key: emission:HI, missing: "not a flow: 0 kg in S29; the 0.01 % of the purge's HI the scrubber does not neutralise stays dissolved in the liquor (D-008)", source: "flowsheet stream S29"}
+  - {key: emission:I2, missing: "not a flow: 0 kg in S29 (the iodine stays in the liquids, D-007)", source: "flowsheet stream S29"}
+  - {key: emission:H2O, free: true, source: "water vapour of the scrubbed vent (0 kg in the model, D-008)"}
+  - {key: emission:NaOH, missing: "not a flow: 0 kg in S29 (scrub template)", source: "flowsheet stream S29"}
+  - {key: emission:NaI, missing: "not a flow: 0 kg in S29 (scrub template)", source: "flowsheet stream S29"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+emission_exclusions:
+  - id: iodine-handling
+    method: storage-tank
+    equipment: [M-101]
+    reason: "iodine flake handling and the melter breathe through the melter's vent condenser, whose iodine is modelled (S4); dust and fugitive iodine at the flake hopper are not estimated (no open factor read)"
+    source: "DESIGN.md D-010"
+cutoff:
+  - {id: catalyst, title: "Nickel on alumina catalyst of R-101 (make-up and spent)", direction: input, unit: kg, per_year: 273, reason: "no catalyst life in the sources: about 0.82 t of catalyst (0.82 m3 at 1000 kg/m3, ASSUMED) replaced every 3 years, ASSUMED; 0.27 g per kg of HI, 0.03 % of the input mass. A base-metal catalyst, not a precious metal; its nickel and the spent catalyst's disposal are left for basic engineering", source: "D-005, D-010"}
+  - {id: hot-oil-refrigerant, title: "Hot-oil and refrigerant make-up (R-101's shell loop, U-101)", direction: input, unit: kg, per_year: 50, reason: "no estimate read; an ASSUMED small make-up of closed loops", source: "D-009"}
+  - {id: nitrogen, title: "Nitrogen for the melter blanket and the trap and compressor purges", direction: input, unit: kg, per_year: 2000, reason: "not in the balance; ASSUMED 0.25 kg/h; asu-1 makes it (a link once quantified)", source: "D-006"}
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemicals site next to an iodine producer and a hydrogen supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #149, unreviewed"

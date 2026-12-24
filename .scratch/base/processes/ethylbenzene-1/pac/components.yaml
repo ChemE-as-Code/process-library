@@ -1,0 +1,55 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b5e8878db9d4b455c514f5f975822c89a383c0615b14f861db9e64353ae27335
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo ethylene benzene ethylbenzene
+# 1,4-diethylbenzene 605-01-6 --fit 298.15,700` (the `chemicals` package bundled with cheme;
+# the sources of each value are named in `source`). Molar masses and normal boiling points:
+# `chemicals` (thermo ChemicalConstantsPackage), cross-checked against the NIST WebBook for
+# ethylene, benzene and ethylbenzene.
+#
+# Model compounds (DESIGN.md D-005): DEB (1,4-diethylbenzene) stands for all polyethylbenzenes
+# that are transalkylated (the three DEB isomers and the triethylbenzenes); PETB
+# (1,2,3,4,5-pentaethylbenzene) stands for the flux oil (tar), the C10+ heavy residue of the
+# PEB column. Both are ASSUMED representatives, chosen because DWSIM's databases have them
+# (ChemSep p-diethylbenzene, ChEDL pentaethylbenzene) and because PETB forms from benzene and
+# ethylene without hydrogen, so the element balance closes without an invented off-gas.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene_ethene
+    Label: Ethylene (ethene)
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.38, unit: K}
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.112, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: ethylbenzene
+    Label: Ethylbenzene
+    CASRegistryNumber: 100-41-4
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.165, unit: kg/kmol}
+    NormalBoilingPoint: {value: 409.31, unit: K}
+  - id: deb
+    Label: '1,4-Diethylbenzene (model of the polyethylbenzenes, PEB)'
+    CASRegistryNumber: 105-05-5
+    MolecularFormula: C10H14
+    MolecularWeight: {value: 134.218, unit: kg/kmol}
+    NormalBoilingPoint: {value: 457.15, unit: K}
+  - id: petb
+    Label: '1,2,3,4,5-Pentaethylbenzene (model of the flux oil)'
+    CASRegistryNumber: 605-01-6
+    MolecularFormula: C16H26
+    MolecularWeight: {value: 218.378, unit: kg/kmol}
+    NormalBoilingPoint: {value: 550.15, unit: K}

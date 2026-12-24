@@ -1,0 +1,97 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:74d9d05360f9adede3ebe503d3efbef51d03e17ae7614db7a1f530263b769d4d
+#
+# The header of process/materials.yaml:
+# Components and templates of ethyleneamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8), single facts with the package named, not
+# open data (library ADR 0037); no table copied: the normal boiling points as the `chemicals`
+# 1.5.2 package gives them (EDA, PIP, DETA, AEEA, AEP and TETA from its CRC and Yaws-type
+# collections), except HEP's: 519.2 K from the NIST Chemistry WebBook (CAS 103-76-4, after Weast
+# and Grasselli 1989), within 4 K of AEEA's, so that HEP and AEEA hardly separate (DESIGN.md D-008).
+#
+# The "others" of the source split (1.23 wt% of the amines, unidentified in US 5 750 790 A)
+# are carried as TETA, the heavy linear amine they most resemble in boiling range (ASSUMED,
+# DESIGN.md D-004); TETA therefore stands for "TETA and heavier amines" in this flowsheet.
+#
+# Ideal-gas data (for core's reactor checks and the reactor-hazard screen; the bed is a dense
+# supercritical/vapour phase): the formation enthalpies and entropies as `chemicals` 1.5.2 gives
+# them (ATcT, CRC, API TDB, NIST WebBook and Yaws-type collection values, HEP's by Joback groups,
+# the least certain) and cp/R fitted by us to thermo 0.6.1's ideal-gas heat capacities (HEOS fits
+# for H2, NH3, H2O and MEA, Joback estimates for the amines). No core conversion step takes its
+# duty from them: R101 is adiabatic, its outlet temperature and every duty and power come from
+# scripts/balance.py on a Peng-Robinson basis built from thermo 0.6.1 (DESIGN.md D-009, L-2).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: monoethanolamine_2_aminoethanol
+    Label: Monoethanolamine (2-aminoethanol)
+    CASRegistryNumber: 141-43-5
+    MolecularFormula: C2H7NO
+    MolecularWeight: {value: 61.084, unit: kg/kmol}
+    NormalBoilingPoint: {value: 443.56, unit: K}
+  - id: ethylenediamine
+    Label: Ethylenediamine
+    CASRegistryNumber: 107-15-3
+    MolecularFormula: C2H8N2
+    MolecularWeight: {value: 60.100, unit: kg/kmol}
+    NormalBoilingPoint: {value: 390.05, unit: K}
+  - id: piperazine
+    Label: Piperazine
+    CASRegistryNumber: 110-85-0
+    MolecularFormula: C4H10N2
+    MolecularWeight: {value: 86.138, unit: kg/kmol}
+    NormalBoilingPoint: {value: 421.78, unit: K}
+  - id: diethylenetriamine
+    Label: Diethylenetriamine
+    CASRegistryNumber: 111-40-0
+    MolecularFormula: C4H13N3
+    MolecularWeight: {value: 103.169, unit: kg/kmol}
+    NormalBoilingPoint: {value: 479.65, unit: K}
+  - id: n_2_aminoethyl_ethanolamine
+    Label: N-(2-Aminoethyl)ethanolamine
+    CASRegistryNumber: 111-41-1
+    MolecularFormula: C4H12N2O
+    MolecularWeight: {value: 104.153, unit: kg/kmol}
+    NormalBoilingPoint: {value: 515.15, unit: K}
+  - id: n_2_aminoethyl_piperazine
+    Label: N-(2-Aminoethyl)piperazine
+    CASRegistryNumber: 140-31-8
+    MolecularFormula: C6H15N3
+    MolecularWeight: {value: 129.208, unit: kg/kmol}
+    NormalBoilingPoint: {value: 498.15, unit: K}
+  - id: n_2_hydroxyethyl_piperazine
+    Label: N-(2-Hydroxyethyl)piperazine
+    CASRegistryNumber: 103-76-4
+    MolecularFormula: C6H14N2O
+    MolecularWeight: {value: 130.191, unit: kg/kmol}
+    NormalBoilingPoint: {value: 519.2, unit: K}
+  - id: teta
+    Label: 'Triethylenetetramine (and the heavier amines, D-004)'
+    CASRegistryNumber: 112-24-3
+    MolecularFormula: C6H18N4
+    MolecularWeight: {value: 146.238, unit: kg/kmol}
+    NormalBoilingPoint: {value: 539.65, unit: K}

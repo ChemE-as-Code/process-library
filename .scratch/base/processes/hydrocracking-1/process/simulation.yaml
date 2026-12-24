@@ -1,0 +1,12 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: the DWSIM route takes no pseudocomponents and no property package is qualified for the
+# vacuum gas oil surrogates with hydrogen, H2S and water (DESIGN.md L-1). This file only records the
+# energy mode of the reactors (D-008): R-101 and R-102 are adiabatic (insulated, heat losses
+# neglected), their heat of reaction stays in the effluent with the quench gas, and their outlet
+# temperatures come from scripts/balance.py. The heaters' combustion steps B101 and B102 give their
+# heat to the process coils by Q1 and Q6.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}

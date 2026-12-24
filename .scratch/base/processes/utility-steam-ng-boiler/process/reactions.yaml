@@ -1,0 +1,20 @@
+# The reactions of utility-steam-ng-boiler (DESIGN.md D-006). Schema `cheme schema
+# process-reactions`. The burner burns the natural gas, taken as methane, completely in 15 %
+# excess air. Heat of reaction in kJ/kmol per extent as written, water as vapour, from the
+# ideal-gas formation enthalpies at 298.15 K in process/materials.yaml (ATcT via the chemicals
+# package): CH4 -74.534, CO2 -393.474, H2O(g) -241.822 kJ/mol. CO, unburnt methane, NOx, N2O and
+# particulates are not in the balance: they are counted in the LCA by EPA AP-42 emission factors
+# (lca/lca.yaml, D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CH4_OX
+    title: Combustion of methane
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-006: complete combustion in the balance; AP-42 Section 1.4.3 (SRC-5) puts more than 99.9 % of the fuel carbon into CO2 in a well-tuned boiler, the rest (CO, CH4, PM) counted as emission estimates (D-008)"}
+    heat_of_reaction:
+      value: -802584.0
+      provenance: calculated
+      source: "-393474 - 2 x 241822 + 74534 kJ/kmol: formation enthalpies of process/materials.yaml (ATcT via chemicals)"

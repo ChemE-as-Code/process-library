@@ -1,0 +1,82 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:d777cf4fd41f939987aacfe0e16bfb644bfc3dcd4419caf3852612895166db67
+# cheme-derived-from: process/flowsheet.yaml sha256:c3762dd9cbe67645e63b9a30c32fd24bb1750fb84b4771453e698caacc76ffb1
+# cheme-derived-from: process/materials.yaml sha256:9485ee0aa48225624b479232e72d03e30e70a7078af97a5f4b31558570dd974c
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of oxo-butanols-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-009 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason.
+#
+# Scope: the distillation of the crude alcohol S22: the light-ends column C-201, the isobutanol
+# column C-202, the n-butanol column C-203 and the product coolers E-202 and E-203. Its
+# components are the two butanals, the two butanols and the heavies (butyl butyrate); the light
+# gases are zero there (V201 releases them).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: NRTL
+  package: NRTL
+  selection:
+    facts:
+      pressure: {value: 1.5, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'NRTL for UNIFAC: the selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this polar mixture without known interaction parameters at 1-2 bar(a), and the DWSIM route runs none of them. The simulated part holds n-butanol and isobutanol (an isomeric pair, close to ideal), the two butanals and about 0.5 mol% heavies (n-hexyl acetate as their surrogate): the light-ends cut and the heavies cut rest on large volatility differences, and the isobutanol/n-butanol split on the isomers'' vapour pressures with DWSIM''s own parameters. Known limitation: no activity-coefficient check of the butanol pair or of the butanal/ butanol pairs against measured VLE; the minimum reflux of C-202 carries that uncertainty. No water is present, so no liquid-liquid split is simulated (the butanol/water azeotrope and decanter of a plant with wet crude are out of scope, L-5). Proposed by the agent in D-009.'
+
+cases:
+  - id: design
+    description: 'Design case: 100 kt/a n-butanol in C-201''s feed (12.5 t/h in 8000 h), the route of US 4 148 830 A, US 4 247 486 A and US 4 762 817 A (D-002)'
+    default: true
+
+exclude: [M101, R101, R102, V101, C101, K102, M102, X101, K101, P201, M201, E201, R201, V201, X201, K201, M501]
+
+specs:
+  # ---- C-201 (D-006): the unconverted butanals overhead, the butanols below
+  C201:
+    unit: distillation_column  # D-012: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 36  # D-012: ASSUMED; the seed was 22 (1.1 x Gilliland + condenser), raised until both keys were met
+    feed_stage: 10  # D-012: ASSUMED; Kirkbride's seed 6, scaled with the stages
+    condenser: total
+    reflux_ratio: {value: 15, unit: "1"}  # D-012: ASSUMED; the shortcut's 0.23 (Aspen's minimum 2.885) misses both keys, 15 meets them
+    reboiler_spec:
+      flow: {value: 186.52, unit: kmol/h, source: 'D-012: the bottoms of the shortcut run (cheme process rigorous-spec: 186.492), raised by 0.03 kmol/h so that the distillate meets its 0.02 isobutanol'}
+    condenser_pressure: {value: 110, unit: "kPa{a}", source: 'D-006: atmospheric head with a vent-free condenser, ASSUMED'}
+    reboiler_pressure: {value: 125, unit: "kPa{a}", source: 'D-006: 0.5 kPa per theoretical plate, ASSUMED'}
+  # ---- C-202 (D-006): isobutanol overhead, n-butanol below
+  C202:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-006: ASSUMED; isobutanol at 0.3 mol% in the n-butanol bottoms
+    # heavy_key_in_distillate (not carried): D-006: ASSUMED; n-butanol at 0.5 mol% in the isobutanol product
+    reflux_ratio: {value: 27.2, unit: "1"}  # D-006: 1.1 x the Underwood minimum DWSIM finds (24.73), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 100, unit: "kPa{a}", source: 'D-006: atmospheric head, ASSUMED'}
+    reboiler_pressure: {value: 140, unit: "kPa{a}", source: 'D-006: 0.5 kPa per theoretical plate over about 80 plates, ASSUMED'}
+  E202:
+    unit: cooler
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: isobutanol to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-006: neglected'}
+  # ---- C-203 (D-006): n-butanol overhead, the heavies below
+  C203:
+    unit: distillation_column  # D-012: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 34  # D-012: ASSUMED; the seed was 27 (1.1 x Gilliland + condenser), raised until the column converged
+    feed_stage: 19  # D-012: ASSUMED; Kirkbride's seed 15, scaled with the stages
+    condenser: total
+    reflux_ratio: {value: 1.5, unit: "1"}  # D-012: ASSUMED; the shortcut's 0.71 (1.3 x DWSIM's minimum 0.549) does not converge, 1.5 does
+    reboiler_spec:
+      flow: {value: 0.88235, unit: kmol/h, source: 'D-012: the bottoms of the shortcut run (cheme process rigorous-spec)'}
+    condenser_pressure: {value: 100, unit: "kPa{a}", source: 'D-006: atmospheric head, ASSUMED'}
+    reboiler_pressure: {value: 120, unit: "kPa{a}", source: 'D-006: 0.5 kPa per theoretical plate, ASSUMED'}
+  E203:
+    unit: cooler
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: n-butanol to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-006: neglected'}

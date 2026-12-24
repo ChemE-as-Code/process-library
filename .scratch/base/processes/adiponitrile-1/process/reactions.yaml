@@ -1,0 +1,52 @@
+# Reactions of adiponitrile-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: the cells' Faraday balance (process/cells.yaml) and, in the flowsheet, a conversion
+# with selectivities (EL101's `selectivity:`), not kinetics. Acrylonitrile is reduced at the lead
+# cathode of an undivided cell in an emulsion of acrylonitrile in an aqueous phosphate electrolyte
+# with a quaternary ammonium salt; water is the proton source at the cathode and is oxidised to
+# oxygen at the steel anode (US 4 789 442 A, US 3 898 140 A). Every reaction is written as the
+# sum of its cathode and anode half-reactions, so that it carries the oxygen the anode forms:
+# - EHD, the hydrodimerisation: 2 CH2=CHCN + 2 H2O + 2 e- -> NC(CH2)4CN + 2 OH- at the cathode,
+#   H2O -> 1/2 O2 + 2 H+ + 2 e- at the anode;
+# - PNR, the hydrogenation to propionitrile (the main cathodic by-product);
+# - TRI, the hydrotrimerisation to 1,3,6-hexanetricarbonitrile (the trimer);
+# - HER, hydrogen evolution at the cathode (the patents' hydrogen in the cell gas).
+#
+# Heats of reaction: liquid basis at 298.15 K (the nitriles and water liquid, oxygen and hydrogen
+# gas), kJ/kmol of extent, positive = endothermic: the electricity supplies them, and the cells'
+# heat is the power less these (cheme process cell). Formation enthalpies as chemicals 1.5.2
+# gives them: acrylonitrile liquid +147.1 kJ/mol, adiponitrile liquid +85.1, propionitrile
+# liquid +15.5 (CRC), water liquid -285.825 (ATcT). The trimer has no liquid formation enthalpy
+# there (Joback's ideal-gas +260.3 kJ/mol only); ASSUMED +180 kJ/mol with a heat of vaporization
+# of about 80 kJ/mol; TRI carries 2.5 % of the current.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: EHD
+    title: Electrohydrodimerisation of acrylonitrile to adiponitrile, with oxygen at the anode
+    equation: 2 CH2=CHCN + H2O -> NC(CH2)4CN + 1/2 O2
+    stoichiometry: {AN: -2, H2O: -1, ADN: 1, O2: 0.5}
+    phase: liquid
+    catalyst: "electrochemical: lead-alloy cathode, steel anode, undivided cell (US 4 789 442 A)"
+    heat_of_reaction: {value: 76725, provenance: calculated, source: "formation enthalpies of chemicals 1.5.2 (header): 85.1 - 2 x 147.1 + 285.825 = +76.725 kJ/mol; D-004"}
+    sources: ["Wikipedia, Adiponitrile (the hydrodimerisation 2 CH2=CHCN + 2 e- + 2 H+ -> NC(CH2)4CN)", "US 4 789 442 A (Asahi Kasei, priority JP 1986-10-30): undivided cell, lead-alloy cathode, steel anode, oxygen evolved at the anode"]
+  - id: PNR
+    title: Electrohydrogenation of acrylonitrile to propionitrile (side reaction)
+    equation: CH2=CHCN + H2O -> CH3CH2CN + 1/2 O2
+    stoichiometry: {AN: -1, H2O: -1, PN: 1, O2: 0.5}
+    phase: liquid
+    heat_of_reaction: {value: 154225, provenance: calculated, source: "chemicals 1.5.2: 15.5 - 147.1 + 285.825 = +154.225 kJ/mol; D-004"}
+    sources: ["Blanco et al. (2020), J. Electrochem. Soc. 167, 155526 (CC BY 4.0): propionitrile and hydrogen evolution the main competing cathodic reactions", "US 4 789 442 A: propionitrile a by-product"]
+  - id: TRI
+    title: Electrohydrotrimerisation to 1,3,6-hexanetricarbonitrile (side reaction)
+    equation: 3 CH2=CHCN + H2O -> NC(CH2)3CH(CN)CH2CH2CN + 1/2 O2
+    stoichiometry: {AN: -3, H2O: -1, TCH: 1, O2: 0.5}
+    phase: liquid
+    heat_of_reaction: {value: 24525, provenance: assumed, source: "D-004: ASSUMED; the trimer's liquid formation enthalpy taken as +180 kJ/mol (Joback's ideal-gas +260.3 kJ/mol, chemicals 1.5.2, less about 80 kJ/mol of vaporization): 180 - 3 x 147.1 + 285.825 = +24.5 kJ/mol"}
+    sources: ["US 4 789 442 A: the tricyanohexane (trimer) a by-product", "Blanco et al. (2020): 1,3,6-tricyanohexane named as a by-product"]
+  - id: HER
+    title: Hydrogen evolution at the cathode (side reaction)
+    equation: H2O -> H2 + 1/2 O2
+    stoichiometry: {H2O: -1, H2: 1, O2: 0.5}
+    phase: liquid
+    heat_of_reaction: {value: 285825, provenance: calculated, source: "chemicals 1.5.2: water liquid -285.825 kJ/mol (ATcT)"}
+    sources: ["US 3 898 140 A (Monsanto, priority 1973-08-06): the hydrogen in the cell gas measures the current lost to it (50 x %H2 / (100 - %H2) per cent of the current)"]

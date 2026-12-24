@@ -1,0 +1,43 @@
+# The DWSIM model of bromomethane-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-006 in DESIGN.md. ONLY the dry-gas compressor K-301 and the
+# product condenser E-301 are simulated: every unit upstream handles aqueous hydrobromic acid
+# or sulfuric acid (electrolytes; `cheme process simulate --check` refuses them with
+# cheme.process-sim-electrolyte [HBR, H2SO4]: no route models these electrolytes), a
+# water/bromomethane gas-liquid equilibrium with hydrate formation below 4 C and a possible
+# second liquid, and a stripper whose packing is not representable by the shortcut column.
+# The excluded units stay on the balance script (scripts/balance.py); their outlet S9 enters the
+# simulation as a boundary stream (99.97 mol-% bromomethane, 0.03 mol-% dimethyl ether).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 4                 # the highest pressure of the simulated part: K-301 discharge S11, 400 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: true                    # bromomethane, dipole moment 1.81 D (Ullmann Bromine Compounds, DOI 10.1002/14356007.a04_405, Sec. 1.4.6, p. 11)
+    is_electrolyte: false             # the electrolyte units are excluded; the simulated stream has no water, HBr or H2SO4
+    has_pseudocomponents: false       # two pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false  # not needed: the dimethyl ether is 0.03 mol-% of the stream
+    liquid_liquid_expected: false     # no water in the simulated part
+    vapor_association_expected: false # no carboxylic acids or HF
+  substitution: >-
+    The polar branch of the selection recommends UNIFAC with a Redlich-Kwong vapour (UNIFAC-RK),
+    Lyngby-modified UNIFAC and Dortmund-modified UNIFAC; none is executable on this route. The
+    simulated stream is a 99.97 mol-% single-component gas, for which the activity coefficients
+    are unity, so a cubic equation of state is equivalent: Peng-Robinson is the executable
+    substitute. Known weak spot (D-006, core ADR 0113): Peng-Robinson with the PSRK critical data
+    gives a bromomethane vapour pressure 8.3 % above the correlation at 293 K (199.4 against
+    184.1 kPa; the article's value is 189.3 kPa, 5.3 % below PR) and 10 % above at 313 K (the
+    product's bubble pressure 380.6 against 345.6 kPa), so the product condenser's margin over the
+    bubble pressure is 2.5 % in this model against 13 % on the correlation. 390 and 400 kPa(a) are
+    minimums (DESIGN.md D-009, I-08).
+# Upstream units: electrolyte or aqueous stages the DWSIM route does not model (D-006).
+exclude: [R101, E101, C101, C201, U101]
+specs:
+  K301:
+    outlet_pressure: {value: 400, provenance: assumed, source: "D-009: a MINIMUM: 5.1 % (19.4 kPa) above the bubble pressure of the product at 313 K on Peng-Robinson (380.6 kPa), 16 % above it on the correlation (345.6 kPa); I-08"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
+  E301:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-009: 40 C against cooling water 25/35 C"}
+    pressure_drop: {value: 10, unit: kPa, provenance: assumed, source: "D-009: 400 -> 390 kPa(a)"}

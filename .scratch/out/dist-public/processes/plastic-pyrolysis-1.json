@@ -1,0 +1,921 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "5 t/h of sorted mixed polyolefin bales (40 kt/a in 8000 h, ASSUMED), 3.28 t/h of raw oil; the LCI per kg of raw oil"
+  },
+  "benchmarks": [
+    {
+      "dataset": "thermal-pyrolysis-of-sorted-mixed-polyolefin-waste-in-an-extruder-fed-rotary-kiln-to-raw-pyrolysis-oil-5-t-h",
+      "expression": "product:OIL / feed:MPO",
+      "family": "chemical-recycling",
+      "kpi": "pyrolysis-oil-yield",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "24 to 265 t/d feed",
+          "product": "diesel and naphtha (total liquid)",
+          "region": "US",
+          "technology": "plastic-to-fuel pyrolysis with on-site upgrading, five companies; feed non-recycled plastics, mostly PE and PP",
+          "year": 2016
+        },
+        "id": "benavides-2017-ptf-liquid-yield",
+        "note": "Feedstock-to-liquid-fuel conversion reported by the responding companies (median 75 wt%). The liquid is diesel and naphtha after on-site upgrading, not raw oil.",
+        "range": [
+          0.6,
+          0.8
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Benavides, P.T., Sun, P., Han, J., Dunn, J.B., Wang, M. (2017) Life-cycle analysis of fuels from post-use non-recycled plastics. Fuel 203:11-22, doi:10.1016/j.fuel.2017.04.070 (accepted manuscript)",
+          "kind": "peer-reviewed",
+          "locator": "Section 3.2, pp. 9-10",
+          "url": "https://www.osti.gov/servlets/purl/1353191"
+        }
+      },
+      "status": "inside",
+      "title": "Pyrolysis liquid per mass of plastic waste fed to pyrolysis",
+      "unit": "kg/kg",
+      "value": 0.655842
+    },
+    {
+      "dataset": "thermal-pyrolysis-of-sorted-mixed-polyolefin-waste-in-an-extruder-fed-rotary-kiln-to-raw-pyrolysis-oil-5-t-h",
+      "expression": "feed:POWER / product:OIL",
+      "family": "chemical-recycling",
+      "kpi": "pyrolysis-specific-electricity",
+      "no_open_reference": "No second open figure found (2026-11-05). Read: JRC 2023 EUR 31423 (its pyrolysis inventories are confidential survey data, not published), JRC 2026 EUR 40766 (costs and yields, no electricity), Gracida-Alvarez et al. 2023, doi:10.1016/j.jclepro.2023.138867 (refers to ANL-22/37 for the energy data). Not readable: ANL-22/37 (OSTI 1885570 served a bot check) and Jeswani et al. 2021, doi:10.1016/j.scitotenv.2020.144483 (HTTP 403). The dataset's value is Benavides et al. 2017, its own source.",
+      "per": "product:OIL",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per t of raw pyrolysis oil",
+      "unit": "kWh/t",
+      "value": 524.577565938
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "mixed-polyolefin-waste",
+        "grade": null,
+        "inventory_key": "feed:MPO",
+        "note": "feed:MPO: sorted mixed polyolefin bales (DKR 323-2 type) as received, 5 t/h, 1.525 kg per kg of oil; burden-free under the library's cut-off (D-002, D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "feed:AIR: combustion air of the kiln burners, free; its N2, O2 and argon leave with the flue gas",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "feed:N2",
+        "note": "feed:N2: inerting nitrogen, 10 kg per t of bales (ASSUMED); linked to asu-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOH",
+        "note": "feed:NAOH: caustic soda 50 wt% for the HCl scrubber, counted by mass of the solution; linked to chlor-alkali-1",
+        "role": "reactant"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "feed:PW: scrubber make-up water",
+        "role": "utility"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "plastic-pyrolysis-oil",
+        "grade": null,
+        "inventory_key": "product:OIL",
+        "note": "raw (not upgraded) pyrolysis oil, 3.28 t/h, about 173 mg/kg Cl and 0.76 wt% O in the model; the functional unit",
+        "role": "main-product"
+      },
+      {
+        "chemical": "plastic-pyrolysis-gas",
+        "grade": null,
+        "inventory_key": "product:GASX",
+        "note": "the clean gas not burnt in the kiln furnace (two thirds), exported, LHV 46.4 MJ/kg; energy-allocated",
+        "role": "co-product"
+      },
+      {
+        "chemical": "pyrolysis-char",
+        "grade": null,
+        "inventory_key": "product:CHAR",
+        "note": "char with the bales' inerts, 2.9 % of the dry feed; its treatment a reported gap",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BRINE",
+        "note": "scrubber bleed, 8 wt% NaCl, to wastewater treatment",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "fossil CO2 of the fuel gas burnt in the kiln furnace",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "emission:HCL",
+        "note": "the HCl left in the fuel gas after the scrubber, emitted with the flue gas",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.525 kWh per kg of oil: shredder 0.117, extruder 0.377, other drives 0.030",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.66 kWh per kg of oil removed: hot condenser, oil condenser, char screw",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Sorted mixed polyolefin packaging bales of the DKR 323-2 type (63.5 wt% PE, 25.5 % PP, 3 % PET,\n1 % PVC, 2 % inerts, 5 % water) are shredded and dried with flue-gas heat to 0.5 % water,\nmelted to 573 K in a single-screw extruder whose degassing zone draws off the water and the HCl\nof 90 % of the PVC, and cracked at 748 K in an indirectly gas-fired rotary kiln. The char and\nthe inerts leave the kiln's discharge end through a water-cooled, nitrogen-blanketed screw. A\nhot condenser at 573 K returns the wax to the kiln until it cracks; a water-cooled condenser\ngives the raw oil at 313 K. The non-condensable gas and the extruder vent are washed in a\npH-controlled caustic scrubber; a third of the clean gas fires the kiln's burners with air\npreheated to 573 K, the rest is exported.\n\nThe material balance is solved by cheme-as-code: conversion steps for the extruder, the kiln\n(the polymers per repeat unit cracked to an oil lump C16H27 and the gas of Petrik et al. 2024,\nthe raw oil at 69 % of the dry feed of JRC 2026), the scrubber and the furnace, component\nseparators, a tear on the wax reflux and a design specification for the combustion air. The\nenergy side (the kiln's heat at 10 % of the feed's LHV, JRC 2026, the fuel split, the dryer,\nthe condensers, the electricity) is scripts/balance.py's. Per kg of raw oil: 1.525 kg of\nbales, 0.525 kWh of electricity, 0.277 kg of gas exported, 42 g of char, 19.5 g of caustic 50\nwt%, 15 g of nitrogen, 0.38 kg of fossil CO2 from the furnace. The LCI is per kg of raw oil,\nthe exported gas allocated by energy (76.6 % to the oil). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED: one line of 5 t/h, 8000 h/a (D-002)",
+      "ASSUMED: PVC 1 wt%, inerts 2 wt%, water 5 wt% of the bales; paper and other plastics left out (D-003)",
+      "ASSUMED: dried to 0.5 wt% water; 90 % of the PVC dehydrochlorinated in the extruder (D-004, D-006)",
+      "ASSUMED: kiln 748 K; a quarter of the polyolefin to wax per pass, 60 % of the reflux cracked per pass; sharp splits at 573 K and 313 K (D-005)",
+      "ASSUMED: the non-condensable gas's hydrocarbons in the proportions of Petrik et al. 2024 for any polyolefin (D-005)",
+      "ASSUMED: 10 % of the feed's LHV as the practical heat to the plastic (JRC 2026) is the heat delivered by the furnace plus the extruder's melt heat (D-008)",
+      "ASSUMED: 3 mol% O2 in the flue gas, air preheated to 573 K, flue leaves the kiln jacket at 873 K, 2 % casing loss, dryer 70 % efficient (D-004, D-008)"
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Continuous thermal pyrolysis of sorted mixed polyolefin packaging waste: shredder, flue-gas-heated dryer, melt extruder with a degassing zone, indirectly gas-fired rotary kiln at 748 K, char screw, hot condenser with wax reflux, oil condenser, caustic scrubber, a third of the gas burnt in the kiln furnace with air preheat, the rest exported; 5 t/h of bales, concept stage (issue ChemE-as-Code/process-library#647)",
+    "name": "Plastic waste pyrolysis to raw pyrolysis oil",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "recycled",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals",
+      "fuels"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "condensation",
+      "extrusion",
+      "drying",
+      "absorption",
+      "combustion"
+    ]
+  },
+  "families": [
+    "chemical-recycling"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "plastic-pyrolysis-1",
+  "issues": null,
+  "keywords": [
+    "pyrolysis",
+    "chemical recycling",
+    "plastic waste",
+    "polyolefins",
+    "mixed polyolefins",
+    "DKR 323-2",
+    "pyrolysis oil",
+    "pyrolysis wax",
+    "rotary kiln",
+    "extruder",
+    "dehydrochlorination",
+    "caustic scrubber",
+    "steam cracker feed",
+    "design specification"
+  ],
+  "lca": {
+    "allocation": "energy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.29044,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.9991,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000143773,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0005,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (10024-97-2, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000131711,
+        "key": "emission:N2O",
+        "phase": "operation",
+        "share": 0.0005,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "plastic-pyrolysis-oil",
+      "grade": null,
+      "label": "1 kg plastic pyrolysis oil",
+      "product": "OIL",
+      "product_name": "Plastic pyrolysis oil",
+      "product_title": "Raw pyrolysis oil to storage (not upgraded)",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of raw (not upgraded) pyrolysis oil made by continuous thermal pyrolysis of sorted mixed polyolefin packaging waste (shredding, drying, melt extrusion with dehydrochlorination, an indirectly gas-fired rotary kiln at 748 K, wax reflux, condensation, caustic scrubbing of the gas), at the concept stage: which utilities, reagents, residues and emissions the plant exchanges per kg of raw oil, as the foreground for a study of chemical recycling under the library's cut-off model (the waste arrives burden-free), with the surplus pyrolysis gas as an energy-allocated co-product.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:MPO",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.16745,
+        "title": "Sorted mixed polyolefin packaging waste, bales (DKR 323-2 type), burden-free under cut-off",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:N2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0116745,
+        "title": "Nitrogen for inerting (feed hopper, extruder throat, kiln seals, char screw)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0149372,
+        "title": "Caustic soda, 50 wt% (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.106419,
+        "title": "Process water to the scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.84121,
+        "title": "Combustion air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.401648,
+        "title": "Electricity from the grid",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:OIL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Raw pyrolysis oil to storage (not upgraded)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:GASX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.277305,
+        "title": "Pyrolysis gas exported (the surplus not burnt in the kiln furnace)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHAR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0320347,
+        "title": "Char with the inerts, to disposal",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BRINE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.133597,
+        "title": "Scrubber bleed (NaCl brine), to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.94528,
+        "title": "Flue gas of the kiln furnace to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:DRYV",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0527991,
+        "title": "Dryer exhaust (the feed's moisture as vapour) to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.504197,
+        "title": "Cooling water (heat rejected)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMBIENT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.682372,
+        "title": "Heat lost to the surroundings (furnace casing, kiln)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0245919,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ASH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "ASH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:BZA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "BZA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 4.82459e-06,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CHR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CHR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.29044,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.222926,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.1953e-06,
+        "title": "HCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.39437,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0657459,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:OCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "OCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:OIL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "OIL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PET",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PET to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PEU",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PEU to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PPU",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PPU to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PVC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PVC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PVCR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PVCR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:WAX",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "WAX to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 4.82459e-07,
+        "title": "N2O to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "unit": "kg CO2-eq",
+        "value": 0.290716
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "unit": "kg CO2-eq",
+        "value": 0.290716
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "unit": "kg CO2-eq",
+        "value": 0.290716
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.870354
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.870354
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 16,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.290716
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.2760/6105801",
+      "title": "Gaudillat, P., Marschinski, R., Saveyn, H. (2026) Economic viability of chemical recycling: current and future perspectives. JRC147061, EUR 40766, Annex A.5 and section 2.3.4.1"
+    },
+    {
+      "doi": "10.1177/0734242X241306605",
+      "title": "Petrik, J., Genuino, H.C., Kramer, G.J., Shen, L. (2024) Pyrolysis of Dutch mixed plastic waste: Lifecycle GHG emissions and carbon recovery efficiency assessment. Waste Management & Research 43(8):1219-1233 (CC BY 4.0)"
+    },
+    {
+      "doi": "10.1016/j.wasman.2022.11.040",
+      "title": "Genuino, H.C., Ruiz, M.P., Heeres, H.J., Kersten, S.R.A. (2023) Pyrolysis of mixed plastic waste: Predicting the product yields. Waste Management 156:208-215 (CC BY 4.0)"
+    },
+    {
+      "doi": "10.1016/j.fuproc.2022.107304",
+      "title": "Genuino, H.C. et al. (2022) Pyrolysis of mixed plastic waste (DKR-350): Effect of washing pre-treatment and fate of chlorine. Fuel Processing Technology 233:107304 (abstract)"
+    },
+    {
+      "title": "Der Gruene Punkt (2024) Rohstofffraktionsspezifikation 323-2 flexible PO-Artikel, DOC-23-50738 v1.00.0001",
+      "url": "https://www.gruener-punkt.de/fileadmin/Dateien/Downloads/PDFs/Rohstofffraktionsspezifikationen2024/April/DOC-23-50738_-_Rohstofffraktionsspezifikation_323-2_flexible_PO-Artikel_-_v1.00.0001.pdf"
+    },
+    {
+      "doi": "10.1016/j.fuel.2017.04.070",
+      "title": "Benavides, P.T., Sun, P., Han, J., Dunn, J.B., Wang, M. (2017) Life-cycle analysis of fuels from post-use non-recycled plastics. Fuel 203:11-22 (accepted manuscript, OSTI 1353191)"
+    },
+    {
+      "doi": "10.2760/0472",
+      "title": "Garcia-Gutierrez, P. et al. (2023) Environmental and economic assessment of plastic waste recycling. JRC132067, EUR 31423 EN, sections 3.2.2.1 and 3.4"
+    },
+    {
+      "title": "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 2 Table 2.3",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+    },
+    {
+      "doi": "10.1016/S0016-2361(01)00131-4",
+      "title": "Channiwala, S.A., Parikh, P.P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/plastic-pyrolysis-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "One 5 t/h line pyrolysing sorted PE/PP packaging bales (with PET, PVC, inerts and water) in an extruder-fed, indirectly gas-fired rotary kiln at 475 degC, wax refluxed, HCl scrubbed with caustic, a third of the gas burnt for the kiln and the rest exported. Concept stage, balance solved by core, preliminary LCI per kg of raw oil, the waste burden-free under cut-off.",
+  "title": "Raw pyrolysis oil by continuous thermal pyrolysis of mixed polyolefin plastic waste",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate; cheme assess lca --balance closes C, H, O, N, Cl, Na, Si and Ar). cheme process propagate solves the combustion air by a design specification (3 mol% O2 in the flue gas), the wax reflux by a tear, the conversion steps X102, R201, C401 and H201, the component separators and the fuel-gas splitter; the cracking stoichiometry, the caustic and water, the fuel split, the flue-gas temperatures and every energy stream come from scripts/balance.py (15 values re-checked by the library's scripts/check_balance_scripts.py).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

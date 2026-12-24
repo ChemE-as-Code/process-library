@@ -1,0 +1,27 @@
+# refinery-distillation-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written from the flowsheet, DESIGN.md D-011). The superseded Tier 1 datasets and their keys were
+# removed once hydrotreating-1, fcc-1 and hydrocracking-1 linked lca/dataset.yaml (D-014). Crude oil
+# stays a reported gap: the library has no crude production entry. Water, electricity, cooling water
+# and wastewater link through the shared lci/mappings.yaml by their chemical slugs in process.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:crude-oil":
+    atlas: false
+    source: "No crude oil production process in the library and no shared background entry yet. Link one once chosen."
+  "feed:steam":
+    use: steam
+    atlas: false
+    source: "Stripping, coil and ejector steam by mass (1000 kPa(a) in the flowsheet): the shared background entry, not one Atlas producer's pressure level (as cumene-1 and hydrotreating-1)."
+  "feed:heater-fuel":
+    use: natural-gas
+    atlas: false
+    source: "Heater fuel of F-101 and F-102, refinery fuel gas or natural gas taken as pipeline natural gas by mass (methane in the flowsheet, D-009); its combustion is in the dataset's own emissions (S37, S40), as hydrotreating-1."
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:demulsifier": {use: specialty-organic-additive, source: "desalter demulsifier (surfactant blend): ASSUMED the generic organic chemical"}
+  # Wave 8A (ADR 0055, #309): the dataset states no particle size (and mostly no compartment); each dust key names
+  # the elementary-flow entry of lci/mappings.yaml biosphere that splits it by a cited AP-42 size distribution.
+  "emission:PM":
+    biosphere: "PM2.5"
+    source: "particulates of the crude and vacuum heaters' flue gas, the heaters firing natural gas (D-009, D-012), to air: all particulate matter of gas firing is below 1 um (US EPA AP-42 section 1.4, Table 1.4-2 note c), so the PM2.5 flow, as the Tier 1 dataset counted it (ADR 0055); the dataset states no compartment."

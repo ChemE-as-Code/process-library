@@ -1,0 +1,86 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
+# No sizes, design pressures, temperatures or materials yet (basic engineering); the duties are in
+# process/flowsheet.yaml. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Direct chlorination reactor, high-temperature (HTC): ethylene and chlorine in boiling EDC with FeCl3, 386 K and 250 kPa(a), loop reactor with circulation'
+    note: 'Conversion reactor in the simulation (D-005). The reaction heat (27.4 MW) boils the EDC and is recovered as LP steam at 110 kPa(a) in a steam generator condensing the EDC vapour of the loop (D-009, D-017). Carbon steel is possible in the anhydrous HTC (LVOC BREF 11.2.2.1). The FeCl3 charge and its make-up are not sized (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Loop condensate pump: returns the EDC condensed in the steam generator of R-101 (about 321 t/h) to the downpipe of the natural-circulation loop, 300 kPa, 34.5 kW (Q9)'
+    note: 'D-016: flow from Q1 and the heat of vaporisation of EDC; pressure and efficiency ASSUMED; the pumped part stream that supports the natural circulation, as in US 7,182,840 B1.'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor overhead condenser on cooling water, EDC vapour to 343 K (Q2)'
+    note: 'The uncondensed gases go to the vent condenser E-102 (D-006). ASSUMED 20 kPa pressure drop.'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Degassing drum at 150 kPa(a): the let-down of the crude EDC (VLV101 in the flowsheet) and the separation of the dissolved gases'
+    note: 'The vapour joins the vent condenser (D-006).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Vent condenser on chilled brine, to 263 K (Q3)'
+    note: 'Returns condensed EDC to the crude; the vent gas goes to the incinerator X-501 (D-006).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Heavy-ends column at 60 kPa(a), EDC overhead, total condenser on cooling water, reboiler on LP steam (Q4, Q5)'
+    note: 'A rigorous column in the simulation (D-019): 23 stages, feed stage 13, reflux ratio 0.75 (the shortcut of D-007 seeded it). Heavy ends (1,1,2-trichloroethane with 5 to 10 mol% EDC, D-019) to the incinerator. Vacuum so that LP steam can heat the reboiler.'
+  - id: eq_p202
+    TagName: P-202
+    type: Pump
+    EquipmentDescription: 'Reflux pump of C-201: 0.75 times the distillate (37.7 t/h) from the reflux drum at 60 kPa(a) to the column top, 300 kPa (with P-203 in Q10)'
+    note: 'D-016; pressure and efficiency ASSUMED.'
+  - id: eq_p203
+    TagName: P-203
+    type: Pump
+    EquipmentDescription: 'Heavy-ends pump of C-201 to the liquid burner of X-501, 75 to 600 kPa(a) (with P-202 in Q10)'
+    note: 'D-016; burner pressure and efficiency ASSUMED; under 0.1 kW.'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Liquid-ring vacuum pump of C-201: holds the condenser at 60 kPa(a) against air in-leakage, discharges to the incinerator at 110 kPa(a), 1.5 kW (Q11)'
+    note: 'D-016; leakage, load and efficiency ASSUMED.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Product cooler on cooling water, EDC to 313 K (Q6)'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'Product pump, 60 to 300 kPa(a), 4.2 kW at efficiency 0.65 (Q7)'
+    note: 'A spare at basic engineering.'
+  - id: eq_x501
+    TagName: X-501
+    type: Furnace
+    EquipmentDescription: 'Vent and residue incinerator at 1373 K: the vent gas, the heavy ends, natural-gas support fuel, excess air for the temperature'
+    note: 'D-010; Directive 2010/75/EU Article 50(2). The flue gas goes to the scrubber R-501. Not simulated in DWSIM; air from scripts/edc_balance.py.'
+  - id: eq_k501
+    TagName: K-501
+    type: Fan
+    EquipmentDescription: 'Combustion-air fan of X-501: 5.86 t/h of air from ambient to 110 kPa(a), 17 kW (Q12)'
+    note: 'D-016; efficiency ASSUMED.'
+  - id: eq_r501
+    TagName: R-501
+    type: Column
+    EquipmentDescription: 'Flue-gas quench and caustic scrubber: water quench to 343 K and neutralisation of the HCl with 50 wt% caustic soda in 5 % excess (Q8)'
+    note: 'D-010; the cooling duty from scripts/edc_balance.py. The recirculation pump P-501 and the liquor cooler are counted by their power and duty (Q13, Q8), not as flowsheet streams.'
+  - id: eq_p501
+    TagName: P-501
+    type: Pump
+    EquipmentDescription: 'Quench and scrubber circulation pump: the liquor that carries Q8 through its cooler (38 kg/s, 8 K range), 250 kPa, 13 kW (Q13)'
+    note: 'D-016; range, pressure and efficiency ASSUMED.'
+  - id: eq_v501
+    TagName: V-501
+    type: Vessel
+    EquipmentDescription: 'Scrubber separator: saturated stack gas to the stack, the brine to biological treatment'
+    note: 'D-010.'

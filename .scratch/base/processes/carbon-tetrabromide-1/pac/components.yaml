@@ -1,0 +1,88 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:3a371ebb6aec7d618a59f2b164f95f1adb08b17b8e0c69cc681572b1aa1e73a1
+#
+# The header of process/materials.yaml:
+# Components and templates of carbon-tetrabromide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The aqueous liquor is carried as molecular pseudo-components (NaOH, NaOBr, NaBr, NaBrO3,
+# sodium acetate, acetone, the phase-transfer catalyst and CBr4 dissolved), an inventory basis,
+# not a speciation: core has no property package for this liquor (DESIGN.md D-006). The CBr4
+# crystals are a separate solid component, CBR4_S (phase: solid). The liquid data the two
+# semi-batch reactors need (D-005), ASSUMED where no source is named:
+# - liquid_molar_volume, m3/kmol: water from its density at 278 K; bromine 3.10 g/cm3 (chemicals
+#   1.5.2's packaged CRC table, SRC-11; the value n-bromosuccinimide-1 uses); acetone 0.785 g/cm3 (ASSUMED, about its 25 C density);
+#   NaOH 2.13 and NaBr 3.21 g/cm3 (as n-bromosuccinimide-1, PubChem); CBr4 3.42 g/cm3
+#   (Wikipedia, Carbon tetrabromide, infobox, read 2026-11-05); NaOBr 2.5, NaBrO3 3.34, sodium
+#   acetate 1.53 and TBAB 1.04 g/cm3 ASSUMED (no source read), taken as their volume in the
+#   solution (ideal mixing, no partial molar volumes);
+# - liquid_heat_capacity, kJ/(kmol K): water 75.3, bromine 75.7, NaOH 59.5 and NaBr 51.4 as
+#   n-bromosuccinimide-1 (NIST WebBook); acetone 125.5 (liquid, 298 K, NIST WebBook, Malhotra
+#   and Woolf 1991, read 2026-11-05); CBr4 145.9 (solid, 298 K, NIST WebBook, Bickerton et al.
+#   1984, read 2026-11-05); NaOBr 60, NaBrO3 100, sodium acetate 80 and TBAB 500 ASSUMED.
+# - normal boiling points: water 373.12 K, bromine 331.9 K (chemicals 1.5.2's packaged CRC table, SRC-11), acetone 329.3 K
+#   (NIST WebBook, mean of 117 values, read 2026-11-05). The salts, the catalyst and the crystals
+#   have none in the liquor; CBr4's own (463 K, decomposes) is not needed.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: bromine
+    Label: Bromine
+    CASRegistryNumber: 7726-95-6
+    MolecularFormula: Br2
+    MolecularWeight: {value: 159.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 331.9, unit: K}
+  - id: sodium_hypobromite_dissolved
+    Label: Sodium hypobromite (dissolved)
+    CASRegistryNumber: 13824-96-9
+    MolecularFormula: NaBrO
+    MolecularWeight: {value: 118.893, unit: kg/kmol}
+  - id: nabr
+    Label: Sodium bromide (dissolved; dry residue in the product)
+    CASRegistryNumber: 7647-15-6
+    MolecularFormula: NaBr
+    MolecularWeight: {value: 102.894, unit: kg/kmol}
+  - id: sodium_bromate_dissolved
+    Label: Sodium bromate (dissolved)
+    CASRegistryNumber: 7789-38-0
+    MolecularFormula: NaBrO3
+    MolecularWeight: {value: 150.891, unit: kg/kmol}
+  - id: acetone
+    Label: Acetone
+    CASRegistryNumber: 67-64-1
+    MolecularFormula: C3H6O
+    MolecularWeight: {value: 58.080, unit: kg/kmol}
+    NormalBoilingPoint: {value: 329.3, unit: K}
+  - id: tbab
+    Label: Tetrabutylammonium bromide (dissolved)
+    CASRegistryNumber: 1643-19-2
+    MolecularFormula: C16H36BrN
+    MolecularWeight: {value: 322.375, unit: kg/kmol}
+  - id: sodium_acetate_dissolved
+    Label: Sodium acetate (dissolved)
+    CASRegistryNumber: 127-09-3
+    MolecularFormula: C2H3NaO2
+    MolecularWeight: {value: 82.034, unit: kg/kmol}
+  - id: carbon_tetrabromide_dissolved
+    Label: Carbon tetrabromide (dissolved)
+    MolecularFormula: CBr4
+    MolecularWeight: {value: 331.627, unit: kg/kmol}
+  - id: carbon_tetrabromide_crystals
+    Label: Carbon tetrabromide (crystals)
+    MolecularFormula: CBr4
+    MolecularWeight: {value: 331.627, unit: kg/kmol}

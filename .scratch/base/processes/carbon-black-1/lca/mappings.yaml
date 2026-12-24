@@ -1,0 +1,14 @@
+# carbon-black-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of the generated dataset
+# (lca/dataset.yaml, DESIGN.md D-013). The feedstock oil links the Atlas producer fcc-1
+# explicitly (its heavy cycle oil and slurry, product:HCO, kg for kg, D-004). Natural gas,
+# electricity and the process water are linked by the shared lci/mappings.yaml. The potassium
+# acetate solution links an estimate proxy, KOH and acetic acid at stoichiometry (D-015). The allocation between the black and the exported steam is the curated rule
+# `carbon-black-1` of lci/mappings.yaml (exergy, D-013).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:OIL": {dataset: {path: processes/fcc-1/lca/dataset.yaml, product: "product:HCO"}, source: "the Atlas producer fcc-1, the main fractionator bottoms (heavy cycle oil with the slurry oil, about 2.35 wt% S), the refinery stream carbon black plants buy as decant or slurry oil (BREF LVIC-S 2007 Table 4.14); this flowsheet's oil (2.29 wt% S, D-004) is an elemental stand-in for it, kg for kg. fcc-1's bottoms are not clarified there: the catalyst fines a carbon black plant needs removed are not counted (D-004)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas by mass, taken as methane (the shared unit proxy); not an Atlas producer of the slug methane"}
+  "feed:KAC": {use: potassium-acetate-5, atlas: false, source: "the 5 wt% solution counted by its own mass, which is the proxy's basis; atlas: false because a producer of the pure salt would be linked kg for kg to the solution (D-007, D-015)"}
+  "feed:QW": {use: water, source: "quench water by mass: the shared demineralised water entry (ASSUMED quality, D-007)"}
+  "feed:PW": {use: water, source: "pelletising water by mass: the shared demineralised water entry (ASSUMED quality, D-008)"}

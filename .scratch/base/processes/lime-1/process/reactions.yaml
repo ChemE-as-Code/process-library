@@ -1,0 +1,27 @@
+# Reactions of lime-1 (DESIGN.md D-005, D-006). Schema: `cheme schema process-reactions`.
+# Calcination of the stone's carbonates and combustion of the natural gas in the parallel flow
+# regenerative kiln. The conversions are design inputs of a conversion reactor, not predicted:
+# no kinetics, heat transfer or residence time (core's furnace model takes the degree of
+# calcination as an input too). The heats are not given here: the kiln's energy balance is
+# `cheme process furnace` on condensed-phase data (process/furnaces.yaml, D-007).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CAL
+    title: Calcination of calcium carbonate (the lime reaction)
+    equation: CaCO3(s) -> CaO(s) + CO2(g)
+    stoichiometry: {CACO3: -1, CAO: 1, CO2P: 1}
+    phase: mixed
+    conversion: {key: CACO3, value: 0.98, provenance: assumed, source: "D-006: 98 % of the CaCO3 decomposes, which leaves 1.5 wt% CO2 (as CaCO3) in the kiln's lime: the grade the CLM BREF names for flue-gas desulphurisation (section 2.3.2.1, p. 223: about 1.5 % CO2; about 5 % for the steel industry); PFRKs make high-reactivity lime with a low residual CO2 (p. 205)"}
+  - id: MGC
+    title: Decomposition of the magnesium carbonate in the limestone
+    equation: MgCO3(s) -> MgO(s) + CO2(g)
+    stoichiometry: {MGCO3: -1, MGO: 1, CO2P: 1}
+    phase: mixed
+    conversion: {key: MGCO3, value: 1.0, provenance: assumed, source: "D-006: complete; MgCO3 decomposes well below the calcining zone's 900 to 1100 C (the CLM BREF gives 500 to 750 C for dolomitic stone, section 2.2.6.1, p. 195)"}
+  - id: COMB
+    title: Combustion of the natural gas (as methane) with the kiln air
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2F: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-007: complete combustion, as core's furnace model takes it; the CO after each reversal is estimated in lca/lca.yaml from the BREF, outside the balance"}

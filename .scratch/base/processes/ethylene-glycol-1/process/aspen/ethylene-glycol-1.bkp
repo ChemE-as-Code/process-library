@@ -1,0 +1,75 @@
+ ASPEN "40.0" DATETIME "12/20/2026  16:44:09:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; ethylene-glycol-1, case design: drafted by cheme process aspen-input from"  
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model aeeef3" 
+ "; A hand-edited draft (the model ethylene-glycol-1 Aspen Plus V14 is process" 
+ "; Components (one-component flash at 101.325 kPa against materials.yaml): ME" 
+ "; C501, C601, C602: RADFRAC (ADR 0118, 0119), DWSIM keeps the shortcut colum" 
+ ) \ \ TITLE TITLE = "ETHYLENE-GLYCOL-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ?  
+ ; SI ; \ BLOCK BLKID = C501 IN = (S27 X) OUT = (S28 X S29 X) \ \ BLOCK BLKID = 
+ C601 IN = (S29 X) OUT = (S40 X S33 X) \ \ BLOCK BLKID = C602 IN = (S33 X) OUT  
+ = (S42 X S35 X) \ \ BLOCK BLKID = E601 IN = (S40 X) OUT = (S41 X) \ \ BLOCK    
+ BLKID = P601 IN = (S41 X) OUT = (S32 X) \ \ BLOCK BLKID = E602 IN = (S42 X)    
+ OUT = (S43 X) \ \ BLOCK BLKID = P602 IN = (S43 X) OUT = (S34 X) \ ?            
+ COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID = H2O ANAME = "H2O" / CID = MEG      
+ ANAME = "C2H6O2" / CID = DEG ANAME = "C4H10O3" / CID = TEG ANAME = "C6H14O4" / 
+ CID = TTEG ANAME = "C8H18O5" / CID = C2H4 ANAME = "C2H4" / CID = O2 ANAME =    
+ "O2" / CID = CH4 ANAME = "CH4" / CID = CO2 ANAME = "CO2" / CID = AR ANAME =    
+ "AR" / CID = C2H6 ANAME = "C2H6" / CID = EO ANAME = "C2H4O-2" \ ? %M           
+ PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = NRTL \ ? %M DATABANKS ? \         
+ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS"    
+ "APV140 INORGANIC" NOASPENP ) \ ? %M PROPERTIES PROP-DATA BI-CORRS NRTL-1 ? ;  
+ SI ; \ PROP-LIST PARAMNAME = NRTL \ \ BPVAL PARAMNAME2 = NRTL CID1 = H2O CID2  
+ = MEG UVAL1 = .34790 <0> <0> UVAL2 = -.05670 <0> <0> UVAL3 = 34.82340 <0> <0>  
+ UVAL4 = -147.1370 <0> <0> UVAL5 = .30 <0> <0> UVAL6 = 0.0 <0> <0> UVAL7 = 0.0  
+ <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0 <0> <0>           
+ UVAL11 = 303.550 <0> <0> UVAL12 = 469.850 <0> <0> / PARAMNAME2 = NRTL CID1 =   
+ H2O CID2 = DEG UVAL1 = 0.0 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 241.9890 <0>    
+ <0> UVAL4 = -226.3830 <0> <0> UVAL5 = .30 <0> <0> UVAL6 = 0.0 <0> <0>          
+ UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0 <0>   
+ <0> UVAL11 = 375.0 <0> <0> UVAL12 = 432.50 <0> <0> \ \ COMMENTS COMMENTS = (   
+ "; NRTL binary parameters as retrieved from APV140 VLE-IG (PROPERTY-REP PARAM" 
+ ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S27 ?  
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 403.150 <22> <1> PRES = 200000.0 <20>   
+ <1> FLOWBASE = MASS TOTFLOW = 17.758416670 <-80> <1> BASIS = MASS-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = H2O FLOW = .150 <-3> <0> / SSID1 = MIXED CID =   
+ MEG FLOW = .7814570 <-3> <0> / SSID1 = MIXED CID = DEG FLOW = .0654290 <-3>    
+ <0> / SSID1 = MIXED CID = TEG FLOW = .0030170 <-3> <0> / SSID1 = MIXED CID =   
+ TTEG FLOW = .0000970 <-3> <0> \ ? BLOCK RADFRAC C501 ? ; SI ; \ COMMENTS       
+ COMMENTS = (                                                                   
+ "; C501: 20 stages, feed on 15, reflux ratio 0.3 (D-008), 20 / 25 kPa; the bo" 
+ ) \ \ PARAM NSTAGE = 20 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =   
+ .30 <-1> <0> B-BASIS = MOLE BASIS-B = .23520 <-89> <1> \ \ FEEDS FEED-SID =    
+ S27 FEED-STAGE = 15 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1           
+ STAGE-PRES = 20000.0 <20> <1> / PRES-STAGE = 20 STAGE-PRES = 25000.0 <20> <1>  
+ \ \ PRODUCTS PROD-STREAM = S28 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM =   
+ S29 PROD-STAGE = 20 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ \ SPEC   
+ SPEC-NO = 1 SPEC-TYPE = MOLE-FRAC VALUE = .00130 <0> <0> SPEC-COMPS = (H2O)    
+ SPEC-STREAMS = (S29) \ \ VARY VARY-NO = 1 VARTYPE = B LB = .150 <0> <0> UB =   
+ .30 <0> <0> \ ? BLOCK RADFRAC C601 ? ; SI ; \ COMMENTS COMMENTS = (            
+ "; C601: 16 stages, feed on 8, reflux ratio 1.2 (D-008), 10 / 15 kPa; the bot" 
+ ) \ \ PARAM NSTAGE = 16 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =   
+ 1.20 <-1> <0> B-BASIS = MOLE BASIS-B = .011280 <-89> <1> \ \ FEEDS FEED-SID =  
+ S29 FEED-STAGE = 8 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES 
+ = 10000.0 <20> <1> / PRES-STAGE = 16 STAGE-PRES = 15000.0 <20> <1> \ \         
+ PRODUCTS PROD-STREAM = S40 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S33   
+ PROD-STAGE = 16 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ \ SPEC       
+ SPEC-NO = 1 SPEC-TYPE = MOLE-FRAC VALUE = .00350 <0> <0> SPEC-COMPS = (MEG)    
+ SPEC-STREAMS = (S33) \ \ VARY VARY-NO = 1 VARTYPE = B LB = .0080 <0> <0> UB =  
+ .0160 <0> <0> \ ? BLOCK RADFRAC C602 ? ; SI ; \ COMMENTS COMMENTS = (          
+ "; C602: 14 stages, feed on 7, reflux ratio 2.0 (D-008), 3 / 5 kPa; the botto" 
+ ) \ \ PARAM NSTAGE = 14 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =   
+ 2.0 <-1> <0> B-BASIS = MOLE BASIS-B = .0003560 <-89> <1> \ \ FEEDS FEED-SID =  
+ S33 FEED-STAGE = 7 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES 
+ = 3000.0 <20> <1> / PRES-STAGE = 14 STAGE-PRES = 5000.0 <20> <1> \ \ PRODUCTS  
+ PROD-STREAM = S42 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S35 PROD-STAGE 
+ = 14 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ \ SPEC SPEC-NO = 1      
+ SPEC-TYPE = MOLE-FRAC VALUE = .01530 <0> <0> SPEC-COMPS = (DEG) SPEC-STREAMS = 
+ (S35) \ \ VARY VARY-NO = 1 VARTYPE = B LB = .00020 <0> <0> UB = .00080 <0> <0> 
+ \ ? BLOCK HEATER E601 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> 
+ <1> \ ? BLOCK PUMP P601 ? ; SI ; \ PARAM PRES = 300000.0 <20> <1> EFF =        
+ .70 <0> <0> \ ? BLOCK HEATER E602 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1>     
+ PRES = 0.0 <20> <1> \ ? BLOCK PUMP P602 ? ; SI ; \ PARAM PRES = 300000.0 <20>  
+ <1> EFF = .70 <0> <0> \ "\@"                                                   

@@ -1,0 +1,103 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo 7664-41-7 7664-93-9 7732-18-5 7727-37-9
+# 7782-44-7 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1), single values
+# with the package named (library ADR 0037; DESIGN.md SRC-7). Ammonium sulfate has no ideal-gas
+# data in chemicals (it decomposes before it boils, above about 553 K, SRC-2 Table 1); no step
+# needs it, every reaction gives its heat_of_reaction (D-004).
+#
+# The liquor is written as molecular ammonium sulfate in water, an inventory basis and not a
+# speciation (no ions, no bisulfate, no pH; L-2). Dissolved (AS) and crystalline (AS_s, phase:
+# solid, core ADR 0025) ammonium sulfate are separate components: the crystallizer forms AS_s
+# from AS, and the saturator dissolves the recycled dust and fines back to AS (D-004).
+#
+# liquid_heat_capacity, kJ/(kmol K), the constants core's liquid-basis duty of the conversion step
+# R101 uses (ADR 0059) and scripts/balance.py takes over (D-008):
+# - water: thermo 0.6.1 HeatCapacityLiquid at 343.15 K (HEOS_FIT);
+# - sulfuric acid: CRC's standard liquid value (chemicals 1.5.2, CRCSTD) at 298.15 K; the 98.5 wt%
+#   acid is counted as an ideal mixture of H2SO4 and water (its heat of dilution is inside the heat
+#   of reaction, which starts from liquid H2SO4, D-004);
+# - dissolved ammonium sulfate: the apparent value that makes the saturated solution at 343.15 K
+#   (48.4 wt%) take UNIDO chapter VIII Table 1's specific heat of a saturated solution (0.67 cal/(g
+#   K) at 20 degC, 0.63 at 100 degC, read linearly as 0.645 at 70 degC = 2.699 kJ/(kg K)) with the
+#   water at its own value: (2.699 - 0.516 x 4.190) / 0.484 x 132.14 = 146.6 (our derivation, D-008);
+# - crystalline ammonium sulfate: CRC's standard solid value (chemicals 1.5.2, CRCSTD, 187.5); UNIDO
+#   Table 1's 0.345 cal/(g K) at 91 degC is 190.7, 1.7 % higher;
+# - ammonia is a gas wherever a conversion step meets it (the saturator's feed is vaporised in
+#   E-101): its value is the ideal-gas heat capacity at 320 K (thermo HeatCapacityGas, HEOS_FIT), so
+#   that core's liquid-basis duty counts it as a gas, as the heat of reaction does (D-004);
+#   nitrogen and oxygen (air in-leakage, dryer air) likewise at 320 K.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: NH3
+    name: Ammonia
+    formula: H3N
+    cas: 7664-41-7
+    inchikey: QGZKDVFQNNGYKY-UHFFFAOYSA-N
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 36.16
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.90177, -0.00249734, 1.85801e-05, -2.34091e-08, 1.0659e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: H2SO4
+    name: Sulfuric acid
+    formula: H2O4S
+    cas: 7664-93-9
+    inchikey: QAOWNCQODCNURD-UHFFFAOYSA-N
+    molar_mass: 98.078
+    normal_boiling_point: 610.15
+    liquid_heat_capacity: 138.9
+    critical: {Tc: 924, Pc: 6400, omega: 0.494, provenance: given, source: "chemicals 1.5.2: Tc YAWS, Pc YAWS, omega YAWS"}
+    ideal_gas: {dHf_298: -735120.0, S_298: 298.78, cp_R: [-0.847652, 0.0602335, -0.000105971, 1.01975e-07, -4.06506e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 WEBBOOK, cp_R fitted to thermo WEBBOOK_SHOMATE 298.15-700 K (max deviation 0.05%)"}
+  - id: AS
+    name: Ammonium sulfate (dissolved)
+    formula: H8N2O4S
+    cas: 7783-20-2
+    inchikey: BFNBIHQBYMNNAN-UHFFFAOYSA-N
+    molar_mass: 132.14
+    liquid_heat_capacity: 146.6
+  - id: AS_s
+    name: Ammonium sulfate, crystals
+    formula: H8N2O4S
+    cas: 7783-20-2
+    inchikey: BFNBIHQBYMNNAN-UHFFFAOYSA-N
+    molar_mass: 132.14
+    phase: solid
+    liquid_heat_capacity: 187.5
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.49
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    inchikey: IJGRMHOSHXDMSA-UHFFFAOYSA-N
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    liquid_heat_capacity: 29.14
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    liquid_heat_capacity: 29.49
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.98614, -0.00469774, 1.49109e-05, -1.60893e-08, 6.17144e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+templates:
+  - id: mixture
+    title: Process streams (ammonia, sulfuric acid, ammonium sulfate liquor and crystals, water, air)
+    components: [NH3, H2SO4, AS, AS_s, H2O, N2, O2]

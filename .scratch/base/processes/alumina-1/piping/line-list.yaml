@@ -1,0 +1,205 @@
+# Line list. Schema: `cheme schema lines`.
+# Concept stage: one line per pumped or piped material stream of the PFD (stream id in the
+# notes), no P&ID yet. Nominal diameters are not sized: no property package gives densities
+# and viscosities of these caustic aluminate liquors and slurries (D-006); conveyors carry the
+# solid streams (S1 bauxite, S2 quicklime, S23 residue cake, S31 hydrate cake, S36 alumina).
+# Sizes come at basic engineering.
+schema: pac/line-list/0.2
+lines:
+  - id: ln_sl_101
+    LineNumber: SL-101
+    from: eq_t501
+    to: eq_e101
+    service: Spent liquor
+    note: S7 with caustic make-up
+  - id: ln_sl_102
+    LineNumber: SL-102
+    from: eq_e101
+    to: eq_g101
+    service: Spent liquor
+    note: 'S8, 373 K'
+  - id: ln_ml_103
+    LineNumber: ML-103
+    from: eq_m101
+    to: eq_g101
+    service: Milk of lime
+    note: S4 slurry
+  - id: ln_sy_104
+    LineNumber: SY-104
+    from: eq_g101
+    to: eq_r101
+    service: Bauxite slurry
+    note: S9
+  - id: ln_sy_201
+    LineNumber: SY-201
+    from: eq_r101
+    to: eq_e201
+    service: Bauxite slurry
+    note: S10
+  - id: ln_sy_202
+    LineNumber: SY-202
+    from: eq_e201
+    to: eq_e202
+    service: Bauxite slurry
+    note: S11
+  - id: ln_sy_203
+    LineNumber: SY-203
+    from: eq_e202
+    to: eq_r201
+    service: Bauxite slurry
+    note: 'S12, 418 K'
+  - id: ln_sy_204
+    LineNumber: SY-204
+    from: eq_r201
+    to: eq_v201
+    service: Digested slurry
+    note: S13 blow-off
+  - id: ln_fv_205
+    LineNumber: FV-205
+    from: eq_v201
+    to: eq_e201
+    service: Flash vapour
+    note: S14
+  - id: ln_co_206
+    LineNumber: CO-206
+    from: eq_e201
+    to: eq_t502
+    service: Condensate
+    note: S15
+  - id: ln_sy_207
+    LineNumber: SY-207
+    from: eq_v201
+    to: eq_t301
+    service: Digested slurry
+    note: S16
+  - id: ln_wl_301
+    LineNumber: WL-301
+    from: eq_t302
+    to: eq_t301
+    service: Weak liquor
+    note: S17 washer overflow
+  - id: ln_pl_302
+    LineNumber: PL-302
+    from: eq_t301
+    to: eq_e401
+    service: Pregnant liquor
+    note: S18
+  - id: ln_mu_303
+    LineNumber: MU-303
+    from: eq_t301
+    to: eq_t302
+    service: Red mud slurry
+    note: S19
+  - id: ln_mu_304
+    LineNumber: MU-304
+    from: eq_t302
+    to: eq_f301
+    service: Red mud slurry
+    note: S20
+  - id: ln_fi_305
+    LineNumber: FI-305
+    from: eq_f301
+    to: eq_t302
+    service: Residue filtrate
+    note: S21
+  - id: ln_hw_306
+    LineNumber: HW-306
+    from: eq_t502
+    to: eq_t302
+    service: Hot water
+    note: S22
+  - id: ln_pl_401
+    LineNumber: PL-401
+    from: eq_e401
+    to: eq_r401
+    service: Pregnant liquor
+    note: S24
+  - id: ln_hy_402
+    LineNumber: HY-402
+    from: eq_s401
+    to: eq_r401
+    service: Seed slurry
+    note: S25
+  - id: ln_hy_403
+    LineNumber: HY-403
+    from: eq_r401
+    to: eq_s401
+    service: Hydrate slurry
+    note: S26
+  - id: ln_hy_404
+    LineNumber: HY-404
+    from: eq_s401
+    to: eq_f401
+    service: Hydrate slurry
+    note: S27
+  - id: ln_sl_405
+    LineNumber: SL-405
+    from: eq_s401
+    to: eq_e501
+    service: Spent liquor
+    note: S28
+  - id: ln_hw_406
+    LineNumber: HW-406
+    from: eq_t502
+    to: eq_f401
+    service: Hot water
+    note: S29
+  - id: ln_fi_407
+    LineNumber: FI-407
+    from: eq_f401
+    to: eq_e501
+    service: Hydrate filtrate
+    note: S30
+  - id: ln_sl_501
+    LineNumber: SL-501
+    from: eq_e501
+    to: eq_t501
+    service: Spent liquor
+    note: S6 evaporated
+  - id: ln_cs_502
+    LineNumber: CS-502
+    from: battery_limit
+    to: eq_t501
+    service: Caustic soda 50 %
+    note: S5
+    x-cheme: {from: B/L}
+  - id: ln_co_503
+    LineNumber: CO-503
+    from: eq_e501
+    to: eq_t502
+    service: Condensate
+    note: S32
+  - id: ln_fw_504
+    LineNumber: FW-504
+    from: battery_limit
+    to: eq_t502
+    service: Fresh water
+    note: S33
+    x-cheme: {from: B/L}
+  - id: ln_hw_505
+    LineNumber: HW-505
+    from: eq_t502
+    to: eq_m101
+    service: Hot water
+    note: S3
+  - id: ln_ng_601
+    LineNumber: NG-601
+    from: battery_limit
+    to: eq_r601
+    service: Natural gas
+    note: S34
+    x-cheme: {from: B/L}
+  - id: ln_ai_602
+    LineNumber: AI-602
+    from: battery_limit
+    to: eq_r601
+    service: Air
+    note: S35 combustion air (fans)
+    x-cheme: {from: B/L}
+  - id: ln_fg_603
+    LineNumber: FG-603
+    from: eq_r601
+    to: battery_limit
+    service: Flue gas
+    note: S37 to the stack
+    x-cheme: {to: B/L}

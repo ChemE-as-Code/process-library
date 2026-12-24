@@ -1,0 +1,770 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Anhydrous hydrogen iodide from hydrogen and iodine vapour over nickel on alumina, the layout of
+# US 11 554 956 B2 (DESIGN.md D-001 to D-010). Where the values come from:
+# - the feeds' compositions are the library producers' products (iodine-1's flakes, hydrogen-1's
+#   PSA hydrogen, chlor-alkali-1's caustic, D-003); their flows are solved by core's design
+#   specifications (`specs:`, core ADR 0070): the iodine for 1000 t/a of HI, the hydrogen for
+#   2.7 mol H2 per mol I2 in the reactor feed, the purge split for 5 mol% N2 in the recycle gas and
+#   the caustic for 1.5 mol NaOH per mol HI purged;
+# - R101 is an equilibrium reactor on the NIST-JANAF constant of process/reactions.yaml (D-005);
+#   the separators' splits (`recovery:`) are ASSUMED design values, each set from a vapour pressure
+#   (thermo 0.6.1, D-006, D-007); the purge and scrubber as D-008;
+# - the reactor feed S6 is torn (core ADR 0060), which opens every recycle at once (the gas loop,
+#   the iodine of the freeze-out traps and the column bottoms), and `cheme process propagate
+#   --fill` solves it with the specifications and writes every flow and composition but the feeds';
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges (D-004 to
+#   D-007), except those scripts/balance.py derives (E-101's effluent S9, K-101's discharge S13, the
+#   recycle gas S22 and S23);
+# - R101's duty Q4 is written by propagate from the ideal-gas data of process/materials.yaml (core
+#   ADR 0059); every other duty and power comes from scripts/balance.py (D-009), which reads the
+#   propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Anhydrous hydrogen iodide from hydrogen and iodine over nickel on alumina (1000 t/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 1000 t/a anhydrous HI (125 kg/h in 8000 h), 2.7 mol H2 per mol I2 at R-101's inlet, equilibrium at 623 K (D-002, D-004, D-005)"
+    default: true
+    capacity: 125 kg/h anhydrous hydrogen iodide
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+# the purge, scrubber and condensate streams are below 1 kg/h, so the absolute tolerance is small
+tolerance: {abs: 0.001, rel: 0.0005}
+tears:
+  - stream: S6
+    initial: {flow: 146.4, unit: kg/h, basis: mole_fraction, composition: {I2: 0.251, HI: 0.049, H2: 0.675, N2: 0.025, H2O: 0.0}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 1.0e-6, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 126.0}
+    target: {stream: S20, component: HI, quantity: annual, value: 1000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 1000 t/a of anhydrous HI in 8000 h, ASSUMED normalisation basis"
+  - id: ratio
+    vary: {stream: S5, initial: 1.0}
+    target: {stream: S6, component: H2, quantity: ratio, per: {stream: S6, component: I2}, basis: mole, value: 2.7}
+    provenance: given
+    source: "US 11 554 956 B2 (SRC-1): H2/I2 most preferred 2.5-3 mol/mol; Example 2: the HI collection stayed above 90 % at 2.7 and fell at higher ratios (D-004)"
+  - id: purge
+    vary: {node: X102, port: purge, initial: 0.03, low: 0.0001, high: 0.5}
+    target: {stream: S23, component: N2, quantity: fraction, basis: mole, value: 0.05}
+    provenance: assumed
+    source: "D-008: the purge holds the nitrogen that hydrogen-1's 0.1 mol% brings at 5 mol% in the recycle gas, ASSUMED"
+  - id: caustic
+    vary: {stream: S25, initial: 0.5, with: {S26: 4.18}}
+    target: {stream: S25, component: NaOH, quantity: ratio, per: {stream: S24, component: HI}, basis: mole, value: 1.5}
+    provenance: assumed
+    source: "D-008: 1.5 mol NaOH per mol HI in the purge, ASSUMED; the process water follows at 4.18 kg per kg of caustic solution for about 20 wt% NaI in the effluent"
+
+feeds:
+  - {id: IOD, title: "Iodine flakes 99.8 wt% (iodine-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen 99.9 mol% (hydrogen-1, PSA)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: Process water for the caustic scrubber, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 421.1, provenance: assumed, source: "saturation at 450 kPa(a) (IAPWS-IF97 via thermo 0.6.1), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: x101, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+  - id: MPS
+    title: MP steam 1300 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1300, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 464.75, provenance: assumed, source: "saturation at 1300 kPa(a) (IAPWS-IF97 via thermo 0.6.1), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports:
+      - {id: v101, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: u101, direction: out, kind: energy}
+      - {id: p101, direction: out, kind: energy}
+      - {id: p102, direction: out, kind: energy}
+products:
+  - {id: HIP, title: Anhydrous hydrogen iodide (liquefied) to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Condensate of the iodine melter's vent to waste-water treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: EFF, title: Caustic scrubber liquor (sodium iodide) to waste-water treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Scrubbed purge gas to atmosphere (hydrogen, nitrogen)", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: m101, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+      - {id: e103, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: u101, direction: in, kind: energy}
+
+blocks:
+  - id: MLT
+    title: Iodine melting and drying
+    class: Drying
+    ports:
+      - {id: flk, direction: in}
+      - {id: rec, direction: in}
+      - {id: liq, direction: out}
+      - {id: cond, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: SYN
+    title: Iodine vaporisation and HI synthesis
+    class: ReactingChemicals
+    ports:
+      - {id: iod, direction: in}
+      - {id: h2, direction: in}
+      - {id: rec, direction: in}
+      - {id: bot, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: REC
+    title: Iodine freeze-out, compression, HI condensation and distillation, hydrogen recycle
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: in, direction: in}
+      - {id: iod, direction: out}
+      - {id: prod, direction: out}
+      - {id: bot, direction: out}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: SCR
+    title: Caustic scrubbing of the loop purge
+    class: Absorbing
+    balance_scope: reactive
+    ports:
+      - {id: gas, direction: in}
+      - {id: naoh, direction: in}
+      - {id: pw, direction: in}
+      - {id: eff, direction: out}
+      - {id: vent, direction: out}
+
+steps:
+  # ---------------------------------------------------------------- iodine (D-003, D-006)
+  - id: M101
+    block: MLT
+    title: Iodine melter with vent condenser (flakes and the traps' iodine melted, water driven off)
+    class: Drying
+    recovery:
+      outlets:
+        cond: {H2O: 1.0, I2: 1.0e-6, HI: 0.0, H2: 0.0, N2: 0.0}
+      provenance: assumed
+      source: "D-006: the flakes' water boils off the molten iodine at 393 K and is condensed in the vent condenser, where the iodine vapour it carries desublimes and drops back into the melter; the condensate leaves saturated with iodine, about 0.5 g per kg (Wikipedia 'Iodine': 1 g in 3450 mL at 20 C, in 1280 mL at 50 C), ASSUMED"
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: flk, direction: in, delegates: flk}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: liq, direction: out}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: P102
+    block: MLT
+    title: Molten iodine pump to the vaporiser
+    class: Pumping
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: liq}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- synthesis (D-004, D-005)
+  - id: V101
+    block: SYN
+    title: Iodine vaporiser (molten iodine and column bottoms evaporated into the hydrogen)
+    class: Mixing
+    symbol: VESSEL_DISHED_ENDS_JACKET_SHAPE
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: iod, direction: in, delegates: iod}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: bot, direction: in, delegates: bot}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: oil, direction: in, kind: energy}
+  - id: E101C
+    block: SYN
+    title: Feed/effluent exchanger E-101, feed side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy}
+  - id: R101
+    block: SYN
+    title: HI reactor (multitubular fixed bed, Ni on alumina, hot-oil shell)
+    class: ReactingChemicals
+    reactions: [HI_SYN]
+    reactor: equilibrium
+    catalyst: NI_AL2O3
+    # the reaction heat goes by the hot-oil loop of the shell to the iodine vaporiser V-101 (Q4,
+    # D-009); core 1.13 writes no duty for an equilibrium step, so Q4 is the script's (L-1)
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: oil, direction: out, kind: energy}
+  - id: E101H
+    block: SYN
+    title: Feed/effluent exchanger E-101, effluent side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: out, kind: energy}
+  - id: E102
+    block: SYN
+    title: Effluent cooler (above the iodine frost point)
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- recovery (D-006, D-007)
+  - id: X101
+    block: REC
+    title: Iodine freeze-out traps (two trains, one collecting, one melting out)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0, HI: 1.0, H2O: 1.0, I2: 0.0023136}
+      provenance: assumed
+      source: "D-006: the gas leaves the collecting train at 273.15 K and 190 kPa(a) holding iodine at its sublimation pressure, 0.004004 kPa (thermo 0.6.1, LANDOLT), i.e. 2.1e-5 mol/mol: the share of the inlet iodine set so (checked by tests/test_hydrogen_iodide_1.py); the rest is melted out with LP steam and drained to the melter M-101 (SRC-1: alternating trains, the iodine melted and recycled); HI is taken not to dissolve in the solid iodine, ASSUMED"
+    links: [{target: equipment, ref: X-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: gas, direction: out}
+      - {id: iod, direction: out, delegates: iod}
+      - {id: cold, direction: out, kind: energy}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+  - id: K101
+    block: REC
+    title: Loop gas compressor (two stages, intercooled)
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: E103
+    block: REC
+    title: Compressor intercooler and aftercooler
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E104
+    block: REC
+    title: Refrigerated HI condenser
+    class: Cooling
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cold, direction: out, kind: energy}
+  - id: V102
+    block: REC
+    title: HI flash drum (hydrogen-rich gas to the recycle)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {H2: 0.999, N2: 0.999, HI: 0.08961, I2: 0.0, H2O: 0.0}
+      provenance: assumed
+      source: "D-007: flash at 238.15 K and 1090 kPa(a); the liquid is nearly pure HI, so the gas holds HI at its vapour pressure, 103.13 kPa (thermo 0.6.1, VDI_PPDS), 0.0946 mol/mol (Raoult): the HI share set so (checked by tests/test_hydrogen_iodide_1.py); 0.1 % of the hydrogen and nitrogen dissolve in the liquid, ASSUMED (no solubility data read); the iodine and water stay in the liquid"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: P101
+    block: REC
+    title: Crude HI pump to the column
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: C101
+    block: REC
+    title: HI column (lights to the recycle, liquid HI overhead, iodine in the bottoms)
+    class: Distilling
+    recovery:
+      outlets:
+        vent: {H2: 1.0, N2: 1.0, HI: 0.007651, I2: 0.0, H2O: 0.0}
+        prod: {HI: 0.98738, I2: 0.001, H2O: 0.0, H2: 0.0, N2: 0.0}
+      provenance: assumed
+      source: "D-007: column at 1300 kPa(a), partial condenser at 313.15 K on cooling water; the vent takes the dissolved hydrogen and nitrogen with HI at its vapour pressure there, 1157.4 kPa (thermo 0.6.1, VDI_PPDS), 0.890 mol/mol (the HI share set so, checked by tests/test_hydrogen_iodide_1.py); the product is the liquid distillate; 0.5 % of the HI feed leaves in the bottoms with the iodine (to the vaporiser V-101); 0.1 % of the iodine goes overhead, ASSUMED (iodine's vapour pressure at the top is about 0.44 kPa (thermo 0.6.1) against 1157 kPa for HI)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M201
+    block: REC
+    title: Recycle gas (flash gas and the column's vent)
+    class: Mixing
+    ports:
+      - {id: v102, direction: in}
+      - {id: c101, direction: in}
+      - {id: out, direction: out}
+  - id: X102
+    block: REC
+    title: Loop purge
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: rec, direction: out, delegates: rec}
+  - id: U101
+    block: REC
+    title: Refrigeration package (traps at 263 K, HI condenser at 228 K evaporating)
+    class: ProcessStep
+    links: [{target: equipment, ref: U-101}]
+    ports:
+      - {id: x101, direction: in, kind: energy}
+      - {id: e104, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # ---------------------------------------------------------------- purge scrubbing (D-008)
+  - id: R401
+    block: SCR
+    title: Caustic scrubber (HI neutralised to NaI)
+    class: ReactingChemicals
+    reactions: [NEU]
+    reactor: conversion
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: pw, direction: in, delegates: pw}
+      - {id: out, direction: out}
+  - id: V401
+    block: SCR
+    title: Caustic scrubber liquid outlet
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        liq: {NaOH: 1.0, NaI: 1.0, H2O: 1.0, I2: 1.0, HI: 1.0, H2: 0.0, N2: 0.0}
+      provenance: assumed
+      source: "D-008: the liquor keeps the sodium iodide, the excess caustic and the water (the vent's water vapour, about 3 mol% at 298 K, left out, ASSUMED); hydrogen and nitrogen leave to atmosphere"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: liq, direction: out, delegates: eff}
+      - {id: gas, direction: out, delegates: vent}
+
+streams:
+  # ---------------------------------------------------------------- iodine
+  - id: S1
+    title: Iodine flakes
+    from: IOD.out
+    to: M101.flk
+    template: flakes
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: iodine-1's flakes S21 to packing, 313.15 K"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {I2: 0.998, H2O: 0.002}, provenance: assumed, source: "D-003: iodine-1's product, iodine flakes 99.8 wt% I2, 0.2 wt% water"}
+        flow: {value: 124.392, provenance: calculated, source: 'cheme process propagate: spec rate (S20 HI t/a 1000)', fingerprint: 9cc9ca9637b5e520}
+  - id: S2
+    title: Molten iodine
+    from: M101.liq
+    to: P102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-006: the melter at 120 C (SRC-2: iodine melted at about 120 C)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 128.803, provenance: calculated, source: 'cheme process propagate: separator M101 from S1 S11', fingerprint: 28c0a6f4071682fe}
+        composition: {basis: mole_fraction, values: {I2: 1.0, H2O: 0.0, HI: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator M101 from S1 S11', fingerprint: 28c0a6f4071682fe}
+  - id: S3
+    title: Molten iodine to the vaporiser
+    from: P102.out
+    to: V101.iod
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: above the vaporiser's 230 kPa(a)"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 128.803, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S2', fingerprint: 13390fae8a33d63d}
+        composition: {basis: mole_fraction, values: {I2: 1.0, H2O: 0.0, HI: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S2', fingerprint: 13390fae8a33d63d}
+  - id: S4
+    title: Vent condensate of the melter
+    from: M101.cond
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the vent condenser on cooling water"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 0.248913, provenance: calculated, source: 'cheme process propagate: separator M101 from S1 S11', fingerprint: 28c0a6f4071682fe}
+        composition: {basis: mole_fraction, values: {I2: 3.67478e-05, H2O: 0.999963, HI: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator M101 from S1 S11', fingerprint: 28c0a6f4071682fe}
+  # ---------------------------------------------------------------- synthesis
+  - id: S5
+    title: Fresh hydrogen
+    from: H2F.out
+    to: V101.h2
+    template: hydrogen
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: hydrogen-1's product S17, 313.15 K"}
+        pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's product S17, let down to the vaporiser"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% H2, the rest N2"}
+        flow: {value: 1.0171, provenance: calculated, source: 'cheme process propagate: spec ratio (S6 H2 per S6 I2 (mole) 2.7)', fingerprint: 9cc9ca9637b5e520}
+  - id: S6
+    title: Reactor feed gas from the vaporiser
+    from: V101.out
+    to: E101C.in
+    template: process
+    state:
+      design:
+        temperature: {value: 443.15, provenance: assumed, source: "D-004: SRC-1 Example 1 vaporised the iodine at 150-170 C; the iodine's partial pressure stays below its vapour pressure, 70.3 kPa at 443.15 K (thermo 0.6.1)"}
+        pressure: {value: 230, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 146.96, provenance: calculated, source: 'cheme process propagate: recycle V101 from S21 S23 S3 S5 (tear, broyden)', fingerprint: 4022cea8576fcf7f}
+        composition: {basis: mole_fraction, values: {I2: 0.248952, HI: 0.0534186, H2: 0.672169, N2: 0.0254603, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V101 from S21 S23 S3 S5 (tear, broyden)', fingerprint: 4022cea8576fcf7f}
+  - id: S7
+    title: Preheated reactor feed
+    from: E101C.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 593.15, provenance: assumed, source: "D-005: 30 K below the reactor outlet; the shell's hot oil takes the gas to 623 K"}
+        pressure: {value: 220, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 146.96, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S6', fingerprint: e156b0e25c2621f2}
+        composition: {basis: mole_fraction, values: {I2: 0.248952, HI: 0.0534186, H2: 0.672169, N2: 0.0254603, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S6', fingerprint: e156b0e25c2621f2}
+  - id: S8
+    title: Reactor effluent
+    from: R101.out
+    to: E101H.in
+    template: process
+    state:
+      design:
+        temperature: {value: 623.15, provenance: assumed, source: "D-005: 350 C, the top of SRC-1's most preferred 300-350 C, at equilibrium"}
+        pressure: {value: 210, provenance: assumed, source: "D-004: 110 kPag, inside SRC-1's most preferred 10-200 kPag"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 146.96, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 4229237fddc88d9e}
+        composition: {basis: mole_fraction, values: {I2: 0.00902751, HI: 0.533268, H2: 0.432245, N2: 0.0254603, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 805929ac43577d84}
+  - id: S9
+    title: Effluent after the feed/effluent exchanger
+    from: E101H.out
+    to: E102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 465.11, provenance: assumed, source: "scripts/balance.py: E-101's balance, the feed S6 heated to S7 by the effluent S8 (D-009)"}
+        pressure: {value: 205, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 146.96, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S8', fingerprint: 266d5477ba68985c}
+        composition: {basis: mole_fraction, values: {I2: 0.00902751, HI: 0.533268, H2: 0.432245, N2: 0.0254603, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S8', fingerprint: 266d5477ba68985c}
+  - id: S10
+    title: Cooled effluent to the iodine traps
+    from: E102.out
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-006: above the effluent's iodine frost point (the sublimation pressure reaches the iodine's partial pressure near 350 K, thermo 0.6.1), so no iodine deposits in E-102"}
+        pressure: {value: 200, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 146.96, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S9', fingerprint: 249405f2a3dcc547}
+        composition: {basis: mole_fraction, values: {I2: 0.00902751, HI: 0.533268, H2: 0.432245, N2: 0.0254603, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S9', fingerprint: 249405f2a3dcc547}
+  # ---------------------------------------------------------------- recovery
+  - id: S11
+    title: Iodine melted out of the traps
+    from: X101.iod
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-006: melted with LP steam and drained to the melter"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4.66023, provenance: calculated, source: 'cheme process propagate: separator X101 from S10', fingerprint: 20fc8337f60ad87c}
+        composition: {basis: mole_fraction, values: {I2: 1.0, HI: 0.0, H2: 0.0, N2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S10', fingerprint: 20fc8337f60ad87c}
+  - id: S12
+    title: Iodine-free loop gas to the compressor
+    from: X101.gas
+    to: K101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 273.15, provenance: assumed, source: "D-006: the collecting trap's gas outlet, above the HI dew point (HI's partial pressure about 102 kPa against its 381 kPa vapour pressure at 273 K, thermo 0.6.1)"}
+        pressure: {value: 190, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 142.3, provenance: calculated, source: 'cheme process propagate: separator X101 from S10', fingerprint: 20fc8337f60ad87c}
+        composition: {basis: mole_fraction, values: {I2: 2.10759e-05, HI: 0.538114, H2: 0.436173, N2: 0.0256917, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S10', fingerprint: 20fc8337f60ad87c}
+  - id: S13
+    title: Compressed loop gas
+    from: K101.out
+    to: E103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 425.63, provenance: assumed, source: "scripts/balance.py: K-101's second-stage discharge, intercooled to 308.15 K, isentropic efficiency 0.75 (D-009)"}
+        pressure: {value: 1110, provenance: assumed, source: "D-007: 1000 kPag, the top of SRC-1's most preferred 600-1000 kPag for the separation"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 142.3, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S12', fingerprint: 31b99c619ceffdce}
+        composition: {basis: mole_fraction, values: {I2: 2.10759e-05, HI: 0.538114, H2: 0.436173, N2: 0.0256917, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S12', fingerprint: 31b99c619ceffdce}
+  - id: S14
+    title: Cooled compressed loop gas
+    from: E103.out
+    to: E104.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007: cooling water; above the HI dew point at this pressure"}
+        pressure: {value: 1100, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 142.3, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S13', fingerprint: 6745a0420a6b4104}
+        composition: {basis: mole_fraction, values: {I2: 2.10759e-05, HI: 0.538114, H2: 0.436173, N2: 0.0256917, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S13', fingerprint: 6745a0420a6b4104}
+  - id: S15
+    title: Partly condensed loop gas
+    from: E104.out
+    to: V102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 238.15, provenance: assumed, source: "D-007: refrigerated, 15 K above HI's melting point (222.4 K)"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007"}
+        flow: {value: 142.3, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S14', fingerprint: 2c56ebb2e17fc619}
+        composition: {basis: mole_fraction, values: {I2: 2.10759e-05, HI: 0.538114, H2: 0.436173, N2: 0.0256917, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S14', fingerprint: 2c56ebb2e17fc619}
+  - id: S16
+    title: Flash gas (hydrogen with HI at its vapour pressure)
+    from: V102.gas
+    to: M201.v102
+    template: process
+    state:
+      design:
+        temperature: {value: 238.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 15.6884, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: c6c14cc55b82b106}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.0946197, H2: 0.855018, N2: 0.0503627, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: c6c14cc55b82b106}
+  - id: S17
+    title: Crude liquid HI
+    from: V102.liq
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 238.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 126.612, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: c6c14cc55b82b106}
+        composition: {basis: mole_fraction, values: {I2: 4.2979e-05, HI: 0.999015, H2: 0.000889465, N2: 5.23918e-05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: c6c14cc55b82b106}
+  - id: S18
+    title: Crude HI to the column
+    from: P101.out
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 238.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 1350, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 126.612, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S17', fingerprint: d86310ec96ac4535}
+        composition: {basis: mole_fraction, values: {I2: 4.2979e-05, HI: 0.999015, H2: 0.000889465, N2: 5.23918e-05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S17', fingerprint: d86310ec96ac4535}
+  - id: S19
+    title: Column vent (dissolved hydrogen with HI)
+    from: C101.vent
+    to: M201.c101
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: the partial condenser"}
+        pressure: {value: 1300, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 0.971832, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.890295, H2: 0.103603, N2: 0.00610249, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+  - id: S20
+    title: Anhydrous hydrogen iodide (liquid) to storage
+    from: C101.prod
+    to: HIP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: the condensate, subcooled 4.9 K below HI's boiling point at 1300 kPa(a) (318.06 K, thermo 0.6.1, VDI_PPDS)"}
+        pressure: {value: 1300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 125.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+        composition: {basis: mole_fraction, values: {I2: 4.35712e-08, HI: 1.0, H2: 0.0, N2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+  - id: S21
+    title: Column bottoms (HI with the iodine) to the vaporiser
+    from: C101.bot
+    to: V101.bot
+    template: process
+    state:
+      design:
+        temperature: {value: 320.15, provenance: assumed, source: "D-007: the reboiler, 1.8 K above HI's boiling point at 1310 kPa(a) (318.39 K, thermo 0.6.1), for the dissolved iodine"}
+        pressure: {value: 1310, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 0.639861, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+        composition: {basis: mole_fraction, values: {I2: 0.00857513, HI: 0.991425, H2: 0.0, N2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S18', fingerprint: 5fe29e18b9036e56}
+  - id: S22
+    title: Recycle gas
+    from: M201.out
+    to: X102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 238.78, provenance: assumed, source: "scripts/balance.py: S16 and S19 mixed adiabatically (D-009)"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 16.6602, provenance: calculated, source: 'cheme process propagate: mixer M201 from S16 S19', fingerprint: 52d10e3948bb4c8c}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.101139, H2: 0.848861, N2: 0.05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S16 S19', fingerprint: 675afe88009bff25}
+  - id: S23
+    title: Recycle gas to the vaporiser
+    from: X102.rec
+    to: V101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 238.78, provenance: assumed, source: "scripts/balance.py: as S22 (D-009)"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007: let down into the vaporiser"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 16.5003, provenance: calculated, source: 'cheme process propagate: splitter X102 from S22 S24', fingerprint: 0a87a00e3c2548c3}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.101139, H2: 0.848861, N2: 0.05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S22', fingerprint: 3cc8f994852fe48d}
+  - id: S24
+    title: Loop purge to the caustic scrubber
+    from: X102.purge
+    to: R401.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 238.78, provenance: assumed, source: "scripts/balance.py: as S22 (D-009)"}
+        pressure: {value: 1090, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 0.159871, provenance: calculated, source: 'cheme process propagate: splitter X102 from S22', fingerprint: 5444fff7e860629a}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.101139, H2: 0.848861, N2: 0.05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S22', fingerprint: 3cc8f994852fe48d}
+  # ---------------------------------------------------------------- purge scrubbing
+  - id: S25
+    title: Caustic soda 50 wt%
+    from: NAOH.out
+    to: R401.naoh
+    template: caustic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 300, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NaOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's caustic soda 50 wt%"}
+        flow: {value: 0.120894, provenance: calculated, source: 'cheme process propagate: spec caustic (S25 NaOH per S24 HI (mole) 1.5)', fingerprint: 9cc9ca9637b5e520}
+  - id: S26
+    title: Process water
+    from: PW.out
+    to: R401.pw
+    template: caustic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 300, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NaOH: 0.0, H2O: 1.0}, provenance: assumed, source: "design basis"}
+        flow: {value: 0.505337, provenance: calculated, source: 'cheme process propagate: spec caustic (4.18 x S25)', fingerprint: 9cc9ca9637b5e520}
+  - id: S27
+    title: Scrubber outlet
+    from: R401.out
+    to: V401.in
+    template: scrub
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 105, provenance: assumed, source: "D-008"}
+        flow: {value: 0.786102, provenance: calculated, source: 'cheme process propagate: reactor R401 from S24 S25 S26', fingerprint: 40b5c5a489c4de41}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 2.34967e-06, H2: 0.197208, N2: 0.011616, H2O: 0.755929, NaOH: 0.0117508, NaI: 0.0234943}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S24 S25 S26', fingerprint: 1ce78c07892290ee}
+  - id: S28
+    title: Scrubber liquor (sodium iodide) to waste-water treatment
+    from: V401.liq
+    to: EFF.in
+    template: scrub
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 105, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 0.755101, provenance: calculated, source: 'cheme process propagate: separator V401 from S27', fingerprint: f05622246a07c181}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 2.96984e-06, H2: 0.0, N2: 0.0, H2O: 0.955449, NaOH: 0.0148523, NaI: 0.0296954}, provenance: calculated, source: 'cheme process propagate: separator V401 from S27', fingerprint: f05622246a07c181}
+  - id: S29
+    title: Scrubbed purge gas to atmosphere
+    from: V401.gas
+    to: VENT.in
+    template: scrub
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        phase: {value: vapor, provenance: assumed, source: "D-008"}
+        flow: {value: 0.031001, provenance: calculated, source: 'cheme process propagate: separator V401 from S27', fingerprint: f05622246a07c181}
+        composition: {basis: mole_fraction, values: {I2: 0.0, HI: 0.0, H2: 0.944374, N2: 0.0556258, H2O: 0.0, NaOH: 0.0, NaI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S27', fingerprint: f05622246a07c181}
+  # ---------------------------------------------------------------- energy streams: Q4 written by
+  # propagate (R101's equilibrium duty, core ADR 0059); the rest from scripts/balance.py (D-009)
+  - {id: Q1, title: "LP steam to the iodine melter M-101", kind: energy, from: LPS.m101, to: M101.stm, state: {design: {duty: {value: 2.944, provenance: assumed, source: "scripts/balance.py: M-101's balance"}}}}
+  - {id: Q2, title: "Melter vent condenser", kind: energy, from: M101.cw, to: CW.m101, state: {design: {duty: {value: 0.177, provenance: assumed, source: "scripts/balance.py: the flakes' water condensed"}}}}
+  - {id: Q3, title: "MP steam to the iodine vaporiser V-101", kind: energy, from: MPS.v101, to: V101.stm, state: {design: {duty: {value: 7.744, provenance: assumed, source: "scripts/balance.py: V-101's balance less R-101's heat Q4"}}}}
+  - {id: Q4, title: "Hot-oil loop: R-101's reaction heat to the vaporiser", kind: energy, from: R101.oil, to: V101.oil, state: {design: {duty: {value: 1.073, provenance: assumed, source: "scripts/balance.py: R-101 from S7 at 593.15 K to the equilibrium outlet S8 at 623.15 K (core 1.13 writes no equilibrium-step duty, L-1; cheme process reactors gives the same)"}}}}
+  - {id: Q5, title: "Feed/effluent exchanger E-101", kind: energy, from: E101H.fe, to: E101C.fe, state: {design: {duty: {value: 2.667, provenance: assumed, source: "scripts/balance.py: the feed S6 heated to S7"}}}}
+  - {id: Q6, title: "Effluent cooler E-102", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 1.698, provenance: assumed, source: "scripts/balance.py: S9 cooled to S10"}}}}
+  - {id: Q7, title: "Iodine traps X-101 to the refrigeration package", kind: energy, from: X101.cold, to: U101.x101, state: {design: {duty: {value: 1.804, provenance: assumed, source: "scripts/balance.py: S10 cooled to 273.15 K, the iodine desublimed"}}}}
+  - {id: Q8, title: "LP steam melting the iodine out of the traps", kind: energy, from: LPS.x101, to: X101.stm, state: {design: {duty: {value: 0.115, provenance: assumed, source: "scripts/balance.py: the trapped iodine melted"}}}}
+  - {id: P1, title: "Loop gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 3.822, provenance: assumed, source: "scripts/balance.py: two intercooled stages"}}}}
+  - {id: Q9, title: "Compressor intercooler and aftercooler E-103", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 3.062, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q10, title: "Refrigerated HI condenser E-104", kind: energy, from: E104.cold, to: U101.e104, state: {design: {duty: {value: 6.7, provenance: assumed, source: "scripts/balance.py: S14 cooled and partly condensed to S16 + S17"}}}}
+  - {id: P2, title: "Crude HI pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 0.007, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q11, title: "LP steam to the HI column's reboiler", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 8.467, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q12, title: "HI column's condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 6.854, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P3, title: "Molten iodine pump P-102", kind: energy, from: POWER.p102, to: P102.pw, state: {design: {duty: {value: 0.004, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P4, title: "Refrigeration compressors of U-101", kind: energy, from: POWER.u101, to: U101.pw, state: {design: {duty: {value: 5.677, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q13, title: "Refrigeration condenser of U-101", kind: energy, from: U101.cw, to: CW.u101, state: {design: {duty: {value: 14.181, provenance: assumed, source: "scripts/balance.py"}}}}
+layout: {bfd: {}, pfd: {}}

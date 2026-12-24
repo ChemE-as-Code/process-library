@@ -1,0 +1,85 @@
+# Reactions of propylene-pdh-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+#
+# Reactor train (four moving-bed reactors with a charge heater and three interheaters, lumped):
+# - DH, the dehydrogenation, is solved by core as an equilibrium (step R102, `reactor:
+#   equilibrium`): ideal gas at the last bed's outlet temperature and pressure, with an approach
+#   (DESIGN.md D-005). Its equilibrium constant comes from the ideal-gas data of
+#   process/materials.yaml, so no heat of reaction or conversion is given here.
+# - CRK, HGL and COK are the side reactions over the platinum catalyst and in the hot gas: thermal
+#   and catalytic cracking to ethylene and methane, hydrogenolysis to ethane and methane, and
+#   coke laid down on the catalyst. Their conversions are fractions of the propane entering the
+#   train (step R101, a conversion step). No open source read here splits the by-products of a
+#   commercial unit, so the three fractions are ASSUMED, chosen so that 90 % of the propane
+#   converted per pass becomes propylene (the middle of the 89 to 91 % that SRC-4 gives for the
+#   Oleflex process), with the light ends split about evenly between cracking and
+#   hydrogenolysis and about 0.15 % of the propane converted going to coke (D-004).
+# Fired heaters (H101) and the catalyst regenerator (R201): complete combustion.
+# All reactions are in the gas phase (coke as graphite carried in the ideal-gas block,
+# materials.yaml); the conversion steps' duties are core's on the ideal-gas basis (ADR 0059).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DH
+    title: Dehydrogenation of propane to propylene (platinum-tin on alumina)
+    equation: C3H8 <=> C3H6 + H2
+    stoichiometry: {C3H8: -1, C3H6: 1, H2: 1}
+    reversible: true
+    phase: vapor
+    catalyst: "platinum-tin on alumina spheres with an alkali promoter, moving bed (SRC-3, SRC-4)"
+    sources: ["US 4,376,225 A (UOP, 1983); Zuo and Su (2023) Molecules 28, 3594, Table 1"]
+  - id: CRK
+    title: Cracking of propane to ethylene and methane
+    equation: C3H8 -> C2H4 + CH4
+    stoichiometry: {C3H8: -1, C2H4: 1, CH4: 1}
+    phase: vapor
+    conversion: {key: C3H8, value: 0.0150, provenance: assumed, source: "D-004: 1.5 % of the propane entering the train, ASSUMED with HGL and COK for 90 % selectivity to propylene on the propane converted (SRC-4: 89 to 91 %)"}
+  - id: HGL
+    title: Hydrogenolysis of propane to ethane and methane
+    equation: C3H8 + H2 -> C2H6 + CH4
+    stoichiometry: {C3H8: -1, H2: -1, C2H6: 1, CH4: 1}
+    phase: vapor
+    conversion: {key: C3H8, value: 0.0158, provenance: assumed, source: "D-004: 1.58 % of the propane entering the train, ASSUMED (see CRK)"}
+  - id: COK
+    title: Coke laid down on the catalyst
+    equation: C3H8 -> 3 C + 4 H2
+    stoichiometry: {C3H8: -1, COKE: 3, H2: 4}
+    phase: vapor
+    conversion: {key: C3H8, value: 0.0005, provenance: assumed, source: "D-004: 0.05 % of the propane entering the train, ASSUMED: no open figure for the coke make of a moving-bed unit was found; SRC-1 says only that it is low"}
+  # Fired heaters' fireboxes (H101): complete combustion of the fuel gas (D-007).
+  - id: COMB_H2
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1, O2: -0.5, H2O: 1}
+    phase: vapor
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  - id: COMB_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  - id: COMB_C2H4
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  - id: COMB_C2H6
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  - id: COMB_C3H6
+    equation: C3H6 + 4.5 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {C3H6: -1, O2: -4.5, CO2: 3, H2O: 3}
+    phase: vapor
+    conversion: {key: C3H6, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  - id: COMB_C3H8
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {C3H8: -1, O2: -5, CO2: 3, H2O: 4}
+    phase: vapor
+    conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
+  # Catalyst regenerator (R201): the coke burnt off the spent catalyst with air (D-006).
+  - id: BURN
+    title: Coke burn in the regenerator
+    equation: C + O2 -> CO2
+    stoichiometry: {COKE: -1, O2: -1, CO2: 1}
+    phase: vapor
+    conversion: {key: COKE, value: 1.0, provenance: assumed, source: "D-006: the coke burnt off completely to CO2 in the burn zone, ASSUMED (no CO)"}

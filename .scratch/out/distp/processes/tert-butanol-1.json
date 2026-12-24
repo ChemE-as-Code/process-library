@@ -1,0 +1,467 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "100 kt/a of dry tert-butanol (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic site beside a C4 supplier (steam cracker with butadiene extraction), not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a",
+      "expression": "product:TBAP * 0.99961 * 56.106 / 74.122 / feed:IBC",
+      "family": "oxygenates",
+      "kpi": "tba-isobutene-selectivity",
+      "reason": "The dataset forms no by-product: its reactor train follows US 7,179,948 B2, which reports the olefins' oligomerisation practically suppressed in its homogeneous operation at 38-70 degC, and the only losses are the 140 ppm(wt) of tert-butanol in the raffinate-2, so 99.98 %. Sumitomo's laboratory examples at 70 degC (97.3 to 99.8 %) say some by-product forms; at Nippon Oil's plant-scale dimer rate (6.9 g/kg, US 4,180,688 A, 85-91 degC), which the Tier 0 dataset used, the selectivity would be 99.1 %, inside the range (tert-butanol-1 DESIGN.md D-004). 0.99961 is the product's tert-butanol mass fraction.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "tert-butanol",
+          "technology": "fixed bed of sulfonic-acid cation-exchange resin (Duolite ES-26), 70 degC, 16 kg/cm2, homogeneous TBA/water/C4 feed",
+          "year": 1981
+        },
+        "id": "us4307257-tba-selectivity",
+        "note": "The lowest and highest of the four examples according to the invention (Examples 1 to 4); the comparative examples are left out. The patent does not say whether the selectivity is molar; molar is our reading. A single-reactor test with a C4 raffinate feed.",
+        "range": [
+          97.3,
+          99.8
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "US 4,307,257 A (1981) Process for production of tertiary butyl alcohol. Sumitomo Chemical Co Ltd (Sada, M., Kato, M., Mori, Y., Sano, M.)",
+          "kind": "other",
+          "locator": "Examples 1 to 4, Table 2",
+          "url": "https://patents.google.com/patent/US4307257A/en"
+        }
+      },
+      "status": "explained",
+      "title": "Selectivity of the isobutene converted to tert-butanol (molar)",
+      "unit": "%",
+      "value": 99.9799150554
+    },
+    {
+      "dataset": "tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a",
+      "expression": "(feed:POWER + consumable:r101-circulation-power) / product:TBAP",
+      "family": "oxygenates",
+      "kpi": "tba-specific-electricity",
+      "no_open_reference": "No usable open source with a tert-butanol electricity figure found (2026-11-05; none in US 7,179,948 B2 re-read 2026-12-02). Read: LVOC BREF 2017 section 2.1.2.1.8 (routes only, \"endothermic process\", no figure); patents US 7,179,948 B2, US 7,002,050 B2, US 7,115,787 B2, US 7,709,690 B2, US 4,180,688 A and US 4,307,257 A (no utility figures). Web searches for open simulation studies with reboiler duties found only abstracts and theses that could not be read. One abstract was read and not used: a student preliminary design (Universitas Muhammadiyah Surakarta, eprints.ums.ac.id/47175, 80 kt/a, bubble reactor) states 321.62 kW of electricity, about 32 kWh/t at 330 d/a; its isobutylene use is below stoichiometry and the route differs, so it is not a reference. The Tier 2 dataset's value is its pumps' power from its own balance with R-101's circulation pump, a lower bound (tert-butanol-1 DESIGN.md D-008, D-011); the Tier 0 dataset used core's default.",
+      "per": "product:TBAP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per t of tert-butanol",
+      "unit": "kWh/t",
+      "value": 4.03303226426
+    },
+    {
+      "dataset": "tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a",
+      "expression": "feed:LPS / product:TBAP",
+      "family": "oxygenates",
+      "kpi": "tba-specific-heat",
+      "no_open_reference": "No usable open source with a tert-butanol heat or steam figure found (2026-11-05); the same sources as for electricity were read. The student design named under electricity states 9388 kg/h of steam, about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The Tier 2 dataset's value is the LP steam to its two columns' reboilers from its own balance (tert-butanol-1 DESIGN.md D-008), counted as heat delivered; the Tier 0 dataset used core's default heat from fossil fuel.",
+      "per": "product:TBAP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Heat per t of tert-butanol",
+      "unit": "kWh/t",
+      "value": 945.295562364
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "c4-raffinate",
+        "grade": null,
+        "inventory_key": "feed:IBC",
+        "note": "The isobutene of raffinate-1 (butadiene-1's c4-raffinate) the reactors convert, 0.757 kg/kg. The raffinate's isobutene that passes the reactors (feed:IBU, 0.189 kg/kg) and its inert C4 (feed:C4I, 1.156 kg/kg) return as raffinate-2, outside the system (DESIGN.md D-010)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DMW",
+        "note": "Demineralised process water fed between the reactors, 0.244 kg/kg (0.243 kg/kg is the water of reaction)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "tert-butanol",
+        "grade": null,
+        "inventory_key": "product:TBAP",
+        "note": "Dry tert-butanol, 99.96 wt% with 0.04 wt% water, 12.5 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "c4-raffinate-2",
+        "grade": null,
+        "inventory_key": "product:RAF2",
+        "note": "Raffinate-2: the inert C4 with the unconverted isobutene (14.1 wt%), about 400 ppm(wt) water and 140 ppm(wt) tert-butanol, back to the C4 supplier; outside the system with the feeds it comes from (DESIGN.md D-010)",
+        "role": "by-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.945 kWh/kg of LP steam 450 kPa(a) for the reboilers of C-101 (5.50 MW) and C-201 (6.32 MW)",
+        "role": "utility"
+      },
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0033 kWh/kg: pumps; with R-101's circulation pump (consumable:r101-circulation-power) 0.0040 kWh/kg, a lower bound (D-011)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.997 kWh/kg removed by cooling water: the reactors' coolers (1.59 MW), both condensers, the crude recycle cooler",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:TW",
+        "note": "0.047 kWh/kg removed by tempered water at 303/313 K in the product cooler (above tert-butanol's melting point)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Isobutene and water react to tert-butanol, C4H8 + H2O <=> (CH3)3COH, on a strongly acidic\nsulfonic-acid ion-exchange resin. The plant follows Oxeno's US 7 179 948 B2: a C4 raffinate\n(raffinate I, 45 wt% isobutene) is hydrated in four fixed-bed reactors in series at 67-70,\n53-56, 42-46 and 38-42 degC and 14 bar, water is fed between the beds, and recycled\ntert-butanol keeps the C4, water and alcohol in one liquid phase. The train converts 80 % of\nthe isobutene (ASSUMED, the middle of the patent's preferred 70 to 90 %) with no by-product\n(the patent reports the oligomerisation practically suppressed). A C4 column at 6 bar takes the\ninert C4 and the unconverted isobutene overhead as raffinate-2 back to the C4 supplier; part of\nits bottoms (crude tert-butanol with 2.9 wt% water) returns to the first reactor, as the\npatent's figure shows. A tert-butanol column near atmospheric pressure leaves dry\ntert-butanol (99.96 wt%) at its bottom and sends its near-azeotrope with water (88.9 wt%\ntert-butanol) back to the reactors.\n\nThe material balance is solved by cheme-as-code (core ADRs 0060, 0070): the reactor train is a\nconversion step, both columns are component splits; three design specifications set the\nraffinate for 100 kt/a, the crude recycle (0.25 kg of tert-butanol per kg of raffinate) and\nthe water (1.7 wt% in the last reactor's effluent), with two tears. The reactors' heat removal\nis core's conversion-step duty on the liquid basis; the column duties come from a balance\nscript on modified UNIFAC bubble points, the tert-butanol column at 1.3 times its minimum\nreflux. Per kg of tert-butanol: 0.757 kg isobutene converted (taken out of 2.10 kg of\nraffinate-1, whose 1.35 kg of inert C4 and passing isobutene return as raffinate-2),\n0.244 kg process water, 0.945 kWh LP steam, 1.04 kWh to cooling and tempered water,\n0.0040 kWh electricity (the pumps and R-101's circulation pump, a lower bound). See DESIGN.md\nfor every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Four fixed-bed reactors of acidic ion-exchange resin in series at 67-70, 53-56, 42-46 and 38-42 degC with water fed between them and the first reactor's product partly circulated, after US 7 179 948 B2 (SRC-1, D-005); the train is one conversion step converting 80 % of the isobutene (ASSUMED in SRC-1's preferred 70-90 %, D-004).",
+      "No by-product: SRC-1 reports the oligomerisation practically suppressed; Nippon Oil's dimer rate at 85-91 degC (US 4 180 688 A) is an upper bound recorded in D-004, not modelled.",
+      "The raffinate is a two-component surrogate: isobutene and 1-butene for every inert C4 (D-003).",
+      "C-101 and C-201 are component splits with ASSUMED shares; their duties from scripts/balance.py on modified UNIFAC (Dortmund) bubble points and liquid heat capacities, C-101 at reflux 1.0 (ASSUMED), C-201 at 1.3 times its minimum reflux (D-006 to D-008, L-1, L-2).",
+      "The C-201 distillate (89 wt% tert-butanol, near the azeotrope) and part of C-101's bottoms (0.25 kg tert-butanol per kg raffinate) return to the reactors as the solubiliser (ASSUMED inside SRC-1's 0.1 to 1.7, D-005, D-007)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "tert-Butanol (dry) from the isobutene of a C4 raffinate and water over a strongly acidic ion-exchange resin in four fixed beds in series, C4 column with raffinate-2 overhead and crude recycle, tert-butanol column with the near-azeotrope recycled to the reactors, continuous, concept stage (issue ChemE-as-Code/process-library#155)",
+    "name": "tert-Butanol",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "tert-butanol-1",
+  "issues": null,
+  "keywords": [
+    "tert-butanol",
+    "tert-butyl alcohol",
+    "TBA",
+    "2-methylpropan-2-ol",
+    "isobutene",
+    "isobutylene",
+    "hydration",
+    "ion-exchange resin",
+    "Amberlyst",
+    "raffinate-1",
+    "raffinate-2",
+    "C4 raffinate",
+    "azeotrope",
+    "fixed bed",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "tert-butanol",
+      "grade": null,
+      "label": "1 kg tert-Butanol (2-methylpropan-2-ol)",
+      "product": "TBAP",
+      "product_name": "tert-Butanol (2-methylpropan-2-ol)",
+      "product_title": "tert-Butanol (dry) to heated storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of dry tert-butanol made by the direct hydration of the isobutene of a C4 raffinate with water over a strongly acidic ion-exchange resin in four fixed-bed reactors, with a C4 column and a tert-butanol column, at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of tert-butanol, as the foreground for a cradle-to-gate study with the library's C4 raffinate, and as the producer the library's tert-butanol consumers link.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:IBC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.756798,
+        "title": "Isobutene of the C4 raffinate converted in the reactors (raffinate-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:IBU",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.189199,
+        "title": "Isobutene of the C4 raffinate that passes the reactors, returned in the raffinate-2",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:C4I",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.15622,
+        "title": "Inert C4 of the C4 raffinate (1-butene for the n-butenes and butanes), returned as raffinate-2",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.243938,
+        "title": "Demineralised process water",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.945296,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00326403,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:TBAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "tert-Butanol (dry) to heated storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RAF2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.34615,
+        "title": "Raffinate-2 back to the C4 supplier",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.99706,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:TW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0467604,
+        "title": "Tempered water return (closed loop on the site's cooling water)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:r101-circulation-power",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000769006,
+        "title": "R-101 product circulation pump (electricity)",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 7,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "cdec8a92ff1f86b82f4b0f73e8123ee38c393bad"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US 7,179,948 B2 (2007) Process for preparing tert-butanol (Oxeno Olefinchemie): four fixed-bed reactors of acidic ion-exchange resin in series with water between them and recycled tert-butanol, the water solubility correlation, the C4 column and the crude recycle (FIG. 3), Examples 1 to 10",
+      "url": "https://patents.google.com/patent/US7179948B2/en"
+    },
+    {
+      "title": "US 4,180,688 A (1979) Method for continuously producing tert-butyl alcohol (Nippon Oil): plant-scale Examples 3, 4, 6 and 7, by-product rates at 85-91 degC (an upper bound, not modelled)",
+      "url": "https://patents.google.com/patent/US4180688A/en"
+    },
+    {
+      "title": "US 4,307,257 A (1981) Process for production of tertiary butyl alcohol (Sumitomo Chemical): Table 2, selectivity of isobutylene to TBA (benchmark only)",
+      "url": "https://patents.google.com/patent/US4307257A/en"
+    },
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.1.8 (routes only, no figures)"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas and liquid formation enthalpies, heat capacities, heats of vaporization, vapour pressures, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/tert-butanol-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A continuous plant: the isobutene of a C4 raffinate and water react in four fixed beds of acidic ion-exchange resin in series, with recycled tert-butanol as solubiliser; a C4 column returns the raffinate-2 and a tert-butanol column dries the product, its near-azeotrope going back to the reactors. Concept stage, after Oxeno's patent, balance solved by core, preliminary LCI.",
+  "title": "tert-Butanol by direct hydration of the isobutene of a C4 raffinate over acidic ion-exchange resin (100 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 8 steps within tolerance). cheme process propagate solves the feeds and the crude recycle with three design specifications (100 kt/a; 0.25 kg of recycled tert-butanol per kg of raffinate inside the patent's 0.1 to 1.7; 1.7 wt% water in the last reactor's effluent, the highest outlet water of the patent's examples) together with two tears, the conversion step R101 (80 % of the isobutene, ASSUMED in US 7 179 948 B2's preferred 70 to 90 %) and two component separators with ASSUMED splits. R101's heat removal (1.59 MW) is core's conversion-step duty on the liquid heat of reaction (-35.8 kJ/mol); scripts/balance.py gives the column duties (modified UNIFAC bubble points, liquid heat capacities, heats of vaporization; thermo 0.6.1; no property package of core covers these liquids, L-2) and C-201's reflux at 1.3 times its minimum from the pinch. Preliminary gate-to-gate LCI with the raffinate subdivided: its converted isobutene linked to butadiene-1's raffinate-1, the passing isobutene, the inert C4 and the raffinate-2 outside the system; LP steam as heat, process water as deionised water, electricity and cooling water through the shared proxies. The resin's replacement is cut off with an ASSUMED life. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

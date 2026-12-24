@@ -1,0 +1,66 @@
+# Reactions of ethylamines-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: R101 is a conversion step given by its per-pass ethanol conversion and molar
+# selectivities (`selectivity:` in process/flowsheet.yaml), not by kinetics or equilibrium.
+#
+# Ethanol is aminated in the vapour phase with ammonia in the presence of hydrogen over a
+# supported cobalt (or nickel) hydrogenation-dehydrogenation catalyst (US 4,314,084 A, SRC-1;
+# US 4,255,357 A, SRC-2). The three ethylamines form in series; the net reactions R1 to R3 are
+# written without the intermediate acetaldehyde and imine. Hydrogen is not consumed by them: it
+# keeps the catalyst active and suppresses dehydrogenation by-products (EP 0 379 939 A1,
+# SRC-3, background). R4 stands for the hydrocarbon by-products (column HC of SRC-1's Table I),
+# written as methane: the carbon balance of SRC-2's examples closes "largely" with methane
+# (ASSUMED lumping, D-004).
+#
+# Selectivities, kmol per kmol of ethanol converted (scripts/balance.py prints the arithmetic):
+# SRC-1, Example 1, Table I, row N/R/H 4/1/1 at GHSV 1000 h-1, 420 F and 250 psig, Co on
+# neutral alumina: ethanol conversion 95.98 %, molar yields MEA 52.43, DEA 40.47, TEA 6.86,
+# acetonitrile 0.03, n-butylamine 0.21, hydrocarbons 2.67. Read as (ASSUMED interpretation,
+# D-004): the column "% Conv." as the ethanol converted (the patent's text calls it the
+# conversion based on the ethanol charged); the five nitrogen products as mol % of the nitrogen
+# products (they sum to 100.00 in this row and the first two); the hydrocarbons as % of the
+# ethanol converted. The last two columns of the scanned table are misaligned: n-butylamine 0.21
+# is the value that closes the row to 100, and 2.67 the hydrocarbon value printed beside it. Acetonitrile and n-butylamine (0.24 mol %) are dropped and the
+# three amines renormalised; then per kmol of ethanol converted: MEA 0.33148, DEA 0.25586,
+# TEA 0.04337, CH4 0.05340 (2 x 0.0267), and the ethanol closes to 1.
+#
+# Heats of reaction: ideal gas at 298.15 K from the formation enthalpies of process/materials.yaml,
+# J/mol, negative = exothermic (provenance calculated):
+#   R1 = -47.50 - 241.822 + 234.57 + 45.558 = -9.194 kJ/mol
+#   R2 = -72.20 - 241.822 + 234.57 + 47.50  = -31.952 kJ/mol
+#   R3 = -92.70 - 241.822 + 234.57 + 72.20  = -27.752 kJ/mol
+#   R4 = 2 x (-74.534) - 241.822 + 234.57   = -156.320 kJ/mol
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R1
+    title: Ethanol and ammonia to monoethylamine
+    equation: C2H5OH + NH3 -> C2H5NH2 + H2O
+    stoichiometry: {ETOH: -1, NH3: -1, MEA: 1, H2O: 1}
+    phase: vapor
+    catalyst: CO
+    heat_of_reaction: {value: -9194, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2: ATcT, CRC)"}
+    sources: ["US 4,314,084 A (Air Products, 1982), Example 1 and Table I", "US 4,255,357 A (1981), description"]
+  - id: R2
+    title: Ethanol and monoethylamine to diethylamine (consecutive)
+    equation: C2H5OH + C2H5NH2 -> (C2H5)2NH + H2O
+    stoichiometry: {ETOH: -1, MEA: -1, DEA: 1, H2O: 1}
+    phase: vapor
+    catalyst: CO
+    heat_of_reaction: {value: -31952, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2: ATcT, CRC)"}
+    sources: ["US 4,314,084 A (Air Products, 1982), Example 1 and Table I"]
+  - id: R3
+    title: Ethanol and diethylamine to triethylamine (consecutive)
+    equation: C2H5OH + (C2H5)2NH -> (C2H5)3N + H2O
+    stoichiometry: {ETOH: -1, DEA: -1, TEA: 1, H2O: 1}
+    phase: vapor
+    catalyst: CO
+    heat_of_reaction: {value: -27752, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2: ATcT, CRC)"}
+    sources: ["US 4,314,084 A (Air Products, 1982), Example 1 and Table I", "EP 0 379 939 A1 (Air Products, 1990), Example 1"]
+  - id: R4
+    title: Hydrocarbon by-products from ethanol, lumped as methane
+    equation: C2H5OH + 2 H2 -> 2 CH4 + H2O
+    stoichiometry: {ETOH: -1, H2: -2, CH4: 2, H2O: 1}
+    phase: vapor
+    catalyst: CO
+    heat_of_reaction: {value: -156320, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2: ATcT)"}
+    sources: ["US 4,314,084 A, Table I column HC", "US 4,255,357 A, examples: carbon balance closes largely with methane"]

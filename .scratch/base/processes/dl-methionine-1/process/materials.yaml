@@ -1,0 +1,131 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS>` (the `chemicals` package 1.5.2:
+# ATcT/CRC/API formation enthalpies, CRC/Yaws entropies, TRC or Poling heat capacities). Normal
+# boiling points and molar masses: the `chemicals` package (Tb, MW); identities checked against
+# PubChem (DESIGN.md source register). liquid_heat_capacity (kJ/(kmol K)): thermo 0.6.1
+# HeatCapacityLiquid at 298.15 K, its default method (estimates for the salts and methionine);
+# the hydantoin and the methioninate, which thermo does not know, ASSUMED equal to methionine's;
+# the dissolved salts, NH3 and CO2 counted with these values in the liquor (D-012). The salts,
+# the hydantoin and methionine are non-volatile solutes or solids here (no boiling point
+# given); heats of vaporisation at the normal boiling point: thermo 0.6.1 (Hvap_Tb). Potassium
+# methioninate has no CAS in the sources read and is identified by its formula.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: ACR
+    name: Acrolein (prop-2-enal)
+    formula: C3H4O
+    cas: 107-02-8
+    molar_mass: 56.063
+    liquid_heat_capacity: 91.0
+    normal_boiling_point: 325.45
+    heat_of_vaporization: 28630.0
+    critical: {Tc: 506, Pc: 5167.57, omega: 0.33, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -81000.0, S_298: 280.54, cp_R: [0.107868, 0.035975, -2.85891e-05, 1.03518e-08, -9.67622e-13], temperature_range: [298.15, 1000], provenance: given, source: "chemicals: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.17%)"}
+  - id: MESH
+    name: Methanethiol (methyl mercaptan)
+    formula: CH4S
+    cas: 74-93-1
+    molar_mass: 48.107
+    liquid_heat_capacity: 70.7
+    normal_boiling_point: 279.15
+    heat_of_vaporization: 24583.0
+    critical: {Tc: 470, Pc: 7230, omega: 0.1488, provenance: given, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -22900.0, S_298: 255.2, cp_R: [4.119, 0.001313, 2.591e-05, -3.212e-08, 1.208e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: MMP
+    name: 3-(Methylthio)propanal (methional, MMP)
+    formula: C4H8OS
+    cas: 3268-49-3
+    molar_mass: 104.171
+    heat_of_vaporization: 40431.0
+    liquid_heat_capacity: 161.8
+    normal_boiling_point: 438.15
+  - id: ADIM
+    name: Acrolein dimer (3,4-dihydro-2H-pyran-2-carbaldehyde; lumped heavy ends)
+    formula: C6H8O2
+    cas: 100-73-2
+    molar_mass: 112.127
+    heat_of_vaporization: 38182.0
+    liquid_heat_capacity: 181.9
+    normal_boiling_point: 422.65
+  - id: HCN
+    name: Hydrogen cyanide
+    formula: CHN
+    cas: 74-90-8
+    molar_mass: 27.025
+    liquid_heat_capacity: 36.3
+    normal_boiling_point: 298.78
+    critical: {Tc: 457, Pc: 5400, omega: 0.407, provenance: given, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: 129291.0, S_298: 201.8, cp_R: [2.11079, 0.0112475, -1.66274e-05, 1.37753e-08, -4.46803e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.07%)"}
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    liquid_heat_capacity: 81.4
+    normal_boiling_point: 239.83
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.01
+    liquid_heat_capacity: 147.3
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    liquid_heat_capacity: 75.3
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: HYD
+    name: 5-(2-Methylthioethyl)hydantoin (methionine hydantoin)
+    formula: C6H10N2O2S
+    cas: 13253-44-6
+    molar_mass: 174.221
+    liquid_heat_capacity: 231.4
+  - id: MET
+    name: DL-Methionine
+    formula: C5H11NO2S
+    cas: 59-51-8
+    molar_mass: 149.211
+    liquid_heat_capacity: 231.4
+  - id: METK
+    name: Potassium DL-methioninate
+    formula: C5H10KNO2S
+    molar_mass: 187.300
+    liquid_heat_capacity: 231.4
+  - id: KHCO3
+    name: Potassium hydrogen carbonate (lumps the carbonate/bicarbonate of the liquor, D-006)
+    formula: CHKO3
+    cas: 298-14-6
+    molar_mass: 100.115
+    liquid_heat_capacity: 79.5
+  - id: HCOOK
+    name: Potassium formate
+    formula: CHKO2
+    cas: 590-29-4
+    molar_mass: 84.116
+    liquid_heat_capacity: 66.3
+  - id: KOH
+    name: Potassium hydroxide
+    formula: KOH
+    cas: 1310-58-3
+    molar_mass: 56.106
+    liquid_heat_capacity: 83.1
+templates:
+  - {id: process, title: Process liquors and solids, components: [ACR, MESH, MMP, ADIM, HCN, NH3, CO2, H2O, HYD, MET, METK, KHCO3, HCOOK, KOH]}
+# property_method is a placeholder: no property package of core covers these aqueous
+# electrolyte liquors (potassium salts, methionine, hydantoin, NH3/CO2/water) or MMP (D-012):
+# the temperatures are design values and the duties come from scripts/balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,489 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "100 t/h raw pyrolysis gasoline (800 kt/a in 8000 h), 62.3 t/h heart cut, ASSUMED (DESIGN.md D-002)",
+    "location": "generic EU steam-cracker site with a hydrogen supply, fuel gas system and amine treating (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas",
+      "expression": "feed:POWER / product:HCUT",
+      "family": "aromatics",
+      "kpi": "pygas-hydrotreating-electricity",
+      "reason": "14.96 kWh/t against the BREF's 15 to 54: the flowsheet counts the pumps, the make-up compressor and the recycle-gas compressor only; air coolers, the vacuum system, the heater's fans and instrument air are not counted (pygas-hydrotreating-1 D-008, D-009, lca/lca.yaml cut-offs).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "steam-cracked naphtha hydrofining (BB1)",
+          "year": 2012
+        },
+        "id": "bref-lvoc-pygas-units-electricity",
+        "note": "The source's electrical energy for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. Independent of pygas-hydrotreating-1.",
+        "range": [
+          15,
+          54
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304",
+          "kind": "bref",
+          "locator": "Table 4.3, p. 217",
+          "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per t of hydrotreated pyrolysis gasoline",
+      "unit": "kWh/t",
+      "value": 14.9590574799
+    },
+    {
+      "dataset": "pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas",
+      "expression": "(feed:POWER + feed:MPS + feed:FUEL) / product:HCUT",
+      "family": "aromatics",
+      "kpi": "pygas-hydrotreating-total-energy",
+      "reason": "About 474 kWh/t against the BREF's 418 to 462 (478 to 481 kWh/t with the fired heat counted as fuel fired at an ASSUMED heater efficiency of 0.85 to 0.90, the BREF's basis; the expression counts it as the heat absorbed, 39 kWh/t, as the LCA does): the MP steam (420 kWh/t) is above the BREF's 182 to 363 because the raw feed enters C-101 cold and no heat integration is designed (pygas-hydrotreating-1 D-009, open item I-02). The fuel itself, 44 to 46 kWh/t fired, is inside the BREF's 40 to 226.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "steam-cracked naphtha hydrofining: predistillation, two-stage hydrogenation, stabilisation (BB1)",
+          "year": 2012
+        },
+        "id": "bref-lvoc-pygas-units-energy",
+        "note": "The source's total for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of pygas-hydrotreating-1, whose energy is calculated from its flowsheet.",
+        "range": [
+          418,
+          462
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304",
+          "kind": "bref",
+          "locator": "Table 4.3, p. 217",
+          "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity, steam and fired heat per t of hydrotreated pyrolysis gasoline",
+      "unit": "kWh/t",
+      "value": 473.727012439
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "pyrolysis-gasoline",
+        "grade": null,
+        "note": "feed:PYG, raw pyrolysis gasoline of a naphtha steam cracker, 100 t/h: composition of the Rotterdam dataset's FS-PYGAS (node A1), with its 218 ppm(wt) S lumped as thiophene (D-003, D-004). Linked to ethylene-naphtha-1 in the Atlas LCI by lca/mappings.yaml (D-012)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2F",
+        "note": "Make-up hydrogen 99.9 mol% at 2850 kPa(a) from hydrogen-1, 1057 kg/h, the Rotterdam node's ratio to pygas (D-006)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "hydrotreated-pyrolysis-gasoline",
+        "grade": null,
+        "inventory_key": "product:HCUT",
+        "note": "C6-C8 heart cut, 62.3 t/h: 78.9 wt% aromatics (40.0 wt% benzene), below 1 ppm(wt) S, to aromatics extraction",
+        "role": "main-product"
+      },
+      {
+        "chemical": "hydrogenated-pyrolysis-c5-cut",
+        "grade": null,
+        "inventory_key": "product:C5CUT",
+        "note": "Hydrogenated C4/C5 cut from the depentaniser, 22.7 t/h, mostly isopentane and n-pentane, back to the cracker as feed (ASSUMED use, D-005)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "pyrolysis-c9-plus-cut",
+        "grade": null,
+        "inventory_key": "product:C9CUT",
+        "note": "C9+ cut of the vacuum rerun column, 12.6 t/h, with the dicyclopentadiene and naphthalene, to fuel oil blending or resin feed (D-005)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "refinery-fuel-gas",
+        "grade": null,
+        "inventory_key": "product:OFFGAS",
+        "note": "Recycle-gas purge and depentaniser vent, 3.4 t/h, 86 mol% H2 with C4/C5 and 0.2 mol% H2S, to the site fuel gas system after amine treating outside the boundary (D-007)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "MP steam 1500 kPa(a), 26.2 MW: the reboilers of C-101, C-102 and C-401 and the first-stage feed heater E-201",
+        "role": "utility"
+      },
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Pumps and the make-up and recycle compressors, 0.93 MW",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "36.2 MW removed: the column condensers and the effluent trim cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Raw pyrolysis gasoline (C5 to C10+, about 60 wt% aromatics, with dienes, styrene, olefins and\nsome sulfur) is split in two predistillation columns, the second under vacuum: the C9+ with\nthe dicyclopentadiene and naphthalene leaves as a by-product, the C5-C8 goes on. In the first\nstage the dienes and styrene are hydrogenated selectively in a liquid-phase trickle bed at\nabout 140 C and 6 MPa, so that the second stage does not foul with gums. In the second stage\nthe stream is vaporised in a feed/effluent exchanger and a fired heater and passes a\nvapour-phase bed at about 285 C, where the mono-olefins are saturated and the sulfur species\nare hydrogenated to H2S. A cold separator returns the hydrogen-rich gas to the reactors (the\nrecycle is inside the duty calculation, not a stream) and a depentaniser takes off the C4/C5\ncut and the dissolved gas, leaving the C6-C8 heart cut for aromatics extraction. This is the\nconfiguration the LVOC BREF (2017) describes in section 4.2.2.1.\n\nThe feed composition (with its sulfur, 218 ppm(wt)) and the hydrogen used per tonne of pygas\nare those of the pygas feed of the aromatics complex, node A1, of the open Port of Rotterdam\ndataset of Tan et al. (2024, CC BY 4.0, NOTICE.md); the conditions of the two reactors and the\nproduct sulfur are from US 4,098,683 A. The splits of the columns and the conversions are\nASSUMED; temperatures, duties and powers come from a short script (scripts/balance.py:\nideal-gas enthalpies with vaporisation, Raoult flashes, Underwood minimum reflux). The model's\nhydrogen consumption (0.48 wt% of the pygas) is 3 to 12 % below the 0.50 to 0.55 wt% the\ndataset implies, depending on which of the node's outlets are counted; its steam use is above\nthe BREF range because the columns are not heat-integrated (DESIGN.md).\n",
+  "design_basis": {
+    "assumptions": [
+      "The configuration is that of the LVOC BREF 2017, section 4.2.2.1: two-column predistillation of the C9+, first-stage liquid-phase selective hydrogenation, second-stage vapour-phase hydrotreating, depentaniser (D-001).",
+      "The 18 main lumps of the Rotterdam feed are pure components; its three sulfur species are lumped as thiophene of the same sulfur, cyclopentadiene with isoprene, and pyridine and benzoic acid are dropped (D-003, D-004).",
+      "No DCPD or cyclopentadiene goes overhead in the predistillation; DCPD cracking in C-101's 467 K bottoms is not modelled (D-005, L-5).",
+      "Conversions are specified, not kinetic: 99 % of the dienes and 95 % of the styrene in the first stage, the rest and 99.8 % of the mono-olefins and 99.9 % of the thiophene in the second; no aromatics are hydrogenated (D-004).",
+      "Column splits are specified recoveries (D-005); the recycle-gas loop and the first-stage product recycle are inside the energy balance, not streams (D-007, L-1).",
+      "Temperatures and duties from scripts/balance.py with ideal-gas enthalpies, vaporisation enthalpies and Raoult's law; columns at 1.3 times the Underwood minimum reflux (D-008, L-2)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Concept design of a two-stage pyrolysis gasoline hydrotreater (100 t/h raw pygas): predistillation, selective diene hydrogenation, vapour-phase olefin and sulfur hydrogenation and a depentaniser, giving a C6-C8 heart cut for aromatics extraction. Open sources only; see DESIGN.md.",
+    "name": "Pyrolysis gasoline hydrotreating",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals",
+      "fuels"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "distillation",
+      "reaction",
+      "hydrogenation",
+      "compression",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "aromatics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "pygas-hydrotreating-1",
+  "issues": null,
+  "keywords": [
+    "pyrolysis gasoline",
+    "pygas",
+    "hydrotreating",
+    "selective hydrogenation",
+    "diene hydrogenation",
+    "hydrodesulfurisation",
+    "styrene",
+    "dicyclopentadiene",
+    "heart cut",
+    "benzene",
+    "toluene",
+    "xylenes",
+    "aromatics extraction feed",
+    "depentaniser",
+    "steam cracker",
+    "Rotterdam cluster"
+  ],
+  "lca": {
+    "allocation": "energy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "hydrotreated-pyrolysis-gasoline",
+      "grade": null,
+      "label": "1 kg hydrotreated pyrolysis gasoline (C6-C8 heart cut)",
+      "product": "HCUT",
+      "product_name": "Hydrotreated pyrolysis gasoline (C6-C8 heart cut)",
+      "product_title": "Hydrotreated C6-C8 heart cut to aromatics extraction",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of a hydrotreated C6-C8 pyrolysis gasoline heart cut (aromatics extraction feed) from two-stage hydrotreating of steam-cracker pygas at the concept stage: which inputs, co-products and utilities the unit exchanges per kg of heart cut, as the link between a naphtha cracker and an aromatics extraction in the library.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:PYG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.959489,
+        "title": "Raw pyrolysis gasoline from a naphtha steam cracker (not linked yet, D-003)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0101454,
+        "title": "Make-up hydrogen (hydrogen-1, 99.9 mol%)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.250942,
+        "title": "MP steam 1500 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FUEL",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0234835,
+        "title": "Fired heat from natural gas (second-stage reactor heater H-301)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00894819,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:HCUT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Hydrotreated C6-C8 heart cut to aromatics extraction",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C5CUT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.363911,
+        "title": "Hydrogenated C4/C5 cut back to the steam cracker",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C9CUT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.201845,
+        "title": "C9+ cut (DCPD-rich) from predistillation",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OFFGAS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0552212,
+        "title": "Recycle-gas purge and stabiliser off-gas to the site fuel gas system",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.346962,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 6,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 6,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "9b144d043945395c418d6a1b955cfc7b1096067b"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library issue 1906 (request: pygas hydrotreating and toluene disproportionation)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1906"
+    },
+    {
+      "title": "ChemE-as-Code/process-library issue 1887 (tracker: processes from the Rotterdam industrial-cluster dataset)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1887"
+    },
+    {
+      "doi": "10.1007/s43615-024-00410-5",
+      "title": "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146"
+    },
+    {
+      "doi": "10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545",
+      "title": "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0 (node A1, the aromatics complex: its pygas feed FS-PYGAS and hydrogen feed FS-H2-1)"
+    },
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, JRC EUR 28882 EN, section 4.2.2.1 and Table 4.3"
+    },
+    {
+      "title": "US 4,098,683 A (Google Patents): two-stage hydrotreating of pyrolysis gasoline, reactor conditions and product sulfur",
+      "url": "https://patents.google.com/patent/US4098683A/en"
+    },
+    {
+      "title": "PubChem compound records of the model components (benzene CID 241, toluene 1140, styrene 7501, thiophene 8030, dicyclopentadiene 6492)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/pygas-hydrotreating-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Raw pyrolysis gasoline (100 t/h) to a hydrotreated C6-C8 heart cut for aromatics extraction: C9+ predistillation, selective diene hydrogenation, vapour-phase olefin and sulfur hydrogenation, depentaniser. Feed and hydrogen ratio from the Rotterdam dataset (Tan et al. 2024, the pygas feed of its aromatics complex, node A1); splits, conversions and energy are scripted and ASSUMED. Concept.",
+  "title": "Pyrolysis gasoline hydrotreating to a C6-C8 heart cut (two stages, 100 t/h raw pygas, concept)",
+  "validation": {
+    "notes": "Concept design from open sources; not reviewed by a person. The feed composition and the hydrogen ratio are those of one node of an open industrial-cluster dataset (Tan et al. 2024, node A1, the aromatics complex), with the identities of its lumps ASSUMED, its three sulfur species lumped as thiophene and three minor components lumped or dropped (D-003, D-004). DCPD cracking in the hot predistillation bottoms is not modelled (L-5). Column splits, conversions, the recycle-gas rate and the exchanger approach are ASSUMED; the recycle loops are not streams (L-1); the thermodynamics are ideal (Raoult, ideal gas, L-2). The steam use (420 kWh/t of heart cut) is above the LVOC BREF range for pygas units (182 to 363 kWh/t) because no heat integration is modelled (D-009).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

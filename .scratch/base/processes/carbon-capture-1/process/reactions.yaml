@@ -1,0 +1,24 @@
+# Reactions of carbon-capture-1 (DESIGN.md D-006). Schema: `cheme schema process-reactions`.
+# The capture itself (CO2 + 2 MEA <-> carbamate, and bicarbonate) is not written as a reaction:
+# the absorber and stripper are component separators on molecular CO2, MEA and water (L-1), and
+# the heat of absorption is carried by scripts/balance.py (D-008).
+# DEG lumps the solvent loss by oxidative degradation: SRC-3 (section 4.5) finds that about 67 %
+# of the MEA lost in the 2015 TCM campaign left as ammonia emissions and about 16 % as identified
+# degradation products (mostly HEGly and HEPO, section 4.2), with formate up to 3000 mg/L
+# (section 4.1). The equation keeps the nitrogen of the degraded MEA as ammonia and puts its
+# carbon into formic acid (formate, a heat-stable salt), a stoichiometric lump that balances the
+# elements with the flue gas's oxygen; the real products are many (ASSUMED, D-006).
+# Heat of reaction on the liquid basis at 298.15 K: formation enthalpies of liquid MEA -507.5
+# (WebBook) and formic acid -425.0 kJ/mol (CRC), gaseous ammonia -45.558 (ATcT), oxygen as a gas 0
+# (chemicals 1.5.2). Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DEG
+    title: Oxidative degradation of MEA to ammonia and formate (lumped)
+    equation: C2H7NO + 1.5 O2 -> NH3 + 2 CH2O2
+    stoichiometry: {MEA: -1, O2: -1.5, NH3: 1, HCOOH: 2}
+    phase: liquid
+    conversion: {key: MEA, value: 0.0002162170, provenance: assumed, source: "D-006: the MEA degraded per pass through the absorber so that 67 % of SRC-3's 1.6 kg MEA per t CO2 leaves as ammonia (section 4.5), derived by scripts/balance.py --design from the design point"}
+    heat_of_reaction: {value: -388058, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): -45.558 (NH3, gas) + 2 x (-425.0) (formic acid, liquid) - (-507.5) (MEA, liquid) kJ/mol; header"}
+    sources: ["Morken, A.K. et al. (2017) Degradation and emission results of amine plant operations from MEA testing at the CO2 Technology Centre Mongstad. Energy Procedia 114, 1245-1262, sections 4.1, 4.2 and 4.5"]

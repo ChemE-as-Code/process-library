@@ -1,0 +1,39 @@
+# Components and templates of ethanolamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-4), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - normal boiling points: as the `chemicals` 1.5.2 package gives them (CRC Handbook values and
+#   the HEOS reference fits packaged there);
+# - liquid_heat_capacity: the mean over the reactor's range (about 300 to 413 K) of thermo 0.6.1's
+#   liquid heat capacities (HEOS fits for ethylene oxide, ammonia, water, MEA and DEA;
+#   ZABRANSKY_SPLINE_C for TEA), rounded, ASSUMED. Ammonia's rises steeply towards its critical
+#   point (405.6 K): 85 kJ/(kmol K) at 320 K, 145 at 400 K; 110 is taken for the reactor, where
+#   it is diluted in water and amines (DESIGN.md D-008, L-2). Ethylene oxide is taken at its
+#   feed temperature (it does not leave the reactor).
+# These heat capacities and the liquid heats of reaction of process/reactions.yaml give R101's
+# duty on Hess's path through 298.15 K (core ADR 0059: a liquid conversion step).
+#
+# No ideal-gas data: R101 is a liquid step, and the vapours of the columns and the compressor
+# are handled by scripts/balance.py (D-008). By-products (ethylene glycol from water, the
+# higher ethoxylates of TEA, the morpholine-type ethers) are not modelled; the TEA column's
+# residue stands in for the heavies (D-004, D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: EO, name: Ethylene oxide, formula: C2H4O, cas: 75-21-8, molar_mass: 44.053, normal_boiling_point: 283.66, liquid_heat_capacity: 92.5}
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83, liquid_heat_capacity: 110.0}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.9}
+  - {id: MEA, name: Monoethanolamine (2-aminoethanol), formula: C2H7NO, cas: 141-43-5, molar_mass: 61.084, normal_boiling_point: 443.56, liquid_heat_capacity: 180.0}
+  - {id: DEA, name: Diethanolamine, formula: C4H11NO2, cas: 111-42-2, molar_mass: 105.137, normal_boiling_point: 541.23, liquid_heat_capacity: 291.0}
+  - {id: TEA, name: Triethanolamine, formula: C6H15NO3, cas: 102-71-6, molar_mass: 149.190, normal_boiling_point: 623.15, liquid_heat_capacity: 387.0}
+templates:
+  - id: process
+    title: Reaction mixture, recycles and crude amines (ethylene oxide, ammonia, water, MEA, DEA, TEA)
+    components: [EO, NH3, H2O, MEA, DEA, TEA]
+# property_method is a placeholder: no benchmarked package of core covers ammonia, water and the
+# ethanolamines (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

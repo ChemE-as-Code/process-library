@@ -1,0 +1,1001 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "2000 t/a dried tris base: 834 batches/a of 2399 kg in 7920 h on a dedicated train (252.53 kg/h year average), ASSUMED (DESIGN.md D-002, D-003)",
+    "location": "ASSUMED US Gulf Coast site integrated with a nitroparaffin supplier (not chosen)",
+    "operating_hours_per_year": 7920
+  },
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "formaldehyde",
+        "grade": null,
+        "inventory_key": "feed:FORMALIN",
+        "note": "Formalin 50 wt% (formaldehyde-1), 1.88 kg/kg, concentrated on site to paraformaldehyde",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitromethane",
+        "grade": null,
+        "inventory_key": "feed:NMF",
+        "note": "Nitromethane (purchased; nitromethane-1), 0.577 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2F",
+        "note": "Hydrogen (hydrogen-1), on demand, 63 g/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "feed:MUF",
+        "note": "Fresh methanol make-up (methanol-1), 0.51 kg/kg: the losses of the 95 % recovery",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "potassium-hydroxide",
+        "grade": null,
+        "inventory_key": "consumable:potassium-hydroxide",
+        "note": "The Henry step's base, 8.06 kg per batch, 3.4 g/kg (CN113200877A Example 1)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "triethylamine",
+        "grade": null,
+        "inventory_key": "consumable:triethylamine",
+        "note": "The Henry step's co-catalyst, 1.74 kg per batch, 0.7 g/kg (CN113200877A Example 1)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "oxalic-acid",
+        "grade": null,
+        "inventory_key": "consumable:oxalic-acid",
+        "note": "The pH 8.5 trim of the condensate, 6.5 kg per batch, 2.7 g/kg (ASSUMED)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "activated-carbon",
+        "grade": null,
+        "inventory_key": "consumable:activated-carbon",
+        "note": "Decolourising and refining carbon, 48 kg per batch, 0.02 kg/kg (ASSUMED), to incineration",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Purified water of the refining dissolver, 0.060 kg/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "tromethamine",
+        "grade": null,
+        "inventory_key": "product:TRIS",
+        "note": "Tris base crystals, 99.6 wt%, vacuum-dried, to packing",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "The evaporators' condensates and the bottoms purge, 1.3 kg/kg, to biological treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.88 kWh/kg: agitators, the gas-induction impeller, vacuum pumps, centrifuges, dryer (ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "7.4 kWh/kg of LP steam 350 kPa(a), the columns simulated at 1.25 x their minimum reflux (range 7.0 to 7.9; heat-integrated target 6.2): the evaporators, the dryer and the reboilers of C-301 and C-401",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "7.0 kWh/kg removed by cooling water: the condensers and the concentrate cooler",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:CHW",
+        "note": "2.3 kWh/kg removed by chilled water at 283 K: the reactors' pump-around exchangers",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:BRINE",
+        "note": "0.40 kWh/kg removed by brine at 263 K: the crystallisers",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Formalin (50 wt%) is concentrated under vacuum to paraformaldehyde (95 wt% CH2O); in R-101 it is charged with\nrecovered methanol and the nitromethane (0.577 kg per kg of product, 3.3 mol of formaldehyde per mol) is dosed into\nit over 3 h at 308 K with KOH and triethylamine, never the reverse (CN113200877A Example 1 doses over 1.2 h; the\ndosing is lengthened for the cooling margin): 99.9 % of the nitromethane converts, 97 % of it to\ntris(hydroxymethyl)nitromethane (TNM), 3 % stopping at the nitro diol (ASSUMED rate laws; no open kinetics). The\ncondensate is dosed over 5 h into a Raney-nickel slurry in methanol in R-201 at 308 K and 1.4 MPa(a), hydrogen on\ndemand (core ADR 0087, kLa 0.05 1/s ASSUMED, Henry constant of hydrogen in methanol from Liu et al. 1996): TNM to\ntris, the nitro diol to serinol, the excess formaldehyde to methanol (ASSUMED, no source), a little N-methyl tris.\nBoth reactors reject their heat to chilled water at 283 K through external pump-around exchangers. The nickel is\nfiltered under nitrogen, the filtrate degassed and cooled to 273 K (first crop, 80 % imposed); the mother liquors\nare stripped of methanol, the reaction water is evaporated off the aqueous concentrate (E-301) and the concentrate\ncooled to 283 K for a second crop on the solubility of tris in water (Lodeiro et al. 2021; Schindler et al. 1968),\nwith a 30 % purge of its liquor as the impurity bleed. The crude crops are dissolved in purified water at 308 K and\ndrowned out with methanol at 288 K (45 % per pass, ASSUMED), centrifuged and vacuum-dried at 323 K to 0.2 wt%\nvolatiles. Methanol is recovered at 95 % (the brief; 5 % lost, half to air and half to incineration) with a fresh\nmake-up of 0.51 kg per kg. The product is 99.6 wt% tris; 87 % of the nitromethane becomes product.\n\nThe flowsheet is calculated by cheme-as-code 1.15.0 (core commit 62510ece): two semi-batch reactors with\nASSUMED rate laws, a hydrogen on-demand uptake model, filters, imposed-yield and solubility-based crystallisers,\ncore's dryer, component separators for the evaporators and the columns, four recycles at tears and five design\nspecifications. The recipe gives a 9.5 h cycle (the condensation and the refining the bottlenecks, 834 batches a\nyear) and sizes R-101 (8 m3), R-201 (40 m3) and D-401 (6.3 m3). Thermal screening: R-101 dT_ad 524 K on the\nconservative heat bound (-290 kJ/mol), accumulation 0.09, MTSR 357 K against an MTT of 337.6 K (methanol's boiling\npoint), R-201 dT_ad 270 K, accumulation 0.10, MTSR 316 K; no TD24 is sourced, so the class is not assigned (at\nleast Stoessel class 3). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route of CN113200877A (Henry condensation and Raney-nickel hydrogenation, both in methanol) with the work-up of EP 0003460 / US 4 233 245 A (first crop at 0 C, mother-liquor concentration and second crop) and the refining by crystallisation from water-methanol on the solubility table of Schindler, Robinson and Bates (1968) (D-001).",
+      "ASSUMED rate laws of the four reactions of each step, calibrated to the patents' times (D-005); ASSUMED kLa 0.05 1/s of the hydrogenator and a Henry constant of hydrogen in methanol from one point (Liu et al. 1996) with an assumed temperature dependence (D-006).",
+      "ASSUMED crystalliser yields of the crude crop (80 %) and the refining (45 % per pass); the second crop from the solubility of tris in water (Lodeiro et al. 2021, Schindler et al. 1968) after the reaction water is evaporated (E-301); mother-liquor purges set the impurity level (D-007, D-008).",
+      "All flows are year averages of the recipe (D-003); duties of the reactors, crystallisers and the dryer from cheme's models, the evaporator's and the columns' by hand (D-010); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Tris base by the Henry condensation of nitromethane and paraformaldehyde in methanol and Raney-nickel hydrogenation, a batch plant, concept stage (issue ChemE-as-Code/process-library#1404)",
+    "name": "Tris base",
+    "requires": "cheme-as-code>=1.14",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity",
+      "water"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "hydrogenation",
+      "distillation",
+      "crystallization",
+      "filtration",
+      "drying"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "tris-1",
+  "issues": null,
+  "keywords": [
+    "tris",
+    "tromethamine",
+    "tris(hydroxymethyl)aminomethane",
+    "THAM",
+    "Henry reaction",
+    "nitroaldol",
+    "nitromethane",
+    "formaldehyde",
+    "paraformaldehyde",
+    "Raney nickel",
+    "hydrogenation",
+    "hydrogen on demand",
+    "kLa",
+    "methanol recovery",
+    "crystallisation",
+    "antisolvent",
+    "batch",
+    "semi-batch",
+    "reactor hazard",
+    "buffer",
+    "pharmaceutical excipient"
+  ],
+  "lca": {
+    "allocation": "mass",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and eGRID2023 factors are AR5-based (not re-characterised, see DESIGN.md D-012)",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "steam-heat",
+        "category": "climate-change",
+        "impact": 1.74278,
+        "key": "feed:LPS",
+        "phase": "operation",
+        "share": 0.5507,
+        "status": "PROXY"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.484609,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.1531,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "egrid-2023:electricity-us-srmv",
+        "category": "climate-change",
+        "impact": 0.295777,
+        "key": "feed:POWER",
+        "phase": "operation",
+        "share": 0.0935,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "desnz-ghg-2026:lorry-hgv-gb",
+        "category": "climate-change",
+        "impact": 0.190347,
+        "key": "transport:inbound-road",
+        "phase": "operation",
+        "share": 0.0601,
+        "status": "PROXY"
+      },
+      {
+        "basis": "wastewater-organic-kg",
+        "category": "climate-change",
+        "impact": 0.184402,
+        "key": "product:WW",
+        "phase": "operation",
+        "share": 0.0583,
+        "status": "PROXY"
+      },
+      {
+        "basis": "chilled-water-kwh",
+        "category": "climate-change",
+        "impact": 0.173701,
+        "key": "product:CHW",
+        "phase": "operation",
+        "share": 0.0549,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "brine-kwh",
+        "category": "climate-change",
+        "impact": 0.0446539,
+        "key": "product:BRINE",
+        "phase": "operation",
+        "share": 0.0141,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "cooling-water-kwh",
+        "category": "climate-change",
+        "impact": 0.0236253,
+        "key": "product:CW",
+        "phase": "operation",
+        "share": 0.0075,
+        "status": "ESTIMATE"
+      },
+      {
+        "basis": "egrid-2023:electricity-us-srmv",
+        "category": "climate-change",
+        "impact": 0.02171,
+        "key": "consumable:gmp-hvac-electricity",
+        "phase": "operation",
+        "share": 0.0069,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "steam-heat",
+        "category": "climate-change",
+        "impact": 0.00290328,
+        "key": "consumable:gmp-hvac-heat",
+        "phase": "operation",
+        "share": 0.0009,
+        "status": "PROXY"
+      },
+      {
+        "basis": "purified-water-kg",
+        "category": "climate-change",
+        "impact": 6.2073e-05,
+        "key": "feed:PW",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PROXY"
+      }
+    ],
+    "data_sources": [
+      {
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "id": "desnz-ghg-2026",
+        "licence": "OGL-3.0",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "publication": "public",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)"
+      },
+      {
+        "attribution": "U.S. EPA, Emissions & Generation Resource Integrated Database (eGRID2023, rev2, 2025-06-12).",
+        "id": "egrid-2023",
+        "licence": "Public domain in the US (17 U.S.C. 105; https://edg.epa.gov/EPA_Data_License.html; https://www.usa.gov/publicdomain/label/1.0/)",
+        "provider": "U.S. Environmental Protection Agency (EPA)",
+        "publication": "public",
+        "title": "Emissions & Generation Resource Integrated Database (eGRID2023), revision 2",
+        "url": "https://www.epa.gov/egrid/download-data",
+        "version": "eGRID2023 rev2 (data year 2023, released 2025-06-12)"
+      }
+    ],
+    "factors_status": "mixed",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "tromethamine",
+      "grade": null,
+      "label": "1 kg tromethamine (Tris)",
+      "product": "TRIS",
+      "product_name": "Tromethamine (Tris)",
+      "product_title": "Tris base, dried crystals to packing",
+      "unit": "kg"
+    },
+    "goal": "Cradle-to-gate carbon footprint of 1 kg of tris base (multi-compendial grade target, dried, unpackaged) made by the Henry condensation of nitromethane and paraformaldehyde in methanol and Raney-nickel hydrogenation in a batch plant at the concept stage, as the base of tris-hydrochloride-1 and the Tris of monoclonal-antibody-1: the raw materials, utilities and wastes per kg with the purchased inputs linked to library entries or to a stated proxy. A screening result, not a supplier PCF: several inputs are gaps here and are linked only in the screening chain (scripts/lca_chain.py), where the nitromethane is still a stoichiometric placeholder.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:FORMALIN",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.88125,
+        "title": "Formalin 50 wt% (formaldehyde-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NMF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.576717,
+        "title": "Nitromethane (purchased; nitromethane-1 or the proxy of lca/)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.063283,
+        "title": "Hydrogen (hydrogen-1), on demand",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NIF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0684104,
+        "title": "Raney nickel make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MUF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.507742,
+        "title": "Fresh methanol make-up (methanol-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0601483,
+        "title": "Process water (the refining dissolver)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.879117,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7.38154,
+        "title": "LP steam 350 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:TRIS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Tris base, dried crystals to packing",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:SNI",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0889338,
+        "title": "Catalyst cake to regeneration and metal recovery",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "Hydrogen vent (nitrogen-purged) to the thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.32131,
+        "title": "Aqueous purges and condensates to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RES",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.238189,
+        "title": "Organic residue (mother-liquor purge) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:MLINC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.254576,
+        "title": "Methanol losses to incineration (half of the 5 % not recovered, ASSUMED)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:MLAIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.25456,
+        "title": "Methanol losses to air (half of the 5 % not recovered: vents, breathing, off-gas; ASSUMED)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7.02297,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.32313,
+        "title": "Chilled water return (283/288 K, electric chiller)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:BRINE",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.39834,
+        "title": "Brine return (refrigeration at 263 K)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 4.09825e-05,
+        "title": "CH2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DHN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "DHN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0038742,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MEOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.250644,
+        "title": "MEOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MTRIS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MTRIS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NI",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NI to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.80443e-08,
+        "title": "NM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SER",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SER to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TNM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TNM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TRIS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TRIS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TRIS_S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TRIS_S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.484609,
+        "title": "CO2 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:potassium-hydroxide",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00335974,
+        "title": "Potassium hydroxide, the Henry step's base",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:triethylamine",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000725303,
+        "title": "Triethylamine, the Henry step's co-catalyst",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:oxalic-acid",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00270947,
+        "title": "Oxalic acid to the pH 8.5 of the condensate",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:activated-carbon",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0200084,
+        "title": "Activated carbon of the decolourising and the refining (carried to incineration with the cakes)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.activated-carbon",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0200084,
+        "title": "Disposal: Activated carbon of the decolourising and the refining (carried to incineration with the cakes) (spent carbon with the adsorbed organics to incineration)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:raney-nickel",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00154231,
+        "title": "Raney nickel lost from R-201's catalyst charge (the net use)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.raney-nickel",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00154231,
+        "title": "Disposal: Raney nickel lost from R-201's catalyst charge (the net use) (spent nickel catalyst to metal recovery (cut off with no credit, the cut-off model))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-hvac-electricity",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.064527,
+        "title": "GMP finishing area (grade D, ISO 8 at rest): fans and chillers of the air handling unit",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:gmp-hvac-heat",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0122968,
+        "title": "GMP finishing area: heating of the outdoor air",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "transport:inbound-road",
+        "kind": "transport",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.49703,
+        "title": "Inbound road transport of the purchased liquids and consumables",
+        "unit": "tkm"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "unit": "kg CO2-eq",
+        "value": 3.16457
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "unit": "kg CO2-eq",
+        "value": 3.16457
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "unit": "kg CO2-eq",
+        "value": 3.16457
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.396284
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.396284
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 14,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 3.16457
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "212ec08ff86511223a7bef344e172f5e83fe1123"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "CN113200877A (2021, Shexian Jindong): Henry condensation of nitromethane with paraformaldehyde in methanol and Raney-nickel hydrogenation, Example 1 (loadings, times, yields); read in English machine translation on Google Patents",
+      "url": "https://patents.google.com/patent/CN113200877A/en"
+    },
+    {
+      "title": "EP 0003460 B1 / US 4 233 245 A (Soc. Chimique de la Grande Paroisse, 1978): preparation of tris(hydroxymethyl)aminomethane, Raney nickel 5 wt%, 30 to 60 bar, 40 to 47 C, first crop at 0 C 62 %, second crop, total above 90 %",
+      "url": "https://patents.google.com/patent/US4233245A/en"
+    },
+    {
+      "title": "WO2025023573A1 (Hanwha, priority 2023): formaldehyde 3 to 5 mol per mol of nitromethane, basic alumina at 60 C with 37 wt% formalin, homogeneous bases held below 60 C with an ice bath, TNM solution fed to the hydrogenation over 2.5 h",
+      "url": "https://patents.google.com/patent/WO2025023573A1/en"
+    },
+    {
+      "title": "CN100343226C (2006): nitromethane, paraformaldehyde and nickel route with methanol recovery, plant example",
+      "url": "https://patents.google.com/patent/CN100343226C/en"
+    },
+    {
+      "title": "Schindler, P.; Robinson, R. A.; Bates, R. G. (1968) J. Res. Natl. Bur. Stand. 72A(2):141-148, Table 2: solubility of tris in water-methanol mixtures, 15 to 35 C",
+      "url": "https://doi.org/10.6028/jres.072A.014"
+    },
+    {
+      "title": "Lodeiro, P.; Turner, D. R.; Achterberg, E. P.; Gregson, F. K. A.; Reid, J. P.; Clegg, S. L. (2021) J. Chem. Eng. Data 66:437-455, Table 1: solubility of tris in water, 5 to 45 C",
+      "url": "https://doi.org/10.1021/acs.jced.0c00744"
+    },
+    {
+      "title": "Liu, Q.; Takemura, F.; Yabe, A. (1996) J. Chem. Eng. Data 41(5): solubility of hydrogen in liquid methanol and methyl formate at 20 to 140 C (Henry constant about 620 MPa at 20 C)",
+      "url": "https://www.osti.gov/biblio/378030"
+    },
+    {
+      "title": "NIST Chemistry WebBook, 2-(hydroxymethyl)-2-nitro-1,3-propanediol (CAS 126-11-4) and tris (CAS 77-86-1): formation enthalpies, solid heat capacity, phase transitions",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C126114"
+    },
+    {
+      "title": "thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT): liquid volumes, heat capacities, vaporisation enthalpies, each with its method (library ADR 0037)",
+      "url": "https://github.com/CalebBell/thermo"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/tris-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A batch plant for tris base: nitromethane dosed into paraformaldehyde in methanol, the nitro triol hydrogenated over Raney nickel with hydrogen on demand, crystallised from methanol and water, methanol recovered at 95 %. Concept stage, 2399 kg per batch, reactor-hazard screen, PMI and a carbon footprint.",
+  "title": "Tris base by Henry condensation and Raney-nickel hydrogenation in methanol (2000 t/a)",
+  "validation": {
+    "notes": "Concept batch PFD with closed mass, component and element balances (cheme validate 0 errors, cheme process propagate --check clean, four recycles and five design specifications converged), revised after an independent review (2026-12-10). The two semi-batch reactors (ASSUMED rate laws calibrated to the patents' times), the filters, the crystallisers (an imposed yield for the crude crop and the refining, the solubility of tris in water for the second crop), the dryer, the evaporator and the column recoveries (specified) are calculated by cheme process propagate; the evaporators' and the columns' duties are hand arithmetic (scripts/duties.py). The recipe's year-average rate agrees with the flowsheet; its external chilled-water exchangers carry the dosing's peak duty (0.59 and 0.76 MW) with a margin above two. Thermal screening with a conservative heat bound; no TD24 (none sourced), so no Stoessel class; calorimetry open. Cradle-to-gate carbon footprint with the nitromethane linked to nitromethane-1 (on main; the screening chain's base case still uses a stoichiometric placeholder). Not reviewed. Needs cheme-as-code 1.15.0 (core commit 62510eceaaff5962f8890e5f7daca8c0dc36a9ed).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

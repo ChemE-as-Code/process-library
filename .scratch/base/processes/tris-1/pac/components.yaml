@@ -1,0 +1,97 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7ff53551f179fa943cd6c5baa39e1c30d31dc06a6535b0953b0cd9b8159b4989
+#
+# The header of process/materials.yaml:
+# Components and templates of tris-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Molar masses in kg/kmol from the formulas (IUPAC 2021 abridged atomic weights), normal boiling
+# points in K at 101.325 kPa.
+#
+# The liquor is carried as molecular pseudo-components (an inventory basis, not a speciation):
+# formaldehyde is the monomer unit CH2O as charged from paraformaldehyde and is not resolved
+# into methylene glycol, hemiformals and polyoxymethylene species in methanol (DESIGN.md L-1);
+# the tris(hydroxymethyl)nitromethane (TNM) is the neutral nitro compound, not its nitronate.
+# Tris is carried both dissolved (TRIS) and as crystals (TRIS_S, phase: solid), as the
+# crystallisers and the dryer need (core ADR 0025). Raney nickel is the solid NI.
+#
+# Where the values come from (DESIGN.md SRC-4, D-006):
+# - package values from thermo 0.6.1 and chemicals 1.5.2 (C. Bell and contributors, MIT; library
+#   ADR 0037) at 308.15 K unless stated: liquid molar volume from the liquid density, liquid heat
+#   capacity (Cplm), heat of vaporisation (Hvapm, near the boiling point for methanol) and the
+#   normal boiling point of methanol, water and nitromethane; serinol's volume and heat capacity
+#   and tris's molar volume are package estimates (no experimental method named by the package
+#   for a liquid of these), taken as ASSUMED. The package's methods are the ones its Chemical
+#   object chose; the underlying works were not read here;
+# - tris crystals' heat capacity 170 J/(mol K): NIST WebBook, the solid at 298 K (167 to 171,
+#   dossier of issue #1404), standing for the dissolved solute (ASSUMED);
+# - TNM (liquid_molar_volume 0.105 m3/kmol, Cp 250 kJ/(kmol K)), di(hydroxymethyl)nitromethane
+#   (DHN), N-methyl tris (MTRIS), formaldehyde in methanol and the dissolved hydrogen: ASSUMED
+#   (no open data read: a group-additivity-order estimate by analogy with tris; formaldehyde's
+#   volume from paraformaldehyde's crystal density, 1.42 g/cm3, about 0.0211 m3/kmol);
+# - the SMILES of the nitro compounds feed core's energetic-group screen (ADR 0088).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: ch2o
+    Label: 'Formaldehyde (monomer unit, charged as paraformaldehyde)'
+    CASRegistryNumber: 50-00-0
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+  - id: nitromethane
+    Label: Nitromethane
+    CASRegistryNumber: 75-52-5
+    MolecularFormula: CH3NO2
+    MolecularWeight: {value: 61.040, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.34, unit: K}
+  - id: tris_hydroxymethyl_nitromethane
+    Label: Tris(hydroxymethyl)nitromethane
+    CASRegistryNumber: 126-11-4
+    MolecularFormula: C4H9NO5
+    MolecularWeight: {value: 151.118, unit: kg/kmol}
+  - id: dhn
+    Label: '2-Nitro-1,3-propanediol (di(hydroxymethyl)nitromethane)'
+    CASRegistryNumber: 625-48-9
+    MolecularFormula: C3H7NO4
+    MolecularWeight: {value: 121.092, unit: kg/kmol}
+  - id: tris
+    Label: Tris(hydroxymethyl)aminomethane (dissolved)
+    MolecularFormula: C4H11NO3
+    MolecularWeight: {value: 121.135, unit: kg/kmol}
+  - id: tris_s
+    Label: Tris(hydroxymethyl)aminomethane (crystals)
+    MolecularFormula: C4H11NO3
+    MolecularWeight: {value: 121.135, unit: kg/kmol}
+  - id: ser
+    Label: '2-Amino-1,3-propanediol (serinol)'
+    CASRegistryNumber: 534-03-2
+    MolecularFormula: C3H9NO2
+    MolecularWeight: {value: 91.109, unit: kg/kmol}
+  - id: n_methyl_tris
+    Label: N-Methyl tris
+    MolecularFormula: C5H13NO3
+    MolecularWeight: {value: 135.163, unit: kg/kmol}
+  - id: hydrogen_dissolved_or_gas
+    Label: Hydrogen (dissolved or gas)
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: nickel_raney_nickel_catalyst
+    Label: Nickel (Raney nickel catalyst)
+    CASRegistryNumber: 7440-02-0
+    MolecularFormula: Ni
+    MolecularWeight: {value: 58.693, unit: kg/kmol}

@@ -1,0 +1,626 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "725.8 MW net (NETL Case B31A: 727 MW), 5.40 TWh/a at 7446 full-load hours (NETL's 85 % capacity factor, ASSUMED as full-load hours; DESIGN.md D-002)",
+    "location": "generic site at ISO ambient conditions (NETL's reference site is a greenfield site in the midwestern United States)",
+    "operating_hours_per_year": 7446
+  },
+  "benchmarks": [
+    {
+      "dataset": "natural-gas-combined-cycle-2x1-f-class-726-mw-net",
+      "expression": "emission:CO2 / product:ELEC",
+      "family": "power-generation",
+      "kpi": "ngcc-co2-direct",
+      "no_open_reference": "No open source independent of the dataset's own was read for a range (2026-11-19). Read: NETL Revision 4a, whose Case B31A (342 kg/MWh net, Exhibit 5-11) is the dataset's basis and so not independent. The IEA, IPCC AR6 WGIII Annex III and the EU LCP BREF were not read in this run.",
+      "per": "product:ELEC",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Direct CO2 at the stack per kWh of net electricity, combined cycle (the combustion air's CO2 included, as in NETL's figure)",
+      "unit": "kg/kWh",
+      "value": 0.342537760385
+    },
+    {
+      "dataset": "natural-gas-combined-cycle-2x1-f-class-726-mw-net",
+      "expression": "feed:NG / product:ELEC",
+      "family": "power-generation",
+      "kpi": "ngcc-specific-gas",
+      "per": "product:ELEC",
+      "reason": "D-001 and D-005 in processes/power-generation-1/DESIGN.md: the dataset reproduces NETL's Case B31A with a 2017 F-class machine (59.35 % LHV, 0.1285 kg/kWh), one point below NETL's literature value for currently offered F-class plants (60.4 %)",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US (ISO conditions)",
+          "technology": "2x1 combined cycle with currently offered F-class gas turbines, natural gas",
+          "year": 2022
+        },
+        "id": "netl-rev4a-f-class-2x1-literature",
+        "note": "NETL's literature value for an F-class 2x1 combined cycle, GE vendor data compiled by NETL (GE's 7F fact sheet, NETL reference [131]; recorded as the government report that was read), 60.4 % net efficiency on LHV: 3.6 / 0.604 = 5.960 MJ/kWh, converted to mass with the LHV of NETL's reference natural gas, 47.201 MJ/kg (Exhibit 2-6): 0.1263 kg/kWh. One value, not a range; NETL's own Case B31A model gives 59.4 % (0.1284 kg/kWh).",
+        "range": [
+          0.1263,
+          0.1263
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Schmitt, T. et al. (2022) Cost and Performance Baseline for Fossil Energy Plants Volume 1: Bituminous Coal and Natural Gas to Electricity, Revision 4a. National Energy Technology Laboratory, DOE/NETL-2023/4320",
+          "kind": "government",
+          "locator": "Section 5.1.2.1, Exhibit 5-2, pp. 551-552",
+          "url": "https://netl.doe.gov/projects/files/CostAndPerformanceBaselineForFossilEnergyPlantsVolume1BituminousCoalAndNaturalGasToElectricity_101422.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Natural gas per kWh of net electricity, combined cycle",
+      "unit": "kg/kWh",
+      "value": 0.128508469845
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "methane",
+        "grade": null,
+        "note": "feed:NG: pipeline natural gas, 93.1 mol% methane with ethane, propane, butane, CO2 and N2 (NETL), 0.1285 kg/kWh; no inventory_key (see the header), linked as natural gas by lca/mappings.yaml",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "note": "feed:AIR: combustion air, free; 5.28 kg/kWh",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "note": "feed:RW: raw water make-up to the cooling tower, 0.905 kg/kWh (NETL water balance); no inventory_key: the slug water links deionised water, which this is not",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "note": "feed:DMW: demineralised condenser make-up, 1.75 g/kWh, linked as deionised water by lca/mappings.yaml",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonium-hydroxide",
+        "grade": null,
+        "note": "consumable:scr-ammonia: 25 wt% aqueous ammonia diluted to the SCR's 19 wt% reagent, 0.137 g/kWh (0.034 g/kWh NH3), linked to ammonium-hydroxide-1 in lca/mappings.yaml",
+        "role": "reactant"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "electricity",
+        "grade": "high-voltage",
+        "note": "product:ELEC: net electricity at 345 kV, 725.8 MW; no inventory_key (see the header)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "CO2 at the stack, 0.3425 kg/kWh: 0.3401 from the fuel, 0.0024 (0.7 %) the combustion air's CO2 passing through, counted as fossil (ASSUMED, D-011)",
+        "role": "emission"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "emission:H2O",
+        "note": "Water vapour of the stack gas and the cooling tower's evaporation",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BLOWDOWN",
+        "note": "Cooling tower blowdown to treatment, 0.204 kg/kWh",
+        "role": "waste"
+      }
+    ],
+    "utilities": []
+  },
+  "description": "Ambient air at ISO conditions and pipeline natural gas (93.1 mol% methane) are burnt in two\nF-class gas turbines; the exhaust leaves at 625 degC to two heat recovery steam generators\nthat raise HP steam at 16.5 MPa and 585 degC, reheat steam at 3.5 MPa and 584 degC and LP\nsteam, with an SCR between the HP and IP sections, and leaves the stacks at 83 degC. A reheat,\ntriple-admission steam turbine exhausts at 50.8 mm Hg to a surface condenser cooled by a\nmechanical-draft wet cooling tower. The design point, the stream states, the auxiliary loads,\nthe water balance and the stack emissions are those of NETL's Cost and Performance Baseline\nRevision 4a, Case B31A (DOE/NETL-2023/4320, 2022).\n\nThe gas turbines are one conversion step of cheme-as-code (complete combustion on ideal-gas\nformation data): its energy balance from the air and fuel to the exhaust at 625 degC gives\n483.9 MW of work and losses, 0.08 % below NETL's 484.3 MW, and 476.6 MWe after the generator\nloss. The steam turbine's 262.7 MWe (NETL 263) comes from NETL's stream enthalpies with\nNETL's generator efficiency, the condenser's 390.4 MW (NETL 1,406 GJ/h) the same way. Less the\n13.6 MW own use, 725.8 MW go to the 345 kV grid: 0.1285 kg of gas per kWh, 6,720 kJ (HHV) per\nkWh. Core has no gas turbine, HRSG or steam turbine model and no water/steam property package,\nso those numbers are sourced, not predicted (DESIGN.md L-1 to L-3). See DESIGN.md for every\nassumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "D-001 boundary: natural gas at the fuel skids, air, raw and demineralised water to net electricity at 345 kV; inside: gas turbines, HRSGs with SCR, steam turbine, condenser, cooling tower, transformers; outside: the gas pipeline and metering, water treatment, blowdown treatment",
+      "D-002 one operating point, NETL Case B31A at ISO ambient and base load; 7446 full-load hours a year ASSUMED from the 85 % capacity factor",
+      "D-004 complete combustion of the hydrocarbons; CO, unburnt methane, NOx, N2O and SO2 counted in the LCA by factors, not in the balance",
+      "D-005 the gas turbines' power from core's conversion-step energy balance on ideal-gas data, less the generator loss at NETL's 98.5 % efficiency",
+      "D-007 the steam turbine's power from NETL's stream enthalpies; generator efficiency 98.7 % (NETL)",
+      "D-009 cooling tower water from NETL's water balance at 999.1 kg/m3, ASSUMED; dissolved solids not modelled",
+      "Construction, maintenance, start-up fuel and decommissioning are outside the preliminary LCI (D-011)"
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "A 2x1 F-class natural-gas combined cycle (two gas turbine generators, two three-pressure reheat HRSGs with SCR, one reheat steam turbine generator, surface condenser and wet cooling tower), 727 MW net at the operating point of NETL Case B31A, concept stage (issue ChemE-as-Code/process-library#469)",
+    "name": "Natural-gas combined cycle power plant",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "water"
+    ],
+    "product_classes": [],
+    "region": "generic",
+    "unit_operations": [
+      "combustion",
+      "power-generation",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "power-generation"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "power-generation-1",
+  "issues": null,
+  "keywords": [
+    "electricity",
+    "power generation",
+    "natural gas",
+    "combined cycle",
+    "NGCC",
+    "gas turbine",
+    "F-class",
+    "dry low-NOx",
+    "HRSG",
+    "heat recovery steam generator",
+    "reheat",
+    "steam turbine",
+    "Rankine cycle",
+    "condenser",
+    "cooling tower",
+    "SCR",
+    "NETL baseline"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.342538,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.991,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (10024-97-2, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.00236671,
+        "key": "emission:N2O",
+        "phase": "operation",
+        "share": 0.0068,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000740385,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0021,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "electricity",
+      "grade": "high-voltage",
+      "label": "1 kWh electricity, high voltage",
+      "product": "ELEC",
+      "product_name": "Electricity, high voltage",
+      "product_title": "Net electricity to the 345 kV grid (generation less own use)",
+      "unit": "kWh"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of electricity from a 2x1 F-class natural-gas combined cycle at NETL's Case B31A operating point (727 MW net, base load, ISO ambient), for the concept stage: the foreground exchanges per kWh of net electricity delivered at high voltage, ready to be linked to background datasets (natural gas supply first). No impact assessment is claimed.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 5.28259,
+        "title": "Ambient air to the gas turbine inlet filters",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 0.128508,
+        "title": "Pipeline natural gas at the turbine fuel skids (2.96 MPa, 27 degC)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0017524,
+        "title": "Demineralised water make-up to the condenser",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:RW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.905425,
+        "title": "Raw water make-up to the cooling tower (municipal and ground water)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ELEC",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "Net electricity to the 345 kV grid (generation less own use)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 5.4111,
+        "title": "HRSG stack gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0017524,
+        "title": "Deaerator and air ejector vent to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:EVAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.701892,
+        "title": "Cooling tower evaporation to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BLOWDOWN",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.203533,
+        "title": "Cooling tower blowdown to treatment and discharge",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMBIENT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0178763,
+        "title": "Generator and transformer losses to the surroundings",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0672826,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C4H10",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C4H10 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.48451e-05,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.342538,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.00432,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.96859,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.732007,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NOx",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.03628e-05,
+        "title": "NOx to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 5.3662e-06,
+        "title": "CO to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 2.77551e-06,
+        "title": "SO2 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 5.3662e-06,
+        "title": "PM to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 8.66925e-06,
+        "title": "N2O to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:scr-ammonia",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000136552,
+        "title": "Aqueous ammonia, 25 wt% NH3, diluted to the SCR's 19 wt% reagent",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:scr-dilution-water",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.31216e-05,
+        "title": "Water diluting the 25 wt% aqueous ammonia to 19 wt%",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.345645
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Schmitt, T., Leptinsky, S., Turner, M., Zoelle, A., White, C. W., Hughes, S., Homsy, S., Woods, M., Hoffman, H., Shultz, T., James, R. (2022) Cost and Performance Baseline for Fossil Energy Plants Volume 1: Bituminous Coal and Natural Gas to Electricity, Revision 4a. National Energy Technology Laboratory, DOE/NETL-2023/4320 (Case B31A: Exhibits 5-5 to 5-16 and 5-19, section 5.1 NGCC process areas; Exhibits 2-2 and 2-6)",
+      "url": "https://netl.doe.gov/projects/files/CostAndPerformanceBaselineForFossilEnergyPlantsVolume1BituminousCoalAndNaturalGasToElectricity_101422.pdf"
+    },
+    {
+      "title": "U.S. EPA (2000) AP-42, Fifth Edition, Volume I, Section 3.1 Stationary Gas Turbines, April 2000, Table 3.1-2a (CH4 and N2O of natural-gas-fired turbines)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c03s01.pdf"
+    },
+    {
+      "title": "Ruscic, B., Bross, D. H. Active Thermochemical Tables (ATcT); Poling, B. E., Prausnitz, J. M., O'Connell, J. P. (2001) The Properties of Gases and Liquids, 5th ed. (ideal-gas formation enthalpies and heat capacities as the chemicals package 1.5.2 packages them, via cheme chemistry thermo; the works themselves not read here)"
+    },
+    {
+      "title": "CRC Handbook of Chemistry and Physics, standard thermodynamic properties of chemical substances (standard entropies of eight components as the chemicals package 1.5.2 packages them, CRC_standard_data; the printed handbook not read here)"
+    },
+    {
+      "title": "Yaws, C. L. Yaws' Handbook of Thermodynamic Properties (standard entropy of n-butane as the chemicals package 1.5.2 packages it, Hfg_S0g_YAWS_data; the handbook not read here)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/power-generation-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A 2x1 F-class natural-gas combined cycle at the operating point of NETL's Case B31A: two gas turbine generators with dry low-NOx combustors, two three-pressure reheat HRSGs with SCR, one reheat steam turbine generator, a surface condenser and a wet cooling tower. Concept stage, 726 MW net at 53.6 % (HHV, 59.3 % LHV), 0.343 kg CO2 per kWh at the stack, preliminary gate-to-gate LCI.",
+  "title": "Electricity from a natural-gas combined cycle, 2x1 F-class gas turbines, reheat HRSGs, wet cooling tower (726 MW net)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 4 blocks and 6 steps within tolerance; the energy-only block EL with its steps T901 and U901 is not balanced by core and is closed by the folder's tests, L-3). The gas turbines R101 are calculated by cheme process propagate (conversion step, complete combustion, ideal-gas data of the chemicals package): the exhaust S3 (138,413 kmol/h, NETL 138,406, composition within 0.0001 mole fraction of NETL's stream 3) and their power Q1 (476.6 MW after NETL's 98.5 % generator efficiency; NETL 477 MW). scripts/ngcc_balance.py gives the stack gas, the water/steam loop closed on NETL's stream table, the steam turbine generator (262.7 MW from NETL's enthalpies at 98.7 %; NETL 263), the condenser (390.4 MW; NETL 390.6), the cooling tower's water and NETL's auxiliary loads (13.6 MW); the net export (725.8 MW, NETL 727) is the bus's balance, checked by the folder's tests. Net efficiency 53.57 % HHV, 59.35 % LHV (NETL 53.6 and 59.4). No core model exists for the turbines' internals, the HRSG or the steam cycle (L-1 to L-3). Preliminary gate-to-gate LCI: CO2 from the balance (0.3425 kg/kWh, of which 0.3401 from the fuel and 0.0024 the combustion air's CO2, counted as fossil, ASSUMED, D-011; NETL 342 kg/MWh net, the air's CO2 included), NOx, CO, SO2 and particulates from NETL's stack rates, CH4 and N2O from AP-42 Section 3.1; the natural gas, water and the SCR's aqueous ammonia (ammonium-hydroxide-1) linked in the Atlas build. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

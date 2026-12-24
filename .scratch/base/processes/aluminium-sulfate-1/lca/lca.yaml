@@ -1,0 +1,115 @@
+# Goal and scope of the aluminium-sulfate-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of solid aluminium sulfate from the design case of
+# process/flowsheet.yaml. This study links no background, so every feed and utility carries
+# `missing:` with the activity it should connect to, never zero. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the sulfuric acid to sulfuric-acid-1 and the LP
+# steam as heat; the shared lci/mappings.yaml links electricity, cooling water and process water
+# through its entries. The aluminium hydroxide stays a gap: no library entry makes it
+# (alumina-1 calcines its hydrate and sells none), and no estimate proxy fits (D-010).
+#
+# Two products from one melt: the solid (functional unit) and the liquid alum, allocated by their
+# Al2O3 content (D-011), recorded below with its deviation from the library hierarchy.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of solid, iron-free aluminium sulfate (17.5 wt%
+  Al2O3) made from aluminium hydroxide and 98.5 wt% sulfuric acid in continuous digesters at the
+  boil, solidified on a cooling belt and crushed, with liquid alum (8.3 wt% Al2O3) from the same
+  melt as a co-product, at the concept stage: which raw materials and utilities the plant
+  exchanges per kg of solid product, as the foreground for a cradle-to-gate study with the
+  library's sulfuric acid producer, and as the producer future consumers of aluminium sulfate
+  (water treatment, paper) link.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of solid aluminium sulfate (17.5 wt% Al2O3, nominally the 14-hydrate, no free acid) at the plant gate to the silos, stream S11 (D-002, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Aluminium hydroxide (12 wt% moisture) repulped in water and digested with 98.5 wt% sulfuric acid (acid limiting, hydrate in a 2.2 % excess) in two stirred, acid-proof lined digesters in series at the boil (388 K, atmospheric); the heat of reaction boils off 0.14 t of water per t of melt, condensed on cooling water and reused for dilution; the melt (17.5 wt% Al2O3) solidified on a water-cooled steel belt, crushed and screened, or diluted to liquid alum (8.3 wt% Al2O3), its unreacted hydrate dissolved with a small acid trim, and cooled; 36 kt/a solid and 72 kt/a liquid in 8000 h; no waste stream"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [PROD, LIQ]
+  shares: {PROD: 0.51298, LIQ: 0.48702}
+  source: >-
+    D-011: allocation by the Al2O3 each product carries: 786.8 kg/h in the solid (4500 kg/h at
+    17.485 wt%) and 747.0 kg/h in the liquid alum (9000 kg/h at 8.300 wt%), shares 0.51298 and
+    0.48702. Both products are the same aluminium sulfate from one melt and differ only in the water
+    they carry; their use (coagulant and paper sizing) and their trade are dosed and priced by the
+    alumina or the dry alum they contain, so the Al2O3 content is the physical relationship (the
+    liquid alum's dilution, trim and cooling are its own, but small: water and 5.3 g/kg of acid). Mass would load
+    each kg of liquid alum like a kg of solid holding twice its alumina.
+  deviation: >-
+    The library hierarchy (docs/system-model.md section 2) names exergy and energy as the
+    physical relationships of step 2 and otherwise the WBCSD price ratio. Neither fits two
+    hydration states of one salt: exergy and energy would rest on the water content, and no open,
+    dated prices of the two grades were sourced (open input, D-011). The WBCSD test would likely
+    give mass allocation: per kg the two forms should be priced roughly by their alumina, a ratio
+    near 2, below 5 (our estimate, not a sourced price). The shares follow the Al2O3
+    content, the basis on which both forms are dosed and traded.
+flows:
+  # --- raw materials
+  - key: feed:HYD
+    missing: "not mapped (an Atlas gap, D-010): no library entry makes aluminium hydroxide (alumina-1 calcines its gibbsite and sells none); connect to: aluminium hydroxide, Bayer process, moist filter cake (12 wt% water), at the plant gate, per kg"
+    source: "flowsheet stream S01, 0.5926 kg per kg of solid product (0.5215 kg Al(OH)3), the hydrate's share of the melt: 0.304 kg per kg of melt (UNIDO 1991 Table 4.1-4, D-003)"
+  - key: feed:ACF
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass of the acid; connect otherwise to: sulfuric acid, 98.5 wt%, at the plant gate"
+    source: "flowsheet stream S04, 0.9767 kg of 98.5 wt% acid per kg of solid product before allocation, 0.501 kg per kg of melt (UNIDO 1991 Table 4.1-4, D-003)"
+  - key: feed:ACL
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass of the acid; connect otherwise to: sulfuric acid, 98.5 wt%, at the plant gate"
+    source: "flowsheet stream S18, 0.0107 kg per kg of solid product before allocation: the liquid alum's acid trim, 1.501 mol H2SO4 per mol of the melt's unreacted hydrate (D-006)"
+  - key: feed:PWF
+    missing: "linked in the Atlas LCI by the shared mapping of process water; connect to: process water at the plant, per kg"
+    source: "flowsheet stream S02, 0.6531 kg per kg of solid product, with the live steam's condensate (UNIDO 1991 Table 4.1-4: 0.332 m3 + 0.003 t per t of melt, D-003)"
+  - key: feed:DWF
+    missing: "linked in the Atlas LCI by the shared mapping of process water; connect to: process water at the plant, per kg"
+    source: "flowsheet stream S13, 0.7670 kg per kg of solid product: the liquid alum's dilution water besides the reused condensate (D-006)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 400 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of heat"
+    source: "flowsheet energy stream Q00, live steam into the repulper, 0.00428 kWh per kg of solid product (0.003 t of 0.4 MPa steam per t of melt, UNIDO 1991 Table 4.1-4, D-007)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (agitators and pumps, 5 kWh per t of melt) and P2 (belt, crusher, screens, 5 kWh per t of solid), 0.01476 kWh per kg of solid product before allocation: UNIDO 1991 Table 4.1-4's 10 kWh per t of product, the split ASSUMED (D-007)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q04 (vapour condenser), Q05 (cooling belt) and Q06 (liquid alum cooler), 0.3270 kWh per kg of solid product before allocation (D-007)"
+emission_exclusions:
+  - {id: acid-mist, method: non-routine, reason: "The digester vapour may carry sulfuric acid mist and hydrate dust; the flowsheet condenses all of it into the liquid alum dilution (D-005, L-3). A vent of non-condensables from the condenser is not modelled."}
+  - {id: crusher-dust, method: non-routine, reason: "Dust from the crusher, screens and silo filling is caught in the dust filter and returned (UNIDO 1991 Figure 4.1-3: dust filters); what passes the filter is not estimated: no open emission factor for aluminium sulfate handling was found (D-006, D-010)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: liquor and acid losses from flanges, seals and valves to drain are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Acid and liquid alum tank breathing (water vapour, no volatile organic) is not estimated (D-010)."}
+cutoff:
+  - {id: sodium-chlorate, title: "Sodium chlorate dosed to the digesters", unit: kg, per_year: 6790, reason: "0.6 kg per 6.2 t batch in UNIDO 1991 Table 4.1-3 (about 0.1 g per kg of melt, 6.79 t/a at 70 180 t/a of melt, 0.01 % of the mass), an oxidant for the hydrate's trace iron; below the library's 1 % mass rule; should connect to sodium chlorate (processes/sodium-chlorate-1) per kg (D-003, D-010)"}
+  - {id: hydrate-iron, title: "Iron and other impurities of the hydrate", unit: kg, per_year: 2990, reason: "0.013 to 0.015 % Fe in the hydrate (UNIDO 1991 section 2.4.3.2) passes to the product, about 2.99 t/a of Fe; not a separate flow (D-003)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a hydrate and an acid supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "hydrate repulping with live steam, the two digesters, the vapour condenser, the cooling belt, crusher and screens, the liquid alum dilution, acid trim and cooler"
+      - "the process duties of LP steam and cooling water, and the process drives (agitators, pumps, belt, crusher)"
+    excluded:
+      - "The heat of the digestion is a balance on the NBS formation enthalpies with an ASSUMED interpolation for the 14-hydrate; 13.6 % of it (209 of 1531 kW) is left after the evaporation that UNIDO's figures fix and is counted as the melt's enthalpy carried to the cooling water (L-2). The heat of dilution of the melt to liquid alum is left out (L-2)."
+      - "The electricity is UNIDO's 10 kWh per t of product (1991, a 36 kt/a batch plant); its split between the digestion and the solid line is ASSUMED, and the site's other loads are not counted (D-007)."
+      - "Sodium chlorate (about 0.1 g/kg) and the hydrate's trace iron (cutoff); acid mist, crusher dust, fugitive and storage emissions (emission_exclusions, D-010)."
+    cutoff: "sodium chlorate below 0.01 % of the product mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1430, unreviewed"

@@ -1,0 +1,39 @@
+# hydrazine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# hydrazine-1's preliminary LCI leaves the backgrounds open (DESIGN.md D-013):
+# exchanges without a mapping are reported gaps. The steam is set because it is counted in kWh of
+# heat delivered, and the default `steam` entry is per kg (a unit error otherwise). The
+# registry slugs exist since issue #251 (hydrogen-peroxide, ammonia, butanone, acetic-acid,
+# disodium-hydrogen-phosphate); feed:NH3F and feed:ACOHF are linked below (2026-11-01).
+# Proposed later, once the shared vocabulary has the entries (DESIGN.md I-07, I-09):
+#   feed:H2O2   -> a `hydrogen-peroxide` technosphere entry (new), or the published
+#                  hydrogen-peroxide-1 dataset once its 50 wt% product is reconciled with the
+#                  70 wt% fed here (DESIGN.md D-001)
+#   feed:MEKF   -> a `butanone` (MEK) entry (new)
+#   feed:PHOSF  -> a `disodium-hydrogen-phosphate` entry (new)
+#   feed:DW     -> `water` (exists)
+#   product:WW  -> `wastewater-treatment` (exists)
+#   product:BUOHB, product:HEAVY, product:WSP -> solvent and hazardous-waste incineration
+#                  entries (new)
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MPS": {use: steam-heat, source: "MP steam 2000 kPa(a) to the regeneration, azine and hydrolysis column reboilers, counted as heat delivered (kWh), D-010"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 500 kPa(a) to the ammonia recovery and concentration column reboilers, counted as heat delivered (kWh), D-010"}
+  # Mapping step of 2026-11-01 (ADR 0026): each entry below uses a reference the library already
+  # holds. What is still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
+  "feed:ACOHF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia, which this exchange's design names"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:BUOHB": {use: energy-recovery, source: "butanol bleed burnt with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:HEAVY": {use: incineration-c30, source: "hazardous-waste incineration of the pyrazoline purge; 34.3 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "product:WSP": {use: incineration-c15, source: "hazardous-waste incineration of the working-solution purge (the first route named); 19.4 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}
+  "feed:MEKF": {chemical: butanone, source: "methyl ethyl ketone make-up"}
+  "feed:PHOSF": {chemical: disodium-hydrogen-phosphate, source: "disodium hydrogen phosphate make-up"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "feed:H2O2": {use: hydrogen-peroxide-70, source: "hydrogen peroxide 70 wt% counted by mass of the solution: 1.4 kg of the library's 50 wt% hydrogen peroxide per kg (proxy hydrogen-peroxide-70); the Atlas producer is not pinned because it delivers 50 wt%"}

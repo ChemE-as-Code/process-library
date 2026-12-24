@@ -1,0 +1,115 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e0fc2e16005395b84f96ee0c9355fb0cbde869c0cb58085867d52e7dfa10769c
+#
+# The header of process/materials.yaml:
+# Components and templates of methyl-methacrylate-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (chemicals 1.5.2,
+# SRC-5), normal_boiling_point in K at 101.325 kPa (chemicals 1.5.2, CRC tables, SRC-5).
+# ideal_gas and critical data only for the gases of the SAR furnace, the waste heat boiler and
+# the converter (H2O, N2, O2, CO2, SO2, SO3, CH4, CO): `cheme chemistry thermo NAME --fit
+# 298.15,1400` (chemicals / thermo, offline), unchanged, with the method named in each source;
+# scripts/mma_balance.py reads their heat capacities for the furnace energy balance (D-008).
+# The liquids of the ACH, amidation and esterification sections carry no ideal-gas data: core
+# has no property package for 98 wt% sulfuric acid with ammonium hydrogen sulfate and organics
+# (L-1), so their energy balances are the script's (D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: acetone
+    Label: Acetone
+    CASRegistryNumber: 67-64-1
+    MolecularFormula: C3H6O
+    MolecularWeight: {value: 58.0791, unit: kg/kmol}
+    NormalBoilingPoint: {value: 329.22, unit: K}
+  - id: hydrogen_cyanide
+    Label: Hydrogen cyanide
+    CASRegistryNumber: 74-90-8
+    MolecularFormula: CHN
+    MolecularWeight: {value: 27.0253, unit: kg/kmol}
+    NormalBoilingPoint: {value: 298.78, unit: K}
+  - id: ach
+    Label: Acetone cyanohydrin (2-hydroxy-2-methylpropanenitrile)
+    CASRegistryNumber: 75-86-5
+    MolecularFormula: C4H7NO
+    MolecularWeight: {value: 85.1045, unit: kg/kmol}
+    NormalBoilingPoint: {value: 453.15, unit: K}
+  - id: mam
+    Label: 'Methacrylamide (in the amidation acid, as its hydrogen sulfate; lumped, D-005)'
+    CASRegistryNumber: 79-39-0
+    MolecularFormula: C4H7NO
+    MolecularWeight: {value: 85.1045, unit: kg/kmol}
+    NormalBoilingPoint: {value: 488.0, unit: K}
+  - id: methyl_methacrylate
+    Label: Methyl methacrylate
+    CASRegistryNumber: 80-62-6
+    MolecularFormula: C5H8O2
+    MolecularWeight: {value: 100.1158, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.75, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.0419, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.0785, unit: kg/kmol}
+    NormalBoilingPoint: {value: 610.15, unit: K}
+  - id: ahs
+    Label: Ammonium hydrogen sulfate (dissolved in the spent acid)
+    CASRegistryNumber: 7803-63-6
+    MolecularFormula: H5NO4S
+    MolecularWeight: {value: 115.109, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.0153, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.0101, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: methane_natural_gas_d_003
+    Label: 'Methane (natural gas, D-003)'
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.0425, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.9988, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: n2
+    Label: 'Nitrogen (with the argon of the air, D-003)'
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.0134, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.0095, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: O2S
+    MolecularWeight: {value: 64.0638, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.14, unit: K}
+  - id: sulfur_trioxide
+    Label: Sulfur trioxide
+    CASRegistryNumber: 7446-11-9
+    MolecularFormula: O3S
+    MolecularWeight: {value: 80.0632, unit: kg/kmol}
+    NormalBoilingPoint: {value: 317.65, unit: K}

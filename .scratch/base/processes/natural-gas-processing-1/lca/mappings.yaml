@@ -1,0 +1,41 @@
+# natural-gas-processing-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# One override (DESIGN.md D-014): the LP steam of the amine reboiler is counted as the heat it
+# delivers (kWh, Q1), so it uses the shared `steam-heat` entry like hda-1's steam; without it the
+# utility slug `steam` (counted per kg) would not match the exchange's unit. Every other
+# background stays unlinked, so the Atlas build reports those exchanges of this process
+# as gaps (ADR 0022). What each should connect to is in lca/lca.yaml (`missing:`). Candidates
+# once the shared vocabulary has them (not active, listed for the consolidated mapping PR):
+#   feed:RAWGAS      -> a `natural-gas` raw / unprocessed grade (none in chemicals/chemicals.yaml:
+#                       the registry note on `methane` says natural gas is not there yet)
+#   product:SALESGAS -> a `natural-gas` pipeline-quality grade (main product)
+#   product:NGL      -> a `natural-gas-liquids` (ethane-propane mix) entry, or `ethane`/`propane`
+#   feed:DMW         -> a demineralised-water entry (none yet; `water` is raw water)
+#   feed:POWER       -> the library default (electricity, medium voltage)
+#   product:CW       -> cooling-water (Atlas producer utility-cooling-tower)
+#   product:PWATER   -> `wastewater` or a produced-water disposal entry
+#   consumable:MDEA, consumable:TEG, consumable:MOLSIEVE -> new registry entries
+#                       (methyldiethanolamine, triethylene-glycol, zeolite-4a)
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:STEAM": {use: steam-heat, source: "LP steam 450 kPa(a) to the amine reboiler T-202, counted as heat delivered (kWh, Q1, D-007)"}
+  # Mapping step of 2026-11-01 (ADR 0026): each entry below uses a reference the library already
+  # holds. Notes above that call these exchanges unmapped describe the state before it. What is
+  # still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
+  "feed:DMW": {use: water, source: "demineralised water by mass: the shared entry is water, deionised"}
+  "consumable:MOLSIEVE": {use: adsorbent, source: "molecular sieve (zeolite 4A); the shared entry is zeolite powder as the proxy"}
+  "disposal:consumable.MOLSIEVE": {use: inert-waste-landfill, source: "spent zeolite to landfill, non-hazardous for sweet gas as the dataset says"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PWATER": {use: wastewater, source: "produced water to a disposal well; ASSUMED wastewater treatment as its proxy (ADR 0054)"}
+  "disposal:consumable.MDEA": {use: incineration-c30, source: "reclaimer residue to hazardous-waste incineration; ASSUMED 50 wt% MDEA in water, MDEA 50.4 wt% carbon (C5H13NO2), so about 25 wt% carbon; level c30, the nearest (ADR 0054)"}
+  "disposal:consumable.TEG": {use: incineration-c45, source: "spent glycol to incineration; the carbon of TEG (48 wt%); level c45 (ADR 0054)"}
+  "consumable:MDEA": {chemical: n-methyldiethanolamine, source: "MDEA make-up"}
+  "emission:PM": {biosphere: "PM2.5-air-high-stack", source: "Heater combustion PM (AP-42 1.4, total filterable and condensable) to air from a high stack; the dataset names the flow as particulate matter below 2.5 um, non-urban high stack (its link.missing), so the flow is named here (ADR 0053, #309)."}
+  "consumable:TEG": {chemical: triethylene-glycol, atlas: false, source: "triethylene glycol make-up; the default build keeps the background (no Atlas market of triethylene glycol exists, ethylene-glycol-1's TEG is a mass-allocated co-product at the plant gate); the open build links that product through the shared entry (#309)"}
+  # Wave 8C (#309)
+  "feed:RAWGAS": {use: natural-gas-raw, source: "raw gas as the open natural gas supply chain (production and transport emissions of the site country, Climate TRACE and EIA) per kg, taken as methane; an upper bound that may include some processing which this process models itself (proxy natural-gas-raw)"}

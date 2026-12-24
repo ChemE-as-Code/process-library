@@ -1,0 +1,49 @@
+# Reactions of acrylate-esters-1. Schema: `cheme schema process-reactions`. Heats of reaction (kJ
+# per kmol of extent as written, 298.15 K, ideal gas) from the ideal-gas formation enthalpies of
+# materials.yaml (chemicals 1.5.2: CRC, YAWS, ATcT and WebBook values named there; the esters'
+# values scatter: methyl acrylate's gives -43.5 kJ/mol, butyl acrylate's -11.6, DESIGN.md L-3).
+# The reactor is a conversion step with a per-pass conversion of the alcohol, the key of its
+# ester's reaction (zero in the cases that do not feed that alcohol), and of acrylic acid for
+# the dimer: a conversion model of a resin bed near its equilibrium, not kinetics (D-004, D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: E_MA
+    equation: AA + MEOH -> MA + H2O
+    stoichiometry: {AA: -1.0, MEOH: -1.0, MA: 1.0, H2O: 1.0}
+    reversible: true
+    conversion: {key: MEOH, value: 0.80, provenance: assumed, source: "ASSUMED per-pass conversion of methanol in the resin bed at 353 K with the acid in excess (D-004); the equilibrium is not computed"}
+    heat_of_reaction: {value: -43538.83, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    catalyst: strongly acidic sulfonic ion-exchange resin (US 4 464 229 A)
+    sources: ["US 4 464 229 A (Nippon Shokubai), Example 1: fixed resin bed at 80 C, methanol with acrylic acid"]
+  - id: E_EA
+    equation: AA + ETOH -> EA + H2O
+    stoichiometry: {AA: -1.0, ETOH: -1.0, EA: 1.0, H2O: 1.0}
+    reversible: true
+    conversion: {key: ETOH, value: 0.78, provenance: assumed, source: "ASSUMED per-pass conversion of ethanol in the resin bed at 353 K with the acid in excess (D-004)"}
+    heat_of_reaction: {value: -30868.83, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    catalyst: strongly acidic sulfonic ion-exchange resin (US 4 464 229 A)
+    sources: ["US 4 464 229 A, Example 2: ethanol with acrylic acid, 98 % of the acid converted overall"]
+  - id: E_BA
+    equation: AA + BUOH -> BA + H2O
+    stoichiometry: {AA: -1.0, BUOH: -1.0, BA: 1.0, H2O: 1.0}
+    reversible: true
+    conversion: {key: BUOH, value: 0.78, provenance: assumed, source: "ASSUMED per-pass conversion of n-butanol in the resin bed at 353 K with the acid in excess (D-004)"}
+    heat_of_reaction: {value: -11638.83, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    catalyst: strongly acidic sulfonic ion-exchange resin (the route of US 4 464 229 A applied to n-butanol, D-004)
+    sources: ["US 4 280 010 A (Hoechst), Example 3: n-butyl acrylate by esterification with a sulfonic or sulfuric acid catalyst, 91.2 % acid conversion, 96.6 % yield"]
+  - id: E_EHA
+    equation: AA + EHOH -> EHA + H2O
+    stoichiometry: {AA: -1.0, EHOH: -1.0, EHA: 1.0, H2O: 1.0}
+    reversible: true
+    conversion: {key: EHOH, value: 0.74, provenance: assumed, source: "ASSUMED per-pass conversion of 2-ethylhexanol in the resin bed at 353 K with the acid in excess (D-004)"}
+    heat_of_reaction: {value: -15938.83, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    catalyst: strongly acidic sulfonic ion-exchange resin (the route of US 4 464 229 A applied to 2-ethylhexanol, D-004)
+    sources: ["US 4 280 009 A (Hoechst): 2-ethylhexyl acrylate by esterification, 96 % yield on the acid"]
+  - id: D_AA
+    equation: 2 AA -> DAA
+    stoichiometry: {AA: -2.0, DAA: 1.0}
+    reversible: false
+    conversion: {key: AA, value: 0.015, provenance: assumed, source: "ASSUMED fraction of the acrylic acid entering the bed that ends as dimer, standing for all heavy Michael adducts, so that the overall acid yield is near 97 % (US 4 464 229 A: 97.5 to 97.8 %; US 4 280 010 A: 96.6 to 96.9 %; D-005)"}
+    heat_of_reaction: {value: -48123.66, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml (the dimer's a Joback estimate), 298.15 K"}
+    sources: ["lumped heavy by-product (D-005): the Michael addition of acrylic acid to itself"]

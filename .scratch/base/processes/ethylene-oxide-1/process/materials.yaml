@@ -1,0 +1,104 @@
+# Components and templates of ethylene-oxide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-5), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - ideal_gas: dHf_298 as the `chemicals` 1.5.2 package gives it (ATcT for every component);
+#   S_298 the CRC Handbook's values packaged there; cp_R the Poling et al. (5th ed.) polynomials
+#   packaged there; ethylene oxide and ethylene glycol have no Poling polynomial: their cp_R is
+#   a cubic fitted by us (298 to 700 K, within 0.4 %) to thermo 0.6.1's TRCIG ideal-gas heat
+#   capacity (the TRC tables as thermo packages them), ASSUMED.
+# - The ideal-gas formation enthalpies give the heat of the epoxidation at 298.15 K,
+#   -52.68 - 52.56 = -105.24 kJ/mol, and of the total combustion of ethylene
+#   2 (-393.474) + 2 (-241.822) - 52.56 = -1323.15 kJ/mol, the two values the BREF LVOC 2017
+#   states (SRC-1, section 7.2.1.1.1: 105 and 1323 kJ/mol released): R101's duty, which
+#   `cheme process propagate` writes on the elements basis, rests on these data.
+# - liquid_heat_capacity (only for the liquid step R201): the mean over 313-410 K of thermo
+#   0.6.1's liquid heat capacities (HEOS fits), rounded, ASSUMED; the dissolved gases of the rich
+#   absorbent are counted with their ideal-gas heat capacity (they are below 0.1 mol%).
+# - normal boiling points: as the `chemicals` 1.5.2 package gives them (CRC Handbook values and
+#   the HEOS reference fits packaged there).
+# Argon stands for all the inerts of the oxygen. Ethane is the impurity of the ethylene. Methane
+# is the ballast gas. The organochlorine moderator (ethyl chloride, ppmv in the cycle gas),
+# acetaldehyde, formaldehyde and the higher glycols are not modelled (D-004, D-006).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: C2H4
+    name: Ethylene
+    formula: C2H4
+    cas: 74-85-1
+    molar_mass: 28.054
+    normal_boiling_point: 169.38
+    ideal_gas: {dHf_298: 52560.0, S_298: 219.3, cp_R: [4.221, -0.008782, 5.795e-05, -6.729e-08, 2.511e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C2H6
+    name: Ethane (impurity of the ethylene)
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.070
+    normal_boiling_point: 184.57
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [4.178, -0.004427, 5.66e-05, -6.651e-08, 2.487e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CH4
+    name: Methane (ballast gas)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6.0e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: AR
+    name: Argon (with the other inerts of the oxygen)
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.95
+    normal_boiling_point: 87.30
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5], provenance: given, source: "chemicals 1.5.2: S_298 CRC; monatomic ideal gas cp = 2.5 R"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.9
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: EO
+    name: Ethylene oxide (oxirane)
+    formula: C2H4O
+    cas: 75-21-8
+    molar_mass: 44.053
+    normal_boiling_point: 283.66
+    liquid_heat_capacity: 103.0
+    ideal_gas: {dHf_298: -52680.0, S_298: 242.5, cp_R: [-0.363021, 0.0222154, -4.61955e-06, -4.25119e-09], temperature_range: [298, 700], provenance: assumed, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC; cp_R a cubic fitted by us to thermo 0.6.1 TRCIG over 298-700 K (within 0.4 %), ASSUMED"}
+  - id: MEG
+    name: Monoethylene glycol (ethane-1,2-diol)
+    formula: C2H6O2
+    cas: 107-21-1
+    molar_mass: 62.068
+    normal_boiling_point: 470.31
+    liquid_heat_capacity: 168.0
+    ideal_gas: {dHf_298: -389420.0, S_298: 303.8, cp_R: [1.57952, 0.0308021, -8.11401e-06, -4.78475e-09], temperature_range: [298, 700], provenance: assumed, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC; cp_R a cubic fitted by us to thermo 0.6.1 TRCIG over 298-700 K (within 0.3 %), ASSUMED"}
+templates:
+  - id: gas
+    title: Reactor and cycle gas (ethylene, methane ballast, oxygen, CO2, inerts, water, ethylene oxide)
+    components: [C2H4, C2H6, CH4, O2, AR, CO2, H2O, EO, MEG]
+  - id: liquid
+    title: Absorbent water, aqueous ethylene oxide, product and glycol bleed (the dissolved gases where they occur)
+    components: [H2O, EO, MEG, C2H4, C2H6, CH4, O2, AR, CO2]
+# property_method is a placeholder: no benchmarked package of core covers the methane-ballasted
+# cycle gas with ethylene oxide or the ethylene oxide-water-glycol liquids (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

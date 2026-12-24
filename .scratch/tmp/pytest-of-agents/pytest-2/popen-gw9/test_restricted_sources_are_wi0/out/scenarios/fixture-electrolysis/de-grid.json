@@ -1,0 +1,198 @@
+{
+  "design_case": {
+    "applicability": {
+      "limitations": "fixture only",
+      "range": "0.8-1.2 t/d H2",
+      "source": "SYNTHETIC fixture envelope"
+    },
+    "capacity": "1 t/d H2",
+    "description": "Design case (synthetic)",
+    "extrapolated": false,
+    "id": "design",
+    "provenance": "assumed",
+    "source": null
+  },
+  "foreground": {
+    "basis": "1 h of operation",
+    "boundary": "gate-to-gate foreground of the plant",
+    "exchanges": [
+      {
+        "amount": 375.3,
+        "key": "feed:WATER",
+        "phase": "operation",
+        "provenance": "assumed",
+        "title": "Deionised water",
+        "type": "input",
+        "unit": "kg"
+      },
+      {
+        "amount": 2293.5,
+        "key": "feed:POWER",
+        "phase": "operation",
+        "provenance": "assumed",
+        "title": "Stack and balance-of-plant power",
+        "type": "input",
+        "unit": "kWh"
+      },
+      {
+        "amount": 41.7,
+        "key": "product:H2",
+        "phase": "operation",
+        "provenance": "assumed",
+        "title": "Hydrogen at 30 bar",
+        "type": "product",
+        "unit": "kg"
+      },
+      {
+        "amount": 333.6,
+        "key": "product:O2",
+        "phase": "operation",
+        "provenance": "assumed",
+        "title": "Oxygen vented or sold",
+        "type": "product",
+        "unit": "kg"
+      }
+    ],
+    "fingerprint": "sha256:9343928d99c784179871563ea39a41f859888689c2cba2b19e95c1d961be887a",
+    "layer": "foreground",
+    "relation": "unchanged",
+    "scope": "foreground"
+  },
+  "gaps": [
+    {
+      "category": "climate-change",
+      "detail": "no DE grid factor in the fixture",
+      "key": "feed:POWER",
+      "phase": "operation",
+      "quantity": 6.111111,
+      "reason": "missing",
+      "unit": "kWh",
+      "why": "declared missing: no background available"
+    }
+  ],
+  "id": "fixture-electrolysis/design/de-grid",
+  "impacts": {
+    "allocation": {
+      "method": "mass",
+      "shares": {
+        "H2": 0.111111,
+        "O2": 0.888889
+      }
+    },
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "IPCC 2021 GWP100",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "classification": "partial",
+    "comparable": false,
+    "dropped": [
+      "feed:POWER"
+    ],
+    "dropped_by_category": {
+      "climate-change": [
+        "feed:POWER"
+      ]
+    },
+    "functional_unit": {
+      "amount": 1,
+      "kg": 1,
+      "product": "H2",
+      "reference_amount": {
+        "unit": "kg",
+        "value": 1
+      },
+      "unit": "kg"
+    },
+    "layer": "characterized-impact",
+    "partial_categories": [],
+    "reasons": [
+      "1 exchanges without a burden in some category"
+    ],
+    "values_withheld": "restricted-sources"
+  },
+  "inputs": {
+    "background": {
+      "backend": "factors"
+    },
+    "files": {
+      "lca/dataset.yaml": "sha256:f3379fa7ae40345a7455e8bbd553bac90ced1a0044b293797f233ffb1b9a3df0",
+      "lca/lca.yaml": "sha256:d7e9fff9e1c86c1cb8a8ee646e56577a2c6c0ce81be3fafb1fe25bf2b97607d8"
+    },
+    "mapping": "sha256:fixture",
+    "scenario": "sha256:dbb89f2cb295bb6aa04b15fde2bc735adcff3b1545fb333975789f5a4838d322",
+    "software": {
+      "cheme-as-code": "0.8"
+    }
+  },
+  "linked_inventory": {
+    "backend": "factors",
+    "basis": "1 h of operation",
+    "exchanges": [
+      {
+        "amount": 375.3,
+        "background": null,
+        "baseline": "free",
+        "key": "feed:WATER",
+        "location": null,
+        "note": null,
+        "phase": "operation",
+        "replaced": false,
+        "source_id": null,
+        "state": "free",
+        "status": null,
+        "title": "Deionised water",
+        "unit": "kg",
+        "year": null
+      },
+      {
+        "amount": 2293.5,
+        "background": null,
+        "baseline": "factor:electricity",
+        "key": "feed:POWER",
+        "location": null,
+        "note": "no DE grid factor in the fixture",
+        "phase": "operation",
+        "replaced": false,
+        "source_id": null,
+        "state": "missing",
+        "status": null,
+        "title": "Stack and balance-of-plant power",
+        "unit": "kWh",
+        "year": null
+      }
+    ],
+    "layer": "linked-inventory"
+  },
+  "notes": [
+    "background sensitivity: the foreground is the baseline's; physical flows and duties are unchanged"
+  ],
+  "process": {
+    "dataset": "fixture-electrolysis",
+    "technology": "PEM electrolysis (fixture)",
+    "title": "Fixture: water electrolysis"
+  },
+  "publication": {
+    "policy": "public",
+    "publishable": true,
+    "restricted_by": []
+  },
+  "scenario": {
+    "electricity": "grid-average",
+    "id": "de-grid",
+    "kind": "background",
+    "location": "DE",
+    "missing": {
+      "feed:POWER": "no DE grid factor in the fixture"
+    },
+    "proxy": {},
+    "replaces": {},
+    "source": "SYNTHETIC fixture",
+    "title": "Germany grid average (no factor)",
+    "year": 2025
+  },
+  "schema": "cheme/lca-scenario/v1",
+  "warnings": []
+}

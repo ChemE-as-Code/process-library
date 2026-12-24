@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Cyclohexanone by gas-phase hydrogenation of phenol with cyclohexanol dehydrogenation, issue
+# ChemE-as-Code/process-library#576. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision and source locator is in
+# DESIGN.md. The capacity is the feed of caprolactam-1, a normalisation for the inventory, not a
+# claim about a commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: distilled cyclohexanone to storage (stream S19)
+  product: {value: 11230.3, unit: kg/h}             # 11224.5 kg/h cyclohexanone at 99.95 wt% (D-002)
+  product_t_per_a: 89842                # x 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002), as caprolactam-1
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Phenol (acetone-1, cumene route)
+    terminal: PHF
+    source_of_values: "library process acetone-1 (product PHENOL, stream S24: modelled pure, 333 K, 300 kPa(a)), D-003"
+    composition_wt: {phenol: {value: 100, unit: "%"}}
+    consumption: "0.9625 kg/kg cyclohexanone (stream S01)"
+  - name: Hydrogen (hydrogen-1)
+    terminal: H2F
+    source_of_values: "library process hydrogen-1 (product H2: 99.90 mol% H2, 0.10 mol% N2, 2850 kPa(a), 313 K), D-003"
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    consumption: "0.0422 kg/kg cyclohexanone (stream S05)"
+  - name: Demineralised process water
+    terminal: DMW
+    source_of_values: "1 wt% of the fresh phenol, the water added in US 10,301,243 B2's examples (D-003)"
+products:
+  - name: Cyclohexanone
+    terminal: PROD
+    purity: "99.95 wt% with 510 ppm(wt) cyclohexanol (US 10,301,243 B2 Examples: about 500 ppm, at least 99.5 wt% for nylon grade); other impurities not modelled (D-006)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "liquid to storage, to caprolactam-1"}
+  - name: Aqueous phase of the lights column (to biological treatment), loop purge gas (to the site fuel gas), heavy residue (to incineration)
+utilities:
+  - {name: LP steam raised in R-101, pressure: {value: 650, unit: "kPa{a}"}, saturation_temperature: {value: 435.1, unit: K}, use: "phenol evaporator V-101 and C-202's reboiler (internal, D-009)", note: "US 8,772,550 B2 Example 6: steam at 6.5 bar on the reactor shell"}
+  - {name: LP steam import, pressure: {value: 650, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 435.1, unit: K, provenance: assumed}, use: "reboilers of C-201, C-202 (the rest) and C-203 (D-009)", note: "ASSUMED: the same header as R-101's steam"}
+  - {name: HP steam, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: "cyclohexanol evaporator E-301, dehydrogenation reactor R-301, C-204's reboiler (D-009)", note: "ASSUMED level above R-301's 513 K; saturation from chemicals 1.5.2 IAPWS-95"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009); C-204's condenser on tempered water above phenol's melting point (D-010)"}
+  - {name: Electric power, use: "recycle and hydrogen compressors, distillation pumps, vacuum systems", note: "ASSUMED estimates (D-009)"}
+site:
+  location: ASSUMED generic site beside acetone-1 (phenol), hydrogen-1 and caprolactam-1, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Hydrogenation: gas phase over Pd/Al2O3 with Na at 423 K in, 443 K out, 370 kPa(a) (US 8,772,550 B2, US 5,395,976, US 3,305,586); 5 mol H2 per mol phenol ASSUMED inside the sources' ranges; per pass 92 % of the phenol converted, 86.0 % to cyclohexanone, 5.9 % to cyclohexanol, 0.1 % to high boilers (US 10,301,243 B2 Examples, US 3,305,586 Example 1), D-004."
+  - "Loop: the effluent condensed to 313 K, a Raoult flash with insoluble hydrogen and nitrogen (scripts/flash_splits.py); the purge holds nitrogen at 5 mol% of the reactor feed, ASSUMED (D-005)."
+  - "Distillation: four columns as component splits, ASSUMED fractions inside the compositions US 10,301,243 B2 states; reflux ratios ASSUMED and QUESTIONED by the DWSIM cross-check (D-012 to D-014); no property package of core covers these liquids (D-006, D-009, L-2)."
+  - "Dehydrogenation: 58 % of the cyclohexanol per pass with full selectivity at 513 K and 170 kPa(a) over Na-promoted CuO/ZnO (US 4,670,605 Examples 5 and 9), D-007."
+  - "Energy: the reactors' duties from core (ideal-gas formation data); every other duty and the mixers' and compressors' temperatures from scripts/balance.py on constant liquid heat capacities and heats of vaporization at 298.15 K, ASSUMED (D-009)."
+  - "All flows are concept estimates; accuracy not stated, roughly +/-30 % on the utilities."
+  - "OPEN QUESTIONS from the DWSIM cross-check (D-012 to D-015, core ADR 0113); the plant is NOT final while they stand. The flowsheet keeps the design values (ADR 0110). (1) C-202 reflux: assumed 2. DWSIM's probe (minimum reflux 8.83, 16.4 MW reboiler) is WITHDRAWN as a sizing basis: it contradicts the package's own vapour pressures and the source register (it would put the plant at about 5.7 MJ/kg against SRC-1's 1.6 in Example 2 and below 3 in claim 8), an unexplained tool result, not property data (D-013). The honest margin, scripts/column_shortcut.py on measured vapour pressures: R = 2 is 1.45 times the end-to-end minimum (1.38), not D-009's 1.6, and the minimum at the bottoms temperature alone, 2.16, exceeds 2; on Peng-Robinson vapour pressures the margin is 1.88 (minimum 1.06). A reflux of about 2.2 would add about 7 % to C-202's duty. (2) C-204 reflux: assumed 1; DWSIM's minimum 1.669 is an artefact of its shortcut column (the independent minimum is 0.12 to 0.14 on both vapour-pressure bases; a binary phenol/CHCH feed still gives 3.25 in DWSIM), not usable; the design's 306.6 kW reboiler and 327.7 kW condenser stay the sizing basis, not DWSIM's 450 and 458 kW. (3) C-203's 40 % cyclohexanone overhead rests on an ASSUMED azeotrope; DWSIM cannot represent it, so without it (a sensitivity test, not a second opinion) 1517 kg/h go to R-301 against 1371 kg/h (+10.7 %) and the phenol recycle S03 falls 13 %; those units are sized on 1517 kg/h. (4) C-204's bottoms 450 K ASSUMED against 403 K (two independent bubble points, 402.9 K measured and 403.2 K Peng-Robinson) and 404.9 K (DWSIM): the design is wrong, and the HP steam grade of C-204's reboiler (Q10, 0.31 MW) is not supported; kept for now, to be decided by the owner (O-8; it would move about 0.027 kWh/kg from HP to LP steam in the LCI). (5) The loop gas holds 0.74 mol% water in DWSIM against 0.10 mol% from the Raoult flash; E-102 at 2687 kW against 2823 kW."

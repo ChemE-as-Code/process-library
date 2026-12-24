@@ -1,0 +1,187 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:75ab237dd0e2996273b44f9397149391497473b9398d539c0180d35c45a2ee1a
+#
+# The header of process/materials.yaml:
+# Components and templates of catalytic-reforming-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+#
+# The naphtha and its products are carried as lumps by hydrocarbon class and carbon number
+# (paraffins P, naphthenes N, aromatics A, C6 to C9+), the lumping of the open CCR model of
+# Atarianshandiz, McAuley and Shahsavand (2023, DESIGN.md SRC-1), each lump represented by one
+# real compound (DESIGN.md D-003, L-1): its normal and iso members (P), its alkylcyclohexanes and
+# alkylcyclopentanes (N), the xylenes and ethylbenzene (A8), the C9 and heavier members (P9, N9,
+# A9) are counted as the named compound. Core has no petroleum pseudo-components in a flowsheet
+# (core#44: assays are characterised, but the phase and simulation routes refuse them), so real
+# compounds are the representatives, ASSUMED.
+#
+# Property sources (DESIGN.md SRC-7), single facts with the package named (library ADR 0037; no
+# table copied):
+# - ideal_gas: dHf_298 and S_298 as the `chemicals` 1.5.2 package gives them (the method named in
+#   each source: ATcT, the CRC Handbook, Yaws or the NIST WebBook as packaged there); cp_R the
+#   Poling et al. (5th ed.) polynomials packaged there; n-propylcyclohexane and
+#   tetrachloroethylene have none: their cp_R is a cubic fitted by us to thermo 0.6.1's ideal-gas
+#   heat capacity (the method and the largest deviation named), ASSUMED. Core writes no duty for
+#   R-101 to R-104 (adiabatic, no energy stream); scripts/balance.py computes their outlet
+#   temperatures and the heater duties from these data (DESIGN.md D-008).
+# - normal boiling points: the values `chemicals` 1.5.2 gives (CRC Handbook, or the HEOS
+#   reference equations for the light gases).
+# - Coke is taken as carbon (graphite): dHf_298 = 0 by definition, S_298 5.74 J/(mol K) (graphite,
+#   CODATA key values as packaged in chemicals 1.5.2), and a constant cp of 2.0 R (about the mean
+#   of graphite between 300 and 800 K), ASSUMED; real coke carries some hydrogen (DESIGN.md D-005).
+#   It rides on the catalyst, a solid; the ideal-gas data are only the enthalpy basis of the
+#   balance, and 0.28 kg/t of it moves no duty visibly.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: methane_c1
+    Label: Methane (C1)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: ethane_c2
+    Label: Ethane (C2)
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propane_c3
+    Label: Propane (C3)
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.096, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: n_butane_c4_lump_n_and_isobutane
+    Label: 'n-Butane (C4 lump: n- and isobutane)'
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 272.66, unit: K}
+  - id: nc5
+    Label: 'n-Pentane (C5 lump: n- and isopentane)'
+    CASRegistryNumber: 109-66-0
+    MolecularFormula: C5H12
+    MolecularWeight: {value: 72.149, unit: kg/kmol}
+    NormalBoilingPoint: {value: 309.21, unit: K}
+  - id: p6
+    Label: 'n-Hexane (C6 paraffins: n- and isohexanes)'
+    CASRegistryNumber: 110-54-3
+    MolecularFormula: C6H14
+    MolecularWeight: {value: 86.175, unit: kg/kmol}
+    NormalBoilingPoint: {value: 341.87, unit: K}
+  - id: n_heptane_c7_paraffins
+    Label: n-Heptane (C7 paraffins)
+    CASRegistryNumber: 142-82-5
+    MolecularFormula: C7H16
+    MolecularWeight: {value: 100.202, unit: kg/kmol}
+    NormalBoilingPoint: {value: 371.55, unit: K}
+  - id: n_octane_c8_paraffins
+    Label: n-Octane (C8 paraffins)
+    CASRegistryNumber: 111-65-9
+    MolecularFormula: C8H18
+    MolecularWeight: {value: 114.229, unit: kg/kmol}
+    NormalBoilingPoint: {value: 398.79, unit: K}
+  - id: n_nonane_c9_paraffins
+    Label: n-Nonane (C9+ paraffins)
+    CASRegistryNumber: 111-84-2
+    MolecularFormula: C9H20
+    MolecularWeight: {value: 128.255, unit: kg/kmol}
+    NormalBoilingPoint: {value: 423.91, unit: K}
+  - id: n6
+    Label: 'Cyclohexane (C6 naphthenes: alkylcyclohexanes and -pentanes)'
+    CASRegistryNumber: 110-82-7
+    MolecularFormula: C6H12
+    MolecularWeight: {value: 84.159, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.86, unit: K}
+  - id: methylcyclohexane_c7_naphthenes
+    Label: Methylcyclohexane (C7 naphthenes)
+    CASRegistryNumber: 108-87-2
+    MolecularFormula: C7H14
+    MolecularWeight: {value: 98.186, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.01, unit: K}
+  - id: n8
+    Label: 'trans-1,4-Dimethylcyclohexane (C8 naphthenes)'
+    CASRegistryNumber: 2207-04-7
+    MolecularFormula: C8H16
+    MolecularWeight: {value: 112.213, unit: kg/kmol}
+    NormalBoilingPoint: {value: 392.45, unit: K}
+  - id: n9
+    Label: n-Propylcyclohexane (C9+ naphthenes)
+    CASRegistryNumber: 1678-92-8
+    MolecularFormula: C9H18
+    MolecularWeight: {value: 126.239, unit: kg/kmol}
+    NormalBoilingPoint: {value: 429.86, unit: K}
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.112, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.138, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: a8
+    Label: 'p-Xylene (C8 aromatics: xylenes and ethylbenzene)'
+    CASRegistryNumber: 106-42-3
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.165, unit: kg/kmol}
+    NormalBoilingPoint: {value: 411.47, unit: K}
+  - id: n_propylbenzene_c9_aromatics
+    Label: n-Propylbenzene (C9+ aromatics)
+    CASRegistryNumber: 103-65-1
+    MolecularFormula: C9H12
+    MolecularWeight: {value: 120.192, unit: kg/kmol}
+    NormalBoilingPoint: {value: 432.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: ClH
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.17, unit: K}
+  - id: pce
+    Label: Tetrachloroethylene (chloriding agent)
+    CASRegistryNumber: 127-18-4
+    MolecularFormula: C2Cl4
+    MolecularWeight: {value: 165.833, unit: kg/kmol}
+    NormalBoilingPoint: {value: 394.35, unit: K}
+  - id: coke
+    Label: Coke on the catalyst (taken as carbon)
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}

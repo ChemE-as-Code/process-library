@@ -1,0 +1,95 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7c54f4c6fce6916b5e95543addf9930e8db46837e70f912d012d9e2ed71c53e7
+#
+# The header of process/materials.yaml:
+# Components and templates of thionyl-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Gas data printed by `cheme chemistry thermo` (chemicals/thermo packages: CRC, NIST WebBook,
+# JANAF, Poling 5th ed., TRCIG fits). Sulfur is the condensed element (liquid in the process):
+# it has no ideal-gas entry here, its enthalpy in scripts/balance.py comes from approximate
+# condensed-phase data (DESIGN.md D-006). The scrubber species (NaOH, Na2SO3, Na2SO4, NaCl,
+# Na2S2O3) are molecular pseudo-components of the aqueous liquor without ideal-gas data. No
+# property package of core is qualified for the sulfur chlorides, thionyl chloride or the
+# alkaline liquor, so the condensation, degassing, distillation and scrubber
+# values come from scripts/balance.py (D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: thionyl_chloride
+    Label: Thionyl chloride
+    CASRegistryNumber: 7719-09-7
+    MolecularFormula: Cl2OS
+    MolecularWeight: {value: 118.970, unit: kg/kmol}
+    NormalBoilingPoint: {value: 348.75, unit: K}
+  - id: sulfur_dichloride
+    Label: Sulfur dichloride
+    CASRegistryNumber: 10545-99-0
+    MolecularFormula: Cl2S
+    MolecularWeight: {value: 102.971, unit: kg/kmol}
+    NormalBoilingPoint: {value: 332.75, unit: K}
+  - id: s2cl2
+    Label: Disulfur dichloride (sulfur monochloride)
+    CASRegistryNumber: 10025-67-9
+    MolecularFormula: Cl2S2
+    MolecularWeight: {value: 135.036, unit: kg/kmol}
+    NormalBoilingPoint: {value: 410.15, unit: K}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: O2S
+    MolecularWeight: {value: 64.064, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.14, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.906, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.20, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: s
+    Label: Sulfur (molten; dissolved in sulfur chlorides; suspended in the scrubber liquor)
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.065, unit: kg/kmol}
+    NormalBoilingPoint: {value: 717.76, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_sulfite_dissolved
+    Label: Sodium sulfite (dissolved)
+    CASRegistryNumber: 7757-83-7
+    MolecularFormula: Na2SO3
+    MolecularWeight: {value: 126.043, unit: kg/kmol}
+  - id: sodium_sulfate_dissolved
+    Label: Sodium sulfate (dissolved)
+    CASRegistryNumber: 7757-82-6
+    MolecularFormula: Na2SO4
+    MolecularWeight: {value: 142.042, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: sodium_thiosulfate_dissolved
+    Label: Sodium thiosulfate (dissolved)
+    CASRegistryNumber: 7772-98-7
+    MolecularFormula: Na2S2O3
+    MolecularWeight: {value: 158.108, unit: kg/kmol}

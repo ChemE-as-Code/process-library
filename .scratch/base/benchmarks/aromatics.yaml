@@ -1,0 +1,387 @@
+# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene, the xylene loop, cyclohexane and pygas hydrotreating. Schema: schemas/benchmarks.schema.json;
+# rules: docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
+#
+# btx-1: since the Tier 2 upgrade (process-library#633) its energy is calculated from the
+# flowsheet (scripts/balance.py and US 5,176,821's extraction heat), so the LVOC BREF Table 4.3
+# ranges are an independent check of it. The expressions leave out the reformate splitter's fired
+# heat (feed:FUEL): the BREF's BB2 figures cover the extraction and the B/T/X columns, and the
+# splitter is usually a refinery column (btx-1 DESIGN.md D-012). The two other references (US DOE
+# 2000, UOP US 5,176,821) stay recorded and unbound; the patent's own example heat is an input of
+# btx-1, not a check.
+schema: cheme-as-code/benchmarks/v1
+family: aromatics
+
+kpis:
+  cumene-overall-yield:
+    title: Cumene per mass of benzene and propylene fed
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-cumene-zeolite-yield
+        range: [0.99, 0.99]
+        basis: unallocated
+        note: The LVOC BREF gives one value for zeolites, recorded as a zero-width range and not widened. It does not say on which basis the yield is stated; the mass basis is our reading.
+        conditions: {technology: "zeolite, with transalkylation of di-isopropylbenzene", region: EU}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 2.1.1.5, p. 10
+          kind: bref
+          accessed: "2026-11-01"
+  isobutylbenzene-toluene-consumption:
+    title: Toluene fed per kg of isobutylbenzene
+    unit: kg/kg
+    no_open_reference: >-
+      No open plant or licensor consumption figure for the toluene/propylene side-chain alkylation
+      found (2026-12-16). Read: US 4,952,546 A, US 3,291,847 A and US 12,312,290 B2 (selectivities
+      and conversions of batch runs, no plant consumption), US 2,995,610 A (search summary only).
+      The stoichiometric requirement is 0.686 kg/kg and is a floor, not a benchmark.
+  isobutylbenzene-propylene-consumption:
+    title: Propylene fed per kg of isobutylbenzene
+    unit: kg/kg
+    no_open_reference: >-
+      As for the toluene consumption: the open patents give selectivities per batch run, not a plant
+      consumption (2026-12-16). The stoichiometric requirement is 0.314 kg/kg and is a floor, not a
+      benchmark.
+  cumene-specific-electricity:
+    title: Electricity per t of cumene
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with a cumene electricity figure found (2026-11-01). Read: LVOC BREF section
+      2.1.1.5 (no utility data), the Versalis brochure (net steam only), the US EPA dataset
+      doi:10.23719/1503030 (fuel, no electricity). Not readable: Luyben 2010, doi:10.1021/ie9011535
+      (HTTP 403). cumene-1's value is the pump power of its simulated flowsheet (reflux and
+      vacuum pumps cut off), not a measured figure.
+  btx-extraction-total-energy:
+    title: Electricity, steam and fired heat per t of benzene, toluene and xylenes extracted
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-btx-extraction-energy
+        range: [633, 1564]
+        basis: unallocated
+        note: The source's total for BTX extraction units (BB2), per tonne of product; reading the product as the extracted benzene, toluene and xylenes is ours. Independent of btx-1 since its Tier 2 upgrade (2026-12-03), whose steam and electricity are calculated.
+        conditions: {technology: "aromatics extraction and benzene/toluene fractionation (BB2)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-11-05"
+      - id: doe-2000-reforming-btx-energy
+        range: [662, 662]
+        basis: unallocated
+        note: "One value, 1025 Btu/lb process energy for naphtha reforming to produce BTX, converted at 2.326 kJ/kg per Btu/lb and 3.6 MJ/kWh; recorded as a zero-width range and not widened. Independent of the BREF, but its boundary includes the catalytic reformer and it does not say per which product, so it is not bound."
+        conditions: {technology: "catalytic reforming with solvent extraction and fractionation", region: US, year: 1999}
+        source:
+          citation: "US Department of Energy, Office of Industrial Technologies (2000) Energy and Environmental Profile of the U.S. Chemical Industry"
+          url: https://www.energy.gov/sites/prod/files/2013/11/f4/profile_full.pdf
+          locator: Chapter 4, key facts box under Figure 4-2, p. 108
+          kind: government
+          accessed: "2026-11-05"
+      - id: uop-us5176821-extraction-energy
+        range: [388, 582]
+        basis: unallocated
+        note: "The patent's background gives 600 to 900 Btu per lb of aromatics extracted for commercial aromatics extraction processes, converted at 2.326 kJ/kg per Btu/lb and 3.6 MJ/kWh. Independent of the BREF and on the same basis (per mass of extract), but it does not say which steps the figure covers, and a licensor's patent of 1991 is not a survey, so it is not bound. btx-1 takes the patent's own example heat (526 Btu per lb, Table I) as its extraction section's heat, so the patent is an input there, not a check."
+        conditions: {technology: "commercial aromatics extraction (sulfolane-type), steps covered not stated", region: US, year: 1991}
+        source:
+          citation: "Forte, P. (1993) Process for the separation of aromatic hydrocarbons with energy redistribution. US Patent 5,176,821, assigned to UOP"
+          url: https://patents.google.com/patent/US5176821A/en
+          locator: Background of the Invention
+          kind: other
+          accessed: "2026-11-05"
+  btx-extraction-electricity:
+    title: Electricity per t of benzene, toluene and xylenes extracted
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-btx-extraction-electricity
+        range: [11, 72]
+        basis: unallocated
+        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps, the furnace's forced-draft fan and the air-cooler fans (D-014, #1892); the furnace's induced-draft fan, instrument and plant air, lighting, buildings and heat tracing are a cut-off without an amount.
+        conditions: {technology: "aromatics extraction and benzene/toluene fractionation (BB2)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-11-05"
+
+  lab-paraffin-consumption:
+    title: n-Paraffin feed per mass of linear alkylbenzene
+    unit: kg/kg
+    references:
+      - id: shokri-2022-lab-detal-paraffin
+        range: [0.78, 0.78]
+        basis: unallocated
+        note: One value for the Detal process (the same for HF), recorded as a zero-width range and not widened. The table gives no unit; reading it as t per t of LAB is ours, consistent with the stoichiometry. The paraffin's carbon number and purity are not stated.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+  lab-benzene-consumption:
+    title: Benzene feed per mass of linear alkylbenzene
+    unit: kg/kg
+    references:
+      - id: shokri-2022-lab-detal-benzene
+        range: [0.33, 0.33]
+        basis: unallocated
+        note: One value for the Detal process (the same for HF), recorded as a zero-width range and not widened; t per t of LAB is our reading of the table.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+  lab-specific-electricity:
+    title: Electricity per t of linear alkylbenzene
+    unit: kWh/t
+    references:
+      - id: shokri-2022-lab-detal-electricity
+        range: [281, 281]
+        basis: unallocated
+        note: One value for the Detal process (HF 283), recorded as a zero-width range and not widened; per t of LAB is our reading of the table's per-tonne utilities. The complex the figure covers (with or without paraffin extraction) is not stated.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+
+  xylene-loop-total-energy:
+    title: Electricity, steam and fired heat per t of p-xylene and o-xylene from a xylene loop
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-xylene-units-energy
+        range: [1757, 2854]
+        basis: unallocated
+        note: "The source's total for xylene units (BB3: xylene fractionation and clay treatment, p-xylene recovery, xylene isomerisation), per tonne of product; reading the product as the p-xylene and o-xylene made is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of p-xylene-1, whose energy is calculated from its flowsheet."
+        conditions: {technology: "xylene fractionation, p-xylene recovery (adsorption or crystallisation) and xylene isomerisation (BB3)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-12"
+  xylene-loop-electricity:
+    title: Electricity per t of p-xylene and o-xylene from a xylene loop
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-xylene-units-electricity
+        range: [292, 320]
+        basis: unallocated
+        note: "The source's electrical energy for xylene units (BB3), per tonne of product; reading the product as the p-xylene and o-xylene made is ours. Independent of p-xylene-1."
+        conditions: {technology: "xylene fractionation, p-xylene recovery and xylene isomerisation (BB3)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-12"
+  cyclohexane-benzene-consumption:
+    title: Benzene fed per kg of cyclohexane
+    unit: kg/kg
+    # No open plant or licensor figure was found (2026-12-17): the LVOC BREF's cyclohexane section
+    # and the US EPA report EPA-454/R-98-011 section 5.2 give no consumption. Two open figures of a
+    # modelled plant and of a patent example are recorded instead. The stoichiometric requirement,
+    # 0.928 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-benzene-consumption
+        range: [0.930, 0.930]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: benzene in 254.15 kt/y (99.993 wt%) over the product 270.76 + 2.65 = 273.41 kt/y (99.907 wt% cyclohexane), calculated by us from material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json and material_links.json, node A2 (links A1 -> A2 PS-BENZ, A2 -> PROD and A2 -> P7 PS-CHEX)"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-benzene
+        range: [0.931, 0.931]
+        basis: unallocated
+        note: "The patent's worked example feeds 363 mol of benzene per hour and recovers 362 mol of cyclohexane (with 3 mol methane); 363 x 78.11 / (362 x 84.16), calculated by us. One example of a patent (three adiabatic zones with liquid cyclohexane recycle, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
+  cyclohexane-hydrogen-consumption:
+    title: Hydrogen fed per kg of cyclohexane (as hydrogen, inerts of the make-up gas excluded)
+    unit: kg/kg
+    # As for the benzene: no open plant or licensor make-up found (2026-12-17); US 4,108,912 A
+    # gives only the excess at the reactor inlet (1.8 times the theoretical). The stoichiometric
+    # requirement, 0.0719 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-hydrogen-consumption
+        range: [0.0734, 0.0734]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: pure hydrogen supplied 20.06 kt/y (auxiliary material FS-H2-1, at 15 bar) over the product 273.41 kt/y, calculated by us from node_data.json and material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a, pure hydrogen make-up", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json, node A2, auxiliary_materials H2 (FS-H2-1); material_links.json, A2 product links"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-hydrogen-makeup
+        range: [0.0794, 0.0794]
+        basis: unallocated
+        note: "The patent's worked example adds a make-up gas of 1200 mol hydrogen (with 62 mol methane) per hour for 362 mol of cyclohexane recovered; 1200 x 2.016 / (362 x 84.16), calculated by us, hydrogen only. The hydrogen/benzene ratio of about 9 at its first zone is derived from the same example (3263 mol hydrogen over the 363 mol benzene fed); the patent states only a minimum hydrogen/hydrocarbon ratio. One patent example (adiabatic zones, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
+  cyclohexane-steam-export:
+    title: Steam heat exported per kg of cyclohexane
+    unit: kWh/kg
+    no_open_reference: >-
+      No open figure for the steam a cyclohexane plant exports found (2026-12-17): the LVOC BREF
+      and the US EPA report say the reaction heat raises steam, US 4,108,912 A that low-pressure
+      steam is recovered on the reactor shell, none gives an amount. The open TU Delft model of
+      the Port of Rotterdam cluster (doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A2)
+      raises 0.0785 kWh/kg of low-level steam but uses 0.0876 kWh/kg of MP steam, so it is a net
+      importer and no reference for an export; it rejects most of the reaction heat to cooling
+      water (compared in processes/cyclohexane-1 DESIGN.md D-015). The heat of reaction (about
+      0.68 kWh per kg of cyclohexane at 298 K, ideal gas) is a ceiling, not a benchmark.
+
+  pygas-hydrotreating-total-energy:
+    title: Electricity, steam and fired heat per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-energy
+        range: [418, 462]
+        basis: unallocated
+        note: "The source's total for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of pygas-hydrotreating-1, whose energy is calculated from its flowsheet."
+        conditions: {technology: "steam-cracked naphtha hydrofining: predistillation, two-stage hydrogenation, stabilisation (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
+  pygas-hydrotreating-electricity:
+    title: Electricity per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-electricity
+        range: [15, 54]
+        basis: unallocated
+        note: "The source's electrical energy for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. Independent of pygas-hydrotreating-1."
+        conditions: {technology: "steam-cracked naphtha hydrofining (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
+
+datasets:
+  # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
+  # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
+  - process: cumene-1
+    dataset: cumene-by-zeolite-alkylation-of-benzene-with-propylene-272-kt-a
+    conditions: {technology: zeolite with transalkylation, basis: conceptual design (simulated flowsheet)}
+    kpis:
+      cumene-overall-yield:
+        # feed:PRF is chemical-grade propylene with 5 mol% propane: 0.94773 of its mass is propylene
+        # (0.95 x 42.080 / (0.95 x 42.080 + 0.05 x 44.096)), so the yield is on benzene + propylene
+        expression: product:CUMENE / (feed:BZF + feed:PRF * 0.94773)
+        reference: bref-lvoc-cumene-zeolite-yield
+        out_of_range_reason: "The design's selectivity split is ASSUMED (cumene-1 D-005) and gives 0.996, between the BREF's general 99 % and the licensor's 99.7 wt% or higher (Versalis brochure 2018); its benzene and propylene per t of cumene match the licensor's within 0.1 % (D-012)."
+      cumene-specific-electricity: {expression: feed:POWER / product:CUMENE, per: product:CUMENE}
+  # The flowsheet-derived dataset since 2026-12-03 (processes/btx-1 DESIGN.md D-012); it replaces
+  # the Tier 1 dataset btx-reformate-extraction.
+  - process: btx-1
+    dataset: benzene-toluene-and-mixed-xylenes-from-reformate-by-sulfolane-extraction-100-t-h-reformate
+    conditions: {technology: sulfolane liquid-liquid extraction of reformate with clay treatment and B/T/X fractionation, basis: conceptual design (flowsheet solved by core)}
+    kpis:
+      btx-extraction-total-energy:
+        # MP steam (extraction, clay treater heater, B/T/X reboilers) and pump power; the
+        # reformate splitter's fired heat (feed:FUEL, 394 kWh/t since #648) is outside the BREF's BB2;
+        # on catalytic-reforming-1's reformate (#648) the expression gives 692 kWh/t since the
+        # fans of #1892 (685 before); the MP steam alone, 681, is above the BREF's steam row and
+        # explained in btx-1 D-014
+        expression: (feed:POWER + feed:MPS) / (product:BENZENE + product:TOLUENE + product:XYLENES)
+        reference: bref-lvoc-btx-extraction-energy
+      btx-extraction-electricity:
+        # pumps, the furnace's forced-draft fan and the air-cooler fans: 11.2 kWh/t since
+        # #1892 (btx-1 D-014), at the low end of the BREF's 11 to 72
+        expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
+        reference: bref-lvoc-btx-extraction-electricity
+  # processes/linear-alkylbenzene-1 DESIGN.md D-016: the flowsheet-derived dataset; the
+  # references are one review's Detal column, not independent plant data.
+  - process: linear-alkylbenzene-1
+    dataset: linear-alkylbenzene-by-n-paraffin-dehydrogenation-and-solid-acid-benzene-alkylation-100-kt-a-concept
+    conditions: {technology: Pacol-type dehydrogenation with DeFine and PEP steps and Detal-type fluorided silica-alumina alkylation, basis: conceptual design (flowsheet solved by core)}
+    kpis:
+      lab-paraffin-consumption: {expression: feed:PAR / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-paraffin, out_of_range_reason: "0.784 against the review's 0.78: the design uses a C12 surrogate (LAB 246 kg/kmol against about 240 for a C10-C13 product) and an ASSUMED 8 % heavy alkylate (D-004, D-010, D-016)"}
+      lab-benzene-consumption: {expression: feed:BZF / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-benzene, out_of_range_reason: "0.333 against the review's 0.33: the C12 surrogate's higher molar mass lowers benzene per kg of LAB, the ASSUMED dialkylate raises it (D-004, D-016)"}
+      lab-specific-electricity: {expression: feed:POWER / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-electricity, out_of_range_reason: "208 kWh/t against the review's 281: the flowsheet counts the recycle compressor and two feed pumps only; vacuum, reflux and transfer pumps, air coolers and the adsorber's desorbent loop are not counted (D-012, open item O-05)"}
+  # processes/p-xylene-1 DESIGN.md D-012, D-013: the flowsheet-derived dataset (DWSIM balance).
+  # The BREF's BB3 ranges cover the same three steps. Total energy: inside the range since the
+  # heat integration of D-012 (a pressurised splitter reboils the raffinate column; about 3200
+  # kWh/t before it, about 2560 after). Electricity: the simulated pumps and recycle compressor
+  # (feed:POWER) and the auxiliaries calculated outside the simulation (consumable:auxiliary-power,
+  # D-016, #1892); it still sits below, for the reasons D-016 gives.
+  - process: p-xylene-1
+    dataset: para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation
+    conditions: {technology: "atmospheric and pressurised xylene splitters (one condenser-reboiler with the raffinate column) and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation", basis: conceptual design (flowsheet solved by DWSIM)}
+    kpis:
+      xylene-loop-total-energy:
+        expression: (feed:POWER + consumable:auxiliary-power + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
+        reference: bref-lvoc-xylene-units-energy
+      xylene-loop-electricity:
+        expression: (feed:POWER + consumable:auxiliary-power) / (product:PX + product:OX)
+        reference: bref-lvoc-xylene-units-electricity
+        out_of_range_reason: "About 63 kWh/t against the BREF's 292 to 320: the simulated compressor and pumps (53) and the calculated bed circulation, reflux, bottoms and transfer pumps and heater fan (10). The cooling tower's fans and pumps (about 50 kWh/t) come in through the cooling-water link; the BREF's row is from a few operators, some possibly with crystallisation (BREF: external low-temperature refrigeration; that it is electric and large is ASSUMED); the consumers left out (rotary valve, the heater's induced-draft fan, instrument air, lighting) are the cut-off other-power without an amount (p-xylene-1 D-016)."
+  # processes/cyclohexane-1 DESIGN.md D-013 and D-015: the flowsheet-derived dataset (DWSIM
+  # balance); benzene and hydrogen bound to the Rotterdam cluster model (node A2), the steam
+  # export without an open reference.
+  - process: cyclohexane-1
+    dataset: cyclohexane-by-gas-phase-hydrogenation-of-benzene-100-kt-a-concept
+    conditions: {technology: "gas-phase hydrogenation over supported nickel in a steam-raising multitubular reactor, hydrogen recycle with purge, flash stabilisation", basis: conceptual design (simulated flowsheet)}
+    kpis:
+      cyclohexane-benzene-consumption:
+        expression: feed:BZF / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-benzene-consumption
+        out_of_range_reason: "0.931 against the model's 0.930 (0.1 % above): this entry loses about 0.25 % of its benzene as cyclohexane vapour in the purge and the off-gas (D-006, D-007) and feeds a 99.9 mol% benzene; it equals the 0.931 of the US 3,387,049 A example (D-013, D-015 in processes/cyclohexane-1/DESIGN.md)."
+      # feed:H2F is 99.9 mol% hydrogen with 0.1 mol% nitrogen: 0.98628 of its mass is hydrogen
+      # (0.999 x 2.01588 / (0.999 x 2.01588 + 0.001 x 28.0134)), so the KPI is on hydrogen alone
+      cyclohexane-hydrogen-consumption:
+        expression: feed:H2F * 0.98628 / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-hydrogen-consumption
+        out_of_range_reason: "0.0746 against the model's 0.0734 (1.7 % above): this entry purges 4 % of the loop gas to hold the nitrogen of its 99.9 mol% make-up, losing about 3.5 % of the make-up hydrogen with the off-gas, where the Rotterdam make-up is pure hydrogen; it lies below the 0.0794 of the US 3,387,049 A example (D-006, D-015 in processes/cyclohexane-1/DESIGN.md)."
+      cyclohexane-steam-export: {expression: product:STX / product:CYHP, per: product:CYHP}
+  # processes/pygas-hydrotreating-1 DESIGN.md D-009: the flowsheet-derived dataset (scripts/balance.py
+  # energy balance). Total energy above the BREF's BB1 range because the columns are not heat
+  # integrated; electricity at the bottom edge.
+  - process: pygas-hydrotreating-1
+    dataset: pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas
+    conditions: {technology: "two-stage pygas hydrotreating with C9+ predistillation (vacuum rerun column), Pd first stage, NiMo/CoMo second stage with fired heater, depentaniser", basis: conceptual design (scripted energy balance)}
+    kpis:
+      pygas-hydrotreating-total-energy:
+        expression: (feed:POWER + feed:MPS + feed:FUEL) / product:HCUT
+        reference: bref-lvoc-pygas-units-energy
+        out_of_range_reason: "About 474 kWh/t against the BREF's 418 to 462 (478 to 481 kWh/t with the fired heat counted as fuel fired at an ASSUMED heater efficiency of 0.85 to 0.90, the BREF's basis; the expression counts it as the heat absorbed, 39 kWh/t, as the LCA does): the MP steam (420 kWh/t) is above the BREF's 182 to 363 because the raw feed enters C-101 cold and no heat integration is designed (pygas-hydrotreating-1 D-009, open item I-02). The fuel itself, 44 to 46 kWh/t fired, is inside the BREF's 40 to 226."
+      pygas-hydrotreating-electricity:
+        expression: feed:POWER / product:HCUT
+        reference: bref-lvoc-pygas-units-electricity
+        out_of_range_reason: "14.96 kWh/t against the BREF's 15 to 54: the flowsheet counts the pumps, the make-up compressor and the recycle-gas compressor only; air coolers, the vacuum system, the heater's fans and instrument air are not counted (pygas-hydrotreating-1 D-008, D-009, lca/lca.yaml cut-offs)."
+  # processes/isobutylbenzene-1 DESIGN.md D-005, D-011: the flowsheet-derived dataset (DWSIM balance);
+  # no open consumption figure, so both KPIs record no_open_reference (the stoichiometric floors are in DESIGN.md D-011).
+  - process: isobutylbenzene-1
+    dataset: isobutylbenzene-from-toluene-and-propylene-side-chain-alkylation-over-na-k2co3-5-kt-a
+    conditions: {technology: "side-chain alkylation over sodium on potassium carbonate, light-ends, toluene and isomer columns", basis: conceptual design (simulated flowsheet)}
+    kpis:
+      isobutylbenzene-toluene-consumption: {expression: feed:TOLF / product:IBBP, per: product:IBBP}
+      isobutylbenzene-propylene-consumption: {expression: feed:PROPF / product:IBBP, per: product:IBBP}

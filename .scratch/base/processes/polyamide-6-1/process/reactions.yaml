@@ -1,0 +1,68 @@
+# Reactions of polyamide-6-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1
+# (`cheme schema process-reactions`). Model basis: conversion specifications, not kinetics or
+# the ring-chain equilibrium (L-1, L-4).
+#
+# The hydrolytic polymerisation of caprolactam has three equilibria (EU POL BREF 2006 section
+# 9.2.1.1.1; US 5 687 090 A): ring opening by water to aminocaproic acid, polycondensation of
+# the end groups (releasing water) and polyaddition of caprolactam to an amine end; cyclic
+# oligomers form by ring-chain equilibria. The polymer is written per unit (materials.yaml): PA6U
+# per caprolactam unit, WEND (H2O) per water-initiated chain, ACEND (C2H4O2) per chain capped by
+# acetic acid, CYD for the cyclic oligomers. The reactions below are the net steps that carry the
+# VK tube's inlet to its outlet:
+# - CHAIN: a caprolactam opened by water starts a chain (CL + H2O -> PA6U + WEND). It counts the
+#   chains that survive, i.e. ring openings net of the polycondensations that join chains;
+# - CAP: acetic acid caps a chain (CL + HAC -> PA6U + ACEND: the acid acylates an amine end);
+# - ADD: polyaddition of caprolactam to a chain (CL -> PA6U), which builds most of the polymer;
+# - CYC: cyclisation, two caprolactam units to the lumped cyclic oligomers (2 CL -> CYD);
+# - RING: the recycled cyclic oligomers opened into the chains (CYD -> 2 PA6U), so that the melt
+#   leaves at the ring-chain equilibrium whatever the feed holds (D-005).
+# Each conversion is the fraction of its key component's inlet flow, all applied at once (core's
+# conversion step); the VK tube R101 states its own conversions in flowsheet.yaml, calculated by
+# hand from the melt's target composition (D-005) and printed back by scripts/balance.py.
+#
+# Heats of reaction, negative = exothermic, kJ/kmol of extent. The ring-opening, polycondensation
+# and polyaddition heats are calculated by us from the forward and reverse activation energies of
+# the uncatalysed reactions in US 5 687 090 A, Table III Part B (dH = E_f - E_r; the patent does
+# not state the heats): ring opening 19.88 - 17.962 = +1.918 kcal/mol = +8 025 kJ/kmol;
+# polycondensation 23.271 - 29.216 = -5.945 kcal/mol = -24 874 kJ/kmol; polyaddition
+# 22.845 - 26.888 = -4.043 kcal/mol = -16 916 kJ/kmol (its Part C input file gives the same -4.04
+# for the catalysed polyaddition; Part B's catalysed reverse value, 26.151, is inconsistent with
+# it and not used).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CHAIN
+    title: Ring opening by water, a new chain (net of the polycondensations that join chains)
+    equation: C6H11NO + H2O -> C6H11NO (unit) + H2O (chain ends)
+    stoichiometry: {CL: -1, H2O: -1, PA6U: 1, WEND: 1}
+    phase: liquid
+    conversion: {key: H2O, value: 0.25, provenance: assumed, source: "D-005: set in flowsheet.yaml (R101) from the target Mn; this default is not used"}
+    heat_of_reaction: {value: 8025, temperature: 298.15, provenance: calculated, source: "US 5 687 090 A, Table III Part B: E_f - E_r of the uncatalysed ring opening, 19.88 - 17.962 kcal/mol (dH not stated in the source; our arithmetic)"}
+  - id: CAP
+    title: Acetic acid caps a chain (the chain regulator)
+    equation: C6H11NO + C2H4O2 -> C6H11NO (unit) + C2H4O2 (chain ends)
+    stoichiometry: {CL: -1, HAC: -1, PA6U: 1, ACEND: 1}
+    phase: liquid
+    conversion: {key: HAC, value: 1.0, provenance: assumed, source: "D-005: the acid taken as bound completely in the VK tube's 15 to 20 h (EU POL BREF 2006 section 9.2.1.2), ASSUMED"}
+    heat_of_reaction: {value: -16849, temperature: 298.15, provenance: assumed, source: "ASSUMED analogue: a ring opening (+8 025) plus an amidation taken as the polycondensation (-24 874 kJ/kmol), both from US 5 687 090 A Table III Part B; about 25 mol per t, below 0.1 % of the reaction heat"}
+  - id: ADD
+    title: Polyaddition of caprolactam to a chain
+    equation: C6H11NO -> C6H11NO (unit)
+    stoichiometry: {CL: -1, PA6U: 1}
+    phase: liquid
+    conversion: {key: CL, value: 0.89, provenance: assumed, source: "D-005: set in flowsheet.yaml (R101) from the melt's equilibrium caprolactam content; this default is not used"}
+    heat_of_reaction: {value: -16916, temperature: 298.15, provenance: calculated, source: "US 5 687 090 A, Table III Part B: E_f - E_r of the uncatalysed polyaddition, 22.845 - 26.888 kcal/mol (dH not stated in the source; our arithmetic)"}
+  - id: CYC
+    title: Cyclisation to the cyclic oligomers (lumped as the cyclic dimer)
+    equation: 2 C6H11NO -> C12H22N2O2 (cyclic)
+    stoichiometry: {CL: -2, CYD: 1}
+    phase: liquid
+    conversion: {key: CL, value: 0.02, provenance: assumed, source: "D-005: set in flowsheet.yaml (R101) from the melt's equilibrium oligomer content; this default is not used"}
+    heat_of_reaction: {value: -33832, temperature: 298.15, provenance: assumed, source: "ASSUMED analogue: two polyadditions (2 x -16 916 kJ/kmol, US 5 687 090 A), the large rings taken as unstrained like an open chain (no open value read)"}
+  - id: RING
+    title: The recycled cyclic oligomers opened into the chains
+    equation: C12H22N2O2 (cyclic) -> 2 C6H11NO (unit)
+    stoichiometry: {CYD: -1, PA6U: 2}
+    phase: liquid
+    conversion: {key: CYD, value: 1.0, provenance: assumed, source: "D-005: ASSUMED, the melt leaves at the ring-chain equilibrium whatever the feed holds; US 5 218 080 A shows that this needs the concentrate's oligomers hydrolysed (its unhydrolysed recycle raised the dimer from 0.62 to 0.92 wt%)"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "ASSUMED, consistent with CYC (the large rings taken as unstrained)"}

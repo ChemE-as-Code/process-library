@@ -1,0 +1,31 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:66cd8f72af28e6b376ec68d0cd88135a5620283213f93ee4e8dbbe92dd7488fe
+# cheme-derived-from: process/flowsheet.yaml sha256:da4b824956fa04e6ab5aa3ac132d67ac523d217d420289ef232cbf39bc1b28c4
+# cheme-derived-from: process/materials.yaml sha256:7acecc3fd84ee5ead497354610998b5e265dd6d53ba3dff8ae8e8dcd9e67c07a
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for sulfur vapour and liquid
+# sulfur with H2S and SO2 (DESIGN.md L-3). This file only records the energy mode of the
+# reactors (D-008): the lumped furnace steps R101 and R102 (their heat goes on with the gas to
+# R103, whose waste heat boiler takes it), the converters R201, R202 and R301 and the
+# incinerator R401 are adiabatic (refractory-lined or insulated, heat losses neglected); their
+# outlet temperatures come from scripts/balance.py.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 100 t/d of liquid sulfur from refinery amine acid gas (90 vol% H2S dry), 98.5 % sulfur recovery (D-002, D-003, D-006)'
+    default: true
+
+specs:
+  R101: {}
+  R102: {}
+  R201: {}
+  R202: {}
+  R301: {}
+  R401: {}

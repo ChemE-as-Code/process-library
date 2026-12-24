@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:d773c443221e9940e748ac8c8d9debde69570cc7ca14baec7f25b8d24620dc8d
+# cheme-derived-from: process/flowsheet.yaml sha256:d4fcc591402f1b379dbba36a1457cd64c95d032e56da91aa799df7bcd77b1bde
+# cheme-derived-from: process/materials.yaml sha256:3096a2fcec28ae0584bbf2dcbebc58e157a168f86a0eb5e9c0f01310fd129b7e
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not run yet (DESIGN.md D-011): no property package is qualified by core for the converter gas
+# with HCN at 1430 K, aqueous HCN/NH3 absorption or the NaCN/NaOH electrolyte,
+# so `cheme process simulate` is not used at this stage. The file records what is decided
+# already: the Andrussow converter R-101 is adiabatic (D-004), so it exchanges no heat with a
+# utility; its outlet temperature comes from the energy balance (cheme process reactors: duty
+# 0.06 kW at the 1429.24 K of S6).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 6.25 t/h solid NaCN (98 wt%), air-operated Andrussow converter at the feed ratios of US 6,596,251 B2 run 1, ammonia recycle, HCN refined before neutralisation (D-002)'
+    default: true
+
+specs:
+  R101: {}

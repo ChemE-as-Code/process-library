@@ -1,0 +1,57 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:d344bb4d75417ce9874360d46a347fc07ff09b49162024fa9cc6e4b221f1755a
+#
+# The header of process/materials.yaml:
+# Components and templates of tris-hydrochloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses from the formulas (IUPAC 2021 abridged atomic weights), boiling
+# points in K at 101.325 kPa.
+#
+# The salt is carried as molecular pseudo-components on an inventory basis (not a speciation): TRIS_S
+# is the purchased base crystals, TRISHCL the dissolved salt (the ion pair TrisH+ Cl-), TRISHCL_S the
+# salt crystals (phase: solid). Dissolved HCl is the acid's HCl. The pH of the end point is checked
+# separately with `cheme chemistry speciation` (DESIGN.md D-005), not carried by the flowsheet.
+#
+# Values (DESIGN.md SRC-3, D-006): thermo 0.6.1 and chemicals 1.5.2 package values (library ADR 0037)
+# for water, ethanol (liquid molar volume, heat capacity at 278 to 298 K, heat of vaporisation near
+# the boiling point); Tris crystals' heat capacity 170 J/(mol K), NIST WebBook (dossier of #1404);
+# the salt's heat capacity (190 kJ/(kmol K)) and molar volume (0.117 m3/kmol, about 1.35 g/cm3),
+# and dissolved HCl's (75 kJ/(kmol K), 0.018 m3/kmol): ASSUMED (no open data read).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: ethanol
+    Label: Ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.57, unit: K}
+  - id: hydrogen_chloride_dissolved
+    Label: Hydrogen chloride (dissolved)
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+  - id: tris_s
+    Label: 'Tris(hydroxymethyl)aminomethane (crystals, the purchased base)'
+    MolecularFormula: C4H11NO3
+    MolecularWeight: {value: 121.135, unit: kg/kmol}
+  - id: tris
+    Label: Tris(hydroxymethyl)aminomethane (dissolved free base)
+    MolecularFormula: C4H11NO3
+    MolecularWeight: {value: 121.135, unit: kg/kmol}
+  - id: trishcl
+    Label: Tris(hydroxymethyl)aminomethane hydrochloride (dissolved)
+    MolecularFormula: C4H12ClNO3
+    MolecularWeight: {value: 157.595, unit: kg/kmol}
+  - id: trishcl_s
+    Label: Tris(hydroxymethyl)aminomethane hydrochloride (crystals)
+    MolecularFormula: C4H12ClNO3
+    MolecularWeight: {value: 157.595, unit: kg/kmol}

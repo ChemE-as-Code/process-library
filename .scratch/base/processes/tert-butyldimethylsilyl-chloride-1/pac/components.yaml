@@ -1,0 +1,105 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:19da9cb130f8a441ac74c7e76588d0f8b5023f84a408fcc0ed30c521e758908f
+#
+# The header of process/materials.yaml:
+# Components and templates of tert-butyldimethylsilyl-chloride-1. Schema cheme/process/v1 (`cheme
+# schema process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The Grignard solution is carried as molecular pseudo-components (tert-butylmagnesium chloride
+# dissolved in the THF/hexane solvent), an inventory basis: the Schlenk equilibrium and the THF
+# solvates of the magnesium species are not modelled (DESIGN.md D-005). Magnesium and magnesium
+# chloride are solids (phase: solid): the turnings and the salt that precipitates as it forms.
+# Isobutene and isobutane, formed by the disproportionation of the Grignard step, leave by R-101's
+# vent as they form (batch.vent, core ADR 0054) and need no liquid data. Sources (DESIGN.md SRC-n):
+# - normal boiling points and the Antoine lines (bar, K) of THF, n-hexane, dichlorodimethylsilane
+#   and tert-butyl chloride: NIST WebBook (SRC-6), each fitted by NIST to the work it names; used
+#   outside their fitted ranges where the vent condenser (268 K) or the still (up to about 425 K)
+#   needs them, an extrapolation recorded in D-007 and D-008;
+# - TBSCl's normal boiling point 398.15 K (397-399 K in the NIST WebBook, SRC-6) and its fusion
+#   at 358.1 K (enthalpy of fusion 5.6 kJ/mol, Braeuninger et al. 2010, NIST WebBook, SRC-6),
+#   taken as its melting point (core has no solid-liquid data); its vapour pressure is ASSUMED:
+#   an Antoine line fitted (300-440 K, within 0.14 %) to thermo 0.6.1's Ambrose-Walton
+#   correlation from estimated critical constants (SRC-7); it reproduces the boiling point;
+# - liquid molar volumes from thermo 0.6.1's default liquid densities at 298 K (SRC-7: THF and
+#   n-hexane from DIPPR_PERRY_8E and HEOS_FIT, Me2SiCl2 and tert-butyl chloride from the
+#   MMSNM0 correlation, TBSCl from the Yamada-Gunn estimate at 313 K), single facts with their
+#   method named (library ADR 0037); magnesium from 1.738 g/cm3 and MgCl2 from 2.32 g/cm3 (the
+#   solids, CRC via chemicals 1.5.2), the solids' own volume in the slurry; tert-butylmagnesium
+#   chloride 0.110 m3/kmol, ASSUMED (no open density of its solution found);
+# - liquid heat capacities, kJ/(kmol K), at 313 K from thermo 0.6.1 (SRC-7: THF Dadgostar-Shaw
+#   141.1, n-hexane HEOS_FIT 201.4, Me2SiCl2 and tert-butyl chloride Zabransky's spline 174.2
+#   and 169.5, TBSCl Dadgostar-Shaw 265.4); magnesium 24.9 and MgCl2 71.4 (the solids, NIST
+#   WebBook); tert-butylmagnesium chloride 194, ASSUMED by Kopp's rule (solid Mg plus liquid
+#   tert-butyl chloride);
+# - heats of vaporization, kJ/kmol, at the normal boiling point from thermo 0.6.1 (SRC-7: THF
+#   29.85 and n-hexane 28.88 (DIPPR_PERRY_8E, HEOS_FIT), Me2SiCl2 28.61 and tert-butyl chloride
+#   25.50 (Morgan-Kobayashi), TBSCl 33.24 (Morgan-Kobayashi from estimated constants, ASSUMED));
+#   they set the still's boil-up energy (core ADRs 0055, 0061), the vent vapour's cooling (ADR
+#   0062) and the default MTT above 110 kPa(a) (ADR 0058).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: tetrahydrofuran
+    Label: Tetrahydrofuran
+    CASRegistryNumber: 109-99-9
+    MolecularFormula: C4H8O
+    MolecularWeight: {value: 72.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 339.15, unit: K}
+  - id: n_hexane
+    Label: n-Hexane
+    CASRegistryNumber: 110-54-3
+    MolecularFormula: C6H14
+    MolecularWeight: {value: 86.178, unit: kg/kmol}
+    NormalBoilingPoint: {value: 341.9, unit: K}
+  - id: tbucl
+    Label: tert-Butyl chloride (2-chloro-2-methylpropane)
+    CASRegistryNumber: 507-20-0
+    MolecularFormula: C4H9Cl
+    MolecularWeight: {value: 92.567, unit: kg/kmol}
+    NormalBoilingPoint: {value: 324.1, unit: K}
+  - id: dichlorodimethylsilane
+    Label: Dichlorodimethylsilane
+    CASRegistryNumber: 75-78-5
+    MolecularFormula: C2H6Cl2Si
+    MolecularWeight: {value: 129.06, unit: kg/kmol}
+    NormalBoilingPoint: {value: 342.52, unit: K}
+  - id: tbscl
+    Label: tert-Butyldimethylsilyl chloride (tert-butylchlorodimethylsilane)
+    CASRegistryNumber: 18162-48-6
+    MolecularFormula: C6H15ClSi
+    MolecularWeight: {value: 150.725, unit: kg/kmol}
+    NormalBoilingPoint: {value: 398.15, unit: K}
+  - id: magnesium_turnings
+    Label: Magnesium (turnings)
+    CASRegistryNumber: 7439-95-4
+    MolecularFormula: Mg
+    MolecularWeight: {value: 24.305, unit: kg/kmol}
+  - id: tbumgcl
+    Label: tert-Butylmagnesium chloride (dissolved)
+    CASRegistryNumber: 677-22-5
+    MolecularFormula: C4H9ClMg
+    MolecularWeight: {value: 116.872, unit: kg/kmol}
+  - id: magnesium_chloride_precipitated
+    Label: Magnesium chloride (precipitated)
+    CASRegistryNumber: 7786-30-3
+    MolecularFormula: MgCl2
+    MolecularWeight: {value: 95.211, unit: kg/kmol}
+  # IB and IBA leave by the vent as they form and are 0 in every liquid; their liquid data (thermo
+  # 0.6.1, HEOS_FIT at 313 K, SRC-7) only let R102 and the still take a liquid that lists them
+  # at 0 (DESIGN.md L-3)
+  - id: isobutene
+    Label: Isobutene
+    CASRegistryNumber: 115-11-7
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.15, unit: K}
+  - id: isobutane
+    Label: Isobutane
+    CASRegistryNumber: 75-28-5
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.123, unit: kg/kmol}
+    NormalBoilingPoint: {value: 261.4, unit: K}

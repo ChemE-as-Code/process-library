@@ -1,0 +1,216 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg MEG",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:827025dcdac0fc0363b7864dcb81c265ecd50d4796efb26e234dac87140ba743",
+    "process/materials.yaml": "sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42",
+    "process/flowsheet.yaml": "sha256:e510c22e20bc1cf5e0c8ef03312f2c735e0339ce0ce7ca697c6b69087f936f49",
+    "lca/lca.yaml": "sha256:ad4719ba2d8c01d68a05bb1adcdcd5a4803dae6b562589f350166b8c68dc8dc7",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:e8970ef9c9e96dcd9b9ab792d2d47681688f410b7f4b5bfac1000a32769f98c1"
+  },
+  "results": "sha256:7ea7f7caed53a90156d17ea22e6c0eb014cb310e5943543e506a8e556c3648e6",
+  "mapping": "sha256:385e213dcb2fa7263fa62277fe967827b45a7f45daddaf7d2860bcbd8bca8b74",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": {
+      "iterations": 1000,
+      "seed": 1
+    }
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 11,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ETH": "gap",
+      "feed:OXY": "gap",
+      "feed:MET": "gap",
+      "feed:PW": "gap",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:MEG": "none",
+      "product:DEG": "none",
+      "product:TEG": "none",
+      "product:HVY": "gap",
+      "product:PURGE": "gap",
+      "product:CO2V": "none",
+      "product:WW": "gap",
+      "product:CW": "gap",
+      "emission:C2H4": "none",
+      "emission:CH4": "PUBLISHED",
+      "emission:CO2": "PUBLISHED",
+      "emission:H2O": "none",
+      "consumable:eo-catalyst": "gap",
+      "disposal:consumable.eo-catalyst": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 14
+  },
+  "balance": {
+    "dataset": "ethylene-glycol-by-ethylene-oxide-hydration-glycols-only-50-t-h-meg",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:eo-catalyst (no composition), disposal:consumable.eo-catalyst (no composition)",
+      "carbon balance not assessable: no composition for consumable:eo-catalyst (no composition), disposal:consumable.eo-catalyst (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 71343.425,
+      "out": 71342.855,
+      "residual": 0.57,
+      "relative": 8e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "Ar": {
+        "in": 184.120797,
+        "out": 184.1015715,
+        "residual": 0.0192255,
+        "relative": 0.000104,
+        "closed": true
+      },
+      "C": {
+        "in": 25875.18444,
+        "out": 25875.0281,
+        "residual": 0.156337326,
+        "relative": 6e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 5696.805784,
+        "out": 5696.753307,
+        "residual": 0.052476712,
+        "relative": 9e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 39579.48898,
+        "out": 39579.14702,
+        "residual": 0.341960462,
+        "relative": 9e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:eo-catalyst": "no composition",
+      "disposal:consumable.eo-catalyst": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 25875.18444,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 21317.52914,
+        "outputs": 775.4432408,
+        "emissions": 3782.055721
+      },
+      "declared_outputs": {
+        "fossil": 3782.055721
+      },
+      "in": 25875.18444,
+      "out": 25875.0281,
+      "residual": 0.156337326,
+      "relative": 6e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 57502.05,
+        "electricity": 6767.549138,
+        "heat rejected": 177875.876
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CO2V": "counted by its emission:* or resource:* exchanges",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:k2co3-makeup": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "cutoff:moderator": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:eo-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitives": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:trace-byproducts": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

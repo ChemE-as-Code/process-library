@@ -1,0 +1,84 @@
+# Goal and scope of the ammonium-hydroxide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of 25 wt% aqueous ammonia from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed and utility carries `missing:` with the activity
+# it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml
+# links the ammonia to ammonia-1 and the demineralised water to deionised water; the shared
+# lci/mappings.yaml links electricity and cooling water through its proxies. The vent's methane
+# and ammonia are elementary emissions to air.
+#
+# Changed from the Tier 0 entry (lca/datasets/ammonium-hydroxide-25wt-dilution.yaml, removed):
+# the exchanges now come from the flowsheet, the vent's methane is new, and the cooling and the
+# electricity are the flowsheet's (D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of aqueous ammonia (ammonium hydroxide) at
+  25 wt% NH3, made by absorbing refrigerated liquid ammonia in demineralised water in a
+  pressurised in-line absorber with a cooled circulation, stored in a low-pressure tank whose
+  vapour is scrubbed with the make-up water, at the concept stage: which raw materials,
+  utilities and emissions the plant exchanges per kg of solution, as the foreground for a
+  cradle-to-gate study with the library's ammonia, and as the producer the library's consumers
+  of aqueous ammonia link.
+functional_unit: {product: AQ, amount: 1, unit: kg, source: "1 kg of aqueous ammonia, 25.0 wt% NH3, at 303 K from storage to road tanker loading, stream S13 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Absorption of refrigerated liquid ammonia (240 K, from an ammonia plant's storage) in demineralised water: the liquid is injected through a nozzle into a cooled circulating solution under 400 kPa(a), where it flashes and dissolves completely (US 4 752 452's mixing nozzle under pressure, with a circulation of 1 kg per kg of product); a plate cooler on cooling water takes the solution to 303 K; low-pressure storage tank breathing to a packed vent scrubber that takes the whole make-up water; 25.0 wt% NH3, about 20 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:NH3
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): liquid anhydrous ammonia, refrigerated, its product:NH3 by mass (the 188 ppm(mol) of dissolved CH4 and argon are part of that product)"
+    source: "flowsheet stream S1, 0.2501 kg/kg (D-003)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S3, the make-up water through the vent scrubber, 0.7500 kg/kg (D-003)"
+  - key: feed:AIR
+    free: true
+    source: "flowsheet stream S4: ambient air the storage tank draws in as it is emptied, 0.26 g/kg; a resource taken from nature without burden; it leaves with the vent (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams W1 to W4, the four pumps, 0.46 kWh per t (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy stream Q1, the absorber cooler E-101, 22.1 kWh per t (D-006)"
+  # --- emissions
+  - key: product:VENT
+    emission: true
+    source: "flowsheet stream S15: the scrubbed tank vent to atmosphere, 0.34 g/kg: the breathing air with the feed's methane and argon, saturated with water (D-007)"
+  - key: emission:NH3
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "ammonia left in the scrubbed vent: two theoretical stages of the make-up water, about 0.04 mg per t of product (D-007)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: unspecified, origin: fossil}
+    source: "the methane dissolved in ammonia-1's refrigerated product (94 ppm(mol)), released in the storage tank and passing the scrubber, 22.1 g per t of product (D-003, D-007)"
+  - {key: emission:H2O, free: true, source: "water vapour saturating the vent at 298.15 K (D-007)"}
+  - {key: emission:AR, free: true, source: "argon: the feed's dissolved argon and the air's (D-007)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the breathing air (D-007)"}
+  - {key: emission:O2, free: true, source: "oxygen of the breathing air (D-007)"}
+emission_exclusions:
+  - {id: loading-and-hoses, method: storage-tank, equipment: [T-101, P-104], reason: "Ammonia from the road tankers' loading arm and hose when disconnected, and from the tankers' own vapour (returned to T-101 through a vapour line, ASSUMED): not estimated at the concept stage; US 4 752 452 names a hose bleed and a vapour return line but quantifies no loss (D-007, D-010)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive ammonia from flanges, seals and valves is not estimated; the feed pump is seal-less, ASSUMED (D-009, D-010)."}
+  - {id: start-up-and-upsets, method: non-routine, reason: "Off-strength solution at start-up, flushing and the scrubber's load when the tank warms above 37 degC are not in the design case (D-007, D-009)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic site next to an ammonia plant's refrigerated storage, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #158, unreviewed"

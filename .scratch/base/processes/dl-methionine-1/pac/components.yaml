@@ -1,0 +1,100 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8dbe06cafa23d52a8286c26598772383da7bd995ae3fb2cd0ea4cb1775ebb3ee
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS>` (the `chemicals` package 1.5.2:
+# ATcT/CRC/API formation enthalpies, CRC/Yaws entropies, TRC or Poling heat capacities). Normal
+# boiling points and molar masses: the `chemicals` package (Tb, MW); identities checked against
+# PubChem (DESIGN.md source register). liquid_heat_capacity (kJ/(kmol K)): thermo 0.6.1
+# HeatCapacityLiquid at 298.15 K, its default method (estimates for the salts and methionine);
+# the hydantoin and the methioninate, which thermo does not know, ASSUMED equal to methionine's;
+# the dissolved salts, NH3 and CO2 counted with these values in the liquor (D-012). The salts,
+# the hydantoin and methionine are non-volatile solutes or solids here (no boiling point
+# given); heats of vaporisation at the normal boiling point: thermo 0.6.1 (Hvap_Tb). Potassium
+# methioninate has no CAS in the sources read and is identified by its formula.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: acrolein_prop_2_enal
+    Label: Acrolein (prop-2-enal)
+    CASRegistryNumber: 107-02-8
+    MolecularFormula: C3H4O
+    MolecularWeight: {value: 56.063, unit: kg/kmol}
+    NormalBoilingPoint: {value: 325.45, unit: K}
+  - id: methanethiol_methyl_mercaptan
+    Label: Methanethiol (methyl mercaptan)
+    CASRegistryNumber: 74-93-1
+    MolecularFormula: CH4S
+    MolecularWeight: {value: 48.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 279.15, unit: K}
+  - id: mmp
+    Label: '3-(Methylthio)propanal (methional, MMP)'
+    CASRegistryNumber: 3268-49-3
+    MolecularFormula: C4H8OS
+    MolecularWeight: {value: 104.171, unit: kg/kmol}
+    NormalBoilingPoint: {value: 438.15, unit: K}
+  - id: adim
+    Label: 'Acrolein dimer (3,4-dihydro-2H-pyran-2-carbaldehyde; lumped heavy ends)'
+    CASRegistryNumber: 100-73-2
+    MolecularFormula: C6H8O2
+    MolecularWeight: {value: 112.127, unit: kg/kmol}
+    NormalBoilingPoint: {value: 422.65, unit: K}
+  - id: hydrogen_cyanide
+    Label: Hydrogen cyanide
+    CASRegistryNumber: 74-90-8
+    MolecularFormula: CHN
+    MolecularWeight: {value: 27.025, unit: kg/kmol}
+    NormalBoilingPoint: {value: 298.78, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: hyd
+    Label: 5-(2-Methylthioethyl)hydantoin (methionine hydantoin)
+    CASRegistryNumber: 13253-44-6
+    MolecularFormula: C6H10N2O2S
+    MolecularWeight: {value: 174.221, unit: kg/kmol}
+  - id: dl_methionine
+    Label: DL-Methionine
+    CASRegistryNumber: 59-51-8
+    MolecularFormula: C5H11NO2S
+    MolecularWeight: {value: 149.211, unit: kg/kmol}
+  - id: potassium_dl_methioninate
+    Label: Potassium DL-methioninate
+    MolecularFormula: C5H10KNO2S
+    MolecularWeight: {value: 187.300, unit: kg/kmol}
+  - id: khco3
+    Label: 'Potassium hydrogen carbonate (lumps the carbonate/bicarbonate of the liquor, D-006)'
+    CASRegistryNumber: 298-14-6
+    MolecularFormula: CHKO3
+    MolecularWeight: {value: 100.115, unit: kg/kmol}
+  - id: potassium_formate
+    Label: Potassium formate
+    CASRegistryNumber: 590-29-4
+    MolecularFormula: CHKO2
+    MolecularWeight: {value: 84.116, unit: kg/kmol}
+  - id: potassium_hydroxide
+    Label: Potassium hydroxide
+    CASRegistryNumber: 1310-58-3
+    MolecularFormula: KOH
+    MolecularWeight: {value: 56.106, unit: kg/kmol}

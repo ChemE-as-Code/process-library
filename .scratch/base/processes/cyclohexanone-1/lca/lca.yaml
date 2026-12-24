@@ -1,0 +1,91 @@
+# Goal and scope of the cyclohexanone-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of cyclohexanone, from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the phenol and the hydrogen to their library
+# producers (acetone-1, hydrogen-1), both steam levels as heat and the process water to
+# deionised water; the shared lci/mappings.yaml links electricity, cooling water and the
+# effluent through its proxies; the purge gas and the heavy residue stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of cyclohexanone made by gas-phase hydrogenation
+  of phenol over Pd/Al2O3 with a hydrogen recycle loop, vacuum distillation and dehydrogenation
+  of the cyclohexanol by-product, at the concept stage: which raw materials, utilities and wastes
+  the plant exchanges per kg of cyclohexanone, as the foreground for a cradle-to-gate study with
+  the library's phenol (acetone-1) and hydrogen (hydrogen-1), and as the cyclohexanone of
+  caprolactam-1.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of distilled cyclohexanone (99.95 wt%) at the plant gate to storage, stream S19 (D-002, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Gas-phase hydrogenation of phenol over 1 wt% Pd/Al2O3 with Na at 423-443 K and 370 kPa(a), 5 mol H2 per mol phenol, in a multitubular reactor raising 650 kPa(a) steam; 92 % of the phenol converted per pass, selectivity 93.5 % to cyclohexanone; effluent condensed, hydrogen recycled with an inerts purge; crude dewatered (lights column) and distilled under vacuum into cyclohexanone (99.95 wt%), a cyclohexanol cut and recycle phenol, high boilers to a residue; the cyclohexanol cut dehydrogenated at 513 K over Na-promoted CuO/ZnO (58 % per pass), its hydrogen returned to the loop; 89.8 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:PHF
+    missing: "linked to processes/acetone-1 (lca/mappings.yaml): phenol from the cumene hydroperoxide route"
+    source: "flowsheet stream S01, 0.9625 kg/kg (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen from natural gas steam reforming with PSA"
+    source: "flowsheet stream S05, 0.0422 kg/kg (D-003, D-004)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S02, 1 wt% of the fresh phenol (D-003)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (K-101), P2 (K-301) and P3 (distillation pumps and vacuum systems, ASSUMED) (D-009)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 650 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q4, Q6 and Q8: the reboilers of C-201 and C-203 and the part of C-202's that R-101's steam does not cover (D-009)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q10, Q12 and Q13: C-204's reboiler, the cyclohexanol evaporator and the dehydrogenation reactor (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q7, Q9, Q11 and Q14: the effluent condensers and the column condensers (D-009)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the lights column's aqueous phase (water saturated with cyclohexanone, 7.9 wt%)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load"
+    source: "flowsheet stream S17 (D-006)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "combustion of the loop purge (hydrogen, nitrogen, traces of cyclohexanone) in the site's fuel gas system; its heat not credited (D-011)"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: combustion of a hydrogen-rich purge gas in a site boiler or flare, per kg, with the CO2 of its trace organics"
+    source: "flowsheet stream S14 (D-005)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the heavy residue (high boilers and phenol) in the site incinerator (D-006)"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: hazardous organic waste incineration, per kg, with its fossil CO2 (about 2.85 kg CO2 per kg of residue from its carbon: 18.7 kg/h phenol and 11.2 kg/h high boilers)"
+    source: "flowsheet stream S23 (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of phenol, cyclohexanone and hydrogen from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: vacuum-vents, method: storage-tank, equipment: [C-202, C-203, C-204], reason: "No P&ID yet: the vacuum systems' vents (cyclohexanone, phenol; the LVOC BREF names such vents for the caprolactam chain) are not estimated (D-011)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [V-101, T-201], reason: "The breathing of the phenol, crude and product tanks (nitrogen-blanketed, ASSUMED) is not estimated; the product and feed tanks are outside the battery limit (D-011)."}
+# Not inventoried, and not cut off: the replacement of the Pd/Al2O3 hydrogenation catalyst (about
+# 12 m3 at 1 wt% Pd, an indication from US 5,395,976's loading) with the palladium lost on
+# refining the spent catalyst, and of the CuO/ZnO dehydrogenation catalyst. US 3,305,586 reports
+# more than five months without replenishment and US 5,395,976 regenerations after 6000 h, but
+# no open source read here gives a life or a metal loss per tonne; an amount would be a guess,
+# and a precious-metal catalyst is never cut off (DESIGN.md D-011, open input O-3).
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside the phenol, hydrogen and caprolactam plants, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #576, unreviewed"

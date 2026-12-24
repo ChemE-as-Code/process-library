@@ -1,0 +1,891 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "3224 kg/h of EDC/VCM light and heavy ends (25.8 kt/a in 8000 h), node CL8 of the Port of Rotterdam dataset; the LCI per kg of 30 wt% hydrochloric acid (0.474 kg of residue per kg)"
+  },
+  "benchmarks": [
+    {
+      "dataset": "incineration-of-chlorinated-edc-vcm-residues-with-hydrochloric-acid-recovery-3.2-t-h-of-residues",
+      "expression": "product:HCLAQ / (feed:HE + feed:LE)",
+      "family": "waste-treatment",
+      "kpi": "cri-acid-per-residue",
+      "no_open_reference": "No open source with a yield of acid per t of incinerated EDC/VCM residue found (2026-12-17). Read: LVOC BREF 2017, sections 11.2.2.6 and 11.4.3.5 (acid strength 25 to 35 %, no yield per t); the Port of Rotterdam dataset (Tan et al. 2024, node CL8), whose acid output includes a dilute-acid import and an external tar feed and is the dataset's own basis, so not a check. The dataset's value follows from the residues' chlorine content and its ASSUMED 30 wt% strength and 99.9 % absorption (D-006).",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Hydrochloric acid (30 wt%) recovered per t of chlorinated residue incinerated",
+      "unit": "t/t",
+      "value": 2.10980343504
+    },
+    {
+      "dataset": "incineration-of-chlorinated-edc-vcm-residues-with-hydrochloric-acid-recovery-3.2-t-h-of-residues",
+      "expression": "emission:PCDD-F / (feed:HE + feed:LE)",
+      "family": "waste-treatment",
+      "kpi": "cri-pcdd-f-to-air",
+      "reason": "Same factor as the reference (D-011): the dataset stores the emission rounded to six significant figures (2.41809e-9 kg/h for 3224.125 kg/h of residue), which puts the KPI about 3e-6 (relative) below the single reference value. Not a deviation of the design.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "GLO",
+          "technology": "hazardous waste incinerators with high-technology air pollution control (class 4)"
+        },
+        "id": "unep-toolkit-hwi-class-4",
+        "note": "The toolkit's emission factor to air for hazardous waste incineration, class 4 (high technology, plants meeting 0.1 ng TEQ/Nm3): 0.75 ug TEQ per t of waste, here in g/t. One value, not widened. The dataset applies this same factor (processes/chlorinated-residue- incineration-1 DESIGN.md D-011), so this is a check of its arithmetic, not an independent validation; the cross-check against the LVOC BREF median concentration is in D-011.",
+        "range": [
+          7.5e-07,
+          7.5e-07
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "UNEP (2013) Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs under Article 5 of the Stockholm Convention. Secretariat of the Stockholm Convention, Geneva",
+          "kind": "other",
+          "locator": "Part II, section 1 (waste incineration), Table II.1.4 (hazardous waste incineration), class 4, air",
+          "url": "http://toolkit.pops.int/Publish/Main/II_01_Waste.html"
+        }
+      },
+      "status": "explained",
+      "title": "PCDD/F (TEQ) to air per t of chlorinated residue incinerated",
+      "unit": "g/t",
+      "value": 7.49998836894e-07
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ethylene-dichloride",
+        "grade": null,
+        "inventory_key": "feed:LE",
+        "note": "feed:LE: light ends and vents of EDC purification, vapour, 2354 kg/h (67 wt% EDC, nitrogen, chloroethane, chloromethane, CCl4, VCM; node CL8 stream WS-LE), burden-free under the library's cut-off (D-002, D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "1-1-2-trichloroethane",
+        "grade": null,
+        "inventory_key": "feed:HE",
+        "note": "feed:HE: heavy ends of EDC purification, liquid, 870 kg/h (78 wt% 1,1,2-trichloroethane, the rest EDC; node CL8 stream WS-HE), burden-free under the library's cut-off (D-002, D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "feed:AIR: combustion air, free; its N2, O2 and argon leave with the flue gas",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "note": "feed:NG: pilot and support natural gas, 25 kg/h as a year average (ASSUMED, D-004), linked by mass to the shared natural-gas entry (no inventory_key, as waste-incineration-1)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:CAUS",
+        "note": "feed:CAUS: caustic soda 50 wt% for the scrubber, 10 % over the HCl and Cl2 it takes (D-008), linked kg for kg of solution to chlor-alkali-1's product NAOH",
+        "role": "reactant"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:QW",
+        "note": "feed:QW: quench water, evaporated into the gas (D-006)",
+        "role": "utility"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:AW",
+        "note": "feed:AW: absorber water, the water of the 30 wt% acid with what the gas brings (D-006)",
+        "role": "utility"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:SW",
+        "note": "feed:SW: scrubber make-up water, set by the bleed's 10 wt% salts (D-008)",
+        "role": "utility"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": "acid-30",
+        "inventory_key": "product:HCLAQ",
+        "note": "product:HCLAQ: hydrochloric acid 30 wt% HCl, 6.80 t/h, counted by mass of the acid (2.11 kg per kg of residue); the functional unit",
+        "role": "main-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "product:MPS: saturated MP steam at 1500 kPa(a) from the waste-heat boiler, 8.16 t/h (5.32 MW), allocated by exergy; no inventory_key (see the header)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "fossil CO2 of the residues and the pilot gas",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "emission:HCL",
+        "note": "HCl slip at the LVOC BREF median, 3 mg/Nm3 (D-007)",
+        "role": "emission"
+      },
+      {
+        "chemical": "chlorine",
+        "grade": null,
+        "inventory_key": "emission:CL2",
+        "note": "Cl2 slip at the LVOC BREF median, 1.2 mg/Nm3 (D-007)",
+        "role": "emission"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "emission:H2O",
+        "note": "water vapour in the flue gas",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "forced- and induced-draught fans, 122 kW; pumps not modelled (D-009)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "298/308 K (ASSUMED), the HCl absorber's heat of absorption, 3.89 MW (D-006)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The liquid heavy ends and the light-ends vent gas of EDC purification, at the rates and\ncompositions of node CL8 of the Port of Rotterdam dataset (Tan et al. 2024), burn in a\nrefractory-lined liquid/vent-gas incinerator on ambient air with a natural-gas pilot. The air is\nset so that the gas leaves the furnace at 1473 K (1200 C, 100 K above the 1100 C the Industrial\nEmissions Directive asks for waste of more than 1 % organic chlorine), which gives 9.6 % O2 dry.\nEvery organic burns out to CO2, water and HCl; the HCl/Cl2 split is the Deacon equilibrium at the\nfurnace exit (3.6 % of the chlorine as Cl2), taken as frozen on cooling. A fire-tube waste-heat\nboiler cools the gas to 773 K and raises 8.16 t/h of saturated steam at 1500 kPa(a); a water\nquench takes it to 339 K, through the PCDD/F de novo window (the time through it ASSUMED under\nabout 1 s, the quench not sized, D-006). A cooled\nfalling-film absorber with a tails tower takes 99.9 % of the HCl into 30 wt% hydrochloric acid\n(6.80 t/h); a caustic scrubber neutralises the remaining HCl and the chlorine, its bleed going to\nwastewater treatment, and an induced-draught fan sends the gas to the stack at the medians of\nthe LVOC BREF's combined EDC/VCM end-of-pipe data (Table 11.4).\n\nThe material balance is solved by cheme-as-code: conversion steps for the furnace, the Deacon\nequilibrium and the scrubber, component separators for the absorber and the scrubber's bleed.\nThe furnace's energy balance, the equilibrium, the boiler, the quench, the absorber and the\nscrubber's water are scripts/balance.py's. Per kg of acid: 0.474 kg of residue, 1.20 kg of MP\nsteam exported, 0.028 kg of 50 wt% caustic soda, 0.0037 kg of natural gas, 0.018 kWh of fan\npower, 0.95 kg of process water and 0.375 kg of fossil CO2. 96.3 % of the chlorine fed leaves\nin the acid. See DESIGN.md for every assumption and for where this design departs from node CL8.\n",
+  "design_basis": {
+    "assumptions": [
+      "Furnace exit 1473 K (1200 C): ASSUMED 100 K above the 1100 C for 2 s of IED Article 50(2) for waste above 1 % organic chlorine; the residence time is not modelled (D-004).",
+      "Organic destruction complete; the HCl/Cl2 split frozen at the Deacon equilibrium of the furnace exit: ASSUMED (D-005).",
+      "Waste-heat boiler exit 773 K, MP steam at 1500 kPa(a) from feed water at 378 K: ASSUMED (D-006).",
+      "Absorber: 99.9 % of the HCl into 30 wt% acid, gas out at 313 K saturated: ASSUMED (D-006).",
+      "Caustic scrubber: 10 % NaOH excess, 10 wt% salts in the bleed, isothermal: ASSUMED (D-008).",
+      "Stack: the LVOC BREF Table 11.4 medians (cited), not a design of the abatement (D-007).",
+      "The external tar and the dilute-acid import of node CL8 are left out: ASSUMED boundary (D-002)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Incineration of the chlorinated light and heavy ends of an EDC/VCM plant (3.2 t/h, node CL8 of the Port of Rotterdam dataset) at 1200 C with a waste-heat boiler (MP steam 1500 kPa(a)), quench, cooled HCl absorber to 30 wt% hydrochloric acid and caustic scrubber; concept stage (issue ChemE-as-Code/process-library#1486)",
+    "name": "Chlorinated residue incineration with HCl recovery",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [],
+    "region": "EU",
+    "unit_operations": [
+      "combustion",
+      "incineration",
+      "heat-exchange",
+      "absorption",
+      "scrubbing"
+    ]
+  },
+  "families": [
+    "waste-treatment",
+    "chlorinated-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "chlorinated-residue-incineration-1",
+  "issues": null,
+  "keywords": [
+    "chlorinated residues",
+    "heavy ends",
+    "light ends",
+    "EDC",
+    "VCM",
+    "1,1,2-trichloroethane",
+    "incineration",
+    "liquid injection incinerator",
+    "hydrogen chloride recovery",
+    "hydrochloric acid",
+    "HCl absorption",
+    "falling-film absorber",
+    "waste-heat boiler",
+    "quench",
+    "Deacon equilibrium",
+    "caustic scrubber",
+    "PCDD/F",
+    "Port of Rotterdam",
+    "chlorine recovery"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.158318,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "hydrogen-chloride",
+      "grade": "acid-30",
+      "label": "1 kg hydrochloric acid, 30 wt% HCl, by mass of solution",
+      "product": "HCLAQ",
+      "product_name": "Hydrochloric acid, 30 wt% HCl, by mass of solution",
+      "product_title": "Hydrochloric acid 30 wt% to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of 30 wt% hydrochloric acid recovered by incinerating the chlorinated light and heavy ends of an EDC/VCM plant (node CL8 of the Port of Rotterdam dataset) with a waste-heat boiler, an HCl absorber and a caustic scrubber, at the concept stage: which reagents, fuel, water and power the plant takes and which emissions and effluent it releases per kg of acid, with the exported MP steam as an exergy-allocated co-product, as the foreground for a study of chlorine recovery under the library's cut-off model (the residues arrive burden-free).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:HE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 0.054017,
+        "title": "Heavy ends of EDC purification (1,1,2-trichloroethane, EDC), liquid",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 0.146135,
+        "title": "Light ends and vents of EDC purification, vapour",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00155199,
+        "title": "Natural gas to the pilot and support burner (year average)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.23891,
+        "title": "Combustion and atomising air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:QW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.261385,
+        "title": "Process water to the quench",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0624229,
+        "title": "Process water to the absorber's tails tower",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0773634,
+        "title": "Process water to the caustic scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CAUS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0117595,
+        "title": "Caustic soda solution 50 wt% NaOH (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00758302,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:HCLAQ",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Hydrochloric acid 30 wt% to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.782724,
+        "title": "MP steam export 1500 kPa(a), saturated (waste-heat boiler)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.33741,
+        "title": "Cleaned flue gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:EFF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0938637,
+        "title": "Scrubber bleed (NaCl, NaOCl, NaOH in water) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.241521,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMBIENT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0108081,
+        "title": "Furnace wall loss to the surroundings",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0168535,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.91518e-14,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CL2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.21937e-06,
+        "title": "CL2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.72742e-06,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.158318,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:EC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "EC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:EDC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "EDC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0661749,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.04844e-06,
+        "title": "HCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MECL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MECL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.954923,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACLO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACLO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NMVOC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.37336e-07,
+        "title": "NMVOC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.65806e-05,
+        "title": "NO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.141093,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TCE",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TCE to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TECM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TECM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:VCM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "VCM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PCDD-F",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.50114e-13,
+        "title": "PCDD-F to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "unit": "kg CO2-eq",
+        "value": 0.158318
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "unit": "kg CO2-eq",
+        "value": 0.158318
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "unit": "kg CO2-eq",
+        "value": 0.158318
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 20,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.158318
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "98b080484f6a0dcefe2bb4e5f6272d59b6babb94"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library#1486: incineration of chlorinated organic residues with HCl recovery (this entry)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1486"
+    },
+    {
+      "title": "ChemE-as-Code/process-library#1887: Port of Rotterdam dataset (Tan et al. 2024) tracker",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1887"
+    },
+    {
+      "doi": "10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545",
+      "title": "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0 (node CL8, Chlorine recovery; NOTICE.md)"
+    },
+    {
+      "doi": "10.1007/s43615-024-00410-5",
+      "title": "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam. Circular Economy and Sustainability (the paper the dataset underlies)"
+    },
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H., Holbrook, S., Clenahan, I., López Carretero, A., Sanalan, T., Brinkmann, T., Roth, J., Zerger, B., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (sections 11.2.2.6, 11.4.1.3, 11.4.3.5, Tables 11.4 and 11.19, BAT 76 and 77)"
+    },
+    {
+      "doi": "10.2760/761437",
+      "title": "Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration. JRC Science for Policy Report EUR 29971 EN (section 2.5.8, the PCDD/F de novo window)"
+    },
+    {
+      "title": "Directive 2010/75/EU on industrial emissions (IED), Chapter IV, Article 50(2): 1100 C for two seconds for hazardous waste with more than 1 % halogenated organic substances, as chlorine",
+      "url": "https://eur-lex.europa.eu/eli/dir/2010/75/oj"
+    },
+    {
+      "title": "UNEP (2013) Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs under Article 5 of the Stockholm Convention, Part II, section 1.2 Hazardous waste incineration (emission factors by class)",
+      "url": "https://toolkit.pops.int/"
+    },
+    {
+      "doi": "10.6028/NBS.NSRDS.2",
+      "title": "Parker, V.B. (1965) Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards (heat of solution of HCl at infinite dilution)"
+    },
+    {
+      "title": "Szargut, J., Morris, D.R., Steward, F.R. (1988) Exergy Analysis of Thermal, Chemical and Metallurgical Processes. Hemisphere, New York (standard chemical exergies of the elements, reference environment model II)"
+    },
+    {
+      "title": "Bell, C. et al. chemicals 1.5.2 and thermo 0.6.1 (MIT licence): ideal-gas formation enthalpies, entropies and heat capacities",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "doi": "10.1021/ie4033999",
+      "title": "Bell, I.H., Wronski, J., Quoilin, S., Lemort, V. (2014) CoolProp 8.0.0 (IAPWS-95 for water and steam)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/chlorinated-residue-incineration-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "The light and heavy ends of an EDC/VCM plant (3.2 t/h, mostly 1,2-dichloroethane and 1,1,2-trichloroethane) burnt with air at 1200 C, the heat raised as MP steam, the HCl absorbed to 30 wt% hydrochloric acid and the rest scrubbed with caustic soda. Concept stage, balance solved by core, preliminary LCI per kg of acid with the steam allocated by exergy.",
+  "title": "Incineration of chlorinated EDC/VCM residues with hydrochloric acid recovery (3.2 t/h)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 9 steps within tolerance; cheme assess lca --balance closes C, H, O, N, Cl, Na and Ar). cheme process propagate solves the conversion steps R101, R102 and R201 and the component separators C101 and V201; their conversions and splits, the air, the process waters, the caustic, the gas temperatures and every energy stream come from scripts/balance.py (re-checked by the library's scripts/check_balance_scripts.py).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

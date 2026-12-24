@@ -1,0 +1,65 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:6900f53e94a8936439d739f4a5c429c086782c6bf9af065a8ada732028262b8e
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Gas data printed by `cheme chemistry thermo` (chemicals/thermo packages: Poling 5th ed., CRC,
+# ATcT). Sulfur and sulfuric acid are condensed phases here and carry no ideal-gas data: the
+# furnace and absorption energy is calculated outside core in scripts/balance.py with liquid
+# formation enthalpies (DESIGN.md D-006). H2SO4 is a molecular pseudo-component of the acid
+# (no dissociation): no property package of core covers aqueous acid (electrolytes
+# other than NaCl refused).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.064, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.1, unit: K}
+  - id: sulfur_trioxide
+    Label: Sulfur trioxide
+    CASRegistryNumber: 7446-11-9
+    MolecularFormula: SO3
+    MolecularWeight: {value: 80.063, unit: kg/kmol}
+  - id: sulfur_molten
+    Label: Sulfur (molten)
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.065, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.078, unit: kg/kmol}

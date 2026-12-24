@@ -1,0 +1,21 @@
+# pygas-hydrotreating-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>, generated from the flowsheet).
+#
+# Linked here: the make-up hydrogen to the Atlas producer hydrogen-1, the MP steam as heat
+# delivered (kWh) and the second-stage heater's fired heat as heat from natural gas (absorbed,
+# kWh, as hda-1 and btx-1). Electricity and cooling water are linked by the shared
+# lci/mappings.yaml. The raw pygas (feed:PYG) links the naphtha cracker ethylene-naphtha-1, which
+# makes this grade (DESIGN.md D-012), not ethylene-1's minor cut of an ethane cracker.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:PYG": {chemical: pyrolysis-gasoline, dataset: {path: processes/ethylene-naphtha-1/lca/dataset.yaml, product: "product:PYGAS"}, source: "the Atlas producer ethylene-naphtha-1, raw pyrolysis gasoline of a naphtha steam cracker, kg for kg; the cracker allocates by exergy. The compositions differ: the cracker models five lumps up to C8 (benzene 37 wt%), this feed is the Rotterdam node's (benzene 25 wt%, with C9+ and thiophene) (D-003, D-012)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1 (SMR with PSA, 99.9 mol% H2, 2850 kPa(a)), whose product stream S17 this feed takes (DESIGN.md D-006)", regional: {fixed: "grade: PSA hydrogen of 99.9 mol%, not reformer net gas or other grades of the slug"}}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the reboilers of C-101, C-102 and C-401 and the feed heater E-201 (Q1, Q3, Q9, Q5), counted as the heat it delivers (kWh), as btx-1 and hda-1 do (D-008)"}
+  "product:OFFGAS":
+    properties_reason: >-
+      The off-gas (stream S23: the purge of the second-stage hydrogen loop and the stabiliser
+      overhead) is about 86 mol% H2 with C4/C5 hydrocarbons and H2S, not a typical refinery fuel
+      gas: its hydrogen raises the LHV per kg (the study's 56 088 kJ/kg from the formation
+      enthalpies, scripts/balance.py, D-010) above the registry's 49 500 kJ/kg.
+  "feed:FUEL": {use: heat-natural-gas, source: "the second-stage heater H-301 (Q7), counted as the heat absorbed (kWh), as hda-1 and btx-1 count their fired heaters; fuel gas in practice, heat from natural gas as the background proxy with its combustion inside (D-008)"}

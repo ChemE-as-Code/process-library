@@ -1,0 +1,112 @@
+# Reactions of methanethiol-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1.
+# Heats of reaction from the ideal-gas formation enthalpies of process/materials.yaml at 298.15 K
+# (chemicals 1.5.2), except HS (molten sulfur, below). No rate law: both reactors are conversion
+# reactors.
+#
+# R-201 (methanol + H2S over a caesium tungstate on alumina catalyst, gas phase): MT, DMSF, DMEF
+# and CO2F are each keyed on methanol, so their conversions are the fractions of the reactor-inlet
+# methanol that end in methyl mercaptan, dimethyl sulfide, dimethyl ether and CO2; they add up to
+# the per-pass methanol conversion 0.95 (US 8,022,254 B2, Table 1, Example 5: 95.0 % conversion,
+# 93.7 % selectivity at 320 C and 9 bar). DMET (recycled dimethyl ether back to the mercaptan,
+# US 10,577,314 B2) and COSF (CO2 to COS) are keyed on the inlet DME and CO2 the gas loop
+# returns. The split of the by-products and the DMET and COSF conversions are ASSUMED (D-005).
+# DWSIM's conversion reactor takes one conversion per reaction on the inlet; reactions on one key
+# add up on its inlet flow.
+#
+# R-101 (hydrogen through molten sulfur, CoMo catalyst): HS keyed on sulfur, all the sulfur fed is
+# converted (the melt's excess is internal to the reactor: evaporated and refluxed, US 8,021,624
+# B2), hydrogen in a 0.2 % excess (D-004).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HS
+    title: Hydrogen sulfide from hydrogen and molten sulfur
+    equation: H2 + S(l) -> H2S
+    stoichiometry: {H2: -1.0, S: -1.0, H2S: 1.0}
+    phase: mixed
+    reversible: false
+    conversion: {key: S, value: 1.0, provenance: assumed, source: "D-004: the sulfur fed is all converted; US 8,021,624 B2 aims at a substantially complete reaction of the hydrogen with an excess of sulfur held in the melt and refluxed"}
+    heat_of_reaction:
+      value: -20600.0
+      provenance: given
+      source: "dHf H2S(g) -20.6 kJ/mol (CRC, chemicals 1.5.2) with S(rhombic) and H2(g) 0 at 298.15 K; the molten feed's heat of fusion (1.72 kJ/mol, chemicals 1.5.2 Hfus) not counted (D-004)"
+    catalyst: cobalt-molybdenum on a support, in tubes immersed in the sulfur melt
+    sources: ["US 8,021,624 B2 (Evonik Degussa, 2011): melt 300-450 C (preferably 350-360 C), 0.5-10 bar, CoMo catalyst, exothermic, heat of reaction used to evaporate sulfur, excess sulfur condensed and returned"]
+  - id: MT
+    title: Methyl mercaptan from methanol and hydrogen sulfide
+    equation: CH3OH + H2S -> CH3SH + H2O
+    stoichiometry: {MEOH: -1.0, H2S: -1.0, MESH: 1.0, H2O: 1.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: MEOH, value: 0.890, provenance: assumed, source: "D-005: 0.95 methanol conversion per pass x 0.937 selectivity to the mercaptan (US 8,022,254 B2, Table 1, Example 5, 320 C, 9 bar, GHSV 1300 1/h)"}
+    heat_of_reaction:
+      value: -43422.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-22900 - 241822 + 200700 + 20600 kJ/kmol)"
+    catalyst: caesium tungstate on alumina (about 25 wt%, US 5,852,219 A)
+    sources: ["US 8,022,254 B2 (Evonik Degussa, 2011), Table 1", "US 5,852,219 A (Degussa, 1998), Table 2", "US 5,866,721 A (Degussa, 1999): 1.8 mol H2S per mol methanol, 360 C, 10 bar"]
+  - id: DMSF
+    title: Dimethyl sulfide from methanol (overall, through the mercaptan)
+    equation: 2 CH3OH + H2S -> (CH3)2S + 2 H2O
+    stoichiometry: {MEOH: -2.0, H2S: -1.0, DMS: 1.0, H2O: 2.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: MEOH, value: 0.029, provenance: assumed, source: "D-005: part of the 6.3 % of the methanol converted that is not mercaptan (US 8,022,254 B2 Example 5); the split between DMS and DME is ASSUMED (both named as by-products in US 5,852,219 A and US 8,022,254 B2)"}
+    heat_of_reaction:
+      value: -99044.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-37400 - 2 x 241822 + 2 x 200700 + 20600 kJ/kmol)"
+    catalyst: caesium tungstate on alumina
+    sources: ["US 5,852,219 A: dimethyl sulfide and dimethyl ether in the product gas"]
+  - id: DMEF
+    title: Dimethyl ether from methanol
+    equation: 2 CH3OH -> (CH3)2O + H2O
+    stoichiometry: {MEOH: -2.0, DME: 1.0, H2O: 1.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: MEOH, value: 0.030, provenance: assumed, source: "D-005: the rest of the non-mercaptan conversion (US 8,022,254 B2 Example 5), ASSUMED split"}
+    heat_of_reaction:
+      value: -24442.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-184020 - 241822 + 2 x 200700 kJ/kmol)"
+    catalyst: caesium tungstate on alumina
+    sources: ["US 5,852,219 A; US 5,866,721 A: about 2.7 wt% DME in the reaction gas of its example"]
+  - id: CO2F
+    title: CO2 and hydrogen from methanol (decomposition, lumped)
+    equation: CH3OH + H2O -> CO2 + 3 H2
+    stoichiometry: {MEOH: -1.0, H2O: -1.0, CO2: 1.0, H2: 3.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: MEOH, value: 0.001, provenance: assumed, source: "D-005: the inert gases (H2, CO, CO2) US 5,866,721 A and US 5,852,219 A name, lumped as CO2 and H2; 0.1 % of the methanol, ASSUMED (no open figure)"}
+    heat_of_reaction:
+      value: 49048.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-393474 + 200700 + 241822 kJ/kmol)"
+    catalyst: caesium tungstate on alumina
+    sources: ["US 5,866,721 A: H2, CO, CO2 and N2 as inert gases, 2.5 wt% of its reaction gas"]
+  - id: DMET
+    title: Recycled dimethyl ether back to methyl mercaptan
+    equation: (CH3)2O + H2S -> CH3SH + CH3OH
+    stoichiometry: {DME: -1.0, H2S: -1.0, MESH: 1.0, MEOH: 1.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: DME, value: 0.5, provenance: assumed, source: "D-005: US 10,577,314 B2 states that recycled DME reacts with H2S to the mercaptan; 50 % of the inlet DME per pass ASSUMED (no open figure)"}
+    heat_of_reaction:
+      value: -18980.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-22900 - 200700 + 184020 + 20600 kJ/kmol)"
+    catalyst: caesium tungstate on alumina
+    sources: ["US 10,577,314 B2 (Novus International, 2020): recycled dimethyl ether and methanol also give methyl mercaptan with H2S"]
+  - id: COSF
+    title: Carbonyl sulfide from CO2 and H2S
+    equation: CO2 + H2S -> COS + H2O
+    stoichiometry: {CO2: -1.0, H2S: -1.0, COS: 1.0, H2O: 1.0}
+    phase: vapor
+    reversible: false
+    conversion: {key: CO2, value: 0.2, provenance: assumed, source: "D-005: COS forms from the loop's CO2 and H2S over the catalyst (US 7,569,731 B2 reports COS and CO2 as by-products over such catalysts); 20 % of the inlet CO2 per pass ASSUMED, a trace"}
+    heat_of_reaction:
+      value: 30252.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-142000 - 241822 + 393474 + 20600 kJ/kmol)"
+    catalyst: caesium tungstate on alumina
+    sources: ["US 7,569,731 B2 (Degussa, 2009), Tables 4-5 (CO/H2S feeds): COS and CO2 as by-products"]

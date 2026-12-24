@@ -1,0 +1,86 @@
+# Reactions of ethyleneamines-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: R101 is a conversion step given by its selectivities (`selectivity:` in
+# process/flowsheet.yaml), not by kinetics. Monoethanolamine (MEA) is aminated with ammonia
+# over a supported nickel catalyst with hydrogen: the metal dehydrogenates the alcohol to an
+# aldehyde, which condenses with ammonia or an amine to an imine that is hydrogenated back
+# (RSC Advances 2018, 8, 8152, SRC-3). Hydrogen is borrowed and returned, so no reaction
+# consumes it; it keeps the catalyst reduced and active (SRC-1, SRC-2). Every reaction
+# releases water; ammonia enters the linear amines and leaves the cyclic ones.
+#
+# The split: Union Carbide's US 5 750 790 A (SRC-1), Example 41 (catalyst N, nickel-rhenium on
+# a transitional alumina, one of the inventive catalysts), 170 C, 1814 psig, NH3:MEA 10 mol/mol,
+# MEA conversion 44.08 %, gives the crude amines as 70.86 wt% EDA, 5.73 PIP, 10.50 DETA, 9.61
+# AEEA, 0.68 AEP, 0.28 HEP, 1.10 TETA and 1.23 others (carried as TETA, D-004). Taken as the
+# composition of the amines formed (ammonia, water and MEA not counted), per 100 kg of amines
+# that is 1.17903 kmol EDA, 0.06652 PIP, 0.10177 DETA, 0.09227 AEEA, 0.00526 AEP, 0.00215 HEP
+# and 0.01593 TETA, which take 1.77020 kmol of MEA (1, 2, 2, 2, 3, 3 and 3 per mol); the
+# selectivities per kmol of MEA converted are therefore those in R101 (scripts/balance.py
+# prints the arithmetic). The extents are the products formed.
+#
+# Heats of reaction: ideal-gas basis at 298.15 K (the bed is a single dense supercritical or
+# vapour phase, SRC-2: the bed kept free of liquid), J/mol, negative = exothermic, from the
+# ideal-gas formation enthalpies as the `chemicals` 1.5.2 package gives them (SRC-8: ATcT for
+# ammonia and water, API TDB for MEA, CRC for EDA, the NIST WebBook for PIP, Yaws-type
+# collection values for DETA, AEEA, AEP and TETA, a Joback group estimate for HEP, the least
+# certain), kJ/mol: NH3 -45.558, H2O -241.822, MEA -210.18, EDA -18.0, PIP 24.30, DETA -5.86,
+# AEEA -191.0, AEP 25.1, HEP -133.24, TETA 3.35. The reactions are mildly exothermic; R101 is
+# adiabatic and scripts/balance.py gives its temperature rise (D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R1
+    title: MEA and ammonia to ethylenediamine
+    equation: HOCH2CH2NH2 + NH3 -> H2NCH2CH2NH2 + H2O
+    stoichiometry: {MEA: -1, NH3: -1, EDA: 1, H2O: 1}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina, hydrogen present (SRC-1)
+    heat_of_reaction: {value: -4084, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples", "Ma et al., RSC Advances 2018, 8, 8152 (reaction network)"]
+  - id: R2
+    title: Two MEA to aminoethylethanolamine (AEEA)
+    equation: 2 HOCH2CH2NH2 -> HOCH2CH2NHCH2CH2NH2 + H2O
+    stoichiometry: {MEA: -2, AEEA: 1, H2O: 1}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -12460, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples"]
+  - id: R3
+    title: Two MEA to piperazine (ring closure, via AEEA)
+    equation: 2 HOCH2CH2NH2 -> C4H10N2 + 2 H2O
+    stoichiometry: {MEA: -2, PIP: 1, H2O: 2}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -38980, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples", "Ma et al., RSC Advances 2018, 8, 8152 (PIP mainly from AEEA)"]
+  - id: R4
+    title: Two MEA and ammonia to diethylenetriamine (DETA)
+    equation: 2 HOCH2CH2NH2 + NH3 -> H2NCH2CH2NHCH2CH2NH2 + 2 H2O
+    stoichiometry: {MEA: -2, NH3: -1, DETA: 1, H2O: 2}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -23585, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples"]
+  - id: R5
+    title: Three MEA to aminoethylpiperazine (AEP)
+    equation: 3 HOCH2CH2NH2 -> C6H15N3 + 3 H2O
+    stoichiometry: {MEA: -3, AEP: 1, H2O: 3}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -69826, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples"]
+  - id: R6
+    title: Three MEA to hydroxyethylpiperazine (HEP)
+    equation: 3 HOCH2CH2NH2 -> C6H14N2O + NH3 + 2 H2O
+    stoichiometry: {MEA: -3, HEP: 1, NH3: 1, H2O: 2}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -31902, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8); HEP's by Joback groups"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples"]
+  - id: R7
+    title: Three MEA and ammonia to triethylenetetramine (TETA, and the heavier amines)
+    equation: 3 HOCH2CH2NH2 + NH3 -> H2N(CH2CH2NH)2CH2CH2NH2 + 3 H2O
+    stoichiometry: {MEA: -3, NH3: -1, TETA: 1, H2O: 3}
+    phase: vapor
+    catalyst: nickel-rhenium on alumina (SRC-1)
+    heat_of_reaction: {value: -46018, temperature: 298.15, provenance: calculated, source: "header: ideal-gas formation enthalpies of chemicals 1.5.2 (SRC-8)"}
+    sources: ["US 5 750 790 A (Union Carbide, 1998), examples"]

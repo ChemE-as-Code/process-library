@@ -1,0 +1,89 @@
+# Process Atlas manifest of linear-alkylbenzene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: linear-alkylbenzene-1
+title: Linear alkylbenzene by n-paraffin dehydrogenation and solid-acid benzene alkylation (100 kt/a, concept)
+summary: >-
+  Purchased C10-C13 n-paraffins dehydrogenated on platinum-tin with hydrogen recycle
+  (Pacol-type), diolefins hydrogenated (DeFine-type), aromatics adsorbed (PEP-type), and the
+  olefins alkylating benzene on a fluorided silica-alumina (Detal-type); benzene, paraffin and
+  LAB columns. Concept stage, sourced conversions, assumed separations, preliminary LCI.
+description: |
+  The boundary is purchased n-paraffins and benzene (DESIGN.md D-001): the dehydrogenation
+  converts only about 12 % of the paraffin per pass, so it and the alkylation form one loop
+  through the paraffin recycle, and the dilute olefin stream between them is not a traded
+  product. Paraffins and benzene are fed; LAB, heavy alkylate, a hydrogen-rich net gas, light
+  ends and rejected aromatics leave.
+
+  The C10-C13 cut is represented by C12 surrogates (n-dodecane, dodecene, 1-phenyldodecane). The
+  dehydrogenation runs at 485 C with 11.6 % conversion and 94.1 % mono-olefin selectivity (an
+  industrial run, He et al. 2015) and 6 mol hydrogen per mol hydrocarbon; the alkylation at
+  135 C with 20 mol benzene per mol olefin and 0.915 mol LAB per mol olefin (US 5 196 574 A). Core
+  solves the mass balance (three tears, two design specifications); temperatures and duties come
+  from an independent balance script. Per t LAB: 0.784 t paraffin and 0.333 t benzene, against
+  0.78 and 0.33 in an open review of Detal plants. The HF variant is not modelled.
+families: [aromatics]
+keywords: [linear alkylbenzene, LAB, detergent alkylate, n-paraffins, dehydrogenation, Pacol, DeFine, PEP, Detal, solid acid, fluorided silica-alumina, benzene alkylation, heavy alkylate]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, heat-exchange, compression, adsorption, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances on every block and step (cheme
+    validate, cheme process streams; overall 13 958 kg/h in and out). The three reactors are
+    conversion reactors with sourced per-pass conversions and selectivities (EP 0 589 511 B1,
+    He et al. 2015, US 5 196 574 A) and ASSUMED by-product splits; the separators are component
+    splits with ASSUMED recoveries. Energy closure is not evaluable in core (no property package
+    for these hydrocarbons with hydrogen); scripts/lab_balance.py closes it on ideal-gas and
+    thermo liquid data within 0.22 % and reproduces core's mass balance (balance-output contract
+    checked). C12 surrogates: product quality (linearity, 2-phenyl content) is not modelled.
+    Preliminary cradle-to-gate LCI, foreground only, the n-paraffins and benzene gaps. Not
+    reviewed.
+chemistry:
+  inputs:
+    - {chemical: n-paraffins-c10-c13, role: feedstock, inventory_key: "feed:PAR", note: "Purchased linear paraffins C10-C13, modelled as n-dodecane, 0.784 kg per kg LAB"}
+    - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Benzene, 0.333 kg per kg LAB (e.g. from hda-1 or btx-1, not chosen)"}
+  outputs:
+    - {chemical: linear-alkylbenzene, role: main-product, inventory_key: "product:LAB", note: "LAB (1-phenyldodecane surrogate) to storage"}
+    - {chemical: heavy-alkylate, role: co-product, inventory_key: "product:HEAVY", note: "Dialkylbenzenes with about 2.5 wt% LAB, 0.080 kg per kg LAB"}
+    - {chemical: hydrogen, role: co-product, inventory_key: "product:NETGAS", note: "Net hydrogen-rich gas, 99 mol% H2 with light ends, 0.0113 kg per kg LAB"}
+    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:LIGHTS", note: "Stripper light ends (H2, C3 light ends, benzene slip) to the site fuel gas"}
+    # No inventory_key: no registry entry fits a C12 alkylaromatic extract; the exchange is
+    # product:AROX (rejected aromatics to fuel, 0.019 kg per kg LAB, D-009).
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Recycle gas compressor and feed pumps"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg), as acetic-anhydride-1 (feed:LPS and feed:MPS).
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a) (feed:LPS) and MP steam 1500 kPa(a) (feed:MPS), in kWh of heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED)"}
+basis:
+  capacity: "100 kt/a linear alkylbenzene, 12.5 t/h (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Condea Augusta (1997) Improved process for producing linear alkylbenzenes, EP 0 589 511 B1 (dehydrogenation, selective hydrogenation, heavy alkylate)", url: "https://patents.google.com/patent/EP0589511B1/en"}
+  - {title: "UOP (Kocal, J.A.) (1993) Detergent alkylation process using a fluorided silica-alumina, US 5 196 574 A", url: "https://patents.google.com/patent/US5196574A/en"}
+  - {title: "He, S. et al. (2015) Industrial development of long chain paraffin (n-C10-C13) dehydrogenation on Pt-Sn-K-Mg/Al2O3, Chemical Engineering Journal (abstract read)", doi: 10.1016/j.cej.2015.04.050}
+  - {title: "Monsanto (Dyroff, D.R.) (1994) Process for dehydrogenation of paraffin, US 5 324 880 A", url: "https://patents.google.com/patent/US5324880A/en"}
+  - {title: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559", doi: 10.1134/S1070427221110094}
+  - {title: "Sasol Technology (2010) Production of linear alkyl benzene, US 7 737 312 B2", url: "https://patents.google.com/patent/US7737312B2/en"}
+# source: none: the purchased n-paraffins and benzene are gaps, so no footprint is claimed
+# (D-015; the cumene-1 and hda-1 precedent). Back to auto once linked.
+lca:
+  source: none
+  notes: "Foreground LCI only (lca/dataset.yaml, per kg LAB by energy allocation), n-paraffins and benzene unlinked (D-015): no impact result."
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/linear-alkylbenzene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

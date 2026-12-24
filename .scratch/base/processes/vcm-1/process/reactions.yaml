@@ -1,0 +1,149 @@
+# Reactions of vcm-1 (DESIGN.md D-004, D-005). Schema: `cheme schema process-reactions`.
+# Model basis: conversion and selectivity specifications per step (`selectivity:` in
+# process/flowsheet.yaml), not kinetics. Heats of reaction: the LVOC BREF's values (SRC-1, section
+# 11.2.2) for the three main reactions; R-101's, R-201's and R-401's duties are written by `cheme
+# process propagate` on the elements basis from the ideal-gas data of process/materials.yaml,
+# which give -182.7, -240.1 and +60.0 kJ/mol (materials header, D-005). Negative = exothermic,
+# J/mol. The combustion and neutralisation reactions are used where no duty is written (the
+# fireboxes, the incinerator, the neutralisers); their heats are the ideal-gas data's.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- direct chlorination (R-101)
+  - id: DCL
+    title: Direct chlorination of ethylene to EDC (FeCl3 in boiling EDC)
+    equation: C2H4 + Cl2 -> C2H4Cl2
+    stoichiometry: {C2H4: -1, CL2: -1, EDC: 1}
+    phase: liquid
+    catalyst: ferric chloride dissolved in the EDC (SRC-1, 11.2.2.1)
+    heat_of_reaction: {value: -180000, provenance: given, source: "LVOC BREF (SRC-1) section 11.2.2: -180 kJ/mol"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, section 11.2.2 and 11.2.2.1"]
+  - id: DCS
+    title: Substitution chlorination of EDC to 1,1,2-trichloroethane (by-product of direct chlorination)
+    equation: C2H4Cl2 + Cl2 -> C2H3Cl3 + HCl
+    stoichiometry: {EDC: -1, CL2: -1, TCE: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -113400, provenance: calculated, source: "the ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2): -151.3 - 92.173 + 130.09 kJ/mol"}
+    sources: ["Falcke et al. (2017) LVOC BREF, section 11.2.2.1 (1,1,2-trichloroethane the main by-product, by substitution) and 11.3.3"]
+  # ---------------------------------------------------------------- oxychlorination (R-201)
+  - id: OXC
+    title: Oxychlorination of ethylene to EDC (CuCl2 on alumina, fixed bed)
+    equation: C2H4 + 2 HCl + 0.5 O2 -> C2H4Cl2 + H2O
+    stoichiometry: {C2H4: -1, HCL: -2, O2: -0.5, EDC: 1, H2O: 1}
+    phase: vapor
+    catalyst: copper chloride (with potassium) on alumina (SRC-2)
+    conversion: {key: HCL, value: 0.9813371, provenance: given, source: "US 6 180 841 B1 (SRC-2) Example 3, D-004: HCl conversion 99.0 %; per ethylene converted 99.12 % EDC, 0.13 % COx (as CO2), 0.25 % ethyl chloride, 0.10 % chloral, 0.40 % other impurities (as 1,1,2-trichloroethane): the share of the inlet HCl that this reaction takes, 0.99 x 2 x 0.9912 / 1.9999"}
+    heat_of_reaction: {value: -239000, provenance: given, source: "LVOC BREF (SRC-1) section 11.2.2: -239 kJ/mol"}
+    sources: ["Falcke et al. (2017) LVOC BREF, section 11.2.2 and 11.2.2.2", "US 6 180 841 B1 (EVC Technology, 1994), Examples"]
+  - id: ETC
+    title: Hydrochlorination of ethylene to chloroethane (by-product of oxychlorination)
+    equation: C2H4 + HCl -> C2H5Cl
+    stoichiometry: {C2H4: -1, HCL: -1, ETCL: 1}
+    phase: vapor
+    conversion: {key: HCL, value: 0.0012376, provenance: given, source: "US 6 180 841 B1 (SRC-2) Example 3, D-004: HCl conversion 99.0 %; per ethylene converted 99.12 % EDC, 0.13 % COx (as CO2), 0.25 % ethyl chloride, 0.10 % chloral, 0.40 % other impurities (as 1,1,2-trichloroethane): 0.99 x 0.0025 / 1.9999"}
+    heat_of_reaction: {value: -71627, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -111.24 - 52.56 + 92.173 kJ/mol"}
+    sources: ["Falcke et al. (2017) LVOC BREF, section 11.3.3 (monochloroethane by direct HCl addition to ethylene)", "US 6 180 841 B1, Examples (selectivity to ethyl chloride)"]
+  - id: CHL
+    title: Chloral formation (by-product of oxychlorination)
+    equation: C2H4 + 3 HCl + 2 O2 -> C2HCl3O + 3 H2O
+    stoichiometry: {C2H4: -1, HCL: -3, O2: -2, CHLR: 1, H2O: 3}
+    phase: vapor
+    conversion: {key: HCL, value: 0.0014850, provenance: given, source: "US 6 180 841 B1 (SRC-2) Example 3, D-004: HCl conversion 99.0 %; per ethylene converted 99.12 % EDC, 0.13 % COx (as CO2), 0.25 % ethyl chloride, 0.10 % chloral, 0.40 % other impurities (as 1,1,2-trichloroethane): 0.99 x 3 x 0.0010 / 1.9999"}
+    heat_of_reaction: {value: -697107, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -196.6 - 3 x 241.822 - 52.56 + 3 x 92.173 kJ/mol"}
+    sources: ["US 6 180 841 B1, Examples (selectivity to chloral)", "Falcke et al. (2017) LVOC BREF, section 11.2.2.2 (chloral in the water phase)"]
+  - id: OTCE
+    title: Heavy chlorinated by-products of oxychlorination, as 1,1,2-trichloroethane
+    equation: C2H4 + 3 HCl + O2 -> C2H3Cl3 + 2 H2O
+    stoichiometry: {C2H4: -1, HCL: -3, O2: -1, TCE: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: HCL, value: 0.0059403, provenance: given, source: "US 6 180 841 B1 (SRC-2) Example 3, D-004: HCl conversion 99.0 %; per ethylene converted 99.12 % EDC, 0.13 % COx (as CO2), 0.25 % ethyl chloride, 0.10 % chloral, 0.40 % other impurities (as 1,1,2-trichloroethane): 0.99 x 3 x 0.0040 / 1.9999"}
+    heat_of_reaction: {value: -411985, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -151.3 - 2 x 241.822 - 52.56 + 3 x 92.173 kJ/mol"}
+    sources: ["US 6 180 841 B1, Examples (selectivity to 'impurities', lumped here as 1,1,2-trichloroethane, D-004)", "Falcke et al. (2017) LVOC BREF, section 11.3.3"]
+  - id: OCMB
+    title: Deep oxidation of ethylene in oxychlorination (COx, taken as CO2)
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.00022478, provenance: given, source: "US 6 180 841 B1 (SRC-2) Example 3, D-004: HCl conversion 99.0 %; per ethylene converted 99.12 % EDC, 0.13 % COx (as CO2), 0.25 % ethyl chloride, 0.10 % chloral, 0.40 % other impurities (as 1,1,2-trichloroethane): 0.99 x 0.0013 / 1.9999 mol ethylene burnt per mol of inlet HCl, over the 2.863 mol ethylene per mol HCl at the inlet (the spec oxy-ethylene)"}
+    heat_of_reaction: {value: -1323152, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["US 6 180 841 B1, Examples (selectivity to COx)", "Falcke et al. (2017) LVOC BREF, section 11.3.3"]
+  # ---------------------------------------------------------------- EDC cracking (R-401)
+  - id: CRK
+    title: Thermal dehydrochlorination of EDC to vinyl chloride
+    equation: C2H4Cl2 -> C2H3Cl + HCl
+    stoichiometry: {EDC: -1, VCM: 1, HCL: 1}
+    phase: vapor
+    conversion: {key: EDC, value: 0.5445, provenance: assumed, source: "D-005: 55 % of the EDC per pass (LVOC BREF 11.2.2.4: 50-65 %), 99 % of it to VCM (BREF: yields of 95-99 %): 0.55 x 0.99"}
+    heat_of_reaction: {value: 60017, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (ATcT): 22.1 - 92.173 + 130.09 kJ/mol at 298.15 K; the LVOC BREF (SRC-1, 11.2.2) states +71 kJ/mol, older compilations' vinyl chloride (D-005)"}
+    sources: ["Falcke et al. (2017) LVOC BREF, section 11.2.2 and 11.2.2.4"]
+  - id: CRKB
+    title: Cracking by-products (acetylene, chloroprene, benzene, coke and the like), as chloroprene
+    equation: 2 C2H4Cl2 -> C4H5Cl + 3 HCl
+    stoichiometry: {EDC: -2, CLP: 1, HCL: 3}
+    phase: vapor
+    conversion: {key: EDC, value: 0.0055, provenance: assumed, source: "D-005: the other 1 % of the EDC converted, as chloroprene and HCl (the model compound of the by-products, D-004): 0.55 x 0.01"}
+    heat_of_reaction: {value: -35239, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -18.9 - 3 x 92.173 + 2 x 130.09 kJ/mol"}
+    sources: ["Falcke et al. (2017) LVOC BREF, section 11.2.2.3 and 11.2.2.4 (chlorobutadiene among the light ends; VCM yields of 95-99 %)"]
+  # ---------------------------------------------------------------- combustion (F-401 firebox, X-501 incinerator)
+  - id: COMB_CH4
+    title: Combustion of methane (natural gas)
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "complete combustion (D-008, D-010)"}
+  - id: COMB_C2H4
+    title: Combustion of ethylene
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "complete combustion in the incinerator (D-010)"}
+  - id: COMB_C2H6
+    title: Combustion of ethane
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "complete combustion in the incinerator (D-010)"}
+  - id: COMB_EDC
+    title: Incineration of EDC
+    equation: C2H4Cl2 + 2.5 O2 -> 2 CO2 + H2O + 2 HCl
+    stoichiometry: {EDC: -1, O2: -2.5, CO2: 2, H2O: 1, HCL: 2}
+    phase: vapor
+    conversion: {key: EDC, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator, the chlorine as HCl (Cl2 by the Deacon equilibrium not modelled, D-010)"}
+  - id: COMB_VCM
+    title: Incineration of vinyl chloride
+    equation: C2H3Cl + 2.5 O2 -> 2 CO2 + H2O + HCl
+    stoichiometry: {VCM: -1, O2: -2.5, CO2: 2, H2O: 1, HCL: 1}
+    phase: vapor
+    conversion: {key: VCM, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator (D-010)"}
+  - id: COMB_TCE
+    title: Incineration of 1,1,2-trichloroethane
+    equation: C2H3Cl3 + 2 O2 -> 2 CO2 + 3 HCl
+    stoichiometry: {TCE: -1, O2: -2, CO2: 2, HCL: 3}
+    phase: vapor
+    conversion: {key: TCE, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator (D-010)"}
+  - id: COMB_ETCL
+    title: Incineration of chloroethane
+    equation: C2H5Cl + 3 O2 -> 2 CO2 + 2 H2O + HCl
+    stoichiometry: {ETCL: -1, O2: -3, CO2: 2, H2O: 2, HCL: 1}
+    phase: vapor
+    conversion: {key: ETCL, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator (D-010)"}
+  - id: COMB_CHLR
+    title: Incineration of chloral
+    equation: C2HCl3O + O2 + H2O -> 2 CO2 + 3 HCl
+    stoichiometry: {CHLR: -1, O2: -1, H2O: -1, CO2: 2, HCL: 3}
+    phase: vapor
+    conversion: {key: CHLR, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator, the chlorine as HCl (D-010)"}
+  - id: COMB_CLP
+    title: Incineration of chloroprene
+    equation: C4H5Cl + 5 O2 -> 4 CO2 + 2 H2O + HCl
+    stoichiometry: {CLP: -1, O2: -5, CO2: 4, H2O: 2, HCL: 1}
+    phase: vapor
+    conversion: {key: CLP, value: 1.0, provenance: assumed, source: "complete destruction in the incinerator (D-010)"}
+  # ---------------------------------------------------------------- neutralisation (R-202, R-501)
+  - id: NEUT
+    title: Neutralisation of hydrochloric acid with caustic soda
+    equation: HCl + NaOH -> NaCl + H2O
+    stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HCL, value: 1.0, provenance: assumed, source: "D-010: caustic dosed in 5 % excess, all HCl taken up"}
+    heat_of_reaction: {value: -55815, provenance: given, source: "CODATA Key Values (Cox, Wagman and Medvedev 1989): H+(aq) + OH-(aq) -> H2O(l), -55.8 kJ/mol, as processes/demineralised-water-1 (no duty written for these steps)"}

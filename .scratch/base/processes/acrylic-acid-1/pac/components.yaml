@@ -1,0 +1,91 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:3c410f4a08b5e01c622c8646de95af6458bfb294da8f7884e2d7da733318da6f
+#
+# The header of process/materials.yaml:
+# Components and templates of acrylic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data printed by `cheme chemistry thermo NAME --fit 298.15,1000` (chemicals 1.5.2 and
+# thermo 0.6.1, the method of each value named in its source; single values with their source,
+# not open data, library ADR 0037). The reactors' duties (cheme process propagate) use them.
+# 4-Methoxyphenol (MEHQ) has no ideal-gas heat capacity in thermo over 298-1000 K: it is dosed
+# into the cold product only, where no energy balance needs it. Air is dry air with its argon
+# and CO2 lumped into N2 (DESIGN.md D-004). Normal boiling points from the same packages
+# (acrylic acid also Arkema's data sheet: 141 C), melting points where they matter.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propylene
+    Label: Propylene
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.080, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.46, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.096, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: acrolein
+    Label: Acrolein
+    CASRegistryNumber: 107-02-8
+    MolecularFormula: C3H4O
+    MolecularWeight: {value: 56.063, unit: kg/kmol}
+    NormalBoilingPoint: {value: 325.84, unit: K}
+  - id: acrylic_acid
+    Label: Acrylic acid
+    CASRegistryNumber: 79-10-7
+    MolecularFormula: C3H4O2
+    MolecularWeight: {value: 72.063, unit: kg/kmol}
+    NormalBoilingPoint: {value: 414.15, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.138, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: hydroquinone
+    Label: Hydroquinone
+    CASRegistryNumber: 123-31-9
+    MolecularFormula: C6H6O2
+    MolecularWeight: {value: 110.11, unit: kg/kmol}
+  - id: mehq
+    Label: 4-Methoxyphenol (MEHQ)
+    CASRegistryNumber: 150-76-5
+    MolecularFormula: C7H8O2
+    MolecularWeight: {value: 124.14, unit: kg/kmol}

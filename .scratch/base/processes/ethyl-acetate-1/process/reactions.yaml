@@ -1,0 +1,36 @@
+# Reactions of ethyl-acetate-1 (DESIGN.md D-004). Schema cheme/reactions/v1.
+# The heat of reaction is from the ideal-gas formation enthalpies of process/materials.yaml at
+# 298.15 K (chemicals 1.5.2); the liquid-phase heat is far smaller (the reaction is nearly
+# thermoneutral in the liquid), and DWSIM takes its own liquid enthalpies for the duty
+# (DESIGN.md D-006, L-3).
+#
+# ES is the net reaction of the resin-catalysed esterification. It is an equilibrium (K about 3.5
+# at 363 K on mole fractions, the equilibrium constant below): a closed reactor of the stoichiometric
+# mixture reaches about 65 % conversion. The plant of D-001 is a reactive distillation column
+# (Type II of Lai et al. 2007), where the water leaves with the overhead and the acid is used up
+# in the reaction zone, below 100 ppm in the product. DWSIM has no reactive column, so the
+# reaction zone R-101 is a conversion step ahead of a non-reactive column and the conversion is the
+# column's, not the reactor's (D-004, L-1).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ES
+    title: Ethyl acetate from acetic acid and ethanol
+    equation: CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O
+    stoichiometry: {HAC: -1.0, ETOH: -1.0, EAC: 1.0, H2O: 1.0}
+    phase: liquid
+    reversible: true
+    conversion: {key: HAC, value: 0.9995, provenance: assumed, source: "D-004: the acid is used up in the reaction zone of the reactive column (Lai et al. 2007 specify below 100 ppm acid in the product); a reactor alone would stop at the equilibrium"}
+    equilibrium_constant:
+      basis: mole_fraction
+      a: -4.6755
+      b: 2153.0
+      provenance: given
+      source: "Lai et al. (2007) Table 3: k1 and k-1 of the pseudo-homogeneous model (Purolite CT179), ln K = ln(k1/k-1) = ln(4.24e3/4.55e5) + 17900/(8.314 T); K = 3.50 at 363 K. Documentation of the equilibrium limit; DWSIM's conversion reactor does not use it"
+      temperature_range: [333.15, 383.15]
+    heat_of_reaction:
+      value: -18650.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-443600 - 241822 + 432200 + 234570 kJ/kmol); not the liquid-phase heat (L-3)"
+    catalyst: strongly acidic sulfonic ion-exchange resin (Purolite CT179, Lai et al. 2007; Amberlyst 15 and A-16 named in US 6,768,021 B2)
+    sources: ["Lai et al. (2007) Chem. Eng. Sci. 62, 878-898, Table 3 (kinetics and K) and Table 4 (steady-state design)", "US 6,768,021 B2 (Celanese, 2004): reaction zone 70 to 145 C, atmospheric to 3 atm, acid and alcohol fed about equimolar"]

@@ -1,0 +1,18 @@
+# bromomethane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The methanol and the 48 wt-% hydrobromic acid link their Atlas producers explicitly
+# (DESIGN.md D-003, D-011): methanol-1 and hydrogen-bromide-1. The steam is counted as heat
+# delivered (kWh, Q1 and Q4), not by mass: without the override below the utility slug `steam`
+# (kg) would apply and the build refuses the unit mismatch. The power, cooling water, wastewater
+# and sulfuric acid link the shared entries by their registry slugs (process.yaml `chemistry:`).
+# The spent sulfuric acid is an output: it goes to the cut-off exclusion, never to the acid supply
+# (ADR 0042, D-015).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the still and the stripper reboiler, counted as heat delivered (kWh, condensate returned) (D-010)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol, the methanol this plant takes (D-003)"}
+  "feed:HBRAC": {dataset: {path: processes/hydrogen-bromide-1/lca/dataset.yaml, product: "product:HBRACID"}, source: "the Atlas producer hydrogen-bromide-1, 48 wt-% hydrobromic acid, which this feed names, per kg of acid (D-003)"}
+  "product:SPENT": {use: spent-sulfuric-acid, source: "spent 90 wt% acid with 0.56 wt% dimethyl ether to regeneration (the first route named): cut-off at the point of re-use, no credit (ADR 0054). The alternative the dataset names, neutralisation, would be a treatment and is not counted (D-015)"}

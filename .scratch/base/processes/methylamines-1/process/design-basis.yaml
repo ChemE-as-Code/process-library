@@ -1,0 +1,48 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Methylamines (MMA, DMA, TMA) from methanol and ammonia, issues ChemE-as-Code/process-library
+# #171 (methylamine) and #166 (dimethylamine) as one co-production plant (DESIGN.md D-001).
+# Methanol and ammonia are boundary feeds (made by methanol-1 and ammonia-1 in this library).
+# Values marked ASSUMED are engineering choices of this concept study, not client, licensor or
+# literature data; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Net anhydrous methylamines to storage (MMA + DMA + TMA)
+  product: {value: 8000, unit: kg/h, provenance: assumed}              # ASSUMED (D-002): 2.0 t/h MMA + 4.4 t/h DMA + 1.6 t/h TMA
+  product_t_per_a: 64000              # = 8000 kg/h x 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED
+  product_slate_wt: {MMA: {value: 25, unit: "%", provenance: assumed}, DMA: {value: 55, unit: "%", provenance: assumed}, TMA: {value: 20, unit: "%", provenance: assumed}}   # ASSUMED (D-002): DMA-led market; set by the recycle of MMA and TMA
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
+feeds:
+  - name: Methanol (boundary feed, e.g. methanol-1 Grade AA)
+    source_of_values: "ASSUMED pure methanol (D-003); Grade AA allows 0.10 wt% water, not modelled"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
+    flow: stoichiometric, set by the product slate (stream S1 of process/flowsheet.yaml)
+  - name: Anhydrous liquid ammonia (boundary feed, e.g. ammonia-1)
+    source_of_values: ASSUMED pure ammonia (D-003)
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: stoichiometric, set by the product slate (stream S2)
+products:
+  - name: Anhydrous monomethylamine, dimethylamine and trimethylamine (liquefied, to pressurised storage)
+    purity: "pure in the model (sharp splits, D-008); commercial anhydrous grades (typically >= 99 wt%) and the 40 wt% aqueous solutions are made downstream of the boundary and not modelled"
+    delivery: {battery_limit: product storage (outside the boundary)}
+  - name: Process wastewater (reaction water)
+    use: "to biological wastewater treatment (outside the boundary); 100 ppm(wt) methanol ASSUMED (D-008), amines and caustic not modelled"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "feed vaporiser, C-101 and C-103 reboilers", note: ASSUMED level (D-009)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "C-102, C-104 and C-105 reboilers", note: ASSUMED level (D-009)}
+  - {name: Electric power, use: feed and recycle pumps, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Converter: adiabatic fixed bed of amorphous silica-alumina, inlet 625 K / 2200 kPa(a), outlet 713 K / 2000 kPa(a); window 350-450 C and 150-350 psig from US 3,387,032 A and US 4,283,254 A (D-004)."
+  - "Converter outlet at the ideal-gas equilibrium of the three methylations at the outlet temperature, ATcT/CRC/Poling data; a model basis, not kinetics (D-005). Checked against the published equilibrium at 400 C, N/C 2.0 (US 4,485,261 A): TMA under-predicted (0.37 vs 0.43 among the amines on a weight basis, D-005). The source does not state the basis of its equilibrium ratios; weight is ASSUMED from its weight-basis prior-art ratios (on a mole basis the miss would be about 16 points, D-005)."
+  - "Converter feed N/C ratio 2.0 (mol N / mol methyl carbon), ASSUMED inside the ranges of US 7,435,855 B2 and US 4,485,261 A (D-004)."
+  - "All ammonia and the TMA recycle return as the ammonia column distillate; MMA beyond the product rate and unconverted methanol are recycled (D-007)."
+  - "Columns are sharp splits; reflux ratios, pressures, extraction water ratio 1 kg/kg and a minimum boil-up of 0.1 kmol/kmol bottoms are ASSUMED (D-008). QUESTIONED (D-017): the reflux ratio 1.5 of C-105 is below the minimum reflux of the DWSIM cross-check, 15.77 (Peng-Robinson; 11.97 with NRTL), so it is infeasible under both packages; the published C-105 condenser duty implies a reflux of about 72, not 1.5, and the C-102 duty one of about 15.6, not 3.0. C-104's 4.0 is 4.5 % above its minimum of 3.83 (a margin that holds when its assumed key fractions are relaxed; its stage count does not, so none is claimed). Every shortcut-column result of the cross-check is conditional on key fractions ASSUMED by the cross-check (D-015). Treat the ratios as unverified (open input O-10); the flowsheet duties stand until D-018 is closed."
+  - "No by-products (dimethyl ether, higher amines, CO/H2 from decomposition, coke), no inert purge and no caustic dosing modelled (D-005, D-008)."
+  - "Duties are concept estimates (ideal gas + heats of vaporisation, no mixing enthalpy), +/-30 % at best was the claim of the balance; the DWSIM cross-check CONTRADICTS it for the column duties (C-103 reboiler -53 %, C-105 reboiler +80 % with Peng-Robinson; -34 % and +127 % with NRTL, D-018). No heat integration beyond the feed/effluent exchanger (D-006, D-009)."
+  - "OPEN QUESTIONS from the DWSIM cross-check (process/simulation.yaml, ADR 0113, D-018); the plant is NOT final while they stand. The Peng-Robinson and NRTL runs disagree with each other as much as with the balance (C-103 reboiler -53 % and -34 %, C-105 reboiler +80 % and +127 %): the duties of the separation train are not settled by this cross-check. Both values are named; the flowsheet keeps the balance's value (ADR 0110); the second values are also in equipment/equipment-list.yaml. C-101 reboiler: 11,282 kW (balance, kept) against 13,869 kW (DWSIM), but DWSIM performs a DIFFERENT separation (TMA to the bottoms), so its duty is not a cross-check of the balance's and gives no margin; none is derived. C-105 reboiler: 1,428 kW (balance, an assumed boil-up floor) against 2,573 kW (DWSIM, Peng-Robinson) and 3,248 kW (DWSIM, NRTL), both at reflux 20.5 - size for 3,248 kW, the highest of the values (a contingency, not a validated duty). C-103 reboiler: 4,192 kW (balance) against 1,963 (Peng-Robinson) and 2,747 kW (NRTL) - size for the balance's 4,192 kW. E-102: 3,837 kW (balance) against 4,065 kW (DWSIM) - size for 4,065 kW. C-102 (extractive column) not simulated, its 1,569 kW reboiler duty is a minimum boil-up floor, not a calculated value (D-017). Classified in D-018: model choice and property data; no value of the plant is filled from DWSIM."
+  - "TMA/NH3 recycle (S10, 5.5 mol% TMA, no MMA): ASSUMED feasible (D-007). The DWSIM cross-check predicts no ammonia-trimethylamine azeotrope on its 19-point grid at 5, 10 or 19 bar(a), whereas the literature has one (D-016) - but this is NOT evidence against the azeotrope: the four packages run (Peng-Robinson, SRK, NRTL, UNIQUAC) hold no parameter for this pair (no kij; NRTL/UNIQUAC at the 1e-10 placeholder, i.e. ideal), so they are one ideal-mixture result, a finding about DWSIM's missing parameters, not about the chemistry. The recycle composition and the C-102 feed load (S11) remain unverified."

@@ -1,0 +1,30 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:39d70a22a4cc2cc447632b9ddfbdc9a09ec4bc069326f0cf8c1c60c9d7e4a6f0
+# cheme-derived-from: process/flowsheet.yaml sha256:25d87ac91766ab7625ec98f028b764885c7b499572a2e9cac08bb1ba92da2cf5
+# cheme-derived-from: process/materials.yaml sha256:2fe92712cda7c485cbb96b855b76ef5f7f7ffda8311f0f1497278c58565fd150
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers a concentrated phosphoric acid slurry
+# with solids and dissolved fluorides (an electrolyte with solids, DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps (D-008): the attack tanks R201 and
+# R202 are adiabatic (their heat leaves with the flash cooler's vapour S10, which the condenser C201
+# rejects to cooling water, Q1, scripts/balance.py); the evaporator's SiF4 release R401 and the
+# fluorine scrubber R402 are adiabatic (their small heats are left out of the evaporator's duty Q2
+# and the condenser's Q3, L-2).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 1000 t/d P2O5 as merchant acid of 54 % P2O5, model Moroccan (Khouribga) rock (D-002, D-003)'
+    default: true
+
+specs:
+  R201: {}
+  R202: {}
+  R401: {}
+  R402: {}

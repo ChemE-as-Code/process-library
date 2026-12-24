@@ -1,0 +1,70 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:a8746d1f7dac8e3ed5f171700422fc270d93929f2500ef7b24ae9cb1b78d4166
+#
+# The header of process/materials.yaml:
+# Components and templates of benzyl-bromide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa. Sources are the register rows of DESIGN.md (SRC-n).
+#
+# The liquid data the semi-batch R101 needs (DESIGN.md D-005):
+# - liquid_molar_volume, m3/kmol, at the 363 K of R101: toluene from COSTALD with its critical
+#   constants (the chemicals 1.5.2 package, SRC-4); bromine, benzyl bromide and benzal bromide
+#   from their densities at room temperature (CRC tables packaged in chemicals, SRC-4: 3102.8,
+#   1438.0 and 1836.5 kg/m3) raised by the COSTALD expansion from 298 to 363 K of bromine
+#   (7.7 %) and of benzyl bromide (5.9 %), the latter also for benzal bromide (ASSUMED). Ideal
+#   mixing.
+# - liquid_heat_capacity, kJ/(kmol K): toluene 157.3 and bromine 75.7 at 298 K (CRC tables in
+#   chemicals, SRC-4; NIST WebBook gives 157 for toluene, SRC-2); benzyl bromide 180 and benzal
+#   bromide 200, ASSUMED (no open measured value found; benzyl chloride's order, raised for the
+#   heavier halogen). The 298 K values are used at 363 K (they rise with temperature, so the
+#   adiabatic rise is not understated).
+# - HBr is vented whole as it forms (batch.vent, core ADR 0054) and never charged or dosed, so
+#   it needs no liquid data.
+# The batch stills ST101 and ST102 (core ADR 0055, Raoult's law): Antoine constants of the NIST
+# WebBook (log10(P/bar) = A - B/(T/K + C), each fitted by NIST to the cited author's data) and
+# heats of vaporization in kJ/kmol (NIST's kJ/mol times 1000) near the stills' temperatures.
+# Benzal bromide has no open vapour-pressure equation: one measured point (429.2 K at 3.1 kPa,
+# NIST WebBook after Weast and Grasselli 1989) and an ASSUMED heat of vaporization of 55 kJ/mol
+# give a two-constant (c = 0) Clausius-Clapeyron line, provenance assumed (D-007).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.8, unit: K}
+  - id: bromine
+    Label: Bromine
+    CASRegistryNumber: 7726-95-6
+    MolecularFormula: Br2
+    MolecularWeight: {value: 159.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 331.95, unit: K}
+  - id: bnbr
+    Label: Benzyl bromide ((bromomethyl)benzene)
+    CASRegistryNumber: 100-39-0
+    MolecularFormula: C7H7Br
+    MolecularWeight: {value: 171.037, unit: kg/kmol}
+    NormalBoilingPoint: {value: 471.7, unit: K}
+  - id: balbr
+    Label: Benzal bromide ((dibromomethyl)benzene)
+    CASRegistryNumber: 618-31-5
+    MolecularFormula: C7H6Br2
+    MolecularWeight: {value: 249.933, unit: kg/kmol}
+  - id: hydrogen_bromide
+    Label: Hydrogen bromide
+    CASRegistryNumber: 10035-10-6
+    MolecularFormula: HBr
+    MolecularWeight: {value: 80.912, unit: kg/kmol}
+    NormalBoilingPoint: {value: 206.77, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

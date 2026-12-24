@@ -1,0 +1,747 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "15 000 kg/h acrylonitrile = 120 000 t/a at 8000 h/a (ASSUMED)",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "acrylonitrile-sohio-propylene-ammoxidation-15-t-h",
+      "expression": "emission:CO2 / product:ACNP",
+      "family": "nitrogen-organics",
+      "kpi": "acn-direct-co2",
+      "per": "product:ACNP",
+      "reason": "Fewer carbon oxides: the dataset's catalyst sends 11.2 % of the propylene carbon to CO and CO2 (US 6 596 897 B1), the reference rests on the 2003 BREF plants at about 70 % acrylonitrile yield; the dataset's figure also includes the support fuel's CO2 (0.014 t/t), which the reference excludes (DESIGN.md D-004, D-008).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "SOHIO direct ammoxidation of propylene, acetonitrile and HCN recovered",
+          "year": 2003
+        },
+        "id": "ipcc-2006-acn-co2-recovered",
+        "note": "IPCC Table 3.22 factor for the configuration in which acetonitrile and HCN are recovered as products, from the 2003 LVOC BREF; excludes the CO2 of auxiliary fuel. A single value (zero-width range).",
+        "range": [
+          0.79,
+          0.79
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 3, Table 3.22",
+          "kind": "other",
+          "locator": "p. 3.79, Table 3.22",
+          "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Process CO2 per t of acrylonitrile, secondary products recovered",
+      "unit": "t/t",
+      "value": 0.462815465873
+    },
+    {
+      "dataset": "acrylonitrile-sohio-propylene-ammoxidation-15-t-h",
+      "expression": "feed:C3 / product:ACNP",
+      "family": "nitrogen-organics",
+      "kpi": "acn-specific-propylene",
+      "per": "product:ACNP",
+      "reason": "Another catalyst generation: the reference is the 2003 BREF's plant average at about 70 % yield, the dataset uses a 1997 patent catalyst at 79.7 % single-pass acrylonitrile yield (US 6 596 897 B1), so it needs about 8 % less propylene (DESIGN.md D-004).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "SOHIO direct ammoxidation of propylene, fluid bed",
+          "year": 2003
+        },
+        "id": "ipcc-2006-acn-propylene",
+        "note": "The IPCC default feedstock consumption, a single value (zero-width range, not widened), from process-specific yield and consumption data of the EU LVOC BREF of 2003, about 70 % primary product yield on propylene (IPCC gives no plant age for it).",
+        "range": [
+          1.09,
+          1.09
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, chapter 3 Chemical Industry Emissions, section 3.9, text under Table 3.22",
+          "kind": "other",
+          "locator": "p. 3.79, text under Table 3.22",
+          "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Propylene consumption per t of acrylonitrile (SOHIO ammoxidation)",
+      "unit": "t/t",
+      "value": 0.998719982933
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "feed:C3",
+        "note": "0.999 kg/kg acrylonitrile, from propylene-pdh-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "feed:AMM",
+        "note": "0.485 kg/kg, from ammonia-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "process air, 9.8 mol per mol propylene",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sulfuric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACID",
+        "note": "98.5 wt%, quench, from sulfuric-acid-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "natural gas support fuel of the thermal oxidiser, taken as methane",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "acrylonitrile",
+        "grade": null,
+        "inventory_key": "product:ACNP",
+        "note": "99.75 wt%, 15 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "hydrogen-cyanide",
+        "grade": null,
+        "inventory_key": "product:HCNP",
+        "note": "0.036 kg/kg acrylonitrile",
+        "role": "co-product"
+      },
+      {
+        "chemical": "acetonitrile",
+        "grade": null,
+        "inventory_key": "product:MECNP",
+        "note": "0.039 kg/kg acrylonitrile",
+        "role": "co-product"
+      },
+      {
+        "chemical": "ammonium-sulfate",
+        "grade": null,
+        "inventory_key": "product:LIQ",
+        "note": "quench liquor, about 28 wt% ammonium sulfate with acrylic acid, to recovery or treatment",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "fossil CO2 from the reactor's burnt propylene and the thermal oxidiser, 0.46 kg/kg",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam to the column reboilers (lump)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "HP steam 4100 kPa(a) exported (gross), lca key product:HPS; a co-product of the exergy allocation, 17.2 % of the burdens (DESIGN.md D-011); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "A continuous plant of 15 t/h acrylonitrile. The reactor is a conversion step with the propylene\nconversion and product slate of an open catalyst patent (US 6 596 897 B1), not kinetics; its\nreaction heat (56.8 MW) is calculated by cheme and raises HP steam. Design specifications that\ncheme solves set the propylene feed for the product rate (ammonia and air follow at 1.2 and\n9.8 mol per mol), the acid for a 5 % excess over the unconverted ammonia, and the lean-water\nrecycle for the absorber's water rate, with the recycle torn and converged. The quench,\nabsorber and columns are component separators with ASSUMED splits; the column steam and the\ncooling water are lumps scaled from the open whole-plant design of Li, Dimian and Kiss (2025).\nPropylene, ammonia and sulfuric acid come from propylene-pdh-1, ammonia-1 and sulfuric-acid-1.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: SOHIO propylene ammoxidation in a fluidised bed over a multicomponent bismuth molybdate catalyst (D-001).",
+      "Reactor model: conversion step with the propylene conversion (97.5 %) and the single-pass carbon yields of US 6 596 897 B1 (evaluation 1, example 1, 440 C, 0.14 MPa), normalised to the conversion; NH3 conversion 96.5 %, the excess over the nitriles burnt to N2 (D-004). Not kinetics.",
+      "ASSUMED reactor 713.15 K and 200 kPa(a) (Li et al. 2025), feed mixture at 373.15 K (D-004).",
+      "ASSUMED quench: all ammonia neutralised, 5 % acid excess, 10 % of the water and all acrylic acid to the liquor (D-005).",
+      "ASSUMED absorber water 4.0 mol per mol of inlet at 278 K and the separator splits of the absorber and the columns (D-006, D-007): specified, not predicted (core ADR 0070).",
+      "ASSUMED thermal oxidiser: 99 % destruction (EPA-450/4-84-007a: 98 % or more), stack 473 K, support fuel 0.005 kg/kg propylene, combustion air 2.0 mol per mol propylene (D-008).",
+      "ASSUMED column steam and cooling-water lumps scaled from the base case of Li et al. (2025); compressor and chiller power from our own calculation (D-009)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Acrylonitrile by SOHIO propylene ammoxidation in a fluidised bed, acid quench, absorption and recovery/purification columns; HCN and acetonitrile co-products; 120 kt/a, concept stage",
+    "name": "Acrylonitrile (SOHIO propylene ammoxidation)",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "compression",
+      "reaction",
+      "absorption",
+      "distillation",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "acrylonitrile-1",
+  "issues": null,
+  "keywords": [
+    "acrylonitrile",
+    "SOHIO",
+    "ammoxidation",
+    "propylene",
+    "fluidised bed",
+    "bismuth molybdate",
+    "hydrogen cyanide",
+    "acetonitrile",
+    "ammonium sulfate",
+    "quench",
+    "absorption",
+    "extractive distillation"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.364739,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.9997,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000117275,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0003,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "acrylonitrile",
+      "grade": null,
+      "label": "1 kg acrylonitrile",
+      "product": "ACNP",
+      "product_name": "Acrylonitrile",
+      "product_title": "Acrylonitrile product to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of acrylonitrile made by SOHIO propylene ammoxidation in a fluidised bed (acid quench, water absorption, recovery and purification columns, thermal oxidation of the off-gas), with HCN and acetonitrile recovered as co-products, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of acrylonitrile, as the foreground for a later cradle-to-gate study.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:C3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.787078,
+        "title": "Propylene vapour (boundary feed; made by processes/propylene-pdh-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AMM",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.382252,
+        "title": "Ammonia vapour (boundary feed; made by processes/ammonia-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 5.30831,
+        "title": "Process air (dry)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.041057,
+        "title": "Sulfuric acid 98.5 wt% (made by processes/sulfuric-acid-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00393539,
+        "title": "Natural gas support fuel to the thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CAIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.08334,
+        "title": "Combustion air to the thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.344493,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.7485,
+        "title": "LP steam to the column reboilers (lump)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:ACNP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Acrylonitrile product to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HCNP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.036368,
+        "title": "Hydrogen cyanide co-product (to an on-site or adjacent user)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:MECNP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0390457,
+        "title": "Acetonitrile co-product",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:LIQ",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.188402,
+        "title": "Quench liquor (ammonium sulfate solution with acrylic acid) to ammonium sulfate recovery or treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.923219,
+        "title": "Process wastewater to biological treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.61052,
+        "title": "Thermal oxidiser flue gas to stack (atmosphere)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.73343,
+        "title": "HP steam raised (reactor coils, effluent boiler, oxidiser boiler)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.88877,
+        "title": "Cooling water return (all coolers and condensers, lump)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "AA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.65422e-05,
+        "title": "ACN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACRO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.23773e-05,
+        "title": "ACRO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0819966,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "AS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000196768,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.93539e-06,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000486736,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.364739,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0907905,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2SO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2SO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.01197e-06,
+        "title": "HCN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MECN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.23602e-06,
+        "title": "MECN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 4.89954,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.172686,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:ammox-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000394049,
+        "title": "Bismuth molybdate fluid-bed catalyst make-up (attrition losses)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.364856
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Guan, X., Chen, X., Wu, L. (Sinopec) Catalyst for producing acrylonitrile. US Patent 6,596,897 B1 (2003), evaluation results",
+      "url": "https://patents.google.com/patent/US6596897B1/en"
+    },
+    {
+      "doi": "10.69997/sct.107589",
+      "title": "Li, Q., Dimian, A. C., Kiss, A. A. (2025) Energy efficient process designs for acrylonitrile production by propylene ammoxidation. Systems and Control Transactions 4, 479-484 (ESCAPE 35)"
+    },
+    {
+      "title": "US EPA (1984) Locating and Estimating Air Emissions from Sources of Acrylonitrile, EPA-450/4-84-007a",
+      "url": "https://19january2021snapshot.epa.gov/sites/static/files/2020-09/documents/acrylonitrile.pdf"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 3, section 3.9 (Box 3.12, Tables 3.22 and 3.26)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/acrylonitrile-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Propylene, ammonia and air react over a bismuth molybdate catalyst in a fluidised bed; the effluent is quenched with sulfuric acid (ammonium sulfate liquor), the nitriles absorbed in water and separated into acrylonitrile, HCN and acetonitrile; the off-gas is burnt with steam recovery. Concept stage, sourced reactor slate, assumed separations, preliminary gate-to-gate inventory.",
+  "title": "Acrylonitrile by SOHIO propylene ammoxidation in a fluidised bed (120 kt/a, HCN and acetonitrile co-products)",
+  "validation": {
+    "notes": "Concept PFD with closed mass and component balances (cheme validate, cheme process streams); the reactor, quench and oxidiser outlets are calculated by cheme from the sourced conversion and selectivities and assumed conversions, the separators from ASSUMED splits, the feeds and the recycle by cheme's design specifications. The energy balance is ideal-gas only (reactor, effluent boiler, oxidiser); column steam, cooling water and power are scaled or estimated lumps (DESIGN.md D-009). No property package covers the nitrile/water liquids. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

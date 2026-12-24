@@ -1,0 +1,13 @@
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  product:CW:
+    atlas: false
+    source: 'ASU-1''s heat rejected stays on the cooling-water screening proxy until
+      ASU-1 decides which cooling configuration its site has (asu-1 DESIGN.md, #77).
+      Then this override goes and the exchange links processes/utility-cooling-tower
+      with prefer_atlas (#45, What remains).'
+  feed:POWER:
+    use: electricity-high-voltage
+    source: ASU-1 takes its power from the grid at 33 kV (asu-1 D-036), which ecoinvent
+      counts as high voltage (above 24 kV), so it does not take the library's medium-voltage
+      default. Before D-092 the exchange used the factor electricity (medium voltage).

@@ -1,0 +1,30 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:fb9598b96af585655c7444e1ffd4b8882548bba000affad5b6d5a20836ee2ff1
+# cheme-derived-from: process/flowsheet.yaml sha256:4dae858a2ceb63a7bdddf00c7740fe75c8471b7496db8dee8772bf983b8e794d
+# cheme-derived-from: process/materials.yaml sha256:f4fcaf1692ea4236a641ed45061cb4ef90b3259df0810399698bd5f48fd842da
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not run: the flowsheet's values come from scripts/skid_balance.py (the duty results of core,
+# DESIGN.md D-011, D-012); `cheme process simulate` is not used for the skids. The file records
+# what is decided already: the tail-gas oxidisers X-132 and X-232 are adiabatic. They burn the
+# PSA tail gas's CO and H2 with twice the stoichiometric air, and the heat of COX and HOX
+# leaves with the flue gas to the vent: no utility serves them, so the LCA's inventory has no
+# energy exchange for them (DESIGN.md D-024; the boundary check cheme.boundary-utility-unassigned
+# asked for this or an energy stream).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: skid_a
+    description: 'Skid A runs: 4 x 7 cells at 200 mA/cm2 on one fill of 1 M KOH that lasts the campaign (duty D-A); train B idle'
+    default: true
+  - id: skid_b
+    description: 'Skid B runs: 4 x 7 cells at 200 mA/cm2 on 50 L held at 0.5 mol/L OH- by continuous 5 M KOH dosing, bleed and make-up (duty D-B); train A idle'
+
+specs:
+  X132: {}
+  X232: {}

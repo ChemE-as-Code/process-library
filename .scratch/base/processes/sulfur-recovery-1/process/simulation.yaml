@@ -1,0 +1,16 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for sulfur vapour and liquid
+# sulfur with H2S and SO2 (DESIGN.md L-3). This file only records the energy mode of the
+# reactors (D-008): the lumped furnace steps R101 and R102 (their heat goes on with the gas to
+# R103, whose waste heat boiler takes it), the converters R201, R202 and R301 and the
+# incinerator R401 are adiabatic (refractory-lined or insulated, heat losses neglected); their
+# outlet temperatures come from scripts/balance.py.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  R201: {mode: adiabatic}
+  R202: {mode: adiabatic}
+  R301: {mode: adiabatic}
+  R401: {mode: adiabatic}

@@ -1,0 +1,895 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 kt/a of PTA (125 t/h in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic site with a p-xylene supply (aromatics complex) and a steam header, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a",
+      "expression": "product:PTA * 0.99992 / feed:PX * 106.168 / 166.132",
+      "family": "oxygenates",
+      "kpi": "pta-px-yield",
+      "reason": "97.5 %: the flowsheet's p-xylene (655 kg/t) is a whole plant's unit consumption, tuned to patent CN105001073A's conventional plants; it includes the p-xylene burnt to CO2 in the reactor (1.7 %), the intermediates purged to the residue and the p-toluic and terephthalic acid lost in the purification mother liquor (0.3 % of the acid). The reference is the yield of the reaction steps only. 0.99992 is the product's terephthalic acid mass fraction.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "air oxidation of p-xylene in acetic acid (Eastman-based, GPT equipment), with post-oxidation",
+          "year": 2016
+        },
+        "id": "midden-pta-yield",
+        "note": "The report gives 98.3 % after oxidation and 98.9 % after post-oxidation, citing Zein et al. (2010, a Cairo University student report). It calls the first a conversion factor and does not say whether either is molar; the molar reading is ours. It is a yield of the reaction steps, not a plant's unit consumption. The same report supplies the dataset's electricity and steam, but not its p-xylene, so this reference is independent of the value it checks but not of the dataset as a whole.",
+        "range": [
+          98.3,
+          98.9
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Tran, A. and West, K.J. (2021) Decarbonisation options for the Dutch bottle-grade PET industry. PBL Netherlands Environmental Assessment Agency and TNO (MIDDEN), PBL publication 4617",
+          "kind": "government",
+          "locator": "Section 2.3, pp. 13-14",
+          "url": "https://pbl.nl/downloads/pbl-2021-decarbonisation-options-for-the-dutch-bottle-grade-pet-industry-4617pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Terephthalic acid per p-xylene fed, as a share of the stoichiometric maximum",
+      "unit": "%",
+      "value": 97.5274118252
+    },
+    {
+      "dataset": "purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a",
+      "expression": "feed:HAC / product:PTA",
+      "family": "oxygenates",
+      "kpi": "pta-specific-acetic-acid",
+      "per": "product:PTA",
+      "reason": "0.0390 t/t: the flowsheet's acetic acid burn is tuned to the midpoint of patent CN105001073A's 38 to 40 kg/t for conventional 1.2 Mt/a plants of about 2015, just below the low end of LBNL's older literature range (its 0.04 t/t lower bound).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "global",
+          "technology": "p-xylene oxidation in acetic acid"
+        },
+        "id": "lbnl-pta-acetic-acid",
+        "note": "The report's literature range (its references 86 to 88, among them AP-42 6.11 and Xu and Zhu 2008); it assumes 0.05 t/t itself.",
+        "range": [
+          0.04,
+          0.09
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production. Lawrence Berkeley National Laboratory, LBNL-2001585",
+          "kind": "government",
+          "locator": "Section 2.3, p. 23",
+          "url": "https://eta-publications.lbl.gov/sites/default/files/climate_and_plastic_report_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Acetic acid consumption per t of purified terephthalic acid",
+      "unit": "t/t",
+      "value": 0.0389594483244
+    },
+    {
+      "dataset": "purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a",
+      "expression": "(feed:POWER + feed:HOT) / product:PTA",
+      "family": "oxygenates",
+      "kpi": "pta-specific-energy",
+      "per": "product:PTA",
+      "reason": "1.47 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "global",
+          "technology": "PTA plants"
+        },
+        "id": "lbnl-pta-energy",
+        "note": "The report's estimate of the energy intensity of PTA plants from its references 51, 82 and 83 (IEA 2013, Azarpour et al. 2022, Marczak 2022); it assumes 7.4 GJ/t itself. It does not say whether the range is final or primary energy, gross or net of recovered heat, or whether fuel is included, so it is a loose comparison for electricity plus steam.",
+        "range": [
+          5.3,
+          9.7
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production. Lawrence Berkeley National Laboratory, LBNL-2001585",
+          "kind": "government",
+          "locator": "Section 2.3, p. 23",
+          "url": "https://eta-publications.lbl.gov/sites/default/files/climate_and_plastic_report_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity and steam per t of purified terephthalic acid",
+      "unit": "GJ/t",
+      "value": 1.46683562531
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "p-xylene",
+        "grade": null,
+        "inventory_key": "feed:PX",
+        "note": "0.655 kg/kg; linked to p-xylene-1 (lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "acetic-acid",
+        "grade": null,
+        "inventory_key": "feed:HAC",
+        "note": "Solvent make-up, 39.0 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-bromide",
+        "grade": null,
+        "inventory_key": "feed:HBRA",
+        "note": "Bromide promoter make-up as hydrobromic acid 48 wt%, 0.91 g/kg of acid; linked to hydrogen-bromide-1. The cobalt and manganese acetates are consumables of lca/lca.yaml",
+        "role": "reactant"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Process air, 3.13 kg/kg, free; 0.730 kg/kg O2",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:SCW",
+        "note": "Demineralised scrub water of the high-pressure absorber, 0.098 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DMW",
+        "note": "Demineralised water of the purification, 2.60 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2",
+        "note": "0.265 g/kg, about 3 times what the 4-carboxybenzaldehyde takes; linked to hydrogen-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOH",
+        "note": "Caustic soda 50 wt% for the off-gas scrubber, 0.39 g/kg; linked to chlor-alkali-1",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "terephthalic-acid",
+        "grade": null,
+        "inventory_key": "product:PTA",
+        "note": "Purified terephthalic acid, 99.99 wt% (about 5 ppm 4-carboxybenzaldehyde, 70 ppm p-toluic acid), 125 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "product:LPX",
+        "note": "LP steam 500 kPa(a) raised in the reactor's overhead condensers beyond the plant's own users, 1.51 kWh/kg (5.42 GJ/t); no burden allocated (DESIGN.md D-010)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "87.6 g/kg fossil CO2 from the p-xylene and acetic acid burnt in the reactor and the catalytic oxidiser",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WWO",
+        "note": "0.340 kg/kg: the dehydration column's water (0.3 wt% acetic acid) and the scrubber blowdown",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WWP",
+        "note": "2.45 kg/kg: the purification mother liquor with p-toluic and terephthalic acid",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.136 kWh/kg: the air compressor's motor beside the expander (0.104), pumps and drives",
+        "role": "utility"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:HOT",
+        "note": "0.272 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K and the hydrogenation feed's final heater",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.980 kWh/kg removed: the trim condensers, the crude acid crystallisers' flash, the dehydration column's condenser, the purification crystallisers' remaining flash",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "p-Xylene is oxidised with air in acetic acid at 473 K and 2000 kPa(a) with cobalt and manganese\nacetates and a bromide promoter (AP-42 6.11; US 5 723 656 A): C8H10 + 3 O2 -> C8H6O4 + 2 H2O.\nThe reaction heat boils the solvent; the overhead condensers raise LP steam and a water-rich\ncondensate goes to an azeotropic dehydration column with n-propyl acetate, whose bottoms return\nthe acetic acid. The crude acid crystallises in flash crystallisers, is filtered and dried; 95 %\nof the mother liquor returns to the reactor with the catalyst, 5 % goes to a residue still. The\noff-gas is scrubbed with water in a high-pressure absorber, preheated, oxidised over a Pt/Pd\ncatalyst (CO, methyl acetate, methyl bromide), expanded on the air compressor's shaft and\nscrubbed with caustic (US 5 961 942 A). The crude acid (about 3300 ppm 4-carboxybenzaldehyde)\nis dissolved in water at 558 K and 8000 kPa(a) and hydrogenated over Pd on carbon, which turns\nthe 4-carboxybenzaldehyde into p-toluic acid (US 3 584 039 A); five flash crystallisers to\n423 K preheat the feed, and the PTA is filtered and dried (99.99 wt%, about 5 ppm\n4-carboxybenzaldehyde).\n\nThe material balance is solved by cheme-as-code (core ADRs 0060, 0070): the oxidation, the\ncatalytic oxidiser, the scrubber and the hydrogenation are conversion steps, the separations\ncomponent splits; four design specifications set the p-xylene for 1000 kt/a, the acetic acid\nmake-up (3.5 kg per kg p-xylene in the reactor feed), the hydrobromic acid make-up (800 ppm\nHBr) and the air (3.0 mol% O2 after the absorber), with two tears. The oxidation's and the\nhydrogenation heater's duties are core's conversion-step duties; the rest comes from a balance\nscript. Per kg of PTA: 0.655 kg p-xylene, 39.0 g acetic acid, 0.91 g hydrobromic acid 48 wt%,\n0.265 g hydrogen, 2.70 kg demineralised water, 0.136 kWh electricity, 0.272 kWh hot-oil heat,\n0.980 kWh to cooling water, and 1.51 kWh of LP steam exported; 87.6 g fossil CO2 to air and\n2.79 kg of wastewater. See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Oxidation at 473 K and 2000 kPa(a) (AP-42 6.11) as one conversion step: 99.85 % of the fresh p-xylene converted in a pass, 97.3 % of it to terephthalic acid; the recycled intermediates partly oxidised (OX5, OX6); acetic acid burnt to CO and CO2 and converted to methyl acetate and methyl bromide at ASSUMED fractions that reproduce CN 105001073 A's 655 kg p-xylene and 40 kg acetic acid per t and US 5 961 942 A's off-gas (D-004).",
+      "The overhead condensers, crystallisers, filters, dryers, absorber, residue still and dehydration column are component splits with ASSUMED shares (D-005); the dehydration column's duty from the n-propyl acetate/water heteroazeotrope at 1.3 times the minimum boil-up, ASSUMED (D-008).",
+      "Mother liquor recycle 95 %, purge 5 % to the residue still, ASSUMED (D-005).",
+      "Off-gas: preheated to about 600 K so that an adiabatic Pt/Pd catalytic oxidiser leaves at 673 K, expanded to 120 kPa(a) at an isentropic efficiency of 0.85 on the air compressor's shaft, then scrubbed with caustic (US 5 961 942 A order; efficiencies ASSUMED, D-007).",
+      "Purification: 28 wt% crude acid in water, 558 K and 8000 kPa(a), 99.5 % of the 4-carboxybenzaldehyde hydrogenated to p-toluic acid; five flash crystallisers to 423 K preheat the feed; the filter's splits ASSUMED (D-006).",
+      "Heats of solution and crystallisation of the aromatic acids are left out; the solids carry their solid heat capacity in the liquid_heat_capacity field (D-008, L-3)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Purified terephthalic acid from p-xylene by liquid-phase air oxidation in acetic acid over a Co/Mn/Br catalyst, crystallisation and drying of the crude acid, mother-liquor recycle, solvent recovery by azeotropic dehydration, off-gas treatment by catalytic oxidation with expander power recovery and caustic scrubbing, hydropurification of the crude acid in water over Pd/C, flash crystallisation and drying, continuous, 1000 kt/a, concept stage (issue ChemE-as-Code/process-library#599)",
+    "name": "Purified terephthalic acid",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "crystallization",
+      "filtration",
+      "drying",
+      "distillation",
+      "absorption",
+      "compression"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "terephthalic-acid-1",
+  "issues": null,
+  "keywords": [
+    "terephthalic acid",
+    "PTA",
+    "purified terephthalic acid",
+    "p-xylene",
+    "para-xylene",
+    "air oxidation",
+    "acetic acid",
+    "cobalt",
+    "manganese",
+    "bromide",
+    "Amoco",
+    "Mid-Century",
+    "hydropurification",
+    "hydrogenation",
+    "palladium on carbon",
+    "4-carboxybenzaldehyde",
+    "p-toluic acid",
+    "crystallisation",
+    "catalytic oxidation",
+    "methyl bromide",
+    "expander",
+    "PET",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0875497,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "terephthalic-acid",
+      "grade": null,
+      "label": "1 kg terephthalic acid",
+      "product": "PTA",
+      "product_name": "Terephthalic acid",
+      "product_title": "Purified terephthalic acid to the silos",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of purified terephthalic acid made by liquid-phase air oxidation of p-xylene in acetic acid over a Co/Mn/Br catalyst and hydropurification of the crude acid in water over Pd/C, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of PTA, as the foreground for a cradle-to-gate study and as the producer the library's PET entry links.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:PX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.655208,
+        "title": "p-Xylene",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HAC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0389594,
+        "title": "Acetic acid make-up (glacial)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HBRA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000908193,
+        "title": "Hydrobromic acid 48 wt% (bromide promoter make-up)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.12682,
+        "title": "Process air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SCW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0982808,
+        "title": "Demineralised water for the high-pressure absorber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000387882,
+        "title": "Caustic soda 50 wt% (off-gas scrubber make-up)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.59987,
+        "title": "Demineralised water for the purification",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000265359,
+        "title": "Hydrogen",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HOT",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.271727,
+        "title": "Hot oil from a natural-gas-fired heater",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.135727,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:PTA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Purified terephthalic acid to the silos",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RES",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00314346,
+        "title": "Oxidation residue to incineration and catalyst recovery",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.57112,
+        "title": "Treated off-gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WWO",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.339492,
+        "title": "Oxidation-side wastewater to treatment (dehydration column water, scrubber blowdown)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WWP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.44587,
+        "title": "Purification mother liquor to treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PVENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.161083,
+        "title": "Purification vents to atmosphere (excess hydrogen, PTA dryer vapour)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:LPX",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.50538,
+        "title": "LP steam exported (raised in the oxidation reactor's overhead condensers)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.980095,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CBA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CBA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000134773,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0875497,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000177692,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.17118,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HAC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.13177e-06,
+        "title": "HAC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HBR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HBR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.33858e-05,
+        "title": "MA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MB",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.83261e-06,
+        "title": "MB to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.39852,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NABR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NABR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0745987,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PT",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PT to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PX",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 9.84134e-07,
+        "title": "PX to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:cobalt-acetate",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000168999,
+        "title": "Cobalt(II) acetate tetrahydrate, catalyst make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:manganese-acetate",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000222998,
+        "title": "Manganese(II) acetate tetrahydrate, catalyst make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:hydrogenation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.49998e-05,
+        "title": "Palladium on carbon granules (0.5 wt% Pd), hydrogenation reactor R-401",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.hydrogenation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.49998e-05,
+        "title": "Disposal: Palladium on carbon granules (0.5 wt% Pd), hydrogenation reactor R-401 (precious-metal recovery of the spent palladium catalyst (refiner))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:oxidiser-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.99996e-06,
+        "title": "Pt/Pd monolith catalyst of the catalytic oxidiser R-102",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.oxidiser-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.99996e-06,
+        "title": "Disposal: Pt/Pd monolith catalyst of the catalytic oxidiser R-102 (precious-metal recovery of the spent monolith (refiner), the ceramic to landfill)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 23,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.08755
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US EPA (1983, reformatted 1995) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., section 6.11 Terephthalic Acid: the Mid-Century oxidation at about 200 degC and 2000 kPa, crystallisation, drying, residue still, azeotropic still with n-propyl acetate, hydrogenation over palladium; Table 6.11-1 vent factors",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s11.pdf"
+    },
+    {
+      "title": "US 5,723,656 A (1998) Process for preparing aromatic carboxylic acids with efficient energy recovery (Amoco): oxidation conditions, catalyst ratios, the off-gas catalytic oxidation, scrubber, preheater and expander, the hydrogenation conditions",
+      "url": "https://patents.google.com/patent/US5723656A/en"
+    },
+    {
+      "title": "US 5,961,942 A (1999) Effluent gas treatment: the typical oxidation effluent gas at about 40 degC and 10 to 16 bara (3.0 % O2, 0.45 % CO, 1.35 % CO2, about 50 ppm methyl bromide), Pt/Pd catalytic combustion, the expander after the combustor, bromine scrubbing",
+      "url": "https://patents.google.com/patent/US5961942A/en"
+    },
+    {
+      "title": "US 3,584,039 A (1971) Purification of crude terephthalic acid (Standard Oil): hydrogenation in water over Pd on carbon at 240 to 280 degC, 4-carboxybenzaldehyde from 1900-6600 ppm to 10-16 ppm, crystallisation and separation at 80 to 150 degC",
+      "url": "https://patents.google.com/patent/US3584039A/en"
+    },
+    {
+      "title": "CNPC and China Kunlun Contracting and Engineering Corp. (2015) PTA production method with low energy consumption, low material consumption and low refuse discharge. Patent CN105001073A: conventional plants' p-xylene (655 to 657 kg/t), acetic acid (38 to 40 kg/t), demineralised water (2.2 to 3.0 t/t) and catalyst losses (machine translation, re-read 2026-12-03)",
+      "url": "https://patents.google.com/patent/CN105001073A/en"
+    },
+    {
+      "title": "Tran, A. and West, K.J. (2021) Decarbonisation options for the Dutch bottle-grade PET industry. PBL Netherlands Environmental Assessment Agency and TNO (MIDDEN), PBL publication 4617, section 2.3 and Table 3",
+      "url": "https://www.pbl.nl/en/publications/decarbonisation-options-for-the-dutch-bottle-grade-pet-industry"
+    },
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.3.8 (routes only)"
+    },
+    {
+      "title": "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production. Lawrence Berkeley National Laboratory, LBNL-2001585 (benchmarks)",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/climate_and_plastic_report_final.pdf"
+    },
+    {
+      "title": "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13 (benchmarks)",
+      "url": "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas, liquid and solid heat capacities, heats of vaporization and vapour pressures; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/terephthalic-acid-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A continuous plant: p-xylene oxidised by air in acetic acid over Co/Mn/Br, the crude acid crystallised and dried, the off-gas catalytically oxidised and expanded, the crude acid hydrogenated in hot water over Pd/C and recrystallised. Concept stage after AP-42 6.11 and four patents, balance solved by core, preliminary LCI.",
+  "title": "Purified terephthalic acid by air oxidation of p-xylene in acetic acid and hydropurification (1000 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 25 steps within tolerance). cheme process propagate solves the feeds and the two recycles (mother liquor, recovered acetic acid) with four design specifications (1000 kt/a of PTA; 3.5 kg acetic acid per kg p-xylene and 800 ppm HBr in the reactor feed; 3.0 mol% O2 in the off-gas after the absorber, after US 5 961 942 A's typical effluent gas), the conversion steps R101 (ten reactions with ASSUMED conversions that land on CN 105001073 A's 655 to 657 kg p-xylene and 38 to 40 kg acetic acid per t for conventional plants), R102, R103 and R401, and ten component separators with ASSUMED splits. R101's heat (278 MW) is core's conversion-step duty on the condensed basis, net of the plant's LP users (Q1, the LP steam exported); R401's hot-oil heater is core's too; scripts/balance.py gives the other duties (the compressor and expander on ideal gas, the heteroazeotropic dehydration column on thermo's vapour pressures, the flash cascade's heat recovery) and the temperatures core does not derive (thermo 0.6.1; no property package of core covers these liquids, L-2). Preliminary gate-to-gate LCI with the p-xylene, acetic acid, hydrobromic acid, hydrogen and caustic linked to their library producers; the residue's incineration and the catalysts stay gaps; the LP steam export carries no burden. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

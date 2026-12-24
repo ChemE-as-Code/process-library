@@ -1,0 +1,60 @@
+# Reactions of cyclohexanone-1 (DESIGN.md D-004, D-007). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics.
+#
+# R101, gas-phase hydrogenation of phenol over Pd on alumina with a sodium promoter (SRC-1,
+# SRC-2): three parallel reactions, each converting a fixed fraction of the phenol entering the
+# reactor. The fractions follow from SRC-1's examples (per-pass phenol conversion above 91 %,
+# per-pass selectivity to cyclohexanone above 93 %, claim 13: above 90 % and 92 %) and from
+# SRC-3's Example 1 (high boilers, mainly cyclohexylcyclohexanone, about 0.1 % of the product):
+#   phenol converted per pass 0.920 (ASSUMED at SRC-1's examples' "more than 91 %"),
+#   to cyclohexanone 0.860 (selectivity 0.860 / 0.920 = 93.5 %, at the examples' "more than 93 %"),
+#   to the high boilers 0.001 of the phenol (SRC-3 Example 1: about 2 kg/h of 2080 kg/h),
+#   to cyclohexanol the rest, 0.059 (selectivity 6.4 %; SRC-5's commercial run with water gave
+#   10.2 mol% cyclohexanol at 98.1 % conversion, SRC-1 aims at a ketone/alcohol ratio above 10).
+# The cyclohexanone and cyclohexanol fed back with the recycles are not converted further
+# (ASSUMED: SRC-1 limits their ratios to the phenol fed so that they do not degrade).
+#
+# R301, gas-phase dehydrogenation of the recovered cyclohexanol over sodium-promoted CuO/ZnO
+# (SRC-4): one reaction, 58 % of the cyclohexanol entering converted per pass (SRC-4 Example 5:
+# 58 % at 235 C and WHSV 0.6 with 100 % selectivity; the pilot plant, Example 10, 51 to 68 %).
+#
+# Heats of reaction: from the ideal-gas formation enthalpies of process/materials.yaml at
+# 298.15 K (no source read states one); `cheme process propagate` writes the reactors' duties on
+# the elements basis from the same data. Negative = exothermic, J/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYK
+    title: Hydrogenation of phenol to cyclohexanone (Pd/Al2O3, Na promoted)
+    equation: C6H5OH + 2 H2 -> C6H10O
+    stoichiometry: {PHEN: -1, H2: -2, CHN: 1}
+    phase: vapor
+    catalyst: 1 wt% Pd on alumina with 1 wt% Na added as NaHCO3 (SRC-1, SRC-5)
+    conversion: {key: PHEN, value: 0.860, provenance: assumed, source: "D-004: per-pass phenol conversion 0.92 x selectivity 0.935 (US 10,301,243 B2 Examples 1 and 2: more than 91 % and more than 93 %)"}
+    heat_of_reaction: {value: -129700, provenance: given, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2, CRC): -226.1 + 96.4 kJ/mol"}
+    sources: ["US 10,301,243 B2 (Cap III, 2014), Examples 1 and 2 and claim 13", "US 3,305,586 (Stamicarbon, 1959), claims and Example 1", "US 8,772,550 B2 (DSM, 2009), Example 6"]
+  - id: HYL
+    title: Hydrogenation of phenol to cyclohexanol (side reaction)
+    equation: C6H5OH + 3 H2 -> C6H11OH
+    stoichiometry: {PHEN: -1, H2: -3, CHOL: 1}
+    phase: vapor
+    conversion: {key: PHEN, value: 0.059, provenance: assumed, source: "D-004: the per-pass conversion 0.920 less 0.860 to cyclohexanone and 0.001 to the high boilers"}
+    heat_of_reaction: {value: -189800, provenance: given, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2, CRC): -286.2 + 96.4 kJ/mol"}
+    sources: ["US 10,301,243 B2 (Cap III, 2014), description", "US 8,772,550 B2 (DSM, 2009), Example 6"]
+  - id: HVY
+    title: High boilers (cyclohexylcyclohexanone by condensation of the ketone and hydrogenation, written on the phenol)
+    equation: 2 C6H5OH + 5 H2 -> C12H20O + H2O
+    stoichiometry: {PHEN: -2, H2: -5, CHCH: 1, H2O: 1}
+    phase: vapor
+    conversion: {key: PHEN, value: 0.001, provenance: assumed, source: "D-004: US 3,305,586 Example 1, about 2 kg/h high boilers (mainly cyclohexylcyclohexanone) beside 1895 kg/h cyclohexanone"}
+    heat_of_reaction: {value: -369090, provenance: assumed, source: "formation enthalpies of process/materials.yaml, CHCH's a Joback estimate (ASSUMED): -320.07 - 241.822 + 2 x 96.4 kJ/mol"}
+    sources: ["US 3,305,586 (Stamicarbon, 1959), Example 1"]
+  - id: DHY
+    title: Dehydrogenation of cyclohexanol to cyclohexanone (CuO/ZnO, Na promoted)
+    equation: C6H11OH -> C6H10O + H2
+    stoichiometry: {CHOL: -1, CHN: 1, H2: 1}
+    phase: vapor
+    catalyst: CuO/ZnO promoted with 0.1 to 5 wt% of an alkali compound (sodium carbonate), tablets (SRC-4)
+    conversion: {key: CHOL, value: 0.58, provenance: given, source: "US 4,670,605 Example 5: 58 % conversion with 100 % selectivity at 235 C and WHSV 0.6 (Na-promoted CuO/ZnO), D-007"}
+    heat_of_reaction: {value: 60100, provenance: given, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2, CRC): -226.1 + 286.2 kJ/mol"}
+    sources: ["US 4,670,605 (ITRI, 1985), Examples 5 and 10", "US 10,301,243 B2 (Cap III, 2014), section III"]

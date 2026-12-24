@@ -1,0 +1,665 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Epichlorohydrin by the allyl chloride route: hypochlorination of allyl chloride in dilute
+# aqueous solution, ring closure of the dichlorohydrins with milk of lime, steam stripping,
+# drying and finishing (D-001, D-002). Where the values come from:
+# - the capacity is one product stream of 6250 kg/h (50 kt/a in 8000 h, ASSUMED, D-002), set by a
+#   design specification on the product stream;
+# - the feeds' flows are solved by core's design specifications (`specs:`, core ADR 0070): the
+#   chlorine for the capacity, the allyl chloride equimolar to the chlorine (US 2 858 345 A,
+#   SRC-3), the water for 4.0 wt% dichlorohydrin in the hypochlorination liquor (SRC-2, SRC-3), the
+#   quicklime for 1.05 equivalents of lime on the acid and the dichlorohydrin (US 4 634 784 A,
+#   SRC-1) and the slaking water for a 15 wt% milk of lime (ASSUMED);
+# - R101, R201, R202 and the slaker convert with the selectivities of process/reactions.yaml
+#   (D-004 to D-006), the separators split by ASSUMED recoveries (D-005 to D-007);
+# - temperatures: the hypochlorination's from SRC-2 (20-70 C), the others ASSUMED design values
+#   (D-005 to D-007) or computed by scripts/balance.py (D-008);
+# - every duty and power comes from scripts/balance.py (D-008): no property package of core
+#   covers the chlorinated C3 compounds in water (L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: Epichlorohydrin from allyl chloride, chlorine and lime (one train)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: hypochlorination of allyl chloride with chlorine (equimolar) in water at 4.0 wt% dichlorohydrin, ring closure with 1.05 equivalents of milk of lime, steam stripping of the epichlorohydrin, drying and finishing; 50 kt/a (6250 kg/h) epichlorohydrin in 8000 h (D-002)"
+    default: true
+    capacity: 6.25 t/h epichlorohydrin
+    provenance: assumed
+    source: "D-002: the capacity of one train, ASSUMED"
+tolerance: {abs: 0.5, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - id: capacity
+    vary: {stream: S2, initial: 5500}
+    target: {stream: S23, component: ECH, quantity: flow, value: 6250, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 6250 kg/h epichlorohydrin to storage, 50 kt/a in 8000 h, ASSUMED"
+  - id: ratio
+    vary: {stream: S1, initial: 6500}
+    target: {stream: S1, component: ALC, quantity: ratio, basis: mole, per: {stream: S2, component: CL2}, value: 1.0}
+    provenance: given
+    source: "US 2 858 345 A (SRC-3): chlorine used equimolar to the allyl chloride; D-004"
+  - id: dilution
+    vary: {stream: S3, initial: 225000}
+    target: {stream: S5, component: D23, quantity: fraction, basis: mass, value: 0.028}
+    provenance: assumed
+    source: "D-004: 4.0 wt% dichlorohydrin in the liquor, taken as the 2,3-isomer's 70 % share of it (0.028); US 2 858 345 A: 3.3-4.3 wt% and below 5 wt% for the best yield (SRC-3), ASSUMED isomer split"
+  - id: lime
+    vary: {stream: S9, initial: 4300}
+    target: {stream: S12, component: CAOH2, quantity: ratio, basis: mole, per: {stream: S7, component: HCL}, value: 1.0331}
+    provenance: assumed
+    source: "D-005: 1.05 times the lime the hydrochloric acid and the dichlorohydrins need (0.5 mol Ca(OH)2 per mol HCl and per mol dichlorohydrin, 0.915 per mol of chlorine against 0.93 mol HCl formed), 0.915 x 1.05 / 0.93 = 1.0331 mol Ca(OH)2 per mol HCl; US 4 634 784 A: 1.03-1.3 equivalents (SRC-1)"
+  - id: milk
+    vary: {stream: S10, initial: 33000}
+    target: {stream: S12, component: CAOH2, quantity: fraction, basis: mass, value: 0.15}
+    provenance: assumed
+    source: "D-005: 15 wt% milk of lime, ASSUMED (US 4 634 784 A's example uses a 9.5 wt% slurry, SRC-1)"
+
+feeds:
+  - {id: ALCF, title: "Allyl chloride (allyl-chloride-1), liquid", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CL2, title: "Chlorine gas (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WAT, title: "Process water for the chlorine water", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAO, title: "Quicklime (lime-1), counted as CaO", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SLW, title: "Slaking water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+      - {id: c302, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: ECHP, title: Epichlorohydrin to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: OIL, title: "Organic phase of the hypochlorination (1,2,3-trichloropropane, chloroethers) to the thermal oxidiser", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: "Heavy ends of the finishing column to the thermal oxidiser", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: BRINE, title: "Calcium chloride brine and dryer water to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: e203, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+
+blocks:
+  - id: HYP
+    title: Hypochlorination of allyl chloride
+    class: ReactingChemicals
+    ports:
+      - {id: alc, direction: in}
+      - {id: cl2, direction: in}
+      - {id: wat, direction: in}
+      - {id: liq, direction: out}
+      - {id: oil, direction: out}
+  - id: SAP
+    title: Ring closure with lime, stripping, drying and finishing
+    class: ReactingChemicals
+    ports:
+      - {id: liq, direction: in}
+      - {id: cao, direction: in}
+      - {id: slw, direction: in}
+      - {id: ech, direction: out}
+      - {id: heavy, direction: out}
+      - {id: brine, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- hypochlorination (D-004)
+  - id: M101
+    block: HYP
+    title: Chlorine, allyl chloride and water into the reactor feed
+    class: Mixing
+    ports:
+      - {id: alc, direction: in, delegates: alc}
+      - {id: cl2, direction: in, delegates: cl2}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: out, direction: out}
+  - id: R101
+    block: HYP
+    title: Hypochlorination reactor (dilute, stirred, adiabatic)
+    class: ReactingChemicals
+    reactions: [HYD23, HYD13, TCP, BCE]
+    reactor: conversion
+    selectivity: {key: CL2, conversion: 1.0, products: {D23: 0.630, D13: 0.270, TCP: 0.070, BCE: 0.015}, provenance: assumed, source: "D-004: 90 % of the allyl chloride to dichlorohydrins (ASSUMED, below SRC-3's about 93 % and SRC-4's 86-96 %), isomers 70:30 (ASSUMED), the rest to trichloropropane (0.070, SRC-4: 4-5 % with a surfactant, 18-34 % without) and chloroether (0.015 mol, two chlorine each; ASSUMED); all the chlorine converted"}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: S101
+    block: HYP
+    title: Decanter (organic phase off the dilute liquor)
+    class: Separating
+    recovery:
+      outlets:
+        oil: {TCP: 0.99, BCE: 0.99, D23: 0.003, D13: 0.003}
+      provenance: assumed
+      source: "D-004: ASSUMED; the water-insoluble trichloropropane and chloroether form a separate phase (SRC-2: the organic phase holds most of the trichloropropane), 0.3 % of the dichlorohydrins with it"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: oil, direction: out, delegates: oil}
+      - {id: aq, direction: out, delegates: liq}
+  # ---------------------------------------------------------------- ring closure (D-005, D-006)
+  - id: E201
+    block: SAP
+    title: Liquor preheater (cold side of the feed-effluent exchanger)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: liq}
+      - {id: out, direction: out}
+      - {id: hot, direction: in, kind: energy}
+  - id: M102
+    block: SAP
+    title: Quicklime and slaking water
+    class: Mixing
+    ports:
+      - {id: cao, direction: in, delegates: cao}
+      - {id: wat, direction: in, delegates: slw}
+      - {id: out, direction: out}
+  - id: R102
+    block: SAP
+    title: Lime slaker (adiabatic)
+    class: ReactingChemicals
+    reactions: [SLAKE]
+    reactor: conversion
+    selectivity: {key: CAO, conversion: 1.0, products: {CAOH2: 1.0}, provenance: assumed, source: "D-005: all the lime slaked, ASSUMED (grit of the commercial quicklime not modelled, L-3)"}
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: M201
+    block: SAP
+    title: Hot liquor and milk of lime
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: lime, direction: in}
+      - {id: out, direction: out}
+  - id: N201
+    block: SAP
+    title: Neutralisation of the hydrochloric acid
+    class: ReactingChemicals
+    reactions: [NEUT]
+    reactor: conversion
+    selectivity: {key: HCL, conversion: 1.0, products: {CACL2: 0.5}, provenance: assumed, source: "D-005: the acid neutralised at once, ASSUMED (SRC-2: the alkali also neutralises the acid of the hypochlorination)"}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R201
+    block: SAP
+    title: Ring closure of 1,3-dichloro-2-propanol
+    class: ReactingChemicals
+    reactions: [SAP13E, SAP13M]
+    reactor: conversion
+    selectivity: {key: D13, conversion: 0.999, products: {ECH: 0.970, MCH: 0.030}, provenance: assumed, source: "D-006: the 1,3-isomer closes about 30 times as fast as the 2,3-isomer (SRC-1), 99.9 % converted (ASSUMED); 97.0 % to epichlorohydrin (SRC-1's example), the rest to the chlorodiol"}
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R202
+    block: SAP
+    title: Ring closure of 2,3-dichloro-1-propanol
+    class: ReactingChemicals
+    reactions: [SAP23E, SAP23M]
+    reactor: conversion
+    selectivity: {key: D23, conversion: 0.98, products: {ECH: 0.970, MCH: 0.030}, provenance: assumed, source: "D-006: 98 % converted in the stripping column's reaction zone (ASSUMED; SRC-1's single stage at 100 C reaches 88.2 %), 97.0 % to epichlorohydrin (SRC-1)"}
+    links: [{target: equipment, ref: R-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: C201
+    block: SAP
+    title: Steam stripper (reactive column at 101.3 kPa(a), condensate decanter)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ECH: 0.985, TCP: 0.98, BCE: 0.20, D23: 0.02, D13: 0.02, H2O: 0.00052}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the epichlorohydrin stripped with steam (SRC-1, SRC-5) as its heterogeneous azeotrope with water, whose organic layer holds about 2.5 wt% water (the water share set for it); the aqueous layer returns to the column; salts, chlorodiol and unreacted lime leave in the bottoms"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E202
+    block: SAP
+    title: Brine side of the feed-effluent exchanger
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hot, direction: out, kind: energy}
+  - id: E203
+    block: SAP
+    title: Brine cooler on cooling water
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  # ---------------------------------------------------------------- drying and finishing (D-007)
+  - id: C301
+    block: SAP
+    title: Drying column (water azeotrope overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 1.0, ECH: 0.003}
+      provenance: assumed
+      source: "D-007: ASSUMED; the water leaves overhead with 0.3 % of the epichlorohydrin (the heterogeneous azeotrope, SRC-6), sent to wastewater treatment with the brine"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: C302
+    block: SAP
+    title: Finishing column (vacuum, heavy ends as bottoms)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ECH: 0.998, TCP: 0.00068}
+      provenance: assumed
+      source: "D-007: ASSUMED; epichlorohydrin overhead with 0.2 % of it left in the heavy ends (dichlorohydrins, trichloropropane, chloroethers, chlorodiol); D-012: the trichloropropane's 0.068 % overhead is DWSIM's rigorous column (24 stages, reflux 0.63 = 1.3 times the minimum, PR), which replaces the earlier ASSUMED 1 %"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: heavy}
+      - {id: reb, direction: in, kind: energy, delegates: stm3}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+  - id: E301
+    block: SAP
+    title: Product cooler and pump to storage (distillate from the vacuum column to 308 K)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ech}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  - id: M202
+    block: SAP
+    title: Brine and dryer water
+    class: Mixing
+    ports:
+      - {id: brine, direction: in}
+      - {id: dry, direction: in}
+      - {id: out, direction: out, delegates: brine}
+
+streams:
+  - id: S1
+    title: Allyl chloride
+    from: ALCF.out
+    to: M101.alc
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid from allyl-chloride-1's storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {ALC: 1.0}, provenance: assumed, source: "D-003: taken as pure allyl chloride (allyl-chloride-1's product, 99.8 wt%)"}
+        flow: {value: 6147.68, provenance: calculated, source: 'cheme process propagate: spec ratio (S1 ALC per S2 CL2 (mole) 1)', fingerprint: a49928768cee5156}
+  - id: S2
+    title: Chlorine gas
+    from: CL2.out
+    to: M101.cl2
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: chlor-alkali-1's chlorine at 40 C"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's chlorine at 400 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {CL2: 1.0}, provenance: assumed, source: "D-003: taken free of oxygen"}
+        flow: {value: 5695.94, provenance: calculated, source: 'cheme process propagate: spec capacity (S23 ECH flow kg/h 6250)', fingerprint: a49928768cee5156}
+  - id: S3
+    title: Process water
+    from: WAT.out
+    to: M101.wat
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 221300.0, provenance: calculated, source: 'cheme process propagate: spec dilution (S5 D23 mass fraction 0.028)', fingerprint: a49928768cee5156}
+  - id: S4
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: the feeds at ambient temperature"}
+        pressure: {value: 200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 233144.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 61e6147f02a1b666}
+        composition: {basis: mole_fraction, values: {ALC: 0.00645548, CL2: 0.00645548, H2O: 0.987089, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 0.0, BCE: 0.0, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: ee117a8ba276cdb6}
+  - id: S5
+    title: Hypochlorination liquor
+    from: R101.out
+    to: S101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: the adiabatic temperature of the reaction heat (D-008)"}
+        pressure: {value: 190, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 233144.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 0c40ae0fdd7b7f4a}
+        composition: {basis: mole_fraction, values: {ALC: 1.14932e-18, CL2: 0.0, H2O: 0.987557, HCL: 0.0060426, D23: 0.00409338, D13: 0.0017543, TCP: 0.00045482, BCE: 9.74614e-05, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 6b9f10cf5d7352c4}
+  - id: S6
+    title: Organic phase to the thermal oxidiser
+    from: S101.oil
+    to: OIL.in
+    template: process
+    state:
+      design:
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
+        pressure: {value: 150, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 1135.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0217617, D13: 0.0093264, TCP: 0.797928, BCE: 0.170984, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
+  - id: S7
+    title: Aqueous dichlorohydrin liquor
+    from: S101.aq
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 232009.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
+        composition: {basis: mole_fraction, values: {ALC: 1.14997e-18, CL2: 0.0, H2O: 0.988115, HCL: 0.00604601, D23: 0.00408341, D13: 0.00175003, TCP: 4.55077e-06, BCE: 9.75165e-07, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
+  - id: S8
+    title: Preheated liquor
+    from: E201.out
+    to: M201.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-006: 90 C ahead of the lime (US 4 634 784 A: 60-100 C, SRC-1)"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 232009.0, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S7', fingerprint: 97aa4f6ec8fa03b8}
+        composition: {basis: mole_fraction, values: {ALC: 1.14997e-18, CL2: 0.0, H2O: 0.988115, HCL: 0.00604601, D23: 0.00408341, D13: 0.00175003, TCP: 4.55077e-06, BCE: 9.75165e-07, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S7', fingerprint: 97aa4f6ec8fa03b8}
+  - id: S9
+    title: Quicklime
+    from: CAO.out
+    to: M102.cao
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: a solid (the phase vocabulary has no solid); counted as a liquid-phase feed"}
+        composition: {basis: mass_fraction, values: {CAO: 1.0}, provenance: assumed, source: "D-005: counted as pure CaO (lime-1's commercial quicklime is 93.6 wt% CaO, the link scales for it)"}
+        flow: {value: 4328.42, provenance: calculated, source: 'cheme process propagate: spec lime (S12 CAOH2 per S7 HCL (mole) 1.0331)', fingerprint: a49928768cee5156}
+  - id: S10
+    title: Slaking water
+    from: SLW.out
+    to: M102.wat
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 200, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005"}
+        flow: {value: 33797.9, provenance: calculated, source: 'cheme process propagate: spec milk (S12 CAOH2 mass fraction 0.15)', fingerprint: a49928768cee5156}
+  - id: S11
+    title: Quicklime and water to the slaker
+    from: M102.out
+    to: R102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 38126.3, provenance: calculated, source: 'cheme process propagate: mixer M102 from S9 S10', fingerprint: e22688f0d23e526d}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.960483, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 0.0, BCE: 0.0, ECH: 0.0, MCH: 0.0, CAO: 0.0395166, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S9 S10', fingerprint: 5b2b7c1e91c3652a}
+  - id: S12
+    title: Milk of lime
+    from: R102.out
+    to: M201.lime
+    template: process
+    state:
+      design:
+        temperature: {value: 329.6, provenance: assumed, source: "scripts/balance.py: the adiabatic temperature of the slaking heat (D-008)"}
+        pressure: {value: 250, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 38126.3, provenance: calculated, source: 'cheme process propagate: reactor R102 from S11', fingerprint: 48a85c88151151fa}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.958858, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 0.0, BCE: 0.0, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0411424, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S11', fingerprint: 7a6cab2079094090}
+  - id: S13
+    title: Liquor with milk of lime
+    from: M201.out
+    to: N201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.42, provenance: assumed, source: "scripts/balance.py: S8 and S12 mixed adiabatically (D-008)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 270135.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S12', fingerprint: bab4202e6c9cbe57}
+        composition: {basis: mole_fraction, values: {ALC: 9.98396e-19, CL2: 0.0, H2O: 0.984259, HCL: 0.0052491, D23: 0.00354519, D13: 0.00151936, TCP: 3.95095e-06, BCE: 8.46632e-07, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.00542285, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S12', fingerprint: 2f204eebbada3828}
+  - id: S14
+    title: Neutralised liquor
+    from: N201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 362.72, provenance: assumed, source: "scripts/balance.py: the neutralisation heat taken up adiabatically (D-008)"}
+        pressure: {value: 190, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 270135.0, provenance: calculated, source: 'cheme process propagate: reactor N201 from S13', fingerprint: 7cba83a59f19fbdc}
+        composition: {basis: mole_fraction, values: {ALC: 9.98396e-19, CL2: 0.0, H2O: 0.989508, HCL: 0.0, D23: 0.00354519, D13: 0.00151936, TCP: 3.95095e-06, BCE: 8.46632e-07, ECH: 0.0, MCH: 0.0, CAO: 0.0, CAOH2: 0.0027983, CACL2: 0.00262455}, provenance: calculated, source: 'cheme process propagate: reactor N201 from S13', fingerprint: cf677c5f3140f908}
+  - id: S15
+    title: Liquor after the 1,3-isomer's ring closure
+    from: R201.out
+    to: R202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 362.69, provenance: assumed, source: "scripts/balance.py: the heat of R-201's ring closure (D-008)"}
+        pressure: {value: 180, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 270135.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: 86e5951d9266fae7}
+        composition: {basis: mole_fraction, values: {ALC: 9.96928e-19, CL2: 0.0, H2O: 0.989523, HCL: 0.0, D23: 0.00353998, D13: 1.51713e-06, TCP: 3.94514e-06, BCE: 8.45387e-07, ECH: 0.00147014, MCH: 4.54683e-05, CAO: 0.0, CAOH2: 0.00203638, CACL2: 0.0033785}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: bd57a7806a81b603}
+  - id: S16
+    title: Liquor to the stripper
+    from: R202.out
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 362.77, provenance: assumed, source: "scripts/balance.py: the heat of R-202's ring closure (D-008)"}
+        pressure: {value: 170, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 270135.0, provenance: calculated, source: 'cheme process propagate: reactor R202 from S15', fingerprint: 21d6295ec75de62a}
+        composition: {basis: mole_fraction, values: {ALC: 9.93585e-19, CL2: 0.0, H2O: 0.989558, HCL: 0.0, D23: 7.05622e-05, D13: 1.51204e-06, TCP: 3.93191e-06, BCE: 8.42552e-07, ECH: 0.00481903, MCH: 0.000149042, CAO: 0.0, CAOH2: 0.000300778, CACL2: 0.00509594}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S15', fingerprint: 1d4b896aebff199a}
+  - id: S17
+    title: Wet crude epichlorohydrin (decanter organic layer)
+    from: C201.top
+    to: C301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: the decanter at 40 C"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 6425.34, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0868608675c1ebb7}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0977011, HCL: 0.0, D23: 0.000267952, D13: 5.7418e-06, TCP: 0.000731618, BCE: 3.1995e-05, ECH: 0.901262, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0868608675c1ebb7}
+  - id: S18
+    title: Stripper bottoms (brine)
+    from: C201.bot
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 373.65, provenance: assumed, source: "D-007: boiling at 101.3 kPa(a), the brine's CaCl2 raising the boiling point by about 0.5 K (ASSUMED)"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 263710.0, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0868608675c1ebb7}
+        composition: {basis: mole_fraction, values: {ALC: 9.98846e-19, CL2: 0.0, H2O: 0.99428, HCL: 0.0, D23: 6.95171e-05, D13: 1.48965e-06, TCP: 7.90546e-08, BCE: 6.77611e-07, ECH: 7.26682e-05, MCH: 0.000149831, CAO: 0.0, CAOH2: 0.000302371, CACL2: 0.00512292}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 0868608675c1ebb7}
+  - id: S19
+    title: Brine after the feed-effluent exchanger
+    from: E202.out
+    to: E203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.16, provenance: assumed, source: "scripts/balance.py: the brine after giving Q1 to the liquor (D-008)"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 263710.0, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S18', fingerprint: 864b4edd27d91da3}
+        composition: {basis: mole_fraction, values: {ALC: 9.98846e-19, CL2: 0.0, H2O: 0.99428, HCL: 0.0, D23: 6.95171e-05, D13: 1.48965e-06, TCP: 7.90546e-08, BCE: 6.77611e-07, ECH: 7.26682e-05, MCH: 0.000149831, CAO: 0.0, CAOH2: 0.000302371, CACL2: 0.00512292}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S18', fingerprint: 864b4edd27d91da3}
+  - id: S20
+    title: Cooled brine
+    from: E203.out
+    to: M202.brine
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007: to wastewater treatment at 35 C"}
+        pressure: {value: 130, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 263710.0, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S19', fingerprint: a4d0d78063425a6d}
+        composition: {basis: mole_fraction, values: {ALC: 9.98846e-19, CL2: 0.0, H2O: 0.99428, HCL: 0.0, D23: 6.95171e-05, D13: 1.48965e-06, TCP: 7.90546e-08, BCE: 6.77611e-07, ECH: 7.26682e-05, MCH: 0.000149831, CAO: 0.0, CAOH2: 0.000302371, CACL2: 0.00512292}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S19', fingerprint: a4d0d78063425a6d}
+  - id: S21
+    title: Dryer water
+    from: C301.top
+    to: M202.dry
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and cooled"}
+        pressure: {value: 130, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 151.429, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.973071, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 0.0, BCE: 0.0, ECH: 0.0269288, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
+  - id: S22
+    title: Dry crude epichlorohydrin
+    from: C301.bot
+    to: C302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 391.05, provenance: assumed, source: "D-007: bubble point of epichlorohydrin at 101.3 kPa(a)"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 6273.91, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.000297858, D13: 6.38265e-06, TCP: 0.000813274, BCE: 3.5566e-05, ECH: 0.998847, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
+  - id: S26
+    title: Distillate of the finishing column
+    from: C302.top
+    to: E301.in
+    template: process
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-007: condensed at the column's top"}
+        flow: {value: 6250.03, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 5.54774e-07, BCE: 0.0, ECH: 0.999999, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        pressure: {value: 40.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+        temperature: {value: 363.191, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - id: S23
+    title: Epichlorohydrin to storage
+    from: E301.out
+    to: ECHP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007: condensed and cooled to storage"}
+        pressure: {value: 200, provenance: assumed, source: "D-007: pumped from the column's 40 kPa(a), the pump's work in P1"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 6250.03, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S26', fingerprint: 5fc241dfdea980a9}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 5.54774e-07, BCE: 0.0, ECH: 0.999999, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S26', fingerprint: 5fc241dfdea980a9}
+  - id: S24
+    title: Heavy ends to the thermal oxidiser
+    from: C302.bot
+    to: HEAVY.in
+    template: process
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 23.8818, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0945514, D13: 0.0020261, TCP: 0.257989, BCE: 0.01129, ECH: 0.634144, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        pressure: {value: 45.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+        temperature: {value: 372.585, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - id: S25
+    title: Brine and dryer water to wastewater treatment
+    from: M202.out
+    to: BRINE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 130, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 263861.0, provenance: calculated, source: 'cheme process propagate: mixer M202 from S20 S21', fingerprint: 8afa3e8101f534cb}
+        composition: {basis: mole_fraction, values: {ALC: 9.98316e-19, CL2: 0.0, H2O: 0.994269, HCL: 0.0, D23: 6.94802e-05, D13: 1.48886e-06, TCP: 7.90126e-08, BCE: 6.77251e-07, ECH: 8.69376e-05, MCH: 0.000149751, CAO: 0.0, CAOH2: 0.00030221, CACL2: 0.0051202}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S20 S21', fingerprint: 1d2cc333b5ba97b6}
+  # ---------------------------------------------------------------- energy streams (scripts/balance.py, D-008)
+  - {id: Q1, title: "Feed-effluent exchanger E-201 (brine heat to the liquor)", kind: energy, from: E202.hot, to: E201.hot, state: {design: {duty: {value: 12308.6, provenance: assumed, source: "scripts/balance.py: S7 heated to 363.15 K at 4.15 kJ/(kg K) (D-006, D-008)"}}}}
+  - {id: Q2, title: "C-201 reboiler", kind: energy, from: LPS.c201, to: C201.reb, state: {design: {duty: {value: 9660.4, provenance: assumed, source: "scripts/balance.py: the feed heated to 373.65 K and 1.5 kg of water vapour per kg of epichlorohydrin overhead, ASSUMED (D-007, D-008)"}}}}
+  - {id: Q3, title: "C-201 condenser", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 6779.5, provenance: assumed, source: "scripts/balance.py: the overhead vapour condensed at the azeotrope's 361.15 K (ASSUMED) and the organic layer cooled to 313.15 K (D-007, D-008)"}}}}
+  - {id: Q4, title: "C-301 reboiler", kind: energy, from: LPS.c301, to: C301.reb, state: {design: {duty: {value: 661.1, provenance: assumed, source: "scripts/balance.py: the column's energy balance at a reflux of 3 kg per kg of distillate, ASSUMED (D-007, D-008)"}}}}
+  - {id: Q5, title: "C-301 condenser", kind: energy, from: C301.cond, to: CW.c301, state: {design: {duty: {value: 388.2, provenance: assumed, source: "scripts/balance.py: four times the distillate condensed, the distillate cooled to 313.15 K (D-007, D-008)"}}}}
+  - id: Q6
+    title: "C-302 reboiler"
+    kind: energy
+    from: LPS.c302
+    to: C302.reb
+    state:
+      design:
+        duty: {value: 1014.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - id: Q7
+    title: "C-302 condenser"
+    kind: energy
+    from: C302.cond
+    to: CW.c302
+    state:
+      design:
+        duty: {value: 1089.95, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - {id: Q8, title: "Brine cooler E-202", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 7603.3, provenance: assumed, source: "scripts/balance.py: the brine cooled from the exchanger's outlet to 308.15 K (D-007, D-008)"}}}}
+  - {id: Q9, title: "Product cooler E-301 (distillate from the column's top temperature to 308.15 K)", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 191.1, provenance: assumed, source: "scripts/balance.py: the distillate S26 cooled from the temperature DWSIM gives its top (363.19 K) to 308.15 K at 2.0 kJ/(kg K) (ASSUMED), the pump's work in P1 (D-007, D-012)"}}}}
+  - {id: P1, title: "Liquid pumps and the lime agitators", kind: energy, from: POWER.pumps, to: C201.pw, state: {design: {duty: {value: 154.6, provenance: assumed, source: "scripts/balance.py: the liquid streams pumped by 300 kPa at 50 % efficiency plus 20 kW of agitators, ASSUMED (D-008)"}}}}

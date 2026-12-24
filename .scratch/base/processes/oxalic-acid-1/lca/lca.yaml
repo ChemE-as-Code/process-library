@@ -1,0 +1,106 @@
+# Goal and scope of the oxalic-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of oxalic acid dihydrate, from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the glycol to ethylene-glycol-1, the nitric
+# acid to nitric-acid-1, the sulfuric acid to sulfuric-acid-1 and the oxygen to asu-1, the LP
+# steam as heat and the wash water to deionised water; the shared lci/mappings.yaml links
+# electricity, cooling water and the effluents through its proxies. The tail gas and the dryer
+# vent are emissions, counted by their components (N2O, NO, CO2, HNO3); oxygen, argon and water
+# vapour are free. The N2O (6.7 kg per t of anhydrous acid, the upper end of what the nitric acid
+# closure of US 3,678,107 A Example 4 allows, D-005) is the main uncertainty: DESIGN.md D-005 gives
+# the footprint at the sensitivity cases (none, the analogue of the Japanese
+# inventory's glyoxylic acid factor, the stoichiometric ceiling).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of oxalic acid dihydrate made by nitric acid
+  oxidation of ethylene glycol in a sulfuric acid medium with oxygen regenerating the nitric acid,
+  cooling crystallisation, cake wash and drying, without N2O abatement, at the concept stage: which
+  raw materials, utilities, wastes and emissions the plant exchanges per kg of dihydrate, as the
+  foreground for a cradle-to-gate study with the library's glycol (ethylene-glycol-1), nitric acid
+  (nitric-acid-1), sulfuric acid (sulfuric-acid-1) and oxygen (asu-1), and as the oxalic acid of
+  oxalyl-chloride-1 and tris-1 (counted by its anhydrous acid).
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of dried oxalic acid dihydrate crystals (71.34 wt% oxalic acid, anhydrous basis) at the plant gate to storage, stream S22 (D-003, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Oxidation of ethylene glycol by nitric acid in a sulfuric acid / nitric acid / water medium at 353 K and 4.9 bar(a) under oxygen, no catalyst, 91.1 % to oxalic acid (US 3,678,107 A Example 4); the NO re-oxidised by oxygen in the reactor and an off-gas absorber and taken back as nitric acid; tail gas with the N2O vented, no abatement; cooling crystallisation at 313 K, centrifuge with cake wash, mother liquor recycled through a vacuum concentrator with a 1 % purge; drying below 101 C; 10 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:EGF
+    missing: "linked to processes/ethylene-glycol-1 (lca/mappings.yaml); connect otherwise to: monoethylene glycol, fibre grade, at the plant gate, per kg"
+    source: "flowsheet stream S01, 0.542 kg/kg (D-002, D-004)"
+  - key: feed:HNF
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate"
+    source: "flowsheet stream S02, 0.065 kg/kg of 60 wt% acid: the nitrogen lost with the purge, the N2O, the condensate and the vents (D-002, D-005)"
+  - key: feed:SAF
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass of solution; connect otherwise to: sulfuric acid, 98 wt%, at the plant gate"
+    source: "flowsheet stream S03, 0.034 kg/kg (D-002, D-008)"
+  - key: feed:OXF
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous oxygen at 31 bar(a), per kg; connect otherwise to: oxygen, gaseous, from cryogenic air separation"
+    source: "flowsheet stream S04, 0.628 kg/kg (D-002, D-005)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S15, the cake wash water (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (reactor agitator and liquor pumps), P2 (centrifuge), P3 (vacuum pump) and P4 (dryer), D-009"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q5 (mother liquor concentrator) and Q7 (dryer), D-009"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q1 and Q2 (reactor), Q3 (absorber), Q4 (crystalliser) and Q6 (concentrator condenser), D-009"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "neutralisation and biological treatment of the concentrator condensate (0.5 wt% nitric acid)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of an acidic industrial effluent (neutralisation, denitrification), per kg, with its nitrate load"
+    source: "flowsheet stream S20 (D-007)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the mother liquor purge (37.5 wt% sulfuric acid, 24 wt% nitric acid, 3 wt% oxalic acid) neutralised with lime and discharged; acid recovery not designed (D-008)"}
+    missing: "linked in the Atlas LCI as wastewater by mass (lca/mappings.yaml), the neutralising agent and the gypsum not counted; connect to: neutralisation of a spent sulfuric / nitric acid with lime, per kg, with its lime, gypsum and nitrate load"
+    source: "flowsheet stream S18 (D-008)"
+  # --- emissions: the tail gas and the dryer vent, counted by their components
+  - {key: product:TAIL, emission: true, source: "absorber tail gas to the stack, stream S12 (D-005)"}
+  - {key: product:DRV, emission: true, source: "dryer vent, stream S23 (D-006)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O of the oxidation, 6.7 kg per t of anhydrous oxalic acid in the product, set by the ASSUMED OXN2O split: the upper end of what the nitric acid closure of US 3,678,107 A Example 4 allows (all the nitric acid charged recovered as nitric acid, no unrecoverable nitrogen gas; D-005); no abatement. Sensitivity (D-005): the Japanese inventory's 99 kg N2O per t of glyoxylic acid (glyoxal oxidised by nitric acid) moved to oxalic acid gives 81 (per mol) to 99 (per kg) kg/t"}
+  - {key: "emission:NO", elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOx neither re-oxidised in the reactor nor absorbed (0.2 % of the NO formed, ASSUMED, D-005), counted as NO; no DeNOx modelled"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "fossil CO2 of the over-oxidation of the glycol (8.9 %, D-004)"}
+  - {key: emission:HNO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "nitric acid evaporated in the dryer with the cake's free water (D-006); none in the tail gas (D-005)"}
+  - {key: emission:O2, free: true, source: "unused oxygen, 10 % of the oxygen fed (D-005)"}
+  - {key: emission:AR, free: true, source: "argon of the oxygen feed, no burden"}
+  - {key: emission:H2O, free: true, source: "water vapour of the dryer vent"}
+  # Components of the template that are zero in the emitted streams of the design case; mapped as
+  # the emissions they would be, so that a non-zero value in another case is not hidden.
+  - {key: emission:EG, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the glycol is fully converted (D-004)"}
+  - {key: emission:OXA, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: dust after the dryer's filter not inventoried (emission_exclusions: dust)"}
+  - {key: emission:H2SO4, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the sulfuric acid stays in the liquor"}
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive NOx and acid vapours from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: tank-breathing, method: storage-tank, reason: "The acid and glycol tanks are outside the battery limit; their breathing and fume sweep are not in the flowsheet (D-010)."}
+  - {id: dust, method: non-routine, reason: "Oxalic acid dust after the dryer's filter has no open factor or particle size; not inventoried (D-010)."}
+  - {id: combustion, method: combustion, reason: "No fuel is fired in the plant: the steam comes from the site's boiler, counted through feed:LPS (D-009)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside the glycol, nitric acid, sulfuric acid and air separation plants, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1618, unreviewed"

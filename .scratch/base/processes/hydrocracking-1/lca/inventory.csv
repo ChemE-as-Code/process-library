@@ -1,0 +1,29 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:VGO,Vacuum gas oil (375 to 565 degC) from the vacuum unit,operation,input,material,200000,kg/h,0.957191,kg,assumed,"missing: linked in the Atlas LCI to refinery-distillation-1, vacuum gas oil of its vacuum unit (lca/mappings.yaml); connect to: vacuum gas oil (heavy vacuum distillate), per kg",S1
+feed:H2,"Make-up hydrogen (hydrogen-1, 99.9 mol-%)",operation,input,material,5825.75,kg/h,0.0278818,kg,assumed,"missing: linked in the Atlas LCI to hydrogen-1 (SMR with PSA, 99.9 mol-%) by lca/mappings.yaml; connect to: hydrogen, 99.9 mol-%, at about 2.9 MPa, per kg",S24
+feed:WW,Wash water,operation,input,material,10000,kg/h,0.0478596,kg,assumed,"missing: linked in the Atlas LCI by the shared mapping (water, deionised, as a background proxy for deaerated wash water); connect to: boiler feed or stripped sour water quality wash water, per kg",S15
+feed:STM,MP steam for stripping (by mass),operation,input,material,6000,kg/h,0.0287157,kg,assumed,"missing: linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure (1400 kPa(a)), at the refinery, per kg",S30 S36
+feed:FUEL,Heater fuel (natural gas taken as methane),operation,input,material,3424.47,kg/h,0.0163894,kg,assumed,"missing: linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: refinery fuel gas or natural gas, at the heater, per kg (the library has no refinery fuel gas producer, D-009)",S52 S55
+feed:AIR,Combustion air,operation,input,material,67821.1,kg/h,0.324589,kg,assumed,free,S53 S56
+feed:POWER,Electric power,operation,input,energy,12010,kWh/h,0.0574793,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country",P1 P2 P3 P4 P5 P6
+product:DSL,"Diesel (288 to about 380 degC), the main product",operation,output,material,56999.1,kg/h,1,kg,calculated,coproduct,S40
+product:KERO,Kerosene (127 to 288 degC),operation,output,material,101582,kg/h,1.78217,kg,calculated,coproduct,S39
+product:HN,Heavy naphtha (C7 to 127 degC),operation,output,material,21199.3,kg/h,0.371923,kg,calculated,coproduct,S38
+product:LN,Light naphtha (C5-C6),operation,output,material,10120.5,kg/h,0.177555,kg,calculated,coproduct,S37
+product:LPG,Sweet LPG (C3-C4),operation,output,material,5742.01,kg/h,0.100739,kg,calculated,coproduct,S48
+product:OFFGAS,Sweet off-gas to the refinery fuel gas,operation,output,material,2643.76,kg/h,0.0463825,kg,calculated,coproduct,S46
+product:UCO,"Unconverted-oil bleed (to FCC feed, fuel oil or lube base oil)",operation,output,material,4999.99,kg/h,0.0877205,kg,calculated,coproduct,S43
+product:H2S,H2S to amine regeneration and sulfur recovery,operation,output,material,1592.68,kg/h,0.0076225,kg,calculated,free,S50
+product:SW,Sour water to the sour water stripper,operation,output,material,16946,kg/h,0.0811028,kg,calculated,"missing: linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg",S51
+product:STACK,Heater flue gas to the stack,operation,output,material,71245.5,kg/h,0.340978,kg,calculated,emission,S54 S57
+product:AMB,"Heat rejected to air (effluent, fractionator and compressor air coolers)",operation,output,energy,103614,kWh/h,0.495892,kWh,assumed,free,Q4 Q5 Q8
+product:CW,Heat rejected to cooling water,operation,output,energy,4683.8,kWh/h,0.0224165,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed",Q7 Q9
+emission:AR,AR to the environment,operation,output,emission,870.068,kg/h,0.00416411,kg,calculated,free,S54 S57
+emission:CH4,CH4 to the environment,operation,output,emission,0.171258,kg/h,8.19632e-07,kg,estimated,"elementary:air/non-urban-high-stack, fossil",S54 S57 emission_estimates.heater-ipcc-f101 S52 emission_estimates.heater-ipcc-f102 S55
+emission:CO2,CO2 to the environment,operation,output,emission,9394.77,kg/h,0.044963,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S54 S57
+emission:H2O,H2O to the environment,operation,output,emission,7691.27,kg/h,0.0368101,kg,calculated,free,S54 S57
+emission:N2,N2 to the environment,operation,output,emission,51245.1,kg/h,0.245257,kg,calculated,free,S54 S57
+emission:O2,O2 to the environment,operation,output,emission,2044.27,kg/h,0.0097838,kg,calculated,free,S54 S57
+emission:N2O,N2O to the environment (estimated),operation,output,emission,0.0171258,kg/h,8.19632e-08,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-ipcc-f101 S52 emission_estimates.heater-ipcc-f102 S55
+consumable:hydrocracking-catalyst,"Pretreat (sulfided NiMo on alumina) and cracking (Ni-Mo or Ni-W on zeolite and silica-alumina) catalysts, replacement charge averaged",operation,input,material,11.48,kg/h,5.49428e-05,kg,assumed,"missing: no background linked yet; connect to: hydrocracking catalyst manufacture (nickel, molybdenum or tungsten oxides on alumina, silica-alumina or zeolite), per kg",
+disposal:consumable.hydrocracking-catalyst,"Disposal: Pretreat (sulfided NiMo on alumina) and cracking (Ni-Mo or Ni-W on zeolite and silica-alumina) catalysts, replacement charge averaged (spent catalyst regenerated off site or sent to metal reclamation (REF BREF 3.13.2))",operation,output,material,11.48,kg/h,5.49428e-05,kg,assumed,free,consumable:hydrocracking-catalyst

@@ -1,0 +1,28 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:94e3faecfe3bb04f805949db285f63610a06da48c4de06c1487fc73695295d78
+# cheme-derived-from: process/flowsheet.yaml sha256:09274ab7da24b05cec08a9d4e77edcf560b8ef82a949e7d5285a117eaf496950
+# cheme-derived-from: process/materials.yaml sha256:75ab237dd0e2996273b44f9397149391497473b9398d539c0180d35c45a2ee1a
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: the DWSIM route takes no petroleum pseudo-components (core#44), and the lumps of this
+# flowsheet are carried as representative compounds only (DESIGN.md L-1). This file only records
+# the energy mode of the four reactors (D-005): R101 to R104 are adiabatic radial-flow moving beds;
+# the heaters ahead of them (H101 to H104) supply the reaction heat, and scripts/balance.py
+# computes each outlet temperature from the ideal-gas data of process/materials.yaml (L-3).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 200 t/h of hydrotreated heavy naphtha (the C6+ lumps of SRC-1), four reactors at 515 degC inlet, reformate of about 75 wt% aromatics (RON about 100, D-004)'
+    default: true
+
+specs:
+  R101: {}
+  R102: {}
+  R103: {}
+  R104: {}

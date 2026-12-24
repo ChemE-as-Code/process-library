@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:0b1df82e237687531e6bdf78419d36552e91bc297e121a84f7c1c20fdcbb73fe
+# cheme-derived-from: process/flowsheet.yaml sha256:890adbb6362db44ff76b749eded0f11d8be90730347805ea1795e6c548f22664
+# cheme-derived-from: process/materials.yaml sha256:27280c81c4ab4e828c5a0e9a3487e112317a8718c1a3573c490ceda6bfcd0932
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`. Not run: no DWSIM property package
+# is qualified for this mixture in core (DESIGN.md L-1). Only the heat modes of the reacting
+# steps without a utility are declared, so that the boundary check knows they exchange none (the
+# caustic tower R310 has its liquor cooler Q26, D-009).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 225 t/h methanol (1800 kt/a at 8000 h/a) to polymer-grade ethylene and propylene, oxygenates recycled (D-002)'
+    default: true
+
+specs:
+  # model step of R-101: the recycled DME as methanol equivalents; its endothermic heat is taken
+  # from the feed, S4 leaves colder than S3 (scripts/balance.py, D-006)
+  R100: {}

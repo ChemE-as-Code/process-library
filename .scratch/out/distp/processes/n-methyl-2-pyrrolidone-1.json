@@ -1,0 +1,455 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "30 kt/a of NMP (3.75 t/h), ASSUMED: no open plant capacity read",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "n-methyl-2-pyrrolidone-from-gamma-butyrolactone-and-monomethylamine-30-kt-a",
+      "expression": "feed:GBLF / product:NMPP",
+      "family": "nitrogen-organics",
+      "kpi": "nmp-specific-gbl",
+      "per": "product:NMPP",
+      "reason": "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "single upright tube reactor without catalyst, 340 to 380 C, 70 to 120 bar(a), GBL:MMA 1:1.08 to 1:1.3, MMA/water and NMP distillation columns",
+          "year": 2007
+        },
+        "id": "us7227029-yield-after-distillation",
+        "note": "Derived from US 7,227,029 B2: NMP yields after distillation above 97 % (in particular above 97.5 %, very particularly preferably above 98 %) on the GBL used. GBL per kg of NMP is 86.090 / 99.133 / yield: 0.8953 kg/kg at 97 %; the low end, 0.8684 kg/kg, is the stoichiometric limit at 100 % yield, not a stated figure (the patent bounds the yield from below only). The patent's yield in the crude reactor output is above 99 %. Independent of the dataset, whose ratio and selectivity come from US 6,248,902 B1.",
+        "range": [
+          0.8684,
+          0.8953
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "US 7,227,029 B2, Method for the continuous production of N-methyl-2-pyrrolidone (NMP) (BASF AG, 2007)",
+          "kind": "other",
+          "locator": "description, yields after distillation; claim 1",
+          "url": "https://patents.google.com/patent/US7227029B2/en"
+        }
+      },
+      "status": "explained",
+      "title": "gamma-Butyrolactone consumption per kg of N-methyl-2-pyrrolidone",
+      "unit": "kg/kg",
+      "value": 0.9201704
+    },
+    {
+      "dataset": "n-methyl-2-pyrrolidone-from-gamma-butyrolactone-and-monomethylamine-30-kt-a",
+      "expression": "feed:MMAF / product:NMPP",
+      "family": "nitrogen-organics",
+      "kpi": "nmp-specific-mma",
+      "no_open_reference": "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants.",
+      "per": "product:NMPP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Monomethylamine consumption per kg of N-methyl-2-pyrrolidone",
+      "unit": "kg/kg",
+      "value": 0.3325168
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "gamma-butyrolactone",
+        "grade": null,
+        "inventory_key": "feed:GBLF",
+        "note": "GBL taken pure, 0.920 kg/kg; no library producer, an estimate from 1,4-butanediol in the LCA (D-003, D-010)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methylamine",
+        "grade": null,
+        "inventory_key": "feed:MMAF",
+        "note": "Anhydrous monomethylamine, 0.333 kg/kg: the MMA consumed and the MMA lost with the reaction water; the recycle of 0.066 kg/kg is internal (methylamines-1)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "n-methyl-2-pyrrolidone",
+        "grade": null,
+        "inventory_key": "product:NMPP",
+        "note": "NMP 99.95 wt% (0.03 wt% water, 0.02 wt% GBL), 313 K, 300 kPa(a)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Reaction water of C-202, 0.186 kg/kg with 0.34 wt% MMA and 500 ppm NMP, to biological treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0032 kWh/kg: the two feed pumps (electric drive ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "MP steam 1500 kPa(a) 0.142 kWh/kg (C-202 reboiler, feed:MPS) and LP steam 450 kPa(a) 0.239 kWh/kg (C-203 reboiler, feed:LPS); heat delivered",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.61 kWh/kg removed, 25/35 C (ASSUMED): the three condensers and the product cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "gamma-Butyrolactone (GBL) and anhydrous monomethylamine (MMA, 1.2 mol per mol GBL) are pumped\nto about 51 bar(a) and react without catalyst and without added water in three adiabatic\nstages (US 6,248,902 B1): within minutes to the hydroxyamide (N-methyl-4-hydroxybutyramide,\nstage I, outlet 190 C), then in two stages of hours each, ring closure to NMP and water. An\ninterstage exchanger heats the stage I effluent to 250 C with the stage II effluent (the patent\nheats with hot oil instead). Almost all of the GBL is converted; 96.3 % of it goes to NMP, the\nrest to lights and heavies lumped in this model as the hydroxyamide (the patent's effluent\nanalysis read with one GBL per by-product molecule, ASSUMED: it names neither the by-products\nnor a selectivity). The\neffluent is let down to 6.2 bar(a): C-201 strips the excess MMA overhead for recycle (no\nreboiler: the hot feed brings the heat), C-202 takes the reaction water off under 30 kPa(a)\nto treatment, and C-203 distils NMP overhead under 5 kPa(a) from the heavy residue, which goes\nto incineration with 30 wt% NMP.\n\nThe plant's material balance closes on the stoichiometry: per kg of NMP 0.920 kg of GBL,\n0.333 kg of MMA, 0.186 kg of waste water and 0.067 kg of residue. Steam is 0.38 kWh per kg\n(MP to C-202, LP to C-203), cooling 0.61 kWh per kg, power 0.003 kWh per kg. Every value is\nfrom scripts/balance.py on an ideal-solution model with thermo's pure-component data: none of\nthe six binary pairs of GBL, MMA, NMP and water has open interaction parameters, and the\nhydroxyamide has no thermodynamic data, so DWSIM was not used. The reaction heat follows from\nthe open liquid formation enthalpies (NIST WebBook): about -83 kJ per mol NMP overall, split\nabout evenly between the amide formation and the ring closure (inferred from the patent's\n190 C stage I outlet). With an ASSUMED 55 % of the ring closure in stage II, stage II leaves at\n579 K and stage III at 566 K; the script checks that water and NMP stay below their bubble\npressure at every reactor inlet and outlet. The steam figure rests on two ASSUMED reflux\nratios.\n\nHazards: NMP is toxic for reproduction (Repr. 1B; REACH Annex XVII entry 71); MMA is an\nextremely flammable gas under pressure, harmful if inhaled, and causes serious eye damage (ECHA\nC&L notifications); the reactors hold hot liquid at about 50 bar and up to 579 K. No HAZOP at\nthe concept stage.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: GBL and anhydrous MMA in three adiabatic stages without catalyst and without added water, after US 6,248,902 B1 (D-001); the single-reactor route of US 7,227,029 B2 is the alternative not modelled.",
+      "MMA:GBL 1.2 mol/mol at the reactor inlet and about 51 bar(a), the patent example's values (D-005, D-006).",
+      "Selectivity 96.3 % on GBL derived from the patent's effluent analysis (NMP 43.7, lights 0.7, heavies 1.0 mol%) under the ASSUMED reading of one GBL per by-product molecule (the patent names neither the by-products nor a selectivity); lights and heavies lumped as the hydroxyamide surrogate NMH (D-004).",
+      "55 % of the hydroxyamide cyclised in stage II (ASSUMED, set so that the stage temperatures stay inside the patent's); stage III finishes to the selectivity (D-005, D-006).",
+      "Reaction heat from the open liquid formation enthalpies of GBL, MMA, NMP and water (NIST WebBook); the hydroxyamide's is inferred from the patent's 190 C stage I outlet (D-006). The reactors stay liquid on the ideal model: water and NMP below their bubble pressure at every reactor inlet and outlet (checked in scripts/balance.py).",
+      "Ideal liquid (Raoult) with thermo's pure-component data for every flash and column; no interaction parameters are open for these pairs (D-009).",
+      "Column specifications: 99.5 wt% MMA in the recycle, 500 ppm MMA left in the crude, 500 ppm NMP in the water, 30 wt% NMP in the residue; refluxes 0.5 (C-202) and 1.0 (C-203) ASSUMED (D-007, D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "N-methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine in three adiabatic stages without catalyst, MMA recycled, water removed and NMP distilled under vacuum; 30 kt/a, concept (issue ChemE-as-Code/process-library#1674)",
+    "name": "N-Methyl-2-pyrrolidone",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 1,
+  "estimated": true,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "n-methyl-2-pyrrolidone-1",
+  "issues": null,
+  "keywords": [
+    "N-methyl-2-pyrrolidone",
+    "NMP",
+    "N-methylpyrrolidone",
+    "gamma-butyrolactone",
+    "GBL",
+    "monomethylamine",
+    "methylamine",
+    "lactam",
+    "aprotic solvent",
+    "battery solvent",
+    "adiabatic reactor",
+    "vacuum distillation"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "n-methyl-2-pyrrolidone",
+      "grade": null,
+      "label": "1 kg N-Methyl-2-pyrrolidone",
+      "product": "NMPP",
+      "product_name": "N-Methyl-2-pyrrolidone",
+      "product_title": "N-Methyl-2-pyrrolidone 99.95 wt% to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of N-methyl-2-pyrrolidone from gamma-butyrolactone and monomethylamine at the concept stage: the foreground exchanges per kg of NMP at the plant gate with their provenance, ready to be linked to the library's methylamine and 1,4-butanediol datasets and the site utilities. Flows are concept estimates: the stoichiometry with a selectivity read from one patent's effluent analysis (ASSUMED: one GBL per by-product molecule), an ideal-solution balance of the columns with assumed refluxes, no heat integration beyond the reactor interchanger (D-004 to D-009).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:GBLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.92017,
+        "title": "gamma-Butyrolactone (no library producer, D-003)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MMAF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.332517,
+        "title": "Monomethylamine, anhydrous (methylamines-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00318859,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.14209,
+        "title": "MP steam 1500 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.238611,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:NMPP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "N-Methyl-2-pyrrolidone 99.95 wt% to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.185722,
+        "title": "Reaction water (0.34 wt% MMA, 500 ppm NMP) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RES",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0669656,
+        "title": "Heavy residue (hydroxyamide surrogate with 30 wt% NMP) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.608243,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 8,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 8,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [
+    {
+      "basis": "stoichiometric",
+      "chemical": "gamma-butyrolactone",
+      "dataset": "n-methyl-2-pyrrolidone-from-gamma-butyrolactone-and-monomethylamine-30-kt-a",
+      "key": "feed:GBLF",
+      "proxy": "proxy:gamma-butyrolactone"
+    }
+  ],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "212ec08ff86511223a7bef344e172f5e83fe1123"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library#1674: N-methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1674"
+    },
+    {
+      "title": "Pantochim S.A. (2001) US 6,248,902 B1, Process for the production of N-methyl pyrrolidone (three adiabatic stages without catalyst or added water; MMA:GBL 1.05 to 1.4, example 1.2; stage I outlet 150 to 220 C, example 190 C, about 15 min; stage II inlet 220 to 270 C, 1 to 3 h; stage III inlet 250 to 310 C, 0.5 to 2 h; 30 to 90 ATE; effluent analysis in mol%; MMA, water and NMP columns; product at least 99.5 wt%, water below 0.05 wt%)",
+      "url": "https://patents.google.com/patent/US6248902B1/en"
+    },
+    {
+      "title": "BASF AG (2007) US 7,227,029 B2, Method for the continuous production of N-methyl-2-pyrrolidone (NMP) (single reactor 320 to 380 C, 70 to 120 bar, GBL:MMA 1:1.08 to 1.3; GBL conversion above 99 %, selectivity above 97 %, NMP yield after distillation above 97 %; product above 99.8 wt% with GBL below 0.05 wt%): the alternative not modelled and the product specification",
+      "url": "https://patents.google.com/patent/US7227029B2/en"
+    },
+    {
+      "title": "Commission Regulation (EU) 2018/588 amending Annex XVII to REACH as regards 1-methyl-2-pyrrolidone (entry 71); with the harmonised CLP classification of NMP (CAS 872-50-4, Repr. 1B, Regulation (EC) No 1272/2008 Annex VI)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2018/588/oj"
+    },
+    {
+      "title": "PubChem CID 6329, methylamine: GHS classification from the aggregated ECHA C&L Inventory notifications (H220, H280, H315, H318, H332, H335), read 2026-12-17",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6329"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: liquid enthalpies of formation of NMP (Steele et al. 1990), GBL (Leitao et al. 1990) and methylamine (Cox and Pilcher 1970), water (CODATA)",
+      "url": "https://webbook.nist.gov/chemistry/"
+    },
+    {
+      "title": "PubChem CIDs 13387 (NMP), 7302 (gamma-butyrolactone), 6329 (methylamine), 169986 (N-methyl-4-hydroxybutanamide), 962 (water) (identities)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    },
+    {
+      "title": "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): vapour pressures, heats of vaporization, liquid heat capacities and densities of GBL, MMA, NMP and water (scripts/balance.py); none of the six binary pairs found in thermo's ChemSep NRTL set",
+      "url": "https://github.com/CalebBell/thermo"
+    },
+    {
+      "title": "Tonen Corp. (1993) US 5,210,229 A and BASF AG (1999) US 5,955,620 A: dehydrogenation of 1,4-butanediol to GBL over copper catalysts (the route of the GBL estimate in the LCA)",
+      "url": "https://patents.google.com/patent/US5955620A/en"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/n-methyl-2-pyrrolidone-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "gamma-Butyrolactone and anhydrous monomethylamine in three adiabatic liquid-phase stages without catalyst at about 50 bar, the excess amine recycled from a 6 bar column, the reaction water removed and NMP distilled under vacuum; 30 kt/a. Concept, open patents; ideal-solution balance script; preliminary LCI.",
+  "title": "N-Methyl-2-pyrrolidone from gamma-butyrolactone and monomethylamine (30 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD balanced by scripts/balance.py (checked in CI against process/flowsheet.yaml): the plant's mass and its C, H, N and O close, the energy balance closes to 0.0 kW on the script's own enthalpies. The model is an ideal liquid (Raoult) with thermo's vapour pressures, heats of vaporization and heat capacities, because no interaction parameters are open for these pairs; NMP/water and MMA/water are non-ideal, so the column duties are screening values. The by-products are one surrogate (the hydroxyamide, no thermodynamic data; NMP's heat capacity used). ASSUMED: the capacity, the stage II conversion, the column splits, the refluxes of C-202 (0.5, a floor about 4 times the ideal Underwood minimum of 0.12) and C-203 (1.0), the pressures, and the reading of the patent's effluent analysis as a selectivity (one GBL per by-product molecule). Taken from one patent's example: the MMA:GBL ratio and the stage temperatures. The reaction heats from NIST liquid formation enthalpies make both steps exothermic; the split between them is inferred, so the stage II conversion (0.55) is set to keep the stage temperatures inside the patent's and an interchanger replaces the patent's hot-oil heaters (DESIGN.md D-006). The reactors are checked to stay liquid on the ideal model (water and NMP below their bubble pressure; supercritical MMA only indicative). The GBL use sits 2.6 points of yield above the BASF patent's NMP yield after distillation (above 97 %). Preliminary gate-to-gate LCI with the MMA linked to methylamines-1 and the GBL to a stoichiometric estimate from 1-4-butanediol-1's BDO in the Atlas. Built from open sources only; not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

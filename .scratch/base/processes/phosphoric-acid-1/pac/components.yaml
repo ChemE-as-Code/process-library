@@ -1,0 +1,90 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:2fe92712cda7c485cbb96b855b76ef5f7f7ffda8311f0f1497278c58565fd150
+#
+# The header of process/materials.yaml:
+# Components and templates of phosphoric-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol from the formula with
+# the IUPAC 2021 abridged standard atomic weights (Ca 40.078, P 30.974, O 15.999, F 18.998,
+# S 32.06, H 1.008, Si 28.085, C 12.011).
+#
+# The rock is a defined mixture of minerals (DESIGN.md D-003): fluorapatite for all its P2O5,
+# fluorite for the rest of its fluorine, calcite for its CO2, quartz for its SiO2 and one inert
+# lump for the other gangue (Al, Fe, Mg, Na, K oxides, SO3, organics), written as SiO2 so that the
+# element balances close; it never reacts. The solids are separate components with phase: solid
+# (core ADR 0025). The acid liquors are neutral species in water (H3PO4, H2SO4, H2SiF6, HF), an
+# inventory basis and not a speciation (DESIGN.md L-2).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: fap
+    Label: Fluorapatite (the rock's phosphate mineral)
+    CASRegistryNumber: 1306-05-4
+    MolecularFormula: Ca5P3O12F
+    MolecularWeight: {value: 504.298, unit: kg/kmol}
+  - id: caf2
+    Label: Calcium fluoride (the rock's excess fluorine; fluoride precipitated with the gypsum)
+    CASRegistryNumber: 7789-75-5
+    MolecularFormula: CaF2
+    MolecularWeight: {value: 78.074, unit: kg/kmol}
+  - id: caco3
+    Label: 'Calcium carbonate (the rock''s carbonate, as calcite)'
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: sio2
+    Label: 'Silica (the rock''s quartz, reactive to fluosilicic acid)'
+    CASRegistryNumber: 14808-60-7
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: gang
+    Label: 'Other gangue of the rock (Al, Fe, Mg, Na, K oxides, SO3, organics), inert, written as SiO2'
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: gyp
+    Label: Calcium sulfate dihydrate (phosphogypsum)
+    CASRegistryNumber: 10101-41-4
+    MolecularFormula: CaH4O6S
+    MolecularWeight: {value: 172.164, unit: kg/kmol}
+  - id: dcpd
+    Label: Dicalcium phosphate dihydrate (P2O5 co-crystallised with the gypsum)
+    CASRegistryNumber: 7789-77-7
+    MolecularFormula: CaH5O6P
+    MolecularWeight: {value: 172.086, unit: kg/kmol}
+  - id: phosphoric_acid_dissolved
+    Label: Phosphoric acid (dissolved)
+    CASRegistryNumber: 7664-38-2
+    MolecularFormula: H3PO4
+    MolecularWeight: {value: 97.994, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+  - id: fluosilicic_acid_dissolved
+    Label: Fluosilicic acid (dissolved)
+    CASRegistryNumber: 16961-83-4
+    MolecularFormula: H2SiF6
+    MolecularWeight: {value: 144.089, unit: kg/kmol}
+  - id: hydrogen_fluoride
+    Label: Hydrogen fluoride
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+  - id: silicon_tetrafluoride
+    Label: Silicon tetrafluoride
+    CASRegistryNumber: 7783-61-1
+    MolecularFormula: SiF4
+    MolecularWeight: {value: 104.077, unit: kg/kmol}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}

@@ -1,0 +1,125 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:e5078ada339c6b45ac1ab65ff669ccf391a86e6b5603868d67a9e704217010e8
+# cheme-derived-from: process/flowsheet.yaml sha256:95f7bc1b69cd2284b07c9222d9f93c2b746c492280bcc809e2affb3cf2da47e4
+# cheme-derived-from: process/materials.yaml sha256:3c544e632bf457294046155d901714c80b199eef705dcb248c00f1dcdb2fff5e
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of methylamines-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`), a CROSS-CHECK of scripts/mass_balance.py (ADR 0113), decision D-015 in
+# DESIGN.md. It fills no plant value: every stream value of the flowsheet stays the balance
+# script's, and `cheme process simulate --check` compares DWSIM with it.
+#
+# What is simulated: the converter train (P101, E101, E102, E103), the ammonia column C101,
+# and the three downstream columns C103, C104, C105 with the two splitters, each as a
+# Fenske-Underwood-Gilliland shortcut column. What is left out, and why (D-015):
+# - M101 (feed and recycle junction): the methanol S1 arrives at 300 kPa(a), the ammonia and the
+#   recycles at 1500-1900 kPa(a); the methanol pump is implicit in the flowsheet (D-006) and DWSIM's
+#   mixer takes the lowest inlet pressure, at which the ammonia would flash. S3 stays a boundary
+#   stream with the balance's values. As a result the NH3/TMA recycle is NOT closed in the model:
+#   C101's distillate is compared with the S10 the balance put into S3.
+# - R101 (converter): DWSIM's equilibrium reactor did not solve with this package (the run
+#   reports `R101: TP Flash: One or more flash specification values are invalid`), and the
+#   equilibrium is the ideal-gas one the balance script already reproduces to six digits (D-005).
+#   S7 stays a boundary stream (713.15 K, the balance's composition), so E102's hot outlet and E103
+#   are compared, but not the converter's adiabatic energy balance. (With R101 in the model cheme
+#   would also tear a recycle at S7, which this model does not have.)
+# - C102 (TMA extractive distillation with water): a shortcut column takes one feed and is not a
+#   model of an extractive column, but cheme does have a rigorous `distillation_column` (stages,
+#   feed_stages by inlet port, side_draws; processes/asu-1 runs one with three feeds) that could
+#   take C102's two feeds. It was not run: its stage count and feed stages are open inputs (O-3),
+#   and Peng-Robinson with kij = 0 on every amine-water pair cannot represent the extractive effect
+#   of water at all (D-016). S11 leaves the simulation as a boundary and S13 returns as one; S12,
+#   S22 and the C102 reboiler and condenser duties are not simulated.
+# The recycles S17 and S20 therefore follow from the balance's S13 through C103-C105 and do not
+# feed back; the TMA recycle is the only loop, cut at S3.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 24, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The Carlson selection for a polar non-electrolyte above 10 bar(a) without usable interaction parameters recommends PSRK, PR-MHV2 or RKS-MHV2, none of which this route executes (methods.yml names Peng-Robinson as the executable substitute of PR-MHV2). With fitted parameters it would recommend Schwartzentruber-Renon or Wong-Sandler mixing; also not executable. One package serves the whole flowsheet, and the highest pressure, in the ammonia column and the converter train, sets it, although the separation columns downstream run at 1.5 to 6 bar(a), where an activity-coefficient model (NRTL, UNIQUAC) would be the usual choice. The binaries the system relies on are ammonia-water, methanol-water, the three methylamines with water and with methanol, ammonia with each amine, and trimethylamine with ammonia, water and monomethylamine (the constant-boiling pairs); DWSIM''s own parameter sets give their values and cheme cannot replace them for an activity model. Known weak spots of the substitute, probed in D-016 (no package reproduces the ammonia-trimethylamine azeotrope): the ammonia-trimethylamine azeotrope and the methylamine-water non-ideality, and the water/trimethylamine liquid-liquid split (VLE only). Not validated for this mixture (core benchmarks cover N2/O2/Ar and ethanol-water only): a concept-level cross-check, to be confirmed by the reviewer.'
+
+cases:
+  - id: design
+    description: 'Design case: net 2.0 t/h MMA, 4.4 t/h DMA, 1.6 t/h TMA (D-002), converter feed N/C 2.0, outlet 713 K (D-004)'
+    default: true
+
+exclude: [M101, R101, C102]
+
+specs:
+  # ---- converter train (D-004). S3, the combined feed, is a boundary stream (M101 is excluded).
+  P101:
+    unit: pump
+    outlet_pressure: {value: 2400, unit: "kPa{a}", source: 'D-004: pumped converter feed S4'}
+    efficiency: {value: 0.6, unit: "1", source: 'D-010: pump efficiency'}
+    drive_efficiency: {value: 1.0, unit: "1", source: 'D-010: duty compared as shaft power, no motor loss in the balance'}
+  E101:
+    unit: heater
+    outlet_temperature: {value: 453.15, unit: K, source: 'D-004, scripts/mass_balance.py T_VAP: superheated vapour, 18 K below MP steam'}
+    pressure_drop: {value: 100, unit: kPa, source: flowsheet S4 2400 to S5 2300 kPa(a)}
+  E102:
+    unit: heat_exchanger
+  E103:
+    unit: cooler
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-008: effluent condensed on cooling water, flowsheet S9'}
+    pressure_drop: {value: 50, unit: kPa, source: flowsheet S8 1950 to S9 1900 kPa(a)}
+  # ---- separation train (D-008): Fenske-Underwood-Gilliland shortcut columns. The balance has
+  # sharp splits (zero in the wrong product); the shortcut needs a finite key content, set to a small
+  # ASSUMED value (D-015). The reflux ratios are the design's
+  # (D-008): the result reports the minimum reflux beside them.
+  C101:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): ASSUMED, D-015: the balance has none; ammonia is fully recycled
+    # heavy_key_in_distillate (not carried): ASSUMED, D-015: the balance has none in S10; MMA is the heavy key because it is the more volatile of the amines and must stay out of the recycle
+    reflux_ratio: {value: 1.0, unit: "1"}  # ASSUMED, D-008: design reflux ratio of C-101
+    condenser: total
+    condenser_pressure: {value: 1900, unit: "kPa{a}", source: 'D-008: flowsheet S10'}
+    reboiler_pressure: {value: 1950, unit: "kPa{a}", source: 'D-008: flowsheet S11'}
+  C103:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): ASSUMED, D-015: the balance has none; MMA and DMA leave overhead
+    # heavy_key_in_distillate (not carried): ASSUMED, D-015: the balance has none; methanol and water leave as bottoms
+    reflux_ratio: {value: 1.0, unit: "1"}  # ASSUMED, D-008: design reflux ratio of C-103
+    condenser: total
+    condenser_pressure: {value: 600, unit: "kPa{a}", source: 'D-008: flowsheet S14'}
+    reboiler_pressure: {value: 650, unit: "kPa{a}", source: 'D-008: flowsheet S19'}
+  C104:
+    unit: distillation_column  # D-020: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 110  # D-020: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 51  # D-020: ASSUMED; Kirkbride's seed 64 of 138, scaled with the stages
+    condenser: total
+    reflux_ratio: {value: 5, unit: "1"}  # D-020: ASSUMED; the shortcut's 4 is 4 % above DWSIM's minimum 3.83; 5 = 1.3 x (Aspen's minimum 3.20)
+    reboiler_spec:
+      flow: {value: 101.386, unit: kmol/h, source: 'D-020: the bottoms of the shortcut run (cheme process rigorous-spec)'}
+    condenser_pressure: {value: 600, unit: "kPa{a}", source: 'D-008: flowsheet S15'}
+    reboiler_pressure: {value: 650, unit: "kPa{a}", source: 'D-008: flowsheet S18'}
+  SPM:
+    unit: splitter
+    split:  # as the flowsheet: net MMA of the slate, D-002, D-007
+      product: {value: 0.404593537, unit: "1"}
+  C105:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-008: 100 ppm(wt) methanol in the water, as mole fraction (flowsheet S21)
+    # heavy_key_in_distillate (not carried): ASSUMED, D-015: the balance has none (S20 is pure methanol)
+    reflux_ratio: {value: 20.5, unit: "1"}  # ASSUMED, D-017: 1.3 x the minimum reflux (15.77) DWSIM reports; the design reflux 1.5 (D-008) is below that minimum and cannot be run
+    condenser: total
+    condenser_pressure: {value: 150, unit: "kPa{a}", source: 'D-008: flowsheet S20'}
+    reboiler_pressure: {value: 200, unit: "kPa{a}", source: 'D-008: flowsheet S21'}
+  SPW:
+    unit: splitter
+    split:  # as the flowsheet: extraction water 1 kg/kg C-102 feed, D-008
+      solvent: {value: 0.737053592, unit: "1"}

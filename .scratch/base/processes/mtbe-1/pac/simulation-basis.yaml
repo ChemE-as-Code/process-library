@@ -1,0 +1,59 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:4fa6db9392eb67bdd8cd5b8a6f16cc87b490f2d2ab730b690173d5c4d6cfa24c
+# cheme-derived-from: process/flowsheet.yaml sha256:cb632565d6609801f90ff73b2c650caa514f680497458636e354f3639beb0fe9
+# cheme-derived-from: process/materials.yaml sha256:631b12745694d339752edfd8b7aa656229cfa13eac5fddf57735da7edd73b822
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of mtbe-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-011 in DESIGN.md. Every spec repeats a design choice of DESIGN.md (source given) or
+# is ASSUMED with its reason. Peng-Robinson is not qualified by core for this mixture (core's
+# simulation benchmarks cover N2/O2/Ar and ethanol-water only) and has no methanol/C4 or
+# methanol/MTBE interaction parameters here (the azeotropes are not represented): the results
+# are a concept-level energy and phase cross-check of scripts/balance.py, not a validated model.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 13, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) for a polar mixture at 13 bar(a) without known interaction parameters recommends PSRK or an equation of state with Huron-Vidal mixing rules (PR-MHV2, RKS-MHV2); methods.yml names Peng-Robinson as the executable substitute of PR-MHV2, and activity-coefficient packages (NRTL, UNIQUAC) are not recommended above 10 bar and need pair parameters for methanol with the C4 and MTBE that are not at hand. Known weak spots of the substitute: the methanol/C4 and methanol/MTBE azeotropes (the activity coefficients of methanol in the C4 reach 8 to 12) are not represented with kij of 0 or DWSIM''s defaults, the methanol/water VLE is only roughly captured, and DWSIM''s flash is VLE only, so the water/C4 liquid-liquid split of the wash is not predicted. For this reason no column is solved stage by stage (D-011): the separations stay specified splits, and DWSIM supplies phase, enthalpy and the duties of the exchangers. Accepted for the concept stage as methanethiol-1 and cumene-1 do; to be confirmed by the reviewer.'
+
+cases:
+  - id: design
+    description: 'Design case: the column of Murat et al. (2003), 197 mol/s of bottoms, about 500 kt/a of MTBE in 8000 h (D-002)'
+    default: true
+
+exclude: [R101, C101, C201, C202, E201, X201, M201]
+
+specs:
+  # R101 is not simulated; its energy mode is the one `cheme process reactors` reads: the heat of
+  # reaction stays inside C-101 (D-008), S8's temperature is ASSUMED
+  # ---- FEED (D-003): the states of S4 and S7 are the source's; the pumps that lift S3 and S6 to
+  # 1300 kPa(a) are implicit, so the exchangers drop the pressure from 1300 to 1100 kPa(a)
+  E104:
+    outlet_temperature: {value: 350, unit: K, provenance: given, source: 'Murat et al. (2003) Table 1 (SRC-1): butenes feed as vapour at 350 K, D-003'}
+    pressure_drop: {value: 200, unit: kPa, provenance: given, source: 'Murat et al. (2003) Table 1 (SRC-1): 11 bar at the column; S3 at 1300 kPa(a), D-003'}
+  E103:
+    outlet_temperature: {value: 320, unit: K, provenance: given, source: 'Murat et al. (2003) Table 1 (SRC-1): methanol liquid at 320 K, D-003'}
+    pressure_drop: {value: 200, unit: kPa, provenance: given, source: 'Murat et al. (2003) Table 1 (SRC-1): 11 bar at the column; S6 at 1300 kPa(a), D-003'}
+  # ---- the coolers of the column's products (D-002, D-006, D-008): the pressure steps of S10 to
+  # S11 (1110 to 800 kPa(a)) and S9 to S12 (1100 to 1050 kPa(a)) are the flowsheet's
+  E101:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-002: MTBE cooled to storage temperature'}
+    pressure_drop: {value: 310, unit: kPa, source: 'flowsheet S10 1110 to S11 800 kPa(a) (the let-down to storage, D-008)'}
+  E102:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: wash feed from a cooling-water cooler'}
+    pressure_drop: {value: 50, unit: kPa, source: 'flowsheet S9 1100 to S12 1050 kPa(a), D-006'}

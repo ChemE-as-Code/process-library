@@ -1,0 +1,27 @@
+# ethylene-glycol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# lca/lca.yaml says for each exchange which background activity it should connect to; the cheme
+# factors run reports them as gaps (ADR 0022). The first override fixes the unit: the registry
+# slug `steam` of process.yaml is counted by mass, this exchange in kWh of heat (as soda-ash-1's
+# feed:HPS). The entries after it, from the mapping step of 2026-11-01 on, link the ethylene,
+# the oxygen, the methane make-up, the wastes and the catalyst (DESIGN.md D-011 update, D-014).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MPS": {use: steam-heat, source: "MP steam 2800 kPa(a) to the reboilers, counted as heat delivered (kWh, condensate returned), net of the steam raised in R-101; the slug steam is counted by mass"}
+  # Mapping step of 2026-11-01 (ADR 0026): each entry below uses a reference the library already
+  # holds. Notes above that call these exchanges unmapped describe the state before it. What is
+  # still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene"}
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.7 mol% O2); its 31 bar(a) is not reduced to this feed's pressure"}
+  "feed:MET": {atlas: false, source: "Methane ballast make-up: pipeline natural gas by the natural-gas background, not an Atlas biomethane or e-methane plant."}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:HVY": {use: incineration-c45, source: "incineration of the heavy glycols (the first route named); 48.5 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "product:PURGE": {use: energy-recovery, source: "inerts purge burnt in the site's fuel-gas system with energy recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "consumable:eo-catalyst": {use: silver-alumina-eo-catalyst, source: "silver EO catalyst as silver (ASSUMED 15 wt%) on alumina; HIGH IMPACT per kg of silver"}

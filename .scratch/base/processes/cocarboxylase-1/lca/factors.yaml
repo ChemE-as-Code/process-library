@@ -1,0 +1,247 @@
+# The project's characterised factors of cocarboxylase-1. Schema: `cheme schema lca_factors`.
+# Climate change only (GWP100). Every project factor is derived from one published number, with
+# the arithmetic in `basis`; a derived or proxy factor is never PUBLISHED (DESIGN.md D-014).
+# Per kg of the stream as the flowsheet carries it (a 10 wt% NaOH solution is 0.10 of the value
+# per kg of NaOH). No licensed database values.
+schema: cheme/lca/v1
+kind: lca_factors
+include: [desnz-ghg-2026]
+categories:
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100", elementary: ipcc2021-gwp100}
+sources:
+  - id: eurochlor-2022
+    title: Euro Chlor 2022 Eco-profile of the European chlor-alkali industry (updated September 2022)
+    provider: Euro Chlor (via its news page of the study)
+    version: September 2022 update
+    url: https://eurochlor.org/news/2022-eco-profile-study-now-updated-with-improved-data
+    licence: "one numerical value quoted as a fact with its citation (Table 11); no table or text copied; the report states no licence terms (DESIGN.md D-014)"
+    publication: public
+    geography: EU
+    year: 2022
+    method: "cradle to gate, caustic soda in solution but excluding water (the 100 % basis), 0.66 kg CO2-eq per kg NaOH, EF climate-change method (not IPCC 2021), mass allocation, European 2019 grid"
+  - id: gresik-2024
+    title: Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik
+    provider: E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005
+    version: 2024 paper, abstract read in full
+    url: https://www.e3s-conferences.org/10.1051/e3sconf/202451708005
+    licence: "CC BY 4.0 (Crossref licence of the paper); one numerical value quoted with attribution (DESIGN.md D-014)"
+    attribution: "PT Petrokimia Gresik carbon footprint study, E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005, CC BY 4.0"
+    publication: public
+    geography: ID
+    year: 2024
+    method: "one wet-process plant in Indonesia, CO2 only, coal-fired captive power, 36.8 % of it the sea transport of the rock; 1378.25 kg CO2 per tonne of P2O5"
+  - id: persson-2021
+    title: "Persson, Persson and Astrom (2021), Phosphorus recovery and chemical use at wastewater treatment plants, Sustainability 13(13), 7416"
+    provider: MDPI Sustainability, doi 10.3390/su13137416
+    version: 2021 paper, read in full (section 4)
+    url: https://www.mdpi.com/2071-1050/13/13/7416/htm
+    licence: "CC BY 4.0; one numerical value quoted with attribution (DESIGN.md D-014)"
+    attribution: "Persson, Persson and Astrom (2021), Sustainability 13(13), 7416, doi 10.3390/su13137416, CC BY 4.0"
+    publication: public
+    geography: SE
+    year: 2021
+    method: "0.395 kg CO2 per kg FeCl3 for virgin iron chloride, section 4 (Discussion), last paragraph, quoting the Sydvatten Climate Account Report 2020; boundary and GWP method not stated"
+  - id: lanxess-2025
+    title: "LANXESS, Lewatit Scopeblue brochure (version 02/2025): product carbon footprints of ion-exchange resins"
+    provider: LANXESS
+    version: 02/2025
+    url: https://lanxess.com/-/media/project/lanxess/corporate-internet/products-and-solutions/brands/lewatit/service-center-product-literature/lewatit_scopeblue_brochure_en_2025.pdf
+    licence: "one numerical value quoted as a fact with its citation (p. 9 figure); the brochure reserves all rights, nothing else copied (DESIGN.md D-014)"
+    publication: public
+    geography: DE
+    year: 2022
+    method: "cradle to gate, LANXESS PCF engine (certified to ISO 14067), 2.30 kg CO2-eq per litre of the weak-acid acrylic resin Lewatit S 8227 (2022); no absolute value for polystyrene resins is published, only relative savings"
+  - id: esig-ospa-2021
+    title: Eco-profile of the oxo alcohols (n-butanol and others), OSPA/ESIG, PlasticsEurope methodology v3.0
+    provider: European Solvents Industry Group (ESIG), Oxygenated Solvents Producers Association (OSPA)
+    version: after review, 22 November 2021
+    url: https://www.esig.org/wp-content/uploads/2021/12/Eco-profile_OSPA_after-review_22.11.2021.pdf
+    licence: "one published aggregated value quoted as a fact with its citation (section 1.4.2, p. 7; Table 13, p. 31); no table copied"
+    publication: public
+    geography: EU
+    year: 2018
+    method: "cradle to gate, European oxo-process industry average (3 plants), reference year 2018, EF 3.0 climate change: n-butanol 2.48 kg CO2-eq per kg"
+  - id: own-derivation
+    title: Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)
+    provider: ChemE-as-Code process library
+    version: this change
+    licence: CC-BY-4.0 (the library's own derivations; the inputs are cited in each factor's source and basis)
+    attribution: ChemE-as-Code process library, processes/cocarboxylase-1, CC BY 4.0
+    publication: public
+    redistribution: true
+    year: 2026
+factors:
+  - id: naoh-100
+    title: Sodium hydroxide, 100 % basis, European chlor-alkali, cradle to gate
+    unit: kg
+    values: {climate-change: 0.66}
+    status: PUBLISHED
+    source: "Euro Chlor 2022 Eco-profile, updated September 2022: caustic soda 0.66 kg CO2 per kg (100 % basis)"
+    source_id: eurochlor-2022
+    year: 2022
+    location: EU
+  - id: naoh-20
+    title: Sodium hydroxide solution 20 wt%
+    unit: kg
+    values: {climate-change: 0.132}
+    status: ESTIMATE
+    source: "0.20 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "the solution's NaOH at the published 100 % factor; its dilution water and the transport of the diluted solution are not counted"
+    validity: "European membrane-cell caustic; a 20 wt% solution as delivered"
+  - id: naoh-10
+    title: Sodium hydroxide solution 10 wt%
+    unit: kg
+    values: {climate-change: 0.066}
+    status: ESTIMATE
+    source: "0.10 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "as naoh-20, diluted on site with deionised water (its burden below the rounding)"
+    validity: "as naoh-20"
+  - id: naoh-1.5
+    title: Sodium hydroxide solution 1.5 wt% (resin regenerant)
+    unit: kg
+    values: {climate-change: 0.0099}
+    status: ESTIMATE
+    source: "0.015 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "as naoh-10"
+    validity: "as naoh-20"
+  - id: p2o5-proxy
+    title: Phosphorus pentoxide, proxied by wet-process P2O5 of one plant
+    unit: kg
+    values: {climate-change: 1.37825}
+    status: PROXY
+    source: "Gresik 2024: 1378.25 kg CO2 per tonne of P2O5 for a wet-process plant"
+    source_id: gresik-2024
+    year: 2024
+    location: ID
+    basis: "the P2O5 content of wet-process acid stands for merchant P2O5; the purchased material is made from white phosphorus (an electric-furnace route), whose footprint is higher, so this proxy is a lower bound that leaves out the furnace and the P4 combustion; unrepresentative in kind as well as in size (fertiliser-grade acid, CO2 only, coal-fired power, 37 % sea transport of the rock); the library's phosphoric-acid-1 is not linked because it makes the 54 wt% P2O5 wet-process acid, not the purified 85 % grade"
+    validity: "none beyond a lower bound; replace with a thermal-route dataset"
+  - id: h3po4-85-proxy
+    title: Phosphoric acid 85 wt%, proxied by wet-process P2O5
+    unit: kg
+    values: {climate-change: 0.8484}
+    status: PROXY
+    source: "0.85 kg H3PO4 per kg x 0.7242 kg P2O5 per kg H3PO4 (141.945 / 2 / 97.995) x 1.37825 kg CO2 per kg P2O5 (Gresik 2024) = 0.8484"
+    source_id: gresik-2024
+    year: 2024
+    location: ID
+    basis: "P2O5 content of 85 wt% acid, 0.6156 kg per kg, at the wet-process P2O5 factor; purified (thermal or solvent-extraction) acid has a higher footprint: a lower bound"
+    validity: "none beyond a lower bound"
+  - id: water-di
+    title: Water, mains supply stands for deionised water (per kg)
+    unit: kg
+    values: {climate-change: 0.0001913}
+    status: ESTIMATE
+    source: "DESNZ 2026 water supply (mains) 0.1913 kg CO2 per m3 (water-supply-gb), per kg at 1000 kg/m3"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "mains water; the deionisation (resin regeneration, electricity) is not counted"
+    validity: "UK mains water as a proxy for the site's"
+  - id: steam-heat
+    title: Heat from steam raised in a natural-gas boiler (per kWh of heat delivered)
+    unit: kWh
+    values: {climate-change: 0.2361}
+    status: ESTIMATE
+    source: "DESNZ 2026 natural gas 0.21252 kg CO2e per kWh gross CV (natural-gas-gb) / 0.90 boiler efficiency"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "a gas-fired boiler of 90 % efficiency (ASSUMED) on the gross calorific value; UK factor as proxy for the German site"
+    validity: "LP and MP steam alike; condensate return and boiler blow-down not counted"
+  - id: cooling-water-heat
+    title: Heat rejected to a cooling-water loop (per kWh of heat)
+    unit: kWh
+    values: {climate-change: 0.00184}
+    status: ESTIMATE
+    source: "0.01 kWh of electricity (fans and pumps) per kWh of heat rejected (ASSUMED) x 0.18436 kg CO2e per kWh (DESNZ 2026 electricity-gb)"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "ASSUMED electricity use of an evaporative cooling loop"
+    validity: "evaporative cooling tower; water make-up not counted"
+  - id: chilled-water-heat
+    title: Heat removed at 278 K by a chiller (per kWh of heat)
+    unit: kWh
+    values: {climate-change: 0.04609}
+    status: ESTIMATE
+    source: "1 / COP 4 (ASSUMED) kWh of electricity per kWh of heat x 0.18436 kg CO2e per kWh (DESNZ 2026 electricity-gb)"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "ASSUMED coefficient of performance 4 of a vapour-compression chiller at 278 K supply"
+    validity: "refrigerant leakage not counted"
+  - id: wastewater-treatment-kg
+    title: Treatment of waste water (per kg, at 1000 kg/m3)
+    unit: kg
+    values: {climate-change: 0.00017088}
+    status: PROXY
+    source: "DESNZ 2026 water treatment 0.17088 kg CO2e per m3 (water-treatment-gb), per kg at 1000 kg/m3"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "a municipal treatment factor stands for an industrial plant; the process effluent is a high-salt, phosphate-rich stream: the nitrification, phosphorus removal and sludge are not counted"
+    validity: "none beyond a screening proxy"
+  - id: ferric-chloride-proxy
+    title: Ferric chloride (100 % FeCl3 basis), proxied by Swedish virgin iron chloride
+    unit: kg
+    values: {climate-change: 0.395}
+    status: PROXY
+    source: "Persson, Persson and Astrom 2021 (CC BY 4.0), section 4: 0.395 kg CO2 per kg FeCl3 for virgin iron chloride (from the Sydvatten Climate Account Report 2020)"
+    source_id: persson-2021
+    year: 2021
+    location: SE
+    basis: "a Swedish water utility's number stands for the FeCl3 of a German site; boundary and method not stated (CO2 per kg); a stoichiometric check, 0.656 kg Cl2 per kg FeCl3 at chlor-alkali-1's 0.70 kg CO2-eq per kg Cl2 (thiamine-1's screening chain), gives 0.46 before the iron and the energy, so the value is of the right size; a producer's 0.34 kg CO2-eq per kg of 40 % solution (0.85 per kg FeCl3 if per solution, basis not stated) is the high end of lca/screening/chain-range.md"
+    validity: "screening of the effluent's phosphorus precipitation only"
+  - id: sac-resin-proxy
+    title: Strong-acid cation resin (polystyrene-divinylbenzene), proxied by an acrylic weak-acid resin, per kg
+    unit: kg
+    values: {climate-change: 2.875}
+    status: PROXY
+    source: "LANXESS 2025: 2.30 kg CO2-eq per litre of Lewatit S 8227 (2022) / 0.8 kg per litre (D-010) = 2.875 per kg"
+    source_id: lanxess-2025
+    year: 2022
+    location: DE
+    basis: "the only open absolute PCF of an ion-exchange resin is of an acrylic weak-acid resin; a sulfonated polystyrene resin differs in kind (styrene, divinylbenzene, sulfuric acid or oleum); ASSUMED range x0.5 to x3"
+    validity: "screening of the resin used up by C-402 only"
+  - id: wba-resin-proxy
+    title: Weak-base anion resin (polystyrene), proxied by an acrylic weak-acid resin, per kg
+    unit: kg
+    values: {climate-change: 3.286}
+    status: PROXY
+    source: "LANXESS 2025: 2.30 kg CO2-eq per litre of Lewatit S 8227 (2022) / 0.7 kg per litre (D-010) = 3.286 per kg"
+    source_id: lanxess-2025
+    year: 2022
+    location: DE
+    basis: "as sac-resin-proxy; ASSUMED range x0.5 to x3"
+    validity: "screening of the resin used up by C-401 only"
+  - id: resin-incineration
+    title: Incineration of spent ion-exchange resin, its carbon burnt (per kg as used, 50 % water)
+    unit: kg
+    values: {climate-change: 1.2}
+    status: ESTIMATE
+    source: "ASSUMED 50 wt% water in the resin as used; the dry resin's carbon: sulfonated polystyrene C8H8SO3 52 wt% C, a dimethylaminomethyl polystyrene C11H15N 82 wt% C, taken as 65 % for both: 0.5 x 0.65 x 44.01/12.011 = 1.19, rounded"
+    source_id: own-derivation
+    year: 2026
+    location: DE
+    basis: "the incinerator's direct fossil CO2 only; support fuel and flue-gas treatment not counted"
+    validity: "spent resins of C-401 and C-402"
+  - id: extractant-proxy
+    title: Tri-n-octylamine / methyl isobutyl carbinol 75:25, stoichiometric proxy, per kg
+    unit: kg
+    values: {climate-change: 3.05}
+    status: PROXY
+    source: "trioctylamine: 3 octanol + NH3 -> TOA + 3 H2O, 1.105 kg octanol per kg / 0.95 x 2.48 (ESIG/OSPA 2021 n-butanol, an oxo alcohol standing for 1-octanol) = 2.88, plus 0.051 kg NH3 x 2.0 (ammonia-1 in thiamine-1's screening chain) = 0.10, plus one step of core's Tier 0 energy (0.3333 kWh x 0.18436 + 0.5556 kWh x 0.2361 = 0.19): 3.18; MIBC: 2.48 (the same oxo-alcohol proxy) + 0.19 = 2.67; 0.75 x 3.18 + 0.25 x 2.67 = 3.05"
+    source_id: esig-ospa-2021
+    year: 2018
+    location: EU
+    basis: "Tier 0 stoichiometry after Hischier et al. 2005 (core tier-defaults 1.0.0: 95 % yield, 0.3333 kWh electricity and 0.5556 kWh heat per kg, ASSUMED) on a European oxo-alcohol eco-profile; EF 3.0 method (method mix)"
+    validity: "the extractant make-up only (0.066 kg per kg)"

@@ -1,0 +1,625 @@
+# Line list. Schema: `cheme schema lines`.
+# One line per material stream of the PFD (stream id in the notes), and the lines the P&IDs add
+# (D-016): numbers n30 and up are new lines on sheet P-0n.
+# DN: first-pass size from velocity (D-011, ASSUMED): gas 15 m/s above 1000 kPa(a), 20 m/s
+# below, two-phase 10 m/s, liquid 1.5 m/s, on the Peng-Robinson bulk density of
+# scripts/loop_balance.py (PR underestimates liquid density by ~15 %: the liquid lines are
+# conservative); inside diameter taken as the DN. The lines the P&IDs add are sized the same way
+# on the flows and duties of process/flowsheet.yaml; circulation, relief, drain and utility
+# lines are ASSUMED (D-016). Pressure classes come with the pipe specs. The column systems of P-04
+# and P-05 (overhead, condensate, reflux, reboiler circulation and LP steam / condensate lines of
+# the reboilers) are designed for full vacuum like the equipment they connect (D-022).
+schema: pac/line-list/0.2
+lines:
+  # ---- P-01 make-up gas compression
+  - id: ln_sg_101
+    LineNumber: SG-101
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_v103
+    sheet: P-01
+    service: Synthesis gas
+    note: 'S1 make-up gas, 2600 kPa(a); shutdown valve XV-110, closed on every K-101 stop (C&E I-101, I-201, I-202, I-302 and the run status YS-117, I-102), into the suction knock-out drum V-103 (D-017, D-022). No check valve: XV-110 closing on every stop, and opening in SEQ-K101-START only with K-101 running and the suction pressure at or below the front end''s (and in the suction-side pressuring procedure only with the suction side below it, D-022 item 1), keeps settle-out gas from flowing back to the front end'
+    x-cheme: {from: B/L}
+  - id: ln_sg_130
+    LineNumber: SG-130
+    NominalDiameterRepresentation: DN600
+    from: eq_v103
+    to: eq_k101
+    sheet: P-01
+    service: Synthesis gas
+    note: S1 from V-103 to the K-101 suction; the anti-surge recycle SG-131 joins it (D-017)
+  - id: ln_sg_102
+    LineNumber: SG-102
+    NominalDiameterRepresentation: DN400
+    from: eq_k101
+    to: eq_e101
+    sheet: P-01
+    service: Synthesis gas
+    note: S2; relief take-off to PSV-111 (D-017)
+  - id: ln_sg_103
+    LineNumber: SG-103
+    NominalDiameterRepresentation: DN350
+    from: eq_e101
+    to: ln_sg_110
+    sheet: P-01
+    service: Synthesis gas
+    note: 'S3; anti-surge take-off SG-131, check valve CV-103 and discharge shutdown valve XV-116 (closes on every K-101 stop: the C&E trips and the run status YS-117, I-102, D-022; opens only with K-101 running, SEQ-K101-START); continues on P-02 and joins the recycle gas SG-110 at the circulator suction (M101). Was ''to SG-104'' (SG-104 merged into SG-110, D-016)'
+  - id: ln_sg_131
+    LineNumber: SG-131
+    NominalDiameterRepresentation: DN300
+    from: ln_sg_103
+    to: ln_sg_130
+    sheet: P-01
+    service: Synthesis gas
+    note: 'K-101 anti-surge recycle on UV-104 (UIC-104), cooled by E-101 (taken after it), back to the suction downstream of V-103. Sized for 70 % of the K-101 flow at the E-101 outlet (about 32 kg/m3), 15 m/s: 0.26 m, ASSUMED surge margin until the compressor curve is known (D-016, D-017)'
+  - id: ln_fl_132
+    LineNumber: FL-132
+    NominalDiameterRepresentation: DN150
+    from: ln_sg_102
+    to: battery_limit
+    sheet: P-01
+    service: Relief gas
+    note: PSV-111 outlet to the HP flare header; FL-134 joins it. DN ASSUMED until the relief load is known (D-016)
+    x-cheme: {to: B/L}
+  - id: ln_cws_132
+    LineNumber: CWS-132
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_e101
+    sheet: P-01
+    service: Cooling water
+    note: 'Q2 14.5 MW at 10 K rise (D-009): 347 kg/s, 0.54 m at 1.5 m/s (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cwr_133
+    LineNumber: CWR-133
+    NominalDiameterRepresentation: DN600
+    from: eq_e101
+    to: battery_limit
+    sheet: P-01
+    service: Cooling water return
+    note: As CWS-132; relief take-off FL-134
+    x-cheme: {to: B/L}
+  - id: ln_fl_134
+    LineNumber: FL-134
+    NominalDiameterRepresentation: DN80
+    from: ln_cwr_133
+    to: ln_fl_132
+    sheet: P-01
+    service: Relief gas
+    note: 'PSV-112 on the E-101 cooling water side (tube rupture), into FL-132; DN ASSUMED (D-016)'
+  - id: ln_fl_136
+    LineNumber: FL-136
+    NominalDiameterRepresentation: DN150
+    from: eq_v103
+    to: battery_limit
+    sheet: P-01
+    service: Relief gas
+    note: 'PSV-115 outlet (suction side: V-103, SG-130, K-101 suction) to the HP flare header; DN ASSUMED until the settle-out load is known (D-017)'
+    x-cheme: {to: B/L}
+  - id: ln_dr_135
+    LineNumber: DR-135
+    NominalDiameterRepresentation: DN50
+    from: eq_v103
+    to: battery_limit
+    sheet: P-01
+    service: Drain
+    note: 'V-103 manual drain to the closed drain, ASSUMED'
+    x-cheme: {to: B/L}
+  # ---- P-02 synthesis loop and converter
+  - id: ln_sg_105
+    LineNumber: SG-105
+    NominalDiameterRepresentation: DN700
+    from: eq_k102
+    to: eq_e102
+    sheet: P-02
+    service: Synthesis gas
+    note: 'S5; spillback take-off SG-231, check valve CV-105, E-102 bypass take-off SG-230'
+  - id: ln_sg_106
+    LineNumber: SG-106
+    NominalDiameterRepresentation: DN900
+    from: eq_e102
+    to: eq_r101
+    sheet: P-02
+    service: Synthesis gas
+    note: 'S6 converter feed, 498 K; the E-102 bypass SG-230 joins it ahead of TIC-205'
+  - id: ln_pg_107
+    LineNumber: PG-107
+    NominalDiameterRepresentation: DN900
+    from: eq_r101
+    to: eq_e102
+    sheet: P-02
+    service: Converter effluent
+    note: 'S7, 528 K; TI-206, TZ-210'
+  - id: ln_pg_108
+    LineNumber: PG-108
+    NominalDiameterRepresentation: DN900
+    from: eq_e102
+    to: eq_e103
+    sheet: P-02
+    service: Converter effluent
+    note: 'S8, two-phase; continues on P-03'
+  - id: ln_sg_230
+    LineNumber: SG-230
+    NominalDiameterRepresentation: DN350
+    from: ln_sg_105
+    to: ln_sg_106
+    sheet: P-02
+    service: Synthesis gas
+    note: 'E-102 cold bypass on TV-205 (TIC-205). Sized for 20 % of the loop flow at 8150 kPa(a), 322 K (about 30 kg/m3), 15 m/s: 0.31 m, ASSUMED (D-016, D-018)'
+  - id: ln_sg_231
+    LineNumber: SG-231
+    NominalDiameterRepresentation: DN600
+    from: ln_sg_105
+    to: ln_sg_110
+    sheet: P-02
+    service: Synthesis gas
+    note: 'K-102 spillback on UV-203 (UIC-203), from the discharge ahead of CV-105 to the suction, uncooled (D-018). Sized for 70 % of the K-102 flow at about 30 kg/m3, 15 m/s: 0.58 m, ASSUMED (D-016)'
+  - id: ln_sw_232
+    LineNumber: SW-232
+    NominalDiameterRepresentation: DN800
+    from: eq_r101
+    to: eq_v104
+    sheet: P-02
+    service: Steam-water mixture
+    note: 'R-101 shell riser (natural circulation); drawn as one line for the riser set; DN ASSUMED for a circulation ratio of about 10 (D-016, D-018)'
+  - id: ln_bw_233
+    LineNumber: BW-233
+    NominalDiameterRepresentation: DN600
+    from: eq_v104
+    to: eq_r101
+    sheet: P-02
+    service: Boiler water
+    note: 'Downcomer from V-104 to the R-101 shell; 36 kg/s steam at a circulation ratio of about 10, 0.45 m3/s at 1.5 m/s: 0.62 m; drawn as one line, ASSUMED (D-016, D-018)'
+  - id: ln_ms_234
+    LineNumber: MS-234
+    NominalDiameterRepresentation: DN500
+    from: eq_v104
+    to: battery_limit
+    sheet: P-02
+    service: MP steam
+    note: 'Q4 65 MW at 2800 kPa(a) (about 1800 kJ/kg): 36 kg/s, about 14 kg/m3, 15 m/s: 0.47 m; PV-207 (PIC-207) to the MP steam header (D-016, D-018)'
+    x-cheme: {to: B/L}
+  - id: ln_bf_235
+    LineNumber: BF-235
+    NominalDiameterRepresentation: DN200
+    from: battery_limit
+    to: eq_v104
+    sheet: P-02
+    service: Boiler feed water
+    note: '36 kg/s plus blowdown, 1.5 m/s: 0.18 m; LV-209 (LIC-209) (D-016, D-018)'
+    x-cheme: {from: B/L}
+  - id: ln_ms_236
+    LineNumber: MS-236
+    NominalDiameterRepresentation: DN150
+    from: eq_v104
+    to: battery_limit
+    sheet: P-02
+    service: MP steam
+    note: PSV-208 outlet to atmosphere (safe location); DN ASSUMED until the relief load is known (D-016)
+    x-cheme: {to: B/L}
+  - id: ln_bd_237
+    LineNumber: BD-237
+    NominalDiameterRepresentation: DN50
+    from: eq_v104
+    to: battery_limit
+    sheet: P-02
+    service: Blowdown
+    note: 'Continuous blowdown on HV-237 to the blowdown system (outside the boundary), ASSUMED'
+    x-cheme: {to: B/L}
+  # ---- P-03 loop cooler, HP separator, purge and let-down
+  - id: ln_pg_109
+    LineNumber: PG-109
+    NominalDiameterRepresentation: DN800
+    from: eq_e103
+    to: eq_v101
+    sheet: P-03
+    service: Converter effluent
+    note: 'S9, two-phase; TI-301'
+  - id: ln_sg_110
+    LineNumber: SG-110
+    NominalDiameterRepresentation: DN700
+    from: eq_v101
+    to: eq_k102
+    sheet: P-03
+    service: Synthesis gas
+    note: 'S10 separator gas; after the purge take-off FG-111 (SPL) it carries S12, the recycle gas, and continues on P-02, where the make-up gas SG-103 joins it (M101) and its last segments carry S4 to the K-102 suction; spillback return SG-231 there. SG-112 (S12) and SG-104 (S4) merged into this line: the drafting API continues a run through a tee and an off-page connector continues the same line (D-016). Depressuring take-off FL-332, PIC-308, AI-305 on P-03; FT-201 on P-02'
+  - id: ln_fg_111
+    LineNumber: FG-111
+    NominalDiameterRepresentation: DN100
+    from: ln_sg_110
+    to: battery_limit
+    sheet: P-03
+    service: Purge gas
+    note: 'S11 purge to the reformer fuel; FV-303 (FIC-303, set by PIC-308, D-019)'
+    x-cheme: {to: B/L}
+  - id: ln_cm_113
+    LineNumber: CM-113
+    NominalDiameterRepresentation: DN250
+    from: eq_v101
+    to: eq_v102
+    sheet: P-03
+    service: Crude methanol
+    note: S13; shutdown valve XV-306 (C&E I-301) and let-down valve LV-307 (LIC-307) before V-102
+  - id: ln_fg_114
+    LineNumber: FG-114
+    NominalDiameterRepresentation: DN80
+    from: eq_v102
+    to: battery_limit
+    sheet: P-03
+    service: Fuel gas
+    note: S14 LP flash gas; PV-309 (PIC-309)
+    x-cheme: {to: B/L}
+  - id: ln_cm_115
+    LineNumber: CM-115
+    NominalDiameterRepresentation: DN250
+    from: eq_v102
+    to: eq_c201
+    sheet: P-03
+    service: Crude methanol
+    note: S15; LV-310 (LIC-310); continues on P-04
+  - id: ln_cws_330
+    LineNumber: CWS-330
+    NominalDiameterRepresentation: DN1100
+    from: battery_limit
+    to: eq_e103
+    sheet: P-03
+    service: Cooling water
+    note: 'Q5 57.5 MW at 10 K rise: 1375 kg/s, 1.08 m at 1.5 m/s (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cwr_331
+    LineNumber: CWR-331
+    NominalDiameterRepresentation: DN1100
+    from: eq_e103
+    to: battery_limit
+    sheet: P-03
+    service: Cooling water return
+    note: As CWS-330; relief take-off FL-334
+    x-cheme: {to: B/L}
+  - id: ln_fl_332
+    LineNumber: FL-332
+    NominalDiameterRepresentation: DN150
+    from: ln_sg_110
+    to: battery_limit
+    sheet: P-03
+    service: Relief gas
+    note: 'Loop depressuring on XV-304 (HS-304) to the HP flare header; FL-333 joins it. Depressuring rate and orifice with the relief study, DN ASSUMED (D-019)'
+    x-cheme: {to: B/L}
+  - id: ln_fl_333
+    LineNumber: FL-333
+    NominalDiameterRepresentation: DN150
+    from: eq_v101
+    to: ln_fl_332
+    sheet: P-03
+    service: Relief gas
+    note: 'PSV-302 outlet (V-101 and the HP loop), into FL-332; DN ASSUMED (D-019)'
+  - id: ln_fl_334
+    LineNumber: FL-334
+    NominalDiameterRepresentation: DN80
+    from: ln_cwr_331
+    to: battery_limit
+    sheet: P-03
+    service: Relief gas
+    note: PSV-312 on the E-103 cooling water side (tube rupture) to the HP flare header; DN ASSUMED (D-019)
+    x-cheme: {to: B/L}
+  - id: ln_fl_335
+    LineNumber: FL-335
+    NominalDiameterRepresentation: DN100
+    from: eq_v102
+    to: battery_limit
+    sheet: P-03
+    service: Relief gas
+    note: 'PSV-311 outlet (V-102: gas blow-by from V-101, fire) to the HP flare header; DN ASSUMED until the blow-by load is known (D-019)'
+    x-cheme: {to: B/L}
+  # ---- P-04 topping column
+  - id: ln_fg_116
+    LineNumber: FG-116
+    NominalDiameterRepresentation: DN150
+    from: eq_v201
+    to: battery_limit
+    sheet: P-04
+    service: Fuel gas
+    note: 'S16 topping column off-gas, 2337 kg/h (DWSIM, D-014), about 2.3 kg/m3 at 313 K and 150 kPa(a): about 16 m/s in DN150 (DN125 was sized for the script''s 1260 kg/h and gives 23 m/s now, D-011, D-014); from the reflux drum V-201 on PV-404 (PIC-404), check valve CV-116 against fuel gas drawn back into a column under vacuum (D-022)'
+    x-cheme: {to: B/L}
+  - id: ln_cm_117
+    LineNumber: CM-117
+    NominalDiameterRepresentation: DN250
+    from: eq_p202a
+    to: eq_c202
+    sheet: P-04
+    service: Stabilised methanol
+    note: 'S17 from the bottoms pumps P-202A/B (the pump D-008 left open) on LV-408 (LIC-408); continues on P-05. Was ''from C-201'': the column bottoms run C-201 -> CM-444 -> P-202A/B -> CM-117 (D-016)'
+  - id: ln_pg_430
+    LineNumber: PG-430
+    NominalDiameterRepresentation: DN700
+    from: eq_c201
+    to: eq_e201
+    sheet: P-04
+    service: Topping column overhead
+    note: 'Overhead vapour: reflux 1230 kmol/h plus off-gas at 150 kPa(a), about 340 K: 6.8 m3/s, 0.66 m at 20 m/s, ASSUMED (D-016)'
+  - id: ln_pg_431
+    LineNumber: PG-431
+    NominalDiameterRepresentation: DN500
+    from: eq_e201
+    to: eq_v201
+    sheet: P-04
+    service: Topping column overhead
+    note: Partial condenser outlet (liquid and off-gas); DN ASSUMED (D-016); TI-407
+  - id: ln_rf_432
+    LineNumber: RF-432
+    NominalDiameterRepresentation: DN150
+    from: eq_v201
+    to: eq_p201a
+    sheet: P-04
+    service: Reflux
+    note: 'Reflux pump suction, one size above the discharge, ASSUMED (D-016)'
+  - id: ln_rf_433
+    LineNumber: RF-433
+    NominalDiameterRepresentation: DN150
+    from: ln_rf_432
+    to: eq_p201b
+    sheet: P-04
+    service: Reflux
+    note: Suction of the spare P-201B
+  - id: ln_rf_434
+    LineNumber: RF-434
+    NominalDiameterRepresentation: DN125
+    from: eq_p201a
+    to: eq_c201
+    sheet: P-04
+    service: Reflux
+    note: 'Reflux 37 t/h (0.3 kmol/kmol feed, D-008), about 780 kg/m3, 1.5 m/s: 0.105 m; LV-405 (LIC-405) (D-016, D-020)'
+  - id: ln_rf_435
+    LineNumber: RF-435
+    NominalDiameterRepresentation: DN125
+    from: eq_p201b
+    to: ln_rf_434
+    sheet: P-04
+    service: Reflux
+    note: Discharge of the spare P-201B
+  - id: ln_cm_436
+    LineNumber: CM-436
+    NominalDiameterRepresentation: DN250
+    from: eq_c201
+    to: eq_e202
+    sheet: P-04
+    service: Topping column bottoms
+    note: 'Thermosyphon reboiler feed, circulation about 4 times the vapour (Q6 18 MW): about 200 t/h, 0.25 m at 1.5 m/s, ASSUMED (D-016)'
+  - id: ln_pg_437
+    LineNumber: PG-437
+    NominalDiameterRepresentation: DN450
+    from: eq_e202
+    to: eq_c201
+    sheet: P-04
+    service: Topping column bottoms (two-phase)
+    note: 'Thermosyphon return, two-phase; DN ASSUMED (D-016)'
+  - id: ln_ls_438
+    LineNumber: LS-438
+    NominalDiameterRepresentation: DN500
+    from: battery_limit
+    to: eq_e202
+    sheet: P-04
+    service: LP steam
+    note: 'Q6 18 MW at 450 kPa(a) (about 2120 kJ/kg): 8.5 kg/s, about 2.4 kg/m3, 20 m/s: 0.47 m; TV-402 (TIC-402) (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cd_439
+    LineNumber: CD-439
+    NominalDiameterRepresentation: DN100
+    from: eq_e202
+    to: battery_limit
+    sheet: P-04
+    service: Condensate
+    note: 'Condensate on the steam trap ST-439 (a condensate pot with level control at basic engineering), then the check valve CV-439 against back-flow from the header when the E-202 steam side is below header pressure (vacuum with TV-402 closed, D-022). ST-439 stalls whenever the steam side is below the header pressure, which also happens at low load with TV-402 throttled: the steam side then floods, so a pumping trap or a pot with a pump may be needed (I-14). ASSUMED'
+    x-cheme: {to: B/L}
+  - id: ln_cws_440
+    LineNumber: CWS-440
+    NominalDiameterRepresentation: DN500
+    from: battery_limit
+    to: eq_e201
+    sheet: P-04
+    service: Cooling water
+    note: 'Q7 12.9 MW at 10 K rise: 308 kg/s, 0.51 m at 1.5 m/s (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cwr_441
+    LineNumber: CWR-441
+    NominalDiameterRepresentation: DN500
+    from: eq_e201
+    to: battery_limit
+    sheet: P-04
+    service: Cooling water return
+    note: As CWS-440
+    x-cheme: {to: B/L}
+  - id: ln_fl_443
+    LineNumber: FL-443
+    NominalDiameterRepresentation: DN150
+    from: eq_c201
+    to: battery_limit
+    sheet: P-04
+    service: Relief gas
+    note: 'PSV-413 outlet to the LP flare header (separate from the HP loop''s, D-022); DN ASSUMED (D-020)'
+    x-cheme: {to: B/L}
+  - id: ln_cm_444
+    LineNumber: CM-444
+    NominalDiameterRepresentation: DN300
+    from: eq_c201
+    to: eq_p202a
+    sheet: P-04
+    service: Stabilised methanol
+    note: 'Bottoms pump suction, one size above the discharge, ASSUMED (D-016)'
+  - id: ln_cm_445
+    LineNumber: CM-445
+    NominalDiameterRepresentation: DN300
+    from: ln_cm_444
+    to: eq_p202b
+    sheet: P-04
+    service: Stabilised methanol
+    note: Suction of the spare P-202B
+  - id: ln_cm_446
+    LineNumber: CM-446
+    NominalDiameterRepresentation: DN250
+    from: eq_p202b
+    to: ln_cm_117
+    sheet: P-04
+    service: Stabilised methanol
+    note: Discharge of the spare P-202B
+  # ---- P-05 refining column and product
+  - id: ln_me_118
+    LineNumber: ME-118
+    NominalDiameterRepresentation: DN200
+    from: ln_rf_535
+    to: battery_limit
+    sheet: P-05
+    service: Methanol
+    note: 'S18 Grade AA product to the rundown tanks, taken off the reflux pump discharge RF-535; FV-507 (FIC-507), AI-509 (water). Was ''from C-202'' (D-016)'
+    x-cheme: {to: B/L}
+  - id: ln_ww_119
+    LineNumber: WW-119
+    NominalDiameterRepresentation: DN65
+    from: eq_p204a
+    to: battery_limit
+    sheet: P-05
+    service: Process water
+    note: 'S19 bottoms water from P-204A/B on LV-508 (LIC-508) to wastewater treatment; about 394 K at the battery limit, cooling is open (D-020). Was ''from C-202'' (D-016)'
+    x-cheme: {to: B/L}
+  - id: ln_pg_530
+    LineNumber: PG-530
+    NominalDiameterRepresentation: DN1800
+    from: eq_c202
+    to: eq_e203
+    sheet: P-05
+    service: Refining column overhead
+    note: 'Overhead vapour at reflux ratio 1.5: 259 t/h methanol at 110 kPa(a), about 338 K: 57 m3/s, 1.9 m at 20 m/s; DN1800 at about 22 m/s, ASSUMED (D-016)'
+  - id: ln_me_531
+    LineNumber: ME-531
+    NominalDiameterRepresentation: DN300
+    from: eq_e203
+    to: eq_v202
+    sheet: P-05
+    service: Methanol condensate
+    note: 'Total condenser outlet to V-202 (259 t/h liquid, 0.28 m at 1.5 m/s), ASSUMED (D-016); TI-512'
+  - id: ln_vg_532
+    LineNumber: VG-532
+    NominalDiameterRepresentation: DN50
+    from: eq_v202
+    to: battery_limit
+    sheet: P-05
+    service: Vent gas
+    note: 'V-202 vent to the LP flare header (not the HP one the loop depressures into) on PV-504 (PIC-504) and the check valve CV-532 against back-flow from the header (other LP reliefs, or a column under vacuum with PV-504 failed open, D-022); DN ASSUMED (D-020)'
+    x-cheme: {to: B/L}
+  - id: ln_rf_533
+    LineNumber: RF-533
+    NominalDiameterRepresentation: DN300
+    from: eq_v202
+    to: eq_p203a
+    sheet: P-05
+    service: Methanol
+    note: 'Reflux and product pump suction, 259 t/h: 0.28 m at 1.5 m/s (D-016)'
+  - id: ln_rf_534
+    LineNumber: RF-534
+    NominalDiameterRepresentation: DN300
+    from: ln_rf_533
+    to: eq_p203b
+    sheet: P-05
+    service: Methanol
+    note: Suction of the spare P-203B
+  - id: ln_rf_535
+    LineNumber: RF-535
+    NominalDiameterRepresentation: DN300
+    from: eq_p203a
+    to: eq_c202
+    sheet: P-05
+    service: Methanol
+    note: 'Reflux and product until the product take-off ME-118, then the reflux (156 t/h, 0.22 m) on LV-505 (LIC-505) to C-202; one DN for the whole line, ASSUMED (D-016, D-020)'
+  - id: ln_rf_536
+    LineNumber: RF-536
+    NominalDiameterRepresentation: DN300
+    from: eq_p203b
+    to: ln_rf_535
+    sheet: P-05
+    service: Methanol
+    note: Discharge of the spare P-203B
+  - id: ln_ww_537
+    LineNumber: WW-537
+    NominalDiameterRepresentation: DN400
+    from: eq_c202
+    to: eq_e204
+    sheet: P-05
+    service: Refining column bottoms
+    note: 'Thermosyphon reboiler feed, circulation about 4 times the vapour (Q8 83 MW): about 530 t/h, 0.36 m at 1.5 m/s, ASSUMED (D-016)'
+  - id: ln_pg_538
+    LineNumber: PG-538
+    NominalDiameterRepresentation: DN800
+    from: eq_e204
+    to: eq_c202
+    sheet: P-05
+    service: Refining column bottoms (two-phase)
+    note: 'Thermosyphon return, two-phase; DN ASSUMED (D-016)'
+  - id: ln_ls_539
+    LineNumber: LS-539
+    NominalDiameterRepresentation: DN1100
+    from: battery_limit
+    to: eq_e204
+    sheet: P-05
+    service: LP steam
+    note: 'Q8 83 MW at 450 kPa(a): 39 kg/s, 16 m3/s, 1.02 m at 20 m/s; TV-502 (TIC-502) (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cws_540
+    LineNumber: CWS-540
+    NominalDiameterRepresentation: DN1400
+    from: battery_limit
+    to: eq_e203
+    sheet: P-05
+    service: Cooling water
+    note: 'Q9 84.5 MW at 10 K rise: 2020 kg/s, 1.31 m at 1.5 m/s (D-016)'
+    x-cheme: {from: B/L}
+  - id: ln_cwr_541
+    LineNumber: CWR-541
+    NominalDiameterRepresentation: DN1400
+    from: eq_e203
+    to: battery_limit
+    sheet: P-05
+    service: Cooling water return
+    note: As CWS-540
+    x-cheme: {to: B/L}
+  - id: ln_cd_542
+    LineNumber: CD-542
+    NominalDiameterRepresentation: DN200
+    from: eq_e204
+    to: battery_limit
+    sheet: P-05
+    service: Condensate
+    note: '39 kg/s condensate, 0.19 m at 1.5 m/s; steam trap ST-542 stands for a condensate pot with level control at basic engineering, then the check valve CV-542 against back-flow from the header when the E-204 steam side is below header pressure (vacuum with TV-502 closed, D-022). ST-542 stalls whenever the steam side is below the header pressure, which also happens at low load with TV-502 throttled: the steam side then floods, so a pumping trap or a pot with a pump may be needed (I-14). ASSUMED'
+    x-cheme: {to: B/L}
+  - id: ln_fl_543
+    LineNumber: FL-543
+    NominalDiameterRepresentation: DN200
+    from: eq_c202
+    to: battery_limit
+    sheet: P-05
+    service: Relief gas
+    note: PSV-513 outlet to the LP flare header (D-022); DN ASSUMED (D-020)
+    x-cheme: {to: B/L}
+  - id: ln_ww_544
+    LineNumber: WW-544
+    NominalDiameterRepresentation: DN80
+    from: eq_c202
+    to: eq_p204a
+    sheet: P-05
+    service: Process water
+    note: 'Bottoms pump suction, one size above the discharge, ASSUMED'
+  - id: ln_ww_545
+    LineNumber: WW-545
+    NominalDiameterRepresentation: DN80
+    from: ln_ww_544
+    to: eq_p204b
+    sheet: P-05
+    service: Process water
+    note: Suction of the spare P-204B
+  - id: ln_ww_546
+    LineNumber: WW-546
+    NominalDiameterRepresentation: DN65
+    from: eq_p204b
+    to: ln_ww_119
+    sheet: P-05
+    service: Process water
+    note: Discharge of the spare P-204B

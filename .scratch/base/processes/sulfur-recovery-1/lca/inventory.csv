@@ -1,0 +1,22 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:AG,"Acid gas from the amine regenerators (H2S, CO2, hydrocarbons, water)",operation,input,material,5288.95,kg/h,1.12104,kg,assumed,free,S1
+feed:AIR,Atmospheric air,operation,input,material,15569.4,kg/h,3.30008,kg,assumed,free,S2 S17 S25
+feed:FG,Natural gas to the incinerator,operation,input,material,235.24,kg/h,0.0498613,kg,assumed,"missing: linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg",S24
+feed:POWER,Electric power,operation,input,energy,188.326,kWh/h,0.0399174,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) EU site country",P1 P2 P3
+product:SULF,Liquid sulfur to storage,operation,output,material,4166.67,kg/h,1,kg,calculated,coproduct,S28
+product:STACK,Incinerator flue gas to the stack,operation,output,material,16926.9,kg/h,3.58781,kg,calculated,emission,S26
+product:HPS,"HP steam export 4500 kPa(a), saturated (heat above boiler feed water)",operation,output,energy,5324.5,kWh/h,1.27788,kWh,calculated,coproduct,Q1
+product:LPS,"LP steam export 450 kPa(a), saturated (heat above boiler feed water)",operation,output,energy,2542,kWh/h,0.61008,kWh,assumed,coproduct,Q5 Q6 Q7 Q8
+emission:AR,AR to the environment,operation,output,emission,199.734,kg/h,0.0423354,kg,calculated,free,S26
+emission:C2H6,C2H6 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:CH4,CH4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:CO2,CO2 to the environment,operation,output,emission,1322.66,kg/h,0.28035,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:H2O,H2O to the environment,operation,output,emission,3102.48,kg/h,0.657598,kg,calculated,free,S26
+emission:H2S,H2S to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S26
+emission:N2,N2 to the environment,operation,output,emission,11764.3,kg/h,2.49355,kg,calculated,free,S26
+emission:O2,O2 to the environment,operation,output,emission,410.869,kg/h,0.0870873,kg,calculated,free,S26
+emission:S8,S8 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S26
+emission:SO2,SO2 to the environment,operation,output,emission,126.843,kg/h,0.0268856,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:NOx,NOx to the environment (estimated),operation,output,emission,0.458334,kg/h,9.7148e-05,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.incinerator-factors S28
+emission:CO,CO to the environment (estimated),operation,output,emission,2.70834,kg/h,0.000574056,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.incinerator-factors S28
+emission:NMVOC,NMVOC to the environment (estimated),operation,output,emission,0.0833334,kg/h,1.76633e-05,kg,estimated,"missing: a lumped hydrocarbon total has no CAS number: the Atlas build maps it to 'NMVOC, non-methane volatile organic compounds' (lci/mappings.yaml biosphere NMVOC)",emission_estimates.incinerator-factors S28

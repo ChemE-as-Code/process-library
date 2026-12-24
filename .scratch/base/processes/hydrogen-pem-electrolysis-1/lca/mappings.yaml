@@ -1,0 +1,23 @@
+# hydrogen-pem-electrolysis-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-009, D-011): the demineralised water to demineralised-water-1 (which
+# carries the raw water and the reverse-osmosis and ion-exchange reject), the electricity to the
+# shared onshore wind entry (a power purchase agreement), not the grid default.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by reverse osmosis and mixed-bed ion exchange, kg for kg (D-009); the anode loop's own mixed-bed polisher is not counted (its resin is outside the inventory, D-012)"}
+  "feed:POWER": {use: electricity-wind-onshore, source: "onshore wind under a power purchase agreement (D-011): the transformer-rectifiers (W1) and the balance of plant (W2 to W5); the grid is the scenario grid-de of lca/lca.yaml"}
+  # The stack replacement (D-014): the metals to the shared entries, the membrane to the screening proxy
+  "consumable:anode-ir-catalyst": {use: iridium, source: "iridium of the anode catalyst counted as the metal bought (Nuss and Eckelman 2014, CC BY 4.0); no credit for the recovery at the end of the stack life (cut-off, docs/system-model.md)"}
+  "consumable:pt-cathode-catalyst": {use: platinum, source: "platinum of the cathode and recombination layers counted as the metal bought; no credit for the recovery"}
+  "consumable:pt-ti-coating": {use: platinum, source: "platinum coating of the titanium parts counted as the metal bought; no credit for the recovery"}
+  "consumable:ti-ptl-bipolar-plates": {use: titanium, source: "titanium of the transport layers and bipolar plates counted as the element (the sintering and stamping are not counted)"}
+  "consumable:pfsa-membrane": {use: pfsa-membrane, source: "PFSA membrane by the shared screening proxy of its fluorine as hydrogen fluoride (ADR 0039): low by an unknown factor, no open fluoropolymer figure"}
+  "disposal:consumable.anode-ir-catalyst": {use: material-recovery, source: "spent stacks to a precious-metal refiner: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.pt-cathode-catalyst": {use: material-recovery, source: "spent stacks to a precious-metal refiner: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.pt-ti-coating": {use: material-recovery, source: "spent stacks to a precious-metal refiner: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.ti-ptl-bipolar-plates": {use: material-recovery, source: "titanium scrap to recycling: cut-off, no credit (ADR 0054)"}
+  "disposal:consumable.pfsa-membrane": {use: incineration-c15, source: "incineration of the spent membrane; ASSUMED about 22 wt% carbon of the polymer, nearest level c15 (ADR 0054); the fluoride is not counted"}

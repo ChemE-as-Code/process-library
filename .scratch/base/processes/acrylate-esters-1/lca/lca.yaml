@@ -1,0 +1,78 @@
+# Goal and scope of the acrylate-esters-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results) and, per other
+# case, `cheme assess lca --write --case <case>` (lca/datasets/acrylate-esters-1-<case>.yaml);
+# never edit those by hand.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate life cycle inventory of an acrylate ester made by resin-catalysed esterification
+  of acrylic acid with the alcohol: per kg of n-butyl acrylate (the base case) and, as one case
+  each of the same plant, of methyl, ethyl and 2-ethylhexyl acrylate (issue #1104). The inputs are
+  taken from the library's producers: acrylic acid (acrylic-acid-1), methanol (methanol-1),
+  ethanol (ethanol-1), 2-ethylhexanol (2-ethylhexanol-1) and n-butanol (oxo-butanols-1).
+functional_unit: {product: PRODUCT, amount: 1, unit: kg, source: "1 kg of the case's acrylate ester (99.9 wt% ester with 15 ppm MEHQ) at the plant gate to storage, stream S23 (D-002)"}
+boundary: cradle-to-gate
+case: butyl
+year: 2026
+location: GLO
+technology: "Continuous plant: acrylic acid and the alcohol esterified at 353 K over a strongly acidic ion-exchange resin bed, the ester, water and alcohol taken overhead in a dehydration column with the acid recycled to the bed, the decanter and an alcohol recovery column, a light-ends column and a rectifier, a thin-film evaporator purging the heavy ends; MEHQ as inhibitor; 8000 h/a; one plant, four cases (D-001)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # raw materials
+  - key: feed:AAF
+    missing: "linked to processes/acrylic-acid-1 (lca/mappings.yaml): glacial acrylic acid, per kg"
+    source: "flowsheet stream S1 (D-002)"
+  - key: feed:ALCB
+    missing: "linked to processes/oxo-butanols-1 (lca/mappings.yaml): n-butanol, per kg; the butyl case only"
+    source: "flowsheet stream S2B (D-004)"
+  - key: feed:ALCM
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml); the methyl case only"
+    source: "flowsheet stream S2M (D-004)"
+  - key: feed:ALCE
+    missing: "linked to processes/ethanol-1 (lca/mappings.yaml); the ethyl case only"
+    source: "flowsheet stream S2E (D-004)"
+  - key: feed:ALCH
+    missing: "linked to processes/2-ethylhexanol-1 (lca/mappings.yaml); the ethylhexyl case only"
+    source: "flowsheet stream S2H (D-004)"
+  - key: feed:MEHQF
+    missing: "linked to the shared 4-methoxyphenol entry of lci/mappings.yaml (lca/mappings.yaml): inhibitor in the columns and the product stabiliser, per kg"
+    source: "flowsheet streams S22 and S24 (D-009)"
+  # utilities
+  - key: feed:POWER
+    missing: "linked to the shared electricity entry (lca/mappings.yaml), per kWh"
+    source: "flowsheet energy stream Q1 (product pump, D-010)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml), per kWh of heat delivered"
+    source: "flowsheet energy streams Q2, Q4, Q6, Q8, Q10, Q12 (scripts/ester_balance.py, D-010)"
+  - key: product:CW
+    missing: "linked to the shared cooling-water entry (lca/mappings.yaml), per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q7, Q9, Q11, Q13 (D-010)"
+  # wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the aqueous bleed of the alcohol recovery column (water with traces of alcohol, acid and ester) at the site's wastewater treatment (D-008)"}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml), per kg"
+    source: "flowsheet stream S16 (D-008)"
+  - key: product:HEAVY
+    treatment: {kind: waste, route: "incineration of the heavy ends (acrylic acid, its dimer, Michael adducts, ester and inhibitor) as a liquid organic waste (D-009)"}
+    missing: "linked to the shared incineration entry (lca/mappings.yaml), per kg"
+    source: "flowsheet stream S11 (D-009)"
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (D-011)"
+emission_exclusions:
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive alcohol, ester and acrylic acid from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage (D-011)"}
+  - {id: column-vents, method: effluent, equipment: [C-101, C-102, C-103, C-104], reason: "the vent condensers of the vacuum columns release the inhibitor air and leaked air with traces of ester and alcohol; not quantified (no vacuum system designed) (D-011)"}
+  - {id: storage-tanks, method: storage-tank, reason: "alcohol, acid and ester storage is outside the battery limit: breathing losses are not estimated (D-011)"}
+  - {id: resin-change, method: non-routine, equipment: [R-101], reason: "the sulfonic acid resin is replaced every few years; no open charge or life figure was read for this design (D-011)"}
+cutoff: []
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemical site, not chosen (GLO); four cases of one design"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1104, unreviewed"

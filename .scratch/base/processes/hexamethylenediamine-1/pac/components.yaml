@@ -1,0 +1,105 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:d773cf797658171be75c77f46665bf1967c392d9e3c7a8431e5642de554f92a8
+#
+# The header of process/materials.yaml:
+# Components and templates of hexamethylenediamine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6, SRC-7):
+# - normal boiling points: adiponitrile, hexamethylenediamine and hexamethyleneimine as the
+#   `chemicals` 1.5.2 package gives them (NIST WebBook for HMDA, 477.7 K; the CRC Handbook's
+#   organic table for adiponitrile and hexamethyleneimine); 6-aminocapronitrile the CAS Common
+#   Chemistry value packaged there (508.65 K); 1,2-diaminocyclohexane (cis/trans about 30/70)
+#   191 C at 760 mmHg from the producer's product page (SRC-7; the packaged CAS value, 365.65 K,
+#   is a reduced-pressure boiling point and is not used); bis(hexamethylene)triamine has no
+#   atmospheric boiling point in an open source read here (it is the distillation residue,
+#   D-007) and none is given; light gases and water from the reference equations packaged
+#   in `chemicals` (HEOS).
+# - melting points (for the condenser-freezing check): HMDA 314.15 K, adiponitrile 275.15 K,
+#   1,2-diaminocyclohexane 327.04 K, bis(hexamethylene)triamine 306.15 K as `chemicals` 1.5.2
+#   gives them (CRC organic table, the last two its other packaged sources); water 273.15 K.
+# Single facts with the package named, not open data (library ADR 0037); no table copied.
+#
+# - liquid heat capacities (kJ/(kmol K), at the reactor's 353 K): water 75.6 (IAPWS-95, thermo 0.6.1
+#   HEOS_FIT); the organics thermo 0.6.1's estimate DADGOSTAR_SHAW (from the molecular structure,
+#   not a measurement: ADN 202.4, HMDA 262.6, DCH 249.6, HMI 221.7, ACN 235.3, BHMT 484.4), ASSUMED
+#   by that method; sodium hydroxide 59.5 (the solid's at 298 K, CRC, packaged in chemicals; the
+#   dissolved caustic's partial heat capacity is not modelled, 5 kg/h).
+# - the gases' ideal-gas data (hydrogen, nitrogen, ammonia): chemicals 1.5.2 (ATcT, CRC, the
+#   Poling et al. 5th ed. polynomials).
+# No ideal-gas formation data are given for the liquids: the reactor is a liquid-phase slurry, and its duty is
+# written by `cheme process propagate` from the heats of reaction of process/reactions.yaml on the
+# liquid basis (D-004, D-008). Raney nickel is not a stream component: it stays in the reactor,
+# and its make-up is an LCI consumable (D-005, D-010). Sodium hydroxide stands for the caustic
+# promoter in the reaction medium. Hydrogen's impurity in hydrogen-1's product is nitrogen.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: adiponitrile_hexanedinitrile
+    Label: Adiponitrile (hexanedinitrile)
+    CASRegistryNumber: 111-69-3
+    MolecularFormula: C6H8N2
+    MolecularWeight: {value: 108.144, unit: kg/kmol}
+    NormalBoilingPoint: {value: 568.15, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: n2
+    Label: Nitrogen (impurity of the hydrogen)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: nh3
+    Label: Ammonia (by-product of the hexamethyleneimine and triamine formation)
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: naoh
+    Label: Sodium hydroxide (caustic promoter)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: hmda
+    Label: 'Hexamethylenediamine (hexane-1,6-diamine)'
+    CASRegistryNumber: 124-09-4
+    MolecularFormula: C6H16N2
+    MolecularWeight: {value: 116.208, unit: kg/kmol}
+    NormalBoilingPoint: {value: 477.7, unit: K}
+  - id: dch
+    Label: '1,2-Diaminocyclohexane (cis/trans)'
+    CASRegistryNumber: 694-83-7
+    MolecularFormula: C6H14N2
+    MolecularWeight: {value: 114.192, unit: kg/kmol}
+    NormalBoilingPoint: {value: 464.15, unit: K}
+  - id: hexamethyleneimine_azepane
+    Label: Hexamethyleneimine (azepane)
+    CASRegistryNumber: 111-49-9
+    MolecularFormula: C6H13N
+    MolecularWeight: {value: 99.177, unit: kg/kmol}
+    NormalBoilingPoint: {value: 409.15, unit: K}
+  - id: acn
+    Label: 6-Aminocapronitrile (6-aminohexanenitrile)
+    CASRegistryNumber: 2432-74-8
+    MolecularFormula: C6H12N2
+    MolecularWeight: {value: 112.176, unit: kg/kmol}
+    NormalBoilingPoint: {value: 508.65, unit: K}
+  - id: bis_hexamethylene_triamine
+    Label: Bis(hexamethylene)triamine
+    CASRegistryNumber: 143-23-7
+    MolecularFormula: C12H29N3
+    MolecularWeight: {value: 215.385, unit: kg/kmol}

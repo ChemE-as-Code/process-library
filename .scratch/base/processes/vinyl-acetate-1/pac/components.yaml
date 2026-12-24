@@ -1,0 +1,83 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:554b246e015b1fb1aaad6b47263484494b65a3b41a158f4f6e7a740bfa2c2879
+#
+# The header of process/materials.yaml:
+# Components and templates of vinyl-acetate-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-5):
+# - ideal_gas: dHf_298 as the `chemicals` 1.5.2 package gives it (ATcT for the light gases and
+#   water, the CRC Handbook's standard-state table for acetic acid and vinyl acetate); S_298 the
+#   CRC Handbook's values packaged there, but for vinyl acetate, whose only packaged S_298 is
+#   Yaws's; cp_R the Poling et al. (5th ed.) polynomials packaged there; vinyl acetate has no
+#   Poling polynomial: its cp_R is a cubic fitted by us (298 to 700 K, within 0.2 %) to thermo
+#   0.6.1's TRCIG ideal-gas heat capacity (the TRC tables as thermo packages them), ASSUMED.
+#   Single facts with the package named, not open data (library ADR 0037); no table copied.
+# - normal boiling points: the CRC Handbook values as packaged in `chemicals` 1.5.2
+#   (CRC_organic_data); light gases from the HEOS reference equations packaged there. The heats
+#   of vaporization at 298.15 K that scripts/balance.py uses (acetic acid 52.1, vinyl acetate
+#   34.8, water 44.0 kJ/mol) are the differences of the same package's liquid and ideal-gas
+#   formation enthalpies from one source each (CRC, CRC, ATcT), so the vapour is the ideal-gas
+#   monomer of the dHf_298 below.
+# - The ideal-gas formation enthalpies give the heat of the acetoxylation at 298.15 K,
+#   -314.4 - 241.822 - 52.56 + 432.2 = -176.6 kJ/mol, and of the ethylene combustion -1323.2
+#   kJ/mol, the two values US 8 765 995 B2 states (SRC-1, -176 and -1324 kJ/mol): R101's duty,
+#   which `cheme process propagate` writes on the elements basis, rests on these data.
+# Acetic acid is taken as the monomer in the gas (its dimerization in the vapour is not
+# modelled; DESIGN.md L-2). Argon stands for all the inerts of the oxygen. Ethane is the
+# impurity of the ethylene. The by-products of the real process (ethyl acetate, acetaldehyde,
+# methyl acetate, ethylidene diacetate, heavies) are not modelled (D-004).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.38, unit: K}
+  - id: ethane_impurity_of_the_ethylene
+    Label: Ethane (impurity of the ethylene)
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.070, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: ar
+    Label: Argon (with the other inerts of the oxygen)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.95, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: vinyl_acetate
+    Label: Vinyl acetate
+    CASRegistryNumber: 108-05-4
+    MolecularFormula: C4H6O2
+    MolecularWeight: {value: 86.090, unit: kg/kmol}
+    NormalBoilingPoint: {value: 345.95, unit: K}

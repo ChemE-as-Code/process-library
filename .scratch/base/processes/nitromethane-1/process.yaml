@@ -1,0 +1,95 @@
+# Process Atlas manifest of nitromethane-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: nitromethane-1
+title: Nitromethane with nitroethane and the two nitropropanes by vapour-phase propane nitration (5 kt/a nitromethane, concept)
+summary: >-
+  Propane and nitric acid react in the vapour phase at about 370 C and 1.3 MPa to a fixed mix of four
+  nitroalkanes, which are quenched, separated and distilled into nitromethane, nitroethane, 2-nitropropane
+  and 1-nitropropane. One reaction makes all four, so the burden is allocated by mass. Concept stage.
+description: |
+  Fresh 60 wt% nitric acid and the acid recovered from the NOx absorber are concentrated to 70 wt%. Propane
+  (fresh make-up and the recycle, which carries some inerts) is heated alone in a fired heater coil; the 70 wt%
+  acid is injected into the hot propane and vaporised there (4 mol propane per mol of acid), so no premixed
+  propane and acid is ever fired. A cooled tubular reactor converts the acid completely and about 13 % of the
+  propane per pass to four nitroalkanes (the mix anchored on a published vapour-phase case), acetaldehyde and
+  formaldehyde from the C-C scission routes, acetone, CO2 and the acid's reduction products NO (about 60 % of
+  the acid nitrogen), N2 and a little N2O. The effluent is quenched to 40 C and separated into gas, an organic
+  layer and an aqueous layer. The gas goes to a propane recovery (partial condensation at -20 C with propane
+  refrigeration, then oil absorption); the recovered propane returns, the NO in the off-gas is oxidised with
+  compressed air and absorbed to 45 wt% acid that is concentrated again and sent to the reactor; the vent is
+  burned in a thermal oxidiser. The aqueous layer is stripped for dissolved nitroalkanes, which join the organic
+  layer; its bottoms, with the decanter water of the light-ends column, are the aldehyde-bearing wastewater, for
+  deep-well disposal as in the cited commercial practice. The organic layer goes through a light-ends and
+  dehydration column (the light ends fuel the heater, the surplus the oxidiser) and three columns, all on LP steam,
+  that cut nitromethane, nitroethane, 2-nitropropane and 1-nitropropane.
+
+  The mix of the four products and the reactor conditions are published values (US 8,410,323 B2, vapour-phase
+  case; US 2,418,241); the split of the propane that reacts, the acid nitrogen to N2O and N2, recoveries, columns
+  and every duty are ASSUMED concept values from a balance script. Allocation between the four co-products is by
+  mass (DESIGN.md D-008). See DESIGN.md for every assumption and gap.
+families: [nitrogen-organics]
+keywords: [nitromethane, nitroethane, 1-nitropropane, 2-nitropropane, nitroparaffins, propane nitration, nitric acid, vapour-phase nitration, multi-output, co-product allocation, NOx recovery]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, absorption, heat-exchange, compression]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances on every block and step (cheme validate,
+    cheme process streams; 24 600 kg/h in and out). The reactor, firebox and absorber outlets are re-derived
+    by cheme process propagate from the stated conversions and agree with the balance script; the
+    separator, column and recovery splits, all duties, temperatures and the split of the propane that
+    reacts are ASSUMED values from scripts/nm_balance.py. The reactor-hazard screen has no TD24 or MTT, so
+    no Stoessel class is assigned (an open calorimetry source is named in DESIGN.md I-11). The LCI is a
+    preliminary cradle-to-gate inventory per kg nitromethane with mass allocation; backgrounds that no open
+    dataset covers are gaps. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:HNO3", note: "feed:HNO3: nitric acid 60 wt% (as solution, the weak acid of nitric-acid-1), fresh feed"}
+    - {chemical: propane, role: feedstock, inventory_key: "feed:C3", note: "feed:C3: propane, fresh make-up of the recycle loop"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water make-up to the NOx absorber (the concentrator's water is used first)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRA", note: "Air to the NOx absorber"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRF", note: "Combustion air of the heater"}
+  outputs:
+    - {chemical: nitromethane, role: main-product, inventory_key: "product:NM", note: "product:NM: nitromethane, about 98.6 wt%, to storage; one of four co-products of one reaction, allocated by mass"}
+    - {chemical: nitroethane, role: co-product, inventory_key: "product:NE", note: "Nitroethane, about 94.6 wt%"}
+    - {chemical: 2-nitropropane, role: co-product, inventory_key: "product:NP2", note: "2-Nitropropane, about 99.6 wt%"}
+    - {chemical: 1-nitropropane, role: co-product, inventory_key: "product:NP1", note: "1-Nitropropane, about 98.9 wt%"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aldehyde-bearing wastewater (about 5 wt% organics, COD about 90 g/kg) for deep-well disposal"}
+    - {chemical: nitrous-oxide, role: emission, inventory_key: "product:VENT", note: "Oxidiser vent gas: N2, N2O, CO2 and residual NO, unabated"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "Heater flue gas (light ends burned)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Propane recycle compressor, propane refrigeration, absorber air compression and liquid pumps"}
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a) (feed:LPS) to all columns, the acid concentrator and the strippers, counted as heat delivered in kWh"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED)"}
+basis:
+  capacity: "5 kt/a nitromethane (625 kg/h) with 3.8 kg of the three other nitroalkanes per kg, 3054 kg/h of the four together (ASSUMED capacity)"
+  operating_hours_per_year: 8000
+  location: generic (US Gulf Coast intended for the LCI; not modelled)
+references:
+  - {title: "Dow Global Technologies (2013) Process for downstream recovery of nitroalkane using dividing wall column, US 8,410,323 B2 (vapour-phase and high-pressure case compositions and conditions; the vapour-phase table is the crude after neutralisation and water wash)", url: "https://patents.google.com/patent/US8410323B2/en"}
+  - {title: "Commercial Solvents Corp (1947) Nitration of paraffins, US 2,418,241 (vapour phase, 75-78 wt% HNO3, propane:acid 4-6:1: about 37 mol% of the acid to nitroalkanes, about 57 % reduced to NO)", url: "https://patents.google.com/patent/US2418241A/en"}
+  - {title: "Angus Chemical (2009) Process for the manufacture of nitropropanes, WO2009129099A1 / US 8,519,199 B2 (commercial vapour-phase process: four products in fixed ratios, nitromethane about 25 wt%, aldehyde waste, deep-well disposal; high-pressure liquid-phase off-gas data)", url: "https://patents.google.com/patent/US8519199B2/en"}
+  - {title: "US 3,272,874 (1966) Production of nitroalkanes (vapour-phase propane nitration with 69 wt% nitric acid at 425 C, product split without additive)", url: "https://patents.google.com/patent/US3272874A/en"}
+  - {title: "CN104003885A Method for producing nitroalkanes in a multi-channel reactor (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6, selectivities)", url: "https://patents.google.com/patent/CN104003885A/en"}
+  - {title: "US 4,394,220 Process for rectification of propane nitration stream (extractive removal of formaldehyde, aldehyde and NOx in the heads column)", url: "https://patents.google.com/patent/US4394220A/en"}
+  - {title: "US 4,260,838 Process of making nitroparaffins by nitration in the gaseous phase (NO2 route, split and consumption of propane and NO2)", url: "https://patents.google.com/patent/US4260838"}
+  - {title: "US 2,153,065 (1939) Vapor phase nitration of the lower paraffins (4:1 propane to acid, propane preheated alone, acid vaporised in it)", url: "https://patents.google.com/patent/US2153065"}
+  - {title: "Maule et al. (2021) Thermal stability evaluation of nitroalkanes with differential scanning calorimetry, Org. Process Res. Dev. 25, 781-788 (open access, CC BY 4.0; decomposition energies and TD24 of the nitroalkanes; not yet read for this entry, DESIGN.md I-11)", doi: 10.1021/acs.oprd.0c00433}
+  - {title: "RU2258062C1 (Kolbe-type route; nitromethane solubility in water 9.5 g per 100 g at 20 C)", url: "https://patents.google.com/patent/RU2258062C1/en"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/nitromethane-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

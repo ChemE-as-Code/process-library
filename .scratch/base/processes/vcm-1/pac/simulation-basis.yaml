@@ -1,0 +1,54 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:1919c463d8a29353d5f41d55ae4b6eef93f5b2091b16d3be39cb09bd8f32d4ce
+# cheme-derived-from: process/flowsheet.yaml sha256:ab676377217562f2315e8bf0188fd7baff00de724d3101a431fb50ca3d4c199a
+# cheme-derived-from: process/materials.yaml sha256:0eb7b67a1398cbf324be82526441c6390ba78cda85aa8bd5fad8357d440256f6
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of vcm-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-015 in DESIGN.md. Scope: only the EDC evaporator and superheater E401. Every other
+# unit is excluded: the cracked gas, the HCl and VCM columns and the whole oxychlorination, EDC
+# purification and incineration sections carry HCl together with water (the 4 ppm mol of water in
+# the EDC to the cracker, D-007, with the HCl of the cracking; the quench and scrubbers), an
+# electrolyte system the DWSIM route refuses (cheme.process-sim-electrolyte, DESIGN.md L-2). The
+# route has no way to leave a trace component out of the simulated set and no flowsheet value was
+# changed to avoid it. Their streams keep the values of `cheme process propagate` and
+# scripts/balance.py.
+# Every spec repeats a design choice of DESIGN.md (source given) or is ASSUMED with its reason.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 29, unit: "bar{a}"}
+      is_polar: false
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+
+cases:
+  - id: design
+    description: 'Design case: 300 kt/a vinyl chloride (37.5 t/h in 8000 h), the oxychlorination feed of US 6 180 841 B1 Example 3, EDC conversion 55 % per pass (D-002, D-004, D-005)'
+    default: true
+
+exclude: [DCH, OCH, EDP, VNT, H401, R401, E402, C401, C402, RF401, PM401]
+
+specs:
+  E401:
+    unit: heater
+    outlet_temperature: {value: 533.15, unit: K, source: 'D-005: the EDC superheated to 533 K in the convection section, above its saturation at 2800 kPa(a)'}
+    pressure_drop: {value: 100, unit: kPa, source: 'D-005: 2900 kPa(a) pump discharge, 2800 kPa(a) at the coil inlet'}
+  # ---- excluded steps whose energy mode core's balance reads (D-008, D-010): the incinerator X501 is
+  # adiabatic (its heat leaves with the 1373 K flue gas, which the quench and scrubber R501 cools on
+  # cooling water, Q19); the neutraliser R202 is adiabatic (its heat stays in the water, which the
+  # stripper C202 heats, Q6)
+  X501: {}
+  R202: {}

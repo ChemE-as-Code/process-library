@@ -1,0 +1,26 @@
+# formic-acid-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# One override only: the LP steam is counted as the heat it delivers (kWh), while the registry
+# slug `steam` that process.yaml names is counted by mass (kg), so the build needs the shared
+# `steam-heat` entry (as hda-1, nitric-acid-1 and chlor-alkali-1). Otherwise formic-acid-1's
+# preliminary LCI leaves every other
+# background unmapped on purpose (DESIGN.md D-012). The build reports each unmapped exchange as
+# a gap (lci/gaps.json). The shared registry and vocabulary have no entry yet for formic acid,
+# methyl formate, carbon monoxide, methanol, sodium methoxide or sodium formate, and no
+# biosphere identity for methyl formate or methanol to air: those belong to the consolidated
+# shared-files PR (DESIGN.md D-013).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the column reboilers, the hydrolyser and its feed preheater, counted as heat delivered (kWh)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: incineration-c30, source: "incineration of the methanolic formate purge; 36.6 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, which this feed names"}
+  "feed:CO": {atlas: false, chemical: carbon-monoxide, source: "carbon monoxide 99 mol%; atlas: false, the library producer co2-electrolysis-bpm-1 is a bench and pilot cell, not an industrial CO supply"}
+  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
+  # every composition or amount guessed is marked ASSUMED in the entry it uses.
+  "feed:CAT": {use: sodium-methoxide-30, source: "sodium methoxide 30 wt% in methanol (composition NAOME 0.3, MEOH 0.7), counted by mass of the solution, as the shared entry does"}

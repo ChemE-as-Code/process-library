@@ -1,0 +1,63 @@
+# Components and templates of fcc-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# molar_mass in kg/kmol from the formula (IUPAC 2021 abridged atomic weights), normal_boiling_point
+# in K (thermo 0.6.1, single values with the package named, library ADR 0037; SRC-8).
+#
+# The vacuum gas oil and the cracked products are mixtures of thousands of molecules. Core takes
+# defined components only in a flowsheet, and its assay characterisation does not reach the vacuum
+# gas oil (L-1, core#44), so every hydrocarbon stream is a set of defined surrogate lumps (D-003,
+# D-004): five for the feed (one of them its sulfur), and per product cut its hydrocarbon types
+# and one sulfur species. Each surrogate stands for a family; its formula sets the hydrogen and
+# sulfur and the stoichiometry, not the boiling curve. COKE is a pseudo-component (C4H3, the 5.9
+# wt-% H PRELIM gives for FCC coke) whose formation enthalpy is set from the REF BREF calorific
+# value of FCC coke; SCK is the sulfur in the coke. The catalyst itself circulates and is not a
+# component (D-006).
+schema: cheme/process/v1
+kind: materials
+components:
+  # --- VGO lumps
+  - {id: C24, name: "n-Tetracosane (paraffin lump of the vacuum gas oil)", formula: C24H50, cas: 646-31-1, molar_mass: 338.664, normal_boiling_point: 664.15}
+  - {id: PHP, name: "Perhydrophenanthrene (naphthene lump of the vacuum gas oil)", formula: C14H24, cas: 5743-97-5, molar_mass: 192.346, normal_boiling_point: 557.15}
+  - {id: ODB, name: "n-Octadecylbenzene (monoaromatic lump of the vacuum gas oil)", formula: C24H42, cas: 4445-07-2, molar_mass: 330.600, normal_boiling_point: 673.15}
+  - {id: DN, name: "1-n-Decylnaphthalene (diaromatic lump of the vacuum gas oil)", formula: C20H28, cas: 26438-27-7, molar_mass: 268.444, normal_boiling_point: 652.15}
+  - {id: BNT, name: "Benzo[b]naphtho[2,1-d]thiophene (sulfur lump of the vacuum gas oil)", formula: C16H10S, cas: 239-35-0, molar_mass: 234.316, normal_boiling_point: 703.66}
+  # --- dry gas
+  - {id: H2, name: "Hydrogen", formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37}
+  - {id: CH4, name: "Methane", formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.67}
+  - {id: C2H4, name: "Ethylene", formula: C2H4, cas: 74-85-1, molar_mass: 28.054, normal_boiling_point: 169.38}
+  - {id: C2H6, name: "Ethane", formula: C2H6, cas: 74-84-0, molar_mass: 30.070, normal_boiling_point: 184.57}
+  - {id: H2S, name: "Hydrogen sulfide", formula: H2S, cas: 7783-06-4, molar_mass: 34.076, normal_boiling_point: 212.85}
+  # --- LPG
+  - {id: C3H6, name: "Propylene", formula: C3H6, cas: 115-07-1, molar_mass: 42.081, normal_boiling_point: 225.53}
+  - {id: C3H8, name: "Propane", formula: C3H8, cas: 74-98-6, molar_mass: 44.097, normal_boiling_point: 231.04}
+  - {id: IC4, name: "Isobutane", formula: C4H10, cas: 75-28-5, molar_mass: 58.124, normal_boiling_point: 261.4}
+  - {id: NC4, name: "n-Butane", formula: C4H10, cas: 106-97-8, molar_mass: 58.124, normal_boiling_point: 272.66}
+  - {id: C4H8, name: "1-Butene (butylenes lump)", formula: C4H8, cas: 106-98-9, molar_mass: 56.108, normal_boiling_point: 266.84}
+  # --- gasoline
+  - {id: C6H12, name: "1-Hexene (olefin lump of the gasoline)", formula: C6H12, cas: 592-41-6, molar_mass: 84.162, normal_boiling_point: 336.55}
+  - {id: IC8, name: "2,2,4-Trimethylpentane (paraffin lump of the gasoline)", formula: C8H18, cas: 540-84-1, molar_mass: 114.232, normal_boiling_point: 372.36}
+  - {id: TOL, name: "Toluene (aromatic lump of the gasoline)", formula: C7H8, cas: 108-88-3, molar_mass: 92.141, normal_boiling_point: 383.75}
+  - {id: THI, name: "Thiophene (sulfur lump of the gasoline)", formula: C4H4S, cas: 110-02-1, molar_mass: 84.136, normal_boiling_point: 357.25}
+  # --- LCO
+  - {id: MN, name: "1-Methylnaphthalene (diaromatic lump of the light cycle oil)", formula: C11H10, cas: 90-12-0, molar_mass: 142.201, normal_boiling_point: 517.55}
+  - {id: DB, name: "n-Decylbenzene (alkylaromatic lump of the light cycle oil)", formula: C16H26, cas: 104-72-3, molar_mass: 218.384, normal_boiling_point: 571.15}
+  - {id: BT, name: "Benzothiophene (sulfur lump of the light cycle oil)", formula: C8H6S, cas: 95-15-8, molar_mass: 134.196, normal_boiling_point: 494.05}
+  # --- HCO
+  - {id: PYR, name: "Pyrene (polyaromatic lump of the heavy cycle oil and slurry)", formula: C16H10, cas: 129-00-0, molar_mass: 202.256, normal_boiling_point: 667.15}
+  - {id: C20, name: "n-Eicosane (paraffinic lump of the heavy cycle oil and slurry)", formula: C20H42, cas: 112-95-8, molar_mass: 282.556, normal_boiling_point: 617.25}
+  - {id: DBT, name: "Dibenzothiophene (sulfur lump of the heavy cycle oil and slurry)", formula: C12H8S, cas: 132-65-0, molar_mass: 184.256, normal_boiling_point: 604.75}
+  # --- coke
+  - {id: COKE, name: "Coke on the spent catalyst (pseudo-formula C4H3, 5.9 wt-% H)", formula: C4H3, molar_mass: 51.068, ideal_gas: {dHf_298: 55020.0, S_298: 22.4, cp_R: [1.516, 0.009473], temperature_range: [298.15, 1100], provenance: assumed, source: "D-005: formation enthalpy from the REF BREF calorific value of FCC coke, 38 to 40 MJ/kg (SRC-1 Table 3.54), midpoint 39 MJ/kg read as the net value: 39.0 x 51.068 = 1991.7 kJ/mol burnt to CO2 and water vapour (thermo 0.6.1 formation enthalpies of CO2 and H2O); heat capacity graphite-like, four times the graphite line of propylene-pdh-1 (NIST WebBook) per mole of C scaled to the molar mass, entropy four times graphite; a solid carried in the ideal_gas block"}}
+  - {id: SCK, name: "Sulfur in the coke (taken as solid sulfur)", formula: S, cas: 7704-34-9, molar_mass: 32.060, ideal_gas: {dHf_298: 0.0, S_298: 32.1, cp_R: [2.72], temperature_range: [298.15, 1100], provenance: assumed, source: "D-005: rhombic sulfur, the reference state (formation enthalpy 0, entropy 32.1 J/(mol K), heat capacity about 22.6 J/(mol K), NIST WebBook); stands for the sulfur bound in the coke, a solid carried in the ideal_gas block"}}
+  # --- air, flue gas, water
+  - {id: H2O, name: "Water", formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: N2, name: "Nitrogen", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: O2, name: "Oxygen", formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: AR, name: "Argon", formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.3}
+  - {id: CO2, name: "Carbon dioxide", formula: CO2, cas: 124-38-9, molar_mass: 44.009, normal_boiling_point: 194.67}
+  - {id: SO2, name: "Sulfur dioxide", formula: SO2, cas: 7446-09-5, molar_mass: 64.058, normal_boiling_point: 263.14}
+templates:
+  - {id: process, title: "Feed, riser effluent and products: vacuum gas oil lumps, cracked gas, gasoline, cycle oils, coke, steam", components: [C24, PHP, ODB, DN, BNT, H2, CH4, C2H4, C2H6, H2S, C3H6, C3H8, IC4, NC4, C4H8, C6H12, IC8, TOL, THI, MN, DB, BT, PYR, C20, DBT, COKE, SCK, H2O]}
+  - {id: flue, title: "Regeneration air and flue gas (with every component the regenerator's inlet carries, at zero: the coke and its sulfur once burnt, the hydrocarbon lumps the stripper keeps off the catalyst)", components: [N2, O2, AR, CO2, H2O, SO2, COKE, SCK, C24, PHP, ODB, DN, BNT, H2, CH4, C2H4, C2H6, H2S, C3H6, C3H8, IC4, NC4, C4H8, C6H12, IC8, TOL, THI, MN, DB, BT, PYR, C20, DBT]}
+property_method:
+  adapter: thermo
+  status: placeholder

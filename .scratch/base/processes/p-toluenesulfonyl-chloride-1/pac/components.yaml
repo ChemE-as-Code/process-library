@@ -1,0 +1,120 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:15ef9b0aecbd97b26ace8c7932515e5943e817d3f543af2d25ec7d2f673f846d
+#
+# The header of process/materials.yaml:
+# Components and templates of p-toluenesulfonyl-chloride-1. Schema cheme/process/v1 (`cheme
+# schema process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The reaction mass and the aqueous acid liquor are carried as molecular pseudo-components
+# (ClSO3H, H2SO4, HCl, the ammonium salts, the sulfonic acids and the sulfonyl chlorides
+# dissolved), an inventory basis, not a speciation: core has no property package for these
+# liquors (DESIGN.md D-006). The p-TsCl crystals are a separate solid component, PTSCL_S
+# (phase: solid). The ortho isomer o-TsCl (mp about 10 C) is carried as a liquid, the
+# crystallizer's spectator (D-007).
+# The liquid data the semi-batch models need (D-005), all ASSUMED unless a source is named:
+# - liquid_molar_volume, m3/kmol, from densities near 298 K taken as the volume in the mixture
+#   (ideal mixing, no partial molar volumes): ClSO3H 1.753 g/cm3 (Wikipedia, Chlorosulfuric acid,
+#   infobox), toluene 0.867 at 20 C (ASSUMED, the usual handbook value; chemicals 1.5.2's
+#   packaged CRC table gives 0.862, 0.6 % less), water 0.999 at 288 K (CoolProp's IAPWS water),
+#   H2SO4 1.8305 (chemicals 1.5.2, packaged CRC table: 1.8302), p-TsCl 1.33 (PubChem CID 7397,
+#   HSDB), o-TsCl 1.338 (ASSUMED as the para isomer's), NH4Cl 1.519 and NH4HSO4 1.78 (the
+#   solids', chemicals 1.5.2, packaged CRC table), the toluenesulfonic acids 1.24 and the
+#   ammonium chlorosulfate 1.8 (ASSUMED: no open value found); dissolved HCl 0.0185 (about its
+#   partial molar volume in water, ASSUMED);
+# - liquid_heat_capacity, kJ/(kmol K): water 75.4 and toluene 157.1 at 298 K (NIST WebBook,
+#   condensed phase: 75.38 and 157.09), H2SO4 138.9 (liquid) and NH4Cl 84.1 (solid, standing for
+#   the dissolved salt) from chemicals 1.5.2's packaged CRC standard thermodynamic properties
+#   (NIST's Shomate fit gives 86.4 for the solid salt);
+#   ClSO3H 150, NH4SO3Cl 160, NH4HSO4 130, the toluenesulfonic acids 230 and the sulfonyl
+#   chlorides 220 estimated (about 1.2-1.4 kJ/(kg K), no open measured value found); dissolved
+#   HCl 29.1 (the ideal gas's, its apparent molar heat capacity in water is negative; ASSUMED).
+#   NaOH and NaCl appear only in the scrubber (a conversion step) and need no liquid data.
+# - normal boiling points: water 373.12 K, toluene 383.75 K, ClSO3H 425.15 K (it decomposes),
+#   H2SO4 610.15 K, HCl 188.17 K (chemicals 1.5.2's `Tb`: its Helmholtz equations of state for
+#   water, toluene and HCl, its packaged CRC table for ClSO3H and H2SO4). Register: DESIGN.md
+#   SRC-11. The salts, the sulfonic acids and the
+#   sulfonyl chlorides boil only under vacuum or decompose: no normal boiling point is given.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: chlorosulfonic_acid
+    Label: Chlorosulfonic acid
+    CASRegistryNumber: 7790-94-5
+    MolecularFormula: ClHO3S
+    MolecularWeight: {value: 116.52, unit: kg/kmol}
+    NormalBoilingPoint: {value: 425.15, unit: K}
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: ammonium_chloride_dissolved
+    Label: Ammonium chloride (dissolved)
+    CASRegistryNumber: 12125-02-9
+    MolecularFormula: NH4Cl
+    MolecularWeight: {value: 53.491, unit: kg/kmol}
+  - id: ammonium_chlorosulfate_dissolved
+    Label: Ammonium chlorosulfate (dissolved)
+    MolecularFormula: NH4SO3Cl
+    MolecularWeight: {value: 133.55, unit: kg/kmol}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.17, unit: K}
+  - id: p_toluenesulfonic_acid_dissolved
+    Label: p-Toluenesulfonic acid (dissolved)
+    CASRegistryNumber: 104-15-4
+    MolecularFormula: C7H8O3S
+    MolecularWeight: {value: 172.20, unit: kg/kmol}
+  - id: o_toluenesulfonic_acid_dissolved
+    Label: o-Toluenesulfonic acid (dissolved)
+    CASRegistryNumber: 88-20-0
+    MolecularFormula: C7H8O3S
+    MolecularWeight: {value: 172.20, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.078, unit: kg/kmol}
+    NormalBoilingPoint: {value: 610.15, unit: K}
+  - id: ptscl
+    Label: p-Toluenesulfonyl chloride (dissolved)
+    MolecularFormula: C7H7ClO2S
+    MolecularWeight: {value: 190.64, unit: kg/kmol}
+  - id: ptscl_s
+    Label: p-Toluenesulfonyl chloride (crystals)
+    MolecularFormula: C7H7ClO2S
+    MolecularWeight: {value: 190.64, unit: kg/kmol}
+  - id: o_toluenesulfonyl_chloride_oil
+    Label: o-Toluenesulfonyl chloride (oil)
+    CASRegistryNumber: 133-59-5
+    MolecularFormula: C7H7ClO2S
+    MolecularWeight: {value: 190.64, unit: kg/kmol}
+  - id: ambs
+    Label: Ammonium hydrogen sulfate (dissolved)
+    CASRegistryNumber: 7803-63-6
+    MolecularFormula: NH5O4S
+    MolecularWeight: {value: 115.10, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.440, unit: kg/kmol}

@@ -1,0 +1,1000 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 t/d P2O5 as merchant acid (77.2 t/h of 54 % acid in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)",
+    "location": "generic EU coastal fertiliser site with a sulfuric acid plant and land for a phosphogypsum stack (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "emission:HF * 0.94961 / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-fluoride-air",
+      "per": "product:MGA",
+      "reason": "The off-gas scrubber is set to EFMA's achievable stack level for new plants, 40 g F/t P2O5 at 5 mg/Nm3 (booklet 4, 8.1.1), an upper bound rather than a measurement; the US source-test factors are about 17 times lower. Both are far below the BREF's reported 90 to 135 g/t at one EU DH plant (Table 5.6), processes/phosphoric-acid-1 DESIGN.md D-007.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US",
+          "technology": "wet process, scrubbed (US plants, source tests 1987 to 1991)",
+          "year": 1993
+        },
+        "id": "ap42-pa-fluoride-controlled",
+        "note": "Our sum of the four controlled factors of Table 8.9-1 (reactor 1.9, evaporator 0.022, belt filter 0.32, filter vacuum pump 0.073 g/t); gypsum ponds are site-specific and not included. A single value, recorded as a zero-width range and not widened.",
+        "range": [
+          2.3,
+          2.3
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "US EPA (1993, reformatted 1995) Compilation of Air Pollutant Emission Factors (AP-42), Fifth Edition, Volume I, Chapter 8: Inorganic Chemical Industry, Section 8.9 Phosphoric Acid",
+          "kind": "government",
+          "locator": "Table 8.9-1, p. 8.9-6",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.9_phosphoric_acid.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Fluoride to air (as F) per t of P2O5 produced",
+      "unit": "g/t",
+      "value": 39.9685819112
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "product:FSA * 0.2 / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-fluosilicic-acid",
+      "per": "product:MGA",
+      "reason": "46.6 kg/t, above the 20-30 kg/t that EFMA booklet 4 (4.2) calls normal: the dataset takes EFMA's own DH fluorine distribution (35 % of the rock's F to the concentrator vapour, 2.4) and its single-stage scrubber recovery (83-86 %, 2.4.1) for a rock at the top of the 2-4 % F range (Khouribga 4.0 %) whose whole filter acid is concentrated; plants that concentrate part of the acid or recover less give less (processes/phosphoric-acid-1 DESIGN.md D-006, D-012).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "wet process with sulfuric acid, fluorine recovery",
+          "year": 2000
+        },
+        "id": "efma-pa-fsa",
+        "note": "The by-product is obtained as 20-25 % H2SiF6; its amount depends on the rock's composition and is normally 20-30 kg per t P2O5 as 100 % acid.",
+        "range": [
+          20,
+          30
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels",
+          "kind": "other",
+          "locator": "Section 4.2, p. 30",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Fluosilicic acid (as 100 % H2SiF6) per t of P2O5 produced",
+      "unit": "kg/t",
+      "value": 46.6471660871
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        },
+        "rock-p2o5": {
+          "provenance": "sourced",
+          "source": "P2O5 of the Khouribga rock, LVIC-AAF BREF Table 5.2 (= EFMA booklet 4, Table 1), as the mineral model writes it (processes/phosphoric-acid-1 D-003)",
+          "unit": "kg/kg",
+          "value": 0.334
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "product:MGA * const:p2o5-content / (feed:ROCK * const:rock-p2o5)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-p2o5-efficiency",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "dihydrate process",
+          "year": 2007
+        },
+        "id": "bref-lvic-aaf-pa-dh-efficiency",
+        "note": "The dihydrate process's P2O5 efficiency, losses mostly by co-crystallisation with the calcium sulphate; a modified DH plant reaches more than 97.5 %. EFMA booklet 4 (2.3.1) gives 4-6 % P2O5 losses.",
+        "range": [
+          94,
+          96
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007",
+          "kind": "bref",
+          "locator": "Chapter 5, Section 5.4.1, p. 227",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "P2O5 efficiency (P2O5 in the product per P2O5 in the rock)",
+      "unit": "%",
+      "value": 95.9857981453
+    },
+    {
+      "constants": {
+        "gypsum-dry-share": {
+          "provenance": "calculated",
+          "source": "dry solids in the phosphogypsum cake S21 (4.991 of 6.639 t per t P2O5), from the specified filter's 0.33 kg of liquid per kg of solid (processes/phosphoric-acid-1/process/flowsheet.yaml F303, D-004)",
+          "unit": "kg/kg",
+          "value": 0.7519
+        },
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "product:PG * const:gypsum-dry-share / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-phosphogypsum",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "wet process with sulfuric acid"
+        },
+        "id": "bref-lvic-aaf-pa-gypsum",
+        "note": "The source says about four to five tonnes of gypsum per t P2O5; it does not state the moisture basis, read here as dry. EFMA booklet 4 (2.3.1, 2.5) says about five tonnes.",
+        "range": [
+          4.0,
+          5.0
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007",
+          "kind": "bref",
+          "locator": "Chapter 5, Sections 5.2.2 and 5.2.2.5, pp. 215 and 221",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Phosphogypsum generated per t of P2O5 produced (dry)",
+      "unit": "t/t",
+      "value": 4.99158280184
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "feed:WW / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-process-water",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "wet process with sulfuric acid",
+          "year": 2000
+        },
+        "id": "efma-pa-process-water",
+        "note": "4-7 m3 per t P2O5, read at 1 t/m3; depends on the weak acid's concentration and whether the evaporator's condensed water is returned; scrubber water not included.",
+        "range": [
+          4,
+          7
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels",
+          "kind": "other",
+          "locator": "Section 4.1, p. 29",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Process water per t of P2O5 produced (scrubber water not included)",
+      "unit": "t/t",
+      "value": 5.41634764504
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "feed:POWER / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-specific-electricity",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU (Belgium)",
+          "technology": "dihydrate process (modified)",
+          "year": 2005
+        },
+        "id": "bref-lvic-aaf-pa-electricity-nilefos",
+        "note": "One plant's reported range (Nilefos, Belgium, a dihydrate plant; whether it grinds is not stated), data of VITO (2005) as reported in the BREF. The dataset cites it as support for taking EFMA's upper end, so the check is only partly independent.",
+        "range": [
+          170,
+          180
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007",
+          "kind": "bref",
+          "locator": "Chapter 5, Section 5.3, Table 5.5, p. 222",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Electricity per t of P2O5 produced",
+      "unit": "kWh/t",
+      "value": 179.998518712
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "feed:ROCK / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-specific-rock",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "wet process with sulfuric acid, all variants",
+          "year": 2000
+        },
+        "id": "efma-pa-rock",
+        "note": "The source says the figure depends mainly on the rock's composition and the overall efficiency. The BREF repeats it (Table 5.5).",
+        "range": [
+          2.6,
+          3.5
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels",
+          "kind": "other",
+          "locator": "Section 4.1, p. 29",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Phosphate rock consumption per t of P2O5 produced",
+      "unit": "t/t",
+      "value": 3.11922392052
+    },
+    {
+      "constants": {
+        "lp-steam-latent": {
+          "provenance": "calculated",
+          "source": "condensing heat of saturated steam at 300 kPa(a), IAPWS-95 via CoolProp 8.0.0 (processes/phosphoric-acid-1/scripts/balance.py, D-008): the dataset counts the steam as heat delivered (kWh)",
+          "unit": "kJ/kg",
+          "value": 2163.46
+        },
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "feed:LPS / const:lp-steam-latent / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-specific-steam",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "wet process with sulfuric acid, acid concentrated",
+          "year": 2000
+        },
+        "id": "efma-pa-steam",
+        "note": "Mainly for concentration; per t P2O5 concentrated.",
+        "range": [
+          0.5,
+          2.2
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels",
+          "kind": "other",
+          "locator": "Section 4.1, p. 30",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Steam per t of P2O5 produced (concentrated)",
+      "unit": "t/t",
+      "value": 1.84167931756
+    },
+    {
+      "constants": {
+        "p2o5-content": {
+          "provenance": "calculated",
+          "source": "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)",
+          "unit": "kg/kg",
+          "value": 0.54
+        }
+      },
+      "dataset": "merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5",
+      "expression": "feed:ACID * 0.985 / (product:MGA * const:p2o5-content)",
+      "family": "phosphoric-acid",
+      "kpi": "pa-specific-sulfuric-acid",
+      "per": "product:MGA",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU (Belgium)",
+          "technology": "modified dihydrate process",
+          "year": 2005
+        },
+        "id": "bref-lvic-aaf-pa-h2so4-nilefos",
+        "note": "One plant's range (Nilefos, a modified dihydrate plant), depending on the rock. Read as 100 % H2SO4; the table does not state the strength.",
+        "range": [
+          2.4,
+          2.9
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007",
+          "kind": "bref",
+          "locator": "Chapter 5, Section 5.3, Table 5.5, p. 222",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Sulfuric acid (as 100 % H2SO4) per t of P2O5 produced",
+      "unit": "t/t",
+      "value": 2.662421309
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phosphate-rock",
+        "grade": null,
+        "inventory_key": "feed:ROCK",
+        "note": "Sedimentary rock modelled on the Khouribga analysis (33.4 % P2O5, 4.0 % F, 4.5 % CO2), dry, 1.684 kg/kg (3.12 t per t P2O5)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sulfuric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACID",
+        "note": "98.5 wt% acid of sulfuric-acid-1, 1.460 kg/kg (2.66 t H2SO4 per t P2O5)",
+        "role": "reactant"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WW",
+        "note": "process water to the gypsum wash, 2.92 kg/kg (5.4 t per t P2O5); the scrubbers' water is feed:SW and feed:FW",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "phosphoric-acid",
+        "grade": null,
+        "inventory_key": "product:MGA",
+        "note": "merchant-grade acid, 54.0 % P2O5 (74.56 wt% H3PO4, 3.9 % H2SO4, 1.3 % H2SiF6), counted by mass of the solution",
+        "role": "main-product"
+      },
+      {
+        "chemical": "fluosilicic-acid",
+        "grade": null,
+        "inventory_key": "product:FSA",
+        "note": "20 wt% H2SiF6, 0.126 kg/kg of solution (46.6 kg H2SiF6 per t P2O5); leaves burden-free (DESIGN.md D-011)",
+        "role": "by-product"
+      },
+      {
+        "chemical": "phosphogypsum",
+        "grade": null,
+        "inventory_key": "product:PG",
+        "note": "filter cake with 25 % moisture to the stack, 3.58 kg/kg (5.0 t dry per t P2O5); its stack treatment is a reported gap (D-010)",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "the rock's carbonate, 0.0758 kg/kg (140 kg per t P2O5)",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-fluoride",
+        "grade": null,
+        "inventory_key": "emission:HF",
+        "note": "fluoride of the scrubbed off-gas, 40 g F per t P2O5",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:POND",
+        "note": "condensates and scrubber liquor to the stack's pond water (closed loop), 1.42 kg/kg",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0972 kWh/kg (180 kWh per t P2O5, the ball mill 16.5 kWh per t rock)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 300 kPa(a) to the evaporator, 0.598 kWh/kg of condensing heat (1.84 t steam per t P2O5)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.968 kWh/kg removed: the barometric condensers of the flash cooler and the evaporator, the product cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The rock is a defined mixture of minerals fitted to the Khouribga (Morocco) analysis of the\nLVIC-AAF BREF: fluorapatite for its 33.4 % P2O5, fluorite for the rest of its 4.0 % F, calcite for\nits 4.5 % CO2, quartz for its 1.9 % SiO2 and an inert lump for the other 6.7 % of gangue. It is\nground in a ball mill and attacked in agitated tanks with sulfuric-acid-1's 98.5 % acid and the\nreturn acid at 75 C and 28 % P2O5, where the calcium sulfate crystallises as the dihydrate. 96 % of\nthe apatite reacts to phosphoric acid, 3 % of its P2O5 co-crystallises with the gypsum and 1 %\nstays unattacked; the carbonate's CO2 leaves with the off-gas, which a water scrubber cleans to\n40 g F per t P2O5. A vacuum flash cooler removes the reaction heat (2.4 GJ per t P2O5) by\nevaporating 0.88 t of water per t P2O5. The slurry is filtered on a vacuum filter with two\ncounter-current washes: 5.4 t of wash water per t P2O5 hold the filter acid at 28 % P2O5, and the\ncake, 5.0 t of dry phosphogypsum per t P2O5 with 0.83 % P2O5, goes to a lined stack with a closed\nwater loop. The P2O5 efficiency is 96.0 %. A forced-circulation vacuum evaporator on 300 kPa(a)\nsteam concentrates the filter acid to 54 % P2O5; 70 % of its fluosilicic acid leaves as SiF4 and\nHF with the vapour, and one scrubbing stage recovers 84.5 % of that fluorine as 20 % fluosilicic\nacid. The fluorine divides as EFMA's typical dihydrate distribution: 15 % to the acid, 43 % to the\ngypsum, 30 % to the fluosilicic acid and 12 % to the pond water.\n\nThe material balance is solved by cheme-as-code (core ADRs 0060, 0070, 0076): six design\nspecifications (the rate, the free acid, the filter acid's strength, the slurry's solids, the\nproduct's strength, the fluosilicic acid's strength) with two recycles. The energy balance comes\nfrom scripts/balance.py. Per t of P2O5: 3.12 t rock, 2.66 t H2SO4, 1.84 t steam, 180 kWh, 5.4 t\nprocess water, 1.79 MWh to cooling water, 140 kg CO2, 46.6 kg H2SiF6 as a co-product. The LCI is\nper kg of merchant acid (0.54 kg P2O5). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: wet dihydrate process with vacuum flash cooling, vacuum filtration with two counter-current washes, forced-circulation vacuum evaporation to merchant acid and fluosilicic acid recovery, as the LVIC-AAF BREF (2007, 5.2.2, 5.4.1, 5.4.7) and EFMA booklet 4 (2000, 2.3.1, 2.4) describe it (D-001).",
+      "P2O5 losses: 1 % of the apatite unattacked, 3 % co-crystallised (ASSUMED splits); with the wash losses the recovery is 96.0 %, the top of the BREF's 94-96 % (D-005).",
+      "Fluorine distributed as EFMA's typical DH distribution (acid 15, gypsum 43, reactor off-gas 5, flash cooler 2, concentrator 35 %), D-006.",
+      "Filters, separators and the evaporator are specified splits (ASSUMED, L-2); duties from scripts/balance.py on constant heat capacities (L-2, L-3).",
+      "All flows are concept estimates; accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Merchant-grade phosphoric acid (54 % P2O5) by the wet dihydrate process: phosphate rock (model Moroccan rock) ground and attacked with sulfuric acid and return acid at 75 C, vacuum flash cooling, vacuum filtration with two counter-current washes, phosphogypsum to a stack, forced-circulation vacuum evaporation on LP steam, fluorine recovered as 20 % fluosilicic acid; 1000 t/d P2O5, concept stage (issue ChemE-as-Code/process-library#612)",
+    "name": "Phosphoric acid (wet dihydrate process)",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral"
+    ],
+    "product_classes": [
+      "chemicals",
+      "fertilizers"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "grinding",
+      "reaction",
+      "crystallization",
+      "filtration",
+      "evaporation",
+      "absorption"
+    ]
+  },
+  "families": [
+    "phosphoric-acid"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "phosphoric-acid-1",
+  "issues": null,
+  "keywords": [
+    "phosphoric acid",
+    "wet process",
+    "dihydrate",
+    "phosphate rock",
+    "fluorapatite",
+    "sulfuric acid",
+    "phosphogypsum",
+    "gypsum stack",
+    "fluosilicic acid",
+    "merchant grade acid",
+    "P2O5",
+    "flash cooler",
+    "vacuum filter",
+    "counter-current washing",
+    "vacuum evaporation",
+    "fluorine recovery",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": "none",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0757676,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "phosphoric-acid",
+      "grade": null,
+      "label": "1 kg phosphoric acid",
+      "product": "MGA",
+      "product_name": "Phosphoric acid",
+      "product_title": "Merchant-grade phosphoric acid (54 % P2O5) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of merchant-grade wet-process phosphoric acid (54 % P2O5) made from phosphate rock and sulfuric acid by the dihydrate process, at the concept stage: which raw materials, utilities, co-products, wastes and emissions the plant exchanges per kg of acid, as the foreground for a later cradle-to-gate study of phosphate fertilisers and phosphate salts.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ROCK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.68438,
+        "title": "Phosphate rock, sedimentary (model of Khouribga, Morocco)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.4596,
+        "title": "Sulfuric acid 98.5 wt% (sulfuric-acid-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.92483,
+        "title": "Process water to the gypsum wash",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0336876,
+        "title": "Process water to the reactor off-gas scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.100758,
+        "title": "Process water to the fluosilicic acid scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0971992,
+        "title": "Electric power (grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.59766,
+        "title": "LP steam 300 kPa(a) to the evaporator heaters (condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:MGA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Merchant-grade phosphoric acid (54 % P2O5) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FSA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.125947,
+        "title": "Fluosilicic acid 20 wt% (co-product)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.58486,
+        "title": "Phosphogypsum cake to the stack (land disposal)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:POND",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.41666,
+        "title": "Condensates and scrubber liquor to the stack's pond water (closed loop)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0757903,
+        "title": "Scrubbed reactor off-gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.967751,
+        "title": "Cooling water return (pond or tower)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CACO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CACO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CAF2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CAF2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0757676,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DCPD",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "DCPD to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:FAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "FAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GANG",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "GANG to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GYP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "GYP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2SIF6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2SIF6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2SO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2SO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H3PO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H3PO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.27283e-05,
+        "title": "HF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SIF4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SIF4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SIO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SIO2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 22,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.075768
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), chapter 5",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+    },
+    {
+      "title": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4: Production of Phosphoric Acid (Fertilizers Europe)",
+      "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"
+    },
+    {
+      "title": "US EPA (1993, reformatted 1995) AP-42, Fifth Edition, Volume I, section 8.9 Phosphoric Acid",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.9_phosphoric_acid.pdf"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 2 (Mineral Industry Emissions), section 2.1",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"
+    },
+    {
+      "title": "Robie, R. A. and Hemingway, B. S. (1995) Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar pressure and at higher temperatures. U.S. Geological Survey Bulletin 2131 (fluorapatite, gypsum, fluorite, calcite, quartz)",
+      "url": "https://pubs.usgs.gov/bul/2131/report.pdf"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 (MIT): formation enthalpies (CRC, ATcT) and heat capacities (CRC, Perry's); single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "Bell, I. H. et al.: CoolProp 8.0.0 (MIT), IAPWS-95 water properties",
+      "url": "https://github.com/CoolProp/CoolProp"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/phosphoric-acid-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Wet dihydrate process, 1000 t/d P2O5: model Moroccan rock ground and attacked with sulfuric acid and return acid at 75 C, vacuum flash cooling, vacuum filtration with two counter-current washes, phosphogypsum to a stack, vacuum evaporation of the 28 % P2O5 filter acid to 54 % merchant acid on LP steam, fluorine recovered as fluosilicic acid. Concept stage, balance solved by core, preliminary LCI.",
+  "title": "Phosphoric acid by the wet dihydrate process (merchant grade, from phosphate rock and sulfuric acid)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 4 blocks and 24 steps within tolerance). cheme process propagate solves six design specifications (1000 t/d P2O5; 2.0 wt% free H2SO4 and 28 % P2O5 in the filter acid; 30 wt% gypsum in the slurry to the filter; 54 % P2O5 in the product; 20 wt% fluosilicic acid) with two tear streams (the return acid S4, the second wash filtrate S19), the conversion steps of the attack (A1, A1C, A2), the fluorine reactions (F1, F2), the evaporator's SiF4 release and the fluorine scrubber, three specified cake filters with displacement washes (core ADR 0076) and five component separators with ASSUMED splits. scripts/balance.py gives the flash cooler's evaporation from the attack's energy balance (formation enthalpies of Robie and Hemingway 1995 and chemicals 1.5.2, constant heat capacities; heats of solution left out), the evaporator's steam, the condensers' and the cooler's duties and the power. P2O5 efficiency 96.0 % (BREF 94-96 %), 5.0 t dry phosphogypsum per t P2O5 (BREF 4-5), 1.84 t steam (EFMA 0.5-2.2), fluosilicic acid 46.6 kg/t (EFMA 20-30, explained). Preliminary gate-to-gate LCI; in the Atlas build the sulfuric acid is linked to sulfuric-acid-1, water, steam, electricity and cooling water through the shared entries; the phosphate rock and the phosphogypsum stack with its pond water are the gaps. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

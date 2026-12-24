@@ -1,0 +1,890 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Catalytic reforming of hydrotreated heavy naphtha with continuous catalyst regeneration (CCR),
+# 200 t/h of naphtha (D-001, D-002). Where the values come from:
+# - the naphtha is the C6+ part of the reactor-1 inlet of an industrial CCR (SRC-1, supplementary
+#   Table S6), lumped by class and carbon number and carried as one real compound per lump
+#   (process/materials.yaml, D-003, L-1);
+# - the four reactors R101 to R104 convert the fractions of process/reactions.yaml given on each
+#   step (D-004, D-005): naphthene dehydrogenation, paraffin dehydrocyclisation and paraffin
+#   hydrocracking per carbon number, with the hydrocracking stoichiometry of the open CCR network
+#   SRC-1 uses; the overall conversions are chosen so that the reformate holds 75 wt% aromatics,
+#   the aromatics share of US 8,668,824 B2's run 1 at RON 100 (SRC-3), and the C3 + C4 made is
+#   5.5 wt% of the feed, as in US 11,834,615 B2's examples at 8 bar (SRC-4); their split over the
+#   reactors brings the adiabatic outlets near the outlet temperatures of SRC-2;
+# - the recycle gas is torn (S20, core ADR 0060) and the two design specifications (core ADR 0070)
+#   are solved with it by `cheme process propagate --fill`: the net gas split for SRC-1's hydrogen
+#   mole fraction at R-101's inlet, and the regeneration air for half of its oxygen left in the
+#   vent;
+# - the separators D101 and D102 split by the vapour shares of a Peng-Robinson flash
+#   (scripts/balance.py), the stabiliser C101 and the scrubber C201 by ASSUMED splits (D-006, D-007);
+# - reactor inlet temperatures (515 degC) and outlet pressures are given (SRC-1, SRC-2); the other
+#   temperatures and pressures are ASSUMED design values (D-005, D-006), except those that cite
+#   scripts/balance.py;
+# - the reactors are adiabatic (no energy stream): scripts/balance.py computes their outlet
+#   temperatures from the ideal-gas data of process/materials.yaml, and every heater, cooler,
+#   compressor, pump and column duty (D-008); R201's duty Q11 is written by propagate (its
+#   conversion duty, core ADR 0059).
+schema: cheme/process/v1
+kind: flowsheet
+title: Catalytic reforming of heavy naphtha with continuous catalyst regeneration (CCR), 200 t/h of naphtha
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 200 t/h of hydrotreated heavy naphtha (the C6+ lumps of SRC-1), four reactors at 515 degC inlet, reformate of about 75 wt% aromatics (RON about 100, D-004)"
+    default: true
+    capacity: 200 t/h naphtha
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S20
+    initial: {flow: 33000, unit: kg/h, basis: mole_fraction, composition: {H2: 0.861, CH4: 0.032, C2H6: 0.031, C3H8: 0.028, NC4: 0.022, NC5: 0.013, P7: 0.0025, A7: 0.006, A8: 0.0017, A9: 0.0008, A6: 0.0008, P8: 0.0006, P9: 0.0003, P6: 0.0002, N7: 0.0001}}
+convergence: {method: wegstein, max_iterations: 300}
+specs:
+  - id: hydrogen
+    vary: {node: X101, port: net, initial: 0.48, low: 0.05, high: 0.95}
+    target: {stream: S5, component: H2, quantity: fraction, basis: mole, value: 0.5707}
+    provenance: given
+    source: "SRC-1 supplementary Table S6: 0.570733 mol fraction of hydrogen at the inlet of the first reactor of the industrial CCR; the net gas leaves the loop, the rest is recycled (D-006)"
+  - id: air
+    vary: {stream: S30, initial: 1300, low: 100, high: 20000}
+    target: {stream: S32, component: O2, quantity: fraction, basis: mole, value: 0.105}
+    provenance: assumed
+    source: "D-007: regeneration air at about twice the oxygen the coke burn needs: half of the air's oxygen left in the vent, ASSUMED"
+
+feeds:
+  - {id: NAP, title: "Hydrotreated heavy naphtha from the naphtha hydrotreater", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Regeneration air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PCE, title: "Chloriding agent (tetrachloroethylene)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SCW, title: "Scrubber make-up water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: FUEL
+    title: Fired heat (refinery fuel gas in practice; natural-gas heat as the inventory background)
+    category: utility
+    utility:
+      kind: fired_heat
+      level: fired heaters
+      supply_temperature: {value: 1200, provenance: assumed, source: "D-008: flue gas leaving the radiant section, a concept value"}
+      min_approach: {value: 50, provenance: assumed, source: "D-008"}
+    ports: [{id: h101, direction: out, kind: energy}, {id: h102, direction: out, kind: energy}, {id: h103, direction: out, kind: energy}, {id: h104, direction: out, kind: energy}, {id: c101, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p101, direction: out, kind: energy}, {id: k101, direction: out, kind: energy}, {id: k102, direction: out, kind: energy}, {id: p102, direction: out, kind: energy}, {id: r201, direction: out, kind: energy}]
+products:
+  - {id: reformate, title: "Stabilised C5+ reformate to storage (gasoline blending or aromatics extraction)", category: product, ports: [{id: in, direction: in}]}
+  - {id: hydrogen, title: "Net hydrogen-rich gas to the refinery hydrogen header", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: lpg, title: "LPG (C3 and C4) to the LPG plant", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: fuel-gas, title: "Stabiliser off-gas to the refinery fuel gas header", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Scrubbed regenerator vent to atmosphere", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Scrubber effluent to the refinery waste water treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports: [{id: e102, direction: in, kind: energy}, {id: k102, direction: in, kind: energy}, {id: c101, direction: in, kind: energy}, {id: e103, direction: in, kind: energy}, {id: r201, direction: in, kind: energy}]
+
+blocks:
+  - id: RXN
+    title: "Reaction section: charge heater, interheaters and four stacked radial-flow reactors with the feed/effluent exchanger"
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: cat, direction: out}
+      - {id: out, direction: out}
+      - {id: rec, direction: in}
+      - {id: pw, direction: in, kind: energy}
+      - {id: q, direction: in, kind: energy}
+      - {id: h102_q, direction: in, kind: energy}
+      - {id: h103_q, direction: in, kind: energy}
+      - {id: h104_q, direction: in, kind: energy}
+  - id: SEP
+    title: "Product separation, recycle gas and net gas compression, recontacting"
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: k102_pw, direction: in, kind: energy}
+      - {id: k102_cw, direction: out, kind: energy}
+      - {id: p102_pw, direction: in, kind: energy}
+  - id: STB
+    title: "Stabiliser (debutaniser) and reformate cooler"
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: offgas, direction: out}
+      - {id: lpg, direction: out}
+      - {id: out, direction: out}
+      - {id: reb, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: e103_cw, direction: out, kind: energy}
+  - id: REG
+    title: "Continuous catalyst regeneration and vent scrubbing"
+    class: ReactingChemicals
+    ports:
+      - {id: coke, direction: in}
+      - {id: air, direction: in}
+      - {id: pce, direction: in}
+      - {id: wat, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  - id: P101
+    block: RXN
+    title: "Naphtha charge pump"
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M101
+    block: RXN
+    title: "Naphtha joined with the recycle gas (combined feed)"
+    class: Mixing
+    ports:
+      - {id: nap, direction: in}
+      - {id: out, direction: out}
+      - {id: rec, direction: in, delegates: rec}
+  - id: E101C
+    block: RXN
+    title: "Combined feed/effluent exchanger E-101, cold side (welded plate, vertical)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy}
+  - id: H101
+    block: RXN
+    title: "Charge heater (fired, radiant cells of one heater box)"
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: H-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: q}
+  - id: R101
+    block: RXN
+    title: "Reactor 1 of the stack: radial-flow moving bed of Pt-Sn/alumina, adiabatic (12 wt% of the catalyst)"
+    class: ReactingChemicals
+    reactions: [DH6, DH7, DH8, DH9, DC6, DC7, DC8, DC9, HC6, HC7, HC8, HC9]
+    reactor: conversion
+    conversion: {DH6: 0.495, DH7: 0.5335, DH8: 0.539, DH9: 0.539, DC6: 0.018, DC7: 0.036, DC8: 0.047, DC9: 0.051, HC6: 0.0175, HC7: 0.013, HC8: 0.011, HC9: 0.009}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: H102
+    block: RXN
+    title: "Interheater 1 (fired, radiant cells of one heater box)"
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: H-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: h102_q}
+  - id: R102
+    block: RXN
+    title: "Reactor 2 of the stack: radial-flow moving bed of Pt-Sn/alumina, adiabatic (18 wt% of the catalyst)"
+    class: ReactingChemicals
+    reactions: [DH6, DH7, DH8, DH9, DC6, DC7, DC8, DC9, HC6, HC7, HC8, HC9]
+    reactor: conversion
+    conversion: {DH6: 0.6238, DH7: 0.7278, DH8: 0.744, DH9: 0.744, DC6: 0.0373, DC7: 0.0757, DC8: 0.0998, DC9: 0.1085, HC6: 0.0744, HC7: 0.056, HC8: 0.0479, HC9: 0.0393}
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: H103
+    block: RXN
+    title: "Interheater 2 (fired, radiant cells of one heater box)"
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: H-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: h103_q}
+  - id: R103
+    block: RXN
+    title: "Reactor 3 of the stack: radial-flow moving bed of Pt-Sn/alumina, adiabatic (25 wt% of the catalyst)"
+    class: ReactingChemicals
+    reactions: [DH6, DH7, DH8, DH9, DC6, DC7, DC8, DC9, HC6, HC7, HC8, HC9]
+    reactor: conversion
+    conversion: {DH6: 0.4263, DH7: 0.6874, DH8: 0.7475, DH9: 0.7475, DC6: 0.084, DC7: 0.1744, DC8: 0.2342, DC9: 0.2546, HC6: 0.1589, HC7: 0.1225, HC8: 0.1066, HC9: 0.0874}
+    links: [{target: equipment, ref: R-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: H104
+    block: RXN
+    title: "Interheater 3 (fired, radiant cells of one heater box)"
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: H-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: h104_q}
+  - id: R104
+    block: RXN
+    title: "Reactor 4 of the stack: radial-flow moving bed of Pt-Sn/alumina, adiabatic (45 wt% of the catalyst)"
+    class: ReactingChemicals
+    reactions: [DH6, DH7, DH8, DH9, DC6, DC7, DC8, DC9, HC6, HC7, HC8, HC9, CK]
+    reactor: conversion
+    conversion: {DH6: 0.0826, DH7: 0.2443, DH8: 0.3289, DH9: 0.3289, DC6: 0.0833, DC7: 0.186, DC8: 0.2664, DC9: 0.2903, HC6: 0.1921, HC7: 0.1594, HC8: 0.148, HC9: 0.1216, CK: 0.00141}
+    links: [{target: equipment, ref: R-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: L101
+    block: RXN
+    title: "Catalyst withdrawal from the bottom of R-104 to the regenerator (the coke leaves with the catalyst)"
+    class: Separating
+    recovery:
+      outlets:
+        cat: {COKE: 1.0}
+      provenance: assumed
+      source: "D-005: the coke rides on the catalyst to the regenerator; the gas the catalyst carries (purged with hydrogen in the lift) is not modelled"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: cat, direction: out, delegates: cat}
+  - id: E101H
+    block: RXN
+    title: "Combined feed/effluent exchanger E-101, hot side"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: fe, direction: out, kind: energy}
+  - id: E102
+    block: SEP
+    title: "Effluent cooler to the separator (cooling water, ASSUMED for the air cooler and trim cooler)"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: D101
+    block: SEP
+    title: "Product separator"
+    class: Separating
+    recovery:
+      outlets:
+        vap: {H2: 0.9992, CH4: 0.9968, C2H6: 0.9802, C3H8: 0.9361, NC4: 0.8155, NC5: 0.5866, P6: 0.3181, P7: 0.1426, P8: 0.0559, P9: 0.0213, N6: 0.2277, N7: 0.1289, N8: 0.0801, N9: 0.0173, A6: 0.2415, A7: 0.0902, A8: 0.0307, A9: 0.0138}
+      provenance: assumed
+      source: "D-006: the vapour share of each lump in a Peng-Robinson flash of the cooled effluent S16 at 313.15 K and 380 kPa(a) (thermo 0.6.1, ChemSep kij, others zero; scripts/balance.py prints the flash again on the solved stream as a check), rounded"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: X101
+    block: SEP
+    title: "Separator gas to the recycle compressor and to the net gas compressor"
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: net, direction: out}
+  - id: K101
+    block: SEP
+    title: "Recycle gas compressor"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: K102
+    block: SEP
+    title: "Net gas compressor (two stages with intercooler and aftercooler)"
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: k102_pw}
+      - {id: cw, direction: out, kind: energy, delegates: k102_cw}
+  - id: P102
+    block: SEP
+    title: "Separator liquid pump to the recontacting drum"
+    class: Pumping
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: p102_pw}
+  - id: D102
+    block: SEP
+    title: "Recontacting drum: net gas and separator liquid at 2.4 MPa"
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 0.987, CH4: 0.9528, C2H6: 0.7743, C3H8: 0.5148, NC4: 0.2542, NC5: 0.0986, P6: 0.0357, P7: 0.0137, P8: 0.005, P9: 0.0019, N6: 0.0229, N7: 0.0119, N8: 0.0072, N9: 0.0015, A6: 0.0247, A7: 0.0086, A8: 0.0027, A9: 0.0012}
+      provenance: assumed
+      source: "D-006: the vapour share of each lump in a Peng-Robinson flash of the compressed net gas S22 with the pumped separator liquid S23 at 313.15 K and 2400 kPa(a) (as D-101), rounded"
+    links: [{target: equipment, ref: D-102}]
+    ports:
+      - {id: netgas, direction: in}
+      - {id: sepliq, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: liq}
+  - id: E104C
+    block: STB
+    title: "Stabiliser feed/bottoms exchanger E-104, cold side"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy}
+  - id: C101
+    block: STB
+    title: "Stabiliser (debutaniser) with partial condenser: off-gas, LPG distillate, reformate bottoms"
+    class: Distilling
+    recovery:
+      outlets:
+        offgas: {H2: 1.0, CH4: 1.0, C2H6: 0.98, C3H8: 0.05}
+        lpg: {C2H6: 0.02, C3H8: 0.95, NC4: 0.98, NC5: 0.02}
+      provenance: assumed
+      source: "D-006: ASSUMED sharp debutaniser split: the H2, C1 and most C2 leave the partial condenser as off-gas, C3 and C4 as the LPG distillate with 2 % of the C5, the reformate holds 2 % of the C4 (a vapour-pressure spec not modelled)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: offgas, direction: out, delegates: offgas}
+      - {id: lpg, direction: out, delegates: lpg}
+      - {id: in, direction: in}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: reb}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: E104H
+    block: STB
+    title: "Stabiliser feed/bottoms exchanger E-104, hot side"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: out, kind: energy}
+  - id: E103
+    block: STB
+    title: "Reformate cooler (cooling water)"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: e103_cw}
+  - id: R201
+    block: REG
+    title: "CCR regenerator: coke burn, oxychlorination with the chloriding agent, drying and reduction zones lumped; regeneration gas cooled"
+    class: ReactingChemicals
+    reactions: [CB, CL]
+    reactor: conversion
+    energy_port: cw
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: coke, direction: in, delegates: coke}
+      - {id: air, direction: in, delegates: air}
+      - {id: pce, direction: in, delegates: pce}
+      - {id: vent, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C201
+    block: REG
+    title: "Regenerator vent scrubber (water wash of the HCl)"
+    class: Absorbing
+    recovery:
+      outlets:
+        liq: {H2O: 0.95, HCL: 0.99}
+      provenance: assumed
+      source: "D-007: ASSUMED: the water wash takes 99 % of the HCl; 5 % of the water leaves with the vent as vapour"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: liq}
+
+streams:
+  - id: S1
+    title: "Hydrotreated heavy naphtha (C6+ lumps)"
+    from: NAP.out
+    to: P101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: from the naphtha hydrotreater's stripper, cooled, ASSUMED"}
+        pressure: {value: 400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {P6: 0.003771, P7: 0.180523, P8: 0.148813, P9: 0.18475, N6: 0.008324, N7: 0.118952, N8: 0.085301, N9: 0.082212, A6: 0.003109, A7: 0.064844, A8: 0.066713, A9: 0.052688}, provenance: given, source: "D-003: the C6+ lumps of the reactor-1 inlet of SRC-1 (Atarianshandiz et al. 2023, supplementary Table S6: the industrial CCR feed), normal and iso paraffins and the alkylcyclohexanes and -pentanes summed per carbon number, renormalised to 1 without the H2 and C1 to C5 of the recycle gas"}
+        flow: {value: 200000, provenance: assumed, source: "D-002: 200 t/h of naphtha (1.6 Mt/a in 8000 h, about 40 kbbl/d), a normalisation basis"}
+  - id: S2
+    title: "Naphtha at the combined feed pressure"
+    from: P101.out
+    to: M101.nap
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.4, provenance: assumed, source: "D-008: pumped liquid"}
+        pressure: {value: 800, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 200000.0, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: af8af171fd18e7ec}
+        composition: {basis: mole_fraction, values: {P6: 0.003771, P7: 0.180523, P8: 0.148813, P9: 0.18475, N6: 0.008324, N7: 0.118952, N8: 0.085301, N9: 0.082212, A6: 0.003109, A7: 0.064844, A8: 0.066713, A9: 0.052688}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: af8af171fd18e7ec}
+  - id: S3
+    title: "Combined feed (naphtha and recycle gas)"
+    from: M101.out
+    to: E101C.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 333.57, provenance: assumed, source: "scripts/balance.py: S2 and S20 mixed adiabatically (Peng-Robinson)"}
+        pressure: {value: 760, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S20', fingerprint: d98454c04b7f1a88}
+        composition: {basis: mole_fraction, values: {H2: 0.5707, CH4: 0.0214644, C2H6: 0.0207432, C3H8: 0.0189428, NC4: 0.0147381, NC5: 0.00881302, P6: 0.00137115, P7: 0.0623274, P8: 0.0503959, P9: 0.0622197, N6: 0.00282693, N7: 0.0400039, N8: 0.0286535, N9: 0.027598, A6: 0.0015875, A7: 0.0258032, A8: 0.0235812, A9: 0.0182299, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S20', fingerprint: 96cffd7f7ce46559}
+  - id: S4
+    title: "Combined feed, vaporised, to the charge heater"
+    from: E101C.out
+    to: H101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 723.15, provenance: assumed, source: "D-008: 450 degC, a hot-end approach of about 30 K to the R-104 effluent, ASSUMED"}
+        pressure: {value: 680, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S3', fingerprint: 000950d3724f2955}
+        composition: {basis: mole_fraction, values: {H2: 0.5707, CH4: 0.0214644, C2H6: 0.0207432, C3H8: 0.0189428, NC4: 0.0147381, NC5: 0.00881302, P6: 0.00137115, P7: 0.0623274, P8: 0.0503959, P9: 0.0622197, N6: 0.00282693, N7: 0.0400039, N8: 0.0286535, N9: 0.027598, A6: 0.0015875, A7: 0.0258032, A8: 0.0235812, A9: 0.0182299, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S3', fingerprint: 000950d3724f2955}
+  - id: S5
+    title: "Reactor 1 inlet"
+    from: H101.out
+    to: R101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 788.15, provenance: given, source: "SRC-1 Table 2: 515 degC at the inlet of every reactor of the industrial CCR (D-005)"}
+        pressure: {value: 610, provenance: assumed, source: "D-005: R-101's outlet (SRC-2) plus an ASSUMED bed drop"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S4', fingerprint: 17ea22bdceb39f70}
+        composition: {basis: mole_fraction, values: {H2: 0.5707, CH4: 0.0214644, C2H6: 0.0207432, C3H8: 0.0189428, NC4: 0.0147381, NC5: 0.00881302, P6: 0.00137115, P7: 0.0623274, P8: 0.0503959, P9: 0.0622197, N6: 0.00282693, N7: 0.0400039, N8: 0.0286535, N9: 0.027598, A6: 0.0015875, A7: 0.0258032, A8: 0.0235812, A9: 0.0182299, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S4', fingerprint: 17ea22bdceb39f70}
+  - id: S6
+    title: "Reactor 1 outlet"
+    from: R101.out
+    to: H102.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 698.4, provenance: assumed, source: "scripts/balance.py: R-101's adiabatic outlet from the ideal-gas data of process/materials.yaml"}
+        pressure: {value: 581, provenance: given, source: "SRC-2 (Hameed 2017, Table 1): outlet pressure of reactor 1 of an industrial CCR, 581 kPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 764e17e198306155}
+        composition: {basis: mole_fraction, values: {H2: 0.636728, CH4: 0.0188872, C2H6: 0.0182814, C3H8: 0.016769, NC4: 0.0132368, NC5: 0.00825956, P6: 0.00111093, P7: 0.0497918, P8: 0.039879, P9: 0.0491308, N6: 0.00119924, N7: 0.0156766, N8: 0.0110963, N9: 0.0106875, A6: 0.00252978, A7: 0.0414886, A8: 0.0347725, A9: 0.0304752, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 44ee16c1951c2e45}
+  - id: S7
+    title: "Reactor 2 inlet"
+    from: H102.out
+    to: R102.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 788.15, provenance: given, source: "SRC-1 Table 2: 515 degC at the inlet of every reactor of the industrial CCR (D-005)"}
+        pressure: {value: 561, provenance: assumed, source: "D-005: Hameed 2017 (SRC-2) outlet pressure of the reactor before plus an ASSUMED heater drop"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: pass-through H102 from S6', fingerprint: 695a8c48e5d2a8ef}
+        composition: {basis: mole_fraction, values: {H2: 0.636728, CH4: 0.0188872, C2H6: 0.0182814, C3H8: 0.016769, NC4: 0.0132368, NC5: 0.00825956, P6: 0.00111093, P7: 0.0497918, P8: 0.039879, P9: 0.0491308, N6: 0.00119924, N7: 0.0156766, N8: 0.0110963, N9: 0.0106875, A6: 0.00252978, A7: 0.0414886, A8: 0.0347725, A9: 0.0304752, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H102 from S6', fingerprint: 695a8c48e5d2a8ef}
+  - id: S8
+    title: "Reactor 2 outlet"
+    from: R102.out
+    to: H103.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 717.52, provenance: assumed, source: "scripts/balance.py: R-102's adiabatic outlet from the ideal-gas data of process/materials.yaml"}
+        pressure: {value: 535, provenance: given, source: "SRC-2 (Hameed 2017, Table 1): outlet pressure of reactor 2 of an industrial CCR, 535 kPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S7', fingerprint: 89c99f7620fee537}
+        composition: {basis: mole_fraction, values: {H2: 0.671128, CH4: 0.0196898, C2H6: 0.0191573, C3H8: 0.0178278, NC4: 0.0147228, NC5: 0.0103475, P6: 0.00086749, P7: 0.0380055, P8: 0.0298782, P9: 0.0368056, N6: 0.000396591, N7: 0.0037511, N8: 0.0024971, N9: 0.00240511, A6: 0.00291787, A7: 0.0498139, A8: 0.0413229, A9: 0.0384654, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S7', fingerprint: 31124964acad2b46}
+  - id: S9
+    title: "Reactor 3 inlet"
+    from: H103.out
+    to: R103.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 788.15, provenance: given, source: "SRC-1 Table 2: 515 degC at the inlet of every reactor of the industrial CCR (D-005)"}
+        pressure: {value: 515, provenance: assumed, source: "D-005: Hameed 2017 (SRC-2) outlet pressure of the reactor before plus an ASSUMED heater drop"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: pass-through H103 from S8', fingerprint: f18dd58281002fc9}
+        composition: {basis: mole_fraction, values: {H2: 0.671128, CH4: 0.0196898, C2H6: 0.0191573, C3H8: 0.0178278, NC4: 0.0147228, NC5: 0.0103475, P6: 0.00086749, P7: 0.0380055, P8: 0.0298782, P9: 0.0368056, N6: 0.000396591, N7: 0.0037511, N8: 0.0024971, N9: 0.00240511, A6: 0.00291787, A7: 0.0498139, A8: 0.0413229, A9: 0.0384654, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H103 from S8', fingerprint: f18dd58281002fc9}
+  - id: S10
+    title: "Reactor 3 outlet"
+    from: R103.out
+    to: H104.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 732.25, provenance: assumed, source: "scripts/balance.py: R-103's adiabatic outlet from the ideal-gas data of process/materials.yaml"}
+        pressure: {value: 490, provenance: given, source: "SRC-2 (Hameed 2017, Table 1): outlet pressure of reactor 3 of an industrial CCR, 490 kPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: reactor R103 from S9', fingerprint: f5f08e3ca01f22f9}
+        composition: {basis: mole_fraction, values: {H2: 0.687849, CH4: 0.0229834, C2H6: 0.0225043, C3H8: 0.0213082, NC4: 0.0185147, NC5: 0.0145784, P6: 0.000590885, P7: 0.0240408, P8: 0.0177197, P9: 0.0217884, N6: 0.000204698, N7: 0.00105495, N8: 0.000567261, N9: 0.000546364, A6: 0.0028428, A7: 0.0530993, A8: 0.0451519, A9: 0.0446544, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S9', fingerprint: bf6fae2bf1066874}
+  - id: S11
+    title: "Reactor 4 inlet"
+    from: H104.out
+    to: R104.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 788.15, provenance: given, source: "SRC-1 Table 2: 515 degC at the inlet of every reactor of the industrial CCR (D-005)"}
+        pressure: {value: 470, provenance: assumed, source: "D-005: Hameed 2017 (SRC-2) outlet pressure of the reactor before plus an ASSUMED heater drop"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: pass-through H104 from S10', fingerprint: af32c9bf40767bba}
+        composition: {basis: mole_fraction, values: {H2: 0.687849, CH4: 0.0229834, C2H6: 0.0225043, C3H8: 0.0213082, NC4: 0.0185147, NC5: 0.0145784, P6: 0.000590885, P7: 0.0240408, P8: 0.0177197, P9: 0.0217884, N6: 0.000204698, N7: 0.00105495, N8: 0.000567261, N9: 0.000546364, A6: 0.0028428, A7: 0.0530993, A8: 0.0451519, A9: 0.0446544, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H104 from S10', fingerprint: af32c9bf40767bba}
+  - id: S12
+    title: "Reactor 4 outlet"
+    from: R104.out
+    to: L101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 755.96, provenance: assumed, source: "scripts/balance.py: R-104's adiabatic outlet from the ideal-gas data of process/materials.yaml"}
+        pressure: {value: 446, provenance: given, source: "SRC-2 (Hameed 2017, Table 1): outlet pressure of reactor 4 of an industrial CCR, 446 kPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228587.0, provenance: calculated, source: 'cheme process propagate: reactor R104 from S11', fingerprint: 63a337b2578a09fd}
+        composition: {basis: mole_fraction, values: {H2: 0.692464, CH4: 0.0261067, C2H6: 0.0256569, C3H8: 0.0245339, NC4: 0.021911, NC5: 0.0182152, P6: 0.000401997, P7: 0.0147757, P8: 0.0097427, P9: 0.0120309, N6: 0.000176317, N7: 0.00074852, N8: 0.000357431, N9: 0.000344264, A6: 0.00273121, A7: 0.0542956, A8: 0.0470007, A9: 0.0479746, COKE: 0.000532044}, provenance: calculated, source: 'cheme process propagate: reactor R104 from S11', fingerprint: 6d184ba046382462}
+  - id: S13
+    title: "Reactor effluent to the feed/effluent exchanger"
+    from: L101.gas
+    to: E101H.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 755.96, provenance: assumed, source: "scripts/balance.py: R-104's outlet temperature (the catalyst withdrawal changes no temperature)"}
+        pressure: {value: 446, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 228532.0, provenance: calculated, source: 'cheme process propagate: separator L101 from S12', fingerprint: f526125d99be1106}
+        composition: {basis: mole_fraction, values: {H2: 0.692833, CH4: 0.0261206, C2H6: 0.0256706, C3H8: 0.024547, NC4: 0.0219227, NC5: 0.0182249, P6: 0.000402211, P7: 0.0147836, P8: 0.00974789, P9: 0.0120373, N6: 0.000176411, N7: 0.000748919, N8: 0.000357621, N9: 0.000344447, A6: 0.00273266, A7: 0.0543245, A8: 0.0470257, A9: 0.0480002, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator L101 from S12', fingerprint: f526125d99be1106}
+  - id: S14
+    title: "Coke on the spent catalyst to the regenerator"
+    from: L101.cat
+    to: R201.coke
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 755.96, provenance: assumed, source: "scripts/balance.py: R-104's outlet temperature"}
+        pressure: {value: 446, provenance: assumed, source: "D-007: catalyst lifted to the regenerator"}
+        flow: {value: 54.9626, provenance: calculated, source: 'cheme process propagate: separator L101 from S12', fingerprint: f526125d99be1106}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, NC5: 0.0, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0, COKE: 1.0}, provenance: calculated, source: 'cheme process propagate: separator L101 from S12', fingerprint: f526125d99be1106}
+  - id: S15
+    title: "Effluent after the feed/effluent exchanger"
+    from: E101H.out
+    to: E102.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 356.21, provenance: assumed, source: "scripts/balance.py: the effluent S13 after giving Q1 to the combined feed (Peng-Robinson)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 228532.0, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S13', fingerprint: 7d4da29555aad895}
+        composition: {basis: mole_fraction, values: {H2: 0.692833, CH4: 0.0261206, C2H6: 0.0256706, C3H8: 0.024547, NC4: 0.0219227, NC5: 0.0182249, P6: 0.000402211, P7: 0.0147836, P8: 0.00974789, P9: 0.0120373, N6: 0.000176411, N7: 0.000748919, N8: 0.000357621, N9: 0.000344447, A6: 0.00273266, A7: 0.0543245, A8: 0.0470257, A9: 0.0480002, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S13', fingerprint: 7d4da29555aad895}
+  - id: S16
+    title: "Cooled effluent to the product separator"
+    from: E102.out
+    to: D101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: 40 degC after the coolers, ASSUMED"}
+        pressure: {value: 380, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 228532.0, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 89fe70246d9a4214}
+        composition: {basis: mole_fraction, values: {H2: 0.692833, CH4: 0.0261206, C2H6: 0.0256706, C3H8: 0.024547, NC4: 0.0219227, NC5: 0.0182249, P6: 0.000402211, P7: 0.0147836, P8: 0.00974789, P9: 0.0120373, N6: 0.000176411, N7: 0.000748919, N8: 0.000357621, N9: 0.000344447, A6: 0.00273266, A7: 0.0543245, A8: 0.0470257, A9: 0.0480002, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 89fe70246d9a4214}
+  - id: S17
+    title: "Separator gas"
+    from: D101.vap
+    to: X101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 380, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 55564.0, provenance: calculated, source: 'cheme process propagate: separator D101 from S16', fingerprint: acc8c473da2dddec}
+        composition: {basis: mole_fraction, values: {H2: 0.859013, CH4: 0.032308, C2H6: 0.0312226, C3H8: 0.0285128, NC4: 0.0221838, NC5: 0.0132656, P6: 0.000158758, P7: 0.00261588, P8: 0.000676147, P9: 0.000318147, N6: 4.98434e-05, N7: 0.000119786, N8: 3.55447e-05, N9: 7.39413e-06, A6: 0.000818882, A7: 0.00608025, A8: 0.0017914, A9: 0.000821942, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S16', fingerprint: acc8c473da2dddec}
+  - id: S18
+    title: "Separator liquid"
+    from: D101.liq
+    to: P102.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 380, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 172968.0, provenance: calculated, source: 'cheme process propagate: separator D101 from S16', fingerprint: acc8c473da2dddec}
+        composition: {basis: mole_fraction, values: {H2: 0.00285557, CH4: 0.000430633, C2H6: 0.00261864, C3H8: 0.00808115, NC4: 0.0208384, NC5: 0.0388159, P6: 0.00141302, P7: 0.0653037, P8: 0.0474136, P9: 0.0606949, N6: 0.000701917, N7: 0.00336106, N8: 0.00169487, N9: 0.00174388, A6: 0.0106786, A7: 0.254634, A8: 0.234837, A9: 0.243883, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S16', fingerprint: acc8c473da2dddec}
+  - id: S19
+    title: "Recycle gas to the recycle compressor"
+    from: X101.rec
+    to: K101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 380, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 28586.3, provenance: calculated, source: 'cheme process propagate: splitter X101 from S17 S21', fingerprint: 0c3bd85f19259d8e}
+        composition: {basis: mole_fraction, values: {H2: 0.859013, CH4: 0.032308, C2H6: 0.0312226, C3H8: 0.0285128, NC4: 0.0221838, NC5: 0.0132656, P6: 0.000158758, P7: 0.00261588, P8: 0.000676147, P9: 0.000318147, N6: 4.98434e-05, N7: 0.000119786, N8: 3.55447e-05, N9: 7.39413e-06, A6: 0.000818882, A7: 0.00608025, A8: 0.0017914, A9: 0.000821942, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S17', fingerprint: 24d4f88b5faa64bc}
+  - id: S20
+    title: "Compressed recycle gas"
+    from: K101.out
+    to: M101.rec
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 389.92, provenance: assumed, source: "scripts/balance.py: K-101's discharge (Peng-Robinson, isentropic efficiency 0.75)"}
+        pressure: {value: 800, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 28587.2, provenance: calculated, source: 'cheme process propagate: recycle K101 from S19 (tear, broyden)', fingerprint: f9f179aad56621ae}
+        composition: {basis: mole_fraction, values: {H2: 0.859014, CH4: 0.032308, C2H6: 0.0312225, C3H8: 0.0285125, NC4: 0.0221837, NC5: 0.0132653, P6: 0.000158754, P7: 0.00261577, P8: 0.000676122, P9: 0.000318135, N6: 4.9841e-05, N7: 0.000119782, N8: 3.55432e-05, N9: 7.39385e-06, A6: 0.000818854, A7: 0.00608003, A8: 0.00179133, A9: 0.000821909, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S19 (tear, broyden)', fingerprint: f9f179aad56621ae}
+  - id: S21
+    title: "Net gas to the net gas compressor"
+    from: X101.net
+    to: K102.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 380, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 26977.7, provenance: calculated, source: 'cheme process propagate: splitter X101 from S17', fingerprint: ca866398e1f2403c}
+        composition: {basis: mole_fraction, values: {H2: 0.859013, CH4: 0.032308, C2H6: 0.0312226, C3H8: 0.0285128, NC4: 0.0221838, NC5: 0.0132656, P6: 0.000158758, P7: 0.00261588, P8: 0.000676147, P9: 0.000318147, N6: 4.98434e-05, N7: 0.000119786, N8: 3.55447e-05, N9: 7.39413e-06, A6: 0.000818882, A7: 0.00608025, A8: 0.0017914, A9: 0.000821942, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S17', fingerprint: 24d4f88b5faa64bc}
+  - id: S22
+    title: "Compressed net gas, cooled"
+    from: K102.out
+    to: D102.netgas
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: aftercooler on cooling water"}
+        pressure: {value: 2450, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 26977.7, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S21', fingerprint: e82c4b29279621f5}
+        composition: {basis: mole_fraction, values: {H2: 0.859013, CH4: 0.032308, C2H6: 0.0312226, C3H8: 0.0285128, NC4: 0.0221838, NC5: 0.0132656, P6: 0.000158758, P7: 0.00261588, P8: 0.000676147, P9: 0.000318147, N6: 4.98434e-05, N7: 0.000119786, N8: 3.55447e-05, N9: 7.39413e-06, A6: 0.000818882, A7: 0.00608025, A8: 0.0017914, A9: 0.000821942, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S21', fingerprint: e82c4b29279621f5}
+  - id: S23
+    title: "Pumped separator liquid"
+    from: P102.out
+    to: D102.sepliq
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 314.34, provenance: assumed, source: "scripts/balance.py: P-102's outlet (pump work into the liquid)"}
+        pressure: {value: 2450, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 172968.0, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S18', fingerprint: a9ef15cf52dc0f79}
+        composition: {basis: mole_fraction, values: {H2: 0.00285557, CH4: 0.000430633, C2H6: 0.00261864, C3H8: 0.00808115, NC4: 0.0208384, NC5: 0.0388159, P6: 0.00141302, P7: 0.0653037, P8: 0.0474136, P9: 0.0606949, N6: 0.000701917, N7: 0.00336106, N8: 0.00169487, N9: 0.00174388, A6: 0.0106786, A7: 0.254634, A8: 0.234837, A9: 0.243883, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S18', fingerprint: a9ef15cf52dc0f79}
+  - id: S24
+    title: "Net hydrogen-rich gas to the refinery hydrogen header"
+    from: D102.gas
+    to: hydrogen.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2400, provenance: assumed, source: "D-006: the recontacting pressure, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 15675.2, provenance: calculated, source: 'cheme process propagate: separator D102 from S22 S23', fingerprint: e3b451155c5be316}
+        composition: {basis: mole_fraction, values: {H2: 0.907206, CH4: 0.0331015, C2H6: 0.0269001, C3H8: 0.0178847, NC4: 0.00883103, NC5: 0.00342538, P6: 3.2786e-05, P7: 0.000512379, P8: 0.000129238, P9: 6.17558e-05, N6: 9.73714e-06, N7: 2.27176e-05, N8: 6.73999e-06, N9: 1.39801e-06, A6: 0.000161378, A7: 0.0012163, A8: 0.000341166, A9: 0.000156139, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S22 S23', fingerprint: e3b451155c5be316}
+  - id: S25
+    title: "Recontacted liquid to the stabiliser feed/bottoms exchanger"
+    from: D102.liq
+    to: E104C.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2400, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 184270.0, provenance: calculated, source: 'cheme process propagate: separator D102 from S22 S23', fingerprint: e3b451155c5be316}
+        composition: {basis: mole_fraction, values: {H2: 0.0199761, CH4: 0.00274135, C2H6: 0.0131085, C3H8: 0.0281801, NC4: 0.0433147, NC5: 0.0523513, P6: 0.00148051, P7: 0.0616676, P8: 0.0429952, P9: 0.0542346, N6: 0.000694564, N7: 0.00315351, N8: 0.0015537, N9: 0.00155577, A6: 0.0106528, A7: 0.234406, A8: 0.210671, A9: 0.217263, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S22 S23', fingerprint: e3b451155c5be316}
+  - id: S26
+    title: "Stabiliser off-gas to the refinery fuel gas header"
+    from: C101.offgas
+    to: fuel-gas.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: partial condenser"}
+        pressure: {value: 1450, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1003.22, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+        composition: {basis: mole_fraction, values: {H2: 0.540292, CH4: 0.0741451, C2H6: 0.347454, C3H8: 0.0381092, NC4: 0.0, NC5: 0.0, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+  - id: S27
+    title: "LPG (stabiliser distillate)"
+    from: C101.lpg
+    to: lpg.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 1450, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 7027.29, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.00371721, C3H8: 0.379577, NC4: 0.60186, NC5: 0.0148454, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+  - id: S36
+    title: "Stabiliser feed, preheated"
+    from: E104C.out
+    to: C101.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006: 160 degC after the feed/bottoms exchanger, ASSUMED"}
+        pressure: {value: 1550, provenance: assumed, source: "D-006: let down to the stabiliser"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 184270.0, provenance: calculated, source: 'cheme process propagate: pass-through E104C from S25', fingerprint: 638805bbb219b881}
+        composition: {basis: mole_fraction, values: {H2: 0.0199761, CH4: 0.00274135, C2H6: 0.0131085, C3H8: 0.0281801, NC4: 0.0433147, NC5: 0.0523513, P6: 0.00148051, P7: 0.0616676, P8: 0.0429952, P9: 0.0542346, N6: 0.000694564, N7: 0.00315351, N8: 0.0015537, N9: 0.00155577, A6: 0.0106528, A7: 0.234406, A8: 0.210671, A9: 0.217263, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104C from S25', fingerprint: 638805bbb219b881}
+  - id: S28
+    title: "Stabilised reformate (stabiliser bottoms)"
+    from: C101.bot
+    to: E104H.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 526.11, provenance: assumed, source: "scripts/balance.py: bubble point of the reformate at the stabiliser's bottom pressure (Peng-Robinson)"}
+        pressure: {value: 1500, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 176239.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.000970639, NC5: 0.0574839, P6: 0.00165884, P7: 0.0690954, P8: 0.048174, P9: 0.0607671, N6: 0.000778224, N7: 0.00353335, N8: 0.00174084, N9: 0.00174316, A6: 0.0119359, A7: 0.26264, A8: 0.236046, A9: 0.243432, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S36', fingerprint: 52bec62eb1e7bbd9}
+  - id: S37
+    title: "Reformate after the feed/bottoms exchanger"
+    from: E104H.out
+    to: E103.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 423.82, provenance: assumed, source: "scripts/balance.py: the reformate after giving Q12 to the stabiliser feed (Peng-Robinson)"}
+        pressure: {value: 1300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 176239.0, provenance: calculated, source: 'cheme process propagate: pass-through E104H from S28', fingerprint: 9d605ed3a3997320}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.000970639, NC5: 0.0574839, P6: 0.00165884, P7: 0.0690954, P8: 0.048174, P9: 0.0607671, N6: 0.000778224, N7: 0.00353335, N8: 0.00174084, N9: 0.00174316, A6: 0.0119359, A7: 0.26264, A8: 0.236046, A9: 0.243432, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104H from S28', fingerprint: 9d605ed3a3997320}
+  - id: S29
+    title: "Reformate to storage (C5+, RON about 100)"
+    from: E103.out
+    to: reformate.in
+    template: hydrocarbon
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 1000, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 176239.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S37', fingerprint: 57c76667a4fb2ac1}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.000970639, NC5: 0.0574839, P6: 0.00165884, P7: 0.0690954, P8: 0.048174, P9: 0.0607671, N6: 0.000778224, N7: 0.00353335, N8: 0.00174084, N9: 0.00174316, A6: 0.0119359, A7: 0.26264, A8: 0.236046, A9: 0.243432, COKE: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S37', fingerprint: 57c76667a4fb2ac1}
+  - id: S30
+    title: "Regeneration air"
+    from: AIR.out
+    to: R201.air
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 500, provenance: assumed, source: "D-007: from the regeneration air compressor"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {O2: 0.2074, N2: 0.7826, H2O: 0.01}, provenance: assumed, source: "D-007: air (21 mol%% O2 with argon counted as nitrogen) with 1 mol%% water vapour, ASSUMED"}
+        flow: {value: 1285.09, provenance: calculated, source: 'cheme process propagate: spec air (S32 O2 mole fraction 0.105)', fingerprint: a9c8e371aa586f7a}
+  - id: S31
+    title: "Chloriding agent (tetrachloroethylene)"
+    from: PCE.out
+    to: R201.pce
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 600, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {PCE: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 0.35, provenance: assumed, source: "D-007: 1.5 g of chlorine per t of naphtha as tetrachloroethylene (0.30 kg/h of Cl, 85.5 wt% Cl), ASSUMED order of magnitude: no open figure found"}
+  - id: S32
+    title: "Regenerator vent gas, cooled, to the scrubber"
+    from: R201.vent
+    to: C201.in
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: the regeneration gas cooler"}
+        pressure: {value: 400, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1340.4, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14 S30 S31', fingerprint: 11d430c462f54e93}
+        composition: {basis: mole_fraction, values: {H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, NC5: 0.0, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0, COKE: 0.0, O2: 0.105, N2: 0.782489, H2O: 0.0099042, CO2: 0.102418, HCL: 0.000188775, PCE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14 S30 S31', fingerprint: 4755e63553117827}
+  - id: S33
+    title: "Scrubber water"
+    from: SCW.out
+    to: C201.wat
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 500, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 400, provenance: assumed, source: "D-007: 2 L per t of naphtha, the midpoint of the REF BREF's 1 to 3 L/t of waste water from a regenerator vent scrubber (SRC-5, section 3.6), ASSUMED equal to the water fed"}
+  - id: S34
+    title: "Scrubbed vent to atmosphere"
+    from: C201.gas
+    to: VENT.in
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1352.51, provenance: calculated, source: 'cheme process propagate: separator C201 from S32 S33', fingerprint: cf7c1ba3f0e3b657}
+        composition: {basis: mole_fraction, values: {COKE: 0.0, O2: 0.103425, N2: 0.770751, H2O: 0.0249401, CO2: 0.100882, HCL: 1.85943e-06, PCE: 0.0, H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, NC5: 0.0, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S32 S33', fingerprint: cf7c1ba3f0e3b657}
+  - id: S35
+    title: "Scrubber effluent to the refinery waste water treatment"
+    from: C201.liq
+    to: WW.in
+    template: regeneration
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 387.885, provenance: calculated, source: 'cheme process propagate: separator C201 from S32 S33', fingerprint: cf7c1ba3f0e3b657}
+        composition: {basis: mole_fraction, values: {COKE: 0.0, O2: 0.0, N2: 0.0, H2O: 0.999612, CO2: 0.0, HCL: 0.000388325, PCE: 0.0, H2: 0.0, CH4: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, NC5: 0.0, P6: 0.0, P7: 0.0, P8: 0.0, P9: 0.0, N6: 0.0, N7: 0.0, N8: 0.0, N9: 0.0, A6: 0.0, A7: 0.0, A8: 0.0, A9: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S32 S33', fingerprint: cf7c1ba3f0e3b657}
+  # energy streams: every duty and power from scripts/balance.py (D-008); R-201's duty Q11 written by
+  # propagate (its conversion duty, core ADR 0059)
+  - {id: P1, title: "Naphtha charge pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 50.0, provenance: assumed, source: "scripts/balance.py: liquid volume x pressure rise, pump efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: Q1, title: "Feed/effluent exchanger E-101", kind: energy, from: E101H.fe, to: E101C.fe, state: {design: {duty: {value: 87409.5, provenance: assumed, source: "scripts/balance.py: S3 heated and vaporised to S4 (Peng-Robinson)"}}}}
+  - {id: Q2, title: "Charge heater H-101, heat absorbed", kind: energy, from: FUEL.h101, to: H101.q, state: {design: {duty: {value: 14344.4, provenance: assumed, source: "scripts/balance.py: heat absorbed to bring the stream to 515 degC, ideal gas (process/materials.yaml)"}}}}
+  - {id: Q3, title: "Interheater 1 H-102, heat absorbed", kind: energy, from: FUEL.h102, to: H102.q, state: {design: {duty: {value: 19647.1, provenance: assumed, source: "scripts/balance.py: heat absorbed to bring the stream to 515 degC, ideal gas (process/materials.yaml)"}}}}
+  - {id: Q4, title: "Interheater 2 H-103, heat absorbed", kind: energy, from: FUEL.h103, to: H103.q, state: {design: {duty: {value: 15562.1, provenance: assumed, source: "scripts/balance.py: heat absorbed to bring the stream to 515 degC, ideal gas (process/materials.yaml)"}}}}
+  - {id: Q5, title: "Interheater 3 H-104, heat absorbed", kind: energy, from: FUEL.h104, to: H104.q, state: {design: {duty: {value: 12377.7, provenance: assumed, source: "scripts/balance.py: heat absorbed to bring the stream to 515 degC, ideal gas (process/materials.yaml)"}}}}
+  - {id: Q6, title: "Effluent cooler E-102", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 11238.3, provenance: assumed, source: "scripts/balance.py: S15 cooled to S16 (Peng-Robinson)"}}}}
+  - {id: P2, title: "Recycle gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 2934.3, provenance: assumed, source: "scripts/balance.py: Peng-Robinson isentropic compression S19 to S20's pressure, efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: P3, title: "Net gas compressor K-102", kind: energy, from: POWER.k102, to: K102.pw, state: {design: {duty: {value: 7020.6, provenance: assumed, source: "scripts/balance.py: Peng-Robinson isentropic compression in two equal-ratio stages intercooled to 313.15 K, efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: Q7, title: "Net gas compressor intercooler and aftercooler", kind: energy, from: K102.cw, to: CW.k102, state: {design: {duty: {value: 7199.5, provenance: assumed, source: "scripts/balance.py: both stages' discharge cooled to 313.15 K (Peng-Robinson; the knock-out liquid goes on with the gas to D-102)"}}}}
+  - {id: P4, title: "Separator liquid pump P-102", kind: energy, from: POWER.p102, to: P102.pw, state: {design: {duty: {value: 206.3, provenance: assumed, source: "scripts/balance.py: liquid volume x pressure rise, pump efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: Q8, title: "Stabiliser reboiler (fired), heat absorbed", kind: energy, from: FUEL.c101, to: C101.reb, state: {design: {duty: {value: 12981.9, provenance: assumed, source: "scripts/balance.py: the stabiliser's balance: products and condenser duty less the preheated feed S36 (Peng-Robinson)"}}}}
+  - {id: Q9, title: "Stabiliser condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 1875.0, provenance: assumed, source: "scripts/balance.py: partial condenser: the top vapour (off-gas and the LPG at reflux 1.5, ASSUMED) at its dew point to the off-gas vapour and the liquid at 313.15 K (Peng-Robinson)"}}}}
+  - {id: Q10, title: "Reformate cooler E-103", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 11089.7, provenance: assumed, source: "scripts/balance.py: S37 cooled to S29 (Peng-Robinson)"}}}}
+  - {id: Q12, title: "Stabiliser feed/bottoms exchanger E-104", kind: energy, from: E104H.fe, to: E104C.fe, state: {design: {duty: {value: 13033.0, provenance: assumed, source: "scripts/balance.py: the stabiliser feed S25 heated to S36 by the bottoms (Peng-Robinson)"}}}}
+  - {id: Q11, title: "Regenerator: coke burn heat and regeneration gas cooling", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 810.065, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S14 S30 S31 S32', fingerprint: 057b5b60e9f3ba6e}}}}
+  - {id: P5, title: "Regeneration air compressor, regeneration gas blower and catalyst lift blowers", kind: energy, from: POWER.r201, to: R201.pw, state: {design: {duty: {value: 300.0, provenance: assumed, source: "scripts/balance.py: regeneration air compressor, regeneration gas blower and catalyst lift blowers, ASSUMED order of magnitude"}}}}
+layout: {bfd: {}, pfd: {}}

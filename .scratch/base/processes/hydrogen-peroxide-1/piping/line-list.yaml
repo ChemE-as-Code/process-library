@@ -1,0 +1,137 @@
+# Line list. Schema: `cheme schema lines`.
+# Concept stage: the main process lines of the PFD, no P&ID yet. Nominal diameters are first-pass
+# estimates from velocity (liquid 2 m/s, gas 15-20 m/s; D-012), ASSUMED.
+schema: pac/line-list/0.2
+lines:
+  - id: ln_h_101
+    LineNumber: H-101
+    NominalDiameterRepresentation: DN150
+    from: battery_limit
+    to: eq_r101
+    service: Hydrogen
+    note: 'S01, 397 kg/h at 500 kPa(a)'
+    x-cheme: {from: B/L}
+  - id: ln_ws_101
+    LineNumber: WS-101
+    NominalDiameterRepresentation: DN450
+    from: eq_t101
+    to: eq_p101
+    service: Working solution
+    note: 'S04, 764 m3/h'
+  - id: ln_ws_102
+    LineNumber: WS-102
+    NominalDiameterRepresentation: DN400
+    from: eq_p101
+    to: eq_r101
+    service: Working solution
+    note: S04A
+  - id: ln_ws_103
+    LineNumber: WS-103
+    NominalDiameterRepresentation: DN400
+    from: eq_r101
+    to: eq_v101
+    service: Hydrogenated working solution
+    note: S05
+  - id: ln_ws_104
+    LineNumber: WS-104
+    NominalDiameterRepresentation: DN400
+    from: eq_v101
+    to: eq_r201
+    service: Hydrogenated working solution
+    note: 'S07, through F-101'
+  - id: ln_v_101a
+    LineNumber: V-101A
+    NominalDiameterRepresentation: DN25
+    from: eq_v101
+    to: atmosphere
+    service: Hydrogen vent
+    note: 'S06, ~45 Nm3/h'
+    x-cheme: {to: Atmosphere}
+  - id: ln_air_201
+    LineNumber: AIR-201
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_k201
+    service: Air
+    note: 'S08, 34 t/h at 101 kPa(a)'
+    x-cheme: {from: B/L}
+  - id: ln_air_202
+    LineNumber: AIR-202
+    NominalDiameterRepresentation: DN350
+    from: eq_k201
+    to: eq_r201
+    service: Air
+    note: 'S09, S10 through E-201'
+  - id: ln_ws_201
+    LineNumber: WS-201
+    NominalDiameterRepresentation: DN400
+    from: eq_v201
+    to: eq_c301
+    service: Oxidised working solution
+    note: S13
+  - id: ln_g_201
+    LineNumber: G-201
+    NominalDiameterRepresentation: DN450
+    from: eq_v201
+    to: eq_a201
+    service: Off-gas
+    note: 'S12, S14, S15 through E-202 and V-202'
+  - id: ln_g_202
+    LineNumber: G-202
+    NominalDiameterRepresentation: DN800
+    from: eq_a201
+    to: atmosphere
+    service: Off-gas
+    note: 'S18, ~22 500 Nm3/h at 105 kPa(a)'
+    x-cheme: {to: Atmosphere}
+  - id: ln_hp_301
+    LineNumber: HP-301
+    NominalDiameterRepresentation: DN65
+    from: eq_c301
+    to: eq_c501
+    service: Crude hydrogen peroxide
+    note: 'S24, S25 through C-302'
+  - id: ln_ws_301
+    LineNumber: WS-301
+    NominalDiameterRepresentation: DN400
+    from: eq_c301
+    to: eq_v303
+    service: Raffinate working solution
+    note: S26
+  - id: ln_w_301
+    LineNumber: W-301
+    NominalDiameterRepresentation: DN50
+    from: eq_t301
+    to: eq_c301
+    service: Extraction water
+    note: S23
+  - id: ln_w_302
+    LineNumber: W-302
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_t301
+    service: Demineralised water
+    note: S29
+    x-cheme: {from: B/L}
+  - id: ln_hp_501
+    LineNumber: HP-501
+    NominalDiameterRepresentation: DN50
+    from: eq_c501
+    to: battery_limit
+    service: Hydrogen peroxide 50 wt%
+    note: 'S20, S30 through E-501'
+    x-cheme: {to: B/L}
+  - id: ln_w_501
+    LineNumber: W-501
+    NominalDiameterRepresentation: DN50
+    from: eq_c501
+    to: eq_t301
+    service: Distillate
+    note: S28
+  - id: ln_ws_401
+    LineNumber: WS-401
+    NominalDiameterRepresentation: DN400
+    from: eq_a401
+    to: eq_t101
+    service: Regenerated working solution
+    note: S36

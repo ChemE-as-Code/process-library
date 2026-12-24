@@ -1,0 +1,825 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "400 kt/a EDC (50.3 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)",
+    "location": "generic site with ethylene, chlorine and caustic supply by pipeline (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "1-2-dichloroethane-edc-by-high-temperature-direct-chlorination-of-ethylene-about-400-kt-a",
+      "expression": "feed:CL2 * 0.9918815 / product:EDCP",
+      "family": "chlorinated-organics",
+      "kpi": "edc-specific-chlorine",
+      "no_open_reference": "No open source with a stand-alone EDC plant's chlorine use per kg of EDC found (searched 2026-12-13 as for edc-specific-ethylene). The stoichiometric floor is 0.7166 kg/kg; a limit, not a range of real plants. The balanced complex's 0.59 kg Cl2 per kg of VCM (BREF Table 11.12) is a different basis.",
+      "per": "product:EDCP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Chlorine (Cl2) consumption per kg of EDC (direct chlorination, merchant plant)",
+      "unit": "kg/kg",
+      "value": 0.721639381705
+    },
+    {
+      "dataset": "1-2-dichloroethane-edc-by-high-temperature-direct-chlorination-of-ethylene-about-400-kt-a",
+      "expression": "feed:ETH / product:EDCP",
+      "family": "chlorinated-organics",
+      "kpi": "edc-specific-ethylene",
+      "no_open_reference": "No open source with a stand-alone EDC plant's ethylene use per kg of EDC found (searched 2026-12-13 in the sources already read for vcm-1: the LVOC BREF 2017 chapter 11 gives consumptions per t of VCM of the balanced complex in Table 11.12 and the direct chlorination's selectivity only as 'more than 99 % EDC' in the crude, no plant figure per t EDC). The stoichiometric floor is 0.2835 kg/kg (C2H4 + Cl2 -> C2H4Cl2); a limit, not a range of real plants, so not recorded as one.",
+      "per": "product:EDCP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Ethylene consumption per kg of EDC (direct chlorination, merchant plant)",
+      "unit": "kg/kg",
+      "value": 0.286944724397
+    },
+    {
+      "dataset": "1-2-dichloroethane-edc-by-high-temperature-direct-chlorination-of-ethylene-about-400-kt-a",
+      "expression": "feed:STEAM / product:EDCP",
+      "family": "chlorinated-organics",
+      "kpi": "edc-specific-steam-import",
+      "no_open_reference": "No open source with the steam use of a merchant EDC plant's purification per kg of EDC found (searched 2026-12-13 as for edc-specific-ethylene). The BREF's Table 11.13 gives steam 0.3 to 1.7 GJ/t of VCM for the balanced complex, whose direct-chlorination heat serves its columns, a different basis.",
+      "per": "product:EDCP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "LP steam heat imported per kg of EDC (heavy-ends column reboiler)",
+      "unit": "kWh/kg",
+      "value": 0.160389296725
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "feed:ETH",
+        "note": "Polymer-grade ethylene (ethylene-1), 0.287 kg/kg (stoichiometry 0.2835); 1.005 mol per mol of chlorine",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "chlorine",
+        "grade": null,
+        "inventory_key": "feed:CL2",
+        "note": "Dry chlorine gas (chlor-alkali-1, 0.81 wt% O2), 0.727 kg/kg of gas, 0.721 kg Cl2 (stoichiometry 0.717)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOH",
+        "note": "Caustic soda 50 wt% (chlor-alkali-1), 0.0127 kg/kg: the scrubber takes the incinerator's HCl at 5 % excess",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "Natural gas (as methane), the incinerator's pilot fuel, 0.0004 kg/kg (ASSUMED 20 kg/h)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Combustion air of the incinerator, 0.115 kg/kg, free",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:QW",
+        "note": "Quench water of the flue-gas scrubber, 0.061 kg/kg, a water resource",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "ethylene-dichloride",
+        "grade": null,
+        "inventory_key": "product:EDCP",
+        "note": "EDC, modelled 99.7 mol% (99.9 wt%) with 0.02 mol% 1,1,2-trichloroethane, 0.09 mol% chloroethane and 0.15 mol% dissolved gases, liquid at 300 kPa(a), 313 K, to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "product:STMX",
+        "note": "LP steam at 110 kPa(a) raised from the reaction heat, 0.544 kWh/kg (27.4 MW), allocation share 0, exported, not credited (D-009, D-011, D-017)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "0.0114 kg/kg from the incinerator's stack: the vent's ethylene and ethane, the heavy ends and the pilot fuel",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Scrubber brine to biological treatment, 0.050 kg/kg, about 17.5 wt% NaCl",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.00148 kWh/kg (74.3 kW): the product pump, the loop condensate pump, the reflux, heavy-ends and vacuum pumps, the combustion-air fan and the scrubber pump, from flows and ASSUMED pressure rises (D-016); the brine chiller's compressor is in the brine utility",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:STEAM",
+        "note": "0.160 kWh/kg of LP steam 300 kPa(a) to the heavy-ends column's reboiler (8.1 MW); the reactor's own steam is not used for it (not integrated, D-009)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.250 kWh/kg removed: the overhead condenser, the column condenser, the product cooler and the quench",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:BRINE",
+        "note": "0.0028 kWh/kg of heat removed at the vent condenser by brine supplied at 253 K (-20 degC) and returned at 258 K; the registry has chilled water, not brine, and the LCI links it to the -30 degC brine level (ADR 0049)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Polymer-grade ethylene (ethylene-1) and dry chlorine gas (chlor-alkali-1) are fed at 1.005 mol of\nethylene per mol of chlorine to a loop reactor of boiling EDC with FeCl3 at 386 K and 250 kPa(a)\n(the high-temperature direct chlorination of the EU LVOC BREF, 2017, chapter 11). The\nreactor is a conversion reactor in the simulation: 99.2 % of the chlorine to EDC, 0.6 % to\n1,1,2-trichloroethane (substitution) and 0.2 % to light and heavy by-products (ASSUMED splits\ninside the BREF's \"more than 99 % EDC\"). The reaction heat, 27.4 MW, boils the EDC; the vapour condenses\nin a steam generator raising 110 kPa(a) steam (10.7 K approach to the reactor), exported and not credited. The vapour is condensed on cooling water\nto 343 K, the crude of the condenser and the reactor's liquid bleed is degassed at 150 kPa(a),\nthe gases are condensed to 263 K on chilled brine, and the crude is rectified in a vacuum\nheavy-ends column (60 kPa(a), an LP-steam reboiler of 8.1 MW) to 99.7 mol% EDC with 0.02 mol%\n1,1,2-trichloroethane and 0.09 mol% chloroethane. The vent gas and the heavy ends (5 mol% EDC)\nare burnt at 1373 K with excess air (1100 C, Directive 2010/75/EU for waste with more than 1 %\nhalogenated organics) and a pilot fuel, and the flue gas is quenched with water and scrubbed\nwith 50 wt% caustic soda from chlor-alkali-1 into a brine. Per kg of EDC: 0.287 kg ethylene,\n0.727 kg chlorine gas (0.721 kg Cl2; stoichiometry 0.717), 0.0127 kg caustic soda 50 wt%, 0.160 kWh LP steam,\n0.250 kWh to cooling water, 0.00148 kWh electricity (the pumps, vacuum pump\nand fan, calculated by scripts/edc_balance.py), 0.0114 kg CO2 from the stack.\n\nThe reactor and the purification train (condenser, degassing, vent condenser, heavy-ends\ncolumn, product cooler and pump) are simulated in DWSIM with Peng-Robinson, an unqualified\nsubstitute, with energy closure of the reaction and of the plant; the heavy-ends column is a\nshortcut column and the light-ends column of real plants is not modelled (the product keeps 0.09\nmol% chloroethane and 0.15 mol% dissolved gases). The incinerator and the scrubber (hydrogen\nchloride with water, an electrolyte system) are left to cheme process propagate and\nscripts/edc_balance.py. The balanced EDC/VCM unit of vcm-1 contains the same direct\nchlorination as an internal step; this entry is the stand-alone EDC plant that sells its product.\nSee DESIGN.md for every assumption and what the simulation could not do.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED direct chlorination in a boiling-EDC loop reactor with FeCl3 (HTC), modelled as a conversion reactor at 386 K outlet and 250 kPa(a): 99.2 % of the chlorine to EDC, 0.6 % to 1,1,2-trichloroethane, 0.2 % to heavies and light ends (D-004, D-005).",
+      "ASSUMED purification: reactor overhead condensed on cooling water to 343 K, the crude degassed at 150 kPa(a), the vents condensed to 263 K on brine, the heavy-ends column at 60 kPa(a) as a shortcut model; the light-ends column of real plants is not modelled (D-006, D-007).",
+      "ASSUMED incineration of the vent and the heavy ends at 1373 K with caustic scrubbing; not simulated in DWSIM (electrolyte, D-010, D-012).",
+      "ASSUMED efficiencies: pumps 0.65 (P-201, P-202, P-501), 0.70 (P-101), 0.40 (P-203), combustion-air fan 0.70 (K-501), liquid-ring vacuum pump 0.30 isothermal (K-201); pressure drops 10 to 150 kPa per unit (D-005, D-009, D-016).",
+      "All flows, temperatures and duties are concept estimates from an unqualified property method (Peng-Robinson, D-012, D-013); accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "",
+    "name": "ethylene-dichloride-1",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "condensation",
+      "distillation",
+      "incineration",
+      "absorption"
+    ]
+  },
+  "families": [
+    "chlorinated-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "ethylene-dichloride-1",
+  "issues": null,
+  "keywords": [
+    "1,2-dichloroethane",
+    "EDC",
+    "ethylene dichloride",
+    "direct chlorination",
+    "high-temperature chlorination",
+    "HTC",
+    "FeCl3",
+    "boiling reactor",
+    "ethylene",
+    "chlorine",
+    "heat recovery",
+    "heavy-ends column",
+    "1,1,2-trichloroethane",
+    "vinyl chloride feed",
+    "incineration",
+    "caustic scrubber",
+    "DWSIM",
+    "merchant EDC"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0114098,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "ethylene-dichloride",
+      "grade": null,
+      "label": "1 kg 1,2-Dichloroethane (ethylene dichloride, EDC)",
+      "product": "EDCP",
+      "product_name": "1,2-Dichloroethane (ethylene dichloride, EDC)",
+      "product_title": "EDC product to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary cradle-to-gate life cycle inventory of 1,2-dichloroethane (ethylene dichloride) as a merchant product, made by high-temperature direct chlorination of ethylene with chlorine (boiling EDC, FeCl3 catalyst, heat recovery as LP steam), degassing and distillation, with the vent and the heavy ends incinerated and the flue gas scrubbed with caustic soda, at the concept stage (issue #905): which raw materials, utilities, wastes and emissions the plant exchanges per kg of EDC, as the foreground for a cradle-to-gate study with the library's ethylene and chlorine and as the EDC supply of VCM plants that buy it.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ETH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.286945,
+        "title": "Ethylene (polymer grade, ethylene-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CL2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.727546,
+        "title": "Chlorine, dry gas (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000397566,
+        "title": "Natural gas (taken as methane)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.1146,
+        "title": "Combustion air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0126609,
+        "title": "Caustic soda 50 wt% (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:QW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0610264,
+        "title": "Process water for the flue-gas quench",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00147662,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:STEAM",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.160389,
+        "title": "LP steam 300 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:EDCP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "EDC product to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.152744,
+        "title": "Incinerator flue gas after the caustic scrubber to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0504317,
+        "title": "Scrubber brine to biological treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STMX",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.544451,
+        "title": "LP steam raised 110 kPa(a) (reaction heat)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.250178,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:BRINE",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00281938,
+        "title": "Chilled brine return (258 K)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CL2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CL2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0114098,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:EDC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "EDC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ETCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "ETCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0324663,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0879078,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0209606,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TCE",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TCE to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:C2H4",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C2H4 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:C2H6",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C2H6 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:CH4",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "CH4 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:CL2",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "CL2 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:CO2",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "CO2 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:EDC",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "EDC from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:ETCL",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "ETCL from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:H2O",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0610264,
+        "title": "H2O from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:HCL",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "HCL from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:N2",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "N2 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:NACL",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "NACL from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:NAOH",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "NAOH from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:O2",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "O2 from nature",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:TCE",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "TCE from nature",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 9,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.01141
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "d8548229d0e3b55921eeb8c0d19f9b85c80efc0a"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 11 (EDC/VCM: direct chlorination LTC and HTC, FeCl3, 35-120 C and up to 5 bar, more than 99 % EDC, reaction heat, purification, emissions and consumptions)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+    },
+    {
+      "title": "Directive 2010/75/EU on industrial emissions, Article 50(2): waste incineration at 1100 C for two seconds when more than 1 % halogenated organic substances",
+      "url": "https://www.legislation.gov.uk/eudr/2010/75/article/50"
+    },
+    {
+      "title": "NIOSH Pocket Guide to Chemical Hazards: ethylene dichloride (explosive limits, flash point, carcinogen designation, exposure limits)",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0271.html"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 (MIT): ideal-gas formation enthalpies (ATcT, CRC), entropies and heat capacities; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "Brenneke, F. et al.: DWSIM 9.0.5 (GPL), Peng-Robinson property package, conversion reactor and shortcut column models used through cheme process simulate",
+      "url": "https://dwsim.org/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/ethylene-dichloride-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Merchant EDC plant: ethylene and chlorine react in boiling EDC with FeCl3 (high-temperature direct chlorination, HTC) whose heat is raised as LP steam; the overhead is condensed, the crude degassed and distilled in a heavy-ends column, and the vent and the heavy ends are incinerated with caustic scrubbing. Concept stage, 400 kt/a, reactor and purification simulated in DWSIM, preliminary LCI.",
+  "title": "1,2-Dichloroethane (EDC) by high-temperature direct chlorination of ethylene, merchant plant (400 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 16 steps within tolerance). cheme process simulate solves the reactor (a conversion reactor on the chlorine, the by-products written as net reactions so that DWSIM's single-pass conversion reproduces the selectivities) and the purification train with DWSIM 9.0.5 and Peng-Robinson (an unqualified property method; the reaction energy closes on the formation basis within 0.04 kW of 27 MW and the plant within 1.1 kW); the heavy-ends column is a shortcut column (a rigorous column with the trace gases did not converge in DWSIM, and a light-ends column could not be simulated, so it is left out and the product keeps 0.09 mol% chloroethane and 0.15 mol% dissolved ethylene, ethane, oxygen and HCl, which a real plant strips). The incinerator and the caustic scrubber (HCl with water, an electrolyte the DWSIM route refuses) are solved by cheme process propagate (material balance, one design specification for the caustic) and scripts/edc_balance.py (the air for 1373 K, the scrubber's duty and the power of the drives DWSIM does not model; checked by scripts/check_balance_scripts.py). The direct chlorination heat (-182.7 kJ/mol from the formation enthalpies of chemicals 1.5.2) is within 1.5 % of the BREF's -180. Preliminary gate-to-gate LCI; in the Atlas build ethylene, chlorine and caustic are linked to ethylene-1 and chlor-alkali-1, natural gas, LP steam, electricity, cooling water, the brine and the effluent through the shared entries; the FeCl3 catalyst is a declared cut-off. Not reviewed. Needs cheme-as-code 1.17.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

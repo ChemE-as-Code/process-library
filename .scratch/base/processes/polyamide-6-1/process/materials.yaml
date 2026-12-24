@@ -1,0 +1,114 @@
+# Components and templates of polyamide-6-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (C 12.011, H 1.008, N 14.007, O 15.999); normal boiling and
+# melting points in K at 101.325 kPa; heat capacities in kJ/(kmol K), one constant value per
+# component (core's model, L-3).
+#
+# The polymer (DESIGN.md D-005, L-1). Polyamide 6 is carried per structural unit, as the library
+# carries polyamide 66, PET and the polyolefins (docs/registry.md, the polymer rule): one
+# caprolactam unit PA6U (C6H11NO, -NH(CH2)5CO-, the registry's repeat unit of polyamide-6) and
+# one pseudo-component per chain for its two ends:
+# - WEND (formula H2O): the H on the amine end and the OH on the carboxyl end of a chain
+#   H-[NH(CH2)5CO]n-OH that water opened (hydrolytic initiation);
+# - ACEND (formula C2H4O2): the acetyl end CH3CO- and the carboxyl OH of a chain
+#   CH3CO-[NH(CH2)5CO]n-OH capped by the acetic acid chain regulator.
+# Every chain carries exactly one of the two, so the number of chains is WEND + ACEND, the
+# number-average degree of polymerisation PA6U / (WEND + ACEND) and Mn the polymer's mass over
+# (WEND + ACEND): every chain end is counted (core#410). The element balance closes exactly with
+# these formulas. The cyclic oligomers (dimer to about nonamer, no ends) are lumped as one
+# component CYD with the cyclic dimer's formula (C12H22N2O2, 1,8-diazacyclotetradecane-2,9-dione):
+# their mass is right, their mole count is that of dimers (D-005).
+#
+# Property sources (DESIGN.md source register; package values are single facts with the package
+# and its method named, library ADR 0037):
+# - normal boiling and melting points from chemicals 1.5.2 (caprolactam and acetic acid CRC_ORG
+#   and OPEN_NTBKM, water HEOS and OPEN_NTBKM);
+# - liquid heat capacities at 508 K, the middle of the VK tube's reaction zones (483 to 533 K),
+#   the only step whose duty core calculates (R101): caprolactam 308.4 J/(mol K) (thermo 0.6.1,
+#   ZABRANSKY_SPLINE_C); acetic acid 147.0 at 400 K (thermo 0.6.1, VDI_TABULAR, the highest
+#   temperature it stays liquid near; ACEND takes it); water 75.5 (WEND takes it; water's own
+#   value matters little in the melt, 0.15 wt%);
+# - polyamide 6 (PA6U): the recommended heat capacity of molten (and amorphous) nylon 6 of Gaur,
+#   Lau, Wunderlich and Wunderlich (1983, J. Phys. Chem. Ref. Data 12, 65, eq. 9: Cp = 0.1526 T +
+#   223.95 J/(mol K), 313 to 600 K) at 508 K: 301.5 kJ/(kmol K); the same equation, the
+#   equilibrium melting point 543 K and heat of fusion 26.0 kJ/mol (Table 15) are used by
+#   scripts/balance.py for the pellets;
+# - the cyclic oligomers CYD: twice the polymer unit's value, ASSUMED (no open value read);
+# - heats of vaporization at the normal boiling point: water 40651 (thermo 0.6.1 HEOS_FIT),
+#   caprolactam 52753 (thermo 0.6.1, MORGAN_KOBAYASHI, an estimation method), acetic acid 23921
+#   (thermo 0.6.1, DIPPR_PERRY_8E); scripts/balance.py takes them at its own temperatures from
+#   thermo.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: CL
+    name: Caprolactam (monomer)
+    formula: C6H11NO
+    cas: 105-60-2
+    molar_mass: 113.160
+    normal_boiling_point: 543.95
+    melting_point: 342.45
+    liquid_heat_capacity: 308.4
+    heat_of_vaporization: 52753
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_molar_volume: 0.018060
+    liquid_heat_capacity: 75.5
+    heat_of_vaporization: 40651
+  - id: HAC
+    name: Acetic acid (chain regulator)
+    formula: C2H4O2
+    cas: 64-19-7
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    melting_point: 289.85
+    liquid_heat_capacity: 147.0
+    heat_of_vaporization: 23921
+  - id: PA6U
+    name: Polyamide 6, per caprolactam unit C6H11NO
+    formula: C6H11NO
+    cas: 25038-54-4
+    molar_mass: 113.160
+    liquid_molar_volume: 0.11316
+    liquid_heat_capacity: 301.5
+  - id: WEND
+    name: "Chain ends of a water-initiated chain (H- and -OH, one H2O per chain)"
+    formula: H2O
+    molar_mass: 18.015
+    liquid_heat_capacity: 75.5
+  - id: ACEND
+    name: "Chain ends of an acetic-acid-capped chain (CH3CO- and -OH, one C2H4O2 per chain)"
+    formula: C2H4O2
+    molar_mass: 60.052
+    liquid_heat_capacity: 147.0
+  - id: CYD
+    name: Cyclic oligomers of caprolactam, lumped as the cyclic dimer C12H22N2O2
+    formula: C12H22N2O2
+    molar_mass: 226.320
+    liquid_heat_capacity: 603.0
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    liquid_heat_capacity: 29.1
+templates:
+  - {id: caprolactam, title: Caprolactam (molten), components: [CL]}
+  - {id: acid, title: Acetic acid, components: [HAC]}
+  - {id: water, title: Demineralised water, components: [H2O]}
+  - {id: nitrogen, title: Nitrogen, components: [N2]}
+  # The process template lists every component (those a stream does not carry at zero), since
+  # propagate's mixers and separators carry the union of their inlets' components.
+  - {id: process, title: "Reactor feed, melt, chips, extract water, concentrate, condensates and vents (polymer units, chain ends, monomer, oligomers, water, acetic acid, nitrogen)", components: [PA6U, WEND, ACEND, CL, CYD, H2O, HAC, N2]}
+# property_method is a placeholder: no benchmarked package of core covers the polymer as
+# pseudo-components or the caprolactam-water-oligomer mixtures (`cheme process props
+# --coverage`), so no stream property is calculated (L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

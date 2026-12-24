@@ -1,0 +1,39 @@
+# Components and templates of nitrobenzene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa
+# where the substance has one (the chemicals 1.5.2 package's values, DESIGN.md SRC-8).
+#
+# The model components (DESIGN.md D-004):
+# - the main reaction's benzene, nitric acid, nitrobenzene and water;
+# - the by-products of the mixed-acid nitration: 1,3-dinitrobenzene stands for the
+#   dinitrobenzenes (the meta isomer is the main one), 2,4-dinitrophenol and picric acid
+#   (2,4,6-trinitrophenol) for the nitrophenols, nitric oxide for the nitrous gases the
+#   oxidation to phenols releases (US 9 227 909 B2 and US 4 091 042 A, SRC-1, SRC-3);
+# - sulfuric acid, the catalyst and water binder that circulates in the acid loop;
+# - sodium hydroxide, the alkaline wash. The neutralisation of the nitrophenols to their sodium
+#   salts is not written as a reaction (D-007): the phenols and the caustic leave together in the
+#   alkaline wash water, which is the same mass.
+# No ideal-gas data: no step of this flowsheet asks core for a duty from formation enthalpies
+# (the nitrator is adiabatic; every duty comes from scripts/balance.py, D-009).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: BZ, name: Benzene, formula: C6H6, cas: 71-43-2, molar_mass: 78.114, normal_boiling_point: 353.22}
+  - {id: NB, name: Nitrobenzene, formula: C6H5NO2, cas: 98-95-3, molar_mass: 123.111, normal_boiling_point: 483.85}
+  - {id: DNB, name: "1,3-Dinitrobenzene (for the dinitrobenzenes)", formula: C6H4N2O4, cas: 99-65-0, molar_mass: 168.108, normal_boiling_point: 569.15}
+  - {id: DNP, name: "2,4-Dinitrophenol", formula: C6H4N2O5, cas: 51-28-5, molar_mass: 184.107}
+  - {id: PA, name: "Picric acid (2,4,6-trinitrophenol)", formula: C6H3N3O7, cas: 88-89-1, molar_mass: 229.104}
+  - {id: HNO3, name: Nitric acid, formula: HNO3, cas: 7697-37-2, molar_mass: 63.012, normal_boiling_point: 356.15}
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, cas: 7664-93-9, molar_mass: 98.072}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: NOX, name: Nitric oxide (for the nitrous gases), formula: "NO", cas: 10102-43-9, molar_mass: 30.006, normal_boiling_point: 121.41}
+  - {id: NAOH, name: Sodium hydroxide, formula: NaOH, cas: 1310-73-2, molar_mass: 39.997}
+templates:
+  - id: process
+    title: Acids, aromatics and water of the nitration, washing and distillation (each stream holds the components it carries; the rest at zero)
+    components: [BZ, NB, DNB, DNP, PA, HNO3, H2SO4, H2O, NOX, NAOH]
+# property_method is a placeholder: no benchmarked package of core covers the sulfuric acid,
+# nitric acid and water electrolyte with the aromatics (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

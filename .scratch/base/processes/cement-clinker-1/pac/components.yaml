@@ -1,0 +1,157 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:f2bb04c02e117063ed681993210960dcb4312233929f77336155a17de4afaf50
+#
+# The header of process/materials.yaml:
+# Components and templates of the clinker plant. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic weights
+# (Prohaska et al. 2022, Pure Appl. Chem. 94:573) applied to the formulas; CAS numbers from PubChem
+# and the CLM BREF's Table 1.5 (the four clinker phases).
+#
+# Model basis (DESIGN.md D-003, D-005, L-1, L-2):
+# - the raw materials and the clinker are carried as their main minerals and oxides (phase: solid):
+#   carbonates, SiO2, Al2O3, Fe2O3, the four clinker phases by their ideal formulas (C3S, C2S, C3A,
+#   C4AF, as the Bogue calculation takes them), free lime and periclase. Clay minerals, their
+#   combined water and solid solutions are not carried (L-2);
+# - MIN stands for every minor constituent of the raw materials and the coal ash (SO3, K2O, Na2O,
+#   TiO2, P2O5, Mn2O3, Cl), carried as TiO2 because it passes the kiln unchanged in the model (as
+#   alumina-1 carries the minor oxides of its bauxite as TiO2). It has no chemistry here (L-2);
+# - the coal is carried by its ultimate analysis (CEMCAP D3.2 Table 3.3): C, H as H2, O as O2, N as
+#   N2, S, moisture and its ash as oxides; C also stands for the raw meal's organic carbon (TOC);
+# - air is N2 and O2 (its argon counted as N2);
+# - CO2 is the process CO2 of calcination, CO2F the CO2 of combustion: the same molecule carried
+#   twice so that the inventory keeps them apart (emission:CO2 and emission:CO2F, D-010);
+# - the NOx is carried as NO2, the basis on which emission limits and inventories report it
+#   (D-007): the flame's NO is written as NO2, and the SNCR reduces NO2.
+# No property package covers these solids (L-1): the kiln-system energy balance is scripts/balance.py,
+# with the NASA Glenn data Cantera ships (DESIGN.md D-008).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: caco3
+    Label: Calcium carbonate (calcite of the limestone)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: mgco3
+    Label: Magnesium carbonate (in the limestone and clay)
+    CASRegistryNumber: 546-93-0
+    MolecularFormula: MgCO3
+    MolecularWeight: {value: 84.313, unit: kg/kmol}
+  - id: sio2
+    Label: Silica (quartz and the silica of the clay minerals and the coal ash)
+    CASRegistryNumber: 14808-60-7
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: al2o3
+    Label: Alumina (of the clay minerals and the coal ash)
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.961, unit: kg/kmol}
+  - id: fe2o3
+    Label: 'Iron(III) oxide (of the iron ore, the clay and the coal ash)'
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: min
+    Label: 'Minor constituents (SO3, alkalis, TiO2, P2O5, Mn2O3, Cl), carried as TiO2'
+    CASRegistryNumber: 13463-67-7
+    MolecularFormula: TiO2
+    MolecularWeight: {value: 79.865, unit: kg/kmol}
+  - id: cao
+    Label: Calcium oxide (calcined lime; free lime in the clinker; CaO of the coal ash)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: magnesium_oxide_periclase
+    Label: Magnesium oxide (periclase)
+    CASRegistryNumber: 1309-48-4
+    MolecularFormula: MgO
+    MolecularWeight: {value: 40.304, unit: kg/kmol}
+  - id: tricalcium_silicate_alite
+    Label: Tricalcium silicate (alite)
+    CASRegistryNumber: 12168-85-3
+    MolecularFormula: Ca3SiO5
+    MolecularWeight: {value: 228.314, unit: kg/kmol}
+  - id: dicalcium_silicate_belite
+    Label: Dicalcium silicate (belite)
+    CASRegistryNumber: 10034-77-2
+    MolecularFormula: Ca2SiO4
+    MolecularWeight: {value: 172.237, unit: kg/kmol}
+  - id: tricalcium_aluminate
+    Label: Tricalcium aluminate
+    CASRegistryNumber: 12042-78-3
+    MolecularFormula: Ca3Al2O6
+    MolecularWeight: {value: 270.192, unit: kg/kmol}
+  - id: c4af
+    Label: Tetracalcium aluminoferrite (ferrite phase)
+    CASRegistryNumber: 12068-35-8
+    MolecularFormula: Ca4Al2Fe2O10
+    MolecularWeight: {value: 485.956, unit: kg/kmol}
+  - id: caso4
+    Label: Calcium sulfate (the coal's sulfur bound in the clinker)
+    CASRegistryNumber: 7778-18-9
+    MolecularFormula: CaSO4
+    MolecularWeight: {value: 136.134, unit: kg/kmol}
+  - id: c
+    Label: 'Carbon (the coal''s carbon; the raw meal''s organic carbon, TOC)'
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: sulfur_the_coal_s_sulfur
+    Label: Sulfur (the coal's sulfur)
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.06, unit: kg/kmol}
+  - id: hydrogen_the_coal_s_hydrogen
+    Label: Hydrogen (the coal's hydrogen)
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: h2o
+    Label: Water (moisture; combustion water vapour)
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: n2
+    Label: Nitrogen (with the argon of the air; the coal's nitrogen)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: o2
+    Label: Oxygen (of the air; the coal's oxygen)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: co2
+    Label: Carbon dioxide from calcination (process CO2 of the carbonates)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: co2f
+    Label: Carbon dioxide from combustion (the coal and the raw meal's organic carbon)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: nox
+    Label: 'Nitrogen oxides, carried as NO2 (the kiln''s NOx, mostly NO, reported as NO2)'
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.005, unit: kg/kmol}
+    NormalBoilingPoint: {value: 294.3, unit: K}
+  - id: ammonia_the_sncr_reagent
+    Label: Ammonia (the SNCR reagent)
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.8, unit: K}

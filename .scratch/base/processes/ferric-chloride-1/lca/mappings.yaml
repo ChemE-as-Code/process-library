@@ -1,0 +1,18 @@
+# ferric-chloride-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The hydrochloric acid and the chlorine link their Atlas producers explicitly (DESIGN.md D-003,
+# D-010): hydrogen-chloride-1's 33 wt% acid per kg of acid as this exchange counts it, and
+# chlor-alkali-1's chlorine gas with its oxygen, kg for kg. The scrap uses the shared cut-off
+# steel-scrap entry (collection and processing only), the process water the shared water entry,
+# the LP steam is counted as heat delivered. The power and the cooling water link the shared
+# entries and site utilities by their registry slugs (process.yaml `chemistry:`).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HCLA": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, per kg of acid as this exchange counts it (D-003)"}
+  "feed:CL2": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas (99.19 wt% Cl2 with its oxygen), kg for kg as the flowsheet's feed carries that composition (D-003)"}
+  "feed:SCRAP": {use: steel-scrap, source: "steel turnings counted as iron, linked kg for kg to the shared cut-off steel scrap (no burden of its earlier life, collection and processing only); ASSUMED that the scrap's 1-2 % of other elements do not change the mass (D-003, D-010)"}
+  "feed:PW": {use: water, source: "process water by mass for the acid dilution (D-004)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the liquor heater E-201, counted as heat delivered (kWh, condensate returned) (D-008)"}

@@ -1,0 +1,24 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:53300c211275c38083a713327d466f585cc2e3986483fd1e09f6b4825ecac4db
+# cheme-derived-from: process/flowsheet.yaml sha256:a6632d3bb660412d3823a4d139206f058c45c40915363050bf882ba99d91a719
+# cheme-derived-from: process/materials.yaml sha256:b5dec3788d8daaed605ea531438861a920a8484b90f68a82391454cb3de2b1a7
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core covers the chlorinated C3 components or HCl-water
+# (DESIGN.md L-2). This file only records the energy mode of the chlorinator: R101 is adiabatic
+# (US 6 011 186 A runs its loop reactor without cooling; the heat of the chlorination leaves with
+# the 778 K effluent, which E-101 and E-104 cool), D-005.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: one adiabatic chlorinator with the chlorine rate, propene : chlorine ratio, preheats and outlet temperature of US 6 011 186 A, Example 1 (2536 kg/h chlorine, 4.2, 505 C); the propylene feed carries 7.9 mol% recycled propane (D-005); about 18.3 kt/a allyl chloride in 8000 h (D-002)'
+    default: true
+
+specs:
+  R101: {}

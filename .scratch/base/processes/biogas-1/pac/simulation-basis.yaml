@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:2244d680359a875822ad49463f3212ee3a44fd5631fa81310dc54cca335aac26
+# cheme-derived-from: process/flowsheet.yaml sha256:58f5f3e1d4f7221e05ec7d7b0df26c5128fcf375ccc79baaf580e55016ca08a9
+# cheme-derived-from: process/materials.yaml sha256:e743d37d79a900dc05b2db26b812d028731177e113f5944f452a3ba1f51dea7f
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not a simulation model (DESIGN.md D-004, L-1): no property package of cheme-as-code covers the
+# lumped substrates. This file only records that the digesters R101 are adiabatic in the
+# flowsheet: the substrate is warmed and the digesters' losses are covered upstream by the
+# hot-water circuit E101 (Q1, D-008), as is the heat of vaporisation of the water that leaves
+# saturated in the biogas (D-008); the digestion's own heat is negligible (FNR Guide to Biogas,
+# section 5.1.3).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: FNR model plant VII''s substrates (22 100 t/a) in 8000 h/a, the biogas upgraded to 98 mol% biomethane (D-001, D-002)'
+    default: true
+
+specs:
+  R101: {}

@@ -1,0 +1,186 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg HCLACID",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "shares",
+  "inputs": {
+    "process.yaml": "sha256:d32bdec5ecccb8736cbe92a1d310ebc48ce0019f9299e2fc4b5bf824d10df9ab",
+    "process/materials.yaml": "sha256:25f53c0efc19adc8b163e3e96edf5f91b13870939d3fcf40decb4d487b091a54",
+    "process/flowsheet.yaml": "sha256:2f0c6c7d07d45264ec3451568a4c407cc96faef93654ce55131ae8bdc32d0fa1",
+    "lca/lca.yaml": "sha256:1b4b7231f6226134ba25586b9ba4fd949a785873ef2bf87ad4de37f44718817d",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:4f6bf82b4c107ffb6e48f67adc39324c58005f324024f11920151956c2840765",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 5,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:CL2": "gap",
+      "feed:H2": "gap",
+      "feed:DMW": "gap",
+      "feed:POWER": "gap",
+      "product:HCLACID": "none",
+      "product:VENT": "none",
+      "product:STEAM": "none",
+      "product:CW": "gap",
+      "product:AMBIENT": "none",
+      "emission:Cl2": "none",
+      "emission:H2": "none",
+      "emission:H2O": "none",
+      "emission:HCl": "none",
+      "emission:O2": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 7
+  },
+  "balance": {
+    "dataset": "hydrogen-chloride-synthesis-and-absorption-10-t-h-hydrochloric-acid-33-wt",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 10013.01,
+      "out": 10013.02,
+      "residual": -0.01,
+      "relative": -1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "Cl": {
+        "in": 3208.766409,
+        "out": 3208.761832,
+        "residual": 0.004577159,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 850.8575742,
+        "out": 850.8698461,
+        "residual": -0.012271864,
+        "relative": -1.4e-05,
+        "closed": true
+      },
+      "O": {
+        "in": 5953.386017,
+        "out": 5953.388322,
+        "residual": -0.002305295,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 5.6,
+        "heat rejected": 1671.6
+      },
+      "outputs": {
+        "steam exported": 2195.05
+      },
+      "closure": 1.308759,
+      "unclassified": [
+        "product:AMBIENT"
+      ],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:AMBIENT": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:STEAM": "energy: in the energy closure",
+      "product:VENT": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {
+      "emission-excluded:furnace-combustion": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:non-routine": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

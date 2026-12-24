@@ -1,0 +1,77 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:71d109095d807dad0ef97ee56be72b73679e2a4301dbaa5b0ef2e81f3d83628f
+# cheme-derived-from: process/flowsheet.yaml sha256:12feefb4d753f68e529d474758446b161212de969832d03e0af07ec7a243f71c
+# cheme-derived-from: process/materials.yaml sha256:654d8322339556ffe213697771470d1b3c7ad2e2ac544c0a7b85ea0525df789c
+#
+# The header of process/simulation.yaml:
+# DWSIM model of propylene-glycol-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-013 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: NRTL
+  package: NRTL
+  selection:
+    facts:
+      pressure: {value: 33, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'NRTL with DWSIM''s own parameters for the UNIFAC family the selection recommends (the DWSIM route runs no UNIFAC; same recorded substitution as oxo-butanols-1 and n-butyraldehyde-1). The vapour is an ideal gas, which is acceptable at the sub-atmospheric pressures of the evaporator and the glycol columns and rough at the reactor''s 3 MPa (liquid only there). Known weak spots: DWSIM''s parameter set for water with dipropylene and tripropylene glycol (D-013), no activity-coefficient check against measured VLE, and a reactor enthalpy basis core has not verified for NRTL (ADR 0113).'
+
+cases:
+  - id: design
+    description: 'Design case: 80 kt/a of propylene glycol (MPG) in 8000 h (D-002)'
+    default: true
+
+exclude: [M101, P101, E101, R101, EV201, M201, X201, C303, E303, VAC301]
+
+specs:
+  # adiabatic tubular reactor: the hydration heat warms the liquid to the outlet temperature of
+  # scripts/balance.py, no utility (D-005, D-007, D-008); the step is excluded from DWSIM, the
+  # spec records that it exchanges no heat (the LCA boundary check reads it)
+  C201:
+    unit: distillation_column  # D-014: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 8  # ASSUMED, D-014: the seed of cheme process rigorous-spec (8)
+    feed_stage: 5  # ASSUMED, D-014: Kirkbride, rigorous-spec (5)
+    condenser: total
+    reflux_ratio: {value: 0.5, unit: "1"}  # ASSUMED, D-014: the shortcut's reflux, kept
+    reboiler_spec:
+      flow: {value: 139.357, unit: kmol/h, source: 'D-014: the bottoms of the shortcut run (139.357 kmol/h)'}
+    condenser_pressure: {value: 20, unit: "kPa{a}", source: D-005}
+    reboiler_pressure: {value: 25, unit: "kPa{a}", source: D-005}
+  C301:
+    unit: distillation_column  # D-014: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 27  # ASSUMED, D-014: the seed of cheme process rigorous-spec (27)
+    feed_stage: 15  # ASSUMED, D-014: Kirkbride, rigorous-spec (15)
+    condenser: total
+    reflux_ratio: {value: 1.2, unit: "1"}  # ASSUMED, D-014: raised from the shortcut's 1.0, which does not converge (D-014)
+    reboiler_spec:
+      flow: {value: 7.75733, unit: kmol/h, source: 'D-014: the bottoms of the shortcut run (7.75733 kmol/h)'}
+    condenser_pressure: {value: 10, unit: "kPa{a}", source: 'D-006: EP 2 108 639 A1''s MPG column, 10 kPa'}
+    reboiler_pressure: {value: 14, unit: "kPa{a}", source: D-006}
+  E301:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: product to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}
+  C302:
+    unit: distillation_column  # D-014: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 7  # ASSUMED, D-014: the seed of cheme process rigorous-spec (7)
+    feed_stage: 6  # ASSUMED, D-014: Kirkbride, rigorous-spec (6)
+    condenser: total
+    reflux_ratio: {value: 1.0, unit: "1"}  # ASSUMED, D-014: the shortcut's reflux, kept
+    reboiler_spec:
+      flow: {value: 0.2995, unit: kmol/h, source: 'D-014: the shortcut run''s bottoms (0.302299 kmol/h), tuned to 0.2995'}
+    condenser_pressure: {value: 3, unit: "kPa{a}", source: D-006}
+    reboiler_pressure: {value: 5, unit: "kPa{a}", source: D-006}
+  E302:
+    outlet_temperature: {value: 313.15, unit: K, source: D-006}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}

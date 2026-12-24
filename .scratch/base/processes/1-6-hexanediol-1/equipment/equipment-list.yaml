@@ -1,0 +1,103 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); materials named are usual choices, to be confirmed. All values ASSUMED
+# unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Acid dissolver: adipic acid crystals dissolved in the recycled methanol and the half-ester recycle, agitated'
+    note: '4.76 t/h of adipic acid into 7.4 t/h of methanol (S3, 12.1 t/h); the acid''s heat of solution (taken as its heat of fusion) cools the solution to about 297 K (D-008). Stainless steel (to be confirmed).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Esterification feed pump, 200 to 600 kPa(a)'
+    note: '12.1 t/h, 2.3 kW (P1).'
+  - id: eq_r101
+    TagName: R-101
+    type: TubularReactor
+    EquipmentDescription: 'Esterification reactors: fixed beds of a sulfonic-acid cation exchanger, 383 K, 500 kPa(a), with the LP-steam feed heater'
+    note: 'As US 8 124 815 B2 Example 1 (Amberlite IR 120, SRC-1); methanol 1.5 kg per kg of acid (US 6 008 418 A''s example ratio). About 2.7 h residence (US 6 008 418 A''s example, SRC-2) gives roughly 36 m3 of liquid volume at 12.1 t/h (ASSUMED scale-up). Feed heater 0.83 MW on LP steam (Q1, core''s conversion duty). Resin life and replacement not sourced (D-010). Stainless steel.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Methanol and water stripping column: the esters from the bottom, the methanol/water vapour to C-102'
+    note: 'Top 120 kPa(a), bottom 398 K (US 6 008 418 A''s first distillation: 1015 mbar, 65/125 C); reflux 0.5 (ASSUMED); reboiler 3.23 MW on LP steam (Q2), reflux condenser 1.14 MW (Q3).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Methanol column: methanol overhead back to V-101, the esterification water from the bottom'
+    note: 'Top 110 kPa(a) at 338 K; reflux 1.0 (ASSUMED); fed with C-101''s overhead vapour; reboiler 0.81 MW on LP steam (Q4), condenser 3.08 MW (Q5).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Water cooler
+    note: '1.18 t/h from 377 to 313 K, 0.09 MW (Q6).'
+  - id: eq_c103
+    TagName: C-103
+    type: Column
+    EquipmentDescription: 'DMA column, 1.8 kPa(a) top: DMA overhead to the hydrogenation, the half ester back to V-101'
+    note: 'DMA distilled at 18 mbar and 115 C as US 8 124 815 B2 Example 1 (SRC-1); bottoms about 452 K at 3 kPa(a); reflux 0.5 (ASSUMED); reboiler 0.81 MW on MP steam (Q7), condenser 0.83 MW (Q8). Its vacuum pump in P5.'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Hydrogen make-up compressor, 2850 to 6400 kPa(a)'
+    note: '0.30 t/h (146.5 kmol/h); 136 kW (P2: one stage, isentropic efficiency 0.75, drive 0.95, ASSUMED); discharge 421 K. A reciprocating machine is the usual choice for this ratio (not sourced).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'DMA feed pump, 1.8 to 6400 kPa(a)'
+    note: '5.72 t/h, 14 kW (P3).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Feed/effluent exchanger: the DMA vaporised into the cycle gas against the reactor effluent'
+    note: '12.8 MW (Q9): cold side 326 to 453 K, hot side 481 to 354 K, about 27 K approach at both ends; DMA''s partial pressure about 18 kPa against its 25 kPa vapour pressure at 453 K (thermo). The hot side condenses most of the hexanediol (D-008).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: Feed superheater on HP steam
+    note: '453 to 473 K, 1.92 MW (Q10).'
+  - id: eq_r201
+    TagName: R-201
+    type: FixedBedReactor
+    EquipmentDescription: 'Hydrogenation reactor: adiabatic fixed bed of a copper catalyst, gas phase, 473 K inlet, 6000 kPa(a) outlet'
+    note: 'As US 8 124 815 B2 Example 1 (SRC-1): 60 bar, 195-210 C, 0.15 kg ester per l of catalyst and h, so about 38 m3 of catalyst for 5.72 t/h of DMA (ASSUMED scale-up of the example''s load). 349 mol of hydrogen per mol of DMA at the inlet (D-005); adiabatic rise about 7.5 K to 481 K; the hexanediol''s partial pressure at the outlet at 0.64 of its vapour pressure (D-005, D-008). Catalyst life not sourced (D-010).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: Effluent cooler to 313 K
+    note: 4.67 MW to cooling water (Q11).
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'High-pressure separator: cycle gas from the top, crude hexanediol from the bottom'
+    note: '5900 kPa(a), 313 K; 26.9 t/h of cycle gas (11 250 kmol/h of hydrogen, 0.87 mol% nitrogen); 0.148 % of it purged to the fuel gas (X201, ASSUMED: it holds the inlet at about 350 mol hydrogen per mol DMA with 4.5 mol fresh hydrogen per mol DMA, D-005).'
+  - id: eq_k202
+    TagName: K-202
+    type: Compressor
+    EquipmentDescription: 'Cycle-gas compressor, 5900 to 6400 kPa(a)'
+    note: '26.9 t/h, 950 kW (P4: isentropic efficiency 0.75, drive 0.95, ASSUMED); the largest power user of the plant.'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Methanol column after the hydrogenation: methanol back to the esterification'
+    note: 'Top 110 kPa(a), bottom held at 413 K (US 8 124 815 B2: up to 140 C), 95.2 % of the methanol overhead; reflux 0.3 (ASSUMED); reboiler 1.20 MW on MP steam (Q12), condenser 0.82 MW (Q13).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'Light-ends column, 10 kPa(a) top: residual methanol, water, hexanol and the esters overhead'
+    note: 'Reflux 5 (ASSUMED, as US 8 124 815 B2''s fractionation); bottoms 459 K at 12 kPa(a); reboiler 0.38 MW on HP steam (Q14), condenser 0.25 MW (Q15). Its vacuum pump in P5; the methanol it cannot condense leaves through the vacuum pump''s discharge condenser into the light ends.'
+  - id: eq_c303
+    TagName: C-303
+    type: Column
+    EquipmentDescription: 'Hexanediol column, 10 kPa(a) top: 1,6-hexanediol overhead, the C12 heavies as residue'
+    note: 'As US 8 124 815 B2 Example 1''s fractionation at 100 mbar (bottoms about 185 C); distillate 454 K; reflux 1.0 (ASSUMED); reboiler 1.12 MW on HP steam (Q16), condenser 1.14 MW (Q17) (could raise LP steam, not done, D-008). Its vacuum pump in P5.'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Product cooler
+    note: 'The distillate from 454 to 333 K, 0.38 MW (Q18); kept molten above 315 K.'

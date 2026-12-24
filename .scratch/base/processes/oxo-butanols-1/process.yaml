@@ -1,0 +1,104 @@
+# Process Atlas manifest of oxo-butanols-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: oxo-butanols-1
+title: n-Butanol and isobutanol by low-pressure oxo synthesis of propylene (100 kt/a n-butanol)
+summary: >-
+  Propylene and synthesis gas react over a homogeneous Rh/triphenylphosphine catalyst to n- and
+  isobutanal, the aldehydes leave the reactor as vapour, a vapour-phase Cu/ZnO hydrogenation
+  turns them into butanols, and three columns give n-butanol (99.7 wt%) and isobutanol (99.5
+  wt%) with the lights and heavies. Concept, 100 kt/a n-butanol, columns in DWSIM, preliminary LCI.
+description: |
+  The library had no n-butanol process (issue #878) and 2-ethylhexanol-1 sends its isobutanal
+  overhead away unconverted, so this plant makes both butanols from propylene: the low-pressure
+  oxo route of Union Carbide, an Rh/triphenylphosphine catalyst in a heavy-ends solvent at about
+  1.8 MPa and 368 K, with the aldehyde stripped from the reactor by the cycle gas as vapour and
+  condensed (US 4 148 830 A for the route; US 7 935 850 B2 for the plant balance with gas
+  recycle and purge to fuel). The crude aldehyde is degassed, evaporated, mixed with hydrogen
+  and hydrogenated over a Cu/ZnO catalyst in the vapour phase at 473 K and 0.9 MPa with a
+  hydrogen cycle; the butanol crude is condensed and cut in three columns: light ends (n-butanal
+  and isobutanal, water-free), the isobutanol/n-butanol column, and n-butanol against heavies.
+  The n/iso ratio of 10:1, the per-pass conversion (40 %), the purges and the heavies (1 mol% of
+  the propylene) are ASSUMED; the route, conditions and the benchmark balance are from the
+  patents (DESIGN.md).
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): three design
+  specifications set the propylene (100 kt/a n-butanol), the synthesis gas (CO per propylene
+  0.97) and the hydrogenation hydrogen (14.3 H2 per butanal), two cycles are tear streams. The
+  columns and coolers are solved in DWSIM 9.0.5 (NRTL, shortcut columns at 1.1 times the minimum
+  reflux). Per kg of n-butanol product: 0.660 kg propylene, 0.464 kg synthesis gas, 0.041 kg
+  hydrogen; 0.098 kg isobutanol and 0.0485 kg off-gas co-produced; 1.01 kWh of medium-pressure
+  steam, 1.82 kWh to cooling water, 0.037 kWh of electricity. Overall yield 94.5 mol% of the
+  propylene to the two butanol products.
+families: [oxygenates]
+keywords: [n-butanol, 1-butanol, isobutanol, 2-methylpropan-1-ol, butanols, oxo process, hydroformylation, propylene, synthesis gas, rhodium, triphenylphosphine, low-pressure oxo, butyraldehyde hydrogenation, distillation, DWSIM, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, hydrogenation, distillation, separation, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, per-pass conversion, the
+# n/iso ratio, the purges, the heavies and the temperatures are assumed; the route, conditions
+# and the plant balance benchmark from the patents (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the oxo and hydrogenation loops with
+    three design specifications (100 kt/a n-butanol; CO per propylene 0.97; 14.3 mol H2 per mol
+    butanal) and two tear streams (the oxo cycle gas S3 and the hydrogenation cycle S17); the
+    reactions are conversion steps with ASSUMED extents. DWSIM 9.0.5 (NRTL, accepted as a
+    recorded substitution; shortcut columns at 1.1 times the minimum reflux) solves the three
+    distillation columns and the coolers, with n-hexyl acetate standing for the heavies
+    (ASSUMED). scripts/balance.py gives every step's duty and power on a formation-enthalpy
+    basis (chemicals 1.5.2 and thermo 0.6.1, single facts) and its energy balance closes (0 kW).
+    The column C-203 distillate specification is tuned to DWSIM's convergence so that the
+    outlet mole fractions sum to 1 (DESIGN.md L-6). The oxo loop is sensitive: the CO partial
+    pressure in the reactor feed (about 15 mol%, 278 kPa) is above the patent's preferred value
+    and below its stated upper limit. Preliminary gate-to-gate LCI with energy (LHV) allocation
+    between n-butanol, isobutanol and the off-gas exported to the fuel gas; in the Atlas build
+    the propylene is linked to propylene-pdh-1, the hydrogen to hydrogen-1, steam as
+    steam-heat, the synthesis gas (no library producer of this grade) to the stoichiometric
+    estimate proxy synthesis-gas-h2-co-1-1 (a lower bound, ADR 0039). The rhodium lost is a
+    consumable at an open upper bound (< 1 ppb, a secondary source, basis ASSUMED); the
+    triphenylphosphine make-up is an unsourced catalyst cut-off. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:C3", note: "Chemical-grade propylene with propane (propylene-pdh-1), 0.660 kg per kg n-butanol; 94.5 mol% to the butanol products, the rest to propane, lights, heavies and the off-gas"}
+    - {chemical: synthesis-gas/h2-co-1-1, role: feedstock, inventory_key: "feed:SYN", note: "Synthesis gas with H2/CO about 1.2 (ASSUMED), 0.464 kg/kg; no library producer: the estimate proxy synthesis-gas-h2-co-1-1"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen of the aldehyde hydrogenation, 0.041 kg/kg (hydrogen-1)"}
+    - {chemical: rhodium, role: feedstock, inventory_key: "consumable:rhodium-loss", note: "Rhodium lost, an upper bound (< 1 ppb of the product, basis ASSUMED)"}
+  outputs:
+    - {chemical: n-butanol, role: main-product, inventory_key: "product:NBOL", note: "n-Butanol 99.7 wt% (0.3 wt% isobutanol, heavies below 0.01 wt% with the rigorous C-203, D-012), to storage"}
+    - {chemical: isobutanol, role: co-product, inventory_key: "product:IBOL", note: "Isobutanol 99.5 wt%, 0.098 kg/kg; energy (LHV) allocation, 8.3 % of the burdens"}
+    - {chemical: oxo-off-gas, role: co-product, inventory_key: "product:OFFGAS", note: "Purges of the oxo and hydrogenation cycles and the degasser vent, 0.0485 kg/kg (LHV 53.0 MJ/kg), exported to the fuel gas; energy (LHV) allocation, 6.6 % of the burdens"}
+    - {chemical: oxo-off-gas, role: waste, inventory_key: "product:LIGHTS", note: "Aldehyde light ends from C-201 (0.011 kg/kg) and the heavies from C-203 (product:HVY, 0.0101 kg/kg), burnt as fuel at the point of energy recovery"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.037 kWh/kg: the cycle compressors and the pumps"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.01 kWh/kg of medium-pressure steam for the hydrogenation evaporator and the column reboilers"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.82 kWh/kg removed by cooling water"}
+basis:
+  capacity: "100 kt/a n-butanol (12.5 t/h in 8000 h) with 12 kt/a isobutanol, ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with propylene, synthesis gas and hydrogen supply (not chosen)
+references:
+  - {title: "Pruett, R. L.; Smith, J. A. (Union Carbide, priority 1975) US 4 148 830 A: Hydroformylation of olefins (homogeneous Rh with excess triphenylphosphine at low pressure, aldehyde vaporised off the catalyst solution)", url: "https://patents.google.com/patent/US4148830A/en"}
+  - {title: "US 4 247 486 A (Union Carbide, priority 1977): cyclic hydroformylation process (low-pressure Rh/phosphine oxo with gas recycle carrying the aldehyde out as vapour; n/iso about 11.6 by weight in its example)", url: "https://patents.google.com/patent/US4247486A/en"}
+  - {title: "US 4 762 817 A (Union Carbide, 1988): aldehyde hydrogenation over a Cu/ZnO catalyst with nickel and potassium promoters (vapour phase, mixed butyraldehyde 9:1, about 0.8 MPa, H2:aldehyde 13:1 mol, 125 C inlet and 196-201 C outlet)", url: "https://patents.google.com/patent/US4762817A/en"}
+  - {title: "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc., priority 2004) US 7 935 850 B2: Process for hydroformylation of propylene (Table 1, a calculated low-pressure oxo plant balance: the benchmark of D-009)", url: "https://patents.google.com/patent/US7935850"}
+  - {title: "Wikipedia, Hydroformylation (less than 1 ppb rhodium lost in the Ruhrchemie/Rhone-Poulenc process, used as an upper bound for the rhodium consumable; a secondary source)", url: "https://en.wikipedia.org/wiki/Hydroformylation"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "DWSIM 9.0.5 (D. Medeiros, GPL-3.0): NRTL property package with its own compound data, shortcut column (Fenske-Underwood-Gilliland)", url: "https://dwsim.org"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/oxo-butanols-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

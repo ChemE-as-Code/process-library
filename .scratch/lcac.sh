@@ -1,0 +1,1 @@
+cd "$1" && { [ -f lca/lca.yaml ] || exit 0; uvx --python 3.12 --from "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707" cheme assess lca --check >/dev/null 2>&1 && echo "ok $1" || echo "STALE $1"; }

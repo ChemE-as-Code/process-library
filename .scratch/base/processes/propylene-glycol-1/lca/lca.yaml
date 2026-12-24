@@ -1,0 +1,114 @@
+# Goal and scope of the propylene-glycol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of propylene glycol (MPG) from the design case of
+# process/flowsheet.yaml. This study links no background, so every feed, utility and waste
+# carries `missing:` with the activity it should connect to, never zero. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the propylene oxide to propylene-oxide-1, the MP
+# steam as heat and the make-up water to deionised water; the shared lci/mappings.yaml links
+# electricity, cooling water and the bleed through its entries. The residue to incineration
+# stays a gap.
+#
+# Three products (MPG, DPG, TPG) from one reactor and one separation train: mass allocation
+# (D-011), recorded below with its deviation from the library hierarchy. The DPG and TPG are
+# co-products of the allocation, never outputs linked to a supply (ADR 0042).
+#
+# The MP steam is a concept estimate on a sourced steam economy; what it leaves out and its
+# range are stated in dataset.system_boundary.excluded and on the flow (D-008, D-012).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of propylene glycol (1,2-propanediol, MPG) made by
+  non-catalytic hydration of propylene oxide with excess water, with dipropylene and
+  tripropylene glycol as co-products, at the concept stage: which raw materials, utilities and
+  wastes the plant exchanges per kg of MPG, as the foreground for a cradle-to-gate study with the
+  library's propylene oxide producer, and as the producer future consumers of propylene glycol
+  link.
+functional_unit: {product: MPGP, amount: 1, unit: kg, source: "1 kg of propylene glycol (99.85 wt% 1,2-propanediol, 0.09 wt% DPG, 0.06 wt% water) at the plant gate to storage, stream S16 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor (423 K inlet, 491 K outlet, 3.0-3.3 MPa(a), complete conversion), glycol split 90.5/9.0/0.5 wt% MPG/DPG/TPG; four-effect evaporator (700 to 40 kPa(a), steam economy 3.2), vacuum drying column, vacuum columns for MPG (10 kPa(a)), DPG and TPG; the water recycled with a 0.5 % bleed; 80 kt/a of MPG in 8000 h; no heat integration beyond the reactor effluent's flash into the first effect"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [MPGP, DPGP, TPGP]
+  source: >-
+    D-011: mass allocation between MPG, DPG and TPG (90.49, 9.02 and 0.49 % of the product mass).
+    They come from one reactor, whose split is set by one variable (the water ratio) for all three
+    at once, and one separation train, so no product can be singled out as the cause of a feed or
+    a utility and subdivision is not possible; the residue and the bleed are wastes. The three are
+    glycols sold by mass at prices of the same order (no open, dated price was sourced), so the
+    WBCSD price-ratio test of the library hierarchy (docs/system-model.md section 2) would be
+    expected to give mass; TPG is below 1 % of the output mass and does not enter that test.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of MPG, DPG and TPG were sourced in this work (open input,
+    DESIGN.md D-011), so the ratio is not shown; mass is used as the physical basis for three
+    similar co-products of one reactor and train, as ethylene-glycol-1 and ethanolamines-1 do.
+    To revisit with open prices.
+flows:
+  # --- raw materials
+  - key: feed:POF
+    missing: "linked to processes/propylene-oxide-1 (lca/mappings.yaml): propylene oxide by the HPPO route, 99.99 wt%, kg for kg"
+    source: "flowsheet stream S1, 0.854 kg per kg of MPG before allocation: 0.763 kg in the MPG, the rest in the DPG, TPG, residue and bleed (D-003, D-004)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S2, 0.270 kg per kg of MPG: the water taken up by the hydration and what the bleed and the products carry (D-003)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (pumps, 76 kW) and P2 (vacuum systems, 125 kW ASSUMED), 0.0201 kWh per kg of MPG (D-008)"
+    notes: "A concept estimate: the vacuum systems' power is ASSUMED at 25 kW each (no source read), the pumps' from V dP; the site's other loads are not in it, and the cooling water's pumps and fans sit in the linked cooling-water service (dataset system_boundary.excluded, D-008)."
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (feed heater), Q2 (evaporator), Q4, Q6, Q9 and Q12 (reboilers), 1.241 kWh per kg of MPG (4.47 GJ/t): water removal and feed heating 0.795 kWh (E-101 0.246, EV-201 0.306, C-201 0.243), the MPG column 0.421 kWh (D-008)"
+    notes: "The evaporator's 0.306 kWh/kg rests on a steam economy of 3.2 kg of water per kg of steam for four effects, from the EU FDM BREF 2019 (1.2 to 1.4 t of steam per t of water per stage; three to six units of water per unit of steam), the steam counted at its condensing heat at 1500 kPa(a); across that BREF's range of 3 to 6 the plant's steam is 4.61 to 3.47 GJ/t. No open plant figure for propylene glycol was found; the Argonne report ANL/ESD-14/9 (2015) gives 10 to 11 MMBtu of natural gas per ton of propylene glycol from an Aspen simulation (its basis not stated), 2.4 to 2.9 times this steam as heat (metric or short ton). Not counted: heat losses, tracing, start-up, vacuum ejector steam (dataset system_boundary.excluded, D-008, D-012)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3 (evaporator, 0.874 kWh/kg), Q5, Q7, Q10, Q13 (condensers) and Q8, Q11, Q14 (product coolers), 1.603 kWh per kg of MPG (D-008)"
+  # --- wastes to treatment
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the heavy glycols residue (tetrapropylene glycol and heavier with some TPG) in a waste incinerator with energy recovery"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: treatment of an organic distillation residue (glycols, no halogen or nitrogen), hazardous-waste incineration, per kg"
+    source: "flowsheet stream S21, 0.28 g per kg of MPG (5 % of the TPG lump, ASSUMED, D-006)"
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the recycle-water bleed (water with 0.13 wt% MPG and the light by-products it purges)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S13, 0.0186 kg per kg of MPG (0.5 % of the recycle water, ASSUMED, D-005)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene oxide from the feed system and of glycols from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The propylene oxide tank (under nitrogen, vented to the site's vent treatment, ASSUMED) and the glycol tanks' breathing are not estimated (D-010)."}
+  - {id: vacuum-vents, method: non-routine, reason: "The vacuum pumps' exhaust (air leaked in, water and glycol traces) is not modelled (D-010)."}
+  - {id: light-by-products, method: non-routine, reason: "Propionaldehyde, 1,3-methylethyldioxolane and allyl alcohol from propylene oxide (EP 2 108 639 A1: 470 ppmw of the propylene oxide in its comparative example without base) are not modelled; they would leave with the bleed and the evaporator's vent (D-004, D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a propylene oxide plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "feed mixing and pumping, the feed heater, the adiabatic hydrator, the four-effect evaporator with its last-effect condenser, the drying column, the MPG, DPG and TPG columns and the product coolers, the water recycle and its bleed"
+      - "the process duties of MP steam and cooling water, and the process drives (pumps, vacuum systems)"
+    excluded:
+      - "The MP steam is a concept estimate, not a plant figure. The balance gives 1241 kWh/t (4.47 GJ/t) of MPG; its evaporator part rests on a steam economy of 3.2 kg of water per kg of steam for four effects from the EU FDM BREF 2019 (single stage 1.2 to 1.4 t steam per t water; three to six units of water per unit of steam), and across that range the plant takes 4.61 to 3.47 GJ/t. The only open figure for the whole plant, the Argonne report ANL/ESD-14/9 (2015, an Aspen simulation, ton not defined), gives 10 to 11 MMBtu of natural gas per ton, 10.6 to 12.8 GJ/t for a metric or a short ton: 2.4 to 2.9 times this steam as heat. Left out: heat losses of the columns and exchangers, steam tracing, start-up, the steam of vacuum ejectors (liquid-ring pumps assumed), the boiling-point rise in the evaporator beyond the bubble points, and heats of mixing of water and glycols (D-008, D-012, L-2)."
+      - "The electricity is a lower estimate: the pumps from V dP and ASSUMED 25 kW per vacuum system; the site's other loads are not counted, and the cooling water's pumps and fans are in the linked cooling-water service (D-008)."
+      - "Light by-products of the hydration (propionaldehyde, methylethyldioxolane, allyl alcohol), fugitive, storage and vacuum-vent emissions (emission_exclusions, D-010)."
+    cutoff: "no flow is cut off by mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #678 (coverage rank 152), unreviewed"

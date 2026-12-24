@@ -1,0 +1,500 @@
+# Open background activities for chemical feeds that were LCI mapping gaps, wave 7C (ADR 0052; umbrella #309, open
+# background tracker #1755/#1756). Tier-0 screening estimates of substances from library products and open entries by
+# their main industrial route, stoichiometry and an energy figure, written by hand from the library's own datasets and
+# stated assumptions; every energy or yield figure not read from a library dataset is ASSUMED, with its basis in its
+# source text. Co-product credits are never taken (cut-off). Zinc is a single figure of Nuss and Eckelman (copper: consumables-w7.yaml)
+# 2014 (CC BY 4.0) and sucrose a single cited figure of Poore and Nemecek 2018 (see NOTICE.md). No value comes from a
+# restricted database. Infrastructure, transport and losses beyond those stated are not counted.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: triethyl-phosphate-from-pocl3-ethanol
+  name: triethyl phosphate from phosphorus oxychloride and ethanol (open Tier-0 estimate)
+  reference_product: triethyl phosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/phosphorus-oxychloride-1/lca/dataset.yaml
+      product: product:POCL3
+    amount: 0.84171
+    source: 'POCl3 + 3 C2H5OH -> (C2H5O)3PO + 3 HCl: 153.323 / 182.156 = 0.84171 kg POCl3 per kg, of phosphorus-oxychloride-1 (99.998 mol%, kg for kg).'
+  - dataset:
+      path: processes/ethanol-1/lca/dataset.yaml
+      product: product:ETOH
+    content:
+      component: ETOH
+      fraction: 0.997832833
+    amount: 0.75873
+    source: 3 x 46.069 / 182.156 = 0.75873 kg ethanol per kg, as ethanol of ethanol-1 counted by its ETOH fraction 0.997832833.
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor, the HCl stripping and the distillation; no open source.
+  - use: steam-heat
+    amount: 1.0
+    source: ASSUMED 1.0 kWh of steam heat per kg for the distillation; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: phosphorus-oxychloride-1 and ethanol-1 products with the stoichiometry of the esterification; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: POCl3 0.84171 + ethanol 0.75873 = 1.60044 = TEP 1 + HCl 0.60044 (3 x 36.458 / 182.156). The HCl is not credited (cut-off) and its neutralisation is not counted; the amine or vacuum HCl removal of a real plant is not modelled.'
+  source: 'Triethyl phosphate per kg from phosphorus oxychloride and ethanol. Counted: both reagents at stoichiometry, ASSUMED electricity and heat. Not counted: yield loss, HCl handling, infrastructure, transport.'
+- id: calcium-hydroxide-from-quicklime-slaking
+  name: calcium hydroxide (hydrated lime) from quicklime slaked with water (open Tier-0 estimate)
+  reference_product: calcium hydroxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/lime-1/lca/dataset.yaml
+      product: product:quicklime
+    content:
+      component: CAO
+      fraction: 0.936117212
+    amount: 0.75686
+    source: 'CaO + H2O -> Ca(OH)2: 56.077 / 74.092 = 0.75686 kg CaO per kg, as CaO of lime-1 quicklime (93.6 wt% CaO) counted by its CAO fraction (the build links 1/0.936117 kg of quicklime).'
+  - use: water
+    amount: 0.24314
+    source: 18.015 / 74.092 = 0.24314 kg water per kg Ca(OH)2, taken as deionised water.
+  - use: electricity
+    amount: 0.03
+    source: ASSUMED 0.03 kWh per kg for the slaker, the classifier and the packing; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: lime-1 quicklime with the stoichiometry of slaking; electricity ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: CaO 0.75686 + water 0.24314 = 1. The quicklime impurities (MgO, SiO2, CaCO3) stay in the hydrate; the heat of slaking is not used.'
+  source: 'Hydrated lime per kg from lime-1 quicklime. Counted: the quicklime with its CaO content, the slaking water, ASSUMED electricity. Not counted: grinding of coarse grades, packing material, infrastructure, transport.'
+- id: butanone-from-1-butene-wacker-oxidation
+  name: butanone (methyl ethyl ketone) from 1-butene by Wacker oxidation (open Tier-0 estimate)
+  reference_product: butanone
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: 1-butene
+    amount: 0.86458
+    source: 'C4H8 + 1/2 O2 -> C4H8O: 56.107 / 72.107 = 0.77812 kg 1-butene per kg at full yield; ASSUMED 90 % molar yield: 0.77812 / 0.9 = 0.86458 kg.'
+  - use: oxygen
+    amount: 0.24653
+    source: '1/2 x 31.998 / 72.107 = 0.22188 kg O2 per kg at full yield; ASSUMED 90 % yield: 0.24653 kg.'
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED 0.1 kWh per kg for the reactor, the compressors and the distillation; no open source.
+  - use: steam-heat
+    amount: 2.0
+    source: ASSUMED 2.0 kWh of steam heat per kg for the distillation train (the dilute aqueous catalyst solution and the heavy ends); no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: 1-butene (open Tier-0 entry) and oxygen at the stoichiometry of the Wacker oxidation; yield and energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: The library process hydrazine-1 names the 2-butanol dehydrogenation route for its MEK make-up; with no 2-butanol entry, the direct oxidation of 1-butene stands for it (ASSUMED within a screening result). The Pd/Cu chloride catalyst is not counted. Make-up of 157 kg per h is small against the plant.
+  source: 'Butanone per kg from 1-butene and oxygen. Counted: both at stoichiometry over an ASSUMED yield, ASSUMED electricity and heat. Not counted: catalyst, the by-products (acetaldehyde, chlorinated ketones), infrastructure, transport.'
+- id: disodium-hydrogen-phosphate-from-phosphoric-acid-soda-ash
+  name: disodium hydrogen phosphate, anhydrous, from phosphoric acid and soda ash (open Tier-0 estimate)
+  reference_product: disodium hydrogen phosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/phosphoric-acid-1/lca/dataset.yaml
+      product: product:MGA
+    content:
+      component: H3PO4
+      fraction: 0.74560403
+    amount: 0.6903
+    source: 'H3PO4 + Na2CO3 -> Na2HPO4 + CO2 + H2O: 97.994 / 141.958 = 0.69030 kg H3PO4 per kg, as merchant-grade acid of phosphoric-acid-1 counted by its H3PO4 fraction 0.745604 (a technical, not a buffer grade).'
+  - use: sodium-carbonate
+    amount: 0.74662
+    source: 105.988 / 141.958 = 0.74662 kg Na2CO3 per kg.
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED 0.1 kWh per kg for the reactor, pumps, centrifuge and dryer; no open source.
+  - use: steam-heat
+    amount: 1.5
+    source: ASSUMED 1.5 kWh of steam heat per kg for the concentration, crystallisation and drying; no open source.
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.31002
+    source: CO2 of the carbonate, 44.009 / 141.958 = 0.31002 kg per kg, counted as fossil (limestone carbon of the soda ash).
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: phosphoric-acid-1 and soda ash with the stoichiometry of neutralisation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: H3PO4 0.69030 + Na2CO3 0.74662 = 1.43692 = Na2HPO4 1 + CO2 0.31002 + H2O 0.12690 = 1.43692.'
+  source: 'Disodium hydrogen phosphate per kg by neutralising phosphoric acid with soda ash, as the entry sodium-dihydrogen-phosphate does. Counted: acid, soda ash, the CO2 of the carbonate, ASSUMED energy. Not counted: purification, losses, infrastructure, transport.'
+- id: 2-ethylanthraquinone-from-phthalic-anhydride-ethylbenzene
+  name: 2-ethylanthraquinone from phthalic anhydride and ethylbenzene (open Tier-0 estimate)
+  reference_product: 2-ethylanthraquinone
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/phthalic-anhydride-1/lca/dataset.yaml
+      product: product:PAN
+    content:
+      component: PA
+      fraction: 0.999915017
+    amount: 0.6269
+    source: 'C8H4O3 + C8H10 -> C16H14O3 (2-(4-ethylbenzoyl)benzoic acid), then -H2O -> C16H12O2: 148.117 / 236.270 = 0.62690 kg phthalic anhydride per kg, as PA of phthalic-anhydride-1 (PA fraction 0.999915017).'
+  - dataset:
+      path: processes/ethylbenzene-1/lca/dataset.yaml
+      product: product:ethylbenzene
+    content:
+      component: EB
+      fraction: 0.999576436
+    amount: 0.44935
+    source: 106.167 / 236.270 = 0.44935 kg ethylbenzene per kg, as EB of ethylbenzene-1 (EB fraction 0.999576436).
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 0.2 kWh per kg for the condensation, ring closure, crystallisation and drying; no open source.
+  - use: steam-heat
+    amount: 3.0
+    source: ASSUMED 3.0 kWh of steam heat per kg for the reaction and drying of a fine chemical; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: phthalic-anhydride-1 and ethylbenzene-1 products with the stoichiometry of the two steps; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: PA 0.62690 + EB 0.44935 = 1.07625 = EAQ 1 + water 0.07625. The AlCl3 of the acylation and the oleum or sulfuric acid of the ring closure are not counted (consumed as spent aluminium and acid wastes): a LOWER bound. Make-up of 6 kg per h is small.'
+  source: '2-Ethylanthraquinone per kg from phthalic anhydride and ethylbenzene. Counted: the two reagents at stoichiometry, ASSUMED electricity and heat. Not counted: AlCl3, sulfuric acid or oleum, yield loss, waste treatment, infrastructure, transport.'
+- id: sulfur-dioxide-liquid-from-sulfur-burning
+  name: sulfur dioxide, liquid, from burning sulfur with air and liquefying (open Tier-0 estimate)
+  reference_product: sulfur dioxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sulfur
+    amount: 0.50048
+    source: 'S + O2 -> SO2: 32.06 / 64.058 = 0.50048 kg sulfur per kg (molten sulfur of sulfur-recovery-1, by the entry sulfur); the oxygen is from air, free.'
+  - use: electricity
+    amount: 0.15
+    source: ASSUMED 0.15 kWh per kg for the air blower, the gas drying, the compression and the refrigeration that liquefy the SO2; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: sulfur-recovery-1 sulfur burnt with air; liquefaction electricity ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'The heat of the sulfur burner (raised as steam in a real plant) is not credited, as the cut-off model has no credit. Mass balance per kg: S 0.50048 + O2 0.49952 (air, free) = 1.'
+  source: 'Liquid sulfur dioxide per kg from sulfur. Counted: sulfur at stoichiometry, ASSUMED electricity. Not counted: the drying acid, yield loss, storage, infrastructure, transport.'
+- id: sodium-sulfate-from-sulfuric-acid-and-caustic-soda
+  name: sodium sulfate, anhydrous, from sulfuric acid and caustic soda (open Tier-0 estimate)
+  reference_product: sodium sulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sodium-hydroxide
+    amount: 0.5632
+    source: 'H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O: 2 x 39.997 / 142.036 = 0.56320 kg NaOH per kg (the entry counts NaOH 100 %).'
+  - use: sulfuric-acid
+    amount: 0.69047
+    source: 98.079 / 142.036 = 0.69047 kg H2SO4 per kg, taken 1:1 with the entry sulfuric-acid (as the acid sold).
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the crystalliser and dryer drives; no open source.
+  - use: steam-heat
+    amount: 1.5
+    source: ASSUMED 1.5 kWh of steam heat per kg for evaporating the solution and drying the salt; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: caustic soda and sulfuric acid with the stoichiometry of neutralisation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'ASSUMED stand-in and an UPPER bound: most sodium sulfate is a by-product (viscose, Mannheim furnaces, battery recycling) or mined, with little burden of its own; the neutralisation route charges the full reagents. kraft-pulp-1 buys 136 kg per h of saltcake make-up.'
+  source: 'Sodium sulfate per kg by neutralising sulfuric acid with sodium hydroxide, crystallising and drying. Counted: both reagents, ASSUMED energy. Not counted: infrastructure, transport.'
+- id: succinimide-from-maleic-anhydride-hydrogen-ammonia
+  name: succinimide from maleic anhydride via succinic anhydride and ammonia (open Tier-0 estimate)
+  reference_product: succinimide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/maleic-anhydride-1/lca/dataset.yaml
+      product: product:MAP
+    content:
+      component: MA
+      fraction: 0.999912058
+    amount: 0.98959
+    source: 'C4H2O3 + H2 -> C4H4O3 (succinic anhydride); + NH3 -> C4H5NO2 + H2O: 98.057 / 99.089 = 0.98959 kg maleic anhydride per kg, as MA of maleic-anhydride-1 (MA fraction 0.999912058).'
+  - use: hydrogen
+    amount: 0.02035
+    source: 2 x 1.008 / 99.089 = 0.02035 kg H2 per kg.
+  - use: ammonia
+    amount: 0.17188
+    source: 17.031 / 99.089 = 0.17188 kg NH3 per kg.
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED 0.1 kWh per kg for the hydrogenation, the imidation and the crystallisation; no open source.
+  - use: steam-heat
+    amount: 2.0
+    source: ASSUMED 2.0 kWh of steam heat per kg for the heating, water removal and drying; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: maleic-anhydride-1 product, hydrogen and ammonia with the stoichiometry of the route; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: MA 0.98959 + H2 0.02035 + NH3 0.17188 = 1.18182 = succinimide 1 + water 0.18181. The library has no succinic acid; the hydrogenation of the anhydride stands for it. Catalyst and yield loss not counted.'
+  source: 'Succinimide per kg from maleic anhydride. Counted: the three reagents at stoichiometry, ASSUMED electricity and heat. Not counted: catalyst, yield loss, infrastructure, transport.'
+- id: n-methyldiethanolamine-from-methylamine-ethylene-oxide
+  name: N-methyldiethanolamine from monomethylamine and ethylene oxide (open Tier-0 estimate)
+  reference_product: N-methyldiethanolamine
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/methylamines-1/lca/dataset.yaml
+      product: product:MMAP
+    amount: 0.26063
+    source: 'CH3NH2 + 2 C2H4O -> CH3N(C2H4OH)2: 31.057 / 119.164 = 0.26063 kg monomethylamine per kg, of methylamines-1 (MMA fraction 1.0).'
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.73938
+    source: 2 x 44.053 / 119.164 = 0.73938 kg ethylene oxide per kg, as EO of ethylene-oxide-1 counted by its EO fraction 0.999985121.
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor and the distillation; no open source.
+  - use: steam-heat
+    amount: 1.0
+    source: ASSUMED 1.0 kWh of steam heat per kg for the distillation; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: methylamines-1 and ethylene-oxide-1 products with the stoichiometry of the ethoxylation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: MMA 0.26063 + EO 0.73938 = 1.00001 = MDEA 1. The ethanolamine side products and yield loss are not counted. The make-up is an ASSUMED rule of thumb of the consumer (natural-gas-processing-1 D-007).'
+  source: 'N-methyldiethanolamine per kg from monomethylamine and ethylene oxide. Counted: both at stoichiometry, ASSUMED electricity and heat. Not counted: yield loss, infrastructure, transport.'
+- id: ammonium-chloride-from-ammonia-hydrogen-chloride
+  name: ammonium chloride from ammonia and hydrochloric acid (open Tier-0 estimate)
+  reference_product: ammonium chloride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ammonia
+    amount: 0.3184
+    source: 'NH3 + HCl -> NH4Cl: 17.031 / 53.489 = 0.31840 kg NH3 per kg.'
+  - use: hydrochloric-acid
+    amount: 0.6816
+    source: 36.458 / 53.489 = 0.68160 kg HCl per kg, as the entry hydrochloric-acid counts it (HCl without water).
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor, crystalliser and centrifuge; no open source.
+  - use: steam-heat
+    amount: 0.8
+    source: ASSUMED 0.8 kWh of steam heat per kg for evaporating the water of the acid and drying; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ammonia and hydrochloric acid with the stoichiometry of neutralisation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: NH3 0.31840 + HCl 0.68160 = 1. A by-product ammonium chloride of the soda process would carry less; this is the made-for-purpose route.'
+  source: 'Ammonium chloride per kg from ammonia and hydrochloric acid. Counted: both at stoichiometry, ASSUMED energy. Not counted: infrastructure, transport.'
+- id: dimethyl-disulfide-from-methanethiol-oxidation
+  name: dimethyl disulfide from the oxidation of methanethiol (open Tier-0 estimate)
+  reference_product: dimethyl disulfide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/methanethiol-1/lca/dataset.yaml
+      product: product:MESH
+    content:
+      component: MESH
+      fraction: 0.997779191
+    amount: 1.0214
+    source: '2 CH3SH + 1/2 O2 -> CH3SSCH3 + H2O: 2 x 48.108 / 94.190 = 1.02140 kg methanethiol per kg, as MESH of methanethiol-1 (MESH fraction 0.997779191), taken kg for kg of the stream.'
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED 0.1 kWh per kg for the reactor and the distillation; no open source.
+  - use: steam-heat
+    amount: 0.5
+    source: ASSUMED 0.5 kWh of steam heat per kg for the distillation; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: methanethiol-1 product with the stoichiometry of the oxidation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: MeSH 1.02140 + O2 0.16986 (air, free) = 1.19126 = DMDS 1 + water 0.19126. Catalyst and yield loss not counted. The make-up of 27 kg per h goes to a sulfiding of the dehydrogenation catalyst.'
+  source: 'Dimethyl disulfide per kg from methanethiol. Counted: methanethiol at stoichiometry, ASSUMED energy. Not counted: catalyst, yield loss, infrastructure, transport.'
+- id: p-toluenesulfonic-acid-from-toluene-sulfuric-acid
+  name: p-toluenesulfonic acid, anhydrous basis, from toluene and sulfuric acid (open Tier-0 estimate)
+  reference_product: p-toluenesulfonic acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: toluene
+    amount: 0.53509
+    source: 'C7H8 + H2SO4 -> C7H8O3S + H2O: 92.141 / 172.198 = 0.53509 kg toluene per kg.'
+  - use: sulfuric-acid
+    amount: 0.56953
+    source: 98.079 / 172.198 = 0.56953 kg H2SO4 per kg, taken 1:1 with the entry sulfuric-acid.
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor and the crystalliser; no open source.
+  - use: steam-heat
+    amount: 1.5
+    source: ASSUMED 1.5 kWh of steam heat per kg for the azeotropic removal of the reaction water and the drying; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: toluene and sulfuric acid with the stoichiometry of sulfonation; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: toluene 0.53509 + H2SO4 0.56953 = 1.10462 = PTSA 1 + water 0.10462. The excess acid of a real plant is taken as recycled; the ortho isomer is not separated.'
+  source: 'p-Toluenesulfonic acid per kg from toluene and sulfuric acid. Counted: both at stoichiometry, ASSUMED electricity and heat. Not counted: excess acid, yield loss, infrastructure, transport.'
+- id: zinc-chloride-from-zinc-and-hydrogen-chloride
+  name: zinc chloride, anhydrous, from zinc and hydrochloric acid (open Tier-0 estimate)
+  reference_product: zinc chloride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: zinc
+    amount: 0.47975
+    source: 'Zn + 2 HCl -> ZnCl2 + H2: 65.38 / 136.28 = 0.47975 kg zinc per kg.'
+  - use: hydrochloric-acid
+    amount: 0.53505
+    source: 2 x 36.458 / 136.28 = 0.53505 kg HCl per kg, as the entry hydrochloric-acid counts it (HCl without water).
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor, the evaporation and the melt casting; no open source.
+  - use: steam-heat
+    amount: 1.5
+    source: ASSUMED 1.5 kWh of steam heat per kg for evaporating and dehydrating the solution to the anhydrous salt; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: zinc (Nuss and Eckelman 2014, open entry) and hydrochloric acid with the stoichiometry of the reaction; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: Zn 0.47975 + HCl 0.53505 = 1.0148 = ZnCl2 1 + H2 0.0148 (not credited). Replaces the generic specialty-reagent proxy, a hydrocarbon base without zinc.'
+  source: 'Zinc chloride per kg from zinc metal and hydrochloric acid. Counted: both at stoichiometry, ASSUMED energy. Not counted: yield loss, infrastructure, transport.'
+- id: zinc-acetate-from-zinc-and-acetic-acid
+  name: zinc acetate, anhydrous, from zinc and acetic acid (open Tier-0 estimate)
+  reference_product: zinc acetate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: zinc
+    amount: 0.35636
+    source: 'Zn + 2 CH3COOH -> Zn(CH3COO)2 + H2: 65.38 / 183.468 = 0.35636 kg zinc per kg (the metal route; zinc oxide has no open figure).'
+  - dataset:
+      path: processes/acetic-acid-1/lca/dataset.yaml
+      product: product:HAC
+    content:
+      component: CH3COOH
+      fraction: 0.999258735
+    amount: 0.65463
+    source: 2 x 60.052 / 183.468 = 0.65463 kg CH3COOH per kg, as CH3COOH of acetic-acid-1 counted by its fraction 0.999258735 (the build links 1/0.999259 kg of the stream).
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 0.05 kWh per kg for the reactor and the crystalliser; no open source.
+  - use: steam-heat
+    amount: 1.5
+    source: ASSUMED 1.5 kWh of steam heat per kg for evaporating and drying the salt; no open source.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: zinc (Nuss and Eckelman 2014, open entry) and acetic-acid-1 with the stoichiometry of the reaction; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic, a screening estimate
+    notes: 'Mass balance per kg: Zn 0.35636 + acetic acid 0.65463 = 1.01099 = Zn(OAc)2 1 + H2 0.01099 (not credited). Replaces the generic specialty-reagent proxy, a hydrocarbon base without zinc.'
+  source: 'Zinc acetate per kg from zinc metal and acetic acid. Counted: both at stoichiometry, ASSUMED energy. Not counted: yield loss, infrastructure, transport.'
+- id: zinc
+  name: zinc, global production mix, cradle to gate (open)
+  reference_product: zinc
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.1
+    source: 'Nuss and Eckelman 2014 Table S38, Zn TOTAL: 3.1 kg CO2-eq per kg (95 % interval 2.4 to 4.1). Carried as fossil CO2 (screening, climate change only).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008 (primary, from lead/zinc ores)
+    notes: 'Climate change only: every other impact category is zero. A production-weighted global mix of 2008 including secondary supply where the paper models it.'
+  source: 'Zinc, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman 2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are missing).'
+- id: sucrose-cane-sugar-footprint
+  name: sucrose, taken as cane sugar, cradle to retail, climate change only (open)
+  reference_product: sucrose
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.2
+    source: 'Poore and Nemecek 2018, global mean of cane sugar: 3.2 kg CO2-eq per kg (beet sugar 1.81), as reproduced by Our World in Data (grapher ghg-per-kg-poore, reference year 2010, retrieved 2026-12-13). A CO2e figure carried as fossil CO2 (climate change only); it includes land-use change and the farm-to-retail chain.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Poore J, Nemecek T (2018), Reducing food''s environmental impacts through producers and consumers, Science 360(6392): 987-992, doi:10.1126/science.aaq0216; global mean per kg of cane sugar, via Our World in Data (ourworldindata.org/grapher/ghg-per-kg-poore)'
+      licence: cited-facts
+      terms: A single published figure used as a fact in our own form with its source; no table or figure is copied.
+      url: https://ourworldindata.org/grapher/ghg-per-kg-poore
+    reference_year: 2010
+    geography: Global mean over 119 countries
+    notes: ASSUMED that cane sugar at the retail chain stands for pharmacopoeial sucrose (a higher refining grade, not counted; beet sugar would be 1.81). Mostly agricultural and land-use CO2e carried as fossil CO2. Climate change only.
+  source: 'Sucrose per kg: one cited global-mean footprint of cane sugar, as one flow of fossil CO2 (screening, climate change only; all other categories and flows are missing). No agricultural inventory is built.'

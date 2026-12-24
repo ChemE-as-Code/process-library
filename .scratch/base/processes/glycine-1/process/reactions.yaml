@@ -1,0 +1,51 @@
+# Reactions of glycine-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion specification, not kinetics. Monochloroacetic acid (MCA) is aminated
+# by ammonia in water at 343 K and about pH 7 with hexamethylenetetramine (HMT) as catalyst; the
+# ammonia also takes up the hydrogen chloride as ammonium chloride (US 3,215,736, Guinot, 1965:
+# Examples I to IV, 60 to 80 degC, pH 6 to 7 held with ammonia, the reaction followed to the end
+# by chloride titration). HMT is a catalyst (it is not consumed in the model; its losses are the
+# purge, D-006). Two reactions in the reactor R101, both with MCA as key:
+# - AMM: MCA to glycine, 0.95 of the MCA fed (ASSUMED, D-004: between the 91.5 % isolated yield of
+#   Guinot's Example II and the 94 to 95 % crude yield of his Example IV, the isolated yield
+#   being lower by the glycine left in the methanol mother liquor);
+# - IDAF: the rest, 0.05 of the MCA, to iminodiacetic acid, the by-product of the consecutive
+#   alkylation of glycine that the literature names (US 5,155,264 (Hakko Tsusho, 1992; family of EP 0 474 334 A2), background: iminodiacetic and
+#   nitrilotriacetic acids formed besides glycine in the ammonolysis); nitrilotriacetic acid,
+#   glycolic acid (MCA hydrolysis) and the MCA feed's dichloroacetic and acetic acids are not
+#   modelled (D-004, L-3).
+#
+# Heats of reaction, negative = exothermic, kJ/kmol of extent, at 298.15 K, from formation
+# enthalpies as chemicals 1.5.2 gives them: MCA solid -509.7 (CRC), glycine solid -528.5 (CRC),
+# ammonium chloride solid -314.4 (CRC), iminodiacetic acid solid -932.6 (CRC), ammonia gas
+# -45.558 (ATcT) kJ/mol. The heats of solution of MCA, glycine and ammonium chloride in the liquor
+# are left out (no open value read): the solids' basis is used for the dissolved species, and the
+# crystallizers take no heat of crystallization in return, so the plant's energy balance stays
+# consistent (DESIGN.md D-009, L-4). The products' heats of solution are endothermic, so the
+# reactor's heat release is overstated by them, the conservative side for its cooling and its
+# hazard screen.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: AMM
+    title: Ammonolysis of monochloroacetic acid to glycine and ammonium chloride
+    equation: ClCH2COOH + 2 NH3 -> H2NCH2COOH + NH4Cl
+    stoichiometry: {MCA: -1, NH3: -2, GLY: 1, NH4CL: 1}
+    phase: liquid
+    reversible: false
+    conversion: {key: MCA, value: 0.95, provenance: assumed, source: "D-004: 0.95 of the MCA to glycine, between US 3,215,736 Example II (91.5 % isolated) and Example IV (94 to 95 % crude yield, HMT 0.21 mol/mol); the MCA is taken as fully converted (Guinot follows the reaction to the end by chloride titration)"}
+    heat_of_reaction: {value: -241984, temperature: 298.15, provenance: calculated, source: "formation enthalpies via chemicals 1.5.2: glycine (s) -528.5 + NH4Cl (s) -314.4 - MCA (s) -509.7 - 2 x NH3 (g) -45.558 kJ/mol; heats of solution left out (D-009, L-4)"}
+    catalyst: "hexamethylenetetramine, about 0.15 mol per mol MCA at the reactor inlet (US 3,215,736: maximum yield at about 0.15)"
+    sources:
+      - "US 3,215,736 (Guinot, 1965), Examples I to IV and the description of FIG. 1 to FIG. 3"
+      - "US 3,510,515 (Colburn, 1970): 70 to 85 degC, pH 6.0 to 7.5, 90 % conversion to glycine per reaction with HMT"
+  - id: IDAF
+    title: Iminodiacetic acid by-product (glycine alkylated a second time)
+    equation: 2 ClCH2COOH + 3 NH3 -> HN(CH2COOH)2 + 2 NH4Cl
+    stoichiometry: {MCA: -2, NH3: -3, IDA: 1, NH4CL: 2}
+    phase: liquid
+    reversible: false
+    conversion: {key: MCA, value: 0.05, provenance: assumed, source: "D-004: the 0.05 of the MCA not converted to glycine, all to iminodiacetic acid, ASSUMED (US 5,155,264, background, names iminodiacetic and nitrilotriacetic acids as the by-products, without amounts)"}
+    heat_of_reaction: {value: -405326, temperature: 298.15, provenance: calculated, source: "formation enthalpies via chemicals 1.5.2: iminodiacetic acid (s) -932.6 + 2 x NH4Cl (s) -314.4 - 2 x MCA (s) -509.7 - 3 x NH3 (g) -45.558 kJ/mol; heats of solution left out (D-009, L-4)"}
+    catalyst: as AMM
+    sources:
+      - "US 5,155,264 (Hakko Tsusho, 1992), background: by-products of the ammonolysis of MCA"

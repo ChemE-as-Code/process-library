@@ -1,0 +1,108 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e9123edf7ae3c459bbf45cf5b92003d45ec6bb1c666c2326ba0e92ac1a9654a1
+#
+# The header of process/materials.yaml:
+# Components and templates of benzyl-chloroformate-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The reaction mass is neat benzyl alcohol turning into neat benzyl chloroformate, with phosgene
+# and some HCl dissolved (DESIGN.md D-005). The liquid data the semi-batch R101 needs:
+# - liquid_molar_volume, m3/kmol: COSTALD at 278.15 K from the critical constants of the
+#   chemicals 1.5.2 package (`chemicals.volume.COSTALD`); dibenzyl carbonate ASSUMED (density
+#   1.15 g/cm3, no open value found; it is 0.3 wt% of the product);
+# - liquid_heat_capacity, kJ/(kmol K): `cheme chemistry props --source Thermo -p cp_liquid
+#   --temperature 278.15` (thermo 0.4, chemicals 1.5.2) for benzyl alcohol, benzyl chloroformate
+#   and benzyl chloride; phosgene 100 and dissolved HCl 60 ASSUMED (thermo gives phosgene 51,
+#   below its own ideal-gas cp, which is not plausible for the liquid; none found for HCl);
+#   dibenzyl carbonate 330 ASSUMED;
+# - CO2 is vented whole as it forms and never charged or dosed (batch.vent, core ADR 0054): it
+#   needs no liquid data. HCl leaves 95 % as it forms; the 5 % that stays dissolved needs them.
+# - ideal_gas of phosgene, HCl and CO2 as in processes/phosgene-1/process/materials.yaml
+#   (`cheme chemistry thermo`: ATcT formation enthalpies, CRC entropies, fitted cp): the
+#   passing phosgene is warmed to the vessel with it (ADR 0054); the formation enthalpies give
+#   the gas-basis heats from which reactions.yaml writes the dissolved basis (D-015).
+# - normal boiling points: chemicals 1.5.2 (`chemicals.Tb`); benzyl chloroformate's 425 K is
+#   that package's value (the substance decomposes before it boils at atmospheric pressure,
+#   D-008). Dibenzyl carbonate: none found.
+# - heat_of_vaporization, kJ/kmol, of the gases the degassing T101 draws off: `cheme chemistry
+#   props --source Thermo -p heat_of_vaporization --temperature 278.15` (phosgene 24.8, HCl 10.9,
+#   CO2 9.5 kJ/mol), standing for their unknown heats of desorption from the crude (D-006);
+#   minus phosgene's is R101's dose heat_of_solution and HCl's the retained share's dissolution
+#   in the heats of reaction (core ADR 0063, D-015).
+# - heat_of_vaporization, kJ/kmol, of benzyl alcohol, benzyl chloroformate and benzyl chloride at
+#   their normal boiling points: `cheme chemistry props --source Thermo -p heat_of_vaporization
+#   --temperature <Tb>` (48.56, 46.16, 41.38 kJ/mol); with the normal boiling point they give the
+#   vapour pressure by Clausius-Clapeyron for R101's bubble-point MTT at 50 kPa(a) (core ADR
+#   0069, hazard.mtt_from, D-016). They are non-volatile in the degassing T101 (no latent heat
+#   of theirs is used there).
+# The scrubber species (NaOH, NaCl, Na2CO3 dissolved) are molecular pseudo-components of the
+# aqueous liquor, an inventory basis, not a speciation (no property package of core covers it).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: benzyl_alcohol
+    Label: Benzyl alcohol
+    CASRegistryNumber: 100-51-6
+    MolecularFormula: C7H8O
+    MolecularWeight: {value: 108.140, unit: kg/kmol}
+    NormalBoilingPoint: {value: 478.45, unit: K}
+  - id: phosgene
+    Label: Phosgene
+    CASRegistryNumber: 75-44-5
+    MolecularFormula: CCl2O
+    MolecularWeight: {value: 98.915, unit: kg/kmol}
+    NormalBoilingPoint: {value: 280.65, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.15, unit: K}
+  - id: benzyl_chloroformate
+    Label: Benzyl chloroformate
+    CASRegistryNumber: 501-53-1
+    MolecularFormula: C8H7ClO2
+    MolecularWeight: {value: 170.592, unit: kg/kmol}
+    NormalBoilingPoint: {value: 425.15, unit: K}
+  - id: dibenzyl_carbonate
+    Label: Dibenzyl carbonate
+    CASRegistryNumber: 3459-92-5
+    MolecularFormula: C15H14O3
+    MolecularWeight: {value: 242.274, unit: kg/kmol}
+  - id: benzyl_chloride
+    Label: Benzyl chloride
+    CASRegistryNumber: 100-44-7
+    MolecularFormula: C7H7Cl
+    MolecularWeight: {value: 126.583, unit: kg/kmol}
+    NormalBoilingPoint: {value: 447.15, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: sodium_carbonate_dissolved
+    Label: Sodium carbonate (dissolved)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}

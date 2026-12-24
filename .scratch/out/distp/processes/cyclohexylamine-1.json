@@ -1,0 +1,222 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "20 kt/a cyclohexylamine (ASSUMED)",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "aniline",
+        "grade": null,
+        "inventory_key": "feed:ANI",
+        "note": "feed:ANI: aniline, 0.972 kg/kg product (e.g. from aniline-1)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2",
+        "note": "feed:H2: make-up hydrogen, 0.070 kg/kg product",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "cyclohexylamine",
+        "grade": null,
+        "inventory_key": "product:CHA",
+        "note": "Cyclohexylamine to storage, 2500 kg/h, 99.8 wt% with about 0.2 wt% ammonia (DWSIM)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "dicyclohexylamine",
+        "grade": null,
+        "inventory_key": "product:DCHA",
+        "note": "Dicyclohexylamine by-product, about 83 kg/h",
+        "role": "by-product"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "product:PURGE",
+        "note": "Purge gas of the hydrogen loop (hydrogen with 0.5 mol% ammonia and a little amine vapour), about 16 kg/h,",
+        "role": "waste"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "product:FG",
+        "note": "Flash gas FG of the let-down drum (hydrogen, ammonia, amine vapour), about 6 kg/h; to fuel gas or ammonia recovery",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Feed pump and gas compressors",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "HP steam (feed preheater) and MP steam (reboilers)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Liquid aniline and hydrogen (fresh and recycled) enter a fixed-bed hydrogenation reactor at\n230 C and 6 MPa. The effluent is cooled, the gas (mostly hydrogen) is split from the liquid and\nrecycled with a purge, and the liquid is let down to near-atmospheric pressure, flashed (the\ndissolved hydrogen and ammonia leave as flash gas) and sent to two shortcut columns: the first\ntakes cyclohexylamine (with a little ammonia) overhead, the second recycles unconverted aniline\nand takes dicyclohexylamine as bottoms.\n\nRoute, conditions and the product purity are from the article; conversion, selectivity, key\nsplits, reflux ratios and capacity are ASSUMED (DESIGN.md lists them). The flowsheet is\nsimulated in DWSIM (Peng-Robinson, the amines as user-defined compounds, D-011), and the stream\nvalues, duties and energy balance are DWSIM results, not validated. Unreviewed.\n",
+  "design_basis": {
+    "assumptions": [
+      "Reactor at 6 MPa and 230 C over a Raney-cobalt catalyst treated with CaO and Na2CO3: the article's example, with a cyclohexylamine yield above 96 % (D-004). Pressure read as absolute (the article does not say).",
+      "Per-pass aniline conversion 0.98 and selectivity 0.965 mol cyclohexylamine per mol aniline converted are ASSUMED; the overall yield of 0.965 is set to meet the article's >96 % (D-004).",
+      "Hydrogen to aniline 6 mol/mol at the reactor inlet (2 x stoichiometric) and a purge of 10 % of the separator gas are ASSUMED (D-005, D-006). The earlier assumption that 95 % of the ammonia formed leaves in the gas was wrong and is replaced by the DWSIM separator result, 0.5 mol% ammonia in the loop gas (D-014).",
+      "Cyclohexylamine column C-201: shortcut column at 110 kPa(a) with ASSUMED key specs and reflux 0.40 = 1.3 x the minimum 0.31. Aniline column C-202: rigorous, 16 stages, reflux ratio 0.5, bottoms 83 kg/h, 8 kPa(a) condenser and 12 kPa(a) reboiler (a 120 kPa(a) column needs 538 K, above the MP steam level); the earlier sharp 99.5 % aniline split no longer applies (D-007, D-011).",
+      "Duties (DWSIM, screening level, resting on fitted and estimated vapour pressures; D-011): reaction heat 1413 kW, preheater 571 kW, effluent cooler 551 kW, reboilers 558 + 6 kW, condensers 406 + 11 kW, power 83 kW. The simulated reaction heat agrees with the project's formation enthalpies within -2.9 kW (tolerance 13.9 kW, D-015).",
+      "Temperatures other than the reactor's, the column key specs and the utility levels are ASSUMED; no VLE of these mixtures is in the article (O-02)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Cyclohexylamine by liquid-phase hydrogenation of aniline over cobalt, hydrogen loop and two columns; 20 kt/a, concept",
+    "name": "Cyclohexylamine (aniline hydrogenation)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "compression",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "cyclohexylamine-1",
+  "issues": null,
+  "keywords": [
+    "cyclohexylamine",
+    "aniline hydrogenation",
+    "dicyclohexylamine",
+    "cobalt catalyst",
+    "amines"
+  ],
+  "lca": null,
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "93c351bf56bd01ae80ae25fb0d0055e7223320c1"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.1002/14356007.a02_001.pub3",
+      "title": "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, Sec. 5 Cycloalkylamines (Cyclohexylamine), pp. 20-21; Sec. 3.1 (alcohol amination) for context"
+    },
+    {
+      "title": "ChemE-as-Code/process-library#1438 (candidate issue: Cyclohexylamine, source the production route and process boundary)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1438"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/cyclohexylamine-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    }
+  ],
+  "summary": "Aniline hydrogenated with recycled hydrogen over a cobalt catalyst at 6 MPa and 230 C, the gas separated and recycled with a purge, the liquid distilled to cyclohexylamine, an aniline recycle and dicyclohexylamine. Concept from one encyclopedia article, mostly assumed values.",
+  "title": "Cyclohexylamine by aniline hydrogenation (20 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass and component balances on every block and step (cheme validate, cheme process streams) and a converged DWSIM simulation (Peng-Robinson, one package for the whole flowsheet; cyclohexylamine and dicyclohexylamine are user-defined compounds with estimated vapour pressures). Conversion, selectivity, column key splits and reflux ratios, pressures, temperatures and capacity are ASSUMED; stream values and duties are DWSIM results without validation. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

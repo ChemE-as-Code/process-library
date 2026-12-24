@@ -1,0 +1,124 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:1d4eb6f6dc1f087a297bbb80c72a219401b79d8bad6dd3fb51c8747f8d7095db
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Bayer process (D-001). The caustic aluminate liquor is carried as neutral molecules: NaOH
+# (free caustic) and NaAlO2 (sodium aluminate, i.e. NaAl(OH)4 less 2 H2O) in water. This is an
+# inventory basis, not a speciation: core does not speciate NaOH-NaAl(OH)4-H2O liquors (core's
+# electrolyte support covers aqueous NaCl only) and does not predict gibbsite solubility (D-006). Minerals are
+# separate solid components (phase: solid) from a normative mineralogy of the sourced bauxite
+# assay (D-003). Carbonate, oxalate, sulfate, chloride and organics of real liquors are not
+# carried (D-006). Molar masses from IUPAC 2021 standard atomic weights; CAS from PubChem.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: naoh
+    Label: Sodium hydroxide (dissolved free caustic; occluded soda in the hydrate)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: naalo2
+    Label: Sodium aluminate (dissolved; NaAl(OH)4 less 2 H2O)
+    CASRegistryNumber: 1302-42-7
+    MolecularFormula: NaAlO2
+    MolecularWeight: {value: 81.970, unit: kg/kmol}
+  - id: aloh3
+    Label: Gibbsite (aluminium trihydroxide; bauxite mineral and precipitated hydrate)
+    CASRegistryNumber: 14762-49-3
+    MolecularFormula: Al(OH)3
+    MolecularWeight: {value: 78.003, unit: kg/kmol}
+  - id: alooh
+    Label: Aluminium oxyhydroxide (diaspore and boehmite; not digested at 418 K)
+    CASRegistryNumber: 24623-77-6
+    MolecularFormula: AlO(OH)
+    MolecularWeight: {value: 59.988, unit: kg/kmol}
+  - id: kaol
+    Label: Kaolinite (reactive silica of the bauxite)
+    CASRegistryNumber: 1318-74-7
+    MolecularFormula: Al2Si2O5(OH)4
+    MolecularWeight: {value: 258.157, unit: kg/kmol}
+  - id: sio2
+    Label: Quartz (unreactive silica at 418 K)
+    CASRegistryNumber: 14808-60-7
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: hematite
+    Label: Hematite
+    CASRegistryNumber: 1317-60-8
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: feooh
+    Label: Goethite (including aluminian goethite)
+    CASRegistryNumber: 20344-49-4
+    MolecularFormula: FeO(OH)
+    MolecularWeight: {value: 88.851, unit: kg/kmol}
+  - id: tio2
+    Label: Titania (anatase and rutile; stands also for the minor oxides of the bauxite)
+    CASRegistryNumber: 13463-67-7
+    MolecularFormula: TiO2
+    MolecularWeight: {value: 79.865, unit: kg/kmol}
+  - id: dsp
+    Label: 'Desilication product, carried as hydroxysodalite'
+    MolecularFormula: Na8Al6Si6O24(OH)2
+    MolecularWeight: {value: 932.312, unit: kg/kmol}
+  - id: calcium_oxide_quicklime
+    Label: Calcium oxide (quicklime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: caoh2
+    Label: Calcium hydroxide (milk of lime solids)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: Ca(OH)2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: tca
+    Label: 'Tricalcium aluminate hexahydrate (hydrogarnet, katoite)'
+    CASRegistryNumber: 12042-78-3
+    MolecularFormula: Ca3Al2(OH)12
+    MolecularWeight: {value: 378.282, unit: kg/kmol}
+  - id: al2o3
+    Label: Aluminium oxide (smelter-grade alumina)
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.961, unit: kg/kmol}
+  - id: na2o
+    Label: Sodium oxide (soda bound in the alumina)
+    CASRegistryNumber: 1313-59-3
+    MolecularFormula: Na2O
+    MolecularWeight: {value: 61.979, unit: kg/kmol}
+  - id: methane_natural_gas
+    Label: Methane (natural gas)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: n2
+    Label: Nitrogen (with the argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}

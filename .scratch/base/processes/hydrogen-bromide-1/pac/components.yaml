@@ -1,0 +1,48 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:d16821b7e299ad9b6f0f801a95b9c70751758efc257d09d58c38471d7f0d490a
+#
+# The header of process/materials.yaml:
+# Components and templates of hydrogen-bromide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial (Poling 5th ed.,
+# 50-1000 K) as printed by `cheme chemistry thermo` (the `chemicals` package); used by the
+# reactors R101/R102 and their duties (D-005). Bromine enters as a liquid; its gas formation
+# enthalpy (30.88 kJ/mol) is its vaporisation enthalpy at 298.15 K (D-007). Hydrobromic acid is
+# an electrolyte solution: no package covers it (`cheme process methods`), so its
+# enthalpy and phase are not calculated by cheme (D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen_bromide
+    Label: Hydrogen bromide
+    CASRegistryNumber: 10035-10-6
+    MolecularFormula: HBr
+    MolecularWeight: {value: 80.912, unit: kg/kmol}
+    NormalBoilingPoint: {value: 206.35, unit: K}
+  - id: bromine
+    Label: Bromine
+    CASRegistryNumber: 7726-95-6
+    MolecularFormula: Br2
+    MolecularWeight: {value: 159.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 331.9, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.28, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

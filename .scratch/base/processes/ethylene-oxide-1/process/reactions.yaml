@@ -1,0 +1,54 @@
+# Reactions of ethylene-oxide-1 (DESIGN.md D-004, D-006). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics.
+#
+# R101 (the oxidation reactor) converts fixed fractions of the ethylene entering it: per pass
+# 9 % of the ethylene converts (BREF LVOC 2017, SRC-1, section 7.2.1.1.1: 8-10 % for the oxygen
+# process), 85 % of it to ethylene oxide (SRC-1: selectivity 75-90 % for the oxygen process;
+# the design value at the lower end of the 85-90 % that a modern high-selectivity silver
+# catalyst with a chlorinated moderator holds over its life, ASSUMED, D-004):
+#   fraction of the inlet ethylene to ethylene oxide = 0.09 x 0.85 = 0.0765
+#   fraction burnt to CO2 and water                  = 0.09 x 0.15 = 0.0135
+# The ethylene oxide formed is not burnt further in the model (its consecutive combustion is
+# lumped into the ethylene's selectivity), and the moderator's chemistry is not modelled.
+#
+# R201 (the absorbent loop) hydrolyses a small share of the dissolved ethylene oxide to
+# monoethylene glycol in the hot rich absorbent ahead of the stripper: 1 % of the ethylene oxide
+# entering, ASSUMED (D-006), which gives a glycol make of about 14 kg per t of ethylene oxide,
+# inside the 3 to 45 kg/t of glycol residue from EO recovery and purification that SRC-1 reports
+# (section 7.3.6.2). Diethylene glycol and heavier glycols are not modelled.
+#
+# Heats of reaction, negative = exothermic, J/mol: EOX and COMB as SRC-1 states them (section
+# 7.2.1.1.1, gas phase); R101's duty is written by `cheme process propagate` on the elements
+# basis from the ideal-gas data of process/materials.yaml, which give -105.24 and -1323.15
+# kJ/mol (materials header). HYD on the liquid basis at 298.15 K from the liquid formation
+# enthalpies packaged in `chemicals` 1.5.2 (CRC: ethylene oxide -78.0, ethylene glycol -460.0;
+# ATcT: water -285.825 kJ/mol): -460.0 + 78.0 + 285.825 = -96.2 kJ/mol (DESIGN.md SRC-5).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: EOX
+    title: Partial oxidation (epoxidation) of ethylene to ethylene oxide over silver
+    equation: C2H4 + 0.5 O2 -> C2H4O
+    stoichiometry: {C2H4: -1, O2: -0.5, EO: 1}
+    phase: vapor
+    catalyst: silver on alpha-alumina, promoted, with an organochlorine moderator (ethyl chloride) dosed into the cycle gas (SRC-1 section 7.2.2.1; SRC-2)
+    conversion: {key: C2H4, value: 0.0765, provenance: assumed, source: "D-004: per-pass ethylene conversion 0.09 x EO selectivity 0.85 (BREF LVOC 2017 section 7.2.1.1.1: 8-10 % and 75-90 % for the oxygen process), header"}
+    heat_of_reaction: {value: -105000, provenance: given, source: "BREF LVOC 2017 (JRC109279), section 7.2.1.1.1, p. 363: 105 kJ/mol released"}
+    sources: ["BREF LVOC 2017 (JRC109279), sections 7.2.1.1.1 and 7.2.2.1, pp. 363-366", "US 7 193 094 B2 (Shell, 2007), description and Example 1"]
+  - id: COMB
+    title: Total combustion of ethylene (side reaction in R-101)
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.0135, provenance: assumed, source: "D-004: the ethylene burnt per pass, 0.09 x (1 - 0.85), header"}
+    heat_of_reaction: {value: -1323000, provenance: given, source: "BREF LVOC 2017 (JRC109279), section 7.2.1.1.1, p. 363: 1323 kJ/mol released"}
+    sources: ["BREF LVOC 2017 (JRC109279), section 7.2.1.1.1, p. 363"]
+  - id: HYD
+    title: Hydrolysis of dissolved ethylene oxide to monoethylene glycol in the absorbent loop
+    equation: C2H4O + H2O -> HOCH2CH2OH
+    stoichiometry: {EO: -1, H2O: -1, MEG: 1}
+    phase: liquid
+    catalyst: none (slow at absorber temperature, faster in the hot stripper feed; SRC-1 section 7.2.2.2)
+    conversion: {key: EO, value: 0.01, provenance: assumed, source: "D-006: 1 % of the ethylene oxide entering R201, ASSUMED so that the glycol make (about 14 kg/t EO) lies inside SRC-1's 3-45 kg/t glycol residue (section 7.3.6.2)"}
+    heat_of_reaction: {value: -96200, temperature: 298.15, provenance: calculated, source: "header: liquid formation enthalpies of chemicals 1.5.2 (CRC, ATcT), DESIGN.md SRC-5"}
+    sources: ["BREF LVOC 2017 (JRC109279), sections 7.2.1.2.1, 7.2.2.2 and 7.3.6.2"]

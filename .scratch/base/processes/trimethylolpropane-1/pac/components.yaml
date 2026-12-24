@@ -1,0 +1,91 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:91ffc7262a7b2492d9bb8dfd19e200cae44555bae35d38f114577d724d3d986a
+#
+# The header of process/materials.yaml:
+# Components and templates of trimethylolpropane-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula; PubChem's computed values agree to the
+# second decimal), normal_boiling_point in K at 101.325 kPa as the `chemicals` 1.5.2 package gives
+# it (DESIGN.md SRC-9).
+#
+# liquid_heat_capacity, kJ/(kmol K), near 350 K, single values as `thermo` 0.6.1 gives them
+# (library ADR 0037; no table copied): water 75.6 and methanol 94.1 (HEOS fits), ethyl acetate
+# 185.7 (Zabransky), sodium hydroxide 87.5 (WEBBOOK_SHOMATE, the liquid), n-butanal 163.7
+# (CRCSTD, as 2-ethylhexanol-1 takes it); thermo packages no measured liquid value for
+# formaldehyde, formic acid, trimethylolpropane and ditrimethylolpropane: their Dadgostar-Shaw
+# estimates (52.0, 68.5, 273.6, 511.2) are used, ASSUMED in effect; sodium formate takes its
+# solid value 82.7 (CRCSTD) for the dissolved salt, ASSUMED. No property package of core covers
+# these aqueous salt solutions (DESIGN.md L-2).
+#
+# Modelling choices (DESIGN.md D-004, D-007):
+# - DTMP (ditrimethylolpropane) stands for all heavy by-products of the aldol and Cannizzaro step
+#   (ditrimethylolpropane, the linear and cyclic formals of TMP, coloured condensates): one
+#   defined compound with a consistent element balance. Its splits follow the heavies it
+#   stands for (the distillation residue), not its own estimated volatility.
+# - NAOH is the dissolved caustic; NAFO the dissolved (and, in the formate product, the
+#   crystalline) sodium formate. Ions and the formaldehyde's hydrates (methylene glycol and its
+#   oligomers in formalin) are not resolved: HCHO counts all formaldehyde as CH2O.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: n_butyraldehyde_butanal
+    Label: n-Butyraldehyde (butanal)
+    CASRegistryNumber: 123-72-8
+    MolecularFormula: C4H8O
+    MolecularWeight: {value: 72.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 347.95, unit: K}
+  - id: hcho
+    Label: 'Formaldehyde (as CH2O, hydrated in solution)'
+    CASRegistryNumber: 50-00-0
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+    NormalBoilingPoint: {value: 254.05, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: formic_acid
+    Label: Formic acid
+    CASRegistryNumber: 64-18-6
+    MolecularFormula: CH2O2
+    MolecularWeight: {value: 46.025, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.15, unit: K}
+  - id: sodium_formate
+    Label: Sodium formate
+    CASRegistryNumber: 141-53-7
+    MolecularFormula: CHNaO2
+    MolecularWeight: {value: 68.007, unit: kg/kmol}
+  - id: tmp
+    Label: 'Trimethylolpropane (2-ethyl-2-(hydroxymethyl)propane-1,3-diol)'
+    CASRegistryNumber: 77-99-6
+    MolecularFormula: C6H14O3
+    MolecularWeight: {value: 134.175, unit: kg/kmol}
+    NormalBoilingPoint: {value: 562.04, unit: K}
+  - id: dtmp
+    Label: Ditrimethylolpropane (stands for the heavies)
+    CASRegistryNumber: 23235-61-2
+    MolecularFormula: C12H26O5
+    MolecularWeight: {value: 250.335, unit: kg/kmol}
+    NormalBoilingPoint: {value: 488.15, unit: K}
+  - id: ethyl_acetate_extraction_solvent
+    Label: Ethyl acetate (extraction solvent)
+    CASRegistryNumber: 141-78-6
+    MolecularFormula: C4H8O2
+    MolecularWeight: {value: 88.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 350.25, unit: K}

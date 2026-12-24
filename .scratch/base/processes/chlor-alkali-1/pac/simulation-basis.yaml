@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:017935a43814143fe6992d25f3ff1da3923f86fa23a204d5f6a0c9bd52773c44
+# cheme-derived-from: process/flowsheet.yaml sha256:4378e4bdb666a6ef549447810138408bb16904c5e28bd7a98aa7e1473676bf7e
+# cheme-derived-from: process/materials.yaml sha256:5a8aab8ae40812bfe0d4020aff35f096cc06e7417daf97d25d231d7a5627801a
+#
+# The header of process/simulation.yaml:
+# Simulation specs of chlor-alkali-1 (`cheme schema process-simulation`). The flowsheet is not
+# solved in DWSIM: no property package covers NaCl/NaOH electrolytes and solids
+# (DESIGN.md D-006). Only the heat boundary of the brine treatment steps is declared here: their
+# precipitation and neutralisation heats are small and stay in the brine (adiabatic, D-005).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 12 500 kg/h dry Cl2 at the gate, 8000 h/a, cells at 6.0 kA/m2 and 3.0 V (D-002, D-004)'
+    default: true
+
+specs:
+  R101: {}
+  X201: {}
+  R202: {}
+  R402: {}

@@ -1,0 +1,24 @@
+# e-methane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-011): the hydrogen to hydrogen-pem-electrolysis-1 (PEM water
+# electrolysis on onshore wind), the CO2 to carbon-capture-1's dense-phase product, the
+# electricity to the library default, the condensate to the shared wastewater entry by mass.
+# The shared `hydrogen` entry and hydrogen-1 (steam methane reforming) are the wrong supply for
+# an e-fuel and are not used.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:H2":
+    dataset: {path: processes/hydrogen-pem-electrolysis-1/lca/dataset.yaml, product: "product:H2"}
+    regional: {fixed: "route: an e-fuel takes electrolytic hydrogen on renewable power, not the hydrogen market's mix"}
+    source: >-
+      Electrolytic hydrogen from the Atlas producer hydrogen-pem-electrolysis-1: PEM water
+      electrolysis on onshore wind under a power purchase agreement, dry, about 5 ppm O2, delivered
+      at 3000 kPa(a) and taken here at that pressure, let down to 1530 kPa(a) through a control
+      valve (its energy not recovered, no compressor), kg for kg (D-003, D-011, D-012). hydrogen-1 (SMR) and the shared merchant hydrogen
+      are the wrong supply for an e-fuel.
+  "feed:CO2": {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, source: "the Atlas producer carbon-capture-1, dense-phase CO2 99.95 mol% at 15.3 MPa (grade carbon-dioxide/dense-153bara-99.95), let down to 1.53 MPa(a) in E-100 with heat from the thermal oil (D-003); kg for kg, its 500 ppm water counted with the CO2"}
+  "feed:POWER": {use: electricity, source: "the library default (medium voltage, the site country's grid): the balance of plant (W2), the electric preheater (W3) and the injection compressor (W4), D-006, D-008"}
+  "product:COND": {use: wastewater, source: "process condensate (reaction water) to treatment by mass, as the shared unit proxy converts it (1 m3 = 1000 kg), D-007"}

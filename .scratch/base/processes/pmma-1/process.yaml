@@ -1,0 +1,108 @@
+# Process Atlas manifest of pmma-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: pmma-1
+title: PMMA moulding compound by continuous bulk copolymerisation of methyl methacrylate (60 kt/a, concept)
+summary: >-
+  PMMA moulding compound: methyl methacrylate with 5 wt% methyl acrylate polymerised in bulk in two
+  stirred reactors to 65 %, devolatilised in a twin-screw extruder, the monomer condensed (DWSIM)
+  and recycled, the melt pelletised. Concept stage, 1.020 kg of monomer per kg of pellets.
+description: |
+  Fresh methyl methacrylate (MMA, from methyl-methacrylate-1) and 5 wt% methyl acrylate (MA) are
+  mixed with the recovered monomer and fed, with di-tert-butyl peroxide and n-dodecyl mercaptan
+  (0.003 and 0.3 parts per 100 of monomer, ASSUMED after the patents), to a first stirred reactor
+  at 423 K, liquid-full at 500 kPa(a), that takes the monomer to 45 wt% polymer, and a second at
+  443 K and 700 kPa(a) to 65 wt% (the two stages of US 3,968,059 A). Oil coils carry the heat of
+  polymerisation (57.8 kJ/mol of MMA) to cooling water. The solution is heated to 523 K on hot oil
+  and devolatilised in a twin-screw extruder at 21 kPa(a) (523 K) and 8 kPa(a) (543 K); 99.4 % of
+  the monomer leaves with the vapours, about 0.3 wt% stays in the pellets (US 5,637,662 A: below
+  0.3 %). The second vent's vapour is raised to 21 kPa(a) by a booster, the vapours are condensed
+  on cooling water and recycled, 3.7 % of the condensate (2 wt% of the pellets, the figure of US
+  3,968,059 A) is purged to the site's thermal oxidiser to hold the impurities and dimers down, and
+  the melt is strand-pelletised, cooled in a water bath and dried. 0.969 kg of MMA and 0.051 kg
+  of MA per kg of pellets, 98 % of the monomer to product.
+
+  The flowsheet is solved by cheme-as-code's propagation: two design specifications (60 kt/a of
+  pellets; a purge of 2 wt% of the pellets) set the fresh monomer and the purge fraction, the
+  recycle is converged at a tear stream and the two conversion reactors write their duties.
+  DWSIM (Peng-Robinson, a recorded substitute, with ethyl acetate standing for methyl acrylate,
+  which its database lacks) solves the monomer recovery: the vacuum booster, the condenser and the
+  receiver; the polymer sections are outside it (no polymer-solution model) and keep their propagated
+  values, with the heats of the preheater and the strand bath from scripts/pmma_balance.py. No
+  polymerisation kinetics: the reactors are conversion steps, so the gel effect and the thermal
+  runaway of the continuous reactors are screened by hand. See DESIGN.md for every assumption.
+families: [polymers]
+keywords: [PMMA, poly(methyl methacrylate), acrylic, moulding compound, methyl methacrylate, methyl acrylate, bulk polymerisation, mass polymerisation, devolatilising extruder, vacuum devolatilisation, monomer recovery, recycle, strand pelletising, DWSIM, thermoplastics]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, flash, condensation, heat-exchange, compression]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. Capacity, conversions, recoveries,
+# heat capacities and powers are assumed inside the patents' ranges (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams: 3 blocks and 13 steps within tolerance). cheme process propagate solves the fresh
+    MMA (7268.3 kg/h) and the purge fraction (0.0375) from two design specifications (60 kt/a of
+    pellets in 8000 h; a purge of 2 wt% of the pellets), converges the recycle at the tear S2 and
+    writes the reactors' duties (conversion steps with 57.8 kJ/mol of MMA and 78.2 kJ/mol of MA and
+    constant liquid heat capacities: R-101 183 kW, R-102 348 kW to cooling water);
+    scripts/pmma_balance.py re-solves the mass balance independently (same flows) and gives the
+    reactor feed's temperature and the duties of the preheater and extruder barrel (506 kW, hot
+    oil) and the strand bath (1027 kW); DWSIM 9.0.5 (Peng-Robinson) solves the monomer recovery:
+    the vacuum booster (7.5 kW), the condenser (759 kW, the script's ideal-gas path gives 784 kW)
+    and the receiver, whose vapour is nil at 313 K and 21 kPa(a), so the 0.02 % vent is an ASSUMED
+    allowance. The conversions per pass (0.45 and 0.364, 0.65 overall, the two stages of US 3,968,059 A),
+    the vents' recoveries, the polymer's heat capacity and the electric powers are ASSUMED; no
+    rate law, no molar-mass distribution, no polymer-solution phase equilibrium, no oligomer
+    knock-out (core limits L-1 to L-4). Monomer 1.020 kg per kg of pellets; energy 0.70 GJ/t (power
+    0.455, hot oil 0.243), no open reference found. Thermal runaway of the continuous reactors screened by hand:
+    adiabatic rises of 171 K (R-101's content) and 109 K (R-102's outlet) if the remaining monomer
+    polymerised (D-010). Preliminary gate-to-gate LCI, one product; the MMA linked to
+    methyl-methacrylate-1, the methyl acrylate to acrylate-esters-1 (its methyl case), the
+    hot oil's heat to heat from natural gas, the initiator and
+    chain transfer agent to a generic organic chemical (ASSUMED). cheme maturity reaches no
+    level (assumed conversions and separations); the claim `maturity: concept` is the lowest
+    value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: methyl-methacrylate, role: feedstock, inventory_key: "feed:SM", note: "Methyl methacrylate from methyl-methacrylate-1 (pure, stabilised), 0.969 kg/kg pellets"}
+    - {chemical: methyl-acrylate, role: feedstock, inventory_key: "feed:SC", note: "Methyl acrylate comonomer, 5 wt% of the fresh monomer, 0.051 kg/kg pellets (linked to acrylate-esters-1, its methyl case)"}
+    - {chemical: di-tert-butyl-peroxide, role: feedstock, inventory_key: "consumable:di-tert-butyl-peroxide", note: "Radical initiator, 0.003 parts per 100 of monomer, 0.031 g/kg pellets, ASSUMED (lca/lca.yaml consumable)"}
+    - {chemical: n-dodecyl-mercaptan, role: feedstock, inventory_key: "consumable:n-dodecyl-mercaptan", note: "Chain transfer agent, 0.3 parts per 100 of monomer, 3.1 g/kg pellets, ASSUMED (lca/lca.yaml consumable)"}
+  outputs:
+    - {chemical: polymethyl-methacrylate, role: main-product, inventory_key: "product:PELLETS", note: "PMMA moulding compound pellets (95 wt% MMA / 5 wt% MA units) with about 0.3 wt% residual monomer, 7.5 t/h"}
+    - {chemical: methyl-methacrylate, role: waste, inventory_key: "product:PURGE", note: "Recycle purge, 20 g/kg (95 wt% MMA, 5 wt% MA), to the site's thermal oxidiser"}
+    - {chemical: methyl-methacrylate, role: waste, inventory_key: "product:VENT", note: "Vacuum vent, 0.11 g/kg of MMA and MA with the leak air, to the thermal oxidiser"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.126 kWh/kg: agitators, vacuum booster (DWSIM) and pumps, devolatilising extruder and melt pump, pelletiser, dryer and conveying (ASSUMED powers)"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOTOIL", note: "0.067 kWh/kg of heat from a natural-gas-fired hot-oil heater to the preheater and the extruder barrel, counted as heat absorbed"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.309 kWh/kg removed by cooling water: the reactors' oil loops (core's conversion duties), the vapour condenser (DWSIM), the strand bath"}
+basis:
+  capacity: "60 kt/a PMMA moulding compound pellets in 8000 h (7.5 t/h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU petrochemical site integrated with an MMA plant, with a thermal oxidiser (not chosen)
+references:
+  - {title: "Shimada, K. et al. (Mitsubishi Rayon, priority 1974) US 3,968,059 A: Process for producing methyl methacrylate polymers (two stirred reactors at 150 and 170 C to 45 and 65 wt% polymer, 88/12 MMA/MA, t-butyl mercaptan, di-tert-butyl peroxide, devolatilising extruder with vents at 160 and 60 mmHg and 250 to 270 C, recycle of the volatiles with oligomer removal and a purge of about 2 wt% of the polymer)", url: "https://patents.google.com/patent/US3968059A/en"}
+  - {title: "Relvini, P.; Airaghi, F. (Atochem Industriale, priority 1990) US 5,637,662 A: Process for the continuous bulk production of acrylic polymers (MMA with up to 25 wt% of another alkyl (meth)acrylate, 120 to 160 C, dodecanethiol 0.1 to 1 wt%, peroxide 0.001 to 0.1 wt%, devolatiliser 200 to 250 C, residual volatiles below 0.3 %, volatiles condensed and recycled)", url: "https://patents.google.com/patent/US5637662A/en"}
+  - {title: "Dubois, J.-L.; Croizy, J.-F. (Arkema, priority 2008) US 9,938,225 B2: Biomass-derived methyl methacrylate (Example 6: continuous bulk polymerisation of MMA at 160 C with 0.38 % n-dodecyl mercaptan to about 50 mol% conversion, degassing extruder, 99.5 % PMMA with 0.5 % residual monomer)", url: "https://patents.google.com/patent/US9938225B2/en"}
+  - {title: "NIST Journal of Research 44 (1950) 221, Heats of polymerization: a summary of published values and their relation to structure (methyl acrylate about 18.7 kcal/mol)", url: "https://nvlpubs.nist.gov/nistpubs/jres/44/jresv44n3p221_A1b.pdf"}
+  - {title: "Kinetics and temperature evolution during the bulk polymerization of methyl methacrylate for vacuum-assisted resin transfer molding, Composites Part A (2017) (heat of polymerisation of MMA about 57.8 kJ/mol)", url: "https://www.sciencedirect.com/science/article/abs/pii/S1359835X17303809"}
+  - {title: "arXiv 1311.5448, Presence of two maxima in the isothermal free-radical polymerization rate of isobornyl methacrylate retarded by oxygen (DSC heat of methacrylate polymerisation 54.2 +/- 2.7 kJ/mol)", url: "https://arxiv.org/pdf/1311.5448"}
+  - {title: "Wikipedia, Poly(methyl methacrylate) (CAS 9011-14-7; density 1.17 to 1.20 g/cm3, glass transition about 105 C)", url: "https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)"}
+  - {title: "PubChem CIDs 6658 (methyl methacrylate), 7294 (methyl acrylate), 8033 (di-tert-butyl peroxide), 8195 (1-dodecanethiol) (identities, hazards)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/pmma-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -1,0 +1,131 @@
+{
+  "caveats": [
+    "No background data is included: link the database to the ecoinvent (or other) databases you are licensed for; background activities are referenced by name, reference product, unit and location only.",
+    "The datasets are screening level (concept-stage flows and duties, about +/-30 %); check each process's maturity and review status before use.",
+    "Screening proxies (code proxy:*) stand in where a dataset counts a flow in a unit the background has no activity for; their amounts are assumptions (see lci/mappings.yaml).",
+    "Atmospheric pass-through emissions and the ambient air intake are not exported (curated decision in lci/mappings.yaml).",
+    "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their distances and losses are ASSUMED screening values (datapackage.json markets, docs/markets.md).",
+    "Background names (lci/mappings.yaml): unchecked, not checked against a licensed background yet (scripts/check_mappings.py) (datapackage.json brightway.background_check).",
+    "asu-1: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers."
+  ],
+  "database": "cheme-as-code-atlas-0.1.0",
+  "estimated": [],
+  "estimates": {},
+  "files": [
+    {
+      "bytes": 44209,
+      "format": "bw2io ExcelImporter workbook",
+      "format_version": "bw2io 0.9 Excel layout",
+      "name": "cheme-as-code-atlas-0.1.0.xlsx",
+      "path": "lci/cheme-as-code-atlas-0.1.0.xlsx",
+      "sha256": "3c717c310cadce79e0f1effebeb7535ce09915cde4a430d505e2e02df0ae2b48"
+    },
+    {
+      "bytes": 38561,
+      "format": "openLCA JSON-LD (olca-schema)",
+      "format_version": "2",
+      "name": "cheme-as-code-atlas-0.1.0-olca-jsonld.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-olca-jsonld.zip",
+      "sha256": "9234cf279e659240dbd13b1c20a2d6fa4dee7af8626c04593afbdec7ee325dd2"
+    },
+    {
+      "bytes": 122271,
+      "format": "Brightway 2.5 multifunctional database (JSON, for the multifunctional package)",
+      "format_version": "cheme-as-code/lci-multifunctional/v1",
+      "name": "cheme-as-code-atlas-0.1.0-multifunctional.json",
+      "path": "lci/cheme-as-code-atlas-0.1.0-multifunctional.json",
+      "sha256": "e1ad671c2067736e0a709569bcf8f1a91808d2fe0c8b220a4ad73863f4cad487"
+    },
+    {
+      "bytes": 51360,
+      "format": "EcoSpold 2 (ecoSpold02)",
+      "format_version": "ecoSpold02 (EcoSpold 2.0 data format), single-output unit processes",
+      "name": "cheme-as-code-atlas-0.1.0-ecospold2.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-ecospold2.zip",
+      "sha256": "4494241e3372c73820b37678b525cd83f4d6fcc5caba4d9d2bf1160d031b4ed5"
+    },
+    {
+      "bytes": 159382,
+      "format": "Atlas LCI datapackage",
+      "format_version": "cheme-as-code/lci-datapackage/v1",
+      "name": "datapackage.json",
+      "path": "lci/datapackage.json",
+      "sha256": "71be22e6c407180484024378693b0583506b43d4e077e5f5cab433a22f3509fc"
+    },
+    {
+      "bytes": 265,
+      "format": "Atlas benchmark report",
+      "format_version": "cheme-as-code/benchmark-report/v1",
+      "name": "benchmarks.json",
+      "path": "lci/benchmarks.json",
+      "sha256": "5a30f4f1551aea9483c9c27293125170526971b6c2ba17ffd06e9e6cc7ce4ede"
+    },
+    {
+      "bytes": 194,
+      "format": "Atlas LCI mapping gaps",
+      "format_version": "cheme-as-code/lci-gaps/v1",
+      "name": "gaps.json",
+      "path": "lci/gaps.json",
+      "sha256": "e37a99d576d382923b0c6c2b2ade3db881169f043781853b446bbb0f0b1ee672"
+    }
+  ],
+  "gaps": {},
+  "library_commit": "fixture",
+  "markets": [
+    {
+      "code": "market:oxygen/gox-30barg-99.5:RER",
+      "location": "RER",
+      "name": "market for oxygen, gaseous, >= 99.5 mol%, 30 barg",
+      "reference_product": "Oxygen, gaseous, >= 99.5 mol%, 30 barg",
+      "unit": "kilogram"
+    },
+    {
+      "code": "market:oxygen/lox:RER",
+      "location": "RER",
+      "name": "market for oxygen, liquid",
+      "reference_product": "Oxygen, liquid",
+      "unit": "kilogram"
+    }
+  ],
+  "methodology_version": "1.1.0",
+  "preliminary": [],
+  "processes": {
+    "asu-1": [
+      {
+        "code": "asu-1:asu-1-500-t-d-gox:product:GOXP",
+        "name": "Cryogenic air separation unit (500 t/d GOX)",
+        "reference_product": "Oxygen, gaseous, >= 99.5 mol%, 30 barg",
+        "unit": "kilogram"
+      },
+      {
+        "code": "asu-1:asu-1-500-t-d-gox:product:GANP",
+        "name": "Cryogenic air separation unit (500 t/d GOX)",
+        "reference_product": "Nitrogen, gaseous, <= 10 ppm O2, 8 barg",
+        "unit": "kilogram"
+      },
+      {
+        "code": "asu-1:asu-1-500-t-d-gox:product:LOX",
+        "name": "Cryogenic air separation unit (500 t/d GOX)",
+        "reference_product": "Oxygen, liquid",
+        "unit": "kilogram"
+      },
+      {
+        "code": "asu-1:asu-1-500-t-d-gox:product:LIN",
+        "name": "Cryogenic air separation unit (500 t/d GOX)",
+        "reference_product": "Nitrogen, liquid",
+        "unit": "kilogram"
+      }
+    ],
+    "fixture-lin-user": [
+      {
+        "code": "fixture-lin-user:fixture-lin-user-inerting:product:INERTING",
+        "name": "Fixture: tank inerting with liquid nitrogen",
+        "reference_product": "Inerting gas service",
+        "unit": "kilogram"
+      }
+    ]
+  },
+  "schema": "cheme-as-code/lci-index/v1",
+  "system_model": "cutoff",
+  "version": "0.1.0"
+}

@@ -1,0 +1,31 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:ETH,Polymer-grade ethylene (ethylene-1),operation,input,material,35588.2,kg/h,0.949021,kg,calculated,"missing: linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, kg for kg",S1
+feed:C6E,"1-Hexene (comonomer, linear-alpha-olefins-1)",operation,input,material,2282,kg/h,0.0608535,kg,assumed,"missing: linked to processes/linear-alpha-olefins-1 (lca/mappings.yaml), its product C6; connect to: 1-hexene from ethylene oligomerisation, per kg",S18
+feed:H2F,Hydrogen (chain-transfer agent),operation,input,material,5.532,kg/h,0.00014752,kg,assumed,"missing: linked to the shared hydrogen background (lca/mappings.yaml, atlas: false): the supplier is not chosen",S3
+feed:IC5F,Isopentane (induced condensing agent make-up),operation,input,material,49.5142,kg/h,0.00132038,kg,assumed,"missing: linked in the Atlas LCI to the shared isobutane entry as a proxy (lca/mappings.yaml, D-010): no library process makes isopentane; connect to: isopentane from a natural gas liquids or refinery C5 split, per kg",S19
+feed:N2F,"Nitrogen (cycle gas make-up, purge bin)",operation,input,material,732.843,kg/h,0.0195425,kg,assumed,missing: linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen per kg; connect to: nitrogen from an air separation unit,S4 S23
+feed:DMW,"Demineralised water, pellet water make-up",operation,input,material,3736.76,kg/h,0.0996472,kg,assumed,"missing: linked to processes/demineralised-water-1 (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg",S35
+feed:AIR,"Air (silo degassing, flare)",operation,input,material,15890.5,kg/h,0.423749,kg,assumed,free,S39 S43
+feed:POWER,Electric power,operation,input,energy,9290.36,kWh/h,0.247744,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country",P1 P2 P3 P4 P5 P6 P7 P8 P9
+product:PE,LLDPE pellets to the product silos,operation,output,material,37499.9,kg/h,1,kg,calculated,coproduct,S40
+product:WW,Pellet water blowdown to wastewater treatment,operation,output,material,3736.76,kg/h,0.0996472,kg,calculated,"missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg (processes/utility-wwtp)",S38
+product:PWASTE,"Polymer waste (lumps, purges, fines) to incineration",operation,output,material,75.1502,kg/h,0.00200401,kg,calculated,"missing: linked in the Atlas LCI to the shared incineration entry (lca/mappings.yaml); connect to: treatment of waste polyethylene by incineration, per kg",S37
+product:SVENT,Silo and pellet dryer air to atmosphere,operation,output,material,7498.84,kg/h,0.19997,kg,calculated,emission,S41
+product:FLUE,Flare flue gas to atmosphere,operation,output,material,9474.64,kg/h,0.252658,kg,calculated,emission,S45
+product:CW,Cooling water return,operation,output,energy,45206.5,kWh/h,1.20551,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q1 Q2 Q3 Q5
+product:CHL,Chilled glycol return,operation,output,energy,58.0342,kWh/h,0.00154758,kWh,calculated,free,Q4
+emission:C2H4,C2H4 to the environment,operation,output,emission,4.6644,kg/h,0.000124384,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S41 S45
+emission:C2H6,C2H6 to the environment,operation,output,emission,0.760001,kg/h,2.02667e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S41 S45
+emission:C6H12,C6H12 to the environment,operation,output,emission,18.5157,kg/h,0.000493752,kg,calculated,"elementary:air, fossil",S41 S45
+emission:CO2,CO2 to the environment,operation,output,emission,981.357,kg/h,0.0261696,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S41 S45
+emission:H2,H2 to the environment,operation,output,emission,0.0376882,kg/h,1.00502e-06,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S41 S45
+emission:H2O,H2O to the environment,operation,output,emission,450.936,kg/h,0.012025,kg,calculated,free,S41 S45
+emission:HEND,HEND to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: not a flow: 0 kg in the vents (template component),S41 S45
+emission:IC5,IC5 to the environment,operation,output,emission,7.83459,kg/h,0.000208923,kg,calculated,"elementary:air, fossil",S41 S45
+emission:N2,N2 to the environment,operation,output,emission,12922.3,kg/h,0.344596,kg,calculated,free,S41 S45
+emission:O2,O2 to the environment,operation,output,emission,2587.05,kg/h,0.0689882,kg,calculated,free,S41 S45
+emission:PEU,PEU to the environment,operation,output,emission,0.412499,kg/h,1.1e-05,kg,estimated,"missing: polymer dust of the silos, conveying and dryer: 0 kg in the vents (S41, S45), estimated (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml",S41 S45 emission_estimates.polymer-dust product:PE
+emission:PHU,PHU to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: not a flow: 0 kg in the vents (template component),S41 S45
+consumable:zn-catalyst,Ziegler-Natta catalyst (titanium on a magnesium chloride and silica support),operation,input,material,108.75,kg/h,0.00290001,kg,assumed,"missing: no background chosen (D-010): supported titanium catalyst, per kg; it stays in the polymer",
+consumable:teal,Cocatalyst triethylaluminium (in hydrocarbon solution),operation,input,material,7.5,kg/h,0.000200001,kg,assumed,"missing: no background chosen (D-010): triethylaluminium, per kg; it ends as aluminium residues in the polymer",
+consumable:additives,"Stabilisers and acid scavenger (phenolic and phosphite antioxidants, calcium stearate) dosed at the extruder",operation,input,material,56.25,kg/h,0.0015,kg,assumed,"missing: no background chosen (D-010): antioxidants and calcium stearate, per kg; they stay in the pellets",

@@ -1,0 +1,48 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8580c6829a89d1ff7b36b329a2731e4d8dd183366283fa5791eeefceac611cb7
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 75-65-0 115-11-7 106-98-9 7732-18-5
+# --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT and CRC formation
+# enthalpies, CRC, NIST WebBook and Yaws entropies, heat capacities fitted to thermo's TRC
+# ideal-gas correlations, HEOS and IUPAC critical constants), single values with the package
+# named (library ADR 0037; DESIGN.md SRC-6). Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 320 K, the middle of
+# the reactor train's 311-343 K (ZABRANSKY_SPLINE_C for tert-butanol, HEOS_FIT for the others);
+# core uses it for the sensible heat of the conversion step R101 on the liquid basis (DESIGN.md
+# D-008).
+# B1 is 1-butene, which stands for every inert C4 of the raffinate (n-butane, isobutane, the
+# n-butenes), as mtbe-1 models its raffinate (DESIGN.md D-003).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: isobutene_2_methylpropene
+    Label: Isobutene (2-methylpropene)
+    CASRegistryNumber: 115-11-7
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.15, unit: K}
+  - id: b1
+    Label: 1-Butene (the inert C4 of the raffinate)
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.84, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: tert_butanol_2_methylpropan_2_ol
+    Label: tert-Butanol (2-methylpropan-2-ol)
+    CASRegistryNumber: 75-65-0
+    MolecularFormula: C4H10O
+    MolecularWeight: {value: 74.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 355.45, unit: K}

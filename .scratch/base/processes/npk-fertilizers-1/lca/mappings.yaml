@@ -1,0 +1,48 @@
+# npk-fertilizers-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>) of lca/dataset.yaml, generated from the flowsheet (DESIGN.md D-012).
+#
+# Linked: the 60 wt% nitric acid to nitric-acid-1, the liquid ammonia to ammonia-1, the potash to
+# potassium-chloride-1, the MP steam as heat, the natural gas (by mass, burnt in the plant's air
+# heater) and the process water to the shared entries. Electricity, cooling water and the effluent
+# are linked by the shared lci/mappings.yaml. Reported gaps, none guessed: phosphate rock and the
+# dolomite filler (no producer, no shared entry), the CO2 (below) and the fertiliser dust to air
+# (no particulate identity). The co-products (AN solution, lime) are not mapped: they share the
+# burden by the study's allocation and never link to a supply (ADR 0042).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HNA": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this plant takes (D-004)"}
+  "feed:NH3L": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K), kg for kg; evaporated here in the CNTH crystallisers' coils (D-005); the nitrophosphate route is usually integrated with an ammonia plant (LVIC-AAF BREF 7.2.2)", regional: {fixed: "integration: the nitrophosphate route is usually integrated with an ammonia plant (LVIC-AAF BREF 7.2.2)"}}
+  "feed:KCLF": {dataset: {path: processes/potassium-chloride-1/lca/dataset.yaml, product: "product:KCLP"}, source: "the Atlas producer potassium-chloride-1, dried muriate of potash (99.07 wt% KCl), kg for kg, the composition the flowsheet takes for S50 (D-009)"}
+  "feed:STM": {use: steam-heat, source: "MP steam 900 kPa(a), saturated, to the AN evaporator E-301 (Q05), counted as the heat it delivers (kWh), D-008"}
+  "feed:NG":
+    use: natural-gas
+    atlas: false
+    source: "Pipeline natural gas by mass, taken as methane, burnt in the spherodiser's air heater H-501 (its CO2 is the stack's emission): the shared background entry; the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as styrene-1)."
+  "feed:WAT": {use: water, chemical: water, source: "process make-up water to the sand wash, the scrubbers and the lime wash, by mass (D-004, D-006, D-007, D-010)"}
+  "feed:CO2F":
+    atlas: false
+    source: "CO2 from an ammonia plant's CO2 removal at about 150 kPa(a). ammonia-1 vents its CO2 (product:CO2V is an emission) and has no conditioned CO2 product; carbon-capture-1 delivers dense-phase CO2 at 15.3 MPa, another grade. Under the co2-cutoff rule only the conditioning would carry burden. Left a gap until such a dataset exists."
+  # Wave 8A (ADR 0055, #309): the dataset states no particle size (and mostly no compartment); each dust key names
+  # the elementary-flow entry of lci/mappings.yaml biosphere that splits it by a cited AP-42 size distribution.
+  "emission:AN":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:CAF2":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:DCP":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:DOL":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:GANG":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:MAP":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."
+  "emission:NACL":
+    biosphere: "dust.npk-granulation-wet-scrubber"
+    source: "part of the fertiliser dust to air after the scrubbers: the digester off-gas S17, S30 and the scrubbed gases to the stack S60, 6.6 kg/h in all (D-010)."

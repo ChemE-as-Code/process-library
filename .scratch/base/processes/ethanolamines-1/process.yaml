@@ -1,0 +1,95 @@
+# Process Atlas manifest of ethanolamines-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethanolamines-1
+title: Ethanolamines (MEA, DEA, TEA) from ethylene oxide and aqueous ammonia (100 kt/a)
+summary: >-
+  Ethylene oxide and 87 wt% aqueous ammonia (7.6 mol/mol) react in a cooled liquid-full tube to
+  52.6/33.9/13.5 wt% MEA/DEA/TEA; ammonia and water are recovered and recycled, and vacuum
+  columns give the three amines. Concept stage, 100 kt/a, loops solved by core, preliminary LCI
+  with mass allocation.
+description: |
+  Ethylene oxide reacts with ammonia and, in series, with the ethanolamines already formed:
+  EO + NH3 -> MEA, EO + MEA -> DEA, EO + DEA -> TEA. Water promotes the uncatalysed reaction,
+  and an excess of ammonia steers the split towards MEA. The reactor feed and the split are
+  those of BASF's US 5 545 757 A: ammonia as an 87 wt% solution in water, 7.6 mol ammonia per
+  mol of ethylene oxide fed at one point, giving 52.6 wt% MEA, 33.9 wt% DEA and 13.5 wt% TEA.
+  R-101 is a liquid-full tube at 9000 kPa(a) with a cooling-water jacket, 319 K in and 413 K
+  out; the ethylene oxide is converted completely. A consecutive-reaction model fitted to that
+  split predicts 58.3 wt% MEA at 9.6 mol/mol, against the patent's 58.7 wt% there.
+
+  The ammonia (26 t/h) is distilled off in a column at 1800 kPa(a), condensed with cooling
+  water and recycled; the rest is stripped at 450 kPa(a) (US 9 120 720 B2) and the vapour is
+  recompressed into the column. The water is distilled off at 20 kPa(a) and recycled. Vacuum
+  columns give MEA (99.7 wt%), DEA (99.5 wt%) and TEA (99.2 wt%) and a residue of 2 % of the
+  TEA, which stands for the heavy ends. Core solves the material balance with three tears and
+  two design specifications (the ratio and the ammonia strength); R-101's duty comes from the
+  liquid heats of reaction (core ADR 0059); the other duties come from scripts/balance.py.
+  Per kg of ethanolamines: 0.785 kg ethylene oxide, 0.218 kg ammonia, 0.80 kWh MP and 0.34 kWh
+  HP steam, 1.81 kWh to cooling water, 0.073 kWh electricity. MEA, DEA and TEA are co-products,
+  allocated by mass. See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [ethanolamines, monoethanolamine, MEA, diethanolamine, DEA, triethanolamine, TEA, ethylene oxide, ammonia, aqueous ammonia, tubular reactor, consecutive reactions, product split, ammonia recovery, ammonia recycle, vapour recompression, vacuum distillation, CO2 capture solvent, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the vent, the temperatures and the duties' basis are assumed; the reactor feed and the amine
+# split from the patent (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 11 steps within tolerance). cheme process propagate
+    solves the fresh ammonia and the make-up water with two design specifications (7.6 mol
+    ammonia per mol of ethylene oxide at the reactor inlet and 87 wt% ammonia in the aqueous
+    ammonia, both from US 5 545 757 A) together with three tear streams (the recycle ammonia S9,
+    the recompressed stripper overhead S12, the recycle water S14), the conversion step R101
+    given by its selectivities (BASF's 52.6/33.9/13.5 wt% split at that ratio) and six
+    component separators with ASSUMED splits; the column temperatures of the water and amine
+    columns are bubble points from thermo's vapour pressures with Raoult's law, the ammonia
+    column's bottoms temperature is ASSUMED. Propagate writes R101's duty on Hess's path from
+    the liquid heats of reaction (chemicals 1.5.2 and thermo 0.6.1 formation enthalpies and
+    heats of vaporization). scripts/balance.py gives every other duty and power on a constant
+    liquid heat capacity and latent heat basis (no property package of core covers ammonia,
+    water and the ethanolamines). Preliminary gate-to-gate LCI: ammonia linked to ammonia-1,
+    ethylene oxide linked to ethylene-oxide-1 (#670), the steam as heat. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: ethylene-oxide, role: feedstock, inventory_key: "feed:EOF", note: "High-purity ethylene oxide (ethylene-oxide-1), 0.785 kg per kg of ethanolamines"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Anhydrous liquid ammonia (ammonia-1), 0.218 kg per kg of ethanolamines"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised make-up water, the water that leaves with the MEA, 0.69 g per kg"}
+  outputs:
+    - {chemical: ethanolamine, role: main-product, inventory_key: "product:MEAP", note: "Monoethanolamine 99.7 wt% (0.13 wt% water), 6.58 t/h, 52.8 % of the products"}
+    - {chemical: diethanolamine, role: co-product, inventory_key: "product:DEAP", note: "Diethanolamine 99.5 wt%, 4.23 t/h, 33.9 % of the products, allocated by mass"}
+    - {chemical: triethanolamine, role: co-product, inventory_key: "product:TEAP", note: "Triethanolamine 99.2 wt%, 1.66 t/h, 13.3 % of the products, allocated by mass"}
+    - {chemical: triethanolamine, role: waste, note: "TEA with the heavy ends in the TEA column residue product:RES to incineration, 2.7 g per kg (2 % of the TEA)"}
+    - {chemical: ammonia, role: waste, note: "Ammonia with the inerts in the reflux drum's vent product:VENT to the site's ammonia scrubber, 1.0 g per kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.80 kWh per kg of ethanolamines: the ammonia column, the stripper and the dewatering column"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "HP steam 4000 kPa(a), 0.34 kWh per kg: the vacuum MEA, DEA and TEA columns"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.073 kWh per kg: feed pumps, the ammonia vapour compressor, vacuum systems"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.81 kWh per kg removed by cooling water: R-101's jacket, the ammonia condenser, the column condensers"}
+basis:
+  capacity: "100 kt/a of ethanolamines formed (12.5 t/h in 8000 h; 9.79 t/h of ethylene oxide), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with ethylene oxide and ammonia supply (not chosen)
+references:
+  - {title: "BASF AG (priority DE 44 10 610, 1994-03-26; granted 1996-08-13) US 5 545 757 A: Production of ethanolamines (aqueous ammonia of 60-99.99 wt%, NH3:EO 1-100 mol/mol, 110-160 C, 50-120 bar, tubular reactor; the split at 7.6 and 9.6 mol/mol with one and two ethylene oxide feed points; Example 1: 87 wt% ammonia, 90 bar, 1500 m tube)", url: "https://patents.google.com/patent/US5545757A/en"}
+  - {title: "Marvin, K.; Billig, B. J. (Scientific Design, priority 2013) US 9 120 720 B2: Process for making ethanolamines (20-60 % ammonia in water, NH3:EO 4-12, 30-75 C, 1.0-2.0 MPa; ammonia stripper at 0.45-0.65 MPa with an absorber; two evaporators; drying and refining columns)", url: "https://patents.google.com/patent/US9120720B2/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies (ATcT, API TDB, CRC), NIST WebBook liquid formation enthalpy of TEA, heats of vaporization, liquid and ideal-gas heat capacities, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ethanolamines-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -1,0 +1,75 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:f91a1c6e6e83b9ec1bb14f2c7c7b6821b3a97c4b39bf8ac1f4e19e7bd2a1b91a
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 71-43-2 108-88-3 108-38-3 95-63-6
+# 142-82-5 126-33-0 7732-18-5 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo
+# 0.6.1), single values with the package and method named (library ADR 0037; DESIGN.md SRC-6).
+# chemicals 1.5.2 has no ideal-gas formation enthalpy or entropy for sulfolane, so SULF carries
+# no ideal_gas block; no step here reacts, so none needs it.
+# Normal boiling points: chemicals 1.5.2 (HEOS; CRC_ORG for 1,2,4-trimethylbenzene and sulfolane).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 350 K, about the
+# extraction temperature (HEOS_FIT; DADGOSTAR_SHAW, an estimate, for 1,2,4-trimethylbenzene;
+# ZABRANSKY_SPLINE_C for sulfolane). scripts/balance.py integrates thermo's temperature-dependent
+# heat capacities instead; these constants are for core's checks only.
+#
+# Lumped components (DESIGN.md D-003): the source reformate slate gives benzene, toluene, xylenes
+# (with ethylbenzene), total aromatics and nothing else, so
+# - XYL is the C8 aromatics cut (o-, m-, p-xylene and ethylbenzene) with the properties of
+#   m-xylene, the largest isomer in a C8 aromatics cut (the registry's slug xylenes, 41 wt%);
+#   all four are C8H10, so the element balance is exact;
+# - C9A is the C9+ aromatics with the properties of 1,2,4-trimethylbenzene (ASSUMED);
+# - NA is the non-aromatics (C5 to C9 paraffins and naphthenes) with the properties of n-heptane
+#   (C7H16, ASSUMED, as the Tier 1 dataset did). All of it is taken lighter than the xylenes in
+#   the splitter and lighter than benzene's heavy key nowhere: see D-003 for what this lump hides.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.112, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.138, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: xyl
+    Label: 'Mixed xylenes (C8 aromatics with ethylbenzene, as m-xylene)'
+    CASRegistryNumber: 108-38-3
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.165, unit: kg/kmol}
+    NormalBoilingPoint: {value: 412.21, unit: K}
+  - id: c9a
+    Label: 'C9+ aromatics (as 1,2,4-trimethylbenzene)'
+    CASRegistryNumber: 95-63-6
+    MolecularFormula: C9H12
+    MolecularWeight: {value: 120.192, unit: kg/kmol}
+    NormalBoilingPoint: {value: 442.55, unit: K}
+  - id: na
+    Label: 'Non-aromatics (paraffins and naphthenes, as n-heptane)'
+    CASRegistryNumber: 142-82-5
+    MolecularFormula: C7H16
+    MolecularWeight: {value: 100.202, unit: kg/kmol}
+    NormalBoilingPoint: {value: 371.55, unit: K}
+  - id: sulf
+    Label: 'Sulfolane (tetrahydrothiophene 1,1-dioxide), the extraction solvent'
+    CASRegistryNumber: 126-33-0
+    MolecularFormula: C4H8O2S
+    MolecularWeight: {value: 120.17, unit: kg/kmol}
+    NormalBoilingPoint: {value: 559.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

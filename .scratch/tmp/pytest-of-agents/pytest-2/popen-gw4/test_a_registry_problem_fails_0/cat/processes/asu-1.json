@@ -1,0 +1,312 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "500 t/d GOX (14,600 Nm3/h) and 10,000 Nm3/h GAN; LOX and LIN 600 kg/h each",
+    "location": "Assumed coastal industrial site",
+    "operating_hours_per_year": 8400
+  },
+  "benchmarks": [
+    {
+      "dataset": "asu-1-500-t-d-gox",
+      "expression": "product:CW / product:GOXP",
+      "family": "air-separation",
+      "kpi": "cooling-duty-gox",
+      "no_open_reference": "No open source found that states the cooling-water duty of a cryogenic air separation unit per t of oxygen product with its conditions: a web search of EU BREFs, IEA reports, open-access peer-reviewed papers and manufacturer literature on 2026-10-25 found compressor powers but no heat-rejection range. Most of the heat rejected is the compressors' shaft work (an energy balance, not a benchmark), so the KPI is reported without a range until a source is found. A second web search on 2026-10-30 (cooling-water consumption or heat rejection per t O2 of cryogenic ASUs) found none either.",
+      "per": "product:GOXP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Cooling-water duty (heat rejected) per t of gaseous oxygen product",
+      "unit": "GJ/t",
+      "value": 1.85029610738
+    },
+    {
+      "dataset": "asu-1-500-t-d-gox",
+      "expression": "1 - emission:O2 / ((feed:AIR - emission:H2O) * 0.2314)",
+      "family": "air-separation",
+      "kpi": "o2-recovery",
+      "reason": "ASU-1 has no argon column and its simulated double column reaches 99.5 % GOX only with more air, at about 83 % recovery (D-066 in processes/asu-1/DESIGN.md, which revised the concept's 94 % of D-018). The design keeps this recovery and re-rates the main air compressor for the larger air flow (D-066); no argon column (D-001).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "pressure": "approximately atmospheric",
+          "product": "gaseous oxygen",
+          "purity": "99.5 vol% O2",
+          "technology": "cryogenic double column, typical state of the art",
+          "year": 2009
+        },
+        "id": "pfaff-kather-2009",
+        "note": "A single typical value (the paper cites it from its reference 6), recorded as a zero-width range: no open source found states a range, so every value differs from it and needs an out_of_range_reason. The paper defines recovery as the molar flow of O2 in the oxygen product per O2 entering with the air. The paper's conditions (near-atmospheric delivery; whether an argon column is present is not recorded here) differ from ASU-1's (30 barg GOX, no argon column). A second search on 2026-10-30 for an open source that states a recovery range (web search of open-access journals, OSTI and NETL reports, the Smith and Klosek 2001 review as hosted by NETL, which gives no number, and EIGA and manufacturer literature) found none whose text could be read and checked. Two leads, not adopted because the stated range was seen only in search-engine summaries, not in the text: Luberti, Capocelli and Santori (2026) On the energetics of oxygen separation from air, Chem. Eng. Sci. 320, 122660, doi:10.1016/j.ces.2025.122660 (open access, CC BY; the summary gives 83 to 99 % recovery at 95 to 99.6 % purity for cryogenic distillation; the full text could not be retrieved here), and Singla and Chowdhury (2021) Chem. Eng. Process. 162, 108354, doi:10.1016/j.cep.2021.108354 (not open access; the summary gives 90 to 95 % at above 99.5 % O2 without argon extraction, citing an earlier source). Check the Luberti et al. text and add it as a reference with its locator if it states the range (docs/benchmarks.md, ASU-1).",
+        "range": [
+          97.85,
+          97.85
+        ],
+        "source": {
+          "accessed": "2026-10-25",
+          "citation": "Pfaff, I., Kather, A. (2009) Comparative thermodynamic analysis and integration issues of CCS steam power plants based on oxy-combustion with cryogenic or membrane based air separation. Energy Procedia 1:495-502, doi:10.1016/j.egypro.2009.01.066",
+          "kind": "peer-reviewed",
+          "locator": "p. 496, section 2.1",
+          "url": "https://doi.org/10.1016/j.egypro.2009.01.066"
+        }
+      },
+      "status": "explained",
+      "title": "Oxygen recovery (O2 in the products per O2 in the air feed)",
+      "unit": "%",
+      "value": 82.7899264501
+    },
+    {
+      "dataset": "asu-1-500-t-d-gox",
+      "expression": "feed:POWER / product:GOXP",
+      "family": "air-separation",
+      "kpi": "specific-power-gox",
+      "per": "product:GOXP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "330 to 770 t/d oxygen",
+          "pressure": "up to 42 barg",
+          "product": "gaseous oxygen, with GAN, LOX, LIN and argon as optional co-products",
+          "purity": "99.5 to 99.8 % O2",
+          "technology": "cryogenic, packaged standard ASU, internal compression of the products",
+          "year": 2017
+        },
+        "id": "air-liquide-yango-2017",
+        "note": "A manufacturer's published specification, not peer reviewed; it is independent of this library's datasets and the only open source found that states a range for high-purity oxygen at pipeline pressure. Per t of oxygen as the brochure states it (\"Specific energy: 400 to 600 kWh/t\"). The brochure does not say whether this is the whole plant's power or how co-product liquids and nitrogen compression count: basis unallocated is our interpretation, not a statement of the source. Replace or add a BREF, IEA or peer-reviewed range for these conditions when one is found. Rechecked 2026-10-30: the URL serves the brochure, and PDF page 8 states the range, purity, pressure and capacity recorded here. Open peer-reviewed figures for near-atmospheric delivery (e.g. about 0.25 kWh per kg O2 at 99.5 % in Pfaff and Kather 2009, Energy Procedia 1:495-502) do not apply to 30 barg and are single values, not ranges.",
+        "range": [
+          600,
+          400
+        ],
+        "source": {
+          "accessed": "2026-10-25",
+          "citation": "Air Liquide Engineering & Construction (2017) Standard Plants: fully-packaged modular solutions, brochure, September 2017 (Yango standard air separation unit, specifications)",
+          "kind": "manufacturer",
+          "locator": "p. 8, Yango specifications (specific energy)",
+          "url": "https://engineering-technologies.airliquide.com/sites/engineering/files/2022-09/air-liquide-e-c-standard-plants-september-2017.pdf"
+        }
+      },
+      "status": "outside",
+      "title": "Specific electric power per t of gaseous oxygen product",
+      "unit": "kWh/t",
+      "value": 501.680201342
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "85,810 Nm3/h dry CO2-free air, 85,840 Nm3/h with the CO2 (D-066), at 30 C, 1.013 bara and 80 % RH (D-058); the owner's design specification (D-099)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "oxygen",
+        "grade": "gox-30barg-99.5",
+        "inventory_key": "product:GOXP",
+        "note": "GOX >= 99.5 mol% O2 at 30 barg",
+        "role": "main-product"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": "gan-8barg-10ppm",
+        "inventory_key": "product:GANP",
+        "note": "GAN <= 10 ppm O2 at 8 barg",
+        "role": "co-product"
+      },
+      {
+        "chemical": "oxygen",
+        "grade": "lox",
+        "inventory_key": "product:LOX",
+        "note": "LOX to backup storage",
+        "role": "co-product"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": "lin",
+        "inventory_key": "product:LIN",
+        "note": "LIN to backup storage",
+        "role": "co-product"
+      },
+      {
+        "chemical": "argon",
+        "grade": null,
+        "inventory_key": "emission:AR",
+        "note": "Not recovered: leaves with the waste nitrogen vent",
+        "role": "emission"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "emission:N2",
+        "note": "Waste nitrogen vent after TSA regeneration and evaporative cooling",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "6.6 kV; MAC, GOX and GAN compressors, electric regeneration heater",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C, heat rejected",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "ASU-1 separates atmospheric air in a double-column cold box. The main air compressor and a\ndirect-contact aftercooler feed a temperature-swing adsorption front end that removes water,\nCO2 and hydrocarbons. A booster-braked expander provides refrigeration, with Lachmann air to\nthe low-pressure column. Products are GOX >= 99.5 mol% O2, compressed to 30 barg for a\npipeline, and GAN <= 10 ppm O2 at 8 barg. LOX and LIN tanks with cryogenic pumps and\nambient-air vaporizers back up both pipelines. There is no argon column; argon leaves with\nthe waste nitrogen.\n\nAll flows, pressures and duties are concept estimates (about +/-30 %); see the design basis\nand DESIGN.md in the engineering files for every assumption.\n",
+  "design_basis": null,
+  "engineering": null,
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "atmospheric",
+      "electricity"
+    ],
+    "product_classes": [
+      "industrial-gases"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "compression",
+      "adsorption",
+      "cryogenic-distillation",
+      "heat-exchange",
+      "expansion"
+    ]
+  },
+  "families": [
+    "air-separation",
+    "industrial-gases",
+    "cryogenic-separation"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "asu-1",
+  "issues": null,
+  "keywords": [
+    "ASU",
+    "GOX",
+    "GAN",
+    "LOX",
+    "LIN",
+    "double column",
+    "cold box",
+    "TSA",
+    "oxygen",
+    "nitrogen",
+    "cryogenic"
+  ],
+  "lca": null,
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "screening",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "U.S. Standard Atmosphere 1976 (NOAA, NASA, USAF) and ISO 2533:1975 Standard atmosphere: dry-air composition of the design air (design-basis, D-099)"
+    },
+    {
+      "doi": "10.1063/1.1461829",
+      "title": "Wagner, W., Pruss, A. (2002) The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387-535 (humid design air and TSA water load, D-058)"
+    },
+    {
+      "doi": "10.1063/1.1285884",
+      "title": "Lemmon, E.W., Jacobsen, R.T., Penoncello, S.G., Friend, D.G. (2000) Thermodynamic properties of air and mixtures of nitrogen, argon, and oxygen from 60 to 2000 K at pressures to 2000 MPa. J. Phys. Chem. Ref. Data 29(3), 331-385 (the Helmholtz mixture model the Ar/O2 kij is fitted to, D-066)"
+    },
+    {
+      "doi": "10.1021/ie4033999",
+      "title": "Bell, I.H., Wronski, J., Quoilin, S., Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp. Ind. Eng. Chem. Res. 53(6), 2498-2508 (property evaluation for the Ar/O2 fit, D-066)"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: saturated-liquid densities of oxygen and nitrogen for the backup pump sizing (D-042)",
+      "url": "https://webbook.nist.gov/chemistry/"
+    },
+    {
+      "title": "EIGA Doc 13, Oxygen pipeline and piping systems (oxygen service materials and cleaning, D-009); edition not recorded"
+    },
+    {
+      "title": "EIGA Doc 33, Cleaning of equipment for oxygen service (D-009); edition not recorded"
+    },
+    {
+      "title": "ASTM G93, Standard guide for cleanliness levels and cleaning methods for materials and equipment used in oxygen-enriched environments (D-009); edition not recorded"
+    },
+    {
+      "title": "EIGA Doc 65, Safe operation of reboilers/condensers in air separation units (minimum LOX purge and hydrocarbon action limits, taken as ASSUMED values in D-010); edition not recorded"
+    },
+    {
+      "title": "EIGA Doc 27, Centrifugal compressors for oxygen service (oxygen compressor siting practice, D-030); edition not recorded"
+    },
+    {
+      "title": "EIGA Doc 127, Bulk liquid oxygen, nitrogen and argon storage systems at production sites (storage area practice, D-026); edition not recorded"
+    },
+    {
+      "title": "API 617, Axial and centrifugal compressors and expander-compressors (110 % driver margin of the compressor motors); edition not recorded"
+    },
+    {
+      "title": "Turton, R., Shaeiwitz, J.A., Bhattacharyya, D., Whiting, W.B. (2018) Analysis, Synthesis, and Design of Chemical Processes, 5th ed., Prentice Hall, Appendix A (equipment cost correlations, D-043)"
+    },
+    {
+      "title": "Jenkins, S. (2024) 2023 CEPCI annual average value decreases from previous year. Chemical Engineering, 25 March 2024 (CEPCI 797.9, D-043)",
+      "url": "https://www.chemengonline.com/"
+    },
+    {
+      "title": "AACE International Recommended Practice 18R-97, Cost estimate classification system as applied in engineering, procurement, and construction for the process industries (class 5 accuracy, D-043)"
+    },
+    {
+      "title": "UK Department for Energy Security and Net Zero (2026) UK Government GHG Conversion Factors for Company Reporting 2026, flat file v1.2, Open Government Licence v3.0 (LCA background, D-092)",
+      "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    },
+    {
+      "title": "European Environment Agency (2026) Greenhouse gas emission intensity of electricity generation in Europe, indicator ENER038, data 1990-2024 (regional grid scenarios, D-107)",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1"
+    },
+    {
+      "doi": "10.1017/9781009157896",
+      "title": "IPCC (2021) Climate Change 2021: The Physical Science Basis. Working Group I contribution to the Sixth Assessment Report (GWP100 of the direct emissions)"
+    },
+    {
+      "doi": "10.1016/j.egypro.2009.01.066",
+      "title": "Pfaff, I., Kather, A. (2009) Comparative thermodynamic analysis and integration issues of CCS steam power plants based on oxy-combustion with cryogenic or membrane based air separation. Energy Procedia 1, 495-502 (typical O2 recovery, benchmark)"
+    },
+    {
+      "title": "Air Liquide Engineering & Construction (2017) Standard Plants: fully-packaged modular solutions, brochure, p. 8 (Yango specific energy, benchmark; manufacturer literature)",
+      "url": "https://engineering-technologies.airliquide.com/sites/engineering/files/2022-09/air-liquide-e-c-standard-plants-september-2017.pdf"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/asu-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [],
+  "summary": "Double-column cryogenic air separation without argon column, producing 500 t/d gaseous oxygen at 30 barg and 10,000 Nm3/h pipeline nitrogen, with LOX/LIN backup storage.",
+  "title": "Cryogenic air separation unit (500 t/d GOX)",
+  "validation": {
+    "notes": "The deliverables of basic engineering exist (P&IDs, lists, datasheets, layout, estimate, LCA, HAZOP draft) and the engineering gates of stage basic pass (ChemE-as-Code checks). The calculation evidence reaches balanced, which supports screening (cheme maturity, checks/maturity.json): the air feed is the owner's design specification (D-099), the balances close, and the whole plant but the evaporative cooler is simulated in DWSIM. Predictive is not reached: the evaporative cooler is not simulated, the TSA is a specified component split, the plant energy closure is unsupported (D-097), and the property regime fails in cheme 1.2.1 (feed and streams outside the property package's benchmarked claim, D-117). Design reviews are recorded in reviews/; no independent engineering review has been made.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

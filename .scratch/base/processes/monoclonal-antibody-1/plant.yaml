@@ -1,0 +1,17 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Monoclonal antibody by CHO fed-batch culture"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.13
+description: "A monoclonal antibody (generic IgG1) by fed-batch CHO cell culture in single-use bioreactors (seed train and four 500 L production bioreactors in staggered mode), harvest by disc-stack centrifuge and depth filtration, Protein A capture, low-pH virus inactivation, cation-exchange and anion-exchange polishing, virus filtration, UF/DF and formulation into a bulk drug substance; a batch plant on one downstream train, 60 batches a year, concept stage (issue ChemE-as-Code/process-library#572)"
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# The block and process flow diagrams are generated from process/flowsheet.yaml by
+# `cheme process build` (skill `process-design`); no P&ID at the concept stage.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}

@@ -1,0 +1,53 @@
+# The undivided EHD cells of adiponitrile-1 (DESIGN.md D-004). Schema `cheme schema
+# process-cells`; `cheme process cell` gives the Faraday, element, charge and energy balance.
+# Specified performance only: the voltage and the current efficiencies are sourced or ASSUMED
+# inputs, never predicted (no polarisation model in core).
+#
+# Acrylonitrile is hydrodimerised at the lead-alloy cathode, water the proton source; the steel
+# anode oxidises water (as hydroxide in the slightly alkaline phosphate electrolyte) to oxygen
+# (US 4 789 442 A). The current efficiencies follow from the selectivities of the flowsheet's EL101
+# (per mol of acrylonitrile converted: 0.89 to adiponitrile at 1 e- each, 0.0695 to propionitrile
+# at 2 e-, 0.0405 to the trimer at 2/3 e-) with 1 % of the current to hydrogen: 0.89 / 1.0666667 =
+# 0.834375 to adiponitrile (D-004). The cells' current is the one that forms the flowsheet's
+# adiponitrile (118.1225 kmol/h, scripts/balance.py).
+schema: cheme/electrochemical-cells/v1
+kind: electrochemical_cells
+cells:
+  - id: EL101
+    title: Undivided EHD cells (lead-alloy cathodes, steel anodes, 2 mm gap, emulsion electrolyte)
+    performance: specified
+    reaction: EHD
+    electrons: 2
+    electrodes:
+      anode: {equation: "2 OH- -> 1/2 O2 + H2O + 2 e-", species: {OH-: -2, O2: 0.5, H2O: 1, e-: 2}}
+      cathode: {equation: "2 CH2=CHCN + 2 H2O + 2 e- -> NC(CH2)4CN + 2 OH-", species: {AN: -2, H2O: -2, e-: -2, ADN: 1, OH-: 2}}
+    # 379 cells as one DC load: a design simplification (D-004); their arrangement in bipolar
+    # stacks, trains of three in series hydraulically and rectifier circuits does not change the
+    # balance.
+    cells: 379
+    current: {value: 20.0226, unit: kA, provenance: assumed, source: "D-004: the current that forms the flowsheet's adiponitrile (118.1225 kmol/h, the extent of EHD in EL101) at the current efficiency, 2 F per adiponitrile, over 379 cells (scripts/balance.py)"}
+    active_area: {value: 10.0113, unit: m2, provenance: assumed, source: "D-004: sized for 2 kA/m2, US 4 789 442 A Example 1's 20 A/dm2"}
+    faradaic_efficiency: {value: 0.834375, provenance: assumed, origin: literature, source: "D-004: from the 89 % adiponitrile yield on acrylonitrile (US 4 789 442 A Examples 1 to 4: 88.5-89.5 %; US 3 898 140 A Examples X and XI: 87-89 % selectivity) with the ASSUMED split of the rest between propionitrile and the trimer and 1 % of the current to hydrogen"}
+    voltage: {value: 4.0, unit: V, provenance: assumed, origin: literature, source: "D-004: ASSUMED inside the 3.8-4.6 V per cell of US 3 898 140 A's undivided-cell examples (3.8 V at 0.16 A/cm2, Example I; 4.25 V at 0.22 A/cm2 and a 2.72 mm gap, Example VI; 4.5 V at 0.23 A/cm2 and a 3.18 mm gap, Example II); US 4 789 442 A gives no voltage"}
+    side_reactions:
+      - reaction: PNR
+        electrons: 2
+        current_fraction: {value: 0.1303125, provenance: assumed, origin: literature, source: "D-004: propionitrile 6.95 % of the acrylonitrile converted (ASSUMED share of the 11 % not to adiponitrile; no open plant figure read), 2 e- each"}
+      - reaction: TRI
+        electrons: 2
+        current_fraction: {value: 0.0253125, provenance: assumed, origin: literature, source: "D-004: the trimer 4.05 % of the acrylonitrile converted (ASSUMED share), 2 e- per trimer"}
+      - reaction: HER
+        electrons: 2
+        current_fraction: {value: 0.01, provenance: assumed, origin: literature, source: "D-004: US 3 898 140 A: below 2 % hydrogen in the cell gas on average (Example X), which its relation 50 x %H2 / (100 - %H2) puts at about 1 % of the current; US 4 789 442 A's examples report 0.08-0.31 vol%"}
+    thermal:
+      kind: isothermal
+      temperature: {value: 328.15, unit: K, provenance: given, origin: literature, source: "US 4 789 442 A, Example 1: 55 C"}
+    operating_range:
+      temperature: [293.15, 348.15]
+      current_density: [5, 7000]
+      source: "US 4 789 442 A: 20-75 C, 0.05-70 A/dm2"
+    electrolyte: "emulsion of 80 wt% aqueous phase (about 2 wt% acrylonitrile, 10 wt% potassium phosphate, 3 wt% potassium borate, 0.04 mol/L ethyltributylammonium phosphate, pH 7.8) and 20 wt% organic phase, 1.5 m/s through a 2 mm gap (US 4 789 442 A, Example 1)"
+    flowsheet: {step: EL101, electricity: P2, heat: Q2}
+    sources:
+      - "US 4 789 442 A (Asahi Kasei Kogyo, priority JP 1986-10-30): Method for producing adiponitrile, Examples 1 to 4"
+      - "US 3 898 140 A (Monsanto, priority 1973-08-06): Electrolytic hydrodimerization process improvement, Examples I, II, VI, X, XI"

@@ -1,0 +1,20 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of the simulation run (process/flowsheet.yaml, design case). Design
+# pressures, temperatures, sizes and materials are not set (basic engineering). Caustic soda and
+# methoxide service: carbon steel or stainless steel with a corrosion allowance, nickel for hot
+# caustic where needed, to be chosen. Every vessel under dry inert gas (moisture destroys the
+# methoxide). All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Methanol feed drum: fresh methanol and the recycled distillate of C-201", note: "Atmospheric (D-006)."}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Methanol feed pump, 101 to 145 kPa(a)", note: "About 1.4 kW electric (P1), efficiency 0.65 ASSUMED (D-008)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Methanol vaporiser: all of the methanol feed to vapour at 130 kPa(a)", note: "LP steam (Q1). Duty 18.47 MW in the flowsheet (DWSIM) against 17.21 MW from scripts/balance.py (+7.3 %, DWSIM's methanol enthalpies run high, D-009; Aspen gives 17.34 MW, D-015); size on 18.47 MW as the margin. The energy balance of R-101 asks about 2 % less than complete vaporisation (D-006)."}
+  - {id: r_101, TagName: R-101, type: Column, EquipmentDescription: "Reaction column: caustic soda fed near the top, methanol vapour from the bottom, water stripped overhead, 30 wt% sodium methoxide from the bottom, no reflux",
+     note: "101 to 125 kPa(a), about 20 to 30 theoretical stages (US 6,759,560 B2: at least 5, preferably 15 to 30); caustic-wetted; heat balance by scripts/balance.py (D-004, D-007, D-008)."}
+  - {id: c_201, TagName: C-201, type: Column, EquipmentDescription: "Methanol / water rectifier: dry methanol overhead to the feed drum, water to wastewater",
+     note: "101/120 kPa(a), reflux 1.3, rigorous 30-stage model (28 theoretical trays; the script's McCabe-Thiele count is 27 stages); LP steam reboiler (Q2) 19.97 MW DWSIM against 18.32 MW script (+9.0 %), condenser (Q3) 36.84 MW against 34.68 MW (+6.2 %), both DWSIM figures kept as sizing margin (D-005, D-009)."}
+  - {id: e_102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Product cooler to 40 C", note: "Cooling water 145 kW (Q4, scripts/balance.py)."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Distillate subcooler: C-201 total condenser distillate to 332.7 K, below its bubble point, before the feed drum", note: "DWSIM duty 280 kW (process/simulation-run.json) against 189 kW from scripts/balance.py (+48 %, small, 0.7 % of the cooling duty, D-009); sizing not set."}

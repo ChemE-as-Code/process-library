@@ -1,0 +1,599 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Hexamethylenediamine by low-pressure liquid-phase hydrogenation of adiponitrile over Raney
+# nickel in an HMDA-water-caustic medium, 100 kt/a (D-001, D-002). Where the values come from:
+# - the feeds: adiponitrile bought in (boundary, D-003), hydrogen as hydrogen-1's product, caustic
+#   soda 50 wt% as chlor-alkali-1's product and demineralised water; their flows are solved by
+#   core's design specifications (`specs:`, core ADR 0070): the adiponitrile for 100 kt/a of HMDA
+#   with the caustic and the water at US 3 821 305 A Example 1's ratios to it (D-005), the fresh
+#   hydrogen for the ASSUMED hydrogen circulation, and the purge for the recycle gas's hydrogen
+#   content (D-006);
+# - R101 converts the adiponitrile by the selectivities of D-004 (US 3 821 305 A, US 12 415 775);
+#   the separators' splits (`recovery:`) are ASSUMED design specifications (D-005 to D-007);
+# - the recycle gas is torn (S10, core ADR 0060) and solved with the specifications by `cheme
+#   process propagate --fill`, which writes every flow and composition but the feeds'
+#   compositions, and R101's duty Q1 from the heats of reaction (core ADR 0059);
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges (D-005,
+#   D-007); every other duty and power comes from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Hexamethylenediamine by low-pressure hydrogenation of adiponitrile over Raney nickel (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a hexamethylenediamine (12.5 t/h in 8000 h), Raney nickel slurry at 353 K and 2500 kPa(a) (D-002, D-004)"
+    default: true
+    capacity: 12.5 t/h hexamethylenediamine
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 720, unit: kg/h, basis: mole_fraction, composition: {H2: 0.95, N2: 0.049, NH3: 0.001}}
+convergence: {method: wegstein, max_iterations: 200}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 11745, with: {S3: 0.00088, S4: 0.044136}}
+    target: {stream: S22, component: HMDA, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of hexamethylenediamine in 8000 h, ASSUMED normalisation basis; the caustic and the water follow the adiponitrile at US 3 821 305 A Example 1's ratios (D-005)"
+  - id: hydrogen
+    vary: {stream: S2, initial: 900}
+    target: {stream: S5, component: H2, quantity: ratio, per: {stream: S1, component: ADN}, basis: mole, value: 6.0}
+    provenance: assumed
+    source: "D-006: hydrogen circulated at 6 mol per mol of adiponitrile fed (1.5 times the stoichiometric 4), ASSUMED"
+  - id: purge
+    vary: {node: X101, port: purge, initial: 0.04}
+    target: {stream: S10, component: H2, quantity: fraction, basis: mole, value: 0.95}
+    provenance: assumed
+    source: "D-006: US 3 821 305 A vents part of the recycle gas to keep its hydrogen content above a set value; 95 mol% ASSUMED"
+
+feeds:
+  - {id: ADNF, title: "Adiponitrile (bought in, boundary feed)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen 99.9 mol% (hydrogen-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH50, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DW, title: "Demineralised water for the caustic solution and the catalyst slurry", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1300 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1300, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 464.8, provenance: assumed, source: "saturation at 1300 kPa(a) (IAPWS-95), D-008"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: HMDAP, title: "Hexamethylenediamine, molten, to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFG, title: "Off-gas (purge and flash gas) to the thermal oxidiser", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: LIGHTS, title: "Lights cut (hexamethyleneimine, diaminocyclohexane) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: RESIDUE, title: "Distillation residue (triamine, aminocapronitrile, caustic) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Aqueous effluent to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Hydrogenation, gas loop, let-down and caustic separation
+    class: ReactingChemicals
+    ports:
+      - {id: adn, direction: in}
+      - {id: h2, direction: in}
+      - {id: caus, direction: in}
+      - {id: dw, direction: in}
+      - {id: offg, direction: out}
+      - {id: alk, direction: out}
+      - {id: crude, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: DIS
+    title: Distillation (dewatering, lights and HMDA columns) and effluent
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: alk, direction: in}
+      - {id: hmda, direction: out}
+      - {id: lights, direction: out}
+      - {id: res, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- hydrogenation (D-004 to D-006)
+  - id: M101
+    block: RXN
+    title: Fresh hydrogen into the recycle gas
+    class: Mixing
+    ports:
+      - {id: h2, direction: in, delegates: h2}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Hydrogenation reactor (gas-lift slurry, Raney nickel in HMDA-water-NaOH, cooled)
+    class: ReactingChemicals
+    reactions: [HYD, CYC, IMI, HALF, TRI]
+    selectivity:
+      key: ADN
+      conversion: 1.0
+      products: {HMDA: 0.992, DCH: 0.002, HMI: 0.0015, ACN: 0.001, BHMT: 0.00175}
+      provenance: assumed
+      source: "D-004: HMDA 99.2 % on adiponitrile (US 3 821 305 A Example 1, complete conversion); DCH 0.2 % (US 12 415 775: 0.19 wt% in its reference); triamine 0.35 % of the adiponitrile (the example's 0.3 % high boilers); imine 0.15 % and aminocapronitrile 0.1 % (with the ammonia about the example's 400 ppm), ASSUMED shares"
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: adn, direction: in, delegates: adn}
+      - {id: caus, direction: in, delegates: caus}
+      - {id: dw, direction: in, delegates: dw}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V101
+    block: RXN
+    title: Gas-liquid separation at the reactor top (catalyst kept back, clarified liquid drawn)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 0.998, N2: 0.995, NH3: 0.3}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the gas leaves at the top of the reactor (US 3 821 305 A's gas-liquid separation devices), the liquid keeps 0.2 % of the hydrogen and 0.5 % of the nitrogen dissolved and 70 % of the ammonia (very soluble in the amine and water); the amine and water vapour of the gas condensed in the loop and returned (not modelled)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: X101
+    block: RXN
+    title: Recycle-gas purge
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out}
+      - {id: out, direction: out}
+  - id: K101
+    block: RXN
+    title: Recycle-gas circulator
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: V102
+    block: RXN
+    title: Let-down flash of the crude (dissolved hydrogen and most of the ammonia off)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0, NH3: 0.7}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the crude let down from 2500 to 150 kPa(a) at 353 K releases its dissolved hydrogen and nitrogen and 70 % of its ammonia; the rest of the ammonia goes over the dewatering column"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: M102
+    block: RXN
+    title: Off-gas header (purge and flash gas)
+    class: Mixing
+    ports:
+      - {id: purge, direction: in}
+      - {id: flash, direction: in}
+      - {id: out, direction: out, delegates: offg}
+  - id: X102
+    block: RXN
+    title: Catalyst withdrawal and washing, caustic phase separation
+    class: Separating
+    recovery:
+      outlets:
+        alk: {NAOH: 0.76, H2O: 0.25, HMDA: 0.002}
+      provenance: assumed
+      source: "D-005: ASSUMED split after US 9 446 373 B2 (SRC-2): the catalyst drawn off is washed with water, and the wash water mixed with crude HMDA separates the alkali into an aqueous phase to disposal (about 76 % of the sodium in its Example 2); the aqueous phase takes 25 % of the water and 0.2 % of the HMDA (ASSUMED, inside the source's better than 98 % HMDA recovery)"
+    links: [{target: equipment, ref: V-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: alk, direction: out, delegates: alk}
+      - {id: crude, direction: out, delegates: crude}
+  # ---------------------------------------------------------------- distillation (D-007)
+  - id: C201
+    block: DIS
+    title: Dewatering column (water, ammonia and part of the imine overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.9995, NH3: 1.0, HMI: 0.5, HMDA: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; water, the dissolved ammonia and half of the hexamethyleneimine (which goes with the water, ASSUMED) overhead at 30 kPa(a), the dry crude at the bottom"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Lights column (imine and diaminocyclohexane overhead, vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 1.0, NH3: 1.0, HMI: 1.0, DCH: 0.95, HMDA: 0.004}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the close-boiling DCH (464 K against HMDA's 478 K, relative volatility about 1.43, ASSUMED) taken overhead with 0.4 % of the HMDA, so that the product holds about 100 ppm DCH; US 12 415 775 names DCH the troublesome by-product for its boiling point close to HMDA's"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: lights}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C203
+    block: DIS
+    title: HMDA column (product overhead, heavies at the bottom, vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {HMDA: 0.998, DCH: 1.0, ACN: 0.048}
+      provenance: assumed
+      source: "D-007: ASSUMED split; HMDA overhead at 10 kPa(a) top pressure and short residence (US 8 436 212 B2: 10-300 mbar top, 120-170 C bottom, 10-50 theoretical plates); the aminocapronitrile (509 K) mostly and the triamine, the caustic left and 0.2 % of the HMDA to the residue (a residue evaporator assumed in the column's sump)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E201
+    block: DIS
+    title: Product cooler (tempered water)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: hmda}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: M201
+    block: DIS
+    title: Aqueous effluent collection
+    class: Mixing
+    ports:
+      - {id: alk, direction: in, delegates: alk}
+      - {id: c201, direction: in}
+      - {id: out, direction: out, delegates: ww}
+
+streams:
+  - id: S1
+    title: Adiponitrile
+    from: ADNF.out
+    to: R101.adn
+    template: adn
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage"}
+        pressure: {value: 2700, provenance: assumed, source: "D-003: pumped into the reactor"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {ADN: 1.0}, provenance: assumed, source: "D-003: polymer-grade adiponitrile, its impurities not modelled"}
+        flow: {value: 11826.6, provenance: calculated, source: 'cheme process propagate: spec rate (S22 HMDA t/a 100000)', fingerprint: acb57318e739511a}
+  - id: S2
+    title: Fresh hydrogen
+    from: H2F.out
+    to: M101.h2
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: hydrogen-1's product S17 at its battery limit"}
+        pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's delivery pressure, let down into the loop"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% H2 with nitrogen"}
+        flow: {value: 909.427, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S5 H2 per S1 ADN (mole) 6)', fingerprint: acb57318e739511a}
+  - id: S3
+    title: Caustic soda 50 wt%
+    from: NAOH50.out
+    to: R101.caus
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 2700, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 0.5, NAOH: 0.5}, provenance: assumed, source: "D-005: chlor-alkali-1's caustic soda, diluted with S4 to the reactor's caustic solution"}
+        flow: {value: 10.4074, provenance: calculated, source: 'cheme process propagate: spec rate (0.00088 x S1)', fingerprint: acb57318e739511a}
+  - id: S4
+    title: Demineralised water (caustic dilution and catalyst slurry)
+    from: DW.out
+    to: R101.dw
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 2700, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0, NAOH: 0.0}, provenance: assumed, source: "D-005: demineralised water"}
+        flow: {value: 521.979, provenance: calculated, source: 'cheme process propagate: spec rate (0.044136 x S1)', fingerprint: acb57318e739511a}
+  - id: S5
+    title: Hydrogen to the reactor (fresh and recycle)
+    from: M101.out
+    to: R101.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 329.4, provenance: assumed, source: "scripts/balance.py: the fresh hydrogen S2 and the recycle gas S10 mixed adiabatically (D-008)"}
+        pressure: {value: 2600, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1645.17, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S10', fingerprint: 92e543bf4407677b}
+        composition: {basis: mole_fraction, values: {H2: 0.982682, N2: 0.0171006, NH3: 0.000217139, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S10', fingerprint: 51dc3280d6dcf7b1}
+  - id: S6
+    title: Reactor outlet (two-phase, at the top separator)
+    from: R101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-004: 80 C, inside US 3 821 305 A's 60-100 C (example 75 C) and US 9 446 373 B2's preferred 70-90 C"}
+        pressure: {value: 2500, provenance: assumed, source: "D-004: 25 bar, inside US 3 821 305 A's 20-50 atm and US 9 446 373 B2's preferred 20-35 bar"}
+        flow: {value: 14004.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S3 S4 S5', fingerprint: a1af284dcd7d2d1a}
+        composition: {basis: mole_fraction, values: {ADN: 0.0, H2O: 0.0791674, NAOH: 0.000351969, H2: 0.5929, N2: 0.0308908, NH3: 0.00135377, HMDA: 0.293487, DCH: 0.000591707, HMI: 0.00044378, ACN: 0.000295854, BHMT: 0.000517744}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S3 S4 S5', fingerprint: bca6a5520fdf12ba}
+  - id: S7
+    title: Reactor gas
+    from: V101.gas
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2500, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 761.781, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3f97a6fd1518f1bd}
+        composition: {basis: mole_fraction, values: {H2: 0.950001, N2: 0.0493474, NH3: 0.000652046, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3f97a6fd1518f1bd}
+  - id: S8
+    title: Recycle-gas purge
+    from: X101.purge
+    to: M102.purge
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2500, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 26.0358, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: a0a512f7596d1c2d}
+        composition: {basis: mole_fraction, values: {H2: 0.950001, N2: 0.0493474, NH3: 0.000652046, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: 56124fd1290179e2}
+  - id: S9
+    title: Recycle gas to the circulator
+    from: X101.out
+    to: K101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2450, provenance: assumed, source: "D-006: 50 kPa below the reactor top (ASSUMED)"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 735.745, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7 S8', fingerprint: 0a981fd0753038e2}
+        composition: {basis: mole_fraction, values: {H2: 0.950001, N2: 0.0493474, NH3: 0.000652046, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: 56124fd1290179e2}
+  - id: S10
+    title: Recycle gas from the circulator
+    from: K101.out
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 361.8, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.70 (D-008)"}
+        pressure: {value: 2600, provenance: assumed, source: "D-006: the head for the reactor's gas distributor and liquid height (ASSUMED)"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 735.74, provenance: calculated, source: 'cheme process propagate: recycle K101 from S9 (tear, broyden)', fingerprint: 09aa359c5d4a2a11}
+        composition: {basis: mole_fraction, values: {H2: 0.95, N2: 0.049348, NH3: 0.000652039, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S9 (tear, broyden)', fingerprint: 09aa359c5d4a2a11}
+  - id: S11
+    title: Crude HMDA from the reactor (catalyst-free, under pressure)
+    from: V101.liq
+    to: V102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 2500, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 13242.4, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3f97a6fd1518f1bd}
+        composition: {basis: mole_fraction, values: {H2: 0.00314416, N2: 0.000409537, NH3: 0.00251268, H2O: 0.209913, NAOH: 0.00093325, ADN: 0.0, HMDA: 0.778184, DCH: 0.00156892, HMI: 0.00117669, ACN: 0.00078446, BHMT: 0.0013728}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3f97a6fd1518f1bd}
+  - id: S12
+    title: Flash gas
+    from: V102.gas
+    to: M102.flash
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 6.65907, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 1b5ae06cbe39f1f5}
+        composition: {basis: mole_fraction, values: {H2: 0.591834, N2: 0.0770883, NH3: 0.331078, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 1b5ae06cbe39f1f5}
+  - id: S13
+    title: Off-gas to the thermal oxidiser
+    from: M102.out
+    to: OFFG.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006: the purge let down as an ideal gas (no temperature change) and the flash gas, both at 353 K"}
+        pressure: {value: 150, provenance: assumed, source: "D-006: the purge let down into the off-gas header"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 32.6949, provenance: calculated, source: 'cheme process propagate: mixer M102 from S8 S12', fingerprint: a3b27408133823ad}
+        composition: {basis: mole_fraction, values: {H2: 0.91919, N2: 0.0517337, NH3: 0.0290764, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.0, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S8 S12', fingerprint: 790ff69eba3f4ab6}
+  - id: S14
+    title: Flashed crude
+    from: V102.liq
+    to: X102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006: the flash's cooling neglected (a few kg/h of gas)"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 13235.7, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 1b5ae06cbe39f1f5}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.00075783, H2O: 0.211034, NAOH: 0.000938235, ADN: 0.0, HMDA: 0.782341, DCH: 0.0015773, HMI: 0.00118298, ACN: 0.00078865, BHMT: 0.00138013}, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 1b5ae06cbe39f1f5}
+  - id: S15
+    title: Alkaline aqueous phase
+    from: X102.alk
+    to: M201.alk
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: the decanter after the catalyst wash, ASSUMED"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 160.963, provenance: calculated, source: 'cheme process propagate: separator X102 from S14', fingerprint: 47a74d101a1067a0}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.958614, NAOH: 0.0129562, ADN: 0.0, HMDA: 0.02843, DCH: 0.0, HMI: 0.0, ACN: 0.0, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X102 from S14', fingerprint: 47a74d101a1067a0}
+  - id: S16
+    title: Crude HMDA to the dewatering column
+    from: X102.crude
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 13074.7, provenance: calculated, source: 'cheme process propagate: separator X102 from S14', fingerprint: 47a74d101a1067a0}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.000801967, H2O: 0.167494, NAOH: 0.000238291, ADN: 0.0, HMDA: 0.82625, DCH: 0.00166916, HMI: 0.00125188, ACN: 0.000834582, BHMT: 0.00146051}, provenance: calculated, source: 'cheme process propagate: separator X102 from S14', fingerprint: 47a74d101a1067a0}
+  - id: S17
+    title: Dewatering column overhead (water, ammonia, imine)
+    from: C201.top
+    to: M201.c201
+    template: process
+    state:
+      design:
+        temperature: {value: 335.15, provenance: assumed, source: "D-007: condensed and subcooled at 30 kPa(a) (water boils at 342 K, IAPWS-95)"}
+        pressure: {value: 30, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 411.402, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: a663b8db0265e056}
+        composition: {basis: mole_fraction, values: {H2O: 0.989122, NH3: 0.00473832, NAOH: 0.0, ADN: 0.0, HMDA: 0.0024409, DCH: 0.0, HMI: 0.00369829, ACN: 0.0, BHMT: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: a663b8db0265e056}
+  - id: S18
+    title: Dry crude to the lights column
+    from: C201.bot
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 435.0, provenance: assumed, source: "D-007: HMDA's bubble point at 35 kPa(a) (thermo 0.6.1, LANDOLT vapour pressure, 434.9 K)"}
+        pressure: {value: 35, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12663.3, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: a663b8db0265e056}
+        composition: {basis: mole_fraction, values: {H2O: 0.000100809, NH3: 0.0, NAOH: 0.000286839, ADN: 0.0, HMDA: 0.994087, DCH: 0.00200922, HMI: 0.000753465, ACN: 0.00100461, BHMT: 0.00175806, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: a663b8db0265e056}
+  - id: S19
+    title: Lights cut (imine, diaminocyclohexane, HMDA)
+    from: C202.top
+    to: LIGHTS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-007: condensed at 10 kPa(a) and cooled on tempered water above the DCH's melting point (327 K)"}
+        pressure: {value: 10, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 82.3602, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cf89d6defcc05046}
+        composition: {basis: mole_fraction, values: {H2O: 0.0149582, NH3: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.590017, DCH: 0.283225, HMI: 0.1118, ACN: 0.0, BHMT: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cf89d6defcc05046}
+  - id: S20
+    title: Light-free crude to the HMDA column
+    from: C202.bot
+    to: C203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 410.0, provenance: assumed, source: "D-007: HMDA's bubble point at 15 kPa(a) (thermo 0.6.1, LANDOLT vapour pressure, 409.6 K)"}
+        pressure: {value: 15, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12580.9, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cf89d6defcc05046}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, NH3: 0.0, NAOH: 0.000288785, ADN: 0.0, HMDA: 0.996829, DCH: 0.000101143, HMI: 0.0, ACN: 0.00101143, BHMT: 0.00176999, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: cf89d6defcc05046}
+  - id: S21
+    title: HMDA distillate
+    from: C203.top
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 398.15, provenance: assumed, source: "D-007: HMDA's bubble point at 10 kPa(a) (thermo 0.6.1, LANDOLT vapour pressure)"}
+        pressure: {value: 10, provenance: assumed, source: "D-007: inside US 8 436 212 B2's 10-300 mbar"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12501.7, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: 5b44d5f2b30842fc}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.99985, DCH: 0.000101653, HMI: 0.0, ACN: 4.87933e-05, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: 5b44d5f2b30842fc}
+  - id: S22
+    title: Hexamethylenediamine
+    from: E201.out
+    to: HMDAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-002: molten, above the 314 K melting point, to storage under nitrogen"}
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 12501.7, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S21', fingerprint: 5280021721d4c1c4}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.0, NAOH: 0.0, ADN: 0.0, HMDA: 0.99985, DCH: 0.000101653, HMI: 0.0, ACN: 4.87933e-05, BHMT: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S21', fingerprint: 5280021721d4c1c4}
+  - id: S23
+    title: Distillation residue
+    from: C203.bot
+    to: RESIDUE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 443.15, provenance: assumed, source: "D-007: 170 C, the upper end of US 8 436 212 B2's bottom temperatures"}
+        pressure: {value: 20, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 79.197, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: 5b44d5f2b30842fc}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.0, NAOH: 0.0575806, ADN: 0.0, HMDA: 0.397514, DCH: 0.0, HMI: 0.0, ACN: 0.191988, BHMT: 0.352917}, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: 5b44d5f2b30842fc}
+  - id: S24
+    title: Aqueous effluent
+    from: M201.out
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 331.96, provenance: assumed, source: "scripts/balance.py: the alkaline phase S15 and C-201's overhead S17 mixed adiabatically (D-008)"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 572.365, provenance: calculated, source: 'cheme process propagate: mixer M201 from S15 S17', fingerprint: 9eb2dad627077afb}
+        composition: {basis: mole_fraction, values: {H2O: 0.981312, NH3: 0.00352524, NAOH: 0.00331698, ADN: 0.0, HMDA: 0.0090945, DCH: 0.0, HMI: 0.00275147, ACN: 0.0, BHMT: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S15 S17', fingerprint: a33bd687d93adeb9}
+  # energy streams: Q1 written by propagate (R101's conversion duty, core ADR 0059); the rest
+  # from scripts/balance.py (D-008)
+  - {id: Q1, title: "R-101 reaction heat to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 7736.33, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S1 S3 S4 S5 S6', fingerprint: cc21963855fa7666}}}}
+  - {id: Q2, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 1035.5, provenance: assumed, source: "scripts/balance.py: C-201's balance with its condenser Q3"}}}}
+  - {id: Q3, title: "C-201 condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 393.5, provenance: assumed, source: "scripts/balance.py: C-201's distillate S17 at reflux 0.5, ASSUMED, condensed and subcooled"}}}}
+  - {id: Q4, title: "C-202 reboiler (MP steam)", kind: energy, from: MPS.c202, to: C202.stm, state: {design: {duty: {value: 5118.7, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q5"}}}}
+  - {id: Q5, title: "C-202 condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 5320.8, provenance: assumed, source: "scripts/balance.py: C-202's distillate S19 at 1.2 times Underwood's minimum reflux (DCH/HMDA, relative volatility 1.43), ASSUMED"}}}}
+  - {id: Q6, title: "C-203 reboiler (MP steam)", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 3275.2, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q7"}}}}
+  - {id: Q7, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 3366.6, provenance: assumed, source: "scripts/balance.py: C-203's distillate S21 at 1.2 times Underwood's minimum reflux (HMDA/ACN, relative volatility 2.11), ASSUMED"}}}}
+  - {id: Q8, title: "Product cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 510.1, provenance: assumed, source: "scripts/balance.py: S21 cooled to S22"}}}}
+  - {id: P1, title: "Recycle-gas circulator K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 16.4, provenance: assumed, source: "scripts/balance.py: isentropic compression S9 to S10's pressure, efficiency 0.70, drive 0.95, ASSUMED"}}}}
+  - {id: P2, title: "Feed pumps, column pumps and vacuum systems", kind: energy, from: POWER.pumps, to: C203.pw, state: {design: {duty: {value: 135.8, provenance: assumed, source: "scripts/balance.py: the adiponitrile feed pump (2600 kPa, efficiency 0.6, drive 0.95) and 120 kW for the three vacuum systems and the column pumps, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

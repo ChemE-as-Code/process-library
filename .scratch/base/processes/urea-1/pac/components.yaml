@@ -1,0 +1,63 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:cadf18333fbbf578ec75ecc578af3f4af07e70fb3b26bf290c7bb3f6800d6e27
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+#
+# Ammonium carbamate (NH2COONH4) is NOT a component: the balance carries unconverted carbamate
+# as its NH3 + CO2 equivalent (DESIGN.md D-005), as concept mass balances of urea plants do.
+# Argon of the air is lumped into N2 (D-004). Urea and biuret decompose before boiling: no
+# normal boiling point; CO2 sublimes at 101.325 kPa: none given.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ammonia
+    Label: Ammonia
+    ChEBI_identifier: 'CHEBI:16134'
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    ChEBI_identifier: 'CHEBI:16526'
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.0095, unit: kg/kmol}
+  - id: water
+    Label: Water
+    ChEBI_identifier: 'CHEBI:15377'
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.0153, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: urea
+    Label: Urea
+    ChEBI_identifier: 'CHEBI:16199'
+    CASRegistryNumber: 57-13-6
+    MolecularFormula: CH4N2O
+    MolecularWeight: {value: 60.0553, unit: kg/kmol}
+  - id: biuret
+    Label: Biuret
+    ChEBI_identifier: 'CHEBI:18138'
+    CASRegistryNumber: 108-19-0
+    MolecularFormula: C2H5N3O2
+    MolecularWeight: {value: 103.0798, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    ChEBI_identifier: 'CHEBI:17997'
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.0134, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    ChEBI_identifier: 'CHEBI:15379'
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.9988, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}

@@ -1,0 +1,191 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg ANILINE",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "exergy",
+  "inputs": {
+    "process.yaml": "sha256:2682d442bb09ecdebd4cedf23c7999fc4c39921307cae999641d1ebcd8549117",
+    "process/materials.yaml": "sha256:569a658cf5489b224f73888f6ffed9e8242a347a597f2b70484137dd1153fc54",
+    "process/flowsheet.yaml": "sha256:ba75741ddff68a366e9c42a3a0163e46c03c1f8b2bec25dde5a31be4f79f7adb",
+    "lca/lca.yaml": "sha256:b40d580ea0bd63b6626d306cc198c63e980cdfa0c312fa13c8db227d5249b3e3",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:3cd7fc96675f8cbcf68d53bf9098dfd372a3e40c12be86135377e2a72a57a917"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:8384243ecfe7f9f3bb0ce42381419c230235b68c1fe307c01d72530f5a19f281",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 8,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:NBF": "gap",
+      "feed:H2F": "gap",
+      "feed:POWER": "gap",
+      "product:ANILINE": "none",
+      "product:FUELGAS": "gap",
+      "product:RESIDUE": "gap",
+      "product:WW": "gap",
+      "product:MPSX": "none",
+      "product:CW": "gap",
+      "consumable:hydrogenation-catalyst": "gap",
+      "disposal:consumable.hydrogenation-catalyst": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.875,
+    "C": 4.0,
+    "dqr_pef": 2.7188,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 8
+  },
+  "balance": {
+    "dataset": "aniline-by-gas-phase-hydrogenation-of-nitrobenzene-25-t-h",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:hydrogenation-catalyst (no composition), disposal:consumable.hydrogenation-catalyst (no composition)",
+      "carbon balance not assessable: no composition for consumable:hydrogenation-catalyst (no composition), disposal:consumable.hydrogenation-catalyst (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 34909.16476,
+      "out": 34908.70766,
+      "residual": 0.4571,
+      "relative": 1.3e-05,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 19447.48229,
+        "out": 19447.0136,
+        "residual": 0.46868918,
+        "relative": 2.4e-05,
+        "closed": true
+      },
+      "H": {
+        "in": 3023.143868,
+        "out": 3023.177749,
+        "residual": -0.033880912,
+        "relative": -1.1e-05,
+        "closed": true
+      },
+      "N": {
+        "in": 3803.013882,
+        "out": 3802.923145,
+        "residual": 0.090736944,
+        "relative": 2.4e-05,
+        "closed": true
+      },
+      "O": {
+        "in": 8634.869958,
+        "out": 8634.938403,
+        "residual": -0.068445283,
+        "relative": -8e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:hydrogenation-catalyst": "no composition",
+      "disposal:consumable.hydrogenation-catalyst": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 19447.48229,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 19336.07335,
+        "outputs": 110.940253
+      },
+      "declared_outputs": {},
+      "in": 19447.48229,
+      "out": 19447.0136,
+      "residual": 0.46868918,
+      "relative": 2.4e-05,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 2466.2,
+        "heat rejected": 30249.2
+      },
+      "outputs": {
+        "steam exported": 13297.4
+      },
+      "closure": 0.406457,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:MPSX": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:catalyst-regeneration": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:start-up-and-flaring": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

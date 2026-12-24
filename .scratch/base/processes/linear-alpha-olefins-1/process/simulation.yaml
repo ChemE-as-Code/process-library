@@ -1,0 +1,130 @@
+# The DWSIM model of linear-alpha-olefins-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason. Peng-Robinson is not qualified by core
+# for these hydrocarbons (`cheme maturity` predictive.property-regime): the results are an
+# unqualified simulation, cross-checked by scripts/lao_balance.py, not validated data.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 85            # the highest pressure of the flowsheet: the reactor loop at 8.5 MPa (D-004)
+    pressure_unit: bar(a)
+    is_polar: false                # ethylene and its linear alpha-olefins: nonpolar hydrocarbons
+    is_electrolyte: false          # no ions; the catalyst solution is not in the model
+    has_pseudocomponents: false    # ten pure compounds with CAS numbers; C20 stands for the tail (D-004)
+    interaction_parameters_available: false  # kij of the olefin pairs not checked; uncertain, so the conservative answer
+    liquid_liquid_expected: false  # the solvent phase is outside the model; the olefins are miscible
+    vapor_association_expected: false
+tear_streams: [S3]
+guesses:
+  S3:
+    temperature: {value: 450.0, provenance: assumed, source: "first guess: adiabatic recompression from 1100 to 10000 kPa(a)"}
+    pressure: {value: 8500, provenance: assumed, source: "first guess: D-004"}
+    flow: {value: 10300.0, basis: mass, provenance: assumed, source: "first guess: thermo Peng-Robinson flash loop of the design (scratch), 0.41 kg per kg of fresh ethylene"}
+    composition: {basis: mole_fraction, values: {ETY: 0.8777, C4: 0.1131, C6: 0.00828, C8: 0.00076, C10: 0.00001, C12: 0.000001, C14: 0.000001, C16: 0.000001, C18: 0.000001, C20: 0.000001}, provenance: assumed, source: "first guess: same loop calculation"}
+specs:
+  K101:
+    outlet_pressure: {value: 8500, provenance: assumed, source: "D-004: reactor loop 8.2 MPa(a) (1190 psig) plus line losses, inside the 1000 to 2500 psig of US 4,020,121 A"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: adiabatic efficiency, single stage with aftercooler (intercooling not modelled)"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  E101:
+    outlet_temperature: {value: 363.15, provenance: assumed, source: "D-004: reactor temperature 90 C (US 4,020,121 A example)"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-004"}
+  R101:
+    mode: outlet_temperature
+    outlet_temperature: {value: 363.15, provenance: assumed, source: "D-004: isothermal at 90 C, heat removed by the loop cooler"}
+    pressure_drop: {value: 200, unit: kPa, provenance: assumed, source: "D-004: 8200 kPa(a) at the outlet"}
+    outlets: {vap: vapor, liq: liquid}
+  E102:
+    outlet_temperature: {value: 340.0, provenance: assumed, source: "D-006: cooled with cooling water before the letdown"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-006"}
+  VV0:
+    outlet_pressure: {value: 1100, provenance: assumed, source: "D-006: deethenizer flash to about 150 psig (US 4,020,121 A)"}
+  V101:
+    outlets: {vap: vapor, liq: liquid}
+  VV1:
+    outlet_pressure: {value: 350, provenance: assumed, source: "D-006: LP flash pressure"}
+  E103:
+    outlet_temperature: {value: 330.0, provenance: assumed, source: "D-006: LP flash temperature, chosen for about 0.6 wt% ethylene left in the oligomer"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006"}
+  V102:
+    outlets: {vap: vapor, liq: liquid}
+  K103:
+    outlet_pressure: {value: 1100, provenance: assumed, source: "D-006"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010"}
+  K102:
+    outlet_pressure: {value: 8500, provenance: assumed, source: "D-004"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010"}
+  P201:
+    outlet_pressure: {value: 800, provenance: assumed, source: "D-007: feed pressure of the C4 column"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010"}
+  C201:
+    unit: shortcut_column
+    light_key: C4
+    heavy_key: C6
+    light_key_in_bottoms: 0.0002
+    heavy_key_in_distillate: 0.003
+    reflux_ratio: 0.30
+    condenser: total
+    condenser_pressure: {value: 700, provenance: assumed, source: "D-007: 1-butene condenses at about 330 K on cooling water"}
+    reboiler_pressure: {value: 750, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}
+  C202:
+    unit: shortcut_column
+    light_key: C6
+    heavy_key: C8
+    light_key_in_bottoms: 0.0005
+    heavy_key_in_distillate: 0.003
+    reflux_ratio: 2.02
+    condenser: total
+    condenser_pressure: {value: 200, provenance: assumed, source: "D-007"}
+    reboiler_pressure: {value: 230, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}
+  C203:
+    unit: shortcut_column
+    light_key: C8
+    heavy_key: C10
+    light_key_in_bottoms: 0.0005
+    heavy_key_in_distillate: 0.003
+    reflux_ratio: 1.6
+    condenser: total
+    condenser_pressure: {value: 100, provenance: assumed, source: "D-007"}
+    reboiler_pressure: {value: 130, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}
+  C204:
+    unit: shortcut_column
+    light_key: C10
+    heavy_key: C12
+    light_key_in_bottoms: 0.0005
+    heavy_key_in_distillate: 0.003
+    reflux_ratio: 1.9
+    condenser: total
+    condenser_pressure: {value: 40, provenance: assumed, source: "D-007: vacuum"}
+    reboiler_pressure: {value: 60, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}
+  C205:
+    unit: distillation_column         # D-016: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24                        # D-016: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 12                    # D-016: ASSUMED; Kirkbride's seed 11, scaled with the stages
+    condenser: total
+    condenser_spec: {reflux_ratio: 1.2}  # D-016: ASSUMED; the shortcut's 0.81 (1.3 x DWSIM's minimum 0.623) misses both keys, 1.2 meets them
+    reboiler_spec: {flow: {value: 36.7308, unit: kmol/h, provenance: assumed, source: "D-016: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
+    condenser_pressure: {value: 10, provenance: assumed, source: "D-007: vacuum"}
+    reboiler_pressure: {value: 20, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}
+  C206:
+    unit: shortcut_column
+    light_key: C18
+    heavy_key: C20
+    light_key_in_bottoms: 0.01
+    heavy_key_in_distillate: 0.02
+    reflux_ratio: 2.08
+    condenser: total
+    condenser_pressure: {value: 3, provenance: assumed, source: "D-007: vacuum"}
+    reboiler_pressure: {value: 10, provenance: assumed, source: "D-007"}
+    outlets: {top: distillate, bot: bottoms}

@@ -1,0 +1,1065 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "400 kt/a of NPK 15-15-15 (50 t/h in 8000 h, 1200 t/d, AMI Linz's size), ASSUMED (DESIGN.md D-002)",
+    "location": "generic EU fertiliser complex with ammonia, nitric acid and CAN plants, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "constants": {
+        "caco3-in-lime": {
+          "provenance": "calculated",
+          "source": "mass fraction of CaCO3 in the lime filter cake product:LIME, flowsheet stream S34 of processes/npk-fertilizers-1 (17 174.9 kg/h CaCO3 in 21 516.5 kg/h, the rest water, AN, CaHPO4 and CaF2)",
+          "unit": "kg/kg",
+          "value": 0.79822
+        }
+      },
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "product:LIME * const:caco3-in-lime / ( product:NPK * 0.15 )",
+      "family": "fertilizers",
+      "kpi": "npk-np-calcium-carbonate",
+      "reason": "2.29 t/t, 4 % above the source's 'around 2.2' (which depends on the rock and the cooling temperature): the crystalliser's yield is set for EFMA's typical NP solution (CaO/P2O5 0.252) with the Khouribga model rock (51.2 % CaO), D-003, D-005.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "200 t/d P2O5",
+          "product": "NPK 15-15-15",
+          "technology": "nitrophosphate route with CNTH conversion to CaCO3 and AN"
+        },
+        "id": "efma-2000-npk-np-caco3",
+        "note": "The source says around 2.2 t, depending on the rock and the cooling temperature. A single value, recorded as a zero-width range and not widened.",
+        "range": [
+          2.2,
+          2.2
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route, 2000 edition (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 2.1, p. 8",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Calcium carbonate from the CNTH conversion per t of P2O5 in the NPK",
+      "unit": "t/t",
+      "value": 2.28998675067
+    },
+    {
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "feed:CO2F / ( product:NPK * 0.15 )",
+      "family": "fertilizers",
+      "kpi": "npk-np-co2-conversion",
+      "reason": "1.03 t/t, 3 % above the source's 'around 1.0': one CO2 per CaCO3 (see npk-np-calcium-carbonate) and the ammonium carbonate's ASSUMED 2 % excess, released to air (D-006).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "200 t/d P2O5",
+          "product": "NPK 15-15-15",
+          "technology": "nitrophosphate route with CNTH conversion to CaCO3 and AN"
+        },
+        "id": "efma-2000-npk-np-co2",
+        "note": "The source says around 1.0 t of CO2 per t of P2O5 (sections 2.2.4.1 and 4). A single value, recorded as a zero-width range and not widened.",
+        "range": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route, 2000 edition (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 2.2.4.1, p. 13, and section 4, p. 20",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "CO2 used by the CNTH conversion per t of P2O5 in the NPK",
+      "unit": "t/t",
+      "value": 1.028424
+    },
+    {
+      "constants": {
+        "ch4-lhv": {
+          "provenance": "calculated",
+          "source": "lower heating value of methane at 298.15 K from the formation enthalpies of chemicals 1.5.2 (ATcT: CH4 -74.53, CO2 -393.47, H2O gas -241.826 kJ/mol): 802.59 kJ/mol / 16.043 g/mol; feed:NG is natural gas taken as methane (processes/npk-fertilizers-1 DESIGN.md D-010)",
+          "unit": "MJ/kg",
+          "value": 50.03
+        }
+      },
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "feed:NG * const:ch4-lhv / product:NPK",
+      "family": "fertilizers",
+      "kpi": "npk-np-natural-gas",
+      "per": "product:NPK",
+      "reason": "99.8 kWh/t (LHV), 14 % below infoMil's 116 kWh/t and well below AMI Linz's 23 Nm3/t (about 229 kWh/t at methane's LHV, BREF Table 7.3): the spherodiser's heat balance with 12 wt% water in the slurry, air at 593 K and a 10 % heat loss (D-010); AMI Linz's larger gas volume and any air heating beyond the spherodiser are not modelled.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "NL",
+          "technology": "nitrophosphate route, chemical granulation (Dutch infoMil notes, 2001)"
+        },
+        "id": "bref-lvic-aaf-npk-np-natural-gas-infomil",
+        "note": "One figure for the nitrophosphate route with chemical granulation (infoMil 2001), given in kWh per t; the heating value it is counted on is not stated (LHV is our reading). Recorded as a zero-width range. The same table gives AMI Linz 23 Nm3/t for NP and NPK, about 229 kWh/t at methane's LHV (our conversion, not a reference here).",
+        "range": [
+          116,
+          116
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007",
+          "kind": "bref",
+          "locator": "Section 7.3, Table 7.3, pp. 290-291",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Natural gas per t of NPK, nitrophosphate route (LHV)",
+      "unit": "kWh/t",
+      "value": 99.8320855556
+    },
+    {
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "feed:ROCK / ( product:NPK * 0.15 )",
+      "family": "fertilizers",
+      "kpi": "npk-np-phosphate-rock",
+      "reason": "3.00 t/t against about 3.5: the model rock is the Khouribga rock of BREF Table 5.2 (33.4 % P2O5, 99.7 % of it recovered to the NPK), while the source's plant takes a leaner rock (about 28.6 % P2O5); the rock grade differs, not the recovery (D-003, D-005).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "200 t/d P2O5",
+          "product": "NPK 15-15-15",
+          "technology": "nitrophosphate route"
+        },
+        "id": "efma-2000-npk-np-rock",
+        "note": "Our conversion of the source's reference plant: 200 t/d of P2O5 equivalent to about 700 t/d of rock, depending on the rock (so about 28.6 % P2O5 in the rock). A single value, recorded as a zero-width range.",
+        "range": [
+          3.5,
+          3.5
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route, 2000 edition (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 1, p. 7",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Phosphate rock per t of P2O5 in the NPK",
+      "unit": "t/t",
+      "value": 3.00257333333
+    },
+    {
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "feed:POWER / product:NPK",
+      "family": "fertilizers",
+      "kpi": "npk-np-specific-electricity",
+      "per": "product:NPK",
+      "reason": "30.7 kWh/t, below both figures of BREF Table 7.3 (infoMil 50, AMI Linz 109 kWh/t): the flowsheet counts the fans of its gases, the pumps and ASSUMED drive allowances (21 kWh/t) only; rock handling, product screening and crushing outside G-501, coating, conveying, storage and loading and compressed air are a declared cut-off without an amount (lca/lca.yaml handling-and-auxiliary-power), and the cooling-water pumps are in the cooling-water proxy; and the spherodiser's air is set by its heat balance, below AMI Linz's gas volume (D-008, D-010 in processes/npk-fertilizers-1/DESIGN.md).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "NL",
+          "technology": "nitrophosphate route, chemical granulation (Dutch infoMil notes, 2001)"
+        },
+        "id": "bref-lvic-aaf-npk-np-electricity-infomil",
+        "note": "One figure for the nitrophosphate route with chemical granulation (infoMil 2001), recorded as a zero-width range and not widened.",
+        "range": [
+          50,
+          50
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007",
+          "kind": "bref",
+          "locator": "Section 7.3, Table 7.3, pp. 290-291",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per t of NPK, nitrophosphate route",
+      "unit": "kWh/t",
+      "value": 30.666
+    },
+    {
+      "constants": {
+        "mp-steam-latent": {
+          "provenance": "calculated",
+          "source": "heat of vaporisation of water at the saturation temperature of 900 kPa(a), 448.5 K: 36 579.5 kJ/kmol (thermo 0.6.1 EnthalpyVaporization, HEOS_FIT) / 18.015 kg/kmol; processes/npk-fertilizers-1/scripts/balance.py H2O_HVAP; the steam feed:STM is counted as the heat it delivers (kWh)",
+          "unit": "kJ/kg",
+          "value": 2030.5
+        }
+      },
+      "dataset": "npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h",
+      "expression": "feed:STM / const:mp-steam-latent / product:NPK",
+      "family": "fertilizers",
+      "kpi": "npk-np-specific-steam",
+      "per": "product:NPK",
+      "reason": "257 kg/t of 900 kPa(a) steam, between AMI Linz's 170 and infoMil's 310 kg/t (BREF Table 7.3, neither with a pressure): all of it is the two-effect AN evaporator from 65 to 95 wt% (D-006, D-008); the neutraliser's own heat evaporates the NPK slurry, so the NPK section takes no steam.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NP and NPK",
+          "region": "AT",
+          "technology": "nitrophosphate route, NP and NPK, AMI Linz (spherodisers)"
+        },
+        "id": "bref-lvic-aaf-npk-np-steam-ami-linz",
+        "note": "One plant's reported figure for NP and NPK by the nitrophosphate route, by mass of steam (pressure not stated), recorded as a zero-width range and not widened.",
+        "range": [
+          170,
+          170
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007",
+          "kind": "bref",
+          "locator": "Section 7.3, Table 7.3, pp. 290-291",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Steam per t of NPK, nitrophosphate route",
+      "unit": "kg/t",
+      "value": 257.033440039
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phosphate-rock",
+        "grade": null,
+        "inventory_key": "feed:ROCK",
+        "note": "Moroccan (Khouribga) sedimentary rock, 33.4 % P2O5, modelled as fluorapatite, fluorite, calcite, quartz and an inert lump (the five-mineral model of phosphoric-acid-1's flowsheet), 0.450 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitric-acid",
+        "grade": null,
+        "inventory_key": "feed:HNA",
+        "note": "60 wt% acid (nitric-acid-1), 1.151 kg of solution per kg (0.691 kg HNO3), counted by mass of the solution",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "feed:NH3L",
+        "note": "refrigerated liquid ammonia (ammonia-1), 0.219 kg/kg, evaporated in the CNTH crystallisers' coils, then to the conversion and the neutraliser",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "feed:CO2F",
+        "note": "from an ammonia plant's CO2 removal, 0.154 kg/kg, for the CNTH conversion; a reported gap",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "potassium-chloride",
+        "grade": null,
+        "inventory_key": "feed:KCLF",
+        "note": "muriate of potash (potassium-chloride-1, 99.07 wt% KCl), 0.240 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "dolomite",
+        "grade": null,
+        "inventory_key": "feed:DOLF",
+        "note": "ASSUMED filler that closes the grade, 0.084 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WAT",
+        "note": "process water to the sand wash, the scrubbers and the lime wash, 0.272 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "natural gas taken as methane, 7.2 g/kg, burnt in the spherodiser's air heater",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "air to the spherodiser's air heater, 1.19 kg/kg; free in the LCI",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "npk-fertilizer",
+        "grade": null,
+        "inventory_key": "product:NPK",
+        "note": "NPK 15-15-15 granules, 1.0 wt% water, uncoated, 50 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "ammonium-nitrate",
+        "grade": "solution-95",
+        "inventory_key": "product:ANS",
+        "note": "AN solution 95 wt% from the CNTH conversion, 0.549 kg/kg (0.522 kg NH4NO3), counted by mass of the solution, meant for CAN (not linked yet)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "calcium-carbonate",
+        "grade": null,
+        "inventory_key": "product:LIME",
+        "note": "lime filter cake from the CNTH conversion, 0.430 kg/kg (0.343 kg CaCO3, about 19 wt% water), meant for CAN (not linked yet)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "silicon-dioxide",
+        "grade": null,
+        "inventory_key": "product:SAND",
+        "note": "washed sand to building use, 9.1 g/kg, burden-free (cut-off)",
+        "role": "by-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "sand wash liquor, digester scrubber liquor and AN evaporator condensate to biological treatment, 0.354 kg/kg",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "43 g/kg: the rock's carbonate, the natural gas and the conversion's excess CO2",
+        "role": "emission"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "emission:NH3",
+        "note": "0.24 g/kg: EFMA's BAT level for the conversion and AMI Linz's combined scrubber",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-fluoride",
+        "grade": null,
+        "inventory_key": "emission:HF",
+        "note": "0.03 g/kg: EFMA's BAT level for the digestion and AMI Linz's combined scrubber",
+        "role": "emission"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "spherodiser exhaust and neutraliser vapour after the combined scrubber: 1.9 kg/h NH3, 6.6 kg/h dust, 5.6 kg/h NOx, 0.4 kg/h HF (AMI Linz's loads at 50 t/h)",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:STM",
+        "note": "0.145 kWh/kg of saturated MP steam 900 kPa(a) (257 kg/t) for the AN evaporator",
+        "role": "utility"
+      },
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.031 kWh/kg: fans, drive allowances and pumps; product handling outside",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.453 kWh/kg removed: digesters, precooler, conversion, AN condenser, the neutraliser's surplus heat, product cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Phosphate rock (the Khouribga analysis of the LVIC-AAF BREF written as five minerals) dissolves\nin 60 wt% nitric acid at 343 K. The off-gas (the rock's CO2, NOx, some HF) is scrubbed with\nwater, and the quartz is separated and washed as sand. The liquor is cooled with cooling water\nand then, in batch crystallisers run in turn, by evaporating the plant's whole liquid-ammonia\nfeed, to 278 K: calcium nitrate tetrahydrate (CNTH) crystallises and is filtered off on a belt\nfilter with a nitric acid wash, which returns to the digesters. The nitrophosphoric acid that\nis left has the EFMA booklet's typical composition (CaO/P2O5 0.252, free acid as its 6 % NO3-N).\nIt is neutralised with ammonia to about pH 5 in three stages (ammonium nitrate and calcium\nfluoride, dicalcium phosphate, monoammonium phosphate); the heat of neutralisation boils the\nslurry down to 12 wt% water, and the surplus goes to cooling water. Potash, AN solution and a\ndolomite filler are mixed in, and a spherodiser granulates and dries the slurry on air heated\nto 593 K by natural gas. Its exhaust and the neutraliser's vapour pass a combined scrubber whose\nliquor returns to the neutraliser (AMI Linz's arrangement), and a plate bank cooler cools the\ngranules. The CNTH is dissolved and converted with ammonia and CO2 to lime and ammonium nitrate;\nthe excess carbonate is neutralised with nitric acid, the lime filtered and washed, and the AN\nsolution evaporated to 95 wt% in two effects on MP steam. The AN solution and the lime cake are\nco-products for a CAN plant.\n\nThe material balance is solved by cheme-as-code (core ADRs 0060, 0070): ten design\nspecifications set the rate, the potash, the filler, the AN returned to the NPK, the nitric acid\nfor the NP solution's free acid, the CNTH wash acid, the conversion's acid, CO2 and ammonia and\nthe neutraliser's free ammonia, with two tears (the wash filtrate and the scrubber liquor).\nThe crystalliser's duty is core's; a balance script gives the other duties, the scrubber's\nsaturation and the spherodiser's air and gas. Per kg of NPK: 0.450 kg rock, 1.151 kg of 60 wt%\nnitric acid, 0.219 kg ammonia, 0.154 kg CO2, 0.240 kg potash, 0.084 kg dolomite, 7.2 g natural\ngas, 0.145 kWh of MP steam (257 kg/t), 0.031 kWh electricity, 0.45 kWh to cooling water; 0.549\nkg of 95 wt% AN solution and 0.430 kg of lime cake as co-products (shares: NPK 64.5 %, AN\nsolution 35.5 % by mass, the lime cake 0 as a low-value by-product). Rock handling, product\nhandling and compressed air are a declared electricity cut-off.\n99.7 % of the rock's P2O5 reaches the NPK. Emissions to air follow EFMA's BAT levels (acid and\nconversion units) and AMI Linz's combined scrubber (NPK unit). See DESIGN.md for every\nassumption and D-011 for the hazards (ammonium nitrate in slurries and melts, nitric acid, NOx,\nHF, the ammonia refrigerant).\n",
+  "design_basis": {
+    "assumptions": [
+      "The rock dissolves completely; the quartz is removed as sand, the other gangue stays dissolved and goes to the product (D-003, D-004).",
+      "The CNTH crystallises with an imposed yield that gives EFMA's typical NP solution (CaO/P2O5 0.252, free acid as its NO3-N); core cannot vary a yield, so the yield is entered by hand (L-1).",
+      "The neutralisation is three conversion steps in series to NH4NO3, CaF2, CaHPO4 and NH4H2PO4 at about pH 5 (D-009); its heat boils the slurry to 12 wt% water, the surplus goes to cooling water.",
+      "Reaction heats are those of the pure substances (formation enthalpies); heats of solution and dilution are left out (L-2).",
+      "Emissions are set to EFMA's BAT levels for the acid and conversion units and to AMI Linz's combined scrubber for the NPK unit (D-007, D-010)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "NPK 15-15-15 by the nitrophosphate (ODDA) route, 50 t/h: phosphate rock (Khouribga model) digested in 60 wt% nitric acid at 343 K, sand removed, calcium nitrate tetrahydrate (CNTH) crystallised at 278 K by evaporating the plant's liquid ammonia and filtered off with a nitric acid wash; the nitrophosphoric acid neutralised with ammonia (its heat evaporates the slurry), potash, AN solution and a dolomite filler mixed in, spherodiser granulation on natural-gas-heated air, combined scrubbing, plate-bank product cooling; the CNTH converted with ammonia and CO2 to lime and ammonium nitrate, the AN solution evaporated to 95 wt% on MP steam, lime and AN solution co-products for CAN; continuous, concept stage (issue ChemE-as-Code/process-library#617)",
+    "name": "NPK 15-15-15 nitrophosphate plant",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "fossil"
+    ],
+    "product_classes": [
+      "fertilizers"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "crystallization",
+      "filtration",
+      "evaporation",
+      "granulation",
+      "drying",
+      "absorption"
+    ]
+  },
+  "families": [
+    "fertilizers"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "npk-fertilizers-1",
+  "issues": null,
+  "keywords": [
+    "npk",
+    "compound fertiliser",
+    "nitrophosphate",
+    "odda",
+    "phosphate rock",
+    "nitric acid",
+    "calcium nitrate",
+    "cnth",
+    "crystallisation",
+    "ammonium nitrate",
+    "lime",
+    "calcium carbonate",
+    "can",
+    "spherodiser",
+    "granulation",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0278747,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "npk-fertilizer",
+      "grade": null,
+      "label": "1 kg NPK compound fertiliser",
+      "product": "NPK",
+      "product_name": "NPK compound fertiliser",
+      "product_title": "NPK 15-15-15 granules to coating and storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of NPK 15-15-15 made by the nitrophosphate (ODDA) route from phosphate rock and nitric acid, with the calcium nitrate converted to ammonium nitrate and lime, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of NPK, as the foreground for a cradle-to-gate study with the library's nitric acid (nitric-acid-1), ammonia (ammonia-1) and potash (potassium-chloride-1), and as the producer of the AN solution and lime a nitrophosphate CAN plant would take.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ROCK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.290679,
+        "title": "Phosphate rock (Khouribga model)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HNA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.743036,
+        "title": "Nitric acid 60 wt%",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NH3L",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.14151,
+        "title": "Liquid ammonia (refrigerated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CO2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0995617,
+        "title": "CO2 from an ammonia plant",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:KCLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.154701,
+        "title": "Potassium chloride (muriate of potash)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DOLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0544578,
+        "title": "Dolomite filler",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WAT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.175549,
+        "title": "Process water",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0046363,
+        "title": "Natural gas to the air heater",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.764816,
+        "title": "Ambient air to the spherodiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:STM",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0935662,
+        "title": "MP steam 900 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0197918,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:NPK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "NPK 15-15-15 granules to coating and storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ANS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.549422,
+        "title": "Ammonium nitrate solution 95 wt% (co-product, to CAN)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:LIME",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.43033,
+        "title": "Lime (precipitated CaCO3) filter cake (co-product, to CAN)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:SAND",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00585429,
+        "title": "Washed quartz sand (to building use)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.22869,
+        "title": "Effluent to biological treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OG1",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0132405,
+        "title": "Digester off-gas after the scrubber, to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OG2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00221017,
+        "title": "Conversion off-gas, to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.901222,
+        "title": "Spherodiser and neutraliser gases after the combined scrubber, to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.292525,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.03001e-05,
+        "title": "AN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CACO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CACO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CAF2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.15519e-06,
+        "title": "CAF2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CNTH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CNTH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0278747,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DCP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.3967e-06,
+        "title": "DCP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DOL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.25818e-06,
+        "title": "DOL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:FAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "FAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GANG",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.57433e-06,
+        "title": "GANG to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.141982,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H3PO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H3PO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.87556e-05,
+        "title": "HF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HNO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HNO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:KCL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.04262e-05,
+        "title": "KCL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.88881e-05,
+        "title": "MAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.586684,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.7196e-07,
+        "title": "NACL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000153626,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000201358,
+        "title": "NO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.159673,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SIO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SIO2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 26,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.027875
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "03bee9f74a5b618d0af6e7214f99fe93c3625020",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007, chapter 7 (NPK) and Table 5.2 (rock analyses): process, energy and emission levels of AMI Linz, the spherodiser and the combined scrubber",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+    },
+    {
+      "title": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route (Fertilizers Europe): process, NP solution, conversion, achievable emission levels, hazards",
+      "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"
+    },
+    {
+      "title": "Robie, R. A. and Hemingway, B. S. (1995) Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar, U.S. Geological Survey Bulletin 2131: fluorapatite and dolomite",
+      "url": "https://pubs.usgs.gov/bul/2131/report.pdf"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (CRC, ATcT), heat capacities, heats of vaporization; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: water, Antoine equation parameters (Stull 1947), for the combined scrubber's saturation",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/npk-fertilizers-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Continuous nitrophosphate plant for NPK 15-15-15: rock digested in nitric acid, calcium nitrate crystallised on the ammonia feed's cold and converted to AN solution and lime (co-products), NP solution neutralised and granulated in a spherodiser. Concept stage after the EFMA BAT booklet and the LVIC-AAF BREF, balance solved by core, preliminary LCI.",
+  "title": "NPK 15-15-15 by the nitrophosphate (ODDA) route, with CNTH conversion to ammonium nitrate and lime (50 t/h)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 33 steps within tolerance). cheme process propagate solves the feeds and splits with ten design specifications together with two tears, ten conversion steps, a CNTH crystalliser with an imposed yield, three specified filters with displacement washes and seven component separators; the yield and the water, HF, NOx and ammonia shares are set by hand to the sources' compositions and emission levels (DESIGN.md L-1). No property model covers the nitrate-phosphate liquors with solids (L-2): the reaction heats are those of the pure substances. Preliminary gate-to-gate LCI with three co-products (shares by mass for the NPK and the AN solution, 0 for the lime cake, a recorded deviation): nitric acid linked to nitric-acid-1, ammonia to ammonia-1, potash to potassium-chloride-1; phosphate rock, dolomite and CO2 are reported gaps. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

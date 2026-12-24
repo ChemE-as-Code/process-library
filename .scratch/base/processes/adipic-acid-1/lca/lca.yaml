@@ -1,0 +1,114 @@
+# Goal and scope of the adipic-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of adipic acid, from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the cyclohexanone to cyclohexanone-1 and the
+# nitric acid to nitric-acid-1, the LP steam as heat and both waters to deionised water; the
+# shared lci/mappings.yaml links electricity, cooling water and the effluent through its proxies;
+# the dibasic acid residue stays a gap. The tail gas and the dryer vent are emissions, counted by
+# their components (N2O, NO, CO2, HNO3); air, nitrogen, oxygen and water vapour are free.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of adipic acid made by nitric acid oxidation of
+  cyclohexanone over copper and vanadium, with NOx recovery, catalytic N2O decomposition of the
+  tail gas at the IPCC default destruction and availability, crystallisation, recrystallisation
+  and drying, at the concept stage: which raw materials, utilities, wastes and emissions the plant
+  exchanges per kg of adipic acid, as the foreground for a cradle-to-gate study with the library's
+  cyclohexanone (cyclohexanone-1) and nitric acid (nitric-acid-1), and as the adipic acid of
+  polyamide-66-1.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of dried adipic acid crystals (99.87 wt%, the rest glutaric and succinic acid) at the plant gate to storage, stream S33 (D-003, D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Oxidation of cyclohexanone with nitric acid over Cu/V at 313-343 K and 0.3-0.4 MPa(a) in a circulating mother liquor (40 mol HNO3 per mol ketone, 60 wt% acid on acid and water), 94 % to adipic acid; NOx bleached with air and absorbed to nitric acid; the tail gas (39 mol% N2O) through catalytic N2O decomposition (92.5 % destruction, 89 % availability); water removed by vacuum distillation; crystallisation by cooling, mother liquor recycled with a purge from which the nitric acid is recovered; recrystallisation from water and drying; 100 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:KAF
+    missing: "linked to processes/cyclohexanone-1 (lca/mappings.yaml): cyclohexanone from phenol hydrogenation; connect otherwise to: cyclohexanone (or KA oil) at the plant gate"
+    source: "flowsheet stream S01, 0.725 kg/kg (D-002, D-004)"
+  - key: feed:HNF
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate"
+    source: "flowsheet stream S02, 1.124 kg/kg of 60 wt% acid (D-002, D-005)"
+  - {key: feed:AIR, free: true, source: "ambient air for bleaching and NO oxidation: a resource taken from nature without burden, stream S03"}
+  - key: feed:PWA
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S10, the NOx absorber's water (D-007)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S28, the dissolver's water (D-010)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (air compressor), P2 (liquor pumps and centrifuges) and P3 (dryer), D-009"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 (the water column's reboiler, after R-301's heat Q3), Q7 (purge evaporator), Q9 (dissolver) and Q11 (dryer), D-009"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q5, Q6, Q8 and Q10: the oxidation reactors, the absorber, the condensers and the crystallisers (D-009)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "neutralisation and biological treatment of the water column's condensate (0.7 wt% nitric acid)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of an acidic industrial effluent (neutralisation, denitrification), per kg, with its nitrate load"
+    source: "flowsheet stream S20 (D-006)"
+  - key: product:DBA
+    treatment: {kind: waste, route: "the dibasic acid melt to catalyst recovery and sale as dicarboxylic acids (US 5,210,297) or to incineration; not chosen (D-011)"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: either the workup of US 5,210,297 (cation exchange for Cu and V, distillation) with the acids sold, or hazardous organic waste incineration, per kg, with its fossil CO2 (about 1.6 kg CO2 per kg of melt from its carbon)"
+    source: "flowsheet stream S27 (D-006)"
+  # --- emissions: the treated tail gas and the dryer vent, counted by their components
+  - {key: product:STACK, emission: true, source: "treated tail gas to the stack, stream S17 (D-008)"}
+  - {key: product:DRV, emission: true, source: "dryer vent, stream S35 (D-010)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O after catalytic decomposition: 92.5 % destroyed in the 89 % of the year the unit runs (IPCC 2006 defaults, D-008)"}
+  - {key: "emission:NO", elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOx the absorber does not recover (5 % of the NO, ASSUMED, D-007), counted as NO; no DeNOx modelled"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "fossil CO2 of the over-oxidation to glutaric and succinic acid (D-004)"}
+  - {key: emission:HNO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "nitric acid evaporated in the dryer with the cake's water (D-010); none in the tail gas (D-007)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air and of the decomposed N2O, no burden"}
+  - {key: emission:O2, free: true, source: "unconsumed oxygen of the air and the oxygen of the decomposed N2O"}
+  - {key: emission:H2O, free: true, source: "water vapour of the dryer vent"}
+  # Components of the template that are zero in the emitted streams of the design case; mapped as
+  # the emissions they would be, so that a non-zero value in another case is not hidden. They
+  # have no biosphere identity in the library's crosswalk, so the Atlas build lists them as
+  # zero-amount gaps.
+  - {key: emission:CHN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the ketone is fully converted (D-004)"}
+  - {key: emission:CHOL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the alcohol is fully converted (D-004)"}
+  - {key: emission:AA, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: dust after the baghouses not inventoried (emission_exclusions: dust)"}
+  - {key: emission:GA, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the dibasic acids stay in the liquor"}
+  - {key: emission:SA, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the dibasic acids stay in the liquor"}
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive NOx and nitric acid from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: tank-fumes, method: storage-tank, reason: "The nitric acid tank fume sweep (AP-42 Table 6.2-2: 1.3 kg N2O, 0.81 kg NOx and 2.6 kg CO2 per t, one stack test, rating E) is not in the flowsheet; the tanks are outside the battery limit (D-011)."}
+  - {id: dust, method: non-routine, reason: "Adipic acid dust after the baghouses (AP-42 Table 6.2-2: 0.1 kg/t refining, 0.4 kg/t drying, cooling and storage) has no particle size; not inventoried (D-011)."}
+  - {id: combustion, method: combustion, reason: "No fuel is fired: R-301 is a catalytic decomposition whose products are in the flowsheet; a start-up or preheat burner is not modelled (D-008)."}
+# Catalysts. The copper and vanadium of the oxidation leave with the purge and are recovered from
+# the dibasic acid melt by cation exchange (US 5,210,297); the make-up is the part not recovered.
+# Order of magnitude until O-3 gives a sourced one (DESIGN.md D-011): the patent's melt holds
+# 1.2 wt% Cu and 0.14 wt% V, x 71.5 kg melt per t adipic acid = 0.86 kg Cu and 0.10 kg V per t;
+# ASSUMED 95 % recovered, so 0.043 kg Cu and 0.005 kg V lost per t, x 100 000 t/a = 4790 kg/a.
+# The N2O decomposition catalyst's volume and life are not sourced (O-3): cut, with no amount.
+consumables:
+  - {id: cu-v-catalyst-loss, title: "Copper and vanadium of the oxidation catalyst not recovered from the purge", unit: kg, per_year: 4790, catalyst: true, metals: {Cu: 0.896, V: 0.104}, missing: "not mapped (an Atlas gap): should connect to copper (as copper nitrate or metal dissolved in nitric acid) and vanadium (as ammonium metavanadate) supply, per kg of metal", source: "DESIGN.md D-011, O-3: US 5,210,297's melt (1.2 wt% Cu, 0.14 wt% V) x the dibasic acid melt S27, 95 % recovery ASSUMED"}
+cutoff:
+  - {id: n2o-decomposition-catalyst, title: "N2O decomposition catalyst (R-301)", unit: kg, catalyst: true, reason: "catalyst type, volume and life not sourced (O-3); should connect to its manufacture and spent-catalyst treatment"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside the cyclohexanone and nitric acid plants, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #600, unreviewed"

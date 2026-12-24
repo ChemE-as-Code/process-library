@@ -1,0 +1,931 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Bisphenol A polycarbonate by continuous interfacial phosgenation in dichloromethane, 100 kt/a of
+# pellets (D-001, D-002). Where the values come from:
+# - the polymer is carried per repeat unit (PCU) with one end pseudo-component per chain, PCE (two
+#   phenyl carbonate ends) or PHOE (one phenyl and one hydroxyl end), so the number-average degree of
+#   polymerisation is PCU / (PCE + PHOE) (materials.yaml, D-005);
+# - the bisphenol A dissolved at 15 wt% in caustic soda with 2.1 mol NaOH per mol (US 8 106 144 B2,
+#   example 1a; EP 2 096 131 A1: 10 to 20 wt%, 1.0 to 3.0 mol/mol), phosgene at 1.15 mol per mol of
+#   bisphenol A (the PBL/TNO MIDDEN report: 15 mol% excess; US 6 613 868 B2: 1.12 to 1.22 of the
+#   theoretical), phenol as the chain terminator at 4.5 mol% of the bisphenol A (US 5 043 203 A,
+#   example 1), all as fixed ratios of the rate specification (D-004);
+# - the pump loop and tubular reactors (R101, 309 K: US 8 106 144 B2's loop at 36 degC, below
+#   40 degC) and the catalysed residence reactors (R102: the excess phosgene hydrolysed) are
+#   conversion steps; the phase separator V101 and the centrifugal washers V201 and V202 are
+#   component splits with ASSUMED shares (D-005, D-006);
+# - the acid wash with 0.6 wt% hydrochloric acid (US 8 106 144 B2: 0.5 to 1.0 wt%) neutralises the
+#   entrained brine (R201), the water washes take the salt out (V202) (D-006);
+# - the solvent is evaporated in a pre-evaporator to about 65 wt% polymer (E301; US 9 828 464 B2:
+#   flash pre-evaporation to about 65 %), a strand evaporator on heat-transfer medium (E302) and a
+#   devolatilising extruder to 0.5 ppm dichloromethane (X301; US 9 828 464 B2: below 1, preferably
+#   below 0.5 ppm), then pelletised (P301) (D-007);
+# - the vapours are condensed and decanted, the solvent recycled (V301, tear S9), and the brine,
+#   wash waters and decanter water are neutralised (R401) and steam-stripped of the solvent (C401,
+#   overhead to the condensers, tear S40) before treatment (D-006, D-007);
+# - three design specifications (core ADR 0070), solved with the two tears: bisphenol A for
+#   100 kt/a of pellets (the caustic, water, phosgene, phenol, wash acid and wash waters at fixed
+#   ratios), the second caustic for 0.03 wt% free NaOH in the brine (ASSUMED, pH about 12), and the
+#   solvent make-up for 15 wt% polymer in the organic phase (ASSUMED; US 9 828 464 B2: 10 to 20 wt%);
+# - R101 and R102's duties are core's conversion-step duties (ADR 0059) on the liquid basis; every
+#   other duty and the temperatures of S10 and S36 come from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Bisphenol A polycarbonate by continuous interfacial phosgenation in dichloromethane (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a of polycarbonate pellets in 8000 h (D-002)"
+    default: true
+    capacity: 12.5 t/h polycarbonate
+    provenance: assumed
+    source: "D-002: 100 kt/a ASSUMED, one interfacial line"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S9
+    initial: {flow: 70000, unit: kg/h, basis: mass_fraction, composition: {DCM: 1.0}}
+  - stream: S40
+    initial: {flow: 2400, unit: kg/h, basis: mass_fraction, composition: {DCM: 0.45, H2O: 0.55}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 11000, with: {S2: 0.735848, S3: 4.930819, S5: 0.498248, S6: 0.018551, S14: 0.01376, S15: 0.7432, S21: 1.135, S30: 0.0568}}
+    target: {stream: S31, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of pellets in 8000 h, ASSUMED. Per kg of bisphenol A (D-004, D-006, D-007): 0.735848 kg caustic soda 50 wt% for 2.1 mol NaOH per mol (US 8 106 144 B2, example 1a); 4.930819 kg demineralised water for a solution of 15 wt% bisphenol A (the same example; EP 2 096 131 A1: 10 to 20 wt%); 0.498248 kg phosgene, 1.15 mol per mol (PBL/TNO MIDDEN report 2021: 15 mol% excess; US 6 613 868 B2: 1.12 to 1.22 of the theoretical); 0.018551 kg phenol, 4.5 mol% (US 5 043 203 A, example 1); 0.01376 kg hydrochloric acid 33 wt% and 0.7432 kg demineralised water for an acid wash of about 10 % of the organic phase at 0.6 wt% HCl (US 8 106 144 B2: 0.5 to 1.0 wt%; the 10 % ASSUMED); 1.135 kg demineralised water for the water washes, about 15 % of the organic phase (ASSUMED); 0.0568 kg cutter water make-up, about 50 kg per t of pellets (ASSUMED)"
+  - id: caustic
+    vary: {stream: S7, initial: 1800}
+    target: {stream: S20, component: NAOH, quantity: fraction, basis: mass, value: 0.0003}
+    provenance: assumed
+    source: "D-004: the caustic added in the reactors for 0.03 wt% free NaOH in the separated brine, pH about 12, ASSUMED inside the PBL/TNO MIDDEN report's pH 10 to 12 and US 6 613 868 B2's pH 9 to 14"
+  - id: solvent
+    vary: {stream: S8, initial: 20}
+    target: {stream: S13, component: PCU, quantity: fraction, basis: mass, value: 0.1471}
+    provenance: assumed
+    source: "D-004: the solvent make-up for 15.0 wt% polymer in the separated organic phase (0.1471 of it repeat units, the rest chain ends and water), ASSUMED inside US 9 828 464 B2's 10 to 20 wt% after the reaction; US 8 106 144 B2's example 1a comes to about 16 wt% [derived]; the recycled solvent (tear S9) counts"
+
+feeds:
+  - {id: BPA, title: "Bisphenol A flakes", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt%", category: raw_material, ports: [{id: dis, direction: out}, {id: rxn, direction: out}]}
+  - {id: DMW, title: "Demineralised water (dissolver, acid wash, water washes, cutter water)", category: raw_material, ports: [{id: dis, direction: out}, {id: acid, direction: out}, {id: wash, direction: out}, {id: cut, direction: out}]}
+  - {id: PHOS, title: "Liquid phosgene from the adjacent phosgene unit", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PHOH, title: "Phenol (chain terminator)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DCM, title: "Dichloromethane make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HCLA, title: "Hydrochloric acid 33 wt%", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 600 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 600, provenance: assumed, source: "D-008: the pre-evaporator heats the solution to 383 K and the stripper boils at 373 K"}
+      supply_temperature: {value: 431.98, provenance: given, source: "saturation at 600 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat: 431.98 K)"}
+      min_approach: {value: 10, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: e301, direction: out, kind: energy}
+      - {id: c401, direction: out, kind: energy}
+  - id: HTM
+    title: Heat-transfer medium from a natural-gas-fired heater
+    category: utility
+    utility:
+      kind: hot_oil
+      level: HTM circuit 603/583 K
+      supply_temperature: {value: 603.15, provenance: assumed, source: "D-008: 50 K above the strand evaporator's 553 K (US 9 828 464 B2 heats its downpipe evaporator at 330 degC)"}
+      return_temperature: {value: 583.15, provenance: assumed, source: "D-008"}
+      min_approach: {value: 20, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: e302, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: v202, direction: out, kind: energy}
+      - {id: x301, direction: out, kind: energy}
+      - {id: p301, direction: out, kind: energy}
+      - {id: v301, direction: out, kind: energy}
+products:
+  - {id: PC, title: "Polycarbonate pellets to the silos", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Wastewater to treatment (stripped brine with the wash waters; cutter water blowdown)", category: wastewater, ports: [{id: brine, direction: in}, {id: cut, direction: in}]}
+  - {id: VENT, title: "Solvent recovery vent to atmosphere (after the vent condenser and carbon adsorber)", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-008: a 5 K rise, so that the reactors at 309 K keep a 6 K approach"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: v301, direction: in, kind: energy}
+      - {id: p301, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Bisphenol A dissolution, phosgenation and polycondensation, phase separation
+    class: ReactingChemicals
+    ports:
+      - {id: bpa, direction: in}
+      - {id: naoh1, direction: in}
+      - {id: dmw, direction: in}
+      - {id: phos, direction: in}
+      - {id: phoh, direction: in}
+      - {id: naoh2, direction: in}
+      - {id: dcm, direction: in}
+      - {id: rec, direction: in}
+      - {id: org, direction: out}
+      - {id: brine, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: WSH
+    title: Acid and water washes of the polymer solution (centrifugal separators)
+    class: SeparatingByContact
+    ports:
+      - {id: org, direction: in}
+      - {id: acid, direction: in}
+      - {id: dmwa, direction: in}
+      - {id: dmww, direction: in}
+      - {id: washed, direction: out}
+      - {id: aw, direction: out}
+      - {id: ww, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: ISO
+    title: Polymer isolation (pre-evaporator, strand evaporator, devolatilising extruder, pelletiser)
+    class: Evaporating
+    ports:
+      - {id: in, direction: in}
+      - {id: dmwc, direction: in}
+      - {id: vap1, direction: out}
+      - {id: vap2, direction: out}
+      - {id: vap3, direction: out}
+      - {id: pellets, direction: out}
+      - {id: blow, direction: out}
+      - {id: lps, direction: in, kind: energy}
+      - {id: htm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: SRB
+    title: Solvent recovery and brine treatment (condensers, decanter, vent recovery, neutralisation, steam stripper)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: vap1, direction: in}
+      - {id: vap2, direction: in}
+      - {id: vap3, direction: in}
+      - {id: brine, direction: in}
+      - {id: aw, direction: in}
+      - {id: ww, direction: in}
+      - {id: rec, direction: out}
+      - {id: vent, direction: out}
+      - {id: wwout, direction: out}
+      - {id: lps, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- dissolution and reaction
+  - id: M101
+    block: RXN
+    title: Bisphenol A dissolver (flakes in caustic soda and water under nitrogen)
+    class: Mixing
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: bpa, direction: in, delegates: bpa}
+      - {id: naoh, direction: in, delegates: naoh1}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M102
+    block: RXN
+    title: Reactor feed (bisphenolate solution, phosgene and phenol in dichloromethane, caustic)
+    class: Mixing
+    ports:
+      - {id: bpa, direction: in}
+      - {id: phos, direction: in, delegates: phos}
+      - {id: phoh, direction: in, delegates: phoh}
+      - {id: naoh, direction: in, delegates: naoh2}
+      - {id: dcm, direction: in, delegates: dcm}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Phosgenation pump loop R-101 and tubular reactor R-102 (lumped; 309 K)
+    class: ReactingChemicals
+    reactions: [PCU, PCE, PHOE]
+    reactor: conversion
+    conversion: {PCU: 0.99995, PCE: 0.96991, PHOE: 0.02709}
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: R102
+    block: RXN
+    title: Catalysed residence reactors R-103 (excess phosgene and chloroformate ends hydrolysed; 309 K)
+    class: ReactingChemicals
+    reactions: [HYD]
+    reactor: conversion
+    conversion: {HYD: 1.0}
+    links: [{target: equipment, ref: R-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: V101
+    block: RXN
+    title: Phase separator V-101 (organic polymer solution, brine)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        brine: {H2O: 0.9966, NAOH: 0.9966, NACL: 0.9966, NA2CO3: 0.9966, BPA: 1.0, PHOH: 1.0, DCM: 0.0097}
+      provenance: assumed
+      source: "D-006: ASSUMED; the organic phase keeps about 0.25 wt% water with its salts (US 6 613 868 B2, examples 1 to 3: 0.19 to 0.26 % water in the organic phase), the unreacted bisphenol A and phenol leave with the brine as phenolates, the brine keeps about 1.0 wt% dichloromethane (Wikipedia: 17.5 g/L in water at 25 degC, 15.8 g/L at 30 degC; less in brine, ASSUMED)"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out, delegates: org}
+      - {id: brine, direction: out, delegates: brine}
+  # ---------------------------------------------------------------- washes
+  - id: M201
+    block: WSH
+    title: Acid wash mixer (organic phase, hydrochloric acid, demineralised water)
+    class: Mixing
+    ports:
+      - {id: org, direction: in, delegates: org}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: dmw, direction: in, delegates: dmwa}
+      - {id: out, direction: out}
+  - id: R201
+    block: WSH
+    title: Acid wash (entrained caustic and carbonate neutralised)
+    class: ReactingChemicals
+    reactions: [NEU1, NEU2]
+    reactor: conversion
+    conversion: {NEU1: 1.0, NEU2: 1.0}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V201
+    block: WSH
+    title: Acid wash centrifugal separator V-201
+    class: SeparatingByCentrifugalForce
+    recovery:
+      outlets:
+        aq: {H2O: 0.9757, NACL: 0.9757, HCL: 0.9757, CO2: 1.0, DCM: 0.00157}
+      provenance: assumed
+      source: "D-006: ASSUMED; the organic phase keeps about 0.25 wt% water (as after V101), the CO2 leaves dissolved in the acid wash water, which keeps about 1.5 wt% dichloromethane (Wikipedia: 15.8 g/L at 30 degC)"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out, delegates: aw}
+  - id: V202
+    block: WSH
+    title: Water washes V-202 (four centrifugal separators in counter-current, lumped)
+    class: SeparatingByCentrifugalForce
+    recovery:
+      outlets:
+        aq: {H2O: 0.9837, NACL: 1.0, HCL: 1.0, DCM: 0.0023}
+      provenance: assumed
+      source: "D-006: ASSUMED; the washed solution keeps about 0.25 wt% water and no salt (US 9 828 464 B2: below 100 ppb sodium after washing), the wash water about 1.5 wt% dichloromethane; US 8 106 144 B2 washes at least twice, preferably five times"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: org, direction: in}
+      - {id: dmw, direction: in, delegates: dmww}
+      - {id: org2, direction: out, delegates: washed}
+      - {id: aq, direction: out, delegates: ww}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- isolation
+  - id: E301
+    block: ISO
+    title: Pre-evaporator E-301 (heater and flash vessels to about 65 wt% polymer; LP steam)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {DCM: 0.9036, H2O: 1.0}
+      provenance: assumed
+      source: "D-007: ASSUMED split for about 65 wt% polymer in the concentrate (US 9 828 464 B2: flash pre-evaporation to about 65 %); the water evaporates with the solvent"
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: vap, direction: out, delegates: vap1}
+      - {id: conc, direction: out}
+      - {id: lps, direction: in, kind: energy, delegates: lps}
+  - id: E302
+    block: ISO
+    title: Strand evaporator E-302 (to about 0.5 wt% solvent at 553 K; heat-transfer medium)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {DCM: 0.99069}
+      provenance: assumed
+      source: "D-007: ASSUMED, about 0.5 wt% dichloromethane left in the melt at 553 K and 120 kPa(a) (US 9 828 464 B2, example 1: a downpipe evaporator heated at 330 degC leaves 50 ppm DCM and 5000 ppm chlorobenzene from a mixed solvent)"
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap2}
+      - {id: melt, direction: out}
+      - {id: htm, direction: in, kind: energy, delegates: htm}
+  - id: X301
+    block: ISO
+    title: Devolatilising extruder X-301 (573 K, vacuum vents)
+    class: Extruding
+    recovery:
+      outlets:
+        vap: {DCM: 0.9999}
+      provenance: assumed
+      source: "D-007: ASSUMED, 0.5 ppm dichloromethane left in the pellets (US 9 828 464 B2: below 1 ppm, preferably below 0.5 ppm)"
+    links: [{target: equipment, ref: X-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap3}
+      - {id: melt, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: P301
+    block: ISO
+    title: Strand pelletiser P-301 with water bath, pellet dryer and cooler
+    class: Pelletizing
+    recovery:
+      outlets:
+        pellets: {PCU: 1.0, PCE: 1.0, PHOE: 1.0, DCM: 1.0}
+      provenance: assumed
+      source: "D-007: ASSUMED; the strands are cooled in the water bath, cut and dried; the bath's make-up leaves as blowdown (surface moisture of the pellets not modelled)"
+    links: [{target: equipment, ref: P-301}]
+    ports:
+      - {id: melt, direction: in}
+      - {id: water, direction: in, delegates: dmwc}
+      - {id: pellets, direction: out, delegates: pellets}
+      - {id: ww, direction: out, delegates: blow}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  # ---------------------------------------------------------------- solvent recovery and brine
+  - id: M301
+    block: SRB
+    title: Solvent vapours (evaporators, extruder vents, stripper overhead) to the condensers
+    class: Mixing
+    ports:
+      - {id: e301, direction: in, delegates: vap1}
+      - {id: e302, direction: in, delegates: vap2}
+      - {id: x301, direction: in, delegates: vap3}
+      - {id: c401, direction: in}
+      - {id: out, direction: out}
+  - id: V301
+    block: SRB
+    title: Solvent condensers E-303, decanter V-301, vent condenser and carbon adsorber A-301
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vent: {DCM: 5.9e-7, CO2: 1.0}
+        aq: {H2O: 1.0, DCM: 0.000311}
+      provenance: assumed
+      source: "D-007: ASSUMED; the solvent condensed at 308 K and decanted, its water phase (with about 1.5 wt% dichloromethane) to the stripper; the vent after a refrigerated condenser and an activated carbon adsorber carries 3.3 g dichloromethane per t of pellets, the Plastics Europe eco-profile's aggregated dichloromethane to air (2019, LCI sheet), taken as this plant's vent"
+    links: [{target: equipment, ref: E-303}, {target: equipment, ref: V-301}, {target: equipment, ref: A-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: dcm, direction: out, delegates: rec}
+      - {id: aq, direction: out}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M401
+    block: SRB
+    title: Brine tank T-401 (brine, acid wash water, wash water and decanter water)
+    class: Mixing
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: brine, direction: in, delegates: brine}
+      - {id: aw, direction: in, delegates: aw}
+      - {id: ww, direction: in, delegates: ww}
+      - {id: dec, direction: in}
+      - {id: out, direction: out}
+  - id: R401
+    block: SRB
+    title: Neutralisation in the brine tank (free caustic and the wash acid)
+    class: ReactingChemicals
+    reactions: [NEU1, NEU3]
+    reactor: conversion
+    conversion: {NEU1: 1.0, NEU3: 0.60}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: C401
+    block: SRB
+    title: Brine steam stripper C-401 with feed/bottoms exchanger and bottoms cooler
+    class: StrippingDistilling
+    recovery:
+      outlets:
+        top: {DCM: 0.99991, CO2: 1.0, H2O: 0.015}
+      provenance: assumed
+      source: "D-006: ASSUMED; dichloromethane stripped to about 1 ppm in the bottoms (US 8 106 144 B2 steam-strips the reaction wastewater before activated carbon); 1.5 % of the water boiled up overhead as the stripping vapour"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: wwout}
+      - {id: lps, direction: in, kind: energy, delegates: lps}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+
+streams:
+  # ---------------------------------------------------------------- feeds and dissolution
+  - id: S1
+    title: Bisphenol A flakes
+    from: BPA.out
+    to: M101.bpa
+    template: bpa
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: from the flake silo"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3); D-004: flakes"}
+        composition: {basis: mole_fraction, values: {BPA: 1.0}, provenance: assumed, source: "D-004: taken as pure (bisphenol-a-1 makes 99.96 wt%)"}
+        flow: {value: 11015.3, provenance: calculated, source: 'cheme process propagate: spec rate (S31 t/a 100000)', fingerprint: 6319707fa48c8e0d}
+  - id: S2
+    title: Caustic soda 50 wt% to the dissolver
+    from: NAOH.dis
+    to: M101.naoh
+    template: caustic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: from storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "D-004: chlor-alkali-1's caustic soda 50 wt% (US 6 613 868 B2: about 50 % or 32 %, straight from the electrolysis)"}
+        flow: {value: 8105.59, provenance: calculated, source: 'cheme process propagate: spec rate (0.735848 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S3
+    title: Demineralised water to the dissolver
+    from: DMW.dis
+    to: M101.dmw
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004"}
+        flow: {value: 54314.5, provenance: calculated, source: 'cheme process propagate: spec rate (4.93082 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S4
+    title: Sodium bisphenolate solution (15 wt% bisphenol A)
+    from: M101.out
+    to: M102.bpa
+    template: mix
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: about ambient; the heat of dissolving the bisphenol A in the caustic is counted in R101 (reactions.yaml header)"}
+        pressure: {value: 400, provenance: assumed, source: "D-004: pumped to the reactor loop"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 73435.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 865a65d7dbc0a97b}
+        composition: {basis: mole_fraction, values: {BPA: 0.0142354, NAOH: 0.0298945, H2O: 0.95587}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 9f1a3ddddf0d3ec8}
+  - id: S5
+    title: Liquid phosgene
+    from: PHOS.out
+    to: M102.phos
+    template: phosgene
+    state:
+      design:
+        temperature: {value: 253.15, provenance: assumed, source: "D-004: phosgene-1's product state (its stream S7, 253 K)"}
+        pressure: {value: 400, provenance: assumed, source: "D-004: phosgene-1 delivers at 340 kPa(a); pumped into the loop"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mole_fraction, values: {COCL2: 1.0}, provenance: assumed, source: "D-004: taken as pure (phosgene-1's liquid phosgene carries 35 ppm chlorine)"}
+        flow: {value: 5488.35, provenance: calculated, source: 'cheme process propagate: spec rate (0.498248 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S6
+    title: Phenol (molten) to the reactor feed
+    from: PHOH.out
+    to: M102.phoh
+    template: phenol
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-004: molten (melting point 314 K), as acetone-1's phenol is taken by cyclohexanone-1"}
+        pressure: {value: 400, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mole_fraction, values: {PHOH: 1.0}, provenance: assumed, source: "D-004: taken as pure"}
+        flow: {value: 204.345, provenance: calculated, source: 'cheme process propagate: spec rate (0.018551 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S7
+    title: Caustic soda 50 wt% to the reactors
+    from: NAOH.rxn
+    to: M102.naoh
+    template: caustic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 400, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "D-004: chlor-alkali-1's caustic soda 50 wt%"}
+        flow: {value: 1803.32, provenance: calculated, source: 'cheme process propagate: spec caustic (S20 NAOH mass fraction 0.0003)', fingerprint: 6319707fa48c8e0d}
+  - id: S8
+    title: Dichloromethane make-up
+    from: DCM.out
+    to: M102.dcm
+    template: solvent
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: from storage"}
+        pressure: {value: 400, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mole_fraction, values: {DCM: 1.0, H2O: 0.0}, provenance: assumed, source: "D-004: taken as pure"}
+        flow: {value: 0.160455, provenance: calculated, source: 'cheme process propagate: spec solvent (S13 PCU mass fraction 0.1471)', fingerprint: 6319707fa48c8e0d}
+  - id: S9
+    title: Recovered dichloromethane to the reactor feed (tear)
+    from: V301.dcm
+    to: M102.rec
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007: condensed and decanted at 308 K"}
+        pressure: {value: 400, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 71364.5, provenance: calculated, source: 'cheme process propagate: recycle V301 from S33 (tear, broyden)', fingerprint: 133dda6cebedd806}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 1.0, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V301 from S33 (tear, broyden)', fingerprint: 133dda6cebedd806}
+  - id: S10
+    title: Reactor feed (two liquid phases)
+    from: M102.out
+    to: R101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 299.5, provenance: assumed, source: "scripts/balance.py: S4 to S9 mixed adiabatically on the constant heat capacities (D-008)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: an aqueous and an organic phase"}
+        flow: {value: 152296.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5 S6 S7 S8 S9', fingerprint: 0ee38b8becc989eb}
+        composition: {basis: mole_fraction, values: {BPA: 0.0110665, PHOH: 0.000497989, COCL2: 0.0127266, DCM: 0.19273, H2O: 0.754569, NAOH: 0.0284102, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5 S6 S7 S8 S9', fingerprint: 18c471d76d8c1cdf}
+  - id: S11
+    title: Pump loop and tubular reactor outlet
+    from: R101.out
+    to: R102.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 309.15, provenance: given, source: "D-005: 36 degC, US 8 106 144 B2 example 1a's loop (below 40 degC in its first stage)"}
+        pressure: {value: 350, provenance: assumed, source: "D-005: above the solvent's and the dissolved phosgene's vapour pressure, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 152296.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: c9df8a9257515993}
+        composition: {basis: mole_fraction, values: {BPA: 5.47269e-07, PHOH: 1.47762e-06, COCL2: 0.00140362, DCM: 0.190621, H2O: 0.768678, NAOH: 0.00573187, NACL: 0.0223674, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0109448, PCE: 0.000238859, PHOE: 1.33429e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 9d16fdd70d0fd1e0}
+  - id: S12
+    title: Residence reactor outlet
+    from: R102.out
+    to: V101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 309.15, provenance: assumed, source: "D-005: US 8 106 144 B2's second stage below 50 degC"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 152296.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S11', fingerprint: 718eb9eab8a7247c}
+        composition: {basis: mole_fraction, values: {BPA: 5.47268e-07, PHOH: 1.47762e-06, COCL2: 0.0, DCM: 0.190621, H2O: 0.771485, NAOH: 0.00011739, NACL: 0.0251746, NA2CO3: 0.00140362, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0109448, PCE: 0.000238859, PHOE: 1.33429e-05}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S11', fingerprint: 8c92c35125246383}
+  - id: S13
+    title: Organic phase (polymer solution) to the acid wash
+    from: V101.org
+    to: M201.org
+    template: mix
+    state:
+      design:
+        temperature: {value: 309.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 83405.1, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: ff6e1cb4792dd0f8}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.931367, H2O: 0.0129416, NAOH: 1.96922e-06, NACL: 0.000422303, NA2CO3: 2.35457e-05, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0539997, PCE: 0.00117849, PHOE: 6.58314e-05}, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: ff6e1cb4792dd0f8}
+  - id: S20
+    title: Brine from the phase separator
+    from: V101.brine
+    to: M401.brine
+    template: mix
+    state:
+      design:
+        temperature: {value: 309.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 68890.9, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: ff6e1cb4792dd0f8}
+        composition: {basis: mole_fraction, values: {BPA: 6.86386e-07, PHOH: 1.85324e-06, COCL2: 0.0, DCM: 0.00231905, H2O: 0.96431, NAOH: 0.000146731, NACL: 0.0314668, NA2CO3: 0.00175444, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: ff6e1cb4792dd0f8}
+  # ---------------------------------------------------------------- washes
+  - id: S14
+    title: Hydrochloric acid 33 wt% to the acid wash
+    from: HCLA.out
+    to: M201.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {HCL: 0.33, H2O: 0.67}, provenance: given, source: "D-006: hydrogen-chloride-1's hydrochloric acid 33 wt%"}
+        flow: {value: 151.571, provenance: calculated, source: 'cheme process propagate: spec rate (0.01376 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S15
+    title: Demineralised water to the acid wash
+    from: DMW.acid
+    to: M201.dmw
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 8186.57, provenance: calculated, source: 'cheme process propagate: spec rate (0.7432 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S16
+    title: Organic phase with the acid wash liquid
+    from: M201.out
+    to: R201.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: about the organic phase's temperature, ASSUMED"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 91743.2, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S15', fingerprint: c8df613d34edabcc}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.614177, H2O: 0.348085, NAOH: 1.29857e-06, NACL: 0.000278482, NA2CO3: 1.55269e-05, NAHCO3: 0.0, HCL: 0.00101256, CO2: 0.0, PCU: 0.0356093, PCE: 0.000777139, PHOE: 4.34116e-05}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S15', fingerprint: 7ee0111844562df4}
+  - id: S17
+    title: Acid-washed mixture to the centrifugal separator
+    from: R201.out
+    to: V201.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: the neutralisation heat is below 1 kW"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 91743.2, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: f439648e1b5be034}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.614168, H2O: 0.348097, NAOH: 0.0, NACL: 0.00031083, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.000980193, CO2: 1.55267e-05, PCU: 0.0356088, PCE: 0.000777127, PHOE: 4.34109e-05}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: 4c2f93cddfd59f71}
+  - id: S18
+    title: Acid-washed organic phase to the water washes
+    from: V201.org
+    to: V202.org
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 83269.7, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 66ee903f85e43159}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.931746, H2O: 0.0128528, NAOH: 0.0, NACL: 1.14768e-05, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 3.61918e-05, CO2: 0.0, PCU: 0.0541066, PCE: 0.00118082, PHOE: 6.59617e-05}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 66ee903f85e43159}
+  - id: S19
+    title: Acid wash water to the brine tank
+    from: V201.aq
+    to: M401.aw
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8473.51, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 66ee903f85e43159}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.00282044, H2O: 0.99345, NAOH: 0.0, NACL: 0.000887092, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.00279742, CO2: 4.5416e-05, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 66ee903f85e43159}
+  - id: S21
+    title: Demineralised water to the water washes
+    from: DMW.wash
+    to: V202.dmw
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: warmed to the washes' temperature on the site's low-grade heat, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 12502.4, provenance: calculated, source: 'cheme process propagate: spec rate (1.135 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S22
+    title: Washed polymer solution to the pre-evaporator
+    from: V202.org2
+    to: E301.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400, provenance: assumed, source: "D-007: pumped to the pre-evaporator's heater"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 83106.3, provenance: calculated, source: 'cheme process propagate: separator V202 from S18 S21', fingerprint: 7cfc0dde5bdddc74}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.931604, H2O: 0.012923, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0542231, PCE: 0.00118336, PHOE: 6.61037e-05}, provenance: calculated, source: 'cheme process propagate: separator V202 from S18 S21', fingerprint: 7cfc0dde5bdddc74}
+  - id: S23
+    title: Wash water to the brine tank
+    from: V202.aq
+    to: M401.ww
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 12665.8, provenance: calculated, source: 'cheme process propagate: separator V202 from S18 S21', fingerprint: 7cfc0dde5bdddc74}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.00274599, H2O: 0.997193, NAOH: 0.0, NACL: 1.4706e-05, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 4.6375e-05, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S18 S21', fingerprint: 7cfc0dde5bdddc74}
+  # ---------------------------------------------------------------- isolation
+  - id: S24
+    title: Pre-evaporator vapour to the condensers
+    from: E301.vap
+    to: M301.e301
+    template: mix
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-007: the flash vessels' temperature, ASSUMED"}
+        pressure: {value: 150, provenance: assumed, source: "D-007: so that the solvent condenses at about 325 K on cooling water, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 63819.9, provenance: calculated, source: 'cheme process propagate: separator E301 from S22', fingerprint: 8fba3a6aeb76fcac}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.98488, H2O: 0.0151196, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S22', fingerprint: 8fba3a6aeb76fcac}
+  - id: S25
+    title: Concentrate (about 65 wt% polymer) to the strand evaporator
+    from: E301.conc
+    to: E302.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 19286.4, provenance: calculated, source: 'cheme process propagate: separator E301 from S22', fingerprint: 8fba3a6aeb76fcac}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.618166, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.373234, PCE: 0.00814542, PHOE: 0.000455011}, provenance: calculated, source: 'cheme process propagate: separator E301 from S22', fingerprint: 8fba3a6aeb76fcac}
+  - id: S26
+    title: Strand evaporator vapour to the condensers
+    from: E302.vap
+    to: M301.e302
+    template: mix
+    state:
+      design:
+        temperature: {value: 553.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 6723.32, provenance: calculated, source: 'cheme process propagate: separator E302 from S25', fingerprint: 437f96536ea5f561}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 1.0, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E302 from S25', fingerprint: 437f96536ea5f561}
+  - id: S27
+    title: Polycarbonate melt to the devolatilising extruder
+    from: E302.melt
+    to: X301.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 553.15, provenance: assumed, source: "D-007: 280 degC, ASSUMED (US 9 828 464 B2, example 1: the feed at 230 degC, the downpipe heated at 330 degC)"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12563.1, provenance: calculated, source: 'cheme process propagate: separator E302 from S25', fingerprint: 437f96536ea5f561}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.0148485, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.962962, PCE: 0.0210156, PHOE: 0.00117395}, provenance: calculated, source: 'cheme process propagate: separator E302 from S25', fingerprint: 437f96536ea5f561}
+  - id: S28
+    title: Extruder vent vapour (vacuum pumps) to the condensers
+    from: X301.vap
+    to: M301.x301
+    template: mix
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 1.0, provenance: assumed, source: "D-007: vacuum vents at about 1 kPa(a), ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 63.1761, provenance: calculated, source: 'cheme process propagate: separator X301 from S27', fingerprint: 2c6245def92fd227}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 1.0, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S27', fingerprint: 2c6245def92fd227}
+  - id: S29
+    title: Polycarbonate melt to the pelletiser
+    from: X301.melt
+    to: P301.melt
+    template: mix
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-007: 300 degC at the die, ASSUMED"}
+        pressure: {value: 1000, provenance: assumed, source: "D-007: at the die, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12499.9, provenance: calculated, source: 'cheme process propagate: separator X301 from S27', fingerprint: 2c6245def92fd227}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 1.50723e-06, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.977475, PCE: 0.0213323, PHOE: 0.00119164}, provenance: calculated, source: 'cheme process propagate: separator X301 from S27', fingerprint: 2c6245def92fd227}
+  - id: S30
+    title: Demineralised water, water bath make-up
+    from: DMW.cut
+    to: P301.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 625.669, provenance: calculated, source: 'cheme process propagate: spec rate (0.0568 x S1)', fingerprint: 6319707fa48c8e0d}
+  - id: S31
+    title: Polycarbonate pellets to the silos
+    from: P301.pellets
+    to: PC.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: dried and cooled, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3)"}
+        flow: {value: 12499.9, provenance: calculated, source: 'cheme process propagate: separator P301 from S29 S30', fingerprint: 2e300279ced39e2c}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 1.50723e-06, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.977475, PCE: 0.0213323, PHOE: 0.00119164}, provenance: calculated, source: 'cheme process propagate: separator P301 from S29 S30', fingerprint: 2e300279ced39e2c}
+  - id: S32
+    title: Water bath blowdown to wastewater treatment
+    from: P301.ww
+    to: WW.cut
+    template: mix
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 625.669, provenance: calculated, source: 'cheme process propagate: separator P301 from S29 S30', fingerprint: 2e300279ced39e2c}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.0, H2O: 1.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator P301 from S29 S30', fingerprint: 2e300279ced39e2c}
+  # ---------------------------------------------------------------- solvent recovery and brine
+  - id: S33
+    title: Solvent vapours to the condensers
+    from: M301.out
+    to: V301.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 400.0, provenance: assumed, source: "D-007: the vapours together; scripts/balance.py takes each at its own temperature"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 72844.7, provenance: calculated, source: 'cheme process propagate: mixer M301 from S24 S26 S28 S40', fingerprint: eb48f1a2462d8b6d}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.912212, H2O: 0.0877648, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 2.28292e-05, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S24 S26 S28 S40', fingerprint: e172cd3361f6b195}
+  - id: S34
+    title: Decanter water phase to the brine tank
+    from: V301.aq
+    to: M401.dec
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1479.12, provenance: calculated, source: 'cheme process propagate: separator V301 from S33', fingerprint: dd196e9391f5b644}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.00322206, H2O: 0.996778, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S33', fingerprint: dd196e9391f5b644}
+  - id: S35
+    title: Vent to atmosphere
+    from: V301.vent
+    to: VENT.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 0.967911, provenance: calculated, source: 'cheme process propagate: separator V301 from S33', fingerprint: dd196e9391f5b644}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.0230323, H2O: 0.0, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.976968, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S33', fingerprint: dd196e9391f5b644}
+  - id: S36
+    title: Combined brine and wash waters to the neutralisation
+    from: M401.out
+    to: R401.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 308.89, provenance: assumed, source: "scripts/balance.py: S19, S20, S23 and S34 mixed adiabatically (D-008)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 91509.3, provenance: calculated, source: 'cheme process propagate: mixer M401 from S20 S19 S23 S34', fingerprint: 6f0d9efb44df89ee}
+        composition: {basis: mole_fraction, values: {BPA: 5.07356e-07, PHOH: 1.36986e-06, COCL2: 0.0, DCM: 0.00244579, H2O: 0.972515, NAOH: 0.000108459, NACL: 0.0233479, NA2CO3: 0.00129683, NAHCO3: 0.0, HCL: 0.000279302, CO2: 4.42428e-06, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S20 S19 S23 S34', fingerprint: a258f697ff0ef43b}
+  - id: S37
+    title: Neutralised brine to the stripper
+    from: R401.out
+    to: C401.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 309.0, provenance: assumed, source: "D-006: the neutralisation heat is a few kW"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 91509.3, provenance: calculated, source: 'cheme process propagate: reactor R401 from S36', fingerprint: b5ec394bf2898260}
+        composition: {basis: mole_fraction, values: {BPA: 5.07356e-07, PHOH: 1.36986e-06, COCL2: 0.0, DCM: 0.00244579, H2O: 0.972624, NAOH: 0.0, NACL: 0.023624, NA2CO3: 0.00112925, NAHCO3: 0.000167581, HCL: 3.2618e-06, CO2: 4.42428e-06, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S36', fingerprint: de22d6264a82d4fd}
+  - id: S38
+    title: Stripped brine to wastewater treatment
+    from: C401.bot
+    to: WW.brine
+    template: mix
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: after the feed/bottoms exchanger and the bottoms cooler, ASSUMED"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 89271.0, provenance: calculated, source: 'cheme process propagate: separator C401 from S37', fingerprint: 160ef8fa9285cdd3}
+        composition: {basis: mole_fraction, values: {BPA: 5.16151e-07, PHOH: 1.39361e-06, COCL2: 0.0, DCM: 2.23937e-07, H2O: 0.974642, NAOH: 0.0, NACL: 0.0240335, NA2CO3: 0.00114883, NAHCO3: 0.000170486, HCL: 3.31834e-06, CO2: 0.0, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S37', fingerprint: 160ef8fa9285cdd3}
+  - id: S40
+    title: Stripper overhead to the condensers (tear)
+    from: C401.top
+    to: M301.c401
+    template: mix
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-006: the stripper's top at about 1 atm"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 2238.29, provenance: calculated, source: 'cheme process propagate: recycle C401 from S37 (tear, broyden)', fingerprint: 133dda6cebedd806}
+        composition: {basis: mole_fraction, values: {BPA: 0.0, PHOH: 0.0, COCL2: 0.0, DCM: 0.143525, H2O: 0.856216, NAOH: 0.0, NACL: 0.0, NA2CO3: 0.0, NAHCO3: 0.0, HCL: 0.0, CO2: 0.000259633, PCU: 0.0, PCE: 0.0, PHOE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S37 (tear, broyden)', fingerprint: 133dda6cebedd806}
+  # ---------------------------------------------------------------- energy streams
+  # Q1 and Q2 are core's conversion-step duties; the rest from scripts/balance.py (D-008)
+  - {id: Q1, title: "Pump loop and tubular reactor: reaction heat (cooling water)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 3128.25, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S10 S11', fingerprint: 11308046123fbfc5}}}}
+  - {id: Q2, title: "Residence reactors: phosgene hydrolysis heat (cooling water)", kind: energy, from: R102.cw, to: CW.r102, state: {design: {duty: {value: 721.163, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S11 S12', fingerprint: 6e73685f5e74c07a}}}}
+  - {id: Q3, title: "Pre-evaporator: solution heated and the solvent evaporated (LP steam)", kind: energy, from: LPS.e301, to: E301.lps, state: {design: {duty: {value: 7363.8, provenance: assumed, source: "scripts/balance.py: S22 heated from 308 to 383 K and S24's solvent and water evaporated (thermo 0.6.1 heats of vaporization and ideal-gas heat capacities), D-007"}}}}
+  - {id: Q4, title: "Strand evaporator: concentrate heated to 553 K and the solvent evaporated (HTM)", kind: energy, from: HTM.e302, to: E302.htm, state: {design: {duty: {value: 1972.2, provenance: assumed, source: "scripts/balance.py: S25 heated from 383 to 553 K (the glass at 1.40 kJ/(kg K) ASSUMED to Tg 418 K, the melt by Gaur, Lau and Wunderlich 1983) and S26's solvent evaporated, D-007"}}}}
+  - {id: Q5, title: "Solvent condensers and decanter cooler (cooling water)", kind: energy, from: V301.cw, to: CW.v301, state: {design: {duty: {value: 8871.4, provenance: assumed, source: "scripts/balance.py: S24, S26, S28 and S40, each at its own temperature, condensed to S9 and S34 at 308 K and the vent S35, D-007"}}}}
+  - {id: Q6, title: "Pelletiser and extruder barrel cooling: melt cooled to pellets in the water bath (cooling water)", kind: energy, from: P301.cw, to: CW.p301, state: {design: {duty: {value: 2643.4, provenance: assumed, source: "scripts/balance.py: S29 cooled from 573 to 323 K on the melt and glass curve, less the bath make-up warmed to 323 K, plus the extruder drive's energy that does not go into the melt (barrel cooling, 1090 kW), D-007"}}}}
+  - {id: Q7, title: "Brine stripper reboiler (LP steam)", kind: energy, from: LPS.c401, to: C401.lps, state: {design: {duty: {value: 1950.1, provenance: assumed, source: "scripts/balance.py: S40 boiled up at 373 K and the bottoms raised to 374 K from the feed preheated in the feed/bottoms exchanger (10 K approach ASSUMED), D-006"}}}}
+  - {id: Q8, title: "Stripped brine cooler (cooling water)", kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 567.7, provenance: assumed, source: "scripts/balance.py: the bottoms from the feed/bottoms exchanger (10 K above the feed) to 313 K, D-006"}}}}
+  - {id: P1, title: "Dissolver agitator and bisphenolate pumps", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 59.7, provenance: assumed, source: "scripts/balance.py: agitator 50 kW (ASSUMED) and the solution pump (300 kPa, efficiency 0.6), D-008"}}}}
+  - {id: P2, title: "Reactor loop circulation pump, residence reactor agitators, feed pumps", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 271.3, provenance: assumed, source: "scripts/balance.py: loop circulation 65 m3/h per t/h of polymer (US 8 106 144 B2, example 1a: 260 m3/h for about 4.0 t/h [derived]) at 300 kPa, agitators 150 kW, the phosgene and recovered solvent pumps (all ASSUMED), D-008"}}}}
+  - {id: P3, title: "Wash centrifuges (acid and water washes)", kind: energy, from: POWER.v202, to: V202.pw, state: {design: {duty: {value: 527.6, provenance: assumed, source: "scripts/balance.py: 1.5 kWh per m3 through a disc-stack separator, five passes (all ASSUMED), D-008"}}}}
+  - {id: P4, title: "Devolatilising extruder drive", kind: energy, from: POWER.x301, to: X301.pw, state: {design: {duty: {value: 1250.0, provenance: assumed, source: "scripts/balance.py: 0.10 kWh per kg of polymer, ASSUMED (no open figure read), D-008"}}}}
+  - {id: P5, title: "Pelletiser, water bath pumps, pellet dryer and conveying", kind: energy, from: POWER.p301, to: P301.pw, state: {design: {duty: {value: 212.5, provenance: assumed, source: "scripts/balance.py: 150 kW and conveying 5 kWh/t (ASSUMED), D-008"}}}}
+  - {id: P6, title: "Vacuum pumps, vent condenser refrigeration, solvent and brine pumps", kind: energy, from: POWER.v301, to: V301.pw, state: {design: {duty: {value: 186.2, provenance: assumed, source: "scripts/balance.py: vacuum pumps 100 kW, vent refrigeration 50 kW (ASSUMED) and the solution, brine and wastewater pumps, D-008"}}}}
+layout: {bfd: {}, pfd: {}}

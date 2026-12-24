@@ -1,0 +1,43 @@
+# Components and templates of hydrotreating-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the formula (IUPAC 2021 conventional atomic
+# weights as chemicals 1.5.2 applies them), normal_boiling_point in K (thermo 0.6.1, single
+# values with the package named, library ADR 0037).
+#
+# The gas oil is a mixture of thousands of molecules. Core takes defined components only in a
+# flowsheet, and its assay characterisation refuses this cut (L-1, DESIGN.md D-003), so the feed
+# is lumped into eight defined surrogate components: four hydrocarbon types and four
+# heteroatom lumps that carry the sourced sulfur and the assumed nitrogen. Each surrogate stands
+# for a family; its formula sets the hydrogen and the stoichiometry, not the boiling curve.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2, name: "Hydrogen", formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37}
+  - {id: N2, name: "Nitrogen", formula: N2, cas: 7727-37-9, molar_mass: 28.013, normal_boiling_point: 77.36}
+  - {id: CH4, name: "Methane", formula: CH4, cas: 74-82-8, molar_mass: 16.042, normal_boiling_point: 111.67}
+  - {id: C2H6, name: "Ethane", formula: C2H6, cas: 74-84-0, molar_mass: 30.069, normal_boiling_point: 184.57}
+  - {id: C3H8, name: "Propane", formula: C3H8, cas: 74-98-6, molar_mass: 44.096, normal_boiling_point: 231.04}
+  - {id: NC4, name: "n-Butane", formula: C4H10, cas: 106-97-8, molar_mass: 58.122, normal_boiling_point: 272.66}
+  - {id: H2S, name: "Hydrogen sulfide", formula: H2S, cas: 7783-06-4, molar_mass: 34.081, normal_boiling_point: 212.85}
+  - {id: NH3, name: "Ammonia", formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83}
+  - {id: H2O, name: "Water", formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: NC7, name: "n-Heptane (wild naphtha lump)", formula: C7H16, cas: 142-82-5, molar_mass: 100.202, normal_boiling_point: 371.55}
+  - {id: NC9, name: "n-Nonane (wild naphtha lump)", formula: C9H20, cas: 111-84-2, molar_mass: 128.255, normal_boiling_point: 423.91}
+  - {id: C16, name: "n-Hexadecane (paraffin lump of the gas oil)", formula: C16H34, cas: 544-76-3, molar_mass: 226.441, normal_boiling_point: 559.9}
+  - {id: BCH, name: "Bicyclohexyl (naphthene lump of the gas oil)", formula: C12H22, cas: 92-51-3, molar_mass: 166.303, normal_boiling_point: 512.15}
+  - {id: DB, name: "n-Decylbenzene (monoaromatic lump of the gas oil)", formula: C16H26, cas: 104-72-3, molar_mass: 218.378, normal_boiling_point: 571.15}
+  - {id: MN, name: "1-Methylnaphthalene (diaromatic lump of the gas oil)", formula: C11H10, cas: 90-12-0, molar_mass: 142.197, normal_boiling_point: 517.55}
+  - {id: MT, name: "1-Methyltetralin (product of the diaromatic saturation)", formula: C11H14, cas: 1559-81-5, molar_mass: 146.229, normal_boiling_point: 494.15}
+  - {id: PBT, name: "2-Propylbenzothiophene (benzothiophene, sulfide and thiol sulfur lump)", formula: C11H12S, cas: 16587-32-9, molar_mass: 176.278, normal_boiling_point: 546.32}
+  - {id: PB, name: "n-Pentylbenzene (product of the benzothiophene lump)", formula: C11H16, cas: 538-68-1, molar_mass: 148.245, normal_boiling_point: 476.15}
+  - {id: DBT, name: "Dibenzothiophene (dibenzothiophene lump without 4,6-substitution)", formula: C12H8S, cas: 132-65-0, molar_mass: 184.257, normal_boiling_point: 604.75}
+  - {id: BP, name: "Biphenyl (product of DBT by direct desulfurisation)", formula: C12H10, cas: 92-52-4, molar_mass: 154.208, normal_boiling_point: 528.35}
+  - {id: DMDBT, name: "4,6-Dimethyldibenzothiophene (refractory sulfur lump)", formula: C14H12S, cas: 1207-12-1, molar_mass: 212.31, normal_boiling_point: 613.15}
+  - {id: DMBP, name: "3,3'-Dimethylbiphenyl (product of 4,6-DMDBT)", formula: C14H14, cas: 612-75-9, molar_mass: 182.261, normal_boiling_point: 562.75}
+  - {id: CBZ, name: "Carbazole (nitrogen lump)", formula: C12H9N, cas: 86-74-8, molar_mass: 167.207, normal_boiling_point: 627.75}
+  - {id: CHB, name: "Cyclohexylbenzene (product of the carbazole denitrogenation)", formula: C12H16, cas: 827-52-1, molar_mass: 160.255, normal_boiling_point: 512.15}
+  - {id: O2, name: "Oxygen", formula: O2, cas: 7782-44-7, molar_mass: 31.999, normal_boiling_point: 90.19}
+  - {id: AR, name: "Argon", formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.3}
+  - {id: CO2, name: "Carbon dioxide", formula: CO2, cas: 124-38-9, molar_mass: 44.01, normal_boiling_point: 194.67}
+templates:
+  - {id: process, title: "Hydrotreater process streams (gas oil lumps, products, hydrogen, light ends, H2S, NH3, water)", components: [H2, N2, CH4, C2H6, C3H8, NC4, H2S, NH3, H2O, NC7, NC9, C16, BCH, DB, MN, MT, PBT, PB, DBT, BP, DMDBT, DMBP, CBZ, CHB]}
+  - {id: combustion, title: "Heater fuel, air and flue gas", components: [CH4, N2, O2, AR, CO2, H2O]}

@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:34105d3fe603f49182c57728f4b1696b70de63b86fa91c417d9d0893749e193a
+# cheme-derived-from: process/flowsheet.yaml sha256:2519bef901739c01bb4740d9ed1512fd7d9237a26991e3aa6f922d371b242bcd
+# cheme-derived-from: process/materials.yaml sha256:7c240bc7f02d559798144b41bc150df496c1fc7347df64fe65177d37b8d45c46
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: the DWSIM route takes no pseudocomponents and no property package is qualified for the
+# gas oil surrogates with hydrogen, H2S and water (DESIGN.md L-1). This file only records the
+# energy mode of the reactor (D-008): R-101 is adiabatic (insulated, heat losses neglected), its
+# heat of reaction stays in the effluent, and its outlet temperature comes from
+# scripts/balance.py. The heater's combustion step B101 gives its heat to the process coil by Q1.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 187.5 t/h of straight-run gas oil (0.49 wt-% S) to ULSD of about 10 mg/kg S, start of run (D-002 to D-007)'
+    default: true
+
+specs:
+  R101: {}

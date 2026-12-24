@@ -1,0 +1,194 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa, liquid_heat_capacity in kJ/(kmol K).
+#
+# Benzylpenicillin potassium by aerobic fed-batch fermentation of Penicillium chrysogenum with a
+# phenylacetic acid side-chain precursor, mycelium filtration, extraction of the acidified
+# filtrate into n-butyl acetate and crystallisation of the potassium salt from the extract
+# (DESIGN.md D-001).
+#
+# Lumps (D-004):
+# - X is the mycelium, the average microbial biomass lump CH1.8O0.5N0.2 per C-mol (Roels 1983;
+#   Doran 2013, Section 4.6.1; core's chemistry/data/biomass-and-media.yaml) with an ASSUMED 5 %
+#   ash. No elemental analysis of P. chrysogenum was found in an open source (SRC-1 does not
+#   measure biomass at all, limit L-2), so the average lump stands in for a filamentous fungus.
+# - NUT is the solids of the complex nitrogen source (corn steep liquor or an oilseed flour): a
+#   spectator that leaves with the mycelium. It takes part in no reaction, so only its mass has to
+#   be right, but the component balance of a block cannot be evaluated at all while any component
+#   lacks a formula, and the basic gate asks for those balances. So NUT carries an ASSUMED
+#   protein-like formula, C4.41H6.94N1.14O1.44S0.03, chosen at the mass fractions usually quoted
+#   for protein (C 0.53, H 0.07, N 0.16, O 0.23, S 0.01) and scaled to lactic-acid-1's ASSUMED
+#   molar mass of about 100 for the same lump: it comes to 99.932 kg/kmol. No elemental analysis
+#   of the industrial nitrogen source was found, and SRC-1 does not say which one it feeds (limit
+#   L-14), so this is a placeholder that closes the balance, not a measurement. Because NUT enters
+#   and leaves unchanged, nothing in the design depends on it.
+# - OIL is the soybean oil SRC-1 feeds as a carbon source and antifoam, carried as triolein
+#   (C57H104O6), an ASSUMED representative triglyceride: soybean oil is a mixed triglyceride
+#   whose chain distribution is not carried (limit L-3).
+# - AMS is ammonium sulfate, the sulfur source of the beta-lactam ring and a nitrogen source;
+#   SRC-1 logs "ammonia sulphate shots" in 2 of its 10 batches.
+#
+# Molar masses from the IUPAC 2021 abridged standard atomic weights applied to the formulas; CAS
+# numbers from PubChem (PUG REST, 2026-12-15).
+#
+# Normal boiling points and liquid heat capacities from thermo 0.6.1 with chemicals 1.5.2 (single
+# values, facts with their source, library ADR 0037), evaluated at 298.15 K, the method named per
+# component below. DADGOSTAR_SHAW is a group estimation method, not measured data: it is used
+# only where thermo has nothing better, and the value is marked ASSUMED in that case.
+# - water 75.33 and methanol 81.21 (HEOS_FIT, fits to CoolProp's reference equations of state as
+#   bundled by thermo; not read);
+# - acetic acid 131.95 (VDI_TABULAR, the VDI Heat Atlas table as bundled by thermo; not read);
+# - triolein 1782.14 (ZABRANSKY_SPLINE_C, Zabransky's spline fit as bundled; not read);
+# - n-butyl acetate 213.98 and sulfuric acid 90.97 (DADGOSTAR_SHAW, estimated; ASSUMED).
+# - thermo 0.6.1 has no heat capacity of benzylpenicillin, its potassium salt, potassium acetate
+#   or the biomass lump, and none of an aqueous solution of any of them. ASSUMED (D-009): every
+#   species dissolved or suspended in the aqueous broth (GLC, PAA, PENG, PENGK, X, NUT, KOAC,
+#   AMS) is carried at water's 4.181 kJ/(kg K), so the broth's heat capacity is water's per kg.
+#   That is lactic-acid-1's assumption for the same reason.
+#
+# Ideal-gas data (`ideal_gas:`) is carried for the five gases the fermenter's and the air
+# compressor's energy balances need: O2, N2, CO2, H2O and NH3. The Cp/R polynomial of each is our
+# own least-squares fit of thermo 0.6.1's HeatCapacityGas over 250 to 600 K, made by
+# build/fit_ideal_gas.py and reproducible with it, not a coefficient table taken from a book; each
+# fit holds to better than 0.03 % over that range, and the fitted Cp at 298.15 K is recorded in
+# its source so it can be checked against any handbook. dHf_298 and S_298 come from chemicals
+# 1.5.2. No formation data is carried for glucose, the oil, the precursor, the biomass lump,
+# benzylpenicillin or its salt, so core cannot compute any reaction's heat from formation
+# enthalpies; the reactions carry their own heats instead, on the metabolic correlation (D-009).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: GLC, name: Glucose (dextrose; dissolved), formula: C6H12O6, cas: 50-99-7, molar_mass: 180.156, liquid_heat_capacity: 753.3}
+  - {id: OIL, name: "Soybean oil (lump, carried as triolein: carbon source and antifoam)", formula: C57H104O6, cas: 122-32-7, molar_mass: 885.453, liquid_heat_capacity: 1782.14}
+  - {id: PAA, name: Phenylacetic acid (side-chain precursor; dissolved), formula: C8H8O2, cas: 103-82-2, molar_mass: 136.150, liquid_heat_capacity: 569.2}
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    ideal_gas:
+      dHf_298: -45558.0
+      S_298: 192.8
+      cp_R: [4.67868, -0.00973905, 4.34161e-05, -6.05771e-08, 3.11578e-11]
+      temperature_range: [250, 600]
+      provenance: given
+      source: "Our own least-squares fit (build/fit_ideal_gas.py) of thermo 0.6.1's HeatCapacityGas (HEOS_FIT) over 250 to 600 K, to within 0.027 %; Cp(298.15 K) = 35.54 J/(mol K). Formation data from chemicals 1.5.2 (Hfg, S0g). Library ADR 0037"
+  - {id: AMS, name: "Ammonium sulfate (dissolved; the sulfur source)", formula: H8N2O4S, cas: 7783-20-2, molar_mass: 132.134, liquid_heat_capacity: 552.4}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    ideal_gas:
+      dHf_298: 0.0
+      S_298: 205.2
+      cp_R: [3.82732, -0.00321611, 9.82341e-06, -8.46148e-09, 1.95354e-12]
+      temperature_range: [250, 600]
+      provenance: given
+      source: "Our own least-squares fit (build/fit_ideal_gas.py) of thermo 0.6.1's HeatCapacityGas (HEOS_FIT) over 250 to 600 K, to within 0.018 %; Cp(298.15 K) = 29.376 J/(mol K). Formation data from chemicals 1.5.2 (an element in its reference state: dHf 0). Library ADR 0037"
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    ideal_gas:
+      dHf_298: 0.0
+      S_298: 191.6
+      cp_R: [3.4028, 0.00123855, -5.64096e-06, 1.05379e-08, -5.94246e-12]
+      temperature_range: [250, 600]
+      provenance: given
+      source: "Our own least-squares fit (build/fit_ideal_gas.py) of thermo 0.6.1's HeatCapacityGas (HEOS_FIT) over 250 to 600 K, to within 0.002 %; Cp(298.15 K) = 29.125 J/(mol K). Formation data from chemicals 1.5.2 (an element in its reference state: dHf 0). Library ADR 0037"
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    ideal_gas:
+      dHf_298: -393474.0
+      S_298: 213.8
+      cp_R: [2.29129, 0.00909889, -5.75155e-06, -1.96753e-09, 3.3795e-12]
+      temperature_range: [250, 600]
+      provenance: given
+      source: "Our own least-squares fit (build/fit_ideal_gas.py) of thermo 0.6.1's HeatCapacityGas (HEOS_FIT) over 250 to 600 K, to within 0.026 %; Cp(298.15 K) = 37.141 J/(mol K). Formation data from chemicals 1.5.2 (Hfg, S0g). Library ADR 0037"
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.33
+    ideal_gas:
+      dHf_298: -241822.0
+      S_298: 188.8
+      cp_R: [4.27331, -0.002602, 7.91733e-06, -6.6847e-09, 1.93011e-12]
+      temperature_range: [250, 600]
+      provenance: given
+      source: "Our own least-squares fit (build/fit_ideal_gas.py) of thermo 0.6.1's HeatCapacityGas (HEOS_FIT) over 250 to 600 K, to within 0.013 %; Cp(298.15 K) = 33.587 J/(mol K). Formation data from chemicals 1.5.2 (Hfg, S0g)"
+    vapour_pressure:
+      {a: 4.6543, b: 1435.264, c: -64.848, temperature_range: [255.9, 373.0], provenance: given,
+       source: "NIST Chemistry WebBook, water, Antoine parameters of Stull (1947)"}
+  - {id: PENG, name: "Benzylpenicillin (free acid; dissolved in the broth or in the solvent)", formula: C16H18N2O4S, cas: 61-33-6, molar_mass: 334.390, liquid_heat_capacity: 1398.1}
+  - {id: PENGK, name: Benzylpenicillin potassium (the product), formula: C16H17KN2O4S, cas: 113-98-4, molar_mass: 372.480, phase: solid, liquid_heat_capacity: 1557.3}
+  - id: X
+    name: "Mycelium (ash-free dry cells of P. chrysogenum)"
+    formula: CH1.8O0.5N0.2
+    molar_mass: 24.626
+    phase: solid
+    liquid_heat_capacity: 103.0
+    elemental_composition:
+      ash: 0.05
+      source: >-
+        Roels 1983; Doran 2013, Section 4.6.1 (the average microbial lump CH1.8O0.5N0.2, per
+        C-mol, ash-free); ash 5 % of the dry weight ASSUMED (core's
+        chemistry/data/biomass-and-media.yaml, microbial-biomass). No open elemental analysis of
+        P. chrysogenum was found (DESIGN.md L-2).
+  - id: NUT
+    name: "Complex nitrogen source solids (corn steep liquor or oilseed flour; lump)"
+    formula: C4.41H6.94N1.14O1.44S0.03
+    molar_mass: 99.932
+    phase: solid
+    liquid_heat_capacity: 418.1
+    elemental_composition:
+      source: >-
+        ASSUMED, a placeholder that lets the component balances be evaluated (limit L-14). The
+        subscripts are the mass fractions usually quoted for protein (C 0.53, H 0.07, N 0.16,
+        O 0.23, S 0.01), scaled to the ASSUMED molar mass of about 100 kg/kmol that lactic-acid-1
+        gives the same lump; they come to 99.932 kg/kmol. No elemental analysis of the industrial
+        nitrogen source was found, and SRC-1 does not say which one it feeds. NUT enters and
+        leaves every step unchanged, so no result of the design depends on these numbers.
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, cas: 7664-93-9, molar_mass: 98.072, liquid_heat_capacity: 90.97}
+  - {id: BUAC, name: n-Butyl acetate (extraction solvent), formula: C6H12O2, cas: 123-86-4, molar_mass: 116.160, normal_boiling_point: 399.15, liquid_heat_capacity: 213.98}
+  - {id: MEOH, name: Methanol (crystallisation antisolvent), formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 81.21}
+  - {id: KOAC, name: "Potassium acetate (the potassium donor; dissolved)", formula: C2H3KO2, cas: 127-08-2, molar_mass: 98.142, liquid_heat_capacity: 410.3}
+  - {id: HOAC, name: Acetic acid, formula: C2H4O2, cas: 64-19-7, molar_mass: 60.052, normal_boiling_point: 391.05, liquid_heat_capacity: 131.95}
+  # The two cleaning chemicals. They are in no process stream and in no reaction: they appear only
+  # in process/solutions.yaml, which the recipe's clean-in-place operations draw on, and the schema
+  # asks that a solution's parts be components of this file.
+  - {id: NAOH, name: "Sodium hydroxide (cleaning in place only)", formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 87.0}
+  - {id: HNO3, name: "Nitric acid (cleaning in place only)", formula: HNO3, cas: 7697-37-2, molar_mass: 63.012, liquid_heat_capacity: 109.9}
+templates:
+  - id: broth
+    title: Medium, broth, filtrate and the acidified feed to extraction
+    components: [GLC, OIL, PAA, NH3, AMS, H2O, PENG, PENGK, X, NUT, H2SO4, CO2, O2]
+  - id: solvent
+    title: Butyl acetate extract, the crystallisation slurry and the recovered solvent
+    components: [BUAC, MEOH, H2O, PENG, PENGK, KOAC, HOAC, PAA]
+  - id: gas
+    title: Sterile air to the compressors, the aftercooler and the fermenters
+    components: [O2, N2, CO2, H2O]
+  - id: process
+    title: Every stream the balance solves (the full component vector)
+    components: [GLC, OIL, PAA, NH3, AMS, O2, N2, CO2, H2O, PENG, PENGK, X, NUT, H2SO4, BUAC, MEOH, KOAC, HOAC]
+    # `cheme process propagate --fill` writes a mole fraction for every component of the process
+    # on each stream it solves, the absent ones as an explicit 0.0, so any stream downstream of
+    # the fermenter carries all eighteen whatever its service. This template is that full vector;
+    # the three above stay on the feed streams, where they say what the service really holds. A
+    # zero here is a statement that the component is absent, not that it might be present: the
+    # mycelium never reaches the butyl acetate, and the glucose never reaches the off-gas.
+# property_method is a placeholder: no benchmarked package of core covers a mycelial
+# fermentation broth, an aqueous beta-lactam solution or its partition into butyl acetate
+# (limit L-1); `cheme process props --coverage` reports the streams as not covered. The
+# extraction's distribution is given from SRC-9, not predicted.
+property_method:
+  adapter: thermo
+  status: placeholder

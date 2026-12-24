@@ -1,0 +1,57 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Propylene oxide by the HPPO route (propylene and hydrogen peroxide over titanium silicalite in
+# methanol), issue ChemE-as-Code/process-library#604. The reactor follows Degussa/Uhde's
+# US 6,878,836 B2 and the work-up US 7,141,683 B2 (DESIGN.md SRC-1, SRC-2); values marked ASSUMED
+# are engineering choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: propylene oxide from the top of the extractive distillation C-102, cooled to storage
+  product: {value: 300, unit: t/d}                  # 12.5 t/h
+  product_kg_per_h: 12500               # 99.99 wt% propylene oxide; 100 kt/a, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propylene, polymer grade
+    terminal: PRF
+    source_of_values: "propylene-pdh-1's product, taken as pure propylene (D-003); flow solved for 1.85 mol propylene per mol H2O2 at the reactor"
+    composition_mol_percent: {propylene: 100}
+    conditions: {pressure: {value: 2600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED liquid, pumped
+  - name: Hydrogen peroxide 50 wt%
+    terminal: HPF
+    source_of_values: "hydrogen-peroxide-1's 50 wt% product (D-003); flow solved for 100 kt/a of propylene oxide; stabilised and adjusted with a little ammonia as SRC-1 does (not in the balance, D-010)"
+    composition_wt: {hydrogen peroxide: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
+    conditions: {pressure: {value: 2600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
+  - name: Methanol make-up
+    terminal: MEF
+    source_of_values: "methanol-1's Grade AA methanol, taken as pure (D-003); flow solved for 57 wt% methanol at the reactor inlet"
+    composition: {basis: mole, unit: "%", values: {methanol: 100}}
+  - name: Demineralised water (extractant)
+    terminal: DMW
+    source_of_values: "the site's demineralised water to C-102; flow solved for 15 wt% water in its bottoms (D-006)"
+    composition_wt: {water: {value: 100, unit: "%"}}
+products:
+  - name: Propylene oxide
+    terminal: POP
+    purity: "99.99 wt% propylene oxide, about 50 ppm(wt) methanol and 100 ppm(wt) water (C-102's split, ASSUMED, D-006); no commercial specification read"
+  - name: Aqueous effluent
+    terminal: WW
+    use: "1.36 kg/kg of water with 2.4 wt% methoxypropanols, 0.9 wt% propylene glycol and 0.6 wt% methanol to the site's biological treatment (D-006, D-010)"
+  - name: Vent gas
+    terminal: VENT
+    use: "oxygen from the decomposition of hydrogen peroxide with 10 wt% propylene, diluted with nitrogen and flared (D-007, D-009)"
+utilities:
+  - {name: MP steam, pressure: {value: 1600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 474.5, unit: K, provenance: assumed}, use: "the reboiler of the high-pressure methanol column C-301B only (1200 kPa(a), bottoms 460.8 K); C-301A is reboiled by C-301B's condenser (E-303), C-101 and C-102 by C-301A's top vapour (E-103, E-104) (D-011, US 8,134,018 B2's 16 bar steam)", note: "ASSUMED level; LP steam no longer used since D-011"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); R-101 through a tempered-water loop at 40 degC or more (SRC-1), the condensers, D-102, R-301, the coolers and V-301's vent condenser"}
+  - {name: Brine, supply_temperature: {value: 258.15, unit: K, provenance: assumed}, return_temperature: {value: 263.15, unit: K, provenance: assumed}, use: "vent chillers E-105 (D-102) and E-306 (V-301), the vents to 268.15 K (D-011)", note: ASSUMED level}
+  - {name: Electric power, use: "K-101 with the nitrogen booster, the pumps and R-101's tempered-water circulation pump P3 (electric drives ASSUMED, D-008, D-011)"}
+site:
+  location: ASSUMED generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "One cooled fixed-bed tube reactor of TS-1 at 2.5 MPa(a), 308 to 323 K, modelled as a conversion step with US 6,878,836 B2 Example 4's H2O2 conversion (95.8 %), selectivity (90 %) and by-products (D-004, D-005)."
+  - "The H2O2 converted to none of the reported products (7.0 % of the feed) is ASSUMED to decompose to water and oxygen (D-004)."
+  - "Pre-evaporator, extractive distillation and methanol column as component splits with ASSUMED shares inside US 7,141,683 B2's ranges; their duties from scripts/balance.py on modified UNIFAC (Dortmund) bubble points (D-006, D-008, L-1, L-2)."
+  - "The H2O2 left after the reactor is decomposed in R-301 (ASSUMED) instead of hydrogenated as in US 7,141,683 B2 (D-006)."
+  - "Heat integration of D-011 after US 8,134,018 B2: the methanol column as two columns, C-301A at 600 and C-301B at 1200 kPa(a), both at reflux 2; C-301B's condenser reboils C-301A (E-303), C-301A's top vapour reboils C-101 (E-103) and C-102 (E-104), C-301B's bottoms preheat its feed (E-304); a 10 K minimum approach. Pressures, refluxes and the approach ASSUMED; the reactor coolant is not integrated (D-011)."

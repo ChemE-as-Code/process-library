@@ -1,0 +1,108 @@
+# Process Atlas manifest of ethylamines-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethylamines-1
+title: Ethylamines (MEA, DEA, TEA) by gas-phase amination of ethanol (32 kt/a)
+summary: >-
+  Ethanol, ammonia and hydrogen (1/4/1 mol) react over cobalt at 489 K and 1825 kPa(a) to mono-,
+  di- and triethylamine (39/49/12 wt%); hydrogen, ammonia and ethanol are recycled and a
+  distillation train gives the amines at 99.9 wt%. A fixed-slate case without amine recycle (a
+  real plant's split would differ). Concept stage, 32 kt/a, preliminary LCI with mass
+  allocation; open sources only.
+description: |
+  Ethanol is aminated in the vapour phase with ammonia in the presence of hydrogen over a
+  supported cobalt catalyst. The three ethylamines form in series (EtOH + NH3 -> MEA,
+  EtOH + MEA -> DEA, EtOH + DEA -> TEA, each with one water); hydrogen is not consumed by them
+  but keeps the catalyst active, and a few per cent of the ethanol is lost to hydrocarbons. The
+  reactor R-101 is the row N/R/H 4/1/1 of Air Products' US 4,314,084 A (Example 1, Table I):
+  cobalt on neutral alumina at 420 F (489 K), 250 psig (1825 kPa(a)) and GHSV 1000 h-1, with
+  95.98 % of the ethanol converted and molar yields of 52.4 % MEA, 40.5 % DEA, 6.9 % TEA and
+  2.67 % hydrocarbons (lumped as methane). The mono/di/tri split is set by the ammonia recycle:
+  the patent states that the monoethylamine share rises with the ammonia ratio (its table gives
+  47 mol % MEA at 2/1/1 and 77 % at 8/1/1, GHSV 1000 h-1, though not monotonically), and names
+  8-10/1/1 as its better level; 4/1/1 is taken here for its higher conversion and DEA-rich slate.
+  The cooled multitubular reactor gives its heat to the feed vaporiser.
+
+  The effluent is condensed against the feed and cooling water; the gas (hydrogen, methane and
+  half of the ammonia) is recompressed and recycled, with a 5 % purge washed with water. An
+  ammonia column at 1700 kPa(a) returns the liquid ammonia. A column at 200 kPa(a) takes MEA
+  and DEA overhead and a column at 3 bar splits them to 99.9 wt% each (after US 4,152,219 A);
+  TEA is recovered by phase separation and distillation of its water azeotrope (US 5,840,987 A,
+  lumped as one step), and the ethanol is distilled from the reaction water and recycled. Core
+  solves the material balance with three tears and two design specifications (the 4/1/1 feed
+  ratio); R-101's heat comes from core on the ideal-gas basis, the other duties from
+  scripts/balance.py. Per kg of ethylamines: 1.211 kg ethanol, 0.283 kg ammonia, 5.4 g hydrogen;
+  1.31 kWh MP and 0.54 kWh LP steam, 2.05 kWh to cooling water, 0.032 kWh electricity. MEA, DEA
+  and TEA are co-products, allocated by mass. See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [ethylamines, monoethylamine, ethylamine, diethylamine, triethylamine, ethanol amination, reductive amination, cobalt catalyst, hydrogen recycle, ammonia recycle, amine split, triethylamine-water azeotrope, decanter, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, absorption, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the purge, the temperatures and the duties' basis are assumed; the reactor feed, conditions
+# and yields from US 4,314,084 A (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 16 steps within tolerance; cheme assess lca --balance:
+    mass, C, H, N and O closed). cheme process propagate solves the fresh ammonia and the fresh
+    hydrogen with two design specifications (4 mol ammonia and 1 mol hydrogen per mol of ethanol
+    at the reactor inlet, US 4,314,084 A) together with three tear streams (the recycle ammonia
+    S3, the recycle ethanol S4, the recycle gas S8), the conversion step R101 given by its
+    conversion and selectivities from that patent's Table I, and seven component separators
+    with ASSUMED splits (V-101's from a Raoult flash, C-102's and C-103's after US 4,152,219 A).
+    R101's heat is calculated by propagate on the ideal-gas basis (chemicals 1.5.2 formation
+    data); scripts/balance.py gives every other duty and power on ideal-gas heat capacities,
+    thermo 0.6.1 heats of vaporization and constant liquid heat capacities (no property package
+    of core covers this system) and closes the plant's energy balance within 5 kW. The reactor
+    hazard screen flags the hydrocarbon-forming side reaction (MTSR 703 K above the 498 K
+    limit). Calculation maturity: the sourced level is missed only because core does not count
+    a feed solved by a design specification as given (DESIGN.md L-3); the balanced level's
+    requirements pass. Preliminary gate-to-gate LCI: ethanol, ammonia and hydrogen linked to
+    ethanol-1, ammonia-1 and hydrogen-1, the steam as heat; the purge's flaring a gap. Clean-room
+    build from open sources only (patents, open property packages). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETOHF", note: "Anhydrous ethanol (ethanol-1), 1.211 kg per kg of ethylamines"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Anhydrous liquid ammonia (ammonia-1), 0.283 kg per kg of ethylamines"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 5.4 g per kg of ethylamines: the hydrocarbon side reaction and the purge"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the purge-gas scrubber, 0.125 kg per kg"}
+  outputs:
+    - {chemical: diethylamine, role: main-product, inventory_key: "product:DEAP", note: "Diethylamine 99.9 wt%, 1.97 t/h, 49.2 % of the products"}
+    - {chemical: ethylamine, role: co-product, inventory_key: "product:MEAP", note: "Monoethylamine 99.9 wt%, 1.57 t/h, 39.3 % of the products, allocated by mass"}
+    - {chemical: triethylamine, role: co-product, inventory_key: "product:TEAP", note: "Triethylamine 99.9 wt%, 0.46 t/h, 11.5 % of the products, allocated by mass"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with about 400 ppm(wt) ethanol to biological treatment, 0.598 kg per kg"}
+    - {chemical: methane, role: waste, note: "Methane with hydrogen in the washed purge gas product:PURGE to the flare, 25.8 g per kg of ethylamines"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 1.31 kWh per kg of ethylamines: the feed vaporiser and the ammonia column"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 0.54 kWh per kg: the amine, TEA and ethanol columns"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.032 kWh per kg: feed pumps, the recycle-gas compressor, column pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.05 kWh per kg removed by cooling water: the effluent condenser and the column condensers and coolers"}
+basis:
+  capacity: "32 kt/a of ethylamines (4.0 t/h in 8000 h; 4.85 t/h of ethanol), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with ethanol, ammonia and hydrogen supply (not chosen)
+references:
+  - {title: "Martinez de Pinillos, J. V.; Fowlkes, R. L. (Air Products, filed 1980) US 4,314,084 A: Synthesis of lower alkyl amines (cobalt on neutral alumina; N/R/H 2-20/1/0.25-4, GHSV 500-5000 h-1; Example 1, Table I: ethanol conversion and molar yields of MEA, DEA, TEA, acetonitrile, n-butylamine and hydrocarbons at 420 F and 250 psig)", url: "https://patents.google.com/patent/US4314084A/en"}
+  - {title: "US 4,255,357 A (1981): Catalytic process for preparing ethyl amines (reduced cobalt, 140-195 C, 200-500 psig; condenser and gas separator, hydrogen and part of the ammonia recycled; columns for ammonia, amines and alcohol; side reactions above 225 C)", url: "https://patents.google.com/patent/US4255357A/en"}
+  - {title: "Forester, L. S. (Air Products, 1990) EP 0 379 939 A1: Flexible process for the production of di- and trialkylamines (background: equilibrium-controlled slates and amine recycle; Table 1 runs 10-11, ammonia and ethanol at 230 psig and about 380 F: MEA/DEA/TEA 0.48/1/0.40 mol)", url: "https://patents.google.com/patent/EP0379939A1/en"}
+  - {title: "US 4,152,219 A (1979): Separation of ethylamines (MEA and DEA overhead, 40 plates, reflux 2.5; MEA/DEA column at 3 bar, 27 plates, reflux 1.5, 99.9 % each; TEA by water addition, decanting and azeotropic distillation)", url: "https://patents.google.com/patent/US4152219A/en"}
+  - {title: "Daicel (1998) US 5,840,987 A: Process for the preparation of ethylamines (TEA recovery: water-extractive column, decanter at 60-75 C, TEA column; 99.9 wt% TEA with 0.04 wt% water; by-product purge)", url: "https://patents.google.com/patent/US5840987A/en"}
+  - {title: "US 4,407,703 A (1983): Amine separation process (ammonia column, MEA and DEA overhead, MEA/DEA column, TEA by multistage water extraction)", url: "https://patents.google.com/patent/US4407703A/en"}
+  - {title: "BASF (2010) US 7,642,382 B2: Processes for preparing ethylamines (bioethanol amination over Cu/Co/Ni on ZrO2; gas-phase ranges, hydrogen recycle, bioethanol sulfur)", url: "https://patents.google.com/patent/US7642382B2/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies (ATcT, CRC), entropies, Poling heat capacities, vapour pressures, heats of vaporization and liquid heat capacities; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ethylamines-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

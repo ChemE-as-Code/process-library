@@ -1,0 +1,136 @@
+{
+  "background": "open",
+  "caveats": [
+    "Open background variant (ADR 0052): no licensed background is needed or linked. Every input links inside this database: an Atlas activity, a proxy or an open background activity (code open:*, lci/open/*.yaml, each with its data quality: screening or sourced). An input whose background entry has no open target yet is a gap (lci/gaps.json, link open): exported unlinked, so results are incomplete until the open profile is. Elementary flows are those of the US EPA's open Federal LCA Commons Elementary Flow List (FEDEFL, ADR 0060), each with the biosphere3 flow it stands for (atlas biosphere3 uuid); install() creates them and the IPCC AR6 GWP method (sheets elementary flows and method), or links biosphere3 instead with flows='biosphere3'.",
+    "The datasets are screening level (concept-stage flows and duties, about +/-30 %); check each process's maturity and review status before use.",
+    "Screening proxies (code proxy:*) stand in where a dataset counts a flow in a unit the background has no activity for; their amounts are assumptions (see lci/mappings.yaml).",
+    "Atmospheric pass-through emissions and the ambient air intake are not exported (curated decision in lci/mappings.yaml).",
+    "This is the open background variant (cheme-as-code-atlas-0.1.0-open), not the default database: install it without a background database and never mix it with the default one in one study. 0 exchange(s) have no open target yet (lci/gaps.json open).",
+    "fixture-electrolysis: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers.",
+    "fixture-electrolysis-b: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers."
+  ],
+  "database": "cheme-as-code-atlas-0.1.0-open",
+  "estimated": [],
+  "estimates": {},
+  "files": [
+    {
+      "bytes": 43635,
+      "format": "bw2io ExcelImporter workbook",
+      "format_version": "bw2io 0.9 Excel layout",
+      "name": "cheme-as-code-atlas-0.1.0-open.xlsx",
+      "path": "lci/cheme-as-code-atlas-0.1.0-open.xlsx",
+      "sha256": "2523bde73f1614d05ed887b9624b9159fd1cbc83760eccbcb2039f53a04862ec"
+    },
+    {
+      "bytes": 50083,
+      "format": "openLCA JSON-LD (olca-schema)",
+      "format_version": "2",
+      "name": "cheme-as-code-atlas-0.1.0-open-olca-jsonld.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-open-olca-jsonld.zip",
+      "sha256": "acd960a25ec45aa9f06474b730005e0c112e39c02a2c2dbf7802550f468a8c07"
+    },
+    {
+      "bytes": 141849,
+      "format": "Brightway 2.5 multifunctional database (JSON, for the multifunctional package)",
+      "format_version": "cheme-as-code/lci-multifunctional/v1",
+      "name": "cheme-as-code-atlas-0.1.0-open-multifunctional.json",
+      "path": "lci/cheme-as-code-atlas-0.1.0-open-multifunctional.json",
+      "sha256": "f76ca4d6d64f5c1a1f239b4a9c2f78d6faaa3a0b96390fa4e64c2d4f303f4ccb"
+    },
+    {
+      "bytes": 35261,
+      "format": "EcoSpold 2 (ecoSpold02)",
+      "format_version": "ecoSpold02 (EcoSpold 2.0 data format), single-output unit processes",
+      "name": "cheme-as-code-atlas-0.1.0-open-ecospold2.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-open-ecospold2.zip",
+      "sha256": "4d2445bae18dc2fa69cc6a797570504f96dec8a0eeddd468ec10ce3f26cba1ca"
+    },
+    {
+      "bytes": 5927,
+      "format": "Atlas LCIA results (CSV)",
+      "format_version": "cheme-as-code/lci-lcia-results/v1",
+      "name": "cheme-as-code-atlas-0.1.0-open-lcia-results.csv",
+      "path": "lci/cheme-as-code-atlas-0.1.0-open-lcia-results.csv",
+      "sha256": "2d1ed581d7097b20347c07e3372f7954133f6825abeb96637aa43379f9d13cb6"
+    },
+    {
+      "bytes": 97786,
+      "format": "Atlas LCI datapackage",
+      "format_version": "cheme-as-code/lci-datapackage/v1",
+      "name": "datapackage.json",
+      "path": "lci/datapackage.json",
+      "sha256": "5f5adf79f2c75927e4d7f30d35a2e9f96a5905bdee71126328765f3c1faea51c"
+    },
+    {
+      "bytes": 265,
+      "format": "Atlas benchmark report",
+      "format_version": "cheme-as-code/benchmark-report/v1",
+      "name": "benchmarks.json",
+      "path": "lci/benchmarks.json",
+      "sha256": "5a30f4f1551aea9483c9c27293125170526971b6c2ba17ffd06e9e6cc7ce4ede"
+    },
+    {
+      "bytes": 355,
+      "format": "Atlas LCI mapping gaps",
+      "format_version": "cheme-as-code/lci-gaps/v1",
+      "name": "gaps.json",
+      "path": "lci/gaps.json",
+      "sha256": "6205700b873cc0ebac83f470c31c58f0c2cef89b9bf7400cbb3fb744ea46de89"
+    }
+  ],
+  "gaps": {},
+  "input_output_exchanges": 0,
+  "library_commit": "fixture",
+  "markets": [],
+  "methodology_version": "1.1.0",
+  "open_activities": [
+    "open:grid-electricity-mv:DE",
+    "open:grid-electricity-mv:GLO",
+    "open:steel",
+    "open:wastewater-treatment",
+    "open:water-deionised"
+  ],
+  "open_gaps": 0,
+  "preliminary": [],
+  "processes": {
+    "fixture-ammonia": [
+      {
+        "code": "fixture-ammonia:fixture-ammonia-hb:product:ammonia",
+        "name": "Fixture: ammonia synthesis (manifest only)",
+        "reference_product": "Ammonia",
+        "unit": "kilogram"
+      }
+    ],
+    "fixture-electrolysis": [
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:H2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Hydrogen at 30 bar",
+        "unit": "kilogram"
+      },
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:O2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Oxygen vented or sold",
+        "unit": "kilogram"
+      }
+    ],
+    "fixture-electrolysis-b": [
+      {
+        "code": "fixture-electrolysis-b:fixture-electrolysis-b:product:H2",
+        "name": "Fixture: water electrolysis, second plant",
+        "reference_product": "Hydrogen at 30 bar",
+        "unit": "kilogram"
+      },
+      {
+        "code": "fixture-electrolysis-b:fixture-electrolysis-b:product:O2",
+        "name": "Fixture: water electrolysis, second plant",
+        "reference_product": "Oxygen vented or sold",
+        "unit": "kilogram"
+      }
+    ]
+  },
+  "schema": "cheme-as-code/lci-index/v1",
+  "system_model": "cutoff",
+  "version": "0.1.0"
+}

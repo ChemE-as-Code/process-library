@@ -1,0 +1,12 @@
+# The shared manifest (pac/plant/0.1) of ADM1 anaerobic sludge digester, written by `cheme migrate --to
+# plant-formats`. cheme-as-code's own manifest stays plant.yaml: the strict pac/plant
+# refuses its fields, so the two are separate files for now (ADR 0080 of cheme-as-code).
+# Validate the shared documents with `plant-formats validate plant.pac.yaml`; `cheme
+# validate` runs the same checks before its own.
+schema: pac/plant/0.1
+name: ADM1 anaerobic sludge digester
+documents:
+  components: pac/components.yaml
+  simulation_basis: pac/simulation-basis.yaml
+# Upstream first: a reference may only point to its own or an earlier document.
+order: [components, simulation_basis]

@@ -1,0 +1,35 @@
+# glycerol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# The 9 entries below come from the mapping step of 2026-11-01 (DESIGN.md D-013). Every other
+# exchange stays a reported gap (lci/gaps.json), never linked to a guess and never 0; the
+# background each should connect to is described in lca/lca.yaml (`missing:` of each flow).
+# Candidate in the shared vocabulary for a later, reviewed mapping: product:WW -> wastewater-kg.
+# Crude glycerol, activated carbon, the other waste treatments and the co-products need new
+# shared entries (DESIGN.md section 5).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  # Mapping step of 2026-11-01 (ADR 0026): each entry below uses a reference the library already
+  # holds. What is still unmapped is a gap (lci/gaps.json), and this process is marked
+  # preliminary.
+  "feed:HCLA": {use: hydrochloric-acid-32, source: "hydrochloric acid 32 wt% by mass of solution"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 3000 kPa(a), counted as heat delivered (kWh); the shared entry converts it to the background's heat from steam, which does not distinguish pressure levels"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as heat delivered (kWh); the shared entry converts it to the background's heat from steam, which does not distinguish pressure levels"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a), counted as heat delivered (kWh); the shared entry converts it to the background's heat from steam, which does not distinguish pressure levels"}
+  "feed:LSTM": {use: steam, source: "LP steam 450 kPa(a), live steam counted by mass; the shared entry is steam at 11 bar(a) and its enthalpy is not corrected to this pressure (screening); no Atlas producer of this grade", atlas: false}
+  "feed:MSTM": {use: steam, source: "MP steam 1000 kPa(a), motive steam, live steam counted by mass; the shared entry is steam at 11 bar(a) and its enthalpy is not corrected to this pressure (screening); no Atlas producer of this grade", atlas: false}
+  "feed:NAOHS": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it"}
+  "feed:POWER": {use: electricity, source: "the library default: the design states no supply voltage"}
+  "product:CW": {chemical: cooling-water, source: "heat rejected to cooling water (kWh)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SALT": {use: hazardous-waste-landfill, source: "landfill of the salt cake with adhering organics (ADR 0054)"}
+  "product:FOOTS": {use: energy-recovery, source: "anaerobic digestion to biogas (the first route named): cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:SPAC": {use: material-recovery, source: "thermal regeneration of the spent carbon (the first route named): cut-off at the point of recycling, no credit (ADR 0054)"}
+  "product:WW": {use: wastewater, source: "biological wastewater treatment (ADR 0054)"}
+  "feed:ACF": {chemical: activated-carbon, source: "activated carbon, fresh"}
+  # Wave 8C (#309)
+  "feed:CRUDE": {use: crude-glycerol-60, atlas: false, source: "crude glycerol linked to the library producer biodiesel-1 (product:CGLY, 86.8 wt% glycerol) by its glycerol content (S1 holds 59.8 wt% glycerol), with biodiesel-1 own allocation share (mass, 0.1069 to the crude glycerol): the cut-off choice, the crude glycerol enters with its share of the biodiesel plant, no credit back (proxy crude-glycerol-60). atlas: false keeps the exchange off the plant-gate link by chemical (no market of crude glycerol exists, and that link would be kg for kg of a crude of another grade, 86.8 against 59.8 wt% glycerol); the proxy links biodiesel-1 inside the Atlas by the glycerol content"}

@@ -1,0 +1,104 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:adb649caab4c3156f6e930da3f5cd83361b2cd672cd2fdba6f59508b64fe610e
+#
+# The header of process/materials.yaml:
+# Components and templates of 1-6-hexanediol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Identities: PubChem (PUG REST, read 2026-12-10) and the `chemicals` 1.5.2 package (CAS to
+# formula). Normal boiling points: 1,6-hexanediol 250 C (Wikipedia and PubChem, SRC-8; the
+# `chemicals` package's 481.15 K is not its normal boiling point, DESIGN.md D-008); adipic acid,
+# dimethyl adipate, 1-hexanol, methanol and water as `chemicals` 1.5.2 packages them (CRC
+# values); monomethyl adipate's is the package's value (an estimate, ASSUMED). Methyl
+# 6-hydroxyhexanoate and the C12 ester have no packaged or read boiling point.
+#
+# liquid_heat_capacity, kJ/(kmol K): single values at 400 K as `thermo` 0.6.1 gives them by its
+# default method (HEOS fits for methanol and water, Zabransky fits for 1,6-hexanediol and
+# 1-hexanol, Dadgostar-Shaw estimates for adipic acid, monomethyl adipate and dimethyl adipate);
+# methyl 6-hydroxyhexanoate and the C12 ester have none packaged: ASSUMED by the group
+# argument of D-008 (MHC the mean of DMA and HDO; HHHC = MHC + HDO - methanol). Library ADR
+# 0037: single facts with the package and method named, no table copied. The ideal-gas heat
+# capacities and the heats of vaporization the duties use are in scripts/balance.py (D-008).
+#
+# Modelling choices (DESIGN.md D-004 to D-007):
+# - AA enters as dry crystals; dissolved in the methanol it is counted as a liquid (its heat of
+#   fusion stands for its heat of solution, ASSUMED, D-008).
+# - MMA (monomethyl adipate) is the half ester of the esterification, recycled to it.
+# - MHC (methyl 6-hydroxyhexanoate) is the half-hydrogenated ester; HHHC (6-hydroxyhexyl
+#   6-hydroxyhexanoate) stands for the high-boiling C12 esters the hydrogenation forms
+#   (US 8 124 815 B2 names it in the crude; US 6 407 294 B1 names it with 6-hydroxyhexyl methyl
+#   adipate), so it stands for every heavy, ASSUMED.
+# - The hydrogenation catalyst (copper) and the esterification catalyst (a sulfonic-acid ion
+#   exchanger) stay in their fixed beds and are not stream components.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: adipic_acid_hexanedioic_acid
+    Label: Adipic acid (hexanedioic acid)
+    CASRegistryNumber: 124-04-9
+    MolecularFormula: C6H10O4
+    MolecularWeight: {value: 146.142, unit: kg/kmol}
+    NormalBoilingPoint: {value: 610.65, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: mma
+    Label: Monomethyl adipate (6-methoxy-6-oxohexanoic acid)
+    CASRegistryNumber: 627-91-8
+    MolecularFormula: C7H12O4
+    MolecularWeight: {value: 160.169, unit: kg/kmol}
+    NormalBoilingPoint: {value: 563.49, unit: K}
+  - id: dma
+    Label: Dimethyl adipate (dimethyl hexanedioate)
+    CASRegistryNumber: 627-93-0
+    MolecularFormula: C8H14O4
+    MolecularWeight: {value: 174.196, unit: kg/kmol}
+    NormalBoilingPoint: {value: 504.15, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: n2
+    Label: Nitrogen (the inerts of the hydrogen)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: hdo
+    Label: '1,6-Hexanediol (hexane-1,6-diol)'
+    CASRegistryNumber: 629-11-8
+    MolecularFormula: C6H14O2
+    MolecularWeight: {value: 118.176, unit: kg/kmol}
+    NormalBoilingPoint: {value: 523.15, unit: K}
+  - id: mhc
+    Label: Methyl 6-hydroxyhexanoate (PubChem CID 3083855)
+    CASRegistryNumber: 4547-43-7
+    MolecularFormula: C7H14O3
+    MolecularWeight: {value: 146.186, unit: kg/kmol}
+  - id: hexol
+    Label: 1-Hexanol
+    CASRegistryNumber: 111-27-3
+    MolecularFormula: C6H14O
+    MolecularWeight: {value: 102.177, unit: kg/kmol}
+    NormalBoilingPoint: {value: 430.05, unit: K}
+  # PubChem CID 11806536 (6-hydroxyhexyl 6-hydroxyhexanoate); no CAS registry number found in
+  # PubChem's record (read 2026-12-10), so none is given.
+  - id: hhhc
+    Label: 6-Hydroxyhexyl 6-hydroxyhexanoate (stands for the C12 heavies)
+    MolecularFormula: C12H24O4
+    MolecularWeight: {value: 232.320, unit: kg/kmol}

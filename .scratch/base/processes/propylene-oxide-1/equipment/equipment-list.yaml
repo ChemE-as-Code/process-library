@@ -1,0 +1,105 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); stainless steel is the usual choice where hydrogen
+# peroxide is handled (passivated, no copper, iron or other metals that decompose it), carbon
+# steel for the propylene and methanol service, to be confirmed. All values ASSUMED unless a
+# source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Epoxidation reactor: multitubular fixed bed of titanium silicalite (TS-1) extrudates, downflow, shell cooled by a tempered-water loop'
+    note: 'Feed 88.1 t/h (1.85 mol propylene per mol H2O2, 57 wt% methanol, about 9.6 wt% H2O2) at 308 K and 2.6 MPa(a), outlet 323 K and 2.5 MPa(a) (US 6,878,836 B2: 2.5 MPa, coolant 41 to 50 degC, bed at most 60 degC; D-005). 95.8 % of the H2O2 converted, 90 % to propylene oxide (SRC-1 Example 4, D-004). Heat removed 13.7 MW (Q1, core''s conversion-step duty, with the coolant pump P-101''s heat). Catalyst not sized from kinetics: about 23 m3 at an LHSV of 5 1/h on the feed''s roughly 113 m3/h, ASSUMED inside SRC-1''s 1 to 20 1/h. The catalyst is regenerated in place with hot methanol (SRC-1: 100 to 200 degC, 0.5 to 48 h, every 300 h or more); a second reactor or a spare bed keeps the plant running (not modelled, D-005).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: R-101 tempered-water circulation pump
+    note: 'About 0.66 m3/s of tempered water across R-101''s shell at a 5 K rise and 250 kPa head (both ASSUMED), efficiency 0.65, 255 kW (P3, D-011); the loop gives its heat to cooling water.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Pre-evaporator with partial condenser and C3 stripper: propylene and oxygen as gas, crude propylene oxide with part of the methanol as condensate, methanol, water, by-products and the unreacted H2O2 at the bottom'
+    note: 'Top 300 kPa(a), the vapour at its dew point 354 K, partially condensed to 313 K on cooling water (8.66 MW, Q3); bottom 320 kPa(a) and 378 K, reboiler E-103 11.5 MW (Q2) heated by C-301A''s top vapour; no reflux and at most 5 theoretical stages (US 7,141,683 B2, D-006). The C3 stripper that returns the condensate''s propylene to the gas is lumped in.'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'C-101 reboiler, heated by C-301A''s top vapour'
+    note: '11.5 MW (Q2): C-301A''s top vapour condensing at 391.6 K against C-101''s bottoms at 378.2 K, approach 13.3 K (D-011, after US 8,134,018 B2).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: C3 gas compressor (propylene and oxygen to the propylene condenser)
+    note: '10.4 t/h from 300 to 1800 kPa(a), one ideal-gas stage at 75 % isentropic efficiency, 543 kW (in P1 with the nitrogen booster, 619 kW), discharge 420 K (ASSUMED; two stages with an intercooler in a real plant, D-007).'
+  - id: eq_d102
+    TagName: D-102
+    type: Vessel
+    EquipmentDescription: 'Gas cooler and propylene absorber on the methanol recycle: propylene back to the reactor, oxygen with at most 0.5 % of the propylene to the flare'
+    note: '1800 kPa(a), 313 K on cooling water, 1.39 MW (Q4, net of the heat the vent''s methanol takes up from the solvent, which E-105 returns). With the dilution nitrogen the propylene''s dew point is 301 K, so the propylene is absorbed into the methanol recycle at 313 K rather than condensed: 8 equilibrium stages leave 0.11 % of it, the split keeps 0.5 % (ASSUMED, D-007, D-011). 2.78 t/h of nitrogen (S25) enters with the compressed gas ahead of the cooler and absorber (D-007), so that the vent (3.11 t/h, S22) holds 8 mol% oxygen, 1.1 mol% propylene and the rest nitrogen, below the limiting oxygen concentration (D-007, D-009); without the nitrogen the gas would end at about 88 mol% oxygen.'
+  - id: eq_e105
+    TagName: E-105
+    type: HeatExchanger
+    EquipmentDescription: D-102 vent chiller (brine -15 C)
+    note: 'The vent from 313 to 268 K, 62.9 kW (Q15), its methanol condensed to saturation (2.20 to 0.18 kmol/h) and returned (D-011); brine level ASSUMED.'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Extractive distillation with water: propylene oxide overhead, methanol and water at the bottom'
+    note: 'Top 180 kPa(a) and 324 K, bottom 200 kPa(a) and 360 K; reflux 2 (ASSUMED in US 7,141,683 B2''s 1 to 4; 25 to 100 theoretical stages, the crude fed about a third and the water about two thirds up the column, SRC-2), condenser 4.78 MW (Q6), reboiler E-104 5.84 MW (Q5) heated by C-301A''s top vapour (D-011); extraction water 3.4 t/h for 15 wt% water at the bottom (D-006). Product 99.99 wt% propylene oxide, about 50 ppm(wt) methanol and 100 ppm(wt) water.'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'C-102 reboiler, heated by C-301A''s top vapour'
+    note: '5.84 MW (Q5): C-301A''s top vapour at 391.6 K against C-102''s bottoms at 359.8 K, approach 31.8 K (D-011).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Product cooler (cooling water)
+    note: '12.5 t/h of propylene oxide from 324 to 303 K, 0.15 MW (Q7); stored under nitrogen (D-009).'
+  - id: eq_r301
+    TagName: R-301
+    type: Reactor
+    EquipmentDescription: 'Peroxide decomposer: the H2O2 left in the joined bottoms of C-101 and C-102 decomposed over a fixed catalyst bed'
+    note: '68.6 t/h at 372 K, 10.5 kmol/h H2O2 decomposed to water and oxygen (DEC, conversion 1.0, ASSUMED, D-006), 0.29 MW removed to cooling water to hold the inlet temperature (Q8, core''s conversion-step duty); catalyst not chosen. US 7,141,683 B2 hydrogenates this stream instead (D-006).'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Degassing drum: the decomposition oxygen to the vent header'
+    note: '0.17 t/h of oxygen released (S18), ASSUMED complete, diluted with 1.69 t/h of nitrogen (S26) to 8 mol% oxygen (D-006, D-007); its vent passes a cooling-water vent condenser (Q17, 36.6 kW for the gas and its saturation methanol from 372 to 313 K; what more it condenses is open, since the drum at 230 kPa(a) is above its liquid''s bubble point) and E-306; the degassed liquid leaves at 369.6 K (D-011).'
+  - id: eq_e306
+    TagName: E-306
+    type: HeatExchanger
+    EquipmentDescription: V-301 vent chiller (brine -15 C)
+    note: 'The vent from 313 to 268 K, 148.6 kW (Q16), its methanol condensed to saturation (12.0 to 0.85 kmol/h) and returned to C-301A''s feed (D-011); brine level ASSUMED.'
+  - id: eq_c301
+    TagName: C-301A
+    type: Column
+    EquipmentDescription: 'Low-pressure methanol column: part of the methanol (97 wt%) overhead, its bottoms (61 wt% methanol) to C-301B'
+    note: 'Top 600 kPa(a) and 391.6 K, bottom 620 kPa(a) and 402.5 K; reflux 2 (ASSUMED, SRC-2''s example column); 45.3 % of the methanol distillate. Reboiled by C-301B''s condenser E-303 (21.5 MW); its top vapour (19.5 MW) reboils C-101 (E-103) and C-102 (E-104), the rest 2.1 MW to cooling water (Q10). Two-pressure arrangement after US 8,134,018 B2 (D-011).'
+  - id: eq_c301b
+    TagName: C-301B
+    type: Column
+    EquipmentDescription: 'High-pressure methanol column: the rest of the methanol overhead, water with the methoxypropanols and propylene glycol at the bottom'
+    note: 'Top 1200 kPa(a) and 417.8 K, bottom 1220 kPa(a) and 460.8 K; reflux 2 (ASSUMED, the low end of US 8,134,018 B2''s 2 to 4; the patent uses a dividing-wall column); MP steam reboiler 22.1 MW (Q9, 1600 kPa(a) steam, approach 13.7 K), the plant''s only steam user (D-011).'
+  - id: eq_e303
+    TagName: E-303
+    type: HeatExchanger
+    EquipmentDescription: 'Condenser-reboiler: C-301B''s condenser and C-301A''s reboiler'
+    note: '21.5 MW, C-301B''s top vapour at 417.8 K against C-301A''s bottoms at 402.5 K, approach 15.3 K (D-011).'
+  - id: eq_e304
+    TagName: E-304
+    type: HeatExchanger
+    EquipmentDescription: 'C-301B feed/effluent exchanger'
+    note: '0.98 MW: C-301A''s bottoms from 402.5 to 422.6 K (inside US 8,134,018 B2''s 140 to 170 degC) against C-301B''s bottoms from 460.8 to 412.5 K (D-011).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Methanol recycle cooler (cooling water)
+    note: '51.4 t/h, the joined distillates of C-301A and C-301B, from 406 to 313 K, 4.10 MW (Q11); a further heat source (open, D-011).'
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: Effluent cooler (cooling water)
+    note: '17.0 t/h of aqueous effluent from 412.5 K (after E-304) to 313 K, 1.95 MW (Q12).'

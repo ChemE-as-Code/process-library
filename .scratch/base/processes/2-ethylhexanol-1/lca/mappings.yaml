@@ -1,0 +1,29 @@
+# 2-ethylhexanol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the propylene, hydrogen and caustic soda to their Atlas producers, the make-up
+# water to deionised water and the MP steam counted as heat delivered (kWh); the synthesis gas
+# (no library producer of a 1:1 H2/CO gas) to the shared estimate proxy synthesis-gas-h2-co-1-1
+# (library ADR 0039, an estimate with the reforming heat, a lower bound, DESIGN.md D-010); the rhodium
+# lost from the catalyst phase (a consumable, an upper bound) to the shared rhodium entry.
+# Electricity, cooling water and the effluent are linked by the shared lci/mappings.yaml (its
+# electricity, cooling-water and wastewater proxies). The off-gas to the site's fuel gas is a
+# co-product allocated by energy (lca/lca.yaml); the light ends and the heavies to the site's
+# fuel stay gaps; lca/lca.yaml names the activity each should connect to (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:SYN": {use: synthesis-gas-h2-co-1-1, source: "the shared estimate proxy synthesis-gas-h2-co-1-1 (lci/mappings.yaml, library ADR 0039): 0.267 kg methane (as 0.372 m3 of natural gas) and 0.733 kg of carbon-capture-1's conditioned by-product CO2 per kg, by CH4 + CO2 -> 2 CO + 2 H2, and the reforming heat at the reaction enthalpy, 4.1185 MJ/kg as fired natural-gas heat; the gas plant's compression, CO2 removal and further losses are not counted, so the link is a lower bound (D-010). The feed's 1 mol% inerts (1.9 wt%) are counted as synthesis gas (ASSUMED); a library producer of the 1:1 grade would take precedence"}
+  "consumable:rhodium-loss": {use: rhodium, source: "rhodium metal lost from the aqueous Rh/TPPTS catalyst phase, kg for kg: the shared entry is rhodium (market for rhodium); the amount is the upper bound of D-010, as n-butyraldehyde-1 counts it"}
+  "feed:C3": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, propylene by propane dehydrogenation; this plant takes chemical grade with 0.5 mol% propane, counted kg for kg with the propylene, as acrylic-acid-1 links it (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the delivery pressure R-302 takes (D-003)"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised make-up water of the aqueous catalyst phase by mass: the shared entry is water, deionised (D-004)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to E-301 and the reboilers of C-401 to C-403, counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:HVY": {use: energy-recovery, source: "heavy ends burnt as liquid fuel on site: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  # Wave 7C: wastes of chemical outputs (#309, ADR 0054): by the first route the dataset states, to a treatment entry or a cut-off exclusion.
+  "product:LIGHTS": {use: energy-recovery, source: "light ends (butanols) burnt as liquid fuel on site: cut-off at the point of energy recovery, no credit (ADR 0054)"}

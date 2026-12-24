@@ -1,0 +1,721 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "7500 kg/h acrolein product, 60 kt/a in 8000 h, ASSUMED (DESIGN.md D-002)",
+    "location": "generic petrochemical site with a propylene supply and a steam header (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "acrolein-by-propylene-partial-oxidation-60-kt-a-concept",
+      "expression": "feed:POWER / product:ACRP",
+      "family": "oxygenates",
+      "kpi": "acrolein-specific-electricity",
+      "no_open_reference": "No open source with a plant's electricity use per kg of acrolein found (searched 2026-12-12, as for acrolein-specific-lp-steam; the patents give laboratory rates and no compressor or pump power). The dataset's value is DWSIM's air compressor, recycle blower and incinerator air fan power and scripts/acrolein_balance.py's pumps (acrolein-1 DESIGN.md D-004, D-008, D-010, D-016).",
+      "per": "product:ACRP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per kg of acrolein",
+      "unit": "kWh/kg",
+      "value": 0.183924448101
+    },
+    {
+      "dataset": "acrolein-by-propylene-partial-oxidation-60-kt-a-concept",
+      "expression": "feed:LPS / product:ACRP",
+      "family": "oxygenates",
+      "kpi": "acrolein-specific-lp-steam",
+      "no_open_reference": "No open source with a plant's steam use per kg of acrolein found (searched 2026-12-12: Google Patents US 3,433,840 A, US 9,115,067 B1 and US 5,821,390 A read, which give column compositions and laboratory rates but no plant steam; the IARC monograph volume 128; the EU LVOC BREF 2017 has no acrolein chapter). The dataset's value is the part of scripts/acrolein_balance.py's reboiler duties that the reactor's own let-down steam does not cover (acrolein-1 DESIGN.md D-008, D-015).",
+      "per": "product:ACRP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "LP steam heat imported to the recovery columns per kg of acrolein",
+      "unit": "kWh/kg",
+      "value": 0.142706476391
+    },
+    {
+      "dataset": "acrolein-by-propylene-partial-oxidation-60-kt-a-concept",
+      "expression": "feed:C3F * 0.99581 / (product:ACRP * 0.971145)",
+      "family": "oxygenates",
+      "kpi": "acrolein-specific-propylene",
+      "per": "product:ACRP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US",
+          "technology": "vapour-phase oxidation of propylene with air over Mo-Co-Fe-Bi-K(-Si) oxides, 294 to 315 C, contact time 1.6 to 2.9 s, 5 to 6 vol% propylene in air and N2; laboratory tube",
+          "year": 1978
+        },
+        "id": "dow-us4129600-acrolein-yield",
+        "note": "Propylene per kg of acrolein formed in the reactor, from the acrolein yields (conversion x selectivity) of the patent's examples at 87.6 % conversion or more: 81.0 to 85.9 % (Table I, Examples 6 to 9, 12 to 14 and 16) and 86.2 % (Table III, propylene); 42.080 / 56.064 kg/kmol divided by the yield. Laboratory reactor with N2 instead of steam as diluent, single pass; the yields of the reaction only, no recycle of unconverted propylene and no losses in recovery. Partly independent of acrolein-1, which takes its conversion and acrolein selectivity from US 5,821,390 A and only its acrylic acid selectivity from inside this table's range.",
+        "range": [
+          0.871,
+          0.927
+        ],
+        "source": {
+          "accessed": "2026-12-12",
+          "citation": "Childress, D. L.; Hayes, W. V.; Poppe, R. L. (Dow Chemical) (1978) Method for making acrolein and catalyst therefor. US Patent 4,129,600 A",
+          "kind": "other",
+          "locator": "Table I (Examples 5 to 16), Table III (Example 21)",
+          "url": "https://patents.google.com/patent/US4129600A/en"
+        }
+      },
+      "status": "inside",
+      "title": "Propylene consumption per kg of acrolein (single-stage propylene oxidation)",
+      "unit": "kg/kg",
+      "value": 0.871813969149
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "feed:C3F",
+        "note": "Polymer-grade propylene with 0.4 mol% propane (propylene-pdh-1), 0.850 kg/kg product",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRF",
+        "note": "Process air, 3.96 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:STMF",
+        "note": "Process steam 1100 kPa(a) as diluent, 0.426 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRI",
+        "note": "Combustion air of the acid-water incinerator, 2.40 kg/kg (D-016)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NGF",
+        "note": "Natural gas (as methane), support fuel of the acid-water incinerator, 0.054 kg/kg (D-016)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydroquinone",
+        "grade": null,
+        "inventory_key": "consumable:hydroquinone-inhibitor",
+        "note": "Polymerisation inhibitor in the rectifier and the product, 1.5 g/kg ASSUMED (lca/lca.yaml consumable hydroquinone-inhibitor, D-011)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "acrolein",
+        "grade": null,
+        "inventory_key": "product:ACRP",
+        "note": "Commercial-grade acrolein, modelled 97.12 wt% with 2.85 wt% water and 0.03 wt% acetaldehyde, inhibited with hydroquinone",
+        "role": "main-product"
+      },
+      {
+        "chemical": "acrylic-acid",
+        "grade": null,
+        "note": "In the acid water (stream S10, 0.56 kg/kg with 12.6 wt% acrylic acid, 1.4 wt% acetic acid and 1.8 wt% acrolein), burnt in the plant's incinerator X-502 (D-016); recovery is a named variant, not modelled (D-006)",
+        "role": "by-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "0.525 kg/kg, fossil: 0.213 from the by-products burnt in the reactor and the oxidiser, 0.312 from the acid water's organics and the natural gas burnt in the incinerator (D-016)",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Lean-water purge, 0.25 kg/kg, with traces of acrolein and acetaldehyde",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.184 kWh/kg: the air compressor, the recycle blower, the incinerator's air fan and the recovery pumps",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.143 kWh/kg of LP steam 450 kPa(a), the make-up to the rectifier's reboiler; the reactor's let-down HP steam gives the other 1.69 of the reboilers' 1.83 kWh/kg (D-015)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "3.06 kWh/kg rejected: quench cooler, condensers, lean-water cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Polymer-grade propylene (propylene-pdh-1) is mixed with compressed air, process steam and 58 %\nof the absorber off-gas, which is recycled as the inert diluent, to a reactor feed of 6 mol%\npropylene, 10.8 mol% O2 (1.8 mol per mol of propylene) and 8 mol% water at 230 kPa(a). A\nBi-Mo-Fe-Co mixed oxide in a multitubular fixed-bed reactor converts 95 % of the propylene with\n90 % selectivity to acrolein (US 5,821,390 A, Example A); 5 % goes to acrylic acid (inside the\n3.6 to 7.0 % of US 4,129,600 A), the rest to acetaldehyde, acetic acid, CO and CO2 (ASSUMED\nsplits). Molten salt removes the reaction heat and raises 12.6 MW of HP steam at 2500 kPa(a),\nwhich is let down to heat the desorber's and the rectifier's reboilers (LP steam from the site\nmakes up the last 1.1 MW, none is exported); an after-cooling zone brings the gas to 260 C before acrolein can burn by itself\n(US 4,873,368 A). The gas is cooled and quenched in circulating water at 50 C, which takes the\nacrylic and acetic acid out as an acid water (13 wt% acrylic acid): the acrylic acid is a\nby-product, not recovered. The acid water is burnt in the plant's liquid-waste incinerator at\n850 C (the Industrial Emissions Directive's minimum for two seconds) with natural gas as\nsupport fuel, 0.054 kg per kg of product from an energy balance. Acrolein is absorbed in cold lean water (150 mol\nper mol, US 3,433,840 A), stripped to a crude of 85 wt% and rectified with\nhydroquinone in the reflux: acetaldehyde goes overhead to the oxidiser and acrolein is drawn\nnear its water azeotrope at 97.1 wt% (the side draws of US 9,115,067 B1, Example 3, hold 97.2\nto 97.6 %), the commercial grade, inhibited with hydroquinone. The lean water returns through an interchanger; a\nsmall purge goes to wastewater treatment. The off-gas purge and the rectifier's lights are burnt\nin a regenerative thermal oxidiser. 0.850 kg of propylene per kg of product, 86.1 % of the\npropylene to product acrolein.\n\nThe mass balance is solved by cheme process propagate with three recycles and five design\nspecifications; DWSIM (Peng-Robinson, a recorded substitute) solves the gas section: the\ncompressors, the reactor's duty, the quench cooler, the oxidiser and the incinerator. The\nrecovery columns' duties and the incinerator's natural gas and air come from\nscripts/acrolein_balance.py. See DESIGN.md for every assumption, the acrolein\nhazard decision and the open items.\n",
+  "design_basis": {
+    "assumptions": [
+      "Reactor: 95 % of the propylene converted per pass with 90 % selectivity to acrolein (US 5,821,390 A, Example A); 5 % to acrylic acid (inside the 3.6-7.0 % of US 4,129,600 A, Table I), acetaldehyde 0.8 %, acetic acid 0.7 %, CO 1.0 %, CO2 2.5 % ASSUMED (D-005).",
+      "Reactor feed: 6 mol% propylene, O2/propylene 1.8, 8 mol% water at 230 kPa(a); the absorber off-gas recycled as the inert diluent (D-004).",
+      "Quench, absorber, desorber and rectifier are component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and US 9,115,067 B1 (D-006 to D-008).",
+      "The thermal oxidiser destroys 99.5 % of the hydrocarbons and CO and 99.9 % of the acrolein, ASSUMED (D-009).",
+      "The acid-water incinerator holds 850 C for 2 s (Directive 2010/75/EU, Art. 50(2)) with 6 mol% O2 in the wet flue gas (ASSUMED) and destroys 99.99 % of each organic (40 CFR 264.343(a)(1), ASSUMED) (D-016).",
+      "Gas-section duties by DWSIM with Peng-Robinson as a recorded substitute; recovery duties from scripts/acrolein_balance.py with constant heat capacities and latent heats of thermo 0.6.1 (D-008, D-012)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "",
+    "name": "acrolein-1",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 1,
+  "estimated": true,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "absorption",
+      "distillation",
+      "stripping",
+      "compression",
+      "incineration"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "acrolein-1",
+  "issues": null,
+  "keywords": [
+    "acrolein",
+    "propenal",
+    "acrylaldehyde",
+    "propylene oxidation",
+    "partial oxidation",
+    "Bi-Mo catalyst",
+    "bismuth molybdate",
+    "multitubular reactor",
+    "molten salt",
+    "off-gas recycle",
+    "quench",
+    "absorption",
+    "desorption",
+    "acrolein-water azeotrope",
+    "acetaldehyde",
+    "acrylic acid",
+    "hydroquinone",
+    "polymerisation inhibitor",
+    "regenerative thermal oxidiser",
+    "liquid-waste incinerator",
+    "heat integration",
+    "methionine",
+    "MMP"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.525265,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.9997,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.000160451,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0003,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "acrolein",
+      "grade": null,
+      "label": "1 kg acrolein",
+      "product": "ACRP",
+      "product_name": "Acrolein",
+      "product_title": "Acrolein, commercial grade (about 97 wt%, inhibited), to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of commercial-grade acrolein made by the single-stage catalytic partial oxidation of propylene with air and steam, quench, absorption in water and distillation, at the concept stage (issue #826): which raw materials, utilities, emissions and wastes the plant exchanges per kg of acrolein, as the foreground for a later cradle-to-gate study and as the acrolein supply of dl-methionine-1. Most backgrounds are not mapped yet (D-014).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:C3F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.85022,
+        "title": "Propylene, polymer grade, vapour (propylene-pdh-1 makes it)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.96418,
+        "title": "Atmospheric air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:STMF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.425815,
+        "title": "Process steam 1100 kPa(a) (diluent)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NGF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0538426,
+        "title": "Natural gas (as methane), support fuel of the acid-water incinerator",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRI",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.39642,
+        "title": "Combustion air of the acid-water incinerator",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.142706,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.183924,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:ACRP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Acrolein, commercial grade (about 97 wt%, inhibited), to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.251936,
+        "title": "Lean-water purge to biological wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.42717,
+        "title": "Thermal oxidiser flue gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUEI",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.01138,
+        "title": "Acid-water incinerator flue gas to the stack (D-016)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.05817,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.05602e-06,
+        "title": "AA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.28535e-05,
+        "title": "ACH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.29451e-05,
+        "title": "ACR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 9.23458e-05,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.78158e-05,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.38426e-06,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.26917e-05,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.525265,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.735254,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HAC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.85966e-07,
+        "title": "HAC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 4.8791,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.298676,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:hydroquinone-inhibitor",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0015,
+        "title": "Hydroquinone, polymerisation inhibitor of the recovery columns and the product",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:oxidation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000145833,
+        "title": "Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.oxidation-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000145833,
+        "title": "Disposal: Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge (spent catalyst returned for molybdenum and bismuth recovery)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.525426
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [
+    {
+      "basis": "stoichiometric",
+      "chemical": "hydroquinone",
+      "dataset": "acrolein-by-propylene-partial-oxidation-60-kt-a-concept",
+      "key": "consumable:hydroquinone-inhibitor",
+      "proxy": "proxy:hydroquinone"
+    }
+  ],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "9566b0cd7543e2c54e0d632908f316d93af08250"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Ruppel, W.; Wegerle, U.; Tenten, A.; Hammon, U. (BASF, priority 1994) US 5,821,390 A: Catalytic gas-phase oxidation of propene to acrolein (multitubular reactor with salt cooling; Example A: 95 % conversion, 90 % selectivity, feed composition, tubes and catalyst charge)",
+      "url": "https://patents.google.com/patent/US5821390A/en"
+    },
+    {
+      "title": "Childress, D. L.; Hayes, W. V.; Poppe, R. L. (Dow Chemical, priority 1975) US 4,129,600 A: Method for making acrolein and catalyst therefor (Table I: conversions, acrolein, acrylic acid and carbon oxide selectivities)",
+      "url": "https://patents.google.com/patent/US4129600A/en"
+    },
+    {
+      "title": "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical, priority 1979) US 4,873,368 A: Process for producing acrylic acid (first-stage feed ratios, cooling after the bed to prevent acrolein's spontaneous oxidation)",
+      "url": "https://patents.google.com/patent/US4873368A/en"
+    },
+    {
+      "title": "Shima, T. et al. (Sumitomo Chemical, priority 1966) US 3,433,840 A: Process for recovering acrolein by quenching, absorption and plural distillation (quench and absorption temperatures, water per mol of acrolein)",
+      "url": "https://patents.google.com/patent/US3433840A/en"
+    },
+    {
+      "title": "Bunning, D. L. et al. (Novus International, priority 2014) US 9,115,067 B1: Process for the manufacture of acrolein (quench, absorber, refining column with acetaldehyde vent and acrolein side draw; Example 3 compositions)",
+      "url": "https://patents.google.com/patent/US9115067B1/en"
+    },
+    {
+      "title": "IARC Working Group (2021) Acrolein, Crotonaldehyde, and Arecoline, IARC Monographs on the Identification of Carcinogenic Hazards to Humans, volume 128, sections 1.1.4 and 1.2 (commercial grade, 0.1-0.25 % hydroquinone stabiliser, production by propene oxidation)",
+      "url": "https://www.inchem.org/documents/iarc/iarcmono/v128iarc.pdf"
+    },
+    {
+      "title": "Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors, US Bureau of Mines Bulletin 627 (Table 8 and Figure 55: propylene's flammability limits and its limits with added N2 and CO2)",
+      "url": "https://stacks.cdc.gov/view/cdc/235822"
+    },
+    {
+      "title": "Directive 2010/75/EU on industrial emissions, Article 50(2) and (3): waste incineration at 850 C or more for two seconds after the last combustion air, auxiliary burners",
+      "url": "https://www.legislation.gov.uk/eudr/2010/75/article/50"
+    },
+    {
+      "title": "US 40 CFR 264.343(a)(1): hazardous waste incinerators, 99.99 % destruction and removal efficiency",
+      "url": "https://www.law.cornell.edu/cfr/text/40/264.343"
+    },
+    {
+      "title": "PubChem CIDs 7847 (acrolein), 6581 (acrylic acid), 177 (acetaldehyde), 785 (hydroquinone) (identities, hazards)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/acrolein-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Propylene oxidised with air, steam and recycled off-gas to acrolein over a Bi-Mo mixed oxide in a salt-cooled multitubular reactor whose HP steam heats the recovery's reboilers; the acids quenched out and incinerated, acrolein absorbed in water, stripped and rectified to the commercial grade. Concept stage, continuous, 7.5 t/h, preliminary gate-to-gate LCI; the acrolein supply of dl-methionine-1.",
+  "title": "Acrolein by propylene partial oxidation, quench, absorption in water and distillation (60 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 6 blocks and 19 steps within tolerance; the plant's 57 679 kg/h in and out). The recycles S12 (off-gas), S19 (lean water) and S24 (rectifier bottoms) and five design specifications (capacity, O2/propylene, propylene and water at the reactor inlet, lean water per acrolein) converged by cheme process propagate. The reactor is a conversion step on US 5,821,390 A's 95 % conversion and 90 % selectivity with ASSUMED by-product splits; the quench, absorber and columns are component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and US 9,115,067 B1. DWSIM (Peng-Robinson as the substitute for a polar equation-of-state mixing rule, accepted by the user, D-012) solves the gas section with energy closure; the recovery section's duties, the steam let-down and the acid-water incinerator's natural gas and air (an energy balance to 850 C, which DWSIM's adiabatic outlet of 1127 K checks) come from scripts/acrolein_balance.py (checked by scripts/check_balance_scripts.py). Preliminary gate-to-gate LCI of one product: the reactor's steam heats the reboilers (D-015), nothing is exported or allocated; the acid water is burnt in the foreground (D-016); the propylene links to propylene-pdh-1, the steam to the library's boiler, the incinerator's fuel to natural gas, the inhibitor to an estimate of hydroquinone (acetone co-product allocated); power, cooling water, the catalyst and the wastewater treatment are gaps. Not reviewed. Needs cheme-as-code 1.17.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

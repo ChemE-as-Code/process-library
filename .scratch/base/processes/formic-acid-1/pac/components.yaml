@@ -1,0 +1,87 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:0371212741c9fffc78925bf6fe4ee3bd84f3dd998090df07e9926174190222c1
+#
+# The header of process/materials.yaml:
+# Components and templates of formic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data printed by `cheme chemistry thermo` (chemicals package: ATcT, CRC, Poling 5th
+# ed.); boiling points `cheme chemistry props ... -p temperature_boil --source Thermo`. Sodium
+# methoxide and sodium formate are molecular pseudo-components of the methanolic catalyst liquor
+# without ideal-gas data. No benchmarked property package of core covers the liquid
+# methanol / methyl formate / water / formic acid system (cheme process props --coverage),
+# so the separator and column outlets come from scripts/balance.py (DESIGN.md D-006).
+# liquid_heat_capacity, kJ/(kmol K) at 298.15 K, for the liquid hydrolysis R201 (core's
+# conversion-step duty, DESIGN.md D-015): MF 119.1, MEOH 81.1, H2O 75.3, FA 99.0 (CRC Handbook,
+# its table CRC_standard_data as packaged in chemicals 1.5.2, Cpl); taken as constant to 393 K.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: methyl_formate
+    Label: Methyl formate
+    CASRegistryNumber: 107-31-3
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 304.75, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: formic_acid
+    Label: Formic acid
+    CASRegistryNumber: 64-18-6
+    MolecularFormula: CH2O2
+    MolecularWeight: {value: 46.025, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.15, unit: K}
+  - id: naome
+    Label: Sodium methoxide (dissolved catalyst)
+    CASRegistryNumber: 124-41-4
+    MolecularFormula: CH3NaO
+    MolecularWeight: {value: 54.024, unit: kg/kmol}
+  - id: naform
+    Label: Sodium formate (dissolved or suspended)
+    CASRegistryNumber: 141-53-7
+    MolecularFormula: CHNaO2
+    MolecularWeight: {value: 68.007, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}

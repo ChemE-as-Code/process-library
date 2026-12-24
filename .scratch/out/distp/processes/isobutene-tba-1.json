@@ -1,0 +1,410 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "100 kt/a of high-purity isobutene (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic site beside a tert-butanol supplier, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "high-purity-isobutene-by-dehydration-of-tert-butanol-over-acidic-resin-100-kt-a",
+      "expression": "feed:TBAF / product:IBP",
+      "family": "olefins",
+      "kpi": "ib-tba-per-isobutene",
+      "no_open_reference": "No open source read with a plant's tert-butanol use per kg of isobutene (2026-12-17): US 7,235,704 B2 gives prophetic examples and US 4,423,271 A experimental ones; they are the dataset's own basis and not an independent reference, and the Rotterdam dataset of Tan et al. (2024, 4TU, node M6) makes isobutene together with MTBE, so its feed cannot be split. The stoichiometric floor is 1.321 kg/kg (74.12 over 56.11).",
+      "reference": null,
+      "status": "no-reference",
+      "title": "tert-Butanol per kg of isobutene by dehydration of tert-butanol",
+      "unit": "kg/kg",
+      "value": 1.323736
+    },
+    {
+      "dataset": "high-purity-isobutene-by-dehydration-of-tert-butanol-over-acidic-resin-100-kt-a",
+      "expression": "( feed:LPS + feed:MPS ) / product:IBP",
+      "family": "olefins",
+      "kpi": "ib-tba-specific-steam",
+      "no_open_reference": "No open source read with a plant's steam per tonne of isobutene from tert-butanol (2026-12-17): the patents above give no plant energy figures, and the Rotterdam node M6 (Tan et al. 2024) reports one steam balance for MTBE and isobutene together, with a low-pressure steam export, which cannot be split to the isobutene route (processes/isobutene-tba-1/DESIGN.md D-008, D-012).",
+      "per": "product:IBP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Steam heat (LP and MP, condensing) per t of isobutene by dehydration of tert-butanol",
+      "unit": "GJ/t",
+      "value": 7.31570976
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "tert-butanol",
+        "grade": null,
+        "inventory_key": "feed:TBAF",
+        "note": "Dry tert-butanol (99.96 wt%) from tert-butanol-1, 1.324 kg/kg (stoichiometric 1.321 kg/kg), D-003",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "isobutene",
+        "grade": null,
+        "inventory_key": "product:IBP",
+        "note": "High-purity isobutene, 99.997 wt% with about 34 ppm(wt) water, liquid at 8 bar(a), 12.5 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "tert-butanol",
+        "grade": null,
+        "inventory_key": "product:C8P",
+        "note": "C8 purge (overhead of C-601): about 68 wt% tert-butanol, 20 wt% C8 olefins, 12 wt% water, 2.3 g/kg, to incineration (D-007)",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Water of reaction from C-901's bottoms and the decanter, 0.321 kg/kg, about 45 ppm(wt) tert-butanol, to wastewater treatment (D-007)",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "1.487 kWh/kg of LP steam 450 kPa(a): feed heater E-101 (3.27 MW), reactor R-101 (2.06 MW), reboilers of C-901 (12.90 MW) and C-1601 (0.35 MW)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "0.545 kWh/kg of MP steam 1500 kPa(a): reboilers of C-401 (6.80 MW) and C-601 (0.01 MW)",
+        "role": "utility"
+      },
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0068 kWh/kg: pumps only, a lower bound (I-05)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "1.851 kWh/kg removed: the condensers of C-401, C-601, C-901 and C-1601 and the wastewater cooler E-901",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "tert-Butanol splits into isobutene and water, (CH3)3COH <=> C4H8 + H2O, on a strongly acidic\nsulfonic-acid resin; a little isobutene dimerises to C8 olefins (2,4,4-trimethylpentenes). The\nplant follows Example 2 of US 7,235,704 B2: the liquid feed, wet tert-butanol with about 12 wt%\nwater, passes the resin at 120 degC and 19.5 bar(a), which keeps it liquid, and converts 26.8 %\nof its tert-butanol per pass. The endothermic reaction (2.06 MW) is heated with LP steam.\n\nAn isobutene column at 6 bar takes the isobutene overhead; a decanter separates the water phase\nof its condensate and a small drying column strips the dissolved water from the isobutene\nphase, returning it to the decanter, so the product leaves the drying column's bottom as a\nliquid at 8 bar(a) with about 34 ppm(wt) water. A C8 purge column on the isobutene column's\nbottoms takes the dimers overhead with some tert-butanol (2.3 g per kg of product) to\nincineration. A tert-butanol recovery column near atmospheric pressure returns its overhead, wet tert-butanol near the azeotrope (about 16.1 wt% water, close to\nthe patent's recovery column distillate), to the reactor and leaves the water of reaction at its\nbottom (0.32 kg per kg of product, about 45 ppm(wt) tert-butanol) to wastewater treatment.\n\nThe material balance is solved by cheme-as-code: the reactor is a conversion step at the\npatent's conversion and dimer selectivity, the columns and the decanter are component splits;\na design specification sets the fresh tert-butanol for 100 kt/a, with two tears. The reactor\nduty is core's conversion-step duty; the column duties come from a balance script on modified\nUNIFAC (Dortmund) bubble points, the isobutene column at the overhead vapour of the patent's\nexample (a prophetic one) and the recovery column at 1.3 times its minimum boil-up. Per kg of\nisobutene: 1.324 kg tert-butanol (stoichiometric 1.321), 1.487 kWh LP and 0.545 kWh MP steam\n(7.3 GJ per t together, without heat integration), 1.85 kWh to cooling water, 0.0068 kWh electricity (pumps only). The design is\ncross-checked against the Rotterdam cluster dataset of Tan et al. (2024, node M6), which makes\nisobutene together with MTBE. See DESIGN.md for every assumption and deviation.\n",
+  "design_basis": {
+    "assumptions": [
+      "One fixed-bed reactor of strongly acidic ion-exchange resin at 393 K and 1950 kPa(a), liquid only, heated so that it stays near isothermal, after US 7,235,704 B2 Example 2 (SRC-1, a prophetic example, D-004); a conversion step: 26.8 % of the tert-butanol entering converted per pass and 2.26e-4 kmol C8 per kmol converted, both from that example.",
+      "The four columns and the decanter are component splits with ASSUMED shares after SRC-1 Example 2 (D-005 to D-007); their duties from scripts/balance.py on modified UNIFAC (Dortmund) bubble points and liquid heat capacities, C-401 with SRC-1's overhead vapour per kg of product, C-901 at 1.3 times its minimum boil-up (D-008).",
+      "The recycle (C-901's distillate) holds about 16.1 wt% water, close to SRC-1 Example 2's 16.4 wt%; the reactor feed then holds about 12 wt% water (D-007).",
+      "No heat integration between the columns and the reactor feed (open item I-03)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "High-purity isobutene (99.99 %) by dehydration of tert-butanol in the liquid phase over an acidic ion-exchange resin, with an isobutene column, decanter and drying column, and an azeotrope column that recycles the unconverted tert-butanol; 100 kt/a, concept stage",
+    "name": "Isobutene from tert-butanol",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation"
+    ]
+  },
+  "families": [
+    "olefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "isobutene-tba-1",
+  "issues": null,
+  "keywords": [
+    "isobutene",
+    "isobutylene",
+    "2-methylpropene",
+    "high-purity isobutene",
+    "tert-butanol",
+    "TBA",
+    "dehydration",
+    "ion-exchange resin",
+    "acidic resin",
+    "diisobutene",
+    "trimethylpentene",
+    "azeotrope",
+    "decanter",
+    "recycle",
+    "design specification"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "isobutene",
+      "grade": null,
+      "label": "1 kg isobutene (2-methylpropene)",
+      "product": "IBP",
+      "product_name": "Isobutene (2-methylpropene)",
+      "product_title": "High-purity isobutene (liquid, dry) to pressure storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of high-purity isobutene made by dehydrating tert-butanol in the liquid phase over a strongly acidic ion-exchange resin, with an isobutene column, a decanter and a drying column and an azeotrope column that recycles the unconverted tert-butanol, at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of isobutene, as the foreground for a cradle-to-gate study with the library's tert-butanol, and as a second isobutene producer beside the MTBE cracking route.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:TBAF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.32374,
+        "title": "Dry tert-butanol (99.96 wt%) from the tert-butanol plant",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.48686,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.54528,
+        "title": "MP steam 1500 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.006848,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:IBP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "High-purity isobutene (liquid, dry) to pressure storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C8P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00227695,
+        "title": "C8 olefin purge (C-601 distillate) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.321459,
+        "title": "Process water (C-901 bottoms and decanter water) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.85121,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 7,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "cdec8a92ff1f86b82f4b0f73e8123ee38c393bad"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "process-library#1909: high-purity isobutene by tert-butanol dehydration (the issue of this entry)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1909"
+    },
+    {
+      "title": "process-library#1887: tracker of the Rotterdam cluster processes",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1887"
+    },
+    {
+      "title": "US 7,235,704 B2 (2007) Process for preparing isobutene from tert-butanol (Oxeno Olefinchemie): liquid-phase dehydration over acidic ion-exchange resin, Example 2 (reactor conditions, conversion, C8 formation, column streams, runback)",
+      "url": "https://patents.google.com/patent/US7235704B2/en"
+    },
+    {
+      "title": "US 4,423,271 A (1983) Process for producing high purity isobutene by dehydrating tertiary butanol (Chemische Werke Huels): liquid-phase dehydration over acidic resin, cross-check of conditions and product purity",
+      "url": "https://patents.google.com/patent/US4423271A/en"
+    },
+    {
+      "doi": "10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545",
+      "title": "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0: node M6 (MTBE and isobutene from tert-butanol) and node P1 (PO/TBA), capacity, product state and cross-checks (NOTICE.md)"
+    },
+    {
+      "doi": "10.1007/s43615-024-00410-5",
+      "title": "Tan, M. et al. (2024): the paper the Rotterdam dataset underlies"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters read at run time (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/isobutene-tba-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Dry tert-butanol is dehydrated to isobutene and water over acidic ion-exchange resin; columns and a decanter dry the isobutene to 99.997 wt%, purge the C8 dimers and recycle the unconverted tert-butanol. 100 kt/a, concept stage after one patent example, balance solved by core, preliminary LCI.",
+  "title": "High-purity isobutene by liquid-phase dehydration of tert-butanol over acidic ion-exchange resin (100 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process propagate --check). A design specification sets the fresh tert-butanol for 100 kt/a of isobutene, with two tears (the wet tert-butanol recycle S14 and the drying column C-1601's condensed overhead S8 back to the decanter). The conversion step R101 converts 26.8 % of the tert-butanol per pass with 2.26e-4 kmol of C8 per kmol converted, both from US 7,235,704 B2 Example 2 (labelled a prophetic example in the patent, not reported as carried out), ASSUMED; the column and decanter splits are ASSUMED. R101's heat input (2.06 MW) is core's conversion-step duty; scripts/balance.py gives the column duties and pump powers on modified UNIFAC (Dortmund) bubble points, liquid heat capacities and heats of vaporization (thermo 0.6.1), with ASSUMED refluxes (C-401 from the runback of the patent's prophetic example; C-901 at 1.3 times its minimum boil-up from the stripping pinch), so about 92 % of the steam rests on assumed column parameters. Preliminary gate-to-gate LCI: the tert-butanol linked to tert-butanol-1, steam as heat, the C8 purge to incineration, the water to wastewater treatment, electricity and cooling water through the shared proxies; the resin's replacement is cut off. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

@@ -1,0 +1,95 @@
+# Components and templates of linear-alkylbenzene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (C 12.011 and H
+# 1.008, IUPAC abridged atomic weights, applied to the formula, so that every reaction conserves
+# mass), normal_boiling_point in K at 101.325 kPa.
+#
+# Surrogates (DESIGN.md D-004): the C10-C13 cut is represented by C12 compounds. n-Dodecane
+# stands for the n-paraffins, 1-dodecene for the linear internal and alpha mono-olefins,
+# 1,11-dodecadiene for the diolefins, 1-phenylhexane (hexylbenzene) for the C12 aromatic
+# by-products of dehydrogenation, 1-phenyldodecane for linear alkylbenzene (LAB; the real product
+# is a mix of 2- to 6-phenyl isomers of C10-C13 chains, average molar mass about 240 kg/kmol) and
+# 1,4-didodecylbenzene for the heavy alkylate (dialkylbenzenes); propane stands for the cracked
+# light ends.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS> --fit 298.15,1100` (the `chemicals`
+# package: CRC/ATcT/API TDB formation enthalpies, CRC/WebBook/Yaws entropies, heat capacities
+# fitted to thermo's correlations). Normal boiling points: `thermo` Chemical(...).Tb. The
+# diolefin and the heavy alkylate have no formation data in the package: they carry none here,
+# and their heats of reaction in process/reactions.yaml are group-increment estimates (D-005).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: NC12
+    name: n-Dodecane (surrogate of the C10-C13 n-paraffins)
+    formula: C12H26
+    cas: 112-40-3
+    molar_mass: 170.340
+    normal_boiling_point: 489.44
+    critical: {Tc: 658.1, Pc: 1817, omega: 0.574, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -289400.0, S_298: 622.5, cp_R: [-0.964584, 0.137572, -7.56513e-05, 1.58278e-08], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo JOBACK 298.15-1100 K (max deviation 0.00%)"}
+  - id: C12E
+    name: Dodecene (1-dodecene, surrogate of the C10-C13 mono-olefins)
+    formula: C12H24
+    cas: 112-41-4
+    molar_mass: 168.324
+    normal_boiling_point: 486.55
+    critical: {Tc: 658, Pc: 1930, omega: 0.5192, provenance: given, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -165400.0, S_298: 621.78, cp_R: [-1.94948, 0.126607, -3.21895e-05, -4.75769e-08, 2.69827e-11], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.58%)"}
+  - id: C12DE
+    name: Dodecadiene (1,11-dodecadiene, surrogate of the diolefins)
+    formula: C12H22
+    cas: 5876-87-9
+    molar_mass: 166.308
+  - id: ARO
+    name: Hexylbenzene (surrogate of the C12 aromatic by-products)
+    formula: C12H18
+    cas: 1077-16-3
+    molar_mass: 162.276
+    normal_boiling_point: 499.15
+    critical: {Tc: 695, Pc: 2400, omega: 0.529, provenance: given, source: "chemicals: Tc CRC, Pc CRC, omega PSRK"}
+    ideal_gas: {dHf_298: -54600.0, S_298: 518.86, cp_R: [-4.07278, 0.113855, -3.22481e-05, -3.63324e-08, 2.13818e-11], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.54%)"}
+  - id: C3H8
+    name: Propane (surrogate of the cracked light ends)
+    formula: C3H8
+    cas: 74-98-6
+    molar_mass: 44.097
+    normal_boiling_point: 231.04
+    critical: {Tc: 369.89, Pc: 4251.2, omega: 0.1521, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [0.494764, 0.0292638, -7.28252e-07, -1.47066e-08, 6.65385e-12], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.41%)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.28
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.94657, 0.00350536, -7.83009e-06, 7.47656e-09, -2.45987e-12], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.19%)"}
+  - id: BZ
+    name: Benzene
+    formula: C6H6
+    cas: 71-43-2
+    molar_mass: 78.114
+    normal_boiling_point: 353.22
+    critical: {Tc: 562.02, Pc: 4907.28, omega: 0.211, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 83180.0, S_298: 269.2, cp_R: [-5.66748, 0.0651307, -4.71742e-05, 1.28733e-08, 2.50823e-13], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.26%)"}
+  - id: LAB
+    name: Linear alkylbenzene (1-phenyldodecane surrogate)
+    formula: C18H30
+    cas: 123-01-3
+    molar_mass: 246.438
+    normal_boiling_point: 602.15
+    critical: {Tc: 779.1, Pc: 1570.54, omega: 0.7278, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -179000.0, S_298: 753.11, cp_R: [-5.47454, 0.179041, -4.40402e-05, -7.00952e-08, 3.93844e-11], temperature_range: [298.15, 1100], provenance: given, source: "chemicals: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1100 K (max deviation 0.60%)"}
+  - id: HAB
+    name: Heavy alkylate (1,4-didodecylbenzene surrogate of the dialkylbenzenes)
+    formula: C30H54
+    cas: 5149-65-5
+    molar_mass: 414.762
+templates:
+  - {id: hc, title: Hydrocarbon process streams, components: [NC12, C12E, C12DE, ARO, C3H8, H2, BZ, LAB, HAB]}
+  - {id: gas, title: Hydrogen-rich gas, components: [H2, C3H8]}
+# property_method is a placeholder: no packaged method covers these hydrocarbons with hydrogen
+# (D-006); the flowsheet's temperatures and duties come from scripts/lab_balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder

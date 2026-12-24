@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ecece178e4cb3c94d408468d900e0eb707f87803fe3185f81501c49992985c37
+# cheme-derived-from: process/flowsheet.yaml sha256:88a66fb5d36111674a0bf4320b7fa1b69152490330777f0be30f5a51590bc646
+# cheme-derived-from: process/materials.yaml sha256:7dc9e2d8067dfafeb4014c58773ecffd7381faa96e2d4d5b73d73f5006685a43
+#
+# The header of process/simulation.yaml:
+# Simulation specs of methyltriphenylphosphonium-bromide-1 (`cheme schema process-simulation`).
+# The flowsheet is not solved in DWSIM: core does not couple a semi-batch or a batch still to
+# DWSIM (core ADRs 0050, 0055), and no property package covers the salt. Only the heat boundary
+# is declared: the reslurry wash W101 (in the filter-dryer F-101) is a core crystallizer without
+# an energy: block, with no utility energy port: adiabatic, its temperature the mix of its
+# inlets (DESIGN.md D-008, D-010).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: dried methyltriphenylphosphonium bromide, year averages of the batches in 7920 h on a dedicated train (D-002, D-003)'
+    default: true
+
+specs:
+  W101: {}

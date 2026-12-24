@@ -1,0 +1,20 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers concentrated nitrate-phosphate liquors
+# with solids (an electrolyte with solids, DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps that have no energy stream of
+# their own (D-008): their heat is counted in the energy stream of the step they share a vessel
+# or a balance with, by scripts/balance.py:
+# - R301 (CNTH dissolver) and R303 (carbonate neutraliser): in Q04 of R302 (the conversion's
+#   balance, from the dissolver feed S27 to the neutral slurry S32);
+# - R401 and R402 (neutraliser first and second stage): in Q07 of R403 (the neutraliser's balance,
+#   from the feed S41 to the vapour S45 and the slurry S46);
+# - H501 (direct-fired air heater): adiabatic, its combustion heat heats the air to 593 K, which
+#   sets the air and the gas (the spherodiser's balance).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R301: {mode: adiabatic}
+  R303: {mode: adiabatic}
+  R401: {mode: adiabatic}
+  R402: {mode: adiabatic}
+  H501: {mode: adiabatic}

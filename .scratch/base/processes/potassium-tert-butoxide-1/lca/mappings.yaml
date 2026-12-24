@@ -1,0 +1,25 @@
+# potassium-tert-butoxide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# The preliminary LCI leaves most backgrounds unmapped (DESIGN.md D-012): the build reports each
+# as a gap (lci/gaps.json). Linked here: the make-up to tert-butanol-1, kg for kg of that
+# entry's product, dry tert-butanol (99.96 wt%), which this plant charges as delivered (no drying
+# on site since issue #587, DESIGN.md D-018; tert-butanol-1 DESIGN.md D-010), the nitrogen
+# consumable to asu-1's gaseous nitrogen, and the LP and MP steam counted as heat delivered
+# (kWh), as n-bromosuccinimide-1 does. Potassium metal stays a gap: no library process makes it
+# (its stoichiometric proxy, KCl + Na, is recorded in lca.yaml and DESIGN.md D-012, not linked).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:TBAF": {dataset: {path: processes/tert-butanol-1/lca/dataset.yaml, product: "product:TBAP"}, source: "the Atlas producer tert-butanol-1, dry tert-butanol (99.96 wt%) by hydration of the isobutene of a C4 raffinate over acidic resin (Tier 2 concept flowsheet), per kg of its product against kg of the same product here (S3, dry tert-butanol with its 0.04 wt% water, charged as delivered); the drying is that plant's tert-butanol column's, counted once (D-004, D-012, D-018)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges, blankets and the potassium's pressing need only a few hundred kPa"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's jacket (Q1), the still C-101 (Q4), the potassium melter (Q9) and the tank and line heating (Q14), counted as heat delivered (kWh), D-009"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to the paddle dryer DR-101 (Q6), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:FLARE": {chemical: flare-gas, source: "vent gas burnt in the site's flare: the Atlas flare (processes/utility-flare), 53 wt% carbon counted as methane (ADR 0054)"}
+  "product:WSOLV": {use: incineration-c60, source: "incineration of the alcohol purge; 64.8 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}
+  # Wave 8B: co-products and boundary outputs (ADR 0056, #309)
+  "disposal:consumable.nitrogen": {pass_through: N2, source: "the inerting, blanketing and purge nitrogen leaves through the vent header and the site flare unchanged (D-012): atmospheric nitrogen returned, not exported (ADR 0056); the flare is charged with the vent gas product:FLARE, not with the inert nitrogen that passes it"}

@@ -1,0 +1,28 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:6244c67a678dde5ab9641ec6ba6ceaf8cf5a232b380255e4893d5a2abb2fcc60
+# cheme-derived-from: process/flowsheet.yaml sha256:489236fdb29e756e9ad6cc10347ad4dd7fc2c2cb9c802992b999aac44fd15376
+# cheme-derived-from: process/materials.yaml sha256:15ef9b0aecbd97b26ace8c7932515e5943e817d3f543af2d25ec7d2f673f846d
+#
+# The header of process/simulation.yaml:
+# Simulation specs of p-toluenesulfonyl-chloride-1 (`cheme schema process-simulation`). The
+# flowsheet is not solved in DWSIM: no property package covers chlorosulfonic acid or the
+# aqueous H2SO4/HCl liquor, and a semi-batch with a vent is not coupled to DWSIM (core ADRs 0050,
+# 0054). Only the heat boundary is declared: the precipitation hold CR101 (inside Q-101, on its
+# brine jacket) and the reslurry washes W101 and W102 are core crystallizers (DESIGN.md D-007)
+# without an energy: block: the heat of crystallisation of p-TsCl is small and not known openly,
+# so they have no utility energy port (adiabatic, DESIGN.md D-009).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 1000 t/a dried p-TsCl, year averages of the batches in 7920 h on a dedicated train (D-002, D-003)'
+    default: true
+
+specs:
+  CR101: {}
+  W101: {}
+  W102: {}

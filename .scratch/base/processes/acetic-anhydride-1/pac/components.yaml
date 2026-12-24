@@ -1,0 +1,100 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:35952fe55d5af2d3c66047e0eed17ad712e3fd15fb194008ab5f2c2674af45b3
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <names> --fit 298.15,1100` (the
+# `chemicals` package: ATcT/CRC formation enthalpies, CRC/Yaws entropies, heat capacities fitted
+# to thermo's TRC ideal-gas correlations); acetic anhydride without --fit (Poling 5th ed., 298 to
+# 1000 K: it is never hotter than about 450 K in this process). Normal boiling points: the
+# `chemicals` package (Tb). DHA (dehydroacetic acid) stands for the heavy ends (ketene
+# oligomers, tars) as one lumped component (D-007); TEP (triethyl phosphate, the cracking
+# catalyst) and NH3 (its neutraliser) are carried as inert components to the dilute acid and
+# the wastewater (D-005), a lumped representation of the phosphoric acid and ammonium
+# phosphates they form.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: ketene_ethenone
+    Label: Ketene (ethenone)
+    CASRegistryNumber: 463-51-4
+    MolecularFormula: C2H2O
+    MolecularWeight: {value: 42.037, unit: kg/kmol}
+    NormalBoilingPoint: {value: 223.45, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.42, unit: K}
+  - id: acetic_anhydride
+    Label: Acetic anhydride
+    CASRegistryNumber: 108-24-7
+    MolecularFormula: C4H6O3
+    MolecularWeight: {value: 102.09, unit: kg/kmol}
+    NormalBoilingPoint: {value: 412.65, unit: K}
+  - id: dha
+    Label: Dehydroacetic acid (lumped heavy ends)
+    CASRegistryNumber: 520-45-6
+    MolecularFormula: C8H8O4
+    MolecularWeight: {value: 168.147, unit: kg/kmol}
+    NormalBoilingPoint: {value: 543.15, unit: K}
+  - id: triethyl_phosphate
+    Label: Triethyl phosphate
+    CASRegistryNumber: 78-40-0
+    MolecularFormula: C6H15O4P
+    MolecularWeight: {value: 182.155, unit: kg/kmol}
+    NormalBoilingPoint: {value: 489.15, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}

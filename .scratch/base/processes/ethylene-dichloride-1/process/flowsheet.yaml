@@ -1,0 +1,749 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# 1,2-Dichloroethane (EDC) as a merchant product by high-temperature direct chlorination of
+# ethylene (D-001, D-002). Where the values come from:
+# - the feeds' compositions are the library producers' products (ethylene-1, chlor-alkali-1,
+#   D-003); their flows are design inputs (ASSUMED, D-002): the chlorine sets the rate, the
+#   ethylene follows at 1.005 mol per mol (D-004); the incinerator's natural gas and air are
+#   ASSUMED flows adjusted to the outlet temperature and oxygen content of D-010;
+# - temperatures, pressures and every other flow, composition and duty of the reaction,
+#   condensation, degassing, purification and incineration are calculated by
+#   `cheme process simulate --fill` (DWSIM 9.0.5, Peng-Robinson, D-012) from the specifications
+#   of process/simulation.yaml, each of which repeats a design choice of DESIGN.md or is ASSUMED;
+# - the caustic scrubber (R501, V501; electrolytes, which the DWSIM route does not run, D-012) is
+#   calculated by `cheme process propagate --fill` from the simulated flue gas, with its caustic
+#   flow solved by a design specification (D-010).
+schema: cheme/process/v1
+kind: flowsheet
+title: 1,2-Dichloroethane (EDC) by high-temperature direct chlorination of ethylene (about 400 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: chlorine 36.6 t/h, ethylene 1.005 mol per mol of chlorine, about 50 t/h of EDC (D-002, D-004)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+specs:
+  - id: caustic
+    vary: {stream: S34, initial: 400}
+    target: {stream: S34, component: NAOH, quantity: ratio, basis: mole, per: {stream: S33, component: HCL}, value: 1.05}
+    provenance: assumed
+    source: "D-010: caustic dosed in 5 % excess over the HCl of the incinerator's flue gas, ASSUMED"
+
+feeds:
+  - {id: ETH, title: "Ethylene (polymer grade, ethylene-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CL2, title: "Chlorine, dry gas (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas (taken as methane)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: QW, title: "Process water for the flue-gas quench", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p201, direction: out, kind: energy}
+      - {id: p101, direction: out, kind: energy}
+      - {id: p202, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: k501, direction: out, kind: energy}
+      - {id: p501, direction: out, kind: energy}
+  - id: STEAM
+    title: LP steam 300 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 300, provenance: assumed, source: "D-009"}
+      supply_temperature: {value: 406.7, provenance: assumed, source: "D-009: saturation at 300 kPa(a)"}
+      min_approach: {value: 10, provenance: assumed, source: "D-009"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+products:
+  - {id: EDCP, title: "EDC product to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: STK, title: "Incinerator flue gas after the caustic scrubber to atmosphere", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Scrubber brine to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: STMX
+    title: LP steam raised 110 kPa(a) (reaction heat)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 110, provenance: assumed, source: "D-017: the highest level with a 10 K approach to the 386 K reactor (US 7,182,840 B1 heats a column with reactor vapour at about 10 K)"}
+      supply_temperature: {value: 375.4, provenance: calculated, source: "D-017: saturation at 110 kPa(a), IAPWS-97 (chemicals 1.5.2)"}
+      min_approach: {value: 10, provenance: assumed, source: "D-017"}
+    ports: [{id: r101, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "D-009"}
+      min_approach: {value: 5, provenance: assumed, source: "D-009"}
+    ports:
+      - {id: e101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: r501, direction: in, kind: energy}
+  - id: BRINE
+    title: Chilled brine return (258 K)
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 253.15, provenance: assumed, source: "D-009"}
+      return_temperature: {value: 258.15, provenance: assumed, source: "D-009"}
+      min_approach: {value: 5, provenance: assumed, source: "D-009"}
+    ports: [{id: e102, direction: in, kind: energy}]
+
+blocks:
+  - id: DCH
+    title: Direct chlorination (boiling EDC, FeCl3), condensation and degassing
+    class: ReactingChemicals
+    ports:
+      - {id: eth, direction: in}
+      - {id: cl2, direction: in}
+      - {id: vent, direction: out}
+      - {id: crude, direction: out}
+      - {id: steam, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: brine, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+  - id: EDP
+    title: EDC purification (heavy-ends column, product cooler)
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: heavies, direction: out}
+      - {id: edc, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: power3, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: VNT
+    title: Vent and residue incineration with caustic scrubber
+    class: ReactingChemicals
+    ports:
+      - {id: vent, direction: in}
+      - {id: heavies, direction: in}
+      - {id: ng, direction: in}
+      - {id: air, direction: in}
+      - {id: naoh, direction: in}
+      - {id: qw, direction: in}
+      - {id: stack, direction: out}
+      - {id: ww, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- direct chlorination (D-004, D-005)
+  - id: M101
+    block: DCH
+    title: Ethylene and chlorine to the reactor
+    class: Mixing
+    ports:
+      - {id: eth, direction: in, delegates: eth}
+      - {id: cl2, direction: in, delegates: cl2}
+      - {id: out, direction: out}
+  - id: R101
+    block: DCH
+    title: Direct chlorination reactor (boiling EDC, FeCl3, 250 kPa(a))
+    links: [{target: equipment, ref: R-101}]
+    class: ReactingChemicals
+    reactions: [DCL, DCS, DCB]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+      - {id: heat, direction: out, kind: energy, delegates: steam}
+  - id: P101
+    block: DCH
+    title: Loop condensate pump (power only; the EDC it returns from the steam generator circulates inside R-101, D-016)
+    links: [{target: equipment, ref: P-101}]
+    class: Pumping
+    ports:
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: E101
+    block: DCH
+    title: Reactor overhead condenser (cooling water)
+    links: [{target: equipment, ref: E-101}]
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: condensate, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: M102
+    block: DCH
+    title: Condensate and reactor liquid
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: c1, direction: in}
+      - {id: out, direction: out}
+  - id: VLV101
+    block: DCH
+    title: Let-down to the degassing drum
+    class: ProcessStep
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V101
+    block: DCH
+    title: Degassing drum (HCl, ethylene and oxygen flashed off)
+    links: [{target: equipment, ref: V-101}]
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: M103
+    block: DCH
+    title: Gases of the condenser and the degassing drum
+    class: Mixing
+    ports:
+      - {id: g1, direction: in}
+      - {id: g2, direction: in}
+      - {id: out, direction: out}
+  - id: E102
+    block: DCH
+    title: Vent condenser (brine)
+    links: [{target: equipment, ref: E-102}]
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: vent}
+      - {id: condensate, direction: out}
+      - {id: brine, direction: out, kind: energy, delegates: brine}
+  - id: M104
+    block: DCH
+    title: Degassed crude and vent condensate
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: c, direction: in}
+      - {id: out, direction: out, delegates: crude}
+  # ---------------------------------------------------------------- purification (D-006, D-007)
+  - id: C201
+    block: EDP
+    title: Heavy-ends column (vacuum)
+    links: [{target: equipment, ref: C-201}]
+    class: Distilling
+    ports:
+      - {id: feed, direction: in, delegates: crude}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: heavies}
+      - {id: reb, direction: in, kind: energy, delegates: stm}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: P202
+    block: EDP
+    title: Reflux and heavy-ends pumps of C-201 (power only; their flows are inside the shortcut column, D-016)
+    links: [{target: equipment, ref: P-202}, {target: equipment, ref: P-203}]
+    class: Pumping
+    ports:
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  - id: K201
+    block: EDP
+    title: Vacuum pump of C-201 (power only; air in-leakage not in the flowsheet, D-016)
+    links: [{target: equipment, ref: K-201}]
+    class: Compressing
+    ports:
+      - {id: power, direction: in, kind: energy, delegates: power3}
+  - id: E201
+    block: EDP
+    title: Product cooler
+    links: [{target: equipment, ref: E-201}]
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: P201
+    block: EDP
+    title: Product pump
+    links: [{target: equipment, ref: P-201}]
+    class: Pumping
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: edc}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # ---------------------------------------------------------------- incineration and scrubber (D-010)
+  - id: M501
+    block: VNT
+    title: Vent, heavy ends, natural gas and air to the incinerator
+    class: Mixing
+    ports:
+      - {id: vent, direction: in, delegates: vent}
+      - {id: heavies, direction: in, delegates: heavies}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: X501
+    block: VNT
+    title: Liquid and gas incinerator (1373 K)
+    links: [{target: equipment, ref: X-501}]
+    class: ReactingChemicals
+    reactions: [COMB_CH4, COMB_C2H4, COMB_C2H6, COMB_EDC, COMB_TCE, COMB_ETCL]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fan, direction: in, kind: energy, delegates: power}
+  - id: R501
+    block: VNT
+    title: Flue-gas quench and caustic scrubber
+    links: [{target: equipment, ref: R-501}]
+    class: ReactingChemicals
+    reactions: [NEUT]
+    reactor: conversion
+    ports:
+      - {id: gas, direction: in}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: qw, direction: in, delegates: qw}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pump, direction: in, kind: energy, delegates: power2}
+  - id: V501
+    block: VNT
+    title: Scrubber gas and brine separation
+    links: [{target: equipment, ref: V-501}]
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, H2O: 0.44}
+      provenance: assumed
+      source: "D-010: split chosen so that the scrubbed flue gas leaves at 343 K saturated (water vapour pressure 31 kPa at 102 kPa, 0.31 mole fraction, checked in tests) and the brine holds about 17 wt% NaCl; the quench water S38 is set to match"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: stack}
+      - {id: brine, direction: out, delegates: ww}
+
+streams:
+  - id: S1
+    title: Ethylene
+    from: ETH.out
+    to: M101.eth
+    template: organic
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: let down from the pipeline"}
+        flow: {value: 14435.07, basis: mass, provenance: assumed, source: "D-002, D-004: 1.005 mol per mol of the chlorine of S2 (511.986 kmol/h Cl2)"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: assumed, source: "D-003: ethylene-1's product, C2H4 >= 99.95 mol%, ethane the impurity"}
+  - id: S2
+    title: Chlorine
+    from: CL2.out
+    to: M101.cl2
+    template: organic
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: chlor-alkali-1's product S42"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's product S42"}
+        flow: {value: 36600, basis: mass, provenance: assumed, source: "D-002: sets the rate, about 50 t/h of EDC"}
+        composition: {basis: mass_fraction, values: {CL2: 0.9918815, O2: 0.0081185}, provenance: assumed, source: "D-003: chlor-alkali-1's dry chlorine product (S42), 0.81 wt% oxygen"}
+  - id: S3
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: "D-005: the lower feed pressure (mixer)"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.496504, C2H6: 0.000248376, CL2: 0.494283, HCL: 0.0, O2: 0.00896476, EDC: 0.0, TCE: 0.0, ETCL: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 51035.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 313.057, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S4
+    title: Reactor vapour
+    from: R101.vap
+    to: E101.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 250, provenance: assumed, source: "D-005: reactor"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.015214, C2H6: 0.00101518, CL2: 0.0, HCL: 0.00604231, O2: 0.0372749, EDC: 0.936464, TCE: 0.00226841, ETCL: 0.0017214}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 23561.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 386.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S5
+    title: Reactor liquid bleed
+    from: R101.liq
+    to: M102.liq
+    template: organic
+    state:
+      design:
+        pressure: {value: 250, provenance: assumed, source: "D-005: reactor"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000218468, C2H6: 1.9367e-05, CL2: 0.0, HCL: 0.000132204, O2: 0.000132116, EDC: 0.993835, TCE: 0.00535683, ETCL: 0.00030605}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 27473.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 386.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S6
+    title: Uncondensed gas of the condenser
+    from: E101.out
+    to: M103.g1
+    template: organic
+    state:
+      design:
+        pressure: {value: 230, provenance: assumed, source: "D-005: E-101, 20 kPa drop"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.167025, C2H6: 0.0104048, CL2: 0.0, HCL: 0.0585356, O2: 0.477344, EDC: 0.282361, TCE: 0.000282653, ETCL: 0.00404704}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 944.745, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 343.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S7
+    title: Condensed EDC
+    from: E101.condensate
+    to: M102.c1
+    template: organic
+    state:
+      design:
+        pressure: {value: 230, provenance: assumed, source: "D-005: E-101"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.00287399, C2H6: 0.000251941, CL2: 0.0, HCL: 0.00177536, O2: 0.00150358, EDC: 0.989633, TCE: 0.00242982, ETCL: 0.00153236}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 22616.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 343.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S8
+    title: Crude EDC
+    from: M102.out
+    to: VLV101.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 230, provenance: assumed, source: "D-005: lowest inlet of the mixer"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.00142109, C2H6: 0.000124694, CL2: 0.0, HCL: 0.000876349, O2: 0.000753221, EDC: 0.991932, TCE: 0.00403126, ETCL: 0.000861416}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50090.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 367.092, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S9
+    title: Crude EDC after let-down
+    from: VLV101.out
+    to: V101.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-006: degassing drum"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.00142109, C2H6: 0.000124694, CL2: 0.0, HCL: 0.000876349, O2: 0.000753221, EDC: 0.991932, TCE: 0.00403126, ETCL: 0.000861416}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50090.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 364.403, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S10
+    title: Degassing vapour
+    from: V101.vap
+    to: M103.g2
+    template: organic
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-006: degassing drum"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0633697, C2H6: 0.00480614, CL2: 0.0, HCL: 0.0307505, O2: 0.0506335, EDC: 0.843904, TCE: 0.00147413, ETCL: 0.00506185}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 576.692, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 364.403, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S11
+    title: Degassed crude EDC
+    from: V101.liq
+    to: M104.liq
+    template: organic
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-006: degassing drum"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000615863, C2H6: 6.38432e-05, CL2: 0.0, HCL: 0.000488037, O2: 0.000104865, EDC: 0.993856, TCE: 0.0040645, ETCL: 0.000806818}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 49513.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 364.403, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S12
+    title: Gases to the vent condenser
+    from: M103.out
+    to: E102.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-005: lowest inlet of the mixer"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.140233, C2H6: 0.00895775, CL2: 0.0, HCL: 0.0513541, O2: 0.367054, EDC: 0.427501, TCE: 0.000590611, ETCL: 0.00430933}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 1521.44, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 350.132, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S13
+    title: Vent gas
+    from: E102.out
+    to: M501.vent
+    template: organic
+    state:
+      design:
+        pressure: {value: 140, provenance: assumed, source: "D-005: E-102, 10 kPa drop"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.24157, C2H6: 0.0152199, CL2: 0.0, HCL: 0.0853959, O2: 0.64513, EDC: 0.010387, TCE: 4.7555e-06, ETCL: 0.00229198}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 459.545, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 263.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S14
+    title: Vent condensate
+    from: E102.condensate
+    to: M104.c
+    template: organic
+    state:
+      design:
+        pressure: {value: 140, provenance: assumed, source: "D-005: E-102"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.00703335, C2H6: 0.000726639, CL2: 0.0, HCL: 0.00660871, O2: 0.00154412, EDC: 0.975766, TCE: 0.00136067, ETCL: 0.00696099}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 1061.91, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 263.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S15
+    title: Crude EDC to the heavy-ends column
+    from: M104.out
+    to: C201.feed
+    template: organic
+    state:
+      design:
+        pressure: {value: 140, provenance: assumed, source: "D-006: lowest inlet of the mixer"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000752341, C2H6: 7.79387e-05, CL2: 0.0, HCL: 0.000618204, O2: 0.000135473, EDC: 0.993471, TCE: 0.00400699, ETCL: 0.000937697}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50575.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 362.077, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S16
+    title: Heavy ends
+    from: C201.bot
+    to: M501.heavies
+    template: organic
+    state:
+      design:
+        pressure: {value: 75, provenance: assumed, source: "D-006: C-201 reboiler"}
+        composition: {basis: mole_fraction, values: {C2H4: 3.39768e-29, C2H6: 1.28461e-28, CL2: 0.0, HCL: 6.51281e-27, O2: 1.21298e-37, EDC: 0.0540686, TCE: 0.945931, ETCL: 3.47954e-15}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 269.39, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 374.05, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S17
+    title: Purified EDC
+    from: C201.top
+    to: E201.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 60, provenance: assumed, source: "D-006: C-201 condenser"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000755369, C2H6: 7.82523e-05, CL2: 0.0, HCL: 0.000620692, O2: 0.000136018, EDC: 0.997252, TCE: 0.000216275, ETCL: 0.00094147}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50306.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 328.037, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S18
+    title: Cooled EDC
+    from: E201.out
+    to: P201.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 60, provenance: assumed, source: "D-006: cooler without pressure drop"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000755369, C2H6: 7.82523e-05, CL2: 0.0, HCL: 0.000620692, O2: 0.000136018, EDC: 0.997252, TCE: 0.000216275, ETCL: 0.00094147}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50306.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: S19
+    title: EDC product
+    from: P201.out
+    to: EDCP.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-006: battery limit"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000755369, C2H6: 7.82523e-05, CL2: 0.0, HCL: 0.000620692, O2: 0.000136018, EDC: 0.997252, TCE: 0.000216275, ETCL: 0.00094147}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        flow: {value: 50306.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+        temperature: {value: 313.287, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q1
+    title: R-101 heat raised as LP steam
+    kind: energy
+    from: R101.heat
+    to: STMX.r101
+    state:
+      design:
+        duty: {value: 27389.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q2
+    title: E-101 duty
+    kind: energy
+    from: E101.cw
+    to: CW.e101
+    state:
+      design:
+        duty: {value: 2343.82, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q3
+    title: E-102 duty
+    kind: energy
+    from: E102.brine
+    to: BRINE.e102
+    state:
+      design:
+        duty: {value: 141.832, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q4
+    title: C-201 reboiler
+    kind: energy
+    from: STEAM.c201
+    to: C201.reb
+    state:
+      design:
+        duty: {value: 8068.56, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q5
+    title: C-201 condenser
+    kind: energy
+    from: C201.cond
+    to: CW.c201
+    state:
+      design:
+        duty: {value: 8696.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q6
+    title: E-201 duty
+    kind: energy
+    from: E201.cw
+    to: CW.e201
+    state:
+      design:
+        duty: {value: 261.993, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q7
+    title: P-201 power
+    kind: energy
+    from: POWER.p201
+    to: P201.power
+    state:
+      design:
+        duty: {value: 4.21321, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 5005355378a87ad9, origin: simulated}
+  - id: Q8
+    title: R-501 quench and scrubber cooling
+    kind: energy
+    from: R501.cw
+    to: CW.r501
+    state:
+      design:
+        duty: {value: 1283.5, provenance: assumed, source: "scripts/edc_balance.py: enthalpy balance of the quench and scrubber on the formation basis (D-010)"}
+  - id: Q9
+    title: P-101 loop condensate pump power
+    kind: energy
+    from: POWER.p101
+    to: P101.power
+    state:
+      design:
+        duty: {value: 34.52, provenance: assumed, source: "scripts/edc_balance.py: the EDC vapour that carries Q1 to the steam generator (Q1 over EDC's heat of vaporisation at 386 K, 321 t/h) pumped back to the loop's downpipe, 300 kPa ASSUMED, efficiency 0.70 ASSUMED (D-016)"}
+  - id: Q10
+    title: P-202 reflux and P-203 heavy-ends pump power
+    kind: energy
+    from: POWER.p202
+    to: P202.power
+    state:
+      design:
+        duty: {value: 4.11, provenance: assumed, source: "scripts/edc_balance.py: the reflux (0.75 times S17) lifted 300 kPa and the heavy ends S16 to 600 kPa(a) at the liquid burner, pressures and efficiencies ASSUMED (D-016)"}
+  - id: Q11
+    title: K-201 vacuum pump power
+    kind: energy
+    from: POWER.k201
+    to: K201.power
+    state:
+      design:
+        duty: {value: 1.51, provenance: assumed, source: "scripts/edc_balance.py: liquid-ring pump, 15 kg/h of air in-leakage doubled for the vapour it carries, isothermal from 60 to 110 kPa(a), efficiency 0.30, all ASSUMED (D-016)"}
+  - id: Q12
+    title: K-501 combustion-air fan power
+    kind: energy
+    from: POWER.k501
+    to: X501.fan
+    state:
+      design:
+        duty: {value: 16.77, provenance: assumed, source: "scripts/edc_balance.py: the air S31 from 101.3 kPa to its 110 kPa(a), efficiency 0.70 ASSUMED (D-016)"}
+  - id: Q13
+    title: P-501 quench and scrubber circulation pump power
+    kind: energy
+    from: POWER.p501
+    to: R501.pump
+    state:
+      design:
+        duty: {value: 13.16, provenance: assumed, source: "scripts/edc_balance.py: the liquor that carries Q8 through its cooler with an 8 K range, 250 kPa, efficiency 0.65, all ASSUMED (D-016)"}
+
+  - id: S30
+    title: Natural gas to the incinerator
+    from: NG.out
+    to: M501.ng
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 300, provenance: assumed, source: "D-010"}
+        flow: {value: 20, basis: mass, provenance: assumed, source: "D-010: pilot-burner support fuel, ASSUMED; the combustion air sets the 1373 K (cheme run scripts/edc_balance.py)"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-010: natural gas taken as methane"}
+  - id: S31
+    title: Combustion air
+    from: AIR.out
+    to: M501.air
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 110, provenance: assumed, source: "D-010: fan discharge"}
+        flow: {value: 5765.1, basis: mass, provenance: assumed, source: "scripts/edc_balance.py: the air flow at which the adiabatic flue gas is at 1373 K, the 1100 C of Directive 2010/75/EU for waste with more than 1 % halogenated organics (D-010); the excess air holds the temperature, not a fuel"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-010: dry air, argon counted as nitrogen"}
+        calculated:
+          molar_mass: {value: 28.8503, unit: kg/kmol, provenance: calculated, source: 'cheme process props: thermo 0.6.1, PR', fingerprint: 713451111b6138d6, origin: correlation}
+          density: {value: 1.28097, unit: kg/m3, provenance: calculated, source: 'cheme process props: thermo 0.6.1, PR', fingerprint: 713451111b6138d6, origin: correlation}
+          enthalpy: {value: -8.91874, unit: kJ/kmol, provenance: calculated, source: 'cheme process props: thermo 0.6.1, PR', fingerprint: 713451111b6138d6, origin: correlation}
+          exergy: {value: 331.944, unit: kJ/kmol, provenance: calculated, source: 'cheme process props: chemical (Szargut 1988, model II) + physical, dead state 298.15 K, 101.325 kPa', fingerprint: 713451111b6138d6, origin: correlation}
+        phase: {value: vapor, vapor_fraction: 1.0, provenance: calculated, source: 'cheme process props: thermo 0.6.1, PR', fingerprint: 713451111b6138d6}
+  - id: S32
+    title: Incinerator feed
+    from: M501.out
+    to: X501.in
+    template: process
+    state:
+      design:
+        pressure: {value: 110, provenance: assumed, source: "D-010: lowest inlet of the mixer"}
+        flow: {value: 6514.04, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: c1c7d2aad5bea640}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0158733, C2H6: 0.00100008, CL2: 0.0, HCL: 0.00561128, O2: 0.23541, EDC: 0.00119185, TCE: 0.00891098, ETCL: 0.000150604, N2: 0.726118, CO2: 0.0, H2O: 0.0, CH4: 0.00573445, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: c6e88d7c391f3d65}
+  - id: S33
+    title: Incinerator flue gas
+    from: X501.out
+    to: R501.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 1373.15, provenance: assumed, source: "D-010: 1100 C, Directive 2010/75/EU Article 50(2) for waste with more than 1 % halogenated organics; the air flow of S31 is set to reach it adiabatically (cheme run scripts/edc_balance.py)"}
+        pressure: {value: 105, provenance: assumed, source: "D-010: incinerator and quench draught"}
+        flow: {value: 6514.04, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: fbe45476839965f1}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0341859, O2: 0.148558, N2: 0.711698, CO2: 0.0587968, H2O: 0.0467614, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: 107988205d3162c6}
+  - id: S34
+    title: Caustic soda 50 wt%
+    from: NAOH.out
+    to: R501.naoh
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 200, provenance: assumed, source: "D-010"}
+        composition: {basis: mass_fraction, values: {H2O: 0.5, NAOH: 0.5}, provenance: assumed, source: "D-010: chlor-alkali-1's 50 wt% caustic soda"}
+        flow: {value: 636.919, provenance: calculated, source: 'cheme process propagate: spec caustic (S34 NAOH per S33 HCL (mole) 1.05)', fingerprint: 1fa42556653b8472}
+  - id: S38
+    title: Quench water
+    from: QW.out
+    to: R501.qw
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 200, provenance: assumed, source: "D-010"}
+        flow: {value: 3070, basis: mass, provenance: assumed, source: "D-010: evaporates into the saturated stack gas and dilutes the brine to about 17 wt% NaCl; closed against S36 in tests"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-010: process water"}
+  - id: S35
+    title: Scrubbed flue gas and brine
+    from: R501.out
+    to: V501.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-010: quench and scrubber outlet"}
+        pressure: {value: 105, provenance: assumed, source: "D-010"}
+        flow: {value: 10221.0, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: d7313f2b4ddf70d8}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0, O2: 0.0788583, N2: 0.377787, CO2: 0.0312108, H2O: 0.493089, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.000907327, NACL: 0.0181467}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: bb61a647b6085da1}
+  - id: S36
+    title: Stack gas
+    from: V501.gas
+    to: STK.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-010: leaves the separator at the scrubber's temperature"}
+        pressure: {value: 102, provenance: assumed, source: "D-010"}
+        flow: {value: 7683.98, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+        composition: {basis: mole_fraction, values: {H2O: 0.307824, HCL: 0.0, NAOH: 0.0, NACL: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.111885, N2: 0.536009, CO2: 0.0442822, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+  - id: S37
+    title: Scrubber brine
+    from: V501.brine
+    to: WW.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-010: leaves the separator at the scrubber's temperature"}
+        pressure: {value: 150, provenance: assumed, source: "D-010"}
+        flow: {value: 2537.02, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+        composition: {basis: mole_fraction, values: {H2O: 0.93545, HCL: 0.0, NAOH: 0.00307377, NACL: 0.0614759, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+layout: {bfd: {}, pfd: {}}

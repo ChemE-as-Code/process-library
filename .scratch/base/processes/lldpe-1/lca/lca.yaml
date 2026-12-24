@@ -1,0 +1,151 @@
+# Goal and scope of the lldpe-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of LLDPE pellets, from the balanced flowsheet. In core's screening the
+# backgrounds are left unmapped (`missing:` with the activity each should connect to): a gap,
+# never zero, and no values from licensed databases. The library's Atlas build links the
+# ethylene, the 1-hexene, the nitrogen and the pellet water to their library producers, the
+# hydrogen to the shared background, the electricity, cooling water and wastewater through the
+# shared vocabulary (lca/mappings.yaml); isopentane is counted as isobutane (a proxy).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of linear low-density polyethylene made by
+  gas-phase copolymerisation of ethylene with 1-hexene in a fluidised bed with a condensed-mode
+  cycle gas (isopentane), Ziegler-Natta catalyst, with degassing, gas and condensate recovery, a
+  flare and extrusion to pellets, at the concept stage: which raw materials, utilities, wastes
+  and emissions the plant exchanges per kg of pellets, as the foreground for a cradle-to-gate
+  study and as the library's LLDPE producer.
+functional_unit: {product: PE, amount: 1, unit: kg, source: "1 kg of LLDPE pellets (6 wt% hexene units, Mn about 32 000 g/mol) at the gate to the product silos, stream S40 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "One fluidised bed at 358 K and 2000 kPa(a), Ziegler-Natta catalyst with triethylaluminium, 10 % of the ethylene polymerised per pass, 1-hexene comonomer (6 wt% in the polymer), hydrogen for the molecular weight; condensed-mode cycle gas with 14 mol% isopentane, cooled to 318 K with cooling water; degassing vessel at 150 kPa(a), nitrogen purge bin, three-stage recovery gas compressor with condenser, vent recovery with a glycol chiller, off-gas to an elevated flare; extruder with underwater pelletiser and air-swept degassing silos; 300 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ETH
+    missing: "linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, kg for kg"
+    source: "flowsheet stream S1, 0.949 kg/kg (D-003)"
+  - key: feed:C6E
+    missing: "linked to processes/linear-alpha-olefins-1 (lca/mappings.yaml), its product C6; connect to: 1-hexene from ethylene oligomerisation, per kg"
+    source: "flowsheet stream S18, 0.061 kg/kg (D-003)"
+  - key: feed:H2F
+    missing: "linked to the shared hydrogen background (lca/mappings.yaml, atlas: false): the supplier is not chosen"
+    source: "flowsheet stream S3, 0.15 g/kg (D-005)"
+  - key: feed:IC5F
+    missing: "linked in the Atlas LCI to the shared isobutane entry as a proxy (lca/mappings.yaml, D-010): no library process makes isopentane; connect to: isopentane from a natural gas liquids or refinery C5 split, per kg"
+    source: "flowsheet stream S19, the induced condensing agent make-up, 1.3 g/kg (D-004)"
+  - key: feed:N2F
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen per kg; connect to: nitrogen from an air separation unit"
+    source: "flowsheet streams S4 and S23, the cycle gas make-up and the purge bin's nitrogen, 19.6 g/kg (D-004, D-006)"
+  - key: feed:DMW
+    missing: "linked to processes/demineralised-water-1 (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S35, the pellet water make-up, 0.100 kg/kg (ASSUMED, D-006)"
+  - {key: feed:AIR, free: true, source: "ambient air for the silo degassing and the flare flame, a resource taken from nature without burden, streams S39 and S43"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P9, 0.248 kWh/kg (D-008)"
+    notes: "Process drives only: the extruder line 0.139 kWh/kg (from the polymer's enthalpy rise), the cycle gas compressor 0.090 kWh/kg and the other machines; below the Plastics Europe eco-profile's 0.362 kWh/kg for LLDPE (all electricity of the plant); the site utilities' own power is not in it (dataset system_boundary.excluded, D-008)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q3 and Q5, 1.2 kWh/kg removed: the cycle gas cooler 1.06 kWh/kg (D-008)"
+  - {key: product:CHL, free: true, source: "Q4: chilled glycol for the vent recovery chiller; the chiller's compressor power P6 is in the electricity, so the duty carries no further burden here (D-008)"}
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the pellet water blowdown (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S38, 0.100 kg/kg (D-006)"
+  - key: product:PWASTE
+    treatment: {kind: waste, route: "incineration of polyethylene lumps, purges and fines (D-006)"}
+    missing: "linked in the Atlas LCI to the shared incineration entry (lca/mappings.yaml); connect to: treatment of waste polyethylene by incineration, per kg"
+    source: "flowsheet stream S37, 2.0 g/kg (ASSUMED, D-006)"
+  # --- vents
+  - {key: product:FLUE, emission: true, source: "the flare's flue gas to atmosphere, stream S45 (D-007)"}
+  - {key: product:SVENT, emission: true, source: "the silo and pellet dryer air to atmosphere, stream S41 (D-006)"}
+  - {key: emission:N2, free: true, source: "nitrogen returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 returned (the unreacted excess)"}
+  - {key: emission:H2O, free: true, source: "water vapour to the atmosphere"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the hydrocarbons and hydrogen burnt in the flare, fossil (the ethylene from ethane), stream S45 (D-007)"
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "unburnt ethylene from the flare (2 % slip, ASSUMED), stream S45 (D-007)"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "unburnt ethane from the flare, stream S45 (D-007)"}
+  - {key: emission:H2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "unburnt hydrogen from the flare, stream S45 (D-007)"}
+  - {key: emission:C6H12, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "1-hexene from the silo air (the pellets' last hydrocarbons, S41) and unburnt from the flare (S45), D-006, D-007"}
+  - {key: emission:IC5, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "isopentane from the silo air (S41) and unburnt from the flare (S45), D-006, D-007"}
+  # the vents' templates list the polymer components; these are 0 kg in S41 and S45
+  - {key: emission:PEU, missing: "polymer dust of the silos, conveying and dryer: 0 kg in the vents (S41, S45), estimated (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml", source: "estimate polymer-dust (D-010)"}
+  - {key: emission:PHU, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S41, S45"}
+  - {key: emission:HEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S41, S45"}
+consumables:
+  - id: zn-catalyst
+    title: "Ziegler-Natta catalyst (titanium on a magnesium chloride and silica support)"
+    unit: t
+    per_year: 870
+    missing: "no background chosen (D-010): supported titanium catalyst, per kg; it stays in the polymer"
+    source: "2.9 kg per t of polymer, the Plastics Europe eco-profile's 'chemical, inorganic' for LLDPE (Table 5, identity not stated), taken as the catalyst with its support, x 300 000 t/a (D-004)"
+  - id: teal
+    title: "Cocatalyst triethylaluminium (in hydrocarbon solution)"
+    unit: t
+    per_year: 60
+    missing: "no background chosen (D-010): triethylaluminium, per kg; it ends as aluminium residues in the polymer"
+    source: "0.2 kg per t of polymer, ASSUMED order of magnitude (no open figure read), x 300 000 t/a (D-004)"
+  - id: additives
+    title: "Stabilisers and acid scavenger (phenolic and phosphite antioxidants, calcium stearate) dosed at the extruder"
+    unit: t
+    per_year: 450
+    missing: "no background chosen (D-010): antioxidants and calcium stearate, per kg; they stay in the pellets"
+    source: "1.5 kg per t of pellets, ASSUMED (inside the eco-profile's 27 kg/t of organic chemicals other than the 60 kg/t of comonomer, Table 5), x 300 000 t/a; outside the material balance (D-006)"
+cutoff:
+  - {id: treater-adsorbents, title: "Alumina and molecular sieve of the ethylene, hexene and nitrogen treaters", unit: kg, per_year: 20000, reason: "About 100 t of adsorbent changed every 5 years, ASSUMED order of magnitude (no open figure read): 0.07 kg per t of polymer; cut off with the amount", source: "D-006, D-010; ASSUMED"}
+  - {id: flare-pilot-gas, title: "Flare pilot and purge gas (natural gas, nitrogen)", unit: kg, per_year: 0, reason: "Not estimated at the concept stage; a few kg/h of pilot gas against 1000 kg/h of flare gas (D-007)", source: "D-007"}
+emission_estimates:
+  - id: polymer-dust
+    title: LLDPE dust of the powder dryer, conveying and silos (after the dust filters)
+    method: combustion
+    exchange: product:PE
+    source: "D-010: dust per t of LLDPE after the dust filters (POL BREF 2007 Table 13.5), times the pellet product PE; polymer dust is not in the flowsheet's vents"
+    add: true
+    cas: {PEU: 9002-88-4}
+    factors:
+      PEU: {value: 11, unit: g/t, source: "ASSUMED: POL BREF 2007 Table 13.5 (BAT-associated level for LLDPE; in its Table 3.13 the average of the best 50 % of 8 plants): 11 g of dust per t of product; the European average is 27 g/t (D-010)"}
+emission_exclusions:
+  - {id: flare-nox-co-soot, method: flare, equipment: [X-401], reason: "The flowsheet carries the flare's CO2, water and the 2 % unburnt hydrocarbons and hydrogen (S45); its NOx, CO and soot are not estimated at the concept stage (the Plastics Europe eco-profile's LLDPE average gives 0.040 g/kg NOx and 0.086 g/kg CO for the whole plant, Table 5), D-007."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene, isopentane and 1-hexene from flanges, valves, compressor seals are not estimated at the concept stage; the POL BREF's VOC for LLDPE plants (Table 3.13: 180 to 1580 g/t) includes them (D-010)."}
+  - {id: silo-vent, method: storage-tank, equipment: [T-401], reason: "The silo sweep air and its hydrocarbons are in the flowsheet (S41, residual hexene and isopentane); the silo's dust is the polymer-dust estimate; no further storage losses are estimated at the concept stage (D-006, D-010)."}
+  - {id: treater-regeneration, method: combustion, equipment: [V-204], reason: "The treaters' regeneration gas (nitrogen with the desorbed water and hydrocarbons) goes to the flare in plants; its amount is not estimated (D-006)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic site next to an ethylene cracker, with a nitrogen supply, cooling water and a flare system, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "ethylene compression, the fluidised bed with its condensed-mode cycle gas loop, the degassing vessel, the nitrogen purge bin, the recovery gas compressor and condenser, the vent recovery with its chiller and the flare"
+      - "extrusion with underwater pelletising, the pellet water loop and the air-swept silos"
+      - "the process duties of the cooling water and the chilled glycol, and the process drives (the extruder's from the polymer's enthalpy rise, the compressors from DWSIM with Peng-Robinson, the rest ASSUMED allowances)"
+    excluded:
+      - "Steam: none is counted. The POL BREF's direct energy for LLDPE (Table 3.13: 580 to 890 kWh/t, BAT 2.08 GJ/t for new plants) includes the steam for tracing, the nitrogen heating, the treaters' regeneration, tank and building heat and the flare; this concept has no steam consumer in the balance (D-008)."
+      - "Site utilities' own power: chilled water beyond the vent recovery, compressed air, buildings and lighting, start-ups and grade changes (the cooling water's pumps and fans are in the linked cooling-water service, the nitrogen's power in asu-1). The 248 kWh/t counted lies below the eco-profile's 362 kWh/t (D-008)."
+      - "Fugitive hydrocarbons, the flare's NOx, CO and soot, and polymer dust beyond the estimate (POL BREF: VOC 180 to 1580 g/t for LLDPE plants, fugitives included) (D-010)."
+      - "The catalyst kill, the cocatalyst and catalyst feeders' nitrogen and the catalyst residues' fate: the catalyst stays in the polymer (D-004)."
+    cutoff: "the treaters' adsorbents cut off with their amount (below 0.01 % of the input mass); the flare's pilot gas not estimated"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1514, unreviewed"

@@ -1,0 +1,98 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b9e86f41ab7261473371efb0e02a31671bcecba30452b2a9868ec9490d533be6
+#
+# The header of process/materials.yaml:
+# Components and templates of sodium-nitrite-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC conventional atomic weights, summed so
+# that the reactions balance in mass), normal_boiling_point in K at 101.325 kPa.
+#
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial (Poling 5th ed.;
+# NO2 fitted to thermo TRCIG) as printed by `cheme chemistry thermo` (the `chemicals`
+# package); used by the conversion reactor R101 and its duty (D-005).
+#
+# The salts (NaNO2, NaNO3, Na2CO3) and HNO3 appear dissolved in water, as crystals and as
+# dried solids. They are carried as neutral components without phase distinction: an
+# inventory basis, not a speciation (no core package covers these electrolytes;
+# DESIGN.md D-007). Crystals, cake and dried product are told apart by the stream, not the
+# component. "NO" is quoted: unquoted YAML reads it as false.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nitric_oxide
+    Label: Nitric oxide
+    CASRegistryNumber: 10102-43-9
+    MolecularFormula: 'NO'
+    MolecularWeight: {value: 30.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 121.4, unit: K}
+  - id: no2
+    Label: Nitrogen dioxide (incl. N2O4 and N2O3 as NO2 + NO)
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.005, unit: kg/kmol}
+    NormalBoilingPoint: {value: 294.3, unit: K}
+  - id: nitrous_oxide
+    Label: Nitrous oxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.67, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.7, unit: K}
+  - id: na2co3
+    Label: Sodium carbonate (soda ash; dissolved in the soda solution and liquors)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}
+  - id: nano2
+    Label: 'Sodium nitrite (dissolved, crystals and dried product)'
+    CASRegistryNumber: 7632-00-0
+    MolecularFormula: NaNO2
+    MolecularWeight: {value: 68.995, unit: kg/kmol}
+  - id: nano3
+    Label: 'Sodium nitrate (dissolved, crystals and dried co-product)'
+    CASRegistryNumber: 7631-99-4
+    MolecularFormula: NaNO3
+    MolecularWeight: {value: 84.994, unit: kg/kmol}
+  - id: hno3
+    Label: Nitric acid (in the 60 wt-% feed acid)
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.012, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}

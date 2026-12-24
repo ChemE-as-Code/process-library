@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:717ff2a149c1114968428a7abf2c16401a4b995e3cbd875f1155938e400de32e
+# cheme-derived-from: process/flowsheet.yaml sha256:88287bd3a44b7340b0e2f0ba4ab015475be2274e325785eeee10d5004d538ebe
+# cheme-derived-from: process/materials.yaml sha256:bb39c6bec62fc0013407bbc029cb50f3bda74572bbf60db1ef3aee5aaae9f9bd
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for the slurry, the polymer as
+# pseudo-components or the isobutane-ethylene-hydrogen mixtures (DESIGN.md L-2). This file only
+# records the energy mode of one step (D-007): the flare R401 burns the purge and the vent
+# recovery's off-gas in the open; its heat goes to the atmosphere with the flue gas, so it has
+# no energy stream. Its flue gas temperature is the adiabatic flame temperature that
+# scripts/balance.py calculates on the ideal-gas data.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 300 kt/a of HDPE pellets in 8000 h (D-002)'
+    default: true
+
+specs:
+  R401: {}

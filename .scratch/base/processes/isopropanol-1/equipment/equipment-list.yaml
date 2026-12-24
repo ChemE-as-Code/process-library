@@ -1,0 +1,50 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); the hot, acidic aqueous service of the reactors, E-101
+# and the crude column's feed needs stainless steel or lined carbon steel (resin leachate of
+# traces of sulfonic acid, 423 K, 100 bar), to be confirmed. All values ASSUMED unless a source
+# is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Hydration reactor train (R-101 to R-104, four sump or trickle reactors of strongly acidic ion-exchange resin in counterflow of water and C3 cut, the flowsheet''s step R101)'
+    note: 'C3 cut (9.9 t/h, 92 mol% propylene) and hot water (99 t/h, 10 kg per kg of cut) at 400.5 K; effluent at 423 K (150 degC) and 10 000 kPa(a), as US 4 760 203 Examples 1 and 6 (SRC-1, D-005). Adiabatic at the assumed inlet (core''s conversion-step duty is 24 kW); 97.2 % of the propylene converted, 99.4 % of it to isopropanol (D-004). The patent''s resin charge (5.3 kg moist for 0.8 kg/h of cut) is not scaled: a space velocity of 0.5 to 1 1/h (preferred range of SRC-1) on the 109 t/h of the train''s feed gives about 110 to 220 m3 of resin in all, 25 to 55 m3 per reactor, ASSUMED, D-005 (the patent does not size a plant).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'High-pressure separator: residual gas overhead, aqueous crude at the bottom'
+    note: 'At the reactor effluent (423 K, 10 000 kPa(a)); the residual gas (1.2 t/h: all propane, the unconverted propylene, 79 % of the ether, ASSUMED, D-005) goes to the fuel gas system through a pressure let-down; the crude (108 t/h, 11.6 wt% isopropanol) to E-101.'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Feed / effluent exchanger: the hot crude heats the water for the reactors'
+    note: '2.14 MW: water from 385 K to 403 K, crude from 423 K to 406 K (20 K approach at the hot end, ASSUMED, D-008); 100 bar on the water side and the crude side.'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Water trim heater (MP steam 1500 kPa(a))'
+    note: '0.54 MW: water from 403 K to 408 K, so that C3 cut and water mix to the reactor inlet temperature of 400.5 K (D-008).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Crude column: isopropanol/water azeotrope overhead, ether light ends, water at the bottom'
+    note: 'Top 150 kPa(a) and 363.2 K (total condenser on cooling water, 9.72 MW, Q3), bottom 170 kPa(a) and 388.3 K (LP steam reboiler, 7.32 MW, Q2); reflux ratio 1.50, 1.3 times the minimum of 1.16 from the pinch of the isopropanol/water binary at the feed''s flash (modified UNIFAC, D-006); the feed (113 t/h, 13.7 wt% isopropanol) flashes to 5 % vapour; the distillate holds 86.2 wt% isopropanol (the azeotrope at 150 kPa is 88.0 wt%); the bottoms (95 t/h water, 0.003 wt% isopropanol) go back to the reactors. Stages not counted (no column model in core, L-1).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Azeotropic column: cyclohexane entrainer, ternary heteroazeotrope overhead, dry isopropanol at the bottom'
+    note: 'Top 150 kPa(a) and 337.4 K (ASSUMED homogeneous bubble point), bottom 170 kPa(a) and 369.0 K (LP steam reboiler, 9.07 MW, Q4); no reflux beyond the decanter''s organic phase (ASSUMED, D-007); condenser and decanter cooler 9.19 MW (Q5). The product holds 0.04 wt% water and about 4 wppm cyclohexane (an ASSUMED loss share, D-007). An entrainer purge X301 bleeds 0.155 % of the decanter''s organic phase to the fuel system (D-012). Atmospheric operation; US 4 161 429''s high-pressure column (10 to 14 bar) with steam regenerated in its condenser would save most of this steam and is not modelled (D-007).'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Decanter: the condensed top of C-301 splits into an aqueous and a cyclohexane-rich organic phase'
+    note: '60.8 t/h at 313 K (ASSUMED); the split is an ASSUMED component split (no liquid-liquid model, D-007); the aqueous phase (3.8 t/h, 55 wt% water) goes to C-101, the organic phase (57 t/h, 89 wt% cyclohexane) back to C-301.'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Product cooler (cooling water)
+    note: '12.5 t/h of isopropanol from 369 K to 313 K, 0.62 MW (Q6, D-008).'

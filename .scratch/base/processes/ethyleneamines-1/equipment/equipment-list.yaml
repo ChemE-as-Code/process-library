@@ -1,0 +1,108 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives (scripts/balance.py). Design pressures, temperatures, sizes
+# and materials are not set yet (basic engineering); the materials named are usual choices, to
+# be confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Make-up hydrogen compressor
+    note: '3.1 kg/h of hydrogen from hydrogen-1 at 2850 kPa(a) to 12 300 kPa(a), 2.9 kW electric (P2, isentropic efficiency 0.75 and drive 0.95 ASSUMED), aftercooled to 313 K (D-005).'
+  - id: eq_k102
+    TagName: K-102
+    type: Compressor
+    EquipmentDescription: Recycle gas compressor (separator gas and make-up)
+    note: '0.40 t/h (91 kmol/h, 1.7 kmol/kmol hydrogen to ammonia) from 12 300 to 12 950 kPa(a), 4.8 kW electric (P3, D-005).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: High-pressure ammonia feed pumps (fresh and recycle liquid ammonia)
+    note: '39.9 t/h from 2000 to 12 950 kPa(a); with P-102 414 kW electric (P1, efficiency 0.65, drive 0.95 ASSUMED, D-005); carbon steel for ammonia service (stress-corrosion control to be set at basic engineering).'
+  - id: eq_p102
+    TagName: P-102
+    type: Pump
+    EquipmentDescription: High-pressure MEA feed pumps (fresh and recycle MEA)
+    note: '15.3 t/h from 300 to 12 950 kPa(a) (P1, D-005).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Feed-effluent exchanger
+    note: '13.4 MW (Q1): the reactor feed from 325 to 437 K against the effluent from 451 to 345 K, 20 K cold-end approach ASSUMED (D-005); both sides two-phase at 12.6-12.9 MPa(a); stainless steel (amine and hydrogen service) to be confirmed.'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Reactor feed trim heater on MP steam
+    note: '0.82 MW of MP steam (Q2): the feed from 437 to 443 K, the bed''s inlet temperature (D-005).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Adiabatic fixed-bed reductive amination reactor, nickel-rhenium on alumina'
+    note: '443 K in, 451 K out (7.7 K adiabatic rise, 0.21 MW of reaction heat), 12 710 to 12 610 kPa(a); 44 % of the MEA converted per pass (US 5 750 790 A, Example 41, SRC-1). Catalyst inventory about 22 t at the example''s MEA space velocity of 11.46 mol per kg of catalyst and hour (250.8 kmol/h of MEA), or 25-50 t at US 11 492 324 B2''s 0.3-0.6 kg MEA per kg and hour (SRC-4); bed not sized (no kinetics, L-3); the catalyst''s life and its regeneration are open (I-04).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: Effluent trim cooler (cooling water)
+    note: '3.39 MW to cooling water (Q3) with K-101''s aftercooler and K-104''s inter- and aftercoolers: the effluent from 345 to 313 K (D-006).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: High-pressure separator
+    note: '313 K, 12 400 kPa(a); 67 % of the hydrogen and 0.6 % of the ammonia to the recycle gas (Peng-Robinson flash, D-006); 2 % of the gas purged to the site''s fuel gas or flare (X-101, ASSUMED).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: Ammonia column at 2000 kPa(a) with total condenser and reflux drum V-102
+    note: '41.2 t/h of ammonia overhead, condensed at reflux 0.5 (ASSUMED) to 313 K on cooling water (18.5 MW, Q5); reboiler 21.0 MW of HP steam (Q4), bottoms 474 K with 1.2 % of the ammonia (2.8 wt%), 200.9 C, at US 11 492 324 B2''s most-preferred 200 C and below its preferred 220 C (SRC-4, D-006). The largest energy user of the plant: a feed-bottoms interchanger and the reflux are open (I-03).'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: C-101 reflux drum with the hydrogen vent
+    note: '313 K, 2000 kPa(a); 95 % of the dissolved hydrogen and 6.4 % of the ammonia vented to K-104 (Peng-Robinson flash, D-006); 38.5 t/h of liquid ammonia recycled to P-101.'
+  - id: eq_k104
+    TagName: K-104
+    type: Compressor
+    EquipmentDescription: 'Vent gas compressor, two stages, intercooler condensate pumped'
+    note: '2.70 t/h (72.7 kg/h hydrogen, 2.63 t/h ammonia) from 2000 to 12 950 kPa(a), 225 kW electric (P5, D-006).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Low-pressure ammonia flash stripper at 450 kPa(a), no reboiler'
+    note: 'C-101''s bottoms let down from 474 K strip the remaining ammonia with a third of the water (dew point 407 K overhead, bottoms 441 K); closes adiabatically within 11 kW (scripts/balance.py, D-006).'
+  - id: eq_k103
+    TagName: K-103
+    type: Compressor
+    EquipmentDescription: Ammonia vapour compressor (stripper overhead back to C-101)
+    note: '1.43 t/h from 450 to 2050 kPa(a), 407 to 624 K in one stage, 187 kW electric (P4); the hot discharge returns its heat to C-101; two stages with an intercooler to be weighed at basic engineering (D-006).'
+  - id: eq_c103
+    TagName: C-103
+    type: Column
+    EquipmentDescription: EDA dewatering column at 850 kPa(a)
+    note: 'Top 850 kPa(a) at 446 K, above 4.8 bar where the EDA-water azeotrope no longer exists (US 9 828 329 B2, SRC-5; US 11 492 324 B2 Example 2 at 8.5 bar, SRC-4); 1.88 t/h of reaction water with 0.24 wt% EDA to biological treatment; bottoms 507 K, 0.06 wt% water; reboiler 2.69 MW of HP steam (Q7), condenser 2.30 MW (Q8, reflux 0.8 ASSUMED), D-007. The 446 K condenser could raise low-pressure steam (I-03).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: EDA column
+    note: '110 kPa(a) top at 392 K, 130 kPa(a) bottoms at 453 K; EDA 99.75 wt% overhead (0.21 wt% water); reboiler 2.66 MW of MP steam (Q9), condenser 2.53 MW (Q10, reflux 1.5 ASSUMED), D-008.'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: Piperazine column
+    note: '60 kPa(a) top at 404 K, above piperazine''s 379 K melting point (tempered-water condenser), 70 kPa(a) bottoms at 434 K; PIP 98.9 wt% overhead, molten to flaking or heated storage; reboiler 0.19 MW of MP steam (Q11), D-008.'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: MEA recycle column under vacuum
+    note: '20 kPa(a) top at 398 K, 25 kPa(a) bottoms at 442 K; 8.57 t/h of MEA recycled hot to P-102 (US 4 400 539 A, SRC-2); reboiler 1.96 MW of MP steam (Q13), condenser 3.72 MW (Q14, reflux 0.8 ASSUMED), D-008.'
+  - id: eq_c204
+    TagName: C-204
+    type: Column
+    EquipmentDescription: DETA column under vacuum
+    note: '5 kPa(a) top at 386 K, 7 kPa(a) bottoms at 436 K; DETA 98.4 wt% overhead; reboiler 0.39 MW of MP steam (Q15), condenser 0.41 MW (Q16, reflux 3 ASSUMED); vacuum and pumps of the amine train 230 kW (P6, ASSUMED), D-008.'
+  - id: eq_c205
+    TagName: C-205
+    type: Column
+    EquipmentDescription: AEEA column under vacuum with the heavy amines at the bottom
+    note: '1.5 kPa(a) top at 398 K, 2.5 kPa(a) bottoms at 421 K; AEEA 91.6 wt% overhead with 6.0 wt% AEP and 1.4 wt% HEP (a technical grade, I-02); heavy amines at the bottom, 87.5 wt% modelled as TETA (about 41 wt% TETA proper, the rest the source''s unidentified heavier amines); HEP split evenly with AEEA (uncertain, D-008); reboiler 0.34 MW of MP steam (Q17), condenser and coolers 0.51 MW (Q18, reflux 4 ASSUMED), D-008. A short-path evaporator is the usual alternative for the heavies (basic engineering).'

@@ -1,0 +1,99 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:efcb9fec5e627687abbbbae976b1a400d1bc363bc8e5f278a8f63ec925428035
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Solvay process (D-001). Dissolved species are carried as neutral molecules (NaCl, NH3, CO2,
+# NH4Cl, CaCl2 in water): an inventory basis, not a speciation; core does not yet speciate
+# NH3-CO2-NaCl-CaCl2-H2O liquors (DESIGN.md D-007). "Free" ammonia of the mother
+# liquor (ammonium (bi)carbonate) is carried as NH3 + CO2. Solids are separate components
+# (phase: solid). The product's NaCl (dried residue of the cake liquor) is carried as NaCl.
+# Molar masses from IUPAC 2021 standard atomic weights; CAS from PubChem.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nacl
+    Label: Sodium chloride (dissolved; dry residue in the product)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+  - id: ammonium_chloride_dissolved
+    Label: Ammonium chloride (dissolved)
+    CASRegistryNumber: 12125-02-9
+    MolecularFormula: NH4Cl
+    MolecularWeight: {value: 53.491, unit: kg/kmol}
+  - id: calcium_chloride_dissolved
+    Label: Calcium chloride (dissolved)
+    CASRegistryNumber: 10043-52-4
+    MolecularFormula: CaCl2
+    MolecularWeight: {value: 110.984, unit: kg/kmol}
+  - id: nitrogen_with_argon_of_the_air
+    Label: Nitrogen (with argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: sodium_bicarbonate_crystals
+    Label: Sodium bicarbonate (crystals)
+    CASRegistryNumber: 144-55-8
+    MolecularFormula: NaHCO3
+    MolecularWeight: {value: 84.007, unit: kg/kmol}
+  - id: sodium_carbonate_light_soda_ash
+    Label: Sodium carbonate (light soda ash)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}
+  - id: calcium_carbonate_limestone
+    Label: Calcium carbonate (limestone)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.087, unit: kg/kmol}
+  - id: calcium_oxide_burnt_lime
+    Label: Calcium oxide (burnt lime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: caoh2
+    Label: Calcium hydroxide (milk of lime solids)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: Ca(OH)2
+    MolecularWeight: {value: 74.093, unit: kg/kmol}
+  - id: sio2
+    Label: Silica (stands for limestone impurities and coke ash)
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.084, unit: kg/kmol}
+  - id: carbon_fixed_carbon_of_the_coke
+    Label: Carbon (fixed carbon of the coke)
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}

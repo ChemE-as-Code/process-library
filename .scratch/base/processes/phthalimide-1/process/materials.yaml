@@ -1,0 +1,70 @@
+# Components and templates of phthalimide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (as the Tier 0 dataset had them); normal boiling and melting
+# points in K at 101.325 kPa.
+#
+# What core uses these data for: only the duty of the conversion step R101 (core ADR 0059), from
+# the declared heat of reaction at 533.15 K (reactions.yaml) and each outlet component's
+# sensible heat from 533.15 to 538.15 K: the melt components (PA, PI) at their
+# liquid_heat_capacity, ammonia and water (vapour in the tube) at their ideal-gas enthalpy. All
+# other duties are scripts/balance.py's, on its own enthalpy table (DESIGN.md D-008).
+#
+# Property sources (DESIGN.md source register; single values with the package and its method
+# named, library ADR 0037):
+# - phthalic anhydride (PA): melting point 404.55 K and normal boiling point 558.45 K (chemicals
+#   1.5.2, methods OPEN_NTBKM and CRC_ORG); liquid heat capacity 258.0 kJ/(kmol K) at 535.65 K
+#   (thermo 0.6.1, method DADGOSTAR_SHAW, an estimation from the formula, not a measurement).
+# - phthalimide (PI): melting point 511.15 K (NIST WebBook, Cowley and Partington 1936); liquid
+#   heat capacity 271.4 kJ/(kmol K) at 535.65 K (thermo 0.6.1, DADGOSTAR_SHAW, an estimation).
+#   No measured normal boiling point was found (it sublimes; thermo's 609.9 K is a Joback
+#   estimate), so none is given.
+# - ammonia and water: ideal-gas data printed by `cheme chemistry thermo` (chemicals 1.5.2:
+#   dHf_298 ATcT, S_298 CRC, cp/R Poling et al., 5th ed.); no liquid heat capacity is given on
+#   purpose, so that core takes both at their ideal-gas enthalpy in R101 (they are vapour there).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PA
+    name: Phthalic anhydride
+    formula: C8H4O3
+    cas: 85-44-9
+    molar_mass: 148.117
+    normal_boiling_point: 558.45
+    melting_point: 404.55
+    liquid_heat_capacity: 258.0
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    melting_point: 195.45
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: PI
+    name: Phthalimide
+    formula: C8H5NO2
+    cas: 85-41-6
+    molar_mass: 147.133
+    melting_point: 511.15
+    liquid_heat_capacity: 271.4
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    critical: {Tc: 647.096, Pc: 22064.0, omega: 0.3443, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+templates:
+  - {id: anhydride, title: Phthalic anhydride melt, components: [PA]}
+  - {id: ammonia, title: Ammonia, components: [NH3]}
+  - {id: water, title: Demineralised water, components: [H2O]}
+  - {id: process, title: "Reaction mixture, melt, off-gas, slurry, cake, filtrate and product (every component, those absent at zero)", components: [PA, NH3, PI, H2O]}
+# property_method is a placeholder: no benchmarked package of core covers phthalimide or
+# phthalic anhydride (`cheme process props --coverage`), so no stream property is calculated
+# (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

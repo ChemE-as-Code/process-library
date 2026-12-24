@@ -1,0 +1,681 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "12 500 kg/h glacial acrylic acid, 100 kt/a in 8000 h, ASSUMED (DESIGN.md D-002)",
+    "location": "generic petrochemical site with a propylene supply and a steam header (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "acrylic-acid-by-two-stage-propylene-oxidation-12.5-t-h-glacial-acrylic-acid",
+      "expression": "product:STMX / product:PRODUCT",
+      "family": "oxygenates",
+      "kpi": "acrylic-acid-specific-hp-steam-export",
+      "no_open_reference": "No open source with the steam an acrylic acid plant exports per kg found (searched 2026-11-19, as for acrylic-acid-specific-lp-steam; the patents read cool the reactors with a molten nitrate salt and give no steam figure). The dataset's value is the two reactors' heat of reaction from the ideal-gas formation data (DESIGN.md D-005, D-006).",
+      "per": "product:PRODUCT",
+      "reference": null,
+      "status": "no-reference",
+      "title": "HP steam heat exported per kg of acrylic acid",
+      "unit": "kWh/kg",
+      "value": 2.816024
+    },
+    {
+      "dataset": "acrylic-acid-by-two-stage-propylene-oxidation-12.5-t-h-glacial-acrylic-acid",
+      "expression": "feed:LPS / product:PRODUCT",
+      "family": "oxygenates",
+      "kpi": "acrylic-acid-specific-lp-steam",
+      "no_open_reference": "No open source with a plant's steam use per kg of acrylic acid found (searched 2026-11-19: Google Patents US 4 873 368 A, US 4 365 087 A and US 5 910 607 A read, which give laboratory column rates but no plant steam; the Arkema data sheet; Wikipedia; the EU LVOC BREF 2017 has no acrylic acid chapter; no IEA or open LCA report with an acrylic acid steam figure found). The dataset's value is scripts/aa_balance.py's reboiler duties (DESIGN.md D-008 to D-010).",
+      "per": "product:PRODUCT",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Steam heat to the purification columns per kg of acrylic acid",
+      "unit": "kWh/kg",
+      "value": 1.565912
+    },
+    {
+      "dataset": "acrylic-acid-by-two-stage-propylene-oxidation-12.5-t-h-glacial-acrylic-acid",
+      "expression": "feed:C3 * 0.994762 / product:PRODUCT",
+      "family": "oxygenates",
+      "kpi": "acrylic-acid-specific-propylene",
+      "per": "product:PRODUCT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "JP",
+          "technology": "two-stage vapour-phase oxidation of propylene with air and steam over Mo-Bi and Mo-V (or Sb-Ni-Mo-V) oxides, 1.0 kg/cm2 gauge, 265 to 310 C; laboratory tubes",
+          "year": 1989
+        },
+        "id": "mitsubishi-patents-aa-yield",
+        "note": "Propylene fed per kg of acrylic acid formed in the reactors, from the acrylic acid yields on propylene of the two patents' examples: 87.8 % (US 4 873 368 A, Example 5) and 83.5 to 85.5 % (US 4 365 087 A, Example 8, day 1 and day 60, with off-gas recycle); 42.080 / 72.063 kg/kmol divided by the yield. Laboratory multitubular reactors with four tubes; the yields of the reaction only, no losses in absorption or distillation. Not independent of acrylic-acid-1, which takes its yields from US 4 873 368 A, Example 5.",
+        "range": [
+          0.665,
+          0.699
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical) (1989) Process for producing acrylic acid. US Patent 4,873,368 A; and (1982) Production of acrylic acid. US Patent 4,365,087 A",
+          "kind": "other",
+          "locator": "US 4 873 368 A, Table 2 (Example 5); US 4 365 087 A, Example 8, Table 8",
+          "url": "https://patents.google.com/patent/US4873368A/en"
+        }
+      },
+      "status": "inside",
+      "title": "Propylene consumption per kg of acrylic acid (two-stage propylene oxidation)",
+      "unit": "kg/kg",
+      "value": 0.681974209482
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "feed:C3",
+        "note": "Chemical-grade propylene with 0.5 mol% propane (propylene-pdh-1), 0.686 kg/kg acrylic acid",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Process air, 4.83 kg/kg, 10.33 mol per mol of propylene",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:STM",
+        "note": "Process steam 1100 kPa(a) as diluent, 0.584 kg/kg (2.0 mol per mol of propylene)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Process water to the quench absorber, 52 g/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "toluene",
+        "grade": null,
+        "inventory_key": "feed:TOL",
+        "note": "Entrainer make-up (btx-1), 0.80 g/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydroquinone",
+        "grade": null,
+        "inventory_key": "feed:HQ",
+        "note": "Process inhibitor in the columns, 0.91 g/kg (800 ppm in the dehydration bottoms)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "4-methoxyphenol",
+        "grade": null,
+        "inventory_key": "feed:MEHQ",
+        "note": "Product stabiliser, 200 ppm",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "acrylic-acid",
+        "grade": null,
+        "inventory_key": "product:PRODUCT",
+        "note": "Glacial acrylic acid, modelled 99.92 wt% with 0.057 wt% acetic acid and 200 ppm MEHQ",
+        "role": "main-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "HP steam 2500 kPa(a) for export (product:STMX), 2.82 kWh/kg of heat; exergy allocation, 16.4 % of the burdens (D-012)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "0.235 kg/kg (unallocated), from the by-products burnt in the reactors and the oxidiser (fossil)",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Aqueous phase of the dehydration column, 0.81 kg/kg, with 0.18 wt% acetic acid",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.140 kWh/kg: the process air compressor (pumps in the cut-off)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "1.57 kWh/kg of LP steam 450 kPa(a) to the three columns' reboilers",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "2.76 kWh/kg rejected: gas cooler, quench absorber, condensers",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Chemical-grade propylene (propylene-pdh-1) is mixed with compressed air and process steam (12 %\npropylene, 10 % steam) and oxidised to acrolein over a Mo-Bi mixed oxide at 583 K in a\nmultitubular reactor cooled by molten salt, with a cooling zone that brings the gas to 533 K\nbefore the acrolein can burn by itself; secondary air and steam are added and a Mo-V oxide at\n538 K oxidises the acrolein to acrylic acid (the ratios, temperatures and yields of US 4 873\n368 A, Examples 2 and 5: 87.8 % of the propylene to acrylic acid). The salt raises 35.2 MW of\nHP steam at 2500 kPa(a) for export. The gas is cooled and quenched in inhibited water to a 55 wt%\naqueous acid; the off-gas is burnt in a recuperative catalytic oxidiser. Water is removed by\nazeotropic distillation with toluene at 180 mmHg (US 5 910 607 A, Example 1), acetic acid and\ntoluene in a second vacuum column whose overhead returns the toluene, and the glacial acid\n(99.92 wt%) is distilled at 8 kPa(a) with hydroquinone in the columns and 200 ppm MEHQ in the\nproduct. 0.686 kg of propylene per kg, 85.6 % of it to product.\n\nBoth reactors are core conversion steps (the first with its reported selectivities), the\nabsorber and columns component separators with ASSUMED splits that meet the compositions of\nUS 5 910 607 A, the toluene recycle a tear that core converges, and core writes the reactors'\nduties from the heats of reaction; scripts/aa_balance.py gives the feeds and the duties of the\nabsorber and columns. See DESIGN.md for every assumption and the core limits hit.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED capacity 100 kt/a in 8000 h (D-002).",
+      "First stage as US 4 873 368 A, Example 2: 12 % propylene, 10 % steam, 78 % air, 310 C, propylene conversion 98.5 %, acrolein 80.2 %, acrylic acid 11.7 %; the rest of the converted propylene ASSUMED burnt to CO2 (D-005).",
+      "Second stage as Example 5: secondary air and steam to 7.5 % propylene, 15 % steam, 77.5 % air on the original feed, 265 C, overall 87.8 % acrylic acid and 0.4 % acrolein; acetic acid from the crude's ratio of US 5 910 607 A, Example 1 (D-005).",
+      "ASSUMED pressures 220 kPa(a) at the first-stage inlet to 130 kPa(a) at the absorber top (US 4 873 368 A: 1.0 kg/cm2 gauge) (D-006).",
+      "ASSUMED quench absorber: off-gas saturated at 313.15 K, 99.8 % of the acrylic acid absorbed, 55 wt% acrylic acid in the bottoms (D-007).",
+      "Azeotropic dehydration with toluene at 180 mmHg after US 5 910 607 A, Example 1; acetic acid column and glacial acid column with ASSUMED splits and reflux ratios (D-008, D-009).",
+      "ASSUMED catalytic oxidiser of the off-gas: 99 % of the organics, recuperative, net adiabatic, no support fuel in the design case (D-011).",
+      "All flows, temperatures and duties are concept estimates (scripts/aa_balance.py, propagate); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Acrylic acid by two-stage catalytic oxidation of propylene with air and steam, quench absorption, azeotropic dehydration with toluene and vacuum distillation with inhibitors, continuous, concept stage (issue ChemE-as-Code/process-library#475)",
+    "name": "Acrylic acid",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 1,
+  "estimated": true,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "absorption",
+      "distillation",
+      "compression",
+      "incineration"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "acrylic-acid-1",
+  "issues": null,
+  "keywords": [
+    "acrylic acid",
+    "propenoic acid",
+    "acrolein",
+    "propylene oxidation",
+    "two-stage oxidation",
+    "Mo-Bi catalyst",
+    "Mo-V catalyst",
+    "multitubular reactor",
+    "molten salt",
+    "quench absorption",
+    "azeotropic distillation",
+    "toluene entrainer",
+    "acetic acid",
+    "hydroquinone",
+    "MEHQ",
+    "polymerisation inhibitor",
+    "glacial acrylic acid",
+    "steam export",
+    "superabsorbent polymers",
+    "acrylates"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.196547,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "acrylic-acid",
+      "grade": null,
+      "label": "1 kg acrylic acid",
+      "product": "PRODUCT",
+      "product_name": "Acrylic acid",
+      "product_title": "Glacial acrylic acid (200 ppm MEHQ) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of glacial acrylic acid made by two-stage catalytic oxidation of propylene with air and steam, quench absorption in water, azeotropic dehydration with toluene and vacuum distillation, at the concept stage (issue #475): which raw materials, utilities, emissions and wastes the plant exchanges per kg of acrylic acid, as the foreground for a later cradle-to-gate study. No impact results: most backgrounds are not mapped yet (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:C3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.572808,
+        "title": "Chemical-grade propylene (propylene-pdh-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.03654,
+        "title": "Process air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:STM",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.487884,
+        "title": "Process steam 1100 kPa(a) (site boiler)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0430519,
+        "title": "Process water to the quench absorber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HQ",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000759326,
+        "title": "Hydroquinone (process inhibitor)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:TOL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000666081,
+        "title": "Toluene make-up (entrainer)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MEHQ",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000167105,
+        "title": "4-Methoxyphenol (product stabiliser)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.117047,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.30836,
+        "title": "LP steam 450 kPa(a) to the reboilers",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:PRODUCT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Glacial acrylic acid (200 ppm MEHQ) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STMX",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.81602,
+        "title": "HP steam export 2500 kPa(a), raised by the reactors' salt coolers",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.3027,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.679102,
+        "title": "Aqueous phase of the dehydration column to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ACW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0281187,
+        "title": "Acetic acid side draw (liquid, with acrylic acid and toluene) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HEAVY",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0134733,
+        "title": "Heavy ends (liquid acrylic acid with hydroquinone) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.58564,
+        "title": "Oxidiser flue gas to stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.71353e-05,
+        "title": "AA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.03662e-05,
+        "title": "ACR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.54718e-05,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.00054e-05,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.196547,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.149452,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HAC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.00988e-06,
+        "title": "HAC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.09852,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.140956,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 12,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.196547
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [
+    {
+      "basis": "stoichiometric",
+      "chemical": "hydroquinone",
+      "dataset": "acrylic-acid-by-two-stage-propylene-oxidation-12.5-t-h-glacial-acrylic-acid",
+      "key": "feed:HQ",
+      "proxy": "proxy:hydroquinone"
+    }
+  ],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical, priority 1979) US 4 873 368 A: Process for producing acrylic acid (two-stage propylene oxidation; Examples 2 and 5: feed ratios, temperatures, conversions and yields; acrolein's spontaneous oxidation, Table 3)",
+      "url": "https://patents.google.com/patent/US4873368A/en"
+    },
+    {
+      "title": "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical, priority 1979) US 4 365 087 A: Production of acrylic acid (off-gas recycle between the stages, Example 8)",
+      "url": "https://patents.google.com/patent/US4365087A/en"
+    },
+    {
+      "title": "Sakakura, Y.; Yamagishi, M.; Hosaka, H. (Mitsubishi Chemical, priority 1994) US 5 910 607 A: Process for producing acrylic acid (azeotropic dehydration with toluene, Example 1; inhibitors; product limits)",
+      "url": "https://patents.google.com/patent/US5910607A/en"
+    },
+    {
+      "title": "Arkema (2023) Acrylic acid (AA) data sheet, BU/V8/05.23 (specification, MEHQ, storage under air, heat of polymerisation; manufacturer literature)",
+      "url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products-documentations/acrylicmonomers/data-sheet-aa-v8.pdf"
+    },
+    {
+      "title": "Wikipedia, Acrylic acid (route and volume, hazards)",
+      "url": "https://en.wikipedia.org/wiki/Acrylic_acid"
+    },
+    {
+      "title": "PubChem CIDs 6581 (acrylic acid), 7847 (acrolein), 785 (hydroquinone), 9015 (4-methoxyphenol)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/acrylic-acid-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Propylene oxidised with air and steam to acrolein and then to acrylic acid in two salt-cooled multitubular reactors that raise HP steam, the acid quenched into water, dehydrated with toluene and distilled to the glacial grade with inhibitors. Concept stage, continuous, 12.5 t/h, preliminary gate-to-gate LCI.",
+  "title": "Acrylic acid by two-stage propylene oxidation, quench absorption and azeotropic dehydration (100 kt/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 13 steps within tolerance; the toluene recycle converged at the tear S21). The reactors R101 (selectivity spec of US 4 873 368 A, Example 2) and R201 (parallel conversions giving Example 5's 87.8 % acrylic acid), the air split, the mixers, the absorber and the three columns (component splits) are calculated by cheme process propagate, which writes the reactors' duties (23.74 and 11.46 MW, matched by the script). scripts/aa_balance.py gives the feeds for 100 kt/a, the temperatures of the mixers and the oxidiser, the compressor's power and the duties of the gas cooler, the absorber and the columns (no property package of core covers the aqueous acids and toluene). The by-products are lumped as CO2 and acetic acid; the splits are ASSUMED to meet US 5 910 607 A's compositions. Preliminary gate-to-gate LCI with the exported HP steam allocated by exergy (83.6 % to the acid); the propylene linked to propylene-pdh-1 and the toluene to btx-1, most other backgrounds gaps. cheme maturity reaches no level (assumed splits, no kinetics). Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

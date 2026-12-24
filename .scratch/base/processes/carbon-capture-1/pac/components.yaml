@@ -1,0 +1,81 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:a7f3e808ddccb4a1beaf4a948a878eb290fd49b1e6323461a4e13d8b54c07e03
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 7727-37-9 7782-44-7 7440-37-1 124-38-9
+# 7732-18-5 141-43-5 7664-41-7 64-18-6 1310-73-2 --fit 298.15,700` (core 1.13.0 with chemicals
+# 1.5.2 and thermo 0.6.1), single values with the package named (library ADR 0037; DESIGN.md
+# SRC-9). Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 320 K for the
+# components of the solvent and the condensates (HEOS_FIT for MEA and water, POLING_CONST for
+# formic acid, WEBBOOK_SHOMATE for sodium hydroxide). N2, O2, Ar, CO2 and NH3 are gases, or
+# dissolved, wherever they are in the plant: their value is the ideal-gas heat capacity at 320 K
+# (thermo HeatCapacityGas), so that core's liquid-basis duty of the degradation step R201 counts
+# them as gases; the CO2 dissolved in the solvent carries its heat of absorption separately in
+# scripts/balance.py (D-008).
+# HCOOH (formic acid) stands for the oxidative degradation products of MEA that the reclaimer
+# removes (heat-stable salts and the hydroxyethyl compounds SRC-3 measured), a lumped
+# representative (D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.3, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: monoethanolamine_2_aminoethanol
+    Label: Monoethanolamine (2-aminoethanol)
+    CASRegistryNumber: 141-43-5
+    MolecularFormula: C2H7NO
+    MolecularWeight: {value: 61.083, unit: kg/kmol}
+    NormalBoilingPoint: {value: 443.56, unit: K}
+  - id: nh3
+    Label: Ammonia (from the oxidative degradation of MEA)
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: hcooh
+    Label: Formic acid (lumped oxidative degradation products of MEA)
+    CASRegistryNumber: 64-18-6
+    MolecularFormula: CH2O2
+    MolecularWeight: {value: 46.025, unit: kg/kmol}
+    NormalBoilingPoint: {value: 374.15, unit: K}
+  - id: sodium_hydroxide_reclaimer_dose
+    Label: Sodium hydroxide (reclaimer dose)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+    NormalBoilingPoint: {value: 1661.15, unit: K}

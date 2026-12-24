@@ -1,0 +1,51 @@
+schema: cheme-as-code/markets/v1
+markets:
+- product: hydrogen
+  region: GLO
+  layer: production-mix
+  consumption:
+    equals_production: true
+    reason: 'fixture: no trade data, consumption equals production'
+  suppliers:
+  - process: fixture-electrolysis
+    production_volume:
+      value: 350
+      unit: t/a
+      status: assumed
+      source: 'fixture: synthetic volume'
+  distribution:
+  - mode: pipeline
+    distance:
+      value: 0
+      unit: km
+      status: assumed
+      source: 'fixture: on site'
+- product: hydrogen
+  region: FR
+  layer: production-mix
+  consumption:
+    equals_production: true
+    reason: 'fixture: no trade data, consumption equals production'
+  statistic:
+    basis: production
+    year: 2024
+  suppliers:
+  - technology: steam-reforming
+    share:
+      value: 0.9
+      status: cited
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+    gap: 'fixture: no Atlas process of steam reforming'
+  - technology: coal-gasification
+    share:
+      value: 0.1
+      status: cited
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+    gap: 'fixture: no Atlas process of coal gasification'
+  planned: 'fixture: no Atlas process of any route of this region yet'

@@ -1,0 +1,61 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Vinyl acetate monomer by gas-phase acetoxylation of ethylene, issue
+# ChemE-as-Code/process-library#479. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is a per-unit-product normalisation for the inventory, not a claim about a
+# commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: vinyl acetate monomer from the dewatering column's side draw, cooled to storage
+  product: {value: 600, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 25 t/h
+  product_kg_per_h: 25000               # 200 kt/a in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Ethylene (pipeline, polymer grade)
+    terminal: ETH
+    source_of_values: "library process ethylene-1 (product ETHYLENE: C2H4 >= 99.95 mol%, ethane the impurity), D-003"
+    composition: {basis: mole, unit: "%", values: {ethylene: 99.95, ethane_impurity_of_the_ethylene: 0.05}}
+    conditions: {pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED pipeline delivery above the loop
+  - name: Oxygen (pipeline GOX)
+    terminal: OXY
+    source_of_values: "library process asu-1 (product GOXP: 99.7 mol% O2 at 31 bar(a)), the rest counted as argon, D-003"
+    composition: {basis: mole, unit: "%", values: {oxygen: 99.7, ar: 0.3}}
+    conditions: {pressure: {value: 1200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, let down from the pipeline
+  - name: Acetic acid (glacial)
+    terminal: ACF
+    source_of_values: "library process acetic-acid-1 (product HAC at its design point: 691 ppm(wt) water), D-003"
+    composition_wt: {acetic_acid: {value: 99.931, unit: "%"}, water: {value: 0.069, unit: "%"}}
+  - name: Demineralised wash water
+    terminal: DMW
+    source_of_values: "the site's demineralised water, 540 kg/h for the slip-gas scrubber C-104 (ASSUMED, D-006)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+products:
+  - name: Vinyl acetate monomer
+    terminal: VAMP
+    purity: "VAM 99.99 wt%, water 90 ppm(wt) (calculated from the ASSUMED splits; US 8 410 307 B2 aims at >= 99.95 wt% with <= 100 ppm water, D-007); stabilised with an inhibitor (not modelled)"
+  - name: Cycle-gas purge
+    terminal: PURGE
+    use: "to the site's thermal oxidiser (ASSUMED, D-006): carries the argon and ethane out of the loop"
+  - name: CO2 vent
+    terminal: CO2V
+    use: "the carbonate regenerator's CO2 with the co-absorbed ethylene, to atmosphere in the base case (US 6 420 595 B1 sends it to a flare; D-006)"
+  - name: Aqueous effluent
+    terminal: WW
+    use: "the water phases of the preliminary dewatering column's and the azeotropic column's decanters and the dewatering column's top, to biological treatment (ASSUMED, D-005, D-007)"
+utilities:
+  - {name: LP steam raised in R-101, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "acid saturator T-101, CO2 regenerator, reboilers of C-202 and C-201 (internal, D-008)", note: "ASSUMED level inside 2.5-5 bar of US 8 765 995 B2"}
+  - {name: LP steam import, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "the rest of C-201's reboiler (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: Electric power, use: "cycle-gas compressor, solution and distillation pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site with ethylene, oxygen and acetic acid supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Reactor feed 65 mol% ethylene, 12.3 mol% acetic acid, 8.6 mol% oxygen (US 8 765 995 B2 Table 2), 1000 kPa(a), 423 K in, 438 K out (ASSUMED inside 130-200 C and 8-12 bar(a)), D-004, D-005."
+  - "Per pass 9.61 % of the ethylene to VAM and 0.95 % burnt (from the same table's space-time yield, GHSV and 91.0 % selectivity, the GHSV taken at 273.15 K, ASSUMED), D-004."
+  - "ASSUMED separator splits, purge 0.3 % of the cycle gas, scrub acid 30 % of the recycle acid, CO2 removal 45 % of the CO2 of the slip stream (US 6 420 595 B1: almost half), D-005 to D-007."
+  - "DWSIM cross-check (D-011 to D-013, process/simulation.yaml; it fills no value): Peng-Robinson with default interaction parameters, acetic acid's association and the VAM-water heteroazeotrope not represented. K-101 669.5 kW against the design's 704.2 kW (-4.9 %); E-101/E-102 1298.5 kW against 1240.2 kW (+4.7 %); E-201 826.9 kW with the draw clearly liquid (3525 kW with S32 exactly on its saturation boundary, a convention) against 806.9 kW. DWSIM reproduces thermo's own Peng-Robinson to 0.02 %, so these bound the error of the script's ideal-gas basis (about 5 %), they do not confirm the design. K-101 stays on the design's larger 704.2 kW; E-201 stays on 806.9 kW (the smaller of the two); E-101/E-102 are to be rated on the larger 1298.5 kW. The model covers 8 of the 21 steps and 2.75 of 66.7 MW (4.1 %): the reactor, saturator, all columns and the scrubbers are NOT cross-checked. OPEN, I-08: C-202's condenser and reboiler may be about 6-7 times too large (the published 4425.9 kW applies reflux 20 to the decanted aqueous product; the design's own basis gives 614-688 kW), which would put the imported LP steam Q9 about 3.8 MW too high. DWSIM's scratch minimum reflux of 41.0 for C-202 (I-01) is not validated and not used: a VLE-only column cannot meet a specification that crosses the azeotrope. The plant is not final."
+  - "No property package covers the liquids or the cycle gas with acetic acid: the duties other than R-101's come from scripts/balance.py on an ideal-gas and constant liquid heat capacity basis, ASSUMED (D-008, L-2)."

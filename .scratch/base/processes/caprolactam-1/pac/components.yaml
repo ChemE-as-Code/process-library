@@ -1,0 +1,101 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e6fec9d665a6fbb59fd74e9797609c99875c0570dc15829c9744932025ef2e4b
+#
+# The header of process/materials.yaml:
+# Components and templates of caprolactam-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol from the formula
+# with the IUPAC 2021 atomic weights; normal_boiling_point in K at 101.325 kPa.
+#
+# The aqueous salt solutions are represented by molecular salts, not ions (DESIGN.md D-005), as
+# hydroxylamine-1 does: hydroxylammonium sulfate (NH3OH)2SO4, ammonium sulfate (NH4)2SO4 and
+# ammonium nitrate dissolved in water. The lactam in the oleum is counted as caprolactam and
+# H2SO4, not as its bisulfate salt (no speciation in core, DESIGN.md L-1).
+#
+# liquid_heat_capacity, kJ/(kmol K), constant, for the conversion steps' duties (core ADR 0059;
+# DESIGN.md D-008, SRC-10): queried 2026-11-19 from the open-source packages chemicals 1.5.2 and
+# thermo 0.6.1; single values with their source, not open data (library ADR 0037):
+#   CHN 182.2, H2SO4 138.9, H2O 75.3, BZ 136.0, HNO3 109.9: chemicals, CRC_standard_data (Cpl,
+#     298.15 K; CRC Handbook as packaged, the printed handbook not read);
+#   OXM 268.66, CPL 249.39: thermo HeatCapacityLiquid at 363.15 K, ZABRANSKY_SPLINE and
+#     ZABRANSKY_SPLINE_C (Zabransky et al., liquid heat capacity correlations, as packaged);
+#   SO3 226.8: thermo HeatCapacityLiquid, POLING_CONST (Poling et al., as packaged);
+#   NH3 81.41: thermo HeatCapacityLiquid at 298.15 K, HEOS_FIT;
+#   AS 187.5, AN 139.3: chemicals, CRC_standard_data, the solids' Cp at 298.15 K, used for the
+#     dissolved salts (ASSUMED: no partial molar heat capacity in solution is modelled);
+#   HAS 200.0: ASSUMED by analogy with AS (no value in either package).
+# The heats of reaction (process/reactions.yaml) are on the same liquid/solid basis.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: cyclohexanone
+    Label: Cyclohexanone
+    CASRegistryNumber: 108-94-1
+    MolecularFormula: C6H10O
+    MolecularWeight: {value: 98.145, unit: kg/kmol}
+    NormalBoilingPoint: {value: 428.55, unit: K}
+  - id: cyclohexanone_oxime
+    Label: Cyclohexanone oxime
+    CASRegistryNumber: 100-64-1
+    MolecularFormula: C6H11NO
+    MolecularWeight: {value: 113.160, unit: kg/kmol}
+    NormalBoilingPoint: {value: 481.15, unit: K}
+  - id: caprolactam
+    Label: Caprolactam
+    CASRegistryNumber: 105-60-2
+    MolecularFormula: C6H11NO
+    MolecularWeight: {value: 113.160, unit: kg/kmol}
+    NormalBoilingPoint: {value: 543.95, unit: K}
+  # Bis(hydroxylammonium) sulfate; 1 kmol carries 2 kmol NH2OH (33.030 kg/kmol).
+  - id: hydroxylammonium_sulfate
+    Label: Hydroxylammonium sulfate
+    CASRegistryNumber: 10039-54-0
+    MolecularFormula: H8N2O6S
+    MolecularWeight: {value: 164.132, unit: kg/kmol}
+  - id: ammonium_sulfate
+    Label: Ammonium sulfate
+    CASRegistryNumber: 7783-20-2
+    MolecularFormula: H8N2O4S
+    MolecularWeight: {value: 132.134, unit: kg/kmol}
+  - id: ammonium_nitrate
+    Label: Ammonium nitrate
+    CASRegistryNumber: 6484-52-2
+    MolecularFormula: H4N2O3
+    MolecularWeight: {value: 80.043, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+  - id: sulfur_trioxide
+    Label: Sulfur trioxide
+    CASRegistryNumber: 7446-11-9
+    MolecularFormula: SO3
+    MolecularWeight: {value: 80.057, unit: kg/kmol}
+    NormalBoilingPoint: {value: 317.65, unit: K}
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.012, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: H3N
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.114, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}

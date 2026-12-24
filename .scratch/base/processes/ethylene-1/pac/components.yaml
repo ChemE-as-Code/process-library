@@ -1,0 +1,138 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:0e803b8e00ff06c369ed6f59b3951dd2d4ddc6cf0a0203da7d9d7c38be36a07a
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas formation data and critical constants: `cheme chemistry library ethane_cracking --add`
+# (C2H6, C2H4, H2, C3H8, CH4) and `cheme chemistry thermo NAME --fit 298.15,1200` (the others),
+# both from the `chemicals` package (sources on each entry).
+#
+# Lumped representatives (DESIGN.md D-005): C3H4 (propadiene) stands for methylacetylene and
+# propadiene (MAPD); C4H8 (1-butene) for all butylenes; C6H6 (benzene) for the C5/C6 cut of the
+# cracked gas, i.e. the pyrolysis gasoline. NaOH and Na2CO3 only occur dissolved in the caustic
+# wash liquor; they carry no gas-phase data.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.0159, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.0425, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: acetylene
+    Label: Acetylene
+    CASRegistryNumber: 74-86-2
+    MolecularFormula: C2H2
+    MolecularWeight: {value: 26.03728, unit: kg/kmol}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.0532, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.42, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propadiene_lumped_mapd
+    Label: Propadiene (lumped MAPD)
+    CASRegistryNumber: 463-49-0
+    MolecularFormula: C3H4
+    MolecularWeight: {value: 40.06386, unit: kg/kmol}
+  - id: propylene
+    Label: Propylene
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.07974, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.46, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.0956, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: c4h6
+    Label: '1,3-Butadiene'
+    CASRegistryNumber: 106-99-0
+    MolecularFormula: C4H6
+    MolecularWeight: {value: 54.09044, unit: kg/kmol}
+  - id: c4h8
+    Label: 1-Butene (lumped butylenes)
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.10632, unit: kg/kmol}
+  - id: n_butane
+    Label: n-Butane
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.1222, unit: kg/kmol}
+  - id: c6h6
+    Label: Benzene (lumped C5/C6 pyrolysis gasoline)
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.11184, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.01528, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.0095, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.0134, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.9988, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  # Emitted species of the combustion estimate in lca/lca.yaml (no stream carries them): identity
+  # only, for the elementary-flow mapping by CAS number (D-017). NOx is counted as NO2.
+  - id: nitrogen_oxides_as_no2
+    Label: Nitrogen oxides (as NO2)
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.0055, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.0101, unit: kg/kmol}
+  - id: dinitrogen_monoxide
+    Label: Dinitrogen monoxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.0128, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.9971, unit: kg/kmol}
+  - id: sodium_carbonate_dissolved
+    Label: Sodium carbonate (dissolved)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.9888, unit: kg/kmol}

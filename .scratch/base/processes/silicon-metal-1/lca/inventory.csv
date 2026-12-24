@@ -1,0 +1,40 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:QTZ,"Lump quartz, washed and screened",operation,input,material,7575.93,kg/h,2.43819,kg,assumed,"missing: no shared or Atlas entry for lump quartz; connect to: quartz (quartzite or vein quartz), mined, crushed, washed and screened to lump, per kg, with its transport. No open per-kg figure is sourced here (D-011)",S1
+feed:COAL,Low-ash coal,operation,input,material,2667.18,kg/h,0.858387,kg,assumed,"missing: no shared or Atlas entry for coal by mass (hard-coal has no producer); connect to: hard coal, washed low-ash grade, at the plant, per kg, with mining methane and sea transport. Its combustion CO2 is in this inventory",S2
+feed:CHAR,Charcoal,operation,input,material,925.482,kg/h,0.297851,kg,assumed,"missing: no shared or Atlas entry for charcoal; connect to: charcoal from wood carbonisation, per kg, with the kiln's methane and other emissions (which can be large for traditional kilns). Its carbon is biogenic (carbon_accounting below)",S3
+feed:WOOD,Woodchips,operation,input,material,4318.92,kg/h,1.38997,kg,assumed,"missing: no shared or Atlas entry for woodchips; connect to: wood chips, fresh, from forestry residues or roundwood, per kg as received (45 wt% water), with chipping and transport. Its carbon is biogenic",S4
+feed:ELD,"Electrode (prebaked carbon or graphite), consumed",operation,input,material,308.494,kg/h,0.0992837,kg,assumed,"missing: no shared or Atlas entry for carbon electrodes; connect to: prebaked carbon or graphite electrode (or Soderberg paste), per kg, with its baking and, for graphite, graphitisation energy. Its carbon is fossil",S6
+feed:AIRH,Air drawn into the furnace hood,operation,input,material,170141,kg/h,54.757,kg,calculated,free,S10
+feed:OXR,Oxygen to the refining ladle (air separation),operation,input,material,55.9415,kg/h,0.0180038,kg,assumed,"missing: linked in the Atlas LCI to processes/asu-1 GOX (lca/mappings.yaml), D-011",S13
+feed:AIRR,Compressed air to the refining ladle,operation,input,material,55.9415,kg/h,0.0180038,kg,calculated,free,S14
+feed:POWER,"Electric power (AC, high voltage)",operation,input,energy,35701.2,kWh/h,11.4898,kWh,assumed,"missing: linked in the Atlas LCI to the shared high-voltage electricity entry (lca/mappings.yaml): the furnace transformers take power at high voltage; the grid of the (undecided) site country is a placeholder, a smelter's contracted or own supply (often hydropower in Norway) must be linked explicitly before a result is used (D-011)",P1 P2 P3 P4
+product:MGSI,"Metallurgical-grade silicon, refined, cast and crushed (product)",operation,output,material,3000,kg/h,1,kg,calculated,coproduct,S22
+product:MSIL,"Microsilica (silica fume) from the bag filter, sold to concrete and refractories",operation,output,material,1062.93,kg/h,0.35431,kg,calculated,coproduct,S18
+product:SLAG,Refining slag,operation,output,material,137.549,kg/h,0.0442679,kg,calculated,"missing: linked in the Atlas LCI to the shared inert-waste landfill (lca/mappings.yaml), ASSUMED inert",S20
+product:STACK,Cleaned off-gas to the stack,operation,output,material,181848,kg/h,58.5247,kg,calculated,emission,S19
+product:CW,Cooling water return,operation,output,energy,4571.9,kWh/h,1.47139,kWh,assumed,"missing: linked in the Atlas LCI to the shared cooling-water service (heat rejected, kWh), lca/mappings.yaml",Q1
+product:AMB,"Heat lost to the ambient (furnace walls and charge surface, off-gas cooler, ladle, casting)",operation,output,energy,39892.6,kWh/h,12.8388,kWh,assumed,free,Q2 Q3 Q4 Q5
+emission:AL,AL to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:AL2O3,AL2O3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:AR,AR to the environment,operation,output,emission,2193.45,kg/h,0.705926,kg,calculated,free,S19
+emission:C,C to the environment,operation,output,emission,0.02215,kg/h,7.1286e-06,kg,calculated,"missing: not mapped (D-011): soot with the stack dust, 7 g per t of tapped metal; part of the dust above. Connect to: particulate matter (black carbon), air",S19
+emission:CA,CA to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:CAO,CAO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:CO,CO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in the model, all CO burns in the hood (COX); SRC-1 Table 8.18 does not measure CO for Si metal (NM), so the CO that escapes is not estimated (D-006)",S19
+emission:CO2,"CO2 to the environment, fossil",operation,output,emission,8367.28,kg/h,2.69287,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S19
+emission:CO2.biogenic,"CO2 to the environment, biogenic",operation,output,emission,7165.61,kg/h,2.30613,kg,calculated,"elementary:air/non-urban-high-stack, biogenic",S19
+emission:FE,FE to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:FE2O3,FE2O3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:H2O,H2O to the environment,operation,output,emission,4810.27,kg/h,1.5481,kg,calculated,free,S19
+emission:N2,N2 to the environment,operation,output,emission,128641,kg/h,41.4008,kg,calculated,free,S19
+emission:O2,O2 to the environment,operation,output,emission,30626.7,kg/h,9.85668,kg,calculated,free,S19
+emission:S,S to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:SI,SI to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:SIO,SIO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:SIO2,SIO2 to the environment,operation,output,emission,1.57464,kg/h,0.000506772,kg,calculated,"missing: not mapped (D-011): microsilica dust that passes the bag filter, 0.52 kg per t of tapped metal (inside SRC-1 Table 8.12's 0.1-1.5 kg/t); no particle size given, so no particulate elementary flow is chosen. Connect to: particulate matter, < 2.5 um (silica fume is sub-micron), air",S19
+emission:SO2,SO2 to the environment,operation,output,emission,42.6336,kg/h,0.0137209,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S19
+emission:VOLC,VOLC to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:VOLW,VOLW to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S19
+emission:NOx,NOx to the environment (estimated),operation,output,emission,34.5,kg/h,0.0111033,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.furnace-nox S22
+emission:NMVOC,NMVOC to the environment (estimated),operation,output,emission,0.39,kg/h,0.000125515,kg,estimated,"missing: NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, unspecified origin, to air, non-urban high stack'",emission_estimates.furnace-trace S22
+emission:PM-unspecified,PM-unspecified to the environment (estimated),operation,output,emission,1.2,kg/h,0.0003862,kg,estimated,"missing: particulate matter has no CAS number: link to 'particulate matter, unspecified size, to air' (the diffuse dust of tapping, refining and casting through the building ventilation)",emission_estimates.building-dust S22

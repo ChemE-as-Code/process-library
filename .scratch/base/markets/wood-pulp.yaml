@@ -1,0 +1,1432 @@
+# Markets of wood pulp: production mixes with route shares by pulping process (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Source: FAO, FAOSTAT Forestry Production and Trade (CC BY 4.0), production of 2024 by pulp
+# grade (items 1663, 1662, 1686, 1685 and 1667, which sum to item 1875 Wood pulp), for the world,
+# the European Union (27) and the largest producing countries. Shares are calculated from the
+# tonnages, one fact per grade, in our own form. Bleached kraft pulp is kraft-pulp-1, whose
+# product is the registry grade wood-pulp/bleached-kraft (a market of the substance takes a
+# supplier's single grade, ADR 0047); unbleached kraft, sulphite, mechanical and semi-chemical
+# and dissolving pulp have no Atlas process and are gaps. A grade FAOSTAT reports as zero is
+# left out.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: wood-pulp
+    region: BR
+    layer: production-mix
+    title: Wood pulp, production mix of Brazil (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Brazil, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0.
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.850979
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            22,699,000 t, divided by item 1875 Wood pulp, 26,674,000 t (the sum of the grade items),
+            rounded to six decimals; taken as 1 minus the other items' rounded shares (0.850979 for
+            0.850978) so that the shares sum to 1.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Brazil,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.081952
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 2,186,000 t, divided by item 1875 Wood pulp, 26,674,000 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Brazil,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.043113
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 1,150,000 t,
+            divided by item 1875 Wood pulp, 26,674,000 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Brazil,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.023956
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            639,000 t, divided by item 1875 Wood pulp, 26,674,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Brazil,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: CA
+    layer: production-mix
+    title: Wood pulp, production mix of Canada (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Canada, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphite (estimated); Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.476427
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            6,423,000 t, divided by item 1875 Wood pulp, 13,481,610 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Canada,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.392164
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            5,287,000 t, divided by item 1875 Wood pulp, 13,481,610 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Canada,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.053999
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 728,000 t, divided by item 1875 Wood pulp, 13,481,610 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Canada,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.045989
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 620,000 t,
+            divided by item 1875 Wood pulp, 13,481,610 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Canada,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.031421
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 423,610
+            t, divided by item 1875 Wood pulp, 13,481,610 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Canada,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: CL
+    layer: production-mix
+    title: Wood pulp, production mix of Chile (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Chile, 2024, in tonnes air-dry; the grades sum
+        to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphate, bleached (estimated); Dissolving wood pulp (estimated).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.821994
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            4,881,000 t, divided by item 1875 Wood pulp, 5,938,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Chile,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.07713
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 458,000 t,
+            divided by item 1875 Wood pulp, 5,938,000 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Chile,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.054901
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 326,000 t, divided by item 1875 Wood pulp, 5,938,000 t (the sum of the grade
+            items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Chile,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.045975
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            273,000 t, divided by item 1875 Wood pulp, 5,938,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Chile,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: CN
+    layer: production-mix
+    title: Wood pulp, production mix of China (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in China, mainland, 2024, in tonnes air-dry; the
+        grades sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp,
+        while FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT
+        data are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Mechanical and
+        semi-chemical wood pulp (imputed); Chemical wood pulp, sulphate, unbleached (imputed);
+        Chemical wood pulp, sulphate, bleached (estimated); Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.821949
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            22,468,000 t, divided by item 1875 Wood pulp, 27,335,000 t (the sum of the grade items),
+            rounded to six decimals; taken as 1 minus the other items' rounded shares (0.821949 for
+            0.82195) so that the shares sum to 1.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area China,
+            mainland, item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.094202
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            2,575,000 t, divided by item 1875 Wood pulp, 27,335,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area China,
+            mainland, item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.044705
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 1,222,000 t, divided by item 1875 Wood pulp, 27,335,000 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area China,
+            mainland, item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.039144
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 1,070,000 t,
+            divided by item 1875 Wood pulp, 27,335,000 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area China,
+            mainland, item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: FI
+    layer: production-mix
+    title: Wood pulp, production mix of Finland (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Finland, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphate, bleached (estimated); Chemical wood pulp, sulphite (estimated); Dissolving wood
+        pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.660699
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            6,395,562 t, divided by item 1875 Wood pulp, 9,680,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Finland,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.238636
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            2,310,000 t, divided by item 1875 Wood pulp, 9,680,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Finland,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.059343
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 574,438
+            t, divided by item 1875 Wood pulp, 9,680,000 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Finland,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.041322
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 400,000 t,
+            divided by item 1875 Wood pulp, 9,680,000 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Finland,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: DE
+    layer: production-mix
+    title: Wood pulp, production mix of Germany (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Germany, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0.
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.565739
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            993,699 t, divided by item 1875 Wood pulp, 1,756,462 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Germany,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.22878
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 401,844
+            t, divided by item 1875 Wood pulp, 1,756,462 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Germany,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.205481
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            360,919 t, divided by item 1875 Wood pulp, 1,756,462 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Germany,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: IN
+    layer: production-mix
+    title: Wood pulp, production mix of India (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in India, 2024, in tonnes air-dry; the grades sum
+        to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Mechanical and
+        semi-chemical wood pulp (imputed); Chemical wood pulp, sulphate, unbleached (imputed);
+        Chemical wood pulp, sulphate, bleached (imputed); Chemical wood pulp, sulphite (imputed);
+        Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.657386
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            2,210,000 t, divided by item 1875 Wood pulp, 3,361,800 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area India,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.199893
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            672,000 t, divided by item 1875 Wood pulp, 3,361,800 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area India,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.075852
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 255,000 t,
+            divided by item 1875 Wood pulp, 3,361,800 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area India,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.060771
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 204,300 t, divided by item 1875 Wood pulp, 3,361,800 t (the sum of the grade
+            items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area India,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.006098
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 20,500 t,
+            divided by item 1875 Wood pulp, 3,361,800 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area India,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: ID
+    layer: production-mix
+    title: Wood pulp, production mix of Indonesia (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Indonesia, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphate, bleached (imputed); Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.890797
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            9,788,720 t, divided by item 1875 Wood pulp, 10,988,720 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area
+            Indonesia, item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.109203
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 1,200,000 t,
+            divided by item 1875 Wood pulp, 10,988,720 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area
+            Indonesia, item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: JP
+    layer: production-mix
+    title: Wood pulp, production mix of Japan (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Japan, 2024, in tonnes air-dry; the grades sum
+        to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0.
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.789352
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            5,780,068 t, divided by item 1875 Wood pulp, 7,322,554 t (the sum of the grade items),
+            rounded to six decimals; taken as 1 minus the other items' rounded shares (0.789352 for
+            0.789351) so that the shares sum to 1.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Japan,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.140177
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 1,026,457 t, divided by item 1875 Wood pulp, 7,322,554 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Japan,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.044662
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            327,040 t, divided by item 1875 Wood pulp, 7,322,554 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Japan,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.023431
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 171,575 t,
+            divided by item 1875 Wood pulp, 7,322,554 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Japan,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.002378
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 17,414 t,
+            divided by item 1875 Wood pulp, 7,322,554 t (the sum of the grade items), rounded to six
+            decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Japan,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: RU
+    layer: production-mix
+    title: Wood pulp, production mix of Russia (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Russian Federation, 2024, in tonnes air-dry;
+        the grades sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft
+        pulp, while FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together.
+        FAOSTAT data are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical
+        wood pulp, sulphate, unbleached (estimated); Chemical wood pulp, sulphate, bleached
+        (estimated).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.208501
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            1,800,000 t, divided by item 1875 Wood pulp, 8,633,058 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Russian
+            Federation, item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.46496
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 4,014,027 t, divided by item 1875 Wood pulp, 8,633,058 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Russian
+            Federation, item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.28661
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            2,474,318 t, divided by item 1875 Wood pulp, 8,633,058 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Russian
+            Federation, item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.039929
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 344,713
+            t, divided by item 1875 Wood pulp, 8,633,058 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Russian
+            Federation, item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: SE
+    layer: production-mix
+    title: Wood pulp, production mix of Sweden (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Sweden, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphite (estimated); Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.496913
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            5,647,000 t, divided by item 1875 Wood pulp, 11,364,180 t (the sum of the grade items),
+            rounded to six decimals; taken as 1 minus the other items' rounded shares (0.496913 for
+            0.496912) so that the shares sum to 1.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Sweden,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.225797
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 2,566,000 t, divided by item 1875 Wood pulp, 11,364,180 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Sweden,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.223949
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            2,545,000 t, divided by item 1875 Wood pulp, 11,364,180 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Sweden,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.039956
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 454,070 t,
+            divided by item 1875 Wood pulp, 11,364,180 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Sweden,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.013385
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 152,110
+            t, divided by item 1875 Wood pulp, 11,364,180 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Sweden,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: US
+    layer: production-mix
+    title: Wood pulp, production mix of the United States (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in United States of America, 2024, in tonnes
+        air-dry; the grades sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood
+        kraft pulp, while FAOSTAT's bleached sulphate item counts softwood and hardwood pulp
+        together. FAOSTAT data are CC BY 4.0. Figures FAO flags as its own estimate or imputation:
+        Dissolving wood pulp (imputed).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.410734
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            15,136,000 t, divided by item 1875 Wood pulp, 36,851,080 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area United
+            States of America, item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood
+            pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.478059
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 17,617,000 t, divided by item 1875 Wood pulp, 36,851,080 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area United
+            States of America, item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood
+            pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.078929
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            2,908,610 t, divided by item 1875 Wood pulp, 36,851,080 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area United
+            States of America, item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood
+            pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.028533
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 1,051,470 t,
+            divided by item 1875 Wood pulp, 36,851,080 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area United
+            States of America, item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.003745
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 138,000
+            t, divided by item 1875 Wood pulp, 36,851,080 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area United
+            States of America, item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: UY
+    layer: production-mix
+    title: Wood pulp, production mix of Uruguay (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in Uruguay, 2024, in tonnes air-dry; the grades
+        sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0.
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            4,159,000 t, divided by item 1875 Wood pulp, 4,159,000 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area Uruguay,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: GLO
+    layer: production-mix
+    title: Wood pulp, world production mix (by pulping process)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        FAOSTAT's production of wood pulp by grade in World, 2024, in tonnes air-dry; the grades sum
+        to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft pulp, while
+        FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together. FAOSTAT data
+        are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical wood pulp,
+        sulphate, bleached (estimated); Chemical wood pulp, sulphite (estimated); Dissolving wood
+        pulp (estimated).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.62248
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            117,714,229 t, divided by item 1875 Wood pulp, 189,105,367 t (the sum of the grade
+            items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area World,
+            item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.179985
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 34,036,141 t, divided by item 1875 Wood pulp, 189,105,367 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area World,
+            item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.130174
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            24,616,601 t, divided by item 1875 Wood pulp, 189,105,367 t (the sum of the grade
+            items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area World,
+            item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.050245
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 9,501,646 t,
+            divided by item 1875 Wood pulp, 189,105,367 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area World,
+            item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.017116
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 3,236,750
+            t, divided by item 1875 Wood pulp, 189,105,367 t (the sum of the grade items), rounded
+            to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area World,
+            item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."
+
+  - product: wood-pulp
+    region: RER
+    layer: production-mix
+    title: Wood pulp, production mix of Europe (by pulping process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      area: the 27 member states of the European Union (FAOSTAT's area European Union (27))
+      note: >-
+        FAOSTAT's production of wood pulp by grade in European Union (27), 2024, in tonnes air-dry;
+        the grades sum to FAOSTAT's wood pulp total. kraft-pulp-1 makes bleached softwood kraft
+        pulp, while FAOSTAT's bleached sulphate item counts softwood and hardwood pulp together.
+        FAOSTAT data are CC BY 4.0. Figures FAO flags as its own estimate or imputation: Chemical
+        wood pulp, sulphate, bleached (estimated); Chemical wood pulp, sulphite (estimated);
+        Dissolving wood pulp (estimated).
+    suppliers:
+      - process: kraft-pulp-1
+        technology: bleached-kraft
+        share:
+          value: 0.549814
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1663 Chemical wood pulp, sulphate, bleached,
+            18,823,060 t, divided by item 1875 Wood pulp, 34,235,384 t (the sum of the grade items),
+            rounded to six decimals; taken as 1 minus the other items' rounded shares (0.549814 for
+            0.549813) so that the shares sum to 1.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area European
+            Union (27), item 1663 Chemical wood pulp, sulphate, bleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: mechanical-and-semi-chemical
+        gap: >-
+          Mechanical (groundwood, thermomechanical, chemi-thermomechanical) and semi-chemical pulp:
+          no Atlas process. Add one to cover this route.
+        share:
+          value: 0.191349
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1685 Mechanical and semi-chemical wood pulp,
+            6,550,913 t, divided by item 1875 Wood pulp, 34,235,384 t (the sum of the grade items),
+            rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area European
+            Union (27), item 1685 Mechanical and semi-chemical wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: unbleached-kraft
+        gap: >-
+          Unbleached kraft (sulphate) pulp, mostly for packaging papers and board: no Atlas process
+          (kraft-pulp-1 bleaches its pulp). Add one to cover this route.
+        share:
+          value: 0.163173
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1662 Chemical wood pulp, sulphate,
+            unbleached, 5,586,303 t, divided by item 1875 Wood pulp, 34,235,384 t (the sum of the
+            grade items), rounded to six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area European
+            Union (27), item 1662 Chemical wood pulp, sulphate, unbleached and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: dissolving
+        gap: >-
+          Dissolving pulp for viscose, lyocell and cellulose derivatives (prehydrolysis kraft or
+          acid sulphite): no Atlas process.
+        share:
+          value: 0.05053
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1667 Dissolving wood pulp, 1,729,928 t,
+            divided by item 1875 Wood pulp, 34,235,384 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area European
+            Union (27), item 1667 Dissolving wood pulp and item 1875 Wood pulp
+          accessed: "2026-12-12"
+      - technology: sulphite
+        gap: "Chemical pulp by the sulphite process: no Atlas process."
+        share:
+          value: 0.045134
+          status: calculated
+          source: >-
+            Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Forestry
+            Production and Trade (domain FO), bulk download Forestry_E_All_Data_(Normalized).
+            Calculated: FAOSTAT 2024 production of item 1686 Chemical wood pulp, sulphite, 1,545,180
+            t, divided by item 1875 Wood pulp, 34,235,384 t (the sum of the grade items), rounded to
+            six decimals.
+          url: https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip
+          locator: >-
+            FAOSTAT Forestry Production and Trade, element Production (t), year 2024, area European
+            Union (27), item 1686 Chemical wood pulp, sulphite and item 1875 Wood pulp
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the pulp mill to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Pulp of fibres other than wood and recovered paper: not wood pulp, not in the statistic."

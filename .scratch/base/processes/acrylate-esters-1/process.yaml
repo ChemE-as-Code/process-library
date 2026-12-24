@@ -1,0 +1,94 @@
+# Process Atlas manifest of acrylate-esters-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: acrylate-esters-1
+title: Acrylate esters (methyl, ethyl, n-butyl, 2-ethylhexyl) by resin-catalysed esterification of acrylic acid
+summary: >-
+  Acrylic acid esterified with methanol, ethanol, n-butanol or 2-ethylhexanol over a strongly
+  acidic ion-exchange resin at 353 K, the water taken overhead and the alcohol and acid recycled,
+  the ester purified in two columns, the heavy ends purged. One plant with a case per ester,
+  n-butyl acrylate the base case (9.9 t/h). Concept stage, continuous, cradle-to-gate LCI per case.
+description: |
+  Glacial acrylic acid (acrylic-acid-1) and the case's alcohol (methanol of methanol-1, ethanol
+  of ethanol-1, 2-ethylhexanol of 2-ethylhexanol-1; n-butanol of oxo-butanols-1) are fed to a
+  fixed bed of strongly acidic sulfonic resin at 353 K with the acid in excess (0.9 mol alcohol
+  per mol acid at the inlet), as in the resin-bed train of US 4 464 229 A. The bed's effluent goes
+  to a dehydration column that takes the ester, the water and the alcohol overhead and leaves the
+  acid and the heavies in its bottoms, 90 % of which return to the bed. The overhead splits in a
+  decanter: the aqueous phase goes to an alcohol recovery column (alcohol and azeotrope back to the
+  bed, water to treatment), the organic phase to a light-ends column (back to the bed) and a
+  rectifier that gives the ester at 99.95 wt% or more with 15 ppm MEHQ. A slip of the residue and
+  the rectifier's bottoms pass a thin-film evaporator that purges the heavy ends (mainly the acrylic
+  acid dimer) to incineration. The columns run at atmospheric pressure for methyl and ethyl
+  acrylate and under vacuum for n-butyl (40, 20, 10 kPa) and 2-ethylhexyl acrylate (13, 8, 4 kPa).
+
+  The bed is a core conversion step with ASSUMED per-pass conversions, the columns, decanter and
+  evaporator component separators with ASSUMED recoveries, the two recycles are tears that core
+  converges, each alcohol has a design specification for its feed, and scripts/ester_balance.py
+  gives the duties and the inhibitor feeds. The yield of acid to ester is 97.4 to 97.7 %, as in the
+  patents' examples. See DESIGN.md for every assumption and the core limits hit.
+families: [oxygenates]
+keywords: [acrylate esters, butyl acrylate, methyl acrylate, ethyl acrylate, 2-ethylhexyl acrylate, esterification, ion-exchange resin, acrylic acid, n-butanol, dehydration column, decanter, MEHQ, polymerisation inhibitor, acrylic polymers, coatings, adhesives]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, phase-separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The conversions, recoveries and
+# the dimer fraction are assumed (DESIGN.md D-004 to D-009).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances in all four cases (cheme
+    validate, cheme process streams) and two converged recycles (the bed's feed and the decanter's
+    azeotrope recycle). The bed is a conversion step (per-pass conversions ASSUMED), the columns,
+    decanter and evaporator component separators with ASSUMED recoveries; the yield of acid to
+    ester (97.4 to 97.7 %) follows from the dimer fraction calibrated to the patents' 96.6 to 97.8
+    %. scripts/ester_balance.py gives the duties from pure-component data (no heats of mixing, no
+    VLE model; DWSIM solves the feed preheater only, DESIGN.md L-5). Cradle-to-gate LCI per case with the inputs
+    linked to the library's producers; the case datasets are written by `cheme assess lca --write
+    --case`. cheme maturity reaches no level (assumed splits, no kinetics). Not reviewed. Needs
+    cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: acrylic-acid, role: feedstock, inventory_key: "feed:AAF", note: "Glacial acrylic acid (acrylic-acid-1), 0.575 kg/kg of n-butyl acrylate (79.2 kmol/h in every case)"}
+    - {chemical: n-butanol, role: feedstock, inventory_key: "feed:ALCB", note: "n-Butanol (oxo-butanols-1), 0.579 kg/kg of n-butyl acrylate; the butyl case only"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:ALCM", note: "Methanol (methanol-1), the methyl case only"}
+    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ALCE", note: "Ethanol (ethanol-1), the ethyl case only"}
+    - {chemical: 2-ethylhexanol, role: feedstock, inventory_key: "feed:ALCH", note: "2-Ethylhexanol (2-ethylhexanol-1), the ethylhexyl case only"}
+    - {chemical: 4-methoxyphenol, role: feedstock, inventory_key: "feed:MEHQF", note: "Process inhibitor (0.05 wt% of the acid) and product stabiliser (15 ppm), 0.30 g/kg of n-butyl acrylate"}
+  outputs:
+    - {chemical: methyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: methyl, note: "Methyl acrylate, 99.995 wt% with 15 ppm MEHQ, the methyl case (6 642 kg/h)"}
+    - {chemical: ethyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: ethyl, note: "Ethyl acrylate, 99.994 wt% with 15 ppm MEHQ, the ethyl case (7 740 kg/h)"}
+    - {chemical: 2-ethylhexyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: ethylhexyl, note: "2-Ethylhexyl acrylate, 99.95 wt% with 15 ppm MEHQ, the ethylhexyl case (14 235 kg/h)"}
+    - {chemical: n-butyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", note: "n-Butyl acrylate, 99.99 wt% with 15 ppm MEHQ, to storage (the base case); methyl, ethyl and 2-ethylhexyl acrylate in their own cases (lca/datasets/)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Bottoms of the alcohol recovery column, 0.14 kg/kg of n-butyl acrylate, with 0.04 wt% alcohol"}
+    # The heavy ends (product:HEAVY, 0.014 kg/kg: dimer 82 mol %) have no registry slug; they go to
+    # incineration through lca/mappings.yaml.
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.006 kWh/kg: the product pump standing for the pumps and vacuum systems (ASSUMED)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.84 kWh/kg of LP steam 450 kPa(a) to the preheater, four reboilers and the evaporator (butyl case)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.87 kWh/kg rejected: the condensers and the bed's cooler (butyl case)"}
+basis:
+  capacity: "9 918 kg/h n-butyl acrylate (79 kt/a in 8000 h) in the base case, from 79.2 kmol/h of acrylic acid; 6 642 (methyl), 7 740 (ethyl) and 14 235 kg/h (2-ethylhexyl) in the other cases, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic chemical site with acrylic acid and alcohol supplies, a steam header, wastewater treatment and an incinerator (not chosen)
+references:
+  - {title: "Nippon Shokubai (priority 1982) US 4 464 229 A: Process for the production of acrylic esters (resin bed at 60 to 90 degC, train with dehydration column, decanter, alcohol recovery, light-ends column, rectifier and thin-film evaporator; overall acid yield 97.5 to 97.8 %)", url: "https://patents.google.com/patent/US4464229A/en"}
+  - {title: "Hoechst (priority 1978) US 4 280 010 A: Process for the preparation of acrylic acid esters (n-butyl acrylate; yield 96.6 to 96.9 %; thin-film evaporator on the residue)", url: "https://patents.google.com/patent/US4280010A/en"}
+  - {title: "Hoechst (priority 1978) US 4 280 009 A: Preparation of acrylic and methacrylic esters (recovery column and rectifier reflux ratios; 2-ethylhexyl acrylate yield 96 %)", url: "https://patents.google.com/patent/US4280009A/en"}
+  - {title: "Atofina (priority 2002) US 6 846 948 B2: Process for the preparation of butyl acrylate (by-product butyl 3-butoxypropionate)", url: "https://patents.google.com/patent/US6846948B2/en"}
+  - {title: "PubChem CIDs 7294 (methyl acrylate), 8821 (ethyl acrylate), 8846 (n-butyl acrylate), 7636 (2-ethylhexyl acrylate)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/acrylate-esters-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

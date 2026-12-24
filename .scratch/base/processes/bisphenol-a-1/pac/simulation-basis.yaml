@@ -1,0 +1,24 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:f28b27f252aac325b90743fc8b5eec915e5b324b857199506558eab8035ba5bd
+# cheme-derived-from: process/flowsheet.yaml sha256:32dde315450e279601dc7247af1bdd366048cc681ebcb9f6af48e8674122be11
+# cheme-derived-from: process/materials.yaml sha256:1933df513a0a7ed8ac9301d22fe709f3ca7db5e0be81ccabbd31a0ad39738d7f
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for bisphenol A, its isomer or the
+# adduct (DESIGN.md D-006, L-3). This file only records the energy mode of the mother-liquor
+# isomerisation bed R301 (D-008): adiabatic, its heat of reaction warming the liquor by about
+# 0.1 K (`cheme process reactor-hazards`), so it takes no utility.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 70 kt/a of bisphenol A in 8000 h, phenol to acetone 10 mol/mol at the reactor inlet (D-002, D-005)'
+    default: true
+
+specs:
+  R301: {}

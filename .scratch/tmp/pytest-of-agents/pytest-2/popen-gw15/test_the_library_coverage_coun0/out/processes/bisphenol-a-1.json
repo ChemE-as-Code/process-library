@@ -1,0 +1,448 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "8750 kg/h bisphenol A (70 kt/a at 8000 h), ASSUMED after US 6 960 697 B2's simulated 70 000 t/a (DESIGN.md D-002)",
+    "location": "generic site integrated with a cumene-phenol plant (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "bisphenol-a-from-phenol-and-acetone-over-a-promoted-sulfonated-resin-8.75-t-h-70-kt-a",
+      "expression": "feed:AC / product:BPAP",
+      "family": "oxygenates",
+      "kpi": "bpa-specific-acetone",
+      "no_open_reference": "No open source with a plant's acetone use per kg of bisphenol A found (searched 2026-11-19, the sources named under bpa-specific-phenol). The stoichiometric floor is 0.2544 kg/kg (58.079 / 228.286); bisphenol-a-1's excess is the acetone bound in the bisphenol A, the isomer and the by-products left in the cracking-still residue (the bisphenol A itself the largest share), the acetone in the wastewater and the impurities in the product (DESIGN.md D-005, D-008).",
+      "per": "product:BPAP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Fresh acetone consumption per kg of bisphenol A (resin route, adduct crystallization)",
+      "unit": "kg/kg",
+      "value": 0.264109714286
+    },
+    {
+      "dataset": "bisphenol-a-from-phenol-and-acetone-over-a-promoted-sulfonated-resin-8.75-t-h-70-kt-a",
+      "expression": "feed:PH / product:BPAP",
+      "family": "oxygenates",
+      "kpi": "bpa-specific-phenol",
+      "no_open_reference": "No open source with a plant's phenol use per kg of bisphenol A found (searched 2026-11-19: US 4 391 997 A, US 5 723 688 A, US 6 960 697 B2, US 4 950 806 A and US 4 950 804 A read on Google Patents, and the EU risk assessment of bisphenol A, EUR 24588 EN; none states a consumption). The stoichiometric floor is 0.8245 kg/kg (2 x 94.111 / 228.286); the dataset's excess is the cracking-still residue and the wastewater of bisphenol-a-1 (DESIGN.md D-008, D-014).",
+      "per": "product:BPAP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Fresh phenol consumption per kg of bisphenol A (resin route, adduct crystallization)",
+      "unit": "kg/kg",
+      "value": 0.861937142857
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phenol",
+        "grade": null,
+        "inventory_key": "feed:PH",
+        "note": "Fresh molten phenol, 0.8619 kg/kg (stoichiometric 0.8245: 95.7 % yield); linked to acetone-1's product:PHENOL (lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "acetone",
+        "grade": null,
+        "inventory_key": "feed:AC",
+        "note": "Fresh acetone, 0.2641 kg/kg (stoichiometric 0.2544: 96.3 % yield); linked to acetone-1's product:ACETONE (lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DW",
+        "note": "Demineralised water dosed to the crystallizer feed for its evaporative cooling and raised to the phenol stripper's stripping steam, 0.0634 kg/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "bisphenol-a",
+        "grade": null,
+        "inventory_key": "product:BPAP",
+        "note": "Bisphenol A melt at 493 K to prilling or flaking, modelled 99.96 wt% (o,p-isomer 170 ppm, by-products 230 ppm, phenol about 38 ppm)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Phenolic condensate water (about 0.6 wt% phenol, 0.3 wt% acetone), 0.147 kg/kg, to biological treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0826 kWh/kg: the crystallizer's vapour booster (hand calculation, ASSUMED efficiency) and the crystallizer, filter, stripper vacuum and pumps (ASSUMED allowances)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.111 kWh/kg of LP steam 450 kPa(a): feed heater and condensate column (hand calculations)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:HPS",
+        "note": "0.381 kWh/kg of HP steam 4000 kPa(a): adduct melter (core's conversion-step duty), phenol stripper with its stripping steam and cracking still (hand calculations)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.524 kWh/kg removed: interstage coolers, crystallizer vacuum condenser and booster intercooler, column condensers (the phenol condensers through a tempered-water loop)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Phenol and acetone at 10 mol/mol (with the recycled mother liquor) pass three fixed beds of a\nsulfonated polystyrene-divinylbenzene resin promoted with 2-mercaptoethylamine, 333 K in and\n353 K out: 69 % of the acetone reacts per pass, 94.9 % of it to p,p-bisphenol A\n(2 C6H6O + C3H6O -> C15H16O2 + H2O), 3.8 % to the o,p-isomer and 1.4 % to heavier by-products\n(US 4 391 997 A). The reaction heat alone gives the ascending temperature profile: the beds run\nalmost adiabatic. The effluent (18.5 wt% bisphenol A) goes without a distillation to a vacuum\ncrystallizer at 318 K and 0.85 kPa(a), the mother liquor's bubble pressure, where added water,\nunreacted acetone and phenol evaporate and take the heat of cooling and crystallization\n(US 5 723 688 A, US 4 950 806 A); a two-stage booster lifts the vapour to 12 kPa(a), where it\ncondenses on cooling water. 75 % of the bisphenol A crystallises as the 1:1 adduct with phenol.\nA rotary vacuum filter separates the adduct and washes it with 0.6 kg of polished phenol per\nkg; the cake is melted, flashed under vacuum and steam-stripped of its phenol, leaving\n8750 kg/h of 99.96 wt% bisphenol A melt. The\nmother liquor is isomerised over resin and recycled; 5 % of it is purged to a still that\nrecovers its phenol, the residue to incineration. The condensate gives back its acetone and\nphenol in a column; its water goes to treatment.\n\nThe reactor, the melter and the crystallizer's duty are core's models (conversion steps,\ncrystallizer energy balance), the recycle is solved at two tears with three design\nspecifications (capacity, the reactor's phenol ratio, the wash ratio); the other duties are hand\ncalculations recorded in DESIGN.md, because no property package of core covers bisphenol A or\nthe adduct. Sources: GE, Dow, Mitsubishi and Mitsui patents and the EU risk assessment of\nbisphenol A.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED 70 kt/a in 8000 h, phenol to acetone 10 mol/mol at the reactor inlet (D-002, D-005).",
+      "ASSUMED conversion model in R101 (D-005): 69 % of the acetone per pass (US 4 391 997 A), split 94.87 / 3.78 / 1.35 % to p,p-, o,p-bisphenol A and the by-product lump by that patent's Table I, example 3.",
+      "ASSUMED three adiabatic resin beds, 333 K in and 353 K out, the reaction heat giving the ascending profile (D-005, D-006).",
+      "ASSUMED crystallizer at 318 K, imposed yield 0.75 of the bisphenol A as the 1:1 adduct, 85 % of the water evaporated, 525 kg/h of water dosed so that the evaporation takes the duty; the pressure (0.85 kPa(a)) and the acetone and phenol evaporated follow from the mother liquor's vapour-liquid equilibrium (UNIFAC); the vapour boosted to 12 kPa(a) to condense on cooling water (D-007).",
+      "ASSUMED filter: all crystals to the cake, 0.25 kg of liquid per kg, a displacement wash of efficiency 0.8 with 0.6 kg of polished phenol per kg of adduct (US 5 723 688 A) (D-007).",
+      "ASSUMED 5 % of the mother liquor purged to the cracking still, 30 % of the recycled o,p-isomer isomerised, 95 % of the purge's phenol recovered (D-008).",
+      "ASSUMED phenol stripper: the melt flashed at about 3 kPa(a) and 493 K, then stripped with 30 kg/h of steam over six theoretical stages to about 38 ppm phenol in the product (D-009).",
+      "All duties other than R101's, X201's and M301's are hand calculations (DESIGN.md D-011); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Bisphenol A from phenol and acetone over a promoted sulfonated resin, adduct crystallization with phenol and phenol stripping (issue #510); concept stage",
+    "name": "Bisphenol A",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "crystallization",
+      "filtration",
+      "distillation",
+      "ion-exchange"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "bisphenol-a-1",
+  "issues": null,
+  "keywords": [
+    "bisphenol A",
+    "BPA",
+    "phenol",
+    "acetone",
+    "condensation",
+    "ion-exchange resin",
+    "sulfonated resin",
+    "mercaptoamine promoter",
+    "adduct crystallization",
+    "vacuum crystallization",
+    "phenol stripping",
+    "isomerisation",
+    "polycarbonate",
+    "epoxy resins"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "bisphenol-a",
+      "grade": null,
+      "label": "1 kg bisphenol A",
+      "product": "BPAP",
+      "product_name": "Bisphenol A",
+      "product_title": "Bisphenol A melt to prilling or flaking",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of bisphenol A made from phenol and acetone over a promoted sulfonated resin, with adduct crystallization and phenol stripping, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of bisphenol A, as the foreground for a later cradle-to-gate study (D-014).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:PH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.861937,
+        "title": "Phenol (fresh, from a cumene-phenol plant)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.26411,
+        "title": "Acetone (fresh, from a cumene-phenol plant)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0634286,
+        "title": "Demineralised water to the crystallizer and the stripping steam",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0826057,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.110777,
+        "title": "LP steam (450 kPa(a), saturated)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.381018,
+        "title": "HP steam (4000 kPa(a), saturated)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:BPAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Bisphenol A melt to prilling or flaking",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:TAR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0428837,
+        "title": "Cracking-still residue (tar) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.146592,
+        "title": "Phenolic wastewater to treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.523512,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 9,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 9,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "General Electric (1983) US 4 391 997 A: Ion exchange catalyzed bisphenol process (ascending temperature profile, Table I selectivities, mother-liquor isomerisation and cracking)",
+      "url": "https://patents.google.com/patent/US4391997A/en"
+    },
+    {
+      "title": "Dow Chemical (1998) US 5 723 688 A: Process for preparing an adduct of a bisphenol with a phenolic compound (crystallization without distillation, phenol wash, phenol stripping)",
+      "url": "https://patents.google.com/patent/US5723688A/en"
+    },
+    {
+      "title": "Mitsubishi Chemical (2005) US 6 960 697 B2: System and method of producing bisphenol-A (BPA) (simulated 70 000 t/a plant: reactor and crystallizer sizes, crystallizer duty)",
+      "url": "https://patents.google.com/patent/US6960697B2/en"
+    },
+    {
+      "title": "Mitsui Toatsu Chemicals (1990) US 4 950 806 A: Process for crystallizing adduct of bisphenol A with phenol (vacuum-evaporative cooling with water, jacket temperature)",
+      "url": "https://patents.google.com/patent/US4950806A/en"
+    },
+    {
+      "title": "Mitsui Toatsu Chemicals (1990) US 4 950 804 A: Process for producing high-purity bisphenol A (hydrochloric acid route, dehydrochlorination)",
+      "url": "https://patents.google.com/patent/US4950804A/en"
+    },
+    {
+      "title": "European Union (2010) Risk Assessment Report 4,4'-isopropylidenediphenol (bisphenol-A), environment addendum of April 2008, EUR 24588 EN (production and use volumes, site releases, properties)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC59980/lbna24588enn.pdf"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/bisphenol-a-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Phenol and acetone condensed over a promoted sulfonated resin in adiabatic fixed beds; the effluent crystallised without distillation as the 1:1 adduct with phenol, washed, melted and stripped of phenol under vacuum; the mother liquor isomerised and recycled. Concept stage, 8.75 t/h, preliminary gate-to-gate LCI.",
+  "title": "Bisphenol A over a promoted sulfonated resin with adduct crystallization and phenol stripping (70 kt/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams; cheme assess lca --balance). The recycle converges at two tears with three design specifications (cheme process propagate). R101 and M301 are conversion steps whose duties are core's model on the liquid heat capacities of materials.yaml (the beds nearly adiabatic: 35 kW to the interstage coolers; the melter 1.56 MW); the crystallizer X201 is core's imposed-yield crystallizer with its energy balance (1.50 MW), matched by hand to the latent heat of what evaporates, the vapour in equilibrium with the mother liquor by UNIFAC; the filter is core's displacement-wash model. The separators are component separators with ASSUMED recoveries; the column, heater and still duties are hand calculations. No property package of core covers bisphenol A, its isomer or the adduct. Preliminary gate-to-gate LCI: in the Atlas build phenol and acetone link acetone-1, steam is counted as heat delivered, electricity, cooling water, demineralised water and wastewater link through the shared mappings; the tar to incineration is a gap. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

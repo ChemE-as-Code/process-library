@@ -1,0 +1,92 @@
+# Components and templates of ethylamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - ideal_gas: printed by `cheme chemistry thermo` (core 1.14.0 with chemicals 1.5.2): ATcT
+#   formation enthalpies for ethanol, ammonia, water and methane, CRC for the three ethylamines;
+#   CRC entropies (YAWS for diethylamine and triethylamine); Poling (5th ed.) heat-capacity
+#   polynomials. R-101's duty is calculated from these on the ideal-gas basis (a gas-phase step).
+# - normal boiling points as thermo 0.6.1 / chemicals 1.5.2 give them;
+# - liquid_heat_capacity: thermo 0.6.1's liquid heat capacity at about 330 K (the middle of the
+#   separation train's range, 300 to 450 K), rounded, ASSUMED constant (scripts/balance.py,
+#   D-008). Hydrogen and methane are supercritical here and are only ever counted as gas.
+# Ethanol, the three ethylamines and water are named MEA, DEA, TEA after the ethylamine patents
+# (monoethylamine, diethylamine, triethylamine); they are not the ethanolamines of
+# ethanolamines-1. The by-products other than the hydrocarbons (acetonitrile, n-butylamine and
+# other higher amines) are not modelled (D-004).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: ETOH
+    name: Ethanol
+    formula: C2H6O
+    cas: 64-17-5
+    molar_mass: 46.069
+    normal_boiling_point: 351.57
+    liquid_heat_capacity: 126.0
+    ideal_gas: {dHf_298: -234570.0, S_298: 281.6, cp_R: [4.396, 0.000628, 5.546e-05, -7.024e-08, 2.685e-11], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 88.0
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: CH4
+    name: Methane (stands for the hydrocarbon by-products)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: MEA
+    name: Monoethylamine (ethanamine)
+    formula: C2H7N
+    cas: 75-04-7
+    molar_mass: 45.085
+    normal_boiling_point: 289.75
+    liquid_heat_capacity: 130.0
+    ideal_gas: {dHf_298: -47500.0, S_298: 283.8, cp_R: [4.64, 0.002069, 5.797e-05, -7.659e-08, 3.043e-11], temperature_range: [50, 1000], source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: DEA
+    name: Diethylamine
+    formula: C4H11N
+    cas: 109-89-7
+    molar_mass: 73.139
+    normal_boiling_point: 328.55
+    liquid_heat_capacity: 162.0
+    ideal_gas: {dHf_298: -72200.0, S_298: 352.18, cp_R: [3.028, 0.032373, 2.828e-05, -5.5e-08, 2.3e-11], temperature_range: [298, 1000], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R Poling (5th ed.)"}
+  - id: TEA
+    name: Triethylamine
+    formula: C6H15N
+    cas: 121-44-8
+    molar_mass: 101.193
+    normal_boiling_point: 361.95
+    liquid_heat_capacity: 242.0
+    ideal_gas: {dHf_298: -92700.0, S_298: 403.65, cp_R: [4.581, 0.040089, 5.793e-05, -1.0032e-07, 4.193e-11], temperature_range: [298, 1000], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R Poling (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.4
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+templates:
+  - id: process
+    title: Ethanol, ammonia, hydrogen, methane, ethylamines and water
+    components: [ETOH, NH3, H2, CH4, MEA, DEA, TEA, H2O]
+# property_method is a placeholder: no benchmarked package of core covers ammonia, hydrogen,
+# the ethylamines, ethanol and water with their azeotropes (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

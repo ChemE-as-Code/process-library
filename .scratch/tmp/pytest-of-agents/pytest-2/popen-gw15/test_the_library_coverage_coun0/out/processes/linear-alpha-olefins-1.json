@@ -1,0 +1,516 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "200 kt/a of olefins C4 to C20+ (ASSUMED), 25 t/h; 22.5 kt/a of 1-hexene",
+    "location": "generic site (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "linear-alpha-olefins-by-ni-catalysed-ethylene-oligomerisation-200-kt-a",
+      "expression": "feed:ETHYLENE / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )",
+      "family": "olefins",
+      "kpi": "lao-ethylene-per-olefins",
+      "no_open_reference": "No open source read with a plant's ethylene use per kg of linear alpha-olefins (2026-12-13): US 4,020,121 A, Keim (2013) and Forestiere et al. (2009) give the chemistry and the distribution, not a plant consumption. The stoichiometric floor is 1.000 kg/kg, since the olefins are oligomers of ethylene; the dataset's value follows from complete conversion (DESIGN.md D-005).",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Ethylene per kg of linear alpha-olefins by full-range oligomerisation",
+      "unit": "kg/kg",
+      "value": 0.999987600154
+    },
+    {
+      "dataset": "linear-alpha-olefins-by-ni-catalysed-ethylene-oligomerisation-200-kt-a",
+      "expression": "feed:POWER / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )",
+      "family": "olefins",
+      "kpi": "lao-specific-power",
+      "no_open_reference": "No open source read with a plant's electricity per tonne of linear alpha-olefins (2026-12-13); the dataset's value is the single-stage ethylene compression and recycle of the concept flowsheet (DESIGN.md D-010).",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electric power per t of linear alpha-olefins by full-range oligomerisation",
+      "unit": "kWh/t",
+      "value": 76.7596525803
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "feed:ETHYLENE",
+        "note": "Polymer-grade ethylene S1, 1.000 kg per kg of olefins, converted completely (ASSUMED, D-005); ethylene-1 supplies it",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "butane-1-4-diol",
+        "grade": null,
+        "inventory_key": "consumable:butanediol-solvent",
+        "note": "Make-up of the 1,4-butanediol catalyst solvent, 0.5 kg per t of olefin ASSUMED (D-009)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nickel",
+        "grade": null,
+        "inventory_key": "consumable:nickel-catalyst",
+        "note": "Nickel of the oligomerisation catalyst, make-up 0.02 kg per t of olefin ASSUMED, counted by its metal content (D-009)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "1-hexene",
+        "grade": null,
+        "inventory_key": "product:C6",
+        "note": "1-Hexene (about 99.6 mol%) 2.79 t/h, the comonomer cut for LLDPE; the reference product of the LCI, with every cut a co-product allocated by mass (D-010)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "1-octene",
+        "grade": null,
+        "inventory_key": "product:C8",
+        "note": "1-Octene (about 99.5 mol%) 2.80 t/h, LLDPE comonomer",
+        "role": "co-product"
+      },
+      {
+        "chemical": "1-decene",
+        "grade": null,
+        "inventory_key": "product:C10",
+        "note": "1-Decene (about 99.5 mol%) 2.62 t/h, for poly-alpha-olefin base oils",
+        "role": "co-product"
+      },
+      {
+        "chemical": "1-butene",
+        "grade": null,
+        "inventory_key": "product:C4",
+        "note": "C4 cut 2.64 t/h: 1-butene with about 4 wt% dissolved ethylene (not removed in the model, D-008)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "alpha-olefins-c12-c14",
+        "grade": null,
+        "inventory_key": "product:C12C14",
+        "note": "C12 to C14 cut 4.46 t/h, for detergent alcohols and alkylbenzene",
+        "role": "co-product"
+      },
+      {
+        "chemical": "alpha-olefins-c16-c18",
+        "grade": null,
+        "inventory_key": "product:C16C18",
+        "note": "C16 to C18 cut 3.24 t/h",
+        "role": "co-product"
+      },
+      {
+        "chemical": "alpha-olefins-c20-plus",
+        "grade": null,
+        "inventory_key": "product:C20P",
+        "note": "C20+ cut 6.45 t/h, modelled as 1-eicosene (D-004)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Compressors K-101, K-102, K-103 and feed pump P-201, 1.92 MW (ASSUMED electric drives, efficiencies D-010)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:HPS",
+        "note": "HP steam 6000 kPa(a), counted as heat delivered: the six column reboilers, 5.67 MW (D-007, D-010; C-205 rigorous, D-016)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 500 kPa(a), counted as heat delivered: the LP flash heater E-103, 0.7 MW",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED): reactor 20.6 MW, coolers and column condensers, 28.9 MW in all",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Polymer-grade ethylene (2.5 MPa) is compressed to 8.5 MPa, mixed with recycled ethylene gas,\ncooled to 90 C and oligomerised to 75 % per pass in a loop reactor with a nickel catalyst\ndissolved in 1,4-butanediol; the solvent phase separates from the olefin phase and returns to\nthe reactor (inside the reactor block, not a stream). The olefin phase, a Schulz-Flory\ndistribution of even-numbered 1-alkenes with K = 0.75 (ASSUMED), is cooled and flashed in two\nsteps (1.1 MPa, then 350 kPa at 330 K); the gas, with some 1-butene and 1-hexene, is\nrecompressed to the reactor. The degassed olefins go to six fractionation columns in direct\nsequence: C4, 1-hexene, 1-octene, 1-decene, a C12-C14 cut and C16-C18 over C20+. All ethylene is\nconverted, 1 kg per kg of olefins; the reaction heat (20.6 MW) goes to cooling water.\n\nThere is no isomerisation or metathesis loop: every cut is a product (D-001, D-003). Only the\ncut-off of the solvent and catalyst make-up (D-009) and the unmodelled ethylene in the C4 cut\n(D-008) limit the balance. All values are concept estimates. The stream values and duties come\nfrom a DWSIM simulation of the whole plant (Peng-Robinson, converged, with the recycle torn);\nChemE-as-Code has not qualified that package for these hydrocarbons, so the simulation is an\nunqualified cross-check of an independent balance script, not validated data.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED Schulz-Flory chain growth with K = 0.75 (mole ratio of Cn+2 to Cn), one lumped reaction per even carbon number, the C20+ tail lumped into 1-eicosene (D-004).",
+      "ASSUMED conversion of 0.75 of the reactor inlet ethylene per pass at 363 K and 8.2 MPa(a); the olefins C4 and heavier do not react again in the loop (D-004).",
+      "ASSUMED complete conversion of the fresh ethylene, no vent, no purge, no process effluent (D-005, D-009); the nickel catalyst, ligand, borohydride and the 1,4-butanediol solvent circulate inside the reactor block, only their make-up leaves the model (D-009).",
+      "ASSUMED two-step ethylene recovery: flash at 1100 kPa(a) and 309 K, then at 350 kPa(a) and 330 K, the gas recompressed to the reactor (D-006).",
+      "ASSUMED fractionation: six shortcut columns in direct sequence at 1.3 x the minimum reflux (0.30 for C-201), specified key recoveries (D-007).",
+      "ASSUMED compressor efficiency 0.75, pump efficiency 0.65, motor 0.95, pressure drops 100 to 200 kPa per unit (D-010).",
+      "All flows, temperatures and duties are concept estimates from an unqualified property method (Peng-Robinson, D-011); accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "",
+    "name": "Linear alpha-olefins by Ni-catalysed ethylene oligomerisation",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "flash",
+      "distillation"
+    ]
+  },
+  "families": [
+    "olefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "linear-alpha-olefins-1",
+  "issues": null,
+  "keywords": [
+    "linear alpha-olefins",
+    "1-hexene",
+    "1-octene",
+    "1-decene",
+    "ethylene oligomerisation",
+    "SHOP",
+    "nickel",
+    "Schulz-Flory",
+    "LLDPE comonomer",
+    "fractionation"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "1-hexene",
+      "grade": null,
+      "label": "1 kg 1-Hexene",
+      "product": "C6",
+      "product_name": "1-Hexene",
+      "product_title": "1-Hexene",
+      "unit": "kg"
+    },
+    "goal": "Preliminary cradle-to-gate life cycle inventory of 1-hexene, co-produced with 1-butene, 1-octene, 1-decene and the C12 and heavier alpha-olefin cuts by the nickel-catalysed oligomerisation of ethylene (Shell Higher Olefin Process type) at the concept stage (issues #1131 and #1351): the ethylene, utilities and make-up materials the plant takes per kg of 1-hexene, shared by mass among the olefin cuts, as the comonomer supply of a later LLDPE process.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ETHYLENE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.999988,
+        "title": "Fresh ethylene (polymer grade, from ethylene-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0767597,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0282955,
+        "title": "LP steam 500 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.226652,
+        "title": "HP steam 6000 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:C4",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.946782,
+        "title": "1-Butene (C4 cut)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C6",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "1-Hexene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C8",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.00125,
+        "title": "1-Octene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C10",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.938618,
+        "title": "1-Decene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C12C14",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.59409,
+        "title": "C12-C14 alpha-olefin cut",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C16C18",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.16389,
+        "title": "C16-C18 alpha-olefin cut",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C20P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.31053,
+        "title": "C20+ alpha-olefin cut",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.161,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:butanediol-solvent",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000499994,
+        "title": "1,4-Butanediol make-up of the catalyst solvent loop",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:nickel-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.99998e-05,
+        "title": "Nickel of the oligomerisation catalyst, make-up, counted by its metal content",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.nickel-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.99998e-05,
+        "title": "Disposal: Nickel of the oligomerisation catalyst, make-up, counted by its metal content (spent catalyst returned for nickel recovery)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 8,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 8,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "d8548229d0e3b55921eeb8c0d19f9b85c80efc0a"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US 4,020,121 A (1977) Oligomerization reaction system (Shell Oil; Kister, Lutz): nickel chelate catalyst with a phosphino-carboxylic acid ligand in 1,4-butanediol, reactor loop, phase separation, deethenizer flash and scrubbing",
+      "url": "https://patents.google.com/patent/US4020121A/en"
+    },
+    {
+      "doi": "10.1002/anie.201305308",
+      "title": "Keim, W. (2013) Oligomerization of ethylene to alpha-olefins: discovery and development of the Shell Higher Olefin Process (SHOP). Angew. Chem. Int. Ed. 52, 12492-12496"
+    },
+    {
+      "doi": "10.2516/ogst/2009027",
+      "title": "Forestiere, A.; Olivier-Bourbigou, H.; Saussine, L. (2009) Oligomerization of monoolefins by homogeneous catalysts. Oil Gas Sci. Technol. 64, 649-667"
+    },
+    {
+      "title": "Shell higher olefin process. Wikipedia, conditions 80 to 120 C and 70 to 140 bar",
+      "url": "https://en.wikipedia.org/wiki/Shell_higher_olefin_process"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/linear-alpha-olefins-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Full-range oligomerisation of ethylene on a nickel catalyst in 1,4-butanediol (SHOP type, Schulz-Flory K = 0.75 ASSUMED), ethylene recycle and a six-column fractionation into 1-hexene, 1-octene, 1-decene and the C4, C12-C14, C16-C18 and C20+ cuts. 200 kt/a, concept stage.",
+  "title": "Linear alpha-olefins (1-hexene, 1-octene, 1-decene) by Ni-catalysed ethylene oligomerisation",
+  "validation": {
+    "notes": "Concept PFD with closed mass balance and component balances (cheme validate, cheme process streams), a DWSIM 9.0.5 simulation with Peng-Robinson of the whole plant (converged with the ethylene recycle torn; the plant enthalpy closure shows a 1.95 MW residual at the reactor outlet mixer, a dense-phase artefact of the equation of state, D-011) and an independent balance script (scripts/lao_balance.py: Schulz-Flory shares, reaction heat). Core has not qualified Peng-Robinson for these hydrocarbons: the simulation is not validated data. The chemistry is transferred from patent and review facts (US 4,020,121 A, Keim 2013); the Schulz-Flory K, the conversion per pass, the flash conditions, the key recoveries and the catalyst and solvent make-up are ASSUMED. No open source gives a specific consumption or a plant yield, so the benchmark KPIs record no_open_reference. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

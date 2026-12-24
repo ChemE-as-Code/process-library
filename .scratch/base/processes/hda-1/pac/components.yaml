@@ -1,0 +1,47 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:ec966479da5a421c8457b263acbffb87125349725c69d2073a1f027849a27a43
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo hydrogen methane toluene benzene biphenyl
+# --fit 298.15,1100` (the `chemicals` package: ATcT/CRC formation enthalpies, CRC/Yaws
+# entropies, heat capacities fitted to thermo's TRC ideal-gas correlations, HEOS/IUPAC critical
+# constants). Normal boiling points: `chemicals` (Tb), cross-checked against the NIST WebBook.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.0159, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.138, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.112, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: biphenyl_diphenyl
+    Label: Biphenyl (diphenyl)
+    CASRegistryNumber: 92-52-4
+    MolecularFormula: C12H10
+    MolecularWeight: {value: 154.21, unit: kg/kmol}
+    NormalBoilingPoint: {value: 528.15, unit: K}

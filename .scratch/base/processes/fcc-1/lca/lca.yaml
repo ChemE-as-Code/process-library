@@ -1,0 +1,175 @@
+# Goal and scope of the fcc-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010, D-011): every exchange of the FCC
+# unit with its amount per kg of FCC gasoline from the design case of process/flowsheet.yaml. This
+# study links no background, so every purchased input carries `missing:` with the activity it
+# should connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the vacuum gas oil to refinery-distillation-1 and
+# the steam by mass; electricity, cooling water and wastewater are linked by the shared
+# lci/mappings.yaml.
+#
+# What the energy balance leaves out against the REF BREF's utility ranges is listed under
+# `cutoff:` with the size of the gap (DESIGN.md D-012): the design case fires no fuel, while the
+# BREF gives 120 to 2000 MJ/t for FCC units.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of fluid catalytic cracking of vacuum gas oil with
+  a single-stage, full-combustion regenerator at the concept stage: which inputs, co-products and
+  emissions the unit exchanges per kg of FCC gasoline, as the foreground of the library's refinery
+  chain (refinery-distillation-1 upstream; the regenerator's coke-burn CO2 is the refinery's
+  largest single CO2 source).
+functional_unit: {product: GASO, amount: 1, unit: kg, source: "1 kg of stabilised FCC gasoline (C5+) to storage, stream S24 (D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as hydrotreating-1.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Fluid catalytic cracking of Johan Sverdrup vacuum gas oil (375 to 565 degC, 1.00 wt-% S) on zeolite catalyst, 250 t/h (2.0 Mt/a): feed preheat against the fractionator pumparounds to 222 degC, riser outlet 525 degC at 1.7 barg, catalyst stripper, single-stage regenerator in full combustion at 715 degC with 2.5 mol-% O2 in the wet flue gas, catalyst-to-oil 6.9; CO-free flue gas to a waste heat boiler (HP steam exported), main fractionator with slurry steam generator, wet gas compressor and gas plant; yields of an open worked example of the Gary et al. correlations at 72 vol% conversion"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# D-010: gasoline, C3/C4 cut, dry gas, light and heavy cycle oil are co-produced fuels and fuel
+# blendstocks, and the exported steam is an exported utility: energy content is the physical
+# relationship (hierarchy step 2; docs/system-model.md section 2 allocates exported steam by
+# energy or exergy, never by credit; ADR 0042), as the library's other refining entries and
+# propylene-pdh-1's steam. lci/mappings.yaml holds the curated rule (physical-energy).
+allocation:
+  method: energy
+  coproducts: [GASO, LPG, DG, LCO, HCO, STX]
+  source: "DESIGN.md D-010: energy (LHV) allocation between the co-produced fuels and the exported steam, the library's rule for refinery products and exported steam (docs/system-model.md section 2, step 2; ADR 0042)"
+  properties:
+    GASO: {energy: 44300, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: motor gasoline 44.3 TJ/Gg, as the Tier 1 dataset (the surrogates of S24 give 43.5 MJ/kg from thermo 0.6.1 formation enthalpies, a check, D-010)"}
+    LPG: {energy: 47300, source: "IPCC (2006) Table 1.2: liquefied petroleum gases 47.3 TJ/Gg (S23 gives 45.6 MJ/kg, D-010)"}
+    DG: {energy: 49500, source: "IPCC (2006) Table 1.2: refinery gas 49.5 TJ/Gg (S22 with its H2S gives 47.0 MJ/kg, D-010)"}
+    LCO: {energy: 43000, source: "IPCC (2006) Table 1.2: gas/diesel oil 43.0 TJ/Gg, ASSUMED match (S25 gives 41.0 MJ/kg, D-010)"}
+    HCO: {energy: 40400, source: "IPCC (2006) Table 1.2: residual fuel oil 40.4 TJ/Gg, ASSUMED match (S26 gives 39.5 MJ/kg, D-010)"}
+    STX: {energy: 3600, source: "the heat the exported steam carries, kJ per kWh counted (D-010), as propylene-pdh-1"}
+flows:
+  # --- raw materials
+  - key: feed:VGO
+    missing: "linked in the Atlas LCI to refinery-distillation-1, vacuum gas oil of its vacuum unit (lca/mappings.yaml); connect to: untreated vacuum gas oil (375 to 565 degC), per kg"
+    source: "flowsheet stream S1, 250 t/h of the Johan Sverdrup vacuum distillate (D-002, D-003)"
+  - key: feed:STM
+    missing: "linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure (1000 kPa(a)), at the refinery, per kg"
+    source: "flowsheet streams S4 (dispersion), S6 (catalyst stripping) and S13 (fractionator side strippers), 60 kg/t of feed (D-006)"
+  - {key: feed:AIR, free: true, source: "regeneration air, stream S9: taken from nature without burden"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 (charge pump), P2 (main air blower), P3 (wet gas compressor), P4 (air cooler fans and other pumps), D-008"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q9 and Q10 (product coolers), Q11 (wet gas compressor coolers), Q12 (gas plant condensers and coolers), D-008"
+  - {key: product:AMB, free: true, source: "heat rejected to air by the overhead condenser (Q8) and the top pumparound air coolers (Q13), and the vessels' heat losses (Q3, Q4); the fan power is in P4 (D-008)"}
+  # product:GASO, product:LPG, product:DG, product:LCO, product:HCO and product:STX are the
+  # co-products (allocation above, D-010)
+  # --- wastes
+  - key: product:SW
+    treatment: {kind: waste, route: "sour water (condensed dispersion, stripping and side-stripper steam) to the refinery's sour water stripper and wastewater treatment"}
+    missing: "linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg"
+    source: "flowsheet stream S19, 60 kg/t of feed, inside the REF BREF's 60 to 90 l/t (SRC-1 3.5.2.2, D-007)"
+  # --- emissions to air (regenerator stack)
+  - {key: product:STACK, emission: true, source: "regenerator flue gas S12 after the waste heat boiler, to atmosphere (D-005)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the coke burnt completely, stream S12 (D-005): fossil carbon of the feed laid down on the catalyst"
+  - key: emission:SO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "the coke's sulfur (5 % of the feed sulfur, SRC-1 3.5.2.1) burnt to SO2, stream S12 (D-005); no SOx additive or scrubber"
+  - {key: emission:H2O, free: true, source: "water vapour of the coke burn"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the regeneration air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the regeneration air"}
+  - {key: emission:AR, free: true, source: "argon of the regeneration air"}
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "regenerator NOx as NO2 (emission_estimates regenerator-factors, D-011)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "regenerator CO of a full-combustion unit (emission_estimates regenerator-factors, D-011)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "CH4 of the coke burn (emission_estimates coke-burn-ghg, D-011)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O of the coke burn (emission_estimates coke-burn-ghg, D-011)"}
+  # template components of the flue gas, zero in the flowsheet: the coke and its sulfur burn
+  # completely and the stripper keeps the hydrocarbons off the catalyst. Unburnt hydrocarbons would
+  # be emissions, not burden-free; the coke and its sulfur are declared zeros (lci/mappings.yaml
+  # pass_through), unburnt coke would leave with the fines (D-005, D-011).
+  - {key: emission:COKE, free: true, source: "zero in the flowsheet (template component): the coke burns completely; unburnt coke leaves as part of the fines (emission exclusion regenerator-fines)"}
+  - {key: emission:SCK, free: true, source: "zero in the flowsheet (template component): the coke's sulfur burns to SO2"}
+  - {key: emission:H2S, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in the flowsheet (template component): nothing is released"}
+  - {key: emission:H2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in the flowsheet (template component): nothing is released"}
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C3H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C3H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:IC4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:NC4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C4H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C6H12, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:IC8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:TOL, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:THI, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:MN, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:DB, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:BT, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:PYR, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C20, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:DBT, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:C24, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:PHP, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:ODB, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:DN, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+  - {key: emission:BNT, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet (template component); an unburnt hydrocarbon, not burden-free"}
+emission_estimates:
+  - id: regenerator-factors
+    title: Regenerator NOx and CO per t of fresh feed
+    method: combustion
+    equipment: [R-201, E-201]
+    stream: S1
+    add: true
+    cas: {NOx: "10102-44-0", CO: "630-08-0"}
+    source: "D-011: REF BREF (2015, SRC-1) section 3.5.2.1, per t of fresh feed (the activity is S1); midpoints are our choice, as the Tier 1 entry took them"
+    factors:
+      NOx: {value: 0.2809, unit: kg/t, source: "Table 3.34: 0.107 to 0.416 kg NOx (as NO2) per m3 of fresh feed, with and without abatement; midpoint 0.2615 kg/m3 over the feed's 931 kg/m3 (SRC-2), D-011"}
+      CO: {value: 0.255, unit: kg/t, source: "Table 3.36: two example units, 0.43 and 0.08 kg/t (yearly averages), midpoint; their combustion mode is not stated, read as full combustion (ASSUMED, D-011). Its carbon (0.11 kg/t) is also in the CO2 of S12, an overlap of 0.2 %"}
+  - id: coke-burn-ghg
+    title: CH4 and N2O of the coke burn per t of fresh feed
+    method: combustion
+    equipment: [R-201]
+    stream: S1
+    add: true
+    cas: {CH4: "74-82-8", N2O: "10024-97-2"}
+    source: "D-011: IPCC (2006) Guidelines, Vol. 2, chapter 2, Table 2.2 (energy industries), petroleum coke, which includes catalyst coke (Vol. 2, Table 1.1), per TJ of coke burnt: 48.95 kg coke per t of feed x 39 MJ/kg (SRC-1 Table 3.54 midpoint) = 1.909 GJ/t"
+    factors:
+      CH4: {value: 0.00573, unit: kg/t, source: "3 kg CH4/TJ x 1.909 GJ/t (D-011)"}
+      N2O: {value: 0.00115, unit: kg/t, source: "0.6 kg N2O/TJ x 1.909 GJ/t (D-011); a platinum CO promoter can raise N2O (SRC-1 2.5), so this may be low"}
+emission_exclusions:
+  - {id: regenerator-fines, method: combustion, reason: "Catalyst fines (particulates) of the regenerator: 0.040 kg/t of feed, the average of 20 European FCC units in REF BREF Table 3.37 (range 0.015 to 0.100 kg/t), 80 t/a here. No flow identity is chosen: the BREF says almost 90 % by weight are below 10 um, which fixes no PM2.5 or PM10 split, so the fines stay a gap with their size stated, as in the Tier 1 entry (D-011)."}
+  - {id: regenerator-trace-emissions, method: combustion, reason: "Hydrocarbons, aldehydes and NH3 of the regenerator (REF BREF Table 3.34 gives factors per m3 of feed but not for a full-combustion unit with these controls), SO3 apart from SO2, and the metals (Ni, V, Sb), dioxins and PAH of the fines (Tables 3.38 and 3.39 give examples, no rate per t) are not quantified (D-011)."}
+  - {id: fugitive-hydrocarbons-h2s, method: equipment-leaks, reason: "No P&ID yet: fugitive hydrocarbons and H2S from flanges, seals, valves, the gas plant and storage are not estimated (D-011)."}
+  - {id: sour-water-contaminants, method: effluent, reason: "Phenols, cyanides, sulfides, NH3 and oil of the sour water (REF BREF Table 3.40 gives concentrations only); the sour water stripper is outside the boundary (D-011)."}
+  - {id: relief-and-flare, method: non-routine, reason: "Pressure relief, depressuring and flaring at start-up, shutdown and upsets are not modelled at the concept stage (D-011)."}
+consumables:
+  - id: fcc-catalyst
+    title: "Equilibrium FCC catalyst make-up (rare-earth exchanged Y zeolite in an alumina and clay matrix)"
+    unit: t
+    per_year: 2900
+    catalyst: true
+    missing: "no background linked yet; connect to: FCC catalyst manufacture (zeolite Y, rare earths, alumina, kaolin), per kg"
+    source: "D-011: REF BREF (2015) Table 3.33 (SRC-1): catalyst make-up 0.4 to 2.5 kg/t for FCC units, midpoint 1.45 kg/t (our choice, as the Tier 1 entry) x 2.0 Mt/a = 2900 t/a"
+    disposal: {kind: waste, route: "spent (equilibrium) catalyst withdrawn and the fines from the flue gas filter or ESP, to landfill or cement kilns (REF BREF 3.5.3)", missing: "not mapped: disposal of spent FCC catalyst, per kg", source: "D-011: ASSUMED equal to the make-up less the fines emitted (0.04 kg/t)"}
+cutoff:
+  - {id: fired-fuel, title: "Fuel of a fired feed heater, the regenerator's start-up air heater and supplementary firing", unit: kWh, per_year: 0, reason: "the design case closes the heat balance with the coke alone and the feed preheat from the fractionator (222 degC), so it fires no fuel; the REF BREF gives 120 to 2000 MJ/t of fuel for FCC units (Table 3.33), the low end (120 MJ/t, 33 kWh/t) not counted here; start-up air heating and torch oil are not modelled", source: "D-006, D-012"}
+  - {id: amine-and-gas-treating, title: "Amine treating of the dry gas and the C3/C4 cut, caustic or Merox treating of the LPG and gasoline", unit: kWh, per_year: 0, reason: "the H2S stays in the dry gas to the refinery's amine unit (outside); its regeneration steam and the treating chemicals are not counted", source: "D-007, D-012"}
+  - {id: flue-gas-cleaning, title: "Third-stage separator or ESP for the fines, and any deNOx or SOx scrubbing", unit: kWh, per_year: 0, reason: "not modelled: their power and reagents are not counted; the emission factors of the REF BREF include units with and without abatement", source: "D-009, D-012"}
+  - {id: other-steam, title: "Steam for tracing, the regenerator's aeration and purge, the slurry settler and the sour water stripper", unit: kg, per_year: 0, reason: "not modelled: the model's 60 kg/t (dispersion, stripping, side strippers) is the midpoint of the REF BREF's 30 to 90 kg/t of steam consumed (Table 3.33), which the BREF does not split", source: "D-006, D-012"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 25 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products, as the Tier 1 dataset
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU refinery FCC unit, not a site; utilities and regenerator emissions compared with the REF BREF data collection, yields from a US textbook correlation example"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), Tier 1 to Tier 2 upgrade of fcc-1, unreviewed"

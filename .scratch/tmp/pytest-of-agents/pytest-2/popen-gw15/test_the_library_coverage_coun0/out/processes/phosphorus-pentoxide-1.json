@@ -1,0 +1,519 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "5 kt/a phosphorus pentoxide powder (625 kg/h), ASSUMED: no open plant capacity read",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "phosphorus-pentoxide-by-combustion-of-white-phosphorus-in-dried-air-5-kt-a-concept",
+      "expression": "feed:POWER / product:P2O5P",
+      "family": "inorganic-chemicals",
+      "kpi": "p2o5-specific-electricity",
+      "no_open_reference": "No open source with a plant's electricity use per kg of phosphorus pentoxide found (searched 2026-12-24: Google Patents US 4,219,533 A, US 4,379,131 A, US 4,525,329 A and US 4,603,039 A read, which give the pressure of the air but no power; US EPA AP-42 section 8.9; web search for consumption per tonne, in English and Chinese). The dataset's value is the calculated power of its air compressor (ASSUMED 600 kPa(a) and efficiencies) and acid pump.",
+      "per": "product:P2O5P",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per kg of phosphorus pentoxide powder",
+      "unit": "kWh/kg",
+      "value": 0.25536
+    },
+    {
+      "dataset": "phosphorus-pentoxide-by-combustion-of-white-phosphorus-in-dried-air-5-kt-a-concept",
+      "expression": "feed:P4F / product:P2O5P",
+      "family": "inorganic-chemicals",
+      "kpi": "p2o5-specific-phosphorus",
+      "per": "product:P2O5P",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "combustion in dry air or air enriched to about 40 vol% O2, condensation chamber with cooled walls",
+          "year": 1980
+        },
+        "id": "us4219533-powder-yield",
+        "note": "Calculated from the patent's yields: the stoichiometric 0.4364 kg/kg over 0.94 and over 0.90. A patent, not plant statistics, and not an independent check: the dataset takes its yield (91 %) from this patent's example (phosphorus-pentoxide-1 DESIGN.md D-006).",
+        "range": [
+          0.464,
+          0.485
+        ],
+        "source": {
+          "accessed": "2026-12-24",
+          "citation": "Hoechst AG (1980) US 4,219,533 A, Apparatus for the production of hexagonal phosphorus pentoxide: at least 90 % of the phosphorus collected as powder with air, more than 94 % with enriched air",
+          "kind": "other",
+          "url": "https://patents.google.com/patent/US4219533A/en"
+        }
+      },
+      "status": "inside",
+      "title": "White phosphorus consumption per kg of phosphorus pentoxide powder",
+      "unit": "kg/kg",
+      "value": 0.479592
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phosphorus",
+        "grade": null,
+        "inventory_key": "feed:P4F",
+        "note": "Liquid white phosphorus (P4), 0.480 kg/kg powder before allocation; the furnace is outside the boundary",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRF",
+        "note": "Ambient air, 3.64 kg/kg powder, of it 2.90 kg/kg dried to the burner",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": "demineralised",
+        "inventory_key": "feed:WATER",
+        "note": "Demineralised water to the scrubber, 0.184 kg/kg powder; two thirds leave as vapour in the vent",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "phosphorus-pentoxide",
+        "grade": null,
+        "inventory_key": "product:P2O5P",
+        "note": "Phosphorus pentoxide powder, taken as pure P4O10; 1 kg of P4O10 is 1 kg of P2O5",
+        "role": "main-product"
+      },
+      {
+        "chemical": "phosphoric-acid",
+        "grade": "thermal-85",
+        "inventory_key": "product:ACID",
+        "note": "Phosphoric acid 85 wt% from the tail-gas scrubber, 0.160 kg/kg powder, counted by mass of the solution",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:COND",
+        "note": "Compressor condensate, 0.022 kg/kg powder",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.255 kWh/kg powder: air compressor and acid pump",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "3.44 kWh/kg powder removed, 25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Ambient air is compressed, freed of water and dried to a dew point of -40 C. Liquid white\nphosphorus (75 C) burns in it completely in a chamber with water-cooled walls; the air rate leaves\n2 % oxygen in the burnt gas. The gas leaves the chamber at 900 C, is cooled to 400 C and is then\ncooled suddenly in a condensation chamber, where 91 % of the phosphorus deposits as loose\nphosphorus pentoxide. These figures are those of one example of US 4,219,533 A.\n\nThe rest leaves as fume with the tail gas and is hydrated in circulating phosphoric acid, which\ngives 0.16 kg of 85 wt% acid per kg of powder. A glass fibre mist eliminator holds the vent at\n0.35 kg of acid mist per t of P2O5 (US EPA AP-42). Of the phosphorus fed, 91.00 % leaves in the\npowder, 8.97 % in the acid and 0.03 % in the vent.\n\nThe reaction heat (2904 kJ per mol of P4 to the vapour) goes to cooling water. Raising steam from\nthe chamber walls is described as a variant, not built (DESIGN.md D-009). Thermal phosphoric acid\nand polyphosphoric acid as main products, and the phosphorus furnace, are not in this entry.\n\nHazards: white phosphorus ignites in air by itself; the powder reacts violently with water; the\nfume and the acid mist are corrosive. No HAZOP at the concept stage.\n",
+  "design_basis": {
+    "assumptions": [
+      "Capacity 5 kt/a, 8000 h/a (D-002).",
+      "2.0 % O2 in the burnt gas, 900 C at the chamber outlet and 91 % of the phosphorus collected as powder, all of one patent example (D-004 to D-006).",
+      "Air dried to a dew point of -40 C in a heatless dryer (D-003).",
+      "All of the reaction heat is rejected to cooling water; steam raising is a variant (D-009).",
+      "Not in this entry: thermal phosphoric acid and polyphosphoric acid as main products (D-001)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Phosphorus pentoxide powder, 5 kt/a, by burning liquid white phosphorus in dried air, condensing the vapour on cooled walls and scrubbing the tail gas with phosphoric acid; concept (issue ChemE-as-Code/process-library#1454)",
+    "name": "Phosphorus pentoxide",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "atmospheric"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "compression",
+      "adsorption",
+      "reaction",
+      "condensation",
+      "absorption"
+    ]
+  },
+  "families": [
+    "inorganic-chemicals"
+  ],
+  "gap_count": 1,
+  "gates": null,
+  "id": "phosphorus-pentoxide-1",
+  "issues": null,
+  "keywords": [
+    "phosphorus pentoxide",
+    "phosphorus(V) oxide",
+    "P2O5",
+    "P4O10",
+    "white phosphorus",
+    "phosphorus combustion",
+    "desublimation",
+    "phosphoric acid"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "phosphorus-pentoxide",
+      "grade": null,
+      "label": "1 kg phosphorus pentoxide (phosphorus(V) oxide)",
+      "product": "P2O5P",
+      "product_name": "Phosphorus pentoxide (phosphorus(V) oxide)",
+      "product_title": "Phosphorus pentoxide powder to packing",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of phosphorus pentoxide powder made by burning white phosphorus in dried air, at the concept stage: the foreground exchanges per kg of powder at the plant gate with their provenance, ready to be linked to white phosphorus, demineralised water and the site utilities. Yield, off-gas oxygen and temperatures come from one patent example; the capacity, the air drying and the scrubber are ASSUMED (D-002 to D-008).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:P4F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.436429,
+        "title": "White phosphorus, liquid (boundary feed; the furnace is outside)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.31235,
+        "title": "Ambient air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WATER",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.167048,
+        "title": "Demineralised water to the scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.232378,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:P2O5P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "Phosphorus pentoxide powder to packing",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ACID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.160204,
+        "title": "Phosphoric acid 85 wt% from the scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.18567,
+        "title": "Vent gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PURGE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.654772,
+        "title": "Dryer purge air to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:COND",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0196069,
+        "title": "Compressor condensate to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.12661,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.033841,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.111121,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H3PO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00035,
+        "title": "H3PO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.99333,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0470188,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:P4O10",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "P4O10 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 6,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 6,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [
+    {
+      "dataset": "phosphorus-pentoxide-by-combustion-of-white-phosphorus-in-dried-air-5-kt-a-concept",
+      "key": "emission:P4O10",
+      "link": "biosphere",
+      "type": "emission"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "d25bd857ddafd70d3fc4572e6a4a7999b5e87f30"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library#1454: [candidate] Thermal phosphoric acid, phosphorus pentoxide and polyphosphoric acid",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1454"
+    },
+    {
+      "title": "Hoechst AG (1980) US 4,219,533 A, Apparatus for the production of hexagonal phosphorus pentoxide: water-cooled chamber, gas cooler, condensation chamber; Example with 170 kg/h of phosphorus, 2.0 % O2 in the gas and 91 % yield",
+      "url": "https://patents.google.com/patent/US4219533A/en"
+    },
+    {
+      "title": "Hoechst AG (1983) US 4,379,131 A, Production of phosphorus pentoxide with utilization of reaction heat: air dried to 0.01 to 5 g water per m3; Example 1 with 4 GJ/h from 170 kg/h of phosphorus",
+      "url": "https://patents.google.com/patent/US4379131A/en"
+    },
+    {
+      "title": "Hoechst AG (1985) US 4,525,329 A, Process and apparatus for making phosphorus pentoxide with utilization of reaction heat: 1 to 40 % excess air, chamber at 1.5 bar, quantitative conversion, steam at 80 bar from the walls",
+      "url": "https://patents.google.com/patent/US4525329A/en"
+    },
+    {
+      "title": "Hoechst AG (1986) US 4,603,039 A, Process for making phosphorus pentoxide and optionally phosphoric acid with utilization of the reaction heat: oxide absorbed quantitatively in circulated 87 to 89 % acid",
+      "url": "https://patents.google.com/patent/US4603039A/en"
+    },
+    {
+      "title": "US EPA (1995) AP-42, Compilation of Air Pollutant Emission Factors, section 8.9 Phosphoric Acid: Table 8.9-3, thermal process mist factors by control device (rating E)",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.9_phosphoric_acid.pdf"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: tetraphosphorus decaoxide, phosphorus, phosphoric acid, nitrogen, oxygen; enthalpies of Chase (1998), NIST-JANAF Thermochemical Tables, 4th ed.",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C16752606"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/phosphorus-pentoxide-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Liquid white phosphorus burns in dried air to phosphorus pentoxide vapour, which condenses on cooled walls as a powder; phosphoric acid scrubs the tail gas and leaves as an 85 wt% co-product. Concept from open patents and NIST-JANAF data; balances by script; preliminary LCI.",
+  "title": "Phosphorus pentoxide by combustion of white phosphorus in dried air (5 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD balanced by scripts/balance.py (mass, elements and energy close to rounding; values checked against the flowsheet in CI, ADR 0027). Not simulated: no core property package covers phosphorus pentoxide or phosphoric acid. Collection yield, off-gas oxygen, chamber temperature and off-gas temperature come from one patent example of 170 kg/h of phosphorus. ASSUMED: capacity, air drying, pressures behind the burner, acid strength and scrubber data, pure phosphorus and pure product. The acid mist factor is AP-42's for thermal acid plants (rating E). Preliminary gate-to-gate LCI, allocation by P2O5 content (0.910 / 0.090) with its deviation stated. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

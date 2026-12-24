@@ -1,0 +1,413 @@
+                                                                                
+ Usage: cheme [OPTIONS] COMMAND [ARGS]...                                       
+                                                                                
+ Plant design as code: validate, format, render and diff a plant repository.    
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --version        <bool>  Print the cheme-as-code and pyDEXPI versions and    │
+│                          the interpreter, and exit.                          │
+│ --help           <bool>  Show this message and exit.                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────╮
+│ init           Create a plant repository from the template (folders,         │
+│                schemas, skills, CI).                                         │
+│ validate       Validate every P&ID and list, and the lists against the       │
+│                P&IDs.                                                        │
+│ fmt            Write P&IDs in canonical form: readable ids on every object,  │
+│                DEXPI 2.0.1, stable order.                                    │
+│                Generated BFD/PFD sheets are left as cheme process build      │
+│                wrote them.                                                   │
+│ render         Render P&IDs to SVG or PNG:                                   │
+│                build/<sheet>(@<rev>)(_crop-X0-Y0-X1-Y1)(_inline).svg|png.    │
+│ diff           Compare P&IDs between two git revisions; write an HTML report │
+│                with changes highlighted.                                     │
+│ show           Where an object is: its block, owner, drawing, references and │
+│                what references it.                                           │
+│ check          Run the engineering-step gates in checks/checks.yaml (--write │
+│                signs off a stage).                                           │
+│ status         Where the repository stands: sheets, findings by sheet,       │
+│                gates, sign-offs, review findings.                            │
+│ impact         Artifacts whose sources changed since they were reviewed or   │
+│                generated: review needed.                                     │
+│ maturity       Which calculation maturity level the evidence supports,       │
+│                requirement by requirement.                                   │
+│ issues         The plant's issues (plant.yaml issues:) as engineering items: │
+│                actions, holds, technical                                     │
+│                queries and design changes, by the gate they must close       │
+│                before. Exits 2 when they cannot be                           │
+│                read (no GitHub token or network).                            │
+│ cause-effect   Write the cause-and-effect matrix of                          │
+│                control/cause-effect.yaml (HTML and CSV).                     │
+│ serve          Serve the repository read-only as a JSON API (and the viewer, │
+│                with --ui).                                                   │
+│ export-static  Write the viewer's API as static files: a read-only snapshot  │
+│                the viewer opens without a                                    │
+│                server (manifest.json + data/).                               │
+│ git-setup      Show P&IDs as review text in git diffs, and check them before │
+│                each commit.                                                  │
+│ schema         Print the JSON Schema of a YAML file kind, or list the kinds. │
+│ migrate        Bring the YAML inputs to the schema versions this             │
+│                cheme-as-code reads: a file without                           │
+│                `schema:` gets `schema: cheme/<kind>/v1` as its first key,    │
+│                its comments kept, and a v1 LCI                               │
+│                dataset in lca/datasets/ (`schema: cheme/lca/v1`) gets        │
+│                `schema: cheme/lci_dataset/v2`.                               │
+│                Exits 1 when --check finds a file to change or a file cannot  │
+│                be migrated.                                                  │
+│ copy           Duplicate an object with its parts and drawing, renaming      │
+│                every id (e.g. a spare pump).                                 │
+│ fragment       Print a ready-to-paste XML fragment (conceptual part and      │
+│                drawing part).                                                │
+│ run            Run a Python script in cheme-as-code's interpreter, where     │
+│                pyDEXPI and chemeascode import.                               │
+│ regen          Rebuild generated sheets: frame -> cheme run SCRIPT FILE ->   │
+│                fmt.                                                          │
+│ move           Move an object's drawing: symbol, node positions, labels;     │
+│                attached lines follow.                                        │
+│ rename         Rename an id and every reference to it, or a tag and the      │
+│                labels that show it.                                          │
+│ set            Set data values of an object (typed as DEXPI defines them)    │
+│                and the labels showing them.                                  │
+│ sheet          Start a P&ID sheet with a real title block, or change its     │
+│                title block.                                                  │
+│ process        Process design: BFD and PFD generated from                    │
+│                process/materials.yaml and process/flowsheet.yaml.            │
+│ layout         3D layout: the plant model generated from layout/*.yaml, the  │
+│                lists and the P&IDs.                                          │
+│ assess         Assessment: the material take-off of the 3D model, the        │
+│                estimates, the LCA and the TEA.                               │
+│ datasheets     Equipment datasheets: drafts, calculated sizes and            │
+│                dimensions, outline drawings.                                 │
+│ skills         The bundled skills installed in .claude/skills/: status and   │
+│                safe updates.                                                 │
+│ chemistry      Chemistry: component properties from databases and            │
+│                correlations.                                                 │
+│ control        Control: the loop register, operating sequences, narrative    │
+│                and control philosophy.                                       │
+│ safety         Safety: HAZOP studies and their risk matrix.                  │
+│ experiments    Experiments: kinetic data, rate laws fitted to them, data     │
+│                sampled from a mechanism, measured electrochemical series.    │
+│ data           Optional datasets: fetch them into the user data directory.   │
+│ runs           Run records: one folder per design session in runs/ (start,   │
+│                record, list).                                                │
+│ pid            P&ID files in other notations than DEXPI XML.                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+                                                                                
+ Usage: cheme assess lca [OPTIONS]                                              
+                                                                                
+ The LCA of the plant's operation per functional unit (Markdown by default):    
+ the flowsheet's feeds and products in the case of lca/lca.yaml, shared between 
+ the co-products, characterised with lca/factors.yaml (and the open profiles it 
+ includes) or a Brightway project. --inventory and --dataset alone need         
+ neither: the foreground is exported without a background database or           
+ credentials. Every exchange without a burden is a gap, never 0.                
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --csv              <bool>  The impacts as CSV, one row per contributor.      │
+│ --inventory        <bool>  The foreground inventory as CSV.                  │
+│ --dataset          <bool>  The unallocated LCI dataset (kind lci_dataset) as │
+│                            YAML.                                             │
+│ --coverage         <bool>  How far the result can be read: the               │
+│                            classification and its reasons, the gaps          │
+│                            (exchanges without a burden), the sources, the    │
+│                            limitations, the data quality rating (TfS DQR,    │
+│                            PEF-style indicators, primary data share) and the │
+│                            water balance. Writes nothing.                    │
+│ --balance          <bool>  The mass, element (C, H, O, N, S, Cl, ...) and    │
+│                            carbon-by-origin balance of the plant's LCI       │
+│                            dataset and its energy closure: in, out and       │
+│                            residual per quantity (kg per hour and %), the    │
+│                            tolerance, and the exchanges excluded with their  │
+│                            reasons (with --json: as JSON). Needs no factors  │
+│                            or background. Writes nothing.                    │
+│ --json             <bool>  Inventory, impacts, findings and provenance as    │
+│                            JSON.                                             │
+│ --write            <bool>  Write lca/inventory.csv, results.csv, results.md, │
+│                            gaps.csv, the unallocated LCI dataset             │
+│                            lca/dataset.yaml and the run manifest             │
+│                            lca/manifest.json.                                │
+│ --check            <bool>  Exit 1 when one of the lca/ outputs is not        │
+│                            current.                                          │
+│ --pact             <path>  Write the product carbon footprint as a WBCSD     │
+│                            PACT (Pathfinder) v2 ProductFootprint JSON to     │
+│                            this file (needs carbon_accounting with pact: in  │
+│                            lca/lca.yaml).                                    │
+│ --strict           <bool>  Exit 1 when an exchange of the baseline or a      │
+│                            scenario rests on an unpublished factor: an       │
+│                            example factor, one ASSUMED, PROXY or ESTIMATE,   │
+│                            or a gap (each named as the error                 │
+│                            cheme.lca-factor-status, with its factor status). │
+│ --case             <str>   With --dataset, --write, --check or --balance     │
+│                            only: the unallocated LCI dataset of this         │
+│                            flowsheet case instead of lca/lca.yaml's, its id, │
+│                            title and uuid naming the case; --write writes it │
+│                            to lca/datasets/<dataset id>-<case>.yaml, --check │
+│                            exits 1 when that file is stale, --balance (with  │
+│                            or without --json) balances it. The case          │
+│                            lca/lca.yaml studies is the same as no --case.    │
+│ --help             <bool>  Show this message and exit.                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+                                                                                
+ Usage: cheme process [OPTIONS] COMMAND [ARGS]...                               
+                                                                                
+ Process design: BFD and PFD generated from process/materials.yaml and          
+ process/flowsheet.yaml.                                                        
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --help        <bool>  Show this message and exit.                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────╮
+│ build                    Generate the BFD and PFD sheets (DEXPI 2.0.1        │
+│                          ProcessModels with a drawing).                      │
+│ activated-sludge-review  Review HRT, TSS SRT and secondary clarifier loading │
+│                          in a snapshot.                                      │
+│ streams                  The stream table (value, unit, provenance per       │
+│                          property) and the block balances.                   │
+│ reactors                 Each reactor: model, extents, heats of reaction, ln │
+│                          K and ln(Q/K) at the outlet, and the                │
+│                          duty H(out) - H(in) on the elements basis (ideal    │
+│                          gas); a batch's or conversion step's                │
+│                          year-average duty from its model and its energy     │
+│                          stream (ADR 0059).                                  │
+│ crystallizers            Each crystallizer, filter or centrifuge and dryer   │
+│                          (crystallizer:, solid_separation:,                  │
+│                          dryer:): its basis (solubility-equilibrium,         │
+│                          imposed-yield, solid-split or residual-moisture),   │
+│                          crystals, recovery, the outlets as dry solid and    │
+│                          liquid, the balances and the duty (a dryer:         │
+│                          sensible, latent and vessel heat, per batch with    │
+│                          process/recipe.yaml). Exit 1 on an error            │
+│                          finding.                                            │
+│ stills                   Each batch still, solvent swap and batch column     │
+│                          (still:, still.column): its basis                   │
+│                          (rayleigh, batch-shortcut), the charge, the swap's  │
+│                          feed, the distillate cuts and the residue           │
+│                          (amounts per batch and compositions; with a column  │
+│                          each cut's purity and recovery), the                │
+│                          column's reflux, the boil-up time, the duty and the │
+│                          energy per batch (the batch from                    │
+│                          process/recipe.yaml), the still's temperatures.     │
+│                          Exit 1 on an error finding.                         │
+│ columns                  Each chromatography, ion-exchange or                │
+│                          resin-adsorption column (column:, ADR 0083): the    │
+│                          bed loaded per hour from the binding capacity and   │
+│                          load ratio, each phase's column volumes,            │
+│                          time, buffer volume and mass, the outlets with the  │
+│                          bound component's concentration, the                │
+│                          step yields, the component balance, the cycle and   │
+│                          step time and the resin used; per batch             │
+│                          (process/recipe.yaml) the bed volume and diameter   │
+│                          and the buffers. Exit 1 on an error                 │
+│                          finding.                                            │
+│ fermenter                Each aerobic fermenter (fermenter:, ADR 0082) per   │
+│                          batch: the black-box stoichiometry                  │
+│                          from the yields and maintenance closed by element   │
+│                          balance (substrate, nitrogen source, O2,            │
+│                          CO2, water), the peak and mean OUR, CER and RQ, C*  │
+│                          from Henry's law and the required kLa               │
+│                          against the declared one, the air rate and vent     │
+│                          water, the gassed P/V, the metabolic heat           │
+│                          plus agitation against the cooling, and the         │
+│                          electricity. Exit 1 on an error finding (O2         │
+│                          transfer or heat removal limits, a refused balance  │
+│                          or range).                                          │
+│ reactor-uncertainty      The spread of NODE's conversion, outlet flows and   │
+│                          temperatures from the uncertainty of                │
+│                          its reaction data, by Monte Carlo through its own   │
+│                          reactor model. Only what the model reads            │
+│                          is sampled (rate A and Ea; K with reverse:          │
+│                          equilibrium; heat_of_reaction for a liquid          │
+│                          adiabatic tank or batch; conversion for a           │
+│                          conversion reactor; for a selectivity: step, the    │
+│                          key's conversion and the selectivities from         │
+│                          selectivity.uncertainty, evaluated as propagate     │
+│                          does); other uncertainties are listed as not used,  │
+│                          with the reason. Writes nothing. Exit 2             │
+│                          when it cannot be sampled or nothing it uses is     │
+│                          uncertain.                                          │
+│ reactor-hazards          Thermal screening of each reactor: adiabatic        │
+│                          temperature rise, MTSR after a cooling              │
+│                          failure, MTT, TD24, Stoessel's criticality class    │
+│                          and, for cooled beds, the hot spot's                │
+│                          sensitivity to the coolant temperature              │
+│                          (domains/safety/reaction_hazards.py). Screening     │
+│                          values only. Exit 1 on a warning (class 3 to 5, an  │
+│                          MTSR above MTT or TD24, a sensitive                 │
+│                          bed).                                               │
+│ recipe                   The batch cycle of process/recipe.yaml: each unit's │
+│                          occupancy per batch, the cycle time                 │
+│                          (the bottleneck), the batches per year, one batch's │
+│                          timeline and the batch-size stream's                │
+│                          rate against the flowsheet's                        │
+│                          (domains/process/recipe.py). --svg writes the Gantt │
+│                          chart of                                            │
+│                          one batch. Exit 1 on a warning or error, 2 without  │
+│                          a recipe.                                           │
+│ solutions                The media, buffers and cleaning solutions of        │
+│                          process/solutions.yaml made up: kg of each          │
+│                          component (by molarity, g/L or wt%), the solvent    │
+│                          the rest of density x volume, their mass            │
+│                          and mole fractions (domains/process/solutions.py,   │
+│                          ADR 0090). Exit 1 on a warning or error,            │
+│                          2 without the file.                                 │
+│ reactor-choice           Which ideal reactor suits NODE's reactions: the     │
+│                          yield and selectivity of PRODUCT against            │
+│                          the key's conversion for a plug-flow reactor, one   │
+│                          stirred tank and --tanks tanks in series            │
+│                          (isothermal, at the inlet's temperature and         │
+│                          pressure), and the plug flow's instantaneous        │
+│                          selectivity. --svg writes the plot. Exit 2 when it  │
+│                          cannot be compared.                                 │
+│ adsorption               Each adsorber of process/adsorption.yaml: core's    │
+│                          equilibrium TSA cycle (breakthrough,                │
+│                          recoveries, regeneration heat and purge, adsorbent  │
+│                          replacement) from sourced isotherms, or             │
+│                          an external performance model's results checked     │
+│                          against its operating range; and whether            │
+│                          the split process/simulation.yaml gives the         │
+│                          simulator follows from it. An isotherm outside      │
+│                          its stated range and a calculated PSA are refused.  │
+│                          Writes nothing. Exit 1 on a warning or              │
+│                          error, 2 for an unknown case.                       │
+│ cell                     The Faraday balance of each electrochemical cell of │
+│                          process/cells.yaml: extents, products               │
+│                          per outlet, charge and element balances, electric   │
+│                          power, thermoneutral voltage, heat duty             │
+│                          (Q = P - extent dH, electricity counted once) and   │
+│                          kWh per kg of product, from the specified           │
+│                          current, current efficiency and voltage. Refuses a  │
+│                          cell without them. Writes nothing. Exit 1           │
+│                          on an error finding (a refused or inconsistent      │
+│                          cell), 2 without process/cells.yaml.                │
+│ duty                     The dynamic duties of process/duties.yaml: each     │
+│                          cell's current or power schedule                    │
+│                          against the anolyte reservoir (voltage,             │
+│                          efficiencies and WDE from the measured series or    │
+│                          the specified cell, never extrapolated), the pH,    │
+│                          inventory, product, charge, energy,                 │
+│                          dosing and bleed over time, the time to the stated  │
+│                          pH threshold and the time outside the               │
+│                          measured range. A duty a stack of                   │
+│                          process/cells.yaml names (equipment.duty) runs at   │
+│                          the                                                 │
+│                          arrangement that stack is sized at, as in cheme     │
+│                          process stack (cheme.duty-arrangement).             │
+│                          --compare ID,ID --co KG compares duties at equal    │
+│                          delivered product (the duties are named             │
+│                          there, not as IDS; --plot then draws the compared   │
+│                          transients). Writes nothing but the                 │
+│                          plots. Exit 1 on an error finding, 2 without        │
+│                          process/duties.yaml, for an unknown duty id or      │
+│                          for IDS given with --compare.                       │
+│ stack                    The stacks of the stacks: section of                │
+│                          process/cells.yaml sized for their product duty     │
+│                          at the cell's operating point (never outside its    │
+│                          measured or declared range): active area,           │
+│                          cells, cells per stack from the voltage limit,      │
+│                          stacks, stack voltage and current, DC power,        │
+│                          output and its margin, kWh per kg, the stack        │
+│                          envelope; and the skid equipment inputs from        │
+│                          the duty named, run at the sized arrangement over   │
+│                          its horizon: reservoir and tank                     │
+│                          dimensions (a dosing or bleed tank over its refill  │
+│                          or emptying interval), the recirculation            │
+│                          and dosing pumps' flows, and with the duty's        │
+│                          reservoir.size: to_horizon the reservoir volume     │
+│                          that reaches its horizon. Without --write it writes │
+│                          nothing and reports what differs from               │
+│                          the equipment list, the datasheets and              │
+│                          process/duties.yaml (cheme.stack-outdated); --write │
+│                          writes them (a reservoir volume first, then the     │
+│                          tanks from the duty at it); with --write            │
+│                          --json the report (as the files are then) carries   │
+│                          `written`, each file written with its               │
+│                          tags (or duty ids).                                 │
+│                          Exit 1 on an error finding (process/cells.yaml not  │
+│                          following its schema among them: its                │
+│                          findings are printed), 2 without process/cells.yaml │
+│                          or stacks, or for an unknown id.                    │
+│ energy                   Energy balances of blocks and steps (stream         │
+│                          enthalpies against energy streams), the             │
+│                          energy audit of the recorded simulation run, and    │
+│                          the boundary-completeness gaps (utilities,          │
+│                          waste and emission terminals not declared). Exit 1  │
+│                          on a warning or error.                              │
+│ pinch                    Whole-plant pinch targets of the case's recorded    │
+│                          simulation run                                      │
+│                          (process/simulation-run.json, from cheme process    │
+│                          simulate --fill; the simulator is not run).         │
+│ furnace                  Energy basis of the solid-reaction furnaces of      │
+│                          process/furnaces.yaml (lime calcination):           │
+│                          element balance, product and off-gas composition,   │
+│                          reaction enthalpy and the furnace energy            │
+│                          closure from condensed-phase NASA data (extra       │
+│                          `cantera`), or a labelled specific-energy           │
+│                          fallback. Exit 1 on a warning or error.             │
+│ props                    Stream properties (phase, vapour fraction, molar    │
+│                          mass, density, enthalpy, exergy) with the           │
+│                          process's property package, inside its validated    │
+│                          range only: thermo (extra `props`) or, for          │
+│                          `water-methanol-pcsaft-liquid`, feos PC-SAFT (extra │
+│                          `saft`; liquid density only).                       │
+│ propagate                Derive missing compositions and flows through steps │
+│                          their streams fully determine:                      │
+│                          pass-through steps (compressors, expanders,         │
+│                          coolers, heaters, pumps, filters), mixers,          │
+│                          splitters                                           │
+│                          (`split:` fractions per outlet port, else the mass  │
+│                          balance remainder), component                       │
+│                          separators with `recovery:` (each component's       │
+│                          fraction per outlet, ADR 0070), and recycle         │
+│                          loops torn at the flowsheet's `tears:` (Wegstein or │
+│                          substitution, `convergence:`).                      │
+│ simulate                 Run the simulator selected in                       │
+│                          process/simulation.yaml (DWSIM by default).         │
+│ phase                    Binary interaction parameter coverage and, with     │
+│                          --temperature and --pressure, a flash               │
+│                          (phase identification) through thermo (extra        │
+│                          `props`). No solids, electrolytes or                │
+│                          pseudocomponents; no application range claimed.     │
+│ extract                  Liquid-liquid extraction from                       │
+│                          process/extraction.yaml: countercurrent equilibrium │
+│                          stages                                              │
+│                          on NRTL (thermo, extra `props`) with a bundled or a │
+│                          sourced LLE system. Prints raffinate,               │
+│                          extract, solute recovery, solvent loss,             │
+│                          distribution and selectivity, closure, and whether  │
+│                          the result is inside a benchmarked range            │
+│                          (qualified). Solvent regeneration is a separate     │
+│                          unit. Writes nothing. Exit 1 when a unit is refused │
+│                          (e.g. no two-phase region), fails or                │
+│                          does not converge, 2 without the file or for an     │
+│                          unknown unit.                                       │
+│ methods                  The supported-method contract (methods.yml): per    │
+│                          thermodynamic model the selection tree              │
+│                          can recommend, whether `cheme process phase` and    │
+│                          `cheme process simulate` run it, else its           │
+│                          explicit substitute; and the coverage decisions for │
+│                          electrolytes, solids and                            │
+│                          pseudocomponents.                                   │
+│ electrolyte              Mean ionic activity coefficient, osmotic            │
+│                          coefficient, water activity and vapour              │
+│                          pressure, and relative enthalpy of a qualified      │
+│                          aqueous electrolyte system (electrolytes.yml;       │
+│                          today NaCl-H2O and HCl-H2O) through Pitzer's        │
+│                          equations in Cantera (extras `cantera`,             │
+│                          `props`).                                           │
+│ assay                    Characterise the petroleum assays of                │
+│                          process/assays.yaml into pseudocomponents           │
+│                          (Riazi-Daubert, Lee-Kesler, Lastovka-Shaw; D86      │
+│                          converted to TBP by API 3A1.1) and print            │
+│                          them with their identities and the characterisation │
+│                          fingerprint. An insufficient assay or               │
+│                          one outside the correlations' range is refused (no  │
+│                          pseudocomponents).                                  │
+│ layout                   Print the generated layout of a view; --pin writes  │
+│                          it into flowsheet.yaml layout.<view>                │
+│                          so later builds keep those positions.               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+TMPDIR=/data/agents/agent-runner/work/ChemE-as-Code__process-library/issue-1454/.scratch/tmp
+TMP=/data/agents/agent-runner/work/ChemE-as-Code__process-library/issue-1454/.scratch/tmp

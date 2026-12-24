@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Nitromethane and its three co-products by vapour-phase propane nitration, concept study for the library entry
+# nitromethane-1. Values marked ASSUMED are engineering choices of this concept study; every decision is in
+# DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Nitromethane about 98.6 wt% to storage, with its fixed co-product mix (3054 kg/h of the four nitroalkanes together)
+  product: {value: 5000, unit: t/a, provenance: assumed}               # ASSUMED (D-002): about half of the US reported aggregate volume of nitromethane, chosen, not a producer figure
+  product_kg_per_h: 625               # = 5 000 t/a / 8000 h/a; the product stream S36 carries 634.1 kg/h (98.6 wt% NM)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
+feeds:
+  - name: Nitric acid 60 wt% (boundary feed)
+    source_of_values: ASSUMED (D-003)
+    composition: "the weak acid of nitric-acid-1 as it leaves that plant (60 wt% HNO3); a concentrator in this plant (C-501, D-003) brings it, with the recovered acid, to the 70 wt% of the patent examples before the reactor"
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
+  - name: Propane (boundary feed)
+    composition: "taken as pure propane, ASSUMED (D-004); fresh make-up of the recycle loop"
+    conditions: {pressure: {value: 800, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
+  - name: Process water (make-up to the NOx absorber)
+    composition: "the concentrator's overhead water is used first; make-up 1.5 t/h (D-003)"
+products:
+  - name: Nitromethane
+    purity: "98.6 wt% (calculated, D-005); impurities nitroethane, acetaldehyde, acetone and water; own target of this study: at least 98 wt% nitromethane and at most 0.5 wt% water (ASSUMED, no producer specification used)"
+    delivery: {pressure: {value: 110, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: storage (outside the boundary)}
+  - name: Nitroethane
+    purity: "94.6 wt% (calculated, D-005); 3.3 wt% 2-nitropropane and 1.9 wt% nitromethane remain because the column cuts are ASSUMED sharp enough only for a concept"
+  - name: 2-Nitropropane
+    purity: "99.6 wt% (calculated, D-005)"
+  - name: 1-Nitropropane
+    purity: "98.9 wt% (calculated, D-005)"
+  - name: Wastewater (aqueous stripper bottoms and decanter water)
+    use: "deep-well disposal outside the boundary, the commercial practice cited (D-009); about 5 wt% acetaldehyde, formaldehyde and acetone, theoretical oxygen demand about 90 g/kg"
+  - name: Oxidiser vent gas
+    use: "to atmosphere; N2, O2, CO2, about 1 mol% NO and 0.4 mol% N2O, unabated in the base case (D-006, I-03)"
+  - name: Heater flue gas
+    use: to atmosphere (D-007)
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-007)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: all column reboilers, the acid concentrator and the strippers, note: "ASSUMED level; LP steam keeps the wall temperature near the 390-400 K bottoms of the nitroalkane columns (D-007, D-010)"}
+  - {name: Electric power, use: propane recycle compressor, propane refrigeration, absorber air compression, liquid pumps, note: ASSUMED electric drives (D-006, D-007)}
+  - {name: Fuel, use: propane heater firebox, note: "the light ends (5.8 MW, 78 % to the heater, the rest to the oxidiser); no natural gas needed (D-007)"}
+site:
+  location: ASSUMED generic site, US Gulf Coast intended for the LCI, not modelled
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Product mix of the crude nitroalkanes (nitromethane 20.9, nitroethane 5.1, 2-nitropropane 57.9, 1-nitropropane 16.1 wt%, renormalised) from the vapour-phase case of US 8,410,323 B2 (70 wt% acid, 1.28 MPa, 370 C, 2.3 s, propane:HNO3 4:1); WO2009129099A1 states about 25 wt% nitromethane for the commercial process; US 3,272,874 and CN104003885A give 4-13 wt% (D-003)."
+  - "Reactor: 4 mol propane per mol of nitric acid (70 wt% acid injected into the propane heated alone to 694 K), nitric acid converted completely per pass, outlet 643 K at 1275 kPa(a), mixture 440 K, cooled (D-004, D-007). The split of the propane molecules that react (70 % to nitroalkanes, 16 % acetone, 14 % CO2 routes; on carbon 55.8 % nitroalkanes) and of the acid nitrogen (35.8 % nitroalkanes, 60.2 % NO, 3 % N2, 1 % N2O) is ASSUMED, not kinetics; US 2,418,241 reports about 37 % to nitroalkanes and about 57 % to NO (D-004)."
+  - "Quench to 313 K at 1200 kPa(a); gas, organic and aqueous layers by ASSUMED phase fractions (D-005); propane recovery 99.8 % by partial condensation at 253 K and oil absorption with refrigeration power and stripper steam, 5 % of the inerts recycled with the propane (D-006); NO recovery 95 % to 45 wt% acid recycled via the concentrator, vent propane slip and surplus light ends burned (D-006)."
+  - "Aqueous stripper recovers 99-99.9 % of the nitroalkanes; light-ends column, nitromethane, nitroethane and 2-/1-nitropropane columns by ASSUMED component splits and reflux ratios; condenser duty equals reboiler duty (D-005, D-007)."
+  - "All flows and duties are concept estimates from scripts/nm_balance.py; no property method qualified by core covers these mixtures; accuracy not stated."
