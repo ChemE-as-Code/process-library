@@ -1,0 +1,153 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions the balance (process/flowsheet.yaml, scripts/balance.py) gives.
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering). All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: 'Raffinate-2 pump to the reactor pressure'
+    note: '20.0 t/h from 1000 to 7200 kPa(a), 89 kW (D-005).'
+  - id: eq_p102
+    TagName: P-102
+    type: CentrifugalPump
+    EquipmentDescription: 'Process water pumps (make-up and recycled water)'
+    note: '5.2 t/h to 7200 kPa(a), 13 kW (D-005).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor feed trim cooler (cooling water)'
+    note: '0.26 MW: the mixed feed from 421 K to 417 K, the inlet temperature of an adiabatic R-101; the compressed recycle gas brings the heat (D-005). A start-up heater is needed beside it (not on the PFD).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Hydration reactor: fixed bed of strongly acidic macroporous cation-exchange resin, upflow'
+    note: 'Outlet 423 K and 7000 kPa(a) (US 4 476 333, Example I); 18.4 % of the n-butenes per pass, 81 % of the calculated equilibrium; 162 kmol/h of 2-butanol, about 100 m3 of resin at that example''s 1.6 mol per litre and hour (D-004).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Effluent / crude alcohol exchanger: the effluent is liquefied by the evaporating C-101 feed'
+    note: '3.16 MW: effluent (let down to 419 K) to 378 K, C-101''s feed from 354 K to 361 K (D-005).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Effluent trim cooler (cooling water)'
+    note: '0.28 MW: effluent from 378 K to 373 K (100 degC, US 4 476 333, Example III; D-005).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Water separator with demister at 30 bar'
+    note: '373 K, 3000 kPa(a): 90 % of the effluent''s water separates, 2.2 t/h back to the reactor (US 4 476 333, Example III; D-005).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'C4 column: C4 gas overhead, dry crude 2-butanol at the bottom'
+    note: '800 kPa(a) top, 820 kPa(a) bottom; reflux 0.30 (US 4 476 333), 1.29 times the minimum, 33 theoretical stages (scripts/check_columns.py); reboiler 2.78 MW MP steam, condenser 1.49 MW cooling water (D-005).'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'Raffinate-3 condenser (cooling water)'
+    note: '1.24 MW: 10.9 t/h of C4 purge gas condensed and cooled to 313 K (D-005).'
+  - id: eq_k101
+    TagName: K-101
+    type: CentrifugalCompressor
+    EquipmentDescription: 'C4 recycle compressor'
+    note: '43.1 t/h from 800 to 7200 kPa(a), 1.27 MW at 75 % isentropic and 95 % drive efficiency, outlet 471 K (one stage as calculated; staging and the resin''s temperature limit at the mixing point open, D-005).'
+  - id: eq_e207
+    TagName: E-207
+    type: HeatExchanger
+    EquipmentDescription: 'Wash alcohol cooler (cooling water)'
+    note: '0.40 MW: crude 2-butanol from 445 K to 313 K (D-008).'
+  - id: eq_e208
+    TagName: E-208
+    type: HeatExchanger
+    EquipmentDescription: 'Wash alcohol chiller (chilled water 6 degC)'
+    note: '77 kW: crude 2-butanol from 313 K to 283 K (D-008).'
+  - id: eq_t201
+    TagName: T-201
+    type: Column
+    EquipmentDescription: 'Hydrogen absorber: cold 2-butanol washes the butanone out of the hydrogen'
+    note: '3.0 t/h of crude 2-butanol at 283 K on 0.75 t/h of gas, 8 theoretical stages (Kremser estimate), rich alcohol at 298 K; 98.4 % of the butanone recovered (D-008).'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: 'Rich alcohol pump to the dehydrogenation feed'
+    note: '3.3 t/h to 600 kPa(a), 0.8 kW (D-006).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Feed vaporiser (LP steam 450 kPa(a))'
+    note: '1.83 MW: 14.5 t/h of 2-butanol vaporised at its dew point, 402 K at 270 kPa(a) (D-006).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: 'Feed / effluent exchanger: the reactor effluent superheats the feed vapour'
+    note: '1.03 MW: feed from 402 K to 523 K, effluent from 573 K to 466 K (D-006).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: 'Feed superheater in the convection section of H-201'
+    note: '0.19 MW: feed vapour from 523 K to 543 K (D-006, D-007).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Dehydrogenation reactor: copper on silica in tubes in the radiant section of H-201'
+    note: 'Inlet 543 K and 220 kPa(a), outlet 573 K and 200 kPa(a); 85 % of the 2-butanol per pass (equilibrium 91 %), 97 % of it to butanone (both ASSUMED, D-006); 2.81 MW from the firebox.'
+  - id: eq_h201
+    TagName: H-201
+    type: Furnace
+    EquipmentDescription: 'Natural-gas heater: radiant section around R-201, convection section with E-203'
+    note: '3.47 MW fired (LHV, 250 kg/h natural gas as methane), 3 mol% O2 in the flue gas, stack at 553 K (30 K above the feed entering E-203, ASSUMED), 1.5 % casing loss (ASSUMED), efficiency 86.3 % on LHV (D-007).'
+  - id: eq_e204
+    TagName: E-204
+    type: HeatExchanger
+    EquipmentDescription: 'Effluent condenser (cooling water)'
+    note: '2.98 MW: effluent from 466 K to 313 K (D-008).'
+  - id: eq_e205
+    TagName: E-205
+    type: HeatExchanger
+    EquipmentDescription: 'Effluent chiller (chilled water 6 degC)'
+    note: '0.49 MW: effluent from 313 K to 283 K (D-008).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Flash drum: hydrogen-rich gas overhead, crude ketone at the bottom'
+    note: '283 K, 160 kPa(a); 0.75 t/h of gas to T-201, 13.8 t/h of liquid to C-201 (equilibrium split, D-008).'
+  - id: eq_e206
+    TagName: E-206
+    type: HeatExchanger
+    EquipmentDescription: 'Crude ketone preheater: the dry ketone of C-201 heats C-201''s feed'
+    note: '0.48 MW: crude ketone from 283 K to 336 K, dry ketone from 406 K to 361 K (D-009).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Dewatering column: water overhead as the pressure azeotrope, dry ketone at the bottom'
+    note: '400 kPa(a) top, 420 kPa(a) bottom; overhead vapour 1.30 times the minimum, 17 theoretical stages (scripts/check_columns.py); reboiler with C-204''s 2.88 MW LP steam, condenser with C-204''s 2.15 MW cooling water (D-009).'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Decanter of C-201 at 313 K: ketone-rich layer as reflux, water-rich layer to C-204'
+    note: 'Vent of 41 kg/h, mostly n-butenes, let down into the hydrogen co-product (D-009).'
+  - id: eq_c204
+    TagName: C-204
+    type: Column
+    EquipmentDescription: 'Water stripper: butanone stripped out of the decanter''s water-rich layer'
+    note: 'About 101 kPa(a); overhead (the atmospheric azeotrope) back to V-202, 58 kg/h of water with 0.12 wt% butanone to wastewater treatment; duty counted with C-201 (D-009).'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Butanone column: butanone overhead, 2-butanol and heavier at the bottom'
+    note: '110 kPa(a) top, 140 kPa(a) bottom; reflux 2.81, 1.30 times the minimum, 54 theoretical stages (scripts/check_columns.py); reboiler 5.20 MW LP steam, condenser 5.20 MW cooling water (D-009).'
+  - id: eq_e209
+    TagName: E-209
+    type: HeatExchanger
+    EquipmentDescription: 'Butanone product cooler (cooling water)'
+    note: '0.34 MW: butanone from 355 K to 308 K.'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: '2-Butanol recycle column: 2-butanol overhead, ether and C8 ketones at the bottom'
+    note: '500 kPa(a) top, 520 kPa(a) bottom, where 2-butanol and di-sec-butyl ether form no azeotrope; reflux 4.52, 1.30 times the minimum, 53 theoretical stages (scripts/check_columns.py); reboiler 1.58 MW MP steam at 474 K, condenser 1.46 MW cooling water (D-009).'

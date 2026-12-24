@@ -1104,6 +1104,52 @@ kpis:
           locator: "Table 1, calculated plant material balance (vent gas by-product per kg)"
           kind: other
           accessed: "2026-12-12"
+  mek-specific-n-butenes:
+    title: n-Butenes converted per kg of butanone
+    unit: kg/kg
+    no_open_reference: >-
+      No open source with a butanone plant's use of n-butenes by direct hydration found (2026-12-24;
+      searched: the hydration and dehydrogenation patents, the PBL/TNO MIDDEN report on Shell
+      Pernis). The stoichiometric floor is 0.7781 kg/kg (56.106 / 72.106), a limit, not a range of
+      real plants. The MIDDEN report's yields of butanone on 2-butanol, 85 to 98 % (its Table 6,
+      citing the US EPA 1994), are for the second step only; the dataset's 2-butanol use of 1.069
+      kg/kg (96 % of the stoichiometric yield) lies inside them (butanone-1 DESIGN.md D-001).
+  mek-specific-heater-fuel:
+    title: Fuel of the dehydrogenation heater (LHV) per kg of butanone
+    unit: kWh/kg
+    references:
+      - id: midden-pernis-2020-mek-fuel
+        range: [0.239, 0.239]
+        basis: unallocated
+        note: >-
+          One literature figure, not a range: 0.86 GJ of fuel per tonne of butanone for the
+          dehydrogenation of 2-butanol, 0.239 kWh/kg (our conversion). The report takes it from a
+          paper (Streich et al. 2016) that was not read, and does not say on which heating value.
+        conditions: {technology: "gas-phase dehydrogenation of 2-butanol in fired furnaces", region: NL, year: 2020}
+        source:
+          citation: "Block, T.J., Gamboa Palacios, S., Van Dril, A.W.N. (2020) Decarbonisation options for Large Volume Organic Chemical Production, Shell Pernis. PBL Netherlands Environmental Assessment Agency and TNO EnergieTransitie, The Hague"
+          url: https://pbl.nl/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis-4274pdf
+          locator: "Table 5, SBA dehydrogenation (MEK), fuel"
+          kind: government
+          accessed: "2026-12-24"
+  mek-specific-steam:
+    title: Steam heat per kg of butanone, hydration and dehydrogenation
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with the steam of a plant that hydrates n-butenes directly found (2026-12-24).
+      The PBL/TNO MIDDEN report on Shell Pernis (2020, Table 5) gives 12 GJ of steam per tonne of
+      2-butanol by the sulfuric acid route and 6 GJ per tonne of butanone for the dehydrogenation:
+      another hydration, whose acid reconcentration takes much of the steam, so it is not bound.
+      The dataset's 1.27 kWh/kg (4.6 GJ/t) is a concept balance and a lower bound (butanone-1
+      DESIGN.md D-012).
+  mek-specific-electricity:
+    title: Electricity per kg of butanone, hydration and dehydrogenation
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with the electricity of a plant that hydrates n-butenes directly found
+      (2026-12-24). The PBL/TNO MIDDEN report's figures (2020, Table 5) are for the sulfuric acid
+      route, which has no 70 bar C4 recycle; 92 % of the dataset's electricity is that recycle's
+      compressor (butanone-1 DESIGN.md D-005).
   ipa-specific-propylene:
     title: Propylene converted per kg of isopropanol
     unit: kg/kg
@@ -1766,6 +1812,29 @@ datasets:
           without compression (DESIGN.md D-006) and takes its chilled water from the site, whose
           chiller power is in the chilled-water background (D-009); its own electricity is pumps
           only. P8 compresses the hydrogen to 15 bar and runs its own refrigeration.
+  - process: butanone-1
+    dataset: butanone-from-c4-raffinate-2-by-hydration-to-2-butanol-and-dehydrogenation-hydrogen-co-product-90-kt-a
+    conditions: {technology: "direct hydration of the n-butenes of a raffinate-2 on acidic resin at 150 degC and 70 bar, dehydrogenation of the crude 2-butanol on copper in tubes of a natural-gas heater (stack 553 K), 543 to 573 K, 85 % per pass, 97 % to butanone (ASSUMED), hydrogen washed with 2-butanol and not compressed, three-column purification", basis: "concept balance with the hydration of US 4,476,333 A, column splits ASSUMED, duties on Peng-Robinson and modified UNIFAC (butanone-1 DESIGN.md D-004 to D-010)", region: generic, year: 2026}
+    constants:
+      ch4-lhv:
+        value: 13.897
+        unit: kWh/kg
+        provenance: calculated
+        source: "lower heating value of methane, 802.6 kJ/mol over 16.042 g/mol, from the formation enthalpies of processes/butanone-1/process/materials.yaml (chemicals 1.5.2, ATcT)"
+    kpis:
+      mek-specific-n-butenes: {expression: feed:BUC / product:MEKP, per: product:MEKP}
+      mek-specific-heater-fuel:
+        expression: feed:NG * const:ch4-lhv / product:MEKP
+        per: product:MEKP
+        reference: midden-pernis-2020-mek-fuel
+        out_of_range_reason: >-
+          0.308 kWh/kg against 0.239 (29 % above): butanone-1 puts the heat of reaction and the last
+          superheat wholly on the heater and lets the flue gas leave at 553 K without steam raising
+          or air preheat (DESIGN.md D-007); the heat of reaction alone is 0.209 kWh/kg. The report
+          does not give its furnaces' efficiency or how much of the superheat steam supplies, and it
+          counts 6 GJ of steam per tonne beside the fuel. Not tuned to the reference.
+      mek-specific-steam: {expression: (feed:LPS + feed:MPS) / product:MEKP, per: product:MEKP}
+      mek-specific-electricity: {expression: feed:POWER / product:MEKP, per: product:MEKP}
   - process: oxo-butanols-1
     dataset: n-butanol-and-isobutanol-by-low-pressure-rh-pph3-hydroformylation-aldehyde-hydrogenation-and-distillation-100-kt-a-n-butanol
     conditions: {technology: "low-pressure Rh/triphenylphosphine hydroformylation of propylene at 1.8 MPa and 368 K with gas recycle (1.5 % purge), vapour-phase Cu/ZnO hydrogenation of the mixed butyraldehydes at 0.8 MPa with a hydrogen cycle, light-ends, isobutanol and n-butanol columns; propylene with 0.5 mol% propane, syngas H2/CO about 1:1 with 1 mol% inerts; 100 kt/a of n-butanol", basis: "concept balance, the conditions of US 4 247 486 A, US 4 148 830 A and US 4 762 817 A, ASSUMED per-pass conversions, splits and purges (DESIGN.md D-004, D-005)", region: generic, year: 2026}

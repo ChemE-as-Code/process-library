@@ -1,0 +1,27 @@
+# butanone-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the raffinate's converted n-butenes to butadiene-1's raffinate-1, the steam as heat
+# delivered (kWh), the process water to deionised water, the natural gas to the shared entry by
+# mass, and the heavy ends to the cut-off exclusion energy-recovery. Electricity, cooling water,
+# chilled water and the wastewater are linked by the shared lci/mappings.yaml. The passing
+# n-butenes, the butanes and the raffinate-3 are free (outside the system by subdivision,
+# lca/lca.yaml). The hydrogen-rich gas is a co-product (energy allocation) and links to nothing
+# (ADR 0042).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BUC": {chemical: c4-raffinate-2, dataset: {path: processes/butadiene-1/lca/dataset.yaml, product: "product:RAF1"}, source: "the Atlas producer butadiene-1, raffinate-1 of butadiene extraction with NMP, kg for kg. The feed is raffinate-2, raffinate-1 after its isobutene is taken out; mtbe-1 and tert-butanol-1 return it outside their systems at the raffinate-1's burden per kg (subdivision; butadiene-1 allocates by mass), so a kg of its n-butenes carries the burden of a kg of raffinate-1 (D-012)"}
+  "feed:DMW": {use: water, source: "demineralised water of the hydration by mass: the shared entry is water, deionised (D-004)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the vaporiser E-201 and the reboilers of C-201, C-204 and C-202 (Q9, Q17, Q19), counted as the heat it delivers (kWh), D-011"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 2500 kPa(a) to the reboilers of C-101 and C-203 (Q4, Q22), counted as the heat it delivers (kWh), D-011"}
+  "product:HVY": {use: energy-recovery, source: "heavy ends burnt as liquid fuel in the site boiler: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:H2P":
+    properties_reason: >-
+      The co-product gas is 98.4 mol% H2 with n-butenes, 2-butanol and butanone vapour (66.0 wt% H2,
+      D-008), not pure hydrogen: its LHV is the study's 92 721 kJ/kg (lca/lca.yaml, computed from
+      its composition), not hydrogen's 119 950 kJ/kg, and its mass is the gas, not its hydrogen
+      content. It takes the registry grade hydrogen/2-butanol-dehydrogenation-gas.
