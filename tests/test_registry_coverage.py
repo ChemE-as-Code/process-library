@@ -148,6 +148,7 @@ NO_REGISTRY_IDENTITY = {
     "linear-alkylbenzene-1/product:AROX": "rejected aromatics to fuel: the PEP extract of C10-C13 alkylaromatics (hexylbenzene surrogate, D-009), a mixture, not one substance",
     "lng-terminal-1/feed:INVDRAW": "LNG drawn from the terminal's own tank inventory, not a supply",
     "lng-terminal-1/feed:SHIPVAP": "vapour returned from the carrier the terminal loads, not a supply",
+    "lubricants-1/consumable:filter-elements": ARTICLE,
     "maleic-anhydride-1/consumable:vpo-catalyst": CATALYST,
     "methanethiol-1/consumable:thiolation-catalyst": CATALYST,
     "methanethiol-1/consumable:h2s-catalyst": CATALYST,
