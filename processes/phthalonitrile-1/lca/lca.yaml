@@ -1,0 +1,104 @@
+# Goal and scope of the phthalonitrile-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the
+# continuous plant per kg of dried phthalonitrile from the balanced flowsheet. In the Atlas build
+# (build_lci.py) o-xylene and ammonia link to their library producers and the bought steam to the
+# shared steam-heat entry (lca/mappings.yaml), and electricity, cooling water and wastewater
+# through process.yaml's chemistry slugs. In this folder's own LCI (`cheme assess lca`) every
+# background is a gap with the activity it should connect to, never zero, and no values from
+# licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of phthalonitrile made by vapour-phase ammoxidation
+  of o-xylene in a fluidised bed (aqueous quench, filtration, drying, phosphate ammonia recovery,
+  o-tolunitrile return, thermal oxidation of the tail gas) at the concept stage: which raw
+  materials, utilities, wastes and emissions the plant exchanges per kg of product, as the
+  foreground for a later cradle-to-gate study.
+functional_unit: {product: PNP, amount: 1, unit: kg, source: "1 kg of the dried phthalonitrile crystals (modelled 98.3 wt%, phthalimide 1.5 wt%, water 0.2 wt%) at the plant gate to storage, stream S15 (D-002, D-011)"}
+# cradle-to-gate keeps the purchased inputs open gaps instead of free (as acrylonitrile-1 does).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Fluid-bed ammoxidation of o-xylene with ammonia and air over vanadium-antimony oxide on alumina at 743 K and 160 kPa(a) (o-xylene/ammonia/oxygen 1/25.8/5.0 mol, 79.6 mol% phthalonitrile per pass, o-tolunitrile returned), reaction, effluent and oxidiser heat to steam used in the plant, aqueous quench, drum filter, contact dryer, ammonium phosphate absorber and stripper for the unconverted ammonia, tail-gas chilling, thermal oxidiser with waste-heat boiler; 1.25 t/h phthalonitrile"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation: {method: none, source: "D-011: one product; no co-product and no exported steam"}
+flows:
+  # raw materials
+  - key: feed:OXF
+    missing: "linked to the o-xylene co-product of processes/p-xylene-1 (lca/mappings.yaml), 99.3 wt%, taken as pure here"
+    source: "flowsheet stream S1 (D-003)"
+  - key: feed:AMMF
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): liquid ammonia"
+    source: "flowsheet stream S4, the make-up of the ammonia loop (D-003, D-006)"
+  - {key: feed:AIR, free: true, source: "ambient air, the oxidant of the reactor (stream S6): a resource taken from nature without burden"}
+  - {key: feed:CAIR, free: true, source: "ambient combustion air of the thermal oxidiser (stream S30)"}
+  - key: feed:NG
+    missing: "not mapped yet (D-011); connect to: natural gas at the site, high pressure, burnt as support fuel in the thermal oxidiser (its combustion CO2 is in the stack emissions)"
+    source: "flowsheet stream S29 (D-008)"
+  # utilities
+  - key: feed:POWER
+    missing: "not linked in this folder's LCI; the Atlas build links it through process.yaml's chemistry slug electricity (lci/mappings.yaml, D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams Q1 (air compressor) and Q2 (tail-gas chiller), both scripts/balance.py, and Q3 (ASSUMED lump), D-009"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam 1000 kPa(a) of the site, per kWh of condensing heat"
+    source: "flowsheet energy streams Q7 to Q10: the ammonia stripper beyond the plant's own steam, the two vaporisers and the dryer (scripts/balance.py, D-009)"
+  - key: product:CW
+    missing: "not linked in this folder's LCI; the Atlas build links it through process.yaml's chemistry slug cooling-water (lci/mappings.yaml, D-011); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q11 to Q13 (scripts/balance.py, D-009)"
+  # wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the net process water (traces of ammonia) at the site's treatment plant (D-006)"}
+    missing: "not linked in this folder's LCI; the Atlas build links it through process.yaml's chemistry slug wastewater (lci/mappings.yaml, D-011); connect to: treatment of industrial wastewater in a biological plant (processes/utility-wwtp), per kg"
+    source: "flowsheet stream S23 (D-006)"
+  # stack emissions
+  - {key: product:STACK, emission: true, source: "thermal oxidiser flue gas to the stack, stream S32 (D-008)"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 returned, with the N2 of the burnt ammonia"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 not consumed"}
+  - {key: emission:AR, free: true, source: "atmospheric argon returned"}
+  - {key: emission:H2O, free: true, source: "water vapour formed by combustion"}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "CO2 formed in the reactor (carbon of the fossil o-xylene) and by the thermal oxidiser (D-004, D-008)"}
+  - {key: emission:CO, elementary: {compartment: air, origin: fossil}, source: "CO slip of the thermal oxidiser, 1 % ASSUMED (D-008)"}
+  - {key: emission:CH4, elementary: {compartment: air, origin: fossil}, source: "methane slip of the support fuel, 0.1 % ASSUMED (D-008)"}
+  - {key: emission:NO, elementary: {compartment: air}, source: "10 % of the fuel nitrogen of ammonia and HCN burnt in the oxidiser, ASSUMED (D-008); an estimate"}
+  - {key: emission:HCN, elementary: {compartment: air}, source: "HCN slip of the thermal oxidiser, 1 % ASSUMED (D-008); an estimate"}
+  - {key: emission:NH3, elementary: {compartment: air}, source: "ammonia slip of the thermal oxidiser, 1 % ASSUMED (D-008); an estimate"}
+  - {key: emission:OTN, elementary: {compartment: air}, source: "o-tolunitrile slip of the thermal oxidiser, 1 % ASSUMED (D-008); an estimate"}
+  - {key: emission:OX, elementary: {compartment: air}, source: "zero in the flue gas: o-xylene is fully converted in the source (D-004); listed because propagate carries every component in the stream"}
+  - {key: emission:PN, elementary: {compartment: air}, source: "zero in the flue gas: the phthalonitrile vapour returns with the organics (D-007); listed because propagate carries every component in the stream"}
+  - {key: emission:PI, elementary: {compartment: air}, source: "zero in the flue gas: phthalimide leaves with the product (D-005); listed because propagate carries every component in the stream"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_time 8000 (ASSUMED); 25 a service life ASSUMED"
+consumables:
+  - id: ammox-catalyst
+    title: Vanadium-antimony oxide on alumina, fluid-bed catalyst make-up (attrition losses)
+    unit: t
+    per_year: 5
+    catalyst: true
+    missing: "no background chosen and no open consumption figure found (D-011): production of an alumina-supported catalyst with 5 wt% V2O5 and 6 wt% Sb2O3 (EP 0 222 249 B1, Example 1)"
+    source: "ASSUMED order of magnitude (D-011): 0.5 kg per t of product x 10 000 t/a; to be sourced"
+  - id: ammonium-phosphate
+    title: Ammonium phosphate, make-up of the ammonia absorption solution
+    unit: t
+    per_year: 10
+    missing: "linked to the shared diammonium hydrogen phosphate entry (lca/mappings.yaml); no open consumption figure found (D-011)"
+    source: "ASSUMED order of magnitude (D-011): 1 kg per t of product x 10 000 t/a, entrainment and purge losses; to be sourced"
+emission_exclusions:
+  - {id: startup-vent, method: non-routine, equipment: [R-101], reason: "Venting while the reactor passes through the flammable range at start-up and shutdown is not estimated: no open figure (D-004)."}
+  - {id: oxidiser-thermal-nox, method: combustion, equipment: [H-401], reason: "NO from fuel nitrogen is estimated in the flowsheet (emission:NO, D-008); the thermal NOx of the firebox at about 1115 K, N2O and the split between NO and NO2 are not."}
+  - {id: storage-breathing, method: storage-tank, reason: "Breathing of the o-xylene tank and losses of the ammonia storage are not estimated: the tanks are outside the boundary (D-001)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemical site with o-xylene and ammonia supply, a steam system and a wastewater plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1506, unreviewed"
