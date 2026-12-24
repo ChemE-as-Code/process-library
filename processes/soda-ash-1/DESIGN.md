@@ -156,6 +156,11 @@ zero. No allocation (one product). No construction, transport or end of life at 
 Open: lime BREF emission ranges for the kiln pollutants, an elementary representation of the
 CaCl2/NaCl discharge, ISIC/CPC classification, site and grid.
 
+2026-12-23 (issue #970): in the Atlas build `feed:COKE` now links the library's own producer coke-oven-1
+(by-product ovens, concept, unreviewed) instead of the shared coke entry, kg for kg: 89 % C with 2 %
+moisture here (D-005), dry with 88.4 % C there; the difference of at most 2 % is not corrected. In the
+open-background build this raises the soda ash's GWP100 by 0.2 % (1.008 to 1.010 kg CO2e/kg).
+
 ## 3. Stream table
 
 Generated: `cheme process streams --md` (not copied here).

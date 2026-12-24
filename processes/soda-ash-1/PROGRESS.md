@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-23 | lca/mappings.yaml, DESIGN.md D-010 | feed:COKE linked to coke-oven-1 | coke producer added (#970) |
 | 2026-11-19 | DESIGN.md §4, lca/mappings.yaml | registry text brought up to date: only sodium-bicarbonate (and optional brine and light-soda-ash grades) still missing; "(no registry slug yet)" dropped from feed:LST, feed:COKE, feed:NH3; mappings header boilerplate about natural gas replaced | stale since #251 (audit) |
 | 2026-11-19 | process/reactions.yaml, reviews/ | CALC source text quotes calcite at -1206.9 kJ/mol, which reproduces the stated 178.3 kJ/mol (value unchanged) | closes review R-04 (audit, 32cf508) |
 | 2026-11-19 | process.yaml, DESIGN.md D-006 | EMEP/EEA 2.B.7 reference: dead 2019 eea.europa.eu URL (HTTP 410) replaced by the 2016 edition with DOI 10.2800/247535, one edition throughout; LCA outputs rewritten with the pinned core | provenance (audit, R-05 in part) |

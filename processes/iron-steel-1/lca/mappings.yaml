@@ -3,8 +3,8 @@
 # written from the flowsheet (DESIGN.md D-012).
 #
 # Linked: the oxygen and nitrogen to the Atlas producer asu-1 (GOX and GAN), the quicklime to
-# lime-1, the coke and coke breeze to the shared coke entry, the limestone and natural gas to their
-# shared entries. Ores, pellets, injection coal, ferroalloys and argon stay reported gaps: the
+# lime-1, the coke to coke-oven-1 (since 2026-12-23), the coke breeze to the shared coke entry, the
+# limestone and natural gas to their shared entries. Ores, pellets, injection coal, ferroalloys and argon stay reported gaps: the
 # shared vocabulary has no entry for them yet, and no background is chosen here. Scrap is burden-free
 # under the cut-off model. The exported electricity and the slags are co-products of the dataset's
 # allocation, not exchanges to link.
@@ -14,8 +14,8 @@ exchanges:
   "feed:OXS": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX to the converter lance"}
   "feed:GAN": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, GAN at 8 barg, the converter's stirring nitrogen"}
   "feed:LIME": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1 (Tier 2, EU natural-gas PFRK), kg for kg: the flowsheet's lime (S27) is lime-1's quicklime composition (93.6 wt% CaO). Steelworks also run their own lime kilns, and steel lime often carries more residual CO2 (about 5 %, CLM BREF p. 223) than lime-1's 1.5 %"}
-  "feed:COKE": {use: coke, source: "metallurgical coke from a coke oven plant (the shared entry, by mass through the coke-kg proxy at 29.11 MJ/kg); the flowsheet counts dry coke of 88 wt% C, about 1 % less heating value than the proxy's coke (D-012)"}
-  "feed:BRZ": {use: coke, source: "coke breeze to the sinter strand, the same shared coke entry by mass (D-012)"}
+  "feed:COKE": {dataset: {path: processes/coke-oven-1/lca/dataset.yaml, product: "product:COKE"}, source: "the Atlas producer coke-oven-1 (Tier 2 concept, by-product coke ovens), kg for kg: both sides count dry coke, 88 wt% C here and 88.4 wt% C there. The coke's own carbon is emitted here, not there (D-012)"}
+  "feed:BRZ": {use: coke, atlas: false, source: "coke breeze to the sinter strand, the shared coke entry by mass, as before (D-012); kept there with `atlas: false` because the coke producer coke-oven-1 sells no separate breeze (its breeze is inside its coke product)"}
   "feed:LST": {use: limestone, source: "sinter flux, the shared limestone entry counted 1:1 by mass as charged (2 wt% moisture), as lime-1"}
   "feed:NGS":
     use: natural-gas
