@@ -1,0 +1,26 @@
+# Reactions of polyester-polyols-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+#
+# One lumped polyesterification, per repeat unit of the copolyester (process/materials.yaml): the
+# acid's two carboxyl groups form two ester links and release two waters. It runs in two steps of
+# the flowsheet, each with its own conversion of the acid (DESIGN.md D-004): R101 at atmospheric
+# pressure to an acid number of 30, R102 at 6 kPa(a) to an acid number of 0.8. The glycols are
+# taken into the repeat unit in the charge's 2:1 molar ratio (equal reactivity of the primary
+# hydroxyl groups, ASSUMED). Side reactions (tetrahydrofuran from 1,4-butanediol, 1,4-dioxane and
+# diethylene glycol from ethylene glycol, cyclic esters) are not modelled: no open amounts were
+# read for this grade (DESIGN.md D-009).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: EST
+    title: Polyesterification of adipic acid with ethylene glycol and 1,4-butanediol (per repeat unit)
+    equation: 3 C6H10O4 + 2 C2H6O2 + C4H10O2 -> C26H40O12 (repeat unit) + 6 H2O
+    stoichiometry: {AA: -3, EG: -2, BDO: -1, EBA: 1, H2O: 6}
+    phase: liquid
+    conversion: {key: AA, value: 0.998657, provenance: assumed, source: "overall conversion of the carboxyl groups from the acid number of 0.8 mg KOH/g (US 4 845 266 A, Comparative Example A) on the charge's balance, scripts/balance.py (D-004); the steps R101 and R102 give their own shares"}
+    heat_of_reaction:
+      # per ester link: ethyl acetate -479 300 + water -285 825 - acetic acid -483 580 - ethanol -277 030 = -4515 J/mol
+      value: -27090
+      temperature: 298.15
+      provenance: assumed
+      source: "six ester links at -4.515 kJ/mol each, ASSUMED from the liquid-phase esterification of acetic acid with ethanol (formation enthalpies of the liquids from the chemicals 1.5.2 package: ethyl acetate CRC, the others ATCT_L); no open calorimetry of the adipate polyesterification was read (D-005)"
+    sources: ["US 4 845 266 A (BASF, 1989), Comparative Example A: adipic acid, ethanediol and 1,4-butanediol esterified at 210 C with 10 ppm of tin dioctoate, first at normal pressure, then at 60 mbar", "US 4 018 815 A (BASF Wyandotte, 1977), Example II: the same monomers at 180 to 225 C, hydroxyl number 56"]

@@ -1,0 +1,33 @@
+# The batch recipe of polyester-polyols-1 (schema cheme/recipe/v1, `cheme process recipe`,
+# DESIGN.md D-003). One batch makes the polyol of stream S17 from one charge of R-101; the
+# flowsheet's rates are the year averages: batch x batches per year / 7920 h.
+# - R-101 is one vessel over every step of the mass, from the charge to the discharge, and the
+#   bottleneck. The 24 h of polycondensation are SRC-1's (US 4 845 266 A, Comparative Example A);
+#   their division into the atmospheric and the vacuum phase, and the other times, are ASSUMED.
+#   Its volume is given by hand (D-003): core sizes no vessel over conversion steps and
+#   separators.
+# - F-101, the filter, runs while R-101 is discharged.
+# - The column C-101, its condensers, the vacuum condenser and pump run with R-101's phases and are
+#   no batch units.
+# `cheme process recipe --svg build/gantt.svg` draws one batch.
+schema: cheme/recipe/v1
+kind: recipe
+title: Adipate polyester polyol by batch melt polycondensation
+batch_size: {value: 18939.4, unit: kg, stream: S17, provenance: assumed, source: "5000 t/a over the 264 batches a year that the 30 h cycle of R-101 allows (D-002, D-003)"}
+hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h (D-002)"}
+unit_procedures:
+  - id: REACTOR
+    units: [M101, H101, M102, R101, X101, R102, X102, H102]
+    title: Esterification, vacuum polycondensation and cooling (R-101)
+    operations:
+      - {id: charge, kind: charge, title: "Charge the glycols, then the adipic acid under nitrogen (M101)", duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: heat, kind: heat, title: "Melt and heat to 413 K (H101)", duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: esterify, kind: react, title: "Esterify at atmospheric pressure to 483 K and an acid number of 30, glycol returned by C-101 (R101, X101)", duration: {value: 8, provenance: assumed, source: "ASSUMED share of SRC-1's 24 h (D-003)"}}
+      - {id: vacuum, kind: react, title: "Polycondense at 6 kPa(a) and 483 K to an acid number of 0.8 (R102, X102)", duration: {value: 16, provenance: assumed, source: "ASSUMED share of SRC-1's 24 h (D-003)"}}
+      - {id: cool, kind: cool, title: "Break the vacuum with nitrogen, sample, cool to 358 K (H102)", duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: discharge, kind: transfer, title: "Discharge through the filter F-101 to storage", duration: {value: 1.5, provenance: assumed, source: D-003}}
+  - id: FILTER
+    unit: F101
+    title: Filtration (F-101)
+    operations:
+      - {id: filter, kind: other, title: "Filter the polyol", duration: {value: 1.5, provenance: assumed, source: "D-003: while R-101 discharges"}}

@@ -1,0 +1,82 @@
+# Process Atlas manifest of polyester-polyols-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: polyester-polyols-1
+title: Aliphatic polyester polyol by batch melt polycondensation (5000 t/a)
+summary: >-
+  Adipic acid, ethylene glycol and 1,4-butanediol are esterified in the melt up to 483 K with a
+  glycol return column and finished at 6 kPa(a) to a polyester diol of hydroxyl number 55 for
+  polyurethanes. Concept stage, 18.9 t per batch every 30 h, preliminary gate-to-gate LCI.
+description: |
+  One stirred reactor takes the whole batch. Adipic acid and the two glycols (2:1 molar, 1.107 mol
+  of glycol per mol of acid) are charged with 10 ppm of tin(II) 2-ethylhexanoate, melted, and
+  esterified at atmospheric pressure while the mass is heated to 483 K. The reaction water leaves
+  through a packed column that returns the glycol. From an acid number of 30 the pressure is 6
+  kPa(a): the last water and the excess glycol leave, and the acid number falls to 0.8. The polyol
+  is cooled to 358 K and filtered to storage; the condensates go to biological treatment.
+
+  The charge, the conditions and the product's analysis are those of one open patent example (US 4
+  845 266 A, Comparative Example A). The conversions, the reaction water and the glycol lost, 5.26 g
+  per kg of polyol, are calculated from the charge and the end groups; the glycol return from
+  Raoult's law and the column's minimum reflux (scripts/balance.py). The product is a diol of number
+  average molar mass 2004 g/mol. The scale, the cycle's phases, the reflux and the drives are
+  ASSUMED. See DESIGN.md.
+families: [polymers]
+keywords: [polyester polyol, polyesterol, polyester diol, poly(ethylene-co-butylene adipate), poly(ethylene butylene adipate), adipate polyol, adipic acid, ethylene glycol, "1,4-butanediol", polyurethane, polycondensation, polyesterification, esterification, step-growth polymerisation, stannous octoate, hydroxyl number, batch, vacuum]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, polymerisation, distillation, filtration]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Recipe, conditions and analysis are a
+# laboratory example's; capacity, cycle phases, reflux and drives are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept batch PFD with closed mass, component and element balances (cheme validate). One design
+    specification sizes the adipic acid for 5000 t/a with the glycols at the patent's ratios; the
+    column return converges as a recycle. Core writes the streams and R101's duty, scripts/balance.py
+    the conversions, the separator fractions and the other duties (checked by
+    scripts/check_balance_scripts.py). The product's hydroxyl number, acid number and molar mass
+    agree, and tests/test_polyester_polyols_1.py recomputes the monomers and the reaction water from
+    them. The same balance on another patent's runs gives a glycol loss of 3.3 and 4.6 g/kg against
+    5.26 here. Heat 0.311 kWh/kg is a lower bound (process duties only; vessel steel and heat losses,
+    about 6 %, estimated but not counted). Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: adipic-acid, role: feedstock, inventory_key: "feed:AAF", note: "Adipic acid (adipic-acid-1), 0.776 kg/kg"}
+    - {chemical: ethylene-glycol, role: feedstock, inventory_key: "feed:EGF", note: "Ethylene glycol (ethylene-glycol-1), 0.243 kg/kg, of which 5.26 g/kg is lost to the reaction water"}
+    - {chemical: butane-1-4-diol, role: feedstock, inventory_key: "feed:BDOF", note: "1,4-Butanediol (1-4-butanediol-1), 0.177 kg/kg"}
+    - {chemical: tin-ii-2-ethylhexanoate, role: feedstock, inventory_key: "consumable:catalyst", note: "Tin(II) 2-ethylhexanoate, 10 ppm of the charge, 0.012 g/kg; stays in the polyol; no library producer"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for inerting, breaking the vacuum and the discharge, 80 kg a batch (ASSUMED), 4.2 g/kg"}
+  outputs:
+    - {chemical: polyester-polyol, role: main-product, inventory_key: "product:POLYOL", note: "Poly(ethylene-co-butylene adipate) diol, hydroxyl number 55.2, acid number 0.8 mg KOH/g, Mn 2004 g/mol, 0.04 wt% water, 631.3 kg/h year average"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water, 0.196 kg/kg with 2.7 wt% ethylene glycol, to biological wastewater treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.025 kWh/kg: agitator, vacuum pump, small pumps (ASSUMED powers)"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOTOIL", note: "0.311 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.250 kWh/kg removed: the reflux, distillate and vacuum condensers and the polyol cooling"}
+basis:
+  capacity: "5000 t/a polyester polyol: 264 batches/a of 18 939 kg in 7920 h on a dedicated train (631.3 kg/h year average), ASSUMED (DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 7920
+  location: generic chemical site with adipic acid and glycol supply, hot oil and nitrogen (not chosen)
+references:
+  - {title: "BASF (1989) US 4 845 266 A: Process for the preparation of polyester polyols (Comparative Example A: charge, 210 C, 10 ppm tin dioctoate, 60 mbar, 24 h, hydroxyl number 55.2, acid number 0.8; Example 1: filling temperature)", url: "https://patents.google.com/patent/US4845266A/en"}
+  - {title: "Vogt, H. C.; Patton, J. T. (BASF Wyandotte, 1977) US 4 018 815 A: Process for the preparation of polyester polyols (start of the water distillation, Example II with the same monomers: charges, product, hydroxyl number 56)", url: "https://patents.google.com/patent/US4018815A/en"}
+  - {title: "Voss, H. (1975) US 3 907 863 A: Process for making polyester polyols having a low acid number (water content of the polyols, esterification range 150 to 300 C)", url: "https://patents.google.com/patent/US3907863A/en"}
+  - {title: "CS 200 893 B1: Method of production of polyester polyols (glycol in the reaction water behind a packed column)", url: "https://patents.google.com/patent/CS200893B1/en"}
+  - {title: "US 3 716 523 A: polyester polyols with a stannous salt catalyst (column and vacuum practice)", url: "https://patents.google.com/patent/US3716523A/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heats of fusion and vaporisation, heat capacities, vapour pressures, IAPWS-95; single values with the method named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polyester-polyols-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
