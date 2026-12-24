@@ -18,6 +18,7 @@ the electrolyte regime as unsupported); solids closed (not needed for this scope
 | CIT | Meessen (2014), *Urea synthesis*, Chem. Ing. Tech. 86:2180–2189, [doi:10.1002/cite.201400064](https://doi.org/10.1002/cite.201400064) | abstract | abstract only (per issue #120) | licensed | none numerically; the audit is open (O-3) |
 | SKILL | `tech-petchem-ammonia-and-urea` skill (after Speight 2011, ch. 8) | urea rows | read | library skill | cross-check only: the 140–155 bar, 182–190 °C rows; the stoichiometric 567/733 kg/t |
 | ZEC | Zecca, N.; Lücking, L.; van Dijk, H. A. J.; Manzolini, G. (2025), *Techno-Economic Assessment of Industrial Symbiosis Between Steel and Urea Plants: The INITIATE Process*, Energy & Fuels 39(46):22293–22310, [doi:10.1021/acs.energyfuels.5c04026](https://doi.org/10.1021/acs.energyfuels.5c04026) | sections "Base Urea Plants" (3.3) and "Urea Plant Modeling" (4.2); "Ammonia Plant Modeling" (4.1) and "Ammonia and Urea Plants" (5.2) for the compressor drives and on-site power | full text (open access, PMC12641467) | CC BY 4.0 (© 2025 The Authors, published by the American Chemical Society); facts and numbers used with attribution, in our own words; no text, table or figure copied | D-015: independent open check of the MP steam figure and of the electricity boundary |
+| NIST | NIST Chemistry WebBook SRD 69, [urea](https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136&Mask=2), [water](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=3), [CO2](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=1), [NH3](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=1), [NH3 phase change](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=4) | gas and condensed thermochemistry, standard formation (Johnson 1975 for urea, CODATA review otherwise), vaporization at 308 K (Zander and Thomas 1979) | selected records read 2026-12-24 | individual cited facts only, no redistribution of tables | D-016 pure boundary components |
 
 No vendor or licensor data, and no licensed database values, are used.
 
@@ -40,8 +41,8 @@ No vendor or licensor data, and no licensed database values, are used.
 | LP absorber vent NH3 | 70 g/t | BREF Table 8.10 (CO2 stripping, LP scrubber) |
 | prilling exhaust | dust 35, NH3 30 mg/Nm3 after water scrubbing | ASSUMED inside the BAT ranges 15–55 and 3–35 (BREF §8.5) (D-009) |
 | MP steam | 0.8 t/t at 24 bar | BREF Table 8.5 (CO2 stripping, electric CO2 compression) (D-010); inside the 0.77–0.9 t/t that ZEC gives for CO2 stripping (D-015) |
-| power | hand estimate 96 kWh/t **with the electric CO2 compressor K-101 inside the boundary** (K-101 82.3 kWh/t; pumps and prilling fan 13.8 kWh/t, of which the pumps alone 7.6 kWh/t) | calculated (D-010, D-015); BREF Table 8.6 reports 110 kWh/t. Literature figures of about 20 kWh/t (ZEC) leave the CO2 compressor drive out: compare them with 13.8 kWh/t, not 96 |
-| cooling water | hand estimate 45 m3/t | calculated (D-010); BREF Table 8.4 reports 60 m3/t |
+| power | 96.4 kWh/t with K-101, 14.1 without | D-016, comparison boundary D-015 |
+| cooling water | 69.2 m³/t at 10 K | D-016, includes unlocated cooling |
 
 ## D-001 Route and boundary: CO2-stripping total recycle to prilled urea (2026-10-27)
 Decision: Synthesis by high-pressure CO2 stripping with total recycle: HP stripper, HP carbamate
@@ -195,6 +196,9 @@ Assumptions: fugitive NH3 not estimated. BREF Table 8.11 gives about 10–12 t/a
 plants, about 0.02 g/kg here (excluded with reason in `lca/lca.yaml`).
 
 ## D-010 Utilities and duties (2026-10-27)
+
+Historical estimate. D-016 supersedes the utility allocation and totals.
+
 Decision: electric CO2 compressor. MP steam 2400 kPa(a) at the BREF Table 8.5 total of 0.8 t/t
 (34.0 MW): E-302 2.6 MW (evaporation × 2300 kJ/kg), R-401 1.0 MW net (ASSUMED), and the HP
 stripper the rest (30.4 MW). LP steam 450 kPa(a) is raised in E-102 and used in C-201
@@ -285,6 +289,9 @@ O-1) and emission:UREA (no biosphere identity for urea dust; its size split is u
 Consequence: the process is marked preliminary, as `process.yaml` `validation.notes` now says.
 
 ## D-015 Electricity boundary: the CO2 compressor is inside the 96 kWh/t (2026-12-11)
+
+Historical estimate. D-016 supersedes the utility allocation and totals.
+
 Decision: the plant electricity stays 96 kWh/t with the electric CO2 compressor K-101 inside
 the boundary (D-010). The energy summary (basis table, `process.yaml` `validation.notes`,
 `process/design-basis.yaml`) now states that boundary and the figure without K-101, so that a
@@ -333,6 +340,63 @@ place of power.
 Assumptions: none new; the reading of ZEC's boundary is an inference from the three points
 above, not a statement of the paper.
 
+## D-016 Plant enthalpy and utility allocation (2026-12-24)
+
+Keep the D-015 electric compressor and prill outlet at 343.15 K. Compare per tonne of
+as-delivered prills. BREF Tables 8.6, 8.5 and 8.4 are context, with the last row
+converted here at 10 K and 4.18 kJ/kg/K for water at 1000 kg/m³ (ASSUMED).
+
+| Utility | D-010 | This case | BREF |
+|---|---:|---:|---:|
+| Electricity kWh/t | 96.1 | 96.4 | 110 |
+| MP steam t/t | 0.8 | 0.8 | 0.8 |
+| Heat to water kWh/t | 524.3 | 803.1 | 696.7 |
+| Water circulated m³/t | 45.2 | 69.2 | 60 |
+
+At 298.15 K take NH3(g), CO2(g), urea(s) and water(l) formation enthalpies from
+NIST in kJ/mol. Approximate NH3(l) by subtracting 22.7 from the gas value
+(ASSUMED constant vaporization correction from 308 K). For 2 NH3(l) + CO2(g)
+→ urea(s) + H2O(l), −333.39 − 285.830 − 2(−45.94 − 22.7) + 393.51 =
+−88.43 MJ/kmol urea. Water vapour adds 44.004 MJ/kmol from the two NIST phases.
+ASSUMED constant heat capacities in scripts/energy_balance.py extend D-007
+with liquid ammonia 4.7, ammonia gas 2.1, CO2 0.85 and water liquid 4.18
+kJ/kg/K. Treat prill moisture and condensate as liquid, gas moisture as vapour,
+dust as solid and traces as pure components. Ignore mixing, pressure corrections
+and biuret reaction heat (two solid ureas to solid biuret and gaseous NH3).
+
+The independent check reads S1/S3/S4/S50 in and S31/S45/S51/S54 out, including
+the humid air and hot prills. Net material enthalpy release is 24890.65 kW.
+Freeze 24891 kW in scripts/urea_balance.py for this case. Add 34000 kW MP
+and 8031 kW work. Reject all remaining heat to water, assuming zero ambient loss.
+The recorded duties give 24890.65 + 34000 + 8031 − 66923 = −1.35 kW.
+Fail above 5 kW absolute for rounding drift. This checks transcription and
+conservation independently of carbamate heat, not physical accuracy. Recompute
+the frozen term if boundary states change. A 1 MJ/kmol change in NH3 phase
+correction alone shifts cooling by about 0.77 MW.
+
+ASSUMED allocations in scripts/urea_balance.py supersede D-010 as follows.
+
+- Pool R-101/E-102. From 59.385 MW net of dehydration subtract 35.235 MW internal
+  LP, 8.610 MW for S2 and 4.313 MW for S30B to S15 temperature (440.15 K,
+  effective heat capacities 4.7 and 3.5 kJ/kg/K). Q14 books 11.227 MW to CW
+  at R-101. Exporting LP instead requires a temperature check and a real sink.
+  No export, allocation or credit here.
+- S42 already carries vapour. Estimate C-401 supplementary LP from S32 less S42
+  water and CO2 on D-010's latent and decomposition basis (Q17 3389 kW).
+  C-402 gets the remaining 797 kW (Q10). This preserves the combined allowance
+  without counting another external input. Sensible recovery remains unverified.
+- Q15 assigns the remaining 12.002 MW to CW at E-102 as an accounting location
+  only. This difference between the boundary requirement and identified sinks
+  includes errors in the rough internal duties. Possible contributors include
+  stripper vapour condensation and recovery cooling. It exceeds the whole gap
+  to BREF. Neither Q14 nor Q15 sizes a cooler. D-008 still applies.
+- Q16 adds 20 kW for S38 from 300 to 1900 kPa at 1000 kg/m³ and 65% efficiency.
+  The 14.1 kWh/t excluding K-101 still lacks vacuum load (no air ingress or
+  technology selection) and scrubber circulation (no head or recirculation rate).
+  CW pumping belongs to the unresolved cooling service background, with no site
+  head available. Product cooling beyond S51 remains outside. ZEC's 20 kWh/t
+  also ends at liquid urea. These scope differences prevent direct calibration.
+
 ## Open inputs
 - O-1 Ammonia plant interface (issue #304): NH3 and CO2 conditions, CO2 impurities (H2, see
   O-8), and
@@ -341,10 +405,8 @@ above, not a statement of the paper.
 - O-3 Numerical audit of Ullmann (ULL) and CIT for equilibrium correlations, typical
   stripper efficiency and condensate amounts; replace the ASSUMED conversion, retention
   fractions and H2O/CO2 with sourced values.
-- O-4 A complete energy basis (minor drives, coolers, vacuum system) against the BREF
-  benchmarks; the stripper steam split; the 10-24 MW of R-101/E-102 heat not assigned (feed
-  preheat terms in the script, then LP steam export or cooling water, D-010) and C-401's
-  heating, with their effect on the LCI.
+- O-4 Locate Q15 and verify HP heat recovery, desorber duties, steam split, vacuum load
+  and auxiliary drives with plant data. D-016 closes only the boundary ledger.
 - O-5 Prilling scrubber evaporation and the plant water balance; product cooling. The
   exhaust S54 at 318 K (25 K below 343 K, about 5 MW of evaporation) does not match the
   assumed half of 8.0 MW (4 MW, about 20 K): settle both together (review R-05). Also, the
