@@ -1,2 +1,0 @@
-# check-script:
-print('ok')
