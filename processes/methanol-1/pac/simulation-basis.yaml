@@ -1,7 +1,7 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:8d3b6292dc505bf76fcd6fd50ca6a5949d9e83fc4aadd5645a2c22f6990670f7
+# cheme-derived-from: process/simulation.yaml sha256:61fd0a1751977aac1cead0181fa7c295a9ca83a16a159a9804f5fc626bf36aa7
 # cheme-derived-from: process/flowsheet.yaml sha256:33dffce85c1387788c3dcfcda35f7667212d651fd2e7a4c539f223de01a42f12
 # cheme-derived-from: process/materials.yaml sha256:4ffa73372b3e1f2ffd8417285e785a80a582d4c2df3a5ec6e796b6904e0c3f24
 #
@@ -19,6 +19,17 @@ simulator: dwsim
 property_method:
   model: Peng-Robinson (PR)
   package: Peng-Robinson (PR)
+  interaction_parameters:
+    - components: [methane, methanol]
+      kij: {value: -0.031, unit: "1", source: 'D-025: fitted to CH4 in methanol, 23 points, 294-323 K, 1.1-10.1 MPa (Nourozieh 2012, Frost 2014 and 2015, Xia S. 2004, Oliveira 2016); mean absolute deviation 8 %'}
+    - components: [methane, water]
+      kij: {value: -0.139, unit: "1", source: 'D-025: fitted to CH4 in methanol-water with 57 mol% methanol, 5 points, 293 K, 4.3-10.3 MPa (Wise 2016), CH4-CH3OH held; mean absolute deviation 3 %'}
+    - components: [hydrogen, methanol]
+      kij: {value: -0.268, unit: "1", source: 'D-025: fitted to H2 in methanol, 21 points, 291-320 K, 0.2-3.4 MPa (Descamps 2005, Wu 2019); mean absolute deviation 7 %'}
+    - components: [carbon_dioxide, methanol]
+      kij: {value: 0.053, unit: "1", source: 'D-025: fitted to CO2 in methanol, 180 points, 293-323 K, 0.1-3.2 MPa (11 papers); mean absolute deviation 7 %'}
+    - components: [carbon_dioxide, water]
+      kij: {value: 0.126, unit: "1", source: 'D-025: fitted to CO2 in methanol-water with 75-95 mol% methanol, 24 points, 298-314 K, 0.07-3.1 MPa (Xia J. 2004, Hohler 2018), CO2-CH3OH held; mean absolute deviation 8 %'}
   selection:
     facts:
       pressure: {value: 81.5, unit: "bar{a}"}
