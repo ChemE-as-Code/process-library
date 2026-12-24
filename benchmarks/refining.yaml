@@ -538,6 +538,29 @@ kpis:
         conditions: {technology: "n-butane isomerisation with a deisobutaniser, hydrogen supplied at 15 bar", region: EU}
         source:
           <<: *rotterdam-p11
+  lubricant-additive-treat:
+    title: Additives per t of finished hydraulic oil
+    unit: kg/t
+    references:
+      - id: us9771540-package
+        range: [6, 20]
+        basis: unallocated
+        note: "0.6 to 2.0 wt% of the composition, the narrowest range the description gives for the additive package; as kg per t of oil. A claimed range, not a survey of commercial oils."
+        conditions: {technology: "hydraulic oils on API Group I to IV base oils"}
+        source:
+          citation: "ExxonMobil Research and Engineering, US 9,771,540 B2, Hydraulic oil compositions with improved hydraulic motor efficiency"
+          url: "https://patents.google.com/patent/US9771540B2/en"
+          locator: "description, additive package amounts"
+          kind: other
+          accessed: "2026-12-24"
+  lubricant-blending-energy:
+    title: Steam heat and electricity per t of finished lubricant, blending
+    unit: kWh/t
+    no_open_reference: >-
+      No independent open range found (2026-12-24). A vendor's article (Chodyniecki, Lubes'n'Greases,
+      1 July 2024) states about 95 kWh/t as an average without its boundary, beside its own
+      low-energy method, so it is not bound; the dataset leaves out tank and pipe heating
+      (lubricants-1 DESIGN.md D-007).
 datasets:
   - process: refinery-distillation-1
     dataset: crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a
@@ -759,3 +782,9 @@ datasets:
         per: product:IC4P
         reference: rotterdam-p11-electricity
         out_of_range_reason: "6.96 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+  - process: lubricants-1
+    dataset: hydraulic-oil-iso-vg-46-by-batch-blending-of-api-group-ii-base-oils-with-additives-25-kt-a
+    conditions: {technology: "batch blending of two API Group II base oils with 1.06 wt% of additives at 60 C, 2 um filtration, bulk product, 25 kt/a", basis: "concept balance on an open formulation; heat of the blended oil only, storage heating and packaging outside", region: EU}
+    kpis:
+      lubricant-additive-treat: {expression: ( feed:ZDDP + feed:AOX + feed:MINOR + feed:DEFOAM ) / product:HYD46, per: product:HYD46, reference: us9771540-package}
+      lubricant-blending-energy: {expression: ( feed:LPS + feed:POWER ) / product:HYD46, per: product:HYD46}

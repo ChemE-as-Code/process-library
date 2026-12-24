@@ -93,6 +93,7 @@ feeds:
       supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a) (IAPWS-97), D-009"}
     ports:
       - {id: e301, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
       - {id: c401, direction: out, kind: energy}
       - {id: c402, direction: out, kind: energy}
       - {id: c403, direction: out, kind: energy}
@@ -158,6 +159,7 @@ blocks:
       - {id: pw, direction: in, kind: energy}
       - {id: pw2, direction: in, kind: energy}
       - {id: vac, direction: in, kind: energy}
+      - {id: mp, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
       - {id: cw2, direction: out, kind: energy}
   - id: ALD
@@ -324,6 +326,7 @@ steps:
       - {id: bot, direction: out, delegates: nbal}
       - {id: rx, direction: in, kind: energy}
       - {id: rx2, direction: in, kind: energy}
+      - {id: mp, direction: in, kind: energy, delegates: mp}
       - {id: vac, direction: in, kind: energy, delegates: vac}
       - {id: cw, direction: out, kind: energy, delegates: cw}
   # ---------------------------------------------------------------- aldol condensation (D-005)
@@ -588,7 +591,7 @@ streams:
         pressure: {value: 5200, provenance: assumed, source: "D-003: pumped liquid"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3H6: 0.995, C3H8: 0.005}, provenance: assumed, source: "D-003: chemical-grade propylene with 0.5 mol% propane, as acrylic-acid-1 takes it from propylene-pdh-1"}
-        flow: {value: 10702.8, provenance: calculated, source: 'cheme process propagate: spec rate (S46 EH t/a 120000)', fingerprint: 6ae4db93a04a534e}
+        flow: {value: 10702.8, provenance: calculated, source: 'cheme process propagate: spec rate (S46 EH t/a 120000)', fingerprint: 48c1a8258c9f2265}
   - id: S2
     title: Synthesis gas to the stripper
     from: SYN.out
@@ -600,7 +603,7 @@ streams:
         pressure: {value: 5100, provenance: assumed, source: "D-003: delivered compressed"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {H2: 0.5, CO: 0.49, N2: 0.01}, provenance: assumed, source: "D-003: H2/CO about 1:1 (SRC-1), 2 % hydrogen-rich for the propane formed, with 1 mol% inerts, ASSUMED"}
-        flow: {value: 7946.52, provenance: calculated, source: 'cheme process propagate: spec syngas (S5 CO per S5 C3H6 (mole) 1.5)', fingerprint: 6ae4db93a04a534e}
+        flow: {value: 7946.52, provenance: calculated, source: 'cheme process propagate: spec syngas (S5 CO per S5 C3H6 (mole) 1.5)', fingerprint: 48c1a8258c9f2265}
   - id: S3
     title: Strip gas (synthesis gas with the stripped propylene)
     from: C101.gas
@@ -611,8 +614,8 @@ streams:
         temperature: {value: 373.4, provenance: assumed, source: "scripts/balance.py: C-101 adiabatic, its overhead and bottoms at one temperature (D-009)"}
         pressure: {value: 5050, provenance: assumed, source: "D-004: C-101's head, above R-101 (5000)"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
-        flow: {value: 15915.6, provenance: calculated, source: 'cheme process propagate: recycle C101 from S2 S51 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0295505, C3H8: 0.212284, CO: 0.370105, H2: 0.37388, N2: 0.0104339, NBAL: 0.00333312, IBAL: 0.000270117, H2O: 0.000143783, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S2 S51 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 15915.6, provenance: calculated, source: 'cheme process propagate: recycle C101 from S2 S51 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0295505, C3H8: 0.212284, CO: 0.370105, H2: 0.37388, N2: 0.0104339, NBAL: 0.00333312, IBAL: 0.000270117, H2O: 0.000143783, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S2 S51 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S4
     title: Water make-up to the catalyst phase
     from: DMW.out
@@ -624,7 +627,7 @@ streams:
         pressure: {value: 5200, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
-        flow: {value: 183.374, provenance: calculated, source: 'cheme process propagate: spec water (S13 H2O mass fraction 0.01)', fingerprint: 6ae4db93a04a534e}
+        flow: {value: 183.374, provenance: calculated, source: 'cheme process propagate: spec water (S13 H2O mass fraction 0.01)', fingerprint: 48c1a8258c9f2265}
   - id: S5
     title: Reactor feed
     from: M101.out
@@ -707,8 +710,8 @@ streams:
         temperature: {value: 394.77, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-009)"}
         pressure: {value: 5100, provenance: assumed, source: "D-004"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
-        flow: {value: 9768.19, provenance: calculated, source: 'cheme process propagate: recycle K101 from S10 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.00951294, C3H8: 0.0683388, CO: 0.291396, H2: 0.431199, N2: 0.18987, NBAL: 0.00871539, IBAL: 0.000591601, H2O: 0.000375962, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S10 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 9768.19, provenance: calculated, source: 'cheme process propagate: recycle K101 from S10 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {C3H6: 0.00951294, C3H8: 0.0683388, CO: 0.291396, H2: 0.431199, N2: 0.18987, NBAL: 0.00871539, IBAL: 0.000591601, H2O: 0.000375962, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S10 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S12
     title: Crude aldehyde with dissolved gases
     from: V101.liq
@@ -792,7 +795,7 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's caustic soda 50 wt%"}
-        flow: {value: 58.3455, provenance: calculated, source: 'cheme process propagate: spec caustic (S23 NAOH mass fraction 0.015)', fingerprint: 6ae4db93a04a534e}
+        flow: {value: 58.3455, provenance: calculated, source: 'cheme process propagate: spec caustic (S23 NAOH mass fraction 0.015)', fingerprint: 48c1a8258c9f2265}
   - id: S19
     title: Recycled aqueous phase
     from: X201.rec
@@ -803,8 +806,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-005"}
         pressure: {value: 600, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 17503.6, provenance: calculated, source: 'cheme process propagate: recycle X201 from S23 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {NBAL: 3.74477e-05, IBAL: 0.0, H2O: 0.993093, NAOH: 0.00681527, EPA: 5.3938e-05, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S23 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 17503.6, provenance: calculated, source: 'cheme process propagate: recycle X201 from S23 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {NBAL: 3.74477e-05, IBAL: 0.0, H2O: 0.993093, NAOH: 0.00681527, EPA: 5.3938e-05, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S23 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S20
     title: Aldol reactor feed
     from: M201.out
@@ -971,8 +974,8 @@ streams:
         temperature: {value: 337.79, provenance: assumed, source: "scripts/balance.py: K-301's discharge, isentropic efficiency 0.75 (D-009)"}
         pressure: {value: 440, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 3042.29, provenance: calculated, source: 'cheme process propagate: recycle K301 from S32 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.979488, N2: 0.0205122, NBAL: 0.0, IBAL: 0.0, H2O: 0.0, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K301 from S32 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 3042.29, provenance: calculated, source: 'cheme process propagate: recycle K301 from S32 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.979488, N2: 0.0205122, NBAL: 0.0, IBAL: 0.0, H2O: 0.0, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K301 from S32 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S34
     title: First-stage liquid product
     from: V301.liq
@@ -996,7 +999,7 @@ streams:
         pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's delivery pressure"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% H2, the rest nitrogen"}
-        flow: {value: 504.911, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S27 H2 mole fraction 0.9)', fingerprint: 6ae4db93a04a534e}
+        flow: {value: 504.911, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S27 H2 mole fraction 0.9)', fingerprint: 48c1a8258c9f2265}
   - id: S36
     title: Second-stage feed
     from: M302.out
@@ -1031,8 +1034,8 @@ streams:
         temperature: {value: 395.15, provenance: assumed, source: "D-006"}
         pressure: {value: 420, provenance: assumed, source: "D-006: let down"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 500.216, provenance: calculated, source: 'cheme process propagate: recycle V302 from S37 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.99899, N2: 0.00100951, NBAL: 0.0, IBAL: 0.0, H2O: 0.0, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V302 from S37 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 500.216, provenance: calculated, source: 'cheme process propagate: recycle V302 from S37 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.99899, N2: 0.00100951, NBAL: 0.0, IBAL: 0.0, H2O: 0.0, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V302 from S37 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S39
     title: Crude 2-ethylhexanol
     from: V302.liq
@@ -1091,8 +1094,8 @@ streams:
         temperature: {value: 420.15, provenance: assumed, source: "D-007: bubble point of 2-ethylhexanol at 30 kPa(a) (thermo's vapour pressure)"}
         pressure: {value: 30, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 458.724, provenance: calculated, source: 'cheme process propagate: recycle C403 from S47 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
-        composition: {basis: mole_fraction, values: {NBAL: 0.0, IBAL: 0.0, H2O: 0.0, NAOH: 0.0, EPA: 0.0, EH: 0.973619, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0263812, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C403 from S47 (tear, broyden)', fingerprint: 2d5138cf2c2f359e}
+        flow: {value: 458.724, provenance: calculated, source: 'cheme process propagate: recycle C403 from S47 (tear, broyden)', fingerprint: 3018cf55a868066f}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, IBAL: 0.0, H2O: 0.0, NAOH: 0.0, EPA: 0.0, EH: 0.973619, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0263812, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C403 from S47 (tear, broyden)', fingerprint: 3018cf55a868066f}
   - id: S44
     title: 2-Ethylhexanol column feed
     from: M402.out
@@ -1190,12 +1193,13 @@ streams:
         flow: {value: 26287.7, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S12', fingerprint: 6b9930da46d9cc13}
         composition: {basis: mole_fraction, values: {C3H6: 0.0475934, C3H8: 0.341901, CO: 0.0112722, H2: 0.00544771, N2: 0.00484655, NBAL: 0.53414, IBAL: 0.0288579, H2O: 0.0230414, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.00290017, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S12', fingerprint: 6b9930da46d9cc13}
   # energy streams: every duty and power from scripts/balance.py (D-009)
-  - {id: Q1, title: "R-101's cooling register to C-102's reboiler", kind: energy, from: R101.q, to: C102.rx, state: {design: {duty: {value: 5170.8, provenance: assumed, source: "scripts/balance.py: C-102's reboiler less Q17: R-101's heat covers the whole reboiler, the boil-up at R = 1.1 x Underwood's minimum with its balance closed (S13 to S14-S17), D-009"}}}}
+  - {id: Q1, title: "R-101's cooling register to C-102's reboiler", kind: energy, from: R101.q, to: C102.rx, state: {design: {duty: {value: 8662.6, provenance: assumed, source: "scripts/balance.py: all of the hydroformylation step's heat (S5 - S6) goes to C-102's reboiler, which at the design reflux of 100 (D-015) is larger than R-101's heat; the rest is Q19, D-009"}}}}
   - {id: Q17, title: "R-101's heat of the heavies formation to C-102's reboiler", kind: energy, from: R102.q, to: C102.rx2, state: {design: {duty: {value: 34.9, provenance: assumed, source: "scripts/balance.py: the heavies step of R-101 (S6 - S7), D-009"}}}}
-  - {id: Q18, title: "R-101's trim cooler", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 3491.8, provenance: assumed, source: "scripts/balance.py: R-101's heat of the hydroformylation step (S5 - S6) less Q1, to cooling water (D-009)"}}}}
+  - {id: Q18, title: "R-101's trim cooler", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 0.0, provenance: assumed, source: "scripts/balance.py: R-101's heat of the hydroformylation step (S5 - S6) less Q1: none at the design reflux of C-102 (D-015), the cooler stays for control and for a lower reflux (D-009)"}}}}
+  - {id: Q19, title: "C-102 reboiler, the part R-101's heat does not cover, on MP steam", kind: energy, from: MPS.c102, to: C102.mp, state: {design: {duty: {value: 1558.7, provenance: assumed, source: "scripts/balance.py: C-102's reboiler (10 256 kW at reflux 100, D-015) less Q1 and Q17 (D-009)"}}}}
   - {id: Q3, title: "LP steam raised in R-301 to R-302's feed heater", kind: energy, from: R301.r302, to: R302.lp, state: {design: {duty: {value: 1171.9, provenance: assumed, source: "scripts/balance.py: R-302 with its feed heater: S36 to S37 (D-009)"}}}}
   - {id: Q4, title: "Surplus LP steam raised in R-301, exported", kind: energy, from: R301.exp, to: LPSX.r301, state: {design: {duty: {value: 3734.6, provenance: assumed, source: "scripts/balance.py: R-301's heat (S27 - S28) less Q3 (D-009)"}}}}
-  - {id: Q5, title: "C-102 condenser and the overhead and vent coolers", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 5310.2, provenance: assumed, source: "scripts/balance.py: the boil-up's latent heat at 338 K and the overhead products and vent cooled to 313 K (D-009)"}}}}
+  - {id: Q5, title: "C-102 condenser and the overhead and vent coolers", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 10360.7, provenance: assumed, source: "scripts/balance.py: the boil-up's latent heat at 338 K at the design reflux of 100 (D-015) and the overhead products and vent cooled to 313 K (D-009)"}}}}
   - {id: Q6, title: "R-201's surplus reaction heat", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 52.1, provenance: assumed, source: "scripts/balance.py: S20 - S21: the reaction heats the feed to 413 K, the rest to cooling water (D-009)"}}}}
   - {id: Q7, title: "Aldol product cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 2524.9, provenance: assumed, source: "scripts/balance.py: S21 cooled to S22 (D-009)"}}}}
   - {id: Q8, title: "Vaporiser E-301 on MP steam", kind: energy, from: MPS.e301, to: E301.mp, state: {design: {duty: {value: 3252.4, provenance: assumed, source: "scripts/balance.py: S26 heated and vaporised to S27 (D-009)"}}}}

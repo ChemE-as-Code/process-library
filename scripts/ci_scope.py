@@ -107,6 +107,7 @@ TOOLING_SCRIPTS = (
     "release_metadata",
     "render_previews",
     "routes",
+    "select_tests",
 )
 TOOLING = (
     re.compile(rf"scripts/(?:{'|'.join(TOOLING_SCRIPTS)})\.py"),
