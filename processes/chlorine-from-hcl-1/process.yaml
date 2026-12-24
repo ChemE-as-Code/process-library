@@ -1,0 +1,83 @@
+# Process Atlas manifest of chlorine-from-hcl-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+#
+# Issue #1487, the catalytic oxidation half; hydrochloric acid electrolysis is not in this entry.
+schema: cheme-as-code/process/v1
+id: chlorine-from-hcl-1
+title: Chlorine from by-product hydrogen chloride by catalytic oxidation (86 kt/a)
+summary: >-
+  The by-product hydrogen chloride of a TDI plant (11.0 t/h) oxidised with oxygen over supported
+  ruthenium oxide in a salt-cooled fixed bed, the unreacted HCl absorbed, desorbed and recycled,
+  the chlorine dried, compressed and liquefied to 99.9 mol%, the oxygen recycled. Concept stage,
+  balance solved by core and a script, preliminary LCI per kg of chlorine.
+description: |
+  Anhydrous HCl gas from the library's TDI plant tdi-1 (11.0 t/h, its whole by-product) passes a
+  carbon guard bed, is compressed and mixed with oxygen, the oxygen recycle and the recovered HCl
+  (HCl/O2 = 2 at the reactor inlet). A multi-tubular fixed bed of supported ruthenium oxide cooled
+  by heat-transfer salt converts 85 % of the HCl per pass (4 HCl + O2 = 2 Cl2 + 2 H2O), below the
+  93 % equilibrium conversion at its outlet, 583 K and 450 kPa(a). Its 2.2 MW of heat raise steam
+  used inside the plant.
+
+  The gas is quenched and the unreacted HCl absorbed in recycled acid. A desorber at 600 kPa(a)
+  returns the HCl and a vacuum column takes out the water of reaction, so no hydrochloric acid
+  leaves as a product. The chlorine and oxygen gas is dried with sulfuric acid, compressed to
+  1600 kPa(a) and condensed on chilled water and -30 C brine; the liquid is stripped to 0.08 %
+  oxygen. The oxygen goes back to the reactor with 11 % of chlorine in it; a 1.6 % purge holds its
+  argon at 10 % and is scrubbed with caustic soda.
+
+  Per kg of chlorine: 1.030 kg of HCl and 0.231 kg of O2 (stoichiometry 1.029 and 0.226), 0.074 kWh
+  of shaft power, 0.102 kWh with the refrigeration, 0.18 kWh of LP steam, 0.25 kg of water of
+  reaction to wastewater treatment and 15 g of sulfuric acid. Set points, separation efficiencies
+  and the vapour-liquid behaviour of the acid are assumed inside published ranges. See DESIGN.md.
+families: [chlor-alkali]
+keywords: [chlorine, hydrogen chloride, HCl oxidation, Deacon process, chlorine recycling, ruthenium oxide catalyst, fixed-bed reactor, heat-transfer salt, isocyanate by-product, TDI, HCl absorption, HCl desorption, sulfuric acid drying, chlorine liquefaction, oxygen recycle]
+facets:
+  feedstock_basis: [fossil]
+  unit_operations: [adsorption, compression, fixed-bed-reactor, heat-exchange, absorption, distillation, drying, condensation, scrubbing]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The conversion, the purity and the
+# reaction conditions' ranges are cited; the set points inside them are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (7 blocks, 21 steps).
+    cheme process propagate solves the three recycles from the splits of scripts/balance.py and
+    reproduces its recycle flows; the script gives the splits, the temperatures and the duties
+    (re-checked by scripts/check_balance_scripts.py). scripts/check_equilibrium.py checks the
+    conversion per pass against the equilibrium at the reactor outlet. DWSIM was not run: no
+    property package covers hydrochloric acid near its azeotrope (DESIGN.md L-1).
+chemistry:
+  inputs:
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLF", note: "feed:HCLF: anhydrous HCl gas, the by-product of tdi-1, 150 kPa(a), 14 ppm by mass of o-dichlorobenzene (D-002)"}
+    - {chemical: oxygen, role: reactant, inventory_key: "feed:GOXF", note: "feed:GOXF: gaseous oxygen 99.7 mol% from asu-1 (D-002)"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:SAF", note: "feed:SAF: 98 wt% acid drying the chlorine gas, spent at 78 wt% (D-007)"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:CAUS", note: "feed:CAUS: caustic soda 50 wt% for the purge scrubber (D-009)"}
+    - {chemical: water, role: utility, inventory_key: "feed:SCW", note: "feed:SCW: make-up water of the purge scrubber (D-009)"}
+    - {chemical: activated-carbon, role: reactant, inventory_key: "consumable:guard-bed-carbon", note: "guard-bed carbon, 5.96 t/a at an ASSUMED loading of 0.2 kg/kg (D-003)"}
+  outputs:
+    - {chemical: chlorine, role: main-product, inventory_key: "product:CL2P", note: "product:CL2P: liquid chlorine 99.9 mol%, 0.08 % O2, 85.6 kt/a; the functional unit (D-008)"}
+    - {chemical: chlorine, role: emission, inventory_key: "emission:CL2", note: "chlorine in the scrubbed vent, 1 mg/m3 (D-009)"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "water vapour in the vent"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "HCl and chlorine compressors and acid pumps, 791 kW (D-010)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "6.56 MW, 298/308 K, ASSUMED (D-010)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "583 kW at 6 C (D-005, D-008)"}
+basis: {capacity: "85.6 kt/a of chlorine (10 695 kg/h, 8000 h/a), from the 11.0 t/h of by-product HCl of tdi-1"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "ChemE-as-Code/process-library#1487: chlorine from hydrogen chloride (this entry covers the catalytic oxidation)", url: "https://github.com/ChemE-as-Code/process-library/issues/1487"}
+  - {title: "Iwanaga, K., Seki, K., Hibi, T., Issoh, K., Suzuta, T., Nakada, M., Mori, Y., Abe, T. (2004) The Development of Improved Hydrogen Chloride Oxidation Process. Sumitomo Kagaku 2004-I", url: "https://www.sumitomo-chem.co.jp/english/rd/report/files/docs/20040100_p0e.pdf"}
+  - {title: "Ando, H., Uchida, Y., Seki, K., Knapp, C., Omoto, N., Kinoshita, M. (2010) Trends and Views in the Development of Technologies for Chlorine Production from Hydrogen Chloride. Sumitomo Kagaku 2010-II, Report 1", url: "https://www.sumitomo-chem.co.jp/english/rd/report/files/docs/01_2010-2e.pdf"}
+  - {title: "EP 1 981 806 B1 (Sesing et al.): Method for the production of chlorine", url: "https://patents.google.com/patent/EP1981806B1/en"}
+  - {title: "US 9,242,860 B2 (Haas, Bruns, Loddenkemper): Process for the oxidation of a gas mixture containing hydrogen chloride, Example 1", url: "https://patents.google.com/patent/US9242860B2/en"}
+  - {title: "US 5,871,707 A (Hibi, Nishida, Abekawa; Sumitomo Chemical): Process for producing chlorine", url: "https://patents.google.com/patent/US5871707A/en"}
+  - {title: "US 2008/0287282 A1 (Haas et al.): Process for recovery of ruthenium from a ruthenium-containing supported catalyst material (its account of the usual oxidation conditions)", url: "https://patents.google.com/patent/US20080287282A1/en"}
+  - {title: "Brinkmann, T., Giner Santonja, G., Schorcht, F., Roudier, S., Delgado Sancho, L. (2014) Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali. JRC Science and Policy Report EUR 26844 EN", doi: 10.2791/13138}
+  - {title: "Parker, V.B. (1965) Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards", doi: 10.6028/NBS.NSRDS.2}
+  - {title: "Nuss, P., Eckelman, M.J. (2014) Life Cycle Assessment of Metals: A Scientific Synthesis. PLOS ONE 9(7): e101298, CC BY 4.0 (ruthenium, screening only)", doi: 10.1371/journal.pone.0101298}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: chlorine", url: "https://www.cdc.gov/niosh/npg/npgd0115.html"}
+  - {title: "Bell, C. et al. chemicals and thermo (MIT licence): ideal-gas formation enthalpies, entropies, heat capacities, Peng-Robinson flashes", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Bell, I.H., Wronski, J., Quoilin, S., Lemort, V. (2014) CoolProp (IAPWS-95 for water)", doi: 10.1021/ie4033999}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/chlorine-from-hcl-1, access: public}
