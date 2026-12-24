@@ -12,6 +12,8 @@ propagate wrote and gives what core has no model for:
   heat exchange Q8, Q9 and Q10 of the effluent train with S26 and S43;
 - the ammonia dissolved in the bottoms of C-201 and C-202, by a Henry's constant from the same
   equation of state (453 K is above ammonia's critical temperature); it checks their splits;
+- the boiling points of the vacuum columns' bottoms at their pressures (Raoult's law) and their
+  distance from the steam temperature;
 - the overhead of C-203 at its condenser's 313 K and 11 kPa(a): water, ammonia and an organic phase in
   equilibrium; it checks the split of V204 and gives the vacuum pump's power and cooling;
 - the duties of the seven columns from reflux ratios (sources in DESIGN.md D-004, D-006, D-007),
@@ -93,12 +95,13 @@ R_C201 = 0.2
 T_CW_C201 = 311.15           # K: the inert gas leaves C-201's water-cooled condenser
 REFLUX_FEED_C203 = 1.1       # US 10 343 975 B2, reflux to feed, kg/kg, organic reflux
 R_C204 = 1.8                 # US 12 829 525 B2, Example 6
-T_TOP = {"C101": 351.7, "C102": 373.15, "C103": 429.5, "C203": 368.15, "C204": 432.15}  # K
+T_TOP = {"C101": 351.7, "C102": 373.15, "C103": 413.1, "C204": 432.15}  # K
 ALPHA_C103 = 10.0            # nitrile over diisophorone, ASSUMED (no boiling point found)
 ETA_PUMP = 0.6
 IPN_DENSITY = 950.0          # kg/m3, ASSUMED
 OTHER_PUMPS_KW = 60.0        # the vacuum systems but K-206, column and metering pumps, ASSUMED
 STEAM_T = 485.5              # K
+STEAM_APPROACH = 15.0        # K, least distance of a bottoms from the steam, ASSUMED
 
 
 def load():
@@ -315,6 +318,39 @@ def ammonia_held(flows, t, p, p_water):
     return n, henry
 
 
+def vapour_pressures(comps, t):
+    """kPa at *t* of the vacuum columns' volatile components. Diisophorone by its ASSUMED volatility
+    against the nitrile, the bicyclic amine as the trimethylcyclohexylamine. Not listed, so taken as
+    involatile: polymer, salt, acid, base, and the aminonitrile and amidine (unknown)."""
+    low = psat_boiling(comps["TMCA"], HVAP_KG_ORGANIC * comps["TMCA"]["molar_mass"], t)
+    nitrile = psat(comps["IPN"], t)
+    return {"H2O": psat_table(WATER_PSAT, t), "HCN": psat_boiling(comps["HCN"], HVAP["HCN"], t),
+            "IPH": psat_isophorone(t), "IPN": nitrile, "DIP": nitrile / ALPHA_C103,
+            "IPDA": psat(comps["IPDA"], t), "TMCA": low, "BIC": low,
+            "IPAA": psat_boiling(comps["IPAA"], HVAP["IPDA"], t)}
+
+
+def bubble_pressure(flows, comps, t):
+    """kPa over a liquid (kmol/h) by Raoult's law; the involatile components, salt included, lower
+    it by their mole fraction (ASSUMED dissolved, the unfavourable case)."""
+    ps = vapour_pressures(comps, t)
+    return sum(n * ps.get(c, 0.0) for c, n in flows.items()) / sum(flows.values())
+
+
+def boiling_point(flows, comps, p):
+    return solve_t(lambda t: bubble_pressure(flows, comps, t), p, 300.0, 700.0)
+
+
+def dew_point(flows, comps, p):
+    """K at which the organics of a vapour (kmol/h) begin to condense."""
+    total = sum(flows.values())
+
+    def saturation(t):
+        ps = vapour_pressures(comps, t)
+        return -sum(n / total * p / ps[c] for c, n in flows.items() if c in ("TMCA", "BIC", "IPDA"))
+    return solve_t(saturation, -1.0, 300.0, 500.0)
+
+
 def overhead_pressures(comps, t):
     """{component: (phase, kPa)} over C-203's condensate: the partial pressure over the mole
     fraction in its liquid phase. Aqueous: water by Raoult's law, the gases by Henry's law.
@@ -398,6 +434,20 @@ def main() -> None:
         given = steps[node]["recovery"]["outlets"]["gas"]
         print(node, "gas fraction, Peng-Robinson against the flowsheet:", ", ".join(
             f"{c} {gas[c] / f[inlet][c]:.4f}/{given[c]}" for c in given))
+
+    # ---- the vacuum columns' bottoms boil at their pressure
+    for sid in ("S9", "S11", "S12", "S52"):
+        t_given, p_given = t[sid], bubble_pressure(f[sid], comps, t[sid])
+        t[sid] = round(boiling_point(f[sid], comps, p[sid]), 2)
+        out[sid] = {"temperature": t[sid]}
+        print(f"{sid}: boils at {t[sid]:.1f} K at {p[sid]} kPa(a), {STEAM_T - t[sid]:.1f} K below the steam; "
+              f"flowsheet {t_given} K, {p_given:.2f} kPa(a)")
+        assert t[sid] <= STEAM_T - STEAM_APPROACH, f"{sid}: the steam cannot boil it"
+    # C-204's bottoms hold the aminonitrile and the amidine, less volatile than the diamine
+    least = bubble_pressure(f["S55"], comps, t["S55"])
+    most = least + (f["S55"]["IPAN"] + f["S55"]["AMD"]) / sum(f["S55"].values()) * psat(comps["IPDA"], t["S55"])
+    print(f"S55: bubble pressure at {t['S55']} K between {least:.1f} and {most:.1f} kPa(a), flowsheet {p['S55']}")
+    assert least < p["S55"] < most
 
     # ---- R-201: adiabatic imination
     h19 = pl.liquid(f["S19"], t["S19"], NH3_HP)
@@ -510,9 +560,13 @@ def main() -> None:
     p8 = sum(f["S57"].values()) / 3600.0 * R * t["S57"] * math.log(P_K206 / p["S57"]) / ETA_VACUUM
     out["P8"] = {"duty": round(p8, 1)}
     out["Q23"] = {"duty": round(pl.gas(f["S57"], t["S57"]) + p8 - pl.liquid(f["S58"], t["S58"]), 1)}
+    dry = {k: f["S50"][k] for k in ("TMCA", "BIC", "IPDA")}
+    scale = refl / sum(n * comps[k]["molar_mass"] for k, n in dry.items())
+    t_top = dew_point({k: n + scale * dry.get(k, 0.0) for k, n in d.items()}, comps, p["S49"])
+    print(f"C-203 top: the vapour's dew point {t_top:.1f} K at {p['S49']} kPa(a)")
     q19 = ((water + (org_kg + refl) * HVAP_KG_ORGANIC
-            + refl * cp_org * (T_TOP["C203"] - t["S49"])) / 3600.0
-           + pl.liquid(d, T_TOP["C203"]) - h49)
+            + refl * cp_org * (t_top - t["S49"])) / 3600.0
+           + pl.liquid(d, t_top) - h49)
     q18 = q19 + h49 + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"])
     # ---- C-204: diamine
     q21 = kg["S53"] * (1 + R_C204) * HVAP_KG_ORGANIC / 3600.0
@@ -554,8 +608,8 @@ def main() -> None:
         print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f} kmol/kmol, "
               f"{used / m:.2f} times the minimum")
         assert used >= REFLUX_MARGIN * m, f"{name}: reflux without the margin over the minimum"
-    for sid in ("S11", "S12", "S45", "S55"):
-        assert t[sid] < STEAM_T - 10.0, sid
+    for sid in ("S45", "S48", "S55"):
+        assert t[sid] <= STEAM_T - STEAM_APPROACH, sid
 
     # ---- report
     feed = f["S18"]["NH3"] / f["S13"]["IPN"], f["S23"]["H2"] / f["S13"]["IPN"]

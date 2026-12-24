@@ -12,6 +12,7 @@ README.md and process.yaml are checked against them:
   hold what scripts/balance.py calculates; C-203's reflux and its minimum are both molar;
 - C-203's overhead condenses only partly at 313 K and 11 kPa(a), and V-204 holds that equilibrium;
 - C-101 runs above its minimum reflux;
+- the vacuum columns' bottoms boil at their stated pressure, below the steam temperature;
 - the residual cyanide of the waste water is counted, not zero;
 - the feeds link to the library's producers, and both catalysts stay gaps.
 """
@@ -152,7 +153,7 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
     product = _flow(streams, "S54")
     m = {k: v["molar_mass"] for k, v in materials.items()}
     minimum = {"IPH": 1, "HCN": 1, "NH3": 1, "H2": 3}
-    stated = {"IPH": ("S1", 0.839), "HCN": ("S3", 0.1686), "NH3": ("S14", 0.108), "H2": ("S36", 0.0376)}
+    stated = {"IPH": ("S1", 0.841), "HCN": ("S3", 0.1690), "NH3": ("S14", 0.108), "H2": ("S36", 0.0376)}
     for comp, (sid, value) in stated.items():
         use = _kg(streams, materials, sid)[comp] / product
         assert use > minimum[comp] * m[comp] / m["IPDA"], comp
@@ -163,7 +164,7 @@ def test_energy_per_kg(streams):
     product = _flow(streams, "S54")
     steam = _duty(streams, "Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20")
     assert steam / product == pytest.approx(1.68, abs=0.005)
-    assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.46, abs=0.005)
+    assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.477, abs=0.005)
     power = _duty(streams, *(s for s in streams if re.fullmatch(r"P\d+", s)))
     assert power / product == pytest.approx(0.161, abs=0.001)
 
@@ -248,6 +249,37 @@ def test_c101_reflux_is_above_its_minimum(balance, streams, materials):
     assert minimum == pytest.approx(1.89, abs=0.01)
     assert balance.R_C101 >= balance.REFLUX_MARGIN * minimum
     assert minimum > 1.0  # the first version's reflux could not make the split
+
+
+@pytest.mark.parametrize("sid", ["S9", "S11", "S12", "S52"])
+def test_vacuum_bottoms_boil_at_their_pressure_below_the_steam(balance, streams, materials, sid):
+    flows = {c: n for c, n in _kmol(streams, materials, sid).items() if n > 0}
+    t, p = (float(streams[sid][k]["value"]) for k in ("temperature", "pressure"))
+    assert balance.bubble_pressure(flows, materials, t) == pytest.approx(p, rel=2e-3)
+    assert balance.STEAM_T - t >= balance.STEAM_APPROACH
+
+
+def test_steam_temperature_is_the_design_basis_level(balance):
+    # saturated steam at 2000 kPa(a): 485.5 K, the only heating utility of the reboilers
+    supply = [u for u in _load("process/flowsheet.yaml")["feeds"] if u["id"] == "HPS"]
+    assert supply and "2000 kPa(a)" in supply[0]["title"]
+    assert balance.STEAM_T == 485.5
+
+
+def test_c103_residue(balance, streams, materials):
+    residue = {c: n for c, n in _kmol(streams, materials, "S12").items() if n > 0}
+    fed = _kmol(streams, materials, "S11")["IPN"]
+    assert residue["IPN"] / fed == pytest.approx(0.0046, abs=1e-5)
+    assert float(streams["S12"]["pressure"]["value"]) == 0.8
+    assert float(streams["S12"]["temperature"]["value"]) < 473.15  # the sump of US 7 652 165 B2
+    # the first version: 0.2 % of the nitrile left, 463.15 K and 3 kPa(a), which cannot boil
+    first = {**residue, "IPN": 0.002 * fed}
+    assert balance.bubble_pressure(first, materials, 463.15) == pytest.approx(0.40, abs=0.01)
+    assert balance.boiling_point(first, materials, 3.0) == pytest.approx(529, abs=1)
+    assert balance.boiling_point(first, materials, 3.0) > balance.STEAM_T
+    # the nitrile condenses above its melting point at the column's top pressure
+    assert balance.psat(materials["IPN"], balance.T_TOP["C103"]) == pytest.approx(0.5, abs=0.005)
+    assert balance.T_TOP["C103"] > materials["IPN"]["melting_point"]
 
 
 def test_residual_cyanide_is_counted(streams, materials):

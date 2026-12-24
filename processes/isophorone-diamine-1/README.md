@@ -25,7 +25,7 @@ treated. DESIGN.md D-011 says what is covered and what is not. No safety study e
 
 | | amount | stoichiometric minimum |
 |---|---|---|
-| isophorone | 0.839 kg | 0.812 kg |
+| isophorone | 0.841 kg | 0.812 kg |
 | hydrogen cyanide (100 %) | 0.169 kg | 0.159 kg |
 | ammonia | 0.108 kg | 0.100 kg |
 | hydrogen (99.9 mol%) | 0.0381 kg | 0.0355 kg |
@@ -33,7 +33,7 @@ treated. DESIGN.md D-011 says what is covered and what is not. No safety study e
 | cooling water | 2.25 kWh | |
 | electricity (shaft power) | 0.161 kWh | |
 | waste water | 0.134 kg | |
-| organic wastes to incineration | 49 g | |
+| organic wastes to incineration | 52 g | |
 
 Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in the source).
 
@@ -42,8 +42,8 @@ Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in th
 - The two yields (96.5 % on hydrogen cyanide, 98.0 % on the nitrile) come from laboratory examples
   in patents. The shares of the minor by-products and every separator split are ASSUMED.
 - Heats of reaction and most properties are estimates (D-008, D-009).
-- The heat of the two diamine columns is 21 to 27 % below the patents' figures; at the upper one
-  the plant's steam would be 10 % higher (D-009, I-03).
+- The heat of the two diamine columns is 19 to 25 % below the patents' figures; at the upper one
+  the plant's steam would be 9 % higher (D-009, I-03).
 - The ammonia left in the crude diamine rests on an estimated Henry's constant (D-006, I-07).
 - C-203's overhead does not condense completely at 11 kPa(a): 36 kg/h, with 62 % of its ammonia and
   91 % of its hydrogen cyanide, go through a vacuum pump into the decanter (D-007, I-08).
