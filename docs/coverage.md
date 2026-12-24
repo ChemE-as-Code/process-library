@@ -322,7 +322,9 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 211 | `lubricants` | Finished lubricants (mineral hydraulic oil ISO VG 46) | refining | n/a, to be sourced | n/a | - | - | 2 | lubricants-1 (T2) |
 | 212 | `phosphorus-pentoxide` | Phosphorus pentoxide | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | phosphorus-pentoxide-1 (T2) |
 | 213 | `chlorine-dioxide` | Chlorine dioxide (water solution for pulp bleaching) | inorganic-chemicals | n/a, to be sourced | n/a | - | kraft-pulp | 2 | chlorine-dioxide-1 (T2) |
-| 214 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
+| 214 | `chloroacetic-acid` | Monochloroacetic acid (chlorination of acetic acid) | chlorinated-organics | n/a, to be sourced | n/a | chlorination-hydrogenation, chlorination-crystallisation, trichloroethylene-hydrolysis | glycine | 2 | chloroacetic-acid-1 (T2) |
+| 215 | `dmapa` | 3-Dimethylaminopropylamine (DMAPA) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | dmapa-1 (T2) |
+| 216 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
