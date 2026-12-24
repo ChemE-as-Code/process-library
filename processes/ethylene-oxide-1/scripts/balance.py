@@ -325,15 +325,16 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
 
     # ---- M201 and the stripper C-102 (equipment C-201, D-015): the reboiler closes the balance of
     # the drawn streams and adds the condensing duty of the reflux (Q1 R-101's steam, Q5 imported
-    # MP steam). The reflux is condensate of S30's composition, from S26's temperature to E-203's
-    # outlet (D-019: drawn before the chilled trim).
+    # MP steam). The reflux is E-203's condensate at 303 K, of that liquid's composition (D-019:
+    # drawn before the chilled trim), condensed from S26's temperature.
     mix("S24", ("S22", "S36"))
     f26 = kmol(streams["S26"], comps)
     r_min, q_feed, t_flash, alpha_eo = stripper_reflux(kmol(streams["S25"], comps), t_of("S25"), f26, comps)
     reflux_ratio = C102_REFLUX_FACTOR * r_min
-    f30 = kmol(streams["S30"], comps)
-    n30 = sum(f30.values())
-    reflux = {c: n / n30 * reflux_ratio * sum(f26.values()) for c, n in f30.items()}
+    v303 = {c: n * C103_CW_VAPOUR.get(c, 0.0) for c, n in f26.items()}
+    l303 = {c: n - v303[c] for c, n in f26.items()}
+    n303 = sum(l303.values())
+    reflux = {c: n / n303 * reflux_ratio * sum(f26.values()) for c, n in l303.items()}
     q_reflux = enthalpy(reflux, t_of("S26"), "vapor", comps) - enthalpy(reflux, C103_CW_T, "liquid", comps)
     q_closure = h("S26") + h("S27") - h("S25")
     q_reb102 = q_closure + q_reflux
@@ -351,8 +352,6 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
     # ---- C103 (E-203, E-206, V-201; D-019): the stripper overhead to 303 K on cooling water with the
     # reflux (Q10), then to 288 K on chilled water (E-206, refrigeration work P7; Q16 the trim's heat
     # with the work), the drum's vapour S13 and condensate S30
-    v303 = {c: n * C103_CW_VAPOUR.get(c, 0.0) for c, n in f26.items()}
-    l303 = {c: n - v303[c] for c, n in f26.items()}
     h303 = enthalpy(v303, C103_CW_T, "vapor", comps) + enthalpy(l303, C103_CW_T, "liquid", comps)
     q10 = h("S26") - h303 + q_reflux
     q_trim = h303 - h("S13") - h("S30")
