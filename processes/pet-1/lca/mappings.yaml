@@ -1,11 +1,10 @@
 # pet-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
 # (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
-# Linked here: the PTA, the glycol, the demineralised water and the nitrogen to their Atlas
-# producers; the HTM heat and the MP steam to shared heat entries. Electricity, cooling water and
-# the wastewater link through the shared lci/mappings.yaml by their chemical slugs in
-# process.yaml. Isophthalic acid stays a reported gap: no Atlas process makes it, and the shared
-# vocabulary has no entry.
+# Linked here: the PTA, the isophthalic acid (since #733), the glycol, the demineralised water and
+# the nitrogen to their Atlas producers; the HTM heat and the MP steam to shared heat entries.
+# Electricity, cooling water and the wastewater link through the shared lci/mappings.yaml by their
+# chemical slugs in process.yaml.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:PTA": {dataset: {path: processes/terephthalic-acid-1/lca/dataset.yaml, product: "product:PTA"}, source: "the Atlas producer terephthalic-acid-1, purified terephthalic acid (99.99 wt%) by p-xylene air oxidation and hydropurification, its Tier 2 dataset written from the flowsheet (issue #599), kg for kg, the PTA this feed names (D-003)"}
@@ -14,9 +13,7 @@ exchanges:
   "feed:N2": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), kg for kg, the SSP loop's make-up (D-006)"}
   "feed:HTM": {use: heat-natural-gas, source: "heat-transfer medium from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polystyrene-1, polyamide-66-1 and terephthalic-acid-1 count their hot oil; the background heat activity includes the combustion (D-008)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 2500 kPa(a) to the crystallisers' nitrogen heaters (Q12), counted as the heat it delivers (kWh), D-008"}
-  "feed:IPA":
-    atlas: false
-    source: "No Atlas producer of isophthalic acid (m-xylene oxidation), and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."
+  "feed:IPA": {dataset: {path: processes/isophthalic-acid-1/lca/dataset.yaml, product: "product:PIA"}, source: "the Atlas producer isophthalic-acid-1, purified isophthalic acid (99.99 wt%, polyester comonomer grade) by m-xylene air oxidation and hydropurification (issue #733), kg for kg, the comonomer this feed names (D-003, D-010); its own m-xylene feed is still a gap, so the acid's burden is incomplete"}
   # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.
