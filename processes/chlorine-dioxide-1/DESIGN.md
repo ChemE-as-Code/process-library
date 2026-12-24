@@ -183,6 +183,15 @@ Titanium for the generator, its loop and the wet ClO2 gas line (SRC-7 names an a
 generator). The storage tanks for ClO2 water, chlorate and methanol belong to the mill and are
 outside the boundary; so are their vents.
 
+## D-010 Plot plan (2026-12-23)
+
+A notional 60 m x 44 m plot inside the mill (`layout/site-plan.yaml`): chlorate dissolving and
+methanol dilution in separate areas on either side of the pipe rack, because chlorate with organic
+matter can burn or explode; the generator and filter in one area, the gas line and
+the vacuum pump in another, with roads on all four sides. The plot, positions, separations and
+the outline dimensions in the equipment list are all ASSUMED: they show an arrangement and size
+nothing. No 3D model is built.
+
 ## Limits
 
 - **L-1.** No electrolyte model. The generator's pressure and temperature are a measured pair of
