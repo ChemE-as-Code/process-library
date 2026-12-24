@@ -17,8 +17,8 @@ it), the batch cycle in `process/recipe.yaml`, the preliminary LCI in `lca/`.
 
 **Hazards.** Epoxidation of vegetable oils is known for thermal runaways. Here the adiabatic
 temperature rise is 397 K, and a cooling failure during the dosing would take the batch past the
-boiling point of water and release far more gas than the vent takes: the two warnings `cheme
-validate` and `cheme process reactor-hazards` print are findings, not noise. The design needs
+boiling point of water and release far more gas than the vent takes: the two warnings
+`cheme process reactor-hazards` prints are findings, not noise. The design needs
 reaction calorimetry, a dosing interlock and an emergency relief before any use. Hydrogen peroxide
 and performic acid are strong oxidizers that iron, copper, alkali and dirt decompose; the oxygen
 they give makes head spaces oxygen-rich above combustible oil. Formic acid and caustic soda are
