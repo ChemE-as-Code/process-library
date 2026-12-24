@@ -50,7 +50,9 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 1. The concentrate is pumped to 4.2 MPa(a) with 11 mol of propylene per mol of hydroperoxide.
 2. It passes the cooled catalyst beds of R-301.
 3. C-301 and C-302 take off the propylene. K-301 compresses the low-pressure part and E-301
-   condenses both. The oxygen formed leaves as a small vent with some propylene (D-006).
+   condenses both on cooling water.
+4. The oxygen formed gathers in E-301's drum. E-302 cools the drum vapour to 300 K on chilled water
+   and returns its condensate; the oxygen leaves as a small vent with some propylene (D-006).
 
 ## POR Propylene oxide purification
 
@@ -59,6 +61,7 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 **Normal operation.**
 1. C-303 takes the propylene oxide and the water overhead.
 2. C-304, which stands for a train of extractive columns, gives the product and an aqueous cut.
+3. The product is cooled on cooling water and then, in E-303, on chilled water to 298 K.
 
 ## EBR Ethylbenzene recovery
 

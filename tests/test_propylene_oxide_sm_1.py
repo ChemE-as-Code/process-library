@@ -7,6 +7,8 @@ YAML, and what DESIGN.md, README.md, process.yaml and lca/ state is checked agai
   hydroperoxide, 5 % hydrogen purge);
 - C, H, O, N and Na balance over every reactor and over the plant, and the three recycles leave
   no difference at the nodes that close them;
+- E-301's vent and condensate are near vapour-liquid equilibrium at their stated temperatures, and
+  no stream is cooled too close to the supply temperature of its coolant;
 - the purities, the styrene to propylene oxide ratio, the specific consumptions and the
   allocation shares are the ones stated;
 - the feeds link to their library producers, no consumer of propylene oxide or styrene moved here,
@@ -137,6 +139,39 @@ def test_the_three_recycles_are_tears_and_close(sheet, kg):
         assert sum(kg[s] for s in out[node]) == pytest.approx(sum(kg[s] for s in into[node]), rel=1e-5)
 
 
+# Vapour pressure of propylene, kPa (thermo 0.6.1, by CAS number)
+PROPYLENE_PSAT = {300.15: 1213.0, 313.15: 1648.4}
+
+
+def test_the_propylene_vent_meets_its_vapour_liquid_equilibrium(sheet, kmol):
+    state = {s["id"]: s["state"]["design"] for s in sheet["streams"] if s.get("kind") != "energy"}
+    vent, liquid = kmol["S25"], kmol["S18"]
+    t, p = state["S25"]["temperature"]["value"], state["S25"]["pressure"]["value"]
+    y = vent["C3"] / sum(vent.values())
+    # Raoult's law is the lower bound; the real gas and the pressure on the liquid add up to 10 %
+    ideal = PROPYLENE_PSAT[t] / p
+    assert ideal <= y <= 1.10 * ideal
+    # the drum: propylene must condense at S18's conditions, and the condensate dissolves oxygen
+    t, p = state["S18"]["temperature"]["value"], state["S18"]["pressure"]["value"]
+    assert PROPYLENE_PSAT[t] < p
+    assert 0.0014 < liquid["O2"] / sum(liquid.values()) < 0.0020
+
+
+def test_no_stream_is_cooled_to_its_coolants_supply_temperature(sheet):
+    """A step on cooling water alone leaves 10 K, one that also has chilled water 4 K."""
+    supply = {t["id"]: t["utility"]["supply_temperature"]["value"] for t in sheet["products"] if t["id"] in ("CW", "CHW")}
+    coolants: dict[str, set[str]] = {}
+    for s in sheet["streams"]:
+        if s.get("kind") == "energy" and s["to"].split(".")[0] in supply:
+            coolants.setdefault(s["from"].split(".")[0], set()).add(s["to"].split(".")[0])
+    assert coolants["C304"] == coolants["E301"] == {"CW", "CHW"}
+    for s in sheet["streams"]:
+        used = coolants.get(s["from"].split(".")[0]) if s.get("kind") != "energy" else None
+        if used:
+            limit = supply["CHW"] + 4.0 if "CHW" in used else supply["CW"] + 10.0
+            assert s["state"]["design"]["temperature"]["value"] >= limit - 1e-6, s["id"]
+
+
 def test_the_stated_purities_and_ratio(kmol, kg, comps):
     def wt(sid: str, c: str) -> float:
         return kmol[sid][c] * comps[c]["molar_mass"] / kg[sid] * 100
@@ -160,6 +195,7 @@ def test_the_stated_specific_consumptions(kg, utilities):
     for value in (f"{steam / po:.2f} kWh", f"{utilities['FH'] / po:.3f} kWh", f"{utilities['POWER'] / po:.3f} kWh"):
         assert value in readme and value in design, value
     assert f"| {utilities['CW'] / po:.2f} kWh rejected |" in design
+    assert f"| chilled water | {utilities['CHW'] / po:.3f} kWh |" in design
     assert f"| steam, kWh/t | {steam / sm * 1000:.0f} |" in design
     assert f"| power, kWh/t | {utilities['POWER'] / sm * 1000:.0f} |" in design
     assert f"| ethylbenzene, t/t styrene | {kg['S1'] / sm:.3f} |" in design

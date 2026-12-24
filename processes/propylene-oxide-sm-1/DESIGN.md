@@ -118,9 +118,29 @@ and K-301 also carries that loop (P2).
 **Reason.** Taking all the propylene at 400 kPa(a) would send eight times as much gas through K-301.
 All of it at 1800 kPa(a) would need a much hotter bottom, with propylene oxide in it.
 
-**Vent.** The 0.02 mol oxygen per 2 mol hydroperoxide leaves E-301 with 0.3 % of the propylene
-(ASSUMED): 80 wt% propylene, 20 wt% oxygen. Node P6 has a vent of about the same composition (78.7
-and 21.3 wt%). It goes to on-site fuel, ASSUMED; see D-013.
+**Vent.** The oxygen made in R-301 (7.4 kmol/h) can only leave from E-301's drum. The drum is at
+313.15 K and 1700 kPa(a), only 52 kPa above the vapour pressure of propylene (1648 kPa). Its vapour
+therefore holds just 2.1 mol% oxygen, and venting it would lose 14 t/h of propylene.
+
+- *Vent condenser.* E-302, a reflux condenser on the drum, cools the vapour to 300.15 K on chilled
+  water (ASSUMED). Its condensate runs back into the drum. The vent leaves with 23.6 mol% oxygen and
+  1.0 t/h of propylene, 0.32 % of what enters E-301.
+- *Dissolved oxygen.* The condensate holds 0.18 mol% oxygen, so 35 % of the oxygen entering E-301
+  leaves with the vent and 65 % goes round with the propylene recycle (S18).
+- *Method.* Peng-Robinson for propylene and oxygen, interaction parameter 0, ASSUMED: none was found
+  in the packages. With 0.1 instead, the vent has 23.4 mol% oxygen and the condensate 0.15.
+  `scripts/balance.py` calculates the split and stops when the flowsheet's fractions differ from it by
+  more than 0.5 %. The propylene oxide and water in the vent are left out: they are below 0.01 % of
+  the drum vapour's propylene for the oxide, and traces for the water.
+- *Why 300 K.* Colder saves propylene but makes the vent richer in oxygen (48 mol% at 283 K). 300 K
+  keeps it near node P6's vent (21.3 wt% oxygen, about 26 mol%). Its safety is open (D-013).
+- *Sensitivity.* The drum has little margin: above about 314 K at this pressure the propylene no
+  longer condenses, so warm cooling water needs a higher pressure (I-8).
+
+The vent goes to on-site fuel, ASSUMED.
+
+**Corrected on 2026-12-23.** The first version put 0.3 % of the propylene and all the oxygen in a vent
+at 313 K. At that temperature and pressure the vapour cannot hold 25 mol% oxygen.
 
 ## D-007 Propylene oxide purification as one step (2026-12-23)
 
@@ -135,6 +155,11 @@ therefore an outcome of assumed splits, not a prediction.
 oxide over ethylbenzene). The library's screen reads water over ethylbenzene as the split and finds
 0.58 at the minimum; water is far more volatile over ethylbenzene than Raoult's law says, so 0.8
 covers both.
+
+**Product cooling.** The propylene oxide is cooled to 313 K on cooling water and to the storage
+temperature of 298.15 K on chilled water in E-303 (0.35 MW, Q32). Cooling water supplied at 298.15 K
+cannot reach it: the first version did so with no temperature difference (corrected on 2026-12-23).
+Styrene has the same arrangement (D-008).
 
 **Cut to incineration.** The water made leaves C-304 with 1 % of the propylene oxide (23 wt% of the
 cut).
@@ -201,20 +226,20 @@ allocation (residue 0.48, vent 0.08), is therefore not in this dataset (L-5).
 **Balance.** Core solves the flowsheet with the three recycles (ethylbenzene, propylene,
 hydrogenate) as tears and six specifications on the feeds; the tears converge to below 0.03 kg/h.
 C, H and O close over each reactor and the plant to better than 0.001 % (`scripts/balance.py`).
-The energy balance of the plant closes to 0.1 %.
+The energy balance of the plant closes to better than 0.1 %.
 
 **Per kg of propylene oxide, before allocation:**
 
 | | this design |
 |---|---|
 | ethylbenzene | 2.355 kg |
-| propylene | 0.779 kg |
+| propylene | 0.781 kg |
 | hydrogen | 5.9 g |
-| steam (MP 2.205, LP 2.692) | 4.90 kWh |
+| steam (MP 2.205, LP 2.691) | 4.90 kWh |
 | fired heat | 0.822 kWh |
 | power | 0.270 kWh |
-| cooling water | 7.76 kWh rejected |
-| chilled water | 0.106 kWh |
+| cooling water | 7.72 kWh rejected |
+| chilled water | 0.148 kWh |
 
 **Comparison.** Energy per t of styrene, before allocation; steam in kWh of heat:
 
@@ -222,7 +247,7 @@ The energy balance of the plant closes to 0.1 %.
 |---|---|---|---|---|
 | styrene / propylene oxide, t/t | 2.16 | - | about 2.2 | 2.25 |
 | ethylbenzene, t/t styrene | 1.089 | 1.10 to 1.20 | 1.15 (1.1 to 1.2) | 1.18 |
-| propylene, kg/kg propylene oxide | 0.779 | - | 0.73 (stoichiometric in the source) | 0.849 |
+| propylene, kg/kg propylene oxide | 0.781 | - | 0.73 (stoichiometric in the source) | 0.849 |
 | hydrogen, kg/t styrene | 2.7 | - | 4.2 | 5.4 |
 | acetophenone to hydrogenation, kg/t of both products | 128 | 115 (one plant) | - | - |
 | steam, kWh/t | 2265 | 3100 to 3900 | 3100 gross | 4680 |
@@ -231,7 +256,7 @@ The energy balance of the plant closes to 0.1 %.
 | total, kWh/t | 2770 | 2900 to 3800, after about 300 recovered | - | 4790 |
 
 No open figure was found for the cooling water or chilled water, except node P6's cooling duty (about
-5330 kWh/t of styrene against 3590 here).
+5330 kWh/t of styrene against 3570 here).
 
 **Styrene to propylene oxide ratio.** One mol of each would give 1.79 t/t. The rest is
 1-phenylethanol made in the oxidation, and acetophenone hydrogenated back to it. The 2.16 is 2 %
@@ -271,7 +296,7 @@ flowsheet with provenance `assumed`. The balance-output contract (ADR 0027) chec
   With it the epoxidation releases about 217 kJ/mol; SRC-9 gives 209.
 - *Heavies adduct:* no data exist in the packages; estimated from the ether, ASSUMED.
 - *Phase equilibrium:* Raoult's law, propylene's vapour pressure extrapolated near its critical
-  temperature.
+  temperature; Peng-Robinson for the oxygen in E-301 and E-302 (D-006).
 - *Columns:* 1.3 times the Underwood minimum reflux, at least 0.3; C-303, C-304 and C-501 have
   their own values (D-007, D-008). 25 kW per vacuum system, ASSUMED.
 - *Machines:* 75 % isentropic, pumps 65 %, ASSUMED.
@@ -311,8 +336,10 @@ decomposition speeds itself up with temperature and with contamination.
   loss of reaction, when the oxygen rises quickly.
 - The carbon adsorber can heat up on air and organics.
 
-**Propylene and oxygen vent of E-301.** 80 wt% propylene and 20 wt% oxygen, about 25 mol% oxygen
-at 1700 kPa(a). It is fuel-rich, but its margin to the upper limit in oxygen is not sourced. Whether
+**Propylene and oxygen vent of E-301 and E-302.** 81 wt% propylene and 19 wt% oxygen, 23.6 mol%
+oxygen, at 300 K and 1700 kPa(a). The oxygen rises from 2.1 mol% in the drum to this value inside E-302,
+and goes on rising if the condenser runs colder: the vent needs a low-temperature limit and an oxygen
+analyser. The propylene recycle carries 0.18 mol% dissolved oxygen into the epoxidation feed. It is fuel-rich, but its margin to the upper limit in oxygen is not sourced. Whether
 it may go to a fuel system undiluted is open; nitrogen or methane dilution may be needed (L-6, I-4).
 
 **Other.**
@@ -345,7 +372,7 @@ it may go to a fuel system undiluted is open; nitrogen or methane dilution may b
   polymer, dissolved water and organics in the waste waters, fugitive and storage losses.
 - **L-5.** The residue (6.3 t/h, about 60 MW of heating value) could cover the whole fired heat of
   31 MW and part of the steam. The cut-off leaves both its use and its CO2 out.
-- **L-6.** The flammability of the E-301 vent is not checked (D-013).
+- **L-6.** The flammability of the E-302 vent is not checked (D-013).
 
 ## Open items
 
@@ -358,3 +385,5 @@ it may go to a fuel system undiluted is open; nitrogen or methane dilution may b
 - **I-5.** Open, dated prices of propylene oxide and styrene for the allocation test (D-010).
 - **I-6.** Catalyst and inhibitor consumption (L-4).
 - **I-7.** PO/TBA and the cumene hydroperoxide route, as entries of their own.
+- **I-8.** Pressure of E-301 for the warmest cooling water, and measured oxygen solubility in propylene
+  (D-006).

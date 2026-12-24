@@ -6,9 +6,11 @@ the propagated streams and gives:
 
 - the temperatures of the column products (bubble and dew points at the column pressures), of
   mixed streams (adiabatic), of the compressor discharges and of the cooled reactor effluent;
-- the duties Q1 to Q30: reactors and condensers from enthalpy balances on formation enthalpies,
+- the duties Q1 to Q32: reactors and condensers from enthalpy balances on formation enthalpies,
   columns with a reflux of REFLUX_FACTOR times Underwood's minimum, never below REFLUX_MIN;
-- the powers P1 to P5.
+- the powers P1 to P5;
+- the split of E-301 and its vent condenser E-302 from vapour-liquid equilibrium (D-006). It stops
+  when the split fractions in the flowsheet do not meet it.
 
 Enthalpy basis: ideal gas at 298.15 K with formation enthalpies (thermo 0.6.1), so the heats of
 reaction are inside the balances; a liquid subtracts its heat of vaporisation at its temperature.
@@ -21,7 +23,8 @@ critical temperature, 364 K). Three values are not from the package:
   parts less 90 kJ/mol (all ASSUMED);
 - sodium hydroxide and benzoate count in the mass only (0.3 % of the wash, their heat left out).
 Phase equilibrium: Raoult's law with thermo's vapour pressures (extrapolated in 1/T for
-propylene above 350 K); ideal gases. Heats of mixing, pressure effects and heat losses left out.
+propylene above 350 K); ideal gases. Oxygen with propylene in E-301 and E-302 is
+Peng-Robinson instead, interaction parameter 0 (ASSUMED). Heats of mixing, pressure effects and heat losses left out.
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
@@ -61,7 +64,7 @@ OXIDISER_HEAT = 75.3  # kJ per mol hydroperoxide made: 18,000 cal, US 4,066,706 
 OXIDATION_ENTHALPY = -101.0e3  # kJ/kmol, EB(l) + O2 -> EBHP(l), MIDDEN (Yong and Keys 2021)
 ADDUCT_ENTHALPY = -90.0e3  # kJ/kmol, PO(l) + MBA(l) -> ADD(l), ASSUMED
 T_CW_OUT = 313.15  # process temperature after cooling water
-T_AIR = 298.15
+SPLIT_TOL = 0.005  # E-301: relative difference allowed between the flowsheet's split and the equilibrium
 PUMP_EFF = 0.65  # pump and motor
 COMP_EFF = 0.75  # isentropic
 VACUUM_KW = 25.0  # per vacuum column
@@ -206,6 +209,28 @@ def flash(n: dict, t: float, p_kpa: float) -> tuple[dict, dict]:
     beta = 0.0 if f(0.0) <= 0.0 else 1.0 if f(1.0) >= 0.0 else brentq(f, 0.0, 1.0)
     vap = {c: v * beta * k[c] / (1.0 + beta * (k[c] - 1.0)) for c, v in n.items()}
     return vap, {c: v - vap[c] for c, v in n.items()}
+
+
+def oxygen_propylene(t: float, p_kpa: float, kij: float = 0.0) -> tuple[float, float]:
+    """Mole fraction of oxygen in the vapour and in the liquid at equilibrium: Peng-Robinson."""
+    from scipy.optimize import fsolve
+    from thermo import PRMIX
+
+    c3, o2 = chem("C3"), chem("O2")
+    pc, tc, om = [c3.Pc, o2.Pc], [c3.Tc, o2.Tc], [c3.omega, o2.omega]
+
+    def eos(x: float):
+        return PRMIX(T=t, P=p_kpa * 1000.0, Tcs=tc, Pcs=pc, omegas=om, zs=[1.0 - x, x], kijs=[[0.0, kij], [kij, 0.0]])
+
+    def f(v):
+        gas, liquid = eos(v[0]).lnphis_g, eos(v[1]).lnphis_l
+        return [math.log((1.0 - v[0]) / (1.0 - v[1])) + gas[0] - liquid[0], math.log(v[0] / v[1]) + gas[1] - liquid[1]]
+
+    y0 = max(1.0 - psat("C3", t) / (p_kpa * 1000.0), 0.01)
+    y, x = fsolve(f, [y0, y0 / 12.0])
+    if max(abs(e) for e in f([y, x])) > 1e-6 or not 0.0 < x < y < 1.0:
+        raise SystemExit(f"no oxygen-propylene equilibrium at {t} K and {p_kpa} kPa(a)")
+    return float(y), float(x)
 
 
 def h_flash(n: dict, t: float, p: float) -> float:
@@ -373,10 +398,12 @@ def main() -> None:
     # C-501: the product cooled to 313 K on cooling water, then to storage on chilled water
     q["Q24"] += h_liq(n["S42"], COLUMNS["C501"]["t_top"]) - h_liq(n["S42"], T_CW_OUT)
     q["Q29"] = h_liq(n["S42"], T_CW_OUT) - liq("S42")
-    # C-304: reflux on the propylene oxide, products cooled
+    # C-304: reflux on the propylene oxide, products cooled to 313 K on cooling water; the propylene
+    # oxide then goes to storage temperature on chilled water (E-303)
     latent = n["S29"]["PO"] * hvap("PO", t["S27"]) / 3600.0
-    q["Q14"] = (REFLUX_C304 + 1.0) * latent + (h_liq(n["S29"], t["S27"]) - liq("S29"))
-    q["Q13"] = q["Q14"] + liq("S29") + liq("S30") - liq("S27")
+    q["Q14"] = (REFLUX_C304 + 1.0) * latent + (h_liq(n["S29"], t["S27"]) - h_liq(n["S29"], T_CW_OUT))
+    q["Q32"] = h_liq(n["S29"], T_CW_OUT) - liq("S29")
+    q["Q13"] = q["Q14"] + q["Q32"] + liq("S29") + liq("S30") - liq("S27")
 
     # --- propylene compressor and condenser. C-302's top is at 278 K, too cold for cooling water: its
     # reflux is condensate of E-301 (313 K) let down, so K-301 and E-301 also carry that loop
@@ -385,8 +412,30 @@ def main() -> None:
     loop = low["cond"] / (h_vap(n["S23"], t["S23"]) - h_liq(n["S23"], T_CW_OUT))
     p2, t["S24"] = compress(n["S23"], t["S23"], p["S23"], p["S24"])
     q["P2"] = p2 * (1.0 + loop)
+    # vent condenser E-302: a reflux condenser on the drum. Drum vapour in equilibrium with the
+    # condensate rises, its condensate runs back in equilibrium with it, the vent leaves at S25
+    y_drum, x_drum = oxygen_propylene(t["S18"], p["S18"])
+    y_vent, _ = oxygen_propylene(t["S25"], p["S25"])
+    made = n["S25"]["O2"]  # what the reactor makes: at steady state all of it leaves here
+    vent_c3 = made * (1.0 - y_vent) / y_vent
+    inlet_c3 = n["S21"]["C3"] + n["S23"]["C3"]
+    dissolved = (inlet_c3 - vent_c3) * x_drum / (1.0 - x_drum)
+    split = {"O2": made / (made + dissolved), "C3": vent_c3 / inlet_c3}
+    used = {"O2": made / (n["S21"]["O2"] + n["S23"].get("O2", 0.0)), "C3": n["S25"]["C3"] / inlet_c3}
+    rise = made * (1.0 - x_drum / y_vent) / (y_drum - x_drum)  # kmol/h of drum vapour, oxygen balance
+    back = rise - made / y_vent
+    up, down = {"O2": rise * y_drum, "C3": rise * (1.0 - y_drum)}, {"O2": back * x_drum, "C3": back * (1.0 - x_drum)}
+    q["Q31"] = h_vap(up, t["S18"]) - h_liq(down, t["S18"]) - h_vap(n["S25"], t["S25"])
+    report.append(f"E-301 drum at {t['S18']:.2f} K, {p['S18']:.0f} kPa(a): oxygen {y_drum * 100:.2f} mol% in the vapour, {x_drum * 100:.3f} mol% in the "
+                  f"condensate; propylene vapour pressure {psat('C3', t['S18']) / 1000:.0f} kPa")
+    report.append(f"E-302 vent at {t['S25']:.2f} K, {p['S25']:.0f} kPa(a): oxygen {y_vent * 100:.2f} mol%; drum vapour {rise:.0f} kmol/h, condensate back {back:.0f} kmol/h")
+    report.append(f"without E-302 the vent at the drum's equilibrium would take {made * (1 - y_drum) / y_drum * MW['C3']:.0f} kg/h of propylene, not {vent_c3 * MW['C3']:.0f}")
+    for k in (0.05, 0.1):
+        report.append(f"  interaction parameter {k}: vent {oxygen_propylene(t['S25'], p['S25'], k)[0] * 100:.2f}, drum vapour "
+                      f"{oxygen_propylene(t['S18'], p['S18'], k)[0] * 100:.2f}, condensate {oxygen_propylene(t['S18'], p['S18'], k)[1] * 100:.3f} mol% oxygen")
+    report.append("E-301 split to the vent, equilibrium against flowsheet: " + ", ".join(f"{c} {split[c]:.6f} / {used[c]:.6f}" for c in split))
     q["Q10"] = (h_vap(n["S21"], t["S21"]) + h_vap(n["S24"], t["S24"]) - h_vap(n["S25"], t["S25"]) - liq("S18")
-                + COLUMNS["C301"]["cond"] + loop * (h_vap(n["S24"], t["S24"]) - h_liq(n["S24"], T_CW_OUT)))
+                + COLUMNS["C301"]["cond"] + loop * (h_vap(n["S24"], t["S24"]) - h_liq(n["S24"], T_CW_OUT)) - q["Q31"])
     report.append(f"C-302: {loop:.2f} mol of E-301 condensate returned as reflux per mol of overhead")
     report.append(f"E-301: propylene bubble point at {p['S18']:.0f} kPa(a) {bubble(n['S18'], p['S18']):.1f} K")
 
@@ -453,6 +502,10 @@ def main() -> None:
                         ["S8", "S16", "S25", "S29", "S30", "S41", "S42", "S48", "S50", "S51"])):
         a, b = elements(i), elements(o)
         print(f"{name} elements in/out, kmol/h: " + ", ".join(f"{e} {a[e]:.2f}/{b[e]:.2f} ({(b[e] - a[e]) / a[e] * 100:+.4f} %)" for e in a if a[e] > 0))
+
+    for c in split:
+        if abs(used[c] / split[c] - 1.0) > SPLIT_TOL:
+            raise SystemExit(f"E-301: {c} to the vent is {used[c]:.6f} in process/flowsheet.yaml, {split[c]:.6f} at equilibrium")
 
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

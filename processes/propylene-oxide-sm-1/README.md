@@ -26,7 +26,7 @@ stage. The plant has seven sections:
 6. 1-Phenylethanol is dehydrated to styrene over alumina, and styrene is distilled.
 7. The acetophenone by-product is hydrogenated to 1-phenylethanol and returned.
 
-Per kg of propylene oxide, before allocation: 2.162 kg styrene made; 2.355 kg ethylbenzene, 0.779 kg
+Per kg of propylene oxide, before allocation: 2.162 kg styrene made; 2.355 kg ethylbenzene, 0.781 kg
 propylene, 5.9 g hydrogen, 4.90 kWh steam, 0.822 kWh fired heat and 0.270 kWh power used.
 
 Only the PO/SM route is covered. PO/TBA and the cumene hydroperoxide route are not.
