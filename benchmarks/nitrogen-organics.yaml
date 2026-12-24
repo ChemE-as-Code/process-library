@@ -98,6 +98,13 @@
 # variant; the GBL KPI is bound to it (0.8684 to 0.8953 kg/kg for 97 to 100 % yield), and the
 # dataset sits above it with a reason. No open figure for a plant's MMA use per kg of NMP was
 # read; the stoichiometric floor (0.3133 kg/kg) is a limit, not a range.
+#
+# 3-Dimethylaminopropylamine (dmapa-1, #1439): the dataset takes its rates and conditions from
+# US 9,079,823 B2, so that patent is not bound. The acrylonitrile KPI is bound to the crude
+# compositions of EP 0 913 388 A1, another catalyst (sponge cobalt with lithium hydroxide) with
+# more secondary amine, so the dataset sits below the range with a reason. The stoichiometric
+# floors (acrylonitrile 0.519, dimethylamine 0.441, hydrogen 0.0395 kg/kg) are limits, not ranges.
+#
 # Phthalonitrile (phthalonitrile-1, #1506): the dataset takes its reactor slate from
 # EP 0 222 249 B1, Example 1, so that patent is not bound. The o-xylene KPI is bound to the yields
 # of US 3,637,797 (same company, an earlier catalyst; the dataset takes only its oxygen ratio and
@@ -468,6 +475,25 @@ kpis:
     title: Monomethylamine consumption per kg of N-methyl-2-pyrrolidone
     unit: kg/kg
     no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
+  dmapa-specific-acrylonitrile:
+    title: Acrylonitrile consumption per kg of 3-dimethylaminopropylamine
+    unit: kg/kg
+    references:
+      - id: ep0913388-crude-purity
+        range: [0.529, 0.540]
+        basis: unallocated
+        note: "Derived from EP 0 913 388 A1: 96.15 to 98.15 wt% of 3-dimethylaminopropylamine in the water-free product of 15 successive batches, the rest mostly secondary amine (1.1 to 1.9 wt%). Taken as the yield of the hydrogenation on the aminonitrile, the addition as complete: 53.064 / 102.181 / yield kg/kg. A laboratory reactor's product, not a plant's net use with its recovery losses."
+        conditions: {technology: "batch hydrogenation of 3-dimethylaminopropionitrile over sponge cobalt with lithium hydroxide, laboratory autoclave, 15 batches on one catalyst charge", year: 1999}
+        source:
+          citation: "EP 0 913 388 A1, Hydrogenation of nitriles to produce amines (Air Products and Chemicals, 1999)"
+          url: https://patents.google.com/patent/EP0913388A1/en
+          locator: "Examples 7 to 21 (15 successive uses of one catalyst charge)"
+          kind: other
+          accessed: "2026-12-24"
+  dmapa-specific-hydrogen:
+    title: Hydrogen consumption (fresh, with the vent) per kg of 3-dimethylaminopropylamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 3-dimethylaminopropylamine found (searched 2026-12-24: Google Patents US 9,079,823 B2, US 8,710,269 B2, US 6,660,887 B1, US 4,172,091 A, US 9,126,901 B2 and EP 0 913 388 A1 read; they give pressures and yields, not the hydrogen fed or vented). The stoichiometric floor is 2 x 2.016 / 102.181 = 0.0395 kg/kg."
   phthalonitrile-specific-o-xylene:
     title: o-Xylene consumption per kg of phthalonitrile (pure)
     unit: kg/kg
@@ -658,6 +684,16 @@ datasets:
         reference: us7227029-yield-after-distillation
         out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
       nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}
+  - process: dmapa-1
+    dataset: 3-dimethylaminopropylamine-dmapa-from-dimethylamine-and-acrylonitrile-10-kt-a
+    conditions: {technology: "addition of dimethylamine to acrylonitrile without a catalyst at 338 K, dimethylamine recycle in aminonitrile, hydrogenation over Raney nickel with aqueous caustic soda at 353 K and 2500 kPa(a), evaporation and side-draw column", basis: "concept balance on the rates and conditions of US 9,079,823 B2, ASSUMED conversions, splits and hydrogen excess (DESIGN.md D-004 to D-008)"}
+    kpis:
+      dmapa-specific-acrylonitrile:
+        expression: feed:ANF / product:DMAPAP
+        per: product:DMAPAP
+        reference: ep0913388-crude-purity
+        out_of_range_reason: "Another catalyst: the dataset's 0.522 kg/kg (0.6 % above the stoichiometric 0.519) follows US 9,079,823 B2's Raney nickel with caustic soda, whose column tails of 6 kg per 1300 kg of product leave about 0.25 % of the aminonitrile for the secondary amine, against 1.1 to 1.9 wt% over the reference's sponge cobalt (DESIGN.md D-006)."
+      dmapa-specific-hydrogen: {expression: feed:H2F / product:DMAPAP, per: product:DMAPAP}
   - process: phthalonitrile-1
     dataset: phthalonitrile-o-xylene-ammoxidation-1250-kg-h
     conditions: {technology: "fluid-bed ammoxidation of o-xylene with ammonia and air (1/25.8/5.0 mol O2) over V-Sb oxide on alumina at 743 K, aqueous quench, drum filter, dryer, phosphate ammonia recovery, o-tolunitrile returned", basis: "concept balance, the reactor slate of EP 0 222 249 B1 Example 1, side reactions and separator splits ASSUMED (DESIGN.md D-004 to D-008); 98.3 wt% phthalonitrile in the product"}

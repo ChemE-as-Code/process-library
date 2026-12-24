@@ -5589,7 +5589,7 @@ allocation:
     reason: >-
       Ethylene, propylene, C4, C5+ and the tail gas with the HP steam (250 C) of the catalyst and flue
       gas coolers: exported steam is a co-product allocated by exergy (step 2a, ADR 0056), as for
-      ethylene-1. Same method as the study (mto-olefins-1 DESIGN.md D-012): about 34.7 % to
+      ethylene-1. Same method as the study (mto-olefins-1 DESIGN.md D-014): about 34.7 % to
       ethylene, 44.6 % to propylene and 0.9 % to the steam.
   acrylonitrile-1:
     method: exergy
@@ -5598,17 +5598,17 @@ allocation:
       Acrylonitrile, HCN and acetonitrile from one ammoxidation reactor, with the HP steam (252 C) its
       reaction heat raises: exported steam is a co-product allocated by exergy (step 2a, ADR 0056);
       energy content would weigh a kWh of 252 C heat like a kWh of the nitriles' chemical energy and
-      give the steam 33 % instead of 17 %. No sourced prices, so the WBCSD ratio among the nitriles
+      give the steam 33 % instead of 16 %. No sourced prices, so the WBCSD ratio among the nitriles
       is unknown, and the steam is in kWh, so the ratio would not apply. Same method as the study
-      (acrylonitrile-1 DESIGN.md D-011): about 78.0 % to acrylonitrile and 17.2 % to the steam.
+      (acrylonitrile-1 DESIGN.md D-012): about 78.8 % to acrylonitrile and 16.3 % to the steam.
   formaldehyde-1:
     method: exergy
     rule: physical-exergy
     reason: >-
       Formalin (50 wt%) with the saturated MP steam (198 C) the reactor and the catalytic oxidiser
       raise: exported steam is a co-product allocated by exergy (step 2a, ADR 0056); energy content
-      would give the steam 21 % instead of 7.5 %. Same method as the study (formaldehyde-1 DESIGN.md
-      D-012): about 92.5 % to the formalin.
+      would give the steam 21 % instead of 7.3 %. Same method as the study (formaldehyde-1 DESIGN.md
+      D-014): about 92.7 % to the formalin.
   formaldehyde-silver-1:
     method: exergy
     rule: physical-exergy
@@ -5647,6 +5647,16 @@ allocation:
       formation enthalpies of the flowsheet's materials, the acetone as a liquid; given in the
       study (processes/acetone-ipa-1/lca/lca.yaml, DESIGN.md D-010). About 86.7 % to acetone and
       13.3 % to the hydrogen-rich gas (by mass the gas would carry 4.0 %).
+  bioethanol-sugarcane-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The distillery makes anhydrous ethanol, a fuel, and exports the electricity its bagasse
+      leaves over. Exported power is a co-product allocated by energy or exergy and never credited
+      (docs/system-model.md section 2, ADR 0042), so energy is the physical relationship (hierarchy
+      step 2): the ethanol's LHV from formation enthalpies, the electricity at 3.6 MJ/kWh, as the
+      study gives them (processes/bioethanol-sugarcane-1/lca/lca.yaml, DESIGN.md D-013). About
+      87.6 % to the ethanol and 12.4 % to the electricity.
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.
@@ -5857,7 +5867,7 @@ biosphere:
   ETOH:
     flow: {name: Ethanol, categories: [air], uuid: d3f5d0b9-0155-4800-9dbb-b0583948c8c6}
     source: >-
-      CAS 64-17-5 to air in the vent, stack or flue gas of bioethanol-1, tris-hydrochloride-1; air, unspecified (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9).
+      CAS 64-17-5 to air in the vent, stack or flue gas of bioethanol-1, bioethanol-sugarcane-1, tris-hydrochloride-1; air, unspecified (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9).
 
   CO/fossil:
     flow: {name: "Carbon monoxide, fossil", categories: [air], uuid: ba2f3f82-c93a-47a5-822a-37ec97495275}
@@ -6848,6 +6858,20 @@ pass_through:
     decision: "Declared zero (bioethanol-1: glucose, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
   GLY:
     decision: "Declared zero (bioethanol-1: glycerol, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  # bioethanol-sugarcane-1: components of its stream templates, at 0 in the scrubbed CO2 S20 and, where
+  # listed there, in the flue gas S38.
+  FIB:
+    decision: "Declared zero (bioethanol-sugarcane-1: the cane's lumped fibre, a solid, burnt completely in the boiler; at 0 in the scrubbed CO2 S20 and the flue gas S38); not exported. A release is an emission with its flow, not free."
+  NSO:
+    decision: "Declared zero (bioethanol-sugarcane-1: the cane's lumped soluble organic non-sugars, non-volatile, burnt completely in the boiler; at 0 in the scrubbed CO2 S20 and the flue gas S38); not exported. A release is an emission with its flow, not free."
+  SALT:
+    decision: "Declared zero (bioethanol-sugarcane-1: the cane juice's lumped dissolved salts, non-volatile, counted as ash after the boiler; at 0 in the scrubbed CO2 S20 and the flue gas S38); not exported. A release is an emission with its flow, not free."
+  HEX:
+    decision: "Declared zero (bioethanol-sugarcane-1: glucose and fructose as one lump, non-volatile, burnt completely in the boiler; at 0 in the scrubbed CO2 S20 and the flue gas S38); not exported. A release is an emission with its flow, not free."
+  YST:
+    decision: "Declared zero (bioethanol-sugarcane-1: yeast dry matter, a solid that stays in the wine; at 0 in the scrubbed CO2 S20); not exported. A release is an emission with its flow, not free."
+  HAC:
+    decision: "Declared zero (bioethanol-sugarcane-1: acetic acid, which the balance keeps in the wine; at 0 in the scrubbed CO2 S20); not exported. A release is an emission with its flow, not free."
   # bio-ethylene-1: components of its one stream template, at 0 in the fired heater's flue gas S36
   # (complete combustion, D-010 there; NOx, CO and unburnt hydrocarbons are a declared exclusion).
   # Its zero C2H4 and CO are mapped as elementary flows in its lca.yaml, not here; its zero NAOH
