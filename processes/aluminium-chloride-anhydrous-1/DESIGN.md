@@ -127,11 +127,13 @@ Omissions are declared in `emission_exclusions` and `cutoff` (air-cooler and mil
 hydrogen chloride, oxide skim). The flows themselves rest on the ASSUMED capacity and conversion.
 
 ## D-009 Links of the three feeds in the Atlas LCI (2026-12-24)
-Decision: `lca/mappings.yaml` links the aluminium to aluminium-1's ingot and the chlorine to
-chlor-alkali-1's dry gas, both kg for kg, and the scrubber caustic to the shared 20 wt%
-sodium hydroxide entry. The study itself is unchanged (D-008).
+Decision: `lca/mappings.yaml` links the aluminium to aluminium-1's ingot, kg for kg, the
+chlorine to chlor-alkali-1's dry gas at its Cl2 content, and the scrubber caustic to the shared
+20 wt% sodium hydroxide entry. The study itself is unchanged (D-008).
 Reason: these are the producers D-008 and lca/lca.yaml name. The caustic is counted by mass of
 the 20 wt% solution, while chlor-alkali-1 sells 50 wt%: linked kg for kg it would count 2.5 times
-the NaOH, so the entry that counts 0.20 kg of NaOH per kg is used.
-Not counted: making lumps from ingot, the caustic's dilution water. The chlorine product holds
-0.81 wt% oxygen that this feed does not (not corrected).
+the NaOH, so the entry that counts 0.20 kg of NaOH per kg is used. The chlorine feed is pure Cl2,
+while the product is 99.19 wt% Cl2 with 0.81 wt% oxygen, so `content` (ADR 0043) takes
+1 / 0.991881465 = 1.00818 kg of product per kg of feed.
+Not counted: making lumps from ingot, the caustic's dilution water, the removal of the
+chlorine's oxygen.
