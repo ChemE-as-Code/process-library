@@ -14,6 +14,7 @@ assess, not designed or accepted. Sources: `DESIGN.md` (SRC numbers).
 | Chlorine dioxide water | Toxic gas is released from the solution on warming; the equilibrium pressure over 10 g/kg at 7.6 °C is already 7.2 kPa. | Cold storage with limited inventory, vented to a scrubber (the mill's side, D-009). |
 | Sulfuric acid 98.5 wt% | Corrosive; heat of dilution at the injection point. | Injection into full circulation flow only, interlocked with it. |
 | Salt cake | Acidic (0.25 wt% free acid and the hydrogen sulfate), with 0.07 wt% chlorate. An acidic salt releases hydrogen sulfide in sulfide-bearing black liquor (US 4,938,943 A). | Controlled dosing and ventilation at the mill's mix tank. |
+| Vacuum pump condensate (K-301) | Holds dissolved chlorine dioxide, about 1.2 g/kg at equilibrium, and a little chlorine; both are released again in an open drain (D-012). | Closed drain, vented to C-302; no mixing with acid or sulfide-bearing effluent. |
 | Tail gas | Chlorine dioxide and chlorine at the vent. | Scrubber C-302; caustic polishing is open (DESIGN.md I-03). |
 
 ## Loss of dilution of the chlorine dioxide gas

@@ -11,7 +11,8 @@ What core cannot do for this plant, and this script does:
 - the energy of the generator and of the coolers (D-007);
 - the ClO2 partial pressure along the gas line against the screening value for decomposition and
   against the equilibrium over the 10 g/kg product (D-006), with the stages of the absorber;
-- what happens to it when the gas is cooled too far and loses its water vapour (D-011).
+- what happens to it when the gas is cooled too far and loses its water vapour (D-011);
+- the water that condenses in the vacuum pump K-301, and the saturation of every gas stream (D-012).
 
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file). A failed check exits non-zero.
@@ -266,6 +267,10 @@ def main() -> int:
     n19_dry = n_inert + tail_clo2 / MW["ClO2"] + tail_cl2 / MW["Cl2"]
     w19 = n19_dry * psat_water(T_ABS_WATER) / (P_TAIL - psat_water(T_ABS_WATER)) * MW["H2O"]
     s19 = {"ClO2": tail_clo2, "Cl2": tail_cl2, "CO2": co2, **s8, "H2O": w19}
+    # K-301: compressed to P_DISCH the gas holds less water; the rest condenses and goes to effluent (D-012)
+    w20 = min(w19, n19_dry * psat_water(T_FRESH) / (P_DISCH - psat_water(T_FRESH)) * MW["H2O"])
+    s20 = {**s19, "H2O": w20}
+    s25 = {"H2O": w19 - w20}
     n22_dry = n_inert + tail_clo2 * (1 - SCR_CLO2) / MW["ClO2"] + tail_cl2 * (1 - SCR_CL2) / MW["Cl2"]
     p_vent = 102.0
     w22 = n22_dry * psat_water(T_ABS_WATER) / (p_vent - psat_water(T_ABS_WATER)) * MW["H2O"]
@@ -273,11 +278,11 @@ def main() -> int:
     product = CLO2 / W_PRODUCT
     s24 = {"ClO2": CLO2, "Cl2": gas_cl2 - s22["Cl2"], "CH3OH": meoh_left, "HCOOH": made["HCOOH"]}
     s24["H2O"] = product - total(s24)
-    water = s24["H2O"] + w22 - evap  # chilled water: product water less what comes with the gas
+    water = s24["H2O"] + w22 + s25["H2O"] - evap  # chilled water: product, vent and effluent water less what comes with the gas
     s16 = {"H2O": water}
     s18 = {"H2O": SCRUB_SHARE * water}
     s17 = {"H2O": (1 - SCRUB_SHARE) * water}
-    s21 = add(s18, s19, {c: -v for c, v in s22.items()})
+    s21 = add(s18, s20, {c: -v for c, v in s22.items()})
     s21 = {c: v for c, v in s21.items() if abs(v) > 1e-9}
 
     # ---- energies, kW
@@ -333,7 +338,8 @@ def main() -> int:
         x_b = top_l + g_out - tail_clo2 / MW["ClO2"]  # liquid entering the stage
         if x_b <= 0:
             break
-    p_disch = P_DISCH * (tail_clo2 / MW["ClO2"]) / n19
+    p_disch = P_DISCH * (tail_clo2 / MW["ClO2"]) / total(kmol(s20))
+    clo2_s25 = p_disch * 1000.0 * henry(T_FRESH) * MW["ClO2"]  # g/m3, about mg/kg, at equilibrium in the condensate; not in S25 (D-012)
 
     # ---- loss of dilution (D-011)
     y_dry = n_clo2 / n_dry
@@ -349,8 +355,14 @@ def main() -> int:
                "S10": (s10, T_GEN, 101.325), "S11": (s11, T_FRESH, P_PRODUCT), "S12": (s12, T_CAKE, 101.325),
                "S13": (s13, T_CAKE, 101.325), "S14": (s14, T_COND, P_COND), "S15": (s16, T_FRESH, P_PRODUCT),
                "S16": (s16, T_ABS_WATER, 250.0), "S17": (s17, T_ABS_WATER, 250.0), "S18": (s18, T_ABS_WATER, 250.0),
-               "S19": (s19, T_ABS_WATER, P_TAIL), "S20": (s19, T_FRESH, P_DISCH), "S21": (s21, T_ABS_WATER, p_vent),
-               "S22": (s22, T_ABS_WATER, p_vent), "S23": (s24, t_prod, P_COND), "S24": (s24, t_prod, P_PRODUCT)}
+               "S19": (s19, T_ABS_WATER, P_TAIL), "S20": (s20, T_FRESH, P_DISCH), "S21": (s21, T_ABS_WATER, p_vent),
+               "S22": (s22, T_ABS_WATER, p_vent), "S23": (s24, t_prod, P_COND), "S24": (s24, t_prod, P_PRODUCT),
+               "S25": (s25, T_FRESH, P_DISCH)}
+    # water partial pressure over saturation in every gas stream; S14 holds gas and condensate, so its
+    # gas phase alone counts: the non-condensables with the vapour left
+    gases = {i: v for i, v in streams.items() if "N2" in v[0]}
+    gases["S14"] = ({**{c: v for c, v in s14.items() if c not in ("CH3OH", "HCOOH")}, "H2O": vap_w}, T_COND, P_COND)
+    saturation = {i: p * kmol(s).get("H2O", 0.0) / total(kmol(s)) / psat_water(t) for i, (s, t, p) in gases.items()}
     duties = {"Q1": q_t101, "Q2": q_gen, "Q3": q_e301, "Q4": q_e302, "P1": p_circ, "P2": DRIVES, "P3": p_vac, "P4": p_prod}
 
     # ---- report
@@ -365,7 +377,7 @@ def main() -> int:
             fails.append(name)
 
     gross_in = total(s1) + total(s2) + total(s4) + total(s5) + total(s7) + total(s8) + total(s11) + total(s16)
-    gross_out = total(s13) + total(s22) + total(s24)
+    gross_out = total(s13) + total(s22) + total(s24) + total(s25)
     print(f"ClO2 {CLO2:.2f} kg/h ({CLO2 * 24 / 1000:.1f} t/d) as {product:.0f} kg/h of 10 g/kg water")
     print("per kg ClO2 in the product:")
     print(f"  NaClO3 {per(chl):.4f} (stoichiometric {MW['NaClO3'] / MW['ClO2']:.4f}), chlorate efficiency {CLO2 / MW['ClO2'] / (chl / MW['NaClO3']):.4f}; crystal {per(total(s1)):.4f}")
@@ -377,6 +389,7 @@ def main() -> int:
     print(f"  steam {per(steam):.3f} kg ({(q_t101 + q_gen) / CLO2:.3f} kWh, latent {latent_steam:.0f} kJ/kg); BREF 4.2")
     print(f"  power {sum(duties[p] for p in ('P1', 'P2', 'P3', 'P4')) / CLO2 * 1000:.0f} kWh/t; BREF 130; cold {q_e302 / CLO2:.3f} kWh, cooling water {q_e301 / CLO2:.3f} kWh")
     print(f"  air bleed {per(total(s8)):.4f}; vent ClO2 {per(s22['ClO2']) * 1000:.3f} g, Cl2 {per(s22['Cl2']) * 1000:.3f} g")
+    print(f"  K-301 condensate to effluent {s25['H2O']:.3f} kg/h ({per(s25['H2O']) * 1000:.2f} g/kg); at equilibrium it would hold {clo2_s25 / 1000:.2f} g/kg of ClO2, {clo2_s25 * s25['H2O'] / 1000:.1f} g/h, not in the balance (D-012)")
     print("extents kmol/h: " + ", ".join(f"{a} {v:.6f}" for a, v in x.items()))
     print("liquor, mass fractions: " + ", ".join(f"{c} {v:.4f}" for c, v in w.items()))
     print(f"mother-liquor tear: {iterations} substitutions, residual {residual:.1e} kg/h; recycle {total(s12):.1f} kg/h ({per(total(s12)):.2f} kg/kg)")
@@ -395,6 +408,7 @@ def main() -> int:
     for e in ("Na", "Cl", "S", "C", "H", "O"):
         check(f"{e} over R-201: {ein[e]:.5f} in, {eout[e]:.5f} out kmol/h", abs(ein[e] - eout[e]) < 1e-3 * max(1.0, ein[e]))
     check("liquor closes over R-201: " + ", ".join(f"{c} {v:.1e}" for c, v in liquor_err.items()), max(abs(v) for v in liquor_err.values()) < 1e-6)
+    check("no gas stream above water saturation: " + ", ".join(f"{i} {v:.3f}" for i, v in sorted(saturation.items(), key=lambda x: int(x[0][1:]))), max(saturation.values()) <= 1 + 1e-9)
     check("chlorate use at or above stoichiometric", chl / CLO2 >= MW["NaClO3"] / MW["ClO2"])
     check("no negative extent, air bleed or unreacted methanol", min(*x.values(), n_air, meoh_left) > 0)
     check("ClO2 partial pressure below 76 mmHg at the design points (no safety margin, D-011)", max(p_gen, P_CLO2_COND, p_disch) < P_LIMIT)

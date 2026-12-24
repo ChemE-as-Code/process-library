@@ -62,6 +62,7 @@ products:
   - {id: CLO2W, title: "Chlorine dioxide water, 10 g/kg, to the bleach plant", category: product, ports: [{id: in, direction: in}]}
   - {id: SALT, title: "Sodium sesquisulfate cake to the mill's chemical recovery", category: by_product, ports: [{id: in, direction: in}]}
   - {id: VENT, title: "Tail gas to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: EFF, title: "Vacuum pump condensate to the mill's effluent treatment", category: wastewater, ports: [{id: in, direction: in}]}
   - id: CW
     title: Cooling water return
     category: utility
@@ -115,6 +116,7 @@ blocks:
       - {id: gas, direction: in}
       - {id: water, direction: in}
       - {id: vent, direction: out}
+      - {id: eff, direction: out}
       - {id: prod, direction: out}
       - {id: cw, direction: out, kind: energy}
       - {id: icw, direction: out, kind: energy}
@@ -214,6 +216,7 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
+      - {id: cond, direction: out, delegates: eff}
       - {id: pw, direction: in, kind: energy, delegates: pw1}
   - id: C302
     block: ABS
@@ -399,7 +402,7 @@ streams:
       design:
         pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 39814.078, basis: mass, provenance: assumed, source: "scripts/balance.py: for 10 g ClO2 per kg of product (D-002)"}
+        flow: {value: 39816.321, basis: mass, provenance: assumed, source: "scripts/balance.py: for 10 g ClO2 per kg of product (D-002)"}
         composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
   - id: S16
     title: Chilled water
@@ -410,7 +413,7 @@ streams:
       design:
         pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 39814.078, basis: mass, provenance: assumed, source: "scripts/balance.py: as S15"}
+        flow: {value: 39816.321, basis: mass, provenance: assumed, source: "scripts/balance.py: as S15"}
         composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
   - id: S17
     title: Chilled water to the absorber
@@ -421,7 +424,7 @@ streams:
       design:
         pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 35832.67, basis: mass, provenance: assumed, source: "scripts/balance.py: 90 % of S16 (D-006)"}
+        flow: {value: 35834.689, basis: mass, provenance: assumed, source: "scripts/balance.py: 90 % of S16 (D-006)"}
         composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
   - id: S18
     title: Chilled water to the scrubber
@@ -432,7 +435,7 @@ streams:
       design:
         pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 3981.4078, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 % of S16, ASSUMED (D-006)"}
+        flow: {value: 3981.6321, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 % of S16, ASSUMED (D-006)"}
         composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
   - id: S19
     title: Absorber tail gas
@@ -454,8 +457,8 @@ streams:
       design:
         pressure: {value: 105.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 86.723503, basis: mass, provenance: assumed, source: "scripts/balance.py: as S19"}
-        composition: {basis: mass_fraction, values: {ClO2: 0.02414342, Cl2: 0.01392757, CO2: 0.20655286, O2: 0.16781455, N2: 0.55270032, H2O: 0.03486128}, provenance: assumed, source: "scripts/balance.py: as S19"}
+        flow: {value: 84.479936, basis: mass, provenance: assumed, source: "scripts/balance.py: S19 less the condensate S25 (D-012)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.02478461, Cl2: 0.01429745, CO2: 0.21203837, O2: 0.17227127, N2: 0.56737859, H2O: 0.00922971}, provenance: assumed, source: "scripts/balance.py: saturated with water at 288 K and 105 kPa(a) (D-012)"}
   - id: S21
     title: Scrubber liquid
     from: C302.liq
@@ -465,8 +468,8 @@ streams:
       design:
         pressure: {value: 102.0, provenance: assumed, source: "scripts/balance.py: D-006"}
         temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
-        flow: {value: 3987.1698, basis: mass, provenance: assumed, source: "scripts/balance.py: 98 % of the ClO2 and 90 % of the Cl2 of S20 absorbed, ASSUMED (D-006)"}
-        composition: {basis: mass_fraction, values: {H2O: 0.99921273, ClO2: 0.00051463, Cl2: 0.00027264}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+        flow: {value: 3985.1506, basis: mass, provenance: assumed, source: "scripts/balance.py: 98 % of the ClO2 and 90 % of the Cl2 of S20 absorbed, ASSUMED (D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.99921233, ClO2: 0.00051489, Cl2: 0.00027278}, provenance: assumed, source: "scripts/balance.py: as the flow"}
   - id: S22
     title: Tail gas to atmosphere
     from: C302.vent
@@ -500,6 +503,17 @@ streams:
         temperature: {value: 280.78, provenance: assumed, source: "scripts/balance.py: D-007"}
         flow: {value: 41666.667, basis: mass, provenance: assumed, source: "scripts/balance.py: as S23"}
         composition: {basis: mass_fraction, values: {ClO2: 0.01, Cl2: 0.0002609, CH3OH: 0.00040884, HCOOH: 0.00140502, H2O: 0.98792524}, provenance: assumed, source: "scripts/balance.py: as S23"}
+  - id: S25
+    title: Vacuum pump condensate to effluent
+    from: K301.cond
+    to: EFF.in
+    template: water
+    state:
+      design:
+        pressure: {value: 105.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: as S20"}
+        flow: {value: 2.2435676, basis: mass, provenance: assumed, source: "scripts/balance.py: the water of S19 above saturation at 288 K and 105 kPa(a) (D-012)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water; about 1.2 g/kg of dissolved ClO2 not counted (D-012)"}
   - id: Q1
     title: T-101 steam
     kind: energy
@@ -531,7 +545,7 @@ streams:
     to: ICW.e302
     state:
       design:
-        duty: {value: 462.286, provenance: assumed, source: "scripts/balance.py: S15 from 288 to 278 K (D-007)"}
+        duty: {value: 462.312, provenance: assumed, source: "scripts/balance.py: S15 from 288 to 278 K (D-007)"}
   - id: P1
     title: P-201 circulation pump
     kind: energy

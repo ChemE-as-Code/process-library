@@ -46,6 +46,7 @@ the salt, all in one vessel (D-001).
    still dilutes the chlorine dioxide, and colder gas is richer in it (D-011).
 2. Condensate and gas enter C-301, where chilled water absorbs the chlorine dioxide with the
    chlorine, the formic acid and the unreacted methanol.
-3. K-301 holds the vacuum. C-302 washes its discharge with fresh chilled water, which then runs to
-   C-301.
+3. K-301 holds the vacuum. Most of the water vapour of the tail gas condenses in it on compression
+   and goes to the mill's effluent treatment (D-012). C-302 washes the
+   discharged gas with fresh chilled water, which then runs to C-301.
 4. P-301 sends the solution to the mill's storage.

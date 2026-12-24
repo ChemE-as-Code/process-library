@@ -6,6 +6,8 @@
   D-006), and the 10 vol% in air holds where the gas is near atmospheric pressure (D-011);
 - excessive cooling takes the gas past the screening value, and the hazard register covers it with a
   low-temperature trip (D-011);
+- no gas stream holds more water vapour than saturation allows, and what K-301 condenses goes to
+  effluent (D-012);
 - the product has the strength and flow of kraft-pulp-1's chlorine dioxide feed, which links it;
 - chlorate, methanol and acid link their library producers at the strength of those products.
 """
@@ -93,6 +95,41 @@ def _cooled_gas(t: float) -> float:
     p = s["pressure"]["value"]
     assert n["H2O"] / (n["H2O"] + dry) > _psat_water(t) / p  # enough water to saturate the gas
     return (p - _psat_water(t)) * n["ClO2"] / dry
+
+
+def _water_saturation(stream: dict) -> float:
+    """Water partial pressure over the vapour pressure of water, the whole stream taken as gas."""
+    mw = _molar_masses()
+    n = {c: m / mw[c] for c, m in _mass(stream).items()}
+    p_water = stream["pressure"]["value"] * n.get("H2O", 0.0) / sum(n.values())
+    return p_water / _psat_water(stream["temperature"]["value"])
+
+
+def test_no_gas_stream_is_supersaturated_with_water():
+    streams = _streams(PROC)
+    # every stream with the bleed's nitrogen is a gas, so a new one is checked without listing it here
+    gases = {sid for sid, s in streams.items() if s["composition"]["values"].get("N2", 0.0) > 0}
+    assert gases >= {"S8", "S9", "S14", "S19", "S20", "S22"}
+    # S14 is gas with its condensate, and must say so; _cooled_gas takes its gas phase at saturation
+    two_phase = {sid for sid in gases if "condensate" in streams[sid]["title"]}
+    assert two_phase == {"S14"}
+    assert _water_saturation(streams["S14"]) > 1
+    for sid in sorted(gases - two_phase):
+        assert _water_saturation(streams[sid]) <= 1.005, sid  # 0.5 %: Buck's equation against thermo
+
+
+def test_vacuum_pump_condensate_goes_to_effluent():
+    streams = _streams(PROC)
+    suction, discharge, condensate = (_mass(streams[sid]) for sid in ("S19", "S20", "S25"))
+    assert (streams["S25"]["from"].split(".")[0], streams["S25"]["to"].split(".")[0]) == ("K301", "EFF")
+    assert abs(condensate["H2O"] - 2.24) < 0.01
+    assert abs(suction["H2O"] - discharge["H2O"] - condensate["H2O"]) < 1e-4
+    # the discharge is saturated, not dried below it
+    assert abs(_water_saturation(streams["S20"]) - 1) < 0.005
+    mw = _molar_masses()
+    n = {c: m / mw[c] for c, m in discharge.items()}
+    p_clo2 = streams["S20"]["pressure"]["value"] * n["ClO2"] / sum(n.values())
+    assert abs(p_clo2 - 1.22) < 0.01
 
 
 def _hazard_row(start: str) -> list[str]:

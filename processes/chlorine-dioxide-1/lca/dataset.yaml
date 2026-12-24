@@ -148,7 +148,7 @@ exchanges:
 - key: feed:PW
   title: Process water
   type: input
-  amount: 41114.69051
+  amount: 41116.93351
   unit: kg
   link:
     source: streams S2, S5, S11 and S15, nearly all absorption water
@@ -306,6 +306,31 @@ exchanges:
       O2: O2
       N2: N2
     source: stream table (S22)
+- key: product:EFF
+  title: Vacuum pump condensate to the mill's effluent treatment
+  type: output
+  amount: 2.2435676
+  unit: kg
+  link:
+    source: stream S25, counted as water; its dissolved ClO2 is not (D-012)
+    missing: 'linked to the shared wastewater entry (lca/mappings.yaml); connect to: treatment of a slightly
+      contaminated condensate, per kg'
+  streams:
+  - S25
+  source: stream S25, counted as water; its dissolved ClO2 is not (D-012)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: vacuum pump condensate to the pulp mill's effluent treatment
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S25)
 - key: product:CW
   title: Cooling water return
   type: output
@@ -329,7 +354,7 @@ exchanges:
 - key: product:ICW
   title: Ice water return
   type: output
-  amount: 462.286
+  amount: 462.312
   unit: kWh
   link:
     source: energy stream Q4 (D-007)
@@ -488,7 +513,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:6bf401f42d65650c2160711ba2289e617dc2ef2255c6877ab7df9ad011fd000a
-    lca/lca.yaml: sha256:a2577d6e1103b6c4b86c9a411aff2d325d119b3f3d1ed0ebf83b158df79df067
-    process.yaml: sha256:654fee74b4540f363c378c5082810b418ec357ccc8e89bf716f6d0b9eeb9101d
-    process/flowsheet.yaml: sha256:aad47191058509d67e7b9d2c24613bf99cbfc7abbd0f130f581b1eb4f06bf0d4
+    lca/lca.yaml: sha256:3d0f2276c35214cbb65863a5348f632bc4cfaa7558991b6256e92a89adbf641f
+    process.yaml: sha256:58be92b6bce0701d3c04fc7950fb24a590a014e92dfcedb72f31a502a38769c3
+    process/flowsheet.yaml: sha256:46111e439617d27e74d8b06098c12ada56c2b3da983de50c6c3f045a405acc70
     process/materials.yaml: sha256:1d5aadb5f5531caca4e9bf1584bbf8377e70dc529f71b3798fae23b4a25f1f8a

@@ -113,7 +113,7 @@ volumetric criterion of SRC-6 means here, and why the distance to the value is n
 |---|---|
 | Generator R-201 (18 kPa(a), 74 °C) | 1.30 |
 | Behind the gas cooler E-301 (16.5 kPa(a), 30 °C) | 8.50 |
-| Vacuum pump discharge (105 kPa(a)) | 1.17 |
+| Vacuum pump discharge (105 kPa(a), 15 °C, D-012) | 1.22 |
 | Equilibrium over the product (10 g/kg, 7.6 °C) | 7.17 |
 | Screening value | 10.13 |
 
@@ -204,7 +204,7 @@ vacuum they part: behind E-301 the gas holds 8.5 kPa in 16.5 kPa(a), 52 vol% of 
 literally at that point, the volumetric criterion is exceeded by a factor of five.
 
 **Decision.** The 10 vol% is applied only where the gas is near atmospheric pressure (discharge of
-K-301, 1.1 %; vent), and met there. In the vacuum section the partial pressure is the screening
+K-301, 1.2 %; vent), and met there. In the vacuum section the partial pressure is the screening
 measure. Reasons:
 - The volumetric figure is stated for air, and its other half shows an atmospheric basis. SRC-10
   converts in the same way for atmospheric generators (12 %, 91 mmHg).
@@ -247,6 +247,32 @@ dry gas at the screening value at 16.5 kPa(a), with 7.5 kPa (46 vol%, inside the
 at 30 °C. It would leave only 0.35 kPa of driving force at the absorber's foot, so more stages,
 and more load on K-301. It is the inherent answer to excessive cooling and should be weighed before
 the trips are designed (I-08).
+
+## D-012 Condensate of the vacuum pump, and water saturation of the gas streams (2026-12-24)
+
+**Error corrected.** S20 carried all the water vapour of S19, 3.02 kg/h, at 105 kPa(a) and 15 °C.
+The gas can hold only 0.78 kg/h there.
+
+**Decision.** S20 leaves K-301 saturated. The other 2.24 kg/h condenses and goes to the mill's
+effluent treatment as S25.
+
+**What follows.** The ClO2 partial pressure at the discharge is 1.22 kPa instead of 1.17 (1.2 vol%).
+The scrubber liquid S21 brings less water to C-301, so the chilled water rises by the same
+2.24 kg/h and the cold by 0.03 kW to keep the product at 10 g/kg. Vent and product are unchanged.
+
+**Assumptions.**
+- 15 °C at the discharge is ASSUMED (D-006). The pump's seal water, which sets that temperature and
+  with which the condensate would leave, is not modelled.
+- S25 is counted as water. At equilibrium with S20 it would hold about 1.2 g/kg of ClO2, 2.8 g/h or
+  0.13 % of the ClO2 in S20, and a little chlorine. Both stay in the gas in this balance. The drain
+  needs a closed, vented line all the same (`safety/hazards.md`).
+
+**Rejected.** Returning the condensate to C-301 with the scrubber liquid would recover it, but the
+liquid may carry seal water; 5 g per kg ClO2 does not justify the tie.
+
+**Check.** `scripts/balance.py` and the library's tests compare the water in every gas stream with
+saturation at the stream's temperature and pressure. S14 is gas and condensate together, so there
+the check is on the gas phase.
 
 ## Limits
 
