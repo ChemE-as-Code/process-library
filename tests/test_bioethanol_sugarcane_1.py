@@ -193,6 +193,51 @@ def test_the_bagasse_covers_steam_and_power(mass, duty):
         assert "69.5" in _text(doc) and "97.5" in _text(doc), doc
 
 
+def test_the_evaporator_heat_balance_closes(mass, duty, script):
+    """Steam in = juice heating + cooling water; no vapour without a destination (D-007)."""
+    cp, latent = script.CP_JUICE, script.LATENT_EVAP
+    must = _total(mass["S11"]) * cp / 3600.0  # kW/K
+    juice = _total(mass["S6"]) * cp * 75.0 / 3600.0  # 30 to 105 C
+    first = duty["Q2"]  # first-effect vapour carries the heat of its steam
+    last = _total(mass["S2"]) * latent / 3600.0 - first
+    flash = duty["Q3"] - must * 25.0  # what the steriliser supplies beyond 105 to 130 C
+    bleed = first - (last - flash)
+    assert first - last == pytest.approx(16_900, abs=100)  # without the flash
+    assert flash > 0 and 0 < last - flash < first
+    assert duty["Q19"] == pytest.approx(last + bleed - juice, abs=5)
+    assert duty["Q19"] == pytest.approx(first + flash - juice, abs=5)
+    assert duty["Q13"] == pytest.approx(must * 98.0, abs=2)  # 130 to 32 C, all of it
+    # the envelope of the juice section, without the split between the effects
+    warm = (_total(mass["S11"]) * 2.0 + (_total(mass["S2"]) + _total(mass["S9"]) - mass["S9"]["CAO"]) * 75.0) * cp / 3600.0
+    assert duty["Q2"] + duty["Q3"] == pytest.approx(duty["Q13"] + duty["Q19"] + warm, rel=1e-3)
+    design = _text("DESIGN.md")
+    for value in (first, flash, juice, duty["Q19"], duty["Q13"], bleed):
+        assert f"{value / 1000:.1f}" in design, value
+
+
+def test_the_cooling_duties_agree(sheet, duty):
+    cooling = [s["id"] for s in sheet["streams"] if str(s.get("to", "")).startswith("CW.")]
+    assert sorted(cooling) == [f"Q{i}" for i in range(13, 20)]
+    total = sum(duty[q] for q in cooling)
+    assert f"Cooling water: {total / 1000:.1f} MW in all (Q13 to Q19)" in _text("DESIGN.md")
+    assert f"turbine condenser: {total / 1000:.0f} MW" in _text("process/design-basis.yaml")
+    inventory = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").open(encoding="utf-8"))}
+    assert float(inventory["product:CW"]["plant"]) == pytest.approx(total, rel=1e-5)
+    equipment = _text("equipment/equipment-list.yaml")
+    assert f"{duty['Q13'] / 1000:.1f} MW to cooling water (Q13)" in equipment
+    assert f"{duty['Q19'] / 1000:.1f} go to the vapour condenser (Q19)" in equipment
+
+
+def test_the_steam_shares_stated(mass, duty):
+    """D-011: the share of the live steam that goes to the users or is lost, from the flows."""
+    live = duty["Q1"] * 3600.0 / 2951.2  # kJ/kg, feed water at 110 C to steam at 65 bar and 500 C (IAPWS-95)
+    loss = _total(mass["S41"])
+    used = loss / 0.05 + loss  # the loss is 5 % of the process steam (SRC-2)
+    assert used / live == pytest.approx(0.828, abs=0.0005)
+    assert f"{100 * used / live:.1f} % of the live steam" in _text("DESIGN.md")
+    assert f"{used / 1000:.1f} of {live / 1000:.1f} t/h" in _text("DESIGN.md")
+
+
 def test_emissions_follow_the_stated_factors(mass):
     bagasse = _total(mass["S5"]) / 1000.0
     lb_per_ton = 0.5  # kg/t
@@ -210,7 +255,7 @@ def test_the_specific_flows_stated(mass, duty):
     water = sum(_total(mass[s]) for s in ("S3", "S19", "S24", "S40"))
     values = {"15.1 kg": _total(mass["S1"]), "3.66 kg": water, "0.031 kg": _total(mass["S7"]),
               "0.0082 kg": _total(mass["S23"]), "11.7 kg": _total(mass["S34"]), "0.56 kg": _total(mass["S9"]),
-              "4.36 kWh": sum(duty[f"Q{i}"] for i in range(13, 19))}
+              "5.05 kWh": sum(duty[f"Q{i}"] for i in range(13, 20))}
     readme = _text("README.md")
     for stated, flow in values.items():
         number = stated.split()[0]

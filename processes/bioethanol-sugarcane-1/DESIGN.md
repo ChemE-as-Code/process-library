@@ -109,9 +109,30 @@ Decision: the evaporator takes 32.4 % of the juice's water, for a must of 19.2 w
 SRC-4: 18 to 22). The must is sterilised at 130 C and cooled to 32 C (SRC-2).
 
 Check (`scripts/balance.py`): 270 kg of water per t of cane is evaporated by SRC-2's 164.2 kg/t of
-steam, 1.66 effects, which two effects can give. The last-effect vapour (32.8 MW) and the hot must
-cover the 39.4 MW of juice heating; the must cooler removes what is left, 29.5 MW (Q13). SRC-2 does
-not state its evaporation rate, so the pairing is ours.
+steam, 1.66 effects, which two effects can give. SRC-2 does not state its evaporation rate, so the
+pairing is ours.
+
+Heat balance of the evaporator, in MW:
+
+| heat | in | out |
+|---|---|---|
+| steam to the first effect (Q2), which leaves it as first-effect vapour | 49.7 | |
+| flash vapour of the must, which cools from 105 to 90 C | 5.6 | |
+| juice heating from 30 to 105 C | | 39.4 |
+| vapour condenser, to cooling water (Q19) | | 16.0 |
+
+The second effect makes 32.8 MW of vapour, 5.6 of it by the flash, so it condenses only 27.1 of the
+first effect's 49.7 MW. The other 22.6 MW (16.9 without the flash) are free, and with the last
+effect's vapour they are the 55.4 MW above. The juice takes 39.4; nothing else in this design uses the
+rest, so it is condensed. The 90 C follow from the steriliser: its steam (Q3, 14.9 MW) heats the must
+from there to 130 C. The must cooler then removes all of 130 to 32 C, 36.1 MW (Q13).
+
+Over the whole juice section the 64.6 MW of steam (Q2, Q3) leave as 52.1 MW to cooling water (Q13,
+Q19) and 12.5 MW of sensible heat in the must, the filter cake and the condensate, which goes hot to
+the mills. One heat capacity of 3.7 kJ/(kg K) and one latent heat of 2200 kJ/kg are used throughout
+(ASSUMED). The effects' pressures, and which vapour heats which part of the juice, are not designed;
+the total to cooling water does not depend on them. The 16.0 MW are heat that a better integrated plant
+would use, for example by a third effect or in the distillation (I-1).
 
 ## D-008 Fermentation with yeast recycle (2026-12-24)
 
@@ -193,7 +214,8 @@ SRC-1; generator 95 %, SRC-3) gives the process its steam at 6 and 2.5 bar and c
 | own use (SRC-2: 16 for the mills, 12 for the rest) | 28.0 kWh |
 | **surplus to the grid** | **69.5 kWh** (34.7 MW) |
 
-The bagasse covers the plant's steam demand (80.2 % of the live steam goes to the users or is lost)
+The bagasse covers the plant's steam demand (82.8 % of the
+live steam goes to the users or is lost, 235.9 of 284.8 t/h; the other 17.2 % goes to the condenser)
 and its power demand 3.5 times over: no steam, fuel or power is bought during the harvest. Start-up
 fuel is not counted.
 
@@ -209,7 +231,7 @@ the fuel's nitrogen is not represented. CH4 and N2O by SRC-9's defaults for soli
 no CO factor. The boiler ash, 2.65 t/h dry, goes to the fields (ASSUMED).
 
 The fibre's heat of combustion is set so that the wet bagasse has SRC-3's LHV. Air: 30 % excess
-oxygen (ASSUMED). Cooling water: 144.4 MW in all (Q13 to Q18).
+oxygen (ASSUMED). Cooling water: 167.0 MW in all (Q13 to Q19).
 
 ## D-012 How the balance is made and checked (2026-12-24)
 
@@ -280,7 +302,8 @@ handling; hot vinasse. The fermentation is not a runaway hazard: its adiabatic p
 ## Open items
 
 - **I-1** Simulate the columns with a checked ethanol-water package and decide their pressures and
-  heat integration; replace SRC-2's steam by the result.
+  heat integration, with the evaporator's 16.0 MW of surplus vapour (D-007); replace SRC-2's steam
+  by the result.
 - **I-2** A sugarcane farming inventory with field emissions and land use; without it the LCI has no
   footprint.
 - **I-3** Peak fermentation heat of the staggered tanks, for the coolers.
