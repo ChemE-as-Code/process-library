@@ -75,12 +75,13 @@ steps:
   - {id: M101, block: HEAT, title: Base oil metering manifold, class: Mixing, ports: [{id: a, direction: in, delegates: a}, {id: b, direction: in, delegates: b}, {id: out, direction: out}]}
   - {id: P101, block: HEAT, title: Charge pump, class: Pumping, ports: [{id: in, direction: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: power}]}
   - {id: E101, block: HEAT, title: Base oil heater, class: ExchangingThermalEnergy, ports: [{id: in, direction: in}, {id: out, direction: out, delegates: oil}, {id: heat, direction: in, kind: energy, delegates: steam}]}
-  - {id: V101, block: BLND, title: Agitated blending vessel, class: Mixing, ports: [{id: oil, direction: in, delegates: oil}, {id: zddp, direction: in, delegates: zddp}, {id: aox, direction: in, delegates: aox}, {id: minor, direction: in, delegates: minor}, {id: defoam, direction: in, delegates: defoam}, {id: out, direction: out, delegates: out}, {id: power, direction: in, kind: energy, delegates: power}]}
+  - {id: V101, block: BLND, title: Agitated blending vessel, class: Mixing, symbol: VESSEL_DISHED_ENDS_SHAPE, ports: [{id: oil, direction: in, delegates: oil}, {id: zddp, direction: in, delegates: zddp}, {id: aox, direction: in, delegates: aox}, {id: minor, direction: in, delegates: minor}, {id: defoam, direction: in, delegates: defoam}, {id: out, direction: out, delegates: out}, {id: power, direction: in, kind: energy, delegates: power}]}
   - {id: P102, block: FILT, title: Filter and loading pump, class: Pumping, ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: power}]}
   - id: F101
     block: FILT
     title: Product filter, 2 um absolute
-    class: SplittingMaterial
+    class: SplittingMaterial   # the 0.2 % oil loss is a split; drawn as the filter it is
+    symbol: LIQUID_FILTER_SHAPE
     ports: [{id: in, direction: in}, {id: oil, direction: out}, {id: waste, direction: out, delegates: waste}]
     split: {oil: 0.998, waste: 0.002}
   - {id: E102, block: FILT, title: Product cooler, class: Cooling, ports: [{id: in, direction: in}, {id: out, direction: out, delegates: oil}, {id: heat, direction: out, kind: energy, delegates: cw}]}
