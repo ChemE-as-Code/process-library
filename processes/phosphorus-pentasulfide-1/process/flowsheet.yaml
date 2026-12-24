@@ -196,18 +196,28 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: n2, direction: in, delegates: n2}
+      - {id: gas, direction: in}
       - {id: out, direction: out}
       - {id: w, direction: in, kind: energy, delegates: w7}
   - id: B201
     block: SOL
-    title: Bag filter, inert gas loop with cooler, and packing
+    title: Bag filter and packing
     class: SeparatingMechanically
-    links: [{target: equipment, ref: B-201}, {target: equipment, ref: K-201}, {target: equipment, ref: E-202}, {target: equipment, ref: X-201}]
+    links: [{target: equipment, ref: B-201}, {target: equipment, ref: X-201}]
     ports:
       - {id: in, direction: in}
       - {id: prod, direction: out, delegates: prod}
       - {id: scrap, direction: out, delegates: scrap}
       - {id: purge, direction: out, delegates: purge}
+      - {id: gas, direction: out}
+  - id: E202
+    block: SOL
+    title: Fan and cooler of the mill's nitrogen loop (50 to 35 C)
+    class: Cooling
+    links: [{target: equipment, ref: K-201}, {target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
       - {id: w, direction: in, kind: energy, delegates: w8}
       - {id: q, direction: out, kind: energy, delegates: q4}
   - id: C301
@@ -400,9 +410,9 @@ streams:
     state:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
-        temperature: {value: 323.15, provenance: assumed, source: "D-005: held by the cooled inert gas loop"}
-        flow: {value: 2368.992, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
-        composition: {basis: mass_fraction, values: {P4S10: 0.9525115, N2: 0.04748855}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: held by the nitrogen loop, sized for it (D-006)"}
+        flow: {value: 12974.55, provenance: assumed, source: "scripts/balance.py: solids, make-up and circulated nitrogen (D-006)"}
+        composition: {basis: mass_fraction, values: {P4S10: 0.1739168, N2: 0.8260832}, provenance: assumed, source: "scripts/balance.py: solids, make-up and circulated nitrogen (D-006)"}
   - id: S17
     title: "Phosphorus pentasulfide powder, packed"
     from: B201.prod
@@ -480,6 +490,28 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "D-007"}
         flow: {value: 208.613, provenance: assumed, source: "scripts/balance.py: 93 g per kg of product, US EPA (2000) table 3.5 (D-007)"}
         composition: {basis: mass_fraction, values: {H2O: 0.9737422, NaOH: 0.002969865, Na2HPO4: 0.01177731, NaHS: 0.01151063}, provenance: assumed, source: "scripts/balance.py: 93 g per kg of product, US EPA (2000) table 3.5 (D-007)"}
+  - id: S24
+    title: "Circulated nitrogen from the bag filter"
+    from: B201.gas
+    to: E202.in
+    template: n2
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: leaves with the powder"}
+        flow: {value: 10605.56, provenance: assumed, source: "scripts/balance.py: carries the mill's power and the solids' heat between 35 and 50 C (D-006)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: carries the mill's power and the solids' heat between 35 and 50 C (D-006)"}
+  - id: S25
+    title: "Cooled nitrogen to the mill"
+    from: E202.out
+    to: M201.gas
+    template: n2
+    state:
+      design:
+        pressure: {value: 111.325, provenance: assumed, source: "D-008: 10 kPa over the loop"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: 10 K above the cooling water supply"}
+        flow: {value: 10605.56, provenance: assumed, source: "scripts/balance.py: mass balance (D-006)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-006)"}
   # ---- energy
   - id: Q1
     title: "Condenser heat through the nitrogen loop to cooling water"
@@ -508,11 +540,11 @@ streams:
   - id: Q4
     title: "E-202 inert gas cooler heat to cooling water"
     kind: energy
-    from: B201.q
+    from: E202.q
     to: CW.q4
     state:
       design:
-        duty: {value: 55.86745, provenance: assumed, source: "scripts/balance.py: powder from 80 to 50 C with the mill and gas fan power (D-006)"}
+        duty: {value: 92.43318, provenance: assumed, source: "scripts/balance.py: powder from 80 to 50 C with the mill and gas fan power, less the make-up nitrogen's warming (D-006)"}
   - id: W1
     title: "P-101 phosphorus pump power"
     kind: energy
@@ -573,10 +605,10 @@ streams:
     title: "K-201 inert gas fan power"
     kind: energy
     from: POWER.w8
-    to: B201.w
+    to: E202.w
     state:
       design:
-        duty: {value: 9.097525, provenance: assumed, source: "scripts/balance.py: 1 kg nitrogen per kg powder, 10 kPa, efficiency 0.6 (D-008)"}
+        duty: {value: 46.47575, provenance: assumed, source: "scripts/balance.py: circulated nitrogen S24 at 50 C, 10 kPa, efficiency 0.6 (D-006, D-008)"}
   - id: W9
     title: "P-301 scrubber pump and K-301 vent fan power"
     kind: energy

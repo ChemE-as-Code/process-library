@@ -61,7 +61,7 @@ steam (I-03).
 off-spec product (S18) and the purge of the inert gas loop (S19).
 
 **Normal operation.** The melt freezes on the water-cooled roll F-201 and is scraped off as flakes,
-which E-201 cools. M-201 mills them in a stream of nitrogen; B-201 separates the powder, K-201
+which E-201 cools. M-201 mills them in circulating nitrogen (S25), which also carries the heat of milling away; B-201 separates the powder, K-201
 returns the nitrogen through E-202. X-201 fills tote bins under nitrogen.
 
 **Assumptions and open points.** The cooling rate sets the reactivity of the product; one cooling

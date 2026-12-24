@@ -7,7 +7,8 @@ so this script supplies every flow, composition, duty and power of process/flows
   off-spec product and the vapour that leaves the condenser with the nitrogen (D-005);
 - the reactor's heat balance, which sets how much condensate must return to it to take up the
   reaction heat that the distillation of the product alone does not need (D-004, D-006);
-- the duties of the condenser, the chill roll, the flake cooler and the nitrogen loop;
+- the duties of the condenser, the chill roll and the flake cooler;
+- the nitrogen circulated through the mill, sized on the heat of milling and of the solids (D-006);
 - the electricity, built up by equipment group (D-008);
 - the caustic scrubbing of the vent (D-007).
 
@@ -83,7 +84,10 @@ E_MILL = 0.015        # kWh/kg (ASSUMED, a mechanical impact mill on a brittle s
 E_FLAKER = 0.003      # kWh/kg, drives of roll and scraper (ASSUMED)
 E_COOLER = 0.001      # kWh/kg, conveying in the flake cooler (ASSUMED)
 LOOP = {"t_in": 593.15, "t_out": 673.15, "p": 400.0, "dp": 10.0, "eta": 0.65, "cp": 1.07}
-GAS = {"ratio": 1.0, "rho": 1.145, "dp": 10.0, "eta": 0.60}  # solids nitrogen loop, kg N2/kg
+# nitrogen loop of the mill: enters the mill 10 K above the cooling water supply (25 C), leaves with
+# the powder at T_PACK; its flow follows from the heat it must carry (D-006). cp: nitrogen near
+# ambient, 29.12 J/(mol K), JANAF N-023
+GAS = {"t_in": 308.15, "dp": 10.0, "eta": 0.60, "cp": 1.04}
 SCRUB = {"circ": 10.0, "dp": 300.0, "eta": 0.5, "fan": 0.5}  # m3/h, kPa, -, kW
 PUMPS = {"W1": ("P4", 1740.0), "W2": ("S8", 1790.0)}         # component, density kg/m3
 PUMP_DP, PUMP_ETA = 500.0, 0.4
@@ -162,7 +166,13 @@ def solve() -> dict:
     m["S13"] = {"P4S10": distillate}
     m["S14"] = {"P4S10": distillate}
     m["S15"] = {"N2": n2_i}
-    m["S16"] = {"P4S10": distillate, "N2": n2_i}
+    # the mill's nitrogen loop: circulation and make-up together take up the mill's power and the
+    # solids' heat between their entry and T_PACK
+    q_mill = distillate / MW["P4S10"] * (h_solid(T_COOLED) - h_solid(T_PACK)) * kw + E_MILL * f
+    q_makeup = n2_i / 3600 * GAS["cp"] * (T_PACK - T0)
+    mass_gas = (q_mill - q_makeup) / (GAS["cp"] * (T_PACK - GAS["t_in"]))       # kg/s
+    m["S16"] = {"P4S10": distillate, "N2": n2_i + mass_gas * 3600}
+    m["S24"] = m["S25"] = {"N2": mass_gas * 3600}
     m["S17"] = {"P4S10": f}
     m["S18"] = {"P4S10": scrap}
     m["S19"] = {"N2": n2_i}
@@ -199,13 +209,14 @@ def solve() -> dict:
     w["W5"] = E_FLAKER * f
     w["W6"] = E_COOLER * f
     w["W7"] = E_MILL * f
-    w["W8"] = GAS["ratio"] * f / GAS["rho"] / 3600 * GAS["dp"] / GAS["eta"]
+    rho_gas = P_ATM * MW["N2"] / (R * 1000 * T_PACK)                            # at the fan's suction
+    w["W8"] = mass_gas / rho_gas * GAS["dp"] / GAS["eta"]
     w["W9"] = SCRUB["circ"] / 3600 * SCRUB["dp"] / SCRUB["eta"] + SCRUB["fan"]
     q = {
         "Q1": q_cond + w["W4"],
         "Q2": nd * (h_liquid(T_COND) - h_solid(T_FLAKE)) * kw + w["W5"],
         "Q3": nd * (h_solid(T_FLAKE) - h_solid(T_COOLED)) * kw + w["W6"],
-        "Q4": nd * (h_solid(T_COOLED) - h_solid(T_PACK)) * kw + w["W7"] + w["W8"],
+        "Q4": q_mill - q_makeup + w["W8"],
     }
     info = {
         "n": n, "made": made, "vent": vent, "reflux": reflux, "reflux_ratio": reflux / distillate,
@@ -214,6 +225,7 @@ def solve() -> dict:
         "dh_rxn_298": HF_S, "dh_feed_to_liquid": h_liquid(T_COND) - h_feed,
         "dh_fusion": h_liquid(561.0) - h_solid(561.0), "loop_kg_s": mass_loop,
         "heat_above_320C_kWh_kg": q_cond / f,
+        "gas_kg_h": mass_gas * 3600, "gas_t_cooler": T_PACK + w["W8"] / (mass_gas * GAS["cp"]),
     }
     return {"streams": m, "duties": {**q, **w}, "info": info}
 
@@ -258,6 +270,8 @@ def main() -> None:
     print(f"  fusion {i['dh_fusion']:.1f}; vaporisation at 520 C {i['dh_vap']:.1f}; vapour at 520 C to liquid at 335 C {i['dh_cond']:.1f}")
     print(f"  reactor surplus {i['surplus_kW']:.1f} kW, reflux {i['reflux']:.1f} kg/h ({i['reflux_ratio']:.3f} kg/kg distillate)")
     print(f"  heat rejected at 320 C and above {i['heat_above_320C_kWh_kg']:.4f} kWh/kg; loop nitrogen {i['loop_kg_s']:.2f} kg/s")
+    print(f"  mill loop nitrogen {i['gas_kg_h']:.0f} kg/h ({i['gas_kg_h'] / PRODUCT:.2f} kg/kg product), {GAS['t_in'] - 273.15:.0f} C to the mill, "
+          f"{T_PACK - 273.15:.0f} C from it, {i['gas_t_cooler'] - 273.15:.0f} C to the cooler")
     print("Duties and powers, kW")
     for k, v in d.items():
         print(f"  {k} {v:.3f}")

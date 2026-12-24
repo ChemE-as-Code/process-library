@@ -22,7 +22,7 @@ description: |
   a nitrogen loop and packed. The vents pass a caustic scrubber.
 
   Per kg of product: 0.2798 kg of white phosphorus, 0.7241 kg of sulfur, 0.060 kg of nitrogen,
-  3.3 g of 50 wt% caustic soda and 0.091 kg of water; 0.063 kWh of electricity and 0.305 kWh to
+  3.3 g of 50 wt% caustic soda and 0.091 kg of water; 0.080 kWh of electricity and 0.321 kWh to
   cooling water; 0.23 g of residue and 2.9 g of off-spec product to incineration, 0.093 kg of
   scrubber effluent, 6.6 mg of hydrogen sulfide to air. Flows, duties and powers come from
   scripts/balance.py: the stoichiometry, losses derived from the US EPA's 1998 waste data for this
@@ -59,7 +59,7 @@ validation:
     with 0.64 kg of condensate returned per kg distilled, a stream the patents describe only in
     words. The vapour's data move heat between reflux and distillate, not the total heat rejected.
     Residue, off-spec product and scrubber effluent come from the US EPA's 1998 figures per plant,
-    divided by a production ASSUMED from the sector's utilisation. The electricity (0.063 kWh/kg)
+    divided by a production ASSUMED from the sector's utilisation. The electricity (0.080 kWh/kg)
     rests on ASSUMED efficiencies and specific powers, except the reactor heating taken from the
     patent's installed power. Nitrogen use, hydrogen sulfide slip and the scrubber are ASSUMED. The
     feeds are pure in the model: arsenic, organics and moisture are not modelled. Preliminary
@@ -78,8 +78,8 @@ chemistry:
     - {chemical: hydrogen-sulfide, role: emission, inventory_key: "emission:H2S", note: "Slip of the vent scrubber, 6.6 mg/kg (ASSUMED, D-007)"}
   utilities:
     - {chemical: nitrogen/gan-8barg-10ppm, role: utility, inventory_key: "feed:NIT", note: "Nitrogen (asu-1) for the reactor sweep and the inert gas loop, 0.060 kg/kg (ASSUMED, D-007)"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.063 kWh/kg: reactor heating, loop fans, mill and drives (D-008)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.305 kWh/kg removed, 25/35 C (ASSUMED): condenser loop, chill roll, flake cooler, inert gas cooler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.080 kWh/kg: reactor heating, loop fans, mill and drives (D-008)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.321 kWh/kg removed, 25/35 C (ASSUMED): condenser loop, chill roll, flake cooler, inert gas cooler"}
 basis:
   capacity: "18 kt/a (2.25 t/h), about the size of two of the three US plants in 1998 (20,000 short t/a each, US EPA 2000); ASSUMED for this generic plant"
   operating_hours_per_year: 8000

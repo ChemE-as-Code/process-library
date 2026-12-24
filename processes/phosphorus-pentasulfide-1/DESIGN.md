@@ -92,8 +92,18 @@ Heat use: 0.175 kWh/kg is available at 320 C and above, warm enough for steam. T
 rejects it to cooling water. Steam sold from the plant would be a second product, whose allocation
 belongs in a decision on the shared LCI mapping, outside #1457; inside the plant nothing needs
 steam except the unmodelled tracing and sulfur melting (I-03).
+Mill loop: the nitrogen circulated through the mill is its only coolant, so its flow follows from
+the heat: the mill's power (33.8 kW) and the solids from 80 to 50 C (13.0 kW), less the 0.8 kW the
+make-up takes up. The nitrogen enters at 35 C, 10 K above the cooling water supply, and leaves with
+the powder at 50 C. That takes 10.6 t/h, 4.7 kg per kg of product. The fan's 46.5 kW warm it further
+to 65 C before the cooler, which removes all of it (92 kW). A fixed 1 kg/kg, used at first, would
+have needed nitrogen at about -36 C.
+Rejected for the mill: a water jacket (water next to the product, D-009) and chilled water (a second
+utility, for a smaller fan); cooling the flakes below the sourced 80 C helps little, as the mill
+makes most of the heat.
 Assumptions: the reactor's electric heating equals its wall losses; heat of the scrubber and of
-the residue left out (ASSUMED).
+the residue left out; the mill loop's temperatures, gas and powder leaving at the same temperature,
+no heat loss from the loop (all ASSUMED).
 
 ## D-007 Nitrogen and vent scrubbing (2026-12-24)
 Decision: nitrogen of 10 kg/t through the reactor and 50 kg/t into the milling loop. Both leave
@@ -106,19 +116,19 @@ Assumptions: both nitrogen rates, the split of products, 1 % slip, 20 % caustic 
 saturated with water, no dust and no sulfur dioxide in the vent (all ASSUMED).
 
 ## D-008 Utilities and electricity (2026-12-24)
-Decision: electricity built up by equipment group, 0.0630 kWh per kg of product:
+Decision: electricity built up by equipment group, 0.0797 kWh per kg of product:
 
 | group | kWh/kg | basis |
 |---|---|---|
 | reactor heating | 0.0250 | 20 + 5 kW installed at 1000 kg/h (US 5,198,202 A), taken as running |
 | milling | 0.0150 | ASSUMED, impact mill on a brittle solid |
 | condenser nitrogen loop fan | 0.0138 | 10 kPa, efficiency 0.65 (ASSUMED) |
-| inert gas loop fan | 0.0040 | 1 kg/kg, 10 kPa, efficiency 0.60 (ASSUMED) |
+| inert gas loop fan | 0.0207 | flow from the heat balance (D-006); 10 kPa, efficiency 0.60 (ASSUMED) |
 | roll, flake cooler | 0.0040 | 3 + 1 kWh/t (ASSUMED) |
 | scrubber, feed pumps | 0.0012 | heads and efficiencies ASSUMED |
 
 The library's Tier 0 estimate `phosphorus-pentasulfide-phosphorus-sulfur` ASSUMES 0.1 kWh/kg; the
-build-up gives about 63 % of it. Heat tracing of melt lines, lighting and storage are not in it (I-06).
+build-up gives about 80 % of it. Heat tracing of melt lines, lighting and storage are not in it (I-06).
 Cooling water 25/35 C.
 Assumptions: as marked; utility levels ASSUMED.
 
@@ -170,9 +180,10 @@ Assumptions: 25 a service life ASSUMED; no construction inventory; tote bins, th
 | A-12 | hydrogen sulfide slip 1 %, caustic excess 20 %, hydrolysis products, vent 35 C | D-007 |
 | A-13 | no dust and no sulfur dioxide in the vent | D-007 |
 | A-14 | mill 15, roll 3, flake cooler 1 kWh/t | D-008 |
-| A-15 | fan pressures, gas ratio and efficiencies; pump heads and efficiencies; scrubber circulation | D-008 |
+| A-15 | fan pressures and efficiencies; pump heads and efficiencies; scrubber circulation | D-008 |
 | A-16 | cooling water 25/35 C, 5 K approach | D-008 |
 | A-17 | 25 a service life | D-010 |
+| A-18 | mill loop: nitrogen 35 C in, 50 C out with the powder, no heat loss | D-006 |
 
 How much rests on assumptions: phosphorus and sulfur are stoichiometry plus 0.4 % of losses, so
 A-06 hardly moves them; the cooling rests on cited enthalpies except the electric part; the

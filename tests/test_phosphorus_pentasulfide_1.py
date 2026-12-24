@@ -8,6 +8,8 @@ checked with this module's own atomic weights and enthalpies, not with scripts/b
 - mass, phosphorus and sulfur close over the plant and over every step to 0.1 % or better;
 - the heat rejected by the condenser equals the enthalpy released from the molten feeds to the
   liquid product (US Bureau of Mines Bulletin 689, NIST-JANAF), independent of vapour data;
+- the nitrogen circulated through the mill can carry the heat of milling and of the solids between
+  temperatures that cooling water can hold;
 - the electricity build-up of DESIGN.md D-008 is the sum of the flowsheet's powers;
 - the README and DESIGN name the hazards the issue asks for.
 """
@@ -105,6 +107,47 @@ def test_condenser_heat_is_the_reaction_heat(flows, duties):
     assert -90.700 * CAL == pytest.approx(-379.5, abs=0.05)
 
 
+def test_mill_nitrogen_loop_is_thermally_feasible(flowsheet, flows, duties):
+    """The circulated nitrogen is the mill's only coolant: the flow, the temperatures and the
+    duties of the flowsheet must fit each other, and cooling water must reach the gas inlet."""
+    state = {s["id"]: s["state"]["design"] for s in flowsheet["streams"]}
+    temp = {k: v["temperature"]["value"] for k, v in state.items() if "temperature" in v}
+    cp = 29.124 / 28.014                                                         # kJ/(kg K), JANAF N-023
+
+    def h_solid(t):                                                              # kJ/mol, Bulletin 689
+        return (58.974e-3 * t + 25.588e-6 * t * t + 310.5 / t) * CAL
+
+    loop = flows["S24"]["N2"]
+    assert loop == pytest.approx(flows["S25"]["N2"])
+    assert loop + flows["S15"]["N2"] == pytest.approx(flows["S16"]["N2"], rel=1e-5)
+    assert temp["S24"] == temp["S16"] == temp["S17"]                             # gas and powder leave together
+
+    # the nitrogen carries the mill's power and the solids' heat
+    heat = duties["W7"] + flows["S14"]["P4S10"] / M_P4S10 * (h_solid(temp["S14"]) - h_solid(temp["S16"])) / 3.6
+    makeup = flows["S15"]["N2"] / 3600 * cp * (temp["S16"] - temp["S15"])
+    carried = loop / 3600 * cp * (temp["S16"] - temp["S25"])
+    assert carried + makeup == pytest.approx(heat, rel=0.005)
+    # the cooler removes that heat and the fan's
+    assert duties["Q4"] == pytest.approx(carried + duties["W8"], rel=0.005)
+
+    # cooling water can do it: approach at both ends of the cooler
+    water = next(p for p in flowsheet["products"] if p["id"] == "CW")["utility"]
+    supply, back, approach = (water[k]["value"] for k in ("supply_temperature", "return_temperature", "min_approach"))
+    assert temp["S25"] >= supply + approach
+    hot = temp["S24"] + duties["W8"] / (loop / 3600 * cp)
+    assert hot >= back + approach
+
+    # the fan moves this flow: 10 kPa, efficiency 0.6, ideal gas at the suction
+    rho = state["S24"]["pressure"]["value"] * 28.014 / (8.314463 * temp["S24"])
+    rise = state["S25"]["pressure"]["value"] - state["S24"]["pressure"]["value"]
+    assert duties["W8"] == pytest.approx(loop / 3600 / rho * rise / 0.6, rel=0.005)
+
+    # the check bites: 1 kg of nitrogen per kg of product, the first assumption, would have to
+    # enter far below the cooling water
+    needed = temp["S16"] - (heat - makeup) / (flows["S17"]["P4S10"] / 3600 * cp)
+    assert needed < supply
+
+
 def test_flowsheet_is_the_balance_scripts_result(flows, duties):
     spec = importlib.util.spec_from_file_location("p4s10_balance", PROCESS / "scripts" / "balance.py")
     b = importlib.util.module_from_spec(spec)
@@ -126,7 +169,7 @@ def test_electricity_by_group_and_inventory(flows, duties):
     assert len(groups) == 6
     assert sum(groups) == pytest.approx(power, abs=1e-4)
     with (PROCESS / "lca" / "inventory.csv").open(encoding="utf-8", newline="") as fh:
-        assert any("feed:POWER" in row and any(re.fullmatch(r"0\.063\d*", c) for c in row) for row in csv.reader(fh))
+        assert any("feed:POWER" in row and any(re.fullmatch(r"0\.0796\d*|0\.0797\d*", c) for c in row) for row in csv.reader(fh))
 
 
 @pytest.mark.parametrize("rel", ["README.md", "DESIGN.md"])
