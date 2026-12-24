@@ -1,4 +1,280 @@
-# Instrument list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
-# Schema: `cheme schema instruments`; the fields: skill lists-sync.
+# Instrument list. Schema: `cheme schema instruments`.
+# Concept stage, before any P&ID (DESIGN.md D-016): the control, analysis and trip functions that
+# the flowsheet's specifications, the product limits and the hold H-1 ask for, tagged with the
+# number range of their equipment. Not a complete list: local gauges, relief, level and pressure of
+# every vessel, and the refrigerant, amine and salt systems' own instruments follow with the P&IDs.
+# No sheet is named because none exists. "TRIP candidate" is a proposal for the HAZOP, not an
+# accepted safeguard: no limit, voting or SIL is set, and control/cause-effect.yaml stays empty.
+# Values are the model's operating points (process/flowsheet.yaml), not instrument settings.
 schema: pac/instrument-list/0.1
-instruments: []
+instruments:
+  # ---- Feed mixing and ODH reactor (R-101)
+  - id: in_fic_101
+    tag: FIC-101
+    service: 'Fresh ethane flow (ET-101)'
+    note: 'Sets the ethylene rate together with the recycle; the flowsheet''s spec `rate` (D-002).'
+  - id: in_fi_102
+    tag: FI-102
+    service: 'Ethane to the reactor, fresh and recycle (ET-103)'
+    note: 'Wild flow of the two ratios FFIC-104 and FFIC-105.'
+  - id: in_tic_103
+    tag: TIC-103
+    service: 'Ethane temperature behind E-101'
+    note: 'Effluent bypass of E-101; 533 K (D-005).'
+  - id: in_ffic_104
+    tag: FFIC-104
+    service: 'Steam to ethane ratio (DS-105)'
+    note: '0.288 mol/mol at the mixer outlet, the recycle''s composition included; the spec `steam` (D-004).'
+  - id: in_ffic_105
+    tag: FFIC-105
+    service: 'Oxygen to ethane ratio (OX-106)'
+    note: '0.400 mol/mol; the spec `oxygen` (D-004). Trimmed by AIC-114 within a narrow, limited range.'
+  - id: in_ffz_106
+    tag: FFZ-106
+    service: 'Oxygen to ethane ratio high'
+    note: 'TRIP candidate: isolates the oxygen (OX-106). Measurements independent of FFIC-105. Limit open: hold H-1 (D-014).'
+  - id: in_fz_107
+    tag: FZ-107
+    service: 'Ethane or steam flow low'
+    note: 'TRIP candidate: isolates the oxygen, which must never flow without its diluents (D-014).'
+  - id: in_pic_108
+    tag: PIC-108
+    service: 'Reactor inlet pressure (PG-107)'
+    note: '381 kPa(a) (D-004); by the suction pressure of K-301.'
+  - id: in_tz_109
+    tag: TZ-109
+    service: 'Mixed feed temperature high between M-101 and the tube sheet'
+    note: 'TRIP candidate: ignition or reaction ahead of the bed; isolates the oxygen (H-1).'
+  - id: in_tic_110
+    tag: TIC-110
+    service: 'Molten salt temperature'
+    note: '314.0 C (587 K), the run''s (D-004); SRC-6 shows effects of steps of 0.1 to 0.3 K, so the resolution matters.'
+  - id: in_ti_111
+    tag: TI-111
+    service: 'Catalyst bed temperatures, multipoint in selected tubes'
+    note: 'Hot spots in each bed layer; oscillation at the bed''s end warns of oxygen starvation (SRC-6).'
+  - id: in_tz_112
+    tag: TZ-112
+    service: 'Catalyst bed temperature high-high'
+    note: 'TRIP candidate: isolates the oxygen.'
+  - id: in_fz_113
+    tag: FZ-113
+    service: 'Molten salt circulation low'
+    note: 'TRIP candidate: loss of cooling, isolates the oxygen.'
+  - id: in_aic_114
+    tag: AIC-114
+    service: 'Residual oxygen in the dry gas behind T-201 (PG-110)'
+    note: '0.70 mol% (D-004), where the pilot measured it; low oxygen starves the catalyst, high oxygen loads R-201. Trims FFIC-105.'
+  - id: in_az_115
+    tag: AZ-115
+    service: 'Oxygen high in the gas to K-301 (PG-110)'
+    note: 'TRIP candidate: isolates the oxygen, stops K-301. Limit open; least oxygen for ethane about 9 mol% at 2650 kPa(a) (D-014).'
+  - id: in_pdi_116
+    tag: PDI-116
+    service: 'Pressure drop of R-101'
+    note: 'About 50 kPa ASSUMED (D-004).'
+  - id: in_pic_117
+    tag: PIC-117
+    service: 'HP steam pressure of the salt-heated steam generator'
+    note: '4000 kPa(a) (D-011).'
+  - id: in_lic_118
+    tag: LIC-118
+    service: 'Steam generator level'
+    note: 'Boiler feedwater.'
+  # ---- Acid condensation and recovery
+  - id: in_tic_201
+    tag: TIC-201
+    service: 'Gas temperature behind T-201'
+    note: '313 K, cooling water (D-006).'
+  - id: in_ffic_202
+    tag: FFIC-202
+    service: 'Wash water to T-201 (PW-151)'
+    note: '5 % of the stripped water (D-006).'
+  - id: in_lic_203
+    tag: LIC-203
+    service: 'T-201 sump level'
+    note: 'Aqueous acid to T-301 (AA-111).'
+  - id: in_ffic_301
+    tag: FFIC-301
+    service: 'Solvent to feed ratio of T-301 (SV-154)'
+    note: '1.3 kg/kg; the spec `solvent` (D-006).'
+  - id: in_ldic_302
+    tag: LDIC-302
+    service: 'T-301 interface level'
+    note: 'Raffinate outlet (PW-143).'
+  - id: in_fic_303
+    tag: FIC-303
+    service: 'T-302 reflux'
+    note: 'Ratio 0.5 ASSUMED (D-006).'
+  - id: in_tic_304
+    tag: TIC-304
+    service: 'T-302 temperature above the bottoms'
+    note: 'Reboiler steam; holds water and solvent out of the acid.'
+  - id: in_lic_305
+    tag: LIC-305
+    service: 'T-302 sump level'
+    note: 'Acid outlet (AC-145).'
+  - id: in_ai_306
+    tag: AI-306
+    service: 'Water in the acetic acid (AC-145)'
+    note: 'Product at least 99.8 wt% acid (D-002, D-006).'
+  - id: in_ldic_307
+    tag: LDIC-307
+    service: 'V-303 interface level'
+    note: 'Aqueous phase to T-303 (PW-147).'
+  - id: in_lic_308
+    tag: LIC-308
+    service: 'V-303 solvent inventory'
+    note: 'Solvent make-up (SV-153).'
+  - id: in_ffic_309
+    tag: FFIC-309
+    service: 'T-303 stripping steam to feed ratio'
+    note: '0.08 kg/kg ASSUMED (D-006).'
+  - id: in_lic_310
+    tag: LIC-310
+    service: 'T-303 sump level'
+    note: 'Stripped water (PW-150).'
+  - id: in_ai_311
+    tag: AI-311
+    service: 'Organic carbon in the stripped water (PW-152)'
+    note: 'To wastewater treatment.'
+  # ---- Compression and raw gas treatment
+  - id: in_pic_321
+    tag: PIC-321
+    service: 'K-301 suction pressure (PG-110)'
+    note: '290 kPa(a); speed or guide vanes of K-301.'
+  - id: in_uic_322
+    tag: UIC-322
+    service: 'K-301 anti-surge control, per stage'
+    note: 'Recycle valves; with the vendor.'
+  - id: in_ti_323
+    tag: TI-323
+    service: 'K-301 stage discharge temperatures'
+    note: '366 K in the model (D-007).'
+  - id: in_lic_324
+    tag: LIC-324
+    service: 'V-301 levels'
+    note: 'Condensate to T-301 (AA-113).'
+  - id: in_lz_325
+    tag: LZ-325
+    service: 'V-301 level high-high'
+    note: 'TRIP candidate: stops K-301 (liquid carry-over).'
+  - id: in_tic_211
+    tag: TIC-211
+    service: 'R-201 inlet temperature'
+    note: '503 K; treated gas bypass of E-201 (D-007).'
+  - id: in_ai_212
+    tag: AI-212
+    service: 'Oxygen, CO and acetylene at the R-201 inlet (PG-115)'
+    note: '0.69 mol% O2, 5.6 mol CO per mol O2; at least 2 are needed for the CO to take all the oxygen (D-007).'
+  - id: in_tdi_213
+    tag: TDI-213
+    service: 'Temperature rise over R-201'
+    note: '50 K in the model; a higher rise means ethylene burning, a lower one a failing bed (SRC-5).'
+  - id: in_tz_214
+    tag: TZ-214
+    service: 'R-201 bed temperature high-high'
+    note: 'TRIP candidate: SRC-5 limits the bed to 350 to 370 C.'
+  - id: in_ai_215
+    tag: AI-215
+    service: 'Oxygen and acetylene behind R-201 (PG-121)'
+    note: 'Below 1 ppm(mol) each; breakthrough reaches the cold section (D-007, D-014).'
+  # ---- CO2 removal and drying
+  - id: in_fic_331
+    tag: FIC-331
+    service: 'Lean amine to T-311'
+    note: 'Follows the CO2 load.'
+  - id: in_tic_332
+    tag: TIC-332
+    service: 'T-312 reboiler'
+    note: '4 GJ/t CO2 ASSUMED (D-008).'
+  - id: in_ai_333
+    tag: AI-333
+    service: 'CO2 behind T-311 (PG-123)'
+    note: 'About 90 ppm(mol) in the model (D-008).'
+  - id: in_fic_334
+    tag: FIC-334
+    service: 'Fresh caustic to T-310 (CS-124)'
+    note: '3 mol NaOH per mol CO2; the spec `caustic` (D-008).'
+  - id: in_ai_335
+    tag: AI-335
+    service: 'CO2 behind T-310 (PG-127)'
+    note: 'Below 1 ppm(mol) (D-008).'
+  - id: in_ai_336
+    tag: AI-336
+    service: 'Moisture behind D-320 (PG-129)'
+    note: 'Dew point; ice and hydrates in E-401 and E-402.'
+  - id: in_ks_337
+    tag: KS-337
+    service: 'D-320 bed switching and regeneration'
+    note: 'Sequence, not written.'
+  # ---- Cold section and refrigeration
+  - id: in_tic_401
+    tag: TIC-401
+    service: 'Demethaniser feed temperature (CG-130)'
+    note: 'Bubble point 244 K; propylene level of E-401 (D-009).'
+  - id: in_pic_402
+    tag: PIC-402
+    service: 'T-401 overhead pressure (TG-131)'
+    note: '2380 kPa(a); tail gas to F-401.'
+  - id: in_tic_403
+    tag: TIC-403
+    service: 'T-401 condenser temperature'
+    note: '173 K; sets the ethylene lost to the tail gas (D-009).'
+  - id: in_aic_404
+    tag: AIC-404
+    service: 'Methane and CO in the T-401 bottoms (CG-132)'
+    note: 'T-401 reboiler; holds light gases out of the ethylene.'
+  - id: in_ai_405
+    tag: AI-405
+    service: 'Oxygen in the T-401 overhead (TG-131)'
+    note: '9 ppm(mol) in the model; the place where slipped oxygen enriches (D-007, D-014).'
+  - id: in_ffic_406
+    tag: FFIC-406
+    service: 'T-402 reflux ratio'
+    note: '6.1 (D-009).'
+  - id: in_aic_407
+    tag: AIC-407
+    service: 'Ethane in the ethylene (EY-133)'
+    note: 'At least 99.9 mol% ethylene (D-002).'
+  - id: in_ai_408
+    tag: AI-408
+    service: 'Acetylene, CO2 and oxygen in the ethylene (EY-133)'
+    note: 'At most 1, 5 and 5 ppm(mol) (D-002).'
+  - id: in_aic_409
+    tag: AIC-409
+    service: 'Ethylene in the T-402 bottoms (EL-134)'
+    note: '0.5 % of the ethylene recycled (D-009); T-402 reboiler.'
+  - id: in_ffic_410
+    tag: FFIC-410
+    service: 'Ethane purge (EL-135)'
+    note: '0.5 % of the bottoms ASSUMED; by the C3+ analysis (D-009).'
+  - id: in_uic_701
+    tag: UIC-701
+    service: 'K-701 anti-surge and speed control'
+    note: 'With the vendor.'
+  # ---- Tail gas boiler and steam
+  - id: in_ffic_421
+    tag: FFIC-421
+    service: 'Air to tail gas ratio of F-401 (AR-139)'
+    note: 'Trimmed by AIC-422.'
+  - id: in_aic_422
+    tag: AIC-422
+    service: 'Oxygen in the flue gas (FG-140)'
+    note: '3 mol% wet; the spec `air` (D-011).'
+  - id: in_bz_423
+    tag: BZ-423
+    service: 'F-401 flame failure'
+    note: 'TRIP candidate: isolates the tail gas, which holds 76 mol% CO (toxic); its other outlet, a flare, is not designed.'
+  - id: in_lic_424
+    tag: LIC-424
+    service: 'F-401 steam drum level'
+    note: 'Boiler feedwater.'
+  - id: in_fi_425
+    tag: FI-425
+    service: 'HP steam exported'
+    note: '85.9 MW in the model (D-011).'
+  - id: in_az_426
+    tag: AZ-426
+    service: 'CO in the air around K-301, T-401 and F-401'
+    note: 'Gas detection, ALARM; numbers and places with the layout.'

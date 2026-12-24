@@ -1,4 +1,375 @@
-# Line list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
-# Schema: `cheme schema lines`; the fields: skill lists-sync.
+# Line list. Schema: `cheme schema lines`.
+# Concept stage: one line per material stream of the PFD, before any P&ID (DESIGN.md D-016). The
+# line number is <fluid code>-<100 + stream number>; the stream id opens the note. Streams inside
+# one item (S16, S25, S46) have no line. DN: first-pass size from an ASSUMED velocity, calculated
+# and compared with this list by scripts/line_sizes.py. Not listed: molten salt, amine circulation,
+# refrigerants, steam, condensate, cooling water, reflux and pump lines, which the PFD does not
+# show; relief, vent and drain lines; pressure classes and materials (basic engineering).
 schema: pac/line-list/0.2
-lines: []
+lines:
+  - id: ln_et_101
+    LineNumber: ET-101
+    NominalDiameterRepresentation: DN500
+    from: battery_limit
+    to: eq_e101
+    service: Ethane
+    note: 'S1 fresh ethane, 450 kPa(a); the recycle ET-137 joins it ahead of E-101 (M100)'
+    x-cheme: {from: B/L}
+  - id: ln_et_102
+    LineNumber: ET-102
+    NominalDiameterRepresentation: DN700
+    from: ln_et_101
+    to: eq_e101
+    service: Ethane
+    note: 'S2 fresh and recycle ethane to the preheater'
+  - id: ln_et_103
+    LineNumber: ET-103
+    NominalDiameterRepresentation: DN900
+    from: eq_e101
+    to: eq_m101
+    service: Ethane
+    note: 'S3 preheated ethane, 533 K'
+  - id: ln_dw_104
+    LineNumber: DW-104
+    NominalDiameterRepresentation: DN80
+    from: battery_limit
+    to: eq_e102
+    service: Demineralised water
+    note: 'S4 water for the dilution steam'
+    x-cheme: {from: B/L}
+  - id: ln_ds_105
+    LineNumber: DS-105
+    NominalDiameterRepresentation: DN450
+    from: eq_e102
+    to: eq_m101
+    service: Dilution steam
+    note: 'S5 433 K, 450 kPa(a)'
+  - id: ln_ox_106
+    LineNumber: OX-106
+    NominalDiameterRepresentation: DN450
+    from: battery_limit
+    to: eq_m101
+    service: Oxygen
+    note: 'S6 gaseous oxygen of asu-1, 450 kPa(a); oxygen service: velocity, material and cleaning to be checked at basic engineering; double block and bleed next to M-101 expected (H-1)'
+    x-cheme: {from: B/L}
+  - id: ln_pg_107
+    LineNumber: PG-107
+    NominalDiameterRepresentation: DN1200
+    from: eq_m101
+    to: eq_r101
+    service: Mixed reactor feed
+    note: 'S7 MIXED OXYGEN AND ETHANE, engineering hold H-1 (D-014): shortest possible run, no pocket or branch, mechanical design against an internal ignition open'
+  - id: ln_pg_108
+    LineNumber: PG-108
+    NominalDiameterRepresentation: DN1600
+    from: eq_r101
+    to: eq_e101
+    service: Reactor effluent
+    note: 'S8 591 K'
+  - id: ln_pg_109
+    LineNumber: PG-109
+    NominalDiameterRepresentation: DN1400
+    from: eq_e101
+    to: eq_t201
+    service: Reactor effluent
+    note: 'S9 440 K, above the dew point; acetic acid: stainless steel'
+  - id: ln_pg_110
+    LineNumber: PG-110
+    NominalDiameterRepresentation: DN900
+    from: eq_t201
+    to: eq_k301
+    service: Product gas
+    note: 'S10 compressor suction'
+  - id: ln_aa_111
+    LineNumber: AA-111
+    NominalDiameterRepresentation: DN150
+    from: eq_t201
+    to: eq_t301
+    service: Aqueous acetic acid
+    note: 'S11 joins AA-141 (M301)'
+  - id: ln_pg_112
+    LineNumber: PG-112
+    NominalDiameterRepresentation: DN350
+    from: eq_k301
+    to: eq_v301
+    service: Product gas
+    note: 'S12 compressor discharge after the last cooler'
+  - id: ln_aa_113
+    LineNumber: AA-113
+    NominalDiameterRepresentation: DN25
+    from: eq_v301
+    to: ln_aa_141
+    service: Aqueous acetic acid
+    note: 'S13 compressor condensate let down to the extraction feed'
+  - id: ln_pg_114
+    LineNumber: PG-114
+    NominalDiameterRepresentation: DN350
+    from: eq_v301
+    to: eq_e201
+    service: Product gas
+    note: 'S14 2650 kPa(a)'
+  - id: ln_pg_115
+    LineNumber: PG-115
+    NominalDiameterRepresentation: DN400
+    from: eq_e201
+    to: eq_r201
+    service: Product gas
+    note: 'S15 503 K'
+  - id: ln_pg_117
+    LineNumber: PG-117
+    NominalDiameterRepresentation: DN450
+    from: eq_r201
+    to: eq_e201
+    service: Treated gas
+    note: 'S17 553 K in normal operation; the design temperature has to cover a treatment run-away'
+  - id: ln_pg_118
+    LineNumber: PG-118
+    NominalDiameterRepresentation: DN350
+    from: eq_e201
+    to: eq_e202
+    service: Treated gas
+    note: 'S18 382 K'
+  - id: ln_pg_119
+    LineNumber: PG-119
+    NominalDiameterRepresentation: DN350
+    from: eq_e202
+    to: eq_v202
+    service: Treated gas
+    note: 'S19 313 K'
+  - id: ln_pw_120
+    LineNumber: PW-120
+    NominalDiameterRepresentation: DN25
+    from: eq_v202
+    to: ln_pw_148
+    service: Process water
+    note: 'S20 treated gas condensate'
+  - id: ln_pg_121
+    LineNumber: PG-121
+    NominalDiameterRepresentation: DN350
+    from: eq_v202
+    to: eq_t311
+    service: Treated gas
+    note: 'S21 to the amine absorber'
+  - id: ln_cd_122
+    LineNumber: CD-122
+    NominalDiameterRepresentation: DN200
+    from: eq_t312
+    to: atmosphere
+    service: Carbon dioxide
+    note: 'S22 process CO2 vent'
+  - id: ln_pg_123
+    LineNumber: PG-123
+    NominalDiameterRepresentation: DN350
+    from: eq_t311
+    to: eq_t310
+    service: Treated gas
+    note: 'S23 to the caustic tower'
+  - id: ln_cs_124
+    LineNumber: CS-124
+    NominalDiameterRepresentation: DN25
+    from: battery_limit
+    to: eq_t310
+    service: Caustic soda 10 wt%
+    note: 'S24 fresh caustic'
+    x-cheme: {from: B/L}
+  - id: ln_sc_126
+    LineNumber: SC-126
+    NominalDiameterRepresentation: DN25
+    from: eq_t310
+    to: battery_limit
+    service: Spent caustic
+    note: 'S26 to treatment'
+    x-cheme: {to: B/L}
+  - id: ln_pg_127
+    LineNumber: PG-127
+    NominalDiameterRepresentation: DN350
+    from: eq_t310
+    to: eq_d320
+    service: CO2-free gas
+    note: 'S27 to the dryers'
+  - id: ln_pw_128
+    LineNumber: PW-128
+    NominalDiameterRepresentation: DN25
+    from: eq_d320
+    to: ln_pw_148
+    service: Process water
+    note: 'S28 regeneration condensate, mean flow of a batch operation'
+  - id: ln_pg_129
+    LineNumber: PG-129
+    NominalDiameterRepresentation: DN350
+    from: eq_d320
+    to: eq_e401
+    service: Dry gas
+    note: 'S29 parallel branches to E-401 and E-402 not split'
+  - id: ln_cg_130
+    LineNumber: CG-130
+    NominalDiameterRepresentation: DN250
+    from: eq_e401
+    to: eq_t401
+    service: Cold C2 liquid
+    note: 'S30 bubble point 244 K; low-temperature steel'
+  - id: ln_tg_131
+    LineNumber: TG-131
+    NominalDiameterRepresentation: DN50
+    from: eq_t401
+    to: eq_f401
+    service: Tail gas
+    note: 'S31 173 K: cryogenic material; joins TG-138 (M401)'
+  - id: ln_cg_132
+    LineNumber: CG-132
+    NominalDiameterRepresentation: DN250
+    from: eq_t401
+    to: eq_t402
+    service: Cold C2 liquid
+    note: 'S32 C2 splitter feed, let down to 1925 kPa(a) at the column'
+  - id: ln_ey_133
+    LineNumber: EY-133
+    NominalDiameterRepresentation: DN250
+    from: eq_t402
+    to: battery_limit
+    service: Ethylene
+    note: 'S33 polymer-grade ethylene, vapour at 242 K'
+    x-cheme: {to: B/L}
+  - id: ln_el_134
+    LineNumber: EL-134
+    NominalDiameterRepresentation: DN200
+    from: eq_t402
+    to: ln_el_136
+    service: Liquid ethane
+    note: 'S34 C2 splitter bottoms'
+  - id: ln_el_135
+    LineNumber: EL-135
+    NominalDiameterRepresentation: DN25
+    from: ln_el_134
+    to: ln_tg_138
+    service: Liquid ethane
+    note: 'S35 0.5 % purge to the fuel gas'
+  - id: ln_el_136
+    LineNumber: EL-136
+    NominalDiameterRepresentation: DN200
+    from: ln_el_134
+    to: eq_e402
+    service: Liquid ethane
+    note: 'S36 recycle, let down to 450 kPa(a) at E-402'
+  - id: ln_et_137
+    LineNumber: ET-137
+    NominalDiameterRepresentation: DN450
+    from: eq_e402
+    to: ln_et_102
+    service: Ethane
+    note: 'S37 recycle ethane, vaporised'
+  - id: ln_tg_138
+    LineNumber: TG-138
+    NominalDiameterRepresentation: DN200
+    from: ln_tg_131
+    to: eq_f401
+    service: Tail gas
+    note: 'S38 tail gas and purge to the boiler'
+  - id: ln_ar_139
+    LineNumber: AR-139
+    NominalDiameterRepresentation: DN700
+    from: atmosphere
+    to: eq_f401
+    service: Combustion air
+    note: 'S39 boiler air duct'
+  - id: ln_fg_140
+    LineNumber: FG-140
+    NominalDiameterRepresentation: DN900
+    from: eq_f401
+    to: atmosphere
+    service: Flue gas
+    note: 'S40 423 K, to the stack'
+  - id: ln_aa_141
+    LineNumber: AA-141
+    NominalDiameterRepresentation: DN150
+    from: ln_aa_111
+    to: eq_t301
+    service: Aqueous acetic acid
+    note: 'S41 extraction feed, 18.9 wt% acid'
+  - id: ln_sx_142
+    LineNumber: SX-142
+    NominalDiameterRepresentation: DN200
+    from: eq_t301
+    to: eq_t302
+    service: Extract
+    note: 'S42 ethyl acetate with the acid; flammable liquid'
+  - id: ln_pw_143
+    LineNumber: PW-143
+    NominalDiameterRepresentation: DN150
+    from: eq_t301
+    to: ln_pw_148
+    service: Raffinate
+    note: 'S43 water with dissolved ethyl acetate'
+  - id: ln_sv_144
+    LineNumber: SV-144
+    NominalDiameterRepresentation: DN200
+    from: eq_t302
+    to: eq_v303
+    service: Ethyl acetate and water
+    note: 'S44 condensed column overhead'
+  - id: ln_ac_145
+    LineNumber: AC-145
+    NominalDiameterRepresentation: DN80
+    from: eq_t302
+    to: battery_limit
+    service: Acetic acid
+    note: 'S45 glacial acid at 313 K: freezes at 290 K, heat tracing'
+    x-cheme: {to: B/L}
+  - id: ln_pw_147
+    LineNumber: PW-147
+    NominalDiameterRepresentation: DN50
+    from: eq_v303
+    to: ln_pw_148
+    service: Process water
+    note: 'S47 aqueous phase of the decanter'
+  - id: ln_pw_148
+    LineNumber: PW-148
+    NominalDiameterRepresentation: DN150
+    from: ln_pw_143
+    to: eq_t303
+    service: Process water
+    note: 'S48 stripper feed (M303)'
+  - id: ln_sv_149
+    LineNumber: SV-149
+    NominalDiameterRepresentation: DN40
+    from: eq_t303
+    to: eq_v303
+    service: Ethyl acetate and water
+    note: 'S49 condensed stripper overhead'
+  - id: ln_pw_150
+    LineNumber: PW-150
+    NominalDiameterRepresentation: DN150
+    from: eq_t303
+    to: ln_pw_152
+    service: Process water
+    note: 'S50 stripped water'
+  - id: ln_pw_151
+    LineNumber: PW-151
+    NominalDiameterRepresentation: DN40
+    from: ln_pw_150
+    to: eq_t201
+    service: Process water
+    note: 'S51 5 % of the stripped water as scrubber wash'
+  - id: ln_pw_152
+    LineNumber: PW-152
+    NominalDiameterRepresentation: DN150
+    from: ln_pw_150
+    to: battery_limit
+    service: Process water
+    note: 'S52 to wastewater treatment'
+    x-cheme: {to: B/L}
+  - id: ln_sv_153
+    LineNumber: SV-153
+    NominalDiameterRepresentation: DN25
+    from: battery_limit
+    to: eq_v303
+    service: Ethyl acetate
+    note: 'S53 solvent make-up, 11 kg/h: intermittent'
+    x-cheme: {from: B/L}
+  - id: ln_sv_154
+    LineNumber: SV-154
+    NominalDiameterRepresentation: DN200
+    from: eq_v303
+    to: eq_t301
+    service: Ethyl acetate
+    note: 'S54 lean solvent, 97 wt%'

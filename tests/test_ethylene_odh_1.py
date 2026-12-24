@@ -66,18 +66,25 @@ def enthalpy(n: dict[str, float], t: float, materials: dict) -> float:
 
 def test_reactor_runs_at_the_pilot_point(flowsheet, streams, kmol):
     feed, out = kmol("S7"), kmol("S8")
-    assert feed["O2"] / feed["C2H6"] == pytest.approx(24 / 59, rel=1e-4)
+    # 59:24:17 is printed in whole numbers; the oxygen that closes the run's balance rounds to it
+    assert round(59 * feed["O2"] / feed["C2H6"]) == 24
     assert feed["H2O"] / feed["C2H6"] == pytest.approx(17 / 59, rel=1e-4)
     assert streams["S7"]["pressure"]["value"] == 381  # US 12 829 514 B2, Table 3
     converted = feed["C2H6"] - out["C2H6"]
-    assert converted / feed["C2H6"] == pytest.approx(0.525, abs=1e-4)
-    assert (out["C2H4"] - feed["C2H4"]) / converted == pytest.approx(0.825, abs=1e-4)
-    assert out["ACOH"] / converted == pytest.approx(0.12, abs=1e-4)
+    assert converted / feed["C2H6"] == pytest.approx(0.523, abs=1e-4)  # US 12 454 500 B2, Table 1, 167 to 215 h
+    assert (out["C2H4"] - feed["C2H4"]) / converted == pytest.approx(0.8226, abs=1e-4)
+    assert out["ACOH"] / converted == pytest.approx(0.1216, abs=1e-4)
     carbon = {c: out[c] / converted * n / 2 for c, n in {"CO": 1, "CO2": 1, "C2H2": 2}.items()}
-    assert sum(carbon.values()) == pytest.approx(0.055, abs=1e-4)
-    assert carbon["CO"] / carbon["CO2"] == pytest.approx(3.6 / 1.5, rel=1e-3)
+    assert carbon == pytest.approx({"CO": 0.0362, "CO2": 0.0191, "C2H2": 0.0005}, abs=1e-4)
     r101 = next(s for s in flowsheet["steps"] if s["id"] == "R101")
-    assert r101["selectivity"]["provenance"] == "given" and "US 12 829 514 B2" in r101["selectivity"]["source"]
+    assert r101["selectivity"]["provenance"] == "given" and all(p in r101["selectivity"]["source"] for p in ("US 12 829 514 B2", "US 12 454 500 B2"))
+
+
+def test_residual_oxygen_is_the_pilots(kmol):
+    """The run's own measurement, 0.70 mol% of the dry gas behind the condensation (US 12 454 500 B2)."""
+    gas = kmol("S10")
+    dry = sum(gas.values()) - gas["H2O"]
+    assert 100 * gas["O2"] / dry == pytest.approx(0.70, abs=0.02)
 
 
 def test_total_mass_and_elements_close(streams, kmol):
@@ -119,16 +126,41 @@ def test_oxygen_is_gone_before_the_cold_section(kmol):
     overhead = kmol("S31")
     assert 100 * overhead["O2"] / sum(overhead.values()) < 1.0  # least O2 for ethane is about 9 % at 26 bar (DESIGN.md D-014)
     raw = kmol("S15")
-    assert raw["CO"] / raw["O2"] > 0.5  # the oxygen can burn on CO
+    assert raw["CO"] / raw["O2"] > 2.0  # CO + 1/2 O2 -> CO2: 2 mol of CO per mol of O2
+    burnt = 3 * (raw["C2H4"] - kmol("S16")["C2H4"]) + 2.5 * (raw["C2H2"] - kmol("S16")["C2H2"])
+    assert burnt < raw["O2"]  # the hydrocarbons' share is covered, the CO takes the rest
+    design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
+    assert "2 mol of CO per mol of O2" in design and "stoichiometric ratio 0.5" not in design
+
+
+def test_line_list_covers_the_flowsheet(streams):
+    lines = load("piping/line-list.yaml")["lines"]
+    named = [re.match(r"S\d+", line["note"])[0] for line in lines]
+    inside_one_item = {"S16", "S25", "S46"}  # DESIGN.md D-016
+    assert len(named) == len(set(named))
+    assert set(named) == {s for s, state in streams.items() if "flow" in state} - inside_one_item
+    assert all(re.fullmatch(r"DN\d+", line["NominalDiameterRepresentation"]) for line in lines)
+    known = {e["id"] for e in load("equipment/equipment-list.yaml")["equipment"]} | {line["id"] for line in lines} | {"battery_limit", "atmosphere"}
+    assert {line[end] for line in lines for end in ("from", "to")} <= known
+
+
+def test_instrument_list_covers_the_controlled_values():
+    instruments = {i["tag"]: i for i in load("control/instrument-list.yaml")["instruments"]}
+    notes = " ".join(i["note"] for i in instruments.values())
+    for spec in load("process/flowsheet.yaml")["specs"]:
+        assert f"spec `{spec['id']}`" in notes, spec["id"]
+    assert any("isolates the oxygen" in i["note"] and "TRIP candidate" in i["note"] for i in instruments.values())
+    numbers = {tag.split("-")[1] for tag in instruments}
+    assert len(numbers) == len(instruments)
 
 
 def test_process_and_fired_co2_are_kept_apart(kmol):
     rows = {r["key"]: r for r in csv.DictReader((CASE / "lca" / "inventory.csv").open(encoding="utf-8"))}
     process, fired = (kmol(s)["CO2"] * 44.009 for s in ("S22", "S40"))
-    assert process == pytest.approx(7001, rel=0.01) and fired == pytest.approx(7118, rel=0.01)
+    assert process == pytest.approx(5385, rel=0.01) and fired == pytest.approx(8662, rel=0.01)
     assert float(rows["emission:CO2"]["plant"]) == pytest.approx(process + fired, rel=1e-3)
     design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
-    assert "process 0.140 and fired 0.142 kg per kg of ethylene" in design
+    assert "process 0.108 and fired 0.173 kg per kg of ethylene" in design
 
 
 def test_power_counts_compression_and_refrigeration(streams):
