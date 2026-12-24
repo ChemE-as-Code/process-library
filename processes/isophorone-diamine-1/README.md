@@ -29,9 +29,9 @@ treated. DESIGN.md D-011 says what is covered and what is not. No safety study e
 | hydrogen cyanide (100 %) | 0.169 kg | 0.159 kg |
 | ammonia | 0.108 kg | 0.100 kg |
 | hydrogen (99.9 mol%) | 0.0381 kg | 0.0355 kg |
-| HP steam | 1.67 kWh | |
-| cooling water | 2.24 kWh | |
-| electricity (shaft power) | 0.157 kWh | |
+| HP steam | 1.68 kWh | |
+| cooling water | 2.25 kWh | |
+| electricity (shaft power) | 0.161 kWh | |
 | waste water | 0.134 kg | |
 | organic wastes to incineration | 49 g | |
 
@@ -45,6 +45,8 @@ Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in th
 - The heat of the two diamine columns is 21 to 27 % below the patents' figures; at the upper one
   the plant's steam would be 10 % higher (D-009, I-03).
 - The ammonia left in the crude diamine rests on an estimated Henry's constant (D-006, I-07).
+- C-203's overhead does not condense completely at 11 kPa(a): 36 kg/h, with 62 % of its ammonia and
+  91 % of its hydrogen cyanide, go through a vacuum pump into the decanter (D-007, I-08).
 - DWSIM simulates only the hydrogen loop and its compressors (D-010).
 - The LCI is preliminary: both catalysts are gaps, fugitive emissions are not estimated.
 

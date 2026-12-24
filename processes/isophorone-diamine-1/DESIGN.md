@@ -25,7 +25,7 @@ our own words; no table, figure or text is copied.
 | SRC-8 | US 5 679 860 A (Degussa), https://patents.google.com/patent/US5679860A/en; US 6 011 179 A, https://patents.google.com/patent/US6011179A/en | rejected low-pressure hydrogenation in methanol |
 | SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors), single values (library ADR 0037) | boiling and melting points, formation enthalpies, heat capacities, vapour pressures |
 | SRC-10 | CoolProp, reference equations of state of ammonia and water | ammonia enthalpies, vapour pressure and density in scripts/balance.py |
-| SRC-11 | R. Sander, Compilation of Henry's law constants (version 5.0.0), Atmos. Chem. Phys. 23 (2023) 10901, doi 10.5194/acp-23-10901-2023, as ammonium-hydroxide-1 records it: 0.59 mol/(m3 Pa) for ammonia at 298.15 K | check of the ammonia Henry's constant (D-006) |
+| SRC-11 | R. Sander, Compilation of Henry's law constants (version 5.0.0), Atmos. Chem. Phys. 23 (2023) 10901, doi 10.5194/acp-23-10901-2023, as ammonium-hydroxide-1 records it: 0.59 mol/(m3 Pa) for ammonia at 298.15 K, temperature coefficient 4200 K. From https://www.henrys-law.org: hydrogen cyanide 0.11 and 5000 K, methylamine 0.89 with the 2600 K of another entry | check of the ammonia Henry's constant (D-006); C-203's condenser (D-007) |
 
 ## D-001 Route and boundary (2026-12-24)
 Decision: two stages. (1) Isophorone + HCN -> IPN over sodium methoxide in excess isophorone.
@@ -61,7 +61,14 @@ the base case used it (I-04).
 ## D-004 Nitrile distillation (2026-12-24)
 Decision: three columns. C-101 (20 kPa(a)) takes off methanol, water and 98 % of the residual HCN;
 C-102 (3 kPa(a)) returns the excess isophorone; C-103 (1 kPa(a)) distils IPN off the dimer, the
-polymer and the phosphate. Splits ASSUMED. Reflux 0.3 in C-102 and C-103 against calculated minima
+polymer and the phosphate. Splits ASSUMED.
+C-101: water, the least volatile of the light ends, over isophorone has a relative volatility of 23
+at the feed's 423 K (ideal; the ratio is higher at the top). Underwood's minimum for this pair is
+1.89 kmol/kmol; the reflux is 3, 1.6 times it. The first version used 1.0 without calculating the
+minimum, so the column could not have made its split. The change costs 19 kW of steam. The
+overhead needs 16.8 kPa(a) to condense completely at 303 K and has 20 (ideal), a small margin.
+scripts/balance.py requires every vacuum column to run at least 10 % above its minimum (ASSUMED).
+Reflux 0.3 in C-102 and C-103 against calculated minima
 of 0.07 and 0.11 (Underwood). The volatility of IPN over diisophorone, 10, is ASSUMED.
 The 0.2 % of IPN lost to the residue comes on top of SRC-1's yield, which is of distilled IPN.
 
@@ -117,6 +124,22 @@ C-203's reflux on the molar basis of Underwood's equation: 1.1 kg/kg of feed is 
 kmol/h of water-free organics (146 kg/kmol, the make-up of S50), 1.17 kmol per kmol of overhead,
 against a calculated minimum of 0.33: 3.5 times. The mass ratio, 9.0 kg per kg of overhead, is not
 comparable with the minimum, because the overhead is 95 mol% water; the first version compared it.
+Overhead condensation: with 13.4 kg/h of ammonia the overhead needs 15.8 kPa(a) to condense
+completely at 313 K, but the condenser has 11. scripts/balance.py calculates the equilibrium with
+an aqueous phase (water by Raoult's law; ammonia, methylamine and hydrogen cyanide by Henry's law,
+SRC-11) and an organic phase (Raoult's law, vapour pressures by Clausius-Clapeyron from the boiling
+point). 1.69 kmol/h (36.4 kg/h) stay vapour: 20.0 kg/h of water, 8.4 of ammonia, 7.0 of amines,
+1.0 of methylamine and 0.09 of hydrogen cyanide, or 6 % of the water, 62 % of the ammonia and 91 %
+of the cyanide. The first version called the whole overhead liquid.
+Decision: V-204 separates this vapour (S57) and a liquid-ring vacuum pump, K-206, delivers it at
+110 kPa(a) into the decanter V-203, where 15.8 kPa(a) is enough to hold everything in the liquid.
+Its seal liquid is the decanter's aqueous phase, cooled. So the aqueous and the organic phase leave
+with the flows they had, now by a route that can work. K-206 takes 9.3 kW at an ASSUMED isothermal
+efficiency of 0.3 and its cooler 26 kW; C-203's condenser drops by 17 kW to 618 kW.
+Rejected: burning the vapour with the off-gas (ammonia to NOx, 20 kg/h of water in the header);
+colder condensation (chilled water for a 0.6 MW condenser); a higher column pressure (hotter bottoms,
+away from SRC-4). Not counted: air leaking in, which raises the vapour load and
+carries about 0.05 kg of ammonia per kg of air out of V-203 to the oxidiser (I-08).
 The amino alcohol is the critical impurity: with the two boiling points the relative volatility is
 1.52 and the minimum reflux 1.60 at 12 % slip, so 1.8 leaves a margin of only 12 %. A sharper split
 needs more reflux. Splits ASSUMED; IPDA loss 0.4 % in all (SRC-4: 0.2 %, SRC-5: 0.3 %).
@@ -138,7 +161,7 @@ Independent checks of the main duties:
 
 | duty | this plant | independent figure | difference |
 |---|---|---|---|
-| whole plant, energy in against out | 5765 kW | 5672 kW | -1.6 % |
+| whole plant, energy in against out | 5793 kW | 5701 kW | -1.6 % |
 | C-201 condenser | 2.72 MW | hand: 443 kmol/h x 1.2 x 18.3 MJ/kmol = 2.70 MW | under 1 % |
 | C-203 and C-204 heat | 0.46 kWh/kg IPDA | SRC-5: 0.587 to 0.635; SRC-4: 0.548 per kg of crude (here 0.40) | 21 to 27 % lower |
 
@@ -194,3 +217,5 @@ tank breathing, NOx from burning nitrogen compounds.
 - I-06 Reaction heat of stage 1 and the 380 K effluent could raise low-pressure steam.
 - I-07 Ammonia dissolved in water and diamine at 453 K: a measured solubility instead of the
   Peng-Robinson Henry's constant.
+- I-08 K-206: air leakage, its vent, and the hydrogen cyanide passing through the pump; the
+  equilibrium of C-203's overhead rests on ideal liquids and an estimated amine vapour pressure.

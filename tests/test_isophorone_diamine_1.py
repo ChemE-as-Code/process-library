@@ -10,6 +10,8 @@ README.md and process.yaml are checked against them:
 - the specific consumptions and the energy totals per kg are the stated ones;
 - ammonia above its critical temperature follows Henry's law, and the bottoms of C-201 and C-202
   hold what scripts/balance.py calculates; C-203's reflux and its minimum are both molar;
+- C-203's overhead condenses only partly at 313 K and 11 kPa(a), and V-204 holds that equilibrium;
+- C-101 runs above its minimum reflux;
 - the residual cyanide of the waste water is counted, not zero;
 - the feeds link to the library's producers, and both catalysts stay gaps.
 """
@@ -160,10 +162,10 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
 def test_energy_per_kg(streams):
     product = _flow(streams, "S54")
     steam = _duty(streams, "Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20")
-    assert steam / product == pytest.approx(1.67, abs=0.005)
+    assert steam / product == pytest.approx(1.68, abs=0.005)
     assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.46, abs=0.005)
     power = _duty(streams, *(s for s in streams if re.fullmatch(r"P\d+", s)))
-    assert power / product == pytest.approx(0.157, abs=0.001)
+    assert power / product == pytest.approx(0.161, abs=0.001)
 
 
 def test_ammonia_has_no_saturation_pressure_above_its_critical_temperature(balance):
@@ -205,6 +207,47 @@ def test_c203_reflux_is_compared_in_moles(balance, streams, materials):
     assert molar == pytest.approx(1.17, abs=0.01)
     assert minimum == pytest.approx(0.33, abs=0.01)
     assert mass / _flow(streams, "S49") == pytest.approx(9.04, abs=0.02)  # the mass ratio: another basis
+
+
+def test_c203_overhead_condenses_only_partly(balance, streams, materials):
+    overhead = {c: n for c, n in _kmol(streams, materials, "S49").items() if n > 0}
+    t, p = (float(streams["S49"][k]["value"]) for k in ("temperature", "pressure"))
+    assert (t, p) == (313.15, 11)
+    assert streams["S49"]["phase"]["value"] == "two-phase"
+    vapour, bubble = balance.condense(overhead, materials, t, p)
+    assert bubble == pytest.approx(15.8, abs=0.1) and bubble > p
+    # the flowsheet's vapour is the calculated one, and its partial pressures add up to the 11 kPa
+    s57 = _kmol(streams, materials, "S57")
+    for c, n in vapour.items():
+        assert s57[c] == pytest.approx(n, abs=0.002), c
+    k = balance.overhead_pressures(materials, t)
+    liquid = _kmol(streams, materials, "S59")
+    phase = {a: sum(n for c, n in liquid.items() if c in k and k[c][0] == a) for a in ("aq", "org")}
+    assert sum(liquid[c] / phase[k[c][0]] * k[c][1] for c in overhead) == pytest.approx(p, rel=2e-3)
+    assert s57["H2O"] / sum(s57.values()) * p == pytest.approx(liquid["H2O"] / phase["aq"] * k["H2O"][1], rel=5e-3)
+    assert s57["NH3"] / overhead["NH3"] == pytest.approx(0.62, abs=0.01)
+    # without ammonia and the other gases the water alone would condense
+    assert balance.condense({"H2O": 1.0}, materials, t, p) == ({"H2O": 0.0}, pytest.approx(7.385))
+
+
+def test_c203_vapour_is_absorbed_at_the_decanters_pressure(balance, streams, materials):
+    overhead = {c: n for c, n in _kmol(streams, materials, "S49").items() if n > 0}
+    assert float(streams["S58"]["pressure"]["value"]) == balance.P_K206
+    vapour, _ = balance.condense(overhead, materials, 313.15, balance.P_K206)
+    assert sum(vapour.values()) == 0.0
+    out = {s: _kg(streams, materials, s) for s in ("S50", "S51")}
+    for c, kg in _kg(streams, materials, "S49").items():
+        assert out["S50"].get(c, 0.0) + out["S51"].get(c, 0.0) == pytest.approx(kg, abs=1e-2), c
+
+
+def test_c101_reflux_is_above_its_minimum(balance, streams, materials):
+    feed, top = _kmol(streams, materials, "S7"), _kmol(streams, materials, "S8")
+    t = float(streams["S7"]["temperature"]["value"])
+    alpha = balance.psat_table(balance.WATER_PSAT, t) / balance.psat_isophorone(t)
+    minimum = balance.rmin(feed, top, "H2O", "IPH", alpha)
+    assert minimum == pytest.approx(1.89, abs=0.01)
+    assert balance.R_C101 >= balance.REFLUX_MARGIN * minimum
+    assert minimum > 1.0  # the first version's reflux could not make the split
 
 
 def test_residual_cyanide_is_counted(streams, materials):

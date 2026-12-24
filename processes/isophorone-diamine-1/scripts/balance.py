@@ -12,8 +12,11 @@ propagate wrote and gives what core has no model for:
   heat exchange Q8, Q9 and Q10 of the effluent train with S26 and S43;
 - the ammonia dissolved in the bottoms of C-201 and C-202, by a Henry's constant from the same
   equation of state (453 K is above ammonia's critical temperature); it checks their splits;
+- the overhead of C-203 at its condenser's 313 K and 11 kPa(a): water, ammonia and an organic phase in
+  equilibrium; it checks the split of V204 and gives the vacuum pump's power and cooling;
 - the duties of the seven columns from reflux ratios (sources in DESIGN.md D-004, D-006, D-007),
-  the vacuum columns' molar reflux compared with Underwood's minimum for the key pair;
+  the molar reflux of the five vacuum columns compared with Underwood's minimum for the key pair,
+  with a margin of at least 10 %;
 - the intercoolers, the product cooler and the other pumps' power.
 
 Enthalpies, kJ/kmol from 298.15 K: liquids at the constant liquid_heat_capacity of
@@ -65,23 +68,36 @@ PR_IDS = ["H2", "N2", "NH3", "H2O", "HVY"]
 TC = [33.145, 126.192, 405.56, 647.096, 819.2]
 PC = [1296.4, 3395.8, 11363.4, 22064.0, 2969.8]
 P_SAT_WATER_453 = 1002.8  # kPa: water at 453.15 K (IAPWS-95), the bottoms of C-201 and C-202
+# ln(P/kPa) of saturated water and methanol, single values of the reference equations (CoolProp 6)
+WATER_PSAT = [(303.15, 4.247), (313.15, 7.385), (330.0, 17.213), (350.0, 41.68), (373.15, 101.42),
+              (400.0, 245.8), (423.15, 476.2), (440.0, 733.7)]
+METHANOL_PSAT = [(303.15, 21.91), (313.15, 35.52), (330.0, 74.45), (350.0, 161.7), (373.15, 353.7),
+                 (400.0, 773.7), (423.15, 1393.3), (440.0, 2051.3)]
+# Henry's law in water, Sander (2023), DESIGN.md SRC-11: solubility at 298.15 K, mol/(m3 Pa), and
+# its temperature coefficient, K. Methylamine: the recommended solubility with the coefficient of
+# another entry, 2600 K.
+HENRY = {"NH3": (0.59, 4200.0), "HCN": (0.11, 5000.0), "MMA": (0.89, 2600.0)}
+WATER_KMOL_M3 = 992.2 / 18.015  # at 313.15 K
 OMEGA = [-0.219, 0.0372, 0.256, 0.3443, 0.0935]
 KIJ = {(0, 2): 0.249, (1, 2): 0.218, (2, 3): -0.25, (0, 3): 0.25, (1, 3): 0.2, (0, 4): 0.25,
        (1, 4): 0.2}
 
 # Design choices (DESIGN.md D-004 to D-009), ASSUMED unless a source is named
-R_C101 = 1.0                 # on the small distillate
+R_C101 = 3.0                 # on the small distillate, over the calculated minimum of 1.9
+REFLUX_MARGIN = 1.1          # least reflux over Underwood's minimum, ASSUMED
+ETA_VACUUM = 0.3             # K-206, isothermal efficiency of a liquid-ring pump, ASSUMED
+P_K206 = 110.0               # kPa(a), delivery of K-206 into the decanter
 R_C102 = 0.3
 R_C103 = 0.3
 R_C201 = 0.2
 T_CW_C201 = 311.15           # K: the inert gas leaves C-201's water-cooled condenser
 REFLUX_FEED_C203 = 1.1       # US 10 343 975 B2, reflux to feed, kg/kg, organic reflux
 R_C204 = 1.8                 # US 12 829 525 B2, Example 6
-T_TOP = {"C101": 330.0, "C102": 373.15, "C103": 429.5, "C203": 368.15, "C204": 432.15}  # K
+T_TOP = {"C101": 351.7, "C102": 373.15, "C103": 429.5, "C203": 368.15, "C204": 432.15}  # K
 ALPHA_C103 = 10.0            # nitrile over diisophorone, ASSUMED (no boiling point found)
 ETA_PUMP = 0.6
 IPN_DENSITY = 950.0          # kg/m3, ASSUMED
-OTHER_PUMPS_KW = 60.0        # two vacuum systems, column and metering pumps, ASSUMED
+OTHER_PUMPS_KW = 60.0        # the vacuum systems but K-206, column and metering pumps, ASSUMED
 STEAM_T = 485.5              # K
 
 
@@ -117,6 +133,20 @@ def psat_nh3(t):
     if t >= TC[2]:
         raise ValueError(f"ammonia has no saturation pressure at {t} K (critical {TC[2]} K)")
     return math.exp(interp([(-1 / tt, math.log(p)) for tt, p in NH3_PSAT], -1 / t))
+
+
+def psat_table(table, t):
+    return math.exp(interp([(-1 / tt, math.log(p)) for tt, p in table], -1 / t))
+
+
+def psat_boiling(comp, hvap, t):
+    """kPa, Clausius-Clapeyron from the normal boiling point; *hvap* in kJ/kmol."""
+    return 101.325 * math.exp(-hvap / R * (1 / t - 1 / comp["normal_boiling_point"]))
+
+
+def psat_isophorone(t):
+    """kPa, through C-102's top, 3 kPa(a) at 373.15 K."""
+    return 3.0 * math.exp(-HVAP["IPH"] / R * (1 / t - 1 / 373.15))
 
 
 def psat(comp, t):
@@ -159,7 +189,13 @@ class Plant:
         """kW, over the liquids (H2 and N2 over the gases) at 298.15 K; with *p* (kPa) the
         Peng-Robinson departure."""
         latent = {"NH3": NH3_VAP, "H2O": 43990.0, "MMA": 23900.0}
-        h = sum(n * (self.h_ig(name, t) + latent.get(name, 0.0)) for name, n in flows.items())
+        h = 0.0
+        for name, n in flows.items():
+            if "ideal_gas" in self.c[name]:
+                h += n * (self.h_ig(name, t) + latent.get(name, 0.0))
+            else:  # traces: the liquid evaporated at t
+                hvap = HVAP["HCN"] if name == "HCN" else HVAP_KG_ORGANIC * self.c[name]["molar_mass"]
+                h += n * (self.c[name]["liquid_heat_capacity"] * (t - T0) + hvap)
         if p:
             total = sum(flows.values())
             y = [flows.get(i, 0.0) / total for i in PR_IDS]
@@ -277,6 +313,51 @@ def ammonia_held(flows, t, p, p_water):
         x = max(p - water / (rest + n) * p_water, 0.0) / henry
         n = x / (1 - x) * rest
     return n, henry
+
+
+def overhead_pressures(comps, t):
+    """{component: (phase, kPa)} over C-203's condensate: the partial pressure over the mole
+    fraction in its liquid phase. Aqueous: water by Raoult's law, the gases by Henry's law.
+    Organic: Raoult's law, the bicyclic amine taken as the trimethylcyclohexylamine."""
+    out = {"H2O": ("aq", psat_table(WATER_PSAT, t))}
+    for c, (h298, slope) in HENRY.items():
+        out[c] = ("aq", WATER_KMOL_M3 / (h298 * math.exp(slope * (1 / t - 1 / T0))))
+    low = psat_boiling(comps["TMCA"], HVAP_KG_ORGANIC * comps["TMCA"]["molar_mass"], t)
+    out.update({"TMCA": ("org", low), "BIC": ("org", low), "IPDA": ("org", psat(comps["IPDA"], t))})
+    return out
+
+
+def condense(flows, comps, t, p):
+    """Vapour left, kmol/h by component, when C-203's overhead *flows* reaches equilibrium with an
+    aqueous and an organic liquid at *t*, *p*; and the pressure of complete condensation, kPa."""
+    k = overhead_pressures(comps, t)
+
+    def liquids(vap):
+        left = {"aq": 0.0, "org": 0.0}
+        for c, n in flows.items():
+            left[k[c][0]] += n - vap.get(c, 0.0)
+        return left
+
+    full = liquids({})
+    bubble = sum(n / full[k[c][0]] * k[c][1] for c, n in flows.items())
+    if bubble <= p:
+        return {c: 0.0 for c in flows}, bubble
+
+    def split(total):
+        vap = {c: 0.0 for c in flows}
+        for _ in range(200):
+            left = liquids(vap)
+            vap = {c: n * k[c][1] / p * total / (left[k[c][0]] + k[c][1] / p * total) for c, n in flows.items()}
+        return vap
+
+    lo, hi = 1e-6, sum(flows.values())
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if sum(split(mid).values()) > mid:
+            lo = mid
+        else:
+            hi = mid
+    return split(lo), bubble
 
 
 def molar_reflux(mass, organic, distillate, comps):
@@ -415,10 +496,24 @@ def main() -> None:
     org_kg = d_kg - sum(d.get(c, 0.0) * comps[c]["molar_mass"] for c in ("H2O", "NH3", "MMA", "HCN"))
     refl = REFLUX_FEED_C203 * kg["S48"]
     cp_org = comps["IPDA"]["liquid_heat_capacity"] / comps["IPDA"]["molar_mass"]
+    # the condenser's outlet: vapour S57 and liquid S59, checked against the split of V204
+    vap, bubble = condense(d, comps, t["S49"], p["S49"])
+    print(f"C-203 overhead: complete condensation at {t['S49']} K needs {bubble:.1f} kPa(a), the condenser "
+          f"has {p['S49']}; vapour left {sum(vap.values()):.3f} kmol/h, recoveries "
+          + ", ".join(f"{k} {n / d[k]:.4f}" for k, n in vap.items()))
+    for k, n in vap.items():
+        assert abs(f["S57"].get(k, 0.0) - n) < 0.01 * sum(vap.values()), f"V204: split of {k}"
+    after = condense({k: f["S50"].get(k, 0.0) + f["S51"].get(k, 0.0) for k in d}, comps, t["S51"], P_K206)[1]
+    print(f"decanter V-203: complete condensation needs {after:.1f} kPa(a), it has {P_K206}")
+    assert after < P_K206
+    h49 = pl.gas(f["S57"], t["S57"]) + pl.liquid(f["S59"], t["S59"])
+    p8 = sum(f["S57"].values()) / 3600.0 * R * t["S57"] * math.log(P_K206 / p["S57"]) / ETA_VACUUM
+    out["P8"] = {"duty": round(p8, 1)}
+    out["Q23"] = {"duty": round(pl.gas(f["S57"], t["S57"]) + p8 - pl.liquid(f["S58"], t["S58"]), 1)}
     q19 = ((water + (org_kg + refl) * HVAP_KG_ORGANIC
             + refl * cp_org * (T_TOP["C203"] - t["S49"])) / 3600.0
-           + pl.liquid(d, T_TOP["C203"]) - pl.liquid(d, t["S49"]))
-    q18 = q19 + pl.liquid(d, t["S49"]) + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"])
+           + pl.liquid(d, T_TOP["C203"]) - h49)
+    q18 = q19 + h49 + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"])
     # ---- C-204: diamine
     q21 = kg["S53"] * (1 + R_C204) * HVAP_KG_ORGANIC / 3600.0
     q20 = q21 + pl.liquid(f["S53"], t["S53"]) + pl.liquid(f["S55"], t["S55"]) - pl.liquid(f["S52"], t["S52"])
@@ -431,9 +526,17 @@ def main() -> None:
 
     # ---- minimum reflux of the vacuum columns
     c = comps
+    # C-101: water, the least volatile of the light ends, over isophorone at the feed's temperature,
+    # where the volatility is lower than at the top; ideal, water in isophorone is more volatile
+    a101 = psat_table(WATER_PSAT, t["S7"]) / psat_isophorone(t["S7"])
+    n8, t8 = sum(f["S8"].values()), t["S8"]
+    p8_bubble = (f["S8"]["MEOH"] * psat_table(METHANOL_PSAT, t8) + f["S8"]["H2O"] * psat_table(WATER_PSAT, t8)
+                 + f["S8"]["HCN"] * psat_boiling(c["HCN"], HVAP["HCN"], t8)
+                 + f["S8"]["IPH"] * psat_isophorone(t8)) / n8
+    print(f"C-101 overhead: complete condensation at {t8} K needs {p8_bubble:.1f} kPa(a), it has {p['S8']}")
+    assert p8_bubble < p["S8"]
     t_mid = (t["S10"] + t["S11"]) / 2
-    p_iph = 3.0 * math.exp(-HVAP["IPH"] / R * (1 / t_mid - 1 / t["S10"]))
-    a102 = p_iph / psat(c["IPN"], t_mid)
+    a102 = psat_isophorone(t_mid) / psat(c["IPN"], t_mid)
     a203 = math.exp(HVAP["IPDA"] / R * (1 / c["TMCA"]["normal_boiling_point"] - 1 / c["IPDA"]["normal_boiling_point"]))
     a204 = math.exp(HVAP["IPDA"] / R * (1 / c["IPDA"]["normal_boiling_point"] - 1 / c["IPAA"]["normal_boiling_point"]))
     r203 = molar_reflux(refl, f["S50"], f["S49"], c)
@@ -443,12 +546,14 @@ def main() -> None:
     wet = refl * x_w50 * (HVAP["H2O"] / c["H2O"]["molar_mass"] - HVAP_KG_ORGANIC) / 3600.0
     print(f"C-203 heat not counted if the reflux holds S50's {100 * x_w50:.0f} wt% water: {wet:.0f} kW")
     for name, a, m, used in (
+            ("C-101 water/isophorone", a101, rmin(f["S7"], f["S8"], "H2O", "IPH", a101), R_C101),
             ("C-102 isophorone/nitrile", a102, rmin(f["S9"], f["S10"], "IPH", "IPN", a102), R_C102),
             ("C-103 nitrile/diisophorone", ALPHA_C103, rmin(f["S11"], f["S13"], "IPN", "DIP", ALPHA_C103), R_C103),
             ("C-203 trimethylcyclohexylamine/diamine", a203, rmin(f["S48"], f["S49"], "TMCA", "IPDA", a203), r203),
             ("C-204 diamine/amino alcohol", a204, rmin(f["S52"], f["S53"], "IPDA", "IPAA", a204), R_C204)):
-        print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f} kmol/kmol")
-        assert used > m, f"{name}: reflux below the minimum"
+        print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f} kmol/kmol, "
+              f"{used / m:.2f} times the minimum")
+        assert used >= REFLUX_MARGIN * m, f"{name}: reflux without the margin over the minimum"
     for sid in ("S11", "S12", "S45", "S55"):
         assert t[sid] < STEAM_T - 10.0, sid
 
@@ -461,7 +566,7 @@ def main() -> None:
     en = {k: v["state"]["design"].get("duty", {}).get("value", 0.0) for k, v in energy.items()}
     en.update({k: v["duty"] for k, v in out.items() if "duty" in v})
     steam = sum(en[k] for k in ("Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20"))
-    cw = sum(en[k] for k in ("Q1", "Q3", "Q5", "Q7", "Q10", "Q11", "Q14", "Q17", "Q19", "Q21", "Q22", "Q12"))
+    cw = sum(en[k] for k in ("Q1", "Q3", "Q5", "Q7", "Q10", "Q11", "Q14", "Q17", "Q19", "Q21", "Q22", "Q12", "Q23"))
     power = sum(v for k, v in en.items() if k.startswith("P"))
     print(f"per kg diamine: HP steam {steam / product:.3f} kWh, cooling water {cw / product:.3f} kWh, "
           f"power {power / product:.4f} kWh, brine {en['Q15'] / product:.4f} kWh")

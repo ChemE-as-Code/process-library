@@ -108,6 +108,7 @@ feeds:
       - {id: k203, direction: out, kind: energy}
       - {id: k204, direction: out, kind: energy}
       - {id: k205, direction: out, kind: energy}
+      - {id: k206, direction: out, kind: energy}
       - {id: pumps, direction: out, kind: energy}
 products:
   - {id: IPDAP, title: "Isophorone diamine to storage", category: product, ports: [{id: in, direction: in}]}
@@ -135,6 +136,7 @@ products:
       - {id: c201, direction: in, kind: energy}
       - {id: c202, direction: in, kind: energy}
       - {id: c203, direction: in, kind: energy}
+      - {id: k206, direction: in, kind: energy}
       - {id: c204, direction: in, kind: energy}
       - {id: e206, direction: in, kind: energy}
   - id: BRINE
@@ -214,6 +216,8 @@ blocks:
       - {id: c204bot, direction: out}
       - {id: c203stm, direction: in, kind: energy}
       - {id: c203cw, direction: out, kind: energy}
+      - {id: k206pw, direction: in, kind: energy}
+      - {id: k206cw, direction: out, kind: energy}
       - {id: c204stm, direction: in, kind: energy}
       - {id: c204cw, direction: out, kind: energy}
       - {id: e206cw, direction: out, kind: energy}
@@ -587,6 +591,30 @@ steps:
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: c203stm}
       - {id: cw, direction: out, kind: energy, delegates: c203cw}
+  - id: V204
+    block: DIS
+    title: Overhead receiver of the low-boiler column
+    class: Separating
+    recovery:
+      outlets:
+        vap: {H2O: 0.0627, NH3: 0.6242, MMA: 0.4599, HCN: 0.9102, TMCA: 0.5267, BIC: 0.5267, IPDA: 0.0553}
+      provenance: assumed
+      source: "D-007: vapour left at 313 K and 11 kPa(a), the calculated equilibrium of scripts/balance.py: water by Raoult's law, ammonia, methylamine and hydrogen cyanide by Henry's law, the organic phase by Raoult's law"
+    links: [{target: equipment, ref: V-204}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: K206
+    block: DIS
+    title: Liquid-ring vacuum pump of the low-boiler column
+    class: Compressing
+    links: [{target: equipment, ref: K-206}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: k206pw}
+      - {id: cw, direction: out, kind: energy, delegates: k206cw}
   - id: V203
     block: DIS
     title: Decanter of the low-boiler column
@@ -598,7 +626,8 @@ steps:
       source: "D-007: ASSUMED split of the overhead into its organic and aqueous phases"
     links: [{target: equipment, ref: V-203}]
     ports:
-      - {id: in, direction: in}
+      - {id: liq, direction: in}
+      - {id: vac, direction: in}
       - {id: org, direction: out, delegates: v203org}
       - {id: aq, direction: out, delegates: v203aq}
   - id: C204
@@ -1213,13 +1242,13 @@ streams:
   - id: S49
     title: Overhead of the low-boiler column
     from: C203.top
-    to: V203.in
+    to: V204.in
     template: amine
     state:
       design:
-        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and subcooled for the decanter"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: outlet of the condenser on cooling water"}
         pressure: {value: 11, provenance: assumed, source: "D-007: 110 mbar (US 10 343 975 B2)"}
-        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007: ammonia and water do not condense completely at 11 kPa(a) (scripts/balance.py)"}
         flow: {value: 351.862, provenance: calculated, source: 'cheme process propagate: separator C203 from S48', fingerprint: 6925ed4ffd55c5e2}
         composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0421975, H2O: 0.947435, NAOH: 0.0, HCN: 0.000201548, MMA: 0.00382941, IPN: 0.0, IPNI: 0.0, IPDA: 0.00158013, IPAN: 0.0, IPAA: 0.0, BIC: 0.00076588, AMD: 0.0, TMCA: 0.00399063, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S48', fingerprint: 6925ed4ffd55c5e2}
   - id: S50
@@ -1232,8 +1261,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 110, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 16.9711, provenance: calculated, source: 'cheme process propagate: separator V203 from S49', fingerprint: 5677cc640e93ad25}
-        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.651297, NAOH: 0.0, HCN: 0.0, MMA: 0.0, IPN: 0.0, IPNI: 0.0, IPDA: 0.032587, IPAN: 0.0, IPAA: 0.0, BIC: 0.0500166, AMD: 0.0, TMCA: 0.266099, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V203 from S49', fingerprint: 5677cc640e93ad25}
+        flow: {value: 16.9711, provenance: calculated, source: 'cheme process propagate: separator V203 from S58 S59', fingerprint: d8c071a6d15ba2cd}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0, H2O: 0.651297, NAOH: 0.0, HCN: 0.0, MMA: 0.0, IPN: 0.0, IPNI: 0.0, IPDA: 0.032587, IPAN: 0.0, IPAA: 0.0, BIC: 0.0500167, AMD: 0.0, TMCA: 0.266099, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V203 from S58 S59', fingerprint: d8c071a6d15ba2cd}
   - id: S51
     title: Aqueous phase
     from: V203.aq
@@ -1244,8 +1273,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 110, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 334.891, provenance: calculated, source: 'cheme process propagate: separator V203 from S49', fingerprint: 5677cc640e93ad25}
-        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0428204, H2O: 0.951806, NAOH: 0.0, HCN: 0.000204523, MMA: 0.00388594, IPN: 0.0, IPNI: 0.0, IPDA: 0.00112242, IPAN: 0.0, IPAA: 0.0, BIC: 3.88593e-05, AMD: 0.0, TMCA: 0.000121486, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V203 from S49', fingerprint: 5677cc640e93ad25}
+        flow: {value: 334.89, provenance: calculated, source: 'cheme process propagate: separator V203 from S58 S59', fingerprint: d8c071a6d15ba2cd}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0428205, H2O: 0.951806, NAOH: 0.0, HCN: 0.000204524, MMA: 0.00388594, IPN: 0.0, IPNI: 0.0, IPDA: 0.00112242, IPAN: 0.0, IPAA: 0.0, BIC: 3.88593e-05, AMD: 0.0, TMCA: 0.000121486, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V203 from S58 S59', fingerprint: d8c071a6d15ba2cd}
   - id: S52
     title: Dried diamine
     from: C203.bot
@@ -1306,11 +1335,47 @@ streams:
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         flow: {value: 7.73546, provenance: calculated, source: 'cheme process propagate: mixer M301 from S30 S44', fingerprint: 2be814e276be7af6}
         composition: {basis: mole_fraction, values: {H2: 0.879887, N2: 0.0247105, NH3: 0.095403, H2O: 0.0, NAOH: 0.0, HCN: 0.0, MMA: 0.0, IPN: 0.0, IPNI: 0.0, IPDA: 0.0, IPAN: 0.0, IPAA: 0.0, BIC: 0.0, AMD: 0.0, TMCA: 0.0, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S30 S44', fingerprint: 94e0cbe22f30f04b}
+  - id: S57
+    title: Uncondensed overhead to the vacuum pump
+    from: V204.vap
+    to: K206.in
+    template: amine
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 11, provenance: assumed, source: "D-007: 110 mbar (US 10 343 975 B2)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 36.4155, provenance: calculated, source: 'cheme process propagate: separator V204 from S49', fingerprint: d0f82b97e41e3b9c}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.291752, H2O: 0.657991, NAOH: 0.0, HCN: 0.00203198, MMA: 0.0195074, IPN: 0.0, IPNI: 0.0, IPDA: 0.000967879, IPAN: 0.0, IPAA: 0.0, BIC: 0.00446815, AMD: 0.0, TMCA: 0.0232813, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V204 from S49', fingerprint: d0f82b97e41e3b9c}
+  - id: S58
+    title: Overhead vapour absorbed in the vacuum pump
+    from: K206.out
+    to: V203.vac
+    template: amine
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 110, provenance: assumed, source: "D-007: delivery pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: absorbed in the seal liquid, which circulates from V-203 and is not drawn"}
+        flow: {value: 36.4155, provenance: calculated, source: 'cheme process propagate: pass-through K206 from S57', fingerprint: 92c886d10e0c4981}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.291752, H2O: 0.657991, NAOH: 0.0, HCN: 0.00203198, MMA: 0.0195074, IPN: 0.0, IPNI: 0.0, IPDA: 0.000967879, IPAN: 0.0, IPAA: 0.0, BIC: 0.00446815, AMD: 0.0, TMCA: 0.0232813, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K206 from S57', fingerprint: 92c886d10e0c4981}
+  - id: S59
+    title: Condensed overhead
+    from: V204.liq
+    to: V203.liq
+    template: amine
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 110, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: aqueous and organic phase"}
+        flow: {value: 315.446, provenance: calculated, source: 'cheme process propagate: separator V204 from S49', fingerprint: d0f82b97e41e3b9c}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, NH3: 0.0174316, H2O: 0.976159, NAOH: 0.0, HCN: 1.98952e-05, MMA: 0.00227352, IPN: 0.0, IPNI: 0.0, IPDA: 0.00164089, IPAN: 0.0, IPAA: 0.0, BIC: 0.000398465, AMD: 0.0, TMCA: 0.00207621, IPH: 0.0, MEOH: 0.0, NAOME: 0.0, H3PO4: 0.0, NAH2PO4: 0.0, DIP: 0.0, HCNP: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V204 from S49', fingerprint: d0f82b97e41e3b9c}
   # energy streams: Q1, P1 to P6 and P4 written by propagate (core ADR 0059, 0102); the rest from
   # scripts/balance.py (D-008, D-009)
   - {id: Q1, title: "R-101 reaction heat", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 101.818, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S2 S3 S4 S5', fingerprint: f47bcea6f9ba8d3d}}}}
-  - {id: Q2, title: "C-101 reboiler", kind: energy, from: HPS.c101, to: C101.stm, state: {design: {duty: {value: 40.3, provenance: assumed, source: "scripts/balance.py: C-101's balance"}}}}
-  - {id: Q3, title: "C-101 condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 17.2, provenance: assumed, source: "scripts/balance.py: S8 at reflux 1, ASSUMED"}}}}
+  - {id: Q2, title: "C-101 reboiler", kind: energy, from: HPS.c101, to: C101.stm, state: {design: {duty: {value: 59.4, provenance: assumed, source: "scripts/balance.py: C-101's balance"}}}}
+  - {id: Q3, title: "C-101 condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 36.4, provenance: assumed, source: "scripts/balance.py: S8 at reflux 3, ASSUMED, over the calculated minimum"}}}}
   - {id: Q4, title: "C-102 reboiler", kind: energy, from: HPS.c102, to: C102.stm, state: {design: {duty: {value: 263.6, provenance: assumed, source: "scripts/balance.py: C-102's balance"}}}}
   - {id: Q5, title: "C-102 condenser", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 293.2, provenance: assumed, source: "scripts/balance.py: S10 at reflux 0.3, ASSUMED, over the calculated minimum"}}}}
   - {id: Q6, title: "C-103 reboiler", kind: energy, from: HPS.c103, to: C103.stm, state: {design: {duty: {value: 285.2, provenance: assumed, source: "scripts/balance.py: C-103's balance"}}}}
@@ -1326,10 +1391,11 @@ streams:
   - {id: Q16, title: "C-202 reboiler", kind: energy, from: HPS.c202, to: C202.stm, state: {design: {duty: {value: 218.7, provenance: assumed, source: "scripts/balance.py: C-202's balance"}}}}
   - {id: Q17, title: "C-202 partial condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 204.2, provenance: assumed, source: "scripts/balance.py: ASSUMED internal reflux of S46"}}}}
   - {id: Q18, title: "C-203 reboiler", kind: energy, from: HPS.c203, to: C203.stm, state: {design: {duty: {value: 557.8, provenance: assumed, source: "scripts/balance.py: C-203's balance"}}}}
-  - {id: Q19, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 635.0, provenance: assumed, source: "scripts/balance.py: reflux 1.1 times the feed (US 10 343 975 B2)"}}}}
+  - {id: Q19, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 618.1, provenance: assumed, source: "scripts/balance.py: reflux 1.1 times the feed (US 10 343 975 B2)"}}}}
   - {id: Q20, title: "C-204 reboiler", kind: energy, from: HPS.c204, to: C204.stm, state: {design: {duty: {value: 602.2, provenance: assumed, source: "scripts/balance.py: C-204's balance"}}}}
   - {id: Q21, title: "C-204 condenser", kind: energy, from: C204.cw, to: CW.c204, state: {design: {duty: {value: 616.6, provenance: assumed, source: "scripts/balance.py: reflux ratio 1.8 (US 12 829 525 B2, Example 6), over the calculated minimum"}}}}
   - {id: Q22, title: "Product cooler E-206", kind: energy, from: E206.cw, to: CW.e206, state: {design: {duty: {value: 196.0, provenance: assumed, source: "scripts/balance.py: S53 to S54"}}}}
+  - {id: Q23, title: "Seal-liquid cooler of the vacuum pump K-206", kind: energy, from: K206.cw, to: CW.k206, state: {design: {duty: {value: 26.3, provenance: assumed, source: "scripts/balance.py: S57 condensed and absorbed, with the pump's power"}}}}
   - {id: P1, title: "High-pressure ammonia pump P-201", kind: energy, from: POWER.p201, to: P201.pw, state: {design: {duty: {value: 122.524, provenance: calculated, source: 'cheme process propagate: pump duty P201 from S16', fingerprint: 30d240185074e419}}}}
   - {id: P2, title: "Make-up compressor K-201, first stage", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 54.9528, provenance: calculated, source: 'cheme process propagate: compressor duty K201 from S37', fingerprint: 5cbd1b18931b3f0b}}}}
   - {id: P3, title: "Make-up compressor K-201, second stage", kind: energy, from: POWER.k202, to: K202.pw, state: {design: {duty: {value: 57.7488, provenance: calculated, source: 'cheme process propagate: compressor duty K202 from S39', fingerprint: 5964b0cdaeb67c11}}}}
@@ -1337,4 +1403,5 @@ streams:
   - {id: P5, title: "Hydrogen circulator K-204", kind: energy, from: POWER.k204, to: K204.pw, state: {design: {duty: {value: 5.34208, provenance: calculated, source: 'cheme process propagate: compressor duty K204 from S31', fingerprint: 2057b71e27a1eb89}}}}
   - {id: P6, title: "Stripper vapour compressor K-205", kind: energy, from: POWER.k205, to: K205.pw, state: {design: {duty: {value: 6.99554, provenance: calculated, source: 'cheme process propagate: compressor duty K205 from S46', fingerprint: 4204dfdcbc7ed27d}}}}
   - {id: P7, title: "Other pumps and vacuum systems", kind: energy, from: POWER.pumps, to: C204.pw, state: {design: {duty: {value: 88.1, provenance: assumed, source: "scripts/balance.py: nitrile feed pump and ASSUMED allowances"}}}}
+  - {id: P8, title: "Vacuum pump K-206", kind: energy, from: POWER.k206, to: K206.pw, state: {design: {duty: {value: 9.3, provenance: assumed, source: "scripts/balance.py: isothermal compression at an ASSUMED efficiency of 0.3"}}}}
 layout: {bfd: {}, pfd: {}}
