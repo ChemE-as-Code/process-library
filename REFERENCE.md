@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 182 public process folders: 182 engineering projects (a `plant.yaml` with a process
+The table lists 183 public process folders: 183 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -182,6 +182,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`polyethylene-1`](processes/polyethylene-1/) | High-density polyethylene by slurry polymerisation in a loop reactor with isobutane diluent (300 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polypropylene-1`](processes/polypropylene-1/) | Polypropylene homopolymer by bulk polymerisation of propylene in loop reactors (400 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polystyrene-1`](processes/polystyrene-1/) | General-purpose polystyrene by continuous bulk polymerisation of styrene: stirred prepolymeriser boiling under vacuum, tower reactors, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising (100 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`polyvinyl-alcohol-1`](processes/polyvinyl-alcohol-1/) | Polyvinyl alcohol from vinyl acetate by solution polymerisation in methanol, monomer stripping and recycle, methanolysis with sodium methoxide, washing, drying and methanol recovery, with methyl acetate as co-product (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`potassium-chloride-1`](processes/potassium-chloride-1/) | Potassium chloride by hot leaching of sylvinite and vacuum cooling crystallisation, the mother liquor reheated by the crystallizer's vapour and steam (1.2 Mt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`potassium-permanganate-1`](processes/potassium-permanganate-1/) | Potassium permanganate from MnO2 ore by KOH roasting and electrolysis (1250 kg/h, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`potassium-tert-butoxide-1`](processes/potassium-tert-butoxide-1/) | Potassium tert-butoxide from molten potassium and dry tert-butanol in a semi-batch with a hydrogen vent, alcohol strip and recycle, vacuum drying, the make-up tert-butanol-1's dry tert-butanol as delivered (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |

@@ -1,0 +1,19 @@
+# polyvinyl-alcohol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>).
+#
+# The feeds link their Atlas producers explicitly (DESIGN.md D-010); the steam is counted as heat
+# delivered; the initiator is a generic organic chemical (ASSUMED); the purge and the vent go to
+# thermal treatment by their fossil carbon (ADR 0054). Electricity, cooling water and wastewater
+# link by their registry slugs (process.yaml `chemistry:`).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:VAMF": {dataset: {path: processes/vinyl-acetate-1/lca/dataset.yaml, product: "product:VAMP"}, source: "the Atlas producer vinyl-acetate-1, vinyl acetate monomer 99.99 wt%, kg for kg (D-002)"}
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol 99.95 wt%, kg for kg (D-008)"}
+  "feed:CATF": {dataset: {path: processes/sodium-methoxide-1/lca/dataset.yaml, product: "product:NAOMEP"}, source: "the Atlas producer sodium-methoxide-1, 30 wt% sodium methoxide in methanol, the solution this plant doses, kg of solution for kg (D-006)"}
+  "feed:HOACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1 (methanol carbonylation), kg for kg (D-006)"}
+  "feed:WMU": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, kg for kg (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as heat delivered (kWh, condensate returned) (D-009)"}
+  "consumable:azobisisobutyronitrile": {use: specialty-organic-additive, source: "a minor organic chemical without a route of its own in the library, counted by mass as the generic organic chemical, ASSUMED (D-010); 0.9 g per kg before allocation"}
+  "product:PURGE": {use: incineration-c45, source: "vinyl acetate/methanol purge, a liquid; 48.3 wt% fossil carbon by the stream's composition, the nearest level c45 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c45, source: "methanol and methyl acetate in the dryer's nitrogen purge; 39.0 wt% fossil carbon by the stream's composition, the nearest level c45 (ADR 0054)"}
