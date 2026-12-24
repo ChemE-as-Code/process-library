@@ -147,6 +147,11 @@
 # capacity and product purity from P8, not its yields, utilities or stack temperature. All three
 # are out of range with the reasons of the design's deviations (dry feed, no hydrogen compression).
 #
+# isophthalic-acid-1 (#733): the yield KPI is bound to the single example yield of US 5,132,450 A,
+# independent of the dataset's m-xylene, which is tuned to CN 109251139 A's figure for an existing
+# plant. That patent's m-xylene and acetic acid are the dataset's own inputs and so are not recorded
+# as references. The acetic acid and energy KPIs have no open reference.
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -226,6 +231,39 @@ kpis:
           locator: Table 1, p. 15, and Table 13, p. 51
           kind: iea
           accessed: "2026-11-05"
+  pia-mx-yield:
+    title: Isophthalic acid per m-xylene fed, as a share of the stoichiometric maximum
+    unit: "%"
+    description: >-
+      Moles of isophthalic acid per mole of m-xylene, computed from the masses (166.132 and
+      106.168 g/mol). A low value means m-xylene lost to residues and mother liquors and burnt.
+    references:
+      - id: us5132450-pia-yield
+        range: [93.0, 93.0]
+        basis: unallocated
+        note: A single value, the patent's isolated yield of the oxidation and crystallisation in its example; no plant statistic and no purification step included.
+        conditions: {technology: "continuous air oxidation of m-xylene in aqueous acetic acid, Co/Mn/Br", year: 1992}
+        source:
+          citation: "Mitsubishi Gas Chemical Company (1992) Process for producing high purity isophthalic acid, US patent 5,132,450 A"
+          url: https://patents.google.com/patent/US5132450A/en
+          locator: the oxidation example's yield
+          kind: other
+          accessed: "2026-12-23"
+  pia-specific-acetic-acid:
+    title: Acetic acid consumption per t of purified isophthalic acid
+    unit: t/t
+    no_open_reference: >-
+      Searched the web and Google Patents on 2026-12-23 for the unit consumptions of isophthalic acid
+      plants. The only plant figure found, 55 kg/t in CN 109251139 A, is the one the dataset's acetic
+      acid burn is tuned to, so it is no independent check.
+  pia-specific-energy:
+    title: Electricity and bought heat per t of purified isophthalic acid
+    unit: GJ/t
+    no_open_reference: >-
+      Searched the web and Google Patents on 2026-12-23 for the energy use of isophthalic acid
+      plants. CN 109251139 A gives 0.70 t of steam and 5 kWh of power per t for an existing plant
+      without its boundary (how the air compressor is driven, whether the reactor's steam is
+      netted), so it is discussed in isophthalic-acid-1 DESIGN.md D-008 and not recorded as a range.
   aa-n2o-generation:
     title: N2O generated per t of adipic acid, before abatement
     unit: kg/t
@@ -1370,6 +1408,16 @@ datasets:
         per: product:PTA
         reference: lbnl-pta-energy
         out_of_range_reason: "1.47 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
+  - process: isophthalic-acid-1
+    dataset: purified-isophthalic-acid-by-air-oxidation-of-m-xylene-in-acetic-acid-and-hydropurification-50-kt-a
+    conditions: {technology: "air oxidation of m-xylene in acetic acid (Co/Mn/Br, 473 K, 2000 kPa(a)) with vacuum crystallisation, mother-liquor recycle, azeotropic dehydration, catalytic off-gas oxidation with an expander, and hydropurification over Pd/C at 495 K; 50 kt/a", basis: "concept balance after US 5 132 450 A, US 5 110 984 A, US 5 961 942 A and AP-42 6.11; conversions ASSUMED to reproduce CN 109251139 A's m-xylene and acetic acid; separator splits and efficiencies ASSUMED (isophthalic-acid-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      pia-mx-yield:
+        expression: product:PIA * 0.9999 / feed:MX * 106.168 / 166.132
+        reference: us5132450-pia-yield
+        out_of_range_reason: "92.6 %: the flowsheet's m-xylene (690 kg/t) is a whole plant's unit consumption with the purification, tuned to CN 109251139 A; the reference is the isolated yield of one patent example's oxidation. 0.9999 is the product's isophthalic acid mass fraction (isophthalic-acid-1 DESIGN.md D-004)."
+      pia-specific-acetic-acid: {expression: feed:HAC / product:PIA, per: product:PIA}
+      pia-specific-energy: {expression: (feed:POWER + feed:HOT) / product:PIA, per: product:PIA}
   - process: adipic-acid-1
     dataset: adipic-acid-by-nitric-acid-oxidation-of-cyclohexanone-with-catalytic-n2o-decomposition-100-kt-a
     conditions: {technology: "nitric acid oxidation of cyclohexanone (from cyclohexanone-1) over Cu/V, NOx absorption, catalytic N2O decomposition at the IPCC default destruction and availability, crystallisation and recrystallisation; 100 kt/a", basis: "concept balance, EPA's yield and 40:1 acid ratio, US 5,210,297's mother liquor, ASSUMED separator splits (DESIGN.md D-004 to D-010)", region: generic, year: 2026}
