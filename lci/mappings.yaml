@@ -3696,6 +3696,22 @@ technosphere:
     source: >-
       Mineral salts and trace metals of the fermentation medium (cyanocobalamin-1 feed:SALF), an ASSUMED half and half mix of
       sodium chloride and sodium sulfate (Wave 8C proxy).
+  potassium-acetate-5:
+    proxy: potassium-acetate-5
+    source: >-
+      Potassium acetate, 5 wt% solution counted by mass of the solution (carbon-black-1 feed:KAC, by an override that names
+      this entry: the slug potassium-acetate would count the solution as the pure salt). Estimate proxy (ADR 0039).
+  thiourea:
+    proxy: thiourea
+    source: >-
+      Thiourea, by mass (fumaric-acid-1 feed:TUF, the isomerisation catalyst). No library process makes it: the estimate
+      proxy of its calcium cyanamide route stands for it (ADR 0039).
+  sodium-potassium-carbonate-catalyst:
+    proxy: sodium-potassium-carbonate-catalyst
+    source: >-
+      Metallic sodium (5 wt%) on potassium carbonate, the side-chain alkylation catalyst of isobutylbenzene-1
+      (consumable:alkylation-catalyst). No background activity is curated for it, so the screening proxy by its components
+      stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
   phosphogypsum-stack:
     proxy: phosphogypsum-stack
     treatment: true
@@ -5176,6 +5192,69 @@ proxies:
     source: >-
       A screening mix of two common salts for the mineral lump of the medium; the composition is ASSUMED because the
       dataset states only an ash lump. The burdens of the salts are small, so the choice changes little.
+  potassium-acetate-5:
+    name: "potassium acetate, 5 wt% in water, per kg of solution, from potassium hydroxide and acetic acid (Atlas estimate proxy)"
+    reference_product: "potassium acetate solution, 5 wt%, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: potassium-acetate
+    basis: non-mass
+    basis_reason: >-
+      Per kg of the 5 wt% solution, not per kg of the salt. The amounts are those of CH3COOH + KOH -> CH3COOK + H2O
+      (registry molar masses, IUPAC 2021) for 0.05 kg of the salt, plus the water that makes up the solution: together
+      1 kg per kg of solution.
+    inputs:
+      - {use: potassium-hydroxide, amount: 0.028584, source: "0.05 x 56.105 / 98.142 kg KOH (100 %) per kg of solution by the reaction"}
+      - {use: acetic-acid-glacial, amount: 0.030594, source: "0.05 x 60.052 / 98.142 kg acetic acid per kg of solution by the reaction"}
+      - {use: water, amount: 0.940822, source: "the solution's 0.95 kg of water less the 0.05 x 18.015 / 98.142 = 0.009178 kg the reaction forms; ASSUMED demineralised"}
+    source: >-
+      Stoichiometric estimate of a potassium acetate solution by neutralising acetic acid with potassium hydroxide. The
+      route is ASSUMED (potassium carbonate serves too). Not counted: yield loss, mixing power, cooling of the
+      neutralisation, crystallising and redissolving a purchased solid salt, packaging and transport; so the proxy is low
+      by an unknown amount.
+  thiourea:
+    name: "thiourea, from calcium cyanamide, hydrogen sulfide and carbon dioxide (Atlas estimate proxy)"
+    reference_product: "thiourea, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: thiourea
+    basis: non-mass
+    basis_reason: >-
+      Stoichiometric in the reactants of CaC2 + N2 -> CaCN2 + C, H2 + S -> H2S and CaCN2 + H2S + CO2 + H2O ->
+      CS(NH2)2 + CaCO3 (IUPAC 2021 atomic weights). The inputs do not make up 1 kg: the calcium carbonate (1.315 kg per kg)
+      and the carbon (0.158 kg per kg) leave as a filter cake that is a waste, not a co-product to allocate to, and
+      the commercial carbide carries 20 % of lime and other solids.
+    inputs:
+      - {use: calcium-carbide, amount: 1.05266, source: "64.100 / 76.117 = 0.84212 kg CaC2 per kg thiourea by the reactions, divided by the ASSUMED 80 wt% CaC2 of the commercial carbide (as the open calcium-carbide estimate)"}
+      - {use: nitrogen, amount: 0.36804, source: "28.014 / 76.117 kg N2 per kg thiourea, fixed by the carbide as calcium cyanamide"}
+      - {use: sulfur, amount: 0.42119, source: "32.06 / 76.117 kg S per kg thiourea, as the sulfur of the hydrogen sulfide. ASSUMED that the H2S is made from the elements; a plant beside a sour-gas source may take it as a by-product"}
+      - {use: hydrogen, amount: 0.026486, source: "2.016 / 76.117 kg H2 per kg thiourea, as the hydrogen of the hydrogen sulfide (same assumption)"}
+      - {use: carbon-dioxide, amount: 0.57818, source: "44.009 / 76.117 kg CO2 per kg thiourea, which binds the calcium as carbonate"}
+      - {use: water, amount: 0.23668, source: "18.015 / 76.117 kg H2O per kg thiourea, consumed by the reaction only"}
+    source: >-
+      Stoichiometric estimate of thiourea by the calcium cyanamide route: a calcium cyanamide slurry treated with hydrogen
+      sulfide and carbon dioxide, the calcium filtered off as carbonate (US 6,657,082 B2, CSIR, 2003, which also describes
+      the older route without CO2). The net equation is this library's. Lower bound in the reactants: that patent reports 65
+      to 75 % product yield, which would raise them by about 1.3 to 1.5 times. Not counted either: the energy of the
+      nitrogenation, H2S synthesis, evaporation, crystallisation and drying (no open figure found), unreacted H2S, the
+      disposal of the carbonate cake, packaging and transport. Thiourea made from free cyanamide or ammonium thiocyanate is
+      not covered.
+  sodium-potassium-carbonate-catalyst:
+    name: "sodium on potassium carbonate alkylation catalyst, 5 wt% Na, by its components (Atlas screening proxy)"
+    reference_product: "sodium on potassium carbonate catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-chloride, amount: 0.1271, source: "0.05 kg Na per kg (about 5 wt%, US 4,952,546 A, isobutylbenzene-1 D-006) x 58.44 / 22.990 kg NaCl per kg Na, by molten-salt electrolysis; all of it to the sodium, no share to the chlorine"}
+      - {use: potassium-hydroxide, amount: 0.77132, source: "0.95 kg K2CO3 x 2 x 56.105 / 138.204, by 2 KOH + CO2 -> K2CO3 + H2O. ASSUMED that the whole rest of the mass is potassium carbonate, the Dy2O3 promoter included"}
+      - {use: carbon-dioxide, amount: 0.30252, source: "0.95 kg K2CO3 x 44.009 / 138.204, by the same reaction"}
+      - {use: heat-from-steam, amount: 2.736, source: "0.95 kg K2CO3 x ASSUMED 0.8 kWh of steam heat per kg x 3.6 MJ/kWh, evaporation and drying, as the open potassium carbonate estimate (lci/open/inorganics-gases-fertilisers.yaml); no source"}
+      - {use: electricity, amount: 0.5475, source: "0.05 kg Na x ASSUMED 10 kWh per kg for the molten-salt electrolysis (as the open potassium metal estimate) + 0.95 kg K2CO3 x ASSUMED 0.05 kWh per kg (as the open potassium carbonate estimate); no source"}
+    source: >-
+      The catalyst as its sodium metal and its potassium carbonate carrier. Not counted: the Dy2O3 promoter (1 to 5 wt% in
+      US 4,952,546 A; its mass is counted as carrier, no open dysprosium figure in the library), so low by an unknown amount
+      that may matter for a rare earth; the calcination of the carrier, the dispersion of the sodium, inert gas, packaging,
+      transport. The spent catalyst's disposal is the consumer's own exchange. Screening.
   phosphogypsum-stack:
     name: "phosphogypsum stack, per kg of wet cake, as an inert landfill plus slurry pumping (Atlas screening proxy)"
     reference_product: "phosphogypsum, for stack disposal"
