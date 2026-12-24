@@ -33,9 +33,13 @@ Headline numbers and their caveats:
 - 28.2 MW of electricity (564 kWh per t of ethylene) for the product gas and refrigeration
   compressors, a shortcut estimate; pumps and the salt circulation are not counted (D-010).
 - **Flammability: the mixed reactor feed is about 5 to 6 points outside the flammable range at ambient
-  conditions and probably inside it at the reactor inlet's temperature and pressure (D-014). This is an
-  open engineering hold, not a solved problem.**
-- The preliminary LCI links the oxygen to asu-1; the catalyst stays a gap (D-013).
+  conditions and probably inside it at the reactor inlet's temperature and pressure. Behind the reactor the oxygen is
+  low in normal operation (0.36 to 0.69 mol%, 9 ppm in the demethaniser overhead), but no limits were
+  read for these hot, compressed mixtures, and a failed oxygen removal would leave 12.5 % in the
+  CO-rich overhead (D-014).
+  This is an open engineering hold (H-1) for the whole oxygen path, not a solved problem.**
+- The preliminary LCI links the oxygen to asu-1; the catalyst stays a gap (D-013). The boiler feed water of
+  the exported steam, 131 t/h if no condensate returns, is excluded (D-011).
 
 | path | what |
 |---|---|

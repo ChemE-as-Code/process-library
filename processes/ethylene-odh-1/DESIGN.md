@@ -28,8 +28,8 @@ this work (Google Patents machine text; Europe PMC full text of the two papers).
 | SRC-9 | WO 2018/153831 A1 (Shell), https://patents.google.com/patent/WO2018153831A1/en | oxygen, CO and acetylene removed at 200 to 260 C over a copper-zinc oxide catalyst; then amine and caustic, drying, cryogenic distillation, ethane recycle | read; patent, facts only | D-007 to D-009 |
 | SRC-10 | US 10 975 015 B2 (Linde GmbH), https://patents.google.com/patent/US10975015B2/en | compression to 15 to 25 bar, amine wash; the water partial pressure shifts the ratio of acetic acid to ethylene | read; patent, facts only | D-007, D-008 |
 | SRC-11 | Coward, H. F., Jones, G. W. (1952) US Bureau of Mines Bulletin 503, https://www.osti.gov/biblio/7355338 | p. 56: ethane in oxygen flammable from 3.05 to 66.0 vol% (ambient conditions, 2 cm tube, upward) | read; US government work | D-014 |
-| SRC-12 | Zabetakis, M. G. (1965) US Bureau of Mines Bulletin 627, https://digital.library.unt.edu/ark:/67531/metadc1444558/ | ethane in air to about 12.5 vol% at 25 C (Fig. 29, read off); least oxygen for flame propagation in ethane, nitrogen and air at 26 C: 12.60 - 1.36 log10 P, P in psia (eq. 44); the upper limit of a paraffin rises by 0.0721 % of its 25 C value per K (section on temperature) | read; US government work | D-014 |
-| SRC-13 | the `chemicals` 1.5.2 and `thermo` 0.6.1 packages | ideal-gas formation enthalpies, entropies and heat capacities, heats of vaporisation at the normal boiling point and liquid heat capacities (CRC tables), IAPWS-95 vapour pressure of water; Peng-Robinson with ChemSep's binary parameters; UNIFAC-LLE | single values, not open data (library ADR 0037) | materials.yaml, scripts/ |
+| SRC-12 | Zabetakis, M. G. (1965) US Bureau of Mines Bulletin 627, https://digital.library.unt.edu/ark:/67531/metadc1444558/ | ethane in air to about 12.5 vol% at 25 C (Fig. 29, read off); least oxygen for flame propagation in ethane, nitrogen and air at 26 C: 12.60 - 1.36 log10 P, P in psia (eq. 44); least oxygen in air and nitrogen at 26 C and atmospheric pressure, read off the tips of the curves: ethylene about 10 % (Fig. 54), CO about 6 % (Fig. 126); benzene 11.4 % at 25 C, 10.1 % at 150 C; acetylene in air ignites from 305 C; the upper limit of a paraffin rises by 0.0721 % of its 25 C value per K (section on temperature) | read; US government work | D-014 |
+| SRC-13 | the `chemicals` 1.5.2 and `thermo` 0.6.1 packages | ideal-gas formation enthalpies, entropies and heat capacities, heats of vaporisation at the normal boiling point and liquid heat capacities (CRC tables), IAPWS-95 vapour pressure and enthalpies of water and steam; Peng-Robinson with ChemSep's binary parameters; UNIFAC-LLE | single values, not open data (library ADR 0037) | materials.yaml, scripts/ |
 | SRC-14 | processes/asu-1, ethylene-1, mto-olefins-1, demineralised-water-1 (this library) | GOX at 99.7 mol% O2; compressor efficiency 0.78, refrigeration at 60 % of the Carnot COP, 3 mol NaOH per mol CO2 | library, internal | D-003, D-008, D-010 |
 | SRC-15 | Baroi, Gaffney, Fushimi (2017) Process economics and safety considerations for the ODH of ethane using the M1 catalyst, Catalysis Today 298:138, doi:10.1016/j.cattod.2017.05.041 (accepted manuscript OSTI 1361427) | Table 3: 1.86 kg of ethane per kg of ethylene for a staged process with oxygen | read; facts only | benchmark (D-015) |
 
@@ -174,6 +174,12 @@ in the wet flue gas (ASSUMED), flue gas at 423 K, no casing loss (L-4): 8.66 t/h
 of steam. All own users (dilution steam, amine, dryers, solvent column,
 stripper: 55.7 MW) take steam from the reactor's 119.1 MW and the boiler; the surplus, 85.9 MW, is exported as HP
 steam at 4000 kPa(a), 523 K, 65 K below the salt.
+Boiler feed water of the exported steam: 1.53 t per MWh, 131 t/h or 2.6 kg per kg of ethylene, if no
+condensate returns. Basis (IAPWS-95, scripts/balance.py): saturated steam at 4000 kPa(a), 2800.8 kJ/kg,
+from feed water at 378.15 K (105 C, ASSUMED, the library's default for exported steam) and the same
+pressure, 443.1 kJ/kg; 3600 / 2357.7 = 1.527 t/MWh. Blowdown would come on top. Whether the steam's users
+return the condensate is not known, so this water is not an exchange of the LCI but a declared
+exclusion, and not a small one: six times the dilution steam's water.
 CO2 of the plant, unallocated: process 0.108 and fired 0.173 kg per kg of ethylene, kept apart in
 scripts/balance.py, lca/lca.yaml and here (the inventory's emission:CO2 is their sum).
 Alternative not taken: turbine drives for K-301 and K-701 on the HP steam, which would cancel most of
@@ -212,9 +218,11 @@ The oxygen links to asu-1, the ethane to the shared mapping. Gaps on purpose: th
 lci/mappings.yaml holds niobium and tellurium.
 No market change: the route is not in today's production mix, so markets/ethylene.yaml keeps its shares.
 
-## D-014 Flammability of the reactor feed: an engineering hold
-Decision: state the margin and hold (H-1) the design until it is shown; the feed composition stays the
-pilot's.
+## D-014 Flammability from the mixer to the tail gas: an engineering hold
+Decision: state what is known and hold (H-1) the design of every section that carries the oxygen until
+its actual gas is shown to be safe; the feed composition stays the pilot's.
+
+The reactor feed:
 - Without the steam, the feed holds 71.4 mol% ethane in ethane and oxygen. The upper limit of ethane in
   oxygen is 66.0 vol% at ambient conditions (SRC-11): 5.4 points on the rich side.
 - With the steam counted as inert, the feed holds 23.6 mol% oxygen. A straight line between the upper
@@ -225,13 +233,56 @@ pilot's.
   indication, raises the upper limit to about 75 % at the reactor inlet (222 C) and 80 % at the salt
   temperature, above the feed's 71 %; pressure raises it further. The mixed feed must be taken as
   flammable at reactor inlet conditions.
-- Behind the reactor, the gas is outside the range: 0.7 mol% oxygen, against a least oxygen
-  content for ethane of about 9 % at 2650 kPa(a) (SRC-12, eq. 44, 26 C); the demethaniser overhead
-  holds 9 ppm.
+
+Behind the reactor, no mixture is shown to be outside the flammable range either. The normal oxygen
+contents are low, which is an indication, not a proof. Least oxygen contents that could be read (SRC-12),
+all at 26 C, in air diluted with nitrogen, for one fuel at a time:
+- ethane 10.3 % at 330 kPa(a) and 9.1 % at 2650 kPa(a) (eq. 44); ethylene about 10 % and carbon monoxide
+  about 6 %, both at atmospheric pressure (read off Fig. 54 and 126).
+
+The gases of this plant are none of these:
+
+| where | T, P | fuels, mol% | O2, normal case |
+|---|---|---|---|
+| R-101 outlet, E-101 (S8, S9) | 591 to 440 K, 330 to 310 kPa(a) | C2H6 24.9, C2H4 22.6, acetic acid 3.3, CO 2.0, C2H2 0.014 (H2O 45.4) | 0.36 % |
+| T-201 gas, K-301 (S10 to S14) | 313 K, in the stages to 366 K, 290 to 2650 kPa(a) | C2H6 47.4, C2H4 43.0, CO 3.8, C2H2 0.026 | 0.68 to 0.69 % |
+| E-201, R-201 inlet (S15) | 503 K, 2600 kPa(a) | C2H6 48.5, C2H4 44.0, CO 3.9, C2H2 0.027 | 0.69 % |
+| R-201 outlet to T-401 (S17 to S30) | 553 to 244 K, 2560 to 2400 kPa(a) | C2H6 48.7, C2H4 44.0, CO 3.1 | 0.4 ppm |
+| T-401 overhead (S31) | 173 K, 2380 kPa(a) | CO 76.2, CH4 13.1, C2H4 7.5 | 9 ppm |
+
+- Not covered by the readings: mixtures of ethylene, ethane, CO and acetylene; ethylene and CO above
+  atmospheric pressure; steam as the diluent; temperatures up to 591 K. Heat and, for ethane, pressure
+  lower the least oxygen content (SRC-12 measures 11.4 % at 25 C and 10.1 % at 150 C for benzene). The
+  figure for ethane, used alone in the first version of this decision, is not the lowest of those read: that of CO is.
+- Hot sections can ignite or react without a source: SRC-12 gives 305 C (578 K) for acetylene in air at
+  atmospheric pressure, below the reactor outlet's 591 K. No value was read for the mixtures.
+- The low contents hold only while both reactors convert. Without conversion in R-101 its feed, with
+  23.6 % oxygen, passes on, and drying raises that to 28 %. Without conversion in R-201 the oxygen and the
+  unburnt CO collect in the T-401 overhead: 12.5 % O2 in a gas of 70 % CO, about twice the reading for CO;
+  that reading is reached when about 40 % of R-201's oxygen conversion is lost (scripts/balance.py, at the
+  normal flows). SRC-5 names the same enrichment as a reason to remove the oxygen.
+- Air drawn into the ethyl acetate system, the fuel gas line or the CO2 vent is outside this decision; it
+  belongs to the HAZOP.
+
 Consequences drawn in the flowsheet: oxygen added last, next to the reactor, into gas already hot, no
-exchanger or drum in the mixed gas. Hold H-1, to close before basic engineering: measured limits for
-ethane, oxygen and steam at 200 to 320 C and 3 to 4 bar(a), and the mixer, flame arrest and tube-sheet
-design that follow. The model does not cover oxygen control failure, start-up or shut-down.
+exchanger or drum in the mixed gas; the oxygen removed ahead of the cold section.
+
+Hold H-1, to close before basic engineering, for the whole path of the oxygen and not only the mixed
+feed. Needed are measured flammable limits, least oxygen contents and ignition temperatures of the
+actual mixtures, with the normal and the upset compositions, at the highest temperature and pressure of
+each section:
+- H-1a M-101 to the tube sheet: ethane, oxygen and steam, 495 K at the inlet and up to the salt's 587 K, 381
+  kPa(a); then the mixer, flame arrest and tube-sheet design.
+- H-1b R-101 outlet, E-101 and T-201: the wet effluent, 591 to 313 K, 330 to 290 kPa(a), up to the oxygen
+  content of a loss of conversion or an uneven flow through the tubes.
+- H-1c K-301, V-301 and E-201 with the R-201 inlet: the dry gas with its acetylene and CO, 313 to 503 K, up to
+  2650 kPa(a); also the decomposition of acetylene and ethylene without oxygen.
+- H-1d R-201 to T-401 and the tail gas: the CO-rich overhead at 173 K and 2380 kPa(a) and warmed to ambient in the
+  fuel line, with the oxygen that a partial or full loss of R-201 lets through.
+
+The limits of the oxygen trips (FFZ-106, AZ-115) and the action on AI-215 and AI-405 follow from these
+data with a safety margin; until then no oxygen content is stated as safe. The model does not cover
+oxygen control failure, start-up or shut-down, which the same tests and the HAZOP must.
 
 ## D-015 Benchmarks
 Decision: four KPIs in benchmarks/olefins.yaml. Ethane and acetic acid per kg of ethylene have open
@@ -266,7 +317,8 @@ Used: `selectivity:` conversion steps, `tears:` with `specs:` (four tears, six s
 - L-4: heat losses, pumps, the molten-salt circulation and fans are not counted.
 
 ## Open items
-- H-1 flammability of the mixed feed (D-014).
+- H-1 flammability of the mixed feed and of the gases behind the reactor, H-1a to H-1d (D-014).
+- The boiler feed water of the exported steam, about 131 t/h, is not in the inventory (D-011).
 - Catalyst life and density (D-013); the pilot's oxygen balance, open by 1 to 2 % of the feed (D-004).
 - By-products from C3 on and minor acids, which set the purge (D-009) and the acid's quality (D-006).
 - Measured tie lines for the extraction; hydrolysis of the solvent (D-006).

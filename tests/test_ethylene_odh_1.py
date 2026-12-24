@@ -124,13 +124,47 @@ def test_reactor_heat_from_formation_enthalpies(streams, kmol, materials):
 def test_oxygen_is_gone_before_the_cold_section(kmol):
     assert 1e6 * kmol("S21")["O2"] / sum(kmol("S21").values()) < 1.0
     overhead = kmol("S31")
-    assert 100 * overhead["O2"] / sum(overhead.values()) < 1.0  # least O2 for ethane is about 9 % at 26 bar (DESIGN.md D-014)
+    assert 1e6 * overhead["O2"] / sum(overhead.values()) < 10  # normal case only; not a safety limit (DESIGN.md D-014, H-1)
     raw = kmol("S15")
     assert raw["CO"] / raw["O2"] > 2.0  # CO + 1/2 O2 -> CO2: 2 mol of CO per mol of O2
     burnt = 3 * (raw["C2H4"] - kmol("S16")["C2H4"]) + 2.5 * (raw["C2H2"] - kmol("S16")["C2H2"])
     assert burnt < raw["O2"]  # the hydrocarbons' share is covered, the CO takes the rest
     design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
     assert "2 mol of CO per mol of O2" in design and "stoichiometric ratio 0.5" not in design
+
+
+def test_the_flammability_hold_covers_the_gases_behind_the_reactor(kmol, streams):
+    design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
+    text = design.split("## D-014")[1].split("## D-015")[0]
+    assert "the gas is outside the range" not in design
+    assert all(f"- H-1{part} " in text for part in "abcd")
+    # the table states the flowsheet's oxygen contents
+    for stream, stated in {"S8": "| 0.36 % |", "S10": "| 0.68 to 0.69 % |", "S15": "| 0.69 % |"}.items():
+        n = kmol(stream)
+        assert f"{100 * n['O2'] / sum(n.values()):.2f} %" in stated or f"{100 * n['O2'] / sum(n.values()):.2f} to" in stated, stream
+        assert stated in text, stream
+    assert streams["S8"]["temperature"]["value"] == pytest.approx(591, abs=0.5) and streams["S14"]["pressure"]["value"] == 2650
+    # R-201 without conversion: its oxygen and the unburnt CO leave with the demethaniser overhead
+    raw, treated, top = kmol("S15"), kmol("S17"), kmol("S31")
+    slipped = raw["O2"] - treated["O2"]
+    share = (top["O2"] + slipped) / (sum(top.values()) + slipped + raw["CO"] - treated["CO"])
+    assert 100 * share == pytest.approx(12.5, abs=0.1) and "12.5 % O2" in text
+
+
+def test_boiler_feed_water_of_the_exported_steam(streams):
+    """The amount follows from the two enthalpies that D-011 states."""
+    design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
+    steam, water = 2800.8, 443.1  # kJ/kg, IAPWS-95: saturated at 4000 kPa(a), and 378.15 K at the same pressure
+    per_mwh = 3600 / (steam - water)
+    assert per_mwh == pytest.approx(1.527, abs=0.001)
+    export = streams["Q25"]["duty"]["value"] / 1000  # MW
+    assert per_mwh * export == pytest.approx(131, abs=0.5)
+    assert per_mwh * export * 1000 / streams["S33"]["flow"]["value"] == pytest.approx(2.6, abs=0.05)
+    assert f"{steam} kJ/kg" in design and f"{water} kJ/kg" in design and "1.527 t/MWh" in design
+    reason = next(x["reason"] for x in load("lca/lca.yaml")["emission_exclusions"] if x["id"] == "steam-system")
+    for text in (reason, *((CASE / "lca" / f).read_text(encoding="utf-8") for f in ("dataset.yaml", "results.md"))):
+        flat = " ".join(text.split())
+        assert "1.53 t per MWh" in flat and "0.17 t" not in flat
 
 
 def test_line_list_covers_the_flowsheet(streams):
@@ -200,6 +234,6 @@ def test_status_is_honest_and_the_flammability_hold_is_open():
     manifest = load("process.yaml")
     assert manifest["maturity"] == "concept" and manifest["validation"]["status"] == "unreviewed"
     design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
-    assert "must be taken as\n  flammable at reactor inlet conditions" in design and "H-1 flammability of the mixed feed" in design
+    assert "must be taken as\n  flammable at reactor inlet conditions" in design and "H-1 flammability of the mixed feed and of the gases behind the reactor" in design
     market = (ROOT / "markets" / "ethylene.yaml").read_text(encoding="utf-8")
     assert "ethylene-odh-1" not in market  # the route is not in today's production mix

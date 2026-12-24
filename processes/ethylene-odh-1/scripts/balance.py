@@ -16,7 +16,8 @@ balance-output contract does not carry them): the water recoveries of T201, V301
 leave the gas saturated; the ethylene in the demethaniser overhead in equilibrium at 173 K; the
 minimum reflux and stages of the C2 splitter; the heat of the reactor from the formation
 enthalpies against Q2; the element balances of the plant; its first-law balance; the oxygen
-content along the plant.
+content along the plant, and in the demethaniser overhead if R-201 is inactive (D-014); the boiler
+feed water of the exported steam from the IAPWS-95 enthalpies (D-011).
 
 Properties: ideal-gas enthalpies for the reactor, treatment, compressor and steam side
 (materials.yaml); heats of vaporisation from the CRC table of `chemicals` 1.5.2 with Watson's
@@ -34,7 +35,7 @@ from pathlib import Path
 
 import yaml
 from chemicals import Tc
-from chemicals.iapws import iapws95_Psat
+from chemicals.iapws import iapws95_Psat, iapws95_properties, iapws95_Tsat
 from chemicals.phase_change import Hvap_data_CRC
 from thermo import CEOSGas, CEOSLiquid, ChemicalConstantsPackage, FlashVL, PRMIX
 from thermo.interaction_parameters import IPDB
@@ -63,6 +64,8 @@ BOILUP_T401 = 0.20       # kmol vapour per kmol of demethaniser feed
 REFLUX_T402 = 6.1        # 1.15 times the minimum of DWSIM's shortcut column, 5.30 (D-009, D-012)
 APPROACH = 10.0          # K, refrigerant to process
 T_TOP_T401 = 173.15
+P_STEAM = 4000.0         # kPa(a), the exported HP steam, saturated (D-011)
+T_FEEDWATER = 378.15     # K, deaerated boiler feed water, the library's default (docs/system-model.md)
 T_INTER_T401 = 240.15    # demethaniser vapour condensed by propylene down to here
 
 
@@ -326,6 +329,13 @@ def main() -> dict:
     return out
 
 
+def feedwater_enthalpies() -> tuple[float, float]:
+    """Enthalpy (kJ/kg, IAPWS-95) of the saturated export steam and of its feed water at the steam's pressure."""
+    p = P_STEAM * 1000.0
+    t_sat = iapws95_Tsat(p)
+    return iapws95_properties(t_sat + 1e-6, p)[3] / 1000.0, iapws95_properties(T_FEEDWATER, p)[3] / 1000.0
+
+
 def checks(out: dict, q_r101: float, q2: float) -> None:
     print("check: R101 heat from formation enthalpies", round(q_r101, 1), "kW, flowsheet Q2", q2,
           "kW, deviation", f"{100 * (q2 / q_r101 - 1):.4f} %")
@@ -357,6 +367,16 @@ def checks(out: dict, q_r101: float, q2: float) -> None:
         total = sum(n.values())
         print(f"O2 in {name}: {1e6 * n.get('O2', 0) / total:.4g} ppm(mol);",
               ", ".join(f"{c} {1e6 * n[c] / total:.3g}" for c in ("C2H4", "C2H6", "C2H2", "CO2", "CH4", "CO") if c in n))
+    raw, treated, top = kmol("S15"), kmol("S17"), kmol("S31")
+    top_total = sum(top.values())
+    for slip in (0.1, 0.4, 1.0):  # share of R-201's oxygen conversion lost; the unburnt CO goes overhead too
+        o2 = top["O2"] + slip * (raw["O2"] - treated["O2"])
+        extra = slip * (raw["O2"] - treated["O2"] + raw["CO"] - treated["CO"])
+        print(f"upset: {100 * slip:.0f} % of R-201's oxygen conversion lost: O2 in demethaniser overhead {100 * o2 / (top_total + extra):.1f} mol%")
+    steam, water = feedwater_enthalpies()
+    per_mwh = 3600.0 / (steam - water)
+    print(f"check: boiler feed water of the exported steam: h steam {steam:.1f}, h feed water {water:.1f} kJ/kg, {per_mwh:.3f} t/MWh,",
+          f"{per_mwh * out['Q25']['duty'] / 1000:.1f} t/h, {per_mwh * out['Q25']['duty'] / state('S33')['flow']['value']:.2f} kg per kg ethylene")
     n33 = kmol("S33")
     per = state("S33")["flow"]["value"]
     process, fired = kmol("S22")["CO2"] * 44.009, kmol("S40")["CO2"] * 44.009

@@ -4,6 +4,8 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-24 | DESIGN.md, process.yaml, README.md, process/design-basis.yaml, equipment/, control/, scripts/balance.py | the claim that the gas behind the reactor is outside the flammable range withdrawn: it compared with ethane in nitrogen and air at 26 C only; hold H-1 extended to the actual mixtures from the mixer to the tail gas, with the oxygen in the demethaniser overhead when R-201 fails (D-014) | review of #1479 |
+| 2026-12-24 | lca/, scripts/balance.py, DESIGN.md | boiler feed water of the exported steam 1.53 instead of 0.17 t/MWh, from IAPWS-95 enthalpies; still a declared exclusion, stated as not small (D-011) | review of #1479 |
 | 2026-12-24 | process/, scripts/balance.py, equipment/, lca/, process.yaml, README.md, DESIGN.md | reactor on one window of one pilot run: conversion 52.3 %, all four selectivities from the run's own plot, oxygen feed reconciled with its measured residual oxygen (0.70 mol% dry; the model had 1.6); ethylene loss in R-201 0.5 to 0.2 %, bounded by the oxygen; everything downstream, the duties, the DWSIM check and the LCI recalculated (D-004, D-007) | review of #1479 |
 | 2026-12-24 | DESIGN.md | CO to oxygen corrected: 2 mol of CO per mol of O2 is stoichiometric, SRC-5 counts per oxygen atom (D-007) | review of #1479 |
 | 2026-12-24 | piping/line-list.yaml, control/instrument-list.yaml, scripts/line_sizes.py | 51 lines with first-pass DN and 66 instrument functions; the DN check (D-016) | review of #1479 |
