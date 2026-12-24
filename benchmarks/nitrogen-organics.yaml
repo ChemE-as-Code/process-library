@@ -98,6 +98,11 @@
 # variant; the GBL KPI is bound to it (0.8684 to 0.8953 kg/kg for 97 to 100 % yield), and the
 # dataset sits above it with a reason. No open figure for a plant's MMA use per kg of NMP was
 # read; the stoichiometric floor (0.3133 kg/kg) is a limit, not a range.
+#
+# Isophorone diamine (isophorone-diamine-1, #1440): the dataset takes its yields from
+# US 5 254 711 A (nitrile) and US 8 884 063 B2 (diamine), so these are not bound. US 5 235 089 A
+# and US 8 877 976 B2 give the yields of one stage each, not a plant's use per kg of diamine. The
+# stoichiometric floors (0.812 kg isophorone and 0.159 kg HCN per kg) are limits, not ranges.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -464,6 +469,14 @@ kpis:
     title: Monomethylamine consumption per kg of N-methyl-2-pyrrolidone
     unit: kg/kg
     no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
+  ipda-specific-isophorone:
+    title: Isophorone consumption per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's isophorone use per kg of isophorone diamine found (searched 2026-12-24: Google Patents US 5,254,711 A, US 5,235,089 A, US 8,884,063 B2, US 8,877,976 B2, US 10,343,975 B2 and US 12,829,525 B2 read). They give the yields of single stages, two of which the dataset takes. Stoichiometric floor 0.812 kg/kg."
+  ipda-specific-hydrogen-cyanide:
+    title: Hydrogen cyanide consumption (99.5 wt%) per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen cyanide use per kg of isophorone diamine found (searched 2026-12-24, the patents named under ipda-specific-isophorone read). Stoichiometric floor 0.159 kg/kg."
 
 datasets:
   - process: caprolactam-1
@@ -635,3 +648,9 @@ datasets:
         reference: us7227029-yield-after-distillation
         out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
       nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}
+  - process: isophorone-diamine-1
+    dataset: isophorone-diamine-from-isophorone-hydrogen-cyanide-ammonia-and-hydrogen-20-kt-a
+    conditions: {technology: "hydrogen cyanide added to excess isophorone over sodium methoxide at 423 K, isophorone recycled, distilled nitrile; imination in 30.5 mol/mol of liquid ammonia over titanium dioxide and hydrogenation over cobalt at 23 MPa(a), hydrogen and ammonia recycled, two vacuum columns", basis: "concept balance on the yields of US 5 254 711 A Example 1 and US 8 884 063 B2 Example 4, ASSUMED by-product shares and separator splits (DESIGN.md D-003 to D-007)"}
+    kpis:
+      ipda-specific-isophorone: {expression: feed:IPPF / product:IPDAP, per: product:IPDAP}
+      ipda-specific-hydrogen-cyanide: {expression: feed:HCNF / product:IPDAP, per: product:IPDAP}
