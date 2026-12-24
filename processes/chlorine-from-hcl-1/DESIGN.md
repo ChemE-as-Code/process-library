@@ -22,7 +22,29 @@ source is copied. No encyclopedia text or value is used.
 | SRC-10 | NIOSH Pocket Guide, chlorine (npgd0115); OSHA chemical data (650) | exposure limits (D-011) | read 2026-12-24 |
 | SRC-11 | Nuss and Eckelman (2014), doi 10.1371/journal.pone.0101298, CC BY 4.0, as recorded in `lci/open/metals-alloys.yaml` | screening of the ruthenium gap (D-013) | from the library |
 | SRC-12 | tdi-1, asu-1, chlor-alkali-1, utility-chiller, utility-brine-minus-30 (this library) | feed states, grades, refrigeration power | flowsheets and datasets |
-| SRC-13 | `chemicals`, `thermo`, CoolProp (open Python packages) | formation enthalpies, entropies, heat capacities, Peng-Robinson flashes, water | computed |
+| SRC-13 | `chemicals` 1.5.2, `thermo` 0.6.1 (C. Bell and contributors, MIT) and CoolProp 8.0.0 (Bell et al. 2014, MIT), the versions core b20bbcc pins. Methods: `ATCT_G`, `CRC`, `HEOS`, `HEOS_FIT`, `PRMIX` and CoolProp's water; each with its underlying work in the table below | formation enthalpies, entropies, heat capacities, critical constants, Peng-Robinson flashes, water (D-004 to D-008, D-010) | open-source packages queried 2026-12-24; single values, facts only (library ADR 0037). The underlying works were not read here |
+
+SRC-13 by property. The scripts name no method, so each is the package's default for the component,
+read back from the property objects during a run of the three scripts. B is `scripts/balance.py`, E
+`scripts/check_equilibrium.py`, L `scripts/check_product_liquid.py` (which imports B's flash).
+
+| property, components | package call and method | used by | underlying work, as the package names it |
+|---|---|---|---|
+| ideal-gas formation enthalpy at 298.15 K: HCl -92.173, H2O -241.822 kJ/mol; O2, Cl2, Ar 0 (elements) | `chemicals.Hfg`, `ATCT_G` | B; E without Ar | Active Thermochemical Tables 1.112 (Ruscic et al.); not read |
+| ideal-gas entropy at 298.15 K: HCl 186.9, O2 205.2, Cl2 223.1, H2O 188.8 J/(mol K) | `chemicals.S0g`, `CRC` | E | CRC Handbook of Chemistry and Physics (Haynes et al., 2014), a licensed book; not read |
+| ideal-gas heat capacity and its integrals: HCl, O2, Cl2, H2O, Ar | `thermo.HeatCapacityGas`, `HEOS_FIT` | B; E without Ar; L without H2O | polynomial fits to Helmholtz equations of state as calculated with NIST REFPROP; the package does not name the equation of each fluid; REFPROP and its equations not read |
+| critical temperature, critical pressure, acentric factor: O2, Cl2, Ar, HCl | `ChemicalConstantsPackage.from_IDs`, the values of `chemicals`' `HEOS` method (`Tc`, `Pc`, `omega`) | B, L | NIST REFPROP and other reference equations of state; not read |
+| vapour-liquid equilibrium and enthalpy departure: O2, Cl2, Ar, HCl | `thermo` `FlashVL` with `CEOSGas` and `CEOSLiquid` on `PRMIX`, all interaction parameters zero (ASSUMED, D-008) | B, L | Peng and Robinson (1976), doi 10.1021/i160057a011; Robinson, Peng and Chung (1985), doi 10.1016/0378-3812(85)87035-7; not read |
+| water at saturation: pressure at 298.15 and 308.15 K, temperature at 15 and 600 kPa(a), liquid and vapour enthalpy at 15 kPa(a), liquid enthalpy at 298.15 K | CoolProp `PropsSI`, fluid `Water`, its default Helmholtz equation of state | B | IAPWS-95: Wagner and Pruss (2002), doi 10.1063/1.1461829; not read. The paper on CoolProp itself, doi 10.1021/ie4033999, was not read either |
+
+Not from a package: the formation enthalpy of liquid water in B, -285.830 kJ/mol, is the CODATA key
+value (Cox, Wagman and Medvedev, 1989), entered by hand; that work was not read either.
+
+`HEOS_FIT` for chlorine ends at 440 K. Above it, in the reactor and E-101, `thermo` extrapolates
+linearly without a warning; the other four components stay inside their ranges. With `POLING_POLY`
+(`thermo`; Poling et al., *The Properties of Gases and Liquids*, 5th ed., not read; valid to 1000 K)
+for chlorine instead, the reactor duty is 2174 instead of 2172 kW and the equilibrium conversion
+moves by 0.0002 at most up to 653 K, so the values stand.
 
 ## D-001 Route and scope (2026-12-24)
 
@@ -88,7 +110,8 @@ gives 2172 kW to the salt after heating the feed from 523 to 583 K. The feed/eff
 E-101 (790 kW) preheats the feed.
 Rejected: a kinetic model (no open rate law with parameters for a commercial catalyst was read).
 Assumptions: temperatures, pressures and pressure drops ASSUMED inside the ranges above. The
-hot-spot temperature is not calculated.
+hot-spot temperature is not calculated. Chlorine's heat capacity is extrapolated above 440 K
+(SRC-13); the effect is under 0.1 % of the duty.
 
 ## D-005 Quench and absorption (2026-12-24)
 
