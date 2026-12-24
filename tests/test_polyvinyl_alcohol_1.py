@@ -72,6 +72,17 @@ def test_polymerisation(kg):
     assert kg["S05"]["PVAC"] == pytest.approx(kg["S03"]["VAM"] - kg["S05"]["VAM"], rel=1e-4)
 
 
+def test_stripping_vapour_as_stated(kg):
+    """D-005: the C-101 check rests on the vapour S06 itself, not on the larger overhead S08."""
+    s06, s08 = (sum(m / MW[c] for c, m in kg[s].items()) for s in ("S06", "S08"))
+    assert s06 == pytest.approx(383, abs=0.5)
+    assert s08 > 1.03 * s06
+    design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+    assert "S06 at 383 kmol/h" in design
+    assert "1.045 times the least" in design
+    assert "1.045 times the least" in _load("process.yaml")["validation"]["notes"]
+
+
 def test_plant_mass_and_elements_close(kg):
     total = [sum(sum(kg[s].values()) for s in side) for side in (FEEDS, OUTLETS)]
     assert total[0] == pytest.approx(total[1], rel=1e-5)

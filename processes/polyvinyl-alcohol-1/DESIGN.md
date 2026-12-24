@@ -96,9 +96,11 @@ methanol. No separation of the vinyl acetate/methanol azeotrope (63.4 wt%, 331.6
 the overhead lies on its methanol side and the reactors want the mixture. 0.3 % of the condensate
 is purged to incineration, ASSUMED, against the build-up of volatile impurities.
 Reason: residual monomer below the 0.07 wt% of SRC-3; monomer that stays consumes catalyst.
-Check (`scripts/columns_check.py`): seven equilibrium stages reach 11.9 kg/h of monomer in the
-paste (design 15.6); the vapour, 398 kmol/h, is 1.08 times the least. **A thin margin**: a
-detailed design would use more vapour, at about 0.03 kWh of steam per kg for every 5 %.
+Check (`scripts/columns_check.py`): with the vapour the balance supplies, S06 at 383 kmol/h, eight
+equilibrium stages reach 8.0 kg/h of monomer in the paste (design 15.6; seven leave 25.3). That
+vapour is only 1.045 times the least, 367 kmol/h. **A very thin margin**: a detailed design would
+use more vapour, at about 0.03 kWh of steam per kg for every 5 %. The script stops with an error if
+no converged stage count up to 40 meets the target.
 The sodium acetate that comes back with the recovered methanol leaves with the blowdown of the
 vaporiser E-102, to the methanol recovery. Water in the paste is 0.09 wt%, below the 1000 ppm limit
 of SRC-6 by only a tenth (I-3).

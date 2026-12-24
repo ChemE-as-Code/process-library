@@ -115,24 +115,28 @@ def main() -> None:
         m = xi * MW[p] / (xi * MW[p] + (1 - xi) * MW[q])
         print(f"azeotrope {i}/{j}: model {100 * m:.1f} wt% {i} at {d[k][1]:.2f} K, cited {100 * w:.1f} wt% at {t:.2f} K")
 
-    # C-101: no condenser, no reboiler; vapour from the bottom, liquid from the top
-    f, ovh = v["S05"], v["S08"].sum()
+    # C-101: no condenser, no reboiler; the vapour S06 enters at the bottom, the paste at the top.
+    # The vapour flow is S06 as the balance has it, not the larger molar flow of the overhead S08.
+    f, vap = v["S05"], v["S06"].sum()
     target = s["S11"][0]
     for n in range(4, 41):
-        k_v, k_l = np.full(n, ovh), np.full(n, f.sum())
+        k_v, k_l = np.full(n, vap), np.full(n, f.sum())
         fe = np.zeros((n, N))
         fe[0] = f
-        fe[-1] += v["S06"] * ovh / v["S06"].sum()
+        fe[-1] += v["S06"]
         x, t, ok = bubble_point(n, fe, k_l, k_v, 0.0, k_nrtl, None, 400)
         left = x[-1, VA] * f.sum()
         if ok and left <= target:
             break
+    else:
+        raise SystemExit(f"C-101: no converged stage count up to {n} reaches the residual monomer target of "
+                         f"{target * b.MW[0]:.1f} kg/h with {vap:.0f} kmol/h of vapour (S06)")
     print(f"C-101: {n} equilibrium stages leave {left * b.MW[0]:.1f} kg/h of vinyl acetate in the paste "
-          f"(design {target * b.MW[0]:.1f}); vapour {ovh:.0f} kmol/h")
+          f"(design {target * b.MW[0]:.1f}); vapour S06 {vap:.0f} kmol/h")
     xf = f / f.sum()
     _, yf = b.bubble(xf)
     vmin = (f[VA] - target) / yf[VA]
-    print(f"C-101: least vapour (equilibrium with the paste feed) {vmin:.0f} kmol/h, design/least {ovh / vmin:.2f}")
+    print(f"C-101: least vapour (equilibrium with the paste feed) {vmin:.0f} kmol/h, design/least {vap / vmin:.3f}")
 
     # C-201: methyl acetate/methanol to near the azeotrope
     d201 = v["S28"].sum()
