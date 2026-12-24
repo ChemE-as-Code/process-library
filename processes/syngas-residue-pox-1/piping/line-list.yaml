@@ -1,4 +1,207 @@
 # Line list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
 # Schema: `cheme schema lines`; the fields: skill lists-sync.
+# Concept stage (DESIGN.md D-015): the main process, feed water and HP steam lines of the PFD, the
+# stream ids of process/flowsheet.yaml in the notes; no P&ID yet (no sheet). Nominal diameters are
+# ASSUMED first-pass sizes from velocity, with the bore taken equal to the DN: gas about 8 to 17 m/s,
+# oxygen about 6 m/s, HP steam below 20 m/s, liquids about 1 to 2.5 m/s. Densities: ideal gas at the
+# stream's state, saturated steam at 100 bar(a) 55.5 kg/m3 (IAPWS), residue 950 kg/m3 (ASSUMED).
+# Steam flows other than S6 and the export are the duties Q2, Q3 and Q4 over 2278 kJ/kg (D-007).
+# Not listed: cooling water, steam condensate, the amine circuit inside C-301, vents, drains and
+# flare lines; the filter cake (S20) leaves F-201 by conveyor or skip, not by pipe.
 schema: pac/line-list/0.2
-lines: []
+provenance: assumed
+lines:
+  # ---- residue
+  - id: ln_vr_101
+    LineNumber: VR-101
+    NominalDiameterRepresentation: DN100
+    from: battery_limit
+    to: eq_p101
+    service: Vacuum residue
+    note: 'S1, 25.0 t/h at 453 K, 5 bar(a); 0.9 m/s; heat traced (ASSUMED)'
+  - id: ln_vr_102
+    LineNumber: VR-102
+    NominalDiameterRepresentation: DN100
+    from: eq_p101
+    to: eq_e101
+    service: Vacuum residue
+    note: 'S24, 25.0 t/h at 453 K, 75 bar(a); 0.9 m/s; heat traced (ASSUMED)'
+  - id: ln_vr_103
+    LineNumber: VR-103
+    NominalDiameterRepresentation: DN100
+    from: eq_e101
+    to: eq_r101
+    service: Vacuum residue, preheated
+    note: 'S2, 25.0 t/h at 523 K, 73 bar(a), to the burner; 0.9 m/s; heat traced (ASSUMED)'
+  # ---- oxygen
+  - id: ln_ox_101
+    LineNumber: OX-101
+    NominalDiameterRepresentation: DN200
+    from: battery_limit
+    to: eq_k101
+    service: Oxygen
+    note: 'S3, 25.9 t/h at 313 K, 31 bar(a); 6 m/s; oxygen service: velocity limit, material and cleaning to be set at basic engineering (D-012)'
+  - id: ln_ox_102
+    LineNumber: OX-102
+    NominalDiameterRepresentation: DN150
+    from: eq_k101
+    to: eq_r101
+    service: Oxygen
+    note: 'S4, 25.9 t/h at 430 K, 75 bar(a), to the burner; 6 m/s; oxygen service as OX-101; carries the oxygen shut-off, the first interlock to design (D-012)'
+  # ---- feed water and HP steam
+  - id: ln_bw_101
+    LineNumber: BW-101
+    NominalDiameterRepresentation: DN100
+    from: battery_limit
+    to: eq_e103
+    service: Boiler feed water
+    note: '58.8 t/h at 378 K, 110 bar(a): S5 (10.0 t/h, moderator steam), 43.8 t/h for the export and 4.9 t/h for the own heating steam, whose condensate returns (D-007); 2.2 m/s'
+  - id: ln_bw_102
+    LineNumber: BW-102
+    NominalDiameterRepresentation: DN100
+    from: eq_e103
+    to: eq_e102
+    service: Boiler feed water, heated
+    note: '58.8 t/h, heated by Q6 (4.68 MW); 2.3 m/s'
+  - id: ln_hs_101
+    LineNumber: HS-101
+    NominalDiameterRepresentation: DN150
+    from: eq_e102
+    to: battery_limit
+    service: HP steam
+    note: 'Q5 and Q6, export 43.8 t/h, saturated at 100 bar(a), 584 K; 12 m/s'
+  - id: ln_hs_102
+    LineNumber: HS-102
+    NominalDiameterRepresentation: DN65
+    from: eq_e102
+    to: eq_r101
+    service: HP steam (moderator)
+    note: 'S6, 10.0 t/h, saturated at 100 bar(a), 584 K, to the burner; 15 m/s'
+  - id: ln_hs_103
+    LineNumber: HS-103
+    NominalDiameterRepresentation: DN25
+    from: eq_e102
+    to: eq_e101
+    service: HP steam
+    note: 'Q2 (1.17 MW), 1.8 t/h, saturated at 100 bar(a); 19 m/s'
+  - id: ln_hs_104
+    LineNumber: HS-104
+    NominalDiameterRepresentation: DN20
+    from: eq_e102
+    to: eq_e201
+    service: HP steam
+    note: 'Q3 (0.31 MW), 0.5 t/h, saturated at 100 bar(a); 8 m/s'
+  - id: ln_hs_105
+    LineNumber: HS-105
+    NominalDiameterRepresentation: DN40
+    from: eq_e102
+    to: eq_c301
+    service: HP steam to the amine reboiler
+    note: 'Q4 (1.65 MW), 2.6 t/h, saturated at 100 bar(a); 10 m/s; sized upstream of the let-down to the reboiler pressure'
+  # ---- raw gas
+  - id: ln_rg_101
+    LineNumber: RG-101
+    from: eq_r101
+    to: eq_e102
+    service: Raw gas with soot
+    note: 'S9, 60.9 t/h at 1573 K, 65 bar(a); refractory-lined transfer duct, not standard pipe, so no DN: free bore about 400 mm at 16 m/s, shell size with the refractory design (O-1)'
+  - id: ln_rg_102
+    LineNumber: RG-102
+    NominalDiameterRepresentation: DN300
+    from: eq_e102
+    to: eq_e103
+    service: Raw gas with soot
+    note: 'S10, 60.9 t/h at 623 K, 63.5 bar(a); 12 m/s; toxic (CO, H2S)'
+  - id: ln_rg_103
+    LineNumber: RG-103
+    NominalDiameterRepresentation: DN250
+    from: eq_e103
+    to: eq_c201
+    service: Raw gas with soot
+    note: 'S11, 60.9 t/h at 473 K, 63 bar(a); 13 m/s; toxic (CO, H2S)'
+  - id: ln_rg_201
+    LineNumber: RG-201
+    NominalDiameterRepresentation: DN250
+    from: eq_c201
+    to: eq_e201
+    service: Scrubbed gas, water-saturated
+    note: 'S12, 61.8 t/h at 428 K, 62 bar(a); 12 m/s; toxic (CO, H2S)'
+  - id: ln_rg_202
+    LineNumber: RG-202
+    NominalDiameterRepresentation: DN250
+    from: eq_e201
+    to: eq_r201
+    service: Scrubbed gas, superheated
+    note: 'S14, 61.8 t/h at 438 K, 61.5 bar(a); 12 m/s; toxic (CO, H2S)'
+  - id: ln_rg_203
+    LineNumber: RG-203
+    NominalDiameterRepresentation: DN250
+    from: eq_r201
+    to: eq_e202
+    service: Hydrolysed gas
+    note: 'S15, 61.8 t/h at 438 K, 61 bar(a); 12 m/s; toxic (CO, H2S)'
+  - id: ln_rg_204
+    LineNumber: RG-204
+    NominalDiameterRepresentation: DN250
+    from: eq_e202
+    to: eq_v202
+    service: Cooled gas with condensate
+    note: 'S16, 61.8 t/h at 313 K, 60 bar(a), two-phase with 5.7 t/h of condensate; about 9 m/s, two-phase regime not checked; toxic (CO, H2S)'
+  - id: ln_rg_205
+    LineNumber: RG-205
+    NominalDiameterRepresentation: DN200
+    from: eq_v202
+    to: eq_c301
+    service: Cold gas
+    note: 'S17, 56.1 t/h at 313 K, 60 bar(a); 13 m/s; toxic (CO, H2S)'
+  # ---- condensate and soot water
+  - id: ln_pc_201
+    LineNumber: PC-201
+    NominalDiameterRepresentation: DN50
+    from: eq_v202
+    to: eq_p201
+    service: Process condensate
+    note: 'S18 at the pump suction, 5.7 t/h at 313 K, 60 bar(a); 0.8 m/s; holds dissolved H2S and CO'
+  - id: ln_pc_202
+    LineNumber: PC-202
+    NominalDiameterRepresentation: DN40
+    from: eq_p201
+    to: eq_c201
+    service: Process condensate (wash water)
+    note: 'S18, 5.7 t/h at 313 K, 64 bar(a); 1.3 m/s'
+  - id: ln_sw_201
+    LineNumber: SW-201
+    NominalDiameterRepresentation: DN40
+    from: eq_c201
+    to: eq_e203
+    service: Soot water
+    note: 'S13, 4.8 t/h with 2.7 wt% solids at 428 K, 62 bar(a); 1.2 m/s, kept above 1 m/s against settling (ASSUMED)'
+  - id: ln_sw_202
+    LineNumber: SW-202
+    NominalDiameterRepresentation: DN40
+    from: eq_e203
+    to: eq_f201
+    service: Soot water, cooled
+    note: 'S19, 4.8 t/h at 323 K, let down from the scrubber pressure to 4 bar(a) after E-203; 1.1 m/s; dissolved gas released at the let-down not quantified (O-4)'
+  - id: ln_sw_203
+    LineNumber: SW-203
+    NominalDiameterRepresentation: DN40
+    from: eq_f201
+    to: battery_limit
+    service: Filtered soot water
+    note: 'S21, 4.2 t/h at 323 K, 2 bar(a), to water treatment; 0.9 m/s'
+  # ---- products of the acid gas removal
+  - id: ln_sg_301
+    LineNumber: SG-301
+    NominalDiameterRepresentation: DN200
+    from: eq_c301
+    to: battery_limit
+    service: Synthesis gas
+    note: 'S22, 54.8 t/h at 313 K, 58.5 bar(a); 13 m/s; toxic (CO)'
+  - id: ln_ag_301
+    LineNumber: AG-301
+    NominalDiameterRepresentation: DN100
+    from: eq_c301
+    to: battery_limit
+    service: Acid gas
+    note: 'S23, 1.27 t/h at 313 K, 1.8 bar(a), to sulfur recovery; 17 m/s; 43.6 mol% H2S, highly toxic'

@@ -7,6 +7,7 @@ checked for what the entry claims:
 - the gasifier outlet satisfies the shift equilibrium at the stated temperature;
 - the design ratios and the per-kg figures of README.md, DESIGN.md and process.yaml;
 - the allocation shares follow from the exergies, the grade is new and the proxies are untouched;
+- the power breakdown of D-010 and the concept line and instrument lists follow the flowsheet;
 - each waste has a stated treatment and the residue and oxygen links point at the library.
 
 The balance script itself is re-run against the flowsheet by scripts/check_balance_scripts.py.
@@ -114,6 +115,51 @@ def test_design_ratios_and_quoted_figures(streams, comps):
         assert text in _text("README.md"), text
     for text in ("| 0.928 |", "| 1.035 |", "| 2894 |", "| 2.19 |", "| 84.6 % |", "27.7 MW (43.8 t/h)"):
         assert text in _text("DESIGN.md"), text
+
+
+def test_power_breakdown_of_d010(streams, comps):
+    """D-010: the parts of the other drives add up to E3, the amine unit on the H2S and CO2 of S23."""
+    n = _kmol(streams["S23"], comps)
+    amine = 75.0 * sum(n[c] * comps[c]["molar_mass"] for c in ("H2S", "CO2")) / 1000
+    rest = 10.0 * streams["S1"]["flow"]["value"] / 1000
+    assert amine == pytest.approx(93.3, abs=0.05)
+    assert 259.0 + amine + rest == pytest.approx(streams["E3"]["duty"]["value"], abs=0.1)
+    for text in ("feed water pumps 259.0 kW", "amine unit 93.3 kW", "fans 250.0 kW", "other drives 602.3 kW"):
+        assert text in _text("DESIGN.md"), text
+
+
+def test_concept_line_and_instrument_lists():
+    """D-015: every physical material stream has its line between the flowsheet's items, and every
+    instrument names a listed line or item."""
+    flowsheet = _load("process/flowsheet.yaml")
+    equipment = {e["id"]: e["TagName"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    lines = _load("piping/line-list.yaml")["lines"]
+    step = {s["id"]: next(k["ref"] for k in s["links"] if k["target"] == "equipment") for s in flowsheet["steps"]}
+
+    def end(ref: str) -> str:
+        return "BL" if ref == "battery_limit" else equipment[ref]
+
+    drawn = {(end(ln["from"]), end(ln["to"])) for ln in lines}
+    for s in flowsheet["streams"]:
+        # S7, S8: calculation steps inside R-101; S20: the filter cake; S5: feed water, drawn through E-103;
+        # S18: drawn through its pump P-201
+        if s.get("kind") == "energy" or s["id"] in ("S5", "S7", "S8", "S18", "S20"):
+            continue
+        ends = tuple(step.get(s[k].split(".")[0], "BL") for k in ("from", "to"))
+        assert ends in drawn, (s["id"], ends)
+    assert {("BL", "E-103"), ("E-103", "E-102"), ("V-202", "P-201"), ("P-201", "C-201")} <= drawn
+    assert {t for pair in drawn for t in pair} == set(equipment.values()) | {"BL"}
+    numbers = [ln["LineNumber"] for ln in lines]
+    assert len(set(numbers)) == len(numbers)
+    assert [ln["LineNumber"] for ln in lines if "NominalDiameterRepresentation" not in ln] == ["RG-101"]
+
+    instruments = _load("control/instrument-list.yaml")["instruments"]
+    tags = [i["tag"] for i in instruments]
+    assert tags and len(set(tags)) == len(tags)
+    known = set(numbers) | set(equipment.values())
+    for i in instruments:
+        place = re.match(r"On ([A-Z]+-\d+)", i["note"])
+        assert i["tag"] == "AI-901" or (place and place[1] in known), i["tag"]
 
 
 def test_the_acid_gas_co2_is_the_counted_emission(streams, comps):

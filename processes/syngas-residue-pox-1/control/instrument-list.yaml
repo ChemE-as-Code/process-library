@@ -1,4 +1,157 @@
 # Instrument list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
 # Schema: `cheme schema instruments`; the fields: skill lists-sync.
+# Concept stage (DESIGN.md D-015): the main measurements and controls the process needs, all
+# PROPOSED; no P&ID yet (no sheet). Each note starts with the line or equipment measured on. The
+# operating values in the services are those of process/flowsheet.yaml, not set points. Final
+# elements, ranges, alarms, loop tuning and fail positions are open; loops.yaml and
+# cause-effect.yaml stay empty until basic engineering, and nothing here is a safeguard. Not
+# listed: local gauges, machine instruments of K-101, the instruments inside the amine unit other
+# than its interfaces, relief devices.
 schema: pac/instrument-list/0.1
-instruments: []
+provenance: assumed
+instruments:
+  # ---- gasifier and its feeds
+  - id: in_fic_101
+    tag: FIC-101
+    service: 'Residue flow to the burner (S2, 25.0 t/h); sets the plant load'
+    note: 'On VR-103. Loss of this flow with oxygen still flowing is the first hazard to protect against (D-012)'
+  - id: in_tic_101
+    tag: TIC-101
+    service: 'Residue temperature after E-101 (523 K), by the steam to E-101 (HS-103)'
+    note: 'On VR-103'
+  - id: in_ffic_102
+    tag: FFIC-102
+    service: 'Oxygen flow to the burner (S4, 25.9 t/h) in ratio to the residue (1.035 kg/kg); sets the gasifier temperature'
+    note: 'On OX-102'
+  - id: in_ffic_103
+    tag: FFIC-103
+    service: 'Moderator steam flow (S6, 10.0 t/h) in ratio to the residue (0.40 kg/kg)'
+    note: 'On HS-102'
+  - id: in_pi_102
+    tag: PI-102
+    service: 'Oxygen pressure after K-101 (75 bar(a)), above the gasifier pressure'
+    note: 'On OX-102'
+  - id: in_ti_102
+    tag: TI-102
+    service: 'Oxygen temperature after K-101 (430 K)'
+    note: 'On OX-102'
+  - id: in_pi_104
+    tag: PI-104
+    service: 'Gasifier pressure (65 bar(a))'
+    note: 'On R-101'
+  - id: in_ti_104
+    tag: TI-104
+    service: 'Gasifier temperature (1573 K)'
+    note: 'On R-101. Hard to measure directly: read together with the CH4 of AI-201'
+  - id: in_ti_105
+    tag: TI-105
+    service: 'Gasifier shell temperature, several points, for refractory damage'
+    note: 'On R-101. Number and position of the points open (O-1)'
+  # ---- synthesis gas cooler and economiser
+  - id: in_lic_106
+    tag: LIC-106
+    service: 'Water level of the boiler E-102, by the feed water flow'
+    note: 'On E-102'
+  - id: in_fi_106
+    tag: FI-106
+    service: 'Boiler feed water flow (58.8 t/h)'
+    note: 'On BW-101'
+  - id: in_pic_107
+    tag: PIC-107
+    service: 'HP steam pressure (100 bar(a)), by the export flow'
+    note: 'On HS-101'
+  - id: in_fi_107
+    tag: FI-107
+    service: 'HP steam export flow (43.8 t/h)'
+    note: 'On HS-101'
+  - id: in_ti_108
+    tag: TI-108
+    service: 'Raw gas temperature after E-102 (623 K); a rise shows fouling (O-3)'
+    note: 'On RG-102'
+  - id: in_pdi_108
+    tag: PDI-108
+    service: 'Gas-side pressure difference over E-102, for soot and vanadium deposits (O-3)'
+    note: 'On E-102'
+  - id: in_ti_109
+    tag: TI-109
+    service: 'Raw gas temperature after E-103 (473 K), above the water dew point'
+    note: 'On RG-103'
+  # ---- soot scrubbing, COS hydrolysis and gas cooling
+  - id: in_fi_201
+    tag: FI-201
+    service: 'Wash water flow to C-201 (S18, 5.7 t/h)'
+    note: 'On PC-202'
+  - id: in_lic_201
+    tag: LIC-201
+    service: 'Sump level of C-201, by the soot water let-down after E-203 (SW-202)'
+    note: 'On C-201'
+  - id: in_pdi_201
+    tag: PDI-201
+    service: 'Pressure difference over C-201, for fouling and flooding'
+    note: 'On C-201'
+  - id: in_ti_201
+    tag: TI-201
+    service: 'Saturated gas temperature after C-201 (428 K)'
+    note: 'On RG-201'
+  - id: in_tdic_202
+    tag: TDIC-202
+    service: 'Superheat of the gas to R-201 over TI-201 (10 K), by the steam to E-201 (HS-104); keeps the bed dry'
+    note: 'On RG-202'
+  - id: in_pdi_203
+    tag: PDI-203
+    service: 'Pressure difference over the bed of R-201, for soot carried over'
+    note: 'On R-201'
+  - id: in_tic_204
+    tag: TIC-204
+    service: 'Gas temperature after E-202 (313 K), by the cooling water'
+    note: 'On RG-204'
+  - id: in_lic_205
+    tag: LIC-205
+    service: 'Condensate level of V-202, by the condensate return (PC-202)'
+    note: 'On V-202. A low level lets gas into the suction of P-201'
+  - id: in_ai_201
+    tag: AI-201
+    service: 'Cold gas analysis: CO, H2, CO2, CH4; the CH4 indicates the gasifier temperature'
+    note: 'On RG-205'
+  - id: in_tic_206
+    tag: TIC-206
+    service: 'Soot water temperature after E-203 (323 K), by the cooling water; below flashing at the let-down'
+    note: 'On SW-202'
+  - id: in_pdi_207
+    tag: PDI-207
+    service: 'Pressure difference over the filter press F-201, ends the filter cycle'
+    note: 'On F-201'
+  - id: in_fi_208
+    tag: FI-208
+    service: 'Filtered soot water flow to water treatment (S21, 4.2 t/h)'
+    note: 'On SW-203'
+  # ---- acid gas removal, interfaces
+  - id: in_fic_301
+    tag: FIC-301
+    service: 'Reboiler steam flow (2.6 t/h)'
+    note: 'On HS-105'
+  - id: in_ai_301
+    tag: AI-301
+    service: 'H2S and COS in the synthesis gas (about 4 and below 1 mol ppm by the model)'
+    note: 'On SG-301'
+  - id: in_pic_301
+    tag: PIC-301
+    service: 'Synthesis gas pressure at the battery limit (58.5 bar(a)); holds the pressure of the gas train'
+    note: 'On SG-301'
+  - id: in_fi_302
+    tag: FI-302
+    service: 'Synthesis gas flow (S22, 54.8 t/h)'
+    note: 'On SG-301'
+  - id: in_pic_303
+    tag: PIC-303
+    service: 'Acid gas pressure (1.8 bar(a)) to sulfur recovery'
+    note: 'On AG-301'
+  - id: in_fi_303
+    tag: FI-303
+    service: 'Acid gas flow (S23, 1.27 t/h)'
+    note: 'On AG-301'
+  # ---- area
+  - id: in_ai_901
+    tag: AI-901
+    service: 'CO, H2S and flammable gas detection in the plant area'
+    note: 'One entry for the detector group; number, position and voting after the layout and the hazard study (D-012)'

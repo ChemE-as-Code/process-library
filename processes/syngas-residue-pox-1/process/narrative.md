@@ -28,7 +28,7 @@ sections:
     cases: [design]
     modes: [normal]
 unresolved:
-  - "No control loops, sequences or interlocks are defined yet (concept stage): the narrative names the controlled quantities only."
+  - "No control loops, sequences or interlocks are defined yet (concept stage): the narrative names the controlled quantities and control/instrument-list.yaml the proposed instruments only (DESIGN.md D-015)."
   - "Start-up, heat-up of the refractory and the flaring of off-spec gas are not designed (DESIGN.md O-5)."
 ---
 

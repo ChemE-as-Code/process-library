@@ -145,8 +145,9 @@ zinc oxide guard bed and, for most uses, less CO2.
 
 ## D-010 Power (2026-12-24)
 Decision: 1.50 MW: oxygen compressor 824 kW (31 to 75 bar(a), one stage, 430 K at the outlet),
-residue pump 77 kW, other drives 602 kW (feed water pumps 259, amine unit 121 at the figures of
-D-009 on H2S and CO2, the rest 10 kWh per t of residue ASSUMED for slurry, filters and fans).
+residue pump 77 kW, other drives 602.3 kW: feed water pumps 259.0 kW; amine unit 93.3 kW (75 kWh per
+t on the 1.244 t/h of H2S and CO2, D-009); slurry, filters and fans 250.0 kW (10 kWh per t of residue,
+ASSUMED).
 Assumptions: efficiencies 0.75 (compressor), 0.70 (pumps), 0.95 (motors).
 
 ## D-011 LCI: allocation, outputs, links (2026-12-24)
@@ -197,12 +198,28 @@ catalyst, and a little hydrogen must be added or CO removed. That conditioning i
 processes; they are not edited here. For methanol (methanol-1) the gas would need shift and CO2
 removal.
 
+## D-015 Line and instrument lists at concept level (2026-12-24)
+Decision: `piping/line-list.yaml` has one line per physical material stream of the PFD, plus the feed
+water and HP steam lines behind the duties Q2 to Q6; `control/instrument-list.yaml` has the main
+measurements and controls the process needs, with where each one measures. Diameters are first-pass sizes
+from velocity (ASSUMED; the ranges and densities are in the file's header).
+Reason: the lists give basic engineering a start and show which controlled quantity sits where, before a
+P&ID exists.
+Left out: cooling water, condensate of the heating steam, the amine circuit, vents, drains, flare and
+relief lines; piping classes and design conditions; set points, alarms, final elements. S7 and S8 are
+calculation steps (D-005) and the filter cake S20 is a solid: neither is a line. The gasifier outlet
+RG-101 is a refractory-lined duct and has a free bore, not a DN.
+Assumptions: all feed water passes E-103, 58.8 t/h: 10.0 for the moderator steam, 43.8 for the export
+and 4.9 for the plant's own heating steam, whose condensate returns at the feed water temperature. The
+feed water pump power of D-010 covers the first two (53.8 t/h); the 4.9 t/h would add about 24 kW. The
+instruments are PROPOSED; no loop, interlock or safeguard follows from the list (D-012).
+
 ## ASSUMED items
 8000 h/a; residue heat capacity and preheat; ash as V2O5; moderator steam 0.40 kg/kg; soot 0.45 wt%;
 shift equilibrium at 1478 K and CH4 slip (read from SRC-2); heat loss 1 %; steam level 100 bar(a);
 gas temperatures after the boiler, economiser and cooler; pressures along the train; complete solids
 capture; cake moisture; acid gas split and its duties; efficiencies; other drives; condensate return
-of the exported steam; 25 a service life.
+of the exported steam; 25 a service life; line diameters and velocities.
 
 ## Open items
 - O-1 Reactor size, burner and refractory: no residence time or kinetics here.
@@ -213,4 +230,5 @@ of the exported steam; 25 a service life.
 - O-6 Amine circulation, selectivity and make-up; COS hydrolysis bed and catalyst; both by a rate or
   equilibrium model.
 - O-7 The quench configuration with sour shift for hydrogen, and vanadium recovery from the cake.
-- O-8 No P&IDs and no independent simulation (DWSIM) yet.
+- O-8 No P&IDs and no independent simulation (DWSIM) yet; the line and instrument lists (D-015) are to be
+  checked against the P&IDs once drawn.
