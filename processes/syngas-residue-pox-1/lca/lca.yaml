@@ -1,0 +1,119 @@
+# Goal and scope of the syngas-residue-pox-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, dataset.yaml, gaps.csv, manifest.json, results); never edit those
+# by hand. DESIGN.md D-011.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of CO-rich synthesis gas from vacuum residue by
+  non-catalytic partial oxidation (concept design, one 600 t/d gasifier train): every foreground
+  exchange per kg of desulfurised synthesis gas from the balanced flowsheet, for the library's LCI
+  dataset. Backgrounds are linked in the library's Atlas build (lca/mappings.yaml,
+  lci/mappings.yaml); the study's own factors are the init screening profile only, so no impact
+  result is claimed here.
+functional_unit: {product: SYN, amount: 1, unit: kg}
+boundary: gate-to-gate
+case: design
+location: RER
+year: 2026
+technology: "oxygen-blown partial oxidation of vacuum residue at 1573 K and 65 bar(a) with 0.40 kg steam per kg, synthesis gas cooler raising saturated steam at 100 bar(a), soot scrubbing and filtration, COS hydrolysis, selective amine wash; 25 t/h residue"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+
+allocation:
+  method: exergy
+  coproducts: [SYN, HPS]
+  properties:
+    SYN: {exergy: 15327, source: "standard chemical exergy of the product's composition (S22), kJ/kg (D-011): ideal-gas formation enthalpies and entropies of the chemicals package 1.5.2 with the element exergies of Szargut, Morris and Steward (1988, reference environment model II, 298.15 K); gas-phase basis, mixing terms and the pressure exergy neglected"}
+  source: >-
+    D-011 (library ADR 0056): exergy allocation between the synthesis gas and the exported HP
+    steam (product:HPS), the library's rule for exported steam (docs/system-model.md section 2).
+    The steam's exergy is core's Carnot factor at the mean temperature of raising it from feed
+    water at 105 C to saturated steam at 10 000 kPa(a).
+flows:
+  - key: feed:RES
+    missing: "vacuum residue: linked in the Atlas build (lca/mappings.yaml) to refinery-distillation-1's vacuum residue, kg for kg"
+    source: "stream S1, 25 000 kg/h (D-002, D-003)"
+  - key: feed:OXY
+    missing: "gaseous oxygen at 30 barg: linked in the Atlas build (lca/mappings.yaml) to asu-1's gaseous oxygen, kg for kg"
+    source: "stream S3, 25 867 kg/h (D-005)"
+  - key: feed:BFW
+    missing: "demineralised water for the moderator steam: linked in the Atlas build by the shared water entry"
+    source: "stream S5, 10 000 kg/h (D-005); the feed water of the exported steam is not an exchange: it returns as condensate (ASSUMED, D-007)"
+  - key: feed:POWER
+    missing: "grid electricity at medium voltage: linked in the Atlas build by the shared electricity entry"
+    source: "streams E1 to E3, 1503 kW (D-010)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy)"
+    source: "streams Q7 to Q9, 9897 kW (D-008, D-009)"
+  - key: product:ACID
+    treatment: {kind: recyclable, route: "acid gas (H2S 43.6 mol%, CO2, water) of the amine regenerator to a Claus unit for sulfur recovery (sulfur-recovery-1)"}
+    missing: "linked in the Atlas LCI to a cut-off exclusion, burden-free at the point of material recovery (lca/mappings.yaml); its CO2 is counted here as this plant's emission (emission estimate acid-gas-co2)"
+    source: "stream S23, 1269 kg/h (D-009, D-011)"
+  - key: product:CAKE
+    treatment: {kind: recyclable, route: "soot and ash filter cake (80 wt% water, vanadium and nickel in the ash) to a metals reclaimer"}
+    missing: "linked in the Atlas LCI to the cut-off exclusion material-recovery (lca/mappings.yaml); the burning of the soot carbon belongs to the reclaimer"
+    source: "stream S20, 625 kg/h (D-008, D-011)"
+  - key: product:EFF
+    treatment: {kind: waste, route: "filtered soot water to grey water treatment, sour water stripping and biological waste water treatment"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); its dissolved NH3, HCN, H2S and metals are not quantified (D-008, O-4)"
+    source: "stream S21, 4161 kg/h (D-008)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the CO2 taken up with the H2S, released by the Claus unit's stack (emission estimate acid-gas-co2, D-011)"}
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED"
+
+# Emission no stream holds: the plant has no stack of its own (D-011).
+emission_estimates:
+  - id: acid-gas-co2
+    title: CO2 in the acid gas, released through the Claus unit
+    method: combustion
+    equipment: [C-301]
+    stream: S23
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    uncertainty: {gsd2: 1.6, source: "the CO2 take-up of 15 % is ASSUMED (D-009)"}
+    source: >-
+      D-011: the acid gas leaves burden-free to sulfur recovery (cut-off), but its CO2 passes the
+      Claus unit unchanged into the air. It is counted here, where it is made; none of the CO2
+      is converted. The kg per t is the CO2 mass fraction of stream S23.
+    factors:
+      CO2: {value: 596.0, unit: kg/t, source: "CO2 mass fraction of the acid gas S23 (cheme process propagate), D-009"}
+emission_exclusions:
+  - id: flare
+    method: flare
+    reason: "start-up, shutdown and trip gas is flared; its amount is not estimated at concept stage (O-5)"
+    source: "D-011"
+  - id: startup-burner
+    method: combustion
+    reason: "the gasifier's heat-up on natural gas or fuel gas happens a few times a year; not estimated (O-5)"
+    source: "D-011"
+  - id: storage
+    method: storage-tank
+    reason: "the residue comes hot from the refinery's tank, outside the boundary"
+    source: "D-001"
+  - id: fugitives
+    method: equipment-leaks
+    reason: "not estimated at concept stage: no P&ID take-off; the gas is toxic (CO, H2S), so leaks matter for safety first (D-012)"
+    source: "D-011"
+  - id: wastewater
+    method: effluent
+    reason: "the effluent goes to treatment outside the boundary (product:EFF); its composition beyond water is not modelled (O-4)"
+    source: "D-008"
+
+uncertainty:
+  iterations: 1000
+  seed: 1
+  defaults:
+    assumed: {gsd2: 1.35, source: "concept estimate +/-30 % (design basis)"}
+    calculated: {gsd2: 1.1, source: "calculated from assumed inputs"}
+    given: {gsd2: 1.05, source: "cited open sources (design basis)"}
+
+dataset:
+  version: "0.1.0"
+  geography: {description: "generic EU refinery, labelled RER; residue of a Johan Sverdrup crude"}
+  technology_level: current
+  system_model: cutoff
+  classification: {isic: "2011"}
+  modelling: {principle: attributional, sampling: "one concept design case: gasifier equilibrium and energy balance, checked against the example of US 4,483,690 A; no plant measurements"}
+  review: [{type: none}]
+  data_generator: "ChemE-as-Code process library, concept design syngas-residue-pox-1 (agent-drafted, issue #1481)"
