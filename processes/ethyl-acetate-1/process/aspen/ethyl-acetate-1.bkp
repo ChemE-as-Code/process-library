@@ -1,5 +1,5 @@
- ASPEN "40.0" DATETIME "12/20/2026  15:49:04:99" MACHINE "WIN-X64" SITEID ""    
- USER ""                                                                        
+ ASPEN "40.0" DATETIME "12/24/2026  11:07:11:99" MACHINE "WIN-X64" SITEID ""    
+ USER "              "                                                          
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
  "; ethyl-acetate-1, case design: drafted by cheme process aspen-input from"    
@@ -19,16 +19,23 @@
  "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC"            
  "APV140 VLE-IG" NOASPENP ) \ ? %M PROPERTIES PROP-DATA BI-CORRS NRTL-1 ? ; SI  
  ; \ PROP-LIST PARAMNAME = NRTL \ \ BPVAL PARAMNAME2 = NRTL CID1 = ETOH CID2 =  
- EAC UVAL1 = -1.15120 <0> <0> UVAL2 = -.24310 <0> <0> UVAL3 = 524.4240 <0> <0>  
- UVAL4 = 282.9560 <0> <0> UVAL5 = .30 <0> <0> UVAL6 = 0.0 <0> <0> UVAL7 = 0.0   
- <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0 <0> <0>           
- UVAL11 = 313.150 <0> <0> UVAL12 = 351.60 <0> <0> / PARAMNAME2 = NRTL CID1 =    
- ETOH CID2 = H2O UVAL1 = -.80090 <0> <0> UVAL2 = 3.45780 <0> <0> UVAL3 =        
- 246.180 <0> <0> UVAL4 = -586.0810 <0> <0> UVAL5 = .30 <0> <0> UVAL6 = 0.0 <0>  
- <0> UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0   
- <0> <0> UVAL11 = 298.140 <0> <0> UVAL12 = 373.150 <0> <0> \ \ COMMENTS         
- COMMENTS = (                                                                   
- "; NRTL binary parameters as retrieved from APV140 VLE-IG (PROPERTY-REP PARAM" 
+ EAC UVAL1 = 1.8173060 <0> <0> UVAL2 = -4.412930 <0> <0> UVAL3 =                
+ -421.2890 <0> <0> UVAL4 = 1614.2870 <0> <0> UVAL5 = .10 <0> <0> UVAL6 = 0.0    
+ <0> <0> UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0>            
+ UVAL10 = 0.0 <0> <0> UVAL11 = 273.150 <0> <0> UVAL12 = 473.150 <0> <0> /       
+ PARAMNAME2 = NRTL CID1 = ETOH CID2 = H2O UVAL1 = .8065350 <0> <0> UVAL2 =      
+ .5142850 <0> <0> UVAL3 = -266.5330 <0> <0> UVAL4 = 444.88570 <0> <0>           
+ UVAL5 = .40 <0> <0> UVAL6 = 0.0 <0> <0> UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0>    
+ <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0 <0> <0> UVAL11 = 273.150 <0> <0>          
+ UVAL12 = 473.150 <0> <0> / PARAMNAME2 = NRTL CID1 = EAC CID2 = H2O             
+ UVAL1 = -2.345610 <0> <0> UVAL2 = 3.8538260 <0> <0> UVAL3 = 1290.4640 <0> <0>  
+ UVAL4 = -4.428680 <0> <0> UVAL5 = .36430 <0> <0> UVAL6 = 0.0 <0> <0>           
+ UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0> <0> UVAL10 = 0.0 <0>   
+ <0> UVAL11 = 273.150 <0> <0> UVAL12 = 473.150 <0> <0> \ \ COMMENTS COMMENTS =  
+ (                                                                              
+ "; NRTL binary parameters (Aspen convention tau = a + b/T, b in K) of Lai et"  
+ "; ethanol and water (the acid pairs stay ideal, as before: Aspen's databank"  
+ "; liquid ideal in the first cross-check; written out because a COM run does"  
  ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S3 ? ; 
  SI ; \ SUBSTREAM SSID = MIXED TEMP = 305.0 <22> <1> PRES = 150000.0 <20> <1>   
  FLOWBASE = MASS TOTFLOW = 4.5230472220 <-80> <1> BASIS = MOLE-FRAC \ \         
@@ -61,10 +68,10 @@
  PROD-STAGE = 25 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK      
  HEATER E103 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ?   
  BLOCK PUMP P103 ? ; SI ; \ PARAM PRES = 140000.0 <20> <1> EFF = .650 <0> <0> \ 
- ? BLOCK RADFRAC C103 ? ; SI ; \ PARAM NSTAGE = 10 \ \ COL-SPECS RR-BASIS =     
- MOLE BASIS-RR = .50 <-1> <0> B-BASIS = MOLE BASIS-B = .04027777778 <-89> <1> \ 
- \ FEEDS FEED-SID = S9 FEED-STAGE = 4 FEED-CONVEN = ON-STAGE \ \ P-SPEC         
- PRES-STAGE = 1 STAGE-PRES = 105000.0 <20> <1> / PRES-STAGE = 10 STAGE-PRES =   
- 120000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S13 PROD-STAGE = 1 PROD-PHASE = L 
- / PROD-STREAM = S14 PROD-STAGE = 10 PROD-PHASE = L \ \ COL-CONFIG CONDENSER =  
- TOTAL \ "\@"                                                                   
+ ? BLOCK RADFRAC C103 ? ; SI ; \ PARAM NSTAGE = 10 MAXOL = 100 ALGORITHM =      
+ NEWTON \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR = .50 <-1> <0> B-BASIS = MOLE    
+ BASIS-B = .04027777778 <-89> <1> \ \ FEEDS FEED-SID = S9 FEED-STAGE = 4        
+ FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 105000.0 <20>    
+ <1> / PRES-STAGE = 10 STAGE-PRES = 120000.0 <20> <1> \ \ PRODUCTS PROD-STREAM  
+ = S13 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S14 PROD-STAGE = 10        
+ PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ "\@"                         
