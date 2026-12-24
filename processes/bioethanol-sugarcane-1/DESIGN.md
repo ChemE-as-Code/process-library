@@ -254,9 +254,9 @@ Because the cane is missing, a total of this dataset is **not a carbon footprint
 ethanol**.
 
 Markets: the process supplies the sugarcane route of `markets/ethanol.yaml` where the route fits.
-The juice routes of India and Thailand are linked to it. Brazil's share counts juice and molasses,
-hydrous and anhydrous ethanol together, so there the process is a marked stand-in (`proxy:`) with
-that reason. Argentina's share does not divide juice from molasses either and nothing read says
+Thailand's cane-juice route is linked to it directly. Two shares count more than juice, so there the
+process is a marked stand-in (`proxy:`) with the reason: Brazil's counts juice and molasses, hydrous
+and anhydrous ethanol together, India's juice, sugar and syrup. Argentina's share does not divide juice from molasses either and nothing read says
 which prevails, so it stays a gap.
 
 ## D-014 Hazards (2026-12-24)

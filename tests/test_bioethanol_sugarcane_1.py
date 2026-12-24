@@ -259,9 +259,15 @@ def test_markets_use_the_process_where_the_route_fits():
     def route(region: str, technology: str) -> dict:
         return next(s for s in markets[region]["suppliers"] if s.get("technology") == technology)
 
-    for region, share in (("IN", 0.15894), ("TH", 0.049)):
-        supplier = route(region, "sugarcane-juice-fermentation")
-        assert supplier["process"] == "bioethanol-sugarcane-1" and supplier["share"]["value"] == share
+    thailand = route("TH", "sugarcane-juice-fermentation")
+    assert thailand["process"] == "bioethanol-sugarcane-1" and thailand["share"]["value"] == 0.049
+    # India's share counts juice, sugar and syrup together: a stand-in with its reason, not a supplier
+    india = route("IN", "sugarcane-juice-fermentation")
+    assert "process" not in india and india["proxy"]["process"] == "bioethanol-sugarcane-1"
+    assert "juice, sugar and syrup" in " ".join(india["proxy"]["reason"].split())
+    assert india["share"]["value"] == 0.15894 and india["share"]["status"] == "calculated"
+    assert "165.31 crore litres" in india["share"]["source"]
+    for region in ("IN", "TH"):
         assert "gap" in route(region, "molasses-fermentation")
     assert "planned" not in markets["TH"]
     brazil = route("BR", "sugarcane-fermentation")

@@ -3,12 +3,14 @@
 #
 # Fermentation ethanol by feedstock: corn is bioethanol-1 (a corn dry-grind plant), sugarcane juice
 # is bioethanol-sugarcane-1 (an autonomous distillery on juice alone, anhydrous). A share that
-# counts juice and molasses together does not fit that process fully: in Brazil it stands in as a
-# marked estimate (`proxy:`), in Argentina the route stays a gap. Wheat, other cereals, sugar beet,
-# molasses, cassava and lignocellulosic ethanol have no Atlas process and are gaps. Sources: ePURE
-# (Europe 2024), Conab (Brazil 2025/26), Secretaría de Agricultura (Argentina 2025), US EIA (2024),
-# Government of India via the trade press (2024-25) and DEDE via Krungsri Research (Thailand 2025).
-# Synthetic ethanol (ethanol-1) is not in these statistics.
+# counts more than juice does not fit that process fully: it stands in as a marked estimate
+# (`proxy:`) in Brazil (juice and molasses) and in India (juice, sugar and syrup), and in Argentina
+# (juice and molasses) the route stays a gap. Only Thailand's cane-juice share links to it directly.
+# Wheat, other cereals, sugar beet, molasses, cassava and lignocellulosic ethanol have no Atlas
+# process and are gaps. Sources: ePURE (Europe 2024), Conab (Brazil 2025/26), Secretaría de
+# Agricultura (Argentina 2025), US EIA (2024), Government of India via the trade press (2024-25)
+# and DEDE via Krungsri Research (Thailand 2025). Synthetic ethanol (ethanol-1) is not in these
+# statistics.
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -307,8 +309,14 @@ markets:
           locator: >-
             the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
           accessed: "2026-12-12"
-      - process: bioethanol-sugarcane-1
-        technology: sugarcane-juice-fermentation
+      - technology: sugarcane-juice-fermentation
+        proxy:
+          process: bioethanol-sugarcane-1
+          reason: >-
+            The share counts ethanol from sugarcane juice, sugar and syrup together, and the source
+            does not split them; bioethanol-sugarcane-1 ferments juice alone, in a Brazilian-type
+            autonomous distillery. Ethanol from sugar or from a mill's syrup has other upstream steps
+            and another energy balance, so the process stands in for the route.
         share:
           value: 0.15894
           status: calculated
