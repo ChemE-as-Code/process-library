@@ -137,6 +137,16 @@ def test_the_stated_grade_is_the_dispatched_one() -> None:
     assert "14.4 wt% peracetic acid" in _load("process/design-basis.yaml")["products"][0]["purity"]
 
 
+def test_the_stated_capacity_counts_the_dispatched_peracetic_acid() -> None:
+    """t/a of peracetic acid contained in process.yaml and design-basis.yaml, from stream S14."""
+    contained = _flows("S14")["PAA"] * 8000 / 1000
+    assert contained == pytest.approx(718, abs=0.5)
+    basis = (PROCESS / "process/design-basis.yaml").read_text(encoding="utf-8")
+    for text in (_load("process.yaml")["basis"]["capacity"], basis):
+        stated = re.findall(r"(\d+) t/a (?:of )?peracetic acid contained", text)
+        assert [float(v) for v in stated] == [pytest.approx(contained, abs=0.5)]
+
+
 def test_step_conversions_belong_to_the_streams() -> None:
     steps = {s["id"]: s for s in _load("process/flowsheet.yaml")["steps"]}
     for step, inlet, outlet in (("R101", "S8", "S9"), ("T201", "S13", "S15")):
