@@ -59,6 +59,9 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# N-Methyldiethanolamine (mdea-1, #1449): the dataset takes its reaction from RU 2 380 354 C1, so that
+# patent is not bound; the ethylene oxide KPI is bound to the distilled yields of RU 1 783 771 C,
+# another developer's earlier work. No open figure for a plant's methylamine or steam use.
 # Ethylamines (ethylamines-1, #1434): the dataset takes its yields from US 4,314,084 A, so that
 # patent is not bound; the ethanol KPI is bound to the slates and carbon efficiency of
 # US 4,255,357 A's examples, another laboratory study; no open plant figure for the ammonia.
@@ -489,6 +492,29 @@ kpis:
     title: Hydrogen consumption (fresh, with the vent) per kg of 3-dimethylaminopropylamine
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 3-dimethylaminopropylamine found (searched 2026-12-24: Google Patents US 9,079,823 B2, US 8,710,269 B2, US 6,660,887 B1, US 4,172,091 A, US 9,126,901 B2 and EP 0 913 388 A1 read; they give pressures and yields, not the hydrogen fed or vented). The stoichiometric floor is 2 x 2.016 / 102.181 = 0.0395 kg/kg."
+  mdea-specific-ethylene-oxide:
+    title: Ethylene oxide consumption per kg of N-methyldiethanolamine
+    unit: kg/kg
+    references:
+      - id: ru1783771-distilled-yield
+        range: [0.773, 0.860]
+        basis: unallocated
+        note: "Converted from the patent's yields of distilled MDEA on ethylene oxide, 95.6 to 86 %: 2 x 44.053 / 119.164 / yield kg/kg. The seven runs with a desorber that leave no ethylene oxide and at most 12.5 % methylamine in the mixture; its runs with unconverted ethylene oxide or more methylamine (68 to 84 %) and the older tubular process (82 %) are left out. Pilot-type runs, not a plant's yearly use. The stoichiometric floor is 0.739 kg/kg."
+        conditions: {technology: "methylamine and ethylene oxide in a mixing reactor and a desorber, methylamine and N-methylethanolamine recycled, vacuum distillation, patent examples", year: 1990}
+        source:
+          citation: "RU 1 783 771 C, GIPKh, method of producing methyldiethanolamine, filed 1990-09-17, published 1994-05-15"
+          url: https://patents.google.com/patent/RU1783771C/en
+          locator: "table of Examples 1 to 12, last column (yield after distillation on ethylene oxide)"
+          kind: other
+          accessed: "2026-12-24"
+  mdea-specific-methylamine:
+    title: Methylamine consumption per kg of N-methyldiethanolamine
+    unit: kg/kg
+    no_open_reference: "No open source with a methylamine use per kg of MDEA found (searched 2026-12-24: Google Patents RU 2 380 354 C1, RU 1 783 771 C and US 8 674 140 B2 read). They give feed ratios of 1.5 to 2.5 mol methylamine per mol ethylene oxide with the excess recycled, not a consumption, and yields on ethylene oxide only. The stoichiometric floor is 31.058 / 119.164 = 0.2606 kg/kg, a limit, not a range of plants."
+  mdea-specific-steam:
+    title: Steam (heat delivered) per kg of N-methyldiethanolamine
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of MDEA found (searched 2026-12-24: the patents above). They give column temperatures and pressures, not duties."
 
 datasets:
   - process: caprolactam-1
@@ -670,3 +696,10 @@ datasets:
         reference: ep0913388-crude-purity
         out_of_range_reason: "Another catalyst: the dataset's 0.522 kg/kg (0.6 % above the stoichiometric 0.519) follows US 9,079,823 B2's Raney nickel with caustic soda, whose column tails of 6 kg per 1300 kg of product leave about 0.25 % of the aminonitrile for the secondary amine, against 1.1 to 1.9 wt% over the reference's sponge cobalt (DESIGN.md D-006)."
       dmapa-specific-hydrogen: {expression: feed:H2F / product:DMAPAP, per: product:DMAPAP}
+  - process: mdea-1
+    dataset: n-methyldiethanolamine-mdea-from-methylamine-and-ethylene-oxide-10-kt-a
+    conditions: {technology: "water-free ethoxylation of methylamine at 1.7 mol/mol in a stirred reactor at 358 K and a desorber at 413 K, methylamine and N-methylethanolamine recycled, vacuum distillation", basis: "concept balance on Example 8 of RU 2 380 354 C1, ASSUMED column splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      mdea-specific-ethylene-oxide: {expression: feed:EOF / product:MDEAP, per: product:MDEAP, reference: ru1783771-distilled-yield}
+      mdea-specific-methylamine: {expression: feed:MMAF / product:MDEAP, per: product:MDEAP}
+      mdea-specific-steam: {expression: (feed:MPS + feed:HPS) / product:MDEAP, per: product:MDEAP}
