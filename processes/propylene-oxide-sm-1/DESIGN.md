@@ -74,6 +74,14 @@ not depend on it.
   names chilled condensers, adsorbers and a catalytic oxidiser for this stream.
 - Heat to the oxidiser: 75.3 kJ per mol of hydroperoxide (SRC-1, example 3, with direct contact of
   feed and vapour). The condenser duty closes the balance.
+- Split between cooling water (Q2, 19.4 MW) and chilled water (Q3, 2.2 MW), at 313 K: the gas is
+  saturated with ethylbenzene there, but not with water. Saturation would need more than twice the
+  69.5 kmol/h that reaches V-101's gas side (S7 and S8), so the gas carries all of it, at 47 % of
+  saturation. The water condenses only in the chiller, 45 kmol/h of it. S8 is given at 313 K, as
+  decanted with the condensate of the cooling-water stage; its reheat is inside the balance.
+
+**Corrected on 2026-12-24.** The first version took the gas at 313 K as saturated with water, more
+than the oxidation makes. This put 1.05 MW too much on chilled water and too little on cooling water.
 
 **Check.** The effluent has 9.5 mol% hydroperoxide on the liquid, the value SRC-1 reports.
 
@@ -238,8 +246,8 @@ The energy balance of the plant closes to better than 0.1 %.
 | steam (MP 2.205, LP 2.691) | 4.90 kWh |
 | fired heat | 0.822 kWh |
 | power | 0.270 kWh |
-| cooling water | 7.72 kWh rejected |
-| chilled water | 0.148 kWh |
+| cooling water | 7.76 kWh rejected |
+| chilled water | 0.120 kWh |
 
 **Comparison.** Energy per t of styrene, before allocation; steam in kWh of heat:
 
@@ -256,7 +264,7 @@ The energy balance of the plant closes to better than 0.1 %.
 | total, kWh/t | 2770 | 2900 to 3800, after about 300 recovered | - | 4790 |
 
 No open figure was found for the cooling water or chilled water, except node P6's cooling duty (about
-5330 kWh/t of styrene against 3570 here).
+5330 kWh/t of styrene against 3590 here).
 
 **Styrene to propylene oxide ratio.** One mol of each would give 1.79 t/t. The rest is
 1-phenylethanol made in the oxidation, and acetophenone hydrogenated back to it. The 2.16 is 2 %
@@ -294,12 +302,20 @@ flowsheet with provenance `assumed`. The balance-output contract (ADR 0027) chec
   (SRC-11). The reaction heats are inside the balances, so `process/reactions.yaml` states none.
 - *Hydroperoxide:* its formation enthalpy is set so that its formation releases 101 kJ/mol (SRC-9).
   With it the epoxidation releases about 217 kJ/mol; SRC-9 gives 209.
+- *Neutralisation in R-201 (Q6):* caustic and sodium benzoate are aqueous ions with the formation
+  enthalpies of the CRC table in SRC-11 (Na+ -240.1, OH- -230.0 kJ/mol). The benzoate ion takes the
+  liquid acid's formation enthalpy: heat of solution and ionisation are left out, ASSUMED. The
+  neutralisation then releases 55.8 kJ/mol, that of H+ and OH-, or 130 kW of Q6's 4.3 MW. The heat of
+  diluting the 50 wt% caustic and the salts' sensible heat are left out. The first version gave the
+  salts no enthalpy at all while the acid and the water had theirs, which made the neutralisation
+  absorb heat and Q6 0.34 MW too small (corrected on 2026-12-24).
 - *Heavies adduct:* no data exist in the packages; estimated from the ether, ASSUMED.
 - *Phase equilibrium:* Raoult's law, propylene's vapour pressure extrapolated near its critical
   temperature; Peng-Robinson for the oxygen in E-301 and E-302 (D-006).
 - *Columns:* 1.3 times the Underwood minimum reflux, at least 0.3; C-303, C-304 and C-501 have
   their own values (D-007, D-008). 25 kW per vacuum system, ASSUMED.
-- *Machines:* 75 % isentropic, pumps 65 %, ASSUMED.
+- *Machines:* 75 % isentropic, pumps 65 %, ASSUMED. P4 includes the pump that takes C-502's
+  distillate (S44) from 5 kPa(a) to R-601's 1000 kPa(a), 8 kW (added on 2026-12-24).
 - *Utilities:* MP steam 1500 kPa(a), LP steam 450 kPa(a), cooling water 25/35 °C, chilled water
   279 K, ASSUMED.
 - *Heat integration:* only E-501. R-301 rejects 21 MW to cooling water and the C-201 overhead

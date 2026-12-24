@@ -9,6 +9,8 @@ YAML, and what DESIGN.md, README.md, process.yaml and lca/ state is checked agai
   no difference at the nodes that close them;
 - E-301's vent and condensate are near vapour-liquid equilibrium at their stated temperatures, and
   no stream is cooled too close to the supply temperature of its coolant;
+- the off-gas of the oxidation carries no more water than there is (Q3), and the neutralisation
+  of the caustic wash releases heat (Q6);
 - the purities, the styrene to propylene oxide ratio, the specific consumptions and the
   allocation shares are the ones stated;
 - the feeds link to their library producers, no consumer of propylene oxide or styrene moved here,
@@ -17,6 +19,7 @@ YAML, and what DESIGN.md, README.md, process.yaml and lca/ state is checked agai
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from collections import Counter
 from pathlib import Path
@@ -83,6 +86,15 @@ def utilities(sheet) -> dict[str, float]:
                 if end.split(".")[0] in names:
                     out[end.split(".")[0]] += s["state"]["design"]["duty"]["value"]
     return dict(out)
+
+
+@pytest.fixture(scope="module")
+def balance():
+    """scripts/balance.py as a module; it imports thermo only when it needs a property."""
+    spec = importlib.util.spec_from_file_location("posm_balance", PROCESS / "scripts" / "balance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _elements(kmol, comps, sids) -> Counter:
@@ -155,6 +167,46 @@ def test_the_propylene_vent_meets_its_vapour_liquid_equilibrium(sheet, kmol):
     t, p = state["S18"]["temperature"]["value"], state["S18"]["pressure"]["value"]
     assert PROPYLENE_PSAT[t] < p
     assert 0.0014 < liquid["O2"] / sum(liquid.values()) < 0.0020
+
+
+def test_a_gas_carries_no_more_vapour_than_there_is(balance):
+    # nothing runs out: both saturated
+    load = balance.vapour_load(90.0, {"A": 0.04, "B": 0.06}, {"A": 100.0, "B": 100.0})
+    assert load == pytest.approx({"A": 4.0, "B": 6.0})
+    # B runs out: all of it is in the gas, and A saturates the smaller gas
+    load = balance.vapour_load(90.0, {"A": 0.04, "B": 0.06}, {"A": 100.0, "B": 1.0})
+    assert load == pytest.approx({"A": 0.04 * 91.0 / 0.96, "B": 1.0})
+    # above the boiling point everything there is evaporates
+    assert balance.vapour_load(90.0, {"A": 1.2}, {"A": 5.0}) == {"A": 5.0}
+
+
+# Vapour pressures of water and ethylbenzene, kPa (thermo 0.6.1, by CAS number)
+OFF_GAS_PSAT = {313.15: {"H2O": 7.38, "EB": 2.87}, 283.15: {"H2O": 1.23, "EB": 0.51}}
+
+
+def test_the_off_gas_chiller_condenses_only_the_water_there_is(sheet, kmol, balance):
+    """Q3 by hand: with the gas saturated with water at 313 K it was 1.05 MW too large."""
+    state = {s["id"]: s["state"]["design"] for s in sheet["streams"]}
+    p, t_vent = state["S7"]["pressure"]["value"], state["S7"]["temperature"]["value"]
+    dry = sum(kmol["S7"][c] for c in ("O2", "N2", "CO2"))
+    there = {"H2O": kmol["S7"]["H2O"] + kmol["S8"]["H2O"], "EB": kmol["S6"]["EB"]}
+    warm, cold = (balance.vapour_load(dry, {c: v / p for c, v in OFF_GAS_PSAT[t].items()}, there) for t in (313.15, t_vent))
+    assert dry * OFF_GAS_PSAT[313.15]["H2O"] / p > 2 * there["H2O"]  # saturation needs more than there is
+    assert warm["H2O"] == pytest.approx(there["H2O"])
+    assert cold["H2O"] == pytest.approx(kmol["S7"]["H2O"], rel=0.02)
+    # MJ/kmol: 29.2 kJ/(kmol K) for the gas; heat of vaporisation at 283 K and 30 K of vapour cooling
+    by_hand = dry * 0.0292 * 30.0 + sum((warm[c] - cold[c]) * h + cold[c] * s for c, h, s in (("H2O", 45.6, 1.0), ("EB", 47.0, 3.8)))
+    assert state["Q3"]["duty"]["value"] == pytest.approx(by_hand / 3.6, rel=0.03)
+
+
+def test_the_neutralisation_releases_heat(balance, monkeypatch):
+    """R-201 (Q6): aqueous ions, so acid and caustic release what H+ and OH- do, whatever the acid's value."""
+    water = -285.83e3  # kJ/kmol, liquid at 298.15 K
+    for acid in (-374.0e3, 0.0):
+        monkeypatch.setattr(balance, "hf_liquid", lambda c, acid=acid: {"BZA": acid}[c])
+        released = acid + balance.hl("NAOH", 298.15) - balance.hl("NABZ", 298.15) - water
+        assert released == pytest.approx(55.8e3, rel=0.005)
+    assert "releases 55.8 kJ/mol" in _text("DESIGN.md")
 
 
 def test_no_stream_is_cooled_to_its_coolants_supply_temperature(sheet):

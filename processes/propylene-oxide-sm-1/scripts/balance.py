@@ -21,7 +21,10 @@ critical temperature, 364 K). Three values are not from the package:
 - the heavies lump ADD (C3H6O + C8H10O) takes the ether ETH's heat capacity and heat of
   vaporisation per kg and its vapour pressure; its liquid formation enthalpy is that of its two
   parts less 90 kJ/mol (all ASSUMED);
-- sodium hydroxide and benzoate count in the mass only (0.3 % of the wash, their heat left out).
+- sodium hydroxide and benzoate are aqueous ions with the formation enthalpies of the package's CRC
+  table; the benzoate ion takes the liquid acid's (heat of solution and ionisation left out,
+  ASSUMED). The neutralisation then releases what H+ + OH- -> H2O does, 55.8 kJ/mol. Their
+  sensible heat is left out (0.4 % of the wash by mass).
 Phase equilibrium: Raoult's law with thermo's vapour pressures (extrapolated in 1/T for
 propylene above 350 K); ideal gases. Oxygen with propylene in E-301 and E-302 is
 Peng-Robinson instead, interaction parameter 0 (ASSUMED). Heats of mixing, pressure effects and heat losses left out.
@@ -43,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 T0 = 298.15
 R = 8.314462
 GASES = ("H2", "N2", "O2", "CO2")  # never condensed
-SALTS = ("NAOH", "NABZ")  # mass only
+SALTS = ("NAOH", "NABZ")  # aqueous ions: formation enthalpy only, no vapour pressure
 LIGHT = GASES + SALTS
 
 # design choices, ASSUMED unless a source is named (DESIGN.md)
@@ -63,6 +66,9 @@ COLUMNS = {  # pressures kPa(a), keys, feed, distillate and bottoms streams, dis
 OXIDISER_HEAT = 75.3  # kJ per mol hydroperoxide made: 18,000 cal, US 4,066,706 A example 3
 OXIDATION_ENTHALPY = -101.0e3  # kJ/kmol, EB(l) + O2 -> EBHP(l), MIDDEN (Yong and Keys 2021)
 ADDUCT_ENTHALPY = -90.0e3  # kJ/kmol, PO(l) + MBA(l) -> ADD(l), ASSUMED
+# kJ/kmol, aqueous ions at 298.15 K with H+ = 0: chemicals 1.5.2, "CRC Thermodynamic Properties of Aqueous Ions"
+HF_NA_ION = -240.1e3
+HF_OH_ION = -230.0e3
 T_CW_OUT = 313.15  # process temperature after cooling water
 SPLIT_TOL = 0.005  # E-301: relative difference allowed between the flowsheet's split and the equilibrium
 PUMP_EFF = 0.65  # pump and motor
@@ -143,7 +149,7 @@ def cp_int(c: str, t: float) -> float:
 def hv(c: str, t: float) -> float:
     """kJ/kmol of the ideal gas, elements at 298.15 K."""
     if c in SALTS:
-        return 0.0
+        return HF_NA_ION + (HF_OH_ION if c == "NAOH" else hf_liquid("BZA"))
     hf = hf_liquid(c) + hvap(c, T0) if c in ("EBHP", "ADD") else chem(c).Hfgm
     return hf + cp_int(c, t)
 
@@ -209,6 +215,23 @@ def flash(n: dict, t: float, p_kpa: float) -> tuple[dict, dict]:
     beta = 0.0 if f(0.0) <= 0.0 else 1.0 if f(1.0) >= 0.0 else brentq(f, 0.0, 1.0)
     vap = {c: v * beta * k[c] / (1.0 + beta * (k[c] - 1.0)) for c, v in n.items()}
     return vap, {c: v - vap[c] for c, v in n.items()}
+
+
+def vapour_load(dry: float, k: dict[str, float], available: dict[str, float]) -> dict[str, float]:
+    """kmol/h of each condensable in a gas with `dry` kmol/h of permanent gas: saturated, each over
+    its own pure liquid, but never more than is there. k is vapour pressure over total pressure."""
+    load: dict[str, float] = {}
+    free = dict(k)
+    while free:
+        rest = 1.0 - sum(free.values())
+        total = (dry + sum(load.values())) / rest if rest > 0.0 else math.inf
+        # the component that runs out first as the gas grows; if it does not, none does
+        first = min(free, key=lambda c: available[c] / free[c])
+        if total * free[first] <= available[first]:
+            return load | {c: total * v for c, v in free.items()}
+        load[first] = available[first]
+        del free[first]
+    return load
 
 
 def oxygen_propylene(t: float, p_kpa: float, kij: float = 0.0) -> tuple[float, float]:
@@ -349,20 +372,27 @@ def main() -> None:
     dry = {c: v for c, v in n["S7"].items() if c in GASES}
     tot_dry = sum(dry.values())
 
-    def saturated(c: str, tt: float) -> float:
-        y = {k: psat(k, tt) / (p["S7"] * 1000.0) for k in ("EB", "H2O")}
-        return tot_dry * y[c] / (1.0 - sum(y.values()))
+    # the gas cannot carry more water than reaches V-101 and leaves the peroxidate: S7 and S8
+    available = {"EB": n["S6"]["EB"], "H2O": n["S7"]["H2O"] + n["S8"]["H2O"]}
 
+    def load_at(tt: float) -> dict[str, float]:
+        return vapour_load(tot_dry, {c: psat(c, tt) / (p["S7"] * 1000.0) for c in available}, available)
+
+    warm, cold = load_at(T_CW_OUT), load_at(t["S7"])
     q["Q3"] = (h_vap(dry, T_CW_OUT) - h_vap(dry, t["S7"])) + sum(
-        saturated(c, T_CW_OUT) * hv(c, T_CW_OUT) - saturated(c, t["S7"]) * hv(c, t["S7"])
-        - (saturated(c, T_CW_OUT) - saturated(c, t["S7"])) * hl(c, t["S7"]) for c in ("EB", "H2O")) / 3600.0
+        warm[c] * hv(c, T_CW_OUT) - cold[c] * hv(c, t["S7"]) - (warm[c] - cold[c]) * hl(c, t["S7"]) for c in available) / 3600.0
     q["Q2"] = cooling - q["Q3"]
-    report.append(f"V-101 vent at {t['S7']:.0f} K: water saturated {saturated('H2O', t['S7']):.1f} kmol/h (flowsheet {n['S7']['H2O']:.1f}); "
-                  f"ethylbenzene to the adsorber {saturated('EB', t['S7']) * MW['EB']:.0f} kg/h (flowsheet's loss {n['S7']['EB'] * MW['EB']:.0f})")
+    y_warm = warm["H2O"] / (tot_dry + sum(warm.values()))
+    report.append(f"V-101 gas at {T_CW_OUT:.0f} K: water {warm['H2O']:.1f} kmol/h of {available['H2O']:.1f} available, "
+                  f"{y_warm * p['S7'] * 1000.0 / psat('H2O', T_CW_OUT) * 100:.0f} % of saturation; ethylbenzene {warm['EB']:.1f} kmol/h")
+    report.append(f"V-101 vent at {t['S7']:.0f} K: water {cold['H2O']:.1f} kmol/h (flowsheet {n['S7']['H2O']:.1f}); "
+                  f"ethylbenzene to the adsorber {cold['EB'] * MW['EB']:.0f} kg/h (flowsheet's loss {n['S7']['EB'] * MW['EB']:.0f})")
     q["Q28"] = h_vap(n["S51"], t["S51"]) - h_vap(n["S7"], t["S7"])
 
     # --- caustic wash: the concentrate cooled so that the settler runs at S14's temperature
     q["Q6"] = liq("S11") + liq("S12") + liq("S13") - liq("S14")
+    neutral = hl("BZA", T0) + hl("NAOH", T0) - hl("NABZ", T0) - hl("H2O", T0)
+    report.append(f"R-201: neutralisation releases {neutral / 1000.0:.1f} kJ/mol, {neutral * n['S14']['NABZ'] / 3600.0:.0f} kW of Q6")
 
     # --- epoxidation and dehydration, hydrogenation: isothermal outlets
     q["Q7"] = h["S19"] - liq("S20")
@@ -442,7 +472,9 @@ def main() -> None:
     # --- pumps and vacuum
     q["P3"] = (pump(n["S15"], t["S15"], p["S19"] - p["S15"]) + pump(n["S17"], t["S17"], p["S19"] - p["S17"])
                + pump(n["S18"], t["S18"], p["S19"] - p["S18"]))
-    q["P4"] = pump(n["S3"], t["S3"], 500.0) + pump(n["S36"], t["S34"], 300.0) + sum(
+    to_r601 = pump(n["S44"], t["S44"], p["S47"] - p["S44"])  # C-502's vacuum to the hydrogenation pressure
+    report.append(f"S44 pumped from {p['S44']:.0f} to {p['S47']:.0f} kPa(a) into R-601: {to_r601:.1f} kW of P4")
+    q["P4"] = to_r601 + pump(n["S3"], t["S3"], 500.0) + pump(n["S36"], t["S34"], 300.0) + sum(
         pump({k: v * c["r"] for k, v in n[c["D"]].items()}, c["t_top"], DP_REFLUX) + pump(n[c["B"]], c["t_bot"], DP_REFLUX)
         for c in COLUMNS.values()) + pump({k: v * REFLUX_C304 for k, v in n["S29"].items()}, t["S27"], DP_REFLUX)
     q["P5"] = VACUUM_KW * N_VACUUM
