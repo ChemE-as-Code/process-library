@@ -99,13 +99,12 @@ def test_specific_consumptions_stated_and_inside_the_bref() -> None:
     co2 = _kmol("S19")["CO2"] * MW["CO2"] / product
     assert (round(ethylene, 3), round(oxygen, 3), round(co2, 3)) == (0.770, 0.761, 0.352)
     assert 0.70 <= ethylene <= 0.85 and 0.60 <= oxygen <= 1.10 and 0.22 <= co2 <= 0.86
-    # every stream from the power supply and to cooling water, so that a new one is counted too
-    energy = [s for s in _streams().values() if s.get("kind") == "energy"]
+    energy = [s for s in _flowsheet()["streams"] if s.get("kind") == "energy"]
     power = sum(_duty(s["id"]) for s in energy if s["from"].startswith("POWER.")) / product
     cw = sum(_duty(s["id"]) for s in energy if s["to"].startswith("CW.")) / product
     mps = _duty("Q5") / product
-    # with the EO stripper's reflux (DESIGN.md D-015, #1894), the chilled overhead trim and the
-    # light-ends reabsorber (D-019)
+    # MP steam, power and cooling water after the light-ends reabsorber and the 303 K reflux
+    # (DESIGN.md D-015, D-019); every POWER and CW stream counts, C-103's trim and C-106 included
     assert (round(power, 3), round(cw, 2), round(mps, 3)) == (0.234, 3.07, 0.441)
     manifest = (PROCESS / "process.yaml").read_text(encoding="utf-8")
     for stated in ("0.770 kg ethylene", "0.761 kg oxygen", "0.441 kWh", "0.234 kWh", "3.07 kWh", "0.352 kg CO2"):
