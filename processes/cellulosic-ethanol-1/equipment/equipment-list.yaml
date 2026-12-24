@@ -1,0 +1,124 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# Concept stage: one item per flowsheet step, with the service it performs and the size that
+# follows from SRC-1's residence times and the year-average flows of process/flowsheet.yaml.
+# Design pressures, temperatures and materials belong to basic engineering and are not set.
+# Every size is ASSUMED and rounded; SRC-1 (NREL/TP-5100-47764) is the source of the
+# residence times, temperatures and train counts quoted in the notes.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_c101
+    TagName: C-101
+    type: Conveyor
+    EquipmentDescription: 'Feedstock handling: truck tipper, bale storage, belt conveyors and the pretreatment feed bins'
+    note: 'SRC-1 Section 3.1.2: stover delivered in bales at 20 wt% moisture, stored on site and conveyed to pretreatment; 104.2 t/h (S1). Area 100 takes 859 kW (Q1).'
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: 'Pretreatment feed mixing: milled stover with dilution water, recycled rectifier bottoms and 93 wt% sulfuric acid'
+    note: 'Horizontal paddle mixer and acid dosing; 311.7 t/h of slurry at about 30 wt% total solids (S7). Volume ASSUMED about 60 m3 (10 min hold).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Horizontal pretreatment reactor, 158 C and 5.5 atm, direct steam injection, 5 min; with the oligomer conversion hold'
+    note: 'SRC-1 Table 5 and Section 3.2.2: 22.1 mg of sulfuric acid per g of dry biomass, 5 min at 158 C; 311.7 t/h through it (S7, S8). Volume ASSUMED about 30 m3.'
+  - id: eq_v202
+    TagName: V-202
+    type: PressureVessel
+    EquipmentDescription: 'Blowdown and atmospheric flash vessel with the flash-vapour condenser (33.3 t/h of condensate to Area 600)'
+    note: 'SRC-1 Section 3.2.2 flashes the hydrolysate to atmospheric pressure; the vapour is condensed with 8.5 MW of cooling water (Q13). Volume ASSUMED about 50 m3.'
+  - id: eq_t203
+    TagName: T-203
+    type: Tank
+    EquipmentDescription: 'Whole-slurry conditioning tank: ammonia to pH 5 and dilution water, 75 C, 30 min'
+    note: 'SRC-1 Section 3.2.2: ammonia conditioning of the whole slurry; 429.9 t/h out (S13), 30 min, volume ASSUMED about 220 m3 (agitated, two in parallel).'
+  - id: eq_r301
+    TagName: R-301
+    type: StirredTankReactor
+    EquipmentDescription: 'Continuous enzymatic hydrolysis train, 48 C, 20 wt% total solids, 3.5 days (horizontal paddle reactors after the high-solids mixers)'
+    note: 'SRC-1 Table 8 and Section 3.3.2: 3.5 days at 48 C, 20 mg of protein per g of cellulose; 442.9 t/h (S15), about 37 000 m3 of working volume at a density ASSUMED 1050 kg/m3.'
+  - id: eq_f302
+    TagName: F-302
+    type: StirredTankReactor
+    EquipmentDescription: 'C5/C6 co-fermentation train with its seed train: recombinant Zymomonas mobilis, 32 C, 36 h, batch fermentors in rotation'
+    note: 'SRC-1 Tables 12 to 14: 36 h at 32 C, a 3 % contamination loss to lactic acid; 442.9 t/h (S16), about 15 000 m3 of working volume; the heat of fermentation goes to the chilled-water loop (Q15).'
+  - id: eq_t303
+    TagName: T-303
+    type: Tank
+    EquipmentDescription: 'Beer well and degasser: the fermentation CO2 (22.0 t/h) to the vent scrubber'
+    note: 'SRC-1 Section 3.4.2 and 3.5.2; 420.9 t/h of degassed beer (S21), volume ASSUMED about 1500 m3 (3.5 h surge).'
+  - id: eq_t304
+    TagName: T-304
+    type: ProcessColumn
+    EquipmentDescription: 'Vent scrubber: water-washed fermentation and seed vents, 99 % of their ethanol recovered to the beer well'
+    note: 'SRC-1 Section 3.5.2; 26.8 t/h of scrubber water (S18), 21.7 t/h of scrubbed CO2 vented (S19). Packed, diameter ASSUMED about 2.5 m.'
+  - id: eq_f401
+    TagName: F-401
+    type: StirredTankReactor
+    EquipmentDescription: 'On-site cellulase production: aerated fed-batch bioreactors with their seed train and the off-gas separation, 28 C'
+    note: 'SRC-1 Section 3.4.4 and Table 19: purchased glucose syrup (2.8 t/h, S31), 32.6 t/h of air (S33), 13.0 t/h of broth to hydrolysis (S14). The area takes 5340 kW (Q4), about a fifth of the plant''s power; volume ASSUMED about 3000 m3.'
+  - id: eq_t501
+    TagName: T-501
+    type: Tank
+    EquipmentDescription: 'Beer surge: degassed beer with the scrubber liquor to the beer column'
+    note: '448.0 t/h (S22); volume ASSUMED about 500 m3 (1 h).'
+  - id: eq_d501
+    TagName: D-501
+    type: ProcessColumn
+    EquipmentDescription: 'Beer column, 32 trays at 48 % efficiency, 2 atm overhead; ethanol as a 40 wt% vapour side draw'
+    note: 'SRC-1 Section 3.5.2; 448.0 t/h of beer (S22), 58.7 t/h of side draw (S23), 389.3 t/h of stillage (S24); reboiler 38.4 MW (Q10). Diameter ASSUMED about 5 m.'
+  - id: eq_d502
+    TagName: D-502
+    type: ProcessColumn
+    EquipmentDescription: 'Rectification column, 45 trays at 76 % efficiency, reflux 3.5, 92.5 wt% ethanol overhead with an air-cooled condenser'
+    note: 'SRC-1 Section 3.5.2; 29.5 t/h of overhead (S26), 36.7 t/h of bottoms recycled to pretreatment (S6); reboiler 6.6 MW (Q11). Diameter ASSUMED about 2.5 m.'
+  - id: eq_v503
+    TagName: V-503
+    type: PressureVessel
+    EquipmentDescription: 'Vapour-phase molecular-sieve dehydration, two beds in rotation (one adsorbing, one regenerating), with the superheater'
+    note: 'SRC-1 Section 3.5.2: 95 % of the water removed, the regenerate (about 70 wt% ethanol, 7.5 t/h, S25) back to the rectifier; 22.0 t/h of product vapour (S27). Superheater 3.0 MW (Q12).'
+  - id: eq_h504
+    TagName: H-504
+    type: HeatExchanger
+    EquipmentDescription: 'Product condenser and cooler to 38 C'
+    note: 'SRC-1 Table 38: 6.0 MW of cooling water (Q19); 22.0 t/h of anhydrous ethanol (S28).'
+  - id: eq_s505
+    TagName: S-505
+    type: Filter
+    EquipmentDescription: 'Pressure filters on the beer column bottoms: lignin cake at 35 wt% moisture to the combustor'
+    note: 'SRC-1 Section 3.5.2; 389.3 t/h of stillage (S24) to 35.8 t/h of cake (S29) and 353.5 t/h of filtrate (S30); no cake wash is modelled (DESIGN.md L-2).'
+  - id: eq_r601
+    TagName: R-601
+    type: Reactor
+    EquipmentDescription: 'Anaerobic digesters with the biogas take-off: 86 % of the organic load to biogas (20.5 t/h at about 48 mol% methane)'
+    note: 'SRC-1 Section 3.6.2 and Table 26; 386.8 t/h of wastewater (S36) at 35 C; volume ASSUMED about 25 000 m3.'
+  - id: eq_t603
+    TagName: T-603
+    type: Tank
+    EquipmentDescription: 'Aerobic lagoons and membrane bioreactor: 96 % of the remaining load oxidised, 223.6 t/h of aeration air'
+    note: 'SRC-1 Section 3.6.2; the area takes 7368 kW (Q6), the largest single power user of the plant.'
+  - id: eq_s605
+    TagName: S-605
+    type: Filter
+    EquipmentDescription: 'Reverse osmosis with the brine concentrator: treated water back to the process, 6.6 t/h of brine at about 50 wt% solids'
+    note: 'SRC-1 Section 3.6.2; 365.0 t/h in (S43), 358.4 t/h of treated water (S45). The nitrogen is not removed as nitrate (DESIGN.md L-4).'
+  - id: eq_f801
+    TagName: F-801
+    type: Furnace
+    EquipmentDescription: 'Grate combustor for the lignin cake and the digester biogas, about 20 % excess air'
+    note: 'SRC-1 Section 3.8.2; 56.4 t/h of fuel (S49) with 300 t/h of air (S50); flue-gas desulfurisation and the NOx, SO2 and CO emissions are not modelled (DESIGN.md L-5).'
+  - id: eq_s802
+    TagName: S-802
+    type: Filter
+    EquipmentDescription: 'Baghouse on the flue gas: 4.0 t/h of ash to landfill'
+    note: 'SRC-1 Section 3.8.2; 352.3 t/h of flue gas to the stack (S52).'
+  - id: eq_b803
+    TagName: B-803
+    type: SteamGenerator
+    EquipmentDescription: 'Boiler (900 psig, 454 C) with the extracting condensing turbogenerator and its condenser'
+    note: 'SRC-1 Section 3.8.2: the turbine extracts the plant''s steam (Q10 to Q12 and the 28.0 t/h injected into pretreatment, S5) and generates 41.3 MW, of which 12.8 MW is exported (Q9); the condenser takes 59.0 MW of cooling water (Q20). scripts/boiler_balance.py checks the fuel, the steam and the power.'
+  - id: eq_t901
+    TagName: T-901
+    type: Tank
+    EquipmentDescription: 'Process water tank: the treated water distributed to pretreatment, conditioning, cellulase production, the vent scrubber and the boiler, the surplus to the cooling tower'
+    note: '357.4 t/h of process water (S47); volume ASSUMED about 1500 m3 (4 h).'

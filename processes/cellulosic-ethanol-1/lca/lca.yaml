@@ -1,0 +1,182 @@
+# Goal and scope of the cellulosic-ethanol-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json,
+# results); never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-015): every exchange of the
+# biorefinery per kg of anhydrous ethanol, from the flowsheet's year averages. Linked where the
+# library has a producer or a shared entry (lca/mappings.yaml): the sulfuric acid, the ammonia,
+# the glucose syrup of the enzyme area and the heat the cooling water removes. The corn stover
+# stays a gap - no library process or shared entry delivers baled stover - and so does the
+# wastewater brine, for which the source itself names no route. A gap, never zero, and no values
+# from licensed databases.
+#
+# The plant burns no fossil fuel, so ALL its carbon dioxide is biogenic: CO2B is the only CO2
+# component of process/materials.yaml, and fossil CO2 is declared zero rather than left silent
+# (DESIGN.md D-011, D-015). The exported electricity is a co-product allocated by energy
+# (docs/system-model.md section 2), with the caveat of D-012 and I-1: the entry's own boiler
+# check supports less generation than the source states (lca/README.md).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of anhydrous fuel ethanol from corn stover by
+  dilute-acid pretreatment, enzymatic hydrolysis with cellulase made on site and C5/C6
+  co-fermentation, with the lignin residue and the digester biogas burnt for the plant's steam
+  and power, at the concept stage: which raw materials, co-products and emissions the plant
+  exchanges per kg of ethanol, as the foreground for a later cradle-to-gate study. Most of the
+  cradle-to-gate burden will rest on the stover, which is not linked yet (D-015).
+functional_unit: {product: ETOH, amount: 1, unit: kg, source: "1 kg of anhydrous ethanol (modelled 99.52 wt%, undenatured) at the plant gate to storage, stream S28 (D-003, D-015)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Corn stover biorefinery of SRC-1 (NREL/TP-5100-47764): 2205 dry US ton/day of stover pretreated with dilute sulfuric acid at 158 C, flashed and conditioned with ammonia to pH 5, hydrolysed by cellulase made on site (48 C, 3.5 days) and co-fermented by recombinant Zymomonas mobilis (32 C, 36 h); beer column with a 40 wt% vapour side draw, rectifier to 92.5 wt% and vapour-phase molecular sieves to 99.5 wt%; the stillage pressure-filtered, the cake and the digester biogas burnt in a grate combustor whose boiler and extracting condensing turbine supply the plant's steam and power and export the surplus; wastewater anaerobically and aerobically digested, the water recycled; 8410 h/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [ETOH, ELEC]
+  properties:
+    ETOH:
+      energy: 26690.0
+      source: >-
+        Lower heating value of the product stream, 26.69 MJ per kg: 26.82 MJ/kg of pure ethanol
+        at 99.52 wt% (the water carries none). The pure value is the combustion enthalpy from the
+        formation enthalpies of `chemicals` 1.5.2 (SRC-3: ethanol (l) -277.03, CO2 (g) -393.474,
+        water (g) -241.822 kJ/mol), 1235.4 kJ/mol over 46.069 g/mol.
+    ELEC:
+      energy: 3600.0
+      source: "electricity: 3600 kJ per kWh"
+  compare: [exergy, none]
+  source: >-
+    D-015: the exported electricity is an exported utility, which docs/system-model.md section 2
+    allocates by energy or exergy in the cut-off build and credits only in the substitution
+    variant. Energy, because both co-products are energy carriers with a stated energy content
+    and the ethanol's is its heating value; for electricity the two rules give the same number
+    (work is its own exergy), and the comparison with exergy is reported. The shares are about
+    93 % to the ethanol (587 GJ/h) and 7 % to the electricity (46 GJ/h).
+  deviation: >-
+    None from the hierarchy. CAVEAT (D-012, I-1): the exported 12 797 kW is SRC-1's figure;
+    scripts/boiler_balance.py supports about 19 % less generation from the fuel this flowsheet
+    burns, so the electricity's share of the burden is an upper end and the ethanol's a lower
+    one. At the checked generation the shares would be about 95 / 5.
+flows:
+  # --- raw materials
+  - key: feed:STOVER
+    missing: >-
+      not mapped (D-015): no library process or shared entry delivers lignocellulosic residue.
+      Connect to: corn stover baled, stored and delivered to the plant gate at 20 wt% moisture,
+      per kg as received, with the field operations (baling, staging, loading), the road
+      transport, the nutrients the removal of the residue replaces (N, P, K) and the soil organic
+      carbon it forgoes - the last two are what decide whether this fuel's footprint is low. The
+      carbon of the stover is biogenic (taken up by the crop); the allocation between grain and
+      stover at the farm gate belongs to that background, not here
+    source: "flowsheet stream S1, 4.73 kg per kg of ethanol as received (SRC-1 Section 3.1.2, D-002)"
+  - key: feed:ACID
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid; this feed is 93 wt%, counted by the mass of the solution (D-006)"
+    source: "flowsheet stream S3, 1981 kg/h of 93 wt% acid (SRC-1 Table 30, D-006)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous ammonia, kg for kg"
+    source: "flowsheet stream S11, 1120 kg/h to the hydrolysate conditioning (ASSUMED, D-006)"
+  - key: feed:NH3E
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous ammonia, kg for kg"
+    source: "flowsheet stream S54, 134 kg/h to the cellulase bioreactors (ASSUMED, D-009)"
+  - key: feed:GLCF
+    missing: "linked to the shared entry `glucose` (lca/mappings.yaml) by the glucose it carries; the syrup's water is not counted (D-008)"
+    source: "flowsheet stream S31, 2845 kg/h of 85 wt% glucose syrup bought for the cellulase production (SRC-1 Appendix E stream 401, D-008)"
+  - {key: feed:AIRE, free: true, source: "ambient air to the cellulase bioreactors: a resource taken without burden (its compression is in the plant's own power, D-009)"}
+  - {key: feed:AIRW, free: true, source: "ambient air to the aerobic lagoons: a resource taken without burden (D-010)"}
+  - {key: feed:AIRC, free: true, source: "combustion air: a resource taken without burden (D-012)"}
+  # --- co-products
+  # ETOH is the functional unit's product and ELEC the allocated co-product (allocation above);
+  # neither is mapped to a background (ADR 0042).
+  # --- utilities the plant rejects
+  - key: product:CW
+    missing: "connect to: heat rejected to a recirculating cooling-water system with cooling tower (the shared entry `cooling-water`, lca/mappings.yaml), per kWh removed. Its make-up water and its blowdown are NOT in this entry's material balance (D-014, L-6)"
+    source: "flowsheet energy streams Q13 to Q20: SRC-1 Table 38, 113.3 MW in all, 52 % of it the condensing turbine (D-012)"
+  # --- wastes
+  - key: product:ASHP
+    treatment: {kind: waste, route: "boiler ash to landfill (SRC-1 Section 3.8.2 landfills it with the gypsum of its flue-gas desulfurisation, which this model does not carry, L-5)"}
+    missing: "linked to the shared treatment entry `inert-waste-landfill` (lca/mappings.yaml): mineral ash to landfill, per kg"
+    source: "flowsheet stream S53, 4047 kg/h (D-012)"
+  - key: product:BRINE
+    treatment: {kind: waste, route: "concentrated brine (about 50 wt% solids, mostly ammonium sulfate here) to disposal; SRC-1 Section 3.6.2 states no route for it and calls it waste, naming crystallisation for solid disposal or burning as possibilities"}
+    missing: >-
+      not mapped (D-015): the source names no route, and neither landfill nor wastewater
+      treatment describes a 50 wt% salt slurry. Connect to: evaporation or crystallisation to a
+      solid and its landfill, per kg; or, if the salt is recovered as a fertiliser, a credited
+      ammonium-sulfate co-product, which would change the allocation of this entry
+    source: "flowsheet stream S44, 6565 kg/h (D-010)"
+  # --- emissions (every carbon of them is biogenic, D-011)
+  - {key: product:VENT, emission: true, source: "stream S19: the scrubbed fermentation CO2 to atmosphere (D-007)"}
+  - {key: product:EVENT, emission: true, source: "stream S35: the cellulase bioreactors' vent to atmosphere (D-009)"}
+  - {key: product:WVENT, emission: true, source: "stream S42: the aerobic lagoons' off-gas to atmosphere (D-010)"}
+  - {key: product:STACK, emission: true, source: "stream S52: the combustor's flue gas to atmosphere (D-012)"}
+  - {key: product:CTMU, emission: true, source: "stream S46: the surplus treated water that leaves to the cooling tower, where it evaporates (D-014)"}
+  - key: emission:CO2B
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "all the carbon dioxide of this plant: the fermentation's, the cellulase growth's, the digesters' and the combustor's. The carbon is the stover's and the purchased glucose's, taken up by a crop (D-011, D-015)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "methane of the biogas: zero in the model, since the combustor's conversion is 1 (D-012); mapped with its identity so that a slip, once estimated, is characterised with the high factor non-fossil methane carries"
+  - key: emission:ETOH
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "ethanol slipping the vent scrubber (1 % of what the fermentation vents, S19) (D-007)"
+  - key: emission:NH3
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "ammonia stripped into the lagoon off-gas (S42) where the model carries it; the nitrogen SRC-1 removes as nitrate is not modelled (L-4)"
+  - key: emission:HAC
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "acetic acid in the vents where the model carries it (D-006)"
+  - key: emission:FURF
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "furfural and HMF (lumped) in the vents where the model carries them (D-004)"
+  - {key: emission:N2, free: true, source: "nitrogen of the air returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the air returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour of the vents, the flue gas and the water evaporated at the cooling tower"}
+  - {key: emission:GLC, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:XYL, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:EXTR, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:BYP, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:AMAC, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:AMS, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:LIGS, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:ZYMO, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:PROT, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:CELL, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:XYLN, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:LIG, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:ACET, free: true, source: "a component of the vents' template, zero in them"}
+  - {key: emission:ASH, free: true, source: "ash of the flue gas: the baghouse catches all of it in this model (S53), so the stack carries none (D-012, L-5)"}
+  - {key: emission:H2SO4, free: true, source: "a component of the templates, zero in every outlet"}
+# Emissions not estimated at this stage: declared, never silently 0 (D-012, L-5).
+emission_exclusions:
+  - {id: combustor-so2-nox-co, method: combustion, equipment: [F-801, B-803], exchange: product:STACK, reason: "SO2, NOx, CO and particulates of the grate combustor are not estimated, and neither is the flue-gas desulfurisation SRC-1 needs because its ammonia conditioning leaves the fuel sulfur-rich (more than 1800 ppmw SO2 in its flue gas), with its lime and its gypsum. This is the largest declared hole in the entry's air emissions (L-5, I-2)", source: "DESIGN.md L-5"}
+  - {id: digester-h2s, method: combustion, equipment: [R-601], exchange: product:STACK, reason: "The hydrogen sulfide of the biogas is not a component of this model, so neither it nor the SO2 it makes in the combustor is counted (L-4)", source: "DESIGN.md L-4"}
+  - {id: fermentation-trace-voc, method: storage-tank, equipment: [F-302, T-304], exchange: product:VENT, reason: "Acetaldehyde and other trace volatiles of the fermentation off-gas are not components of the flowsheet; only the ethanol slip is counted (D-007)", source: "DESIGN.md D-007"}
+  - {id: lagoon-voc-and-water, method: storage-tank, equipment: [T-603], exchange: product:WVENT, reason: "The water the aerators strip (SRC-1 states 4350 kg/h) and the volatiles with it are not modelled; the off-gas of this model is dry (L-4)", source: "DESIGN.md L-4"}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the ethanol storage tanks is not estimated: storage is outside the flowsheet (D-003)", source: "DESIGN.md D-003"}
+# Carbon by origin (D-011, D-015): every carbon in this plant comes from the stover or the
+# purchased glucose, both biogenic. Fossil carbon dioxide is zero, not unknown.
+carbon_accounting:
+  trace_emissions: false
+  source: "D-011: the plant burns no fossil fuel and buys no fossil carbon; CO2B is the only carbon dioxide component, declared biogenic"
+  content:
+    feed:STOVER: {biogenic_fraction: 1.0, source: "stover carbon, taken up from the atmosphere by the crop (D-015)"}
+    feed:GLCF: {biogenic_fraction: 1.0, source: "glucose syrup, a crop product (D-008)"}
+    product:ETOH: {biogenic_fraction: 1.0, source: "the ethanol's carbon is the stover's (D-015)"}
+    product:BRINE: {biogenic_fraction: 1.0, source: "the organic matter of the brine is the stover's (D-010)"}
+operation:
+  hours_per_year: 8410
+  life_years: 20
+  source: "SRC-1 Table 34: 8410 h/a (96 % on-stream); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals (the bioethanol family's code)
+  modelling: {principle: attributional}
+  geography: {description: "Generic US Midwest corn-belt site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: new           # SRC-1's conversions are its research targets, not plant data (L-8)
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5) for issue #1477, unreviewed"

@@ -1,0 +1,121 @@
+# Process Atlas manifest of cellulosic-ethanol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: cellulosic-ethanol-1
+title: Fuel ethanol from corn stover (dilute-acid pretreatment, C5/C6 co-fermentation, lignin-fired CHP; 185 000 t/a)
+summary: >-
+  A lignocellulosic ethanol biorefinery after NREL/TP-5100-47764 (Humbird et al. 2011): corn
+  stover pretreated with dilute acid, hydrolysed by cellulase made on site, co-fermented by
+  recombinant Zymomonas mobilis and dehydrated to 99.5 wt%, with the lignin residue and the
+  digester biogas burnt for the plant's steam and power. Concept stage, closed balances,
+  preliminary gate-to-gate LCI.
+description: |
+  104 167 kg/h of corn stover at 20 wt% moisture (2205 dry US ton/day) is milled, mixed with
+  dilution water, recycled rectifier bottoms and 1981 kg/h of 93 wt% sulfuric acid (22.1 mg of
+  acid per g of dry biomass) and pretreated at 158 C and 5.5 atm with direct steam injection:
+  90 % of the xylan goes to xylose, 5 % to furfural, 9.9 % of the glucan to glucose and all of
+  the acetyl groups to acetic acid. The slurry is flashed to atmospheric pressure (the vapour
+  condensed to wastewater) and the whole slurry conditioned with ammonia to pH 5. Cellulase made
+  on site from purchased glucose syrup (an aerated fed-batch area that takes a fifth of the
+  plant's power) hydrolyses 91.2 % of the remaining glucan in 3.5 days at 48 C; recombinant
+  Zymomonas mobilis then ferments both the glucose and the xylose for 36 h at 32 C (92.2 % of
+  the glucose and 82.5 % of the xylose to ethanol after the 3 % contamination loss). The
+  fermentation CO2 is water-scrubbed (99 % of its ethanol recovered) and vented.
+
+  The beer column takes the ethanol out as a 40 wt% vapour side draw, the rectifier raises it to
+  92.5 wt% and vapour-phase molecular sieves to 99.52 wt% (21 999 kg/h, 185 kt/a over 8410 h);
+  the regenerate returns to the rectifier and the rectifier bottoms to pretreatment. The
+  stillage is pressure-filtered to a lignin cake at 35 wt% moisture; its filtrate and the
+  pretreatment condensate are digested anaerobically (86 % of the organic load to biogas) and
+  aerobically, and the treated water returns to the process, which needs no fresh make-up in
+  this model. Cake and biogas feed a grate combustor whose boiler (80 % efficiency) and
+  extracting condensing turbine supply the plant's 28.5 MW, its reboiler steam and the steam
+  injected into pretreatment, and export a surplus. The modelled yield is 79.8 gal per dry US
+  ton against the source's 79.0 (+1.0 %).
+
+  The flowsheet is solved by cheme-as-code's propagation: conversion reactors with the source's
+  stated conversions written element-balanced over 24 lumped components, component separators
+  with ASSUMED recoveries chosen for the source's own streams, three recycles converged at tears
+  and one design specification on the process water. Core has no property package for a biomass
+  slurry or for ethanol-water, so no separation is rigorous (DESIGN.md L-1) and the duties are
+  the source's. CAVEAT (DESIGN.md D-012, I-1): the entry's own boiler check,
+  scripts/boiler_balance.py, supports about 19 % less generation than the declared 41 324 kW, so
+  the exported 12 797 kW is an upper end. See DESIGN.md for every assumption.
+families: [bioethanol]
+keywords: [cellulosic ethanol, lignocellulosic ethanol, second-generation ethanol, bioethanol, fuel ethanol, corn stover, dilute-acid pretreatment, enzymatic hydrolysis, cellulase, on-site enzyme production, C5 fermentation, xylose fermentation, Zymomonas mobilis, co-fermentation, beer column, rectifier, molecular sieve, anhydrous ethanol, lignin, biogas, anaerobic digestion, combined heat and power, biogenic CO2]
+facets:
+  feedstock_basis: [biogenic, electricity]
+  product_classes: [fuels, chemicals]
+  unit_operations: [reaction, hydrolysis, fermentation, distillation, adsorption, filtration, absorption, combustion, digestion]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The conversions are the source's
+# design targets, the separators specified recoveries and the utilities the source's figures
+# (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept BFD and PFD with closed mass and component balances (cheme validate, cheme process
+    streams: 8 blocks and 29 steps within a tolerance of 0.05 %, so the total mass closes far
+    inside 0.1 % and the carbon with it; glucan, xylan and lignin are tracked from the feed to
+    the cake, the brine and the flue gas). Every stream is calculated by cheme process propagate
+    from the stover, the acid, the ammonia, the glucose syrup and the air (given or ASSUMED):
+    conversion reactors with the conversions of NREL/TP-5100-47764 Tables 6, 9, 12, 14 and
+    Appendix C written element-balanced over 24 lumped components, component separators with
+    ASSUMED recoveries chosen for that report's own stream values, three recycles (rectifier
+    bottoms, sieve regenerate, treated water) converged at tears, and one design specification
+    (the process water of 357 439 kg/h). The product is 99.52 wt% ethanol, the yield 79.8 gal per
+    dry US ton against the source's 79.0 (+1.0 %, explained by the cell-mass reactions that must
+    co-produce ethanol to balance the elements, DESIGN.md D-005 and D-016). The power per area,
+    the three reboiler duties and the cooling duties per user are the source's stated figures,
+    not calculated here. OPEN DIFFERENCE (DESIGN.md D-012, I-1, high): scripts/boiler_balance.py,
+    an independent check of the combustor feed (elemental composition from the flowsheet, heating
+    value by the Channiwala-Parikh correlation, steam at the source's 80 % boiler efficiency,
+    turbine with its stated extractions), finds 182 MW of fuel against the 210 MW the source's
+    boiler receives, 203 t/h of steam against 235 t/h and about 33 MW of generation against
+    41 324 kW. The plant's own 28 527 kW is covered; the exported 12 797 kW is the source's
+    figure and is NOT demonstrated - read it as the upper end, and with it the electricity's 7 %
+    share of the LCA burdens. The check does reproduce the source's first turbine extraction
+    state within 2 K. No property package, no simulation, no P&ID, no layout, no HAZOP, no TEA.
+    Preliminary gate-to-gate LCI per kg of ethanol with energy allocation between the ethanol and
+    the exported electricity; all carbon dioxide biogenic (the plant burns no fossil fuel), fossil
+    CO2 declared zero; the corn stover, the wastewater brine and the cooling-water heat are
+    recorded gaps, and the combustor's SO2, NOx and particulates with the flue-gas
+    desulfurisation are declared exclusions. Not reviewed. Needs cheme-as-code 1.17.
+chemistry:
+  inputs:
+    - {chemical: corn-stover, role: feedstock, inventory_key: "feed:STOVER", note: "Corn stover as received at 20 wt% moisture, 4.73 kg per kg of ethanol before allocation (no library process and no shared entry; gap)"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:ACID", note: "93 wt% sulfuric acid for the pretreatment, 0.090 kg per kg of ethanol before allocation"}
+    - {chemical: ammonia, role: reactant, inventory_key: "feed:NH3F", note: "Anhydrous ammonia conditioning the hydrolysate to pH 5, 0.051 kg per kg of ethanol before allocation (ASSUMED rate, D-006)"}
+    - {chemical: ammonia, role: reactant, inventory_key: "feed:NH3E", note: "Anhydrous ammonia, the nitrogen of the cellulase bioreactors, 0.0061 kg per kg of ethanol before allocation (ASSUMED, D-009)"}
+    - {chemical: glucose, role: feedstock, inventory_key: "feed:GLCF", note: "Purchased 85 wt% glucose syrup, the carbon source of the on-site cellulase production, 0.129 kg per kg of ethanol before allocation (D-008)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRC", note: "Combustion air of the residue combustor; the cellulase and lagoon air are feed:AIRE and feed:AIRW"}
+  outputs:
+    - {chemical: ethanol, role: main-product, inventory_key: "product:ETOH", note: "Anhydrous ethanol, 99.52 wt% (the rest water), undenatured, to storage; fuel grade after denaturing outside the boundary"}
+    - {chemical: electricity, role: co-product, inventory_key: "product:ELEC", note: "12 797 kW exported, 0.582 kWh/kg; energy allocation gives it about 7 % of the burdens. CAVEAT (D-012, I-1): the entry's boiler check supports about 19 % less generation"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:VENT", note: "Biogenic fermentation CO2, water-scrubbed and vented, 0.988 kg per kg of ethanol"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "Flue gas of the lignin and biogas combustor: biogenic CO2 (the plant burns no fossil fuel), 16.0 kg of flue gas per kg of ethanol, of which 3.2 kg is CO2; the plant emits 4.45 kg of biogenic CO2 per kg of ethanol in all"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BRINE", note: "Concentrated brine of the wastewater plant, about 50 wt% solids, 0.298 kg per kg of ethanol before allocation; the source names no route for it (gap)"}
+  utilities:
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.15 kWh per kg of ethanol removed by cooling water: the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller, the cellulase air compressor, the beer column condenser, the sieve regeneration and product coolers and the condensing turbine (the source's Table 38). The cooling tower itself and its make-up are outside the balance (L-6)"}
+    - {chemical: steam, role: utility, note: "47 956 kW of LP reboiler steam and 28 022 kg/h of HP steam injected into pretreatment, all raised by the plant's own residue boiler: no steam is bought, so there is no steam exchange in the inventory (D-012)"}
+    - {chemical: electricity, role: utility, note: "28 527 kW used by the areas, all generated on site: no electricity is bought (D-012)"}
+basis:
+  capacity: "185 000 t/a of anhydrous ethanol (21 999 kg/h at 99.52 wt%, 184 kt/a of pure ethanol) from 2205 dry US ton/day of corn stover; 61.6 million US gal/a against the source's 61.0 (DESIGN.md D-002, D-016)"
+  operating_hours_per_year: 8410
+  location: generic US Midwest corn-belt site, not chosen
+references:
+  - {title: "Humbird, D.; Davis, R.; Tao, L.; Kinchin, C.; Hsu, D.; Aden, A.; Schoen, P.; Lukas, J.; Olthof, B.; Worley, M.; Sexton, D.; Dudgeon, D. (2011) Process Design and Economics for Biochemical Conversion of Lignocellulosic Biomass to Ethanol: Dilute-Acid Pretreatment and Enzymatic Hydrolysis of Corn Stover. NREL/TP-5100-47764, National Renewable Energy Laboratory (the whole design basis: Sections 3.1 to 3.9, Tables 4 to 6, 8, 9, 12 to 14, 18, 19, 30, 34 and 38, Appendices C and E)", url: "https://docs.nrel.gov/docs/fy11osti/47764.pdf"}
+  - {title: "Channiwala, S. A.; Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063 (the heating-value correlation of scripts/boiler_balance.py)", url: "https://doi.org/10.1016/S0016-2361(01)00131-4"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cellulosic-ethanol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

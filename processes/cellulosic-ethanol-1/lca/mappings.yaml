@@ -1,0 +1,22 @@
+# cellulosic-ethanol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, names an
+# Atlas producer with `dataset:`, gives the exchange's `chemical` slug, `atlas: false`, or a
+# `properties_reason`.
+#
+# Preliminary LCI (DESIGN.md D-015). Linked here: the sulfuric acid and the ammonia to their
+# Atlas producers, the glucose syrup of the enzyme area to the shared glucose entry, the heat
+# the cooling water removes to the shared cooling-water entry, and the boiler ash to landfill.
+# The corn stover and the wastewater brine stay gaps: no library process or shared entry
+# delivers baled residue, and the source names no route for the brine (CONTRIBUTING, "Gaps").
+# The plant buys no electricity and no steam: it makes both from its own lignin and biogas
+# (D-012), so there is no utility input to link.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ACID": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, taken kg for kg of this feed's 93 wt% solution: the burden of the stronger acid per kg of solution is conservative by about 6 % (ASSUMED, D-006)"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous ammonia for the hydrolysate conditioning, kg for kg (D-006)"}
+  "feed:NH3E": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous ammonia for the cellulase bioreactors, kg for kg (D-009)"}
+  "feed:GLCF": {use: glucose, source: "the shared entry glucose, by the mass of this feed's 85 wt% syrup: the syrup's water is counted as glucose, conservative by 15 % (ASSUMED, D-008). SRC-1 buys the syrup; a plant could take it from its own hydrolysate instead, which this entry does not model"}
+  # Waste, recovery and slug-less outputs (ADR 0054): each by the route its dataset states first.
+  "product:CW": {use: cooling-water, source: "the heat the plant rejects (113.3 MW, SRC-1 Table 38) to a recirculating cooling-water system, per kWh removed; its make-up and blowdown are outside this entry's material balance (D-014, L-6)"}
+  "product:ASHP": {use: inert-waste-landfill, source: "boiler ash to landfill, the route SRC-1 names (Section 3.8.2); ASSUMED inert (ADR 0054)"}

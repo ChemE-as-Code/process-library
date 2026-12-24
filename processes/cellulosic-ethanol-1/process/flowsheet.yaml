@@ -1,0 +1,1287 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Fuel ethanol from corn stover by dilute-acid pretreatment, enzymatic hydrolysis and C5/C6
+# co-fermentation, on the design basis of SRC-1 (NREL/TP-5100-47764, Humbird et al. 2011, the
+# 2,205 dry US ton/day biochemical conversion design). Where the values come from:
+# - the stover feed S1 (SRC-1 Table 30: 104,167 kg/h as received) and its composition (Table 4,
+#   lumped as process/materials.yaml says), the sulfuric acid, the glucose syrup of the enzyme
+#   area, the dilution, scrubber and boiler-feed water rates and the air rates are SRC-1's
+#   stream or table values, given;
+# - the reactor outlets are calculated by cheme from the conversions of process/reactions.yaml;
+# - the separators' outlets are calculated by cheme from their `recovery:` (ASSUMED shares,
+#   chosen per separator so the model reproduces the stream SRC-1 states there; D-007, D-013);
+# - the fresh water make-up is solved by a design specification that closes the process-water
+#   balance against the water the wastewater plant returns (D-014);
+# - the three recycles (rectifier bottoms to pretreatment, molecular-sieve regenerate to the
+#   rectifier, treated water to the process-water tank) are converged by cheme at the tears.
+# Duties: the power per area, the column reboiler duties and the cooling-water duties per user
+# are SRC-1's stated figures (Appendix C, Appendix E heat and work streams, Tables 24 and 38),
+# scaled where D-012 says so; the boiler's fuel value and its steam are checked independently by
+# scripts/boiler_balance.py. Year-average flows, 8,410 h/a (SRC-1 Table 34).
+schema: cheme/process/v1
+kind: flowsheet
+title: Fuel ethanol from corn stover (2,205 dry US ton/day, dilute-acid pretreatment, C5/C6 co-fermentation)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: SRC-1's 2,205 dry US ton/day of corn stover at 20 wt% moisture, 8,410 h/a (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+tears:
+  - stream: S6
+    initial: {flow: 36000, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.994, ETOH: 0.001, FURF: 0.005}}
+  - stream: S25
+    initial: {flow: 7400, unit: kg/h, basis: mass_fraction, composition: {ETOH: 0.72, H2O: 0.28}}
+  - stream: S45
+    initial: {flow: 350000, unit: kg/h, basis: mass_fraction, composition: {H2O: 1.0}}
+convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.01, rel: 1.0e-6}}
+
+specs:
+  - id: process-water
+    vary: {node: X901, port: ct, initial: 0.02, low: 0, high: 0.6}
+    target: {stream: S47, quantity: flow, value: 357439, unit: kg/h}
+    provenance: given
+    source: "the process water the plant uses is the sum of the users SRC-1 states: pretreatment dilution 140,850 kg/h (stream 212), conditioning dilution 150,310 (stream 274), cellulase production 11,419 (stream 400), vent scrubber 26,836 (stream 524) and the boiler feed water for the steam injected into pretreatment 28,024 (streams 215 and 216). The wastewater plant returns more water than that, so the surplus share leaves to the cooling tower and the specification is what sets it (D-014)"
+
+feeds:
+  - {id: STOVER, title: Corn stover as received (20 wt% moisture), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACID, title: Sulfuric acid 93 wt%, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: Ammonia for hydrolysate conditioning and fermentation nitrogen, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: GLCF, title: Purchased glucose syrup for cellulase production, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3E, title: Ammonia to the cellulase bioreactors, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRE, title: Air to the cellulase bioreactors, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRW, title: Air to the aerobic lagoons, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRC, title: Combustion air, category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: ETOH, title: Anhydrous ethanol to storage (undenatured), category: product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Scrubbed fermentation CO2 to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: EVENT, title: Cellulase bioreactor vent to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: WVENT, title: Aerobic lagoon off-gas to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Combustor flue gas to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: ASHP, title: Boiler ash to landfill, category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: BRINE, title: Concentrated brine from the wastewater plant, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: CTMU, title: "Surplus treated water to the cooling tower, evaporated", category: emission, ports: [{id: in, direction: in}]}
+  - id: ELEC
+    title: Surplus electricity exported to the grid
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: exp, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 301.15, provenance: given, source: "SRC-1 Section 3.9.2: 28 C supply"}
+      return_temperature: {value: 310.15, provenance: given, source: "SRC-1 Section 3.9.2: a 9 C rise through the coolers"}
+      min_approach: {value: 5, provenance: assumed, source: D-012}
+    ports:
+      - {id: v202, direction: in, kind: energy}
+      - {id: r301, direction: in, kind: energy}
+      - {id: r302, direction: in, kind: energy}
+      - {id: r401, direction: in, kind: energy}
+      - {id: c501, direction: in, kind: energy}
+      - {id: d503, direction: in, kind: energy}
+      - {id: e504, direction: in, kind: energy}
+      - {id: b803, direction: in, kind: energy}
+
+blocks:
+  - id: A100
+    title: Feedstock receiving, storage and handling
+    class: TransportingMaterial
+    ports:
+      - {id: stover, direction: in}
+      - {id: meal, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: A200
+    title: Dilute-acid pretreatment and ammonia conditioning
+    class: ReactingChemicals
+    ports:
+      - {id: meal, direction: in}
+      - {id: acid, direction: in}
+      - {id: water, direction: in}
+      - {id: steam, direction: in}
+      - {id: recycle, direction: in}
+      - {id: ammonia, direction: in}
+      - {id: water2, direction: in}
+      - {id: hydrolysate, direction: out}
+      - {id: condensate, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: A300
+    title: Enzymatic hydrolysis, co-fermentation and vent scrubbing
+    class: ReactingChemicals
+    ports:
+      - {id: hydrolysate, direction: in}
+      - {id: broth, direction: in}
+      - {id: water, direction: in}
+      - {id: beer, direction: out}
+      - {id: liquor, direction: out}
+      - {id: vent, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: A400
+    title: On-site cellulase production
+    class: ReactingChemicals
+    ports:
+      - {id: syrup, direction: in}
+      - {id: water, direction: in}
+      - {id: ammonia, direction: in}
+      - {id: air, direction: in}
+      - {id: broth, direction: out}
+      - {id: vent, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: A500
+    title: Distillation, molecular-sieve dehydration and lignin separation
+    class: Distilling
+    ports:
+      - {id: beer, direction: in}
+      - {id: liquor, direction: in}
+      - {id: product, direction: out}
+      - {id: recycle, direction: out}
+      - {id: cake, direction: out}
+      - {id: filtrate, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: steam3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: A600
+    title: Wastewater treatment (anaerobic and aerobic digestion, brine concentration)
+    class: ReactingChemicals
+    ports:
+      - {id: condensate, direction: in}
+      - {id: filtrate, direction: in}
+      - {id: air, direction: in}
+      - {id: biogas, direction: out}
+      - {id: vent, direction: out}
+      - {id: brine, direction: out}
+      - {id: treated, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: A800
+    title: Combustor, boiler and turbogenerator
+    class: GeneratingSteam
+    ports:
+      - {id: cake, direction: in}
+      - {id: biogas, direction: in}
+      - {id: air, direction: in}
+      - {id: bfw, direction: in}
+      - {id: steam, direction: out}
+      - {id: flue, direction: out}
+      - {id: ash, direction: out}
+      - {id: p100, direction: out, kind: energy}
+      - {id: p200, direction: out, kind: energy}
+      - {id: p300, direction: out, kind: energy}
+      - {id: p400, direction: out, kind: energy}
+      - {id: p500, direction: out, kind: energy}
+      - {id: p600, direction: out, kind: energy}
+      - {id: p800, direction: in, kind: energy}
+      - {id: p900, direction: out, kind: energy}
+      - {id: pexp, direction: out, kind: energy}
+      - {id: s501, direction: out, kind: energy}
+      - {id: s502, direction: out, kind: energy}
+      - {id: s503, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: A900
+    title: Process water and utilities
+    class: TransportingMaterial
+    ports:
+      - {id: treated, direction: in}
+      - {id: ct, direction: out}
+      - {id: pt, direction: out}
+      - {id: cd, direction: out}
+      - {id: ez, direction: out}
+      - {id: sc, direction: out}
+      - {id: bfw, direction: out}
+      - {id: power, direction: in, kind: energy}
+
+steps:
+  # ---- A100
+  - id: Z101
+    block: A100
+    title: Truck tipper, storage domes and conveyors to the pretreatment feed bins
+    class: TransportingMaterial
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: stover}
+      - {id: out, direction: out, delegates: meal}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # ---- A200
+  - id: M201
+    block: A200
+    title: Pretreatment feed, dilution water, acid and steam
+    class: Mixing
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: meal, direction: in, delegates: meal}
+      - {id: water, direction: in, delegates: water}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: steam, direction: in, delegates: steam}
+      - {id: recycle, direction: in, delegates: recycle}
+      - {id: out, direction: out}
+  - id: R201
+    block: A200
+    title: Horizontal pretreatment reactor and oligomer conversion (158 C, 5.5 atm, 22.1 mg acid/g)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [PT-GLC, PT-XYL, PT-FURF, PT-ACET, PT-LIGS]
+    energy_port: power
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: V202
+    block: A200
+    title: Blowdown and atmospheric flash of the hydrolysate (vapour condensed to wastewater)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vap: {H2O: 0.147, HAC: 0.039, FURF: 0.318, ETOH: 0.72}
+      provenance: assumed
+      source: "ASSUMED shares that reproduce the two flash vapours SRC-1 states (streams 218 and 224, 33,648 kg/h in all with 329 kg/h of furfurals and 59 kg/h of acetic acid, Appendix E): 14.7 % of the water, 31.8 % of the furfurals, 3.9 % of the acetic acid and 72 % of the ethanol of the recycle (D-007)"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: condensate}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: R203
+    block: A200
+    title: Whole-slurry conditioning with ammonia to pH 5 (75 C, 30 min)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [CD-AMS, CD-AMAC]
+    links: [{target: equipment, ref: T-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ammonia, direction: in, delegates: ammonia}
+      - {id: water, direction: in, delegates: water2}
+      - {id: out, direction: out, delegates: hydrolysate}
+  # ---- A300
+  - id: R301
+    block: A300
+    title: Enzymatic hydrolysis (48 C, 20 wt% total solids, 3.5 days)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [EH-GLC]
+    energy_port: cw
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in, delegates: hydrolysate}
+      - {id: broth, direction: in, delegates: broth}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: R302
+    block: A300
+    title: C5/C6 co-fermentation with recombinant Zymomonas mobilis (32 C, 36 h, with its seed train)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [FM-ETOH-G, FM-CELL-G, FM-BYP-G, FM-ETOH-X, FM-CELL-X, FM-BYP-X]
+    energy_port: cw
+    links: [{target: equipment, ref: F-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: V303
+    block: A300
+    title: Beer well and degasser (fermentation CO2 to the scrubber)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {CO2B: 1.0, ETOH: 0.019, H2O: 0.0011}
+      provenance: assumed
+      source: "all the fermentation CO2 leaves with the vent, which carries 1.9 % of the beer's ethanol and 0.11 % of its water: the shares of SRC-1's fermentation vent (stream 523: 20,727 kg/h CO2, 428 ethanol, 429 water) against its beer (stream 501), ASSUMED here (D-007)"
+    links: [{target: equipment, ref: T-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: beer, direction: out, delegates: beer}
+  - id: A304
+    block: A300
+    title: Vent scrubber (water, 99 % of the vented ethanol recovered)
+    class: Absorbing
+    recovery:
+      outlets:
+        vent: {CO2B: 1.0, ETOH: 0.01, H2O: 0.019}
+      provenance: assumed
+      source: "SRC-1 Section 3.5.2: the scrubber recovers 99 % of the ethanol in the vents; the vent leaves saturated with water at 306 K (4.95 kPa, 1.9 % of the water in, ASSUMED, D-007)"
+    links: [{target: equipment, ref: T-304}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in, delegates: water}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: liquor}
+  # ---- A400
+  - id: R401
+    block: A400
+    title: Cellulase bioreactors with their seed train (28 C, fed-batch, aerated)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [EZ-PROT]
+    energy_port: cw
+    links: [{target: equipment, ref: F-401}]
+    ports:
+      - {id: syrup, direction: in, delegates: syrup}
+      - {id: water, direction: in, delegates: water}
+      - {id: ammonia, direction: in, delegates: ammonia}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V402
+    block: A400
+    title: Bioreactor off-gas separation
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vent: {N2: 1.0, O2: 1.0, CO2B: 1.0, H2O: 0.053}
+      provenance: assumed
+      source: "the sparged air leaves with the CO2 of the growth reaction and 5.3 % of the water, the share SRC-1's bioreactor vent carries (stream 423, 737 kg/h of water), ASSUMED (D-009)"
+    links: [{target: equipment, ref: F-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: broth, direction: out, delegates: broth}
+  # ---- A500
+  - id: M501
+    block: A500
+    title: Beer well (beer with the scrubber liquor)
+    class: Mixing
+    links: [{target: equipment, ref: T-501}]
+    ports:
+      - {id: beer, direction: in, delegates: beer}
+      - {id: scrub, direction: in, delegates: liquor}
+      - {id: out, direction: out}
+  - id: C501
+    block: A500
+    title: Beer column (32 trays, ethanol as a 40 wt% vapour side draw)
+    class: Distilling
+    recovery:
+      outlets:
+        side: {ETOH: 0.9886, H2O: 0.0867, FURF: 0.2436}
+      provenance: assumed
+      source: "ASSUMED shares that reproduce SRC-1's side draw (stream 510, 58,629 kg/h at 40 wt% ethanol with 172 kg/h of furfurals): 98.86 % of the ethanol and 24.36 % of the furfurals of the beer, and the water share (8.67 %) that makes the draw 40 wt% ethanol here; the rest, with every solid, leaves in the bottoms (D-007)"
+    links: [{target: equipment, ref: D-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: side, direction: out}
+      - {id: btm, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam1}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C502
+    block: A500
+    title: Rectification column (45 trays, 92.5 wt% ethanol overhead, air-cooled condenser)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ETOH: 0.99933, H2O: 0.06463}
+      provenance: assumed
+      source: "ASSUMED shares that reproduce SRC-1's rectifier overhead (stream 511, 92.5 wt% ethanol) from its two feeds (streams 510 and 521): 99.933 % of the ethanol and 5.579 % of the water; the bottoms (0.05 wt% ethanol) go back to pretreatment as dilution water (D-007)"
+    links: [{target: equipment, ref: D-502}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: regen, direction: in}
+      - {id: top, direction: out}
+      - {id: btm, direction: out, delegates: recycle}
+      - {id: steam, direction: in, kind: energy, delegates: steam2}
+  - id: D503
+    block: A500
+    title: Molecular-sieve dehydration (two beds, vapour phase, one regenerating)
+    class: Adsorbing
+    recovery:
+      outlets:
+        prod: {ETOH: 0.80205, H2O: 0.0473}
+      provenance: assumed
+      source: "SRC-1 Section 3.5.2: the bed takes out 95 % of the water and a small amount of ethanol; the regenerate (about 70 wt% ethanol) goes back to the rectifier. The shares reproduce its product stream 515 (21,673 kg/h ethanol, 108 kg/h water) and regenerate 521 (D-007)"
+    links: [{target: equipment, ref: V-503}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out}
+      - {id: regen, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam3}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: E504
+    block: A500
+    title: Product condenser and cooler
+    class: Cooling
+    links: [{target: equipment, ref: H-504}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: product}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: S505
+    block: A500
+    title: Pressure filter (lignin cake at 35 wt% moisture, no wash)
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        cake: {CELL: 0.985, XYLN: 0.985, LIG: 0.985, PROT: 0.985, ZYMO: 0.985, ASH: 0.985, H2O: 0.03646}
+      provenance: assumed
+      source: "SRC-1 Section 3.5.2 and Appendix C: the cake leaves at 35 wt% moisture; 98.5 % of the insoluble solids report to it and the water share (3.646 %) is the one that makes it 35 wt% moisture here. The dissolved solids all leave with the filtrate, as the filter runs without a wash (ASSUMED, D-007)"
+    links: [{target: equipment, ref: S-505}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: filt, direction: out, delegates: filtrate}
+  # ---- A600
+  - id: M601
+    block: A600
+    title: Wastewater collection (pretreatment flash condensate and pressed stillage)
+    class: Mixing
+    ports:
+      - {id: cond, direction: in, delegates: condensate}
+      - {id: still, direction: in, delegates: filtrate}
+      - {id: out, direction: out}
+  - id: R601
+    block: A600
+    title: Anaerobic digestion (86 % of the organics to biogas)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [AD-GLC, AD-XYL, AD-EXTR, AD-HAC, AD-AMAC, AD-BYP, AD-FURF, AD-LIGS, AD-ETOH]
+    links: [{target: equipment, ref: R-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V602
+    block: A600
+    title: Biogas take-off to the combustor
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {CH4: 1.0, CO2B: 1.0, H2O: 0.002}
+      provenance: assumed
+      source: "the digester gas leaves with 0.2 % of the water, the share of SRC-1's biogas (stream 615, 751 kg/h of water), ASSUMED; its hydrogen sulfide is not modelled (D-010, L-4)"
+    links: [{target: equipment, ref: R-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: biogas}
+      - {id: liq, direction: out}
+  - id: R603
+    block: A600
+    title: Aerobic lagoons and membrane bioreactor (96 % of what is left oxidised)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [AO-GLC, AO-XYL, AO-EXTR, AO-HAC, AO-AMAC, AO-BYP, AO-FURF, AO-LIGS, AO-ETOH]
+    links: [{target: equipment, ref: T-603}]
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: V604
+    block: A600
+    title: Lagoon off-gas
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vent: {N2: 1.0, O2: 1.0, CO2B: 1.0}
+      provenance: assumed
+      source: "the aeration air leaves with the CO2 of the oxidation; the water it strips (SRC-1's 4,350 kg/h, Table 37) is not modelled, so this off-gas is dry (ASSUMED, D-010, L-4)"
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out}
+  - id: S605
+    block: A600
+    title: Reverse osmosis and brine concentrator (treated water back to the process)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        brine: {AMS: 1.0, NH3: 1.0, H2SO4: 1.0, GLC: 1.0, XYL: 1.0, EXTR: 1.0, HAC: 1.0, AMAC: 1.0, BYP: 1.0, FURF: 1.0, LIGS: 1.0, ETOH: 1.0, CELL: 1.0, XYLN: 1.0, LIG: 1.0, PROT: 1.0, ZYMO: 1.0, ASH: 1.0, ACET: 1.0, H2O: 0.0088}
+      provenance: assumed
+      source: "every dissolved salt, the organic matter the digesters leave and the suspended solids the filter let through are rejected to the brine, which the mechanical-vapour-recompression evaporator concentrates; the water share is ASSUMED so the brine is about 50 wt% solids, the concentration SRC-1 states (Section 3.6.2). SRC-1 removes the nitrogen as sodium nitrate with caustic, which this model does not do (D-010, L-4)"
+    links: [{target: equipment, ref: S-605}]
+    ports:
+      - {id: in, direction: in}
+      - {id: brine, direction: out, delegates: brine}
+      - {id: water, direction: out, delegates: treated}
+  # ---- A800
+  - id: M801
+    block: A800
+    title: Combustor fuel (lignin cake with the digester biogas)
+    class: Mixing
+    ports:
+      - {id: cake, direction: in, delegates: cake}
+      - {id: biogas, direction: in, delegates: biogas}
+      - {id: out, direction: out}
+  - id: R801
+    block: A800
+    title: Grate combustor (wet solids and biogas)
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [CB-CELL, CB-XYLN, CB-LIG, CB-PROT, CB-ZYMO, CB-CH4]
+    energy_port: heat
+    links: [{target: equipment, ref: F-801}]
+    ports:
+      - {id: fuel, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy, delegates: p800}
+  - id: V802
+    block: A800
+    title: Baghouse (ash to landfill, flue gas to the stack)
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        ash: {ASH: 1.0}
+      provenance: assumed
+      source: "every mineral particle is caught by the baghouse and landfilled (ASSUMED); SRC-1 Section 3.8.2 landfills the ash with the gypsum of its flue-gas desulfurisation, which is not modelled here (D-012, L-5)"
+    links: [{target: equipment, ref: S-802}]
+    ports:
+      - {id: in, direction: in}
+      - {id: flue, direction: out, delegates: flue}
+      - {id: ash, direction: out, delegates: ash}
+  - id: B803
+    block: A800
+    title: Boiler and extracting condensing turbogenerator (900 psig / 454 C)
+    # ExchangingThermalEnergy: the step takes the combustor's heat into the boiler feed water,
+    # and its energy ports carry the turbogenerator's power and the extracted steam.
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: B-803}]
+    ports:
+      - {id: bfw, direction: in, delegates: bfw}
+      - {id: steam, direction: out, delegates: steam}
+      - {id: heat, direction: in, kind: energy}
+      - {id: p100, direction: out, kind: energy, delegates: p100}
+      - {id: p200, direction: out, kind: energy, delegates: p200}
+      - {id: p300, direction: out, kind: energy, delegates: p300}
+      - {id: p400, direction: out, kind: energy, delegates: p400}
+      - {id: p500, direction: out, kind: energy, delegates: p500}
+      - {id: p600, direction: out, kind: energy, delegates: p600}
+      - {id: p800, direction: out, kind: energy}
+      - {id: p900, direction: out, kind: energy, delegates: p900}
+      - {id: pexp, direction: out, kind: energy, delegates: pexp}
+      - {id: s501, direction: out, kind: energy, delegates: s501}
+      - {id: s502, direction: out, kind: energy, delegates: s502}
+      - {id: s503, direction: out, kind: energy, delegates: s503}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---- A900
+  - id: X901
+    block: A900
+    title: Process water tank (the surplus goes to the cooling tower)
+    class: SplittingMaterial
+    links: [{target: equipment, ref: T-901}]
+    ports:
+      - {id: in, direction: in, delegates: treated}
+      - {id: ct, direction: out, delegates: ct}
+      - {id: use, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: X902
+    block: A900
+    title: Process water distribution
+    class: SplittingMaterial
+    split: {pt: 0.394055, cd: 0.420521, ez: 0.031947, sc: 0.075079}
+    ports:
+      - {id: in, direction: in}
+      - {id: pt, direction: out, delegates: pt}
+      - {id: cd, direction: out, delegates: cd}
+      - {id: ez, direction: out, delegates: ez}
+      - {id: sc, direction: out, delegates: sc}
+      - {id: bfw, direction: out, delegates: bfw}
+
+streams:
+  - id: S1
+    title: Corn stover as received
+    from: STOVER.out
+    to: Z101.in
+    template: stover
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-002"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-002"}
+        flow: {value: 104167.0, basis: mass, provenance: given, source: "SRC-1 Section 3.1.2 and Table 30: 104,167 kg/h as received (2,205 dry US ton/day at 20 wt% moisture), D-002"}
+        composition:
+          basis: mass_fraction
+          values: {H2O: 0.20, CELL: 0.2804, XYLN: 0.17528, LIG: 0.12608, ACET: 0.01448, PROT: 0.0248, ASH: 0.03944, EXTR: 0.13952}
+          provenance: given
+          source: "SRC-1 Table 4 (dry wt%: glucan 35.05, xylan 19.53, arabinan 2.38, lignin 15.76, ash 4.93, acetate 1.81, protein 3.10, extractives 14.65, galactan 1.43, mannan 0.60, sucrose 0.77) at 20 wt% moisture, lumped as process/materials.yaml says: XYLN is xylan with arabinan, EXTR the extractives with the galactan, mannan and sucrose (D-004)"
+  - id: S2
+    title: Milled corn stover to pretreatment
+    from: Z101.out
+    to: M201.meal
+    template: stover
+    state:
+      design:
+        composition: {basis: mass_fraction, values: {H2O: 0.2, CELL: 0.2804, XYLN: 0.17528, LIG: 0.12608, ACET: 0.01448, PROT: 0.0248, ASH: 0.03944, EXTR: 0.13952}, provenance: calculated, source: 'cheme process propagate: pass-through Z101 from S1', fingerprint: d4fc6239d09b0562}
+        flow: {value: 104167.0, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through Z101 from S1', fingerprint: d4fc6239d09b0562}
+  - id: S3
+    title: Sulfuric acid 93 wt%
+    from: ACID.out
+    to: M201.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 294.15, provenance: given, source: "SRC-1 Appendix E stream 710: 21 C"}
+        flow: {value: 1981.0, basis: mass, provenance: given, source: "SRC-1 Table 30: 1,981 kg/h of 93 wt% sulfuric acid (22.1 mg of H2SO4 per g of dry biomass, Appendix C)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.93, H2O: 0.07}, provenance: given, source: "SRC-1 Table 29: sulfuric acid, 93 %"}
+  - id: S4
+    title: Dilution water to pretreatment
+    from: X902.pt
+    to: M201.water
+    template: water
+    state:
+      design:
+        temperature: {value: 306.15, provenance: given, source: "SRC-1 Appendix E stream 211: 33 C"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water (the treated water with the fresh make-up), D-014"}
+        flow: {value: 140851.0, provenance: calculated, source: 'cheme process propagate: splitter X902 from S47', fingerprint: e1e895fc045d77d8}
+  - id: S5
+    title: High-pressure steam injected into the pretreatment reactor
+    from: B803.steam
+    to: M201.steam
+    template: water
+    state:
+      design:
+        temperature: {value: 541.15, provenance: given, source: "SRC-1 Section 3.8.2: the first turbine extraction at 175 psig and 268 C feeds the pretreatment reactor"}
+        pressure: {value: 1317.0, provenance: given, source: "SRC-1 Section 3.8.2: 175 psig (13 atm)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "boiler steam"}
+        flow: {value: 28021.7, provenance: calculated, source: 'cheme process propagate: pass-through B803 from S48', fingerprint: 1b7d35744b5c64ae}
+  - id: S6
+    title: Rectifier bottoms recycled as dilution water
+    from: C502.btm
+    to: M201.recycle
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.999012, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.000766539, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.000221185, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C502 from S23 S25 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+        flow: {value: 32474.0, provenance: calculated, source: 'cheme process propagate: recycle C502 from S23 S25 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+  - id: S7
+    title: Pretreatment reactor feed slurry
+    from: M201.out
+    to: R201.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.923314, CELL: 0.0134871, XYLN: 0.0103469, LIG: 0.00646263, ACET: 0.0018805, PROT: 0.0012464, ASH: 0.0054849, EXTR: 0.0362386, H2SO4: 0.00140645, LIGS: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.000103074, HAC: 0.0, NH3: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 2.9742e-05, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4 S5 S6', fingerprint: fbeaf9ed1553ebb4}
+        flow: {value: 307495.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4 S5 S6', fingerprint: d6dbea9376a1db55}
+  - id: S8
+    title: Pretreated hydrolysate slurry
+    from: R201.out
+    to: V202.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 431.15, provenance: given, source: "SRC-1 Table 5: 158 C"}
+        pressure: {value: 557.3, provenance: given, source: "SRC-1 Table 5: 5.5 atm"}
+        flow: {value: 307495.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7', fingerprint: 130d79ab5791fcf6}
+        composition: {basis: mole_fraction, values: {H2O: 0.922569, CELL: 0.0122698, XYLN: 0.000522366, LIG: 0.00619909, LIGS: 0.000326268, ACET: 0.0, PROT: 0.0012585, ASH: 0.00553814, EXTR: 0.0365903, GLC: 0.00134818, XYL: 0.00940259, FURF: 0.000626441, HAC: 0.00189875, NH3: 0.0, H2SO4: 0.0014201, AMS: 0.0, AMAC: 0.0, ETOH: 3.00307e-05, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7', fingerprint: c34081bd8bb09c4f}
+  - id: S9
+    title: Flash vapour condensate to wastewater treatment
+    from: V202.vap
+    to: M601.cond
+    template: slurry
+    state:
+      design:
+        temperature: {value: 373.15, provenance: given, source: "SRC-1 Section 3.2.2: the second flash is at atmospheric pressure, 100 C"}
+        pressure: {value: 101.325, provenance: given, source: "SRC-1 Section 3.2.2"}
+        flow: {value: 32643.9, provenance: calculated, source: 'cheme process propagate: separator V202 from S8', fingerprint: 08ded3a63e06423f}
+        composition: {basis: mole_fraction, values: {H2O: 0.99783, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.00146571, HAC: 0.000544845, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.000159088, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S8', fingerprint: 08ded3a63e06423f}
+  - id: S10
+    title: Flashed hydrolysate slurry
+    from: V202.liq
+    to: R203.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.910732, CELL: 0.0141997, XYLN: 0.000604529, LIG: 0.00717415, LIGS: 0.000377587, ACET: 0.0, PROT: 0.00145645, ASH: 0.00640924, EXTR: 0.0423456, GLC: 0.00156024, XYL: 0.0108815, FURF: 0.000494433, HAC: 0.00211171, NH3: 0.0, H2SO4: 0.00164347, AMS: 0.0, AMAC: 0.0, ETOH: 9.73119e-06, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S8', fingerprint: 08ded3a63e06423f}
+        flow: {value: 274851.0, provenance: calculated, source: 'cheme process propagate: separator V202 from S8', fingerprint: 08ded3a63e06423f}
+  - id: S11
+    title: Ammonia to conditioning
+    from: NH3F.out
+    to: R203.ammonia
+    template: ammonia
+    state:
+      design:
+        flow: {value: 1120.0, basis: mass, provenance: assumed, source: "ASSUMED: the stoichiometric ammonia of CD-AMS and CD-AMAC (about 1,040 kg/h) plus about 80 kg/h left free for the nitrogen the growth reactions of the fermentation take (SRC-1 feeds that nitrogen as corn steep liquor and diammonium phosphate, which are not components here, L-3). SRC-1 Table 30 states 1,051 kg/h of ammonia for conditioning (D-006)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: given, source: "anhydrous ammonia (SRC-1 Table 23: stored at 250 psig)"}
+  - id: S12
+    title: Dilution water to conditioning
+    from: X902.cd
+    to: R203.water
+    template: water
+    state:
+      design:
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water, D-014"}
+        flow: {value: 150311.0, provenance: calculated, source: 'cheme process propagate: splitter X902 from S47', fingerprint: e1e895fc045d77d8}
+  - id: S13
+    title: Conditioned hydrolysate to enzymatic hydrolysis
+    from: R203.out
+    to: R301.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 348.15, provenance: given, source: "SRC-1 Section 3.2.2: the dilution cools the slurry to 75 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric conditioning tank, D-006"}
+        flow: {value: 426282.0, provenance: calculated, source: 'cheme process propagate: reactor R203 from S10 S11 S12', fingerprint: 8f06775097dfcda9}
+        composition: {basis: mole_fraction, values: {H2O: 0.948169, CELL: 0.00820616, XYLN: 0.000349364, LIG: 0.00414602, LIGS: 0.000218211, ACET: 0.0, PROT: 0.000841698, ASH: 0.00370397, EXTR: 0.024472, GLC: 0.000901679, XYL: 0.00628853, FURF: 0.000285738, HAC: 3.66114e-05, NH3: 0.000241564, H2SO4: 0.0, AMS: 0.000949779, AMAC: 0.00118377, ETOH: 5.62376e-06, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R203 from S10 S11 S12', fingerprint: 37a80c2deb418cbc}
+  - id: S14
+    title: Cellulase broth
+    from: V402.broth
+    to: R301.broth
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.994318, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.00519489, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 2.99692e-06, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.000484597, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V402 from S34', fingerprint: 23b4a7fbfe32c2dc}
+        flow: {value: 13045.1, provenance: calculated, source: 'cheme process propagate: separator V402 from S34', fingerprint: 23b4a7fbfe32c2dc}
+  - id: S15
+    title: Saccharified slurry to fermentation
+    from: R301.out
+    to: R302.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 321.15, provenance: given, source: "SRC-1 Table 8: 48 C in enzymatic hydrolysis"}
+        flow: {value: 439327.0, provenance: calculated, source: 'cheme process propagate: reactor R301 from S13 S14', fingerprint: d17dfb5236feada2}
+        composition: {basis: mole_fraction, values: {H2O: 0.949364, CELL: 0.000702796, XYLN: 0.000340005, LIG: 0.00403495, LIGS: 0.000212365, ACET: 0.0, PROT: 0.000996157, ASH: 0.00360474, EXTR: 0.0238164, GLC: 0.00816105, XYL: 0.00612006, FURF: 0.000278083, HAC: 3.56306e-05, NH3: 0.000235195, H2SO4: 0.0, AMS: 0.000924335, AMAC: 0.00115206, ETOH: 5.4731e-06, BYP: 0.0, ZYMO: 1.65118e-05, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S13 S14', fingerprint: 4f2c7943f9fab89e}
+  - id: S16
+    title: Fermentation broth
+    from: R302.out
+    to: V303.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 305.15, provenance: given, source: "SRC-1 Table 13: 32 C"}
+        pressure: {value: 101.325, provenance: given, source: "SRC-1 Table 13: 1 atm"}
+        flow: {value: 439327.0, provenance: calculated, source: 'cheme process propagate: reactor R302 from S15', fingerprint: 4da2a0fecfa94edf}
+        composition: {basis: mole_fraction, values: {H2O: 0.917163, CELL: 0.000678698, XYLN: 0.000328347, LIG: 0.0038966, LIGS: 0.000205083, ACET: 0.0, PROT: 0.000962, ASH: 0.00348114, EXTR: 0.0229998, GLC: 0.000152896, XYL: 0.000418443, FURF: 0.000268548, HAC: 3.44089e-05, NH3: 7.08261e-05, H2SO4: 0.0, AMS: 0.000892641, AMAC: 0.00111256, ETOH: 0.0228655, BYP: 0.00147585, ZYMO: 9.40978e-05, CO2B: 0.0228993, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R302 from S15', fingerprint: ab4d34db61372369}
+  - id: S17
+    title: Fermentation vent gas
+    from: V303.gas
+    to: A304.gas
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.041445, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0178471, BYP: 0.0, ZYMO: 0.0, CO2B: 0.940708, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V303 from S16', fingerprint: f005577df6774577}
+        flow: {value: 22012.2, provenance: calculated, source: 'cheme process propagate: separator V303 from S16', fingerprint: f005577df6774577}
+  - id: S18
+    title: Scrubber water
+    from: X902.sc
+    to: A304.water
+    template: water
+    state:
+      design:
+        temperature: {value: 306.15, provenance: given, source: "SRC-1 Appendix E stream 524: 33 C"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water, D-014"}
+        flow: {value: 26836.2, provenance: calculated, source: 'cheme process propagate: splitter X902 from S47', fingerprint: e1e895fc045d77d8}
+  - id: S19
+    title: Scrubbed CO2 to atmosphere
+    from: A304.vent
+    to: VENT.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0562097, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.000179022, BYP: 0.0, ZYMO: 0.0, CO2B: 0.943611, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A304 from S17 S18', fingerprint: 8b2cf55b29d463f7}
+        flow: {value: 21729.9, provenance: calculated, source: 'cheme process propagate: separator A304 from S17 S18', fingerprint: 8b2cf55b29d463f7}
+  - id: S20
+    title: Scrubber liquor to the beer well
+    from: A304.liq
+    to: M501.scrub
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.99393, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.00606975, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A304 from S17 S18', fingerprint: 8b2cf55b29d463f7}
+        flow: {value: 27118.5, provenance: calculated, source: 'cheme process propagate: separator A304 from S17 S18', fingerprint: 8b2cf55b29d463f7}
+  - id: S21
+    title: Degassed beer
+    from: V303.beer
+    to: M501.beer
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.939012, CELL: 0.000695632, XYLN: 0.000336539, LIG: 0.00399382, LIGS: 0.0002102, ACET: 0.0, PROT: 0.000986002, ASH: 0.003568, EXTR: 0.0235737, GLC: 0.000156711, XYL: 0.000428883, FURF: 0.000275248, HAC: 3.52674e-05, NH3: 7.25932e-05, H2SO4: 0.0, AMS: 0.000914913, AMAC: 0.00114032, ETOH: 0.0229907, BYP: 0.00151267, ZYMO: 9.64456e-05, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V303 from S16', fingerprint: f005577df6774577}
+        flow: {value: 417315.0, provenance: calculated, source: 'cheme process propagate: separator V303 from S16', fingerprint: f005577df6774577}
+  - id: S22
+    title: Beer to the beer column
+    from: M501.out
+    to: C501.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.942731, CELL: 0.000648531, XYLN: 0.000313752, LIG: 0.0037234, LIGS: 0.000195967, ACET: 0.0, PROT: 0.00091924, ASH: 0.00332641, EXTR: 0.0219775, GLC: 0.0001461, XYL: 0.000399843, FURF: 0.000256611, HAC: 3.28795e-05, NH3: 6.76779e-05, H2SO4: 0.0, AMS: 0.000852965, AMAC: 0.00106311, ETOH: 0.021845, BYP: 0.00141025, ZYMO: 8.99153e-05, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S20 S21', fingerprint: 1da8e15a1d812ef6}
+        flow: {value: 444434.0, provenance: calculated, source: 'cheme process propagate: mixer M501 from S20 S21', fingerprint: 68f144221822b721}
+  - id: S23
+    title: Beer column side draw (about 40 wt% ethanol)
+    from: C501.side
+    to: C502.feed
+    template: slurry
+    state:
+      design:
+        temperature: {value: 390.15, provenance: given, source: "SRC-1 Appendix E stream 510: 117 C"}
+        pressure: {value: 212.8, provenance: given, source: "SRC-1 Appendix E stream 510: 2.1 atm; Section 3.5.2 operates the beer column at 2 atm overhead"}
+        flow: {value: 54473.0, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 631cdad323c1a4de}
+        composition: {basis: mole_fraction, values: {H2O: 0.790523, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.000604589, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.208872, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 631cdad323c1a4de}
+  - id: S24
+    title: Beer column bottoms (stillage)
+    from: C501.btm
+    to: S505.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 320.15, provenance: given, source: "SRC-1 Section 3.5.2: the bottoms are cooled to 47 C in the feed/bottoms economiser for the filtration"}
+        flow: {value: 389961.0, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 631cdad323c1a4de}
+        composition: {basis: mole_fraction, values: {H2O: 0.960283, CELL: 0.000723317, XYLN: 0.000349933, LIG: 0.00415277, LIGS: 0.000218565, ACET: 0.0, PROT: 0.00102524, ASH: 0.00371, EXTR: 0.0245119, GLC: 0.000162948, XYL: 0.000445951, FURF: 0.000216483, HAC: 3.6671e-05, NH3: 7.54822e-05, H2SO4: 0.0, AMS: 0.000951325, AMAC: 0.0011857, ETOH: 0.00027775, BYP: 0.00157287, ZYMO: 0.000100284, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 631cdad323c1a4de}
+  - id: S25
+    title: Molecular-sieve regenerate to the rectifier
+    from: D503.regen
+    to: C502.regen
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.501746, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.498254, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D503 from S26 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+        flow: {value: 7531.15, provenance: calculated, source: 'cheme process propagate: recycle D503 from S26 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+  - id: S26
+    title: Rectifier overhead vapour (92.5 wt% ethanol)
+    from: C502.top
+    to: D503.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 389.15, provenance: given, source: "SRC-1 Appendix E stream 511: 116 C after the superheater (stream 511A)"}
+        pressure: {value: 162.1, provenance: given, source: "SRC-1 Appendix E stream 511: 1.6 atm"}
+        flow: {value: 29530.1, provenance: calculated, source: 'cheme process propagate: separator C502 from S23 S25', fingerprint: a12144f4f7c5147f}
+        composition: {basis: mole_fraction, values: {H2O: 0.17303, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.82697, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C502 from S23 S25', fingerprint: a12144f4f7c5147f}
+  - id: S27
+    title: Dehydrated ethanol vapour
+    from: D503.prod
+    to: E504.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0121889, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.987811, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D503 from S26', fingerprint: b57a2c932f0ce0be}
+        flow: {value: 21999.0, provenance: calculated, source: 'cheme process propagate: separator D503 from S26', fingerprint: b57a2c932f0ce0be}
+  - id: S28
+    title: Anhydrous ethanol to storage
+    from: E504.out
+    to: ETOH.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 311.15, provenance: given, source: "SRC-1 Appendix E stream 515: 38 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric storage, D-003"}
+        flow: {value: 21999.0, provenance: calculated, source: 'cheme process propagate: pass-through E504 from S27', fingerprint: a1cd119e74b0fba5}
+        composition: {basis: mole_fraction, values: {H2O: 0.0121889, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.987811, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E504 from S27', fingerprint: a1cd119e74b0fba5}
+  - id: S29
+    title: Lignin cake to the combustor
+    from: S505.cake
+    to: M801.cake
+    template: slurry
+    state:
+      design:
+        temperature: {value: 328.15, provenance: given, source: "SRC-1 Appendix E stream 571: 55 C"}
+        flow: {value: 35546.6, provenance: calculated, source: 'cheme process propagate: separator S505 from S24', fingerprint: 24ae050160a4baa2}
+        composition: {basis: mole_fraction, values: {H2O: 0.779384, CELL: 0.0158599, XYLN: 0.00767285, LIG: 0.0910563, LIGS: 0.0, ACET: 0.0, PROT: 0.0224801, ASH: 0.0813478, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.00219889, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S505 from S24', fingerprint: 24ae050160a4baa2}
+  - id: S30
+    title: Pressed stillage water to wastewater treatment
+    from: S505.filt
+    to: M601.still
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.968791, CELL: 1.13601e-05, XYLN: 5.49588e-06, LIG: 6.52215e-05, LIGS: 0.000228845, ACET: 0.0, PROT: 1.61019e-05, ASH: 5.82675e-05, EXTR: 0.0256648, GLC: 0.000170612, XYL: 0.000466926, FURF: 0.000226665, HAC: 3.83958e-05, NH3: 7.90325e-05, H2SO4: 0.0, AMS: 0.000996071, AMAC: 0.00124147, ETOH: 0.000290814, BYP: 0.00164685, ZYMO: 1.57501e-06, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S505 from S24', fingerprint: 24ae050160a4baa2}
+        flow: {value: 354414.0, provenance: calculated, source: 'cheme process propagate: separator S505 from S24', fingerprint: 24ae050160a4baa2}
+  - id: S31
+    title: Glucose syrup to cellulase production
+    from: GLCF.out
+    to: R401.syrup
+    template: syrup
+    state:
+      design:
+        temperature: {value: 301.15, provenance: given, source: "SRC-1 Appendix E stream 401: 28 C"}
+        flow: {value: 2845.0, basis: mass, provenance: given, source: "SRC-1 Appendix E stream 401 and Table 30: 2,418 kg/h of glucose in 2,845 kg/h of syrup"}
+        composition: {basis: mass_fraction, values: {GLC: 0.85, H2O: 0.15}, provenance: given, source: "SRC-1 Appendix E stream 401: 2,418 kg/h glucose with 427 kg/h water, 85 wt%"}
+  - id: S32
+    title: Water to cellulase production
+    from: X902.ez
+    to: R401.water
+    template: water
+    state:
+      design:
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water, D-014"}
+        flow: {value: 11419.1, provenance: calculated, source: 'cheme process propagate: splitter X902 from S47', fingerprint: e1e895fc045d77d8}
+  - id: S33
+    title: Air to the cellulase bioreactors
+    from: AIRE.out
+    to: R401.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-009"}
+        flow: {value: 32583.0, basis: mass, provenance: given, source: "SRC-1 Appendix E stream 450: 32,583 kg/h of air to the production bioreactors"}
+        composition: {basis: mass_fraction, values: {O2: 0.2316, N2: 0.7684}, provenance: assumed, source: "dry air, argon counted with the nitrogen (21 mol% O2); SRC-1's stream carries a little humidity besides (D-009)"}
+  - id: S34
+    title: Cellulase broth with the bioreactor off-gas
+    from: R401.out
+    to: V402.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 301.15, provenance: given, source: "SRC-1 Table 19: 28 C"}
+        flow: {value: 46981.1, provenance: calculated, source: 'cheme process propagate: reactor R401 from S31 S32 S33 S54', fingerprint: d11536ef53275764}
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.390561, N2: 0.480072, O2: 0.0993208, CO2B: 0.0279328, CH4: 0.0, ETOH: 0.0, NH3: 1.11478e-06, FURF: 0.0, PROT: 0.00193237, ZYMO: 0.000180258}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S31 S32 S33 S54', fingerprint: a2717d122204f862}
+  - id: S35
+    title: Bioreactor vent to atmosphere
+    from: V402.vent
+    to: EVENT.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.03296, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0444772, CH4: 0.0, O2: 0.158148, N2: 0.764415}, provenance: calculated, source: 'cheme process propagate: separator V402 from S34', fingerprint: 23b4a7fbfe32c2dc}
+        flow: {value: 33936.0, provenance: calculated, source: 'cheme process propagate: separator V402 from S34', fingerprint: 23b4a7fbfe32c2dc}
+  - id: S36
+    title: Combined wastewater
+    from: M601.out
+    to: R601.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.971319, CELL: 1.03714e-05, XYLN: 5.01756e-06, LIG: 5.95451e-05, LIGS: 0.000208928, ACET: 0.0, PROT: 1.47005e-05, ASH: 5.31963e-05, EXTR: 0.0234311, GLC: 0.000155763, XYL: 0.000426288, FURF: 0.000334503, HAC: 8.24736e-05, NH3: 7.21541e-05, H2SO4: 0.0, AMS: 0.00090938, AMAC: 0.00113342, ETOH: 0.00027935, BYP: 0.00150352, ZYMO: 1.43793e-06, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S9 S30', fingerprint: 6017332e75780df4}
+        flow: {value: 387058.0, provenance: calculated, source: 'cheme process propagate: mixer M601 from S9 S30', fingerprint: 63de466be0ed9513}
+  - id: S37
+    title: Digested wastewater with its biogas
+    from: R601.out
+    to: V602.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 308.15, provenance: given, source: "SRC-1 Appendix E stream 612: 35 C"}
+        flow: {value: 387058.0, provenance: calculated, source: 'cheme process propagate: reactor R601 from S36', fingerprint: 75c7241b9a186162}
+        composition: {basis: mole_fraction, values: {H2O: 0.962219, CELL: 1.02919e-05, XYLN: 4.97912e-06, LIG: 5.90889e-05, LIGS: 2.90258e-05, ACET: 0.0, PROT: 1.45879e-05, ASH: 5.27888e-05, EXTR: 0.00325522, GLC: 2.16398e-05, XYL: 5.92231e-05, FURF: 4.64717e-05, HAC: 1.14579e-05, NH3: 0.00103888, H2SO4: 0.0, AMS: 0.000902413, AMAC: 0.000157463, ETOH: 3.88094e-05, BYP: 0.00020888, ZYMO: 1.42691e-06, CO2B: 0.0157703, CH4: 0.0160979, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R601 from S36', fingerprint: 4414a5424d381d63}
+  - id: S38
+    title: Biogas to the combustor
+    from: V602.gas
+    to: M801.biogas
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0569484, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.466679, CH4: 0.476373, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V602 from S37', fingerprint: ff3fbe3713203aaf}
+        flow: {value: 20545.6, provenance: calculated, source: 'cheme process propagate: separator V602 from S37', fingerprint: ff3fbe3713203aaf}
+  - id: S39
+    title: Digester effluent to the aerobic lagoons
+    from: V602.liq
+    to: R603.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.993881, CELL: 1.06519e-05, XYLN: 5.15326e-06, LIG: 6.11555e-05, LIGS: 3.0041e-05, ACET: 0.0, PROT: 1.50981e-05, ASH: 5.46351e-05, EXTR: 0.00336907, GLC: 2.23966e-05, XYL: 6.12944e-05, FURF: 4.8097e-05, HAC: 1.18586e-05, NH3: 0.00107521, H2SO4: 0.0, AMS: 0.000933975, AMAC: 0.00016297, ETOH: 4.01667e-05, BYP: 0.000216186, ZYMO: 1.47682e-06, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V602 from S37', fingerprint: ff3fbe3713203aaf}
+        flow: {value: 366512.0, provenance: calculated, source: 'cheme process propagate: separator V602 from S37', fingerprint: ff3fbe3713203aaf}
+  - id: S40
+    title: Aeration air
+    from: AIRW.out
+    to: R603.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-010"}
+        flow: {value: 223602.0, basis: mass, provenance: given, source: "SRC-1 Appendix E stream 630: 223,602 kg/h of air to the lagoon aerators"}
+        composition: {basis: mass_fraction, values: {O2: 0.2316, N2: 0.7684}, provenance: assumed, source: "dry air, argon counted with the nitrogen (D-010)"}
+  - id: S41
+    title: Aerated effluent with the lagoon off-gas
+    from: R603.out
+    to: V604.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.72032, CELL: 7.68184e-06, XYLN: 3.71638e-06, LIG: 4.41036e-05, LIGS: 8.66588e-07, ACET: 0.0, PROT: 1.08883e-05, ASH: 3.94013e-05, EXTR: 9.7187e-05, GLC: 6.46071e-07, XYL: 1.76815e-06, FURF: 1.38745e-06, HAC: 3.42083e-07, NH3: 0.000888239, H2SO4: 0.0, AMS: 0.000673556, AMAC: 4.70117e-06, ETOH: 1.15868e-06, BYP: 6.23628e-06, ZYMO: 1.06504e-06, CO2B: 0.00371729, CH4: 0.0, O2: 0.054273, N2: 0.219906}, provenance: calculated, source: 'cheme process propagate: reactor R603 from S39 S40', fingerprint: 2c8702f780f08cc7}
+        flow: {value: 590114.0, provenance: calculated, source: 'cheme process propagate: reactor R603 from S39 S40', fingerprint: 3b4f829aad48dd51}
+  - id: S42
+    title: Lagoon off-gas to atmosphere
+    from: V604.vent
+    to: WVENT.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0133765, CH4: 0.0, O2: 0.195299, N2: 0.791324}, provenance: calculated, source: 'cheme process propagate: separator V604 from S41', fingerprint: fdd5fc505e2e71c2}
+        flow: {value: 224813.0, provenance: calculated, source: 'cheme process propagate: separator V604 from S41', fingerprint: fdd5fc505e2e71c2}
+  - id: S43
+    title: Treated effluent to reverse osmosis
+    from: V604.liq
+    to: S605.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.997531, CELL: 1.06382e-05, XYLN: 5.14661e-06, LIG: 6.10766e-05, LIGS: 1.20009e-06, ACET: 0.0, PROT: 1.50786e-05, ASH: 5.45647e-05, EXTR: 0.000134589, GLC: 8.94708e-07, XYL: 2.44861e-06, FURF: 1.9214e-06, HAC: 4.73732e-07, NH3: 0.00123007, H2SO4: 0.0, AMS: 0.00093277, AMAC: 6.51039e-06, ETOH: 1.60459e-06, BYP: 8.63628e-06, ZYMO: 1.47491e-06, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V604 from S41', fingerprint: fdd5fc505e2e71c2}
+        flow: {value: 365301.0, provenance: calculated, source: 'cheme process propagate: separator V604 from S41', fingerprint: fdd5fc505e2e71c2}
+  - id: S44
+    title: Concentrated brine to disposal
+    from: S605.brine
+    to: BRINE.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 359.15, provenance: given, source: "SRC-1 Appendix E stream 627: 86 C at the evaporator"}
+        flow: {value: 6567.91, provenance: calculated, source: 'cheme process propagate: separator S605 from S43', fingerprint: ede432fa913fe6f6}
+        composition: {basis: mole_fraction, values: {H2O: 0.780473, CELL: 0.000945839, XYLN: 0.000457583, LIG: 0.0054303, LIGS: 0.0001067, ACET: 0.0, PROT: 0.00134063, ASH: 0.00485133, EXTR: 0.0119663, GLC: 7.95482e-05, XYL: 0.000217705, FURF: 0.000170831, HAC: 4.21194e-05, NH3: 0.109365, H2SO4: 0.0, AMS: 0.0829323, AMAC: 0.000578837, ETOH: 0.000142664, BYP: 0.000767849, ZYMO: 0.000131134, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S605 from S43', fingerprint: ede432fa913fe6f6}
+  - id: S45
+    title: Treated water back to the process-water tank
+    from: S605.water
+    to: X901.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S605 from S43 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+        flow: {value: 358733.0, provenance: calculated, source: 'cheme process propagate: recycle S605 from S43 (tear, broyden)', fingerprint: 79b193ab060cf0ae}
+  - id: S46
+    title: Surplus treated water to the cooling tower
+    from: X901.ct
+    to: CTMU.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X901 from S45', fingerprint: 2776c890d2bf31e4}
+        flow: {value: 1294.06, provenance: calculated, source: 'cheme process propagate: splitter X901 from S45', fingerprint: 476531fdf7aed44c}
+  - id: S47
+    title: Process water
+    from: X901.use
+    to: X902.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X901 from S45', fingerprint: 2776c890d2bf31e4}
+        flow: {value: 357439.0, provenance: calculated, source: 'cheme process propagate: splitter X901 from S45 S46', fingerprint: 88b24163b678508f}
+  - id: S48
+    title: Boiler feed water for the injected steam
+    from: X902.bfw
+    to: B803.bfw
+    template: slurry
+    state:
+      design:
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through B803 from S5', fingerprint: e4bbfadf7f86e05d}
+        flow: {value: 28021.7, provenance: calculated, source: 'cheme process propagate: splitter X902 from S47 S4 S12 S18 S32', fingerprint: ce47a61f420939c8}
+  - id: S49
+    title: Combustor fuel (lignin cake with biogas)
+    from: M801.out
+    to: R801.fuel
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.459865, CELL: 0.00884539, XYLN: 0.0042793, LIG: 0.0507839, LIGS: 0.0, ACET: 0.0, PROT: 0.0125376, ASH: 0.0453693, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.00122637, CO2B: 0.206403, CH4: 0.21069, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M801 from S29 S38', fingerprint: 504ef6e3074676d0}
+        flow: {value: 56092.2, provenance: calculated, source: 'cheme process propagate: mixer M801 from S29 S38', fingerprint: ba3f61e658c00593}
+  - id: S50
+    title: Combustion air
+    from: AIRC.out
+    to: R801.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient; SRC-1 preheats it with the flue gas, which is internal to this block (D-012)"}
+        flow: {value: 300000.0, basis: mass, provenance: assumed, source: "ASSUMED for about 20 % excess air over the stoichiometric oxygen of the combustion reactions; SRC-1's combustor takes 318,399 kg/h (Appendix E stream 802) for a fuel that also carries its wastewater sludge and sulfur (D-012)"}
+        composition: {basis: mass_fraction, values: {O2: 0.2316, N2: 0.7684}, provenance: assumed, source: "dry air, argon counted with the nitrogen (D-012)"}
+  - id: S51
+    title: Combustion gas with the ash
+    from: R801.out
+    to: V802.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.157759, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.00583938, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.128432, CH4: 0.0, O2: 0.040319, N2: 0.66765}, provenance: calculated, source: 'cheme process propagate: reactor R801 from S49 S50', fingerprint: d63ad9839b438750}
+        flow: {value: 356092.0, provenance: calculated, source: 'cheme process propagate: reactor R801 from S49 S50', fingerprint: f9dab52111eea764}
+  - id: S52
+    title: Flue gas to the stack
+    from: V802.flue
+    to: STACK.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.158686, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.129186, CH4: 0.0, O2: 0.0405558, N2: 0.671572}, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
+        flow: {value: 352045.0, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
+  - id: S53
+    title: Boiler ash to landfill
+    from: V802.ash
+    to: ASHP.in
+    template: slurry
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 1.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
+        flow: {value: 4046.74, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
+  - id: S54
+    title: Ammonia to the cellulase bioreactors
+    from: NH3E.out
+    to: R401.ammonia
+    template: ammonia
+    state:
+      design:
+        flow: {value: 134.0, basis: mass, provenance: assumed, source: "ASSUMED: the stoichiometric nitrogen of EZ-PROT for 2,418 kg/h of glucose. SRC-1 Appendix E stream 441 states 109 kg/h of ammonia, with corn steep liquor and ammonium sulfate supplying nitrogen besides (D-009, L-3)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: given, source: "anhydrous ammonia"}
+
+  # ---- energy: electricity from the turbogenerator (SRC-1 Appendix C, by area)
+  - id: Q1
+    title: Power to feedstock handling
+    kind: energy
+    from: B803.p100
+    to: Z101.power
+    state:
+      design:
+        duty: {value: 859, provenance: given, source: "SRC-1 Appendix C: 859 kW to Area 100 (D-012)"}
+  - id: Q2
+    title: Power to pretreatment and conditioning
+    kind: energy
+    from: B803.p200
+    to: R201.power
+    state:
+      design:
+        duty: {value: 5680, provenance: given, source: "SRC-1 Appendix C: 5,680 kW to Area 200 (D-012)"}
+  - id: Q3
+    title: Power to hydrolysis, fermentation and the vent scrubber
+    kind: energy
+    from: B803.p300
+    to: R301.power
+    state:
+      design:
+        duty: {value: 2636, provenance: given, source: "SRC-1 Appendix C: 2,636 kW to Area 300 (D-012)"}
+  - id: Q4
+    title: Power to cellulase production
+    kind: energy
+    from: B803.p400
+    to: R401.power
+    state:
+      design:
+        duty: {value: 5340, provenance: given, source: "SRC-1 Table 21 and Appendix C: 5,340 kW to Area 400, 9 kWh per kg of protein (D-012)"}
+  - id: Q5
+    title: Power to distillation, dehydration and solids recovery
+    kind: energy
+    from: B803.p500
+    to: C501.power
+    state:
+      design:
+        duty: {value: 2124, provenance: given, source: "SRC-1 Appendix C: 2,124 kW to Area 500 (D-012)"}
+  - id: Q6
+    title: Power to wastewater treatment
+    kind: energy
+    from: B803.p600
+    to: R603.power
+    state:
+      design:
+        duty: {value: 7368, provenance: given, source: "SRC-1 Appendix C: 7,368 kW to Area 600 (D-012)"}
+  - id: Q7
+    title: Power to the combustor, boiler and turbogenerator auxiliaries
+    kind: energy
+    from: B803.p800
+    to: R801.power
+    state:
+      design:
+        duty: {value: 1368, provenance: given, source: "SRC-1 Appendix C: 1,368 kW to Area 800 (D-012)"}
+  - id: Q8
+    title: Power to the process water, cooling water and air systems
+    kind: energy
+    from: B803.p900
+    to: X901.power
+    state:
+      design:
+        duty: {value: 3152, provenance: given, source: "SRC-1 Appendix C: 3,141 kW to Area 900 and 11 kW to Area 700 (storage), which this flowsheet does not separate (D-012)"}
+  - id: Q9
+    title: Surplus electricity to the grid
+    kind: energy
+    from: B803.pexp
+    to: ELEC.exp
+    state:
+      design:
+        duty: {value: 12797, provenance: given, source: "SRC-1 Appendix C: 41,324 kW generated less the 28,527 kW the plant uses; scripts/boiler_balance.py checks this against the fuel this flowsheet sends to the combustor (D-012)"}
+  # ---- energy: steam from the turbine extraction
+  - id: Q10
+    title: LP steam to the beer column reboiler
+    kind: energy
+    from: B803.s501
+    to: C501.steam
+    state:
+      design:
+        duty: {value: 38398, provenance: given, source: "SRC-1 Appendix E, heat stream QRD501: 33.022 Gcal/h = 38,398 kW, low-pressure steam at 125 psig (D-011)"}
+  - id: Q11
+    title: LP steam to the rectifier reboiler
+    kind: energy
+    from: B803.s502
+    to: C502.steam
+    state:
+      design:
+        duty: {value: 6575, provenance: given, source: "SRC-1 Appendix E, heat stream QRD502: 5.654 Gcal/h = 6,575 kW (D-011)"}
+  - id: Q12
+    title: LP steam to the molecular-sieve superheater
+    kind: energy
+    from: B803.s503
+    to: D503.steam
+    state:
+      design:
+        duty: {value: 2983, provenance: given, source: "SRC-1 Appendix E, heat stream QH503: 2.565 Gcal/h = 2,983 kW (D-011)"}
+  # ---- energy: cooling water (SRC-1 Table 38, 1 Gcal/h = 1.163 MW)
+  - id: Q13
+    title: Hydrolysate flash condenser to cooling water
+    kind: energy
+    from: V202.cw
+    to: CW.v202
+    state:
+      design:
+        duty: {value: 8490, provenance: given, source: "SRC-1 Table 38: hydrolysate flash 7.3 Gcal/h (D-012)"}
+  - id: Q14
+    title: Pre-hydrolysis cooler to cooling water
+    kind: energy
+    from: R301.cw
+    to: CW.r301
+    state:
+      design:
+        duty: {value: 12328, provenance: given, source: "SRC-1 Table 38: pre-hydrolysis cooler 10.6 Gcal/h (D-012)"}
+  - id: Q15
+    title: Pre-fermentation cooler and the chiller that holds the fermentors at 32 C
+    kind: energy
+    from: R302.cw
+    to: CW.r302
+    state:
+      design:
+        duty: {value: 22442, provenance: given, source: "SRC-1 Table 38: pre-fermentation cooler 5.9 Gcal/h and chiller condenser 13.4 Gcal/h, the chilled-water loop serving the fermentors (D-012)"}
+  - id: Q16
+    title: Cellulase air compressor intercooler
+    kind: energy
+    from: R401.cw
+    to: CW.r401
+    state:
+      design:
+        duty: {value: 1396, provenance: given, source: "SRC-1 Table 38: enzyme air compressor 1.2 Gcal/h (D-012)"}
+  - id: Q17
+    title: Beer column condenser
+    kind: energy
+    from: C501.cw
+    to: CW.c501
+    state:
+      design:
+        duty: {value: 582, provenance: given, source: "SRC-1 Table 38: beer column condenser 0.5 Gcal/h; the rectifier's condenser is air-cooled (Section 5.2) and is not a cooling-water user (D-012)"}
+  - id: Q18
+    title: Molecular-sieve regeneration cooler
+    kind: energy
+    from: D503.cw
+    to: CW.d503
+    state:
+      design:
+        duty: {value: 3024, provenance: given, source: "SRC-1 Table 38: molecular-sieve regeneration cooler 2.6 Gcal/h (D-012)"}
+  - id: Q19
+    title: Ethanol product cooler
+    kind: energy
+    from: E504.cw
+    to: CW.e504
+    state:
+      design:
+        duty: {value: 6048, provenance: given, source: "SRC-1 Table 38: ethanol product cooler 5.2 Gcal/h (D-012)"}
+  - id: Q20
+    title: Condensing turbine exhaust condenser
+    kind: energy
+    from: B803.cw
+    to: CW.b803
+    state:
+      design:
+        duty: {value: 58964, provenance: given, source: "SRC-1 Table 38: condensing turbine 50.7 Gcal/h, 52 % of the plant's cooling duty (D-012)"}
+  - id: Q21
+    title: Combustor heat to the boiler
+    kind: energy
+    from: R801.heat
+    to: B803.heat
+
+layout: {bfd: {}, pfd: {}}
