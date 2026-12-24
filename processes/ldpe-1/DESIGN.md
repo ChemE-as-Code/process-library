@@ -23,7 +23,7 @@ in this work.
 | SRC-2 | US 9,908,954 B2 (2018) High-pressure polymerization process in a tubular reactor, https://patents.google.com/patent/US9908954B2/en | description and Example 1: 31.3 % conversion, 1125 m tube, 340 MPa design pressure; 2-5.5 m2 of tube wall per t/h; first separator at 15-50 MPa with 20-40 wt% of gas in the melt; injection at 120-220 degC | open (patent), read | D-003, D-004, D-006 |
 | SRC-3 | US 10,835,882 B2 (2020) Apparatus and process for high pressure polymerization of ethylene, https://patents.google.com/patent/US10835882B2/en | description: 110-160 MPa between the hyper compressor's stages; preferred conversion 30-40 % | open (patent), read | D-003, D-004 |
 | SRC-4 | US 10,494,457 B2 (2019) High pressure, free radical polymerizations, https://patents.google.com/patent/US10494457B2/en | table of chain-transfer constants after Mortimer (1360 atm, 130 degC): propionaldehyde 0.33; 10 % conversion of the agent per pass | open (patent), read | D-005 |
-| SRC-5 | Azmi, A., Aziz, N. (2017) Chem. Eng. Trans. 56, 751-756, doi 10.3303/CET1756126 | Mn 21 900 g/mol of a tubular LDPE (after Asteasuain et al.), specific volume relation of the polymer, jacket at 180 degC, wall coefficient | open access, read | D-002, D-004, D-005, D-008 |
+| SRC-5 | Azmi, A., Aziz, N. (2017) Chem. Eng. Trans. 56, 751-756, doi 10.3303/CET1756126 | Mn 21 900 g/mol of a tubular LDPE (after Asteasuain et al.), specific volume relation of the polymer, jacket at 180 degC, wall coefficient | open access, read | D-002, D-004, D-005, D-008, D-009 |
 | SRC-6 | US 4,996,026 A (1991) Separation system for pressure relief processes in high pressure polymerization reactors, https://patents.google.com/patent/US4996026A/en | description: the two decomposition routes, 85-95 % by the methane route, up to about 1550 degC | open (patent), read | D-009 |
 | SRC-7 | Smukala, J., Span, R., Wagner, W. (2000) J. Phys. Chem. Ref. Data 29, 1053-1121, doi 10.1063/1.1329318 | reference equation of state of ethylene, to 450 K and 300 MPa, as CoolProp 8.0.0 implements it | paper not read; the package is MIT | D-003, D-004, D-008, D-009 |
 | SRC-8 | Heat of ethylene polymerisation, -107.6 +/- 2.5 kJ/mol (Ostrovskii et al. 1969) | one value | secondary (public polyethylene article, as polyethylene-1 cites it), not read in the original | D-004 |
@@ -216,23 +216,45 @@ friction, a fouled wall), compressed ethylene decomposes by itself, without air,
 methane (`C2H4 -> C + CH4`) and in part to carbon and hydrogen (`C2H4 -> 2 C + 2 H2`). SRC-6 gives
 85 to 95 % for the methane route and up to about 1 550 degC.
 
-`scripts/decomposition_screen.py`, for the tube's 11.5 m3 with 5.8 t of mixture, 4.9 t of it
-ethylene, starting from the peak temperature:
+**Basis** (`scripts/decomposition_screen.py`), the same for the inventory and the pressure: the
+closed tube, 11.46 m3, filled uniformly at 520 K (the mean of D-004's tube) and 232.5 MPa, with
+14.75 wt% of polymer. Ethylene and melt each take their own volume (ideal mixing; the melt's from
+SRC-5 without a pressure dependence, ASSUMED): 5.28 t of ethylene in 10.48 m3 and 0.91 t of melt
+in 0.98 m3, 6.19 t in all. The melt is inert. The products are ideal gases and solid carbon.
 
 | quantity | all to methane | 87.5 % to methane |
 |---|---|---|
 | heat released, kJ per kg of ethylene | 4 530 | 4 198 |
-| adiabatic, constant pressure, degC | 1 490 | 1 415 |
-| the same with the polymer heated as ballast, degC | 1 388 | 1 315 |
-| adiabatic, constant volume, degC | 1 499 | 1 435 |
-| heat of the whole inventory, GJ | 22.3 | 20.6 |
-| carbon, t | 2.1 | 2.4 |
-| gas after decomposition, Nm3 | 3 929 | 4 420 |
+| adiabatic, constant pressure, degC | 1 466 | 1 391 |
+| the same with the polymer heated as ballast, degC | 1 362 | 1 288 |
+| adiabatic, constant volume, degC | 1 478 | 1 412 |
+| the same with the polymer heated as ballast, degC | 1 367 | 1 301 |
+| heat of the whole inventory, GJ | 23.9 | 22.1 |
+| carbon, t | 2.3 | 2.5 |
+| gas after decomposition, Nm3 | 4 215 | 4 742 |
 
-The temperatures agree with SRC-6. The heat per kg is about 1.2 times the heat of polymerisation,
-and it is released with no jacket able to follow. At constant volume the ideal-gas pressure alone
-is 257 to 278 MPa, already above the 250 MPa of operation, and the real gas at this density lies
-higher. The hyper compressor adds 35 kg/s until it trips.
+The constant-volume pressure depends on the volume the gas is assumed to have, so the screen states
+it for three volumes. Ideal gas, MPa, without / with the polymer heated as ballast:
+
+| gas volume assumed | all to methane | 87.5 % to methane |
+|---|---|---|
+| whole tube, 11.46 m3 (melt and carbon take no room) | 239 / 224 | 259 / 242 |
+| tube less melt, 10.48 m3 | 261 / 245 | 283 / 264 |
+| tube less melt and solid carbon (2 000 kg/m3, ASSUMED), 9.35 and 9.21 m3 | 293 / 274 | 322 / 301 |
+
+The third row is the one consistent with the products assumed; the first two show what leaving
+volumes out does. With the whole tube at the 288.6 degC peak instead, the inventory is 6.01 t (5.12 t
+of ethylene), the temperatures are 21 to 27 K higher and the pressures 1 to 2 % lower.
+
+**These pressures are indications, neither a lower nor an upper bound.** The products are far
+too dense for the ideal-gas law, and no equation of state valid for them at these temperatures was
+used. Incomplete decomposition, heat to the wall and outflow would lower the pressure; the feed
+that continues, 35 kg/s until the hyper compressor trips, would raise it. The size of these effects
+is not calculated. The screen only says that the ideal-gas figure is of the order of the operating
+pressure or above it, at a far higher temperature; it gives no pressure to design for.
+
+The temperatures lie below SRC-6's upper value of about 1 550 degC. The heat per kg is about 1.2
+times the heat of polymerisation, and it is released with no jacket able to follow.
 
 What the screen says for the next stage:
 
@@ -245,7 +267,7 @@ What the screen says for the next stage:
 - Even without decomposition, one full release is about 5 t of ethylene. No open frequency was
   read, so the LCI counts none (`emergency-vent` in `lca/lca.yaml`).
 
-Not covered: decomposition of the polymer, pressure rise rate, propagation speed, relief area, back
+Not covered: real-gas pressure, decomposition of the polymer, pressure rise rate, propagation speed, relief area, back
 pressure, decomposition in the separators or compressors, tube wall temperature. A relief design
 needs measured decomposition limits and kinetics and an independent review.
 

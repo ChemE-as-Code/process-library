@@ -10,6 +10,7 @@ lca/ are checked against them:
 - the monomer loop's energy closes on the flowsheet's duties;
 - the monomer, electricity, steam and hydrocarbon figures are the stated ones, and the
   benchmark's status and written reason fit them;
+- the decomposition screen's inventory, gas volumes and pressures fit each other;
 - the LCI links ethylene to ethylene-1, and the steam is an exergy co-product.
 """
 
@@ -182,6 +183,22 @@ def test_lci_links_and_steam_co_product():
     allocation = _load("lca/lca.yaml")["allocation"]
     assert allocation["method"] == "exergy" and set(allocation["coproducts"]) == {"PE", "LPS"}
     assert "exergy" in _text("lca/README.md") and "99.65 %" in _text("lca/README.md")
+
+
+def test_decomposition_screen_has_one_basis():
+    """D-009: the stated ethylene, gas volumes and temperatures give the stated ideal-gas pressures."""
+    design = _text("DESIGN.md")
+    assert "5.28 t of ethylene in 10.48 m3 and 0.91 t of melt in 0.98 m3" in design
+    assert "neither a lower nor an upper bound" in design
+    tube = 11.46
+    assert 10.48 + 0.98 == pytest.approx(tube, abs=0.01)
+    n = 5276 / 28.054  # kmol of ethylene
+    for share, celsius, row in ((1.0, 1478, (239, 261, 293)), (0.875, 1412, (259, 283, 322))):
+        carbon = n * (2 - share) * 12.011 / 2000  # m3
+        for volume, stated in zip((tube, 10.48, 10.48 - carbon), row):
+            pressure = n * (2 - share) * 8.314462618 * (celsius + 273.15) / volume / 1000  # MPa
+            assert pressure == pytest.approx(stated, rel=5e-3)
+            assert f"{stated} / " in design
 
 
 def test_registered_and_honest():
