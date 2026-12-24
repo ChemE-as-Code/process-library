@@ -9,8 +9,9 @@ What core cannot do for this plant, and this script does:
   stoichiometry (D-004, D-005); the mother-liquor recycle of the salt filter F-201 is a tear,
   solved by direct substitution and printed with its closure;
 - the energy of the generator and of the coolers (D-007);
-- the ClO2 partial pressure along the gas line against the decomposition limit and against the
-  equilibrium over the 10 g/kg product (D-006), with the stages of the absorber.
+- the ClO2 partial pressure along the gas line against the screening value for decomposition and
+  against the equilibrium over the 10 g/kg product (D-006), with the stages of the absorber;
+- what happens to it when the gas is cooled too far and loses its water vapour (D-011).
 
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file). A failed check exits non-zero.
@@ -56,7 +57,9 @@ WASH_EFFICIENCY = 0.90  # share of the liquor's solutes displaced from the cake'
 T_GEN, P_GEN = 347.15, 18.0  # 74 C at 135 mmHg (US 4,081,520 A run 3) (D-004)
 T_COND, P_COND = 303.15, 16.5  # E-301 outlet 30 C (US 4,473,540 A); pressure ASSUMED (D-006)
 P_CLO2_COND = 8.5  # kPa, target ClO2 partial pressure behind E-301, set by the air bleed (D-006)
-P_LIMIT = 10.13  # kPa = 76 mmHg (US 6,436,345 B1: explosively unstable above it) (D-006)
+P_LIMIT = 10.13  # kPa = 76 mmHg (US 6,436,345 B1: explosively unstable above it); a screening value (D-011)
+Y_LIMIT_AIR = 0.10  # volume fraction in air (the same sentence); applied near atmospheric pressure only (D-011)
+T_CW = 298.15  # K, cooling water supply of the design basis (ASSUMED, D-007)
 P_LIMIT_2 = 12.0  # kPa = 90 mmHg (US 4,465,658 A: kept below) (D-006)
 T_ABS_WATER = 278.15  # K, chilled absorption water (US 4,473,540 A: preferably 3 to 10 C) (D-006)
 T_FRESH = 288.15  # K, process water (kraft-pulp-1 S19)
@@ -151,6 +154,26 @@ def psat_water(t: float) -> float:
     from thermo import VaporPressure
 
     return VaporPressure(CASRN="7732-18-5")(t) / 1000.0
+
+
+def cooled_gas(y_dry: float, t: float, p: float = P_COND) -> float:
+    """kPa, ClO2 partial pressure of the gas at t and total pressure p: y_dry is its mole fraction in
+    the water-free gas, which stays saturated with water. Total pressure is held; ClO2 dissolved in
+    the condensate is ignored, which makes the value high (D-011)."""
+    return y_dry * (p - psat_water(t))
+
+
+def crossing_temperature(y_dry: float, limit: float) -> float | None:
+    """K, where cooling at P_COND brings the ClO2 to the limit; None if even the dry gas is below it."""
+    if y_dry * P_COND <= limit:
+        return None
+    lo, hi = 273.16, 340.0
+    if cooled_gas(y_dry, lo) <= limit:
+        return lo
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if cooled_gas(y_dry, mid) > limit else (lo, mid)
+    return hi
 
 
 def hvap_water(t: float) -> float:
@@ -312,6 +335,14 @@ def main() -> int:
             break
     p_disch = P_DISCH * (tail_clo2 / MW["ClO2"]) / n19
 
+    # ---- loss of dilution (D-011)
+    y_dry = n_clo2 / n_dry
+    t_cross = crossing_temperature(y_dry, P_LIMIT)
+    p_max = P_LIMIT / y_dry + psat_water(T_COND)  # kPa(a), total pressure that reaches the limit at 30 C
+    p_no_air = n_clo2 / (n_clo2 + n_other) * (P_COND - psat_water(T_COND))
+    air_dry_safe = (n_clo2 * P_COND / P_LIMIT - n_clo2 - n_other) * total(s8) / n_air  # kg/h, dry gas at the limit
+    y_vent = kmol(s22)["ClO2"] / total(kmol(s22))
+
     streams = {"S1": (s1, T_AMB, 101.325), "S2": (s2, T_FRESH, P_PRODUCT), "S3": (s3, T_SOLUTION, 101.325),
                "S4": (s4, T_AMB, P_PRODUCT), "S5": (s5, T_FRESH, P_PRODUCT), "S6": (s6, T_AMB, P_PRODUCT),
                "S7": (s7, T_AMB, P_PRODUCT), "S8": (s8, T_AMB, 101.325), "S9": (s9, T_GEN, P_GEN),
@@ -352,8 +383,12 @@ def main() -> int:
     print(f"generator duty {q_gen:.1f} kW (net {q_net:.1f}), of which evaporation {q_evap:.1f}; T-101 {q_t101:.1f} kW; circulation {circ * 3600 / LIQUOR_DENSITY:.0f} m3/h")
     print("duties kW: " + ", ".join(f"{a} {v:.2f}" for a, v in duties.items()))
     print("ClO2 partial pressure, kPa:")
-    print(f"  generator {p_gen:.2f}; behind E-301 {P_CLO2_COND:.2f}; K-301 discharge {p_disch:.2f}; limits {P_LIMIT:.2f} (76 mmHg) and {P_LIMIT_2:.1f} (90 mmHg)")
+    print(f"  generator {p_gen:.2f}; behind E-301 {P_CLO2_COND:.2f}; K-301 discharge {p_disch:.2f}; screening values {P_LIMIT:.2f} (76 mmHg) and {P_LIMIT_2:.1f} (90 mmHg)")
     print(f"  equilibrium over the product at {t_prod - 273.15:.1f} C: {p_star:.2f}, driving force at the absorber's foot {P_CLO2_COND - p_star:.2f}; {stages} equilibrium stages")
+    print("loss of dilution behind E-301 (total pressure held, D-011):")
+    print("  " + "; ".join(f"{t - 273.15:.1f} C {cooled_gas(y_dry, t):.2f} kPa ({cooled_gas(y_dry, t) / P_COND:.1%} by volume)" for t in (T_COND, T_CW, 288.15, t_prod, T_ABS_WATER)) + f"; dry {y_dry * P_COND:.2f} kPa ({y_dry:.1%})")
+    print(f"  {P_LIMIT:.2f} kPa is reached " + (f"on cooling to {t_cross - 273.15:.1f} C" if t_cross else "at no temperature") + f", or at 30 C at {p_max:.2f} kPa(a) total; without the air bleed {p_no_air:.2f} kPa at 30 C")
+    print(f"  an air bleed of {per(air_dry_safe):.3f} kg/kg would keep even the dry gas at the limit, with {P_LIMIT * (1 - psat_water(T_COND) / P_COND):.2f} kPa at 30 C")
     print("checks:")
     check(f"overall mass balance ({gross_in:.4f} in, {gross_out:.4f} out)", abs(gross_in - gross_out) < 1e-6 * gross_in)
     ein, eout = atoms(add(s3, s6, s7, s8, s12)), atoms(add(s9, s10))
@@ -362,7 +397,9 @@ def main() -> int:
     check("liquor closes over R-201: " + ", ".join(f"{c} {v:.1e}" for c, v in liquor_err.items()), max(abs(v) for v in liquor_err.values()) < 1e-6)
     check("chlorate use at or above stoichiometric", chl / CLO2 >= MW["NaClO3"] / MW["ClO2"])
     check("no negative extent, air bleed or unreacted methanol", min(*x.values(), n_air, meoh_left) > 0)
-    check("ClO2 partial pressure below 76 mmHg everywhere", max(p_gen, P_CLO2_COND, p_disch) < P_LIMIT)
+    check("ClO2 partial pressure below 76 mmHg at the design points (no safety margin, D-011)", max(p_gen, P_CLO2_COND, p_disch) < P_LIMIT)
+    check("ClO2 below 10 % by volume where the gas is near atmospheric pressure (K-301 discharge, vent)", max(p_disch / P_DISCH, y_vent) < Y_LIMIT_AIR)
+    check("E-301 cannot cool the gas to 76 mmHg of ClO2 with cooling water at its design supply temperature", cooled_gas(y_dry, T_CW) < P_LIMIT)
     check("ClO2 partial pressure at the absorber's foot above equilibrium", p_star < P_CLO2_COND)
 
     out = os.environ.get("BALANCE_OUTPUT")

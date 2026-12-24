@@ -2,13 +2,17 @@
 
 - the generator's Na, Cl, S, C, H and O balance on the flowsheet's own streams;
 - chlorate use is above the stoichiometric floor and matches the stated efficiency;
-- the ClO2 partial pressure along the gas line stays below the 76 mmHg limit (DESIGN.md D-006);
+- the ClO2 partial pressure at the design points stays below the 76 mmHg screening value (DESIGN.md
+  D-006), and the 10 vol% in air holds where the gas is near atmospheric pressure (D-011);
+- excessive cooling takes the gas past the screening value, and the hazard register covers it with a
+  low-temperature trip (D-011);
 - the product has the strength and flow of kraft-pulp-1's chlorine dioxide feed, which links it;
 - chlorate, methanol and acid link their library producers at the strength of those products.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -17,6 +21,7 @@ import yaml
 KIT = Path(__file__).resolve().parents[1]
 PROC = KIT / "processes" / "chlorine-dioxide-1"
 LIMIT = 10.13  # kPa, 76 mmHg
+LIMIT_IN_AIR = 0.10  # volume fraction, near atmospheric pressure only
 
 
 def _load(path: Path):
@@ -73,16 +78,73 @@ def test_chlorate_use_matches_the_stated_efficiency():
     assert 0.02 < _mass(streams["S9"])["Cl2"] / clo2 < 0.03
 
 
-def test_clo2_partial_pressure_stays_below_the_decomposition_limit():
+def _psat_water(t: float) -> float:
+    """kPa, Buck's equation."""
+    c = t - 273.15
+    return 0.61121 * math.exp((18.678 - c / 234.5) * c / (257.14 + c))
+
+
+def _cooled_gas(t: float) -> float:
+    """kPa of ClO2 behind E-301 (S14) if its gas is at t: total pressure held, water at saturation,
+    methanol and formic acid condensed."""
+    mw, s = _molar_masses(), _streams(PROC)["S14"]
+    n = {c: m / mw[c] for c, m in _mass(s).items()}
+    dry = sum(v for c, v in n.items() if c not in ("H2O", "CH3OH", "HCOOH"))
+    p = s["pressure"]["value"]
+    assert n["H2O"] / (n["H2O"] + dry) > _psat_water(t) / p  # enough water to saturate the gas
+    return (p - _psat_water(t)) * n["ClO2"] / dry
+
+
+def _hazard_row(start: str) -> list[str]:
+    text = (PROC / "safety" / "hazards.md").read_text(encoding="utf-8")
+    rows = [line for line in text.splitlines() if line.startswith(f"| {start}")]
+    assert len(rows) == 1, start
+    return [cell.strip() for cell in rows[0].strip("|").split("|")]
+
+
+def test_excessive_cooling_removes_the_water_vapour_that_dilutes_the_clo2():
+    streams = _streams(PROC)
+    design, water = streams["S14"]["temperature"]["value"], streams["S17"]["temperature"]["value"]
+    flow = _load(PROC / "process" / "flowsheet.yaml")
+    supply = next(p for p in flow["products"] if p["id"] == "CW")["utility"]["supply_temperature"]["value"]
+    # colder is richer; the design's own cooling water cannot reach the screening value
+    assert _cooled_gas(design + 5) < _cooled_gas(design) < _cooled_gas(supply) < LIMIT
+    # the absorption water can: the design point is not an upper bound
+    assert _cooled_gas(water) > LIMIT
+    cold, warm = water, design
+    for _ in range(50):
+        mid = (cold + warm) / 2
+        cold, warm = (mid, warm) if _cooled_gas(mid) > LIMIT else (cold, mid)
+    crossing = f"{warm - 273.15:.1f} °C"
+    _, effect, safeguard = _hazard_row("Excessive cooling in E-301")
+    assert f"10.13 at {crossing}" in effect
+    assert f"trip on low gas temperature behind E-301, set above {crossing}" in safeguard
+    assert "cooling water to E-301 shut" in safeguard
+    # the opposite trip must not be credited for it
+    assert "no protection against excessive cooling" in _hazard_row("High gas temperature")[2]
+
+
+def test_volumetric_criterion_is_applied_near_atmospheric_pressure_only():
+    mw, streams = _molar_masses(), _streams(PROC)
+    for sid in ("S20", "S22"):
+        n = {c: m / mw[c] for c, m in _mass(streams[sid]).items()}
+        assert streams[sid]["pressure"]["value"] > 100
+        assert n["ClO2"] / sum(n.values()) < LIMIT_IN_AIR, sid
+    # under vacuum it is exceeded, so the register must say so and claim no margin
+    s = streams["S14"]
+    share = _cooled_gas(s["temperature"]["value"]) / s["pressure"]["value"]
+    assert share > LIMIT_IN_AIR
+    hazard = _hazard_row("Chlorine dioxide gas")[1]
+    assert f"{share:.0%}".replace("%", " vol%") in hazard and "No safety margin is claimed" in hazard
+
+
+def test_clo2_partial_pressure_at_the_design_points_is_below_the_screening_value():
     mw, streams = _molar_masses(), _streams(PROC)
     for sid in ("S9", "S19", "S20", "S22"):
         n = {c: m / mw[c] for c, m in _mass(streams[sid]).items()}
         assert streams[sid]["pressure"]["value"] * n["ClO2"] / sum(n.values()) < LIMIT, sid
-    # behind the cooler all condensables but water at its vapour pressure (4.25 kPa at 303 K) are liquid
-    s = streams["S14"]
-    n = {c: m / mw[c] for c, m in _mass(s).items() if c not in ("H2O", "CH3OH", "HCOOH")}
-    p = (s["pressure"]["value"] - 4.247) * n["ClO2"] / sum(n.values())
-    assert abs(p - 8.5) < 0.05
+    # behind the cooler all condensables but water at its vapour pressure are liquid
+    assert abs(_cooled_gas(streams["S14"]["temperature"]["value"]) - 8.5) < 0.05
 
 
 def test_product_is_kraft_pulps_chlorine_dioxide_water():

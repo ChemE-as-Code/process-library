@@ -42,8 +42,8 @@ the salt, all in one vessel (D-001).
 **Purpose.** Turn the gas into a cold, dilute solution before it can decompose.
 
 **Normal operation.**
-1. E-301 condenses most of the steam. Behind it the chlorine dioxide is at its highest partial
-   pressure (D-006).
+1. E-301 condenses most of the steam and cools the gas to 30 °C, not lower: the water vapour left
+   still dilutes the chlorine dioxide, and colder gas is richer in it (D-011).
 2. Condensate and gas enter C-301, where chilled water absorbs the chlorine dioxide with the
    chlorine, the formic acid and the unreacted methanol.
 3. K-301 holds the vacuum. C-302 washes its discharge with fresh chilled water, which then runs to

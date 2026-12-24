@@ -15,8 +15,9 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-> **Hazard.** Chlorine dioxide gas decomposes explosively above about 10 kPa partial pressure, and
-> sodium chlorate forms explosive mixtures with organic matter. `safety/hazards.md` lists what a
+> **Hazard.** Chlorine dioxide gas can decompose explosively. The design point lies below a published
+> screening value (10.1 kPa partial pressure), but no safety margin is claimed, and cooling the gas
+> too far takes it past that value (`DESIGN.md` D-011). Sodium chlorate forms explosive mixtures with organic matter. `safety/hazards.md` lists what a
 > design has to answer; none of it is designed here.
 
 Chlorine dioxide water for pulp bleaching, 10 t/d of ClO2 at 10 g/kg, concept stage. Sodium

@@ -15,10 +15,13 @@ Library issue ChemE-as-Code/process-library#1567.
 | SRC-3 | US 4,473,540 A (14 t/d generator) | full text | feed strengths, gas cooling to 30 °C, absorption water 10 °C, efficiency 98 to above 99 % |
 | SRC-4 | US 4,465,658 A (15 t/d generator) | full text | efficiency about 96 %, chlorine in the solution, 90 mmHg partial pressure limit |
 | SRC-5 | US 4,770,868 A | full text | reaction equations, methanol lost, CO2 to formic acid ratio, salt and chlorine made |
-| SRC-6 | US 6,436,345 B1 | the passage on hazards | 76 mmHg decomposition limit |
+| SRC-6 | US 6,436,345 B1 | the passage on hazards | decomposition above 10 vol% in air or above 76 mmHg partial pressure; it states neither total pressure nor temperature (D-011) |
 | SRC-7 | Nouryon, "Chlorine dioxide technologies" brochure and SVP fact sheet (vendor, public web pages, read 2026-12-23) | full | cross-check of the consumptions; titanium generator |
 | SRC-8 | Sander (2023), Compilation of Henry's law constants, doi:10.5194/acp-23-10901-2023, ClO2 entry of henrys-law.org (Burkholder et al. 2019) | the entry | solubility of ClO2 |
 | SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 packages | - | formation enthalpies, water vapour pressure and latent heat |
+| SRC-10 | TAPPI (1999), Technical Information Paper "Chlorine Dioxide (ClO2) Safe Storage and Handling", copy on paptac.ca, read 2026-12-24 | the passages on decomposition, dilution and interlocks | what vacuum plants run at behind the condenser; response to a decomposition (D-011) |
+| SRC-11 | Alp and Boughner (2005), Risk Assessment for Chlorine Dioxide Systems, PSLM 2005, copy on cheminst.ca, read 2026-12-24 | the section on inherent hazards | other limits: about 10 % in air, about 120 mmHg (D-011) |
+| SRC-12 | US 5,006,326 A | the passage on the explosive limit | the volumetric limit rises under vacuum (D-011) |
 | - | Ullmann's Encyclopedia, Chlorine Oxides and Chlorine Oxygen Acids, doi:10.1002/14356007.a06_483.pub3 | named by the issue as a pointer | no number of it is used here |
 
 ## D-001 Route and boundary: methanol, vacuum, sesquisulfate (2026-12-23)
@@ -102,8 +105,9 @@ and 0.04 kg of methanol to the bleach plant.
 
 ## D-006 Gas line: partial pressure, absorption and vent (2026-12-23)
 
-**Limit.** ClO2 gas decomposes explosively above a partial pressure of 76 mmHg (10.1 kPa) by
-SRC-6; SRC-4 keeps it below 90 mmHg (12 kPa). The lower value is the design limit.
+**Screening value.** 76 mmHg (10.13 kPa) of ClO2 partial pressure, from SRC-6; SRC-4 keeps it below
+90 mmHg (12 kPa). The lower value is taken. D-011 says why a partial pressure is used, what the
+volumetric criterion of SRC-6 means here, and why the distance to the value is not a safety margin.
 
 | Place | ClO2 partial pressure, kPa |
 |---|---|
@@ -111,15 +115,15 @@ SRC-6; SRC-4 keeps it below 90 mmHg (12 kPa). The lower value is the design limi
 | Behind the gas cooler E-301 (16.5 kPa(a), 30 °C) | 8.50 |
 | Vacuum pump discharge (105 kPa(a)) | 1.17 |
 | Equilibrium over the product (10 g/kg, 7.6 °C) | 7.17 |
-| Limit | 10.13 |
+| Screening value | 10.13 |
 
 **Decision.** An air bleed of 0.15 kg per kg ClO2 into R-201 sets 8.5 kPa behind E-301, the highest
-point of the line. The window is narrow from both sides: below 7.2 kPa the gas could not make
-10 g/kg water, above 10.1 kPa it is unstable. This is why the absorption water is chilled to 5 °C
-(SRC-3: preferably 3 to 10 °C). The margin to the limit is 16 %, so the ratio of air to ClO2 and
-the outlet temperature of E-301 need trips (`safety/hazards.md`). The value ignores the ClO2
-dissolved in E-301's condensate and counts all methanol and formic acid as condensed; both make it
-high.
+of the design points above, not an upper bound: colder gas is richer in ClO2 (D-011). The window is
+narrow from both sides: below 7.2 kPa the gas could not make 10 g/kg water, above 10.1 kPa it is
+past the screening value. This is why the absorption water is chilled to 5 °C (SRC-3: preferably 3
+to 10 °C). The air to ClO2 ratio, the total pressure and a low outlet temperature of E-301 need
+trips (`safety/hazards.md`). The value ignores the ClO2 dissolved in E-301's condensate and counts
+all methanol and formic acid as condensed; both make it high.
 
 **Absorber.** 99.5 % of the ClO2 and 90 % of the chlorine are taken up (ASSUMED); the ClO2 needs
 about five equilibrium stages with the solubility of SRC-8. The vacuum comes from a liquid-ring
@@ -192,6 +196,58 @@ the vacuum pump in another, with roads on all four sides. The plot, positions, s
 the outline dimensions in the equipment list are all ASSUMED: they show an arrangement and size
 nothing. No 3D model is built.
 
+## D-011 Decomposition criterion under vacuum, and loss of dilution by cooling (2026-12-24)
+
+**The two criteria of SRC-6.** It calls ClO2 gas explosively unstable above 10 vol% in air *or*
+above 76 mmHg partial pressure. At one atmosphere they are the same number (10 % of 760 mmHg). Under
+vacuum they part: behind E-301 the gas holds 8.5 kPa in 16.5 kPa(a), 52 vol% of ClO2. Read
+literally at that point, the volumetric criterion is exceeded by a factor of five.
+
+**Decision.** The 10 vol% is applied only where the gas is near atmospheric pressure (discharge of
+K-301, 1.1 %; vent), and met there. In the vacuum section the partial pressure is the screening
+measure. Reasons:
+- The volumetric figure is stated for air, and its other half shows an atmospheric basis. SRC-10
+  converts in the same way for atmospheric generators (12 %, 91 mmHg).
+- SRC-10 gives the same 10 % in air and still reports 40 to 50 vol% between condenser and absorber
+  of vacuum plants. A volumetric limit of 10 % cannot hold there.
+- SRC-4 sets its limit as a partial pressure for generators at 60 to 400 mmHg total pressure.
+- SRC-12 says that the explosive limit rises in a vacuum, without a number.
+
+**What this does not show.** No source read gives a measured limit at 16.5 kPa(a), 30 °C and this
+mixture of ClO2, air, CO2 and water vapour. The sources disagree on the partial pressure too: 76
+(SRC-6), 90 (SRC-4), about 120 mmHg (SRC-11); SRC-10 expects decompositions, mostly mild, also
+below 100 mmHg. The design's 52 vol% lies just above the range of SRC-10. **So no safety margin is
+claimed.** 8.5 kPa is 16 % below a screening value, which is arithmetic and not evidence that the gas
+cannot decompose; explosion relief is needed in any case. A measured limit is open (I-07).
+
+**Colder gas is richer gas.** Water vapour is a quarter of the gas behind E-301 (4.2 of 16.5 kPa).
+Cooling condenses it, and at held total pressure the ClO2 takes its place: p = 0.694 (P - p_water).
+
+| Gas temperature at 16.5 kPa(a), °C | ClO2, kPa | ClO2, vol% |
+|---|---|---|
+| 30 (design) | 8.50 | 52 |
+| 25 (cooling water supply, ASSUMED) | 9.25 | 56 |
+| 16.7 | 10.13 | 61 |
+| 7.6 (product) | 10.72 | 65 |
+| 5 (absorption water) | 10.84 | 66 |
+| all water lost | 11.45 | 69 |
+
+- E-301 passes the screening value below 16.7 °C. Cooling water at the 25 °C of the design basis
+  cannot do it; winter water below 16.7 °C can, above all at low load.
+- **C-301 can do it in normal operation.** Its water is colder than 16.7 °C, so at the foot of the
+  column condensation (more ClO2 in the gas) competes with absorption (less). The table is the
+  bound without absorption; the equilibrium stages of D-006 do not resolve this zone (I-08).
+- The same value is reached at 30 °C if the total pressure rises to 18.9 kPa(a), and is passed
+  (11.2 kPa) if the air bleed is lost.
+- Warmer gas at the same total pressure is more dilute. A high-temperature trip therefore does not
+  protect the dilution; it answers a decomposition or an overloaded vacuum system.
+
+**Not adopted, for review.** An air bleed of 0.23 instead of 0.15 kg per kg ClO2 would keep even the
+dry gas at the screening value at 16.5 kPa(a), with 7.5 kPa (46 vol%, inside the range of SRC-10)
+at 30 °C. It would leave only 0.35 kPa of driving force at the absorber's foot, so more stages,
+and more load on K-301. It is the inherent answer to excessive cooling and should be weighed before
+the trips are designed (I-08).
+
 ## Limits
 
 - **L-1.** No electrolyte model. The generator's pressure and temperature are a measured pair of
@@ -210,3 +266,7 @@ nothing. No 3D model is built.
 - **I-04.** Variants: metathesis with acid return, hydrogen peroxide as reductant.
 - **I-05.** Remove or re-base the shared proxy `chlorine-dioxide-solution-1`.
 - **I-06.** ClO2 water storage, its vent and the decomposition loss in storage.
+- **I-07.** A measured decomposition limit for ClO2 with air, CO2 and water vapour near 16.5 kPa(a)
+  and 5 to 30 °C (D-011). Until then no safety margin can be stated.
+- **I-08.** Gas composition at the foot of C-301, where cold water dries the gas while it absorbs
+  the ClO2; and the choice between a larger air bleed and trips alone (D-011).
