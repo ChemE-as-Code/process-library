@@ -1,0 +1,47 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`. As far as the PFD requires (concept stage): tags, types and
+# services of the flowsheet's steps. The reactor's volume is the recipe's (D-003); the other sizes,
+# the design conditions and the materials are ASSUMED or open (basic engineering).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Epoxidation reactor: oil and formic acid charged and heated, hydrogen peroxide dosed at 333 K, batch cooled and settled'
+    note: '11.0 m3 of batch in 16 m3 (69 % full, D 2.57 m, cheme process recipe); jacket and internal coils together 60 m2 at U 300 W/(m2 K), ASSUMED: they remove 540 kW against a peak of 465 kW; stainless steel, passivated and free of copper, iron and alkali (peroxide); nitrogen sweep of the head space; dosing interlocked with the temperature, the cooling, the agitator, the sweep and the peroxide dosed; an emergency relief sized on calorimetry is required and open (D-003, D-005, D-009, D-011).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Wash and settling vessel: crude epoxidized oil mixed with dilute caustic soda, wash water drawn off'
+    note: '9.8 t of oil and wash per batch, about 10 m3; agitated; 3 h of settling ASSUMED, a centrifuge if the emulsion does not break (D-007).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Circulating heater of the washed oil on LP steam, 313 to 383 K
+    note: '25.8 kW year average, about 64 kW over the 5 h of drying (Q4, D-009).'
+  - id: eq_d301
+    TagName: D-301
+    type: Vessel
+    EquipmentDescription: Vacuum dryer for the washed oil, 383 K and 10 kPa(a)
+    note: 'About 57 kg of water and volatiles per batch; vacuum system with it (K-301, not drawn as a step); D-007.'
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: Condenser of the dryer's vapour on cooling water
+    note: 'At 10 kPa(a) water condenses at 319 K, so the condensate at 313 K leaves 5 K to the 308 K cooling-water return: tight (D-009).'
+  - id: eq_e303
+    TagName: E-303
+    type: HeatExchanger
+    EquipmentDescription: Product cooler on cooling water, 383 to 313 K
+    note: '25.4 kW year average (Q7); no heat recovered to E-301 (D-009).'
+  - id: eq_f301
+    TagName: F-301
+    type: Filter
+    EquipmentDescription: Polishing filter of the product
+    note: 'Takes out salts and fines; its loss and filter aid are not counted (L-6).'
+  - id: eq_t401
+    TagName: T-401
+    type: Tank
+    EquipmentDescription: 'Effluent treatment tank: acid water, wash water and condensate neutralised with caustic soda, the peroxide destroyed'
+    note: 'Fed slowly from a hold-up of the acid water (15 wt% hydrogen peroxide): the decomposition is strongly exothermic and releases oxygen (D-008, D-011); cooled, with an own air-diluted vent, never joined to a vent holding organics.'

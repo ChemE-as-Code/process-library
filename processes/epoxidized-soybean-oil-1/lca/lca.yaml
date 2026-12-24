@@ -1,0 +1,101 @@
+# Goal and scope of the epoxidized-soybean-oil-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results);
+# never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the batch
+# plant with its amount per kg of dried epoxidized soybean oil, from the flowsheet's year averages
+# of the recipe (D-003). Per batch: multiply by 7782.6 kg. The backgrounds are left unmapped here
+# (`missing:`), the library's producers are linked in lca/mappings.yaml: a gap, never zero, and no
+# values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of epoxidized soybean oil made by the solvent-free
+  semi-batch epoxidation of refined soybean oil with hydrogen peroxide and formic acid, at the
+  concept stage: which raw materials, utilities, wastes and emissions the batch plant exchanges per
+  kg of product, as the foreground for a later cradle-to-gate study. No impact results are claimed:
+  several backgrounds are not mapped yet (D-012).
+functional_unit: {product: ESBO, amount: 1, unit: kg, source: "1 kg of dried epoxidized soybean oil (oxirane oxygen 6.60 wt%, iodine value 2.2, calculated) at the plant gate to storage, stream S19 (D-002, D-010, D-012)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as benzyl-chloroformate-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Batch plant: 50 wt% hydrogen peroxide (1.388 mol per mol of C=C) dosed over 6 h into refined soybean oil and 85 wt% formic acid (0.218 mol per mol) at 333 K, performic acid formed in situ, no solvent and no mineral acid; settled, washed once with dilute caustic soda, vacuum dried; the peroxide left is destroyed in the effluent; 7.8 t per batch, 642 batches a year on a dedicated train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # raw materials
+  - key: feed:OIL
+    missing: "linked to the shared entry soybean-oil-refined (lca/mappings.yaml): refined soybean oil, cradle to gate, EXCLUDING land-use change"
+    source: "flowsheet stream S1 (D-004)"
+  - key: feed:FAC
+    missing: "linked to processes/formic-acid-1 (lca/mappings.yaml): formic acid 85 wt%, per kg of solution"
+    source: "flowsheet stream S2 (D-005)"
+  - key: feed:HPF
+    missing: "linked to processes/hydrogen-peroxide-1 (lca/mappings.yaml): hydrogen peroxide 50 wt%, per kg of solution"
+    source: "flowsheet stream S5 (D-005)"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt% from membrane chlor-alkali electrolysis, per kg of solution"
+    source: "flowsheet streams S10 and S20 (D-007, D-008)"
+  - key: feed:PW
+    missing: "not mapped yet (D-012); connect to: process water from the site water treatment"
+    source: "flowsheet stream S11 (D-007)"
+  # utilities
+  - key: feed:POWER
+    missing: "not mapped yet (D-012); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P4 (agitators, pumps, vacuum pump), D-009"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 350 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (charge heating), Q4 (washed oil) and Q5 (drying), D-009"
+  - key: product:CW
+    missing: "not mapped yet (D-012); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2 (epoxidation), Q3, Q6, Q7 and Q8, D-009"
+  # wastes and emissions
+  - key: product:WW
+    treatment: {kind: waste, route: "site biological wastewater treatment: sodium formate and a little dispersed oil, after neutralisation and destruction of the peroxide in T-401"}
+    missing: "not mapped yet (D-012); connect to: treatment of an industrial effluent with 4.7 wt% sodium formate and 0.6 wt% dispersed oil in a wastewater treatment plant (e.g. processes/utility-wwtp), per kg; its load is far above a municipal influent"
+    source: "flowsheet stream S26 (D-008)"
+  - key: product:VENT1
+    emission: true
+    source: "flowsheet stream S7: CO2 of the decomposed performic acid and O2 of the decomposed peroxide, in the nitrogen sweep of R-101 to air (D-005)"
+  - key: product:VENT2
+    emission: true
+    source: "flowsheet stream S25: O2 of the destroyed peroxide and CO2 of the last performic acid, from T-401 to air (D-008)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: unspecified}, source: "decomposition of performic acid, whose carbon is formic-acid-1's (made from methanol and CO): fossil (D-012)"}
+  - {key: emission:O2, free: true, source: "oxygen of the decomposed hydrogen peroxide, to air: no burden"}
+  - {key: emission:UOIL, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:EOIL, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:HYFO, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:HP, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:FA, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:PFA, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:H2O, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero); the vent's own water vapour is not counted (D-008)", source: "the vent S25, flowsheet"}
+  - {key: emission:NAOH, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+  - {key: emission:NAFO, missing: "not a flow: 0 kg in the vent S25, whose stream template lists every component of the plant (declared zero)", source: "the vent S25, flowsheet"}
+# What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core
+# ADR 0053), converted with the recipe's batches per year (process/recipe.yaml).
+consumables:
+  - id: nitrogen
+    title: Nitrogen for inerting R-101 and sweeping its head space
+    unit: kg
+    per_batch: 185.0
+    source: "148 Nm3 per batch (3 volumes of the 16 m3 R-101 before the charge, then a sweep of 10 Nm3/h over 10 h) x 1.2506 kg/Nm3, ASSUMED (D-012)"
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit"
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_time 7920 h/a (ASSUMED, the recipe's hours); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: reactor-vapour, method: storage-tank, equipment: [R-101], reason: "The formic acid, performic acid and water vapour the nitrogen sweep carries from R-101 at 333 K are not in the balance (the vent S7 is dry CO2 and O2); a scrubbed stack is assumed, not sized (D-011)."}
+  - {id: vacuum-exhaust, method: storage-tank, equipment: [D-301, V-201], reason: "The exhaust of the dryer's vacuum pump past E-302 (air in-leakage, water, traces of formic acid) and the breathing of the wash vessel are not estimated: no P&ID yet (D-007)."}
+  - {id: effluent-vapour, method: storage-tank, equipment: [T-401], reason: "The water vapour and organic traces the released oxygen carries from T-401 at 313 K are not estimated (D-008)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemical site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1475, unreviewed"
