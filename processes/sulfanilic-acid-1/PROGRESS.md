@@ -1,0 +1,7 @@
+# Progress
+
+Newest first. One line per change: date, sheet or file, what, why.
+
+| date | where | what | why |
+|---|---|---|---|
+| 2026-12-24 | Process and LCA | Added continuous baking concept for #1466 | Review kinetics, separations, utilities and emissions before sizing. |

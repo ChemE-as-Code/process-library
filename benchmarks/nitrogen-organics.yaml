@@ -465,6 +465,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
 
+  sulfanilic-aniline:
+    title: Gross aniline per kg of dry sulfanilic acid
+    unit: kg/kg
+    no_open_reference: "DE4038285A1 describes baking variants but gives no verified plant range for fresh aniline including recovery losses in this train."
+  sulfanilic-acid-solution:
+    title: Combined 98.5 wt% sulfuric acid per kg of dry sulfanilic acid
+    unit: kg/kg
+    no_open_reference: "No plant range established from DE4038285A1 for baking plus re-acidification at this concentration."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -635,3 +644,9 @@ datasets:
         reference: us7227029-yield-after-distillation
         out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
       nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}
+  - process: sulfanilic-acid-1
+    dataset: sulfanilic-acid-by-continuous-dry-baking
+    conditions: {technology: continuous tunnel oven and sodium salt purification, basis: assumed steady state}
+    kpis:
+      sulfanilic-aniline: {expression: feed:ANI / product:ACID, per: product:ACID}
+      sulfanilic-acid-solution: {expression: feed:HSA / product:ACID, per: product:ACID}
