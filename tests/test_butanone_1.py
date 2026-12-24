@@ -138,16 +138,38 @@ def test_the_dehydrogenation_is_below_equilibrium(streams, comps):
     assert (out["MEK"] - fed["MEK"]) / converted == pytest.approx(0.97, abs=1e-4)
 
 
+def test_the_water_stripper_and_its_recycle(sheet, streams, comps):
+    """D-013: C-204's overhead goes back to the decanter by a pump, closes the balance and has its own utilities."""
+    feed, over, water = (_kmol(streams[s], comps) for s in ("S46", "S47", "S40"))
+    for c in ("MEK", "H2O"):
+        assert feed[c] == pytest.approx(over[c] + water[c], rel=1e-4), c
+        # around the dewatering column, decanter and stripper the recycle cancels
+        out = sum(_kmol(streams[s], comps).get(c, 0.0) for s in ("S37", "S40", "S41"))
+        assert out == pytest.approx(_kmol(streams["S39"], comps)[c], rel=1e-4), c
+    y = over["MEK"] / sum(over.values())
+    assert y < 0.640  # the vapour over two liquid layers, the richest a stripper gives (check_columns.py)
+    assert _w(streams["S40"], comps, "MEK") == pytest.approx(0.00117, abs=2e-5)
+    # liquid, delivered above the decanter's pressure (its vent S37)
+    assert streams["S47"]["phase"]["value"] == "liquid"
+    assert streams["S47"]["pressure"]["value"] > streams["S37"]["pressure"]["value"]
+    ends = {s["id"]: (s["from"], s["to"]) for s in sheet["streams"]}
+    assert ends["S47"] == ("C204.ovh", "C201.ret")
+    assert (ends["Q24"], ends["Q25"], ends["P7"]) == (("LPS.c204", "C204.stm"), ("C204.cw", "CW.e210"), ("POWER.p202", "C204.pw"))
+    assert _duty(streams, "Q24") > _duty(streams, "Q25") > 0
+    tags = {e["TagName"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    assert {"C-204", "E-210", "V-203", "P-202", "V-202"} <= tags
+
+
 def test_specific_consumptions_as_stated(streams):
     p = streams["S44"]["flow"]["value"]
     stated = {
         "0.816 kg": streams["S1"]["flow"]["value"] / p,
         "0.266 kg": streams["S5"]["flow"]["value"] / p,
         "0.387 kWh": _duty(streams, "Q4", "Q22") / p,
-        "0.881 kWh": _duty(streams, "Q9", "Q17", "Q19") / p,
-        "0.123 kWh": _duty(streams, "P1", "P2", "P3", "P4", "P5", "P6", "P8", "P9") / p,
+        "0.881 kWh": _duty(streams, "Q9", "Q17", "Q19", "Q24") / p,
+        "0.123 kWh": _duty(streams, "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9") / p,
         "0.308 kWh": streams["S60"]["flow"]["value"] * 13.897 / p,
-        "1.405 kWh": _duty(streams, "Q1", "Q3", "Q5", "Q6", "Q7", "Q14", "Q18", "Q20", "Q21", "Q23") / p,
+        "1.405 kWh": _duty(streams, "Q1", "Q3", "Q5", "Q6", "Q7", "Q14", "Q18", "Q20", "Q21", "Q23", "Q25") / p,
     }
     for text, value in stated.items():
         number = text.split()[0]

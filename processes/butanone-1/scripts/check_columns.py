@@ -1,4 +1,4 @@
-# check-script: DESIGN.md D-009 (reflux above minimum and theoretical stages of C-101, C-201, C-202, C-203)
+# check-script: DESIGN.md D-009, D-013 (reflux or boil-up above minimum and theoretical stages of C-101, C-201 to C-204; C-204's recycle)
 """Is the reflux behind every column duty above the minimum, and how many stages does it need?
 
 The reflux (or overhead vapour) is worked back from the condenser duties of process/flowsheet.yaml,
@@ -9,7 +9,14 @@ overflow at one pressure, stepped stage by stage (McCabe-Thiele):
 - C-201: water / organics, modified UNIFAC (Dortmund) at 400 kPa(a); the reflux is the ketone-rich
   layer of the decanter; the feed's own organics below the feed, butanone above it;
 - C-202: butanone (with water) / 2-butanol (with ether and ketones) at 125 kPa(a);
-- C-203: 2-butanol / di-sec-butyl ether (with the C8 ketones) at 510 kPa(a).
+- C-203: 2-butanol / di-sec-butyl ether (with the C8 ketones) at 510 kPa(a);
+- C-204: butanone / water at 110 kPa(a), stage by stage with an energy balance on every stage (not
+  constant molar overflow: the feed is cold). The column has no reflux of its overhead: its
+  liquid is the cold water-rich layer on the top tray. The least external reflux is therefore
+  computed, to show that it is zero, and the boil-up is what has to exceed a minimum.
+
+For C-204 the recycle is checked too: the streams S46, S47 and S40 against the equilibrium of the
+decanter and the script's stripper, and the pump from the atmospheric drum to the decanter.
 
 The minimum is the largest of (xD - y*)/(y* - x) between the feed's liquid and the distillate, so
 that a tangent pinch counts. The butanone / water and 2-butanol / ether azeotropes the sequence
@@ -28,6 +35,7 @@ import balance as b
 import numpy as np
 
 MAX_STAGES = 150
+C204_STAGES = 8  # theoretical, reboiler included, ASSUMED specification (D-013)
 
 
 def curve(points: list[tuple[float, float]]):
@@ -65,9 +73,94 @@ def steps(xstar, x_d: float, x_b: float, z: float, q: float, r: float) -> tuple[
     return MAX_STAGES + 1, feed
 
 
-def report(name: str, r: float, r_min: float, n: int, feed: int, extra: str = "") -> bool:
+def report(name: str, r: float, r_min: float, n: int, feed: int, extra: str = "", what: str = "reflux") -> bool:
     ok = r > r_min and n <= MAX_STAGES
-    print(f"{name}: reflux {r:.3f}, minimum {r_min:.3f}, ratio {r / r_min:.2f}; {n} theoretical stages, feed on {feed}{extra} -> {'ok' if ok else 'FAILS'}")
+    print(f"{name}: {what} {r:.3f}, minimum {r_min:.3f}, ratio {r / r_min:.2f}; {n} theoretical stages, feed on {feed}{extra} -> {'ok' if ok else 'FAILS'}")
+    return ok
+
+
+def strip_steps(w: float, x_b: float, y_d: float, reb: float) -> int:
+    """Theoretical stages of C-204 (the reboiler is one) from the bottoms x_b until the vapour
+    holds y_d, at the reboiler duty reb in kW: the vapour rising from each stage and the liquid
+    falling to it follow from the butanone and energy balances around the section below."""
+    y, t_b = b.y_strip(x_b)
+    t, xs = t_b, [x_b]
+    h_b = b.h_liq(b.mix(w, x_b), t_b)
+    lat = b.hvap("H2O", t_b) / 3600.0
+    while y < y_d and len(xs) < MAX_STAGES:
+        def x_above(v):
+            return (v * y + w * x_b) / (v + w)
+
+        def f(v):
+            x = x_above(v)
+            return b.h_liq(b.mix(v + w, x), b.y_strip(x)[1]) + reb - b.h_vap(b.mix(v, y), t) - h_b
+
+        lo, hi = 0.05 * reb / lat, 3.0 * reb / lat
+        if f(lo) * f(hi) > 0:
+            raise RuntimeError("C-204: no vapour flow closes the energy balance of a stage")
+        x = x_above(b.brentq(f, lo, hi, xtol=1e-10))
+        if x <= xs[-1] * (1 + 1e-6):  # pinched
+            return MAX_STAGES + 1
+        xs.append(x)
+        y, t = b.y_strip(x)
+    return len(xs) if y >= y_d else MAX_STAGES + 1
+
+
+def check_stripper(n: dict, temp: dict, pres: dict, duty: dict) -> list[bool]:
+    ok = []
+    feed, over, water = (sum(n[s].values()) for s in ("S46", "S47", "S40"))
+    x_f, y_d, x_b = (n[s]["MEK"] / sum(n[s].values()) for s in ("S46", "S47", "S40"))
+    # the least external reflux: below zero when the vapour over the feed is richer than the overhead
+    y_f = b.y_strip(x_f)[0]
+    r_min = (y_d - y_f) / (y_f - x_f)
+    print(f"C-204: vapour over the feed {y_f:.3f}, overhead {y_d:.3f} mol butanone per mol: least external reflux "
+          f"{max(r_min, 0.0):.3f}, none is used ({'ok' if r_min <= 0 else 'FAILS'})")
+    ok.append(r_min <= 0)
+    q_min, pinch, y_max = b.strip_minimum(n["S40"])
+    q = duty["Q24"]
+    k = strip_steps(water, x_b, y_d, q)
+    lat = b.hvap("H2O", b.y_strip(x_b)[1]) / 3600.0
+    ok.append(report("C-204 (kmol per kmol of stripped water)", q / lat / water, q_min / lat / water, k, 1,
+                     f"; overhead {y_d:.3f} of at most {y_max:.3f} mol butanone per mol, pinch at {pinch / lat / water:.3f}", "boil-up"))
+    # the pinch independently: at a duty just under it the stepping must stall below the two-liquid point
+    stall = strip_steps(water, x_b, y_max, 0.97 * pinch)
+    print(f"C-204 stepped at 0.97 of its pinch boil-up: {'stalls, as it must' if stall > MAX_STAGES else 'does not stall: the pinch is WRONG'}")
+    ok.append(stall > MAX_STAGES)
+    # purity: this one and a ten times lower one on the same boil-up
+    clean = strip_steps(water, x_b / 10, y_d, q)
+    wt = 1e6 * x_b * b.COMPS["MEK"]["molar_mass"] / (x_b * b.COMPS["MEK"]["molar_mass"] + (1 - x_b) * b.COMPS["H2O"]["molar_mass"])
+    print(f"C-204: {wt:.0f} mg butanone per kg of stripped water takes {k} theoretical stages with the reboiler, {wt / 10:.0f} mg/kg takes {clean}; "
+          f"{C204_STAGES} specified -> {'ok' if max(k, clean) <= C204_STAGES else 'FAILS'}")
+    ok.append(max(k, clean) <= C204_STAGES)
+    x_sba = 1e-6
+    kv = b.k_values({"SBA": x_sba, "H2O": 1 - x_sba}, temp["S40"], b.C204_BOT)["SBA"]
+    print(f"C-204: traces of 2-butanol would be stripped too (K {kv:.0f} in water, stripping factor {kv * q / lat / (q / lat + water):.1f})")
+    # the recycle: layer composition, closure, and the duties against the design's
+    x_aq = b.lle(b.DECANTER_K)[1]
+    design = b.stripper(n["S40"])
+    for name, got, want in (("S46 mol butanone per mol against the water-rich layer", x_f, x_aq),
+                            ("S46 kmol/h against the stripper", feed, design["f"]), ("S47 kmol/h against the stripper", over, design["d"]),
+                            ("S47 mol butanone per mol against the stripper", y_d, design["y_d"]),
+                            ("S46 less S47 kmol/h against S40", feed - over, water)):
+        good = abs(got / want - 1) < 2e-3
+        print(f"recycle: {name}: {got:.5f} / {want:.5f} -> {'ok' if good else 'FAILS'}")
+        ok.append(good)
+    # utilities: steam and cooling water levels, and the way back to the decanter
+    t_steam = b.chem("H2O").Tsat(450e3)
+    t_top = design["t_d"]
+    good = t_steam - temp["S40"] > 10 and t_top - 308.15 > 10 and temp["S47"] - 298.15 > 10
+    print(f"C-204: reboiler {temp['S40']:.1f} K under LP steam at {t_steam:.1f} K; overhead condensed from {t_top:.1f} to {temp['S47']:.1f} K "
+          f"against cooling water at 298 to 308 K -> {'ok' if good else 'FAILS'}")
+    ok.append(good)
+    layer = {"MEK": x_aq, "H2O": 1 - x_aq}
+    p_v = 101.325 * sum(layer[c] * v for c, v in b.k_values(layer, temp["S47"], 101.325).items())
+    kg = {c: v * b.COMPS[c]["molar_mass"] for c, v in n["S47"].items() if v > 0}
+    rho = sum(kg.values()) / sum(m / b.RHO[c] for c, m in kg.items())
+    head = (b.V203_KPA - p_v) * 1000 / (rho * 9.81)
+    good = pres["S47"] > pres["S37"] and head > 3.0
+    print(f"P-202: {sum(kg.values()):.1f} kg/h from {b.V203_KPA:.1f} kPa(a) to {pres['S47']:.0f}, above the decanter's {pres['S37']:.0f}; "
+          f"vapour pressure {p_v:.1f} kPa, NPSH available {head:.1f} m before suction losses and level -> {'ok' if good else 'FAILS'}")
+    ok.append(good)
     return ok
 
 
@@ -99,18 +192,14 @@ def main() -> int:
     ok.append(report("C-101", r, max(rmin(ystar, b.share(liq, c4), x_d), 1e-6), k, f, f", feed {100 * (1 - q):.0f} % vapour"))
 
     # C-201
-    c = b.dewatering(n["S39"], n["S41"])
-    unit = {"MEK": 1 - c["y_w"], "H2O": c["y_w"]}
-    v204 = 1.5 * c["aq"] * c["x_aq"] / 0.65
-    strip = {"MEK": 0.65 * v204, "H2O": 0.35 * v204}
-    per = b.h_vap(unit, c["t_top"]) - b.h_liq(unit, b.DECANTER_K)
-    v = (duty["Q18"] - b.h_vap(strip, c["t_top"]) + b.h_liq(strip, b.DECANTER_K)) / per
-    x_r, x_aq = 1 - c["x_org"], 1 - c["x_aq"]
+    c = b.dewatering(n["S39"], n["S37"], n["S40"], n["S41"])
+    v = b.brentq(lambda u: b.condenser_c201(u, c["y_w"], c["t_top"], n["S37"]) - duty["Q18"], 1.0, 1e4)
+    x_r, net, net_w = 1 - c["x_org"], c["net"], c["net_w"]
     organics = {k: w for k, w in n["S39"].items() if k not in ("H2O", "BUT", "H2") and w > 1e-9}
     up = curve([(0.0, 0.0)] + [(x, b.y_water(x)) for x in grid(5e-4, 0.40)])[1]
     down = curve([(0.0, 0.0)] + [(x, b.y_water(x, organics)) for x in grid(5e-4, 0.10)])[1]
     bot, x_b = sum(n["S41"].values()), n["S41"]["H2O"] / sum(n["S41"].values())
-    y = ((v - c["aq"]) * x_r + c["aq"] * x_aq) / v
+    y = ((v - net) * x_r + net_w) / v
     stages, feed_stage = MAX_STAGES + 1, 0
     for i in range(1, MAX_STAGES + 1):
         x = down(y) if feed_stage else up(y)
@@ -119,11 +208,12 @@ def main() -> int:
         if feed_stage and x <= x_b:
             stages = i
             break
-        y = ((v + bot) * x - bot * x_b) / v if feed_stage else ((v - c["aq"]) * x + c["aq"] * x_aq) / v
+        y = ((v + bot) * x - bot * x_b) / v if feed_stage else ((v - net) * x + net_w) / v
     print(f"C-201: overhead {1 - c['y_w']:.3f} mol butanone per mol against {c['x_org']:.3f} in the ketone-rich layer: "
           + ("two liquids in the decanter" if c["y_w"] > x_r else "NO phase split"))
     ok.append(c["y_w"] > x_r)
-    ok.append(report("C-201 (kmol vapour per kmol of water-rich layer)", v / c["aq"], c["v_min"] / c["aq"], stages, feed_stage))
+    ok.append(report("C-201 (kmol overhead vapour per kmol of net distillate)", v / net, c["v_min"] / net, stages, feed_stage))
+    ok += check_stripper(n, temp, pres, duty)
 
     # C-202, C-203
     for name, light, heavy, p, feed_s, top_s, bot_s, q_c, keys in (

@@ -16,10 +16,12 @@
 #   gas); its fuel S60 is set by scripts/balance.py so that the casing loss, core's residual Q13, is
 #   1.5 % of the fired heat (D-007);
 # - the flash V201 and the absorber T201 are component splits from the script's flash and Kremser
-#   calculation (D-008); C201 (with its decanter and water stripper), C202 and C203 are ASSUMED
-#   component splits in the sequence of US 2 647 861 (SRC-3), reflux from the script (D-009);
+#   calculation (D-008); C201 (with its decanter), C202 and C203 are ASSUMED component splits in the
+#   sequence of US 2 647 861 (SRC-3), reflux from the script (D-009); the water-rich layer S46 of
+#   the decanter, the water stripper C204 and its overhead S47, pumped back to the decanter, are
+#   component splits the script calculates from the layers' equilibrium and the stripper's (D-013);
 # - three design specifications (90 kt/a of product, the water in the hydration effluent, the
-#   combustion air) with four tears. `cheme process propagate --fill` writes every flow and
+#   combustion air) with five tears. `cheme process propagate --fill` writes every flow and
 #   composition but the fuel's.
 schema: cheme/process/v1
 kind: flowsheet
@@ -48,6 +50,8 @@ tears:
     initial: {flow: 2300, unit: kg/h, basis: mass_fraction, composition: {SBA: 0.77, MEK: 0.23}}
   - stream: S50
     initial: {flow: 2100, unit: kg/h, basis: mass_fraction, composition: {SBA: 0.97, MEK: 0.03}}
+  - stream: S47
+    initial: {flow: 28, unit: kg/h, basis: mass_fraction, composition: {MEK: 0.77, H2O: 0.23}}
 convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.01, rel: 1.0e-6}}
 specs:
   - id: rate
@@ -95,6 +99,7 @@ feeds:
     ports:
       - {id: e201, direction: out, kind: energy}
       - {id: c201, direction: out, kind: energy}
+      - {id: c204, direction: out, kind: energy}
       - {id: c202, direction: out, kind: energy}
   - id: POWER
     title: Electric power
@@ -108,6 +113,7 @@ feeds:
       - {id: k101, direction: out, kind: energy}
       - {id: p201, direction: out, kind: energy}
       - {id: c201, direction: out, kind: energy}
+      - {id: p202, direction: out, kind: energy}
       - {id: c202, direction: out, kind: energy}
       - {id: c203, direction: out, kind: energy}
 products:
@@ -139,6 +145,7 @@ products:
       - {id: e207, direction: in, kind: energy}
       - {id: e204, direction: in, kind: energy}
       - {id: c201, direction: in, kind: energy}
+      - {id: e210, direction: in, kind: energy}
       - {id: c202, direction: in, kind: energy}
       - {id: e209, direction: in, kind: energy}
       - {id: c203, direction: in, kind: energy}
@@ -215,7 +222,7 @@ blocks:
       - {id: q14, direction: out, kind: energy}
       - {id: q15, direction: out, kind: energy}
   - id: PUR
-    title: Purification (dewatering, butanone and 2-butanol columns)
+    title: Purification (dewatering, water stripper, butanone and 2-butanol columns)
     class: Distilling
     ports:
       - {id: s35, direction: in}
@@ -231,7 +238,10 @@ blocks:
       - {id: q21, direction: out, kind: energy}
       - {id: q22, direction: in, kind: energy}
       - {id: q23, direction: out, kind: energy}
+      - {id: q24, direction: in, kind: energy}
+      - {id: q25, direction: out, kind: energy}
       - {id: p6, direction: in, kind: energy}
+      - {id: p7, direction: in, kind: energy}
       - {id: p8, direction: in, kind: energy}
       - {id: p9, direction: in, kind: energy}
 
@@ -543,23 +553,41 @@ steps:
       - {id: q, direction: in, kind: energy}
   - id: C201
     block: PUR
-    title: Dewatering column C-201 with decanter V-202 and water stripper C-204 (dry ketone at the bottom)
+    title: Dewatering column C-201 with condenser and decanter V-202 (dry ketone at the bottom)
     class: Distilling
     recovery:
       outlets:
-        vent: {BUT: 1.0, MEK: 0.0005, H2O: 0.003}
-        wat: {H2O: 0.94, MEK: 0.000006}
+        vent: {BUT: 1.0, MEK: 0.000499, H2O: 0.002713}
+        aq: {MEK: 0.00192805, H2O: 0.94574}
       provenance: assumed
-      source: "D-009: ASSUMED split: the water leaves by the decanter of the pressure azeotrope (US 2 647 861) and is stripped to 0.1 wt% butanone; the dry ketone keeps about 0.04 wt% water; the n-butenes leave as the decanter's vent with a little ketone"
-    links: [{target: equipment, ref: C-201}]
+      source: "D-009, D-013: ASSUMED split of the crude ketone: the water leaves by the decanter of the pressure azeotrope (US 2 647 861), the dry ketone keeps about 0.03 wt% water, the n-butenes leave as the decanter's vent with a little ketone. The water-rich layer has the equilibrium composition at 313 K and the flow that closes C-204's recycle (scripts/balance.py, on S39 and S47 together)"
+    links: [{target: equipment, ref: C-201}, {target: equipment, ref: V-202}]
     ports:
       - {id: vent, direction: out, delegates: s37}
       - {id: in, direction: in}
-      - {id: wat, direction: out, delegates: s40}
+      - {id: ret, direction: in}
+      - {id: aq, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: q17}
       - {id: cw, direction: out, kind: energy, delegates: q18}
       - {id: pw, direction: in, kind: energy, delegates: p6}
+  - id: C204
+    block: PUR
+    title: Water stripper C-204 with condenser E-210, drum V-203 and overhead pump P-202
+    class: Distilling
+    recovery:
+      outlets:
+        ovh: {MEK: 0.996894, H2O: 0.101149}
+      provenance: assumed
+      source: "D-013: calculated by scripts/balance.py for 0.117 wt% butanone in the stripped water at 1.3 times the least boil-up; checked by scripts/check_columns.py"
+    links: [{target: equipment, ref: C-204}, {target: equipment, ref: E-210}, {target: equipment, ref: V-203}, {target: equipment, ref: P-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ovh, direction: out}
+      - {id: wat, direction: out, delegates: s40}
+      - {id: stm, direction: in, kind: energy, delegates: q24}
+      - {id: cw, direction: out, kind: energy, delegates: q25}
+      - {id: pw, direction: in, kind: energy, delegates: p7}
   - id: E206H
     block: PUR
     title: Crude ketone preheater E-206, hot side (dry ketone from C-201)
@@ -625,7 +653,7 @@ streams:
         pressure: {value: 1000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {BUT: 1.0}, provenance: assumed, source: "D-003: the n-butenes the hydration converts, booked apart for the LCI (D-012)"}
-        flow: {value: 9179.6, provenance: calculated, source: 'cheme process propagate: spec rate (S44 t/a 90000)', fingerprint: 034f2c8177b55984}
+        flow: {value: 9179.6, provenance: calculated, source: 'cheme process propagate: spec rate (S44 t/a 90000)', fingerprint: 3e84390d8344fbb7}
   - id: S2
     title: n-Butenes of the raffinate-2 passing
     from: BUU.out
@@ -637,7 +665,7 @@ streams:
         pressure: {value: 1000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {BUT: 1.0}, provenance: assumed, source: "D-003: the n-butenes that pass, 1.7 of 3.6 mol fed (US 4 476 333, Example I)"}
-        flow: {value: 8213.33, provenance: calculated, source: 'cheme process propagate: spec rate (0.894737 x S1)', fingerprint: 034f2c8177b55984}
+        flow: {value: 8213.33, provenance: calculated, source: 'cheme process propagate: spec rate (0.894737 x S1)', fingerprint: 3e84390d8344fbb7}
   - id: S3
     title: Butanes of the raffinate-2
     from: C4I.out
@@ -649,7 +677,7 @@ streams:
         pressure: {value: 1000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {C4A: 1.0}, provenance: assumed, source: "D-003: 13 wt% of the raffinate-2, as the 87 wt% n-butenes feed of US 4 476 333"}
-        flow: {value: 2598.94, provenance: calculated, source: 'cheme process propagate: spec rate (0.283122 x S1)', fingerprint: 034f2c8177b55984}
+        flow: {value: 2598.94, provenance: calculated, source: 'cheme process propagate: spec rate (0.283122 x S1)', fingerprint: 3e84390d8344fbb7}
   - id: S4
     title: Raffinate-2
     from: M100.out
@@ -673,7 +701,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005: demineralised water"}
-        flow: {value: 2987.65, provenance: calculated, source: 'cheme process propagate: spec water (S9 H2O per S9 SBA (mass) 0.2048)', fingerprint: 034f2c8177b55984}
+        flow: {value: 2987.65, provenance: calculated, source: 'cheme process propagate: spec water (S9 H2O per S9 SBA (mass) 0.2048)', fingerprint: 3e84390d8344fbb7}
   - id: S6
     title: Process water to the reactor
     from: M102.out
@@ -756,8 +784,8 @@ streams:
         temperature: {value: 373.15, provenance: assumed, source: "D-005"}
         pressure: {value: 3000, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 2236.65, provenance: calculated, source: 'cheme process propagate: recycle V101 from S12 (tear, broyden)', fingerprint: 18d1444acbc9c214}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.998289, SBA: 0.00171125, DBE: 0.0, MEK: 0.0, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V101 from S12 (tear, broyden)', fingerprint: 18d1444acbc9c214}
+        flow: {value: 2236.65, provenance: calculated, source: 'cheme process propagate: recycle V101 from S12 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.998289, SBA: 0.00171125, DBE: 0.0, MEK: 0.0, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V101 from S12 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
   - id: S13
     title: Alcohol and C4 liquid, let down to the exchanger
     from: V101.org
@@ -828,8 +856,8 @@ streams:
         temperature: {value: 343.44, provenance: assumed, source: "scripts/balance.py: as S16 (D-005)"}
         pressure: {value: 800, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 43065.5, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 18d1444acbc9c214}
-        composition: {basis: mole_fraction, values: {BUT: 0.755146, C4A: 0.230665, H2O: 0.0140211, SBA: 0.000168709, DBE: 0.0, MEK: 0.0, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 18d1444acbc9c214}
+        flow: {value: 43065.5, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
+        composition: {basis: mole_fraction, values: {BUT: 0.755146, C4A: 0.230665, H2O: 0.0140211, SBA: 0.000168709, DBE: 0.0, MEK: 0.0, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
   - id: S14
     title: Compressed C4 recycle gas
     from: K101.out
@@ -912,8 +940,8 @@ streams:
         temperature: {value: 298.13, provenance: assumed, source: "scripts/balance.py: the absorber's adiabatic balance (D-008)"}
         pressure: {value: 160, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 3338.7, provenance: calculated, source: 'cheme process propagate: recycle T201 from S24 S34 (tear, broyden)', fingerprint: 18d1444acbc9c214}
-        composition: {basis: mole_fraction, values: {BUT: 0.0015188, C4A: 0.0, H2O: 0.0034782, SBA: 0.884035, DBE: 0.00413776, MEK: 0.106816, C8K: 1.42481e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle T201 from S24 S34 (tear, broyden)', fingerprint: 18d1444acbc9c214}
+        flow: {value: 3338.7, provenance: calculated, source: 'cheme process propagate: recycle T201 from S24 S34 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
+        composition: {basis: mole_fraction, values: {BUT: 0.0015188, C4A: 0.0, H2O: 0.0034782, SBA: 0.884035, DBE: 0.00413776, MEK: 0.106816, C8K: 1.42481e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle T201 from S24 S34 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
   - id: S26
     title: Dehydrogenation feed
     from: M201.out
@@ -1056,8 +1084,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-009: the decanter at 40 degC"}
         pressure: {value: 380, provenance: assumed, source: "D-009: let down into the hydrogen"}
         phase: {value: vapor, provenance: assumed, source: "D-009"}
-        flow: {value: 40.6054, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
-        composition: {basis: mole_fraction, values: {BUT: 0.875025, C4A: 0.0, H2O: 0.0144787, SBA: 0.0, DBE: 0.0, MEK: 0.110496, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
+        flow: {value: 40.605, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
+        composition: {basis: mole_fraction, values: {BUT: 0.875033, C4A: 0.0, H2O: 0.0144788, SBA: 0.0, DBE: 0.0, MEK: 0.110488, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
   - id: S38
     title: Hydrogen co-product
     from: M202.out
@@ -1068,8 +1096,8 @@ streams:
         temperature: {value: 283.55, provenance: assumed, source: "scripts/balance.py: S36 and S37 mixed adiabatically (D-008)"}
         pressure: {value: 150, provenance: assumed, source: "D-008: delivered without compression, ASSUMED"}
         phase: {value: vapor, provenance: assumed, source: "D-008"}
-        flow: {value: 480.721, provenance: calculated, source: 'cheme process propagate: mixer M202 from S36 S37', fingerprint: b5761471512ce2b0}
-        composition: {basis: mole_fraction, values: {BUT: 0.0100379, C4A: 0.0, H2O: 6.40786e-05, SBA: 0.00516929, DBE: 0.0, MEK: 0.00101033, C8K: 0.0, H2: 0.983718}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S36 S37', fingerprint: 05f3421f456f0dda}
+        flow: {value: 480.721, provenance: calculated, source: 'cheme process propagate: mixer M202 from S36 S37', fingerprint: ccc85a8ab518991c}
+        composition: {basis: mole_fraction, values: {BUT: 0.0100379, C4A: 0.0, H2O: 6.40785e-05, SBA: 0.00516929, DBE: 0.0, MEK: 0.00101029, C8K: 0.0, H2: 0.983718}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S36 S37', fingerprint: fca5e17e009ea30f}
   - id: S39
     title: Crude ketone to the dewatering column
     from: E206C.out
@@ -1084,7 +1112,7 @@ streams:
         composition: {basis: mole_fraction, values: {BUT: 0.00324269, C4A: 0.0, H2O: 0.0178852, SBA: 0.147229, DBE: 0.00427393, MEK: 0.818956, C8K: 0.00841355, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E206C from S35', fingerprint: c643f0687f83698d}
   - id: S40
     title: Stripped water
-    from: C201.wat
+    from: C204.wat
     to: WW.in
     template: process
     state:
@@ -1092,8 +1120,32 @@ streams:
         temperature: {value: 375.1, provenance: assumed, source: "scripts/balance.py: its bubble point at 110 kPa(a) (D-009)"}
         pressure: {value: 110, provenance: assumed, source: "D-009"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 57.9614, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.999708, SBA: 0.0, DBE: 0.0, MEK: 0.000292189, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
+        flow: {value: 57.9614, provenance: calculated, source: 'cheme process propagate: separator C204 from S46', fingerprint: 1227cf94984d23e2}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.999708, SBA: 0.0, DBE: 0.0, MEK: 0.000292191, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C204 from S46', fingerprint: 1227cf94984d23e2}
+  - id: S46
+    title: Water-rich layer of the decanter to the stripper
+    from: C201.aq
+    to: C204.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: the decanter at 40 degC"}
+        pressure: {value: 380, provenance: assumed, source: "D-009: the decanter's; let down through its interface level valve at C-204 (D-013)"}
+        phase: {value: liquid, provenance: assumed, source: "D-013"}
+        flow: {value: 86.2138, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.922014, SBA: 0.0, DBE: 0.0, MEK: 0.0779862, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
+  - id: S47
+    title: Condensed stripper overhead, pumped back to the decanter
+    from: C204.ovh
+    to: C201.ret
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-013: condensed and cooled in E-210 to the decanter's temperature"}
+        pressure: {value: 450, provenance: assumed, source: "D-013: pumped by P-202 from the atmospheric drum V-203, 70 kPa above the decanter for line and valve, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-013: two liquid layers, pumped together"}
+        flow: {value: 28.2524, provenance: calculated, source: 'cheme process propagate: recycle C204 from S46 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.54537, SBA: 0.0, DBE: 0.0, MEK: 0.45463, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C204 from S46 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
   - id: S41
     title: Dry ketone from C-201's bottom
     from: C201.bot
@@ -1104,8 +1156,8 @@ streams:
         temperature: {value: 406.36, provenance: assumed, source: "scripts/balance.py: its bubble point at 420 kPa(a) (D-009)"}
         pressure: {value: 420, provenance: assumed, source: "D-009"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 13684.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00104082, SBA: 0.150314, DBE: 0.00436348, MEK: 0.835692, C8K: 0.00858983, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39', fingerprint: 05f6f78639ecabe6}
+        flow: {value: 13684.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00104081, SBA: 0.150314, DBE: 0.00436348, MEK: 0.835692, C8K: 0.00858983, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S39 S47', fingerprint: 471e5aa931b2bf55}
   - id: S42
     title: Dry ketone to the butanone column
     from: E206H.out
@@ -1116,8 +1168,8 @@ streams:
         temperature: {value: 361.32, provenance: assumed, source: "scripts/balance.py: cooled to its bubble point at C-202's feed, 125 kPa(a) (D-009)"}
         pressure: {value: 380, provenance: assumed, source: "D-009"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 13684.1, provenance: calculated, source: 'cheme process propagate: pass-through E206H from S41', fingerprint: a34e008e756eed41}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00104082, SBA: 0.150314, DBE: 0.00436348, MEK: 0.835692, C8K: 0.00858983, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E206H from S41', fingerprint: a34e008e756eed41}
+        flow: {value: 13684.1, provenance: calculated, source: 'cheme process propagate: pass-through E206H from S41', fingerprint: 7c46c9578b07bf34}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00104081, SBA: 0.150314, DBE: 0.00436348, MEK: 0.835692, C8K: 0.00858983, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E206H from S41', fingerprint: 7c46c9578b07bf34}
   - id: S43
     title: Butanone (C-202 distillate)
     from: C202.top
@@ -1128,8 +1180,8 @@ streams:
         temperature: {value: 355.32, provenance: assumed, source: "scripts/balance.py: its bubble point at 110 kPa(a) (D-009)"}
         pressure: {value: 110, provenance: assumed, source: "D-009"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 11250.0, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: f4a3583c685a064b}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0012479, SBA: 0.0018022, DBE: 1.04632e-06, MEK: 0.996949, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: f4a3583c685a064b}
+        flow: {value: 11250.0, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: bcf6b324fc7be67b}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00124789, SBA: 0.0018022, DBE: 1.04632e-06, MEK: 0.996949, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: bcf6b324fc7be67b}
   - id: S44
     title: Butanone product to storage
     from: E209.out
@@ -1140,8 +1192,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "D-002: ASSUMED storage temperature"}
         pressure: {value: 300, provenance: assumed, source: "D-002: pumped (P8)"}
         phase: {value: liquid, provenance: assumed, source: "D-002"}
-        flow: {value: 11250.0, provenance: calculated, source: 'cheme process propagate: pass-through E209 from S43', fingerprint: d0df593d5f794121}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0012479, SBA: 0.0018022, DBE: 1.04632e-06, MEK: 0.996949, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E209 from S43', fingerprint: d0df593d5f794121}
+        flow: {value: 11250.0, provenance: calculated, source: 'cheme process propagate: pass-through E209 from S43', fingerprint: 5b2ce0b4e483b3b9}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.00124789, SBA: 0.0018022, DBE: 1.04632e-06, MEK: 0.996949, C8K: 0.0, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E209 from S43', fingerprint: 5b2ce0b4e483b3b9}
   - id: S45
     title: C-202 bottoms (2-butanol, ether, C8 ketones)
     from: C202.bot
@@ -1152,8 +1204,8 @@ streams:
         temperature: {value: 381.92, provenance: assumed, source: "scripts/balance.py: its bubble point at 140 kPa(a) (D-009)"}
         pressure: {value: 550, provenance: assumed, source: "D-009: pumped (P9)"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 2434.12, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: f4a3583c685a064b}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0, SBA: 0.896766, DBE: 0.02629, MEK: 0.0251803, C8K: 0.0517641, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: f4a3583c685a064b}
+        flow: {value: 2434.12, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: bcf6b324fc7be67b}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0, SBA: 0.896766, DBE: 0.02629, MEK: 0.0251803, C8K: 0.0517641, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S42', fingerprint: bcf6b324fc7be67b}
   - id: S50
     title: 2-Butanol recycle
     from: C203.top
@@ -1164,8 +1216,8 @@ streams:
         temperature: {value: 423.74, provenance: assumed, source: "scripts/balance.py: its bubble point at 500 kPa(a) (D-009)"}
         pressure: {value: 500, provenance: assumed, source: "D-009"}
         phase: {value: liquid, provenance: assumed, source: "D-009"}
-        flow: {value: 2106.73, provenance: calculated, source: 'cheme process propagate: recycle C203 from S45 (tear, broyden)', fingerprint: 18d1444acbc9c214}
-        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0, SBA: 0.968026, DBE: 0.00432172, MEK: 0.0275952, C8K: 5.67288e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C203 from S45 (tear, broyden)', fingerprint: 18d1444acbc9c214}
+        flow: {value: 2106.73, provenance: calculated, source: 'cheme process propagate: recycle C203 from S45 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
+        composition: {basis: mole_fraction, values: {BUT: 0.0, C4A: 0.0, H2O: 0.0, SBA: 0.968026, DBE: 0.00432172, MEK: 0.0275952, C8K: 5.67288e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C203 from S45 (tear, broyden)', fingerprint: 836a5f8ca58a340f}
   - id: S51
     title: Heavy ends
     from: C203.bot
@@ -1201,7 +1253,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-007: dry air, argon counted as nitrogen"}
-        flow: {value: 5062.6, provenance: calculated, source: 'cheme process propagate: spec air (S62 O2 mole fraction 0.03)', fingerprint: 034f2c8177b55984}
+        flow: {value: 5062.6, provenance: calculated, source: 'cheme process propagate: spec air (S62 O2 mole fraction 0.03)', fingerprint: 3e84390d8344fbb7}
   - id: S62
     title: Flue gas to the stack
     from: H201.out
@@ -1231,8 +1283,11 @@ streams:
   - {id: Q14, title: "Effluent condenser E-204", kind: energy, from: E204.cw, to: CW.e204, state: {design: {duty: {value: 2981.0, provenance: assumed, source: "scripts/balance.py: S31 cooled and partly condensed to S32"}}}}
   - {id: Q15, title: "Effluent chiller E-205", kind: energy, from: E205.chw, to: CHW.e205, state: {design: {duty: {value: 485.6, provenance: assumed, source: "scripts/balance.py: S32 cooled and partly condensed to S33"}}}}
   - {id: Q16, title: "Crude ketone preheater E-206", kind: energy, from: E206H.q, to: E206C.q, state: {design: {duty: {value: 479.0, provenance: assumed, source: "scripts/balance.py: S41 cooled to S42"}}}}
-  - {id: Q17, title: "C-201 reboiler and C-204 stripper (LP steam)", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 2883.1, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q18"}}}}
-  - {id: Q18, title: "C-201 and C-204 overhead condensers", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2152.4, provenance: assumed, source: "scripts/balance.py: the water-rich overhead at 1.3 times the minimum vapour, condensed and cooled to the decanter's 313 K"}}}}
+  - {id: Q17, title: "C-201 reboiler (LP steam)", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 2873.9, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q18, the water-rich layer S46 out and C-204's overhead S47 in"}}}}
+  - {id: Q24, title: "C-204 reboiler (LP steam)", kind: energy, from: LPS.c204, to: C204.stm, state: {design: {duty: {value: 12.14, provenance: assumed, source: "scripts/balance.py: C-204's energy balance with its condenser Q25, 1.3 times the least duty (D-013)"}}}}
+  - {id: Q25, title: "C-204 overhead condenser E-210", kind: energy, from: C204.cw, to: CW.e210, state: {design: {duty: {value: 7.78, provenance: assumed, source: "scripts/balance.py: C-204's overhead vapour condensed and cooled to 313 K (D-013)"}}}}
+  - {id: P7, title: "Stripper overhead pump P-202", kind: energy, from: POWER.p202, to: C204.pw, state: {design: {duty: {value: 0.0051, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, from 101.3 to 450 kPa(a) (D-013)"}}}}
+  - {id: Q18, title: "C-201 overhead condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2147.6, provenance: assumed, source: "scripts/balance.py: the water-rich overhead at 1.3 times the minimum vapour, condensed and cooled to the decanter's 313 K"}}}}
   - {id: Q19, title: "C-202 reboiler (LP steam)", kind: energy, from: LPS.c202, to: C202.stm, state: {design: {duty: {value: 5198.3, provenance: assumed, source: "scripts/balance.py: C-202's energy balance with its condenser Q20"}}}}
   - {id: Q20, title: "C-202 overhead condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 5197.7, provenance: assumed, source: "scripts/balance.py: the distillate at 1.3 times the minimum reflux, condensed at its bubble point"}}}}
   - {id: Q21, title: "Product cooler E-209", kind: energy, from: E209.cw, to: CW.e209, state: {design: {duty: {value: 343.1, provenance: assumed, source: "scripts/balance.py: S43 cooled to S44"}}}}
@@ -1243,7 +1298,7 @@ streams:
   - {id: P3, title: "C-101 reflux pump", kind: energy, from: POWER.c101, to: C101.pw, state: {design: {duty: {value: 2.33, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
   - {id: P4, title: "C4 recycle compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 1273.65, provenance: assumed, source: "scripts/balance.py: Peng-Robinson enthalpy of S14 less S19 over 95 % motor and gear efficiency"}}}}
   - {id: P5, title: "Rich alcohol pump", kind: energy, from: POWER.p201, to: M201.pw, state: {design: {duty: {value: 0.81, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
-  - {id: P6, title: "Crude ketone, reflux and water pumps of C-201", kind: energy, from: POWER.c201, to: C201.pw, state: {design: {duty: {value: 3.97, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
+  - {id: P6, title: "Crude ketone and reflux pumps of C-201", kind: energy, from: POWER.c201, to: C201.pw, state: {design: {duty: {value: 3.97, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
   - {id: P8, title: "Reflux and product pumps of C-202", kind: energy, from: POWER.c202, to: C202.pw, state: {design: {duty: {value: 3.77, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
   - {id: P9, title: "Feed and reflux pumps of C-203", kind: energy, from: POWER.c203, to: C203.pw, state: {design: {duty: {value: 1.5, provenance: assumed, source: "scripts/balance.py: V dP / efficiency"}}}}
   - {id: Q13, title: "Heater casing loss to the ambient air", kind: energy, from: H201.loss, to: AMBIENT.h201, state: {design: {duty: {value: 52.0306, provenance: calculated, source: 'cheme process propagate: conversion duty H201 from S60 S61 S62', fingerprint: 20e2598d58abe87e}}}}

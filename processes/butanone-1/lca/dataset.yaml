@@ -243,20 +243,21 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 9906.5
+  amount: 9909.44
   unit: kWh
   link:
-    source: flowsheet energy streams Q9 (feed vaporiser E-201), Q17 (C-201's reboiler with C-204) and
-      Q19 (C-202's reboiler), 0.881 kWh/kg (D-011)
+    source: flowsheet energy streams Q9 (feed vaporiser E-201), Q17 (C-201's reboiler), Q19 (C-202's reboiler)
+      and Q24 (C-204's reboiler), 0.881 kWh/kg (D-011)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
   streams:
   - Q9
   - Q17
+  - Q24
   - Q19
-  source: flowsheet energy streams Q9 (feed vaporiser E-201), Q17 (C-201's reboiler with C-204) and Q19
-    (C-202's reboiler), 0.881 kWh/kg (D-011)
+  source: flowsheet energy streams Q9 (feed vaporiser E-201), Q17 (C-201's reboiler), Q19 (C-202's reboiler)
+    and Q24 (C-204's reboiler), 0.881 kWh/kg (D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -270,14 +271,14 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 1387.88
+  amount: 1387.8851
   unit: kWh
   link:
-    source: flowsheet energy streams P1 to P6, P8 and P9, 0.123 kWh/kg, 92 % of it the C4 recycle compressor
-      (D-011)
+    source: flowsheet energy streams P1 to P9, 0.123 kWh/kg, 92 % of it the C4 recycle compressor (D-011)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
+  - P7
   - P1
   - P2
   - P3
@@ -286,8 +287,7 @@ exchanges:
   - P6
   - P8
   - P9
-  source: flowsheet energy streams P1 to P6, P8 and P9, 0.123 kWh/kg, 92 % of it the C4 recycle compressor
-    (D-011)
+  source: flowsheet energy streams P1 to P9, 0.123 kWh/kg, 92 % of it the C4 recycle compressor (D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -316,10 +316,10 @@ exchanges:
     component: MEK
   composition:
     fractions:
-      H2O: 0.000312052
+      H2O: 0.00031205
       SBA: 0.001854228
       DBE: 1.891e-06
-      MEK: 0.997831829
+      MEK: 0.997831831
     formulas:
       H2O: H2O
       SBA: C4H10O
@@ -347,11 +347,11 @@ exchanges:
     component: H2
   composition:
     fractions:
-      BUT: 0.187514609
+      BUT: 0.187514789
       H2O: 0.000384353
-      SBA: 0.127573645
-      MEK: 0.024255911
-      H2: 0.660271482
+      SBA: 0.127573767
+      MEK: 0.024254974
+      H2: 0.660272117
     formulas:
       BUT: C4H8
       H2O: H2O
@@ -427,13 +427,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S40, 0.0052 kg/kg (D-009)
+    source: flowsheet stream S40, 0.0052 kg/kg (D-013)
     missing: 'linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy);
       connect to: treatment of industrial waste water in a biological plant, per kg, with its organic
       load (processes/utility-wwtp)'
   streams:
   - S40
-  source: flowsheet stream S40, 0.0052 kg/kg (D-009)
+  source: flowsheet stream S40, 0.0052 kg/kg (D-013)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -443,8 +443,8 @@ exchanges:
     route: biological treatment of the stripped water (0.12 wt% butanone), D-009
   composition:
     fractions:
-      H2O: 0.998831523
-      MEK: 0.001168477
+      H2O: 0.998831515
+      MEK: 0.001168485
     formulas:
       H2O: H2O
       MEK: C4H8O
@@ -492,10 +492,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 15807.5
+  amount: 15810.48
   unit: kWh
   link:
-    source: flowsheet energy streams Q1, Q3, Q5, Q6, Q7, Q14, Q18, Q20, Q21 and Q23, 1.405 kWh/kg (D-011)
+    source: flowsheet energy streams Q1, Q3, Q5, Q6, Q7, Q14, Q18, Q20, Q21, Q23 and Q25, 1.405 kWh/kg
+      (D-011)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -506,11 +507,12 @@ exchanges:
   - Q6
   - Q7
   - Q14
+  - Q25
   - Q18
   - Q20
   - Q21
   - Q23
-  source: flowsheet energy streams Q1, Q3, Q5, Q6, Q7, Q14, Q18, Q20, Q21 and Q23, 1.405 kWh/kg (D-011)
+  source: flowsheet energy streams Q1, Q3, Q5, Q6, Q7, Q14, Q18, Q20, Q21, Q23 and Q25, 1.405 kWh/kg (D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -705,8 +707,8 @@ provenance:
     (90 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:6276d4020bd1ae18353e8b782ca655765e793c895437890e04d599a9dafa8ac1
-    lca/lca.yaml: sha256:4faf37d4a3d05c0ba7d2b6681bb58fb66359d395fc125382846ff481760cacfb
-    process.yaml: sha256:f28fea7b55d634b574c94eaf3c5a76df16279b987d0fbcabd9fb14172b782bbc
-    process/flowsheet.yaml: sha256:6479b249d6185b8f54081108ee85c39b5cbbdadeb0b605d6f4bcaff089547788
+    equipment/equipment-list.yaml: sha256:5a1461dd7651c4c51eaf4aee1956cc6730d7e8f95595ac6988331dbbfb14a285
+    lca/lca.yaml: sha256:e3697c82990b0392488d0b10593967cab97a952a0e3c129e839023d5d3944833
+    process.yaml: sha256:0c2fbe097e2d6c11200f07089beae7e69b18d1552a228410a66524b6123865f0
+    process/flowsheet.yaml: sha256:30efe002522172fe1be4c215d8cd5fec325b260e2ab113db5b81cd4607e8c884
     process/materials.yaml: sha256:28f454a2ec6996de583ec84c51bc6e51bf4a60dd010629e7533f0141f3c4d803

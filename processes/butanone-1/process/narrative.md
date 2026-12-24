@@ -29,7 +29,7 @@ sections:
   - id: PUR
     title: Dewatering, butanone and 2-butanol columns
     blocks: [PUR]
-    equipment: [E-206, C-201, V-202, C-204, C-202, E-209, C-203]
+    equipment: [E-206, C-201, V-202, C-204, E-210, V-203, P-202, C-202, E-209, C-203]
     cases: [design]
     modes: [normal]
 unresolved: []
@@ -95,7 +95,8 @@ is a Kremser estimate at the warm end (D-008). The hydrogen user is not defined.
 stripped water (S40) and the decanter's vent (S37) out.
 **Normal operation.** C-201 works at 400 kPa(a), where the butanone/water azeotrope holds enough
 water to split into two liquids after cooling. The ketone-rich layer is the reflux, the water-rich
-layer goes to the stripper C-204. The dry bottoms are distilled in C-202 at low pressure; C-203 at
+layer is let down to the atmospheric stripper C-204, whose overhead is condensed in E-210 and
+pumped by P-202 from the drum V-203 back to the decanter, which is at higher pressure. The dry bottoms are distilled in C-202 at low pressure; C-203 at
 500 kPa(a) separates the 2-butanol from the ether, with which it forms an azeotrope at low pressure.
 **Assumptions and open points.** The columns are component splits; reflux and stages rest on
-pseudo-binary calculations (D-009).
+pseudo-binary calculations (D-009, D-013).

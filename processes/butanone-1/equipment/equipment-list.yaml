@@ -125,7 +125,7 @@ equipment:
     TagName: C-201
     type: Column
     EquipmentDescription: 'Dewatering column: water overhead as the pressure azeotrope, dry ketone at the bottom'
-    note: '400 kPa(a) top, 420 kPa(a) bottom; overhead vapour 1.30 times the minimum, 17 theoretical stages (scripts/check_columns.py); reboiler with C-204''s 2.88 MW LP steam, condenser with C-204''s 2.15 MW cooling water (D-009).'
+    note: '400 kPa(a) top, 420 kPa(a) bottom; overhead vapour 1.30 times the minimum, 17 theoretical stages (scripts/check_columns.py); reboiler 2.87 MW LP steam, condenser 2.15 MW cooling water (D-009).'
   - id: eq_v202
     TagName: V-202
     type: Vessel
@@ -135,7 +135,22 @@ equipment:
     TagName: C-204
     type: Column
     EquipmentDescription: 'Water stripper: butanone stripped out of the decanter''s water-rich layer'
-    note: 'About 101 kPa(a); overhead (the atmospheric azeotrope) back to V-202, 58 kg/h of water with 0.12 wt% butanone to wastewater treatment; duty counted with C-201 (D-009).'
+    note: 'About 110 kPa(a); 86 kg/h of water-rich layer at 313 K on the top stage, no external reflux; boil-up 1.30 times the minimum; 3 theoretical stages needed with the reboiler, 8 specified (ASSUMED); reboiler 12 kW LP steam; 58 kg/h of water with 0.12 wt% butanone to wastewater treatment (scripts/check_columns.py, D-013). A small packed column.'
+  - id: eq_e210
+    TagName: E-210
+    type: HeatExchanger
+    EquipmentDescription: 'Condenser of C-204 (cooling water)'
+    note: '7.8 kW: the overhead vapour from 360 K condensed and cooled to 313 K (D-013).'
+  - id: eq_v203
+    TagName: V-203
+    type: Vessel
+    EquipmentDescription: 'Condensate drum of C-204''s overhead'
+    note: 'Atmospheric, 313 K; both liquid layers drawn off together, 28 kg/h (D-013).'
+  - id: eq_p202
+    TagName: P-202
+    type: ReciprocatingPump
+    EquipmentDescription: 'Stripper overhead pump: condensate of C-204 from the atmospheric drum V-203 to the decanter V-202'
+    note: '28 kg/h (about 34 l/h) from 101 to 450 kPa(a), against the decanter''s 380 kPa(a); 5 W at 65 % efficiency (ASSUMED); a small metering pump; about 9 m NPSH available before suction losses (D-013).'
   - id: eq_c202
     TagName: C-202
     type: Column

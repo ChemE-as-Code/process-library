@@ -28,10 +28,11 @@ description: |
 
   The material balance is solved by cheme-as-code (core ADRs 0059, 0060, 0070): the reactors and
   the heater's firebox are conversion steps, the separators component splits, and three design
-  specifications with four tears close the recycles. scripts/balance.py gives the duties, powers,
+  specifications with five tears close the recycles. scripts/balance.py gives the duties, powers,
   temperatures and the fuel (Peng-Robinson for the hydration section, modified UNIFAC for the
   rest); scripts/check_columns.py shows the reflux of all four columns above its minimum, 1.29 to
-  1.30 times, with 17 to 54 theoretical stages. No DWSIM run. Per kg of butanone: 0.816 kg
+  1.30 times, with 17 to 54 theoretical stages, and the boil-up of the water stripper 1.30 times
+  its minimum; the stripper's overhead is condensed and pumped back to the decanter. No DWSIM run. Per kg of butanone: 0.816 kg
   n-butenes converted, 0.266 kg water, 0.0222 kg natural gas (0.308 kWh LHV), 0.387 kWh MP and
   0.881 kWh LP steam, 0.123 kWh electricity; 0.0427 kg hydrogen-rich gas as co-product.
 families: [oxygenates]
@@ -49,13 +50,13 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate).
-    cheme process propagate solves the feeds and the four recycles (C4 gas, water, rich alcohol,
-    2-butanol) with three design specifications (90 kt/a, 17 wt% water in the alcohol leaving the
+    cheme process propagate solves the feeds and the five recycles (C4 gas, water, rich alcohol,
+    2-butanol, the water stripper's overhead) with three design specifications (90 kt/a, 17 wt% water in the alcohol leaving the
     hydration, 3 mol% O2 in the flue gas). The hydration conversion is the mass balance of US
     4,476,333 A's laboratory example, at 81 % of the calculated equilibrium; the dehydrogenation
     conversion of 85 % is ASSUMED below the calculated 91 %. Duties, powers and temperatures from
     scripts/balance.py, R201's duty compared by core with its own; the reflux of the four columns
-    above the minimum by scripts/check_columns.py (pseudo-binary, constant molar overflow; no
+    and the boil-up of the water stripper above the minimum by scripts/check_columns.py (pseudo-binary, constant molar overflow; no
     rigorous column model). Column splits ASSUMED. No DWSIM run. Preliminary cradle-to-gate LCI
     with the raffinate subdivided and energy (LHV) allocation between butanone and hydrogen. Not
     reviewed. Needs cheme-as-code 1.17.0.
@@ -70,11 +71,11 @@ chemistry:
     - {chemical: hydrogen/2-butanol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 98.4 mol% H2 (66.0 wt%) with n-butenes, 2-butanol and butanone vapour, 150 kPa(a), 0.0427 kg/kg, of which 0.0282 kg hydrogen; allocated about 11.2 % by energy content (D-008, D-012)"}
     - {chemical: c4-raffinate-3, role: by-product, inventory_key: "product:RAF3", note: "Raffinate-3: the unconverted n-butenes (75.6 wt%) and the butanes with 0.45 wt% water, back to the C4 supplier; outside the system with the feeds it comes from (D-012)"}
     - {chemical: butanone-heavy-ends, role: by-product, inventory_key: "product:HVY", note: "Di-sec-butyl ether, C8 ketones and 2-butanol, 0.0291 kg/kg, to the site boiler as fuel (D-009)"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped water of the dewatering column with 0.12 wt% butanone, 0.0052 kg/kg, to biological treatment (D-009)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped water of C-204 with 0.12 wt% butanone, 0.0052 kg/kg, to biological treatment (D-013)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Fossil CO2 from the heater's natural gas, 0.061 kg/kg before allocation (D-007)"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Combustion water vapour"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.881 kWh/kg of LP steam 450 kPa(a): feed vaporiser E-201 (1.83 MW), reboilers of C-201 with C-204 (2.88 MW) and C-202 (5.20 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.881 kWh/kg of LP steam 450 kPa(a): feed vaporiser E-201 (1.83 MW), reboilers of C-201 (2.87 MW), C-204 (0.012 MW) and C-202 (5.20 MW)"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.387 kWh/kg of MP steam 2500 kPa(a): reboilers of C-101 (2.78 MW) and C-203 (1.58 MW)"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.123 kWh/kg, 92 % of it the C4 recycle compressor K-101 (1.27 MW)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.405 kWh/kg removed: condensers and coolers"}

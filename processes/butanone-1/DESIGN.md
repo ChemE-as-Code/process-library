@@ -135,7 +135,7 @@ loss, 0.0055 kg/kg.
 Decision:
 - **C-201** (400/420 kPa(a)) takes the water overhead as the butanone/water azeotrope. Condensed and
   cooled to 313 K it splits in V-202; the ketone-rich layer is the reflux, the water-rich layer is
-  stripped in C-204. The n-butenes leave as V-202's vent.
+  stripped in C-204 and its overhead pumped back to V-202 (D-013). The n-butenes leave as V-202's vent.
 - **C-202** (110/140 kPa(a)) takes butanone overhead.
 - **C-203** (500/520 kPa(a)) returns 98.5 % of the 2-butanol; the ether and the C8 ketones leave as
   heavy ends to the site boiler as fuel.
@@ -159,9 +159,10 @@ Reflux against the minimum (`scripts/check_columns.py`, which works the reflux b
 | column | reflux | minimum | ratio | theoretical stages |
 |---|---|---|---|---|
 | C-101 | 0.300 | 0.233 | 1.29 | 33 |
-| C-201 (kmol overhead vapour per kmol of water-rich layer) | 50.0 | 38.5 | 1.30 | 17 |
+| C-201 (kmol overhead vapour per kmol of net distillate: stripped water and vent) | 53.1 | 40.8 | 1.30 | 17 |
 | C-202 | 2.812 | 2.163 | 1.30 | 54 |
 | C-203 | 4.523 | 3.479 | 1.30 | 53 |
+| C-204 (kmol boil-up per kmol of stripped water; no external reflux, least 0) | 0.335 | 0.258 | 1.30 | 3 (8 specified) |
 
 Reason: SRC-3's principle and sequence, with its atmospheric tower for the water-rich layer.
 Rejected: extractive distillation or a drying agent (one more substance).
@@ -189,7 +190,7 @@ chilled water 279/285 K (levels ASSUMED). C-203's bottoms boil at 474 K, too hot
 | per kg of butanone | amount |
 |---|---|
 | MP steam (Q4, Q22) | 0.387 kWh |
-| LP steam (Q9, Q17, Q19) | 0.881 kWh |
+| LP steam (Q9, Q17, Q19, Q24) | 0.881 kWh |
 | natural gas (S60) | 0.308 kWh LHV |
 | electricity (P1 to P9) | 0.123 kWh |
 | demineralised water (S5) | 0.266 kg |
@@ -243,14 +244,52 @@ of electricity and 1.11 GJ of fuel per tonne. Two reasons: no sulfuric acid to r
 this is a concept balance with ASSUMED splits and no losses, so it should be read as a lower
 bound. The part from 2-butanol to butanone alone takes 3.7 GJ of steam against SRC-4's 6.
 
+## D-013 Water stripper C-204 and the return of its overhead (2026-12-24)
+Decision: C-204 is a step of its own in the balance. The water-rich layer of V-202 (S46, 86 kg/h,
+7.8 mol% butanone, 313 K, 380 kPa(a)) is let down to the top stage of a stripper at 110 kPa(a) with
+an LP-steam reboiler and **no external reflux**. The overhead is condensed and cooled to 313 K in
+E-210, collected in the atmospheric drum V-203 and pumped by P-202 to 450 kPa(a), into V-202 (S47,
+28 kg/h, 45 mol% butanone). The stripped water S40 (58 kg/h) holds 0.117 wt% butanone.
+
+Found and changed: the first version took an overhead of azeotropic composition at an assumed
+reflux of 0.5. The vapour over the water-rich layer holds at most 0.64 mol butanone per mol, so
+the azeotrope (0.65) is out of reach of a stripper. Atmospheric vapour also cannot flow into a
+decanter at 380 kPa(a), and the water that the overhead carries back was missing from the balance.
+
+Calculation (`scripts/balance.py`, checked by `scripts/check_columns.py`; modified UNIFAC as D-009):
+- Reflux: the vapour over the feed (0.640) is richer than the overhead (0.455), so the least
+  external reflux is zero. The cold feed is the column's liquid; what must exceed a minimum is the
+  boil-up.
+- Boil-up: the least reboiler duty is 9.3 kW, set by the richest possible overhead; the pinch in the
+  column is lower, at 6.0 kW. The design takes 1.3 times the least, 12.1 kW, which is 0.335 kmol of
+  boil-up per kmol of stripped water. The leaner overhead that follows only returns more water.
+- Purity: stepping with an energy balance on every stage, 0.117 wt% takes 3 theoretical stages
+  with the reboiler, and ten times less (117 mg/kg) takes 4 at the same duty. 8 are specified
+  (ASSUMED), so the purity does not hang on the stage efficiency.
+- Return: P-202 delivers 70 kPa above V-202 (ASSUMED for line and valve). The condensate's vapour
+  pressure at 313 K is 26 kPa, about 9 m of NPSH before suction losses.
+- Balance: S47 is the fifth tear. The decanter's outlet recoveries are set so that S46 has the
+  equilibrium composition at 313 K and S46 less S47 is S40; the check fails if they drift.
+- Utilities: LP steam 12.1 kW (Q24), cooling water 7.8 kW (Q25), P-202 5 W (P7). C-201's reboiler
+  (2874 kW) and condenser (2148 kW) no longer carry the stripper. The plant's specific consumptions
+  do not change in the digits quoted.
+Rejected: returning the vapour by a compressor (a machine for 0.7 kmol/h); a stripper just above the
+decanter's pressure, which would need no overhead pump: water boils at about 417 K at 400 kPa(a),
+4 K below the LP steam, so it would need MP steam, and SRC-3 uses an atmospheric tower; external reflux (it
+would add stages for a richer overhead that V-202 separates anyway).
+Assumptions: butanone and water only in S46. Traces of 2-butanol would be stripped too (K about 34
+in water). n-Butenes dissolved in S46 are neglected; they would leave by V-203's vent, which needs
+a safe place (O-8). The pump's 65 % efficiency is optimistic at 34 l/h but immaterial.
+
 ## ASSUMED values (summary)
 
 Operating time; feed temperature and purity; laboratory hydration results at plant scale; zero
 interaction parameters; compressor, drive and pump efficiencies; C-101's split; dehydrogenation
 conversion, selectivity and outlet conditions; C8 ketone data; pressure drops; 3 mol% O2, casing
-loss, stack approach; absorber scheme and stages; C-201, C-202 and C-203 splits; reflux factor 1.3;
-utility levels; hydrogen delivery pressure. The four column reboilers with the stripper (12.4 MW of
-the 17.7 MW of steam and fired heat) rest on ASSUMED splits.
+loss, stack approach; absorber scheme and stages; C-201, C-202 and C-203 splits; reflux and boil-up
+factor 1.3; C-204's stages, stripped-water purity and P-202's pressure margin; utility levels;
+hydrogen delivery pressure. The four column reboilers with the stripper (12.4 MW of the 17.7 MW of
+steam and fired heat) rest on ASSUMED splits.
 
 ## Open items
 
@@ -263,6 +302,7 @@ the 17.7 MW of steam and fired heat) rest on ASSUMED splits.
 - O-6 Safety: hydrogen, C4 above its critical pressure and butanone; peroxide formation of
   2-butanol and di-sec-butyl ether in contact with air. No hazard study at this stage.
 - O-7 Location and the split between direct and sulfuric acid hydration in the market.
+- O-8 Vent of the atmospheric drum V-203: destination, and the n-butenes dissolved in S46 (D-013).
 
 ## Limits
 

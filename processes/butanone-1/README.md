@@ -25,7 +25,8 @@ Headline numbers and their caveats:
 - Per kg of butanone: 0.816 kg n-butenes, 0.266 kg water, 0.387 kWh MP and 0.881 kWh LP steam,
   0.308 kWh natural gas (LHV), 0.123 kWh electricity, 1.405 kWh to cooling water.
 - All column splits but C-101's reflux are ASSUMED; the reflux of every column is about 1.3 times
-  its calculated minimum. No process simulation was run (D-009, D-010).
+  its calculated minimum, and so is the boil-up of the water stripper C-204, whose condensed
+  overhead is pumped back to the decanter (D-013). No process simulation was run (D-009, D-010).
 - The LCI allocates by energy content: about 88.8 % to butanone, 11.2 % to hydrogen (D-012).
 
 | path | what |
@@ -39,7 +40,7 @@ Headline numbers and their caveats:
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions and sources, change log, stage definitions |
 | `scripts/balance.py` | the duties, temperatures, fuel and powers core does not calculate; the equilibrium checks |
-| `scripts/check_columns.py` | reflux against the minimum, theoretical stages, azeotropes |
+| `scripts/check_columns.py` | reflux and boil-up against the minimum, theoretical stages, azeotropes, the stripper's purity and recycle |
 
 ## How this repository works
 
