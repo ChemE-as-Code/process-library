@@ -1,0 +1,104 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions the balance (process/flowsheet.yaml, scripts/balance.py) gives.
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering); the
+# catalyst volumes of R-101 and R-301 are open items (DESIGN.md). All values ASSUMED unless a
+# source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Cyclohexanone feed drum: fresh feed and the C-201 recycle'
+    note: '1.38 t/h at 327 K and 150 kPa(a); the adiabatic mix of 0.89 t/h of fresh cyclohexanone at 298 K with 0.49 t/h of recycle at 374 K (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: 'Condensation reactor feed pump'
+    note: '1.38 t/h from 150 to 300 kPa(a), 0.09 kW at an ASSUMED 0.65 pump and motor efficiency (D-010).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor feed preheater (HP steam 4000 kPa(a))'
+    note: '105 kW: the feed from 327 K to the reaction temperature of 453 K (D-004).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Condensation reactor: liquid-phase self-condensation of cyclohexanone over a solid acid catalyst, reaction water boiled off'
+    note: '453 K and 250 kPa(a); 63.9 % of the cyclohexanone converted per pass at 95.5 % selectivity to 2-(1-cyclohexenyl)cyclohexanone (US 10,787,409 B1, SRC-1, at 180 degC and 1 h; the 4.5 % balance is lumped as one C18H26O heavy, ASSUMED). Net duty 11 kW to cooling water: the exothermic condensation (-9.1 kJ/mol) carries most of the water vaporisation. Catalyst type and volume not chosen (open item; the sources name tungsten oxide on Y zeolite and sulfonated resins). A real unit keeps the water out by reactive distillation or an overhead decanter with cyclohexanone reflux (SRC-2); that detail is not modelled here (D-004).'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: 'Reaction-water decanter'
+    note: '313 K and 120 kPa(a); 88 kg/h of water with 1.3 mol% cyclohexanone to the wastewater header, 1.29 t/h of organic to C-201. 99.5 % of the water and 1.2 % of the cyclohexanone leave with the aqueous phase (ASSUMED recoveries; no measured phase split, D-004).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Cyclohexanone recovery column (vacuum): unconverted ketone overhead to V-101, dimer at the bottom'
+    note: '20 kPa(a) top at 374 K, 30 kPa(a) bottom at 484 K; 4.2 minimum theoretical stages and a minimum reflux of 0.10 (Fenske-Underwood on the light key cyclohexanone against the dimer, alpha 18.4, scripts/balance.py), run at 0.14; reboiler 97 kW HP steam (40 K of driving force), condenser 65 kW cooling water; 99.5 % of the cyclohexanone overhead (ASSUMED split, D-005).'
+  - id: eq_p102
+    TagName: P-102
+    type: CentrifugalPump
+    EquipmentDescription: 'Cyclohexanone recycle pump (vacuum column reflux drum to V-101)'
+    note: '0.49 t/h from 20 to 300 kPa(a), 0.06 kW at an ASSUMED 0.65 efficiency (D-010).'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Dimer column (vacuum): 2-(1-cyclohexenyl)cyclohexanone overhead, condensation heavies at the bottom'
+    note: '2.5 kPa(a) top at 404 K, 4 kPa(a) bottom at 444 K; 7.7 minimum stages and a minimum reflux of 0.39 (alpha 3.6), run at 0.51; reboiler 92 kW HP steam (80 K of driving force), condenser 95 kW cooling water; 99 % of the dimer overhead (ASSUMED split). The bottoms temperature rests on the ESTIMATED vapour pressure of the lumped heavies (D-005).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: 'Dimer vaporiser in the convection section of H-301'
+    note: '105 kW: 0.76 t/h of dimer from 404 K liquid to 513 K vapour at 150 kPa(a), above the 240 degC vaporisation of US 9,669,395 B2 (SRC-4) so that the mixed reactor feed stays dry (D-006).'
+  - id: eq_r301
+    TagName: R-301
+    type: Reactor
+    EquipmentDescription: 'Dehydrogenation reactor: catalyst-filled tubes in the radiant section of H-301'
+    note: 'Inlet 502 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 363 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 and SRC-5 report 2000 to 2400 h of life at WHSV 0.3 to 0.45 h-1.'
+  - id: eq_h301
+    TagName: H-301
+    type: Furnace
+    EquipmentDescription: 'Fired heater on the plant''s own net gas: radiant section around R-301, convection section with E-301'
+    note: '525 kW fired (LHV, 16 kg/h of hydrogen-rich gas, 46.7 % of the net gas), 3 mol% O2 in the flue gas (about 17 % excess air), stack at 523 K (ASSUMED, above the dew point of a flue gas that is 30 mol% water), casing loss 7.9 kW (1.5 % of the fired heat, the residual of the energy balance); 89.1 % of the fired heat absorbed by the tubes and the vaporiser. A fired heater is this study''s choice: the patents heat the reactor electrically or in a bath and say nothing about plant scale (D-008).'
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor effluent condenser (cooling water)'
+    note: '255 kW: the effluent from 633 K to 313 K, the crude condensed and the hydrogen left as gas (D-006).'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Flash drum: hydrogen-rich gas overhead, crude 2-phenylphenol at the bottom'
+    note: '313 K and 110 kPa(a); 46 kg/h of gas (99.9 mol% H2) and 0.73 t/h of crude. The component splits are the gas shares of a Raoult flash at those conditions (thermo 0.6.1 vapour pressures, hydrogen solubility in the crude neglected, scripts/balance.py); 24 % of the water and 5.4 % of the cyclohexanone leave with the gas (D-006).'
+  - id: eq_k301
+    TagName: K-301
+    type: Compressor
+    EquipmentDescription: 'Carrier-gas (hydrogen recycle) compressor'
+    note: '9 kg/h from 110 to 160 kPa(a), 1.7 kW at an ASSUMED 0.75 isentropic and 0.95 mechanical efficiency; discharge 361 K (D-010).'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Light-ends column (vacuum): water, cyclohexanone and the biphenyl-lumped light cut overhead, crude 2-phenylphenol at the bottom'
+    note: '8 kPa(a) top at 335 K, 12 kPa(a) bottom at 476 K; 3.6 minimum stages and a minimum reflux of 1.57 (light key the biphenyl lump against 2-phenylphenol, alpha 13.2), run at 2.04; reboiler 30 kW HP steam (48 K of driving force), condenser 10 kW cooling water; 98 % of the light cut overhead (ASSUMED split). The overhead bubble point is low because of the water the flash leaves in the crude; a real unit would decant it (D-007).'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: 'Product column (vacuum): 2-phenylphenol overhead, the 2-cyclohexylphenol cut at the bottom'
+    note: '3 kPa(a) top at 446 K, 6 kPa(a) bottom at 469 K; 19.5 minimum stages and a minimum reflux of 1.62 (light key 2-phenylphenol against 2-cyclohexylphenol, alpha 1.60), run at 2.10 -- the close boilers make this the plant''s largest duty, reboiler 235 kW HP steam (54 K of driving force) and condenser 238 kW cooling water. DE 2 102 476 C3 (SRC-7) uses 30 theoretical plates at a reflux ratio of 30 on a crude of a different origin; the stage count here is not calculated (D-007).'
+  - id: eq_x401
+    TagName: X-401
+    type: Crystallizer
+    EquipmentDescription: 'Melt crystalliser (static layer, three stages): 99.9 wt% 2-phenylphenol drawn as a melt'
+    note: 'Feed 0.68 t/h at 446 K cooled to 318 K, the crystallizate remelted at 343 K; 95 % of the 2-phenylphenol recovered, the mother liquor (0.06 t/h, 41 wt% dibenzofuran) to the residue header. Net duty 38 kW to cooling water. Three stages with the liquor recycled between them follow DE 2 102 476 C3 (SRC-7), which reaches 99.9 wt%; the recovery and the stage temperatures are ASSUMED (D-007).'
+  - id: eq_fl401
+    TagName: FL-401
+    type: HeatExchanger
+    EquipmentDescription: 'Flaker: the product melt solidified on a cooled belt or drum and broken into flakes'
+    note: '0.625 t/h from 343 K melt to 313 K flakes, 29 kW to cooling water (the sensible heat and the 2-phenylphenol heat of fusion). The melt stays above its 331 K melting point until it reaches the belt (D-007). Modelled as a cooling step; the mechanical design is not set.'
+  - id: eq_v501
+    TagName: V-501
+    type: Vessel
+    EquipmentDescription: 'Residue drum: the four residue streams combined before they leave the plant'
+    note: '0.14 t/h at 382 K and 110 kPa(a): the C-202 heavies, the C-401 light ends, the C-402 bottoms and the last mother liquor of X-401, to off-site incineration as hazardous waste (D-007).'

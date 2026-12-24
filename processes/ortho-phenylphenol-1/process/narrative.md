@@ -1,0 +1,94 @@
+---
+# Process narrative. Schema of this front matter: `cheme schema narrative`.
+schema: cheme/narrative/v1
+sections:
+  - id: CON
+    title: Cyclohexanone condensation, water removal and dimer recovery
+    blocks: [CON]
+    equipment: [V-101, P-101, E-101, R-101, V-102, C-201, P-102, C-202]
+    cases: [design]
+    modes: [normal]
+  - id: DHY
+    title: Dimer vaporisation, dehydrogenation, fired heater and the gas loop
+    blocks: [DHY]
+    equipment: [E-301, R-301, H-301, E-302, V-301, K-301]
+    cases: [design]
+    modes: [normal]
+  - id: PUR
+    title: Vacuum distillation, melt crystallisation and flaking
+    blocks: [PUR]
+    equipment: [C-401, C-402, X-401, FL-401, V-501]
+    cases: [design]
+    modes: [normal]
+unresolved: []
+---
+
+# Process narrative
+
+> PROPOSED. Concept level, not approved; its review status is `unreviewed`. Values are in
+> `process/flowsheet.yaml` and `process/design-basis.yaml`, not repeated here; decisions in
+> `DESIGN.md`.
+
+## CON Cyclohexanone condensation, water removal and dimer recovery
+
+**Purpose.** Join two molecules of cyclohexanone into 2-(1-cyclohexenyl)cyclohexanone over a solid
+acid catalyst, take the water of reaction out of the system and return the unconverted ketone.
+
+**Boundaries.** Fresh cyclohexanone (S1) in; reaction water to treatment (S7), condensation heavies
+to the residue header (S12) and the dimer to the dehydrogenation section (S11) out.
+
+**Normal operation.** Fresh feed joins the recycle in the feed drum, is pumped and preheated with
+HP steam to the reaction temperature, and passes over the catalyst. The condensation is mildly
+exothermic and its heat all but covers the vaporisation of the water of reaction, which leaves the
+reactor with a little cyclohexanone and is decanted; the aqueous phase goes to treatment. The
+organic phase is distilled under vacuum: C-201 returns the unconverted cyclohexanone to the feed
+drum and C-202 takes the dimer overhead, leaving the condensation heavies for the residue header.
+
+**Assumptions and open points.** Conversion and selectivity are conversion specifications from one
+patent, not a kinetic model; the catalyst, its volume, life and regeneration are not chosen. The
+by-product of the condensation is a single lumped C18H26O heavy whose properties are all estimated,
+so C-202's bottoms temperature and duty are the least certain figures in the section. A real unit
+takes the water out continuously by reactive distillation or an overhead decanter with cyclohexanone
+reflux; that detail is not modelled (D-004, D-005, open items in DESIGN.md).
+
+## DHY Dimer vaporisation, dehydrogenation, fired heater and the gas loop
+
+**Purpose.** Aromatise the dimer to 2-phenylphenol over a supported noble-metal catalyst, supplying
+the strongly endothermic heat from a fired heater, and close the carrier-gas loop.
+
+**Boundaries.** Dimer (S11) and combustion air (S24) in; crude product (S19), the hydrogen-rich
+co-product gas (S23) and flue gas (S25) out.
+
+**Normal operation.** The dimer is vaporised and superheated in the heater's convection coil, mixed
+with the recycle hydrogen that acts as carrier gas, and passes through catalyst-filled tubes in the
+radiant section. The effluent is condensed with cooling water and flashed; part of the gas is
+compressed back to the reactor as carrier, the rest is split between the heater's burners and the
+co-product header. The burners run on the plant's own gas, so the section imports no fuel; the
+combustion air is trimmed to the flue-gas oxygen and the flue gas leaves above its water dew point.
+
+**Assumptions and open points.** The by-product split between dibenzofuran, 2-cyclohexylphenol and
+the biphenyl-lumped light cut is taken from the analysis of a crude of another origin and is
+ASSUMED. The flash split is a Raoult equilibrium with the hydrogen's solubility in the crude
+neglected. The catalyst volume, its noble-metal loading and the make-up that loading needs are open
+items; the balance counts no catalyst make-up, which is a reported gap in the LCI (D-006, D-008,
+D-012).
+
+## PUR Vacuum distillation, melt crystallisation and flaking
+
+**Purpose.** Take the crude to 99.9 wt% 2-phenylphenol and deliver it as flakes.
+
+**Boundaries.** Crude (S19) in; product flakes (S32) and the combined residue (S33) out.
+
+**Normal operation.** C-401 takes the water, the cyclohexanone and the light aromatic cut overhead
+under vacuum; C-402 takes 2-phenylphenol overhead and leaves the 2-cyclohexylphenol cut in its
+bottoms. The distillate, still largely dibenzofuran-bearing, goes to a three-stage melt crystalliser
+whose drawn crystallizate is remelted and whose last mother liquor joins the residue. The melt never
+falls below the product's melting point until it reaches the flaker belt, where it solidifies and is
+broken into flakes for bagging.
+
+**Assumptions and open points.** Both columns are component splits with ASSUMED recoveries; their
+duties and their minimum stages and minimum reflux come from a Fenske-Underwood check in
+scripts/balance.py, not from a rigorous column model, and C-402 separates two close boilers
+(relative volatility 1.60), which makes it by far the largest duty in the plant. The crystalliser's
+recovery and stage temperatures are ASSUMED. The residue goes to a hazardous-waste incinerator and is
+counted as a burden in the LCI (D-007, D-012).

@@ -1,0 +1,80 @@
+# 2-Phenylphenol from cyclohexanone (hydrogen co-product)
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
+
+A plant design kept as plain files in git: engineering lists as YAML, decisions and progress as
+Markdown. Edited by people and by coding agents (Claude Code), checked by
+[`cheme-as-code`](https://github.com/ChemE-as-Code/core).
+
+A continuous 5 kt/a plant for 2-phenylphenol (ortho-phenylphenol) from cyclohexanone (issue
+ChemE-as-Code/process-library#1502). Two reactions make the product:
+
+- **condensation**, 2 C6H10O -> C12H18O + H2O, mildly exothermic (-9.1 kJ/mol), liquid-phase over
+  a solid acid catalyst at 453 K and 250 kPa(a), with the water of reaction boiled off and
+  decanted and the unconverted ketone recycled;
+- **dehydrogenation**, C12H18O -> C12H10O + 4 H2, strongly endothermic (+236.5 kJ/mol), in the
+  vapour phase over a supported platinum catalyst at 633 K and 140 kPa(a) in the radiant tubes of
+  a fired heater, with recycle hydrogen as carrier gas.
+
+The effluent is condensed and flashed; part of the gas fires the heater's burners and the rest
+leaves as a hydrogen-rich co-product. Two vacuum columns and a three-stage melt crystalliser take
+the crude to 99.9 wt%, and a flaker turns the melt into flakes. The sodium salt and the route that
+recovers the product from the high boilers of chlorobenzene hydrolysis are **not covered**
+(DESIGN.md D-001).
+
+Headline numbers and their caveats:
+- 5 kt/a of 99.9 wt% 2-phenylphenol flakes (625 kg/h, 8000 h ASSUMED) with 18 kg/h of
+  hydrogen-rich co-product gas. No open source gives a real plant's capacity: the size is this
+  study's own (D-002).
+- 63.9 % of the cyclohexanone converted per pass at 95.5 % selectivity to the dimer
+  (US 10,787,409 B1), then the dimer fully converted at 91.89 % selectivity (US 9,669,395 B2).
+- **1.423 kg of cyclohexanone per kg of product**, against the stoichiometric 1.153 kg/kg. The
+  23 % excess is the lumped condensation heavy (4.5 % of the converted ketone), the three
+  dehydrogenation by-products (8.11 %) and the product left in the crystalliser's mother liquor.
+- **0.0288 kg of net hydrogen per kg of product** exported, against the stoichiometric 0.0474
+  kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
+- Per kg of product: 0.895 kWh HP steam (4000 kPa(a)), 1.186 kWh to cooling water, 0.0029 kWh
+  electricity, 0.228 kg of residue to off-site incineration and 0.141 kg of reaction water to
+  treatment.
+- Mass, carbon, hydrogen and oxygen each close to better than 0.001 % on the design case.
+- The two reactor duties are core's conversion-step duties from formation enthalpies; everything
+  else comes from `scripts/balance.py`, which also gives each vacuum column a Fenske minimum-stage
+  and an Underwood minimum-reflux check and runs it at 1.3 times the minimum. There is **no**
+  rigorous column model and no DWSIM run (DESIGN.md D-009, L-1).
+- The LCI allocates between the product and the gas by lower heating value, about 91 % / 9 %
+  (D-011).
+
+| path | what |
+|---|---|
+| `plant.yaml` | name, stage, sheets |
+| `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
+| `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components, blocks, steps, streams, the design specifications and tears, and the reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
+| `process/narrative.md` | what each block does |
+| `equipment/equipment-list.yaml` | equipment list |
+| `lca/` | the preliminary cradle-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `checks/checks.yaml` | engineering-step gates |
+| `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions and sources, change log, stage definitions |
+| `scripts/balance.py` | the duties, temperatures, flash split and column checks core does not calculate |
+
+## How this repository works
+
+- **This repository holds your plant**: drawings, lists, decisions. It does not hold the tools,
+  which come from [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
+- **Licences.** This folder is part of the ChemE-as-Code process library. Its data and designs are
+  under CC BY 4.0 (`LICENSE-DATA`); its skills and scripts are under AGPL-3.0-or-later (`LICENSE`).
+  It is public (`publication` in `process.yaml`: public, CC-BY-4.0).
+
+## Working here
+
+```sh
+cheme validate                  # after every change
+cheme process build             # BFD and PFD from process/*.yaml
+cheme process streams           # stream table with provenance, block balances
+cheme run scripts/balance.py    # duties, temperatures, flash split, column checks
+cheme process propagate --fill  # the feeds, the recycles, the splits and the air
+cheme assess lca --write        # the preliminary LCI
+```

@@ -5631,6 +5631,17 @@ allocation:
       formation enthalpies of the flowsheet's materials, the acetone as a liquid; given in the
       study (processes/acetone-ipa-1/lca/lca.yaml, DESIGN.md D-010). About 86.7 % to acetone and
       13.3 % to the hydrogen-rich gas (by mass the gas would carry 4.0 %).
+  ortho-phenylphenol-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The dehydrogenation of the cyclohexanone dimer co-produces a hydrogen-rich gas (99.9 mol% H2,
+      the registry grade hydrogen/phenylphenol-dehydrogenation-gas) with the 2-phenylphenol. The
+      hierarchy names energy content (LHV) for co-produced hydrogen (step 2, docs/system-model.md
+      section 2). LHVs from the formation enthalpies of the flowsheet's materials, the product as a
+      solid; given in the study (processes/ortho-phenylphenol-1/lca/lca.yaml, DESIGN.md D-011).
+      About 90.9 % to the product and 9.1 % to the hydrogen-rich gas (by mass the gas would carry
+      2.8 %).
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.
@@ -6959,3 +6970,20 @@ pass_through:
     decision: "Declared zero (carbon-black-1: the potassium acetate additive stays in the black; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
   OIL:
     decision: "Declared zero (carbon-black-1: the feedstock oil pseudo-component is fully converted in the reactor; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
+  # ortho-phenylphenol-1: the organics of its one process template, at 0 kg in the flue gas S25 of
+  # the hydrogen-fired heater H-301 (complete combustion, D-008 there; NOx and CO are a declared
+  # exclusion). Its zero H2 shares the H2 entry above.
+  CHN:
+    decision: "Declared zero (ortho-phenylphenol-1: cyclohexanone carried by the fuel gas, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
+  DIM:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-(1-cyclohexenyl)cyclohexanone, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  TRI:
+    decision: "Declared zero (ortho-phenylphenol-1: its lumped condensation heavy C18H26O, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  OPP:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-phenylphenol carried by the fuel gas, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
+  DBF:
+    decision: "Declared zero (ortho-phenylphenol-1: dibenzofuran, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  CHP:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-cyclohexylphenol, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  BIP:
+    decision: "Declared zero (ortho-phenylphenol-1: its biphenyl-lumped light cut, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
