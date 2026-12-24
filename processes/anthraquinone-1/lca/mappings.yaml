@@ -1,0 +1,15 @@
+# anthraquinone-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of lca/dataset.yaml. Not mapped,
+# so listed as gaps (D-010): the two acidic liquors, product:ALIQ and product:SPACID.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:PAN": {dataset: {path: processes/phthalic-anhydride-1/lca/dataset.yaml, product: "product:PAN"}, source: "the Atlas producer phthalic-anhydride-1, kg for kg (D-004)"}
+  "feed:BENZ": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}, source: "the Atlas producer btx-1, benzene from the extraction of reformate, taken as pure, kg for kg (D-004)"}
+  "feed:ALCL": {dataset: {path: processes/aluminium-chloride-anhydrous-1/lca/dataset.yaml, product: "product:AC"}, source: "the Atlas producer aluminium-chloride-anhydrous-1, taken as pure AlCl3, kg for kg (D-004)"}
+  "feed:ACID": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, per kg of 98.5 wt% acid as this exchange counts it (D-004)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-006)"}
+  "feed:PW": {use: water, source: "process water from the site water treatment (D-006)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a), counted as heat delivered (kWh), D-008"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit"}
+  "product:WW": {use: wastewater, source: "alkaline filtrate and dryer condensates by mass; its sodium salts, among them the sodium o-benzoylbenzoate, are not represented (D-010)"}
+  "product:VENT": {use: thermal-oxidation-c75, source: "benzene vents, 92 wt% fossil carbon; c75 is the highest thermal-oxidation level, so the CO2 is understated by about a fifth (ADR 0054, D-010)"}

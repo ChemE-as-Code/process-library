@@ -1,0 +1,82 @@
+# Process Atlas manifest of anthraquinone-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). Sheets and results are derived from the ChemE-as-Code files by the
+# catalog builder and not repeated here. Issue #1465.
+schema: cheme-as-code/process/v1
+id: anthraquinone-1
+title: Anthraquinone by Friedel-Crafts acylation of benzene and ring closure in sulfuric acid (2500 t/a, batch)
+summary: >-
+  9,10-Anthraquinone from phthalic anhydride and benzene over aluminium chloride: hydrolysis, benzene
+  recycle, o-benzoylbenzoic acid isolated, ring closure in sulfuric acid, washing and drying.
+  Concept, 2500 t/a, batch, preliminary LCI linked to the library's feeds.
+description: |
+  Phthalic anhydride in excess benzene is acylated at 333 K while aluminium chloride is dosed; the HCl
+  is absorbed to 30 wt% acid. The aluminium chloride complex is hydrolysed in dilute sulfuric acid,
+  the excess benzene distilled off and recycled, and the o-benzoylbenzoic acid filtered, washed and
+  dried. It closes to anthraquinone at 405 K in concentrated sulfuric acid, is drowned in water,
+  filtered, washed with water, 3 wt% caustic and hot water, and dried.
+
+  Per kg of product: 0.764 kg of phthalic anhydride, 0.436 kg of benzene, 1.478 kg of aluminium chloride,
+  0.775 kg of 98.5 wt% sulfuric acid, 1.56 kWh of steam heat and 0.114 kWh of electricity. The overall
+  yield, 0.93 mol/mol, and the charge ratios are from patents; the capacity, recoveries, water,
+  power, rate and heat of the acylation are ASSUMED. Neutralisation of the acidic aluminium liquor
+  (9.34 kg/kg) and the spent acid (5.35 kg/kg) is not designed and a gap in the LCI.
+families: [oxygenates]
+keywords: [anthraquinone, "9,10-anthraquinone", o-benzoylbenzoic acid, phthalic anhydride, benzene, aluminium chloride, Friedel-Crafts acylation, ring closure, dye intermediate, pulping additive]
+facets:
+  feedstock_basis: [fossil, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption, distillation, filtration, drying]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Closed element balance of C, H, O, Al, Cl, S and Na (scripts/balance.py) that agrees with the
+    flowsheet solved by cheme process propagate, benzene recycle converged; semi-batch model of the
+    acylation on an ASSUMED rate and heat; batch recipe by cheme process recipe. The reactor hazard
+    screening warns that the MTSR lies above the boiling point of benzene (DESIGN.md D-009). Steam and
+    power have no open comparison. No simulator run. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: phthalic-anhydride, role: feedstock, inventory_key: "feed:PAN", note: "0.764 kg/kg; linked to phthalic-anhydride-1"}
+    - {chemical: benzene, role: feedstock, inventory_key: "feed:BENZ", note: "make-up for reaction and losses, 0.436 kg/kg; linked to btx-1"}
+    - {chemical: aluminium-chloride, role: feedstock, inventory_key: "feed:ALCL", note: "anhydrous, 1.478 kg/kg, 2.15 mol per mol of phthalic anhydride; consumed; linked to aluminium-chloride-anhydrous-1"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACID", note: "98.5 wt%, 0.775 kg/kg of solution to the hydrolysis and the ring closure; linked to sulfuric-acid-1"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "50 wt% solution, 0.090 kg/kg, for the alkaline wash; linked to chlor-alkali-1"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "process water to the absorber, the hydrolysis, the drowning and the washes, 18.0 kg/kg"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "inerting, 100 kg per batch, 0.038 kg/kg (ASSUMED); linked to asu-1"}
+  outputs:
+    - {chemical: anthraquinone, role: main-product, inventory_key: "product:AQ", note: "washed and dried technical product to packing"}
+    - {chemical: hydrogen-chloride, role: by-product, inventory_key: "product:HCLAQ", note: "30 wt% hydrochloric acid, 0.604 kg/kg (0.181 kg HCl); no burden and no credit (DESIGN.md D-010)"}
+    - {chemical: aluminium-chloride, role: waste, inventory_key: "product:ALIQ", note: "acidic liquor of aluminium chloride (13.4 wt%) and sulfate, 9.34 kg/kg, to neutralisation; a gap in the LCI"}
+    - {chemical: sulfuric-acid, role: waste, inventory_key: "product:SPACID", note: "dilute spent acid, 7.4 wt%, 5.35 kg/kg, to neutralisation; a gap in the LCI"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "alkaline filtrate and dryer condensates, 5.27 kg/kg"}
+    - {chemical: benzene, role: waste, inventory_key: "product:VENT", note: "benzene vents to thermal oxidation, 0.037 kg/kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam as heat, 1.56 kWh/kg"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.114 kWh/kg (ASSUMED)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.21 kWh/kg of heat"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "vent condenser, 0.029 kWh/kg of heat"}
+basis:
+  capacity: "2500 t/a of dried anthraquinone, batches of 2601 kg (ASSUMED)"
+  operating_hours_per_year: 7920
+  location: generic European site, not chosen
+references:
+  - {title: "CN 106008187 B (2018), background, Example 15 and claim 1 (read in machine translation)", url: "https://patents.google.com/patent/CN106008187B/en"}
+  - {title: "US 1,895,788 A, Example 1 (ring closure and washing)", url: "https://patents.google.com/patent/US1895788A/en"}
+  - {title: "US 2,842,562 A, Examples II and III (ring closure yields, another variant)", url: "https://patents.google.com/patent/US2842562A/en"}
+  - {title: "US 1,656,575 A (acylation charge)", url: "https://patents.google.com/patent/US1656575A/en"}
+  - {title: "US 4,379,092 A (HF/BF3 variant; aluminium chloride use of the classic route)", url: "https://patents.google.com/patent/US4379092A/en"}
+  - {title: "NIST Chemistry WebBook, SRD 69 (formation enthalpies, benzene vapour pressure)", url: "https://webbook.nist.gov/chemistry/"}
+  - {title: "PubChem CID 6780, Anthraquinone (identity)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/6780"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/anthraquinone-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -1351,6 +1351,52 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  anthraquinone-specific-phthalic-anhydride:
+    title: Phthalic anhydride per kg of anthraquinone (acylation of benzene and ring closure)
+    unit: kg/kg
+    description: >-
+      Phthalic anhydride (148.117 kg/kmol) per kg of anthraquinone (208.216 kg/kmol) contained in the
+      product; the stoichiometric floor is 0.7114 kg/kg.
+    references:
+      - id: aq-patent-overall-yields
+        range: [0.7648, 0.8676]
+        basis: unallocated
+        note: >-
+          The floor divided by the overall yields two patents state: 93 % for the industrial aluminium
+          chloride route (CN 106008187 B, which cites a 2002 paper not read) and 82 % for an HF/BF3
+          route (US 4,379,092 A), a different catalyst system. Two single figures, not a survey of
+          plants. NOT independent at the lower end: anthraquinone-1 is fitted to the 93 %, so it
+          sits there by construction and the KPI tests the balance of its losses, not new data.
+        conditions: {technology: "phthalic anhydride and benzene to o-benzoylbenzoic acid, ring closure in strong acid; aluminium chloride (93 %) or HF/BF3 (82 %)"}
+        source:
+          citation: "CN 106008187 B (2018); US Patent 4,379,092 A"
+          url: https://patents.google.com/patent/CN106008187B/en
+          locator: "CN 106008187 B, background, industrial consumption (machine translation); US 4,379,092 A, stated overall yield"
+          kind: other
+          accessed: "2026-12-24"
+  anthraquinone-aluminium-chloride-ratio:
+    title: Aluminium chloride per kg of phthalic anhydride (anthraquinone, Friedel-Crafts acylation)
+    unit: kg/kg
+    references:
+      - id: aq-patent-aluminium-chloride
+        range: [1.80, 2.00]
+        basis: unallocated
+        note: >-
+          2 mol per mol of phthalic anhydride, which US 4,379,092 A states for the aluminium chloride
+          route, is 1.80 kg/kg (133.332 x 2 / 148.117); US 1,656,575 A charges twice the anhydride's
+          mass, 2.00 kg/kg. Independent of anthraquinone-1, which takes 2.15 mol from CN 106008187 B.
+          That patent's own claim is lower (1.75 to 1.85 mol, 1.58 to 1.67 kg/kg) and is not in the range.
+        conditions: {technology: "acylation of benzene with phthalic anhydride over aluminium chloride, not recovered"}
+        source:
+          citation: "US Patent 4,379,092 A; US Patent 1,656,575 A"
+          url: https://patents.google.com/patent/US1656575A/en
+          locator: "US 4,379,092 A, description of the aluminium chloride route; US 1,656,575 A, charge of the ball mill"
+          kind: other
+          accessed: "2026-12-24"
+  anthraquinone-specific-steam:
+    title: Steam heat per kg of anthraquinone (acylation of benzene and ring closure)
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of anthraquinone found (searched 2026-12-24: CN 106008187 B, CN 101125808 A, US 1,656,575 A, US 1,895,788 A, US 2,842,562 A and US 4,379,092 A, which give temperatures, charges and yields but no energy per kg). The dataset's value is scripts/balance.py's duties on ASSUMED water amounts and dryer efficiency (anthraquinone-1 DESIGN.md D-008)."
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1826,4 +1872,16 @@ datasets:
           processes/formaldehyde-silver-1/DESIGN.md). The Port of Rotterdam model's formaldehyde
           node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
           CC BY 4.0) gives 54 kWh/t, inside the range.
-
+  - process: anthraquinone-1
+    dataset: anthraquinone-by-friedel-crafts-acylation-of-benzene-with-phthalic-anhydride-and-ring-closure-2500-t-a
+    conditions: {technology: "benzene acylated with phthalic anhydride over 2.15 mol of aluminium chloride at 333 K, benzene recycled, ring closure in sulfuric acid at 405 K; batch, 2500 t/a", basis: "concept balance, overall yield 0.93 mol/mol and charge ratios from CN 106008187 B, ASSUMED recoveries, water and dryer efficiency (anthraquinone-1 DESIGN.md D-004 to D-008)", region: EU, year: 2026}
+    constants:
+      aq-in-product:
+        value: 0.9987
+        unit: kg/kg
+        provenance: calculated
+        source: "anthraquinone in the product stream S36, scripts/balance.py; the rest is moisture and salts (processes/anthraquinone-1/process/flowsheet.yaml, D-006)"
+    kpis:
+      anthraquinone-specific-phthalic-anhydride: {expression: feed:PAN / (product:AQ * const:aq-in-product), per: product:AQ, reference: aq-patent-overall-yields}
+      anthraquinone-aluminium-chloride-ratio: {expression: feed:ALCL / feed:PAN, reference: aq-patent-aluminium-chloride}
+      anthraquinone-specific-steam: {expression: feed:MPS / product:AQ, per: product:AQ}

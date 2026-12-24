@@ -1,0 +1,58 @@
+# Reactions of anthraquinone-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+# Overall: C8H4O3 + C6H6 -> C14H8O2 + H2O. DESIGN.md D-005 for the conversions, D-008 for the heats.
+#
+# No open kinetics or calorimetry of the acylation was found. The rate of ACYL is ASSUMED, sized to a
+# post-reaction of about two hours; its heat is ASSUMED. Neither changes the stream table: the
+# conversion is specified in the flowsheet.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ACYL
+    title: Benzene acylated by phthalic anhydride on two moles of aluminium chloride
+    equation: C8H4O3 + C6H6 + 2 AlCl3 -> C14H9Al2Cl5O3 + HCl
+    stoichiometry: {PA: -1, BZ: -1, ALCL3: -2, CPX: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -150000, provenance: assumed, source: "ASSUMED (D-008): no open calorimetry found; HCl formed as gas. Acylation to the free acid alone is about -53 kJ/mol (estimate), the rest the binding of two AlCl3"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 9.0e5, Ea: 60000}
+      orders: {PA: 1, ALCL3: 1}
+      temperature_range: [323.15, 343.15]
+      provenance: assumed
+      source: "ASSUMED effective rate (D-005): no open kinetics found; to be replaced by reaction calorimetry"
+    sources: ["CN 106008187 B, background, Example 15 and claim 1: 50 to 70 C, 2.15 mol AlCl3 per mol (SRC-1)", "US 1,656,575 A: AlCl3 and phthalic anhydride 2:1 by weight, HCl led off dry (SRC-4)"]
+  - id: HYD
+    title: Hydrolysis of the complex by dilute sulfuric acid
+    equation: 6 C14H9Al2Cl5O3 + 3 H2SO4 -> 6 C14H10O3 + 10 AlCl3 + Al2(SO4)3
+    stoichiometry: {CPX: -6, H2SO4: -3, OBB: 6, ALCL3: 10, ALS: 1}
+    phase: liquid
+    conversion: {key: CPX, value: 1.0, provenance: assumed, source: "complete in excess dilute acid (D-005); the salts are written undissociated, in solution they are Al3+, Cl- and sulfate"}
+    sources: ["CN 106008187 B: sulfuric acid and water added, benzene distilled off (SRC-1)"]
+  - id: HPA
+    title: Hydrolysis of the unreacted phthalic anhydride
+    equation: C8H4O3 + H2O -> C8H6O4
+    stoichiometry: {PA: -1, H2O: -1, PHA: 1}
+    phase: liquid
+    conversion: {key: PA, value: 1.0, provenance: assumed, source: "complete in hot acid (D-005)"}
+  - id: CLOSE
+    title: Ring closure of o-benzoylbenzoic acid in concentrated sulfuric acid
+    equation: C14H10O3 -> C14H8O2 + H2O
+    stoichiometry: {OBB: -1, AQ: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: OBB, value: 0.975, provenance: assumed, source: "ASSUMED (D-005), beside yields of 95.5 and 96.9 % with catalytic acid at 523 to 533 K, another variant (US 2,842,562 A, Examples II and III, SRC-3)"}
+    sources: ["CN 106008187 B, claim 1: 130 to 135 C, 0.5 to 2 h (SRC-1)", "US 1,895,788 A, Example 1: 98 to 100 % acid, 130 to 140 C (SRC-2)"]
+  - id: SAPO
+    title: Unconverted o-benzoylbenzoic acid dissolved as its sodium salt
+    equation: C14H10O3 + NaOH -> C14H9NaO3 + H2O
+    stoichiometry: {OBB: -1, NAOH: -1, NAOBB: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: OBB, value: 1.0, provenance: assumed, source: "complete in excess caustic (D-006)"}
+    sources: ["US 1,895,788 A, Example 1: wash with 3 % caustic alkali (SRC-2)"]
+  - id: NEUT
+    title: Sulfuric acid held in the cake neutralised
+    equation: H2SO4 + 2 NaOH -> Na2SO4 + 2 H2O
+    stoichiometry: {H2SO4: -1, NAOH: -2, NA2SO4: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: H2SO4, value: 1.0, provenance: assumed, source: "complete in excess caustic (D-006)"}
