@@ -77,6 +77,20 @@ Decision: no property package (the toolchain has none for these substances). Ent
 | P4S10, gas, heat capacity | ASSUMED | 40 R times the share of the classical limit that JANAF P-017 gives for P4S3 |
 | liquid P and S | JANAF P-004, S-001 | 60 and 140 C |
 
+Other physical properties of `scripts/balance.py`:
+
+| property | value | source | used for |
+|---|---|---|---|
+| nitrogen heat capacity, mill loop and its make-up, 25-65 C | 1.04 kJ/(kg K) | JANAF N-023: 29.12 J/(mol K) at 25 C, 29.17 at 77 C | flow of the mill's nitrogen, so K-201 and E-202 |
+| nitrogen heat capacity, condenser loop, 320-400 C | 1.08 kJ/(kg K) | JANAF N-023, enthalpy difference, 30.32 J/(mol K) | flow of the loop, so K-101 |
+| nitrogen heat capacity, sweep heated from 25 to 520 C | 1.07 kJ/(kg K) | the same, 29.96 J/(mol K) | reactor heat balance |
+| nitrogen heat capacity, sweep cooled from 520 to 335 C | 1.10 kJ/(kg K) | the same, 30.77 J/(mol K) | condenser heat |
+| liquid sulfur density, 140 C | 1788 kg/m3 | US Coast Guard CHRIS manual, sheet SXX (1999), table 9.20, interpolated | power of P-102 |
+| liquid phosphorus density, 60 C | 1740 kg/m3 | ASSUMED: just below the 1745 kg/m3 at 44.4 C of KnowledgeDoor's Elements Handbook; no open value at 60 C was found | power of P-101 |
+
+Nitrogen is taken as an ideal gas, at the loop's 4 bar too. The densities set only the feed pumps'
+power, 0.4 kW of the plant's 179 kW: 5 % on the phosphorus density moves it by 0.006 kW.
+
 Per mol of P4S10: the molten feeds to liquid product at 335 C release 280.5 kJ; vapour at 520 C to
 liquid at 335 C releases 169.4 kJ. The reaction therefore gives more heat than the distillation
 takes: 154 kW, taken up by returning 0.64 kg of condensate per kg distilled. US 2,794,705 A
@@ -93,7 +107,7 @@ rejects it to cooling water. Steam sold from the plant would be a second product
 belongs in a decision on the shared LCI mapping, outside #1457; inside the plant nothing needs
 steam except the unmodelled tracing and sulfur melting (I-03).
 Mill loop: the nitrogen circulated through the mill is its only coolant, so its flow follows from
-the heat: the mill's power (33.8 kW) and the solids from 80 to 50 C (13.0 kW), less the 0.8 kW the
+the heat and the nitrogen's 1.04 kJ/(kg K): the mill's power (33.8 kW) and the solids from 80 to 50 C (13.0 kW), less the 0.8 kW the
 make-up takes up. The nitrogen enters at 35 C, 10 K above the cooling water supply, and leaves with
 the powder at 50 C. That takes 10.6 t/h, 4.7 kg per kg of product. The fan's 46.5 kW warm it further
 to 65 C before the cooler, which removes all of it (92 kW). A fixed 1 kg/kg, used at first, would
@@ -103,7 +117,7 @@ utility, for a smaller fan); cooling the flakes below the sourced 80 C helps lit
 makes most of the heat.
 Assumptions: the reactor's electric heating equals its wall losses; heat of the scrubber and of
 the residue left out; the mill loop's temperatures, gas and powder leaving at the same temperature,
-no heat loss from the loop (all ASSUMED).
+no heat loss from the loop; the density of liquid phosphorus (all ASSUMED).
 
 ## D-007 Nitrogen and vent scrubbing (2026-12-24)
 Decision: nitrogen of 10 kg/t through the reactor and 50 kg/t into the milling loop. Both leave
@@ -116,13 +130,13 @@ Assumptions: both nitrogen rates, the split of products, 1 % slip, 20 % caustic 
 saturated with water, no dust and no sulfur dioxide in the vent (all ASSUMED).
 
 ## D-008 Utilities and electricity (2026-12-24)
-Decision: electricity built up by equipment group, 0.0797 kWh per kg of product:
+Decision: electricity built up by equipment group, 0.0795 kWh per kg of product:
 
 | group | kWh/kg | basis |
 |---|---|---|
 | reactor heating | 0.0250 | 20 + 5 kW installed at 1000 kg/h (US 5,198,202 A), taken as running |
 | milling | 0.0150 | ASSUMED, impact mill on a brittle solid |
-| condenser nitrogen loop fan | 0.0138 | 10 kPa, efficiency 0.65 (ASSUMED) |
+| condenser nitrogen loop fan | 0.0137 | 10 kPa, efficiency 0.65 (ASSUMED) |
 | inert gas loop fan | 0.0207 | flow from the heat balance (D-006); 10 kPa, efficiency 0.60 (ASSUMED) |
 | roll, flake cooler | 0.0040 | 3 + 1 kWh/t (ASSUMED) |
 | scrubber, feed pumps | 0.0012 | heads and efficiencies ASSUMED |
@@ -184,6 +198,7 @@ Assumptions: 25 a service life ASSUMED; no construction inventory; tote bins, th
 | A-16 | cooling water 25/35 C, 5 K approach | D-008 |
 | A-17 | 25 a service life | D-010 |
 | A-18 | mill loop: nitrogen 35 C in, 50 C out with the powder, no heat loss | D-006 |
+| A-19 | density of liquid phosphorus at 60 C, 1740 kg/m3 | D-006 |
 
 How much rests on assumptions: phosphorus and sulfur are stoichiometry plus 0.4 % of losses, so
 A-06 hardly moves them; the cooling rests on cited enthalpies except the electric part; the

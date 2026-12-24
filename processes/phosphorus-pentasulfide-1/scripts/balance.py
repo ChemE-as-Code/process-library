@@ -21,6 +21,8 @@ Sources of the thermochemical data (single values, D-006):
   liquid; the heat of fusion is their difference at 561 K);
 - P4S10(g): Kroeger and Karton (2019), Struct. Chem. 30, 1665 (enthalpy of formation, computed);
 - S, P and the heat capacity of P4S3(g): NIST-JANAF tables S-001, P-004 and P-017.
+Other physical properties (D-006): the heat capacity of nitrogen from NIST-JANAF table N-023, the
+density of liquid sulfur from the US Coast Guard's CHRIS manual, that of liquid phosphorus ASSUMED.
 """
 
 from __future__ import annotations
@@ -78,18 +80,30 @@ PSAT_W = 5.63         # kPa, water at 35 C (IAPWS-95)
 # 957 F (514 C), both NOAA CAMEO Chemicals 7444 (the first from NIOSH)
 VP = ((573.15, 1.0), (787.15, 760.0))
 
+# mean heat capacity of nitrogen (ideal gas), kJ/(kg K), over the range of each use (D-006): enthalpy
+# differences of NIST-JANAF table N-023, interpolated between its rows, over 28.014 kg/kmol
+CP_N2_REACTOR = 1.07  # 25 to 520 C, the sweep heated in the reactor: 29.96 J/(mol K)
+CP_N2_COND = 1.10     # 520 to 335 C, the sweep cooled in the condenser: 30.77 J/(mol K)
+CP_N2_LOOP = 1.08     # 320 to 400 C, the condenser's nitrogen loop: 30.32 J/(mol K)
+CP_N2_MILL = 1.04     # 25 to 65 C, the mill's nitrogen loop and make-up: 29.12 J/(mol K) at 25 C
+
+# liquid densities, kg/m3, for the feed pumps' power only (D-006)
+RHO_P = 1740.0        # phosphorus at 60 C: ASSUMED, just below the 1745 at 44.4 C of KnowledgeDoor's
+#                       Elements Handbook; no open value at 60 C was found
+RHO_S = 1788.0        # sulfur at 140 C (284 F): US Coast Guard CHRIS manual, sheet SXX (June 1999),
+#                       table 9.20, interpolated between 280 and 285 F, 111.62 lb/ft3
+
 # electricity (D-008)
 HEAT_TRACE = 0.025    # kWh/kg: 20 + 5 kW on the two reactor legs at 1000 kg/h (US 5,198,202 A example)
 E_MILL = 0.015        # kWh/kg (ASSUMED, a mechanical impact mill on a brittle solid)
 E_FLAKER = 0.003      # kWh/kg, drives of roll and scraper (ASSUMED)
 E_COOLER = 0.001      # kWh/kg, conveying in the flake cooler (ASSUMED)
-LOOP = {"t_in": 593.15, "t_out": 673.15, "p": 400.0, "dp": 10.0, "eta": 0.65, "cp": 1.07}
+LOOP = {"t_in": 593.15, "t_out": 673.15, "p": 400.0, "dp": 10.0, "eta": 0.65, "cp": CP_N2_LOOP}
 # nitrogen loop of the mill: enters the mill 10 K above the cooling water supply (25 C), leaves with
-# the powder at T_PACK; its flow follows from the heat it must carry (D-006). cp: nitrogen near
-# ambient, 29.12 J/(mol K), JANAF N-023
-GAS = {"t_in": 308.15, "dp": 10.0, "eta": 0.60, "cp": 1.04}
+# the powder at T_PACK; its flow follows from the heat it must carry (D-006)
+GAS = {"t_in": 308.15, "dp": 10.0, "eta": 0.60, "cp": CP_N2_MILL}
 SCRUB = {"circ": 10.0, "dp": 300.0, "eta": 0.5, "fan": 0.5}  # m3/h, kPa, -, kW
-PUMPS = {"W1": ("P4", 1740.0), "W2": ("S8", 1790.0)}         # component, density kg/m3
+PUMPS = {"W1": ("P4", RHO_P), "W2": ("S8", RHO_S)}           # component, density kg/m3
 PUMP_DP, PUMP_ETA = 500.0, 0.4
 
 NAOH_FEED = 0.50      # mass fraction (chlor-alkali-1's caustic soda)
@@ -149,9 +163,8 @@ def solve() -> dict:
     # reactor and packed column, heat balance on the elements basis: the electric heating covers
     # the wall losses (ASSUMED), so the surplus must leave as extra vapour that comes back liquid
     kw = 1.0 / 3.6                               # kmol/h x kJ/mol -> kW
-    cp_n2 = 1.07 / 3600.0
     h_feed = 4 * h_phosphorus(T_P_FEED) + 10 * h_sulfur(T_S_FEED)
-    q_n2 = n2_s * cp_n2 * (T_REACTOR - T0)
+    q_n2 = n2_s / 3600 * CP_N2_REACTOR * (T_REACTOR - T0)
     surplus = n * (h_feed - h_vapour(T_REACTOR)) * kw - q_n2
     dh_cond = h_vapour(T_REACTOR) - h_liquid(T_COND)
     n_reflux = surplus / (dh_cond * kw)
@@ -198,7 +211,7 @@ def solve() -> dict:
     # ---- duties, kW
     nd = distillate / MW["P4S10"]
     q_cond = (n_reflux + nd) * dh_cond * kw + nv * (h_vapour(T_REACTOR) - h_vapour(T_COND)) * kw \
-        + n2_s * cp_n2 * (T_REACTOR - T_COND)
+        + n2_s / 3600 * CP_N2_COND * (T_REACTOR - T_COND)
     mass_loop = q_cond / (LOOP["cp"] * (LOOP["t_out"] - LOOP["t_in"]))          # kg/s
     rho_loop = LOOP["p"] * MW["N2"] / (R * 1000 * LOOP["t_in"])
     w: dict[str, float] = {}

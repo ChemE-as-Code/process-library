@@ -161,6 +161,38 @@ def test_flowsheet_is_the_balance_scripts_result(flows, duties):
     assert r["info"]["dh_vap"] > 0
 
 
+def test_nitrogen_heat_capacities_and_liquid_densities(flows, duties):
+    """The powers give back the sourced properties, and DESIGN.md D-006 states each of them."""
+    # NIST-JANAF N-023: T in K, H - H(298.15 K) in kJ/mol
+    table = [(298.15, 0.0), (300, 0.054), (350, 1.511), (400, 2.971), (500, 5.911), (600, 8.894), (700, 11.937), (800, 15.046)]
+
+    def h(t):
+        (t1, h1), (t2, h2) = next(p for p in zip(table, table[1:]) if p[0][0] <= t <= p[1][0])
+        return h1 + (t - t1) / (t2 - t1) * (h2 - h1)
+
+    def cp(t1, t2):                                                              # kJ/(kg K)
+        return (h(t2) - h(t1)) / (t2 - t1) / 28.014 * 1000
+
+    spec = importlib.util.spec_from_file_location("p4s10_balance_properties", PROCESS / "scripts" / "balance.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8").split("## D-006")[1].split("## D-007")[0]
+    for value, t1, t2 in ((b.CP_N2_MILL, 298.15, 338.15), (b.CP_N2_LOOP, 593.15, 673.15),
+                          (b.CP_N2_REACTOR, 298.15, 793.15), (b.CP_N2_COND, 608.15, 793.15)):
+        assert value == pytest.approx(cp(t1, t2), rel=0.005), (t1, t2)
+        assert f"| {value:.2f} kJ/(kg K) |" in design
+    # the condenser loop: 10 kPa at 400 kPa(a) and 320 C, efficiency 0.65, nitrogen 320 to 400 C
+    rho = 400 * 28.014 / (8.314463 * 593.15)
+    fan = (duties["Q1"] - duties["W4"]) / (cp(593.15, 673.15) * 80) / rho * 10 / 0.65
+    assert duties["W4"] == pytest.approx(fan, rel=0.005)
+    # feed pumps: 500 kPa, efficiency 0.4; sulfur from CHRIS table 9.20 (lb/ft3 at 280 and 285 F)
+    sulfur = (111.700 + (284 - 280) / 5 * (111.599 - 111.700)) * 16.01846
+    for duty, flow, density in (("W1", flows["S1"]["P4"], 1740.0), ("W2", flows["S3"]["S8"], sulfur)):
+        assert duties[duty] == pytest.approx(flow / 3600 / density * 500 / 0.4, rel=0.001), duty
+    assert re.search(r"\| liquid phosphorus density, 60 C \| 1740 kg/m3 \| ASSUMED", design)
+    assert "| liquid sulfur density, 140 C | 1788 kg/m3 |" in design
+
+
 def test_electricity_by_group_and_inventory(flows, duties):
     product = flows["S17"]["P4S10"]
     power = sum(v for k, v in duties.items() if k.startswith("W")) / product
@@ -169,7 +201,7 @@ def test_electricity_by_group_and_inventory(flows, duties):
     assert len(groups) == 6
     assert sum(groups) == pytest.approx(power, abs=1e-4)
     with (PROCESS / "lca" / "inventory.csv").open(encoding="utf-8", newline="") as fh:
-        assert any("feed:POWER" in row and any(re.fullmatch(r"0\.0796\d*|0\.0797\d*", c) for c in row) for row in csv.reader(fh))
+        assert any("feed:POWER" in row and any(re.fullmatch(r"0\.0795\d*", c) for c in row) for row in csv.reader(fh))
 
 
 @pytest.mark.parametrize("rel", ["README.md", "DESIGN.md"])
