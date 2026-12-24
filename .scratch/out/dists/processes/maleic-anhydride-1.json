@@ -1,0 +1,620 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "25 000 t/a maleic anhydride in 8000 h (3125 kg/h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic petrochemical site with an n-butane supply and an HP steam header (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "maleic-anhydride-by-n-butane-oxidation-over-vpo-in-a-fixed-bed-molten-salt-cooling-with-steam-raising-dibutyl-phthalate-absorption-and-vacuum-distillation-25-kt-a",
+      "expression": "feed:BUTF / product:MAP",
+      "family": "oxygenates",
+      "kpi": "ma-specific-butane",
+      "per": "product:MAP",
+      "reason": "The dataset's 1.068 kg/kg is 0.7 % above the once-through example's 1.061. At the reactor the two agree: 1.053 kg of butane per kg of MA in the gas here, about 1.054 from the patent's 86.5 % conversion and 65 % selectivity (the same per-pass yield as US 7 589 217 B2's 81 % and 69.5 %, from which the dataset's conversion and selectivity come, so the reference stays independent of the value). The gap is the losses the patent's figure leaves out: its 3100 kg/h, the MA recovered from the solvent, is about 99.4 % of its reactor's MA, the absorber's loss only, before any refining, while the dataset also loses MA with the stripper's lights and in the refining column's lights and residue (98.6 % of the reactor's MA reaches the product, D-007).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "3100 kg/h of MA",
+          "technology": "n-butane oxidation in air over VPO, fixed bed, molten-salt cooled, dibutyl phthalate absorption; once through and with off-gas recycle",
+          "year": 1997
+        },
+        "id": "us5688970-butane",
+        "note": "The butane fed per kg of MA in US 5 688 970 A's two examples of the same fixed-bed plant with dibutyl phthalate recovery: 3289 kg/h for 3100 kg/h once through (Example 2, 86.5 % conversion, 65 % selectivity) and 3008 kg/h with the off-gas recycled (Example 1); our division. The 3100 kg/h is the MA recovered from the solvent (line 30), after the absorber and the stripping (about 99.4 % of the about 3120 kg/h its conversion and selectivity give in the reactor gas, our arithmetic) and before any refining; the summary tables call it the MA produced.",
+        "range": [
+          0.97,
+          1.061
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Ruggieri, R.; Cassarino, S. (Italiana Serie Acetica Sintetica) (1997) Process to recycle exhaust gases from n-butane conversion into maleic anhydride. US patent 5,688,970 A",
+          "kind": "other",
+          "locator": "Examples 1 and 2",
+          "url": "https://patents.google.com/patent/US5688970A/en"
+        }
+      },
+      "status": "explained",
+      "title": "n-Butane consumption per kg of maleic anhydride (fixed bed, VPO)",
+      "unit": "kg/kg",
+      "value": 1.06791316536
+    },
+    {
+      "dataset": "maleic-anhydride-by-n-butane-oxidation-over-vpo-in-a-fixed-bed-molten-salt-cooling-with-steam-raising-dibutyl-phthalate-absorption-and-vacuum-distillation-25-kt-a",
+      "expression": "feed:POWER / product:MAP",
+      "family": "oxygenates",
+      "kpi": "ma-specific-electricity",
+      "per": "product:MAP",
+      "reason": "The dataset's 1.072 kWh/kg includes the pumps, vacuum pumps and the oxidiser's fan (0.100 kWh/kg); its air compressor alone, 0.971 kWh/kg to 260 kPa(a) at an ASSUMED isentropic efficiency of 0.80, lies inside the range.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "3100 kg/h of MA",
+          "technology": "n-butane oxidation in air over VPO, fixed bed, dibutyl phthalate absorption; once through and with off-gas recycle",
+          "year": 1997
+        },
+        "id": "us5688970-compression",
+        "note": "The compression power per kg of MA of US 5 688 970 A's examples: 3283 kW once through (Example 2, air to 3.55 bar in two stages) and 2264 kW with the off-gas recycled (Example 1), each for 3100 kg/h; our division. Compression only: the pumps, vacuum pumps and fans are not in the figures.",
+        "range": [
+          0.73,
+          1.059
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Ruggieri, R.; Cassarino, S. (Italiana Serie Acetica Sintetica) (1997) Process to recycle exhaust gases from n-butane conversion into maleic anhydride. US patent 5,688,970 A",
+          "kind": "other",
+          "locator": "Examples 1 and 2",
+          "url": "https://patents.google.com/patent/US5688970A/en"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per kg of maleic anhydride (fixed bed, VPO)",
+      "unit": "kWh/kg",
+      "value": 1.07151314232
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "n-butane",
+        "grade": null,
+        "inventory_key": "feed:BUTF",
+        "note": "n-Butane, liquefied (no library process), 1.068 kg/kg maleic anhydride",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRF",
+        "note": "Ambient humid air, 28.8 kg/kg, oxidant (free)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "dibutyl-phthalate",
+        "grade": null,
+        "inventory_key": "feed:SOLF",
+        "note": "Absorption solvent make-up (no library process), 5.5 g/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "maleic-anhydride",
+        "grade": null,
+        "inventory_key": "product:MAP",
+        "note": "Molten maleic anhydride, modelled 99.99 wt% (specification at least 99.5 wt%, ASSUMED), to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "product:HPS",
+        "note": "HP steam 4500 kPa(a), 8.38 kWh/kg raised (salt cooler, gas cooler, oxidiser's waste-heat boiler); allocation share 0 (DESIGN.md D-012)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "1.451 kg/kg fossil CO2 in the flue gas to the stack from the reactor's and the oxidiser's combustion",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "1.072 kWh/kg: air compressor 0.971, oxidiser fan 0.079, pumps and vacuum pumps 0.021",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:HPSI",
+        "note": "1.010 kWh/kg of HP steam to the stripper and column reboilers (drawn back from the header the plant feeds)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.124 kWh/kg of LP steam to the butane vaporiser",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "1.983 kWh/kg removed: absorber pump-around coolers (0.792), stripper condenser, lean solvent cooler, column condenser",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Liquid n-butane is vaporised and mixed with compressed humid air to 1.8 mol% butane and 1.7\nmol% water at 239 kPa(a), the feed of the pilot reactor of US 7 589 217 B2 (Scientific Design).\nThe feed passes through about 24 000 tubes of VPO catalyst cooled by a nitrate-nitrite salt at\n675 K: 81 % of the butane converts, 69.5 % of it to maleic anhydride\n(C4H10 + 3.5 O2 -> C4H2O3 + 4 H2O), the rest to CO, CO2, acetic and acrylic acid. The salt\nraises 10.5 MW of HP steam (4500 kPa(a)); the reactor gas is cooled to 423 K in a second steam\ngenerator (7.5 MW) and enters an absorber where lean dibutyl phthalate, 4.8 kg per kg of\nanhydride in the gas, takes up 99.4 % of it (US 4 118 403 A, Monsanto); pump-around coolers\nremove the absorber's 2.5 MW of heat. The rich solvent is\nstripped under vacuum: the crude anhydride as a side draw, water and the acids to the vacuum\nsystem, the lean solvent at 519 K back through a cooler, 0.1 % of it purged and made up. The\ncrude is distilled under vacuum to the product. The off-gas (about 0.6 t/h of unconverted\nbutane and 0.9 t/h of CO, a third of its lower flammable limit) and the plant's liquid wastes\nare burnt in a recuperative thermal oxidiser (the feed preheated against the flue gas, as\nassumed in DESIGN.md D-009) whose waste-heat boiler raises another 8.1 MW.\n\nPer kg of anhydride: 1.068 kg butane (55.5 mol% overall yield; SRC-3's once-through example\n1.061), 1.07 kWh of electricity (0.97 for the air compressor), 8.38 kWh of HP steam raised and\n1.01 drawn back for the reboilers, 1.98 kWh of heat to cooling water, 1.45 kg of fossil CO2 to\nthe stack, 5.5 g of solvent. The\n1.8 mol% butane feed lies above butane's lower flammable limit (1.4 vol%): the feed train and\nthe reactor heads are the main hazard (DESIGN.md D-011).\n\nThe flowsheet is solved by cheme-as-code: the conversion reactor and the oxidiser as conversion\nsteps with their duties (core ADR 0059), the absorber, the stripper and the column as component\nseparators with sourced or ASSUMED splits, the feeds solved for 25 000 t/a and the solvent\nmake-up for the circulation ratio by design specifications, the solvent loop torn and converged\n(core ADRs 0060, 0070). The other duties and powers come from a balance script (thermo 0.6.1\nliquid data). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: n-butane oxidation in air over VPO in a molten-salt cooled multitubular fixed bed, once through, at 1.8 mol% butane, 239 kPa(a) and a salt at 675 K; conversion 0.81 and MA selectivity 0.695 (US 7 589 217 B2, Example 3 and the pilot's target), by-product selectivities ASSUMED (D-001, D-004).",
+      "Recovery by absorption in dibutyl phthalate and vacuum stripping with the conditions and splits of US 4 118 403 A's example, other splits ASSUMED; component separators, not stage models (D-007, D-008).",
+      "Off-gas, lights, residue and the solvent purge burnt in a thermal oxidiser with an ASSUMED destruction efficiency; flue gas cooled to 453 K (D-009).",
+      "Duties of the reactor and the oxidiser from core's conversion steps; the others from scripts/balance.py with thermo 0.6.1 liquid data; accuracy +/-30 % not demonstrated (D-010)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Maleic anhydride by selective oxidation of n-butane in air over a VPO catalyst in a molten-salt cooled fixed-bed reactor with steam raising, absorption in dibutyl phthalate, vacuum stripping and vacuum distillation, off-gas to a thermal oxidiser with a waste-heat boiler; 25 kt/a, concept stage (issue ChemE-as-Code/process-library#478)",
+    "name": "Maleic anhydride (n-butane oxidation, solvent recovery)",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "absorption",
+      "separation",
+      "distillation"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "maleic-anhydride-1",
+  "issues": null,
+  "keywords": [
+    "maleic anhydride",
+    "n-butane",
+    "butane oxidation",
+    "selective oxidation",
+    "vanadium phosphorus oxide",
+    "VPO",
+    "fixed bed",
+    "multitubular reactor",
+    "molten salt",
+    "steam generation",
+    "absorption",
+    "dibutyl phthalate",
+    "solvent recovery",
+    "vacuum stripping",
+    "vacuum distillation",
+    "thermal oxidiser",
+    "unsaturated polyester resins"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.45134,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "maleic-anhydride",
+      "grade": null,
+      "label": "1 kg maleic anhydride",
+      "product": "MAP",
+      "product_name": "Maleic anhydride",
+      "product_title": "Maleic anhydride (molten) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of maleic anhydride made by selective oxidation of n-butane in air over a VPO catalyst in a molten-salt cooled fixed-bed reactor, recovered by absorption in dibutyl phthalate and purified by vacuum distillation, the off-gas burnt in a thermal oxidiser with heat recovery, at the concept stage: which raw materials, utilities and emissions the plant exchanges per kg of maleic anhydride, as the foreground for a later cradle-to-gate study. No impact results are claimed while the backgrounds stay unmapped (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:BUTF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.06791,
+        "title": "n-Butane (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 28.8385,
+        "title": "Ambient air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SOLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00545181,
+        "title": "Dibutyl phthalate make-up (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.07151,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.124031,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HPSI",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.01007,
+        "title": "HP steam 4500 kPa(a) from the site header (reboilers)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:MAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Maleic anhydride (molten) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 28.9118,
+        "title": "Thermal oxidiser flue gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 8.38112,
+        "title": "HP steam export 4500 kPa(a) (salt and gas-cooler steam generators, waste-heat boiler)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.98277,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.68084e-06,
+        "title": "AA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.06393e-06,
+        "title": "ACR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.367666,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000580256,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.45134,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DBP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.45181e-07,
+        "title": "DBP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.78738,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MA",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.43059e-06,
+        "title": "MA to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 21.5541,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NC4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000202905,
+        "title": "NC4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.75062,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:vpo-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000351998,
+        "title": "VPO catalyst of R-201",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.vpo-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000351998,
+        "title": "Disposal: VPO catalyst of R-201 (spent catalyst to vanadium recovery (ASSUMED))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 1.45134
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Padia, A. S.; Sachs, H.; Millman, M. (SD Lizenzverwertungs GmbH, filed 2006, granted 2009) US 7 589 217 B2: Yield improvement in the production of maleic anhydride (VPO fixed bed, 1.8 vol% butane and 1.7 vol% water in the pilot feed, 20 psig, GHSV 1850, salt 395 to 402 C, conversion 80 to 82 %, Example 3 selectivity 69.5 mol% in air)",
+      "url": "https://patents.google.com/patent/US7589217B2/en"
+    },
+    {
+      "title": "White, J. E. (Monsanto, filed 1976, granted 1978) US 4 118 403 A: Recovery of maleic anhydride (absorption in dibutyl phthalate, absorber and vacuum stripper conditions, 98.5 to 99 % recovery)",
+      "url": "https://patents.google.com/patent/US4118403A/en"
+    },
+    {
+      "title": "Ruggieri, R.; Cassarino, S. (SISAS, priority 1994, granted 1997) US 5 688 970 A: Process to recycle exhaust gases from n-butane conversion into maleic anhydride (once-through example: feeds, compression power, conversion and selectivity)",
+      "url": "https://patents.google.com/patent/US5688970A/en"
+    },
+    {
+      "doi": "10.1021/acsomega.1c03652",
+      "title": "Zhang, X.; Wang, H.; Gou, L.; Li, L.; Duan, A.; Cao, Z. (2021) Reaction behaviors and crystal transformation of industrial VPO catalysts for n-butane oxidation, ACS Omega 6, 23558-23563 (CC BY-NC-ND 4.0; CO and CO2 selectivities, facts only)"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: maleic anhydride (C108316): solid formation enthalpy, sublimation and vaporization enthalpies, gas heat capacities, melting point",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108316"
+    },
+    {
+      "title": "Wikipedia, Maleic anhydride (routes, the butane reaction's heat, hazards)",
+      "url": "https://en.wikipedia.org/wiki/Maleic_anhydride"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/maleic-anhydride-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "n-Butane oxidised in air over a vanadium phosphorus oxide catalyst in a multitubular fixed-bed reactor whose molten salt raises HP steam, the anhydride absorbed in dibutyl phthalate, stripped and distilled under vacuum, the off-gas burnt with heat recovery. Concept stage, 25 kt/a, balanced flowsheet with the feeds solved for the rate, preliminary gate-to-gate LCI.",
+  "title": "Maleic anhydride by n-butane oxidation over VPO in a molten-salt cooled fixed bed, solvent absorption (25 kt/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 14 steps within tolerance). cheme process propagate solves the reactor R201 and the oxidiser R501 as conversion steps and writes their duties Q2 and Q9 from the heats of reaction and ideal-gas data (core ADR 0059), the absorber A301, the stripper T302 and the column C401 as component separators (core ADR 0070), the feeds for 25 000 t/a and the solvent make-up for 4.8 kg of lean solvent per kg of MA in the gas (design specifications), and the solvent loop at the tear S17 (ADR 0060). scripts/balance.py gives the air ratio, the compressor, the mixing temperatures and the other duties and powers (no property package of core covers these liquids) and cross-checks R201's duty (10 547.6 kW against core's 10 547.7). Each separator's heat balance closes, the absorber's surplus going to pump-around coolers (2476 kW); the oxidiser's off-gas burns only to about 743 K as it comes, so a recuperator (ASSUMED) preheats it for a 1073 K chamber. Conversion 0.81 and selectivity 0.695 from US 7 589 217 B2; the absorber's conditions and splits from US 4 118 403 A; by-product selectivities, the stripper's and column's other splits, the oxidiser's destruction efficiencies and the efficiencies of machines ASSUMED. Preliminary gate-to-gate LCI with all burdens on the anhydride (the exported steam at share 0); in lca/lca.yaml butane, solvent, electricity and cooling water are gaps, the steam drawn linked as heat (the library's Atlas build links electricity and cooling water through lci/mappings.yaml). cheme maturity not evaluated; the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

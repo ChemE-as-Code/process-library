@@ -1,0 +1,883 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "132 400 t/a anhydrous ethanol (33.1 t/h) from 500 t/h of clean sugarcane (DESIGN.md D-002)",
+    "location": "generic site in the cane region of centre-south Brazil, not chosen",
+    "operating_hours_per_year": 4000
+  },
+  "benchmarks": [
+    {
+      "dataset": "anhydrous-ethanol-from-sugarcane-juice-autonomous-distillery-500-t-h-of-cane-132-kt-a",
+      "expression": "product:ETOH / feed:CANE",
+      "family": "bioethanol",
+      "kpi": "sugarcane-ethanol-yield",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "BR",
+          "technology": "sugarcane mills in RenovaBio, juice and molasses, autonomous and annexed"
+        },
+        "id": "liu-2023-yield",
+        "note": "Our arithmetic from the 10th to the 90th percentile of the mills' yield in anhydrous equivalent, 18.110 to 23.520 US gal per t of cane, x 3.785412 L/gal x 0.7894 kg/L (68.6 to 89.0 L/t). The production-weighted average is 20.847 gal/t, 62.3 kg/t.",
+        "range": [
+          54.12,
+          70.28
+        ],
+        "source": {
+          "accessed": "2026-12-24",
+          "citation": "Liu, X., Kwon, H., Wang, M., O'Connor, D. (2023) Life Cycle Greenhouse Gas Emissions of Brazilian Sugar Cane Ethanol Evaluated with the GREET Model Using Data Submitted to RenovaBio. Environmental Science & Technology 57(32), 11814-11822",
+          "kind": "peer-reviewed",
+          "locator": "Table 2",
+          "url": "https://doi.org/10.1021/acs.est.2c08488"
+        }
+      },
+      "status": "inside",
+      "title": "Anhydrous ethanol per t of clean sugarcane",
+      "unit": "kg/t",
+      "value": 66.201
+    },
+    {
+      "dataset": "anhydrous-ethanol-from-sugarcane-juice-autonomous-distillery-500-t-h-of-cane-132-kt-a",
+      "expression": "product:EEXP / feed:CANE",
+      "family": "bioethanol",
+      "kpi": "sugarcane-surplus-electricity",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "BR",
+          "technology": "autonomous distillery, bagasse only, condensing steam cycle, 20 to 100 bar (modelled)",
+          "year": 2018
+        },
+        "id": "guerra-2018-bagasse-only",
+        "note": "Our arithmetic from section 5.1 for a distillery that burns bagasse only, boilers of 20 to 100 bar: 144 kWh/t generated in total at 100 bar less the distillery's own 30 kWh/t gives 114; the 100 bar scenario exports 102 % more than the 20 bar one, so that one exports 56.4.",
+        "range": [
+          56.4,
+          114.0
+        ],
+        "source": {
+          "accessed": "2026-12-24",
+          "citation": "Guerra, J. P., Cardoso, F. H., Nogueira, A., Kulay, L. (2018) Thermodynamic and Environmental Analysis of Scaling up Cogeneration Units Driven by Sugarcane Biomass to Enhance Power Exports. Energies 11(1), 73",
+          "kind": "peer-reviewed",
+          "locator": "Table 1 and section 5.1",
+          "url": "https://doi.org/10.3390/en11010073"
+        }
+      },
+      "status": "inside",
+      "title": "Surplus electricity exported per t of clean sugarcane",
+      "unit": "kWh/t",
+      "value": 69.489
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "sugarcane",
+        "grade": null,
+        "inventory_key": "feed:CANE",
+        "note": "Clean cane at 70 % moisture and 14.5 % sugars, 15.1 kg/kg ethanol (no library process; gap)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WATER",
+        "note": "Make-up for imbibition, yeast dilution, the CO2 scrubber and the steam cycle, 3.66 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "calcium-oxide",
+        "grade": null,
+        "inventory_key": "feed:LIME",
+        "note": "Lime for the juice, counted as CaO, 0.031 kg/kg (2 kg per t of juice)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sulfuric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACID",
+        "note": "Yeast treatment, counted as H2SO4, 0.0082 kg/kg (6.5 g per L of ethanol)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Combustion air of the bagasse boiler",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "ethanol",
+        "grade": null,
+        "inventory_key": "product:ETOH",
+        "note": "Anhydrous ethanol, 99.56 wt% (the rest water), undenatured, to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "product:EEXP",
+        "note": "Surplus of the bagasse cogeneration to the grid, 1.05 kWh/kg; energy allocation, 12.4 % of the burdens (DESIGN.md D-013)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "vinasse",
+        "grade": null,
+        "inventory_key": "product:VIN",
+        "note": "Vinasse with the phlegmasse, 11.7 kg/kg (9.3 kg per L), to the cane fields as irrigation water and fertiliser",
+        "role": "waste"
+      },
+      {
+        "chemical": "sugarcane-filter-cake",
+        "grade": null,
+        "inventory_key": "product:CAKE",
+        "note": "Filter cake at 75 % moisture, 0.56 kg/kg (37 kg per t of cane), to the cane fields",
+        "role": "waste"
+      },
+      {
+        "chemical": "bagasse-ash",
+        "grade": null,
+        "inventory_key": "product:BASH",
+        "note": "Boiler ash, counted dry, 0.080 kg/kg, to the cane fields (ASSUMED)",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:VENT",
+        "note": "Biogenic fermentation CO2, water-scrubbed and vented",
+        "role": "emission"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "Bagasse boiler stack: biogenic CO2 with NOx (0.0025 kg/kg as NO2) and dust (0.0029 kg/kg) after a wet scrubber",
+        "role": "emission"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "product:LOSS",
+        "note": "Steam lost from the steam cycle (5 % of the process steam)",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "4.36 kWh/kg removed: must cooler, fermentors, column condensers, product condenser, turbine condenser",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "500 t/h of clean cane (70 % water, 14.5 % sugars, 13.5 % fibre; 4000 h/a) are shredded and milled\nwith 30 % imbibition water, 96 % of the sugars going to the juice. The juice is limed, heated to\n105 C and clarified, evaporated to a must of 19 wt% sugars, sterilised and cooled. Yeast ferments\nit in fed-batch tanks at 0.90 of the theoretical yield; centrifuges return 92.5 % of the yeast,\nwhich is diluted and treated with sulfuric acid between cycles (Melle-Boinot). The fermentation\nCO2 is water-scrubbed and vented. A beer column and a rectifier give hydrous ethanol of 93 wt%,\nmolecular sieves the anhydrous product of 99.56 wt%: 33.1 t/h, 83.5 L per t of cane.\n\nAll bagasse (278 kg per t of cane, 50 % moisture) is burnt in a 65 bar, 500 C boiler. An\nextraction-condensing turbine supplies the process steam and 97.5 kWh per t of cane, of which the\nplant uses 28 and exports 69.5. Vinasse, filter cake and ash go to the cane fields.\n\nCore propagates the flowsheet with specified recoveries, three converged recycles and two design\nspecifications; scripts/balance.py supplies the steam cycle and the duties and solves the material\nbalance a second time. No process simulation was made. Molasses, annexed sugar mills, straw and\nsecond-generation ethanol are out of scope. Cane farming, field emissions and land-use change are\noutside the gate, so nothing here is a carbon footprint of sugarcane ethanol. See DESIGN.md.\n",
+  "design_basis": {
+    "assumptions": [
+      "Autonomous distillery on cane juice only: no molasses, no annexed sugar mill, no second-generation ethanol, no cane straw as fuel (D-001).",
+      "All flows are averages over the harvest's 4000 h/a; the fed-batch fermentors are staggered (D-002, D-008).",
+      "ASSUMED conversions inside sourced ranges: 88 % of the hexoses to ethanol, 8 % to glycerol and acetate, 1.5 % to yeast, 2.5 % left (D-008).",
+      "Separators as ASSUMED component recoveries chosen for sourced compositions; no rigorous vapour-liquid equilibrium in the flowsheet (D-010, L-1).",
+      "Steam to the users is SRC-2's specific consumption; the steam cycle is calculated by scripts/balance.py (D-011). Accuracy of +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Anhydrous fuel ethanol from sugarcane juice in an autonomous distillery: milling with imbibition, liming and clarification, evaporation, fed-batch fermentation with yeast recycle, beer column and rectifier, molecular sieves, bagasse-fired cogeneration with surplus electricity; 500 t/h of cane, concept stage (issue ChemE-as-Code/process-library#1478)",
+    "name": "Bioethanol (sugarcane juice)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "biogenic"
+    ],
+    "product_classes": [
+      "fuels",
+      "chemicals"
+    ],
+    "region": "BR",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "adsorption",
+      "evaporation",
+      "separation",
+      "absorption"
+    ]
+  },
+  "families": [
+    "bioethanol"
+  ],
+  "gap_count": 1,
+  "gates": null,
+  "id": "bioethanol-sugarcane-1",
+  "issues": null,
+  "keywords": [
+    "bioethanol",
+    "fuel ethanol",
+    "sugarcane",
+    "sugar cane",
+    "cane juice",
+    "autonomous distillery",
+    "Brazil",
+    "milling",
+    "imbibition",
+    "bagasse",
+    "cogeneration",
+    "surplus electricity",
+    "yeast fermentation",
+    "fed-batch",
+    "yeast recycle",
+    "Melle-Boinot",
+    "vinasse",
+    "filter cake",
+    "molecular sieve",
+    "anhydrous ethanol",
+    "biogenic CO2"
+  ],
+  "lca": {
+    "allocation": "energy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (10024-97-2, air, biogenic)",
+        "category": "climate-change",
+        "impact": 0.0377065,
+        "key": "emission:N2O",
+        "phase": "operation",
+        "share": 0.5703,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, biogenic)",
+        "category": "climate-change",
+        "impact": 0.0284117,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.4297,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, biogenic)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CO2B",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "ethanol",
+      "grade": null,
+      "label": "1 kg ethanol",
+      "product": "ETOH",
+      "product_name": "Ethanol",
+      "product_title": "Anhydrous ethanol to storage (undenatured)",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of anhydrous fuel ethanol from sugarcane juice in an autonomous distillery that burns its own bagasse and exports the surplus electricity, at the concept stage: which raw materials, water, emissions and residues the plant exchanges per kg of ethanol, as the foreground for a later cradle-to-gate study. The cane, with its farming, field emissions and land use, is not linked: it carries most of the impact of the product, so a total of this study is not a carbon footprint of sugarcane ethanol (D-013).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:CANE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 13.2321,
+        "title": "Clean chopped sugarcane",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LIME",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0270517,
+        "title": "Lime (as CaO)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00717974,
+        "title": "Sulfuric acid (as H2SO4)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WATER",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.203,
+        "title": "Process water (imbibition make-up, yeast dilution, CO2 scrubber, boiler make-up)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 11.6376,
+        "title": "Combustion air of the bagasse boiler",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ETOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Anhydrous ethanol to storage (undenatured)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VIN",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 10.2528,
+        "title": "Vinasse to the cane fields (fertirrigation)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CAKE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.489376,
+        "title": "Filter cake to the cane fields",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BASH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0700976,
+        "title": "Boiler ash to the cane fields",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.878061,
+        "title": "Scrubbed fermentation CO2 to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 15.2433,
+        "title": "Bagasse boiler stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:LOSS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.297301,
+        "title": "Steam lost from the steam cycle to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:EEXP",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.04967,
+        "title": "Surplus electricity to the grid (generation less the plant's own use)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.82209,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ASH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0025729,
+        "title": "ASH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CAO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CAO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2B",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.72902,
+        "title": "CO2B to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ETOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000208619,
+        "title": "ETOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:FIB",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "FIB to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GLY",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "GLY to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.13427,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2SO4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2SO4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HAC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HAC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HEX",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HEX to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 8.92642,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00220578,
+        "title": "NO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NSO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NSO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.623965,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SALT",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SALT to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SUC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SUC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:YST",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "YST to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.00105229,
+        "title": "CH4 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.000138119,
+        "title": "N2O to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0661182
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "unit": "kg CO2-eq",
+        "value": 0.0661182
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "unit": "kg CO2-eq",
+        "value": -1.90212
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "unit": "kg CO2-eq",
+        "value": -0.669015
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "unit": "kg CO2-eq",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "unit": "kg CO2-eq",
+        "value": -2.50501
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.519128
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.519128
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 3.72902
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 9,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.066118
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [
+    {
+      "dataset": "anhydrous-ethanol-from-sugarcane-juice-autonomous-distillery-500-t-h-of-cane-132-kt-a",
+      "key": "feed:CANE",
+      "link": "technosphere",
+      "type": "input"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "4acd4a08ba6ed60aa8935ba481ff152c89eca4d6"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Macrelli, S.; Mogensen, J.; Zacchi, G. (2012) Techno-economic evaluation of 2nd generation bioethanol production from sugar cane bagasse and leaves integrated with the sugar-based ethanol process. Biotechnology for Biofuels 5:22 (autonomous distillery and cogeneration)",
+      "url": "https://doi.org/10.1186/1754-6834-5-22"
+    },
+    {
+      "title": "Marques, J. C.; Gasi, F.; Lourenço, S. R. (2024) Biofuel in the Automotive Sector: Viability of Sugarcane Ethanol. Sustainability 16:2674 (autonomous distillery of 500 t/h, sections 5.2 to 5.2.5)",
+      "url": "https://doi.org/10.3390/su16072674"
+    },
+    {
+      "title": "Guerra, J. P.; Cardoso, F. H.; Nogueira, A.; Kulay, L. (2018) Thermodynamic and Environmental Analysis of Scaling up Cogeneration Units Driven by Sugarcane Biomass to Enhance Power Exports. Energies 11:73",
+      "url": "https://doi.org/10.3390/en11010073"
+    },
+    {
+      "title": "Basso, L. C.; Basso, T. O.; Rocha, S. N. (2011) Ethanol Production in Brazil: The Industrial Process and Its Impact on Yeast Fermentation. In: Biofuel Production - Recent Developments and Prospects, InTech, pp. 85-100",
+      "url": "https://www.intechopen.com/books/biofuel-production-recent-developments-and-prospects"
+    },
+    {
+      "title": "US EPA, AP-42, Section 1.8 Bagasse Combustion in Sugar Mills (Table 1.8-1) and Appendix B.1",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors"
+    },
+    {
+      "title": "Lopes, M. L. et al. (2016) Ethanol production in Brazil: a bridge between science and industry. Brazilian Journal of Microbiology 47(S1):64-76",
+      "url": "https://doi.org/10.1016/j.bjm.2016.10.003"
+    },
+    {
+      "title": "Furlan, F. F. et al. (2013) Bioelectricity versus bioethanol from sugarcane bagasse: is it worth being flexible? Biotechnology for Biofuels 6:142 (Table 9)",
+      "url": "https://doi.org/10.1186/1754-6834-6-142"
+    },
+    {
+      "title": "US Code of Federal Regulations, 40 CFR Part 98, Subpart C, Table C-2 (version of 2024-01-01)",
+      "url": "https://www.ecfr.gov/on/2024-01-01/title-40/part-98/appendix-Table%20C-2%20to%20Subpart%20C%20of%20Part%2098"
+    },
+    {
+      "title": "Liu, X.; Kwon, H.; Wang, M.; O'Connor, D. (2023) Life Cycle Greenhouse Gas Emissions of Brazilian Sugar Cane Ethanol Evaluated with the GREET Model Using Data Submitted to RenovaBio. Environmental Science & Technology 57(32):11814-11822 (Table 2)",
+      "url": "https://doi.org/10.1021/acs.est.2c08488"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/bioethanol-sugarcane-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A Brazilian-type autonomous distillery for 500 t/h of sugarcane: milling, juice clarification and evaporation, fed-batch fermentation with yeast recycle, beer column and rectifier, molecular sieves to 99.6 wt% ethanol, and a bagasse boiler that covers all steam and power and exports the rest. Concept stage, closed balances, preliminary gate-to-gate LCI without the cane.",
+  "title": "Anhydrous ethanol from sugarcane juice (autonomous distillery, yeast recycle, bagasse cogeneration; 132 400 t/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 23 steps within tolerance). Every stream follows from the cane by cheme process propagate; scripts/balance.py solves the same material balance independently and agrees within 3e-6 of each stream's flow, which checks the arithmetic and not the shared assumptions. Against values not used as inputs: 83.5 L of ethanol per t of cane (SRC-2 80.4, SRC-3 82, SRC-7 91.6 with richer cane; 68.6 to 89.0 over the Brazilian mills of SRC-10), 84.9 % of the theoretical yield of the cane's sugars (SRC-2 84.4 %). The columns' sourced steam lies above their least heat by an ethanol-water equilibrium at constant molar overflow (a bound, not a column design). No process simulation was made: DWSIM is not installed in the environment of this work. The surplus of 69.5 kWh/t is that of a modern plant; the mills of SRC-10 average 29.3. The cane is a gap of the preliminary LCI. Not reviewed. Needs cheme-as-code 1.17.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

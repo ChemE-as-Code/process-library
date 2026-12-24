@@ -1,0 +1,112 @@
+{
+  "caveats": [
+    "No background data is included: link the database to the ecoinvent (or other) databases you are licensed for; background activities are referenced by name, reference product, unit and location only.",
+    "The datasets are screening level (concept-stage flows and duties, about +/-30 %); check each process's maturity and review status before use.",
+    "Screening proxies (code proxy:*) stand in where a dataset counts a flow in a unit the background has no activity for; their amounts are assumptions (see lci/mappings.yaml).",
+    "Atmospheric pass-through emissions and the ambient air intake are not exported (curated decision in lci/mappings.yaml).",
+    "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their distances and losses are ASSUMED screening values (datapackage.json markets, docs/markets.md).",
+    "Background names (lci/mappings.yaml): unchecked, not checked against a licensed background yet (scripts/check_mappings.py) (datapackage.json brightway.background_check).",
+    "fixture-electrolysis: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers."
+  ],
+  "database": "cheme-as-code-atlas-fx",
+  "estimated": [],
+  "estimates": {},
+  "files": [
+    {
+      "bytes": 32112,
+      "format": "bw2io ExcelImporter workbook",
+      "format_version": "bw2io 0.9 Excel layout",
+      "name": "cheme-as-code-atlas-fx.xlsx",
+      "path": "lci/cheme-as-code-atlas-fx.xlsx",
+      "sha256": "a52b07d75aa94b7fa9e3e55541d7dc017fc3122866409b10d7f059dc56355131"
+    },
+    {
+      "bytes": 15843,
+      "format": "openLCA JSON-LD (olca-schema)",
+      "format_version": "2",
+      "name": "cheme-as-code-atlas-fx-olca-jsonld.zip",
+      "path": "lci/cheme-as-code-atlas-fx-olca-jsonld.zip",
+      "sha256": "c6102b3f72be24bc240473e292ff8d3a68ef1439ff4a7cb9a28f717c39071962"
+    },
+    {
+      "bytes": 98587,
+      "format": "Brightway 2.5 multifunctional database (JSON, for the multifunctional package)",
+      "format_version": "cheme-as-code/lci-multifunctional/v1",
+      "name": "cheme-as-code-atlas-fx-multifunctional.json",
+      "path": "lci/cheme-as-code-atlas-fx-multifunctional.json",
+      "sha256": "efc895faab6347ca78d5dd43904cedccac7318f18347d9251ac2f1da9cfcdd61"
+    },
+    {
+      "bytes": 17022,
+      "format": "EcoSpold 2 (ecoSpold02)",
+      "format_version": "ecoSpold02 (EcoSpold 2.0 data format), single-output unit processes",
+      "name": "cheme-as-code-atlas-fx-ecospold2.zip",
+      "path": "lci/cheme-as-code-atlas-fx-ecospold2.zip",
+      "sha256": "32065718c89e237fe48b660a3c04d706deb162f8f168bd199d1ed6bb8f9aad06"
+    },
+    {
+      "bytes": 49063,
+      "format": "Atlas LCI datapackage",
+      "format_version": "cheme-as-code/lci-datapackage/v1",
+      "name": "datapackage.json",
+      "path": "lci/datapackage.json",
+      "sha256": "c76921fae32333e5d3a4cb0f74d69d35ff9f2d9aaf1434c3b84a2df09f323282"
+    },
+    {
+      "bytes": 260,
+      "format": "Atlas benchmark report",
+      "format_version": "cheme-as-code/benchmark-report/v1",
+      "name": "benchmarks.json",
+      "path": "lci/benchmarks.json",
+      "sha256": "609a7e563c11d0383e948707247609c40ef2b47602c402ef66e6dcf5c7cfcc0e"
+    },
+    {
+      "bytes": 183,
+      "format": "Atlas LCI mapping gaps",
+      "format_version": "cheme-as-code/lci-gaps/v1",
+      "name": "gaps.json",
+      "path": "lci/gaps.json",
+      "sha256": "7c74abf83798bee42ee31e2aa41fd96fae217be35131503fe6b3cfe2935150a2"
+    }
+  ],
+  "gaps": {},
+  "library_commit": null,
+  "markets": [
+    {
+      "code": "market:hydrogen:GLO",
+      "location": "GLO",
+      "name": "market for hydrogen",
+      "reference_product": "Hydrogen",
+      "unit": "kilogram"
+    }
+  ],
+  "methodology_version": "1.1.0",
+  "preliminary": [],
+  "processes": {
+    "fixture-ammonia": [
+      {
+        "code": "fixture-ammonia:fixture-ammonia-hb:product:ammonia",
+        "name": "Fixture: ammonia synthesis (manifest only)",
+        "reference_product": "Ammonia",
+        "unit": "kilogram"
+      }
+    ],
+    "fixture-electrolysis": [
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:H2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Hydrogen at 30 bar",
+        "unit": "kilogram"
+      },
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:O2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Oxygen vented or sold",
+        "unit": "kilogram"
+      }
+    ]
+  },
+  "schema": "cheme-as-code/lci-index/v1",
+  "system_model": "cutoff",
+  "version": "fx"
+}

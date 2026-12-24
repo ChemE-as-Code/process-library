@@ -1,0 +1,393 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 kW of cold (284 tons of refrigeration); one hour of operation is the 1000 kWh basis of the dataset (ASSUMED size)",
+    "location": "generic (not chosen), a site with a cooling-water system at 25/35 degC",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "chiller-chilled-water-6c",
+      "expression": "feed:electricity / product:cold",
+      "family": "utilities",
+      "kpi": "chiller-specific-electricity",
+      "per": "product:cold",
+      "reason": "The dataset's 0.2038 kWh/kWh includes the chilled-water pump (0.0173 kWh/kWh), which the AHRI rating leaves out; the compressor alone is 0.1864 kWh/kWh, inside the range. It is also rated 0.67 K colder than AHRI's 44 degF chilled water (D-003).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "150 to 299 tons (528 to 1052 kW)",
+          "region": "US",
+          "technology": "water-cooled positive-displacement (screw, scroll) electric chiller",
+          "year": 2024
+        },
+        "id": "femp-2024-water-cooled-pd-150-299",
+        "note": "Full-load efficiency of water-cooled positive-displacement chillers of 150 to 299 tons: 0.611 kW/ton (Table 3.1, full-load optimized) and 0.680 kW/ton (Table 3.2, part-load optimized), each divided by 3.516853 kW per ton of refrigeration. Rated under AHRI 550/590 (compressor only; no chilled-water pump).",
+        "range": [
+          0.17374,
+          0.19335
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "US Department of Energy, Federal Energy Management Program: Purchasing Energy-Efficient Water-Cooled Electric Chillers (acquisition guidance, updated October 2024)",
+          "kind": "government",
+          "locator": "Tables 3.1 and 3.2",
+          "url": "https://www.energy.gov/eere/femp/purchasing-energy-efficient-water-cooled-electric-chillers"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per kWh of cold of a water-cooled chiller (compressor and chilled-water pump)",
+      "unit": "kWh/kWh",
+      "value": 0.203767
+    },
+    {
+      "dataset": "chiller-chilled-water-6c",
+      "expression": "emission:R134A / product:cold * 1000",
+      "family": "utilities",
+      "kpi": "chiller-specific-refrigerant-emission",
+      "no_open_reference": "No open source giving refrigerant emissions per unit of cold found (searched 2026-12-03: the GHG Protocol HFC tool 1.0 and the IPCC good practice defaults it tabulates give charge, lifetime and loss rates per charge, not per unit of cold; US DOE FEMP and ASHRAE 90.1 tables give efficiencies only). The dataset's 1.73 g/MWh follows from its ASSUMED charge per kW and loss rates inside the IPCC/GHG Protocol ranges (utility-chiller DESIGN.md D-005).",
+      "per": "product:cold",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Refrigerant emitted per MWh of cold of a water-cooled chiller",
+      "unit": "kg/MWh",
+      "value": 1.72656
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "1-1-1-2-tetrafluoroethane",
+        "grade": null,
+        "inventory_key": "feed:R134A",
+        "note": "R-134a make-up replacing the losses, 1.73 g per 1000 kWh of cold (D-005)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:cold",
+        "note": "kWh of cold delivered as chilled water at 6 degC (return 12 degC)",
+        "role": "main-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:electricity",
+        "note": "203.8 kWh per 1000 kWh of cold: compressor 186.4, chilled-water pump 17.3",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:heat-rejected",
+        "note": "1203.8 kWh of condenser heat per 1000 kWh of cold, to cooling water at 25/35 degC",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The chiller delivers 1000 kW of cold to the site's consumers as chilled water supplied at 6 degC\nand returned at 12 degC. R-134a evaporates at 4 degC in a flooded evaporator, is compressed by a\nsemi-hermetic screw compressor whose motor the suction gas cools, condenses at 37 degC against\ncooling water at 25/35 degC from the site's cooling tower (utility-cooling-tower) and returns\nthrough an electronic expansion valve. A chilled-water pump inside the boundary circulates the\nloop; its work ends as heat in the chilled water and is removed by the evaporator.\n\nThe compressor's efficiency is taken from an open efficiency table (US DOE FEMP's table of the\nASHRAE 90.1 minimum full-load efficiencies, 0.628 kW/ton for a water-cooled positive\ndisplacement chiller of 150 to 300 tons at AHRI 550/590 rating conditions) and carried to the\ndesign's water temperatures on the R-134a cycle. The refrigerant losses (250 kg charge, 5 %/a\nleakage, installation and end-of-life losses annualised over 20 years, from the IPCC good\npractice ranges for chillers) are replaced by make-up and leave as HFC-134a to air: 1.73 g per\n1000 kWh of cold. All values are concept estimates; the cycle's states and duties come from\nscripts/balance.py (CoolProp), core balances the refrigerant circuit. See DESIGN.md.\n",
+  "design_basis": {
+    "assumptions": [
+      "Full-load efficiency at the ASHRAE 90.1 Path A minimum for a water-cooled positive-displacement chiller of 150 to 300 tons (0.628 kW/ton, SRC-2), carried to 4/37 degC on the R-134a cycle (D-003): ASSUMED representative of a new chiller.",
+      "Evaporator and condenser approaches 2 K, no superheat or subcooling (D-003), ASSUMED.",
+      "Chilled-water pump head 300 kPa, efficiency 0.70 (D-004), ASSUMED.",
+      "Charge 0.25 kg/kW, leakage 5 %/a, installation loss 0.5 %, end-of-life recovery 90 %, life 20 a (D-005), ASSUMED inside SRC-3's ranges.",
+      "Design (full) load all year: part-load operation is not modelled (L-6)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Chilled water at 6 degC from a water-cooled R-134a vapour-compression chiller (semi-hermetic screw, flooded evaporator), 1000 kW of cold, condenser on the site's cooling water, a library utility upgraded to a concept-stage Tier 2 entry (process-library#45)",
+    "name": "Chiller: chilled water at 6 degC (water-cooled, R-134a)",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "electricity"
+    ],
+    "product_classes": [],
+    "region": "generic",
+    "unit_operations": [
+      "compression",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "utilities"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "utility-chiller",
+  "issues": null,
+  "keywords": [
+    "utility",
+    "refrigeration",
+    "chilled water",
+    "chiller",
+    "COP",
+    "R-134a",
+    "HFC-134a",
+    "refrigerant leakage",
+    "vapour compression"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (811-97-2, air, fossil)",
+        "category": "climate-change",
+        "impact": 2.64164,
+        "key": "emission:R134A",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1000,
+      "chemical": "chilled-water",
+      "grade": null,
+      "label": "1000 kWh chilled water",
+      "product": "cold",
+      "product_name": "Chilled water",
+      "product_title": "Cold delivered: chilled water supplied at 6 degC, returned at 12 degC",
+      "unit": "kWh"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of cold delivered as chilled water at 6 degC by a water-cooled R-134a vapour-compression chiller at the concept stage: the compressor and chilled-water pump electricity, the condenser heat to cooling water and the refrigerant make-up and losses (leakage, installation and end of life, annualised) per 1000 kWh of cold, as the foreground of the library's chilled-water utility. No impact results in the plant's own assessment: its backgrounds are linked in the Atlas build only (D-008).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:R134A",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0017266,
+        "title": "Refrigerant R-134a make-up (top-ups replacing the losses, D-005)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:electricity",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 203.767,
+        "title": "Electric power (AC, grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:cold",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1000.0,
+        "title": "Cold delivered: chilled water supplied at 6 degC, returned at 12 degC",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:heat-rejected",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1203.77,
+        "title": "Condenser heat to cooling water, 25/35 degC (utility-cooling-tower)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:LEAK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00172656,
+        "title": "Refrigerant R-134a lost to the atmosphere (leaks, installation and end of life, annualised, D-005)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:R134A",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00172656,
+        "title": "R134A to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:lube-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00125,
+        "title": "Polyolester oil of the screw compressor (K-101)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.lube-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00125,
+        "title": "Disposal: Polyolester oil of the screw compressor (K-101) (used oil drained at service, collected for re-refining: cut-off at the point of recycling, burden-free (D-008))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 4,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 2.64164
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US DOE Federal Energy Management Program: Purchasing Energy-Efficient Water-Cooled Electric Chillers (acquisition guidance updated October 2024), Table 3.1",
+      "url": "https://www.energy.gov/eere/femp/purchasing-energy-efficient-water-cooled-electric-chillers"
+    },
+    {
+      "title": "US DOE Federal Energy Management Program: Minimum Efficiency Requirements Tables for Heating and Cooling Product Categories (water-chilling packages, ASHRAE 90.1 Path A and Path B), document of 30 December 2022",
+      "url": "https://www.energy.gov/femp/articles/minimum-efficiency-requirements-tables-heating-and-cooling-product-categories"
+    },
+    {
+      "title": "World Resources Institute and WBCSD (2005) GHG Protocol HFC Tool, Version 1.0: Calculating HFC and PFC emissions from the manufacturing, installation, operation and disposal of refrigeration and air-conditioning equipment, Table 2 (default values from the IPCC Good Practice Guidance 2000)",
+      "url": "https://ghgprotocol.org/sites/default/files/hfc-cfc_1.pdf"
+    },
+    {
+      "title": "Tillner-Roth, R. and Baehr, H. D. (1994) An international standard formulation for the thermodynamic properties of 1,1,1,2-tetrafluoroethane (HFC-134a) for temperatures from 170 K to 455 K and pressures up to 70 MPa, J. Phys. Chem. Ref. Data 23:657"
+    },
+    {
+      "title": "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"
+    },
+    {
+      "title": "Forster, P. et al. (2021) The Earth's energy budget, climate feedbacks, and climate sensitivity, in Climate Change 2021: The Physical Science Basis (IPCC AR6 WG1), Chapter 7, Table 7.SM.7 (GWP100 of HFC-134a)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/utility-chiller",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Utility: cold as chilled water at 6 degC (return 12 degC) from a water-cooled R-134a screw chiller, 1000 kW, condenser on cooling water at 25/35 degC. COP 5.46 from the ASHRAE 90.1 Path A full-load minimum; refrigerant leakage, installation and end-of-life losses counted as HFC-134a to air. Concept stage.",
+  "title": "Chilled water at 6 degC from an electric chiller",
+  "validation": {
+    "notes": "Concept PFD of the refrigeration circuit with a closed mass balance (cheme validate, propagate --check: the circuit torn at the suction gas, the make-up mixer and the lumped leak split solved by core). The cycle's states, the compressor power from a sourced full-load efficiency, the condenser duty and the chilled-water pump come from scripts/balance.py (first law closed). The preliminary gate-to-gate LCI is generated from the flowsheet; its electricity, condenser heat, R-134a make-up and compressor oil link in the Atlas build, and the R-134a lost is an emission to air. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

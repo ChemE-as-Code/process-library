@@ -1,0 +1,35 @@
+benchmark: mle-iwa-bsm1-wet-weather
+sources:
+  archive:
+    name: BSM1_R2019b.zip
+    url: https://github.com/wwtmodels/Benchmark-Simulation-Models/releases/download/BSM1_vR2019b/BSM1_R2019b.zip
+    sha256: f0ed19ed214e562317c719f9d0ec93cdb45d4db3feea642c67101afc9f191f06
+    locators: [raininfluent.mat, storminfluent.mat, constinfluent.mat, Results/openloop_dyn.pdf]
+    redistribution: Runtime source only. No redistribution permission is relied on for code or data.
+  dry:
+    name: Inf_dry_2006.txt
+    url: https://iwa-mia.org/wp-content/uploads/2019/04/Inf_dry_2006.txt
+    sha256: 2a3776651012d004835870dde73857acec36202efb86ba69f589d6b4fb7601e0
+  rain:
+    name: Inf_rain_2006.txt
+    url: https://iwa-mia.org/wp-content/uploads/2019/04/Inf_rain_2006.txt
+    sha256: c84a4e49d8c0f9bea27a427f528cd00344575c19900c8813eeffb66b0d1f5dd7
+    use: Day-14 terminal interpolation point only.
+mle_model_revision: 81165746216e76a2d62edd63a8232548425205ad
+method:
+  protocol: 150 constant days, 14 dry warm-up days, and 14 days for each weather case
+  evaluation: "7 <= day < 14; 672 samples at 15-minute intervals with left-endpoint load integration"
+  scope: Open loop with fixed internal recycle, return sludge and wastage.
+reference:
+  appendix_4:
+    url: https://iwa-mia.org/wp-content/uploads/2019/04/BSM_TG_Tech_Report_no_1_BSM1_General_Description.pdf
+    locator: Appendix 4, pages 42-45, March 27 2008 open-loop results
+    rain: {flow_m3_d: 23808.1776, COD_mg_L: 45.5175, TN_mg_N_L: 14.3394, NH_mg_N_L: 5.0085, TSS_mg_L: 16.1579, TN_load_kg_d: 341.3939, TN_P95_mg_N_L: 17.8121, NH_P95_mg_N_L: 9.4978, TSS_P95_mg_L: 21.6824}
+    storm: {flow_m3_d: 20658.1004, COD_mg_L: 47.6511, TN_mg_N_L: 15.3260, NH_mg_N_L: 5.6810, TSS_mg_L: 15.1739, TN_load_kg_d: 316.6069, TN_P95_mg_N_L: 18.9449, NH_P95_mg_N_L: 10.1872, TSS_P95_mg_L: 20.7485}
+  release_2009:
+    locator: Results/openloop_dyn.pdf, rain pages 5-6 and storm pages 9-10, May 21 2009 MATLAB R2008b open-loop results
+    pdf_sha256: c27027a5d31c9ba19dff07af3a8feb0eb01e86172df93e03fe8a0654a1acc070
+    rain: {flow_m3_d: 23808.1775, COD_mg_L: 45.5240, TN_mg_N_L: 14.3231, NH_mg_N_L: 4.9819, TSS_mg_L: 16.1632, TN_load_kg_d: 341.0073, TN_P95_mg_N_L: 17.79, NH_P95_mg_N_L: 9.4632, TSS_P95_mg_L: 21.6868}
+    storm: {flow_m3_d: 20658.1003, COD_mg_L: 47.7547, TN_mg_N_L: 15.107, NH_mg_N_L: 5.3493, TSS_mg_L: 15.2564, TN_load_kg_d: 312.0813, TN_P95_mg_N_L: 18.7193, NH_P95_mg_N_L: 9.78, TSS_P95_mg_L: 20.7868}
+
+

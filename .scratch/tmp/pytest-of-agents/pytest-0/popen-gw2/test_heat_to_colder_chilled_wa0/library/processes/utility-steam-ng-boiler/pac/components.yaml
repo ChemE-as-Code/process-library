@@ -1,0 +1,55 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b49d4dbbe9b57bdcb70a6a52f1e57a89175be972f725b18497354250ba7806f9
+#
+# The header of process/materials.yaml:
+# Components and templates of utility-steam-ng-boiler. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial (Poling 5th ed., 50 to
+# 1000 K) as printed by `cheme chemistry thermo` (the `chemicals` package 1.5.2, single values
+# with their source, library ADR 0037), the same values as power-generation-1. They are what
+# core's conversion-step model R101 (the burner and furnace) uses for the flue gas and its heat
+# to the water side (D-006); every gas stream is inside the 50 to 1000 K range. The water and
+# steam states are not given enthalpies here: core has no property package for water and steam
+# (L-1); scripts/balance.py evaluates them with IAPWS-95 (CoolProp 8.0.0).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}

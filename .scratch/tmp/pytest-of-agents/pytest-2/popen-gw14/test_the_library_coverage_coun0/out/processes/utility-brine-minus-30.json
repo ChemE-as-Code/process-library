@@ -1,0 +1,366 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 kW of cold; one hour of operation is the 1000 kWh basis of the dataset (ASSUMED size)",
+    "location": "generic (not chosen), a site with a cooling-water system at 25/35 degC",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "ammonia-brine-chiller-brine-at-minus-30c",
+      "expression": "feed:electricity / product:cold",
+      "family": "utilities",
+      "kpi": "ammonia-refrigeration-specific-electricity",
+      "no_open_reference": "No open source giving the full-load electricity of water-cooled ammonia ice-water or brine plants at stated evaporating and condensing temperatures found (searched 2026-12-12: US DOE FEMP's chiller guidance and minimum tables and ASHRAE 90.1 as FEMP tabulates it rate chillers at AHRI 550/590's 44 degF chilled water only; a web search found no open efficiency table of ammonia screw compressors or plants at brine levels). The datasets carry the ASHRAE 90.1 Path A minimum's compressor efficiency onto their own ammonia cycles (DESIGN.md D-003 of utility-ice-water, utility-brine-minus-15 and utility-brine-minus-30), so the value is a calculation, not a check.",
+      "per": "product:cold",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per kWh of cold of a water-cooled ammonia refrigeration plant below 6 degC (compressors and secondary-loop pump)",
+      "unit": "kWh/kWh",
+      "value": 0.531954
+    },
+    {
+      "dataset": "ammonia-brine-chiller-brine-at-minus-30c",
+      "expression": "emission:NH3 / product:cold * 1000",
+      "family": "utilities",
+      "kpi": "ammonia-refrigeration-specific-refrigerant-emission",
+      "no_open_reference": "No open source giving refrigerant emissions per unit of cold found (searched 2026-12-12, as for chiller-specific-refrigerant-emission: the GHG Protocol HFC tool 1.0 and the IPCC good practice defaults it tabulates give charge, lifetime and loss rates per charge for chillers and for industrial refrigeration, not per unit of cold). The datasets' 0.69 and 1.95 g/MWh follow from their ASSUMED charge per kW and loss rates inside those ranges (DESIGN.md D-005 of the three utilities).",
+      "per": "product:cold",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Ammonia emitted per MWh of cold of an ammonia refrigeration plant",
+      "unit": "kg/MWh",
+      "value": 1.94999
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "feed:NH3",
+        "note": "ammonia make-up replacing the losses, 1.95 g per 1000 kWh of cold (D-005)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:cold",
+        "note": "kWh of cold delivered as glycol brine at -30 degC (return -25 degC)",
+        "role": "main-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:electricity",
+        "note": "532.0 kWh per 1000 kWh of cold: low-stage compressor 203.6, high-stage compressor 300.6, brine pump 27.7",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:heat-rejected",
+        "note": "1532.0 kWh of condenser and oil-cooler heat per 1000 kWh of cold, to cooling water at 25/35 degC",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The plant delivers 1000 kW of cold to the site's consumers as 55 wt% ethylene glycol brine\nsupplied at -30 degC and returned at -25 degC: the level for brine duties from -30 degC up to\nthe -15 degC of utility-brine-minus-15 (library ADR 0049). Ammonia evaporates at -35 degC, below\natmospheric pressure, in a flooded shell-and-tube evaporator with a surge drum; an oil-injected\nscrew compressor (low stage, booster) takes it to an open flash intercooler at -4.3 degC, where\nits gas is desuperheated and the condensate is flashed; a second screw compressor (high stage)\ntakes the intercooler's vapour to the condenser at 37 degC on cooling water at 25/35 degC from\nthe site's cooling tower (utility-cooling-tower). A brine pump inside the boundary circulates the\nloop; its work ends as heat in the brine and is removed by the evaporator.\n\nEach stage is given the overall compressor efficiency (0.745) that the ASHRAE 90.1 Path A\nfull-load minimum of a water-cooled positive-displacement chiller of 150 to 300 tons (0.628\nkW/ton, as US DOE FEMP tabulates it) gives on an ammonia chiller's cycle at AHRI 550/590 rating\nconditions. The stages here work across a pressure ratio of 3.92, above the rating cycle's 2.81,\nso the efficiency, and the electricity, lean optimistic (DESIGN.md D-003). The refrigerant\nlosses (200 kg charge, 7 %/a leakage, installation and end-of-life losses annualised over 20\nyears, from the IPCC good practice ranges for industrial refrigeration) are replaced by make-up\nand leave as ammonia to air: 1.95 g per 1000 kWh of cold. All values are concept estimates; the\ncycle's states and duties come from scripts/balance.py (CoolProp), core balances the refrigerant\ncircuit. See DESIGN.md.\n",
+  "design_basis": {
+    "assumptions": [
+      "Each stage's overall compressor efficiency (0.745) is the one the ASHRAE 90.1 Path A full-load minimum for a water-cooled positive-displacement chiller of 150 to 300 tons (0.628 kW/ton, SRC-2) gives on the ammonia cycle at AHRI 550/590 conditions; each stage's pressure ratio (3.92) is above the rating cycle's (2.81), so the efficiency is optimistic rather than conservative (D-003), ASSUMED.",
+      "Evaporator approach 5 K, condenser approach 2 K, no superheat or subcooling, intermediate pressure at the geometric mean (D-003), ASSUMED.",
+      "Brine pump head 300 kPa, efficiency 0.70; 55 wt% ethylene glycol (D-004), ASSUMED.",
+      "Charge 0.20 kg/kW, leakage 7 %/a, installation loss 1 %, end-of-life recovery 85 %, life 20 a (D-005), ASSUMED inside SRC-3's ranges.",
+      "Design (full) load all year: part-load operation is not modelled (L-6)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Glycol brine at -30 degC from a water-cooled two-stage ammonia (R-717) refrigeration plant (oil-injected screw compressors, open flash intercooler, flooded evaporator), 1000 kW of cold, condenser on the site's cooling water, a library utility at a concept stage (library ADR 0049)",
+    "name": "Ammonia brine chiller: glycol brine at -30 degC (two-stage, water-cooled)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "electricity"
+    ],
+    "product_classes": [],
+    "region": "generic",
+    "unit_operations": [
+      "compression",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "utilities"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "utility-brine-minus-30",
+  "issues": null,
+  "keywords": [
+    "utility",
+    "refrigeration",
+    "brine",
+    "glycol",
+    "ammonia",
+    "R-717",
+    "two-stage",
+    "intercooler",
+    "booster",
+    "low temperature",
+    "COP",
+    "refrigerant leakage",
+    "vapour compression"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1000,
+      "chemical": "chilled-water",
+      "grade": null,
+      "label": "1000 kWh chilled water",
+      "product": "cold",
+      "product_name": "Chilled water",
+      "product_title": "Cold delivered: glycol brine supplied at -30 degC, returned at -25 degC",
+      "unit": "kWh"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of cold delivered as glycol brine at -30 degC by a water-cooled two-stage ammonia refrigeration plant at the concept stage: the compressor and brine pump electricity, the condenser heat to cooling water and the refrigerant make-up and losses (leakage, installation and end of life, annualised) per 1000 kWh of cold, as the foreground of the library's -30 degC brine utility. No impact results in the plant's own assessment: its backgrounds are linked in the Atlas build only (D-006).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:NH3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00195,
+        "title": "Refrigerant ammonia (R-717) make-up (top-ups replacing the losses, D-005)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:electricity",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 531.954,
+        "title": "Electric power (AC, grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:cold",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1000.0,
+        "title": "Cold delivered: glycol brine supplied at -30 degC, returned at -25 degC",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:heat-rejected",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1531.95,
+        "title": "Condenser and oil-cooler heat to cooling water, 25/35 degC (utility-cooling-tower)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:LEAK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00194999,
+        "title": "Ammonia lost to the atmosphere (leaks, installation and end of life, annualised, D-005)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00194999,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:lube-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0025,
+        "title": "Mineral refrigeration oil of the two screw compressors (K-101, K-102)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.lube-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0025,
+        "title": "Disposal: Mineral refrigeration oil of the two screw compressors (K-101, K-102) (used oil drained at service, collected for re-refining: cut-off at the point of recycling, burden-free (D-006))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 4,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 4,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US DOE Federal Energy Management Program: Minimum Efficiency Requirements Tables for Heating and Cooling Product Categories (water-chilling packages, ASHRAE 90.1 Path A and Path B), document of 30 December 2022",
+      "url": "https://www.energy.gov/femp/articles/minimum-efficiency-requirements-tables-heating-and-cooling-product-categories"
+    },
+    {
+      "title": "World Resources Institute and WBCSD (2005) GHG Protocol HFC Tool, Version 1.0, Table 2 (default values from the IPCC Good Practice Guidance 2000)",
+      "url": "https://ghgprotocol.org/sites/default/files/hfc-cfc_1.pdf"
+    },
+    {
+      "title": "Gao, K. et al.: the reference equation of state of ammonia with an associating term, J. Phys. Chem. Ref. Data (CoolProp 8.0.0's equation of state for Ammonia, bibliography key Gao-JPCRD-2020)"
+    },
+    {
+      "title": "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498 (with its incompressible-fluid model MEG for aqueous ethylene glycol)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/utility-brine-minus-30",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Utility: cold as 55 wt% ethylene glycol brine at -30 degC (return -25 degC) from a water-cooled two-stage ammonia (R-717) plant with an open flash intercooler, 1000 kW, condenser on cooling water at 25/35 degC. COP 2.04 from the ASHRAE 90.1 Path A full-load minimum taken on each stage; ammonia losses counted as ammonia to air. Concept stage.",
+  "title": "Glycol brine at -30 degC from a two-stage ammonia plant",
+  "validation": {
+    "notes": "Concept PFD of the two-stage refrigeration circuit with a closed mass balance (cheme validate, propagate --check: the circuit torn at the intercooler, the intercooler's split, the make-up mixer and the lumped leak split solved by core). The cycle's states, the compressors' power from a sourced full-load efficiency, the intercooler's energy balance, the condenser duty and the brine pump come from scripts/balance.py (first law closed). The preliminary gate-to-gate LCI is generated from the flowsheet; its electricity, condenser heat, ammonia make-up and compressor oil link in the Atlas build, and the ammonia lost is an emission to air. Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

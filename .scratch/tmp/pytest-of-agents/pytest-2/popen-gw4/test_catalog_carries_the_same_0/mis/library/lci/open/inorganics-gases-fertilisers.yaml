@@ -1,0 +1,2423 @@
+# Open screening activities for inorganic chemicals, industrial gases, refrigerants and fertilisers (#1811 batch 4,
+# ADR 0063): Tier-0 estimates of the main route of each product, as in chemicals-tier0.yaml: stoichiometry plus an
+# energy estimate, linked to the Atlas products and the existing open entries (electricity, steam, gas, ammonia,
+# sulfuric and phosphoric acid, caustic soda, soda ash, chlorine, urea, ammonium nitrate and sulfate, potash).
+# Energy figures are single facts of the EU BREFs for large volume inorganic chemicals (LVIC-AAF and LVIC-S, 2007)
+# and of the cement, lime and magnesium oxide BREF (2013), each cited with its table in the row that uses it, else
+# ASSUMED, with its basis in the row. Fertiliser blends are built by mass from the Atlas components plus a mixing
+# energy; mined minerals are the library's crushed limestone (a quarry's electricity and diesel) as the proxy of
+# mining plus an ASSUMED processing energy. Process CO2 is the stoichiometry of the reaction (IPCC 2006 Vol. 3 Ch. 3
+# could not be read in this session: the IPCC site refused automated access), as fossil CO2.
+#
+# Climate change only (screening, #1791): every other impact category is zero here, which is not a result for them.
+# Fugitive losses of the product gas are counted (amendment 2026-12-14 of ADR 0060): R-32, R-125, SF6 and nitrous oxide
+# at an ASSUMED 0.5 % of production each, R-410A at 0.5 % of the blend at blending and filling (no IPCC default was
+# read, IPCC 2006 Vol. 3 Ch. 3 not re-read: the rate is an order of magnitude, stated in each row). Losses in use, at
+# the plants of the inputs beyond their own activities, and HFC-23 by-product (no activity here makes HCFC-22) are not
+# counted. The flows are in the crosswalk and the AR6 method since that amendment. Hand-written
+# by a scratch generator, committed as the file to edit; every activity is exported by the open build whether or
+# not an Atlas process consumes it (ADR 0063).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: difluoromethane-from-dichloromethane-hf
+  name: refrigerant R-32, difluoromethane, from dichloromethane and hydrogen fluoride (open Tier-0 estimate)
+  reference_product: difluoromethane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: dichloromethane
+    amount: 1.6325
+    source: 'CH2Cl2 + 2 HF -> CH2F2 + 2 HCl: 84.927 / 52.023 = 1.63249 kg dichloromethane per kg R-32 (the library''s chloromethane
+      chain, as the dichloromethane entry).'
+  - use: hydrogen-fluoride
+    amount: 0.76912
+    source: '2 HF per R-32: 40.012 / 52.023 = 0.76912 kg anhydrous HF (hydrogen-fluoride-1).'
+  - use: electricity
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of electricity per kg for the liquid-phase fluorination, distillation and compression of a fluorocarbon
+      plant. No open source was found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the reactor and the distillation train (HCl and HF recycle). No open
+      source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 151212b4-079b-43a2-96d5-a6eef59166ac
+      name: 'Methane, difluoro-, HFC-32'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg R-32 per kg R-32 produced, vented to air (the product gas, GWP100 771 in AR6: 0.005 x 771 = 3.855 kg CO2e per kg).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route CH2Cl2 + 2 HF -> CH2F2 + 2 HCl (antimony-catalysed liquid-phase
+        fluorination); the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic fluorocarbon plant, a screening estimate
+    notes: 'Mass balance per kg R-32: dichloromethane 1.63249 + HF 0.76912 = R-32 1 + HCl 1.40161. The HCl is not credited
+      and not counted as an emission or waste (ASSUMED sold as acid), as in r134a-from-ethylene-chlorine-hf. Fugitive loss
+      of R-32 (a greenhouse gas, GWP100 771 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
+      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 771 = 3.855 kg CO2e per kg; the rate is an order of magnitude, not a
+      measured plant figure. HFC-23 by-product emission does not arise: the route makes no HCFC-22 (the library has no
+      HCFC-22 activity).'
+  source: 'R-32 per kg by the liquid-phase fluorination of dichloromethane, per kg. Counted: dichloromethane and anhydrous
+    HF at stoichiometry, electricity and heat ASSUMED. Fugitive loss of the product: ASSUMED 0.5 % to air. Not counted: the catalyst, excess HF and its recycle, by-products,
+    the HCl co-product (no credit, no treatment), scrubbing and waste, packaging, infrastructure,
+    transport.'
+- id: pentafluoroethane-from-tetrachloroethylene-hf
+  name: refrigerant R-125, pentafluoroethane, from tetrachloroethylene and hydrogen fluoride (open Tier-0 estimate)
+  reference_product: pentafluoroethane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: tetrachloroethylene
+    amount: 1.3816
+    source: 'C2Cl4 + 5 HF -> C2HF5 + 4 HCl: 165.822 / 120.020 = 1.38162 kg tetrachloroethylene per kg R-125 (the library''s
+      chlorination chain, as the tetrachloroethylene entry).'
+  - use: hydrogen-fluoride
+    amount: 0.83344
+    source: '5 HF per R-125: 100.030 / 120.020 = 0.83344 kg anhydrous HF (hydrogen-fluoride-1).'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for a three-stage fluorination, distillation and compression (the same
+      order as r134a-from-ethylene-chlorine-hf). No open source was found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 2.5
+    source: 'ASSUMED 2.5 kWh of steam heat per kg for vaporisation, reactor preheat and the distillation trains. No open source
+      was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 281e1011-f121-4d5b-ad4d-22d562b2c2cd
+      name: 'Ethane, pentafluoro-, HFC-125'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg R-125 per kg R-125 produced, vented to air (the product gas, GWP100 3740 in AR6: 0.005 x 3740 = 18.7 kg CO2e per kg).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route C2Cl4 + 5 HF -> C2HF5 + 4 HCl (catalytic gas-phase fluorination
+        via R-122 and R-123/R-124); the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic fluorocarbon plant, a screening estimate
+    notes: 'Mass balance per kg R-125: tetrachloroethylene 1.38162 + HF 0.83344 = R-125 1 + HCl 1.21506. HCl uncredited, as
+      for R-32. Fugitive loss of R-125 (GWP100 3740 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
+      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 3740 = 18.7 kg CO2e per kg; an order of magnitude, not a plant figure.'
+  source: 'R-125 per kg by the catalytic fluorination of tetrachloroethylene, per kg. Counted: tetrachloroethylene and anhydrous
+    HF at stoichiometry, electricity and heat ASSUMED. Not counted: catalyst, excess HF and recycle, by-products (R-115, R-124),
+    HCl co-product, scrubbing, packaging, infrastructure, transport.'
+- id: refrigerant-r410a-blend-r32-r125
+  name: refrigerant R-410A, a 50:50 mass blend of R-32 and R-125 (open Tier-0 estimate)
+  reference_product: R-410A blend
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: difluoromethane
+    amount: 0.5
+    source: R-410A is 50 wt-% difluoromethane (R-32) and 50 wt-% pentafluoroethane (R-125) by its ASHRAE designation (the
+      blend is defined by that standard, stated here as a fact; not re-read in this session).
+  - use: pentafluoroethane
+    amount: 0.5
+    source: The other 50 wt-%, R-125.
+  - use: electricity
+    amount: 0.02
+    source: 'ASSUMED 0.02 kWh per kg for liquid blending, transfer pumps and cylinder filling. No open source was found for
+      this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 151212b4-079b-43a2-96d5-a6eef59166ac
+      name: 'Methane, difluoro-, HFC-32'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0025
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it), of the blend lost at blending and cylinder filling: 0.005 x 0.5 kg R-32 per kg blend = 0.0025 kg, vented to air (GWP100 771 in AR6: 0.0025 x 771 = 1.9275 kg CO2e). The R-32 input''s own production loss comes on top, through its activity.'
+  - flow:
+      uuid: 281e1011-f121-4d5b-ad4d-22d562b2c2cd
+      name: 'Ethane, pentafluoro-, HFC-125'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0025
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it), of the blend lost at blending and cylinder filling: 0.005 x 0.5 kg R-125 per kg blend = 0.0025 kg, vented to air (GWP100 3740 in AR6: 0.0025 x 3740 = 9.35 kg CO2e). The R-125 input''s own production loss comes on top, through its activity.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the two library estimates of the components at the blend''s mass fractions; blending energy
+        ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic blending plant, a screening estimate
+    notes: Production only. The use-phase warming of the ranking row (GWP100 about 2100 per kg of blend if released) is a
+      leakage figure, not a product footprint; it needs a leakage rate and is not counted. Fugitive loss at the blending plant is counted at an ASSUMED 0.5 % of the blend
+      (0.0025 kg R-32 and 0.0025 kg R-125 per kg, adding 1.9275 + 9.35 = 11.2775 kg CO2e per kg; the loss at the production of
+      the components comes on top through their activities).
+  source: 'R-410A per kg: the library''s R-32 and R-125 estimates at 50:50 by mass plus ASSUMED blending electricity. Fugitive loss of the
+    blend at the plant: ASSUMED 0.5 % to air. Not counted: packaging, cylinders, transport, infrastructure.'
+- id: sulfur-hexafluoride-from-sulfur-and-fluorine
+  name: sulfur hexafluoride from sulfur and fluorine made by the electrolysis of hydrogen fluoride (open Tier-0 estimate)
+  reference_product: sulfur hexafluoride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sulfur
+    amount: 0.21952
+    source: 'S + 3 F2 -> SF6: 32.060 / 146.048 = 0.21952 kg sulfur per kg SF6.'
+  - use: hydrogen-fluoride
+    amount: 0.82189
+    source: 'Fluorine 113.988 / 146.048 = 0.78048 kg F2 per kg SF6 from 2 HF -> H2 + F2 (2 x 20.006 / 37.996 = 1.0531 kg HF
+      per kg F2): 0.82189 kg anhydrous HF (hydrogen-fluoride-1).'
+  - use: electricity
+    amount: 10.927
+    source: 'Electrolysis of HF in KF melt: 2 faradays per mole of F2 (2 x 96485 C), ASSUMED cell voltage 9.5 V and current
+      efficiency 95 %: 2 x 96485 x 9.5 / 3.6e6 / 0.038 / 0.95 = 14.1 kWh per kg F2, rounded to 14 kWh; times 0.7805 kg F2
+      per kg SF6. The reaction of F2 with sulfur is exothermic: its fans, cooling and purification (ASSUMED 0.2 kWh per kg)
+      are not counted separately. No open source: our own estimate.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg SF6 for the reactor, the purification (removal of S2F10 and lower fluorides),
+      compression and cylinder filling. No open source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 35d1dff5-b535-4628-9826-4a8fce08a1f2
+      name: Sulfur hexafluoride
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg SF6 per kg SF6 produced, vented to air (GWP100 24300 in AR6: 0.005 x 24300 = 121.5 kg CO2e per kg).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the direct fluorination S + 3 F2 -> SF6, fluorine by HF electrolysis (2 faradays per F2
+        at an ASSUMED cell voltage and current efficiency)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic fluorochemical plant, a screening estimate
+    notes: 'Mass balance per kg SF6: sulfur 0.21952 + F2 0.78048 = SF6 1. The hydrogen of the electrolysis (0.0414 kg per
+      kg SF6) is vented or sold uncredited. Fugitive loss of SF6 (AR6 GWP100 24300) is counted at an ASSUMED 0.5 % of production (0.005 kg
+      per kg; IPCC 2006 Vol. 3 Ch. 3 not re-read), which adds 0.005 x 24300 = 121.5 kg CO2e per kg and dominates this activity
+      (the loss rate is an order of magnitude, so is the total). The ranking''s intensity of 25000 kg CO2e per kg is the use-phase
+      GWP, not the production footprint.'
+  source: 'SF6 per kg by direct fluorination of sulfur with fluorine from HF electrolysis. Counted: sulfur, anhydrous HF and
+    the electrolysis electricity (ASSUMED cell data). Fugitive loss of SF6: ASSUMED 0.5 % to air. Not counted: the loss of the lower fluorides, the cell''s
+    carbon anodes and infrastructure, the hydrogen, packaging, transport.'
+- id: dry-ice-from-liquid-carbon-dioxide
+  name: dry ice, solid carbon dioxide, pelletised from liquid carbon dioxide (open Tier-0 estimate)
+  reference_product: dry ice
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: carbon-dioxide-liquid
+    amount: 1.15
+    source: 'ASSUMED 1.15 kg of liquid CO2 per kg of dry ice: the flash of liquid CO2 to snow leaves about 40 to 45 % of the
+      liquid as snow and the flash gas is partly recompressed and recycled; a net 15 % loss is ASSUMED (no source read).'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the snow press, the flash-gas recompression and cooling, the pelletiser
+      and the cold storage. No open source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.15
+    source: The ASSUMED 15 % loss (0.15 kg per kg of dry ice) is vented to air as fossil CO2 (the CO2 of the liquid CO2 entry
+      is a captured industrial gas; its vent is counted, not credited).
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: liquid CO2 and ASSUMED press and refrigeration electricity'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic dry-ice plant, a screening estimate
+    notes: The CO2 sublimates in use; that release (1 kg per kg) is a use-phase flow, not counted. The captured CO2 carries
+      the burden of its capture and liquefaction (carbon-dioxide-liquid-capture-liquefaction), no credit is taken for the
+      capture.
+  source: 'Dry ice per kg: liquid CO2 with an ASSUMED loss and electricity. Not counted: insulated packaging, transport and
+    the cold chain, infrastructure.'
+- id: nitrous-oxide-from-ammonium-nitrate-decomposition
+  name: nitrous oxide for medical and food use, by the thermal decomposition of ammonium nitrate (open Tier-0 estimate)
+  reference_product: nitrous oxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ammonium-nitrate-1/lca/dataset.yaml
+      product: product:PRILL
+    content:
+      component: AN
+      fraction: 0.996993491
+    amount: 1.8186
+    source: 'NH4NO3 -> N2O + 2 H2O: 80.043 / 44.013 = 1.81862 kg ammonium nitrate per kg N2O, as ammonium-nitrate-1''s prills
+      (99.7 wt-% AN, taken as AN; yield 100 % ASSUMED).'
+  - use: electricity
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh per kg for the melt-phase reactor feed, the scrubbing of NOx/HNO3 traces, drying, compression
+      and cylinder filling. No open source was found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg to melt the ammonium nitrate and hold the reactor at about 250 degC (the
+      decomposition itself is nearly thermoneutral to mildly exothermic). No open source was found for this figure: an order
+      of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
+      name: Dinitrogen monoxide
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the same order as the fluorinated gases above (the gas is vented at purges, filling and the scrubber; no source read for N2O, IPCC 2006 Vol. 3 Ch. 3 not re-read): 0.005 kg N2O per kg N2O produced, vented to air (GWP100 273 in AR6: 0.005 x 273 = 1.365 kg CO2e per kg). Its release in use is not counted.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ammonium-nitrate-1 and the decomposition stoichiometry; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg N2O: ammonium nitrate 1.81862 = N2O 1 + water 0.81862. The N2O is the product (a strong greenhouse
+      gas, GWP100 273 in AR6); its release in use is NOT counted; the process loss is counted at an ASSUMED 0.5 % of production
+      (0.005 kg per kg, adding 0.005 x 273 = 1.365 kg CO2e per kg; no IPCC default read, IPCC 2006 Vol. 3 Ch. 3 not re-read).'
+  source: 'Nitrous oxide per kg: ammonium nitrate decomposed at stoichiometry, energy ASSUMED. Process loss of the product to air: ASSUMED 0.5 %. Not counted: impurities (NO, N2) scrubbed, packaging, infrastructure, transport.'
+- id: sodium-hypochlorite-chlorine-caustic-soda
+  name: sodium hypochlorite, counted as NaOCl without water, from chlorine and caustic soda (open Tier-0 estimate)
+  reference_product: sodium hypochlorite, as NaOCl
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 0.95246
+    source: 'Cl2 + 2 NaOH -> NaOCl + NaCl + H2O: 70.900 / 74.439 = 0.95246 kg Cl2 per kg NaOCl, as chlor-alkali-1''s chlorine
+      counted by its Cl2 fraction 0.991881.'
+  - use: sodium-hydroxide
+    amount: 1.0746
+    source: '2 NaOH per NaOCl: 79.994 / 74.439 = 1.07462 kg NaOH 100 % (the entry''s basis; chlor-alkali-1''s 50 wt-% solution).'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for the absorber, cooling (the reaction is exothermic) and pumps. No open source was
+      found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route Cl2 + 2 NaOH -> NaOCl + NaCl + H2O (bleach); the energy
+        as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic absorber, a screening estimate
+    notes: 'Mass balance per kg NaOCl: Cl2 0.95246 + NaOH 1.07462 = NaOCl 1 + NaCl 0.78507 + water 0.24201. The salt is a
+      co-product left in the solution (no credit). Counted per kg of NaOCl, not of the 12-15 wt-% bleach solution (multiply
+      by 0.12 to 0.15 per kg of bleach). The sodium hydroxide is chlor-alkali-1''s whole caustic, the chlorine its whole chlorine:
+      the co-product allocation of the plant (ADR 0056) applies.'
+  source: 'Sodium hypochlorite per kg of NaOCl by absorbing chlorine in caustic soda. Counted: chlorine and caustic at stoichiometry,
+    ASSUMED electricity. Not counted: decomposition losses on storage, dilution water, packaging, transport.'
+- id: sodium-bicarbonate-soda-ash-carbon-dioxide
+  name: sodium bicarbonate from soda ash, carbon dioxide and water, refined (open Tier-0 estimate)
+  reference_product: sodium bicarbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sodium-carbonate
+    amount: 0.63084
+    source: 'Na2CO3 + CO2 + H2O -> 2 NaHCO3: 105.988 / (2 x 84.006) = 0.63084 kg soda ash per kg (soda-ash-1 via the sodium-carbonate
+      entry).'
+  - use: carbon-dioxide
+    amount: 0.26194
+    source: 'CO2 per kg: 44.009 / (2 x 84.006) = 0.26194 kg (ammonia-plant by-product gas, as the carbon-dioxide entry).'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh per kg for the carbonation column, centrifuge, dryer fans and conveying. No open source was
+      found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.35
+    source: 'ASSUMED 0.35 kWh of steam heat per kg for drying the bicarbonate crystals (50 to 60 degC) and for the dissolution
+      of the soda ash in the feed; no source read. No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route Na2CO3 + CO2 + H2O -> 2 NaHCO3 (refined bicarbonate by
+        carbonating a soda-ash solution); the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted for the refined route (a soda-ash solution carbonated and crystallised), which LVIC-S Section 2 describes
+      as the second route beside the crude Solvay intermediate; LVIC-S gives no energy figure for the refined route that could
+      be read as a single number, so the energy is ASSUMED. The crude bicarbonate of the Solvay process (an intermediate of
+      soda ash) carries no separate burden here.
+  source: 'Sodium bicarbonate per kg by carbonating a soda-ash solution. Counted: soda ash and CO2 at stoichiometry, electricity
+    and drying heat ASSUMED. Not counted: the mother-liquor losses, anticaking additives, packaging, infrastructure, transport.'
+- id: sodium-silicate-solid-glass-furnace
+  name: sodium silicate, solid water glass, from sand and soda ash in a furnace (open Tier-0 estimate)
+  reference_product: sodium silicate, solid water glass
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: silicon-dioxide
+    amount: 0.7721
+    source: Sand (dry) 772.1 kg per tonne of water glass (LVIC-S Table 7.55, quoted there from the Glass Manufacturing BREF),
+      taken as the library's silica sand entry.
+  - use: sodium-carbonate
+    amount: 0.3996
+    source: Sodium carbonate 399.6 kg per tonne of water glass (LVIC-S Table 7.55).
+  - use: heat-natural-gas
+    amount: 1.4844
+    source: 'Energy consumption 5344 MJ per tonne (6053 MJ minus 708 MJ recovered, LVIC-S Table 7.55; a furnace with a heat-recovery
+      boiler), counted as fired heat from natural gas: 5344 / 3.6 / 1000 = 1.4844 kWh per kg. The fuel mix of the plant is
+      not stated, natural gas ASSUMED.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.1659
+    source: 'CO2 of the carbonate: 399.6 kg Na2CO3 x 44.009 / 105.989 = 165.9 kg per tonne of glass (the reaction CO2 inside
+      the 540 kg per tonne that Table 7.55 gives for reaction and fuel together, the fuel part being counted by the heat input).
+      Fossil (geogenic or process carbonate).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the inputs and the energy of LVIC-S Table 7.55, the process CO2 of the carbonate by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe-based furnace data, used as the global screening estimate
+    notes: 'Table 7.55 gives one plant with heat recovery; the energy range of LVIC-S is 4 to 5 GJ per tonne for the BAT furnaces
+      (revolving hearth to tank). The ratio sand to soda ash fixes a SiO2:Na2O of about 3.4 by weight. Sodium silicate solution
+      (water glass liquor) is the solid dissolved: a consumer counts the solid fraction.'
+  source: 'Solid water glass per kg from sand and soda ash melted in a tank furnace. Counted: sand, soda ash, furnace fuel
+    (natural gas ASSUMED) and the carbonate CO2. Not counted: batch preparation electricity, cullet recycle, dissolution to
+    liquor (autoclave steam), packaging, transport.'
+- id: sodium-aluminate-aluminium-hydroxide-caustic-soda
+  name: sodium aluminate from aluminium hydroxide and caustic soda (open Tier-0 estimate)
+  reference_product: sodium aluminate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: aluminium-hydroxide
+    amount: 0.9516
+    source: 'Al(OH)3 + NaOH -> NaAlO2 + 2 H2O: 78.003 / 81.970 = 0.95160 kg aluminium hydroxide per kg.'
+  - use: sodium-hydroxide
+    amount: 0.48795
+    source: NaOH 39.997 / 81.970 = 0.48795 kg NaOH 100 %.
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg to dissolve the hydrate in hot caustic and to evaporate to the solid or
+      to a 45 wt-% liquor. No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh per kg for agitation, filtration and pumping. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route Al(OH)3 + NaOH -> NaAlO2 + 2 H2O (digestion of the hydrate
+        in caustic); the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic digestion plant, a screening estimate
+    notes: 'Counted as anhydrous NaAlO2 (the liquor is about 45 wt-%: multiply by 0.45). Mass balance per kg: hydroxide 0.95160
+      + NaOH 0.48795 = NaAlO2 1 + water 0.43955.'
+  source: 'Sodium aluminate per kg as anhydrous NaAlO2 from the library''s aluminium hydroxide and caustic soda at stoichiometry,
+    heat and electricity ASSUMED. Not counted: filtration residue, packaging, transport.'
+- id: polyaluminium-chloride-aluminium-hydroxide-hydrochloric-acid
+  name: polyaluminium chloride, basicity 50 %, from aluminium hydroxide and hydrochloric acid (open Tier-0 estimate)
+  reference_product: polyaluminium chloride, as Al2(OH)3Cl3
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: aluminium-hydroxide
+    amount: 0.73819
+    source: '2 Al(OH)3 + 3 HCl -> Al2(OH)3Cl3 + 3 H2O (basicity 50 %, ASSUMED): 2 x 78.003 / 211.335 = 0.73819 kg aluminium
+      hydroxide per kg.'
+  - use: hydrochloric-acid
+    amount: 0.51754
+    source: '3 HCl per Al2(OH)3Cl3: 3 x 36.458 / 211.335 = 0.51754 kg HCl (the entry counts HCl without water; hydrogen-chloride-1''s
+      acid).'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg to hold the digestion at about 100 degC and to spray-dry or concentrate.
+      No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh per kg for agitation, filtration and pumping. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route 2 Al(OH)3 + 3 HCl -> Al2(OH)3Cl3 + 3 H2O; the energy as
+        the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Counted as the solid Al2(OH)3Cl3 of 50 % basicity (ASSUMED; commercial PAC is a 10 to 18 wt-% Al2O3 solution of
+      basicity 40 to 85 %: multiply by the solids fraction). Silicates, sulfate and the iron impurity are not counted.'
+  source: 'Polyaluminium chloride per kg (solid basis) from aluminium hydroxide and hydrochloric acid at stoichiometry, heat
+    and electricity ASSUMED. Not counted: dilution water, packaging, transport.'
+- id: hydrofluoric-acid-40-from-anhydrous-hf
+  name: hydrofluoric acid, 40 wt-% solution, from anhydrous hydrogen fluoride and water (open Tier-0 estimate)
+  reference_product: hydrofluoric acid, 40 wt-% solution
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: hydrogen-fluoride
+    amount: 0.4
+    source: '40 wt-% HF (ASSUMED the grade; commercial solutions run 40 to 70 wt-%): 0.4 kg anhydrous HF per kg of solution
+      (hydrogen-fluoride-1).'
+  - use: water
+    amount: 0.6
+    source: 0.6 kg of water per kg of solution.
+  - use: electricity
+    amount: 0.02
+    source: 'ASSUMED 0.02 kWh per kg for the absorber, cooling (the dilution heat of HF is large) and pumps. No open source
+      was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: hydrogen-fluoride-1 and water at the stated concentration; electricity ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic dilution, a screening estimate
+    notes: Per kg of solution at 40 wt-% HF (ASSUMED grade). HF losses and the fluorosilicic acid of wet-process routes are
+      not counted.
+  source: 'Hydrofluoric acid solution per kg: anhydrous HF diluted with water. Not counted: absorber losses, packaging in
+    plastic drums, transport.'
+- id: magnesium-oxide-magnesite-calcination
+  name: magnesium oxide, calcined from magnesite, by the dry route (open Tier-0 estimate)
+  reference_product: magnesium oxide, calcined
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 2.0919
+    source: 'MgCO3 -> MgO + CO2: 84.313 / 40.304 = 2.09193 kg magnesite per kg MgO (CLM BREF Table 3.5, 84.31 / 40.30). ASSUMED
+      that crushed magnesite from a quarry or mine needs the same electricity and diesel per kg as the library''s crushed
+      limestone (the precedent of dolomite-quarry-crushed); beneficiation (heavy-media separation) is not counted.'
+  - use: heat-natural-gas
+    amount: 2.5
+    source: Energy demand 6 to 12 GJ per tonne of MgO (CLM BREF, text of Section 3.3.2, below Table 3.7), mid-point 9 GJ per
+      tonne = 2.5 kWh per kg, counted as fired natural gas (the BREF's gas, coke and oil alternatives are not distinguished).
+      Includes the heat of the decomposition.
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh per kg for crushing, briquetting, fans and pumps (the BREF names the uses without a figure).
+      No open source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.0919
+    source: 'Process CO2 of the carbonate: 44.01 / 40.30 = 1.09193 kg per kg MgO (CLM BREF Table 3.5), fossil (geogenic) CO2.
+      IPCC 2006 Vol. 3 Ch. 2 (mineral industry) gives the same stoichiometric factor (1.092 t CO2 per t MgO); that chapter
+      could not be read in this session, so the figure is our stoichiometry.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: Schorcht F., Kourti I., Scalet B.M., Roudier S., Delgado Sancho L. (2013), Best Available Techniques (BAT)
+        Reference Document for the Production of Cement, Lime and Magnesium Oxide, Joint Research Centre, EUR 26129 EN, doi:10.2788/12850
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://publications.jrc.ec.europa.eu/repository/handle/JRC83006
+    - citation: 'Library estimate: stoichiometry of the main route MgCO3 -> MgO + CO2; the energy as the source rows state,
+        ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: Magnesite with no other carbonates; the 6 to 12 GJ range spans caustic-calcined to dead-burned magnesia (the higher
+      values are for sintering). Caustic-calcined magnesia needs less (about 3.5 GJ per tonne in other sources, not used).
+      Impurity carbonates (dolomite) would add CO2.
+  source: 'Magnesia per kg by calcining magnesite. Counted: magnesite (as crushed rock, ASSUMED), fired heat at the BREF''s
+    mid-point, the carbonate CO2 and ASSUMED electricity. Not counted: heavy-media separation, flotation, oxygen, packaging,
+    transport.'
+- id: magnesium-hydroxide-magnesia-hydration
+  name: magnesium hydroxide from calcined magnesia and water (open Tier-0 estimate)
+  reference_product: magnesium hydroxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: magnesium-oxide
+    amount: 0.6911
+    source: 'MgO + H2O -> Mg(OH)2: 40.304 / 58.319 = 0.69110 kg MgO per kg.'
+  - use: water
+    amount: 0.4
+    source: ASSUMED 0.4 kg of water per kg (the reaction needs 0.309; the slurry water is not counted).
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh per kg for the hydrator, milling of the slurry and drying fans. No open source was found for
+      this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg for the hydration slurry and the dryer (the hydration is exothermic). No
+      open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route MgO + H2O -> Mg(OH)2; the energy as the source rows state,
+        ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic hydration, a screening estimate
+    notes: Many commercial Mg(OH)2 grades are precipitated from seawater or brine with lime or caustic soda instead; this
+      is the magnesia route only (an upper bound by the calcination).
+  source: 'Magnesium hydroxide per kg by hydrating the library''s magnesia. Not counted: brine routes, dispersants, packaging,
+    transport.'
+- id: magnesium-chloride-magnesia-hydrochloric-acid
+  name: magnesium chloride, anhydrous basis, from magnesia and hydrochloric acid (open Tier-0 estimate)
+  reference_product: magnesium chloride, as MgCl2
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: magnesium-oxide
+    amount: 0.42334
+    source: 'MgO + 2 HCl -> MgCl2 + H2O: 40.304 / 95.205 = 0.42334 kg MgO per kg MgCl2.'
+  - use: hydrochloric-acid
+    amount: 0.76588
+    source: '2 HCl: 2 x 36.458 / 95.205 = 0.76588 kg HCl (without water; hydrogen-chloride-1).'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1.0 kWh of steam heat per kg for concentrating the brine and drying the flakes (the water of the acid
+      and of the hexahydrate). No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for pumps, filtration and the flaker. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route MgO + 2 HCl -> MgCl2 + H2O; the energy as the source rows
+        state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted as anhydrous MgCl2. The world supply is mostly from brines and seawater (Dead Sea, Great Salt Lake), where
+      the burden is evaporation by the sun and the by-product status; this magnesia route is an upper bound.
+  source: 'Magnesium chloride per kg (anhydrous basis) from magnesia and hydrochloric acid at stoichiometry, heat and electricity
+    ASSUMED. Not counted: brine routes, packaging, transport.'
+- id: magnesium-sulfate-magnesia-sulfuric-acid
+  name: magnesium sulfate, anhydrous basis, from magnesia and sulfuric acid (open Tier-0 estimate)
+  reference_product: magnesium sulfate, as MgSO4
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: magnesium-oxide
+    amount: 0.33486
+    source: 'MgO + H2SO4 -> MgSO4 + H2O: 40.304 / 120.361 = 0.33486 kg MgO per kg MgSO4.'
+  - use: sulfuric-acid
+    amount: 0.81482
+    source: H2SO4 98.072 / 120.361 = 0.81482 kg acid (counted 1:1 with sulfuric-acid-1's 98.5 wt-% acid, as the entry does).
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for crystallising and drying (the heptahydrate, Epsom salt, takes more water
+      out). No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for agitation, centrifuge and pumps. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route MgO + H2SO4 -> MgSO4 + H2O; the energy as the source rows
+        state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Counted as anhydrous MgSO4 (the heptahydrate is 49 wt-% MgSO4: multiply by 0.49). Kieserite is mined in part;
+      this is the magnesia route.'
+  source: 'Magnesium sulfate per kg (anhydrous) from magnesia and sulfuric acid at stoichiometry, heat and electricity ASSUMED.
+    Not counted: kieserite mining, packaging, transport.'
+- id: zinc-oxide-zinc-metal-indirect-process
+  name: zinc oxide from zinc metal by the indirect (French) process (open Tier-0 estimate)
+  reference_product: zinc oxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: zinc
+    amount: 0.8034
+    source: 'Zn + 1/2 O2 -> ZnO: 65.380 / 81.379 = 0.80340 kg zinc metal per kg ZnO, the global zinc of Nuss and Eckelman
+      (the library''s zinc activity, 3.1 kg CO2e per kg).'
+  - use: natural-gas-m3
+    amount: 0.224
+    source: Gas 224 Nm3 per tonne of ZnO for the 'Retort' route (LVIC-S Table 7.95, calculated mean values), taken as the
+      fuel of the zinc-metal evaporation (the indirect routes use 54 to 355 Nm3 per tonne).
+  - use: electricity
+    amount: 0.247
+    source: Electricity 247 kWh per tonne of ZnO for the same row (LVIC-S Table 7.95).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298,
+        doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (through the library''s open activity of the
+        element)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
+        of the element, not copied again.
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'The BREF''s other indirect routes (electro-thermal, muffle, rectification, wet chemical) use 120 to 920 kWh and
+      54 to 355 Nm3 per tonne; the retort row is one representative choice. The natural gas is counted by its supply chain
+      and the combustion of the library''s gas entry (an m3 of gas, no heat conversion): the heat of oxidation of the zinc
+      vapour is not credited. The zinc oxide of the direct routes (from ore or secondary zinc) is not covered.'
+  source: 'Zinc oxide per kg by burning zinc vapour. Counted: the library''s zinc metal and the gas and electricity of the
+    retort row of LVIC-S Table 7.95. Not counted: packaging, abatement, infrastructure, transport.'
+- id: zinc-sulfate-zinc-metal-sulfuric-acid
+  name: zinc sulfate, anhydrous basis, from zinc metal and sulfuric acid (open Tier-0 estimate)
+  reference_product: zinc sulfate, as ZnSO4
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: zinc
+    amount: 0.40499
+    source: 'Zn + H2SO4 -> ZnSO4 + H2: 65.380 / 161.436 = 0.40499 kg zinc per kg ZnSO4 (the library''s zinc, Nuss and Eckelman).
+      Real plants use zinc oxide or zinc-bearing residues (a lower burden); metal is an upper bound.'
+  - use: sulfuric-acid
+    amount: 0.6075
+    source: H2SO4 98.072 / 161.436 = 0.60750 kg.
+  - use: steam-heat
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of steam heat per kg for dissolution at 80 degC, crystallisation of the monohydrate and drying.
+      No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for pumps, filters and the centrifuge. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route Zn + H2SO4 -> ZnSO4 + H2; the energy as the source rows
+        state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted as anhydrous ZnSO4 (the monohydrate is 90 wt-%, the heptahydrate 56 wt-%). The hydrogen is vented uncredited.
+  source: 'Zinc sulfate per kg (anhydrous) from zinc metal and sulfuric acid at stoichiometry, heat and electricity ASSUMED.
+    Not counted: purification, packaging, transport.'
+- id: copper-sulfate-copper-sulfuric-acid-oxidation
+  name: copper sulfate, anhydrous basis, from copper metal, sulfuric acid and air (open Tier-0 estimate)
+  reference_product: copper sulfate, as CuSO4
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: copper
+    amount: 0.39815
+    source: 'Cu + 1/2 O2 + H2SO4 -> CuSO4 + H2O: 63.546 / 159.602 = 0.39815 kg copper per kg CuSO4 (the library''s copper,
+      Nuss and Eckelman). Scrap and copper oxides are the usual feed (a lower burden); primary metal is an upper bound.'
+  - use: sulfuric-acid
+    amount: 0.61448
+    source: H2SO4 98.072 / 159.602 = 0.61448 kg.
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for the leach at 80 degC and the crystallisation of the pentahydrate. No
+      open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh per kg for the air blower, pumps and centrifuge. No open source was found for this figure: an
+      order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route Cu + 1/2 O2 + H2SO4 -> CuSO4 + H2O (oxidative leach); the
+        energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted as anhydrous CuSO4 (the pentahydrate is 64 wt-% CuSO4).
+  source: 'Copper sulfate per kg (anhydrous) by oxidative dissolution of copper in sulfuric acid, heat and electricity ASSUMED.
+    Not counted: purification, packaging, transport.'
+- id: lead-oxide-lead-metal-oxidation
+  name: lead oxide (litharge and leady oxide) from lead metal by oxidation (open Tier-0 estimate)
+  reference_product: lead oxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: lead
+    amount: 0.92832
+    source: 'Pb + 1/2 O2 -> PbO: 207.200 / 223.199 = 0.92832 kg lead per kg PbO (the library''s lead, Nuss and Eckelman).'
+  - use: heat-natural-gas
+    amount: 0.38525
+    source: Gas 190 to 640 kWh per tonne of lead for the oxide plant (LVIC-S Table 7.43), mid-point 415 kWh per tonne of lead,
+      times 0.9283 kg lead per kg PbO = 0.3853 kWh of fired heat per kg.
+  - use: electricity
+    amount: 0.19031
+    source: Electricity 160 to 250 kWh per tonne of lead (LVIC-S Table 7.43), mid-point 205, times 0.9283 = 0.1903 kWh per
+      kg.
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298,
+        doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (through the library''s open activity of the
+        element)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
+        of the element, not copied again.
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: The BREF states the CO2 of the gas as 38 to 126 kg per tonne of lead, consistent with the fired heat counted here.
+      Electric furnaces (390 to 420 kWh per tonne of lead, no CO2) are the alternative. Lead has the burden of the library's
+      lead metal (Nuss and Eckelman, global mix incl. secondary).
+  source: 'Lead oxide per kg by oxidising lead metal in a Barton pot or ball mill. Counted: lead metal, and the gas and electricity
+    of LVIC-S Table 7.43 at their mid-points. Not counted: dust abatement, packaging, transport.'
+- id: ferrous-sulfate-heptahydrate-copperas-processing
+  name: ferrous sulfate heptahydrate, copperas from titanium dioxide manufacture, crystallised and centrifuged (open Tier-0
+    estimate)
+  reference_product: ferrous sulfate heptahydrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: heat-natural-gas
+    amount: 0.097222
+    source: Energy consumption 0.1 to 0.6 GJ per tonne of product for copperas (LVIC-S Table 7.18), mid-point 0.35 GJ per
+      tonne = 0.0972 kWh per kg, counted as fired heat from natural gas (the form of the energy is not stated; ASSUMED).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s energy of the copperas step only; the upstream burden of the titanium dioxide
+        plant is not charged (a by-product, cut-off)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'Copperas is the by-product of the sulfate route to titanium dioxide: under the cut-off model it is burden-free
+      and carries only the energy of its own crystallisation and extraction. The burden of the titanium dioxide plant is not
+      charged to it (an economic or mass allocation would charge it; LVIC-S states the energy of the TiO2 route includes it).
+      A lower bound.'
+  source: 'Ferrous sulfate heptahydrate per kg: only the crystallisation and centrifugation energy of LVIC-S Table 7.18. Not
+    counted: the sulfate-route plant (cut-off), packaging, transport.'
+- id: iron-oxide-pigment-red-from-copperas
+  name: iron oxide pigment, red (Fe2O3), from copperas by calcination (open Tier-0 estimate)
+  reference_product: iron oxide pigment, red
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ferrous-sulfate
+    amount: 3.4819
+    source: '2 FeSO4.7H2O -> Fe2O3 + SO2 + SO3 + 14 H2O: 2 x 278.006 / 159.687 = 3.48189 kg copperas per kg Fe2O3 (the sulfur
+      oxides are the acid-making gas of a plant that has one; their recovery is not credited).'
+  - use: heat-natural-gas
+    amount: 7.7778
+    source: Energy consumption 28 GJ per tonne of product for the overall iron oxide pigment plant (LVIC-S Table 7.34), 7.78
+      kWh per kg, counted as fired heat from natural gas (the fuel is not stated; ASSUMED).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: stoichiometry of the main route calcination of copperas to hematite; the energy as the
+        source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: The BREF's 28 GJ per tonne covers dehydration of the heptahydrate, calcination, milling and finishing of the Fe2O3
+      pigment from copperas. Synthetic pigment from scrap iron (Penniman-Zoph, Laux) and natural pigments are other routes,
+      not covered. The SO2 and SO3 are an air emission of the climate-neutral kind (not counted).
+  source: 'Red iron oxide per kg by calcining copperas. Counted: copperas (the open estimate) and the BREF''s total energy
+    as natural gas (ASSUMED). Not counted: electricity beyond the BREF total, SOx abatement, packaging, transport.'
+- id: lithium-carbonate-by-its-lithium
+  name: lithium carbonate, by the lithium it contains at the global lithium figure of Nuss and Eckelman (open screening estimate)
+  reference_product: lithium carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: lithium
+    amount: 0.18785
+    source: Li content 2 x 6.940 / 73.888 = 0.18785 kg Li per kg of Li2CO3, the lithium counted at the library's lithium activity
+      (Nuss and Eckelman 2014 Table S38, Li TOTAL 7.1 kg CO2e per kg, per kg of lithium as the paper states it). ASSUMED that
+      the figure of the element stands for the contained lithium of the compound; refining beyond the paper's boundary (the
+      conversion of carbonate to hydroxide with lime or caustic soda, drying, micronising) is not counted.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298,
+        doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (through the library''s open activity of the
+        element)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
+        of the element, not copied again.
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the element''s open figure scaled by the lithium content of the compound'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Global production mix of 2008 (the paper's year); brine, hard rock and clay routes mixed
+    notes: 'The paper models lithium from carbonate: its per-kg-lithium figure is a lithium carbonate equivalent, so counting
+      it per kg of contained lithium is consistent for lithium carbonate and a lower bound for lithium hydroxide (the further
+      conversion is not counted). 2008 production was brine dominated; the mix has since shifted to spodumene (higher burden
+      per tonne).'
+  source: 'lithium carbonate per kg at the lithium content times the library''s lithium figure. Not counted: conversion steps
+    beyond the paper''s boundary, packaging, transport.'
+- id: lithium-hydroxide-by-its-lithium
+  name: lithium hydroxide, anhydrous basis, by the lithium it contains at the global lithium figure of Nuss and Eckelman (open
+    screening estimate)
+  reference_product: lithium hydroxide, anhydrous basis
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: lithium
+    amount: 0.28981
+    source: Li content 1 x 6.940 / 23.947 = 0.28981 kg Li per kg of LiOH, the lithium counted at the library's lithium activity
+      (Nuss and Eckelman 2014 Table S38, Li TOTAL 7.1 kg CO2e per kg, per kg of lithium as the paper states it). ASSUMED that
+      the figure of the element stands for the contained lithium of the compound; refining beyond the paper's boundary (the
+      conversion of carbonate to hydroxide with lime or caustic soda, drying, micronising) is not counted.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298,
+        doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (through the library''s open activity of the
+        element)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
+        of the element, not copied again.
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the element''s open figure scaled by the lithium content of the compound'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Global production mix of 2008 (the paper's year); brine, hard rock and clay routes mixed
+    notes: 'The paper models lithium from carbonate: its per-kg-lithium figure is a lithium carbonate equivalent, so counting
+      it per kg of contained lithium is consistent for lithium carbonate and a lower bound for lithium hydroxide (the further
+      conversion is not counted). 2008 production was brine dominated; the mix has since shifted to spodumene (higher burden
+      per tonne).'
+  source: 'lithium hydroxide, anhydrous basis per kg at the lithium content times the library''s lithium figure. Not counted:
+    conversion steps beyond the paper''s boundary, packaging, transport.'
+- id: uan-solution-30-urea-ammonium-nitrate-mixing
+  name: urea ammonium nitrate solution, 30 wt-% N (UAN-30), by mixing urea and ammonium nitrate (open Tier-0 estimate)
+  reference_product: urea ammonium nitrate solution, about 30 wt-% N
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    amount: 0.3277
+    source: Urea 327.7 kg per tonne of 30 % UAN solution (LVIC-AAF Table 8.12), as urea-1's prills (46 wt-% N).
+  - dataset:
+      path: processes/ammonium-nitrate-1/lca/dataset.yaml
+      product: product:PRILL
+    amount: 0.4257
+    source: 'Ammonium nitrate 425.7 kg per tonne (LVIC-AAF Table 8.12), as ammonium-nitrate-1''s prills (the table''s AN is
+      a 85 % minimum solution: counted as the whole AN, a mild upper bound; N check: 0.3277 x 0.46 + 0.4257 x 0.335 = 29.3
+      % N of the 30 % stated).'
+  - use: water
+    amount: 0.2449
+    source: Water 244.9 kg per tonne (LVIC-AAF Table 8.12).
+  - use: ammonia
+    amount: 0.0003
+    source: Ammonia 0.3 kg per tonne for the pH adjustment (LVIC-AAF Table 8.12).
+  - use: electricity
+    amount: 0.00525
+    source: 'Steam and electricity 10 to 11 kWh per tonne (LVIC-AAF Table 8.12), mid-point 10.5 kWh per tonne, split ASSUMED
+      half electricity and half steam heat: 0.00525 kWh each per kg.'
+  - use: steam-heat
+    amount: 0.00525
+    source: The other half of the 10.5 kWh per tonne (ASSUMED split).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+    - citation: 'Library estimate: urea-1 and ammonium-nitrate-1 as the table''s solid urea and AN; the corrosion inhibitor
+        (1.4 kg per tonne) is not counted'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: The 30 wt-% solution is the BREF's reference grade (UAN solutions run 28 to 32 % N). The corrosion inhibitor, the
+      HNO3 for pH, storage losses and transport are not counted.
+  source: 'UAN-30 per kg of solution, by the BREF''s raw material and utility table: the Atlas urea and ammonium nitrate plus
+    water, ammonia and ASSUMED split of the mixing energy.'
+- id: monoammonium-phosphate-ammonia-phosphoric-acid
+  name: monoammonium phosphate (MAP) from ammonia and wet-process phosphoric acid (open Tier-0 estimate)
+  reference_product: monoammonium phosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphoric-acid
+    amount: 0.85194
+    source: 'NH3 + H3PO4 -> NH4H2PO4: 97.994 / 115.025 = 0.85194 kg H3PO4 per kg MAP, as phosphoric-acid-1''s merchant-grade
+      acid counted by its H3PO4 content (the entry''s content); its sulfuric acid and fluorosilicic acid ride along unused.'
+  - use: ammonia
+    amount: 0.14806
+    source: NH3 17.031 / 115.025 = 0.14806 kg per kg MAP.
+  - use: electricity
+    amount: 0.03
+    source: Electricity 30 kWh per tonne for granulation with a pipe reactor (LVIC-AAF Table 7.3, EFMA 2000, a row of the
+      NPK table), ASSUMED to apply to MAP, an ammonium phosphate of the same pipe-reactor and drum-granulation plant.
+  - use: heat-natural-gas
+    amount: 0.089
+    source: Total energy for drying 89 kWh per tonne, granulation with a pipe reactor (LVIC-AAF Table 7.3, EFMA 2000), counted
+      as fired heat from natural gas (the fuel is not stated; ASSUMED the same for MAP).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+    - citation: 'Library estimate: stoichiometry of the main route NH3 + H3PO4 -> NH4H2PO4 (pipe reactor, granulation); the
+        energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'Mass balance per kg MAP: H3PO4 0.85194 + NH3 0.14806 = 1.00000 (the reaction is complete; the water of the acid
+      is evaporated). Typical MAP is 11-52-0 (11 % N, 52 % P2O5); the pure salt is 12.2-61.7-0. The impurities of the wet-process
+      acid stay in the product.'
+  source: 'MAP per kg from the library''s merchant-grade phosphoric acid and ammonia at stoichiometry, plus the BREF''s NPK
+    granulation and drying energy. Not counted: the acid''s water evaporated beyond the dryer figure, recycle, scrubber effluent,
+    packaging, transport.'
+- id: single-superphosphate-rock-sulfuric-acid
+  name: single superphosphate (SSP), granulated, from phosphate rock and sulfuric acid (open Tier-0 estimate)
+  reference_product: single superphosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphate-rock
+    amount: 0.65
+    source: '2 Ca5(PO4)3F + 7 H2SO4 + 3 H2O -> 3 Ca(H2PO4)2.H2O + 7 CaSO4 + 2 HF: the fluorapatite (79.11 wt-% of the rock,
+      phosphoric-acid-1) takes 0.5385 kg H2SO4 per kg of rock (3.5 x 98.072 x 0.7911 / 504.298); one kg of product holds 1
+      / (1 + 0.5385) = 0.65000 kg of rock (0.334 kg P2O5 per kg of rock gives 0.217 kg P2O5 per kg, a 22 wt-% P2O5 SSP with
+      the rock and acid counted dry; commercial SSP is 16 to 21 %; the water of the reaction and the HF lost to the scrubber
+      are ignored).'
+  - use: sulfuric-acid
+    amount: 0.35
+    source: The rest of the product mass, 0.35000 kg H2SO4 (98.5 wt-% counted 1:1) per kg.
+  - use: electricity
+    amount: 0.034
+    source: Power 34 kWh per tonne of granulated SSP (LVIC-AAF Table 10.3, German UBA 2002).
+  - use: steam-heat
+    amount: 0.03454
+    source: 'Steam 55 kg per tonne of granulated SSP (LVIC-AAF Table 10.3) times 0.628 kWh per kg for low-pressure steam above
+      15 degC feed water (2.68 MJ per kg of 4.5 bar steam, 0.744 kWh; ASSUMED a 2 bar-class steam at 0.628 kWh per kg: 2.26
+      MJ per kg latent heat), = 0.0345 kWh per kg of product.'
+  - use: heat-natural-gas
+    amount: 0.20833
+    source: Fuel 0.75 GJ per tonne for air heating of the granulation (LVIC-AAF Table 10.3), 0.2083 kWh per kg of fired heat
+      from natural gas (the fuel is not stated; ASSUMED).
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+    - citation: 'Library estimate: stoichiometry of the main route fluorapatite digested with sulfuric acid (SSP); the energy
+        as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'Granulated SSP: the BREF also lists steam 55 kg per tonne, counted as latent heat of the steam. The reaction and
+      curing release the fluorine as HF/SiF4 (scrubbed); the carbonates of the rock consume extra acid (not counted: the product
+      stays near 16 % P2O5).'
+  source: 'SSP per kg from phosphate rock and sulfuric acid at fluorapatite stoichiometry, plus the BREF''s power, steam and
+    fuel of granulated SSP. Not counted: the gypsum (it stays in the product), scrubbing effluent, packaging, transport.'
+- id: triple-superphosphate-rock-phosphoric-acid
+  name: triple superphosphate (TSP), granulated, from phosphate rock and wet-process phosphoric acid (open Tier-0 estimate)
+  reference_product: triple superphosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphate-rock
+    amount: 0.48168
+    source: 'Ca5(PO4)3F + 7 H3PO4 + 5 H2O -> 5 Ca(H2PO4)2.H2O + HF: the fluorapatite takes 1.0761 kg H3PO4 per kg of rock
+      (7 x 97.994 x 0.7911 / 504.298), so one kg of product holds 0.48168 kg of rock.'
+  - use: phosphoric-acid
+    amount: 0.51832
+    source: The rest of the product mass, 0.51832 kg H3PO4 (counted 100 % by the entry's content, phosphoric-acid-1).
+  - use: electricity
+    amount: 0.036
+    source: Electrical power 36 kWh per tonne of directly granulated TSP (LVIC-AAF Table 10.4).
+  - use: steam-heat
+    amount: 0.03454
+    source: 'Steam 50 to 60 kg per tonne of direct granulation, mid-point 55 kg (LVIC-AAF Table 10.4), counted as 0.628 kWh
+      of latent heat per kg: 0.0345 kWh per kg.'
+  - use: heat-natural-gas
+    amount: 0.18611
+    source: 'Fuel 0.67 GJ per tonne (LVIC-AAF Table 10.4, the indirect-granulation column; the direct column has no figure):
+      0.186 kWh per kg of fired heat from natural gas, ASSUMED the same for direct granulation.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+    - citation: 'Library estimate: stoichiometry of the main route fluorapatite digested with phosphoric acid (TSP); the energy
+        as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'Table 10.3 gives 2.0 GJ per tonne for directly granulated TSP (0.3 powder, 1.0 granulation, 0.7 evaporation, infoMil
+      2001); the Table 10.4 utilities used here sum to about 0.67 GJ of fuel, 0.12 GJ of steam and 36 kWh (0.13 GJ) of electricity
+      per tonne, about 0.9 GJ: below the 2.0 GJ of the other source. No loss of the acid''s P2O5 is counted.'
+  source: 'TSP per kg from phosphate rock and phosphoric acid at fluorapatite stoichiometry, plus the BREF''s power, steam
+    and fuel for direct granulation. Not counted: scrubber effluent, packaging, transport.'
+- id: ammonium-sulfate-nitrate-double-salt-blend
+  name: ammonium sulfate nitrate (ASN, 26 wt-% N), by mass of ammonium sulfate and ammonium nitrate (open Tier-0 estimate)
+  reference_product: ammonium sulfate nitrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ammonium-sulfate-1/lca/dataset.yaml
+      product: product:PROD
+    amount: 0.45217
+    source: '(NH4)2SO4.2NH4NO3: ammonium sulfate 132.134 / (132.134 + 2 x 80.043) = 0.45217 kg per kg of the double salt,
+      as ammonium-sulfate-1''s product (99.9 wt-% AS, taken whole).'
+  - dataset:
+      path: processes/ammonium-nitrate-1/lca/dataset.yaml
+      product: product:PRILL
+    amount: 0.54783
+    source: Ammonium nitrate 0.54783 kg per kg (2 x 80.043 / 292.2), as ammonium-nitrate-1's prills.
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh per kg for the melt mixing, granulation and screening. No open source was found for this figure:
+      an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of fired heat per kg for drying and the granulation loop of a blend from two solids or solutions.
+      No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ammonium-sulfate-1 and ammonium-nitrate-1 blended by mass at the double salt''s composition'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied. Re-read from the PDF on 2026-12-13.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+    reference_year: 2026
+    geography: global; blend of Atlas plants, a screening estimate
+    notes: 'Nitrogen check: 0.288 kg N per kg (26 wt-% is the commercial grade; the pure double salt is 26.4 %). The salt
+      is made industrially by co-crystallisation or granulation of the two solutions (the BREF treats ASN with the NPK plants),
+      here by mass.'
+  source: 'ASN per kg by mass of the Atlas ammonium sulfate and ammonium nitrate plus ASSUMED granulation energy. Not counted:
+    conditioning agents, packaging, transport.'
+- id: urea-ammonium-phosphate-urea-diammonium-phosphate-blend
+  name: urea ammonium phosphate (UAP, about 34-17-0 by mass of urea and DAP 1:1), by mass (open Tier-0 estimate)
+  reference_product: urea ammonium phosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    amount: 0.5
+    source: 'ASSUMED a 1:1 mass blend of urea and diammonium phosphate (about 33 % N, 23 % P2O5 for 1:1 urea 46 % N and DAP
+      18-46-0: 0.5 x 0.46 + 0.5 x 0.18 = 32 % N, 23 % P2O5); no source for a UAP grade was read.'
+  - use: diammonium-hydrogen-phosphate
+    amount: 0.5
+    source: The other half, the library's open diammonium phosphate estimate (the DAP entry).
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for the melt blending, granulation and screening. No open source was found for this figure:
+      an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of fired heat per kg for drying and the granulation loop. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: urea-1 and the open diammonium phosphate estimate blended by mass; the blend ratio and
+        energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; blend of Atlas plants, a screening estimate
+    notes: The UAP grade and ratio are ASSUMED (the ranking's row has no grade); the burden scales with the urea share.
+  source: 'UAP per kg by mass of urea and DAP, plus ASSUMED granulation energy. Not counted: conditioning, packaging, transport.'
+- id: urea-ammonium-sulfate-urea-ammonium-sulfate-blend
+  name: urea ammonium sulfate (UAS, about 38 % N, 7 % S), by mass of urea and ammonium sulfate (open Tier-0 estimate)
+  reference_product: urea ammonium sulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    amount: 0.75
+    source: ASSUMED 3:1 by mass of urea to ammonium sulfate (0.75 x 0.46 + 0.25 x 0.21 = 39.8 % N, 6 % S); no source for a
+      UAS grade was read.
+  - dataset:
+      path: processes/ammonium-sulfate-1/lca/dataset.yaml
+      product: product:PROD
+    amount: 0.25
+    source: The other quarter, ammonium-sulfate-1's product.
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh per kg for the melt blending, granulation and screening. No open source was found for this figure:
+      an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of fired heat per kg for drying and the granulation loop. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: urea-1 and ammonium-sulfate-1 blended by mass; the ratio and energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; blend of Atlas plants, a screening estimate
+    notes: The grade and ratio are ASSUMED; the burden scales with the urea share.
+  source: 'UAS per kg by mass of urea and ammonium sulfate, plus ASSUMED granulation energy. Not counted: conditioning, packaging,
+    transport.'
+- id: controlled-release-urea-sulfur-coated
+  name: controlled-release urea, sulfur coated (SCU, 13 wt-% sulfur), by coating urea prills (open Tier-0 estimate)
+  reference_product: controlled-release urea, sulfur coated
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    amount: 0.87
+    source: ASSUMED 13 wt-% sulfur coating (SCU commonly carries 10 to 20 % S, not read from a source here); the rest, 0.87
+      kg, urea prills of urea-1.
+  - use: sulfur
+    amount: 0.13
+    source: Sulfur 0.13 kg per kg (molten, sulfur-recovery-1's sulfur, applied by spraying; the wax sealant, 2 to 3 wt-%,
+      is not counted).
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh per kg for the heated coating drum, sulfur melting and conditioner. No open source was found
+      for this figure: an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of fired heat per kg for pre-heating the prills and melting the sulfur. No open source was found
+      for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: urea-1 prills and recovered sulfur at an ASSUMED coating share; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic coating plant, a screening estimate
+    notes: Polymer-coated urea (PCU) is not covered; a thin polymer coat of 2 to 5 wt-% would carry a polyolefin or polyurethane
+      burden. The sulfur is a fertiliser nutrient too, but the cut-off model charges the product all burden of the library's
+      sulfur.
+  source: 'SCU per kg: urea prills with an ASSUMED 13 wt-% sulfur coating plus ASSUMED coating energy. Not counted: sealant
+    wax, conditioner, packaging, transport.'
+- id: ammonium-polyphosphate-solution-10-34-0
+  name: ammonium polyphosphate liquid fertiliser 10-34-0 from phosphoric acid and ammonia (open Tier-0 estimate)
+  reference_product: ammonium polyphosphate solution, 10-34-0
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphoric-acid
+    amount: 0.46945
+    source: '34 wt-% P2O5 (the 10-34-0 grade), as H3PO4: 0.34 x 2 x 97.994 / 141.945 = 0.46997 kg H3PO4 per kg of solution
+      (phosphoric-acid-1, counted by its H3PO4 content).'
+  - use: ammonia
+    amount: 0.12159
+    source: '10 wt-% N as NH3: 0.10 x 17.031 / 14.007 = 0.12159 kg NH3 per kg.'
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh per kg for the pipe-reactor neutralisation, cooling and pumps. No open source was found for
+      this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg to dehydrate the acid to superphosphoric acid (about 70 % P2O5) before ammoniation.
+      No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the grade 10-34-0 by phosphoric acid and ammonia at the stated N and P2O5, energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Grade 10-34-0 (the common liquid APP). The balance of the solution is the acid's water and the impurities. The
+      superphosphoric acid step is simplified to an ASSUMED steam figure.
+  source: 'Ammonium polyphosphate solution per kg at 10-34-0 from the library''s phosphoric acid and ammonia, ASSUMED energy.
+    Not counted: sequestrants, packaging, transport.'
+- id: potassium-nitrate-potassium-chloride-nitric-acid
+  name: potassium nitrate from potassium chloride and nitric acid (open Tier-0 estimate)
+  reference_product: potassium nitrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/potassium-chloride-1/lca/dataset.yaml
+      product: product:KCLP
+    content:
+      component: KCl_s
+      fraction: 0.986276302
+    amount: 0.73735
+    source: 'KCl + HNO3 -> KNO3 + HCl: 74.548 / 101.102 = 0.73735 kg KCl per kg KNO3, as potassium-chloride-1''s potash counted
+      by its KCl fraction 0.986276.'
+  - use: nitric-acid
+    amount: 1.0388
+    source: HNO3 63.012 / 101.102 = 0.62325 kg per kg; the entry is nitric-acid-1's 60 wt-% solution, so 1.03875 kg of it.
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1.0 kWh of steam heat per kg for the solvent-extraction route''s evaporation of the product liquor and
+      its crystallisation (the HCl is taken up by the extractant). No open source was found for this figure: an order of magnitude
+      only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh per kg for the extraction, pumps, crystalliser and dryer. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route KCl + HNO3 -> KNO3 + HCl (the nitric acid route; the Haifa
+        route uses a solvent to take up the HCl); the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg KNO3: KCl 0.73735 + HNO3 0.62325 = KNO3 1 + HCl 0.36061. The HCl is not credited (ASSUMED
+      sold or converted; if neutralised it is a waste). The sodium nitrate route (NaNO3 + KCl) is not covered.'
+  source: 'Potassium nitrate per kg from potash and nitric acid at stoichiometry, ASSUMED energy. Not counted: the HCl co-product,
+    the extractant, packaging, transport.'
+- id: calcium-nitrate-limestone-nitric-acid
+  name: calcium nitrate from limestone and nitric acid (open Tier-0 estimate)
+  reference_product: calcium nitrate, anhydrous basis
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 0.60996
+    source: 'CaCO3 + 2 HNO3 -> Ca(NO3)2 + CO2 + H2O: 100.086 / 164.086 = 0.60996 kg CaCO3 per kg Ca(NO3)2 (pure carbonate;
+      the limestone of the library is 96 wt-%, so 4 % low).'
+  - use: nitric-acid
+    amount: 1.2801
+    source: '2 HNO3: 2 x 63.012 / 164.086 = 0.76804 kg HNO3 per kg; as nitric-acid-1''s 60 wt-% solution 1.28006 kg.'
+  - use: steam-heat
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of steam heat per kg for evaporating the 60 % solution to the solid or the 50 % liquor (the reaction
+      is exothermic). No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for the reactor, filtration and prilling. No open source was found for this figure: an
+      order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.26821
+    source: 'CO2 of the carbonate: 44.009 / 164.086 = 0.26821 kg per kg, released by the acid and counted as fossil (geogenic)
+      CO2.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route CaCO3 + 2 HNO3 -> Ca(NO3)2 + CO2 + H2O; the energy as the
+        source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted as anhydrous Ca(NO3)2 (fertiliser grade is the tetrahydrate or the 5Ca(NO3)2.NH4NO3.10H2O double salt,
+      15.5 % N). The route as the by-product of nitrophosphate plants (CNTH, LVIC-AAF Section 7) is not covered.
+  source: 'Calcium nitrate per kg (anhydrous) from limestone and nitric acid, ASSUMED energy. Not counted: packaging, transport.'
+- id: ammonium-bicarbonate-ammonia-carbon-dioxide
+  name: ammonium bicarbonate from ammonia, carbon dioxide and water (open Tier-0 estimate)
+  reference_product: ammonium bicarbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ammonia
+    amount: 0.21543
+    source: 'NH3 + CO2 + H2O -> NH4HCO3: 17.031 / 79.055 = 0.21543 kg NH3 per kg.'
+  - use: carbon-dioxide
+    amount: 0.55669
+    source: CO2 44.009 / 79.055 = 0.55669 kg (ammonia-plant by-product CO2, as the carbon-dioxide entry).
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh per kg for the carbonation tower, cooling, centrifuge and drying. No open source was found for
+      this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route NH3 + CO2 + H2O -> NH4HCO3 (carbonation of ammonia water);
+        the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Counted as the pure salt; carbamate impurities are not counted. The CO2 is bound, not emitted, in the product (it
+      returns in use).
+  source: 'Ammonium bicarbonate per kg from ammonia and CO2 at stoichiometry, ASSUMED electricity. Not counted: packaging,
+    transport.'
+- id: potassium-sulfate-mannheim-process
+  name: potassium sulfate from potassium chloride and sulfuric acid, Mannheim process (open Tier-0 estimate)
+  reference_product: potassium sulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/potassium-chloride-1/lca/dataset.yaml
+      product: product:KCLP
+    content:
+      component: KCl_s
+      fraction: 0.986276302
+    amount: 0.85563
+    source: '2 KCl + H2SO4 -> K2SO4 + 2 HCl: 2 x 74.548 / 174.252 = 0.85563 kg KCl per kg K2SO4, as potassium-chloride-1''s
+      potash counted by its KCl fraction 0.986276.'
+  - use: sulfuric-acid
+    amount: 0.56282
+    source: H2SO4 98.072 / 174.252 = 0.56282 kg per kg (sulfuric-acid-1's acid counted 1:1).
+  - use: heat-natural-gas
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of fired heat per kg for the Mannheim furnace (the endothermic reaction at about 600 degC, 4
+      to 5 GJ per tonne of K2SO4 in textbook accounts; no open source read). No open source was found for this figure: an
+      order of magnitude only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh per kg for milling, conveying and the HCl absorber. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route 2 KCl + H2SO4 -> K2SO4 + 2 HCl (Mannheim furnace); the
+        energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic Mannheim plant, a screening estimate
+    notes: 'Mass balance per kg K2SO4: KCl 0.85563 + H2SO4 0.56282 = K2SO4 1 + HCl 0.41845. The HCl is a co-product, uncredited.
+      Natural-sulfate routes (schoenite, Great Salt Lake) are not covered.'
+  source: 'Potassium sulfate per kg from potash and sulfuric acid at stoichiometry, ASSUMED furnace heat. Not counted: the
+    HCl co-product, packaging, transport.'
+- id: potassium-magnesium-sulfate-langbeinite-mining
+  name: potassium magnesium sulfate (langbeinite), mined and processed (open Tier-0 estimate)
+  reference_product: potassium magnesium sulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sylvinite
+    amount: 1.5
+    source: ASSUMED 1.5 kg of crushed underground ore per kg of product (langbeinite ore grade of 60 to 70 % K2SO4.2MgSO4
+      is ASSUMED, no source read), taken at the library's sylvinite-ore mining activity (underground potash mining electricity
+      and diesel) as the proxy of underground mining of an evaporite.
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh per kg for crushing, flotation and washing, drying and sizing. No open source was found for
+      this figure: an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of fired heat per kg for the product dryer. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open sylvinite-ore mining as the proxy of underground evaporite mining;
+        processing ASSUMED; context USGS Mineral Commodity Summaries (potash, US langbeinite as a single producer)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: United States (the main producer), screening estimate
+    notes: Langbeinite is mined in New Mexico only (USGS potash chapter, context, no figure used). The proxy mining burden
+      is the potash ore's, not langbeinite's.
+  source: 'Langbeinite per kg from a proxy underground mine plus ASSUMED processing. Not counted: tailings, packaging, transport.'
+- id: calcium-carbide-electric-arc-furnace
+  name: calcium carbide, commercial grade, from lime and coke in an electric arc furnace (open Tier-0 estimate)
+  reference_product: calcium carbide, commercial grade
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/lime-1/lca/dataset.yaml
+      product: product:quicklime
+    amount: 0.95
+    source: Lime 950 kg (94 % CaO) per tonne of carbide for a modern large furnace (LVIC-S Section 7.2.3.4, Ullmann's 2001
+      as quoted), as lime-1's quicklime (93.6 wt-% CaO, taken 1:1).
+  - use: coke
+    amount: 0.55
+    source: Coke 550 kg per tonne (dry, 10 % ash; LVIC-S Section 7.2.3.4), the library's coke entry counted by mass as fired.
+  - use: carbon-electrode
+    amount: 0.02
+    source: Electrode material 20 kg per tonne (LVIC-S Section 7.2.3.4).
+  - use: electricity-high-voltage
+    amount: 3.15
+    source: 'Electricity 3000 to 3300 kWh per tonne (LVIC-S Section 7.2.3.4), mid-point 3150 kWh: an electric arc furnace
+      takes it from the high-voltage grid.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.7885
+    source: 'Carbon in (coke 0.55 x 0.90 C = 0.495 kg, electrode 0.02 kg) minus carbon in the carbide (ASSUMED 80 wt-% CaC2,
+      i.e. 0.8 x 24.022 / 64.1 = 0.300 kg C; the lime input of 0.95 kg at 94 % CaO supports about 0.82 kg CaC2 per kg, consistent)
+      = 0.215 kg C per kg, leaves as CO from the furnace and is burnt to CO2 (flared or in the plant): x 44.01 / 12.011 =
+      0.79 kg CO2 per kg, fossil. Our stoichiometric balance; the IPCC 2006 default of Vol. 3 Ch. 3 could not be read in this
+      session.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: lime-1, coke and electrodes with the furnace''s electricity of the BREF; the carbon balance
+        and the CO burn-off by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate (Chinese plants use coal-fired grids and larger coke inputs)
+    notes: 'Commercial carbide assumed 80 wt-% CaC2 (the lime figure implies about 82 %); the rest is lime, silicates and
+      carbon. Open furnaces vent the CO burning at the top; closed furnaces use it as fuel: counted as burnt to CO2 either
+      way (no credit for its heat). The calcium carbide of the ranking at 3.5 kg CO2e per kg is driven by the electricity:
+      it is the grid''s in the study country.'
+  source: 'Calcium carbide per kg by the electric arc furnace route. Counted: lime, coke, electrodes, electricity at the BREF''s
+    mid-point and the process CO2 by carbon balance. Not counted: furnace gas dust, slag, packaging, transport.'
+- id: dicyandiamide-calcium-carbide-cyanamide
+  name: dicyandiamide (DCD, nitrification inhibitor) from calcium carbide via calcium cyanamide (open Tier-0 estimate)
+  reference_product: dicyandiamide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: calcium-carbide
+    amount: 1.9059
+    source: 'CaC2 + N2 -> CaCN2 + C, CaCN2 + 2 H2O (+ CO2) -> H2NCN + CaCO3 (the cyanamide process), 2 H2NCN -> DCD: 1.0000
+      kg cyanamide per kg DCD (2 x 42.041 / 84.082), 1.9054 kg CaCN2 per kg cyanamide, 0.8002 kg CaC2 per kg CaCN2, divided
+      by the carbide''s ASSUMED 80 wt-% CaC2: 1.9059 kg commercial carbide per kg DCD (the open calcium-carbide estimate).'
+  - use: nitrogen
+    amount: 0.66635
+    source: 'N2 of the nitrolime reaction: 1.9054 kg CaCN2 x 28.014 / 80.103 = 0.6663 kg nitrogen per kg DCD (ASU-1''s nitrogen).'
+  - use: electricity
+    amount: 1.0
+    source: 'ASSUMED 1.0 kWh per kg for the nitrogenation furnace (about 1000 degC, exothermic after ignition), the hydrolysis,
+      the dimerisation at pH 9 to 10 and the crystalliser. No open source was found for this figure: an order of magnitude
+      only.'
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2.0 kWh of steam heat per kg for the dimerisation at 80 degC and the crystallisation, centrifuging and
+      drying of a product from a dilute solution. No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route CaC2 + N2 -> CaCN2 + C; hydrolysis to cyanamide; dimerisation
+        to dicyandiamide; the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: 'Library estimate: the open calcium-carbide estimate and nitrogen; the chain''s energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: The nitrolime route is the classical DCD route (the cyanamide process); modern plants may use other routes. CO2
+      for the hydrolysis step is taken as bound to CaCO3 (not counted). Calcium carbonate and carbon sludges are not credited.
+  source: 'DCD per kg from the open carbide estimate and nitrogen by stoichiometry, ASSUMED energy. Not counted: sludge disposal,
+    packaging, transport.'
+- id: potassium-carbonate-potassium-hydroxide-carbon-dioxide
+  name: potassium carbonate from potassium hydroxide and carbon dioxide (open Tier-0 estimate)
+  reference_product: potassium carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: potassium-hydroxide
+    amount: 0.81192
+    source: '2 KOH + CO2 -> K2CO3 + H2O: 2 x 56.105 / 138.204 = 0.81192 kg KOH 100 % per kg (the library''s membrane-cell
+      KOH estimate).'
+  - use: carbon-dioxide
+    amount: 0.31844
+    source: CO2 44.009 / 138.204 = 0.31844 kg (ammonia-plant by-product CO2, as the carbon-dioxide entry).
+  - use: steam-heat
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of steam heat per kg for evaporating the carbonate liquor (about 50 wt-%) and drying the crystals.
+      No open source was found for this figure: an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh per kg for the carbonation tower, centrifuge and pumps. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route 2 KOH + CO2 -> K2CO3 + H2O (carbonation of potash lye);
+        the energy as the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: The routes from potassium chloride by the Engel-Precht or ion-exchange process are not covered; the KOH is the
+      library's membrane-cell estimate, itself a lower bound (see its notes).
+  source: 'Potassium carbonate per kg from the library''s potassium hydroxide and CO2 at stoichiometry, ASSUMED energy. Not
+    counted: packaging, transport.'
+- id: titanium-tetrachloride-chlorination-of-titanium-slag
+  name: titanium tetrachloride from titanium feedstock, chlorine and petroleum coke by fluidised-bed chlorination (open Tier-0
+    estimate)
+  reference_product: titanium tetrachloride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: titanium-feedstock
+    amount: 0.4785
+    source: 'TiO2 + 2 Cl2 + C -> TiCl4 + CO2: 79.865 / 189.667 = 0.42108 kg TiO2 per kg TiCl4; the feedstock is the open slag
+      and synthetic rutile blend at 88 wt-% TiO2 (the entry''s basis): 0.47850 kg.'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 0.74763
+    source: '2 Cl2: 2 x 70.900 / 189.667 = 0.74763 kg Cl2, as chlor-alkali-1''s chlorine counted by its Cl2 fraction 0.991881
+      (no recycle of the chlorine of the oxidation step is modelled: that is the TiO2 plant''s).'
+  - use: petroleum-coke
+    amount: 0.070363
+    source: Carbon 12.011 / 189.667 = 0.06333 kg C per kg TiCl4, as petroleum coke at an ASSUMED 90 wt-% C.
+  - use: electricity
+    amount: 0.25
+    source: 'ASSUMED 0.25 kWh per kg for the blowers, the condensation of the TiCl4, distillation and purification (the chlorination
+      is autothermal). No open source was found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg for the purification distillation, vanadium removal and pre-heating of the
+      feed. No open source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.23203
+    source: 'All coke carbon leaves as CO2 (ASSUMED; part is CO in a plant, burnt in the off-gas): 44.009 / 189.667 = 0.23203
+      kg per kg TiCl4, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route TiO2 + 2 Cl2 + C -> TiCl4 + CO2; the energy as the source
+        rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    reference_year: 2026
+    geography: global; generic chlorinator, a screening estimate
+    notes: LVIC-S Table 3.16 gives 17 to 29 GJ per tonne of TiO2 for the whole chloride process, of which the chlorination
+      is a part; it is not itemised, so no figure of that table is used here. The ranking's row (4 kg CO2e per kg) is TiCl4
+      at the plant gate; its chlorine is the dominant burden. Impurity chlorides (FeCl3 etc.) from the feedstock are not counted.
+  source: 'TiCl4 per kg from the open slag, the Atlas chlorine and petroleum coke at stoichiometry, ASSUMED energy, process
+    CO2. Not counted: iron chloride waste, the chlorine''s recycle, packaging, transport.'
+- id: graphite-synthetic-acheson-graphitisation
+  name: synthetic graphite from baked coke-pitch carbon by Acheson graphitisation (open Tier-0 estimate)
+  reference_product: graphite, synthetic
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: carbon-electrode
+    amount: 1.1
+    source: ASSUMED 1.1 kg of baked coke-pitch carbon per kg of graphite (a 10 % loss of carbon by oxidation of the pack,
+      the baked body being the library's carbon-electrode estimate); no source read.
+  - use: electricity
+    amount: 5.0
+    source: 'ASSUMED 5.0 kWh per kg for heating the baked bodies to about 2800 degC in an Acheson or LWG furnace (the sensible
+      and structural heat of about 2 to 3 kWh per kg plus furnace losses); no open source read. No open source was found for
+      this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s baked carbon-electrode estimate and ASSUMED graphitisation electricity'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic graphitising plant, a screening estimate
+    notes: 'Electrodes and synthetic graphite powders for batteries use needle coke and longer cycles (a higher energy: tens
+      of kWh per kg in other sources, not read). The ranking''s 8 kg CO2e per kg is the order of magnitude of a grid-powered
+      graphitisation; here the grid is the site''s.'
+  source: 'Synthetic graphite per kg: baked carbon at the library''s estimate plus ASSUMED graphitisation electricity. Not
+    counted: the pack material, the pitch impregnation cycles, packaging, transport.'
+- id: silica-precipitated-water-glass-sulfuric-acid
+  name: precipitated silica from sodium silicate and sulfuric acid (open Tier-0 estimate)
+  reference_product: silica, precipitated
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sodium-silicate
+    amount: 1.364
+    source: 'Water glass (27 % SiO2) 3.90 t per tonne of silica (LVIC-S Table 5.10), taken as solid glass at 0.772 kg SiO2
+      per kg (sand 772.1 kg per tonne, LVIC-S Table 7.55): 3.90 x 0.27 / 0.772 = 1.3639 kg solid water glass per kg of silica
+      (the dissolution is the glass plant''s autoclave: not counted).'
+  - use: sulfuric-acid
+    amount: 0.66
+    source: 'Sulfuric acid (96 %) 0.66 t per tonne of silica (LVIC-S Table 5.10), taken 1:1 with sulfuric-acid-1''s acid (98.5
+      wt-%: 3 % high).'
+  - use: heat-natural-gas
+    amount: 5.4167
+    source: 'Energy consumption 15 to 24 GJ per tonne of silica, typical value for precipitated silica and silica gel (LVIC-S
+      Table 5.11), mid-point 19.5 GJ per tonne = 5.42 kWh per kg, mainly drying; counted as fired heat from natural gas (direct
+      gas-fired dryers or steam: ASSUMED gas).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s raw material and energy figures with the library''s open sodium silicate'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'Fumed (pyrogenic) silica from silanes (LVIC-S Tables 5.5, 5.6: silane 2500-2900 kg and 15-18 GJ per tonne) is
+      not covered: the ranking''s row is a mix of both, precipitated silica being the larger. Water of 40 m3 per tonne (washing)
+      and the sodium sulfate effluent are not counted.'
+  source: 'Precipitated silica per kg by neutralising water glass with sulfuric acid, filtering and drying. Counted: BREF
+    raw materials and energy (as the open estimates). Not counted: washing water, effluent, packaging, transport.'
+- id: sodium-tripolyphosphate-phosphoric-acid-caustic-soda
+  name: sodium tripolyphosphate from purified-grade phosphoric acid and caustic soda, spray-dried and calcined (open Tier-0
+    estimate)
+  reference_product: sodium tripolyphosphate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphoric-acid
+    amount: 0.80704
+    source: 'Purified phosphoric acid 581 to 588 kg P2O5 per tonne of STPP dry (LVIC-S Table 6.8), mid-point 584.5 kg P2O5
+      = 0.5845 x 2 x 97.994 / 141.945 = 0.8070 kg H3PO4 per kg. ASSUMED that the library''s merchant-grade wet-process acid
+      (phosphoric-acid-1) stands for the purified acid: the purification (solvent extraction or precipitation, not described
+      in LVIC-AAF) is not counted, a lower bound.'
+  - use: sodium-hydroxide
+    amount: 0.5475
+    source: NaOH equivalent 545 to 550 kg per tonne of STPP dry (LVIC-S Table 6.8), mid-point 547.5 kg, as NaOH 100 % (the
+      entry's basis; the BREF's NaOH/Na2CO3 alternative with CO2 is not used).
+  - use: electricity
+    amount: 0.135
+    source: Electricity 90 to 180 kWh per tonne of STPP dry for the purified acid route (LVIC-S Table 6.6), mid-point 135
+      kWh.
+  - use: heat-natural-gas
+    amount: 1.8194
+    source: 'Heat 0.6 to 0.8 GJ per tonne for the neutralisation (LVIC-S Table 6.8, mid 0.7) plus 4.2 to 7.5 GJ per tonne
+      for spray drying and calcination (LVIC-S Section 6.2.3.7, mid 5.85): 6.55 GJ per tonne = 1.819 kWh per kg of fired heat
+      from natural gas (fuel not stated; ASSUMED).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s two-step consumption with the library''s merchant-grade acid and caustic soda'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: Mid-point of each BREF range; the stoichiometric P2O5 is 0.5788 kg per kg and NaOH 0.5437 kg (the BREF's higher
+      figures include losses). The soda-ash route releases up to 335 kg CO2 per tonne (not used).
+  source: 'STPP per kg from the library''s phosphoric acid and caustic soda, with the BREF''s electricity and heat at mid-points.
+    Not counted: acid purification, effluent, packaging, transport.'
+- id: sodium-percarbonate-soda-ash-hydrogen-peroxide
+  name: sodium percarbonate (2 Na2CO3.3 H2O2) from soda ash and hydrogen peroxide (open Tier-0 estimate)
+  reference_product: sodium percarbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sodium-carbonate
+    amount: 0.6465
+    source: Sodium carbonate 573 to 720 kg per tonne of sodium percarbonate (LVIC-S Table 7.85), mid-point 646.5 kg.
+  - use: hydrogen-peroxide
+    amount: 0.795
+    source: 'Hydrogen peroxide 310 to 485 kg (100 %) per tonne (LVIC-S Table 7.85), mid-point 397.5 kg as 100 % H2O2; the
+      entry counts 50 wt-% solution, so twice as much: 0.795 kg of solution (hydrogen-peroxide-1).'
+  - use: sodium-chloride
+    amount: 0.0895
+    source: Salt 29 to 150 kg per tonne (LVIC-S Table 7.85; used only in the crystallisation process), mid-point 89.5 kg (rock
+      salt, the sodium-chloride entry).
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh per kg for the crystalliser or fluid-bed granulator, centrifuge and dryer. No open source was
+      found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for drying the product and the coating. No open source was found for this
+      figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s consumption mid-points with the library''s soda ash and hydrogen peroxide;
+        energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: 'The stoichiometric figures are soda ash 0.675 and H2O2 (100 %) 0.325 per kg: the BREF''s ranges are above them
+      (losses and the crystallisation route''s mother-liquor recycle).'
+  source: 'Sodium percarbonate per kg from the BREF''s raw material mid-points, ASSUMED energy. Not counted: stabilisers,
+    coating, packaging, transport.'
+- id: borax-pentahydrate-by-its-boron
+  name: borax pentahydrate, by the boron it contains at the boron figure of Nuss and Eckelman (open screening estimate)
+  reference_product: borax pentahydrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: boron
+    amount: 0.14844
+    source: B content 4 x 10.810 / 291.288 = 0.14844 kg B per kg of Na2B4O7.5H2O, counted at the library's boron activity
+      (Nuss and Eckelman 2014 Table S38, B TOTAL, which the paper models through borax and boric acid), as the library's boric-acid
+      estimate does. The refining beyond the paper's boundary is not counted.
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298,
+        doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (through the library''s open activity of the
+        element)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
+        of the element, not copied again.
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    - citation: 'Library estimate: the element''s open figure scaled by the boron content of the salt'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Global production mix of 2008 (the paper's year); mined borates
+    notes: Same basis as boric-acid-by-its-boron. The boron entry's linking is by the open build only.
+  source: 'Borax pentahydrate per kg at the boron content times the library''s boron figure. Not counted: refining beyond
+    the paper''s boundary, packaging, transport.'
+- id: sodium-perborate-tetrahydrate-borax-hydrogen-peroxide
+  name: sodium perborate tetrahydrate from borax, hydrogen peroxide and caustic soda (open Tier-0 estimate)
+  reference_product: sodium perborate tetrahydrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: borax
+    amount: 0.495
+    source: Borax pentahydrate (as is) 470 to 520 kg per tonne of perborate tetrahydrate (LVIC-S Table 7.83), mid-point 495
+      kg.
+  - use: hydrogen-peroxide
+    amount: 0.47
+    source: Hydrogen peroxide 220 to 250 kg (100 %) per tonne (LVIC-S Table 7.83), mid-point 235 kg; as 50 wt-% solution 0.47
+      kg (hydrogen-peroxide-1).
+  - use: sodium-hydroxide
+    amount: 0.14
+    source: Sodium hydroxide 130 to 150 kg (100 %) per tonne (LVIC-S Table 7.83), mid-point 140 kg.
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh per kg for the crystalliser, centrifuge and fluid-bed dryer. No open source was found for this
+      figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of steam heat per kg for the evaporative crystallisation and drying. No open source was found
+      for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s consumption mid-points with the library''s open borax; energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: Europe (BREF), used as the global screening estimate
+    notes: Perborate has largely been replaced by percarbonate; the figures are the BREF's 2004 data.
+  source: 'Sodium perborate tetrahydrate per kg from the BREF''s raw material mid-points, ASSUMED energy. Not counted: stabilisers,
+    packaging, transport.'
+- id: ammonium-persulfate-electrolysis-of-ammonium-sulfate
+  name: ammonium persulfate by the anodic oxidation of ammonium sulfate in sulfuric acid (open Tier-0 estimate)
+  reference_product: ammonium persulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ammonium-sulfate-1/lca/dataset.yaml
+      product: product:PROD
+    amount: 0.57905
+    source: '(NH4)2SO4 + H2SO4 -> (NH4)2S2O8 + H2 (2 e-): ammonium sulfate 132.134 / 228.190 = 0.57905 kg per kg, as ammonium-sulfate-1''s
+      product.'
+  - use: sulfuric-acid
+    amount: 0.42978
+    source: H2SO4 98.072 / 228.190 = 0.42978 kg per kg (counted 1:1).
+  - use: electricity
+    amount: 1.566
+    source: '2 faradays per mole: 2 x 96485 C x ASSUMED cell voltage 5.0 V / 3.6e6 / 0.2282 kg per mol / ASSUMED current efficiency
+      0.75 = 1.57 kWh per kg (a platinum-anode cell with diaphragm; our own estimate).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ammonium sulfate and sulfuric acid at stoichiometry; the electrolysis by Faraday''s law
+        at an ASSUMED cell voltage and current efficiency'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic electrolytic plant, a screening estimate
+    notes: 'The sulfuric acid is recycled in the cell (the make-up is the stoichiometric hydrogen sulfate); the hydrogen (0.0088
+      kg per kg) is vented. The persulfate is crystallised from the anolyte: the cooling and drying are not counted. Ammonium
+      persulfate is the starting point of sodium and potassium persulfates (not covered).'
+  source: 'Ammonium persulfate per kg: ammonium sulfate and acid at stoichiometry plus Faraday electricity at ASSUMED cell
+    data. Not counted: crystallisation cooling, platinum losses, packaging, transport.'
+- id: phosphorus-pentasulfide-phosphorus-sulfur
+  name: phosphorus pentasulfide from white phosphorus and sulfur (open Tier-0 estimate)
+  reference_product: phosphorus pentasulfide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phosphorus
+    amount: 0.27873
+    source: 'P4 + 10 S -> P4S10: 4 x 30.974 / 444.496 = 0.27873 kg phosphorus per kg (the library''s electric-furnace phosphorus).'
+  - use: sulfur
+    amount: 0.72127
+    source: '10 S: 10 x 32.060 / 444.496 = 0.72127 kg sulfur per kg (sulfur-recovery-1''s molten sulfur).'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh per kg for the reactor (exothermic, batch), the distillation of the melt and the flaking. No
+      open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route P4 + 10 S -> P4S10 (melt reaction); the energy as the source
+        rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: The reaction is strongly exothermic; no heat is counted. Sulfur emissions to air are not climate relevant.
+  source: 'Phosphorus pentasulfide per kg from white phosphorus and sulfur at stoichiometry, ASSUMED electricity. Not counted:
+    packaging under nitrogen, transport.'
+- id: sulfamic-acid-urea-oleum
+  name: sulfamic acid from urea and oleum (open Tier-0 estimate)
+  reference_product: sulfamic acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    amount: 0.30929
+    source: 'CO(NH2)2 + SO3 + H2SO4 -> 2 H2NSO3H + CO2: 60.056 / (2 x 97.088) = 0.30929 kg urea per kg, as urea-1''s prills
+      (98.9 wt-% urea, taken whole).'
+  - use: oleum
+    amount: 0.91736
+    source: '1 SO3 + 1 H2SO4 per urea: the oleum of 32 wt-% free SO3 as the open oleum entry is counted by mass: 89.065 /
+      97.088 = 0.91736 kg of SO3 + H2SO4 per kg (taken as kg of the oleum entry; the 32 % SO3 is below the 45 wt-% of SO3
+      needed, so the shortfall is ASSUMED to be made by the oleum entry''s own SO3 content: an upper bound on the acid).'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh per kg for the reaction, cooling (exothermic), crystalliser, centrifuge and dryer. No open source
+      was found for this figure: an order of magnitude only.'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg to hold the reactor at 75 to 80 degC and to dry the crystals. No open source
+      was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.22664
+    source: 'CO2 of the urea carbon: 44.009 / (2 x 97.088) = 0.22664 kg per kg released by the reaction, counted as fossil
+      (urea carbon from the library''s ammonia plant CO2, a by-product).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main route CO(NH2)2 + SO3 + H2SO4 -> 2 H2NSO3H + CO2; the energy as
+        the source rows state, ASSUMED where they say so'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: The oleum quantity is the stoichiometric SO3 + H2SO4 of the two-step route, taken against the oleum entry by mass;
+      the library's oleum is 32 wt-% SO3 so the free SO3 is short and the upper bound is taken. Sulfamic acid is 1 kg per
+      0.5 kg urea.
+  source: 'Sulfamic acid per kg from urea and oleum at stoichiometry, ASSUMED energy. Not counted: packaging, transport.'
+- id: soda-ash-natural-trona-calcination
+  name: soda ash from natural trona by calcination and recrystallisation (open Tier-0 estimate)
+  reference_product: soda ash, natural
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.5623
+    source: 'ASSUMED trona ore of 91 wt-% trona content (no source read) mined and crushed at the library''s crushed-limestone
+      figure (the quarry-electricity-and-diesel proxy, as dolomite-quarry-crushed): trona 2 x 226.03 / (3 x 105.99) = 1.4217
+      kg per kg Na2CO3, / 0.91 = 1.5623 kg ore per kg. Solution mining is the other route (not covered).'
+  - use: heat-natural-gas
+    amount: 1.9167
+    source: Estimated energy 6.1 to 7.7 GJ per tonne of soda ash for the North American sodium mineral (trona, nahcolite)
+      processes (LVIC-S Table 2.1, Takuji Miyata 1983), mid-point 6.9 GJ per tonne = 1.92 kWh per kg, counted as fired heat
+      from natural gas (the form of energy is not stated; ASSUMED). Electricity is inside the figure.
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.13841
+    source: 'CO2 of the calcination: 2 Na2CO3.NaHCO3.2H2O -> 3 Na2CO3 + CO2 + 5 H2O: 44.01 / (3 x 105.99) = 0.13841 kg CO2
+      per kg soda ash, released with the water (fossil, geogenic bicarbonate); recovered in part in some plants (not credited).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large Volume
+        Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), Joint Research Centre, IPPC Bureau, August 2007
+      licence: cited-facts
+      terms: EU document, re-use under Commission Decision 2011/833/EU with acknowledgement; single figures used with their
+        table cited, no table is copied (as for the other BREFs in lci/open/NOTICE.md). Re-read from the PDF on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+    - citation: 'Library estimate: the BREF''s energy of the sodium-mineral process and the calcination stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2026
+    geography: United States (Green River Basin, the main source), used as the global screening estimate
+    notes: Table 2.1 of LVIC-S gives the energy of the whole mineral soda-ash chain at 6.1 to 7.7 GJ per tonne (the EU Solvay
+      figure is 9.7 to 13.6). Ore grade and recovery are ASSUMED. The dense/light distinction and the soda ash of the Solvay
+      plant (soda-ash-1) are separate.
+  source: 'Natural soda ash per kg by mining trona and calcining. Counted: an ASSUMED ore proxy, the BREF''s energy, and the
+    calcination CO2. Not counted: mine electricity beyond the BREF''s figure, tailings, packaging, transport.'
+- id: calcium-carbonate-ground-limestone-filler
+  name: calcium carbonate, ground limestone filler, quarried and milled (open Tier-0 estimate)
+  reference_product: calcium carbonate, ground
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.0
+    source: Crushed limestone 1:1 by mass (a quarry at the library's figure).
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh per kg for dry or wet fine grinding of a filler (a fine grind takes 50 to 150 kWh per tonne).
+      No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, crushed stone and lime chapters (context)
+        (context for the product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic quarry and mill, a screening estimate
+    notes: Coarse (agricultural) and fine (paper coating) grades differ in grinding energy; one mid grade. Dispersants and
+      slurry water are not counted.
+  source: 'Ground calcium carbonate per kg: the library''s crushed limestone plus ASSUMED milling electricity. Not counted:
+    dispersants, packaging, transport.'
+- id: agricultural-lime-ground-limestone
+  name: agricultural lime, ground limestone for soil application, quarried and milled (open Tier-0 estimate)
+  reference_product: agricultural limestone
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.0
+    source: Crushed limestone 1:1 by mass (a quarry at the library's figure).
+  - use: electricity
+    amount: 0.02
+    source: 'ASSUMED 0.02 kWh per kg for coarse milling of agricultural limestone. No open source was found for this figure:
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, crushed stone and lime chapters (context)
+        (context for the product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic quarry, a screening estimate
+    notes: 'Cradle to gate: the CO2 released when the limestone dissolves in the soil is a field emission (IPCC 2006 Vol.
+      4, 0.12 t C per t of limestone, a use-phase figure, not re-read here) and is NOT counted.'
+  source: 'Agricultural lime per kg: the library''s crushed limestone plus ASSUMED milling electricity. Not counted: the field
+    emission, spreading, packaging, transport.'
+- id: calcium-sulfate-anhydrite-quarried
+  name: calcium sulfate anhydrite, quarried and crushed (open Tier-0 estimate)
+  reference_product: calcium sulfate, anhydrite
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.0
+    source: Crushed limestone 1:1 by mass, as the quarry proxy of a similar soft rock.
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh per kg for crushing, screening and milling. No open source was found for this figure: an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, gypsum chapter (context) (context for the
+        product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic quarry, a screening estimate
+    notes: Natural anhydrite; synthetic anhydrite from HF or titanium dioxide manufacture and the gypsum by-products are burden-free
+      by-products and are not covered.
+  source: 'Natural anhydrite per kg: the library''s crushed limestone as the quarry proxy plus ASSUMED milling electricity.
+    Not counted: packaging, transport.'
+- id: barite-mined-ground
+  name: barite, mined, beneficiated and ground (open Tier-0 estimate)
+  reference_product: barite
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.8
+    source: ASSUMED 1.8 kg of crushed ore per kg of product at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh per kg for grinding to an API drilling-mud fineness (325 mesh) and gravity or flotation separation.
+      No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, barite chapter (context) (context for the
+        product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and mill, a screening estimate
+    notes: An ASSUMED 1.8 kg of run-of-mine ore per kg of product (about 55 % recovery).
+  source: 'Barite per kg: the library''s crushed limestone as the ore proxy plus ASSUMED beneficiation electricity. Not counted:
+    tailings, packaging, transport.'
+- id: talc-mined-milled
+  name: talc, mined and milled (open Tier-0 estimate)
+  reference_product: talc
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.3
+    source: ASSUMED 1.3 kg of crushed ore per kg of product at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh per kg for crushing, flotation (if needed) and fine milling or micronising. No open source was
+      found for this figure: an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of fired heat per kg for drying the milled talc. No open source was found for this figure: an
+      order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, talc and pyrophyllite chapter (context) (context
+        for the product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and mill, a screening estimate
+    notes: ASSUMED 1.3 kg of ore per kg of product.
+  source: 'Talc per kg: the library''s crushed limestone as the ore proxy plus ASSUMED milling and drying. Not counted: tailings,
+    packaging, transport.'
+- id: diatomite-mined-calcined
+  name: diatomite, mined, dried and flux-calcined (open Tier-0 estimate)
+  reference_product: diatomite, calcined
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.5
+    source: ASSUMED 1.5 kg of crushed ore per kg of product at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh per kg for crushing, milling and air classification. No open source was found for this figure:
+      an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of fired heat per kg for drying (the raw earth holds 40 to 60 wt-% moisture) and flux-calcining
+      at about 1000 degC. No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, diatomite chapter (context) (context for
+        the product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and plant, a screening estimate
+    notes: 'Natural and calcined grades differ: the calcined filter-aid grade is taken (an upper bound for the natural grade).'
+  source: 'Diatomite per kg: the library''s crushed limestone as the ore proxy (ASSUMED 1.5 kg of ore per kg) plus ASSUMED
+    drying and calcination. Not counted: tailings, packaging, transport.'
+- id: kaolin-mined-processed
+  name: kaolin, china clay, mined, washed, bleached and dried (open Tier-0 estimate)
+  reference_product: kaolin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 4.0
+    source: ASSUMED 4 kg of crushed ore per kg of product at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.25
+    source: 'ASSUMED 0.25 kWh per kg for the blunging, centrifuging, delamination milling, filtering and pumping of the wet
+      process. No open source was found for this figure: an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of fired heat per kg for spray drying the slurry (water of the filter cake). No open source was
+      found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, kaolin chapter (context) (context for the
+        product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and plant, a screening estimate
+    notes: An ASSUMED 4 kg of ore per kg of product (an ore of 25 % kaolin); the grade of a paper-coating kaolin is high.
+      Bleach chemicals are not counted.
+  source: 'Kaolin per kg: the library''s crushed limestone as the ore proxy plus ASSUMED wet processing and drying. Not counted:
+    bleach, tailings, packaging, transport.'
+- id: bentonite-mined-dried-milled
+  name: bentonite, mined, dried and milled (open Tier-0 estimate)
+  reference_product: bentonite
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.2
+    source: ASSUMED 1.2 kg of crushed ore per kg of product at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.06
+    source: 'ASSUMED 0.06 kWh per kg for crushing, milling and the exhaust fans. No open source was found for this figure:
+      an order of magnitude only.'
+  - use: heat-natural-gas
+    amount: 0.9
+    source: 'ASSUMED 0.9 kWh of fired heat per kg for drying (the raw clay holds 25 to 35 wt-% moisture). No open source was
+      found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, bentonite chapter (context) (context for
+        the product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and plant, a screening estimate
+    notes: Sodium-activated bentonite (with soda ash) is not distinguished.
+  source: 'Bentonite per kg: the library''s crushed limestone as the ore proxy (ASSUMED 1.2 kg of ore per kg) plus ASSUMED
+    drying and milling. Not counted: soda ash activation, packaging, transport.'
+- id: graphite-natural-flake-mined-floated
+  name: natural flake graphite, mined, crushed and floated (open Tier-0 estimate)
+  reference_product: graphite, natural
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 12.0
+    source: ASSUMED 12 kg of crushed ore per kg of concentrate at the library's crushed-limestone figure.
+  - use: electricity
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh per kg for grinding and multi-stage flotation of a 10 % grade ore (a quarter of it for grinding).
+      No open source was found for this figure: an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the library''s open crushed-limestone activity (a quarry''s electricity and diesel, Kittipongvises
+        2017 as cited there) as the proxy of mining and crushing; processing energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
+        (ADR 0052).
+    - citation: U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, graphite chapter (context) (context for the
+        product's mining and processing; no figure copied)
+      licence: public-domain
+      terms: Work of the US Government, public domain.
+      url: https://pubs.usgs.gov/publication/mcs2025
+    reference_year: 2026
+    geography: global; generic mine and plant, a screening estimate
+    notes: An ASSUMED 12 kg of ore per kg of concentrate (a 10 % ore, 85 % recovery). The battery grade (spheronising, purification
+      with acid or HF) is not covered.
+  source: 'Natural graphite per kg: the library''s crushed limestone as the ore proxy plus ASSUMED beneficiation electricity.
+    Not counted: purification, tailings, packaging, transport.'

@@ -1,0 +1,947 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "2 t/a dried cocarboxylase tetrahydrate: 6.6 kg per batch every 26 h, 305 batches a year in 7920 h on a dedicated train, ASSUMED (DESIGN.md D-002, D-004)",
+    "location": "generic fine-chemicals site in Germany (EU grid and steam), thiamine supplied from outside the EU (not chosen)",
+    "operating_hours_per_year": 7920
+  },
+  "benchmarks": [
+    {
+      "dataset": "cocarboxylase-tetrahydrate-from-thiamine-chloride-hydrochloride-2-t-a",
+      "expression": "feed:P2O5F / product:PROD",
+      "family": "nitrogen-organics",
+      "kpi": "cocarboxylase-specific-phosphorus-pentoxide",
+      "no_open_reference": "No open source with a plant's P2O5 use per kg of product found (searched 2026-12-10 as for cocarboxylase-specific-thiamine); US 5,047,223 Example 1A charges 1.0 kg per kg of thiamine in the laboratory, the dataset's own source.",
+      "per": "product:PROD",
+      "reference": null,
+      "status": "no-reference",
+      "title": "P2O5 consumption per kg of cocarboxylase tetrahydrate",
+      "unit": "kg/kg",
+      "value": 3.46976382245
+    },
+    {
+      "dataset": "cocarboxylase-tetrahydrate-from-thiamine-chloride-hydrochloride-2-t-a",
+      "expression": "feed:THIAF / product:PROD",
+      "family": "nitrogen-organics",
+      "kpi": "cocarboxylase-specific-thiamine",
+      "no_open_reference": "No open source with a plant's thiamine use per kg of cocarboxylase tetrahydrate independent of the dataset found (searched 2026-12-10: US 5,047,223 Example 1 gives 18 % from thiamine without recycle, 3.7 kg/kg (200 g to 54 g), the dataset's own source; CN101787048B's pilot batch 20 kg to 9.5 kg, 2.1 kg/kg, a patent example). The stoichiometric floor is 0.679 kg/kg (337.263 / 496.365), a limit, not a range.",
+      "per": "product:PROD",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Thiamine chloride hydrochloride consumption per kg of cocarboxylase tetrahydrate",
+      "unit": "kg/kg",
+      "value": 1.28987545278
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "thiamine-chloride-hydrochloride",
+        "grade": null,
+        "inventory_key": "feed:THIAF",
+        "note": "Thiamine chloride hydrochloride, 1 wt% water (purchased; thiamine-1), 1.29 kg/kg product including the TMP recycle",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "phosphoric-acid",
+        "grade": null,
+        "inventory_key": "feed:H3PF",
+        "note": "Phosphoric acid 85 wt%, 4.35 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "phosphorus-pentoxide",
+        "grade": null,
+        "inventory_key": "feed:P2O5F",
+        "note": "Phosphorus pentoxide, 3.48 kg/kg (counted as P2O5)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:QWF",
+        "note": "Quench water, 22.2 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DIWF",
+        "note": "Deionised water of the resin columns, 757 kg/kg (equilibration, washes, elution, rinses)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:HCLW",
+        "note": "Deionised water that makes up the strip acid, 2.3 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "trioctylamine",
+        "grade": null,
+        "inventory_key": "feed:ORGF",
+        "note": "Extractant make-up, trioctylamine and methyl isobutyl carbinol 75:25, 0.066 kg/kg (the circulating inventory is not counted)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHX",
+        "note": "Sodium hydroxide 10 wt% of the back-extraction, 63 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHC",
+        "note": "Sodium hydroxide 1.5 wt% of the weak-base resin regeneration, 16 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "feed:HCLR",
+        "note": "Hydrochloric acid 33 wt%, the make-up of the strip acid (the evaporator condensate is recycled), 2.0 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "feed:MEOHF",
+        "note": "Methanol make-up of the crystallisation, 1.2 kg/kg (90 % recovered)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHS",
+        "note": "Sodium hydroxide 20 wt% of the HCl off-gas absorber, 5.4 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "feed:HCLT",
+        "note": "Hydrochloric acid 33 wt% for the pH trim of the effluent, 1.0 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ferric-chloride",
+        "grade": null,
+        "inventory_key": "consumable:ferric-chloride",
+        "note": "Ferric chloride for the phosphate precipitation of the effluent, 18.1 kg/kg (1.5 mol Fe per mol of P removed, 90 % removal, ASSUMED, D-017); the sludge to disposal",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "cocarboxylase-tetrahydrate",
+        "grade": null,
+        "inventory_key": "product:PROD",
+        "note": "Dried cocarboxylase tetrahydrate (14.5 wt% crystal water, 0.25 wt% free volatiles, about 2500 ppm methanol), to packing",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Neutralised effluent (phosphate buffer, pH about 7), 856 kg/kg, carrying 2.56 kg/kg of phosphorus and 1.2 kg/kg of chlorine, to on-site phosphorus precipitation and waste-water treatment",
+        "role": "waste"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "product:COND",
+        "note": "Clean evaporator condensate of the diphosphate cut, 22.7 kg/kg, reused on the site (ASSUMED)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "6.7 kWh/kg: agitators, pumps and vacuum pumps (ASSUMED year averages)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "122 kWh/kg of LP steam 350 kPa(a): the evaporators (mostly the HCl strip eluate), the recovery column, the dryer and the quench",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "3.2 kWh/kg of MP steam 1100 kPa(a): the melt",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "15 kWh/kg of heat rejected to cooling water",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:CHW",
+        "note": "109 kWh/kg of heat removed at 278 K (the vacuum condensers and the crystalliser)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Thiamine chloride hydrochloride (a purchased input, made by the library's thiamine-1) is dosed over 2.5 h at 403 K into a melt of\npolyphosphoric acid made from 85 % phosphoric acid and P2O5 (ratios of US 5,047,223 Example 1A: 1.25 kg of acid and 1.0 kg of P2O5 per kg\nof thiamine units; the order of addition and the temperature of US 2,991,284 Example 1: P2O5 first, thiamine into the cooled melt). The\nrecycled thiamine monophosphate (TMP) syrup is dried first, before any P2O5 is dosed. The HCl leaves as a gas and is absorbed in caustic\nsoda. The melt is a statistical mixture of the mono-, di-, tri- and tetraphosphate esters (HPLC area shares 37 : 34 : 15 : 13, read here as\nmole shares of thiamine units, DESIGN.md D-005). It is run into two parts of water and held 1 h at 343 K, which cleaves the tri- and\ntetraphosphates (a first-order cascade fitted to the 1 h and 3.5 h points of the patent). The phosphoric acid (2.3 kg of P per kg of\nproduct is extracted, 7.4 kg of H3PO4) is taken into 75 wt% trioctylamine in methyl isobutyl carbinol and the extractant regenerated with\nNaOH. A weak-base resin takes the rest of the phosphoric acid; a strong-acid resin (5 cycles a batch, a 1.0 m high bed loaded as the\nexample's 3 L per 200 g of thiamine) gives a first cut of the polyphosphates, the thiamine diphosphate cut and, stripped with 10 % HCl, the\nmonophosphate, which is evaporated to a syrup and returned to the next melt (re-esterified to the same ester distribution). The\ncondensate of that evaporator (about 10 wt% HCl) is recycled as strip acid with a small 33 % HCl make-up. The diphosphate cut is evaporated\nto about 29 wt% ThDP, crystallised with four volumes of methanol at 278 K (an assumed 76 % yield), filtered, washed and vacuum-dried at 298 K\nto 0.25 wt% free volatiles (about 2500 ppm methanol), so that the four crystal waters stay. The methanol is recovered by distillation\n(90 %). The effluent is neutralised to the phosphate buffer (about pH 7); its phosphorus needs chemical precipitation (ferric chloride,\ncounted as a consumable).\n\nThe flowsheet is calculated by cheme-as-code (the library's pinned core 1.14.0, DESIGN.md): conversion steps, an assumed-kinetics\nsemi-batch phosphorylation and batch hydrolysis, specified-yield columns (`cheme process columns`), component separators, an\nimposed-yield crystalliser, filter and hydrate-retaining dryer, three recycles torn and seven design specifications. The recipe gives a\n26 h cycle (the 24 h vacuum drying the bottleneck; 305 batches a year) and sizes the melt vessel (0.08 m3) and the resin beds (13 L and\n84 L). The semi-batch phosphorylation has a screened adiabatic rise of 8.6 K (an assumed heat of reaction) and an MTSR of 403.4 K against an MTT of\n448 K; the P2O5 dissolution (about 200 K adiabatic on the dried charge, by hand) is not screened by core. No TD24 is sourced.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route of US 5,047,223 (Examples 1 to 3) on the melt of US 2,991,284 (D-001); the HPLC area shares of the patent are taken as mole shares of the thiamine units (the patent says they are not molar yields) (D-005).",
+      "ASSUMED rate laws of the esterification and the hydrolysis cascade (fitted to the patent's two time points), heats of reaction and the polyphosphate lump (D-005, D-007).",
+      "ASSUMED recoveries of the extraction and the resin cycles; the overall 61 % of the diphosphate in the extract to crystals is the patent's (D-008, D-010, D-011).",
+      "All flows are year averages of the recipe (D-004); duties of the reactors, the crystalliser and the dryer from core's models, the evaporators', column and cooler duties by hand arithmetic (D-013); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Cocarboxylase tetrahydrate (thiamine diphosphate) from purchased thiamine chloride hydrochloride, a batch plant, concept stage (issue ChemE-as-Code/process-library#1405)",
+    "name": "Cocarboxylase tetrahydrate",
+    "requires": "cheme-as-code>=1.14",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "electricity",
+      "water"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "extraction",
+      "ion-exchange",
+      "evaporation",
+      "crystallization",
+      "filtration",
+      "drying",
+      "distillation"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "cocarboxylase-1",
+  "issues": null,
+  "keywords": [
+    "cocarboxylase",
+    "thiamine diphosphate",
+    "thiamine pyrophosphate",
+    "ThDP",
+    "thiamine monophosphate",
+    "polyphosphoric acid",
+    "phosphorylation",
+    "vitamin B1",
+    "ion exchange",
+    "antisolvent crystallisation",
+    "hydrate",
+    "trioctylamine",
+    "batch",
+    "pharmaceuticals",
+    "active pharmaceutical ingredient",
+    "phosphate"
+  ],
+  "lca": {
+    "allocation": "mass",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "steam-heat",
+        "category": "climate-change",
+        "impact": 28.8224,
+        "key": "feed:LPS",
+        "phase": "operation",
+        "share": 0.4953,
+        "status": "PROXY"
+      },
+      {
+        "basis": "ferric-chloride-proxy",
+        "category": "climate-change",
+        "impact": 7.15336,
+        "key": "consumable:ferric-chloride",
+        "phase": "operation",
+        "share": 0.1229,
+        "status": "PROXY"
+      },
+      {
+        "basis": "chilled-water-heat",
+        "category": "climate-change",
+        "impact": 5.01846,
+        "key": "product:CHW",
+        "phase": "operation",
+        "share": 0.0862,
+        "status": "PROXY"
+      },
+      {
+        "basis": "p2o5-proxy",
+        "category": "climate-change",
+        "impact": 4.7822,
+        "key": "feed:P2O5F",
+        "phase": "operation",
+        "share": 0.0822,
+        "status": "PROXY"
+      },
+      {
+        "basis": "naoh-10",
+        "category": "climate-change",
+        "impact": 4.17213,
+        "key": "feed:NAOHX",
+        "phase": "operation",
+        "share": 0.0717,
+        "status": "PROXY"
+      },
+      {
+        "basis": "h3po4-85-proxy",
+        "category": "climate-change",
+        "impact": 3.68024,
+        "key": "feed:H3PF",
+        "phase": "operation",
+        "share": 0.0632,
+        "status": "PROXY"
+      },
+      {
+        "basis": "desnz-ghg-2026:electricity-gb",
+        "category": "climate-change",
+        "impact": 1.23801,
+        "key": "feed:POWER",
+        "phase": "operation",
+        "share": 0.0213,
+        "status": "PROXY"
+      },
+      {
+        "basis": "steam-heat",
+        "category": "climate-change",
+        "impact": 0.754133,
+        "key": "feed:MPS",
+        "phase": "operation",
+        "share": 0.013,
+        "status": "PROXY"
+      },
+      {
+        "basis": "sac-resin-proxy",
+        "category": "climate-change",
+        "impact": 0.731533,
+        "key": "consumable:strong-acid-resin",
+        "phase": "operation",
+        "share": 0.0126,
+        "status": "PROXY"
+      },
+      {
+        "basis": "naoh-20",
+        "category": "climate-change",
+        "impact": 0.716519,
+        "key": "feed:NAOHS",
+        "phase": "operation",
+        "share": 0.0123,
+        "status": "PROXY"
+      },
+      {
+        "basis": "resin-incineration",
+        "category": "climate-change",
+        "impact": 0.305335,
+        "key": "disposal:consumable.strong-acid-resin",
+        "phase": "operation",
+        "share": 0.0052,
+        "status": "PROXY"
+      },
+      {
+        "basis": "extractant-proxy",
+        "category": "climate-change",
+        "impact": 0.200544,
+        "key": "feed:ORGF",
+        "phase": "operation",
+        "share": 0.0034,
+        "status": "PROXY"
+      },
+      {
+        "basis": "naoh-1.5",
+        "category": "climate-change",
+        "impact": 0.162519,
+        "key": "feed:NAOHC",
+        "phase": "operation",
+        "share": 0.0028,
+        "status": "PROXY"
+      },
+      {
+        "basis": "wastewater-treatment-kg",
+        "category": "climate-change",
+        "impact": 0.145943,
+        "key": "product:WW",
+        "phase": "operation",
+        "share": 0.0025,
+        "status": "PROXY"
+      },
+      {
+        "basis": "water-di",
+        "category": "climate-change",
+        "impact": 0.144397,
+        "key": "feed:DIWF",
+        "phase": "operation",
+        "share": 0.0025,
+        "status": "PROXY"
+      },
+      {
+        "basis": "wba-resin-proxy",
+        "category": "climate-change",
+        "impact": 0.0930057,
+        "key": "consumable:weak-base-resin",
+        "phase": "operation",
+        "share": 0.0016,
+        "status": "PROXY"
+      },
+      {
+        "basis": "resin-incineration",
+        "category": "climate-change",
+        "impact": 0.0339644,
+        "key": "disposal:consumable.weak-base-resin",
+        "phase": "operation",
+        "share": 0.0006,
+        "status": "PROXY"
+      },
+      {
+        "basis": "cooling-water-heat",
+        "category": "climate-change",
+        "impact": 0.0278759,
+        "key": "product:CW",
+        "phase": "operation",
+        "share": 0.0005,
+        "status": "PROXY"
+      },
+      {
+        "basis": "water-di",
+        "category": "climate-change",
+        "impact": 0.00423968,
+        "key": "feed:QWF",
+        "phase": "operation",
+        "share": 0.0001,
+        "status": "PROXY"
+      },
+      {
+        "basis": "water-di",
+        "category": "climate-change",
+        "impact": 0.000429735,
+        "key": "feed:HCLW",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PROXY"
+      }
+    ],
+    "data_sources": [
+      {
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "id": "desnz-ghg-2026",
+        "licence": "OGL-3.0",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "publication": "public",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)"
+      },
+      {
+        "attribution": "",
+        "id": "esig-ospa-2021",
+        "licence": "one published aggregated value quoted as a fact with its citation (section 1.4.2, p. 7; Table 13, p. 31); no table copied",
+        "provider": "European Solvents Industry Group (ESIG), Oxygenated Solvents Producers Association (OSPA)",
+        "publication": "public",
+        "title": "Eco-profile of the oxo alcohols (n-butanol and others), OSPA/ESIG, PlasticsEurope methodology v3.0",
+        "url": "https://www.esig.org/wp-content/uploads/2021/12/Eco-profile_OSPA_after-review_22.11.2021.pdf",
+        "version": "after review, 22 November 2021"
+      },
+      {
+        "attribution": "PT Petrokimia Gresik carbon footprint study, E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005, CC BY 4.0",
+        "id": "gresik-2024",
+        "licence": "CC BY 4.0 (Crossref licence of the paper); one numerical value quoted with attribution (DESIGN.md D-014)",
+        "provider": "E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005",
+        "publication": "public",
+        "title": "Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik",
+        "url": "https://www.e3s-conferences.org/10.1051/e3sconf/202451708005",
+        "version": "2024 paper, abstract read in full"
+      },
+      {
+        "attribution": "",
+        "id": "lanxess-2025",
+        "licence": "one numerical value quoted as a fact with its citation (p. 9 figure); the brochure reserves all rights, nothing else copied (DESIGN.md D-014)",
+        "provider": "LANXESS",
+        "publication": "public",
+        "title": "LANXESS, Lewatit Scopeblue brochure (version 02/2025): product carbon footprints of ion-exchange resins",
+        "url": "https://lanxess.com/-/media/project/lanxess/corporate-internet/products-and-solutions/brands/lewatit/service-center-product-literature/lewatit_scopeblue_brochure_en_2025.pdf",
+        "version": "02/2025"
+      },
+      {
+        "attribution": "ChemE-as-Code process library, processes/cocarboxylase-1, CC BY 4.0",
+        "id": "own-derivation",
+        "licence": "CC-BY-4.0 (the library's own derivations; the inputs are cited in each factor's source and basis)",
+        "provider": "ChemE-as-Code process library",
+        "publication": "public",
+        "title": "Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)",
+        "url": "",
+        "version": "this change"
+      },
+      {
+        "attribution": "Persson, Persson and Astrom (2021), Sustainability 13(13), 7416, doi 10.3390/su13137416, CC BY 4.0",
+        "id": "persson-2021",
+        "licence": "CC BY 4.0; one numerical value quoted with attribution (DESIGN.md D-014)",
+        "provider": "MDPI Sustainability, doi 10.3390/su13137416",
+        "publication": "public",
+        "title": "Persson, Persson and Astrom (2021), Phosphorus recovery and chemical use at wastewater treatment plants, Sustainability 13(13), 7416",
+        "url": "https://www.mdpi.com/2071-1050/13/13/7416/htm",
+        "version": "2021 paper, read in full (section 4)"
+      }
+    ],
+    "factors_status": "mixed",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "cocarboxylase-tetrahydrate",
+      "grade": null,
+      "label": "1 kg cocarboxylase tetrahydrate (thiamine diphosphate tetrahydrate)",
+      "product": "PROD",
+      "product_name": "Cocarboxylase tetrahydrate (thiamine diphosphate tetrahydrate)",
+      "product_title": "Cocarboxylase tetrahydrate to packing",
+      "unit": "kg"
+    },
+    "goal": "Cradle-to-gate screening life cycle assessment of 1 kg of cocarboxylase tetrahydrate made from purchased thiamine chloride hydrochloride in a batch plant at the concept stage: which purchased inputs, utilities and wastes it exchanges, with open published factors where one was read and documented proxies or gaps elsewhere. A partial screening carbon footprint with the phosphorus load reported as an emission; not a multi-impact LCA (the library's tools give climate change only), see D-014.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:H3PF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.33786,
+        "title": "Phosphoric acid 85 wt% (merchant)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:P2O5F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.46976,
+        "title": "Phosphorus pentoxide (merchant)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:THIAF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.28988,
+        "title": "Thiamine chloride hydrochloride (purchased; made by thiamine-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:QWF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 22.1625,
+        "title": "Quench water (process water)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ORGF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0657521,
+        "title": "Tri-n-octylamine / methyl isobutyl carbinol make-up (75:25 by mass)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 63.2141,
+        "title": "Sodium hydroxide 10 wt% for the back-extraction",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DIWF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 754.82,
+        "title": "Deionised water for the ion-exchange columns",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 16.4161,
+        "title": "Sodium hydroxide 1.5 wt% (weak-base resin regenerant)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCLR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.02013,
+        "title": "Hydrochloric acid 33 wt% (make-up of the strip acid)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MEOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.20105,
+        "title": "Methanol make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 5.42817,
+        "title": "Sodium hydroxide 20 wt% for the off-gas absorber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCLT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.995643,
+        "title": "Hydrochloric acid 33 wt% for the effluent pH trim",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 6.7152,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.19413,
+        "title": "MP steam 1100 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 122.077,
+        "title": "LP steam 350 kPa(a) (also heats the warm-water loops of the vacuum units)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCLW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.24639,
+        "title": "Deionised water to make up the strip acid",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PROD",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Cocarboxylase tetrahydrate to packing",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 854.067,
+        "title": "Neutralised process effluent to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:COND",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 22.6004,
+        "title": "Clean evaporator condensate (water)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 15.15,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 108.884,
+        "title": "Chilled water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:strong-acid-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.254446,
+        "title": "Strong-acid cation resin of C-402 used up",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.strong-acid-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.254446,
+        "title": "Disposal: Strong-acid cation resin of C-402 used up (spent resin to incineration (D-014))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:weak-base-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0283036,
+        "title": "Weak-base anion resin of C-401 used up",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.weak-base-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0283036,
+        "title": "Disposal: Weak-base anion resin of C-401 used up (spent resin to incineration (D-014))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:ferric-chloride",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 18.1098,
+        "title": "Ferric chloride for the precipitation of the effluent's phosphate (90 % P removal)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.ferric-chloride",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 18.1098,
+        "title": "Disposal: Ferric chloride for the precipitation of the effluent's phosphate (90 % P removal) (the phosphate sludge (FePO4 and Fe(OH)3, about 15 kg dry per kg of crystals) to landfill or incineration, the mass counted as the FeCl3 charged (D-017))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 5,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 58.1873
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "BASF (1991) US 5,047,223 (EP 0 385 378): process for the preparation of thiamine phosphates; Examples 1A to 1E (melt, hydrolysis, extraction with trioctylamine in methyl isobutyl carbinol, ion exchange, TMP bishydrochloride), 2 (TMP recycle) and 3 (3.5 h hydrolysis)",
+      "url": "https://patents.google.com/patent/US5047223A/en"
+    },
+    {
+      "title": "E. Merck (1961) US 2,991,284: cocarboxylase tetrahydrate and its preparation (polyphosphoric acid melt, Example 1)",
+      "url": "https://patents.google.com/patent/US2991284A/en"
+    },
+    {
+      "title": "Beijing Jingwei Xinkang (2011) CN101787048B: preparation of cocarboxylase (pilot batch of 20 kg of thiamine, Example 4; specification of the tetrahydrate)",
+      "url": "https://patents.google.com/patent/CN101787048B/en"
+    },
+    {
+      "title": "Hangzhou Demo (2007) CN1887891A: preparation of cocarboxylase tetrahydrate (drying at 25 C or less under vacuum)",
+      "url": "https://patents.google.com/patent/CN1887891A/en"
+    },
+    {
+      "doi": "10.15587/1729-4061.2013.19203",
+      "title": "Pinchukova, N. A. et al. (2013) Synthesis of cocarboxylase: process intensification via microwave irradiation. East.-Eur. J. Enterp. Technol. 6/6(66), 20-26"
+    },
+    {
+      "title": "Euro Chlor (September 2022 update) Eco-profile of the European chlor-alkali industry, Table 11: caustic soda 0.66 kg CO2-eq per kg NaOH (100 % basis, EF method)",
+      "url": "https://eurochlor.org/app/uploads/2022/09/Eco_profile-study-update-September-2022.pdf"
+    },
+    {
+      "doi": "10.1051/e3sconf/202451708005",
+      "title": "Alimatun et al. (2024) Carbon footprint analysis of phosphoric acid production using the wet process at PT Petrokimia Gresik. E3S Web Conf. 517, 08005 (CC BY 4.0): 1378.25 kg CO2 per t of P2O5"
+    },
+    {
+      "title": "thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT): formation enthalpies, boiling points, each with its method and underlying work (DESIGN.md SRC-8) (package values, library ADR 0037)",
+      "url": "https://github.com/CalebBell/thermo"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/cocarboxylase-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A batch plant that phosphorylates thiamine chloride hydrochloride in a P2O5/phosphoric acid melt, hydrolyses, extracts the phosphate, separates the diphosphate on ion-exchange resins and crystallises the tetrahydrate with methanol; the monophosphate is recycled. Concept stage, 2 t/a.",
+  "title": "Cocarboxylase tetrahydrate by polyphosphoric acid phosphorylation of thiamine, ion exchange and crystallisation (2 t/a)",
+  "validation": {
+    "notes": "Concept batch PFD with closed mass, component and element balances (cheme validate 0 errors; cheme process propagate converged with three recycles at the TMP syrup, the extractant and the recovered methanol and seven design specifications). The semi-batch phosphorylation R102 and the batch hydrolysis R201 (ASSUMED rate laws and heats), the conversion steps, the specified- yield columns C401 and C402, the separators (ASSUMED recoveries), the imposed-yield crystalliser, the filter and the dryer are calculated by cheme process propagate; the duties of the evaporators, the recovery column and the cooler are hand arithmetic, and so are the make-up flows of the strip acid. The recipe's year-average rate agrees with the flowsheet. Thermal screening: R102 dT_ad 8.6 K, MTSR 403.4 K, MTT 448 K (no criticality class without a TD24); the P2O5 dissolution is not screened. Preliminary cradle-to-gate screening carbon footprint (partial: thiamine, hydrochloric acid, methanol, extractant and resin are gaps in the core run; phosphoric acid, P2O5 and caustic soda are proxies of published single values). The recycle of the TMP is an assumption (impurity build-up not modelled). Not reviewed; reproducible with the library's pinned core 1.14.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

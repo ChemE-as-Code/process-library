@@ -1,0 +1,838 @@
+# Crosswalk from the biosphere3 elementary flows the Atlas uses to the US EPA Federal LCA Commons
+# Elementary Flow List (FEDEFL), the open flow list of the open background profile (ADR 0060, #1790).
+#
+# One entry per biosphere3 flow (keyed by its UUID, as bw2io 0.9.17 ships ecoinvent elementary flows 3.9)
+# that the library can emit: every flow and sub-compartment variant of lci/mappings.yaml biosphere:, the
+# emissions and resources of lci/open/*.yaml and of the emission proxies, and the flow identities of the
+# processes' datasets (tests/test_flow_crosswalk.py checks that none is missing, and the open build refuses
+# a flow without an entry). Each entry names the FEDEFL flow (UUID, flowable, context, unit) the open build
+# exports instead, and `factor`, the FEDEFL unit per biosphere3 unit where they differ (water: 1000 kg per
+# m3, FEDEFL's own alternative unit of 0.001 m3 per kg; hydrogen: MJ per kg, FEDEFL's 0.007 kg per MJ).
+#
+# FEDEFL publishes no mapping from ecoinvent or biosphere3 flows (its flowmapping/ folder, v1.4.0, has none),
+# so the library matched by itself, in this order: a curated name (`by: curated name`: the fossil and
+# non-fossil carbon species, the lumps, particulate matter, water), else the same name, else the same CAS
+# number, always in the FEDEFL context the compartment rule below gives. `match: exact` is the same substance
+# or lump in the same compartment; `match: near` needs a reviewer's judgement and says why in `review`. The
+# compartment rule follows FEDEFL's own mapping of the openLCA reference list (flowmapping/openLCA.csv,
+# v1.4.0) where that list has the same compartment. A new flow gets an entry in the same way; FEDEFL's master
+# list is generated with its package (pip install git+https://github.com/USEPA/fedelemflowlist@v1.4.0;
+# fedelemflowlist.get_flows()). Licence of FEDEFL: lci/flows/NOTICE.md.
+schema: cheme-as-code/lci-flow-crosswalk/v1
+from:
+  list: biosphere3
+  title: ecoinvent elementary flows 3.9, as shipped with bw2io 0.9.17 (data/lci/ecoinvent elementary flows 3.9.xml)
+to:
+  list: fedefl
+  version: 1.4.0
+  title: Federal LCA Commons Elementary Flow List (FEDEFL), US EPA
+  source: >-
+    US EPA, fedelemflowlist v1.4.0 (git tag v1.4.0, released 2026-10-28), https://github.com/USEPA/fedelemflowlist;
+    the master list as fedelemflowlist.get_flows() generates it from the package's input files (332337 flows).
+    Edelen et al. (2019), The Federal LCA Commons Elementary Flow List: Background, Approach, Description and
+    Recommendations for Use, EPA/600/R-19/131.
+  licence: MIT
+contexts:
+  # biosphere3 categories -> FEDEFL context, with the reason where it is not the same compartment
+  "air": {context: "emission/air", match: exact}
+  "air::lower stratosphere + upper troposphere": {context: "emission/air/stratosphere", match: near, review: "as FEDEFL's openLCA mapping (v1.4.0)"}
+  "air::non-urban air or from high stacks": {context: "emission/air/troposphere/rural", match: near, review: "no FEDEFL counterpart; rural troposphere, as FEDEFL's openLCA mapping (v1.4.0) takes 'low population density'; the 'high stacks' half is not represented"}
+  "air::urban air close to ground": {context: "emission/air/troposphere/urban/ground-level", match: exact}
+  "natural resource::in air": {context: "resource/air", match: exact}
+  "natural resource::in water": {context: "resource/water", match: near, review: "the water body where the flow names it (Water, river: resource/water/fresh water body/river)"}
+  "water::surface water": {context: "emission/water/fresh water body", match: near, review: "rivers and lakes; FEDEFL's openLCA mapping (v1.4.0) takes the ILCD 'surface water' as emission/water, unspecified, the library the fresh water body it is"}
+flows:
+  651cbfbb-3027-4e20-a5b0-4a67e86e837a:
+    biosphere3: {name: "1-Pentene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f0540274-e177-35aa-aaca-2c33298ba3ff, name: "1-Pentene", context: "emission/air", unit: kg, cas: 109-67-1}
+    match: exact
+    by: same name
+  5e98fd60-8da0-4006-9729-4d2797f96302:
+    biosphere3: {name: "2,2,4-Trimethyl pentane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 3b981d82-2f3d-3ac0-89b5-5e38b91ef0f3, name: "2,2,4-Trimethylpentane", context: "emission/air", unit: kg, cas: 540-84-1}
+    match: exact
+    by: same name
+  e3e8f6a2-c45e-4685-9859-698b2eadaf5b:
+    biosphere3: {name: "Acetaldehyde", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 09dc3fe9-7e57-321f-9e04-34375bf2a0b7, name: "Acetaldehyde", context: "emission/air", unit: kg, cas: 75-07-0}
+    match: exact
+    by: same name
+  d157416d-db9b-4f88-a7f3-a9a5f1ea88f2:
+    biosphere3: {name: "Acetic acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 7a4d317f-256d-3438-8a96-90ece2935d31, name: "Acetic acid", context: "emission/air", unit: kg, cas: 64-19-7}
+    match: exact
+    by: same name
+  f3d5fd96-8805-4d3d-867a-5df27975b07f:
+    biosphere3: {name: "Acetone", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: da3e01c8-7dec-3bce-97d7-a2a787b9bd79, name: "Acetone", context: "emission/air", unit: kg, cas: 67-64-1}
+    match: exact
+    by: same name
+  ff45a199-18e0-4777-886b-e2d0422d2f82:
+    biosphere3: {name: "Acetonitrile", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: c8105d36-b64a-3b20-92bb-0208703c96a4, name: "Acetonitrile", context: "emission/air", unit: kg, cas: 75-05-8}
+    match: exact
+    by: same name
+  d896ced7-a107-4017-b284-d95a8ef3e735:
+    biosphere3: {name: "Acrolein", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ba9cee15-a144-3c38-9a3b-36931d4e64e9, name: "Acrolein", context: "emission/air", unit: kg, cas: 107-02-8}
+    match: exact
+    by: same name
+  faca26d7-b953-4dd6-94a9-7b8975452e1c:
+    biosphere3: {name: "Acrylic acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 095a415d-124e-3060-93cc-94715d682795, name: "Acrylic acid", context: "emission/air", unit: kg, cas: 79-10-7}
+    match: exact
+    by: same name
+  981ea86a-b527-4e29-b092-f16d2cd57e45:
+    biosphere3: {name: "Acrylonitrile", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f5bb2d1e-1a7a-3587-8922-d711ec7e6ea4, name: "Acrylonitrile", context: "emission/air", unit: kg, cas: 107-13-1}
+    match: exact
+    by: same name
+  87883a4e-1e3e-4c9d-90c0-f1bea36f8014:
+    biosphere3: {name: "Ammonia", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 65b5d5dd-95b5-36b2-8cb0-7c5501ff1e32, name: "Ammonia", context: "emission/air", unit: kg, cas: 7664-41-7}
+    match: exact
+    by: same name
+  0f440cc0-0f74-446d-99d6-8ff0e97a2444:
+    biosphere3: {name: "Ammonia", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 854dd1a0-00d8-3f1c-a134-26f136cd3fd7, name: "Ammonia", context: "emission/air/troposphere/rural", unit: kg, cas: 7664-41-7}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  13331e67-6006-48c4-bdb4-340c12010036:
+    biosphere3: {name: "Ammonium", categories: ["water", "surface water"], unit: kilogram}
+    fedefl: {uuid: 1b77af6c-63a9-3aa3-90e6-a0784756df75, name: "Ammonium", context: "emission/water/fresh water body", unit: kg, cas: 14798-03-9}
+    match: near
+    by: same name
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  28999907-a8a7-45b3-857e-836495ca2aa0:
+    biosphere3: {name: "Benzene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 565c5d1a-1e0e-35f3-82a0-4845c43d3dcf, name: "Benzene", context: "emission/air", unit: kg, cas: 71-43-2}
+    match: exact
+    by: same name
+  88ef28f1-cfd5-44a0-ac34-01acf2db84a0:
+    biosphere3: {name: "Benzene, ethyl-", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 7b2a26ef-86ec-39e1-82e6-016b31800e2b, name: "Ethylbenzene", context: "emission/air", unit: kg, cas: 100-41-4}
+    match: exact
+    by: same CAS number
+  c24f5894-f95e-4661-ba76-130397348894:
+    biosphere3: {name: "Bromine", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b3c70893-3c45-341e-903a-3dd226382175, name: "Bromine", context: "emission/air", unit: kg, cas: 7726-95-6}
+    match: exact
+    by: same name
+  4cb5fe3d-123b-4ae3-8ead-e3825fddf58e:
+    biosphere3: {name: "Bromine", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: f1e28846-7886-39d2-b4bb-97d9a4c1dc9d, name: "Bromine", context: "emission/air/stratosphere", unit: kg, cas: 7726-95-6}
+    match: near
+    by: same name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  d32f9dd8-9514-4c22-8c99-2e108609731f:
+    biosphere3: {name: "Bromine", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 7d3e2907-9432-3849-a1a5-37d8a34eefb7, name: "Bromine", context: "emission/air/troposphere/rural", unit: kg, cas: 7726-95-6}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  77c46f0e-c8c0-4bc3-992c-2a9725d49f70:
+    biosphere3: {name: "Bromine", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: 74c5e408-a9ee-33b1-a524-ab490aad1ec8, name: "Bromine", context: "emission/air/troposphere/urban/ground-level", unit: kg, cas: 7726-95-6}
+    match: exact
+    by: same name
+  5064da53-d4ec-44ee-ba23-b20a4f8c4964:
+    biosphere3: {name: "Butadiene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 457411b2-4dac-3eb2-965d-97b60660afa2, name: "1,3-Butadiene", context: "emission/air", unit: kg, cas: 106-99-0}
+    match: exact
+    by: same CAS number
+  982b0510-96ac-4bcb-a758-e98006b95f4d:
+    biosphere3: {name: "Butane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f6a30f66-1274-3c09-beb7-c5fd91d11659, name: "Butane", context: "emission/air", unit: kg, cas: 106-97-8}
+    match: exact
+    by: same name
+  91f6386a-af2e-4bbb-a05c-62e4483b1bcf:
+    biosphere3: {name: "Butene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: e3be10cb-3d3f-3271-b7b5-299142ee96d3, name: "Butene", context: "emission/air", unit: kg, cas: 25167-67-3}
+    match: exact
+    by: same name
+  349b29d1-3e58-4c66-98b9-9d1a076efd2e:
+    biosphere3: {name: "Carbon dioxide, fossil", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b6f010fb-a764-3063-af2d-bcb8309a97b7, name: "Carbon dioxide", context: "emission/air", unit: kg, cas: 124-38-9}
+    match: exact
+    by: curated name
+  aa7cac3a-3625-41d4-bc54-33e2cf11ec46:
+    biosphere3: {name: "Carbon dioxide, fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 457679e0-817e-3175-b6db-6d18eef2c392, name: "Carbon dioxide", context: "emission/air/troposphere/rural", unit: kg, cas: 124-38-9}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  cc6a1abb-b123-4ca6-8f16-38209df609be:
+    biosphere3: {name: "Carbon dioxide, in air", categories: ["natural resource", "in air"], unit: kilogram}
+    fedefl: {uuid: 58b5cd90-8ba4-32ea-b4aa-3a3438ba8419, name: "Carbon dioxide", context: "resource/air", unit: kg, cas: 124-38-9}
+    match: exact
+    by: curated name
+  eba59fd6-f37e-41dc-9ca3-c7ea22d602c7:
+    biosphere3: {name: "Carbon dioxide, non-fossil", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ab6fe427-b217-3249-9f99-398bdb85cce0, name: "Carbon dioxide, biogenic", context: "emission/air", unit: kg, cas: 124-38-9}
+    match: exact
+    by: curated name
+  d6235194-e4e6-4548-bfa3-ac095131aef4:
+    biosphere3: {name: "Carbon dioxide, non-fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: e0ff0553-62df-301f-89a2-1be1090e59bb, name: "Carbon dioxide, biogenic", context: "emission/air/troposphere/rural", unit: kg, cas: 124-38-9}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  ba2f3f82-c93a-47a5-822a-37ec97495275:
+    biosphere3: {name: "Carbon monoxide, fossil", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 187c525c-3715-388c-b303-a0671524a615, name: "Carbon monoxide", context: "emission/air", unit: kg, cas: 630-08-0}
+    match: exact
+    by: curated name
+  099b36ab-4c03-4587-87f4-2f81e337afb8:
+    biosphere3: {name: "Carbon monoxide, fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 3fb21335-87be-3726-b31a-8fc9e98ad9cc, name: "Carbon monoxide", context: "emission/air/troposphere/rural", unit: kg, cas: 630-08-0}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  b821ad93-ba6a-4d74-b6ae-ca12cd9563d7:
+    biosphere3: {name: "Carbon monoxide, non-fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: bbcf5ab4-f8e2-3b73-bd79-05e908578cc3, name: "Carbon monoxide, biogenic", context: "emission/air/troposphere/rural", unit: kg, cas: 630-08-0}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  39d1390a-ded6-41cb-a536-d47510bf2fbc:
+    biosphere3: {name: "Chlorine", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: c4da1480-4f19-3d01-8f04-8432c38991b1, name: "Chlorine", context: "emission/air", unit: kg, cas: 7782-50-5}
+    match: exact
+    by: same name
+  2a51889e-9264-45df-9753-64c25a755d9e:
+    biosphere3: {name: "Chloroethylene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b5c72fb3-6445-33b7-aec4-ba41e30b8d14, name: "Vinyl chloride", context: "emission/air", unit: kg, cas: 75-01-4}
+    match: exact
+    by: same CAS number
+  fc0b5c85-3b49-42c2-a3fd-db7e57b696e3:
+    biosphere3: {name: "COD, Chemical Oxygen Demand", categories: ["water", "surface water"], unit: kilogram}
+    fedefl: {uuid: 39596c10-bdd2-34d4-a634-775fe8195425, name: "Chemical Oxygen Demand", context: "emission/water/fresh water body", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  a192f5ac-fb5d-4e14-ac11-3c38283da9d0:
+    biosphere3: {name: "Cumene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 8f6e0975-9a80-3709-8ee7-1e4c0a9c9e1c, name: "Cumene", context: "emission/air", unit: kg, cas: 98-82-8}
+    match: exact
+    by: same name
+  d3e038e1-728c-4dea-ac30-c9abbbfcbc84:
+    biosphere3: {name: "Cyanide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 37037bee-9867-3769-999c-c4d891b9975b, name: "Cyanide", context: "emission/air", unit: kg, cas: 57-12-5}
+    match: exact
+    by: same name
+  27c1a9a6-c45e-431f-830b-7061a100fed7:
+    biosphere3: {name: "Cyanide", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 2e6fa538-a225-3785-8fc5-14cab4b4e8f7, name: "Cyanide", context: "emission/air/stratosphere", unit: kg, cas: 57-12-5}
+    match: near
+    by: same name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  9e8d685c-9948-4dc0-9c0b-d5c511e14d05:
+    biosphere3: {name: "Cyanide", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: e5453807-2422-3a31-844e-7de1240d173a, name: "Cyanide", context: "emission/air/troposphere/rural", unit: kg, cas: 57-12-5}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  921df5eb-cde6-40ea-8744-c02746db0a3c:
+    biosphere3: {name: "Cyanide", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: b58df3a5-89f8-395e-ac68-5ea9c5040137, name: "Cyanide", context: "emission/air/troposphere/urban/ground-level", unit: kg, cas: 57-12-5}
+    match: exact
+    by: same name
+  165aaeac-93d1-4afd-adf2-e3d6c0eaf629:
+    biosphere3: {name: "Cyclohexane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 12b39b80-c5cb-3410-9968-c6e41304f7d0, name: "Cyclohexane", context: "emission/air", unit: kg, cas: 110-82-7}
+    match: exact
+    by: same name
+  acfeda73-2eee-4ca2-ad41-e8c564e75cec:
+    biosphere3: {name: "Dimethyl ether", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: d286ff2d-47bd-3b2f-b599-2790e352c56d, name: "Dimethyl ether", context: "emission/air", unit: kg, cas: 115-10-6}
+    match: exact
+    by: same name
+  20185046-64bb-4c09-a8e7-e8a9e144ca98:
+    biosphere3: {name: "Dinitrogen monoxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: cfee0524-7ad6-300b-b050-6249135a2492, name: "Nitrous oxide", context: "emission/air", unit: kg, cas: 10024-97-2}
+    match: exact
+    by: same CAS number
+  afd6d670-bbb0-4625-9730-04088a5b035e:
+    biosphere3: {name: "Dinitrogen monoxide", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: cc3f5214-382f-3bfd-8a4b-f1cae05306a6, name: "Nitrous oxide", context: "emission/air/troposphere/rural", unit: kg, cas: 10024-97-2}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  082903e4-45d8-4078-94cb-736b15279277:
+    biosphere3: {name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ceb19cad-78ed-3635-902c-d7ac03e5b830, name: "2,3,7,8-Tetrachlorodibenzo-p-dioxin", context: "emission/air", unit: kg, cas: 1746-01-6}
+    match: near
+    by: curated name
+    review: "biosphere3's flow counts dioxins as 2,3,7,8-TCDD equivalents; FEDEFL's flow is 2,3,7,8-TCDD itself, the reference congener of that scale"
+  cfecebe1-1e13-458d-85bc-d40a9f934927:
+    biosphere3: {name: "Dissolved solids", categories: ["water", "surface water"], unit: kilogram}
+    fedefl: {uuid: 96bb139f-09ed-30d0-9c02-5c86716d783d, name: "Total dissolved solids", context: "emission/water/fresh water body", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  8e30c990-5ed4-4f94-9d0e-2f5e4ff1a1f9:
+    biosphere3: {name: "Ethane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 423e3050-f49a-303a-88a8-1ac428418f9c, name: "Ethane", context: "emission/air", unit: kg, cas: 74-84-0}
+    match: exact
+    by: same name
+  e87f039d-d9ce-4242-ac18-c9284cc80f3d:
+    biosphere3: {name: "Ethane, 1,1,1,2-tetrafluoro-, HFC-134a", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 4fd60c2c-8625-3b10-8618-e3eacc121bbb, name: "HFC-134a", context: "emission/air", unit: kg, cas: 811-97-2}
+    match: exact
+    by: same CAS number
+  b32061b1-8d24-4663-b10d-0a1c705f2937:
+    biosphere3: {name: "Ethane, 1,1,2-trichloro-", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 2e6af10c-ada7-3e44-9243-3fc7dd9f580d, name: "1,1,2-Trichloroethane", context: "emission/air", unit: kg, cas: 79-00-5}
+    match: exact
+    by: same CAS number
+  03758df7-503a-400e-bc7b-ec05825761a5:
+    biosphere3: {name: "Ethane, 1,2-dichloro-", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: c2d517e6-4c5d-3002-8a0d-54434c5a3bae, name: "1,2-Dichloroethane", context: "emission/air", unit: kg, cas: 107-06-2}
+    match: exact
+    by: same CAS number
+  acc39720-dda7-4b3a-80c7-c6394cad4191:
+    biosphere3: {name: "Ethane, hexafluoro-, HFC-116", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b24a2de2-da9b-30b8-ae33-3d4ffa692029, name: "Hexafluoroethane", context: "emission/air", unit: kg, cas: 76-16-4}
+    match: exact
+    by: same CAS number
+  281e1011-f121-4d5b-ad4d-22d562b2c2cd:
+    biosphere3: {name: "Ethane, pentafluoro-, HFC-125", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 44be3f68-dee3-3228-adb4-04b003485c5f, name: "HFC-125", context: "emission/air", unit: kg, cas: 354-33-6}
+    match: exact
+    by: same CAS number
+  84386543-b148-465b-9265-ad638c12e263:
+    biosphere3: {name: "Ethane, pentafluoro-, HFC-125", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: c3067a9a-7b5a-36d9-8d41-af0a540a28f4, name: "HFC-125", context: "emission/air/troposphere/rural", unit: kg, cas: 354-33-6}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  d3f5d0b9-0155-4800-9dbb-b0583948c8c6:
+    biosphere3: {name: "Ethanol", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f9e94137-4a27-3973-a4d2-0d8bdafd2ade, name: "Ethanol", context: "emission/air", unit: kg, cas: 64-17-5}
+    match: exact
+    by: same name
+  90f722bf-cb9b-571a-88fc-34286632bdc4:
+    biosphere3: {name: "Ethylene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 3378c02d-6828-36dc-a9fe-9948b59a8bd6, name: "Ethylene", context: "emission/air", unit: kg, cas: 74-85-1}
+    match: exact
+    by: same name
+  4407dc37-09ec-4d52-b65a-9c3f0a88306d:
+    biosphere3: {name: "Ethylene oxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: d5670f7b-8a81-3d00-92b1-8c9e12e0ef69, name: "Ethylene oxide", context: "emission/air", unit: kg, cas: 75-21-8}
+    match: exact
+    by: same name
+  42a2f3e7-5393-4a69-9b0b-f70a9139ee24:
+    biosphere3: {name: "Ethyne", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: dfe12a39-85ce-3a73-b099-ff45df1dd3cb, name: "Acetylene", context: "emission/air", unit: kg, cas: 74-86-2}
+    match: exact
+    by: same CAS number
+  ee71f42f-de6b-46ef-a1dc-7e5d2f33a3ed:
+    biosphere3: {name: "Fluosilicic acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 4aa04488-3e7a-359c-8470-5d463370b781, name: "Fluosilicic acid", context: "emission/air", unit: kg, cas: 16961-83-4}
+    match: exact
+    by: same name
+  a861cfae-a310-4e9d-b9eb-5d555c9a684c:
+    biosphere3: {name: "Formaldehyde", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: a257b8d3-62dd-37ad-b429-73d96c97165c, name: "Formaldehyde", context: "emission/air", unit: kg, cas: 50-00-0}
+    match: exact
+    by: same name
+  1ec6c4b4-ee5f-4788-8683-c95a84d6d63c:
+    biosphere3: {name: "Heptane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 9a2c8196-dc6a-3ee0-868d-4278ac51a46f, name: "Heptane", context: "emission/air", unit: kg, cas: 142-82-5}
+    match: exact
+    by: same name
+  6b248529-b754-4be7-8b1a-91b9756fc2bc:
+    biosphere3: {name: "Hexane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 7955b6e2-3ae6-315c-94f1-028d7faada34, name: "Hexane", context: "emission/air", unit: kg, cas: 110-54-3}
+    match: exact
+    by: same name
+  c9a8073a-8a19-5b9b-a120-7d549563b67b:
+    biosphere3: {name: "Hydrochloric acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: e2230ed6-8d5e-3315-8bc9-ce337d1283ce, name: "Hydrochloric acid", context: "emission/air", unit: kg, cas: 7647-01-0}
+    match: exact
+    by: same name
+  50f3bc1e-fafc-44a2-9800-4468d8c3b643:
+    biosphere3: {name: "Hydrochloric acid", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 6ecf11fc-fa9c-39d0-a608-415add0f05e4, name: "Hydrochloric acid", context: "emission/air/stratosphere", unit: kg, cas: 7647-01-0}
+    match: near
+    by: same name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  68e32537-beae-41c2-be72-74df4d273c11:
+    biosphere3: {name: "Hydrochloric acid", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 2e84eb20-ab0d-341a-be01-f815da246810, name: "Hydrochloric acid", context: "emission/air/troposphere/rural", unit: kg, cas: 7647-01-0}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  afcbd980-14c2-4e1d-a0aa-5f6464e5c76b:
+    biosphere3: {name: "Hydrochloric acid", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: fe2e9e82-4695-33e3-9843-205f8a0c33f4, name: "Hydrochloric acid", context: "emission/air/troposphere/urban/ground-level", unit: kg, cas: 7647-01-0}
+    match: exact
+    by: same name
+  b301fa9a-ba60-4eac-8ccc-6ccbdf099b35:
+    biosphere3: {name: "Hydrogen", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 1aaa4326-5c2e-31c5-be81-f856b4e424b1, name: "Hydrogen", context: "emission/air", unit: MJ, cas: 1333-74-0}
+    factor: 142.857
+    match: near
+    by: same name
+    review: "FEDEFL counts Hydrogen in MJ (higher heating value); its alternative unit gives 0.007 kg per MJ, so 1 kg = 142.857 MJ"
+  24541c8c-9f11-49ae-9de5-456f238a3f5e:
+    biosphere3: {name: "Hydrogen fluoride", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 1c288388-0f32-30f1-8267-19b8d72c80df, name: "Hydrofluoric acid", context: "emission/air", unit: kg, cas: 7664-39-3}
+    match: exact
+    by: same CAS number
+  8b7dc667-f04e-492c-a161-80b1482126b0:
+    biosphere3: {name: "Hydrogen fluoride", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 1f042cb6-c5ad-3464-b764-3c62218a18f1, name: "Hydrofluoric acid", context: "emission/air/troposphere/rural", unit: kg, cas: 7664-39-3}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  20d4d821-f4f7-4017-8810-f822fcdf619e:
+    biosphere3: {name: "Hydrogen sulfide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f8cbcd43-8201-3b05-b19a-82d305414af4, name: "Hydrogen sulfide", context: "emission/air", unit: kg, cas: 7783-06-4}
+    match: exact
+    by: same name
+  446d8fe4-fde6-4640-bc23-f04a663bbc04:
+    biosphere3: {name: "Iodine", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ae88bfce-a533-3f77-a1e1-3ee4d74e4e10, name: "Iodine", context: "emission/air", unit: kg, cas: 7553-56-2}
+    match: exact
+    by: same name
+  71234253-b3a7-4dfe-b166-a484ad15bee7:
+    biosphere3: {name: "Mercury II", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 59ebfa04-8747-377a-8e7f-a4392cc83e97, name: "Mercury(II)", context: "emission/air", unit: kg, cas: 14302-87-5}
+    match: exact
+    by: same name
+  8c283de2-50d3-40c8-8bff-1e172c3398f8:
+    biosphere3: {name: "Methane, bromo-, Halon 1001", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 18281313-4dde-31e9-a1ac-c210254d7130, name: "Methyl bromide", context: "emission/air", unit: kg, cas: 74-83-9}
+    match: exact
+    by: same CAS number
+  432a3326-73f8-4752-bc4d-06b7b4b1243c:
+    biosphere3: {name: "Methane, dichloro-, HCC-30", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f9fd0074-f765-3f38-a150-2ca0a82c37be, name: "Methylene chloride", context: "emission/air", unit: kg, cas: 75-09-2}
+    match: exact
+    by: same CAS number
+  151212b4-079b-43a2-96d5-a6eef59166ac:
+    biosphere3: {name: "Methane, difluoro-, HFC-32", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 747fa9a4-559b-37a4-ac9b-5ca630274739, name: "HFC-32", context: "emission/air", unit: kg, cas: 75-10-5}
+    match: exact
+    by: same CAS number
+  8fbe2c56-c213-4501-b95e-ff57a76fbd6f:
+    biosphere3: {name: "Methane, difluoro-, HFC-32", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: f9118375-b9fb-3aca-a75f-350dc8d44cec, name: "HFC-32", context: "emission/air/troposphere/rural", unit: kg, cas: 75-10-5}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  0795345f-c7ae-410c-ad25-1845784c75f5:
+    biosphere3: {name: "Methane, fossil", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: aab83476-ec6c-3742-af85-15d320b7ce80, name: "Methane", context: "emission/air", unit: kg, cas: 74-82-8}
+    match: exact
+    by: curated name
+  70ef743b-3ed5-4a6d-b192-fb6d62378555:
+    biosphere3: {name: "Methane, fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: a81e5ff3-ddea-3521-854e-3d0ec0912182, name: "Methane", context: "emission/air/troposphere/rural", unit: kg, cas: 74-82-8}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  da1157e2-7593-4dfd-80dd-a3449b37a4d8:
+    biosphere3: {name: "Methane, non-fossil", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: eeb36263-bf18-3ccb-b8ba-765c07a9e4bf, name: "Methane, biogenic", context: "emission/air", unit: kg, cas: 74-82-8}
+    match: exact
+    by: curated name
+  57bdb443-d4a6-423d-8024-959b8261d02e:
+    biosphere3: {name: "Methane, non-fossil", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: eb3e2d34-c8f5-3f82-8e0f-a4fd28a3b7b0, name: "Methane, biogenic", context: "emission/air/troposphere/rural", unit: kg, cas: 74-82-8}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  33681770-a0e1-4ce8-93c3-941fd607fa5f:
+    biosphere3: {name: "Methane, tetrafluoro-, R-14", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: fbfa508b-f3c9-3977-a47d-1138e96914a3, name: "Carbon tetrafluoride", context: "emission/air", unit: kg, cas: 75-73-0}
+    match: exact
+    by: same CAS number
+  e5ba3517-a93f-422e-9ce2-f1007fcf6c06:
+    biosphere3: {name: "Methane, trifluoro-, HFC-23", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b7bab095-d0bf-3d7b-9c8e-c247d71a8f85, name: "HFC-23", context: "emission/air", unit: kg, cas: 75-46-7}
+    match: exact
+    by: same CAS number
+  5e2e1740-1bb9-4157-b816-6cb5aa006437:
+    biosphere3: {name: "Methane, trifluoro-, HFC-23", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: eeadc74a-9565-3df2-ad28-e92095ab08a4, name: "HFC-23", context: "emission/air/troposphere/rural", unit: kg, cas: 75-46-7}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  0ebdb68a-f50d-4b0c-ad4b-3a1104d8b454:
+    biosphere3: {name: "Methanol", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ad362da4-86b8-3519-b904-d7f3be4328fe, name: "Methanol", context: "emission/air", unit: kg, cas: 67-56-1}
+    match: exact
+    by: same name
+  bd70c699-1ea1-4bb1-b23d-bc771d7d6311:
+    biosphere3: {name: "Methyl acetate", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 3711411e-bda8-3b2a-9317-b1ad17d2e12c, name: "Methyl acetate", context: "emission/air", unit: kg, cas: 79-20-9}
+    match: exact
+    by: same name
+  d3709c7e-7c61-45a4-92e4-f7cf95ebe3a2:
+    biosphere3: {name: "Methyl ethyl ketone", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 086497a9-ac6e-3e3f-9b16-d980cc0bb381, name: "Methyl ethyl ketone", context: "emission/air", unit: kg, cas: 78-93-3}
+    match: exact
+    by: same name
+  4877b7b5-0ac1-47f7-96bd-677179544c9f:
+    biosphere3: {name: "Methyl formate", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: fde1a2b2-c1f9-37de-88da-153689a9f16b, name: "Methyl formate", context: "emission/air", unit: kg, cas: 107-31-3}
+    match: exact
+    by: same name
+  bce77a75-c399-4fa6-94ab-90d0e704ebde:
+    biosphere3: {name: "Monochloroethane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: a48770cd-a7a2-3e86-9e1b-083d68ba4351, name: "Chloroethane", context: "emission/air", unit: kg, cas: 75-00-3}
+    match: exact
+    by: same CAS number
+  9f550c00-0f0f-45e7-a29c-a450752d4c7a:
+    biosphere3: {name: "Monoethanolamine", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 2efb3ae8-da16-37af-b8aa-621b50787f67, name: "Ethanolamine", context: "emission/air", unit: kg, cas: 141-43-5}
+    match: exact
+    by: same CAS number
+  bc97db5d-196f-4413-8d9b-ed5c8a0e0ce9:
+    biosphere3: {name: "N-methyl-2-pyrrolidone", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 97579b43-89d0-3857-9911-d6dd6d28b024, name: "N-Methyl-2-pyrrolidone", context: "emission/air", unit: kg, cas: 872-50-4}
+    match: exact
+    by: same name
+  7ce56135-2ca5-4fba-ad52-d62a34bfeb35:
+    biosphere3: {name: "Nitrate", categories: ["water", "surface water"], unit: kilogram}
+    fedefl: {uuid: 676f217e-6637-306c-8cb8-e5a77dd32d4f, name: "Nitrate", context: "emission/water/fresh water body", unit: kg, cas: 14797-55-8}
+    match: near
+    by: same name
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  66f240b9-a2f4-5abc-a972-5cf5b25a96ca:
+    biosphere3: {name: "Nitric acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 53ba40b0-e966-32ba-9a31-d50049e5f77a, name: "Nitric acid", context: "emission/air", unit: kg, cas: 7697-37-2}
+    match: exact
+    by: same name
+  17f7e776-7934-54af-8c3c-ed0247cb697b:
+    biosphere3: {name: "Nitric oxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: e4683d80-6078-3dd4-b381-6489015df3db, name: "Nitric oxide", context: "emission/air", unit: kg, cas: 10102-43-9}
+    match: exact
+    by: same name
+  e5ea66ee-28e2-4e9b-9a25-4414551d821c:
+    biosphere3: {name: "Nitrogen", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b11bd361-08c0-33b4-b624-2baae45ed7d8, name: "Nitrogen", context: "emission/air", unit: kg, cas: 7727-37-9}
+    match: exact
+    by: same name
+  e3f5fd63-7dcb-41f1-9b8a-a48a8d68bc65:
+    biosphere3: {name: "Nitrogen", categories: ["natural resource", "in air"], unit: kilogram}
+    fedefl: {uuid: e0b92d26-4203-3ae4-aa2d-db74fab4711b, name: "Nitrogen", context: "resource/air", unit: kg, cas: 7727-37-9}
+    match: exact
+    by: same name
+  c1b91234-6f24-417b-8309-46111d09c457:
+    biosphere3: {name: "Nitrogen oxides", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 4382ba18-dd21-3837-80b2-94283ef5490e, name: "Nitrogen oxides", context: "emission/air", unit: kg, cas: 11104-93-1}
+    match: near
+    by: curated name
+    review: "biosphere3 counts nitrogen oxides as NO2 and gives NO2's CAS 10102-44-0; FEDEFL's Nitrogen oxides has CAS 11104-93-1: the same lump, matched by name, not CAS"
+  77357947-ccc5-438e-9996-95e65e1e1bce:
+    biosphere3: {name: "Nitrogen oxides", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 887419d2-a15b-3b0e-beb1-d0f98002952f, name: "Nitrogen oxides", context: "emission/air/troposphere/rural", unit: kg, cas: 11104-93-1}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented; biosphere3 counts nitrogen oxides as NO2 and gives NO2's CAS 10102-44-0; FEDEFL's Nitrogen oxides has CAS 11104-93-1: the same lump, matched by name, not CAS"
+  d3260d0e-8203-4cbb-a45a-6a13131a5108:
+    biosphere3: {name: "NMVOC, non-methane volatile organic compounds", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 6f861846-1c4c-3fc9-a198-56b2d9abd83b, name: "Volatile organic compounds", context: "emission/air", unit: kg}
+    match: near
+    by: curated name
+    review: "FEDEFL has no NMVOC flow; its Volatile organic compounds is the US EPA lump, which leaves out methane (and some species of low reactivity), the nearest flow"
+  36c96aed-9335-4564-8cdd-46f01a13700c:
+    biosphere3: {name: "NMVOC, non-methane volatile organic compounds", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 4216c293-256c-370b-b2fd-a4224eccc03d, name: "Volatile organic compounds", context: "emission/air/stratosphere", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it; FEDEFL has no NMVOC flow; its Volatile organic compounds is the US EPA lump, which leaves out methane (and some species of low reactivity), the nearest flow"
+  33b38ccb-593b-4b11-b965-10d747ba3556:
+    biosphere3: {name: "NMVOC, non-methane volatile organic compounds", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: d6a91d9b-ff6e-3ee7-85d9-5d871937e7b9, name: "Volatile organic compounds", context: "emission/air/troposphere/rural", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented; FEDEFL has no NMVOC flow; its Volatile organic compounds is the US EPA lump, which leaves out methane (and some species of low reactivity), the nearest flow"
+  175baa64-d985-4c5e-84ef-67cc3a1cf952:
+    biosphere3: {name: "NMVOC, non-methane volatile organic compounds", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: f456a8f4-c5ad-3bf9-8931-caa487814fad, name: "Volatile organic compounds", context: "emission/air/troposphere/urban/ground-level", unit: kg}
+    match: near
+    by: curated name
+    review: "FEDEFL has no NMVOC flow; its Volatile organic compounds is the US EPA lump, which leaves out methane (and some species of low reactivity), the nearest flow"
+  527d6cb5-bbd7-403d-8dcc-b6678fb123f5:
+    biosphere3: {name: "o-Xylene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: e99ddeb5-25be-3571-9b7a-2668d9531e8a, name: "o-Xylene", context: "emission/air", unit: kg, cas: 95-47-6}
+    match: exact
+    by: same name
+  af01e564-f816-4906-bd4f-b7c932f926b9:
+    biosphere3: {name: "Oxygen", categories: ["natural resource", "in air"], unit: kilogram}
+    fedefl: {uuid: 3c12ea56-b2b0-3fb0-9214-46dc9af0ff0b, name: "Oxygen", context: "resource/air", unit: kg, cas: 7782-44-7}
+    match: exact
+    by: same name
+  21e46cb8-6233-4c99-bac3-c41d2ab99498:
+    biosphere3: {name: "Particulate Matter, < 2.5 um", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 49a9c581-7c83-36b0-b1bd-455ea4c665a6, name: "Particulate matter, ≤ 2.5μm", context: "emission/air", unit: kg}
+    match: exact
+    by: curated name
+  ddd99a3a-be86-423d-b36a-a9dc8af1b1f8:
+    biosphere3: {name: "Particulate Matter, < 2.5 um", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: e1c1391b-82c9-30b2-9465-eaba58441ad3, name: "Particulate matter, ≤ 2.5μm", context: "emission/air/stratosphere", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  66f50b33-fd62-4fdd-a373-c5b0de7de00d:
+    biosphere3: {name: "Particulate Matter, < 2.5 um", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 8408f919-e260-348e-bf46-cf1b50d50e5e, name: "Particulate matter, ≤ 2.5μm", context: "emission/air/troposphere/rural", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  230d8a0a-517c-43fe-8357-1818dd12997a:
+    biosphere3: {name: "Particulate Matter, < 2.5 um", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: cda25aea-8dd9-3687-b036-1ab5692e3221, name: "Particulate matter, ≤ 2.5μm", context: "emission/air/troposphere/urban/ground-level", unit: kg}
+    match: exact
+    by: curated name
+  66020d27-7ae4-4e59-83a3-89214b72c40a:
+    biosphere3: {name: "Particulate Matter, > 10 um", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: a7eb485a-5288-3bb8-aad2-ce1992ec92b8, name: "Particulate matter, > 10μm", context: "emission/air", unit: kg}
+    match: exact
+    by: curated name
+  e22e8f39-d8f2-4702-bed3-0b95babb7788:
+    biosphere3: {name: "Particulate Matter, > 10 um", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 1a1e54bf-40bf-3353-8682-0de451910b5e, name: "Particulate matter, > 10μm", context: "emission/air/stratosphere", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  7678cec7-b8e1-439d-8242-99cd452834b1:
+    biosphere3: {name: "Particulate Matter, > 10 um", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 94fa398f-ca31-364a-92c5-a222a18b9e50, name: "Particulate matter, > 10μm", context: "emission/air/troposphere/rural", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  1eb1b94c-e9d8-47ab-969b-9cca920157d8:
+    biosphere3: {name: "Particulate Matter, > 10 um", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: 72e2f2de-ae8c-3b12-b033-bb7c741650ad, name: "Particulate matter, > 10μm", context: "emission/air/troposphere/urban/ground-level", unit: kg}
+    match: exact
+    by: curated name
+  b967e1bf-f09b-4c89-8740-ace21db47bba:
+    biosphere3: {name: "Particulate Matter, > 2.5 um and < 10um", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: a320e284-d276-3167-89b3-19d790081c08, name: "Particulate matter, > 2.5μm and ≤ 10μm", context: "emission/air", unit: kg}
+    match: exact
+    by: curated name
+  604f9273-f26b-46be-83a7-3a65280011d1:
+    biosphere3: {name: "Particulate Matter, > 2.5 um and < 10um", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: ffe40793-5f78-3b68-8596-0faf1597895e, name: "Particulate matter, > 2.5μm and ≤ 10μm", context: "emission/air/stratosphere", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  295c9740-6fdb-4676-9eb8-15e3786f713d:
+    biosphere3: {name: "Particulate Matter, > 2.5 um and < 10um", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: f0dcfb5e-67e7-35c0-8e15-b01af6febad1, name: "Particulate matter, > 2.5μm and ≤ 10μm", context: "emission/air/troposphere/rural", unit: kg}
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  ccb169c3-8aae-4727-89bb-a7dd122946f3:
+    biosphere3: {name: "Particulate Matter, > 2.5 um and < 10um", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: c45a44ea-f249-3dfb-a416-e4dc8f864501, name: "Particulate matter, > 2.5μm and ≤ 10μm", context: "emission/air/troposphere/urban/ground-level", unit: kg}
+    match: exact
+    by: curated name
+  516606eb-99f6-4e8c-b99a-6b439aaed48c:
+    biosphere3: {name: "Pentane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 6c7402f5-173f-358a-8724-db60071b5091, name: "Pentane", context: "emission/air", unit: kg, cas: 109-66-0}
+    match: exact
+    by: same name
+  5896c761-4e02-4573-8747-c4bbf73162c0:
+    biosphere3: {name: "Phenol", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 45880be9-788f-387b-8b1b-c38615cc48e2, name: "Phenol", context: "emission/air", unit: kg, cas: 108-95-2}
+    match: exact
+    by: same name
+  53b9f77b-7336-5c15-9e01-62a25d3e3d75:
+    biosphere3: {name: "Phosgene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 11ba4e10-27e8-3145-aab7-29f4b254e7af, name: "Phosgene", context: "emission/air", unit: kg, cas: 75-44-5}
+    match: exact
+    by: same name
+  1727b41d-377e-43cd-bc01-9eaba946eccb:
+    biosphere3: {name: "Phosphate", categories: ["water", "surface water"], unit: kilogram}
+    fedefl: {uuid: fa18658d-694c-3a76-aa45-4245a9848ae0, name: "Orthophosphate", context: "emission/water/fresh water body", unit: kg, cas: 14265-44-2}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  2257e9f9-f38c-494b-b99f-f49b4768b4b9:
+    biosphere3: {name: "Phosphoric acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f5a53702-66dc-3a71-be2c-58deadbe1dc1, name: "Phosphoric acid", context: "emission/air", unit: kg, cas: 7664-38-2}
+    match: exact
+    by: same name
+  13d2fabe-9282-4905-9dfc-5c859022835c:
+    biosphere3: {name: "Phosphoric acid", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 336827ba-c698-3f9c-98aa-2ba23e0556d7, name: "Phosphoric acid", context: "emission/air/stratosphere", unit: kg, cas: 7664-38-2}
+    match: near
+    by: same name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  b0c3054b-6d71-42b1-8575-704c4d049180:
+    biosphere3: {name: "Phosphoric acid", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 3d7f61e4-3893-344b-a715-58d6d04bdb07, name: "Phosphoric acid", context: "emission/air/troposphere/rural", unit: kg, cas: 7664-38-2}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  5d0058e0-ad1b-4c15-b0ff-a665bb04154f:
+    biosphere3: {name: "Phosphoric acid", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: 6f8ebdf1-a057-3006-9342-3112b5700b20, name: "Phosphoric acid", context: "emission/air/troposphere/urban/ground-level", unit: kg, cas: 7664-38-2}
+    match: exact
+    by: same name
+  dcedc211-8daa-49ac-82a9-ce60a22d9b43:
+    biosphere3: {name: "Phosphorus trichloride", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 8ca8b397-349c-34f0-9230-1fc8c05b9eea, name: "Phosphorus trichloride", context: "emission/air", unit: kg, cas: 7719-12-2}
+    match: exact
+    by: same name
+  c6e057e1-c344-455c-a613-e1d222e58048:
+    biosphere3: {name: "Potassium chloride", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 05c39729-e0ad-3500-99f9-d54f954b9d85, name: "Potassium chloride", context: "emission/air", unit: kg, cas: 7447-40-7}
+    match: exact
+    by: same name
+  a817ad04-5b8f-48cd-a2e7-2c798a65f0a7:
+    biosphere3: {name: "Potassium hydroxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b3b37f31-def1-3639-af1e-b88f58cfc37e, name: "Potassium hydroxide", context: "emission/air", unit: kg, cas: 1310-58-3}
+    match: exact
+    by: same name
+  3a6c936c-0276-4f11-9d98-1bd011387a6e:
+    biosphere3: {name: "Propane", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: d7561431-fe1f-3854-862b-a3d2840d39e1, name: "Propane", context: "emission/air", unit: kg, cas: 74-98-6}
+    match: exact
+    by: same name
+  64165202-4870-47d0-8602-b85e5d672865:
+    biosphere3: {name: "Propene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 2014edbf-fd15-3674-8927-701264cb597f, name: "Propylene", context: "emission/air", unit: kg, cas: 115-07-1}
+    match: exact
+    by: same CAS number
+  8b48b5cf-853c-4970-840d-5d9c5fb3caac:
+    biosphere3: {name: "Pyrene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b51b5cbd-b0cb-3104-b03b-4fbc12829a9e, name: "Pyrene", context: "emission/air", unit: kg, cas: 129-00-0}
+    match: exact
+    by: same name
+  10555050-586c-46b7-848e-9d90324d104b:
+    biosphere3: {name: "Silicon tetrafluoride", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 0aecbc74-0a66-3812-8d4c-409144f04ac8, name: "Silane, tetrafluoro-", context: "emission/air", unit: kg, cas: 7783-61-1}
+    match: exact
+    by: same CAS number
+  d380bac0-e4c5-430a-b75f-ace6b50a3e30:
+    biosphere3: {name: "Sodium chlorate", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 15248baa-1473-3722-b139-aca105a98986, name: "Sodium chlorate", context: "emission/air", unit: kg, cas: 7775-09-9}
+    match: exact
+    by: same name
+  7dd10f03-00ef-483e-88c7-ba23e5330316:
+    biosphere3: {name: "Sodium hydroxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: ec37fd47-c8ef-3bdb-9771-9be1b15d6e95, name: "Sodium hydroxide", context: "emission/air", unit: kg, cas: 1310-73-2}
+    match: exact
+    by: same name
+  f237cc62-40b2-4a40-a5fa-d46681d39cf2:
+    biosphere3: {name: "Sodium hypochlorite", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 84d0d8ce-76dd-3e71-8eb6-7e35e325a88a, name: "Sodium hypochlorite", context: "emission/air", unit: kg, cas: 7681-52-9}
+    match: exact
+    by: same name
+  9cec94a2-e7fe-43f4-82f4-293c477f86dc:
+    biosphere3: {name: "Styrene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 69bc8b47-09b5-3a09-b7f4-3e4d2925ce5a, name: "Styrene", context: "emission/air", unit: kg, cas: 100-42-5}
+    match: exact
+    by: same name
+  fd7aa71c-508c-480d-81a6-8052aad92646:
+    biosphere3: {name: "Sulfur dioxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: f4973035-59f5-3bdc-b257-b274dcc04e0f, name: "Sulfur dioxide", context: "emission/air", unit: kg, cas: 7446-09-5}
+    match: exact
+    by: same name
+  16521d00-4b6f-464f-b5dd-8da4a27b15ca:
+    biosphere3: {name: "Sulfur dioxide", categories: ["air", "lower stratosphere + upper troposphere"], unit: kilogram}
+    fedefl: {uuid: 151f9a2a-5b3a-386f-8a65-3fd71e51b736, name: "Sulfur dioxide", context: "emission/air/stratosphere", unit: kg, cas: 7446-09-5}
+    match: near
+    by: same name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  78c3efe4-421c-4d30-82e4-b97ac5124993:
+    biosphere3: {name: "Sulfur dioxide", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: e2028a0c-2feb-33a5-965f-fa7113b66bad, name: "Sulfur dioxide", context: "emission/air/troposphere/rural", unit: kg, cas: 7446-09-5}
+    match: near
+    by: same name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  8c52f40c-69b7-4538-8923-b371523c71f5:
+    biosphere3: {name: "Sulfur dioxide", categories: ["air", "urban air close to ground"], unit: kilogram}
+    fedefl: {uuid: 555105ee-9212-31e6-9a4b-d7dbd68ed5bf, name: "Sulfur dioxide", context: "emission/air/troposphere/urban/ground-level", unit: kg, cas: 7446-09-5}
+    match: exact
+    by: same name
+  35d1dff5-b535-4628-9826-4a8fce08a1f2:
+    biosphere3: {name: "Sulfur hexafluoride", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 8334c424-1603-3274-bec1-15a7bd5c8e86, name: "Sulfur hexafluoride", context: "emission/air", unit: kg, cas: 2551-62-4}
+    match: exact
+    by: same CAS number
+  c7c769bb-89b9-4459-afed-e3acecd39339:
+    biosphere3: {name: "Sulfur hexafluoride", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: 9f417121-3614-3240-b83f-7b81711501a0, name: "Sulfur hexafluoride", context: "emission/air/troposphere/rural", unit: kg, cas: 2551-62-4}
+    match: near
+    by: same CAS number
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  3268d8df-59cc-4740-a89f-dee8355ad7c3:
+    biosphere3: {name: "Sulfur trioxide", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: e7db2838-8512-3079-a3fc-bd3361d22943, name: "Sulfur trioxide", context: "emission/air", unit: kg, cas: 7446-11-9}
+    match: exact
+    by: same name
+  99c65c6a-6871-40ba-af79-5bd6851688e4:
+    biosphere3: {name: "Sulfuric acid", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 0838fbf7-0add-3353-ba9a-b187edeb85d6, name: "Sulfuric acid", context: "emission/air", unit: kg, cas: 7664-93-9}
+    match: exact
+    by: same name
+  9bc66656-9f37-44bc-ae0b-5d5243b8137e:
+    biosphere3: {name: "Tetrachloroethylene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 984f3962-1a35-3813-bbf1-e3887be06b6f, name: "Tetrachloroethylene", context: "emission/air", unit: kg, cas: 127-18-4}
+    match: exact
+    by: same name
+  3b1ecf8e-1d2c-4330-81da-a79f9068976d:
+    biosphere3: {name: "Toluene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: 3f72fe9c-b003-38ee-b8d2-13a84f60506c, name: "Toluene", context: "emission/air", unit: kg, cas: 108-88-3}
+    match: exact
+    by: same name
+  075e433b-4be4-448e-9510-9a5029c1ce94:
+    biosphere3: {name: "Water", categories: ["air"], unit: cubic meter}
+    fedefl: {uuid: e430eaa1-80c8-376d-a3bf-816c9a741807, name: "Water", context: "emission/air", unit: kg}
+    factor: 1000
+    match: exact
+    by: curated name
+  f14b59ff-d438-442d-8bad-b53694b8263a:
+    biosphere3: {name: "Water", categories: ["air", "lower stratosphere + upper troposphere"], unit: cubic meter}
+    fedefl: {uuid: 5130c067-ff3f-3a64-b85c-577707274633, name: "Water", context: "emission/air/stratosphere", unit: kg}
+    factor: 1000
+    match: near
+    by: curated name
+    review: "biosphere3's 'lower stratosphere + upper troposphere' taken as FEDEFL's stratosphere, as FEDEFL's own openLCA mapping (v1.4.0) maps it"
+  09872080-d143-4fb1-a3a5-647b077107ff:
+    biosphere3: {name: "Water", categories: ["air", "non-urban air or from high stacks"], unit: cubic meter}
+    fedefl: {uuid: 5d0d9a58-22de-3582-a07a-b4c3748f9472, name: "Water", context: "emission/air/troposphere/rural", unit: kg}
+    factor: 1000
+    match: near
+    by: curated name
+    review: "biosphere3's 'non-urban air or from high stacks' has no FEDEFL counterpart: taken as rural troposphere, as FEDEFL's own openLCA mapping (flowmapping/openLCA.csv, v1.4.0) maps 'low population density'; the 'high stacks' half is not represented"
+  5d368100-b1bc-4456-8420-e469edccf349:
+    biosphere3: {name: "Water", categories: ["air", "urban air close to ground"], unit: cubic meter}
+    fedefl: {uuid: 9f413f4c-cfb8-359c-a99e-0d0fb88dd185, name: "Water", context: "emission/air/troposphere/urban/ground-level", unit: kg}
+    factor: 1000
+    match: exact
+    by: curated name
+  db4566b1-bd88-427d-92da-2d25879063b9:
+    biosphere3: {name: "Water", categories: ["water", "surface water"], unit: cubic meter}
+    fedefl: {uuid: d81d5e69-b57f-3a44-8771-c7f8ae096766, name: "Water, fresh", context: "emission/water/fresh water body", unit: kg}
+    factor: 1000
+    match: near
+    by: curated name
+    review: "biosphere3's 'surface water' (rivers and lakes) taken as FEDEFL's fresh water body; FEDEFL's openLCA mapping (v1.4.0) maps the ILCD 'surface water' to emission/water, unspecified"
+  8c75e7ab-8ab8-41e4-b394-c166ff5b050d:
+    biosphere3: {name: "Water, river", categories: ["natural resource", "in water"], unit: cubic meter}
+    fedefl: {uuid: 1e7e2521-0be6-37ad-bd9c-6f62a5807807, name: "Water, fresh", context: "resource/water/fresh water body/river", unit: kg}
+    factor: 1000
+    match: exact
+    by: curated name
+  831f249e-53f2-49cf-a93c-7cee105f048e:
+    biosphere3: {name: "Water, unspecified natural origin", categories: ["natural resource", "in water"], unit: cubic meter}
+    fedefl: {uuid: 8ba7dd57-b502-397b-944a-f63c6615f754, name: "Water, fresh", context: "resource/water", unit: kg}
+    factor: 1000
+    match: near
+    by: curated name
+    review: "biosphere3's unspecified natural origin is taken as fresh water of unspecified water body (FEDEFL Water, fresh, resource/water); saline sources have their own flows in both lists"
+  5c234628-ab1e-4284-ae2b-f1c2f6883f71:
+    biosphere3: {name: "Xylene", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: aef9d0ff-6482-3b1d-a53e-4d738bdcd9b1, name: "Xylene", context: "emission/air", unit: kg, cas: 1330-20-7}
+    match: exact
+    by: same name

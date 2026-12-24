@@ -1,0 +1,555 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 t/a dried salicylic acid: 349.0 batches/a of 2865.51 kg in 7920 h on a dedicated train (126.26 kg/h year average), ASSUMED (DESIGN.md D-002, D-003, D-013)",
+    "location": "generic fine-chemicals site with phenol, caustic soda, sulfuric acid and CO2 supply (not chosen)",
+    "operating_hours_per_year": 7920
+  },
+  "benchmarks": [
+    {
+      "dataset": "salicylic-acid-by-batch-kolbe-schmitt-carboxylation-of-dry-sodium-phenoxide-1000-t-a",
+      "expression": "feed:PHF / product:SA",
+      "family": "oxygenates",
+      "kpi": "salicylic-acid-specific-phenol",
+      "no_open_reference": "No open source independent of the dataset with a plant's phenol use per kg of salicylic acid found (searched 2026-11-19: US 4 376 867 A read, the dataset's own source; Mohammad, Onwudili and Yuan, Molecules 29 (2024) 2527, laboratory yields only; Wikipedia, Salicylic acid). The stoichiometric floor is 0.681 kg/kg.",
+      "per": "product:SA",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Fresh phenol consumption per kg of salicylic acid",
+      "unit": "kg/kg",
+      "value": 0.711196470858
+    },
+    {
+      "dataset": "salicylic-acid-by-batch-kolbe-schmitt-carboxylation-of-dry-sodium-phenoxide-1000-t-a",
+      "expression": "product:WW / product:SA",
+      "family": "oxygenates",
+      "kpi": "salicylic-acid-specific-wastewater",
+      "no_open_reference": "No open source with the liquor volume of salicylic acid manufacture independent of the dataset found (searched 2026-11-19 as for salicylic-acid-specific-phenol); US 4 376 867 A's 8 to 10 t of water per t of sodium salicylate is the dataset's own source.",
+      "per": "product:SA",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Wastewater (mother liquor after phenol recovery, wash filtrate, condensates) per kg of salicylic acid",
+      "unit": "kg/kg",
+      "value": 13.2688119243
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phenol",
+        "grade": null,
+        "inventory_key": "feed:PHF",
+        "note": "Fresh phenol (acetone-1), 0.711 kg/kg salicylic acid; 0.090 kg/kg more recovered from the liquors and recycled",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHF",
+        "note": "Caustic soda 50 wt% (chlor-alkali-1), 0.675 kg/kg, counted by mass of the solution",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "feed:CO2F",
+        "note": "CO2 (carbon-capture-1, let down), 0.338 kg/kg, 0.909 mol per mol NaOH dosed (Example I's uptake and the head space's fill at 5 bar); 0.0073 kg/kg not taken up and vented",
+        "role": "reactant"
+      },
+      {
+        "chemical": "sulfuric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACIDF",
+        "note": "Sulfuric acid 98.5 wt% (sulfuric-acid-1), 0.429 kg/kg, 2 % above the sodium",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DW",
+        "note": "Process water to dissolve the crude, 10.77 kg/kg (9 kg per kg sodium salicylate), and 1.35 kg/kg for the cake wash (feed:WASHW)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "consumable:rinse-water",
+        "note": "Rinse water of R-201, C-201 and V-202 between batches, 1.5 t per batch (ASSUMED), 0.523 kg/kg, to the wastewater treatment",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "salicylic-acid",
+        "grade": null,
+        "inventory_key": "product:SA",
+        "note": "Dried salicylic acid, modelled 99.7 wt% with 0.08 wt% sodium sulfate and 0.2 wt% water, to packing; the feed of aspirin (acetylsalicylic-acid-1, in progress)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Sodium sulfate liquor after phenol recovery, 13.27 kg/kg with 4.5 wt% sodium sulfate, dissolved salicylic and hydroxybenzoic acids and 0.04 wt% phenol",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:VENT",
+        "note": "CO2 not taken up, the kneader's head space let down after the hold, 0.0073 kg/kg",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.277 kWh/kg: agitators, the kneader's drive and vacuum pump, centrifuge, product dryer, phenol recovery pumps (ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:HPS",
+        "note": "0.659 kWh/kg of HP steam 4100 kPa(a) to the kneader's hot-oil circuit (core's dryer model)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.605 kWh/kg of LP steam 350 kPa(a): the acidifier (core's conversion duty), the product dryer (core's dryer model), the phenol recovery (ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.674 kWh/kg removed: the neutraliser and the carboxylation (core's semi-batch models), the condensers E-102 and E-202 and the kneader's cool-down to 373 K (scripts/balance.py)",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:CHW",
+        "note": "0.382 kWh/kg removed at 278 K: the second crop (core's crystallizer)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Molten phenol (fresh, with the phenol recovered from the liquors) is neutralised with 50 wt%\ncaustic soda dosed over 1 h at 343 K, 23.2 mol of phenol per 23.0 mol of NaOH. The phenoxide\nsolution is dried in a kneader-reactor with counter-rotating blades at ambient pressure, then\nat 4 kPa(a) to 463 K, and CO2 is dosed into the dry powder at 463 K over 5 h and held 1 h: the\none-stage Kolbe-Schmitt carboxylation of US 4 376 867 A (Jansen and Wolff, Example I), which\ngives sodium salicylate directly above 175 C with under 0.5 % of non-salicylic acids. The\ncrude is taken up in about 9 kg of water per kg of sodium salicylate and acidified with\nsulfuric acid at 328 K; the first crop is centrifuged, washed with water and vacuum-dried at\n333 K, the mother liquor is cooled to 298 K for a second crop that goes back to the next\nacidification, and 95 % of the phenol in the collected liquors is recovered (a specified\nsplit). Model yield 87.8 % of salicylate on the phenol charged per batch (the source's 88 %),\n96.6 % of it isolated in the two crops, 95.5 % overall on the fresh phenol; the dried product\nis 99.7 wt% salicylic acid.\n\nThe batch is modelled with cheme-as-code's semi-batches (reactor: semibatch, core ADR 0050),\nthe CO2 a dosed gas of which the share that reacts in the source is taken up and the rest\nvented (ADR 0054), core's dryer for the phenoxide and the product (ADR 0057), core's\ncrystallizer for both crops and the cake wash with the solubility of salicylic acid in water\n(ADR 0056), a component separator for the phenol recovery and two design specifications that\nsize the caustic for 1000 t/a and the fresh phenol for the source's charge ratio (ADR 0070),\nthe second-crop and phenol recycles converged at two tears (ADR 0060) and the batch recipe\n(ADRs 0051, 0052, 0057): the kneader-reactor is the bottleneck (cycle 22.7 h, 349.0 batches a\nyear), the recipe sizes the neutraliser, the kneader and the product dryer. The kinetics and\nevery heat of reaction are ASSUMED. The thermal screening gives MTSRs of 343.4 K (neutraliser,\nMTT 373.15 K) and 464.4 K (carboxylation, MTT 493.15 K ASSUMED): the gas-dosed carboxylation\nstops when the CO2 stops. See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: the one-stage Kolbe-Schmitt carboxylation of dry sodium phenoxide at 463 K of US 4 376 867 A, Example I (D-001).",
+      "Charge: 23.2 mol phenol per 23.0 mol NaOH (Example I), the recovered phenol counted in it; CO2 dosed over 5 h, 1 h hold at about 5 bar (Example I): the 0.890 mol per mol NaOH that reacts in Example I and the 0.020 mol that fills R-102's head space at an ASSUMED 500 kPa(a), let down to the vent after the hold (D-004, D-005).",
+      "ASSUMED fast effective rate laws and heats of reaction (no open kinetics or calorimetry): NEUT -30, CARB and PARA -50 kJ/mol, the acidifications -60 kJ per mol of sulfuric acid (D-005, D-007).",
+      "Solubility of salicylic acid in water at 0 to 100 C from Wikipedia's infobox, g/L taken as kg per kg of water, no salting-out by sodium sulfate (ASSUMED): first crop at 328 K, second crop at 298 K recycled (D-007).",
+      "ASSUMED centrifuge 99.5 % solid recovery, 0.15 kg liquor per kg cake; nutsche 99 %, 0.3 kg/kg; wash 2.0 kg water per kg caustic; drying to 0.2 wt% (D-008).",
+      "ASSUMED phenol recovery of 95 % from the collected liquors (solvent extraction and stripping, not modelled), LP steam 2 kWh per kg phenol recovered (D-008, D-009).",
+      "All flows are year averages of the recipe (D-003); duties from core's models and scripts/balance.py (the condensers, the kneader's cool-down), the phenol recovery's steam and the drives' power concept estimates (D-009); accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Salicylic acid by the one-stage Kolbe-Schmitt carboxylation of dry sodium phenoxide (US 4 376 867 A), neutraliser, kneader-reactor for drying and carboxylation, acidification with two crops, centrifuge, vacuum dryer and phenol recovery, a batch plant, concept stage (issue ChemE-as-Code/process-library#507)",
+    "name": "Salicylic acid",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "mineral"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "drying",
+      "crystallization",
+      "filtration",
+      "extraction"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "salicylic-acid-1",
+  "issues": null,
+  "keywords": [
+    "salicylic acid",
+    "2-hydroxybenzoic acid",
+    "Kolbe-Schmitt",
+    "carboxylation",
+    "CO2 utilisation",
+    "sodium phenoxide",
+    "sodium phenolate",
+    "phenol",
+    "caustic soda",
+    "sodium salicylate",
+    "sulfuric acid",
+    "acidification",
+    "crystallisation",
+    "second crop",
+    "centrifuge",
+    "vacuum drying",
+    "kneader-reactor",
+    "mixer-kneader",
+    "phenol recovery",
+    "semi-batch",
+    "batch",
+    "gas dosing",
+    "thermal screening",
+    "aspirin intermediate",
+    "fine chemicals"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.00734499,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "salicylic-acid",
+      "grade": null,
+      "label": "1 kg salicylic acid",
+      "product": "SA",
+      "product_name": "Salicylic acid",
+      "product_title": "Salicylic acid crystals to packing",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of salicylic acid made by the one-stage Kolbe-Schmitt carboxylation of dry sodium phenoxide (phenol neutralised with caustic soda, dried, carboxylated with CO2 at 463 K, the salicylate acidified with sulfuric acid and crystallised in two crops, the phenol recovered) at the concept stage: which raw materials, utilities and wastes the batch plant exchanges per kg of salicylic acid, as the foreground for a cradle-to-gate study and the salicylic acid feed of an aspirin process. Most utility backgrounds are not mapped yet (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:PHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.711196,
+        "title": "Phenol (acetone-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.675037,
+        "title": "Caustic soda 50 wt% (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CO2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.337701,
+        "title": "Carbon dioxide (carbon-capture-1, let down)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 10.7736,
+        "title": "Process water (dissolution)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACIDF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.4285,
+        "title": "Sulfuric acid 98.5 wt% (sulfuric-acid-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WASHW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.35007,
+        "title": "Process water (cake wash)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.277199,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.65934,
+        "title": "HP steam 4100 kPa(a) (to the kneader's hot-oil circuit)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.605332,
+        "title": "LP steam 350 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:SA",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Salicylic acid crystals to packing",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00734499,
+        "title": "CO2 not taken up (vented from the kneader)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 13.2688,
+        "title": "Sodium sulfate liquor after phenol recovery, to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.673782,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.3822,
+        "title": "Chilled water return (278 K)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00734499,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:rinse-water",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.523461,
+        "title": "Rinse water of R-201, C-201 and V-202 between batches",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.rinse-water",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.523461,
+        "title": "Disposal: Rinse water of R-201, C-201 and V-202 between batches (site wastewater treatment with the sodium sulfate liquor (D-010))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 14,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.007345
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Jansen, G.; Wolff, P. (1983) US 4 376 867 A: Chemical process (one-stage Kolbe-Schmitt carboxylation of dried sodium phenolate above 175 C in a mixer-kneader; Example I: 23.2 mol phenol, 23.0 mol NaOH as a 40 % solution, dried to 190 C at 30 mm Hg, CO2 at 5 mol/h, 5 bar after 5 h held 1 h, 20.4 mol salicylic acid, 88 % on phenol; background: the conventional two-stage process and its acidification work-up with a second crop)",
+      "url": "https://patents.google.com/patent/US4376867A/en"
+    },
+    {
+      "doi": "10.3390/molecules29112527",
+      "title": "Mohammad, O.; Onwudili, J. A.; Yuan, Q. (2024) Potential Large-Scale CO2 Utilisation for Salicylic Acid Production via a Suspension-Based Kolbe-Schmitt Reaction in Toluene. Molecules 29(11), 2527 (CC BY 4.0; the suspension variant, rejected in D-001)"
+    },
+    {
+      "title": "Wikipedia, Salicylic acid (solubility in water at 0 to 100 C, melting point, sublimation, decarboxylation at 200 to 230 C, production by the Kolbe-Schmitt reaction and acidification with sulfuric acid, hazards)",
+      "url": "https://en.wikipedia.org/wiki/Salicylic_acid"
+    },
+    {
+      "title": "The chemicals 1.5.2 and thermo 0.6.1 Python packages, open-source packages queried for single values (facts only, the underlying works not read; library ADR 0037): chemicals' CRC Handbook tables (formation enthalpies, densities, melting and boiling points, heat capacities), its ATcT formation enthalpy and Poling et al. (5th ed.) ideal-gas heat capacity of CO2, IAPWS-95 saturation; thermo's DIPPR_PERRY_8E method (Perry's Chemical Engineers' Handbook, 8th ed., drawing on DIPPR 801) for phenol's liquid density and latent heats, HEOS_FIT (IAPWS-95 fit) for water's latent heats, CRC_INORG_L_CONST (CRC Handbook) for sulfuric acid's density",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "doi": "10.1002/9783527621606",
+      "title": "Stoessel, F. (2008) Thermal Safety of Chemical Processes, Wiley-VCH (accumulation and MTSR of a semi-batch; method reference, not data)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/salicylic-acid-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Phenol is neutralised with caustic soda, dried to sodium phenoxide in a kneader-reactor and carboxylated with CO2 at 463 K in one stage; the salicylate is acidified with sulfuric acid and crystallised in two crops, the phenol recovered. Concept stage, 2865.5 kg per batch every 22.7 h, thermal screening, preliminary gate-to-gate LCI.",
+  "title": "Salicylic acid by batch Kolbe-Schmitt carboxylation of dry sodium phenoxide, acidification and two crops (1000 t/a)",
+  "validation": {
+    "notes": "Concept batch PFD with closed mass, component and element balances (cheme validate, cheme process streams: 5 blocks and 17 steps within tolerance; the second-crop and phenol recycles converged at the tears S19 and S20). The feeds are sized by two design specifications: the caustic for 1000 t/a of dried product, with the CO2, the dissolution water, the acid and the wash water following it at fixed ratios, and the fresh phenol for US 4 376 867 A Example I's 23.2 mol of phenol per 23.0 mol of NaOH. The semi-batches R101 and R102, the dryers D101 and D201, the conversion step R201, the crystallizers CR201, CR202 and W201, the filters and the phenol recovery are calculated by cheme process propagate, which writes the semi-batches', the acidifier's and the second crop's duties (Q1, Q3, Q4, Q5); the dryers' duties Q2 and Q6 are core's dryer model as reported by cheme process crystallizers (core does not write them); the condensers' and the kneader's cool-down duties (Q8 to Q10) come from scripts/balance.py (checked by scripts/check_balance_scripts.py). The CO2 taken up is calibrated to Example I (20.48 mol of acids from 23.0 mol of NaOH), the dose is that uptake plus the head space's fill at 500 kPa(a), the by-product share is Example I's 4-hydroxybenzoic and 4-hydroxyisophthalic acids. The recipe's rate agrees with the flowsheet (no cheme.recipe-basis finding); it sizes R-101 (5 m3) and D-201 (8 m3); R-102 (6.3 m3, from the solution it dries) and R-201 (40 m3) are sized by hand. Thermal screening (cheme process reactor-hazards): R101 dT_ad 70.4 K, accumulation 0.30 %, MTSR 343.4 K against an MTT of 373.15 K; R102 dT_ad 229.4 K, accumulation 0.51 %, MTSR 464.4 K against an ASSUMED MTT of 493.15 K; no gas forms at a cooling failure at the MTSR, below the 473 K where salicylic acid begins to decarboxylate (a decomposition case awaits a TD24); no criticality class. Preliminary gate-to-gate LCI: the phenol linked to acetone-1, the caustic to chlor-alkali-1, the CO2 to carbon-capture-1, the acid to sulfuric-acid-1, the steam as heat; water, power, cooling and wastewater are gaps. cheme maturity reaches no level (assumed kinetics, heats and separations); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

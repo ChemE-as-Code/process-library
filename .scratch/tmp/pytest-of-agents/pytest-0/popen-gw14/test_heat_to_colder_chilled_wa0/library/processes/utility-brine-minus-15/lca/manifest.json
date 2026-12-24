@@ -1,0 +1,153 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1000 kWh cold",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:b9f3fd08b7b4a934057a8a6a4bbadedbf2807a3bff6c156f838116a020f052a1",
+    "process/materials.yaml": "sha256:21d6f4c9c8cd4b5441e7cd5a64f6504011046dc325b8955b87756925ee72e1a7",
+    "process/flowsheet.yaml": "sha256:9bb1ba0029019ce07ab984aff76fcbaec13bb1ae20e3cf047fc29e74c55ad72b",
+    "lca/lca.yaml": "sha256:acf9d74b661a160511d0631d3a5e1eba901c6a634215cecd2035b03bf0ae88ac",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:6c1d3a7b7ff66e5e7e9185c83c7d7810800406ad4ae852b66592116b4a024219",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 4,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:NH3": "gap",
+      "feed:electricity": "gap",
+      "product:cold": "none",
+      "product:heat-rejected": "gap",
+      "product:LEAK": "none",
+      "emission:NH3": "none",
+      "consumable:lube-oil": "gap",
+      "disposal:consumable.lube-oil": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.8,
+    "C": 4.0,
+    "dqr_pef": 2.7,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 5
+  },
+  "balance": {
+    "dataset": "ammonia-brine-chiller-brine-at-minus-15c",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:lube-oil (no composition), disposal:consumable.lube-oil (no composition)",
+      "carbon balance not assessable: no composition for consumable:lube-oil (no composition), disposal:consumable.lube-oil (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 0.00445,
+      "out": 0.00445001,
+      "residual": -1e-08,
+      "relative": -2e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "H": {
+        "in": 0.000346239,
+        "out": 0.000346241,
+        "residual": -2e-09,
+        "relative": -5e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 0.001603761,
+        "out": 0.001603769,
+        "residual": -8e-09,
+        "relative": -5e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:lube-oil": "no composition",
+      "disposal:consumable.lube-oil": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 382.174,
+        "heat rejected": 2382.174
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:electricity": "energy: in the energy closure",
+      "product:LEAK": "counted by its emission:* or resource:* exchanges",
+      "product:cold": "energy: in the energy closure",
+      "product:heat-rejected": "energy: in the energy closure"
+    },
+    "cutoff": {}
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "authors": [],
+  "basis": null,
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WATER",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "hydrogen",
+        "grade": "gaseous-30bar",
+        "inventory_key": "product:H2",
+        "role": "main-product"
+      },
+      {
+        "chemical": "oxygen",
+        "grade": null,
+        "inventory_key": "emission:O2",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "",
+  "design_basis": null,
+  "engineering": {
+    "description": "Synthetic test plant without drawings.",
+    "name": "Fixture route electrolysis",
+    "requires": null,
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "water",
+      "electricity"
+    ],
+    "product_classes": [
+      "industrial-gases"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "electrolysis"
+    ]
+  },
+  "families": [
+    "electrolysis",
+    "hydrogen"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "route-electrolysis",
+  "issues": null,
+  "keywords": [],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "IPCC 2021 GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "electricity",
+        "category": "climate-change",
+        "impact": 11.0,
+        "key": "feed:POWER",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [
+      {
+        "attribution": "Synthetic test data of the process-library route fixture.",
+        "id": "fixture-grid",
+        "licence": "CC-BY-4.0",
+        "provider": "process-library test fixture",
+        "publication": "public",
+        "title": "Fixture grid factor (synthetic)",
+        "url": "",
+        "version": "1"
+      }
+    ],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "hydrogen",
+      "grade": "gaseous-30bar",
+      "label": "1 t hydrogen, gaseous, 30 bar",
+      "product": "H2",
+      "product_name": "Hydrogen, gaseous, 30 bar",
+      "product_title": "Hydrogen",
+      "unit": "t"
+    },
+    "goal": "Fixture footprint of a hydrogen route.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:WATER",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 9.0,
+        "title": "Water",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 55.0,
+        "title": "Power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:H2",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "Hydrogen",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 8.0,
+        "title": "Oxygen vented",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "screening",
+      "gaps": 0,
+      "label": "screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/results.csv",
+      "lca/uncertainty.csv"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 11.0
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [],
+  "repository": null,
+  "representations": [
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Synthetic hydrogen route with an LCI dataset and a published screening footprint; not engineering data.",
+  "title": "Fixture route: water electrolysis",
+  "validation": {
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

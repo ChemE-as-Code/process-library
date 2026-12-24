@@ -1,0 +1,430 @@
+# Open background activities of the waste treatment entries of lci/mappings.yaml (ADR 0052,
+# ADR 0054, #309, #1755): flaring through the library's flare utility, thermal treatment without
+# energy recovery at a level of the waste's fossil carbon (incineration-cNN, thermal-oxidation-cNN)
+# and hazardous-waste landfill. Own work (CC BY 4.0) from stated assumptions, the IUPAC atomic
+# weights and the library's own datasets and open activities; no value comes from a licensed
+# database. Every support fuel, power and binder figure is ASSUMED, with its basis in its source
+# text. Climate change only: the waste's carbon is counted as fossil CO2; flue-gas cleaning
+# reagents, residues, N2O and CO of the combustion and infrastructure are not counted.
+#
+# The levels without fossil carbon (incineration-c00, thermal-oxidation-c00) are unit proxies of
+# lci/mappings.yaml, not activities here: their burden is the support fuel and power only, which
+# both builds resolve through their inputs.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: flare-gas-m3
+    name: "flaring of a methane-rich waste gas, per m3 as methane at 0 degC (open background, from utility-flare)"
+    reference_product: "waste gas, burned in flare"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - dataset: {path: processes/utility-flare/lca/datasets/flare-methane-per-kg.yaml, product: "product:flare-gas"}
+        amount: 0.7175
+        source: "0.7175 kg/m3, the density of methane at 0 degC and 1.01325 bar (chemicals/chemicals.yaml, NIST SRD 69): the Atlas product counts the kg of gas flared, as methane"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "ChemE-as-Code process library, processes/utility-flare (own work, concept-stage flare model, unreviewed)"
+          licence: CC-BY-4.0
+      reference_year: 2026
+      geography: "world (GLO), a generic elevated flare burning methane-rich gas"
+      notes: >-
+        A gas of another composition (acetylene, propylene, ethylamines) is counted as the same mass of
+        methane: its CO2 per kg is within about 15 % of methane's for a hydrocarbon-rich gas, and wrong
+        for a hydrogen- or inert-rich one, which goes to thermal-oxidation-cNN instead (ADR 0054).
+    source: >-
+      Flaring of 1 m3 of methane-rich waste gas as the utility-flare dataset counts it per kg,
+      converted to the entry's cubic meter. A treatment service: the consumer's positive amount is the
+      service bought, so the flare's burden (combustion CO2, unburnt methane, pilot gas) is added.
+
+  - id: hazardous-waste-landfill
+    name: "hazardous waste, landfill with stabilisation, per kg (open, DESNZ 2026 and ASSUMED binder)"
+    reference_product: "hazardous waste, for landfill"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: inert-waste-landfill
+        amount: 1.0
+        source: "the operation of the landfill and the transport to it, as for inert waste (DESNZ 2026 disposal factor of construction aggregates, lci/open/fuels-waste.yaml), ASSUMED the same for a hazardous-waste cell"
+      - dataset: {path: processes/cement-clinker-1/lca/dataset.yaml, product: "product:CLK"}
+        amount: 0.1
+        source: "ASSUMED 0.1 kg of cement clinker per kg of waste as the hydraulic binder of its stabilisation before landfill (a cement-based solidification of a soluble or reactive residue); grinding and gypsum not counted"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): the inert-waste landfill of lci/open/fuels-waste.yaml (DESNZ 2026, OGL v3.0) plus a binder from processes/cement-clinker-1; the binder dose ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic hazardous-waste landfill with cement stabilisation, a screening estimate"
+      notes: >-
+        Climate change only. Leachate collection and treatment, the liner and cap, the long-term
+        emissions of the waste and underground storage in a salt mine are not counted. A waste that
+        needs no stabilisation is overstated by the binder (about 0.09 kg CO2 per kg).
+    source: >-
+      Landfill of a hazardous or soluble solid waste per kg, stabilised with a cement binder (ADR 0054).
+      A treatment service: the consumer's positive amount is the service bought, so the burden is added.
+
+  - id: incineration-c15
+    name: "incineration without energy recovery, waste with 15 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 15 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 1.5
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.5496
+        source: "the waste's fossil carbon, 0.15 kg C per kg, burnt completely to CO2: 0.15 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 15 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: incineration-c30
+    name: "incineration without energy recovery, waste with 30 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 30 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.5
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 1.0992
+        source: "the waste's fossil carbon, 0.30 kg C per kg, burnt completely to CO2: 0.30 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 30 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: incineration-c45
+    name: "incineration without energy recovery, waste with 45 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 45 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.2
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 1.6488
+        source: "the waste's fossil carbon, 0.45 kg C per kg, burnt completely to CO2: 0.45 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 45 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: incineration-c60
+    name: "incineration without energy recovery, waste with 60 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 60 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.2
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 2.1984
+        source: "the waste's fossil carbon, 0.60 kg C per kg, burnt completely to CO2: 0.60 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 60 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: incineration-c75
+    name: "incineration without energy recovery, waste with 75 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 75 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.2
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 2.748
+        source: "the waste's fossil carbon, 0.75 kg C per kg, burnt completely to CO2: 0.75 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 75 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: incineration-c90
+    name: "incineration without energy recovery, waste with 90 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "hazardous waste, 90 wt% fossil carbon, for incineration"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.2
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 2.0 for a waste without carbon, 1.5 for an aqueous waste (15 wt% C), 0.5 at 30 wt% C, 0.2 for a waste that burns by itself (45 wt% C and more)"
+      - use: electricity
+        amount: 0.1
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 3.2977
+        source: "the waste's fossil carbon, 0.90 kg C per kg, burnt completely to CO2: 0.90 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic incineration without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Incineration without energy recovery per kg of a liquid, sludge or solid waste with 90 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: thermal-oxidation-c15
+    name: "thermal oxidation without energy recovery, waste with 15 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "vent gas, 15 wt% fossil carbon, for thermal oxidation"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.3
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 0.3 for a lean vent (up to 15 wt% C) heated to about 850 degC with two thirds of the heat recovered, 0.1 for a vent that burns largely by itself"
+      - use: electricity
+        amount: 0.02
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.5496
+        source: "the waste's fossil carbon, 0.15 kg C per kg, burnt completely to CO2: 0.15 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic thermal oxidation without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Thermal oxidation without energy recovery per kg of a vent gas with 15 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: thermal-oxidation-c30
+    name: "thermal oxidation without energy recovery, waste with 30 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "vent gas, 30 wt% fossil carbon, for thermal oxidation"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.1
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 0.3 for a lean vent (up to 15 wt% C) heated to about 850 degC with two thirds of the heat recovered, 0.1 for a vent that burns largely by itself"
+      - use: electricity
+        amount: 0.02
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 1.0992
+        source: "the waste's fossil carbon, 0.30 kg C per kg, burnt completely to CO2: 0.30 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic thermal oxidation without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Thermal oxidation without energy recovery per kg of a vent gas with 30 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: thermal-oxidation-c45
+    name: "thermal oxidation without energy recovery, waste with 45 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "vent gas, 45 wt% fossil carbon, for thermal oxidation"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.1
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 0.3 for a lean vent (up to 15 wt% C) heated to about 850 degC with two thirds of the heat recovered, 0.1 for a vent that burns largely by itself"
+      - use: electricity
+        amount: 0.02
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 1.6488
+        source: "the waste's fossil carbon, 0.45 kg C per kg, burnt completely to CO2: 0.45 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic thermal oxidation without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Thermal oxidation without energy recovery per kg of a vent gas with 45 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: thermal-oxidation-c60
+    name: "thermal oxidation without energy recovery, waste with 60 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "vent gas, 60 wt% fossil carbon, for thermal oxidation"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.1
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 0.3 for a lean vent (up to 15 wt% C) heated to about 850 degC with two thirds of the heat recovered, 0.1 for a vent that burns largely by itself"
+      - use: electricity
+        amount: 0.02
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 2.1984
+        source: "the waste's fossil carbon, 0.60 kg C per kg, burnt completely to CO2: 0.60 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic thermal oxidation without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Thermal oxidation without energy recovery per kg of a vent gas with 60 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.
+  - id: thermal-oxidation-c75
+    name: "thermal oxidation without energy recovery, waste with 75 wt% fossil carbon, per kg (open, ASSUMED)"
+    reference_product: "vent gas, 75 wt% fossil carbon, for thermal oxidation"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: heat-natural-gas-furnace
+        amount: 0.1
+        source: "ASSUMED support fuel, MJ of heat per kg treated: 0.3 for a lean vent (up to 15 wt% C) heated to about 850 degC with two thirds of the heat recovered, 0.1 for a vent that burns largely by itself"
+      - use: electricity
+        amount: 0.02
+        source: "ASSUMED fans, pumps and flue-gas cleaning, kWh per kg treated"
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 2.748
+        source: "the waste's fossil carbon, 0.75 kg C per kg, burnt completely to CO2: 0.75 x 44.009 / 12.011 (IUPAC 2021 abridged atomic weights)"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate (ADR 0054): carbon balance of the waste at the level's carbon content; support fuel and power ASSUMED"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions and the IUPAC atomic weights; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "global; a generic thermal oxidation without energy recovery, a screening estimate"
+      notes: >-
+        Climate change only. The level stands for every waste whose carbon is within 7.5 wt% of it,
+        so its CO2 is within about 0.27 kg per kg of the waste's own. Not counted: flue-gas cleaning
+        reagents, residues to landfill, N2O and CO of the combustion, infrastructure. Carbon is taken
+        as fossil.
+    source: >-
+      Thermal oxidation without energy recovery per kg of a vent gas with 75 wt% fossil
+      carbon (ADR 0054). A treatment service: the consumer's positive amount is the service bought,
+      so the treatment's burden and the waste's CO2 are added to the consumer.

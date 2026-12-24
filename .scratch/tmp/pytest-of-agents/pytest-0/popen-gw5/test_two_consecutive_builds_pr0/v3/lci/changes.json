@@ -1,0 +1,148 @@
+{
+  "activities": {
+    "added": [],
+    "changed": {},
+    "removed": []
+  },
+  "datasets": [
+    {
+      "allocation_changed": false,
+      "content_changed": false,
+      "dataset": "fixture-ammonia-hb",
+      "impacts": {
+        "fixture-ammonia:fixture-ammonia-hb:product:ammonia": {
+          "atlas_upstream": [
+            "fixture-electrolysis:fixture-electrolysis:product:H2",
+            "market:hydrogen:GLO"
+          ],
+          "excluded": {
+            "background_inputs": [
+              "market for electricity, medium voltage | electricity, medium voltage | DE",
+              "market for nitrogen, liquid | nitrogen, liquid | RER",
+              "market for steel, low-alloyed, hot rolled | steel, low-alloyed, hot rolled | GLO",
+              "market for water, deionised | water, deionised | RoW",
+              "treatment of wastewater, average, wastewater treatment | wastewater, average | RoW"
+            ],
+            "uncharacterised_flows": [
+              "Hydrogen (air): not in core's elementary-flow crosswalk"
+            ]
+          },
+          "ipcc2021-gwp100": {
+            "current": 0.0,
+            "delta": 0.0,
+            "previous": 0.0,
+            "relative_change": 0.0
+          },
+          "reference_product": "Ammonia",
+          "unit": "kilogram"
+        }
+      },
+      "process": "fixture-ammonia",
+      "status": "unchanged",
+      "version": [
+        "0.1.0",
+        "0.1.0"
+      ],
+      "version_not_raised": false
+    },
+    {
+      "allocation_changed": false,
+      "content_changed": false,
+      "dataset": "fixture-electrolysis",
+      "impacts": {
+        "fixture-electrolysis:fixture-electrolysis:product:H2": {
+          "excluded": {
+            "background_inputs": [
+              "market for electricity, medium voltage | electricity, medium voltage | DE",
+              "market for nitrogen, liquid | nitrogen, liquid | RER",
+              "market for steel, low-alloyed, hot rolled | steel, low-alloyed, hot rolled | GLO",
+              "market for water, deionised | water, deionised | RoW",
+              "treatment of wastewater, average, wastewater treatment | wastewater, average | RoW"
+            ],
+            "uncharacterised_flows": [
+              "Hydrogen (air): not in core's elementary-flow crosswalk"
+            ]
+          },
+          "ipcc2021-gwp100": {
+            "current": 0.0,
+            "delta": 0.0,
+            "previous": 0.0,
+            "relative_change": 0.0
+          },
+          "reference_product": "Hydrogen at 30 bar",
+          "unit": "kilogram"
+        },
+        "fixture-electrolysis:fixture-electrolysis:product:O2": {
+          "excluded": {
+            "background_inputs": [
+              "market for electricity, medium voltage | electricity, medium voltage | DE",
+              "market for nitrogen, liquid | nitrogen, liquid | RER",
+              "market for steel, low-alloyed, hot rolled | steel, low-alloyed, hot rolled | GLO",
+              "market for water, deionised | water, deionised | RoW",
+              "treatment of wastewater, average, wastewater treatment | wastewater, average | RoW"
+            ],
+            "uncharacterised_flows": [
+              "Hydrogen (air): not in core's elementary-flow crosswalk"
+            ]
+          },
+          "ipcc2021-gwp100": {
+            "current": 0.0,
+            "delta": 0.0,
+            "previous": 0.0,
+            "relative_change": 0.0
+          },
+          "reference_product": "Oxygen vented or sold",
+          "unit": "kilogram"
+        }
+      },
+      "process": "fixture-electrolysis",
+      "status": "unchanged",
+      "version": [
+        "0.1.0",
+        "0.1.0"
+      ],
+      "version_not_raised": false
+    }
+  ],
+  "from": {
+    "database": "cheme-as-code-atlas-0.2.0",
+    "library_commit": "two",
+    "methodology_version": "1.1.0",
+    "system_model": "cutoff",
+    "version": "0.2.0"
+  },
+  "impact": {
+    "background": {
+      "excluded": [
+        "every input linked to a background activity (electricity, fuels, materials, construction, transport, waste treatment, ...): its supply chain contributes 0",
+        "the background inputs of the proxies (proxy:*); an estimate proxy's library products (ADR 0039) are followed",
+        "exchanges the build leaves out (cut-off exclusions, free inputs, pass-through emissions; datapackage.json system_model.excluded and the activity comments)",
+        "elementary flows that are not characterised (listed per activity: not in core's crosswalk, or an origin the method does not characterise)"
+      ],
+      "id": "none-atlas-foreground-only",
+      "label": "No background database: Atlas foreground only (direct emissions of each activity and of the Atlas activities it links to, prefer_atlas)"
+    },
+    "categories": [
+      {
+        "factors": "cheme-as-code 1.17.0, chemeascode/domains/assessment/lca/data/methods.yaml",
+        "id": "ipcc2021-gwp100",
+        "method": "IPCC 2021 (AR6)",
+        "source": "IPCC, 2021: Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report, Chapter 7 (Forster et al.), Table 7.15 and 7.SM.7: global warming potentials, including climate-carbon feedbacks; non-fossil methane excludes the CO2 of its oxidation. Biogenic CO2 is 0 by the carbon-neutrality convention of most LCA methods.",
+        "title": "Climate change, GWP100 (IPCC 2021)",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "functional_unit": "1 unit of each activity's reference product (production amount 1, after allocation), as in the workbook",
+    "note": "A screening reference for comparing releases, not an LCA result: without a background the values are the Atlas foreground's direct emissions only. Link the database to a licensed background for full impacts.",
+    "status": "computed"
+  },
+  "markets": [],
+  "schema": "cheme-as-code/lci-changes/v2",
+  "to": {
+    "database": "cheme-as-code-atlas-0.2.1",
+    "library_commit": "two",
+    "methodology_version": "1.1.0",
+    "system_model": "cutoff",
+    "version": "0.2.1"
+  }
+}

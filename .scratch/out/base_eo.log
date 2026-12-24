@@ -1,0 +1,24 @@
+....F...                                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_specific_consumptions_stated_and_inside_the_bref _____________
+
+    def test_specific_consumptions_stated_and_inside_the_bref() -> None:
+        product = _flow("S32")
+        ethylene, oxygen = _flow("S1") / product, _flow("S5") / product
+        co2 = _kmol("S19")["CO2"] * MW["CO2"] / product
+        assert (round(ethylene, 3), round(oxygen, 3), round(co2, 3)) == (0.770, 0.761, 0.352)
+        assert 0.70 <= ethylene <= 0.85 and 0.60 <= oxygen <= 1.10 and 0.22 <= co2 <= 0.86
+        power = sum(_duty(p) for p in ("P1", "P2", "P3", "P4", "P5", "P6")) / product
+        cw = sum(_duty(q) for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15")) / product
+        mps = _duty("Q5") / product
+        # MP steam and cooling water with the EO stripper's reflux (DESIGN.md D-015, #1894)
+>       assert (round(power, 3), round(cw, 2), round(mps, 3)) == (0.212, 3.00, 0.395)
+E       assert (0.211, 2.96, 0.441) == (0.212, 3.0, 0.395)
+E         
+E         At index 0 diff: 0.211 != 0.212
+E         Use -v to get more diff
+
+tests/test_ethylene_oxide_1.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ethylene_oxide_1.py::test_specific_consumptions_stated_and_inside_the_bref
+1 failed, 7 passed in 8.94s

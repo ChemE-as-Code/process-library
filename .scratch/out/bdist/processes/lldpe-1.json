@@ -1,0 +1,796 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "300 kt/a of LLDPE pellets (37.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic site next to an ethylene cracker, with a nitrogen supply, cooling water and a flare system, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "linear-low-density-polyethylene-by-gas-phase-fluidised-bed-polymerisation-with-1-hexene-condensed-mode-300-kt-a",
+      "expression": "feed:POWER / product:PE",
+      "family": "polyolefins",
+      "kpi": "lldpe-specific-electricity",
+      "per": "product:PE",
+      "reason": "248 kWh/t, 31 % below the eco-profile's 362 kWh/t: the flowsheet counts the process drives (the extruder line 139 kWh/t from the polymer's enthalpy rise, the cycle gas compressor 91 kWh/t from DWSIM); the site utilities' own power, chilled water beyond the vent recovery, buildings and grade changes are left out (lldpe-1 DESIGN.md D-008).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU28, Norway and Switzerland",
+          "technology": "LLDPE plants, 2011 data collection",
+          "year": 2011
+        },
+        "id": "plasticseurope-2026-lldpe-electricity",
+        "note": "One value, 0.362 kWh/kg, the LLDPE column of the eco-profile's inventory table; recorded as a zero-width range and not widened.",
+        "range": [
+          362,
+          362
+        ],
+        "source": {
+          "accessed": "2026-12-13",
+          "citation": "Plastics Europe (2026) Eco-profile of Polyolefins: HDPE, LDPE, LLDPE, PP. January 2026, LCA practitioner ifeu Heidelberg",
+          "kind": "other",
+          "locator": "Table 5 (LLDPE column)",
+          "url": "https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per t of LLDPE",
+      "unit": "kWh/t",
+      "value": 247.74357577
+    },
+    {
+      "dataset": "linear-low-density-polyethylene-by-gas-phase-fluidised-bed-polymerisation-with-1-hexene-condensed-mode-300-kt-a",
+      "expression": "(feed:ETH + feed:C6E) / product:PE",
+      "family": "polyolefins",
+      "kpi": "lldpe-specific-monomer",
+      "per": "product:PE",
+      "reason": "1010 kg/t, 0.5 % below the top-half average and the BAT-associated level (both 1015 kg/t): the flowsheet loses only the vent recovery's off-gas to the flare (about 1.1 t/h) and 2 kg/t of polymer waste; fugitives, off-spec product and grade transitions are not in it (lldpe-1 DESIGN.md D-003).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "LLDPE plants (8 reporting, average age 10 years, average capacity 200 kt/a)",
+          "year": 1999
+        },
+        "id": "bref-pol-lldpe-monomer",
+        "note": "From the average of the top 50 % of plants to the average of the 4th quartile; the European average is 1026 kg/t. That the figure includes the comonomer is our reading of \"monomer consumption\".",
+        "range": [
+          1015,
+          1043
+        ],
+        "source": {
+          "accessed": "2026-12-13",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007",
+          "kind": "bref",
+          "locator": "Section 3.3.4, Table 3.13, p. 65",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Monomer (ethylene and comonomer) consumption per t of LLDPE",
+      "unit": "kg/t",
+      "value": 1009.874693
+    },
+    {
+      "dataset": "linear-low-density-polyethylene-by-gas-phase-fluidised-bed-polymerisation-with-1-hexene-condensed-mode-300-kt-a",
+      "expression": "(emission:C2H4 + emission:C2H6 + emission:C6H12 + emission:IC5) / product:PE",
+      "family": "polyolefins",
+      "kpi": "lldpe-voc-air",
+      "per": "product:PE",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "LLDPE plants (8 reporting)",
+          "year": 1999
+        },
+        "id": "bref-pol-lldpe-voc",
+        "note": "Converted from 180 to 1580 g/t as printed in Table 3.13. The source's VOC includes all hydrocarbons and other organics, fugitives included; the BAT-associated level for new installations is 200 to 500 g/t (Table 13.5).",
+        "range": [
+          0.18,
+          1.58
+        ],
+        "source": {
+          "accessed": "2026-12-13",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007",
+          "kind": "bref",
+          "locator": "Section 3.3.4, Table 3.13, p. 65",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Hydrocarbons to air (VOC, point sources and fugitives) per t of LLDPE",
+      "unit": "kg/t",
+      "value": 0.847326406166
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "feed:ETH",
+        "note": "0.949 kg/kg, polymer grade (99.95 mol%); linked to ethylene-1 (lca/mappings.yaml)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "1-hexene",
+        "grade": null,
+        "inventory_key": "feed:C6E",
+        "note": "Comonomer, 60.9 g/kg for 6 wt% hexene units in the polymer; linked to linear-alpha-olefins-1 (product C6)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2F",
+        "note": "Chain-transfer agent, 0.15 g/kg to hold 3.6 mol% in the cycle gas (the Plastics Europe eco-profile gives 0.22 g/kg for LLDPE); the shared hydrogen background",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "isopentane",
+        "grade": null,
+        "inventory_key": "feed:IC5F",
+        "note": "Induced condensing agent make-up, 1.3 g/kg (its losses with the purge, the silo air and the flare); no library producer, counted as isobutane (a stated proxy)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "feed:N2F",
+        "note": "Cycle gas make-up 7.6 g/kg and purge bin 12.0 g/kg once through (ASSUMED); linked to asu-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DMW",
+        "note": "Demineralised pellet water make-up, 0.10 kg/kg (ASSUMED); linked to demineralised-water-1",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Silo degassing air and the air the flare flame draws, 0.45 kg/kg, free",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "polyethylene",
+        "grade": null,
+        "inventory_key": "product:PE",
+        "note": "LLDPE pellets, film grade, 6 wt% hexene units, Mn about 32 000 g/mol, 37.5 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "0.10 kg/kg pellet water blowdown",
+        "role": "waste"
+      },
+      {
+        "chemical": "polyethylene",
+        "grade": null,
+        "inventory_key": "product:PWASTE",
+        "note": "2.0 g/kg polymer lumps, purges and fines to incineration (ASSUMED)",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "26 g/kg fossil CO2 from the flare (the vent recovery's off-gas)",
+        "role": "emission"
+      },
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "emission:C2H4",
+        "note": "0.12 g/kg unburnt in the flare (2 % slip, ASSUMED)",
+        "role": "emission"
+      },
+      {
+        "chemical": "1-hexene",
+        "grade": null,
+        "inventory_key": "emission:C6H12",
+        "note": "0.49 g/kg from the silo air and the flare",
+        "role": "emission"
+      },
+      {
+        "chemical": "isopentane",
+        "grade": null,
+        "inventory_key": "emission:IC5",
+        "note": "0.2 g/kg from the silo air and the flare",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.248 kWh/kg: extruder line 0.140, cycle gas compressor 0.090, silos 0.011, the rest 0.007",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "1.2 kWh/kg removed: cycle gas cooler 1.06, pellet water 0.13, recovery intercoolers 0.013",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:CHL",
+        "note": "Chilled glycol of the vent recovery chiller, 0.0015 kWh/kg; its compressor power is in the electricity",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Polymer-grade ethylene from ethylene-1 is compressed to 2000 kPa(a) into the cycle gas of a\nfluidised bed at 358 K (POL BREF Table 3.7: 80-105 degC, 0.7-2 MPa) with a supported titanium\ncatalyst and triethylaluminium. The cycle gas (36 mol% ethylene, 39 mol% nitrogen, 14 mol%\nisopentane, 5 mol% ethane, 3.6 mol% hydrogen, 2 mol% 1-hexene) passes the bed with about 10 %\nof its ethylene polymerised per pass; 1-hexene from linear-alpha-olefins-1 builds in as butyl\nbranches (6 wt% of the polymer, ASSUMED from the eco-profile's ethylene input) and hydrogen\nends the chains (Mn about 32 000 g/mol). The 38 MW of polymerisation heat leaves with the cycle\ngas, which is compressed and cooled to 318 K below its dew point (condensed mode, US 4,543,399 A,\nUS 5,352,749 A): 17 wt% of it condenses and returns with the gas to the bed, where it evaporates.\nThe powder leaves with a little cycle gas to a degassing vessel at 150 kPa(a) and a nitrogen\npurge bin; the degassing gas is compressed in three intercooled stages, its hexene and\nisopentane condensed and returned, and a small purge of the cycle gas (0.08 %, to hold ethane and\nnitrogen) joins the purge-bin gas in a vent recovery with a glycol chiller (278 K); the off-gas\nburns in a flare. The powder is melted, cut under water and degassed with air in the silos.\n\nThe polymer is carried per structural unit (ethylene and 1-hexene units) with one chain-end\nhydrogen per chain, so Mn and the degree of polymerisation follow from the units over the chain\nends (DESIGN.md D-005). The material balance is solved by cheme-as-code (core ADRs 0060, 0070):\nthe bed and the flare are conversion steps, the separations component splits; six design\nspecifications set the ethylene for 300 kt/a, the 1-hexene for the polymer's hexene content, the\nisopentane, hydrogen and nitrogen make-up for the cycle gas composition and the flare air, with\none tear (the reactor feed). The cycle gas loop, the recovery and the vent recovery (compressors,\ncooler, condensers, chiller, pumps) are simulated in DWSIM with Peng-Robinson, the bed's heat\nbalance closed on Peng-Robinson enthalpies by a balance script; the polymer, a solid, is outside\nthe simulator (D-012). Per kg of pellets: 0.949 kg ethylene, 60.9 g 1-hexene (1010 kg of\nmonomers per t, the POL BREF's BAT level for LLDPE is 1015), 0.15 g hydrogen, 1.3 g isopentane,\n19.5 g nitrogen, 0.10 kg demineralised water, 0.248 kWh electricity (0.140 kWh the extruder\nline, 0.090 kWh the cycle gas compressor), 1.2 kWh to cooling water; 26 g fossil CO2 from the\nflare, 0.5 g hydrocarbons to air from the silos, 2 g polymer waste and 0.10 kg of wastewater.\nSee DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "One fluidised bed at 358 K and 2000 kPa(a) (POL BREF Table 3.7: 80-105 degC, 0.7-2 MPa), 10 % of the ethylene polymerised per pass, the cycle gas flow set by the bed's heat balance on Peng-Robinson enthalpies (D-004).",
+      "Condensed mode: cycle gas with 14 mol% isopentane cooled to 318 K below its dew point, 17 wt% liquid, inside the 15 to 50 wt% of US 5,352,749 A (D-004).",
+      "1-hexene converted 3.9 % per pass and hydrogen taken up 0.1 % per pass by chain transfer, every chain ended by hydrogen (Mn about 32 000 g/mol); ethylene hydrogenation 0.005 %: all ASSUMED (D-005).",
+      "Degassing vessel, purge bin, extruder and silos are component splits with ASSUMED shares (D-006); the condensers and separators are solved in DWSIM and their splits copied (D-012).",
+      "The flare burns 98 % of the hydrocarbons and hydrogen (ASSUMED) (D-007).",
+      "Polymer solid heat capacity 2.3 kJ/(kg K), melt 2.6 kJ/(kg K), heat of fusion 117 kJ/kg (ASSUMED, 40 % crystallinity); the extruder's motor energy from the polymer's enthalpy rise (D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Linear low-density polyethylene by gas-phase copolymerisation of ethylene with 1-hexene in a fluidised bed, condensed-mode cycle gas with isopentane: Ziegler-Natta catalyst, hydrogen for the molecular weight, degassing vessel and nitrogen purge bin, recovery gas compressor, vent recovery with a chiller, flare, extrusion and underwater pelletising, degassing silos; continuous, 300 kt/a, concept stage (issue ChemE-as-Code/process-library#1514)",
+    "name": "Linear low-density polyethylene (gas-phase fluidised bed)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "polymers"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "polymerisation",
+      "compression",
+      "condensation",
+      "flash",
+      "extrusion",
+      "pelletizing"
+    ]
+  },
+  "families": [
+    "polyolefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "lldpe-1",
+  "issues": null,
+  "keywords": [
+    "polyethylene",
+    "LLDPE",
+    "linear low-density polyethylene",
+    "polyolefin",
+    "gas phase",
+    "fluidised bed",
+    "condensed mode",
+    "induced condensing agent",
+    "isopentane",
+    "Ziegler-Natta",
+    "triethylaluminium",
+    "ethylene",
+    "1-hexene",
+    "comonomer",
+    "hydrogen",
+    "chain transfer",
+    "molar mass",
+    "cycle gas",
+    "degassing",
+    "purge bin",
+    "vent recovery",
+    "flare",
+    "extrusion",
+    "underwater pelletising",
+    "DWSIM",
+    "Peng-Robinson",
+    "design specification",
+    "recycle"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0261696,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "polyethylene",
+      "grade": null,
+      "label": "1 kg polyethylene",
+      "product": "PE",
+      "product_name": "Polyethylene",
+      "product_title": "LLDPE pellets to the product silos",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of linear low-density polyethylene made by gas-phase copolymerisation of ethylene with 1-hexene in a fluidised bed with a condensed-mode cycle gas (isopentane), Ziegler-Natta catalyst, with degassing, gas and condensate recovery, a flare and extrusion to pellets, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of pellets, as the foreground for a cradle-to-gate study and as the library's LLDPE producer.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ETH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.949021,
+        "title": "Polymer-grade ethylene (ethylene-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:C6E",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0608535,
+        "title": "1-Hexene (comonomer, linear-alpha-olefins-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00014752,
+        "title": "Hydrogen (chain-transfer agent)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:IC5F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00132038,
+        "title": "Isopentane (induced condensing agent make-up)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:N2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0195425,
+        "title": "Nitrogen (cycle gas make-up, purge bin)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0996472,
+        "title": "Demineralised water, pellet water make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.423749,
+        "title": "Air (silo degassing, flare)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.247744,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:PE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "LLDPE pellets to the product silos",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0996472,
+        "title": "Pellet water blowdown to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PWASTE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00200401,
+        "title": "Polymer waste (lumps, purges, fines) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:SVENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.19997,
+        "title": "Silo and pellet dryer air to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.252658,
+        "title": "Flare flue gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.20551,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CHL",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00154758,
+        "title": "Chilled glycol return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000124384,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.02667e-05,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C6H12",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000493752,
+        "title": "C6H12 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0261696,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.00502e-06,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.012025,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HEND",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HEND to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:IC5",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000208923,
+        "title": "IC5 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.344596,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0689882,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PEU",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.1e-05,
+        "title": "PEU to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PHU",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PHU to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:zn-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00290001,
+        "title": "Ziegler-Natta catalyst (titanium on a magnesium chloride and silica support)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:teal",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000200001,
+        "title": "Cocatalyst triethylaluminium (in hydrocarbon solution)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:additives",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0015,
+        "title": "Stabilisers and acid scavenger (phenolic and phosphite antioxidants, calcium stearate) dosed at the extruder",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 16,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.02617
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007: section 3.2.1.2 (LLDPE processes), section 3.2.3.2 (gas phase HDPE process), section 3.2.4.3 (Table 3.7, technical parameters of LLDPE), section 3.3.4 (Table 3.13, LLDPE plant data), section 13.2 (Table 13.5, BAT-AELs for LLDPE)",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"
+    },
+    {
+      "title": "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg: Table 2 (technologies), Table 4 (wastes), Table 5 (LLDPE polymerisation data of 2011 and 2019), p. 6 (comonomer, density, crystallinity)",
+      "url": "https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip"
+    },
+    {
+      "title": "US 4,543,399 A (1985) Fluidized bed reaction systems: condensed mode, the recycle gas cooled below its dew point, the liquid up to about 20 wt% of the recycle stream, isopentane as the condensable inert, bed temperature 75 to 95 degC for ethylene copolymers of 0.91 to 0.95 g/cm3",
+      "url": "https://patents.google.com/patent/US4543399A/en"
+    },
+    {
+      "title": "US 5,352,749 A (1994) Process for polymerizing monomers in fluidized beds: condensed mode with 15 to 50 wt% liquid in the recycle stream, isopentane 3 to 20 mol% for film grade, hexene/ethylene mole ratio 0.05 to 0.20 (preferred)",
+      "url": "https://patents.google.com/patent/US5352749A/en"
+    },
+    {
+      "title": "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA (polyethylene electricity and steam; benchmark reference only)",
+      "url": "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"
+    },
+    {
+      "title": "Wikipedia: Polyethylene (heat of polymerisation after Ostrovskii et al. 1969; heat capacity), accessed 2026-12-03",
+      "url": "https://en.wikipedia.org/wiki/Polyethylene"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas and liquid heat capacities, heats of vaporization and vapour pressures; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/lldpe-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Ethylene and 1-hexene copolymerised in a gas-phase fluidised bed with a condensed-mode cycle gas (isopentane), degassing, recovery, flare and extrusion to pellets. Concept stage after the POL BREF; the cycle gas loop is simulated in DWSIM; preliminary LCI.",
+  "title": "Linear low-density polyethylene by gas-phase fluidised-bed copolymerisation with 1-hexene (300 kt/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme process streams). cheme process propagate solves the feeds and the recycles with six design specifications (300 kt/a of pellets; 6 wt% hexene units in the polymer, ASSUMED from the eco-profile's ethylene input; 14 mol% isopentane, 3.6 mol% hydrogen and 39.4 mol% nitrogen in the cycle gas, ASSUMED; 8 mol% O2 in the flare's flue gas, ASSUMED), the conversion steps R101 (fluidised bed: 10 % of the ethylene per pass, ASSUMED from the cycle gas flow of the heat balance; 1-hexene, chain transfer and ethylene hydrogenation ASSUMED) and R401 (flare, 98 % combustion efficiency ASSUMED), and the polymer sections' splits with ASSUMED shares. cheme process simulate (DWSIM 9.0.5, Peng-Robinson) solves the cycle gas compressors, the cooler and its gas-liquid separator, the recovery compressors, condensers, chiller and pumps; the separators' splits in the flowsheet are copied from it. The polymer is outside the simulator; scripts/balance.py closes the bed's heat balance (residual below 1 % of the heat), the extruder, the chiller power and the flare temperature. Peng-Robinson is not qualified here for hydrogen and nitrogen with the C5 and C6 hydrocarbons (kij from DWSIM's database). Preliminary gate-to-gate LCI with the ethylene, 1-hexene, nitrogen and pellet water linked to their library producers; isopentane is counted as isobutane (a stated proxy). cheme maturity reaches no level (assumed conversions and splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.17.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

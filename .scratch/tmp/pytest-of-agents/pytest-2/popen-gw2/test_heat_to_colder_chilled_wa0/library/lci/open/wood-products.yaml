@@ -1,0 +1,290 @@
+# Open screening activities for forestry and wood products (#1811 batch 9, ADR 0063). Hand-written, climate change only (#1791). Roundwood diesel from a single Swedish survey figure; panels from the EU Wood-based Panels BREF site-level energy per m3 (2016); sawnwood and plywood ASSUMED. Biogenic carbon is not counted; no land-use change (#1816).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: wood-roundwood-industrial
+  name: industrial roundwood, felled and forwarded to the roadside and hauled 100 km, per kg fresh wood (open screening)
+  reference_product: roundwood, industrial, delivered to mill
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: diesel
+    amount: 0.001577
+    source: 'Harvester and forwarder: 1.7 L diesel per m3 (Skogforsk 2006 survey) x 0.835 kg/L (ASSUMED density) / 900 kg
+      fresh wood per m3 (ASSUMED green density) = 0.001577 kg per kg'
+  - use: lorry
+    amount: 0.1
+    source: ASSUMED 100 km haul of 1 kg = 0.001 t x 100 km = 0.1 tkm
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005026
+    source: Diesel burned 0.001577 kg per kg x 43.0 MJ/kg x 74.1 g CO2/MJ (IPCC 2006 defaults, from memory) = 0.005026 kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Skogforsk (Sweden): survey of machine owners 2006, harvesters and forwarders together use about 1.7 litres
+        of diesel per m3 of harvested wood (single figure as a fact; found by web search on 2026-12-13, the report PDF was
+        not opened, so the figure is carried as reported by the search summary)'
+      licence: cited-facts
+      terms: A single reported figure used as a fact with its source named; no table is copied. Not re-read in the original
+        report (ASSUMED-level confidence).
+      url: https://www.skogforsk.se
+    - citation: 'IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 1 Table 1.2 (gas/diesel oil:
+        net calorific value 43.0 TJ/Gg) and Table 1.4 (CO2 default 74100 kg/TJ)'
+      licence: cited-facts
+      terms: 'IPCC''s reuse terms were not readable automatically (#1758); the two single default factors are used as facts
+        and were NOT re-read in this session (the PDF refused automated access): recorded from memory, treat as ASSUMED until
+        re-read.'
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
+    - &id001
+      citation: 'Library estimate: ASSUMED yields, furnish shares, fuel mix and conversion energies named in the rows'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY 4.0
+        (ADR 0052).
+    reference_year: 2006
+    geography: Sweden (survey), used as a global Tier-0 screening value; the haul is ASSUMED
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). Combustion of the machine diesel only as CO2
+      (CH4 and N2O of off-road engines, chain saws, road building, regeneration, fertiliser and bark loss not counted). Fresh
+      wood at about 50 % moisture.
+  source: 'Wood felled and forwarded: machine diesel from a single Swedish survey figure plus ASSUMED haul. Climate change
+    only; no land use.'
+- id: sawnwood
+  name: sawnwood, softwood and hardwood, kiln-dried, per kg (open screening)
+  reference_product: sawnwood
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: wood-roundwood-industrial
+    amount: 1.9
+    source: 'ASSUMED: about 1.8 m3 log per m3 sawnwood; allocation by dry mass between sawnwood, chips and sawdust, which
+      leave at the same burden per dry kg: 1 kg sawnwood (12 % moisture) = 0.89 kg dry, x 2.0 kg fresh wood per dry kg / 0.95
+      (loss) = 1.87, rounded 1.9'
+  - use: electricity
+    amount: 0.06
+    source: ASSUMED sawing, debarking and handling 0.06 kWh per kg (about 30 kWh per m3)
+  - use: steam-boiler-biomass
+    amount: 0.28
+    source: 'ASSUMED kiln drying, about 1.25 MJ per kg of sawnwood on 0.35 kWh: 0.3500 kWh heat per kg x ASSUMED biomass share
+      0.80 (bark, residues, black liquor-type fuels) = 0.2800 kWh'
+  - use: heat-from-steam
+    amount: 0.252
+    source: 'ASSUMED kiln drying, about 1.25 MJ per kg of sawnwood on 0.35 kWh: 0.3500 kWh x 0.20 (rest from the site steam
+      market) x 3.6 = 0.2520 MJ'
+  data_quality:
+    status: screening
+    sources:
+    - *id001
+    - *id001
+    reference_year: 2024
+    geography: Global screening value; the grid follows the site
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). Planing, sawmill by-product handling and packaging
+      not counted; kiln heat ASSUMED (no open source read).
+  source: Log to kiln-dried sawnwood with ASSUMED yields and energy.
+- id: resin-urea-formaldehyde
+  name: urea-formaldehyde resin, solids basis, per kg (open screening)
+  reference_product: UF resin, 100 % solids
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: urea-formaldehyde-resin-65
+    amount: 1.538462
+    source: '1 kg of resin solids as batch 3''s urea formaldehyde resin, 65 wt% aqueous solution (urea-1''s urea and formaldehyde-1''s
+      formalin at a formaldehyde to urea molar ratio of 1.15, with its own steam and power): 1 / 0.65 = 1.538462 kg of solution;
+      built here from urea and formalin at an ASSUMED ratio of 1.1 before #1849'
+  data_quality:
+    status: screening
+    sources:
+    - *id001
+    - *id001
+    reference_year: 2024
+    geography: Global Tier-0 screening value
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). The resin is batch 3's UF solution counted by
+      its solids (lci/open/chemicals-organics-b3.yaml), so that the resin is modelled once (#1849); its water comes with it.
+      Condensation water ignored (the solids are the monomers); resin mixing and curing agents not counted.
+  source: Tier-0 resin from Atlas urea and formaldehyde, as batch 3's 65 wt% UF solution counted by its solids.
+- id: particleboard
+  name: particleboard, per kg (open screening)
+  reference_product: particleboard
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: wood-chips
+    amount: 1.71
+    source: 'ASSUMED chips of residues and roundwood at 50 % moisture: wood share 0.855 (BREF Table 3.1) x 2.0 kg wet per
+      dry kg = 1.710 kg'
+  - use: resin-urea-formaldehyde
+    amount: 0.07
+    source: Resin solids 0.07 kg per kg panel (BREF Table 3.1 range; ASSUMED UF as the resin; 7 % midpoint of 6 to 8 %)
+  - use: electricity
+    amount: 0.238462
+    source: Site-level power 0.155 MWh per m3 (midpoint of Table 3.2) / 650 kg per m3 (midpoint of Table 1.1 density) = 0.2385
+      kWh per kg
+  - use: steam-boiler-biomass
+    amount: 1.175385
+    source: 'Site-level heat 0.955 MWh per m3 / 650 kg per m3: 1.4692 kWh heat per kg x ASSUMED biomass share 0.80 (bark,
+      residues, black liquor-type fuels) = 1.1754 kWh'
+  - use: heat-from-steam
+    amount: 1.057846
+    source: 'Site-level heat 0.955 MWh per m3 / 650 kg per m3: 1.4692 kWh x 0.20 (rest from the site steam market) x 3.6 =
+      1.0578 MJ'
+  data_quality:
+    status: screening
+    sources:
+    - &id002
+      citation: 'Brinkmann T, Giner Santonja G, Schorcht F, Roudier S, Delgado Sancho L (2016), Best Available Techniques
+        (BAT) Reference Document for the Production of Wood-based Panels, JRC: Table 1.1 (densities), Table 3.1 (panel composition)
+        and Table 3.2 (site-level power and heat per m3 of finished panel)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/wood-based-panels-production
+    - *id001
+    reference_year: 2012
+    geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). Wax, additives, lamination and finishing not
+      counted. Resin is UF as the dominant resin (84 % of lines).
+  source: Panel from chips, resin and BREF site-level energy.
+- id: fibreboard-mdf
+  name: fibreboard, MDF and HDF, per kg (open screening)
+  reference_product: medium density fibreboard
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: wood-chips
+    amount: 1.64
+    source: 'ASSUMED chips of residues and roundwood at 50 % moisture: wood share 0.82 (BREF Table 3.1) x 2.0 kg wet per dry
+      kg = 1.640 kg'
+  - use: resin-urea-formaldehyde
+    amount: 0.1
+    source: Resin solids 0.1 kg per kg panel (BREF Table 3.1 range; ASSUMED UF as the resin; 10 % of Table 3.1)
+  - use: electricity
+    amount: 0.673333
+    source: Site-level power 0.505 MWh per m3 (midpoint of Table 3.2) / 750 kg per m3 (midpoint of Table 1.1 density) = 0.6733
+      kWh per kg
+  - use: steam-boiler-biomass
+    amount: 1.706667
+    source: 'Site-level heat 1.6 MWh per m3 / 750 kg per m3: 2.1333 kWh heat per kg x ASSUMED biomass share 0.80 (bark, residues,
+      black liquor-type fuels) = 1.7067 kWh'
+  - use: heat-from-steam
+    amount: 1.536
+    source: 'Site-level heat 1.6 MWh per m3 / 750 kg per m3: 2.1333 kWh x 0.20 (rest from the site steam market) x 3.6 = 1.5360
+      MJ'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    - *id001
+    reference_year: 2012
+    geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). Wax, additives, finishing not counted. UF (68
+      %) and MUF (30 %) of the resin approximated as UF.
+  source: Panel from chips, resin and BREF site-level energy.
+- id: oriented-strand-board
+  name: oriented strand board (OSB), per kg (open screening)
+  reference_product: OSB
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: wood-chips
+    amount: 1.78
+    source: 'ASSUMED chips of residues and roundwood at 50 % moisture: wood share 0.89 (BREF Table 3.1) x 2.0 kg wet per dry
+      kg = 1.780 kg'
+  - use: resin-urea-formaldehyde
+    amount: 0.025
+    source: 'Resin solids 0.025 kg per kg panel (BREF Table 3.1 range; ASSUMED UF as the resin; 2 to 3 % in Table 3.1 for
+      pMDI; pMDI is the usual OSB resin and is not modelled: UF is an ASSUMED stand-in (likely too low or too high, no pMDI
+      chain))'
+  - use: electricity
+    amount: 0.185484
+    source: Site-level power 0.115 MWh per m3 (midpoint of Table 3.2) / 620 kg per m3 (midpoint of Table 1.1 density) = 0.1855
+      kWh per kg
+  - use: steam-boiler-biomass
+    amount: 0.516129
+    source: 'Site-level heat 0.4 MWh per m3 / 620 kg per m3: 0.6452 kWh heat per kg x ASSUMED biomass share 0.80 (bark, residues,
+      black liquor-type fuels) = 0.5161 kWh'
+  - use: heat-from-steam
+    amount: 0.464516
+    source: 'Site-level heat 0.4 MWh per m3 / 620 kg per m3: 0.6452 kWh x 0.20 (rest from the site steam market) x 3.6 = 0.4645
+      MJ'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    - *id001
+    reference_year: 2012
+    geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). pMDI (the usual OSB binder) is replaced by UF;
+      wax not counted.
+  source: Panel from chips, resin and BREF site-level energy.
+- id: plywood
+  name: plywood, per kg (open screening)
+  reference_product: plywood
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: wood-roundwood-industrial
+    amount: 2.6
+    source: 'ASSUMED veneer yield 55 % by volume: 1 kg plywood (10 % moisture) = 0.9 kg dry, 2.0 kg wet per dry kg, / 0.7
+      allocated yield = 2.6 kg'
+  - use: resin-urea-formaldehyde
+    amount: 0.08
+    source: ASSUMED 8 % UF resin solids (glue line); the BREF WBP read has no plywood figure
+  - use: electricity
+    amount: 0.25
+    source: ASSUMED peeling, pressing 0.25 kWh per kg
+  - use: steam-boiler-biomass
+    amount: 0.64
+    source: 'ASSUMED veneer drying and hot pressing 0.8 kWh per kg: 0.8000 kWh heat per kg x ASSUMED biomass share 0.80 (bark,
+      residues, black liquor-type fuels) = 0.6400 kWh'
+  - use: heat-from-steam
+    amount: 0.576
+    source: 'ASSUMED veneer drying and hot pressing 0.8 kWh per kg: 0.8000 kWh x 0.20 (rest from the site steam market) x
+      3.6 = 0.5760 MJ'
+  data_quality:
+    status: screening
+    sources:
+    - *id001
+    - *id001
+    reference_year: 2024
+    geography: Global screening value
+    notes: 'Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background,
+      as steam-boilers.yaml); land use and land-use change are excluded (#1816). All energy and yields ASSUMED: no open plywood
+      energy figure was read.'
+  source: Tier-0 plywood, ASSUMED throughout apart from the resin stoichiometry.
+- id: glulam-clt-engineered-timber
+  name: glued laminated and cross-laminated timber, per kg (open screening)
+  reference_product: glulam or CLT
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sawnwood
+    amount: 1.12
+    source: 'ASSUMED 12 % planing and finger-jointing loss: 1 / 0.89 = 1.12 kg lamellas per kg'
+  - use: resin-urea-formaldehyde
+    amount: 0.015
+    source: ASSUMED 1.5 % adhesive solids, UF as a stand-in for melamine or PUR adhesive
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED planing and pressing 0.05 kWh per kg
+  data_quality:
+    status: screening
+    sources:
+    - *id001
+    - *id001
+    reference_year: 2024
+    geography: Global screening value
+    notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
+      steam-boilers.yaml); land use and land-use change are excluded (#1816). Adhesive ASSUMED; the sawnwood burden is that
+      of sawnwood above.
+  source: ASSUMED lamination of open sawnwood.

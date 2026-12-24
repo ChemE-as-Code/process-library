@@ -1,0 +1,705 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "32 420 t/a biodiesel, 4052.5 kg/h in 8000 h/a (the USDA model plant's 9.8 Mgal/a at 0.8739 kg/L; hours ASSUMED), DESIGN.md D-002",
+    "location": "generic site beside an oilseed crushing and refining plant (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a",
+      "expression": "product:CGLY / product:BD",
+      "family": "bio-based-chemicals",
+      "kpi": "biodiesel-crude-glycerol",
+      "per": "product:BD",
+      "reason": "The dataset's crude glycerol, 0.120 kg/kg, holds 86.8 wt% glycerol and its methanol stripped (D-008), against the model's crude of about 80 %: on the glycerol it carries, 0.104 kg/kg, it equals the model's 0.098 to 0.108 at 80 %, and the stoichiometric 0.104 of NREL/SR-510-36244 p. 4.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US",
+          "technology": "as pradhan-2009-electricity; crude glycerin of about 80 % purity",
+          "year": 2009
+        },
+        "id": "pradhan-2009-crude-glycerin",
+        "note": "Our ratio of the plant model's 4,380 tons of crude glycerin to its 9.8 million gallons of biodiesel a year (32 420 t at 0.8739 kg/L): 0.1226 kg/kg if the tons are short tons, 0.1351 if metric; the crude is about 80 % glycerol (p. 7).",
+        "range": [
+          0.1226,
+          0.1351
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Pradhan, A.; Shrestha, D. (2009) Life Cycle Analysis of Soybean Biodiesel Production. ASABE Annual International Meeting, Reno, Paper No. 096669 (meeting paper)",
+          "kind": "other",
+          "locator": "p. 10, Table 4 (biodiesel conversion inputs); p. 9 (the plant model)",
+          "url": "https://biodieseleducation.org/Literature/Journal/2009_Anup_Life_Cycle_Analysis_.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Crude glycerol per kg of biodiesel",
+      "unit": "kg/kg",
+      "value": 0.119693720682
+    },
+    {
+      "dataset": "biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a",
+      "expression": "feed:POWER / product:BD",
+      "family": "bio-based-chemicals",
+      "kpi": "biodiesel-specific-electricity",
+      "per": "product:BD",
+      "reason": "0.03889 kWh/kg by construction: the dataset closes its power to this plant model's unrounded 439 Btu/gal with a plant-services allowance (P7, D-014); the reference is the same figure rounded to 0.0389.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US",
+          "technology": "base-catalysed transesterification of soybean oil in large reactors, centrifuges, acid water wash, drying, methanol distillation; the Haas et al. (2006) process model",
+          "year": 2009
+        },
+        "id": "pradhan-2009-electricity",
+        "note": "Our conversion of the USDA-ARS plant model's 439 Btu of electricity per gallon of biodiesel (before the fossil-share and generation adjustments of the table's second column) at 0.8739 kg/L (methyl oleate, NREL/SR-510-36244 p. 4): 0.0389 kWh/kg. One modelled plant (9.8 Mgal/a, crushing and conversion together, conversion counted apart), recorded as a zero-width range; it covers the conversion, methanol recovery and glycerin treatment. Not independent of biodiesel-1 since its DESIGN.md D-014: the plant-services allowance P7 closes the dataset's power to this figure.",
+        "range": [
+          0.0389,
+          0.0389
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Pradhan, A.; Shrestha, D. (2009) Life Cycle Analysis of Soybean Biodiesel Production. ASABE Annual International Meeting, Reno, Paper No. 096669 (meeting paper)",
+          "kind": "other",
+          "locator": "p. 10, Table 4 (biodiesel conversion inputs); p. 9 (the plant model)",
+          "url": "https://biodieseleducation.org/Literature/Journal/2009_Anup_Life_Cycle_Analysis_.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per kg of biodiesel (conversion plant)",
+      "unit": "kWh/kg",
+      "value": 0.0388894783727
+    },
+    {
+      "dataset": "biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a",
+      "expression": "(feed:LPS + feed:MPS) / 0.8 / product:BD",
+      "family": "bio-based-chemicals",
+      "kpi": "biodiesel-specific-fuel",
+      "per": "product:BD",
+      "reason": "The dataset counts LP and MP steam heat delivered (the wash water warmed from 298 K included); the expression divides by the plant model's 80 % boiler efficiency to compare fuel energy. 0.195 kWh/kg is about 62 % of the model's 0.3145: the dataset's separation duties are hand estimates at reflux 1 and without heat losses (D-009, L-4), and it heats no oil storage or tracing. Whether the model plant recovers heat is not stated in the source read (Pradhan and Shrestha 2009 describe its inputs, pp. 9-10); the dataset recovers none apart from the hot esters warming the wash water (L-6). The dataset states its steam as a lower bound; the LCI's pedigree uncertainty (gsd2 2.09) reaches the model's 1.62 times (D-014).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "US",
+          "technology": "as pradhan-2009-electricity; heat for the reaction, methanol recovery and drying",
+          "year": 2009
+        },
+        "id": "pradhan-2009-natural-gas",
+        "note": "Our conversion of the plant model's 3,550 Btu of natural gas and steam per gallon of biodiesel (unadjusted column; the model raises its steam in an 80 % efficient boiler, p. 9) at 0.8739 kg/L: 0.3145 kWh/kg of fuel energy, 0.252 kWh/kg as steam heat. One modelled plant, recorded as a zero-width range.",
+        "range": [
+          0.3145,
+          0.3145
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Pradhan, A.; Shrestha, D. (2009) Life Cycle Analysis of Soybean Biodiesel Production. ASABE Annual International Meeting, Reno, Paper No. 096669 (meeting paper)",
+          "kind": "other",
+          "locator": "p. 10, Table 4 (biodiesel conversion inputs); p. 9 (the plant model)",
+          "url": "https://biodieseleducation.org/Literature/Journal/2009_Anup_Life_Cycle_Analysis_.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Natural gas for steam per kg of biodiesel (fuel energy, conversion plant)",
+      "unit": "kWh/kg",
+      "value": 0.194541808657
+    },
+    {
+      "dataset": "biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a",
+      "expression": "(feed:MEOHF + 0.75 * feed:CATF) / product:BD",
+      "family": "bio-based-chemicals",
+      "kpi": "biodiesel-specific-methanol",
+      "per": "product:BD",
+      "reason": "0.1118 against the stoichiometric 0.1080 kg/kg, 3.5 % above it: the dataset converts 99.7 % of the oil (0.1088 consumed per kg of product, whose 0.30 wt% unreacted glycerides count as product mass), gets 0.0015 back from the neutralised methoxide and loses 0.0046, mostly the methanol that one flash stage leaves in the esters and the wash sends to the wastewater (DESIGN.md D-005, D-007, L-7); the reference assumes full conversion and no losses.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "generic",
+          "technology": "transesterification of triolein with methanol, full conversion, no losses",
+          "year": 2004
+        },
+        "id": "nrel-2004-methanol-stoichiometric",
+        "note": "Our ratio of the source's mass balance of triolein with methanol at full conversion: (21.71 - 10.86) lb of methanol consumed for 100.45 lb of methyl esters. A stoichiometric value, recorded as a zero-width range; it is the dataset's own basis, so it checks the balance, not the design.",
+        "range": [
+          0.108,
+          0.108
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Van Gerpen, J.; Shanks, B.; Pruszko, R.; Clements, D.; Knothe, G. (2004) Biodiesel Production Technology, August 2002-January 2004. NREL/SR-510-36244, National Renewable Energy Laboratory",
+          "kind": "government",
+          "locator": "p. 4 (the mass balance of the basics chapter)",
+          "url": "https://fischer-tropsch.org/DOE/DOE_reports/510/510-36244/510-36244%207-01-04.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Methanol consumed per kg of biodiesel (fresh and in the catalyst solution)",
+      "unit": "kg/kg",
+      "value": 0.11183867529
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "soybean-oil",
+        "grade": null,
+        "inventory_key": "feed:OIL",
+        "note": "Refined, bleached soybean oil (no library process; proxy recorded, D-011), 1.005 kg/kg biodiesel (unallocated; NREL's stoichiometric 0.996 at full conversion), carried as triolein",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "feed:MEOHF",
+        "note": "Fresh methanol (methanol-1), 0.1043 kg/kg; with the catalyst solution's 0.0075 kg/kg, 0.1118 kg/kg in all (unallocated): 0.1088 consumed, 0.0015 formed by the neutralisations, 0.0046 lost, mostly with the wash water (D-007, L-7)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-methoxide",
+        "grade": null,
+        "inventory_key": "feed:CATF",
+        "note": "Sodium methoxide, 25 wt% in methanol (no library process; proxy recorded, D-011), 10.0 g/kg; 0.25 wt% of the oil as methoxide",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "feed:HCLG",
+        "note": "Hydrochloric acid 33 wt% (hydrogen-chloride-1) to the glycerol neutraliser, 4.99 g/kg, equal to the methoxide; feed:HCLW to the ester wash, 0.15 g/kg, 5 % over the methoxide",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Softened process water for the ester wash, 1.145 kg/kg (one wash at about 1 gallon per gallon of ester)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "biodiesel",
+        "grade": null,
+        "inventory_key": "product:BD",
+        "note": "Biodiesel (FAME), modelled 99.68 wt% methyl esters, 0.30 wt% unreacted glycerides, 0.023 wt% water, to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "crude-glycerol",
+        "grade": null,
+        "inventory_key": "product:CGLY",
+        "note": "Crude glycerol, about 86.8 wt% glycerol with 8.0 wt% esters, 2.8 wt% water, 2.2 wt% NaCl, near neutral, 0.120 kg/kg; mass allocation, 10.7 % of the burdens (D-011); a feed for glycerol refining such as glycerol-1",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Spent wash water and dryer condensate with traces of methanol, glycerol and NaCl, 1.150 kg/kg, to treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.0389 kWh/kg: agitators, pumps, vacuum pumps (0.0183) and plant services (P7, D-014), ASSUMED",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.124 kWh/kg of LP steam 450 kPa(a): R-101 and the wash (core's conversion duties), the ester flash and the dryer (hand estimates)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "0.032 kWh/kg of MP steam 1000 kPa(a): the glycerol column's reboiler at 405 K (hand estimate, D-008)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.096 kWh/kg removed by cooling water: condensers, coolers, R-102 and the neutraliser",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Refined, dry soybean oil reacts with methanol (6 mol per mol of oil) and sodium methoxide\n(0.25 wt% of the oil, dosed as its 25 wt% solution in methanol) in two continuous stirred\ntanks at 333 K: triglyceride + 3 CH3OH -> 3 methyl esters + glycerol, 90 % in the first\nreactor and 97 % of the rest in the second, 99.7 % overall (the completion fuel-grade\nbiodiesel needs, Van Gerpen et al. 2004, NREL/SR-510-36244). The glycerol phase is decanted\nafter each reactor, taking 40 % of the methanol in the first decanter and most of the\ncatalyst. The esters are flashed at 373 K and 40 kPa(a) to recover their methanol (one\nequilibrium stage, 94 % off), washed once with water warmed to 333 K and acidified with\nhydrochloric acid (the residual methoxide to NaCl) and dried under vacuum to biodiesel with\n99.68 wt% esters, 0.03 wt% total glycerol (ASTM D6751: at most 0.24) and 0.02 wt% water. The\nglycerol phases are neutralised with hydrochloric acid to near neutral and stripped of methanol\nin a column at 40 kPa(a) whose reboiler (405 K) takes MP steam, which leaves crude glycerol of\nabout 87 wt% (0.120 kg per kg of biodiesel); the recovered methanol, dry, is recycled.\n\nThe flowsheet is solved by cheme-as-code's propagate: the oil feed for 32 420 t/a of\nbiodiesel (the 9.8 Mgal/a plant of the USDA model, Pradhan and Shrestha 2009) and the fresh\nmethanol for the 6:1 ratio as design specifications, the methanol recycle as a converged tear,\nthe reactors on their conversions and the decanters, flash, wash, dryer and column as\ncomponent separators on ASSUMED recoveries (core has no qualified FAME-glycerol-methanol\nliquid-liquid or vapour-liquid model). The reactors' duties are core's, from liquid heats of\nformation and heat capacities, net of the agitators' and pumps' work; the separations' duties\nare hand estimates. Per kg of biodiesel: 1.005 kg of oil, 0.104 kg of fresh methanol, 1.15 kg\nof wash water, 0.124 kWh of LP-steam and 0.032 kWh of MP-steam heat and 0.039 kWh of power\n(unallocated; site services included, D-014). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: homogeneous base-catalysed transesterification (sodium methoxide) in two CSTRs in series with glycerol decanted after each (Van Gerpen et al. 2004, pp. 34-35), D-001.",
+      "Conversions 90 % in R-101 and 97 % of the rest in R-102 (99.7 % overall, the completion needed for fuel grade, p. 32), ASSUMED; no kinetics or equilibrium model (limit L-2).",
+      "Decanters, flash, wash, dryer and glycerol column on specified recoveries (core's component separators), ASSUMED; no qualified FAME-glycerol-methanol LLE or VLE in core (limit L-1).",
+      "Duties of the reactors and neutralisers from core's conversion model with the components' liquid heat capacities; the others hand estimates (D-009); accuracy +/-30 % not demonstrated.",
+      "No heat integration (limit L-6)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Biodiesel (fatty acid methyl esters) by base-catalysed transesterification of refined soybean oil with methanol in two CSTRs in series, glycerol decanting, methanol recovery and recycle, acid water wash and vacuum drying, crude glycerol co-product, a continuous plant, concept stage (issue ChemE-as-Code/process-library#515)",
+    "name": "Biodiesel (FAME)",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "biogenic",
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "fuels",
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "decanting",
+      "evaporation",
+      "distillation",
+      "washing",
+      "drying"
+    ]
+  },
+  "families": [
+    "fuels",
+    "bio-based-chemicals"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "biodiesel-1",
+  "issues": null,
+  "keywords": [
+    "biodiesel",
+    "FAME",
+    "fatty acid methyl esters",
+    "transesterification",
+    "methanolysis",
+    "soybean oil",
+    "vegetable oil",
+    "triglyceride",
+    "methanol",
+    "sodium methoxide",
+    "glycerol",
+    "crude glycerol",
+    "CSTR",
+    "decanter",
+    "methanol recovery",
+    "recycle",
+    "ester washing",
+    "vacuum drying",
+    "biofuel"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "biodiesel",
+      "grade": null,
+      "label": "1 kg biodiesel (fatty acid methyl esters)",
+      "product": "BD",
+      "product_name": "Biodiesel (fatty acid methyl esters)",
+      "product_title": "Biodiesel (FAME) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of biodiesel (fatty acid methyl esters) made by base-catalysed transesterification of refined soybean oil with methanol in two CSTRs, with methanol recovery, an acid water wash and vacuum drying, at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of biodiesel, as the foreground for a later cradle-to-gate study. No impact results: most backgrounds are not mapped yet (D-011).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:OIL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.897347,
+        "title": "Refined, bleached soybean oil (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MEOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.093153,
+        "title": "Methanol (methanol-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CATF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00897347,
+        "title": "Sodium methoxide, 25 wt% in methanol (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.02298,
+        "title": "Process water (softened) to the ester wash",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCLW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000134871,
+        "title": "Hydrochloric acid 33 wt% (hydrogen-chloride-1) to the ester wash",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCLG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0044598,
+        "title": "Hydrochloric acid 33 wt% (hydrogen-chloride-1) to the glycerol neutraliser",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.110677,
+        "title": "LP steam 450 kPa(a) (condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0283191,
+        "title": "MP steam 1000 kPa(a) (condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0347322,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:BD",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Biodiesel (FAME) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CGLY",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.119694,
+        "title": "Crude glycerol (about 87 wt%) to sale or refining (glycerol-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.02705,
+        "title": "Wash water and dryer condensate to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0857982,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 11,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [
+      {
+        "basis": "climate-change",
+        "key": "fossil",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "dluc",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "other_biogenic",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "excluding",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "withdrawal_other",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_biogenic",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "including",
+        "not_computed": "every-contribution-a-gap",
+        "unit": "kg CO2-eq",
+        "value": null
+      },
+      {
+        "basis": "climate-change",
+        "key": "product_carbon",
+        "unit": "kg C",
+        "value": 0.769523
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_carbon",
+        "unit": "kg C",
+        "value": 0.729625
+      },
+      {
+        "basis": "climate-change",
+        "key": "fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0398978
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "ccu_non_fossil_carbon",
+        "unit": "kg C",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_emitted",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "biogenic_co2_uptake",
+        "unit": "kg CO2",
+        "value": 0.0
+      },
+      {
+        "basis": "climate-change",
+        "key": "stored_co2",
+        "unit": "kg CO2",
+        "value": 0.0
+      }
+    ],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 11,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Van Gerpen, J.; Shanks, B.; Pruszko, R.; Clements, D.; Knothe, G. (2004) Biodiesel Production Technology, August 2002-January 2004. NREL/SR-510-36244, National Renewable Energy Laboratory (US government report): mass balance p. 4, total glycerol p. 5, ASTM D6751 table p. 23, alcohols and catalysts pp. 31-33, batch and continuous processes pp. 34-36, crude glycerol p. 40, catalyst amounts p. 52, separation, washing and drying pp. 67-69, methanol and glycerol pp. 75-77",
+      "url": "https://fischer-tropsch.org/DOE/DOE_reports/510/510-36244/510-36244%207-01-04.pdf"
+    },
+    {
+      "title": "Pradhan, A.; Shrestha, D. (2009) Life Cycle Analysis of Soybean Biodiesel Production. ASABE Annual International Meeting, Reno, Paper No. 096669 (a meeting paper, not peer reviewed): the USDA-ARS plant model of Haas et al. 2006 (9.8 Mgal/a biodiesel, 4,380 t/a crude glycerin, p. 9), 82.4/17.6 mass split (pp. 7-8), conversion inputs per gallon (p. 10, Table 4)",
+      "url": "https://biodieseleducation.org/Literature/Journal/2009_Anup_Life_Cycle_Analysis_.pdf"
+    },
+    {
+      "title": "NIST Chemistry WebBook, SRD 69: triolein, liquid enthalpy of formation -2193.7 kJ/mol (Freedman, Bagby and Khoury 1989, from the heat of combustion)",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C122327&Mask=2"
+    },
+    {
+      "title": "Bell, C. et al. thermo 0.6.1 and chemicals 1.5.2 (MIT): liquid heat capacities, enthalpies of formation and vaporisation, vapour pressures of single components (methods named in DESIGN.md SRC-3; library ADR 0037)",
+      "url": "https://github.com/CalebBell/thermo"
+    },
+    {
+      "doi": "10.1016/j.biortech.2005.03.039",
+      "title": "Haas, M. J.; McAloon, A. J.; Yee, W. C.; Foglia, T. A. (2006) A process model to estimate biodiesel production costs. Bioresource Technology 97, 671-678 (the plant model behind Pradhan et al.; not read here)"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/biodiesel-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A continuous plant: refined soybean oil transesterified with methanol and sodium methoxide in two stirred reactors with the glycerol decanted after each, methanol flashed and stripped off and recycled, the esters washed with acid water and vacuum dried, the glycerol phase neutralised to crude glycerol. Concept stage, 4052.5 kg/h, preliminary gate-to-gate LCI.",
+  "title": "Biodiesel (FAME) from soybean oil by base-catalysed transesterification (32 420 t/a)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate clean; cheme process streams: 4 blocks and 16 steps within tolerance; the methanol recycle converged at the tear S20 in 3 Broyden iterations). The oil feed S1 (4071.78 kg/h) and the fresh methanol S3 (422.69 kg/h) are solved by cheme process propagate for two design specifications: 32 420 t/a of S27 in 8000 h and 6 mol of methanol per mol of oil in S5; the catalyst solution, wash water and both acids follow the oil at fixed ratios. Reactors on conversion (90 % and 97 % of the rest, ASSUMED), the neutralisations complete; decanters, ester flash, wash settler, dryer and glycerol column on ASSUMED recoveries (core's component separators, ADR 0070), the methanol split between the phases 60:40 in the first decanter from Van Gerpen et al. (2004) and at the same distribution coefficient in the second; the flash's recovery from one equilibrium stage (Dortmund UNIFAC) and the column's bottoms temperature from their bubble point (thermo 0.6.1). Duties of R101, R102, R201 and R301 written by propagate from the heats of reaction (TRANS +35.8 kJ/mol from liquid enthalpies of formation, NEUT -55.8 kJ/mol ASSUMED) and the liquids' heat capacities (thermo 0.6.1), net of the agitators' and pumps' work; the flash, dryer, column and cooler duties are hand estimates closing each step's balance (DESIGN.md D-009). No property package of core covers these liquids, so no stream properties; no heat integration. Preliminary gate-to-gate LCI with mass allocation between biodiesel and crude glycerol; methanol linked to methanol-1, hydrochloric acid to hydrogen-chloride-1, the LP and MP steam as heat, the oil's carbon declared biogenic; soybean oil and sodium methoxide gaps with recorded proxies. cheme maturity reaches no level (assumed conversions and separations); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

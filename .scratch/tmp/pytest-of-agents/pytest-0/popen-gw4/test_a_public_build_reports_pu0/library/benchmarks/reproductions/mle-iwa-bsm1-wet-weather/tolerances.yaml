@@ -1,0 +1,30 @@
+{
+  "scenario": "IWA BSM1 R2019b storm, open loop",
+  "evidence_status": "Frozen locally before the first storm simulation and before examining storm traces; no commit or push made by the assistant.",
+  "input": "BSM1_R2019b/storminfluent.mat, native quarter-hour rows; interpolate linearly and hold the last native row to the 14-day endpoint. Convert component and flow columns by their release definitions.",
+  "initialization": "Common IWA seed and operating setpoints. Reuse each implementation's checkpoint from 150 days of constant feed plus 14 days of dry warm-up. Evaluate 14 days of storm with no tuning.",
+  "evaluation": {"start_day": 7, "end_day_exclusive": 14, "samples": 672, "sample_minutes": 15, "peak_tie_rule": "first maximum"},
+  "primary_limits": {
+    "TN_mae_mg_N_L": 0.10,
+    "NH_mae_mg_N_L": 0.10,
+    "TN_abs_peak_value_error_mg_N_L": 0.25,
+    "NH_abs_peak_value_error_mg_N_L": 0.25,
+    "TN_abs_peak_time_error_min": 30,
+    "NH_abs_peak_time_error_min": 30,
+    "TN_total_mass_abs_rel_error_percent": 1.0
+  },
+  "reference_gate": {
+    "effluent_flow_mean_abs_rel_error_percent": 0.10,
+    "each_published_concentration_load_and_percentile_abs_rel_error_percent": 1.0,
+    "reference": "IWA technical report Appendix 4 open-loop storm. Use reported mean flow, flow-weighted mean COD TN NH TSS, mean TN load, and TN NH TSS P95 as published."
+  },
+  "rationale": {
+    "MAE_and_peak_concentration": "Engineering reproduction targets of 0.10 mg N/L over the week and 0.25 mg N/L at maxima, sufficiently tight to require the dynamic trajectory to match; they are local criteria with no regulatory interpretation.",
+    "peak_time": "Two 15-minute sampling intervals allow grid and cross-solver effects.",
+    "mass": "A 1% relative tolerance targets mass agreement at engineering reporting precision.",
+    "reference": "Independent published aggregate gate is tighter for flow, with 1% allowance for rounding and solver or sampling effects on concentrations."
+  },
+  "decision": "A candidate passes the model-to-model test only if all primary limits are met. If the public replay does not pass the independent reference gate, retain the results and label confirmation against historical IWA output inconclusive. Both modes receive the same metrics and thresholds.",
+  "secondary": "RMSE, max pointwise absolute error, signed differences, and separate summaries over each storm inflow interval. These do not determine the verdict.",
+  "changes_after_freeze": "Do not revise these limits after the run; report any limitation as such."
+}

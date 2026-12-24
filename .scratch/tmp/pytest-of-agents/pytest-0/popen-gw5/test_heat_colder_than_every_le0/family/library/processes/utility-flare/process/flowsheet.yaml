@@ -1,0 +1,181 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A non-assisted elevated flare for methane-rich waste gas at its routine (normal) flow
+# (DESIGN.md D-001, D-002). Where the values come from:
+# - cheme process propagate: every flow and composition downstream of the feeds: the header
+#   mixer, the knock-out drum and seal (pass-through: dry gas, no condensate), and the flare tip
+#   R101, a conversion step with the reactions COMB, PCO and NOX of process/reactions.yaml, whose
+#   heat release cheme writes (core ADR 0059);
+# - scripts/balance.py (run with `cheme run scripts/balance.py`, library ADR 0027): the purge
+#   (sweep) gas and the pilot gas from the tip size, after the EPA Air Pollution Control Cost
+#   Manual's design rules (SRC-2), the entrained air (ASSUMED, D-004), and the conversions
+#   (process/reactions.yaml) that reproduce EPA AP-42 section 13.5 (SRC-1);
+# - the waste gas flow is the design basis (D-002), ASSUMED; temperatures and pressures are
+#   design choices (D-006), ASSUMED.
+schema: cheme/process/v1
+kind: flowsheet
+title: Flaring of methane-rich waste gas, non-assisted elevated flare (500 kg/h routine flow)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 500 kg/h of methane-rich waste gas (taken as methane) at the routine flow, tip sized for 2000 kg/h, 8760 h/a availability; 98 % destruction (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: WG, title: "Waste gas from the site's flare header (the consumers' gas, taken as methane)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NGPU, title: "Natural gas purge (sweep) gas, injected at the header's upstream end", category: utility, ports: [{id: out, direction: out}]}
+  - {id: NGPI, title: "Natural gas to the pilot burners", category: utility, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air entrained by the flame", category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: FLUE, title: "Flue gas (combustion products, unburnt methane, CO, NOx) to the atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Heat released by the flame (radiation and hot plume) to the ambient
+    category: utility
+    utility: {kind: other}
+    ports: [{id: r101, direction: in, kind: energy}]
+
+blocks:
+  - id: HDR
+    title: Flare header, knock-out drum and seal
+    class: ProcessStep
+    ports:
+      - {id: wg, direction: in}
+      - {id: purge, direction: in}
+      - {id: gas, direction: out}
+  - id: TIP
+    title: Flare stack, tip and pilots
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: pilot, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+      - {id: heat, direction: out, kind: energy}
+
+steps:
+  - id: M101
+    block: HDR
+    title: Flare header with purge gas injection
+    class: Mixing
+    links: [{target: equipment, ref: L-101}]
+    ports:
+      - {id: wg, direction: in, delegates: wg}
+      - {id: purge, direction: in, delegates: purge}
+      - {id: out, direction: out}
+  # dry methane: no condensate in the design case; the drum and the seal hold liquids carried
+  # over in upsets (D-003)
+  - id: D101
+    block: HDR
+    title: Knock-out drum and liquid seal (flashback protection)
+    class: PreventingBackflow
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: gas}
+  - id: R101
+    block: TIP
+    title: Flare tip (12 in, non-assisted) with two pilots
+    class: ReactingChemicals
+    reactions: [COMB, PCO, NOX]
+    reactor: conversion
+    energy_port: heat   # the heat released by the flame, written by the conversion model (core ADR 0059)
+    links: [{target: equipment, ref: X-101}]
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: pilot, direction: in, delegates: pilot}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+      - {id: heat, direction: out, kind: energy, delegates: heat}
+
+streams:
+  - id: S1
+    title: Waste gas from the header (routine flow)
+    from: WG.out
+    to: M101.wg
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: header at ambient, 25 degC (the heat of reaction's reference), ASSUMED"}
+        pressure: {value: 111.3, provenance: assumed, source: "D-006: about 10 kPa above atmospheric at the header's end, enough for the drum, seal and tip, ASSUMED"}
+        flow: {value: 500.0, provenance: assumed, source: "D-002: 500 kg/h routine flow, inside AP-42's 450 to 900 kg/h of normal process blowdowns (SRC-1 p. 13.5-3), ASSUMED"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-002: methane-rich waste gas taken as methane, ASSUMED (as the Tier 1 dataset)"}
+  - id: S2
+    title: Purge (sweep) gas, natural gas
+    from: NGPU.out
+    to: M101.purge
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 111.3, provenance: assumed, source: D-006}
+        flow: {value: 2.136, provenance: assumed, source: "scripts/balance.py: 0.04 ft/s (standard conditions) over the 12 in tip's area, 113.1 scf/h (SRC-2 eq. 1.8), at 385.3 scf/lb-mol (SRC-2 eq. 1.10) as methane; D-003"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-003: natural gas taken as methane (the library's natural-gas convention)"}
+  - id: S3
+    title: Waste gas and purge gas to the knock-out drum
+    from: M101.out
+    to: D101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 111.3, provenance: assumed, source: D-006}
+        flow: {value: 502.136, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: af2b5a92a3b0c2f8}
+        composition: {basis: mole_fraction, values: {CH4: 1.0, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, H2O: 0.0, CO: 0.0, NO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: 6c8d74b608a5f8e7}
+  - id: S4
+    title: Gas to the flare tip
+    from: D101.out
+    to: R101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 103.3, provenance: assumed, source: "D-006: about 2 kPa above atmospheric at the tip, ASSUMED"}
+        flow: {value: 502.136, provenance: calculated, source: 'cheme process propagate: pass-through D101 from S3', fingerprint: 0fdea8a4b1325074}
+        composition: {basis: mole_fraction, values: {CH4: 1.0, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, H2O: 0.0, CO: 0.0, NO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through D101 from S3', fingerprint: 0fdea8a4b1325074}
+  - id: S5
+    title: Pilot gas, natural gas
+    from: NGPI.out
+    to: R101.pilot
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 200.0, provenance: assumed, source: "D-006: pilot gas regulated to about 1 bar(g), ASSUMED"}
+        flow: {value: 2.6441, provenance: assumed, source: "scripts/balance.py: two pilots for a 12 in tip (SRC-2 Table 1.3) at 70 scf/h each (SRC-2 section 1.3.5), 140 scf/h at 385.3 scf/lb-mol as methane; D-003"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-003: natural gas taken as methane"}
+  - id: S6
+    title: Air entrained by the flame
+    from: AIR.out
+    to: R101.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: the balance is kept at 25 degC (the heat of reaction's reference)"}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 17394.9, provenance: assumed, source: "scripts/balance.py: twice the stoichiometric air of all the methane (EXCESS_AIR 1.0), ASSUMED (D-004): a flame entrains far more, but the amount changes no LCI amount except the free air"}
+        composition: {basis: mass_fraction, values: {O2: 0.231514, N2: 0.755598, AR: 0.012888}, provenance: assumed, source: "scripts/balance.py: dry air as O2 20.946, N2 78.084, Ar 0.934 mol-% (CO2 left out), ASSUMED"}
+  - id: S7
+    title: Flue gas to the atmosphere
+    from: R101.out
+    to: FLUE.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: taken back to 25 degC: the heat release E1 is at the reactions' reference temperature"}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 17899.7, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S6', fingerprint: 13c107e5f9c4bf80}
+        composition: {basis: mole_fraction, values: {CH4: 0.000995426, O2: 0.101602, N2: 0.742166, AR: 0.00887736, CO2: 0.0485869, H2O: 0.0975539, CO: 0.000190003, NO2: 2.81591e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S6', fingerprint: 5028771305ed6148}
+  - id: E1
+    title: Heat released by the flame to the ambient
+    kind: energy
+    from: R101.heat
+    to: AMBIENT.r101
+    state:
+      design:
+        duty: {value: 6862.23, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5 S6 S7', fingerprint: 5606ebb9cd6e05aa}
+layout: {bfd: {}, pfd: {}}

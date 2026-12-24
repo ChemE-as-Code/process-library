@@ -1,0 +1,332 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "300 kt/a styrene (ASSUMED)",
+    "location": "generic EU site (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "styrene-by-adiabatic-ethylbenzene-dehydrogenation-300-kt-a-concept",
+      "expression": "feed:EB / product:STYRENE",
+      "family": "styrenics",
+      "kpi": "sm-specific-ethylbenzene",
+      "per": "product:STYRENE",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "ethylbenzene dehydrogenation; source plants of Table 5.9: 2011 and a 2007-2011 average",
+          "year": 2011
+        },
+        "id": "bref-lvoc-sm-eb",
+        "range": [
+          1040,
+          1100
+        ],
+        "source": {
+          "accessed": "2026-11-01",
+          "citation": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304",
+          "kind": "bref",
+          "locator": "Section 5.3.4.1, p. 281",
+          "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Ethylbenzene consumption per t of styrene",
+      "unit": "kg/t",
+      "value": 1082.81634558
+    },
+    {
+      "dataset": "styrene-by-adiabatic-ethylbenzene-dehydrogenation-300-kt-a-concept",
+      "expression": "product:TOLUENE / product:STYRENE",
+      "family": "styrenics",
+      "kpi": "sm-specific-toluene",
+      "per": "product:STYRENE",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "ethylbenzene dehydrogenation"
+        },
+        "id": "bref-lvoc-sm-toluene",
+        "range": [
+          16,
+          94
+        ],
+        "source": {
+          "accessed": "2026-11-01",
+          "citation": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304",
+          "kind": "bref",
+          "locator": "Section 5.3.6.2, p. 285",
+          "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Toluene by-product per t of styrene",
+      "unit": "kg/t",
+      "value": 25.7507366176
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "ethylbenzene",
+        "grade": null,
+        "inventory_key": "feed:EB",
+        "note": "1.048 kg/kg styrene; linked to ethylbenzene-1 by the registry slug",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:DSTEAM",
+        "note": "dilution steam 11 bar(a), 2.11 kg/kg styrene; leaves as process condensate",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "natural gas make-up of the steam superheater, taken as pure methane (ASSUMED)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "combustion air, free",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "styrene",
+        "grade": null,
+        "inventory_key": "product:STYRENE",
+        "note": "99.85 wt%",
+        "role": "main-product"
+      },
+      {
+        "chemical": "toluene",
+        "grade": null,
+        "inventory_key": "product:TOLUENE",
+        "note": "about 96 mol% toluene with EB and benzene",
+        "role": "co-product"
+      },
+      {
+        "chemical": "benzene",
+        "grade": null,
+        "inventory_key": "product:BENZENE",
+        "note": "99.5 mol%",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:PCOND",
+        "note": "process condensate to stripping and treatment",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "steam superheater flue gas",
+        "role": "emission"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "emission:H2O",
+        "note": "combustion water vapour",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "off-gas compressor and pumps",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) to the column reboilers, counted as heat delivered (kWh)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Fresh and recycled ethylbenzene (EB) are vaporised with 10 % of the dilution steam against the\nreactor effluent and preheated to 793 K; the rest of the steam (1.3 kg per kg EB in all) is\nsuperheated in a fired steam superheater, gives up heat in the interstage reheater, is\nsuperheated again and mixed with the EB to 893 K at the first bed. Two adiabatic radial beds\nconvert 40 % of the inlet EB each (64 % overall) at 85 to 60 kPa(a), with assumed molar\nselectivities (styrene 0.952). The effluent is condensed at 313 K and 45 kPa(a); the\nhydrogen-rich off-gas is compressed and burned with natural gas in the superheater; the\nprocess condensate goes to stripping; the crude styrene is inhibited and fractionated in a\nbenzene/toluene column and splitter, an EB/styrene splitter (EB recycle) and a styrene\nfinishing column that leaves the tar.\n\nAll values are concept estimates. Stream values and duties come from a DWSIM simulation of\nthe plant (Peng-Robinson as a recorded substitution), checked against an independent balance\nscript; ChemE-as-Code has not qualified any property package for aromatics with water and\nhydrogen, and the water/aromatics separation is a specified split, not a prediction. See\nDESIGN.md (D-006, D-008, D-012). Facts are from the EU LVOC BREF (2017), in our own form; no\nDWSIM/FOSSEE flowsheet value is used.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED two adiabatic radial beds in series with interstage reheat by superheated steam (LVOC BREF 5.2.3.1.1, p. 254-255 and Table 5.10: two or three beds in the BREF plants), each bed inlet 893.15 K (620 C, BREF 5.2.1.2, p. 240); vacuum at the bed outlets 75 and 60 kPa(a) (BREF Table 5.10: 30-50 kPa(a) vacuum level) (D-004).",
+      "ASSUMED EB conversion 0.40 per bed (0.64 overall, BREF 60-65 %, 5.2.3.1.1, p. 255) and molar selectivities styrene 0.953, toluene 0.028, benzene 0.012, tar 0.007 per mol EB converted: a conversion model, not kinetics (D-005).",
+      "ASSUMED steam-to-EB mass ratio 1.3 at the first bed (BREF 1-1.8 kg/kg, 5.2.3.1.1, p. 255), 10 % of it as primary steam with the EB feed; EB and primary steam preheated to 793.15 K (520 C, BREF 5.2.3.1.1, p. 255) against the reactor effluent (D-004).",
+      "ASSUMED steam superheater: main steam heated to 1073.15 K in coil 1, used for the interstage reheat, and reheated in coil 2 to the temperature that gives 893.15 K at the first bed; burners fired with the compressed off-gas and natural gas, 15 % excess air, flue gas to the stack at 523.15 K (D-009).",
+      "ASSUMED effluent condensed at 313.15 K and 45 kPa(a); water and aromatics as immiscible liquids; off-gas compressed in two intercooled stages to 300 kPa(a) for the burners; no aromatics absorber (D-007, D-008).",
+      "ASSUMED columns: B/T column C-301 50/65 kPa(a), B/T splitter C-304 45/60 kPa(a), EB/styrene splitter C-302 10/25 kPa(a), styrene finishing column C-303 8/12 kPa(a); key specifications and reflux in D-008; inhibitor dosed upstream of the fractionation (not modelled as a stream, D-011).",
+      "All flows, temperatures and duties are concept estimates on an unqualified property method (D-006, D-012); accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Styrene monomer by adiabatic dehydrogenation of ethylbenzene with superheated steam, 300 kt/a, concept stage (process-library#313)",
+    "name": "Styrene by ethylbenzene dehydrogenation",
+    "requires": "cheme-as-code>=1.4",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "heat-exchange",
+      "combustion",
+      "flash",
+      "compression",
+      "distillation"
+    ]
+  },
+  "families": [
+    "styrenics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "styrene-1",
+  "issues": null,
+  "keywords": [
+    "styrene",
+    "styrene monomer",
+    "ethylbenzene",
+    "dehydrogenation",
+    "steam superheater",
+    "adiabatic reactor",
+    "vacuum distillation",
+    "toluene",
+    "benzene",
+    "tar"
+  ],
+  "lca": null,
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "d8548229d0e3b55921eeb8c0d19f9b85c80efc0a"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.2760/77304",
+      "title": "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 5"
+    },
+    {
+      "title": "PubChem compound records (HSDB): water solubility of benzene, toluene, ethylbenzene and styrene at 25 C (CIDs 241, 1140, 7500, 7501)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    },
+    {
+      "title": "DWSIM/FOSSEE flowsheet collection, entry 231 (styrene): a lead only (process-library#313); no file, value or topology of it is used",
+      "url": "https://dwsim.fossee.in/flowsheeting-project/completed-flowsheet"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/styrene-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Ethylbenzene dehydrogenated with superheated steam over iron oxide in two adiabatic beds, effluent condensed and decanted, off-gas burned in the steam superheater, styrene purified by vacuum distillation with ethylbenzene recycle; benzene, toluene and tar as by-products. 300 kt/a concept design with a simulated PFD and a flowsheet-derived LCI; not reviewed.",
+  "title": "Styrene by adiabatic catalytic dehydrogenation of ethylbenzene",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate) and an independent overall energy closure of 7 kW in 264 MW (scripts/sm_balance.py). The plant is simulated in DWSIM 9.0.5 (converged, four tears), but core has not qualified any property package for aromatics with water and hydrogen (predictive.property-regime fails); Peng-Robinson is a recorded substitution, not approved, so the run is an unqualified cross-check of the script, not validated data. Peng-Robinson's two-phase flash cannot represent the water/aromatics liquid-liquid split, so the separator, the knock-out drum and the decanter are specified splits from the script (immiscible liquids, PubChem solubilities) and the off-gas compression is not simulated. Reactor loop, steam superheater and the B/T and finishing columns agree with the script within about 2 %; the EB/styrene splitter needs a 32 % larger reflux in DWSIM (its Underwood minimum is 8.9 against the script's 6.7), and E-103's duty is 7 % lower (the organic phase is not condensed in Peng-Robinson). The LCI is a cradle-to-gate study with the foreground inventory only: every background is a gap in the study (lca.source none); the library's LCI build links it.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

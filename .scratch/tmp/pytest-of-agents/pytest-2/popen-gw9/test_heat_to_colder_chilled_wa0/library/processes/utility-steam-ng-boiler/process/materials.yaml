@@ -1,0 +1,64 @@
+# Components and templates of utility-steam-ng-boiler. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial (Poling 5th ed., 50 to
+# 1000 K) as printed by `cheme chemistry thermo` (the `chemicals` package 1.5.2, single values
+# with their source, library ADR 0037), the same values as power-generation-1. They are what
+# core's conversion-step model R101 (the burner and furnace) uses for the flue gas and its heat
+# to the water side (D-006); every gas stream is inside the 50 to 1000 K range. The water and
+# steam states are not given enthalpies here: core has no property package for water and steam
+# (L-1); scripts/balance.py evaluates them with IAPWS-95 (CoolProp 8.0.0).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: CH4
+    name: Methane
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.66
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    normal_boiling_point: 194.67
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.36
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    normal_boiling_point: 87.30
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.) (monatomic, constant), via cheme chemistry thermo"}
+templates:
+  - {id: air, title: "Dry ambient air (argon lumped with CO2 and traces, D-006)", components: [N2, O2, AR]}
+  - {id: fuel, title: "Natural gas, taken as methane (D-006)", components: [CH4]}
+  - {id: flue, title: Flue gas, components: [N2, O2, AR, CO2, H2O, CH4]}
+  - {id: water, title: "Water and steam (make-up, feedwater, steam, blowdown, vent)", components: [H2O]}
+# property_method is a placeholder: no benchmarked package of core covers water and steam or the
+# hot flue gas (L-1); the water states come from scripts/balance.py (IAPWS-95 via CoolProp).
+property_method:
+  adapter: thermo
+  status: placeholder

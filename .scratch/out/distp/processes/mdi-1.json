@@ -1,0 +1,608 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "22.2 t/h crude MDI (about 178 kt/a): 4.44 t/h monomeric MDI and 17.75 t/h polymeric MDI, set by 3.07 t/h formaldehyde, the nameplate of US 10 640 455 B1 (ASSUMED, DESIGN.md D-002)",
+    "location": "generic (not chosen), integrated with aniline, formaldehyde, phosgene and chlor-alkali plants",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "mdi-and-polymeric-mdi-by-aniline-formaldehyde-condensation-and-liquid-phase-phosgenation-178-kt-a-crude-mdi",
+      "expression": "feed:ANLF / (product:MDIP + product:PMDIP)",
+      "family": "nitrogen-organics",
+      "kpi": "mdi-specific-aniline",
+      "no_open_reference": "No open source with a plant's aniline use per kg of MDI found (searched 2026-11-19: the LVOC BREF Chapter 10 gives phosgene and chlorine only; US 10 640 455 B1 and US 7 186 857 B2 give feed rates with recycled aniline, not a net use; the ISOPA 2021 and ACC 2022 eco-profiles give no foreground inventory). The stoichiometric use depends on the MDA's oligomer content (0.744 kg/kg for the two-ring MDA alone).",
+      "per": "product:MDIP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Aniline consumption per kg of MDI (crude, monomeric and polymeric together)",
+      "unit": "kg/kg",
+      "value": 0.73975038539
+    },
+    {
+      "dataset": "mdi-and-polymeric-mdi-by-aniline-formaldehyde-condensation-and-liquid-phase-phosgenation-178-kt-a-crude-mdi",
+      "expression": "feed:PHOSF / (product:MDIP + product:PMDIP)",
+      "family": "nitrogen-organics",
+      "kpi": "mdi-specific-phosgene",
+      "per": "product:MDIP",
+      "reason": "Rounding: the reference is given to two digits (0.78) and the dataset's 0.7844 kg/kg rounds to it; a zero-width range from one example plant cannot hold a value to four digits. The dataset's ratio is the independent one of US 10 364 214 B1 (2.0588 kg phosgene per kg MDA), not fitted to the BREF.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "MDA by HCl-catalysed condensation, liquid-phase phosgenation; Table 10.11 names no plant, location or year (the EU region is the BREF's scope)"
+        },
+        "id": "lvoc-bref-mdi-phosgene",
+        "note": "One MDI plant's raw-material use as the BREF gives it: 0.78 kg phosgene per kg of MDI (with 0.56 kg chlorine); a single example, a zero-width range, not widened. Which MDI products the kg counts is not stated; the dataset's KPI counts the crude (monomeric plus polymeric MDI).",
+        "range": [
+          0.78,
+          0.78
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN",
+          "kind": "other",
+          "locator": "Section 10.3.3, Table 10.11",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Phosgene consumption per kg of MDI (crude, monomeric and polymeric together)",
+      "unit": "kg/kg",
+      "value": 0.784347919345
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "aniline",
+        "grade": null,
+        "inventory_key": "feed:ANLF",
+        "note": "Aniline (aniline-1), 0.740 kg per kg of crude MDI",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "formaldehyde",
+        "grade": null,
+        "inventory_key": "feed:HCHOF",
+        "note": "Formalin 50 wt% (formaldehyde-1), counted by mass of the solution, 0.277 kg per kg of crude MDI",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "phosgene",
+        "grade": null,
+        "inventory_key": "feed:PHOSF",
+        "note": "Liquid phosgene (phosgene-1), 0.784 kg per kg of crude MDI",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHF",
+        "note": "Caustic soda 50 wt% (chlor-alkali-1), counted by mass of the solution, 0.091 kg per kg of crude MDI",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "chlorobenzene",
+        "grade": null,
+        "inventory_key": "feed:MCBF",
+        "note": "Monochlorobenzene make-up (no library process), 1.56 g per kg of crude MDI, most of it lost with the HCl gas (D-007, D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Process water for the MDA wash and the HCl absorber, 0.223 kg per kg of crude MDI",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "methylene-diphenyl-diisocyanate",
+        "grade": null,
+        "inventory_key": "product:MDIP",
+        "note": "Monomeric MDI (two-ring isomers, not separated), 4.44 t/h, a fifth of the crude",
+        "role": "main-product"
+      },
+      {
+        "chemical": "polymeric-mdi",
+        "grade": null,
+        "inventory_key": "product:PMDIP",
+        "note": "Polymeric MDI, 17.75 t/h, about 40 wt% two-ring MDI; mass allocation, 51.9 % of the burdens",
+        "role": "co-product"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "product:HCLG",
+        "note": "Anhydrous HCl gas to an adjacent consumer, 0.542 kg per kg of crude MDI with about 740 ppmv MCB (D-007); mass allocation, 35.1 % of the burdens",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BRINE",
+        "note": "MDA brine, 0.574 kg per kg of crude MDI, 10.6 wt% NaCl, to treatment",
+        "role": "waste"
+      },
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "product:MEOH",
+        "note": "Methanol-rich condensate from the formalin, 1.3 g per kg of crude MDI, burnt as fuel",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.032 kWh per kg of crude MDI, ASSUMED allowances",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "0.141 kWh of LP steam heat per kg of crude MDI (ASSUMED estimates): the brine stripper and the phosgenation tower",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "0.600 kWh of MP steam heat per kg of crude MDI (ASSUMED estimates): the cascade, the dephosgenation and the solvent column, the last 9.3 of 13.3 MW",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:HPS",
+        "note": "0.158 kWh of HP steam heat per kg of crude MDI (ASSUMED estimates)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.988 kWh removed per kg of crude MDI",
+        "role": "utility"
+      },
+      {
+        "chemical": "chilled-water",
+        "grade": null,
+        "inventory_key": "product:REFR",
+        "note": "Refrigerated brine at 248 K for the phosgene absorber and its absorbent chiller, 0.171 kWh removed per kg of crude MDI",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Aniline (aniline-1) and 50 wt% formalin (formaldehyde-1), 2.25 mol per mol, are condensed with\n30 % hydrochloric acid (0.10 mol HCl per mol of amino groups) in a seven-reactor cascade from\n323 to 429 K to the MDA mixture (51 wt% two-ring diamines, the rest lumped as the three-ring\ntriamine), neutralised with caustic soda (chlor-alkali-1, 1.10 mol per mol HCl), washed and\nfreed of water and the excess aniline, which is recycled; the brine is stripped of aniline and\nmethanol and goes to wastewater treatment. The MDA, as a 27.1 % solution in MCB, meets a 35 %\nphosgene solution (2.06 kg phosgene per kg MDA; liquid phosgene from phosgene-1) in a mixing\nnozzle and a phosgenation tower (384 K, 160 kPa(a)); HCl and phosgene are separated, the\nphosgene is absorbed in chilled MCB and recycled, the MCB is distilled off and recycled, and\nmonomeric MDI is distilled off the crude under vacuum (a fifth of the crude), the bottoms\npolymeric MDI. 6.5 % of the HCl is absorbed to the condensation's acid, the rest leaves as gas.\nThe ratios and conditions are the nameplate examples of US 10 640 455 B1 (MDA) and\nUS 10 364 214 B1 (phosgenation), the route that of the EU LVOC BREF (2017, Chapter 10).\n\nEvery flow and composition is calculated by cheme process propagate: conversion reactors,\ncomponent separators with ASSUMED recovery fractions, five recycles converged at tears and\nseven design specifications that set the fresh aniline, caustic, phosgene, MCB make-up and\nabsorber water and the two splits from the sourced ratios. The duties are ASSUMED estimates\nwith their arithmetic in the flowsheet (core has no formation enthalpies for MDA or MDI and no\nproperty package for these mixtures; DESIGN.md L-1, L-2). Phosgene is 0.784 kg per kg of crude\nMDI, as the BREF's example plant (0.78). Preliminary gate-to-gate LCI with mass allocation\nbetween monomeric MDI, polymeric MDI and HCl gas; the aniline, formalin, caustic soda and\nphosgene linked to their library producers, the other backgrounds gaps. TDI is left for\nanother entry. Needs cheme-as-code 1.12.0.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED: 2.25 mol aniline per mol formaldehyde, protonation 0.10 mol HCl per mol amino groups from 30 % hydrochloric acid, aminal at 363 K, cascade 323 to 429 K, caustic 1.10 mol per mol HCl at 388 K: the nameplate conditions of US 10 640 455 B1 (D-003).",
+      "ASSUMED: the MDA mixture lumped as 51.0 wt% two-ring diamines (US 10 640 455 B1, nameplate) and 49.0 wt% three-ring triamine (D-004).",
+      "ASSUMED: 27.1 % MDA in MCB, 35 % phosgene in MCB at 273 K, 2.0588 kg phosgene per kg MDA, tower top 384 K and 160 kPa(a): US 10 364 214 B1 (D-005).",
+      "ASSUMED: complete conversion of formaldehyde and of the amines, no by-products (ureas, carbodiimides, N-methyl and N-formyl MDA, acridines) (D-004, D-005).",
+      "ASSUMED: every separator split (recovery fractions in flowsheet.yaml) and every duty (D-006 to D-009); accuracy +/-30 % not demonstrated.",
+      "ASSUMED: monomeric MDI a fifth of the crude, after the 4:1 polymeric to pure MDI ratio of the LVOC BREF (2013) (D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "MDI and polymeric MDI from aniline, formaldehyde and phosgene: HCl-catalysed MDA condensation, liquid-phase phosgenation in MCB, HCl recycle and export, distillation of monomeric MDI (issue ChemE-as-Code/process-library#465); concept stage",
+    "name": "MDI",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "absorption"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "mdi-1",
+  "issues": null,
+  "keywords": [
+    "MDI",
+    "methylene diphenyl diisocyanate",
+    "polymeric MDI",
+    "PMDI",
+    "isocyanates",
+    "MDA",
+    "methylenedianiline",
+    "aniline",
+    "formaldehyde",
+    "phosgene",
+    "phosgenation",
+    "monochlorobenzene",
+    "hydrogen chloride",
+    "polyurethanes"
+  ],
+  "lca": {
+    "allocation": "mass",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "methylene-diphenyl-diisocyanate",
+      "grade": null,
+      "label": "1 kg methylene diphenyl diisocyanate (4,4'-MDI)",
+      "product": "MDIP",
+      "product_name": "Methylene diphenyl diisocyanate (4,4'-MDI)",
+      "product_title": "Monomeric MDI (two-ring isomers) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of methylene diphenyl diisocyanate made by the HCl-catalysed condensation of aniline with formaldehyde, liquid-phase phosgenation of the MDA in monochlorobenzene and distillation of monomeric MDI from the crude, at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of product, as the foreground for a later cradle-to-gate study. Monomeric MDI, polymeric MDI and hydrogen chloride gas share the burdens (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ANLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.479843,
+        "title": "Aniline (aniline-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HCHOF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.179586,
+        "title": "Formalin 50 wt% (formaldehyde-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0592067,
+        "title": "Caustic soda 50 wt% (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PHOSF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.508772,
+        "title": "Liquid phosgene (phosgene-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MCBF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00101154,
+        "title": "Monochlorobenzene make-up (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.144933,
+        "title": "Process water (MDA wash, HCl absorber)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0204607,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0914883,
+        "title": "LP steam 600 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.389045,
+        "title": "MP steam 1600 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.102596,
+        "title": "HP steam 4000 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:MDIP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Monomeric MDI (two-ring isomers) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PMDIP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.99904,
+        "title": "Polymeric MDI to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HCLG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.70773,
+        "title": "Hydrogen chloride gas to an adjacent consumer",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BRINE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.372305,
+        "title": "MDA brine (NaCl) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:MEOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000843736,
+        "title": "Methanol-rich condensate to the site's thermal oxidiser (fuel)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RESID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000154369,
+        "title": "Distillation lights and residue (MCB) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:VENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.64287e-05,
+        "title": "Absorber vent to the phosgene destruction and thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.641295,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:REFR",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.11078,
+        "title": "Refrigerated brine return (253 K)",
+        "unit": "kWh"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 16,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 16,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN, Chapter 10 (TDI and MDI)",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"
+    },
+    {
+      "title": "Knauf, T. et al. (Covestro Deutschland AG, 2020) US 10 640 455 B1: Method of producing diamines and polyamines of the diphenylmethane series (nameplate MDA plant)",
+      "url": "https://patents.google.com/patent/US10640455B1/en"
+    },
+    {
+      "title": "Covestro Deutschland AG (2019) US 10 364 214 B1: Method for producing isocyanates (nameplate MDI phosgenation)",
+      "url": "https://patents.google.com/patent/US10364214B1/en"
+    },
+    {
+      "title": "Müller, H.-H. et al. (Bayer MaterialScience AG, 2007) US 7 186 857 B2: Process for the preparation of di- and polyamines of the diphenylmethane series",
+      "url": "https://patents.google.com/patent/US7186857B2/en"
+    },
+    {
+      "title": "Sphera for ISOPA / PlasticsEurope (2021) Eco-profile and EPD: TDI and MDI (reference year 2018)",
+      "url": "https://www.pu-europe.eu/wp-content/uploads/2023/06/ISOPA_Eco-profile_TDI_MDI_2021.pdf"
+    },
+    {
+      "title": "Franklin Associates for the American Chemistry Council (2022) Cradle-to-gate life cycle analysis of methylene diphenyl diisocyanate (MDI)",
+      "url": "https://americanchemistry.com/content/download/11831/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Methylene-Diphenyl-Diisocyanate-Resin-Precursor.pdf"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/mdi-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Aniline and formalin condensed over hydrochloric acid to MDA, neutralised and worked up; the MDA phosgenated in monochlorobenzene, HCl and phosgene recovered, the solvent recycled; monomeric MDI distilled off the crude, the bottoms polymeric MDI; part of the HCl recycled as the condensation's acid, the rest exported. Concept stage, sourced ratios, preliminary LCI.",
+  "title": "MDI and polymeric MDI by aniline-formaldehyde condensation and liquid-phase phosgenation (178 kt/a crude MDI)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process propagate: five tears and seven specifications converged). Ratios and conditions from US 10 640 455 B1 and US 10 364 214 B1; MDA and MDI lumped as two-ring and three-ring components; separator splits and duties ASSUMED. Preliminary gate-to-gate LCI. cheme maturity reaches no level (assumed separations and duties). Not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

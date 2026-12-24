@@ -1,0 +1,156 @@
+{
+  "caveats": [
+    "No background data is included: link the database to the ecoinvent (or other) databases you are licensed for; background activities are referenced by name, reference product, unit and location only.",
+    "The datasets are screening level (concept-stage flows and duties, about +/-30 %); check each process's maturity and review status before use.",
+    "Screening proxies (code proxy:*) stand in where a dataset counts a flow in a unit the background has no activity for; their amounts are assumptions (see lci/mappings.yaml).",
+    "Atmospheric pass-through emissions and the ambient air intake are not exported (curated decision in lci/mappings.yaml).",
+    "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their distances and losses are ASSUMED screening values (datapackage.json markets, docs/markets.md).",
+    "PRODUCTION MIXES: 4 market(s) weight the region's routes by shares from an open statistic (ADR 0047; datapackage.json markets[].coverage: the share covered by Atlas processes, by proxies and by gaps). A route without an Atlas process is linked to a proxy (an estimate) or exported unlinked (a gap): it is never renormalised over the other routes, so a gap counts no burden: market:ammonia:RER, market:ammonia:GLO, market:ammonia:US. A supplier is the Atlas design as built, not a plant of the region.",
+    "Background names (lci/mappings.yaml): unchecked, not checked against a licensed background yet (scripts/check_mappings.py) (datapackage.json brightway.background_check)."
+  ],
+  "database": "cheme-as-code-atlas-0.1.0",
+  "estimated": [],
+  "estimates": {},
+  "files": [
+    {
+      "bytes": 44546,
+      "format": "bw2io ExcelImporter workbook",
+      "format_version": "bw2io 0.9 Excel layout",
+      "name": "cheme-as-code-atlas-0.1.0.xlsx",
+      "path": "lci/cheme-as-code-atlas-0.1.0.xlsx",
+      "sha256": "99c9656c2dbdf73a6fe61770e6e63e3085baa9d002eddf4a25be4ff40b0d603c"
+    },
+    {
+      "bytes": 52931,
+      "format": "openLCA JSON-LD (olca-schema)",
+      "format_version": "2",
+      "name": "cheme-as-code-atlas-0.1.0-olca-jsonld.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-olca-jsonld.zip",
+      "sha256": "0aab508342ede294f0120a0c07cb69177f288dc8c1e72a75cfa10849a3152bb1"
+    },
+    {
+      "bytes": 139979,
+      "format": "Brightway 2.5 multifunctional database (JSON, for the multifunctional package)",
+      "format_version": "cheme-as-code/lci-multifunctional/v1",
+      "name": "cheme-as-code-atlas-0.1.0-multifunctional.json",
+      "path": "lci/cheme-as-code-atlas-0.1.0-multifunctional.json",
+      "sha256": "ced610daca8a8e1a8429932cde6129d4dbfe67be3f7c7e68dd0cca4806c0045d"
+    },
+    {
+      "bytes": 46759,
+      "format": "EcoSpold 2 (ecoSpold02)",
+      "format_version": "ecoSpold02 (EcoSpold 2.0 data format), single-output unit processes",
+      "name": "cheme-as-code-atlas-0.1.0-ecospold2.zip",
+      "path": "lci/cheme-as-code-atlas-0.1.0-ecospold2.zip",
+      "sha256": "83a45de0d62d40894e7a9d83eaa431cb9d23f0255c35bdd99155dcea3927d03b"
+    },
+    {
+      "bytes": 182870,
+      "format": "Atlas LCI datapackage",
+      "format_version": "cheme-as-code/lci-datapackage/v1",
+      "name": "datapackage.json",
+      "path": "lci/datapackage.json",
+      "sha256": "f097d78837b645b707ed51644b70703a5499e7713c0f8a36b197f99b6e589d4d"
+    },
+    {
+      "bytes": 265,
+      "format": "Atlas benchmark report",
+      "format_version": "cheme-as-code/benchmark-report/v1",
+      "name": "benchmarks.json",
+      "path": "lci/benchmarks.json",
+      "sha256": "5a30f4f1551aea9483c9c27293125170526971b6c2ba17ffd06e9e6cc7ce4ede"
+    },
+    {
+      "bytes": 194,
+      "format": "Atlas LCI mapping gaps",
+      "format_version": "cheme-as-code/lci-gaps/v1",
+      "name": "gaps.json",
+      "path": "lci/gaps.json",
+      "sha256": "e37a99d576d382923b0c6c2b2ade3db881169f043781853b446bbb0f0b1ee672"
+    }
+  ],
+  "gaps": {},
+  "library_commit": "fixture",
+  "markets": [
+    {
+      "code": "market:ammonia:GLO",
+      "coverage": {
+        "atlas": 0.72,
+        "gap": 0.28,
+        "proxy": 0.0
+      },
+      "location": "GLO",
+      "name": "market for ammonia",
+      "preliminary": true,
+      "reference_product": "Ammonia",
+      "unit": "kilogram"
+    },
+    {
+      "code": "market:ammonia:IN",
+      "coverage": {
+        "atlas": 1.0,
+        "gap": 0.0,
+        "proxy": 0.0
+      },
+      "location": "IN",
+      "name": "market for ammonia",
+      "reference_product": "Ammonia",
+      "unit": "kilogram"
+    },
+    {
+      "code": "market:ammonia:RER",
+      "coverage": {
+        "atlas": 0.993773,
+        "gap": 0.006227,
+        "proxy": 0.0
+      },
+      "location": "RER",
+      "name": "market for ammonia",
+      "preliminary": true,
+      "reference_product": "Ammonia",
+      "unit": "kilogram"
+    },
+    {
+      "code": "market:ammonia:US",
+      "coverage": {
+        "atlas": 0.9744,
+        "gap": 0.0256,
+        "proxy": 0.0
+      },
+      "location": "US",
+      "name": "market for ammonia",
+      "preliminary": true,
+      "reference_product": "Ammonia",
+      "unit": "kilogram"
+    }
+  ],
+  "methodology_version": "1.1.0",
+  "preliminary": [],
+  "processes": {
+    "ammonia-1": [
+      {
+        "code": "ammonia-1:ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop:product:NH3",
+        "name": "Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop)",
+        "reference_product": "Liquid ammonia product (refrigerated, to the battery limit)",
+        "unit": "kilogram"
+      },
+      {
+        "code": "ammonia-1:ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop:product:STEAM",
+        "name": "Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop)",
+        "reference_product": "MP steam export (4600 kPa(a), 673 K)",
+        "unit": "kilogram"
+      }
+    ],
+    "nitric-acid-1": [
+      {
+        "code": "nitric-acid-1:weak-nitric-acid-dual-pressure-ammonia-oxidation-1000-t-d-hno3-as-60-wt-acid:product:ACID",
+        "name": "Weak nitric acid by dual-pressure ammonia oxidation (1000 t/d HNO3 as 60 wt% acid)",
+        "reference_product": "Weak nitric acid 60 wt% to storage",
+        "unit": "kilogram"
+      }
+    ]
+  },
+  "schema": "cheme-as-code/lci-index/v1",
+  "system_model": "cutoff",
+  "version": "0.1.0"
+}

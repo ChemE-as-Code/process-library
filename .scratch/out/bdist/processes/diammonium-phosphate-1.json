@@ -1,0 +1,748 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "400 kt/a of granular DAP (50 t/h in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic phosphate complex beside its phosphoric acid plant, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a",
+      "expression": "emission:NH3 / product:DAPP",
+      "family": "fertilizers",
+      "kpi": "dap-ammonia-to-air",
+      "per": "product:DAPP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "EU",
+          "technology": "NPK and ammonium phosphate granulation, mixed acid route, new plants",
+          "year": 2000
+        },
+        "id": "efma-2000-npk-ammonia-bat",
+        "note": "EFMA's BAT value for NPK plants by the mixed acid route, an average over most formulations, recorded as 0 to the value; the booklet notes that drum ammoniation emits more ammonia than pipe-reactor systems. The dataset takes its stack ammonia from US EPA AP-42 Table 8.5.3-1, not from this booklet.",
+        "range": [
+          0,
+          0.2
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 8.1, p. 26",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Ammonia to air per t of product, ammonium phosphate and NPK granulation plants",
+      "unit": "kg/t",
+      "value": 0.07000017394
+    },
+    {
+      "constants": {
+        "ch4-lhv": {
+          "provenance": "calculated",
+          "source": "lower heating value of methane at 298.15 K from the formation enthalpies of chemicals 1.5.2 (ATcT: CH4 -74.53, CO2 -393.47, H2O gas -241.826 kJ/mol): 802.59 kJ/mol / 16.043 g/mol; feed:NG is natural gas taken as methane (processes/diammonium-phosphate-1 DESIGN.md D-008)",
+          "unit": "MJ/kg",
+          "value": 50.03
+        }
+      },
+      "dataset": "granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a",
+      "expression": "feed:NG * const:ch4-lhv / product:DAPP",
+      "family": "fertilizers",
+      "kpi": "dap-drying-fuel",
+      "per": "product:DAPP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "granular DAP 18-46-0",
+          "region": "US",
+          "technology": "tank pre-neutraliser and rotary ammoniator-granulator (TVA process), rotary dryer"
+        },
+        "id": "us4619684-dap-dryer-heat",
+        "note": "The patent's statement of 300 000 to 400 000 Btu per short ton of product for drying in a conventional TVA-type DAP plant with a pre-neutraliser, converted by us (1 Btu = 1.0551 kJ, 1 short ton = 0.90718 t). The heating value basis is not stated. Independent of the dataset, whose fuel is the dryer's energy balance (diammonium-phosphate-1 DESIGN.md D-008).",
+        "range": [
+          349,
+          465
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "Salladay, D. G. and Achorn, F. P. (TVA) (1986) US 4,619,684 A, Pressure reactor for producing diammonium phosphate",
+          "kind": "other",
+          "locator": "Description: the background on the pre-neutraliser process (drying heat) and the plant-scale test (the plant's normal operation)",
+          "url": "https://patents.google.com/patent/US4619684A/en"
+        }
+      },
+      "status": "inside",
+      "title": "Fuel to the dryer per t of granular diammonium phosphate",
+      "unit": "MJ/t",
+      "value": 388.48295
+    },
+    {
+      "dataset": "granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a",
+      "expression": "( emission:DAP + emission:MAP + emission:AS + emission:ASF + emission:NH4F + emission:SIO2 ) / product:DAPP",
+      "family": "fertilizers",
+      "kpi": "dap-dust-to-air",
+      "per": "product:DAPP",
+      "reason": "0.34 kg/t, above EFMA's 0.2 kg/t BAT value for NPK plants: the dataset takes US EPA AP-42 Table 8.5.3-1's controlled total for ammonium phosphate plants (0.34 kg/t), a US emission factor of older plants, not a BAT level (diammonium-phosphate-1 DESIGN.md D-009).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "EU",
+          "technology": "NPK and ammonium phosphate granulation, mixed acid route, new plants",
+          "year": 2000
+        },
+        "id": "efma-2000-npk-dust-bat",
+        "note": "EFMA's BAT value for wet dust expressed as dry matter, recorded as 0 to the value; not a range of measured plants.",
+        "range": [
+          0,
+          0.2
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 8.1, p. 26",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Dust to air per t of product, ammonium phosphate and NPK granulation plants",
+      "unit": "kg/t",
+      "value": 0.33999984247
+    },
+    {
+      "constants": {
+        "f-in-asf": {
+          "provenance": "calculated",
+          "source": "mass fraction of fluorine in ammonium fluorosilicate (NH4)2SiF6, 6 x 18.998 / 178.151 (IUPAC 2021 abridged atomic weights); the stack dust's fluorosilicate (emission:ASF)",
+          "unit": "kg/kg",
+          "value": 0.639831
+        },
+        "f-in-hf": {
+          "provenance": "calculated",
+          "source": "mass fraction of fluorine in HF, 18.998 / 20.006 (IUPAC 2021 abridged atomic weights); the stack's gaseous fluoride is counted as HF (emission:HF)",
+          "unit": "kg/kg",
+          "value": 0.949615
+        },
+        "f-in-nh4f": {
+          "provenance": "calculated",
+          "source": "mass fraction of fluorine in ammonium fluoride NH4F, 18.998 / 37.037 (IUPAC 2021 abridged atomic weights); the stack dust's NH4F (emission:NH4F)",
+          "unit": "kg/kg",
+          "value": 0.512947
+        }
+      },
+      "dataset": "granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a",
+      "expression": "( emission:HF * const:f-in-hf + emission:ASF * const:f-in-asf + emission:NH4F * const:f-in-nh4f ) / product:DAPP",
+      "family": "fertilizers",
+      "kpi": "dap-fluoride-to-air",
+      "per": "product:DAPP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "EU",
+          "technology": "NPK and ammonium phosphate granulation, mixed acid route, new plants",
+          "year": 2000
+        },
+        "id": "efma-2000-npk-fluoride-bat",
+        "note": "EFMA's BAT value, recorded as 0 to the value; the booklet notes that high-phosphorus grades give the highest fluoride emissions. The dataset takes its stack fluoride from US EPA AP-42 Table 8.5.3-1 (0.02 kg F per t, controlled, gaseous and particulate), a separate source with the same figure; the dataset's KPI counts the HF and the dust's fluorine.",
+        "range": [
+          0,
+          0.02
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 8.1, p. 26",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Fluoride (as F) to air per t of product, ammonium phosphate and NPK granulation plants",
+      "unit": "kg/t",
+      "value": 0.0199999591342
+    },
+    {
+      "dataset": "granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a",
+      "expression": "feed:POWER / product:DAPP",
+      "family": "fertilizers",
+      "kpi": "dap-specific-electricity",
+      "per": "product:DAPP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "NPK",
+          "region": "EU",
+          "technology": "drum granulation with ammoniation, mixed acid route",
+          "year": 2000
+        },
+        "id": "efma-2000-npk-drum-ammoniation-electricity",
+        "note": "The electricity of EFMA's example of drum granulation with ammoniation (an NPK formula), recorded as a zero-width range. Not independent of diammonium-phosphate-1: its total electricity is this figure, ASSUMED to apply to DAP and split between the fan and the drives (DESIGN.md D-010), so the KPI checks a transcription, not the plant.",
+        "range": [
+          33,
+          33
+        ],
+        "source": {
+          "accessed": "2026-12-17",
+          "citation": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)",
+          "kind": "other",
+          "locator": "Section 4.3.1, p. 20",
+          "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Electricity per t of granular ammonium phosphate or NPK by drum ammoniation",
+      "unit": "kWh/t",
+      "value": 33.0
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "phosphoric-acid",
+        "grade": null,
+        "inventory_key": "feed:ACID",
+        "note": "merchant-grade wet-process acid of phosphoric-acid-1, 54.0 % P2O5 (74.56 wt% H3PO4, 3.9 % H2SO4, 1.3 % H2SiF6), 0.932 kg/kg, counted by mass of the solution",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "feed:NH3L",
+        "note": "refrigerated liquid ammonia (ammonia-1), 0.247 kg/kg, fed liquid to the pre-neutraliser and the granulator (no vaporiser, D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WAT",
+        "note": "process water to the tail-gas scrubber, 0.39 kg/kg; all of it returns with the liquor to the pre-neutraliser",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "natural gas taken as methane, 7.8 g/kg (0.39 MJ/kg LHV), burnt in the dryer's air heater",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "ventilation, combustion, dilution and cooling air, 2.9 kg/kg; free in the LCI",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "diammonium-hydrogen-phosphate",
+        "grade": "fertilizer-granular",
+        "inventory_key": "product:DAPP",
+        "note": "granular DAP of the grade at least 18-46-0, 1 wt% water, 20.3 % N and 50.3 % P2O5 (86 % DAP, 6.5 % MAP, 4.8 % ammonium sulfate, 1.4 % ammonium fluorosilicate), 323 K, uncoated, counted by its own mass",
+        "role": "main-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "21 g/kg from the natural gas burnt",
+        "role": "emission"
+      },
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "emission:NH3",
+        "note": "0.07 g/kg after the scrubbers (AP-42 Table 8.5.3-1, controlled)",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-fluoride",
+        "grade": null,
+        "inventory_key": "emission:HF",
+        "note": "0.018 g/kg (0.017 g F) after the scrubbers; with the 0.003 g F in the dust, the stack's fluorine is AP-42 Table 8.5.3-1's controlled 0.02 g F/kg",
+        "role": "emission"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "scrubbed gases to atmosphere: 3.5 kg/h NH3, 0.88 kg/h HF and 17 kg/h of dust at 50 t/h",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.033 kWh/kg: the off-gas fan from its gas volume, the drum drives, screens, crusher and conveyors as the rest of EFMA's figure for the drum route",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The merchant acid of phosphoric-acid-1 (54.0 % P2O5, with its sulfuric and fluorosilicic acid) is\nsplit between a tank pre-neutraliser and the acid scrubber. In the pre-neutraliser the acid, the\nscrubber liquor and liquid ammonia react to an ammonium phosphate slurry of NH4/P mole ratio 1.45\nwith 20 wt% water at about 116 C; the heat of neutralisation boils off the rest of the water\n(US 6,241,796 B1, US 3,954,942 A, AP-42 section 8.5.3). The slurry and more ammonia go onto a\nrolling bed of recycled granules (5 kg per kg of product) in a rotary ammoniator-granulator, where\nthe ratio is raised to 1.92 (US 4,619,684 A). A rotary dryer on natural-gas-fired hot gas\n(320 C) takes the granules to 1 wt% water; screens send product size to a rotary cooler, the\noversize to a crusher and the fines back. The pre-neutraliser vapour, the granulator, dryer and\ncooler gases pass a venturi and packed acid scrubber (phosphoric acid liquor at NH4/P 0.80) and a\ntail-gas water scrubber; all liquor returns to the pre-neutraliser, so the plant has no liquid\neffluent.\n\nPer kg of product the balance needs 0.932 kg of 54 % acid, 0.247 kg of ammonia, 0.39 kg of\nprocess water, 7.8 g of natural gas (0.39 MJ, LHV) and 33 Wh. The wet acid's impurities stay in\nthe granules: its sulfate as ammonium sulfate (4.8 wt%), its fluorine as ammonium fluorosilicate\n(1.4 wt%) and, for the share that hydrolyses and is scrubbed back, as ammonium fluoride. Because\nphosphoric-acid-1's acid carries no iron, aluminium, magnesium or calcium, the granules analyse\nabout 20.3 % N and 50.3 % P2O5; they meet the trade's guaranteed minimum of 18-46-0 with margin,\nand are richer than real DAP (D-003).\nThe stack carries the controlled emissions of AP-42 Table 8.5.3-1 (0.07 kg NH3, 0.02 kg F as HF\nand in the dust, and 0.34 kg of dust per t). The dryer's fuel, 0.39 GJ/t (LHV), is inside the\n0.35 to 0.47 GJ/t a TVA patent gives for this process; it rests on two levers: the slurry's\n20 wt% water and the liquid ammonia fed to the granulator, whose cold takes about 2.4 MW of the\ngranulator's heat (a vaporised feed would halve the dryer fuel and need vaporiser steam instead),\nand it credits the heat of DAP's solidification (D-003, D-008). Monoammonium\nphosphate from the same plant is a variant in DESIGN.md, not a second product.\n\nHazards: refrigerated liquid ammonia (toxic, about 12 t/h) fed to two reactors; hot acid slurry\nand phosphoric acid (corrosive); fluoride in the off-gases; a gas-fired dryer with combustible\ndust in the product. No HAZOP at the concept stage.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: tank pre-neutraliser and rotary ammoniator-granulator (the TVA process), not the pipe reactor or pipe-cross reactor (D-001).",
+      "Slurry NH4/P 1.45 with 20 wt% water at 389 K; granules NH4/P 1.92; recycle 5 kg per kg of product (D-005 to D-007).",
+      "20 % of the ammonia fed leaves the pre-neutraliser and the granulator with the gases and is scrubbed back (ASSUMED within 13 to 30 % of the sources, D-005).",
+      "Heats of dilution of the salts and the acid left out of the energy balances; DAP's solidification credited in the granulator from formation enthalpies; the fluorosilicate's heat of reaction ASSUMED (D-004, D-008).",
+      "No liquid effluent: all scrubber liquor returns to the pre-neutraliser (D-009).",
+      "Coating, product storage and loading are outside the boundary (D-001)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Granular diammonium phosphate from wet-process phosphoric acid (phosphoric-acid-1) and liquid ammonia (ammonia-1): tank pre-neutraliser, rotary ammoniator-granulator with recycle, gas-fired dryer, screens, crusher, cooler, acid and water scrubbers returning their liquor; 400 kt/a, concept (issue ChemE-as-Code/process-library#1641)",
+    "name": "Diammonium phosphate",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "fossil"
+    ],
+    "product_classes": [
+      "fertilizers"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "granulation",
+      "drying",
+      "absorption"
+    ]
+  },
+  "families": [
+    "fertilizers"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "diammonium-phosphate-1",
+  "issues": null,
+  "keywords": [
+    "diammonium phosphate",
+    "DAP",
+    "18-46-0",
+    "ammonium phosphate",
+    "monoammonium phosphate",
+    "MAP",
+    "phosphoric acid",
+    "wet-process acid",
+    "ammonia",
+    "pre-neutraliser",
+    "ammoniator-granulator",
+    "granulation",
+    "recycle",
+    "rotary dryer",
+    "scrubber",
+    "fluorine",
+    "fluorosilicate"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0213008,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "diammonium-hydrogen-phosphate",
+      "grade": "fertilizer-granular",
+      "label": "1 kg diammonium phosphate fertiliser, granular, at least 18 % N and 46 % P2O5 (18-46-0), by mass of product",
+      "product": "DAPP",
+      "product_name": "Diammonium phosphate fertiliser, granular, at least 18 % N and 46 % P2O5 (18-46-0), by mass of product",
+      "product_title": "Granular DAP to coating and storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of granular diammonium phosphate made from wet-process phosphoric acid and liquid ammonia in a pre-neutraliser and a rotary ammoniator-granulator, at the concept stage: which raw materials, utilities and emissions the plant exchanges per kg of DAP, as the foreground for a cradle-to-gate study with the library's phosphoric acid (phosphoric-acid-1) and ammonia (ammonia-1), and as the producer for consumers of diammonium phosphate.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ACID",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.932263,
+        "title": "Wet-process phosphoric acid, 54 % P2O5 (phosphoric-acid-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NH3L",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.247407,
+        "title": "Liquid ammonia, refrigerated (ammonia-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.007765,
+        "title": "Natural gas to the dryer's air heater",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:WAT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.386039,
+        "title": "Process water to the tail-gas scrubber",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.93793,
+        "title": "Ambient air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.033,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:DAPP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0,
+        "title": "Granular DAP to coating and storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.5114,
+        "title": "Scrubbed gases to atmosphere (NH3, fluoride, dust, CO2)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.66327e-05,
+        "title": "AS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ASF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.96569e-06,
+        "title": "ASF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0213008,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000295861,
+        "title": "DAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.582721,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.76608e-05,
+        "title": "HF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MAP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.24091e-05,
+        "title": "MAP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.25339,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7.00002e-05,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH4F",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.01023e-07,
+        "title": "NH4F to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.653563,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SIO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.0349e-08,
+        "title": "SIO2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 11,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.021301
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library#1641: Diammonium phosphate (DAP) from wet-process phosphoric acid and ammonia",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1641"
+    },
+    {
+      "title": "US EPA (1993) AP-42, Fifth Edition, Volume I, section 8.5.3 Ammonium phosphates: process (slurry water, ammonia split between reactor and granulator for comparison, scrubber acid), control efficiencies and Table 8.5.3-1 controlled emission factors of a total plant",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.5.3_ammonium_phosphate.pdf"
+    },
+    {
+      "title": "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe): drying energy and electricity of the pipe-reactor and drum-ammoniation routes, emission levels, MAP and DAP",
+      "url": "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf"
+    },
+    {
+      "title": "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), chapter 7: dryer inlet temperature, fluorine to the fertiliser, cooler electricity, BAT-associated emission levels",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"
+    },
+    {
+      "title": "TVA (1986) US 4,619,684 A, Pressure reactor for producing diammonium phosphate: 18-46-0 grade, pre-neutraliser and granulator NH4/P ratios, scrubber liquor ratio, recycle ratio, ammonia loss, product moisture, dryer heat, gaseous ammonia from a steam vaporiser",
+      "url": "https://patents.google.com/patent/US4619684A/en"
+    },
+    {
+      "title": "US 4,758,261 A: heats of reaction of ammonia with phosphoric acid to MAP and of MAP to DAP, per pound of ammonia; ammonia evolution in the granulator; drying heat of the pre-neutraliser process and of pipe-reactor runs",
+      "url": "https://patents.google.com/patent/US4758261A/en"
+    },
+    {
+      "title": "US 6,241,796 B1: pre-neutraliser NH4/P about 1.45 and its temperature, the granulator's heat boiling off most of the slurry water, DAP product analysis, a real feed acid's Fe, Al and Mg",
+      "url": "https://patents.google.com/patent/US6241796B1/en"
+    },
+    {
+      "title": "US 3,954,942 A: slurry of about 20 percent moisture from the pre-neutraliser",
+      "url": "https://patents.google.com/patent/US3954942A/en"
+    },
+    {
+      "title": "Achorn, F. P., Dillard, E. F., Frazier, A. W. and Salladay, D. G. (1980) Effect of impurities in wet-process phosphoric acids on DAP grades (OSTI 5483979)",
+      "url": "https://www.osti.gov/biblio/5483979"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (packaged CRC Handbook and ATcT tables), heat capacities (packaged CRC, Perry's, TRC and NIST WebBook data, CoolProp fits), heats of vaporization and the vapour pressure of water (IAPWS); single values with the package, method and underlying work named, the handbooks not read (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/diammonium-phosphate-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Wet-process phosphoric acid neutralised with liquid ammonia in a tank pre-neutraliser, then ammoniated and granulated in a rotary drum with recycle, dried on natural gas, screened and cooled; scrubbers return ammonia, fluoride and dust to the pre-neutraliser. 400 kt/a granular DAP, concept; closed balance script and preliminary LCI.",
+  "title": "Granular diammonium phosphate from wet-process phosphoric acid and ammonia (400 kt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD whose every stream comes from scripts/balance.py (library ADR 0027, checked by scripts/check_balance_scripts.py): the slurry, liquor and granules are concentrated electrolytes with solids, outside core's property packages, so the loop is solved as specified chemistry (NH4/P 1.45 and 1.92, all acid to ammonium salts) with energy balances for the water boiled off in the pre-neutraliser and granulator, the dryer's fuel, the cooling air and the scrubber temperature. Mass, components (against the reactions) and the elements C, F, H, N, O, P, S and Si close (cheme validate). The heats of MAP and DAP formation are a patent's; the fluorosilicate's heat of reaction, the heats of dilution, the basis of DAP's solidification heat (from CRC formation enthalpies in the chemicals package), the liquid ammonia feed, the ammonia evolved in the granulator (20 %), the ventilation air, the dust split and all pressures are ASSUMED. The product analysis (20 % N, 50 % P2O5) is that of an acid without Fe, Al, Mg and Ca, above the 18-46-0 minimum; the dryer fuel (0.39 GJ/t LHV, 0.43 HHV) is inside the patent range for the process, which its plant reached with steam-vaporised ammonia. Preliminary gate-to-gate LCI, acid linked to phosphoric-acid-1 and ammonia to ammonia-1. Built from open sources only; not reviewed.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

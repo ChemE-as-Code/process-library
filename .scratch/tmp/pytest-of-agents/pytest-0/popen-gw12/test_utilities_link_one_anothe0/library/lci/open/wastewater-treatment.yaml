@@ -1,0 +1,25 @@
+# Open background activity for the treatment entry wastewater-treatment (ADR 0052, #1760): the
+# library's wastewater utility in the entry's unit, cubic meter. Own work (CC BY 4.0).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: wastewater-treatment
+    name: "wastewater treatment, activated sludge, per m3 (open background, from utility-wwtp)"
+    reference_product: "wastewater treatment service"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - dataset: {path: processes/utility-wwtp/lca/datasets/wwtp-activated-sludge-per-m3.yaml, product: "product:wastewater"}
+        amount: 1000
+        source: "1 m3 = 1000 kg, the LCI convention for water (the entry's wastewater-kg proxy uses the same); the Atlas product counts the kg of wastewater treated"
+    data_quality:
+      status: screening
+      sources:
+        - citation: "ChemE-as-Code process library, processes/utility-wwtp (own work, BSM1 activated-sludge model, unreviewed)"
+          licence: CC-BY-4.0
+      reference_year: 2026
+      geography: "world (GLO), the BSM1 benchmark influent"
+    source: >-
+      Treatment of 1 m3 of wastewater as the utility-wwtp dataset counts it per kg, converted to the
+      entry's cubic meter (the Atlas product is per kg). A treatment service: the consumer's positive
+      amount is the service bought, so the treatment's burden is added, not credited. The BSM1 influent
+      composition is the dataset's, not the consumer's.

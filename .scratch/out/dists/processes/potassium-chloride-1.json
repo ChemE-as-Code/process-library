@@ -1,0 +1,490 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1.2 Mt/a potassium chloride crystal, 150 t/h (152.08 t/h of dried product) in 8000 h, one of the two trains of SRC-1, ASSUMED (DESIGN.md D-002)",
+    "location": "generic potash mine site, the plant beside the mine, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "potassium-chloride-by-hot-leaching-of-sylvinite-and-vacuum-cooling-crystallisation-150-t-h",
+      "expression": "feed:POWER / product:KCLP",
+      "family": "fertilizers",
+      "kpi": "kcl-specific-electricity",
+      "per": "product:KCLP",
+      "reason": "The dataset's 0.141 kWh/kg is the Brazil Potash summary's process electrical demand per t of product for a hot-leach plant (Table 128, without mining, crushing, brine injection, the electrode boilers and the port; D-008); the reference's 0.1875 is a carnallite plant of another route (flotation and decomposition, Khur, Iran) whose boundary was not compared. Both are single cited figures.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "IR",
+          "technology": "carnallite flotation and decomposition, Khur, Iran",
+          "year": 2024
+        },
+        "id": "farahani-2024-kcl-electricity",
+        "note": "312.5 kWh per t K2O for a KCl plant at 60 % K2O, 0.1875 kWh per kg KCl; carnallite from brine pools, flotation and decomposition (Khur, Iran, 50 kt/a), not a hot-leach plant.",
+        "range": [
+          0.1875,
+          0.1875
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Shahvarooghi Farahani, S.; Zamanifard, H.; Taki, M. (2024) Assessing the energy load and environmental footprint of potash fertilizer production in Iran. PLoS ONE 19(11): e0313129",
+          "kind": "peer-reviewed",
+          "locator": "Table 3, KCl column",
+          "url": "https://doi.org/10.1371/journal.pone.0313129"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per kg of potassium chloride",
+      "unit": "kWh/kg",
+      "value": 0.141302017924
+    },
+    {
+      "dataset": "potassium-chloride-by-hot-leaching-of-sylvinite-and-vacuum-cooling-crystallisation-150-t-h",
+      "expression": "feed:ORE / product:KCLP",
+      "family": "fertilizers",
+      "kpi": "kcl-specific-ore",
+      "per": "product:KCLP",
+      "reason": "The dataset's product is 99.07 wt% KCl, the reference's 95 %: per kg of KCl contained the reference needs 8.32 / (2.16 x 0.95) = 4.05 kg of ore and the dataset 3.996 / 0.9907 = 4.03, at the same grade and recovery (D-003, D-005).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "BR",
+          "technology": "hot leaching of sylvinite at about 90 C, seven-stage vacuum cooling crystallisation, Autazes project design",
+          "year": 2024
+        },
+        "id": "brazil-potash-2024-ore",
+        "note": "8.32 Mt/a of ore at 27.3 % KCl for 2.16 Mt/a of 95 % KCl product on average in the full-production years (8.32 / 2.16 = 3.85), at a 90.8 % KCl recovery; hot leach and vacuum cooling crystallisation.",
+        "range": [
+          3.85,
+          3.85
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Brazil Potash Corp. (2024) S-K 1300 Technical Report Summary, Autazes Potash Project, exhibit 96.1 to Form F-1, SEC EDGAR",
+          "kind": "other",
+          "locator": "Executive summary, sections 1.9 and 1.10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1472326/000119312524203710/d303049dex961.htm"
+        }
+      },
+      "status": "explained",
+      "title": "Sylvinite ore per kg of potassium chloride product",
+      "unit": "kg/kg",
+      "value": 3.99648227659
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "sylvinite",
+        "grade": null,
+        "inventory_key": "feed:ORE",
+        "note": "Crushed sylvinite ore (27.3 wt% KCl, below 4 mm), 3.996 kg/kg product; no library producer (gap)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Process make-up water, 0.308 kg/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "potassium-chloride",
+        "grade": null,
+        "inventory_key": "product:KCLP",
+        "note": "Potassium chloride (MOP), dried (modelled 99.07 wt% KCl, 0.83 wt% NaCl, 0.1 wt% water), to compaction, screening and storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "potash-tailings",
+        "grade": null,
+        "inventory_key": "product:TAIL",
+        "note": "Salt tailings (71 wt% halite, anhydrite, insolubles, 10 wt% brine) to the pile and backfill, 3.155 kg/kg; a gap (no disposal entry), not a sodium chloride product",
+        "role": "waste"
+      },
+      {
+        "chemical": "potash-brine-purge",
+        "grade": null,
+        "inventory_key": "product:BRINE",
+        "note": "Brine purge (10.7 wt% KCl, 20.3 wt% NaCl) to deep-well injection, 0.126 kg/kg; a gap (no injection entry), not wastewater for treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.1413 kWh/kg, all drives lumped (ASSUMED from SRC-1's process load list per t)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) for the mother-liquor heater, 0.499 kWh/kg (1.80 GJ/t, counted as heat)",
+        "role": "utility"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:FUEL",
+        "note": "Natural-gas firing of the dryer air (natural gas taken as methane), 0.0635 kWh/kg: the heat the drying air takes up from the direct-fired heater (core's dryer duty: 0.0381 kWh/kg to the cake over the dryer's ASSUMED efficiency of 0.6); the burner's losses in the background",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.433 kWh/kg removed in the crystallizer's surface condensers (the vapour the preheaters cannot take)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Sylvinite crushed below 4 mm (27.3 wt% KCl, 58.8 wt% NaCl, anhydrite and insolubles) is\nleached in two agitated stages with mother liquor at about 90 C: the brine, near saturation in\nNaCl, dissolves the sylvite and leaves the halite. Cyclones, a hot thickener and a filter send\nthe salt tailings (3.2 t per t of product) to the pile, and the clarified hot brine, saturated in\nKCl, to a seven-stage vacuum cooling crystallizer. The water flashed in the stages is condensed\nand returned to the crystallizer feed with the make-up water, so that the NaCl stays dissolved\nwhile 27 % of the KCl crystallises between 90 and 45 C. Centrifuges give a 96 % solids cake,\ndried with natural-gas-fired air; the mother liquor, less a 0.5 % purge to deep-well injection,\nis preheated by the vapour of the first five stages, as far as the brine's boiling-point\nelevation allows, and heated with LP steam before it returns to the leach.\n\ncheme process propagate solves the whole flowsheet: the leach as a conversion of the sylvite and\na little halite, the tailings separation as a solid separation, core's crystallizer and dryer,\nthe loop torn at the mother liquor and the condensate, and two design specifications (the ore\nfor 150 t/h of KCl crystal, the make-up water for the hot brine's KCl). The hot brine's KCl\ncontent and the crystallizer's yield are ASSUMED from an open cavern-brine analysis and a\npatent's statement on the temperature dependence of the KCl solubility: no open solubility\ndata of the KCl-NaCl-water system were read. See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: hot leaching of crushed sylvinite in reheated mother liquor at about 90 C and vacuum cooling crystallisation in seven stages to about 45 C, the mother liquor reheated and returned (SRC-1 section 1.10, SRC-3) (D-001).",
+      "The hot brine leaves the leach saturated in KCl at 363.15 K: 0.2148 kg KCl (taken as 14.19 wt% in the brine) and 0.2995 kg NaCl per kg water, from SRC-2's 60 C cavern brine (148 g/L KCl, 254 g/L NaCl at an ASSUMED 1.25 kg/L) carried to 90 C by a KCl solubility linear in temperature that doubles from 20 to 110 C (SRC-3); no open solubility data of the KCl-NaCl-water system were read (D-004, L-3).",
+      "Crystallizer per-pass yield 0.2685, the equilibrium on the same linear solubility, the mother liquor holding the hot brine's water and the make-up water (the flashed water returned as dilution water) (D-007).",
+      "Leach dissolves 96.13 % of the sylvite, tailings hold 10 wt% brine, 0.5 % purge: together the 90.8 % recovery of SRC-1 (D-005, D-006).",
+      "All flows are concept estimates; accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Potassium chloride (muriate of potash) from crushed sylvinite ore by hot leaching and vacuum cooling crystallisation with mother-liquor recycle, centrifuging and drying; a continuous plant, concept stage (issue ChemE-as-Code/process-library#514)",
+    "name": "Potassium chloride",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "water"
+    ],
+    "product_classes": [
+      "fertilizers",
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "leaching",
+      "crystallization",
+      "drying"
+    ]
+  },
+  "families": [
+    "inorganic-chemicals",
+    "fertilizers"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "potassium-chloride-1",
+  "issues": null,
+  "keywords": [
+    "potassium chloride",
+    "KCl",
+    "muriate of potash",
+    "MOP",
+    "potash",
+    "sylvinite",
+    "sylvite",
+    "halite",
+    "hot leaching",
+    "crystallisation",
+    "vacuum cooling crystallizer",
+    "mother liquor",
+    "centrifuge",
+    "dryer",
+    "tailings",
+    "fertilizer"
+  ],
+  "lca": {
+    "allocation": "none",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "potassium-chloride",
+      "grade": null,
+      "label": "1 kg potassium chloride",
+      "product": "KCLP",
+      "product_name": "Potassium chloride",
+      "product_title": "Potassium chloride (MOP), dried, to compaction, screening and storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of potassium chloride (muriate of potash) made by hot leaching of crushed sylvinite ore and vacuum cooling crystallisation, at the concept stage: which ore, water, steam, fuel, electricity and wastes the plant exchanges per kg of product, as the foreground for a later cradle-to-gate study and for the potassium chloride that npk-fertilizers-1 takes (its feed:KCLF links this product). Steam for the mother liquor and the 3.2 kg of salt tailings per kg dominate.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ORE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 3.99648,
+        "title": "Crushed sylvinite ore (below 4 mm, 27.3 wt% KCl)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.311601,
+        "title": "Process make-up water",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.141302,
+        "title": "Electric power (grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.49899,
+        "title": "LP steam 450 kPa(a) (mother-liquor heater; condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FUEL",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.063547,
+        "title": "Natural gas firing of the dryer air (direct-fired air heater)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:KCLP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Potassium chloride (MOP), dried, to compaction, screening and storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:TAIL",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 3.15485,
+        "title": "Salt tailings (halite, anhydrite, insolubles with brine) to the tailings pile and backfill",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BRINE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.125854,
+        "title": "Brine purge to deep-well injection",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:DRYV",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0273713,
+        "title": "Dryer exhaust vapour (with the drying gas) to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.432704,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0273713,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 8,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 8,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Brazil Potash Corp. (2024) S-K 1300 Technical Report Summary, Autazes Potash Project, exhibit 96.1 to the Form F-1 filed with the SEC: executive summary sections 1.9-1.11 (ore 8.32 Mt/a at 27.3 % KCl crushed below 4 mm, two-stage hot leach at about 90 C, seven-stage vacuum cooling crystallizer to about 45 C, mother liquor reheated to about 115 C, KCl recovery 90.8 %, 2.44 Mt/a design capacity in two trains, 95 % KCl product, natural gas for drying, tailings to piles and backfill, brine injection), Table 10 (2014 averaged grades), section 13 (7620 h/a), Table 85 (steam per use) and section 15.2.7 (the steam raised in four high-voltage electrode boilers), Table 128 (process electrical demand by area) and section 18.6.4.3.2 with Table 129 (natural gas for the product dryers only)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1472326/000119312524203710/d303049dex961.htm"
+    },
+    {
+      "title": "Amec Foster Wheeler for Encanto Potash Corp. (2017) Muskowekwan Project PEA and PFS, NI 43-101 Technical Report: Table 13-1 (primary brine 148 g/L KCl and 254 g/L NaCl at 60 C), section 17 (multi-effect evaporation of NaCl, vacuum cooling crystallizers, centrifuge cake about 96 % solids, gas-fired fluid-bed dryers, crystals out at 140-160 C, anti-caking and de-dusting oil, deep-well brine disposal), Table 17-1 (8100 h/a)",
+      "url": "https://minedocs.com/12/Muskowekwan_PFS_05242017.pdf"
+    },
+    {
+      "title": "Metallgesellschaft AG (1983) Process for recovering potassium chloride. US Patent 4,412,838 A: hot leaching of sylvinite at 95-100 C, seven-stage vacuum crystallisation to 35 C, mother liquor reheated to 111 C with the vapour of the first five stages, product 98.13 % KCl; the example's 164 kg of KCl crystallised and 141 kg of water vapour per hour from 1846 kg of solution and 26 kg of KCl saturated at 95 C, with 118 kg of water added, cooled to 35 C; the KCl solubility more than doubles between 20 and 110 C while the NaCl solubility changes little",
+      "url": "https://patents.google.com/patent/US4412838A/en"
+    },
+    {
+      "title": "Gevantman, L. H. (ed.) (1981) Physical properties data for rock salt. NBS Monograph 167, National Bureau of Standards: Table 1.10 (NaCl solubility in KCl solutions, 0-100 C) and section 2.5.1 (the KCl solubility rises strongly with temperature in the NaCl-KCl-water system while the NaCl solubility falls slightly)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph167.pdf"
+    },
+    {
+      "doi": "10.1371/journal.pone.0313129",
+      "title": "Shahvarooghi Farahani, S.; Zamanifard, H.; Taki, M. (2024) Assessing the energy load and environmental footprint of potash fertilizer production in Iran. PLoS ONE 19(11): e0313129 (CC BY 4.0): Table 3, KCl plant electricity 312.5 kWh and fuel oil 36 L per t K2O (60 % K2O in KCl)"
+    },
+    {
+      "title": "Bell, C.; et al.: thermo 0.6.1 and chemicals 1.5.2 Python packages (heat of vaporisation of water, HEOS_FIT; solid heat capacities of KCl and NaCl, WEBBOOK_SHOMATE, and CaSO4, PERRY151, the package's correlation of Table 2-151 of Perry's Chemical Engineers' Handbook, 8th ed. (Green and Perry, McGraw-Hill, 2007), not read here; single values, ADR 0037)",
+      "url": "https://github.com/CalebBell/thermo"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/potassium-chloride-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Muriate of potash from crushed sylvinite: KCl leached into hot mother liquor at about 90 C, tailings separated, the brine cooled to 45 C in seven vacuum stages, the crystals centrifuged and dried, the mother liquor reheated by the stages' vapour and steam. Concept stage, 4.0 t of ore and 1.80 GJ of steam per t, 90.8 % recovery, preliminary LCI.",
+  "title": "Potassium chloride by hot leaching of sylvinite and vacuum cooling crystallisation (1.2 Mt/a, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 3 blocks and 10 steps within tolerance; the loops converged at the tears S2 and S7 with the design specifications rate and liquor). The leach is a conversion of sylvite (DISK) and of halite (DISN), set so that the plant recovers the 90.8 % of SRC-1 and the brine holds its NaCl; the lumped insolubles are written as SiO2 so that the element balances evaluate (L-1). The crystallizer is core's model on an imposed per-pass yield of 0.2685, the equilibrium on the ASSUMED KCl solubility line, and an adiabatic flash of 7.97 % of its feed water; the dryer is core's model with ASSUMED parameters. Duties are hand balances on sensible heat with ASSUMED heat capacities and thermo's latent heats that close around the loop; the vapour heat recovery is limited by the brine's boiling-point elevation (core's Pitzer NaCl-H2O model, the KCl's share ASSUMED); heats of solution are left out (L-2). The mother liquor needs 368 K to hold the leach at 363 K, against the about 115 C of SRC-1 (D-008); the steam per t is about 1.2 times SRC-1's hot-leach steam. Preliminary gate-to-gate LCI, one product, no allocation; the water, steam and fired heat linked to shared entries; the ore, electricity (in cheme assess lca; the Atlas build links it to the shared grid entry), cooling water (in cheme assess lca; the Atlas build links the shared cooling-tower utility), tailings and brine purge gaps. cheme maturity reaches no level; the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

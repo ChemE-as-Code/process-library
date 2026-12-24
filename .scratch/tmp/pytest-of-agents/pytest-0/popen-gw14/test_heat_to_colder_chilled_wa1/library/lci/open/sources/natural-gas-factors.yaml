@@ -1,0 +1,115 @@
+# Factors and provenance of lci/open/natural-gas-country.yaml (generator: scripts/open_gas.py, #1759).
+# Every number carries its source. Values marked ASSUMED are modelling choices without a source.
+schema: cheme-as-code/lci-open-natural-gas-factors/v1
+year: 2024
+
+sources:
+  climate-trace:
+    citation: "Climate TRACE, country emissions of the subsectors oil-and-gas-production and oil-and-gas-transport (sector fossil-fuel-operations), CO2 and CH4 in tonnes, 2024, Climate TRACE API v6 (data version v5_10_0 of the downloads)"
+    licence: CC-BY-4.0
+    terms: >-
+      Climate TRACE makes its emissions data available under CC BY 4.0 (climatetrace.org/terms, read 2026-12-13); the list of external datasets on that page (EDGAR, FAOSTAT, CEDS, E-PRTR, FLIGHT) does not include the two oil and gas subsectors used here. Attribution: Climate TRACE, CC BY 4.0, with a note that the values were aggregated here and allocated to gas. Climate TRACE states that parts of its models use licensed third-party inputs; its activity and capacity columns are marked as restricted in the download, and none is used or committed here.
+    url: "https://climatetrace.org/data"
+    query: "https://api.climatetrace.org/v6/country/emissions?since=2024&to=2024&subsectors=<subsector>&countries=<ISO3 list>"
+    accessed: "2026-12-13"
+    sha256: f8abcf2f05c637000dd8aa0adfec43dc5e61d0c13eba1bb538e11394be0bcbfe
+    sha256_note: "sha256 of the JSON written by the extraction (keys sorted) from the 86 country responses of the two subsectors, 2024"
+  eia:
+    citation: "US EIA, International Energy Data (bulk file INTL.zip): dry natural gas production, consumption, imports and exports (series INTL.26-1, 26-2, 26-3, 26-4, billion cubic meters), crude oil including lease condensate production (57-1, thousand barrels per day, and its quadrillion Btu), petroleum and other liquids consumption (5-2), annual, 2024"
+    licence: public-domain
+    terms: >-
+      US government work (eia.gov/about/copyrights_reuse.php): public domain, attribution requested.
+    url: "https://www.eia.gov/international/data/world"
+    file_url: "https://www.eia.gov/opendata/bulk/INTL.zip"
+    accessed: "2026-12-13"
+    last_updated: "2026-11-19"
+    sha256: 0785dd8fa0aec64ca79e4942951a443a618e14e94f2dcbfe9cc841d08137b83f
+    sha256_note: "sha256 of the unzipped INTL.txt; the 2024 values are copied to lci/open/sources/natural-gas-2024-extract.csv, rounded to 0.001"
+  eurostat:
+    citation: "Eurostat, Imports of natural gas by partner country (nrg_ti_gas), natural gas (G3000), terajoule (gross calorific value), 2024"
+    licence: CC-BY-4.0
+    terms: >-
+      Eurostat's reuse policy (commercial reuse allowed with the source, the dataset code and the access date stated, and a note of changes) is equivalent to CC BY 4.0.
+    url: "https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gas/default/table"
+    query: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?format=JSON&lang=en&geo=<code>&time=2024&unit=TJ_GCV"
+    accessed: "2026-12-13"
+    sha256: 3f1612e753a1f5dcb43184aeca2fe81a0ac409d720dbc7015a74f190acf365cb
+    sha256_note: "sha256 of the JSON written by the extraction (keys sorted) from the eight country responses"
+
+# GWP100 (AR6, fossil methane) only for the CO2e that notes print; the activities carry the gases.
+gwp100_ch4_fossil: 29.8
+
+# Heat content, derived from the EIA series above (2024, world): dry gas 164613312 TJ over 4214.78 billion m3,
+# crude oil 173.628 quadrillion Btu over 81958.2 thousand barrels per day times 366 days.
+# Volume basis: EIA's billion cubic metres are its standard-condition volumes, not restated here; the
+# natural-gas-kg unit proxy (lci/mappings.yaml) assumes m3 at 0 degC, and that proxy states the 5.5 %
+# difference to 15 degC (ASSUMED that one m3 here is the background's m3).
+gas_mj_per_m3: 39.056
+oil_mj_per_barrel: 6106.6   # 5.788 million Btu per barrel, 1055.056 MJ per million Btu
+
+# A production country below this dry gas output (billion m3 per year) is not an exporter and not a
+# source: its intensity is not computed from so little gas (ASSUMED threshold).
+min_production_bcm: 1.0
+
+# Locations: ISO 3166-1 alpha-2 as lci/mappings.yaml uses them; `eurostat` names the Eurostat reporter.
+# EU is the consumption-weighted mean of the EU members listed (computed, no own data).
+locations:
+  AE: {iso3: ARE}
+  AU: {iso3: AUS}
+  BE: {iso3: BEL, eurostat: BE}
+  BR: {iso3: BRA}
+  CA: {iso3: CAN}
+  CH: {iso3: CHE}
+  CN: {iso3: CHN}
+  DE: {iso3: DEU, eurostat: DE}
+  ES: {iso3: ESP, eurostat: ES}
+  FR: {iso3: FRA, eurostat: FR}
+  GB: {iso3: GBR}
+  ID: {iso3: IDN}
+  IN: {iso3: IND}
+  IR: {iso3: IRN}
+  IT: {iso3: ITA, eurostat: IT}
+  JP: {iso3: JPN}
+  KR: {iso3: KOR}
+  MX: {iso3: MEX}
+  MY: {iso3: MYS}
+  NL: {iso3: NLD, eurostat: NL}
+  PL: {iso3: POL, eurostat: PL}
+  QA: {iso3: QAT}
+  RU: {iso3: RUS}
+  SA: {iso3: SAU}
+  SE: {iso3: SWE, eurostat: SE}
+  SG: {iso3: SGP}
+  TH: {iso3: THA}
+  TR: {iso3: TUR}
+  TW: {iso3: TWN}
+  US: {iso3: USA}
+eu_members: [BE, DE, ES, FR, IT, NL, PL, SE]
+
+# Eurostat partner codes (ISO 3166-1 alpha-2, UK for the United Kingdom) to ISO 3. A partner without an
+# entry (aggregates such as EUR_OTH, NSP) takes the intensity of the export pool.
+partners:
+  "NO": NOR
+  "DZ": DZA
+  "US": USA
+  "RU": RUS
+  "NL": NLD
+  "BE": BEL
+  "QA": QAT
+  "AZ": AZE
+  "FR": FRA
+  "NG": NGA
+  "UK": GBR
+  "DE": DEU
+  "LY": LBY
+  "TT": TTO
+  "PT": PRT
+  "PE": PER
+  "DK": DNK
+  "AO": AGO
+  "LT": LTU
+  "CG": COG
+  "ES": ESP
+  "GQ": GNQ
+  "EG": EGY
+  "MX": MEX

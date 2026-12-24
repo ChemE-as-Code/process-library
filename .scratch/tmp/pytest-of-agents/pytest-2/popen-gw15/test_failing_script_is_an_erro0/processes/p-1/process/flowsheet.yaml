@@ -1,0 +1,33 @@
+kind: flowsheet
+schema: cheme/process/v1
+streams:
+- id: S1
+  state:
+    design:
+      composition:
+        basis: mole_fraction
+        provenance: assumed
+        source: scripts/bal.py (D-002)
+        values:
+          A: 0.6
+          B: 0.4
+      flow:
+        basis: mass
+        provenance: assumed
+        source: 'scripts/bal.py: the feed'
+        value: 1000.0
+      temperature:
+        provenance: assumed
+        source: design basis, D-001
+        value: 300.0
+- id: Q1
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/bal.py, eta 0.7
+        value: 50.0
+tolerance:
+  abs: 1.0
+  rel: 0.005

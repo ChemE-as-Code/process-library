@@ -1,0 +1,19 @@
+# Components and templates of utility-brine-minus-30. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 standard atomic weights applied
+# to the formula; normal_boiling_point in K at 101.325 kPa from the ammonia reference equation of
+# state of Gao et al. evaluated with CoolProp 8.0.0 (DESIGN.md SRC-5). The glycol brine and the
+# cooling water are not material streams of this flowsheet: they cross the boundary as energy
+# (the cold delivered and the heat rejected, DESIGN.md D-001).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: NH3, name: "Ammonia (R-717)", formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83}
+templates:
+  - id: refrigerant
+    title: Refrigerant ammonia (R-717)
+    components: [NH3]
+# property_method is a placeholder: the cycle's states are from scripts/balance.py (CoolProp),
+# DESIGN.md L-2.
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,130 @@
+{
+  "background": "open",
+  "caveats": [
+    "Open background variant (ADR 0052): no licensed background is needed or linked. Every input links inside this database: an Atlas activity, a proxy or an open background activity (code open:*, lci/open/*.yaml, each with its data quality: screening or sourced). An input whose background entry has no open target yet is a gap (lci/gaps.json, link open): exported unlinked, so results are incomplete until the open profile is. Elementary flows are those of the US EPA's open Federal LCA Commons Elementary Flow List (FEDEFL, ADR 0060), each with the biosphere3 flow it stands for (atlas biosphere3 uuid); install() creates them and the IPCC AR6 GWP method (sheets elementary flows and method), or links biosphere3 instead with flows='biosphere3'.",
+    "The datasets are screening level (concept-stage flows and duties, about +/-30 %); check each process's maturity and review status before use.",
+    "Screening proxies (code proxy:*) stand in where a dataset counts a flow in a unit the background has no activity for; their amounts are assumptions (see lci/mappings.yaml).",
+    "Atmospheric pass-through emissions and the ambient air intake are not exported (curated decision in lci/mappings.yaml).",
+    "This is the open background variant (cheme-as-code-atlas-fxb-open), not the default database: install it without a background database and never mix it with the default one in one study. 0 exchange(s) have no open target yet (lci/gaps.json open).",
+    "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their distances and losses are ASSUMED screening values (datapackage.json markets, docs/markets.md).",
+    "fixture-electrolysis: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers."
+  ],
+  "database": "cheme-as-code-atlas-fxb-open",
+  "estimated": [],
+  "estimates": {},
+  "files": [
+    {
+      "bytes": 42004,
+      "format": "bw2io ExcelImporter workbook",
+      "format_version": "bw2io 0.9 Excel layout",
+      "name": "cheme-as-code-atlas-fxb-open.xlsx",
+      "path": "lci/cheme-as-code-atlas-fxb-open.xlsx",
+      "sha256": "226ba4d06be68c12f4ea83f4ed627c4ba8b628164c807df7b0aa7256282b8540"
+    },
+    {
+      "bytes": 48608,
+      "format": "openLCA JSON-LD (olca-schema)",
+      "format_version": "2",
+      "name": "cheme-as-code-atlas-fxb-open-olca-jsonld.zip",
+      "path": "lci/cheme-as-code-atlas-fxb-open-olca-jsonld.zip",
+      "sha256": "5724fd9e3f7714a4b58da0ee8027b9a2ab0debe801306938badc181f0d63df17"
+    },
+    {
+      "bytes": 138988,
+      "format": "Brightway 2.5 multifunctional database (JSON, for the multifunctional package)",
+      "format_version": "cheme-as-code/lci-multifunctional/v1",
+      "name": "cheme-as-code-atlas-fxb-open-multifunctional.json",
+      "path": "lci/cheme-as-code-atlas-fxb-open-multifunctional.json",
+      "sha256": "9bef5f638f4d1f48f3969ef9b400b53a0bc5e3cbc7eb317687a4de0187336f3c"
+    },
+    {
+      "bytes": 30569,
+      "format": "EcoSpold 2 (ecoSpold02)",
+      "format_version": "ecoSpold02 (EcoSpold 2.0 data format), single-output unit processes",
+      "name": "cheme-as-code-atlas-fxb-open-ecospold2.zip",
+      "path": "lci/cheme-as-code-atlas-fxb-open-ecospold2.zip",
+      "sha256": "4981806212f54902aec7b630203aef7bc18fa17dbaec4ba73edafd2901eb9183"
+    },
+    {
+      "bytes": 5253,
+      "format": "Atlas LCIA results (CSV)",
+      "format_version": "cheme-as-code/lci-lcia-results/v1",
+      "name": "cheme-as-code-atlas-fxb-open-lcia-results.csv",
+      "path": "lci/cheme-as-code-atlas-fxb-open-lcia-results.csv",
+      "sha256": "bad51769d3da58d767e90eb3e7a2731c3233054f34404db23239c969718d088e"
+    },
+    {
+      "bytes": 88000,
+      "format": "Atlas LCI datapackage",
+      "format_version": "cheme-as-code/lci-datapackage/v1",
+      "name": "datapackage.json",
+      "path": "lci/datapackage.json",
+      "sha256": "40d87799ab8914aae997bc3cc2da5c934e7babd08226726ac4319b7352e319ca"
+    },
+    {
+      "bytes": 265,
+      "format": "Atlas benchmark report",
+      "format_version": "cheme-as-code/benchmark-report/v1",
+      "name": "benchmarks.json",
+      "path": "lci/benchmarks.json",
+      "sha256": "5a30f4f1551aea9483c9c27293125170526971b6c2ba17ffd06e9e6cc7ce4ede"
+    },
+    {
+      "bytes": 351,
+      "format": "Atlas LCI mapping gaps",
+      "format_version": "cheme-as-code/lci-gaps/v1",
+      "name": "gaps.json",
+      "path": "lci/gaps.json",
+      "sha256": "6a89081468444f3bc4353f23a5b627e757c6cc61d175167a20f72d79f58a2a0b"
+    }
+  ],
+  "gaps": {},
+  "input_output_exchanges": 0,
+  "library_commit": "fixture",
+  "markets": [
+    {
+      "code": "market:hydrogen:GLO",
+      "location": "GLO",
+      "name": "market for hydrogen",
+      "reference_product": "Hydrogen",
+      "unit": "kilogram"
+    }
+  ],
+  "methodology_version": "1.1.0",
+  "open_activities": [
+    "open:grid-electricity-mv:DE",
+    "open:grid-electricity-mv:GLO",
+    "open:steel",
+    "open:wastewater-treatment",
+    "open:water-deionised"
+  ],
+  "open_gaps": 0,
+  "preliminary": [],
+  "processes": {
+    "fixture-ammonia": [
+      {
+        "code": "fixture-ammonia:fixture-ammonia-hb:product:ammonia",
+        "name": "Fixture: ammonia synthesis (manifest only)",
+        "reference_product": "Ammonia",
+        "unit": "kilogram"
+      }
+    ],
+    "fixture-electrolysis": [
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:H2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Hydrogen at 30 bar",
+        "unit": "kilogram"
+      },
+      {
+        "code": "fixture-electrolysis:fixture-electrolysis:product:O2",
+        "name": "Fixture: water electrolysis",
+        "reference_product": "Oxygen vented or sold",
+        "unit": "kilogram"
+      }
+    ]
+  },
+  "schema": "cheme-as-code/lci-index/v1",
+  "system_model": "cutoff",
+  "version": "fxb"
+}

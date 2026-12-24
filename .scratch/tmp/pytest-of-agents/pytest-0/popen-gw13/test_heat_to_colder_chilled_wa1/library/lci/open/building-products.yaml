@@ -1,0 +1,576 @@
+# Open screening activities for fired clay and ceramic products, gypsum products, asphalt and a few
+# insulation and roofing products (#1811 batch 6, ADR 0063). Hand-written (generated once from a worksheet,
+# now maintained by hand); standalone screening products that the open build exports whether or not an Atlas
+# process consumes them.
+#
+# Method: the specific energy per tonne of product of the EU Ceramics BREF (Table 1.2, 2003 averages of the
+# European sectors, thermal and electricity together, split ASSUMED 92 % fuel, 8 % electricity), natural gas
+# burned in a kiln (heat.yaml); carbonate process CO2 ASSUMED from a carbonate share of the clay body
+# (stoichiometry, IPCC 2006 Vol 3 Ch 2 limestone factor); raw materials by an ASSUMED mass balance.
+# Gypsum products by stoichiometry of the dehydration; asphalt from a heating balance. Climate change only (#1791).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: brick-clay-fired
+  name: brick, fired clay, masonry and facing, per kg (open screening)
+  reference_product: fired clay brick
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 1.15
+    source: >-
+      ASSUMED 1.15 kg of clay per kg of fired product (ASSUMED 1.15 kg of dry clay body per kg; the loss on ignition
+      and drying moisture make the raw body heavier than the product)
+  - use: heat-natural-gas-kiln
+    amount: 2.1252
+    source: >-
+      Ceramics BREF Table 1.2, brick and roof tiles: 2.31 GJ per tonne of product (2003, thermal and electricity
+      together); 92 % of it ASSUMED fuel (Table 1.3: natural gas 88 to 98 % of the fuel in Germany) = 2.125 MJ per
+      kg, all burned as natural gas
+  - {use: electricity, amount: 0.0513333, source: 'The other 8 % of the 2.31 GJ per tonne, ASSUMED electricity:
+      2.31 x 0.08 / 3.6 = 0.0513 kWh per kg'}
+  - {use: lorry, amount: 0.0575, source: 'ASSUMED 50 km haul of the clay: 1.15 x 50 / 1000 = 0.0575 tkm per kg'}
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.00549641
+    source: >-
+      ASSUMED 0.0125 kg of CaCO3 per kg of product in the clay body, calcined: 0.0125 x 44.009 / 100.087 = 0.00550
+      kg CO2 (stoichiometry; IPCC 2006 Vol 3 Ch 2 limestone factor 0.440 as the cross-check, not re-read)
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2007), Reference Document on Best Available
+        Techniques in the Ceramic Manufacturing Industry, JRC (adopted 2007): Table 1.2 (specific energy consumption
+        of the European ceramics industry 2003, GJ per tonne of product) and Table 1.3 (fuel shares)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/ceramic-manufacturing-industry
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED body, fuel and electricity split and carbonate content'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2003
+    geography: >-
+      European ceramics sector 2003 averages (EU Ceramics BREF), used as a global Tier-0 screening value; the grid
+      and gas follow the site
+    notes: >-
+      Sector averages of Europe in 2003: modern plants use less, small plants more; the real fuel mix includes oil,
+      coal and biomass (Table 1.3) which are not distinguished. Glazes, engobes, packaging and the dust and fluorine
+      cleaning are not counted. Brick and roof tiles share one BREF figure, so the two have the same burden here.
+  source: >-
+    fired clay brick per kg: ASSUMED clay body, the BREF sector energy of 2.31 GJ per tonne burned as kiln gas and
+    electricity, ASSUMED carbonate CO2. Screening.
+
+- id: roof-tile-clay
+  name: roof tile, fired clay, per kg (open screening)
+  reference_product: clay roof tile
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 1.15
+    source: >-
+      ASSUMED 1.15 kg of clay per kg of fired product (ASSUMED 1.15 kg of dry clay body per kg; the loss on ignition
+      and drying moisture make the raw body heavier than the product)
+  - use: heat-natural-gas-kiln
+    amount: 2.1252
+    source: >-
+      Ceramics BREF Table 1.2, brick and roof tiles: 2.31 GJ per tonne of product (2003, thermal and electricity
+      together); 92 % of it ASSUMED fuel (Table 1.3: natural gas 88 to 98 % of the fuel in Germany) = 2.125 MJ per
+      kg, all burned as natural gas
+  - {use: electricity, amount: 0.0513333, source: 'The other 8 % of the 2.31 GJ per tonne, ASSUMED electricity:
+      2.31 x 0.08 / 3.6 = 0.0513 kWh per kg'}
+  - {use: lorry, amount: 0.0575, source: 'ASSUMED 50 km haul of the clay: 1.15 x 50 / 1000 = 0.0575 tkm per kg'}
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.00549641
+    source: >-
+      ASSUMED 0.0125 kg of CaCO3 per kg of product in the clay body, calcined: 0.0125 x 44.009 / 100.087 = 0.00550
+      kg CO2 (stoichiometry; IPCC 2006 Vol 3 Ch 2 limestone factor 0.440 as the cross-check, not re-read)
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2007), Reference Document on Best Available
+        Techniques in the Ceramic Manufacturing Industry, JRC (adopted 2007): Table 1.2 (specific energy consumption
+        of the European ceramics industry 2003, GJ per tonne of product) and Table 1.3 (fuel shares)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/ceramic-manufacturing-industry
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED body, fuel and electricity split and carbonate content'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2003
+    geography: >-
+      European ceramics sector 2003 averages (EU Ceramics BREF), used as a global Tier-0 screening value; the grid
+      and gas follow the site
+    notes: >-
+      Sector averages of Europe in 2003: modern plants use less, small plants more; the real fuel mix includes oil,
+      coal and biomass (Table 1.3) which are not distinguished. Glazes, engobes, packaging and the dust and fluorine
+      cleaning are not counted. Same BREF figure as the brick; roof tiles are fired at higher temperature and may
+      use more (a real plant: up to 3.5 GJ per tonne, not sourced).
+  source: >-
+    clay roof tile per kg: ASSUMED clay body, the BREF sector energy of 2.31 GJ per tonne burned as kiln gas and
+    electricity, ASSUMED carbonate CO2. Screening.
+
+- id: ceramic-tile
+  name: ceramic tile, wall and floor, glazed, per kg (open screening)
+  reference_product: ceramic wall and floor tile
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 0.75
+    source: >-
+      ASSUMED 0.75 kg of clay per kg of fired product (ASSUMED 0.75 kg clay and 0.40 kg quartz and feldspar sand
+      per kg of tile; the loss on ignition and drying moisture make the raw body heavier than the product)
+  - {use: silicon-dioxide, amount: 0.4, source: ASSUMED 0.4 kg quartz and feldspar sand per kg (body corrective)}
+  - use: heat-natural-gas-kiln
+    amount: 5.152
+    source: >-
+      Ceramics BREF Table 1.2, wall and floor tiles: 5.6 GJ per tonne of product (2003, thermal and electricity
+      together); 92 % of it ASSUMED fuel (Table 1.3: natural gas 88 to 98 % of the fuel in Germany) = 5.152 MJ per
+      kg, all burned as natural gas
+  - {use: electricity, amount: 0.124444, source: 'The other 8 % of the 5.6 GJ per tonne, ASSUMED electricity: 5.6
+      x 0.08 / 3.6 = 0.1244 kWh per kg'}
+  - {use: lorry, amount: 0.0375, source: 'ASSUMED 50 km haul of the clay: 0.75 x 50 / 1000 = 0.0375 tkm per kg'}
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: [air]
+      unit: kilogram
+    amount: 0.00879426
+    source: >-
+      ASSUMED 0.02 kg of CaCO3 per kg of product in the clay body, calcined: 0.02 x 44.009 / 100.087 = 0.00879 kg
+      CO2 (stoichiometry; IPCC 2006 Vol 3 Ch 2 limestone factor 0.440 as the cross-check, not re-read)
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2007), Reference Document on Best Available
+        Techniques in the Ceramic Manufacturing Industry, JRC (adopted 2007): Table 1.2 (specific energy consumption
+        of the European ceramics industry 2003, GJ per tonne of product) and Table 1.3 (fuel shares)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/ceramic-manufacturing-industry
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED body, fuel and electricity split and carbonate content'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2003
+    geography: >-
+      European ceramics sector 2003 averages (EU Ceramics BREF), used as a global Tier-0 screening value; the grid
+      and gas follow the site
+    notes: >-
+      Sector averages of Europe in 2003: modern plants use less, small plants more; the real fuel mix includes oil,
+      coal and biomass (Table 1.3) which are not distinguished. Glazes, engobes, packaging and the dust and fluorine
+      cleaning are not counted. The BREF figure includes spray drying and glaze firing.
+  source: >-
+    ceramic wall and floor tile per kg: ASSUMED clay body, the BREF sector energy of 5.6 GJ per tonne burned as
+    kiln gas and electricity, ASSUMED carbonate CO2. Screening.
+
+- id: sanitaryware-ceramic
+  name: sanitaryware, vitreous china, per kg (open screening)
+  reference_product: sanitaryware
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 0.8
+    source: >-
+      ASSUMED 0.8 kg of clay per kg of fired product (ASSUMED 0.80 kg clay and 0.40 kg quartz and feldspar per kg;
+      the loss on ignition and drying moisture make the raw body heavier than the product)
+  - {use: silicon-dioxide, amount: 0.4, source: ASSUMED 0.4 kg quartz and feldspar sand per kg (body corrective)}
+  - use: heat-natural-gas-kiln
+    amount: 20.1204
+    source: >-
+      Ceramics BREF Table 1.2, sanitaryware: 21.87 GJ per tonne of product (2003, thermal and electricity together);
+      92 % of it ASSUMED fuel (Table 1.3: natural gas 88 to 98 % of the fuel in Germany) = 20.120 MJ per kg, all
+      burned as natural gas
+  - {use: electricity, amount: 0.486, source: 'The other 8 % of the 21.87 GJ per tonne, ASSUMED electricity: 21.87
+      x 0.08 / 3.6 = 0.4860 kWh per kg'}
+  - {use: lorry, amount: 0.04, source: 'ASSUMED 50 km haul of the clay: 0.8 x 50 / 1000 = 0.0400 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2007), Reference Document on Best Available
+        Techniques in the Ceramic Manufacturing Industry, JRC (adopted 2007): Table 1.2 (specific energy consumption
+        of the European ceramics industry 2003, GJ per tonne of product) and Table 1.3 (fuel shares)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/ceramic-manufacturing-industry
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED body, fuel and electricity split and carbonate content'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2003
+    geography: >-
+      European ceramics sector 2003 averages (EU Ceramics BREF), used as a global Tier-0 screening value; the grid
+      and gas follow the site
+    notes: >-
+      Sector averages of Europe in 2003: modern plants use less, small plants more; the real fuel mix includes oil,
+      coal and biomass (Table 1.3) which are not distinguished. Glazes, engobes, packaging and the dust and fluorine
+      cleaning are not counted. The BREF figure is the European average per tonne of product incl. rejects (30 %
+      scrap in casting and firing is typical), which is why it is so high: it is an outlier next to tiles by design.
+  source: >-
+    sanitaryware per kg: ASSUMED clay body, the BREF sector energy of 21.87 GJ per tonne burned as kiln gas and
+    electricity, ASSUMED carbonate CO2. Screening.
+
+- id: refractory-bricks
+  name: refractory brick and shapes, fireclay and alumino-silicate, per kg (open screening)
+  reference_product: refractory brick
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: clay
+    amount: 1.2
+    source: >-
+      ASSUMED 1.2 kg of clay per kg of fired product (ASSUMED 1.2 kg of fireclay and chamotte per kg; the loss on
+      ignition and drying moisture make the raw body heavier than the product)
+  - use: heat-natural-gas-kiln
+    amount: 5.1244
+    source: >-
+      Ceramics BREF Table 1.2, refractory products: 5.57 GJ per tonne of product (2003, thermal and electricity
+      together); 92 % of it ASSUMED fuel (Table 1.3: natural gas 88 to 98 % of the fuel in Germany) = 5.124 MJ per
+      kg, all burned as natural gas
+  - {use: electricity, amount: 0.123778, source: 'The other 8 % of the 5.57 GJ per tonne, ASSUMED electricity: 5.57
+      x 0.08 / 3.6 = 0.1238 kWh per kg'}
+  - {use: lorry, amount: 0.06, source: 'ASSUMED 50 km haul of the clay: 1.2 x 50 / 1000 = 0.0600 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: >-
+        Schorcht F, Kourti I, Scalet BM, Roudier S, Delgado Sancho L (2007), Reference Document on Best Available
+        Techniques in the Ceramic Manufacturing Industry, JRC (adopted 2007): Table 1.2 (specific energy consumption
+        of the European ceramics industry 2003, GJ per tonne of product) and Table 1.3 (fuel shares)
+      licence: cited-facts
+      terms: >-
+        European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own
+        form; no table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/ceramic-manufacturing-industry
+    - citation: >-
+        IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 3 Industrial Processes and Product Use,
+        Ch 2 Mineral Industry (clinker, lime, glass, other process uses of carbonates): the carbonate emission factors
+        equal the stoichiometric CO2 per mass of carbonate used here
+      licence: cited-facts
+      terms: >-
+        IPCC's reuse terms were not readable automatically (#1758); the PDF refused automated access on 2026-12-13,
+        so the factors are computed from molar masses (own stoichiometry) and the IPCC default is named only as
+        the cross-check, not re-read.
+      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html
+    - citation: 'Library estimate: ASSUMED body, fuel and electricity split and carbonate content'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2003
+    geography: >-
+      European ceramics sector 2003 averages (EU Ceramics BREF), used as a global Tier-0 screening value; the grid
+      and gas follow the site
+    notes: >-
+      Sector averages of Europe in 2003: modern plants use less, small plants more; the real fuel mix includes oil,
+      coal and biomass (Table 1.3) which are not distinguished. Glazes, engobes, packaging and the dust and fluorine
+      cleaning are not counted. Fireclay and silica types only; magnesia and chrome-magnesia bricks (Table 3.17:
+      3.0 to 6.3 MJ per kg for drying and firing, plus the sintered magnesia) are heavier: not covered.
+  source: >-
+    refractory brick per kg: ASSUMED clay body, the BREF sector energy of 5.57 GJ per tonne burned as kiln gas and
+    electricity, ASSUMED carbonate CO2. Screening.
+
+- id: plaster-gypsum
+  name: gypsum plaster, calcined hemihydrate (stucco), per kg (open screening)
+  reference_product: gypsum plaster
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: gypsum-natural
+    amount: 1.18616
+    source: >-
+      CaSO4.2H2O (172.168) -> CaSO4.0.5H2O (145.147) + 1.5 H2O: 172.168 / 145.147 = 1.1862 kg of gypsum rock per
+      kg of stucco (stoichiometry; ASSUMED pure gypsum)
+  - use: heat-natural-gas-kiln
+    amount: 1.6
+    source: >-
+      ASSUMED 1.6 MJ of fuel per kg: dehydration heat 0.4 MJ per kg plus drying the 5 wt-% moisture and the heat
+      in the flue gas, in a kettle or flash calciner of about 0.6 efficiency
+  - {use: electricity, amount: 0.03, source: 'ASSUMED 30 kWh per tonne for crushing, grinding and calcining'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the dehydration and ASSUMED calcining energy'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      No process CO2 (gypsum is a sulfate, the water leaves as steam). Additives (retarders, cellulose ethers) and
+      bagging are not counted.
+  source: >-
+    Gypsum plaster per kg: gypsum by stoichiometry, ASSUMED kiln gas and electricity; no carbonate CO2. Screening.
+
+- id: plasterboard
+  name: plasterboard (gypsum board), 12.5 mm, per kg (open screening)
+  reference_product: plasterboard
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: plaster-gypsum
+    amount: 0.94
+    source: >-
+      ASSUMED core 0.94 kg of stucco per kg of board (the paper liner 4 to 6 % and the starch and additives are
+      the rest)
+  - use: heat-natural-gas-kiln
+    amount: 2.2
+    source: >-
+      ASSUMED drying: the board is cast with about 0.6 kg of water per kg of stucco, of which about 0.5 kg per kg
+      of board leaves in the dryer: 0.5 x 2.45 MJ = 1.2 MJ latent, 0.9 MJ in hot-air losses at a dryer efficiency
+      of about 0.55 = 2.2 MJ of gas
+  - {use: electricity, amount: 0.05, source: 'ASSUMED 50 kWh per tonne for mixing, forming, cutting and the dryer
+      fans'}
+  - {use: lorry, amount: 0.1, source: 'ASSUMED 100 km haul of the stucco and gypsum: about 0.1 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED core share and drying energy'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Lower bound: the liner paper (about 5 % of the mass, a cradle-to-gate burden of paper of order 1 kg CO2e per
+      kg) would add about 0.05 kg CO2e per kg; the library has no open paper activity yet.
+  source: >-
+    Plasterboard per kg: ASSUMED 94 % stucco core, ASSUMED drying gas and electricity. The paper liner is NOT counted.
+    Screening.
+
+- id: asphalt-mixture
+  name: asphalt mixture, hot mix, 165 degC, per kg (open screening)
+  reference_product: hot mix asphalt
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: bitumen, amount: 0.05, source: ASSUMED 0.05 kg bitumen per kg of mix (5 wt-%)}
+  - use: limestone
+    amount: 0.95
+    source: >-
+      The aggregate fraction 0.95 kg per kg as crushed rock (the library's crushed limestone quarry as the proxy
+      for any rock)
+  - use: heat-natural-gas-kiln
+    amount: 0.3
+    source: >-
+      Heating and drying the aggregate in the drum: 0.95 kg x 0.85 kJ/(kg K) x 150 K = 121 kJ sensible, plus 3 wt-%
+      moisture evaporated and heated, 0.03 x 2.6 MJ = 78 kJ, plus the bitumen's 14 kJ; about 210 kJ at a drum efficiency
+      of 0.7 = 0.3 MJ of gas per kg (ASSUMED specific heat and moisture)
+  - {use: electricity, amount: 0.004, source: 'ASSUMED 4 kWh per tonne for the mixing plant, conveyors and dust
+      filter'}
+  - {use: lorry, amount: 0.05, source: 'ASSUMED 50 km haul of the aggregate and bitumen: about 0.05 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: an ASSUMED mix and a heating balance with ASSUMED specific heat and moisture'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value (European-type mix)
+    notes: >-
+      The bitumen is the open proxy (residual fuel oil's supply chain); its carbon stays in the road, no end-of-life
+      emission. Paving and the reclaimed asphalt (usually 10 to 30 %, which would lower the burden) are not counted.
+  source: >-
+    hot mix asphalt per kg: ASSUMED 5 % bitumen binder and 95 % crushed rock, a heating balance for the drum dryer.
+    A hot mix at 165 degC. Screening.
+
+- id: asphalt-mixture-warm
+  name: asphalt mixture, warm mix, 130 degC, per kg (open screening)
+  reference_product: warm mix asphalt
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: bitumen, amount: 0.05, source: ASSUMED 0.05 kg bitumen per kg of mix (5 wt-%)}
+  - use: limestone
+    amount: 0.95
+    source: >-
+      The aggregate fraction 0.95 kg per kg as crushed rock (the library's crushed limestone quarry as the proxy
+      for any rock)
+  - use: heat-natural-gas-kiln
+    amount: 0.24
+    source: >-
+      Heating and drying the aggregate in the drum: 0.95 kg x 0.85 kJ/(kg K) x 115 K = 93 kJ sensible, plus 3 wt-%
+      moisture evaporated and heated, 0.03 x 2.6 MJ = 78 kJ, plus the bitumen's 11 kJ; about 168 kJ at a drum efficiency
+      of 0.7 = 0.24 MJ of gas per kg (ASSUMED specific heat and moisture)
+  - {use: electricity, amount: 0.004, source: 'ASSUMED 4 kWh per tonne for the mixing plant, conveyors and dust
+      filter'}
+  - {use: lorry, amount: 0.05, source: 'ASSUMED 50 km haul of the aggregate and bitumen: about 0.05 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: an ASSUMED mix and a heating balance with ASSUMED specific heat and moisture'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value (European-type mix)
+    notes: >-
+      The bitumen is the open proxy (residual fuel oil's supply chain); its carbon stays in the road, no end-of-life
+      emission. Paving and the reclaimed asphalt (usually 10 to 30 %, which would lower the burden) are not counted.
+  source: >-
+    warm mix asphalt per kg: ASSUMED 5 % bitumen binder and 95 % crushed rock, a heating balance for the drum dryer.
+    A warm mix at 130 degC; additives not counted. Screening.
+
+- id: bitumen-emulsion
+  name: bitumen emulsion, cationic, 60 % binder, per kg (open screening)
+  reference_product: bitumen emulsion
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: bitumen, amount: 0.6, source: ASSUMED 60 wt-% bitumen in the emulsion}
+  - {use: water-tap, amount: 0.00039, source: 'ASSUMED 39 wt-% water = 0.39 kg = 0.00039 m3; the emulsifier (1 %,
+      an amine) is not counted'}
+  - {use: electricity, amount: 0.01, source: ASSUMED 10 kWh per tonne for the colloid mill and heating of the bitumen
+      (rounded)}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED composition'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: Emulsifier (about 1 %), acid and the heating of the bitumen to 140 degC are partly not counted.
+  source: 'Bitumen emulsion per kg: ASSUMED 60 % bitumen and 39 % water, electricity. Screening.'
+
+- id: bitumen-roofing-membrane
+  name: roofing membrane, bitumen, polymer-modified, per kg (open screening)
+  reference_product: bitumen roofing membrane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: bitumen, amount: 0.6, source: ASSUMED 60 wt-% bitumen (the polymer-modified binder's SBS is not counted)}
+  - {use: limestone, amount: 0.3, source: ASSUMED 30 wt-% mineral filler and surfacing granules as crushed rock}
+  - {use: heat-natural-gas-kiln, amount: 0.15, source: ASSUMED 0.15 MJ of gas per kg for heating the binder and
+      the calender}
+  - {use: electricity, amount: 0.03, source: ASSUMED 30 kWh per tonne for the line}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED composition'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Lower bound: the carrier mat (about 0.05 to 0.1 kg of polyester at order 3 kg CO2e per kg) and the polymer
+      would add roughly 0.2 to 0.4 kg CO2e per kg.
+  source: >-
+    Roofing membrane per kg: ASSUMED 60 % bitumen, 30 % filler; the polyester or glass carrier (about 10 %) and
+    the SBS polymer are NOT counted. Screening.
+
+- id: insulation-cellulose
+  name: cellulose insulation, blown, from recovered paper, per kg (open screening)
+  reference_product: cellulose insulation
+  unit: kilogram
+  location: GLO
+  inputs:
+  - {use: electricity, amount: 0.15, source: ASSUMED 150 kWh per tonne for shredding and fibre milling of recovered
+      paper}
+  - use: boric-acid
+    amount: 0.08
+    source: >-
+      ASSUMED 8 wt-% boric acid (about 0.0140 kg B) as the fire retardant and fungicide (the mixed practice is boric
+      acid and borax)
+  - {use: lorry, amount: 0.1, source: 'ASSUMED 100 km haul: 0.1 tkm per kg'}
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED electricity and additive share'
+      licence: own-work
+      terms: >-
+        Computed by this library from stated assumptions and its own open data; published under the library's CC
+        BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: Global Tier-0 screening value
+    notes: >-
+      Cut-off: the paper's earlier life is not counted. The biogenic carbon the product stores (about 1.5 kg CO2
+      per kg) is not credited.
+  source: >-
+    Cellulose insulation per kg: burden-free recovered paper (cut-off), ASSUMED milling electricity, ASSUMED boric
+    acid. Screening.
+

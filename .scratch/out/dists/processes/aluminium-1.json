@@ -1,0 +1,950 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "one potline, 17 853 kg/h of tapped metal, 17 580 kg/h of ingot (154 kt/a in 8760 h), ASSUMED normalisation basis (DESIGN.md D-002)",
+    "location": "generic EU smelter with high-voltage grid power (not chosen)",
+    "operating_hours_per_year": 8760
+  },
+  "benchmarks": [
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "(emission:Al2O3 + emission:AlF3 + emission:Na3AlF6 + emission:Na2O) / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-dust",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "prebake",
+          "year": 2012
+        },
+        "id": "bref-nfm-al-prebake-dust",
+        "note": "Roof vents to the atmosphere, no wet scrubbing.",
+        "range": [
+          0.6,
+          1.7
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224",
+          "kind": "bref",
+          "locator": "Section 4.2.3.2.11, Table 4.13, p. 405",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Dust to air per t of primary aluminium, roof and stack",
+      "unit": "kg/t",
+      "value": 1.07024446509
+    },
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "(emission:CF4 + emission:C2F6) / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-pfc",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "point feeding, anode effects < 0.1 to 0.5 per pot-day of 0.5 to 2 min"
+        },
+        "id": "bref-nfm-al-modern-pfc",
+        "note": "For modern plants with point feeding and process control. Not independent of aluminium-1, whose anode effect frequency and duration come from the same paragraph.",
+        "range": [
+          0.01,
+          0.1
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224",
+          "kind": "bref",
+          "locator": "Section 4.2.3.2.3, p. 401",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "PFC (CF4 and C2F6) to air per t of primary aluminium",
+      "unit": "kg/t",
+      "value": 0.0601123009334
+    },
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "emission:CO2 / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-process-co2",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "global",
+          "technology": "prebake cells (CWPB and SWPB), Tier 1 default",
+          "year": 2000
+        },
+        "id": "ipcc-2006-al-prebake-tier1",
+        "note": "The source gives one default factor, 1.6 t CO2/t Al, with an uncertainty of +/- 10 %; the range is that stated uncertainty, not a margin of ours. It includes CO2 from pitch volatiles and packing coke of anode baking (Table 4.10, footnote 7).",
+        "range": [
+          1.44,
+          1.76
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 4 Metal Industry Emissions, prepared by the National Greenhouse Gas Inventories Programme, Eggleston, H.S. et al. (eds), IGES, Japan",
+          "kind": "other",
+          "locator": "Section 4.4.2.2, Table 4.10, p. 4.47",
+          "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Process CO2 from anode consumption per t of primary aluminium",
+      "unit": "t/t",
+      "value": 1.54382166856
+    },
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "emission:SO2 / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-so2",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "prebake",
+          "year": 2012
+        },
+        "id": "bref-nfm-al-prebake-so2",
+        "note": "Total of stack and roof, roof vents to the atmosphere, no wet scrubber.",
+        "range": [
+          10,
+          25
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224",
+          "kind": "bref",
+          "locator": "Section 4.2.3.2.11, Table 4.13, p. 405",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "SO2 to air per t of primary aluminium (no wet scrubbing)",
+      "unit": "kg/t",
+      "value": 17.2856807365
+    },
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "feed:POWER / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-specific-electricity",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "prebake electrolysis",
+          "year": 2008
+        },
+        "id": "bref-nfm-al-prebake-electricity",
+        "note": "Includes rectifier losses, pollution control and auxiliary consumption (the table's note 3). Partly independent of aluminium-1, whose cell voltage was chosen against the same table's 13.2-15.0 kWh/kg for electrolysis.",
+        "range": [
+          13600,
+          15700
+        ],
+        "source": {
+          "accessed": "2026-11-05",
+          "citation": "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224",
+          "kind": "bref",
+          "locator": "Section 4.2.3.1, Table 4.9, p. 398",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Electricity per t of primary aluminium (potline, AC)",
+      "unit": "kWh/t",
+      "value": 14083.616315
+    },
+    {
+      "constants": {
+        "tapped-per-ingot": {
+          "provenance": "calculated",
+          "source": "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)",
+          "unit": "kg/kg",
+          "value": 1.015529
+        }
+      },
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "expression": "(emission:HF * 0.94962 + emission:AlF3 * 0.67869 + emission:Na3AlF6 * 0.54296) / (product:INGOT * const:tapped-per-ingot)",
+      "family": "aluminium",
+      "kpi": "al-total-fluoride",
+      "per": "product:INGOT",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "prebake",
+          "year": 2012
+        },
+        "id": "bref-nfm-al-prebake-total-fluoride",
+        "note": "Roof vents to the atmosphere, no wet scrubbing, no boosted suction (with boosted suction 0.25-0.45 kg/t, Table 4.14). The dataset's PFC fluorine is not counted here.",
+        "range": [
+          0.46,
+          1.1
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224",
+          "kind": "bref",
+          "locator": "Section 4.2.3.2.11, Table 4.13, p. 405",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Total fluoride (gaseous and particulate, as F) to air per t of primary aluminium, roof and stack",
+      "unit": "kg/t",
+      "value": 0.666409106888
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "aluminium-oxide",
+        "grade": null,
+        "inventory_key": "feed:ALU",
+        "note": "smelter-grade alumina of alumina-1 (99.0 % Al2O3, 0.4 % Na2O, 0.6 % water), 1.965 kg/kg of ingot (1935 kg per t tapped)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "prebaked-anode",
+        "grade": null,
+        "inventory_key": "feed:ANODE",
+        "note": "net consumption, 0.437 kg/kg (430 kg per t tapped), 2.01 wt% S; the anode plant is outside the boundary (DESIGN.md D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "aluminium-fluoride",
+        "grade": null,
+        "inventory_key": "feed:ALF3",
+        "note": "bath make-up, 0.0218 kg/kg (21.5 kg per t tapped)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "drawn through the cell hoods, 100 000 Nm3 per t tapped; free",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRC",
+        "note": "air whose oxygen oxidises the melt to dross in the holding furnaces, 20 kg per t tapped; free",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "aluminium",
+        "grade": null,
+        "inventory_key": "product:INGOT",
+        "note": "unalloyed primary aluminium ingot, cast and cooled",
+        "role": "main-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "anode carbon, 1.568 kg/kg (1544 kg per t tapped), all CO re-oxidised",
+        "role": "emission"
+      },
+      {
+        "chemical": "sulfur-dioxide",
+        "grade": null,
+        "inventory_key": "emission:SO2",
+        "note": "anode sulfur, no wet scrubber, 17.3 kg per t tapped",
+        "role": "emission"
+      },
+      {
+        "chemical": "hydrogen-fluoride",
+        "grade": null,
+        "inventory_key": "emission:HF",
+        "note": "gaseous fluoride, roof and stack, 0.48 kg per t tapped",
+        "role": "emission"
+      },
+      {
+        "chemical": "tetrafluoromethane",
+        "grade": null,
+        "inventory_key": "emission:CF4",
+        "note": "anode effects, IPCC Tier 2 slope method, 0.054 kg per t tapped",
+        "role": "emission"
+      },
+      {
+        "chemical": "hexafluoroethane",
+        "grade": null,
+        "inventory_key": "emission:C2F6",
+        "note": "anode effects, 0.0065 kg per t tapped",
+        "role": "emission"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "14.30 kWh/kg of ingot (14.08 per kg tapped): rectifiers and auxiliaries, high voltage",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "0.67 kWh/kg removed: rectifier losses and DC casting",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Alumina (alumina-1's product) dissolved in a cryolite bath at about 960 C is reduced at the metal\npad, and its oxygen burns the prebaked carbon anodes to CO2: 2 Al2O3 + 3 C -> 4 Al + 3 CO2, 12\nelectrons. The cells are core's electrochemical cell (process/cells.yaml): 160 cells in series at\n350 kA and 4.30 V with a current efficiency of 0.95 give 17 853 kg/h of metal at 13.49 kWh/kg DC\n(BREF 13.2-15.0 for electrolysis; US DOE 2007 12.9-13.5 DC for a typical 1999 cell). The lost\ncurrent is the back reaction of dissolved metal with CO2, written net as C + CO2 -> 2 CO; CF4 and\nC2F6 from anode effects are two small side reactions sized by the IPCC Tier 2 slope method. The\nanodes (430 kg net per t) are also burnt by air and CO2; 120 kg of CO per t forms before it burns\nto CO2 in the hoods. The alumina's soda takes AlF3 into cryolite, its water hydrolyses the bath to\nHF: 28.5 kg of fluoride per t, 73 % of it HF. The hoods capture 98 % of the pot gas (100 000\nNm3/t); dry scrubbers take 99.8 % of the HF onto the fresh alumina, bag filters return it with the\nfume to the cells (the fluoride loop is a recycle core converges). The casthouse holds the metal\nin gas-fired furnaces (20 kg of dross per t), skims and casts unalloyed ingot.\n\nPer t of tapped metal: 1935 kg alumina, 430 kg net anode, 21.5 kg AlF3, 14.08 MWh of AC\nelectricity (rectifiers at an ASSUMED 0.975, 250 kWh auxiliaries), 1544 kg CO2, 17.3 kg SO2,\n0.054 kg CF4, 0.0065 kg C2F6, 0.67 kg fluoride and 1.07 kg dust to air (BREF prebake 0.46-1.1 and\n0.6-1.7), 54 kg of bath withdrawn (excess bath and the bath of the spent lining). The anode plant\nis outside the boundary (a reported gap). The LCI is per kg of ingot (1.0155 kg tapped). See\nDESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: Hall-Heroult electrolysis in PFPB cells with dry alumina scrubbing, as the NFM BREF 2017 (sections 4.1.3 and 4.2.3) and US DOE 2007 describe it (D-001).",
+      "Cells: 350 kA (ASSUMED inside the BREF's 90-360 kA), 4.30 V (ASSUMED inside the BREF's 4-5 V), current efficiency 0.95 (SRC-2), about 960 C (D-006).",
+      "Anodes bought in from an anode plant outside the boundary; their production is a reported gap in the LCI (D-003).",
+      "Fluoride: 28.5 kg F per t generated (73 % HF), 98 % captured by the hoods (ASSUMED), 99.8 % of the HF and fluoride particles taken out in the FTC (D-007).",
+      "Casthouse: 900 MJ fired heat per t and 20 kg dross per t ASSUMED inside the BREF's ranges; unalloyed ingot, no homogenisation (D-009).",
+      "All flows are concept estimates; accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Primary aluminium by Hall-Heroult electrolysis in point-feed prebake cells (one 350 kA potline), dry alumina scrubbing of the pot gas with the fluoride returned to the cells, holding furnaces and casting of unalloyed ingot; bought-in anodes; a continuous plant, concept stage (issue ChemE-as-Code/process-library#658)",
+    "name": "Primary aluminium",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "fossil",
+      "electricity"
+    ],
+    "product_classes": [
+      "materials"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "electrolysis",
+      "reaction",
+      "adsorption",
+      "filtration"
+    ]
+  },
+  "families": [
+    "aluminium"
+  ],
+  "gap_count": 1,
+  "gates": null,
+  "id": "aluminium-1",
+  "issues": null,
+  "keywords": [
+    "aluminium",
+    "aluminum",
+    "primary aluminium",
+    "Hall-Heroult",
+    "electrolysis",
+    "smelter",
+    "prebake",
+    "PFPB",
+    "potline",
+    "alumina",
+    "cryolite",
+    "carbon anode",
+    "current efficiency",
+    "PFC",
+    "CF4",
+    "C2F6",
+    "anode effect",
+    "dry scrubbing",
+    "fluoride",
+    "spent pot lining",
+    "casthouse",
+    "dross",
+    "electrochemical cell"
+  ],
+  "lca": {
+    "allocation": "none",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.5678,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.7643,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (75-73-0, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.40189,
+        "key": "emission:CF4",
+        "phase": "operation",
+        "share": 0.1959,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (76-16-4, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0817062,
+        "key": "emission:C2F6",
+        "phase": "operation",
+        "share": 0.0398,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "aluminium",
+      "grade": null,
+      "label": "1 kg aluminium",
+      "product": "INGOT",
+      "product_name": "Aluminium",
+      "product_title": "Primary aluminium ingot (unalloyed) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of unalloyed primary aluminium ingot made by Hall-Heroult electrolysis in point-feed prebake cells with dry alumina scrubbing and cast in the smelter's casthouse, at the concept stage: which raw materials, electricity, fuels, residues and emissions the smelter exchanges per kg of ingot, as the foreground for a cradle-to-gate study (with alumina-1 and a future anode plant). Electricity (about 14.3 kWh per kg), the anode carbon and the PFCs dominate.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ALU",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.96505,
+        "title": "Smelter-grade alumina (from alumina-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ANODE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.436678,
+        "title": "Prebaked carbon anodes, net (bought in, D-003)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ALF3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0218339,
+        "title": "Aluminium fluoride (bath make-up)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 130.707,
+        "title": "Air drawn into the cell hoods",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0205727,
+        "title": "Air reaching the melt in the holding furnace",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 14.3023,
+        "title": "Electric power (AC, high voltage)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:FUEL",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.253882,
+        "title": "Fired heat from natural gas (holding furnaces)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:INGOT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Primary aluminium ingot (unalloyed) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:DROSS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0203106,
+        "title": "Dross (skimmings) to aluminium recovery",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BATHX",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0549392,
+        "title": "Bath leaving the cells (excess bath, bath in the spent lining and crust, lumped)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 129.418,
+        "title": "Scrubbed pot gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:ROOF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.64203,
+        "title": "Uncaptured pot fumes through the roof vents",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FURNG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0157923,
+        "title": "Nitrogen of the holding-furnace air (with the furnace flue gas)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.669433,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:AMB",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 8.28226,
+        "title": "Heat lost to the pot room air, the pot gas and the ambient",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:Al",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "Al to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:Al2O3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00072891,
+        "title": "Al2O3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AlF3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000142875,
+        "title": "AlF3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2F6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 6.58921e-06,
+        "title": "C2F6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CF4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 5.44566e-05,
+        "title": "CF4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.5678,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0115704,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HF",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000488473,
+        "title": "HF to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:LOI",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "LOI to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 100.351,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:Na2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.57205e-06,
+        "title": "Na2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:Na3AlF6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000213508,
+        "title": "Na3AlF6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 30.1269,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:S",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "S to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0175541,
+        "title": "SO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NOx",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 0.000152329,
+        "title": "NOx to the environment (estimated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 16,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 2.05139
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [
+    {
+      "dataset": "primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting",
+      "key": "emission:C",
+      "link": "biosphere",
+      "type": "emission"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.2760/8224",
+      "title": "Cusano, G. et al. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, sections 4.1.2, 4.1.3, 4.2.2 and 4.2.3"
+    },
+    {
+      "title": "US DOE Industrial Technologies Program (2007) U.S. Energy Requirements for Aluminum Production: Historical Perspective, Theoretical Limits and Current Practices, sections 5.2 to 5.6",
+      "url": "https://www.energy.gov/sites/prod/files/2013/11/f4/al_theoretical.pdf"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 4 Metal Industry Emissions, section 4.4 Primary aluminium production",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf"
+    },
+    {
+      "title": "International Aluminium Institute (2022) Life Cycle Inventory (LCI) Data and Environmental Metrics for the Primary Aluminium Industry, 2019 data: Technology Coverage (prebake share; route choice only, no value used)",
+      "url": "https://international-aluminium.org/resource/2019-life-cycle-inventory-lci-data-and-environmental-metrics/"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 (MIT): formation enthalpies (CRC, ATcT); single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/aluminium-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "One potline of 160 point-feed prebake cells at 350 kA, 4.30 V and 95 % current efficiency on core's electrochemical cell; bought-in anodes, alumina from alumina-1; dry alumina scrubbing returns the fluoride to the cells; holding furnaces and casting of ingot. Concept stage, balance solved by core, preliminary LCI.",
+  "title": "Primary aluminium by Hall-Heroult electrolysis with point-feed prebaked anodes",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass, component and element balances (cheme validate: 3 blocks and 14 steps within tolerance). The cells are core's Faraday balance (cheme process cell: specified voltage and current efficiency, side reactions for the current-efficiency loss and the PFCs). cheme process propagate solves two design specifications (the anode feed with alumina, AlF3 and air at fixed ratios for the cell's metal; the bath fume for 30 kg of dust per t) with one tear (the secondary alumina S13 of the fluoride loop), seven conversion steps and three component separators with ASSUMED splits. Electricity, the casthouse fuel and the cooling duties are hand balances on the propagated streams. Preliminary gate-to-gate LCI per kg of ingot; in the Atlas build the alumina links alumina-1, electricity the shared high-voltage entry, the fuel heat from natural gas, the dross the aluminium-recycling cut-off; the anodes, the aluminium fluoride and the bath withdrawn are the gaps. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the schema. Not reviewed. Needs cheme-as-code 1.13.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

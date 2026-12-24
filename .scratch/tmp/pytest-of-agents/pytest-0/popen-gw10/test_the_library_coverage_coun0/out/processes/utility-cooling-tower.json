@@ -1,0 +1,438 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "10 MW of heat rejected (8000 h/a); the LCI is per kWh rejected and serves any duty that needs cooling water at 25 degC or warmer"
+  },
+  "benchmarks": [
+    {
+      "dataset": "cooling-tower-evaporative-25-35",
+      "expression": "feed:POWER / product:heat-rejected",
+      "family": "utilities",
+      "kpi": "cooling-tower-electricity",
+      "per": "product:heat-rejected",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU (Dutch data)",
+          "technology": "open recirculating wet cooling tower, mechanical draught, against a once-through system at 100 m3/h per MWth",
+          "year": 2001
+        },
+        "id": "ics-bref-2001-table-3-2",
+        "note": "BREF Table 3.2, open wet cooling tower: pumps 15 (13-17) kWe/MWth and fans 5 kWe/MWth (fans running 4 summer months at 15 kWe/MWth, section 3.2.2), direct total 20 kWe/MWth; the range is the pumps' 13 to 17 plus the fans' 5, per kWh rejected. The BREF calls the table an example whose data are not exact (section 3.2.2).",
+        "range": [
+          0.018,
+          0.022
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission (2001) Integrated Pollution Prevention and Control, Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001",
+          "kind": "bref",
+          "locator": "Section 3.2.2, pp. 68-69, Table 3.2",
+          "url": "https://aida.ineris.fr/sites/aida/files/documents-bref/cvs_bref_1201.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Pump and fan electricity per kWh of heat rejected, open wet cooling tower",
+      "unit": "kWh/kWh",
+      "value": 0.019397
+    },
+    {
+      "dataset": "cooling-tower-evaporative-25-35",
+      "expression": "product:EVAP / product:heat-rejected",
+      "family": "utilities",
+      "kpi": "cooling-tower-evaporation",
+      "per": "product:heat-rejected",
+      "reason": "D-003 in processes/utility-cooling-tower/DESIGN.md: 1.19 kg/kWh, 8 % below the BREF's worked example (1.3) at the ASSUMED design ambient, where 78 % of the heat leaves as latent heat; a warmer or more humid design day raises it toward the all-latent 1.55",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "open recirculating wet cooling tower, 10 K range",
+          "year": 2001
+        },
+        "id": "ics-bref-2001-evaporation",
+        "note": "Low end: the BREF's worked example of a 152 MWth open recirculating system (Annex XI.3.1), an evaporation rate of 1.3 m3/h per MWth. High end: the BREF's rule that evaporation is 1.8 % of the circulation per 10 K of cooling (Annex V), at its 86 m3/h per MWth for a 10 K rise (p. 77): 1.55 m3/h per MWth, all of the heat leaving as latent heat. At 1000 kg/m3.",
+        "range": [
+          1.3,
+          1.55
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission (2001) Integrated Pollution Prevention and Control, Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001",
+          "kind": "bref",
+          "locator": "Annex XI.3.1, p. 255; Annex V, p. 192; p. 77 (86 m3/h per MWth at a 10 K rise)",
+          "url": "https://aida.ineris.fr/sites/aida/files/documents-bref/cvs_bref_1201.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Water evaporated per kWh of heat rejected, open wet cooling tower",
+      "unit": "kg/kWh",
+      "value": 1.192237
+    },
+    {
+      "dataset": "cooling-tower-evaporative-25-35",
+      "expression": "resource:H2O / product:heat-rejected",
+      "family": "utilities",
+      "kpi": "cooling-tower-make-up",
+      "per": "product:heat-rejected",
+      "reason": "D-003 and D-004 in processes/utility-cooling-tower/DESIGN.md: 1.79 kg/kWh at 3 cycles is 11 % below the BREF's single average of 2 m3/h per MWth; the dataset's evaporation is lower than all-latent cooling because 22 % of the heat leaves as the air's sensible heat at the ASSUMED design ambient (20 degC, 60 % RH, air leaving saturated at 30 degC)",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "open wet cooling tower, 10 K range, 2 to 4 cycles",
+          "year": 2001
+        },
+        "id": "ics-bref-2001-table-3-3",
+        "note": "BREF Table 3.3: average water use of an open wet cooling tower 2 m3/h per MWth, at a 10 K cooling range and 2 to 4 cycles of concentration; 2 m3/h per MWth = 2.0 kg/kWh at 1000 kg/m3. One value, not widened.",
+        "range": [
+          2.0,
+          2.0
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "European Commission (2001) Integrated Pollution Prevention and Control, Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001",
+          "kind": "bref",
+          "locator": "Chapter 3, p. 72, Table 3.3",
+          "url": "https://aida.ineris.fr/sites/aida/files/documents-bref/cvs_bref_1201.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Make-up water per kWh of heat rejected, open wet cooling tower",
+      "unit": "kg/kWh",
+      "value": 1.788356
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "water",
+        "grade": null,
+        "note": "feed:MU: raw surface water make-up, 1.79 kg per kWh, counted as the water resource resource:H2O (no inventory_key: the slug water links deionised water, which this is not)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:heat-rejected",
+        "note": "kWh of heat taken from the users and rejected",
+        "role": "main-product"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "emission:H2O",
+        "note": "evaporation and drift, 1.20 kg per kWh",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BD",
+        "note": "blowdown, 0.59 kg per kWh",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "circulating pumps and tower fans, 19.4 kWh per MWh",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED: design ambient 20 degC, 60 % RH; air leaving saturated at 30 degC, 5 K below the return water (D-003)",
+      "ASSUMED: 3 cycles of concentration, the middle of SRC-1's 2 to 4 for an open wet tower (D-004)",
+      "ASSUMED: drift 0.01 % of the circulation, the BAT limit of SRC-1 (D-005)",
+      "ASSUMED: circulating pumps 450 kPa at 0.75 (SRC-1), fans 5 kWe per MWth, SRC-1's year average (D-006)"
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Heat rejection from site cooling water (25 degC supply, 35 degC return) in an open recirculating system with a mechanical-draught wet cooling tower, a site utility of the library, concept stage (issue ChemE-as-Code/process-library#123)",
+    "name": "Cooling water, evaporative cooling tower 25/35 degC",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "water",
+      "electricity"
+    ],
+    "product_classes": [],
+    "region": "generic",
+    "unit_operations": [
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "utilities"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "utility-cooling-tower",
+  "issues": null,
+  "keywords": [
+    "utility",
+    "cooling water",
+    "cooling tower",
+    "heat rejection",
+    "water use",
+    "evaporation",
+    "blowdown"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "cooling-water",
+      "grade": null,
+      "label": "1 MWh cooling water",
+      "product": "heat-rejected",
+      "product_name": "Cooling water",
+      "product_title": "Heat rejected for the users, cooling water 25/35 degC (the service)",
+      "unit": "MWh"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of heat rejection from site cooling water (25 degC supply, 35 degC return) in an open recirculating system with a mechanical-draught wet cooling tower, at the concept stage: the foreground exchanges per MWh of heat taken from the users, the library utility that consumers' cooling water duties link in the Atlas build. No impact results in the plant's own assessment: its backgrounds are linked in the Atlas build only (D-008).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:MU",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1788.36,
+        "title": "Raw-water make-up from the site's surface water intake",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:USERS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 1000.0,
+        "title": "Heat from the users' coolers (process heat taken up by the cooling water)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 19.397,
+        "title": "Electricity from the site grid (medium voltage)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:heat-rejected",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 1000.0,
+        "title": "Heat rejected for the users, cooling water 25/35 degC (the service)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:EVAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1192.24,
+        "title": "Evaporation to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:DRIFT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 8.6133,
+        "title": "Drift (droplets) to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BD",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 587.505,
+        "title": "Blowdown to the site wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1200.85,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "resource:H2O",
+        "kind": "resource",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1788.36,
+        "title": "H2O from nature",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 2,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 2,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "fixture",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission (2001) Integrated Pollution Prevention and Control (IPPC), Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001",
+      "url": "https://eippcb.jrc.ec.europa.eu/reference/industrial-cooling-systems"
+    },
+    {
+      "title": "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"
+    },
+    {
+      "title": "Herrmann, S., Kretzschmar, H.-J. and Gatley, D. P. (2009) Thermodynamic properties of real moist air, dry air, steam, water, and ice (ASHRAE RP-1485), HVAC&R Research 15:961"
+    },
+    {
+      "title": "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/utility-cooling-tower",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Library utility: heat rejection from cooling water (25/35 degC) in a mechanical-draught wet cooling tower, per kWh taken from the users. Evaporation from the tower's heat balance at one design ambient; drift, cycles and pump and fan power from the EU cooling systems BREF; treatment chemicals a recorded cut-off.",
+  "title": "Cooling water, evaporative cooling tower, 25/35 degC",
+  "validation": {
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

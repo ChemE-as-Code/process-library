@@ -1,0 +1,552 @@
+# Open background activities for waste treatment services (open screening batch 2, #1811 of the open coverage
+# ranking, ADR 0063): landfill, incineration with energy recovery (cut-off: the recovered energy is burden-free,
+# no credit), composting, collection and sorting for recycling, methane venting and open burning. Sources: the US
+# EPA GHG Emission Factors Hub 2025, Table 9 (WARM factors, public domain; single factors, AR4 GWPs inside), DESNZ
+# 2026 (OGL v3.0, textiles) and, ASSUMED and not re-read, IPCC 2006 Vol. 4 Table 2.5. The IPCC 2006/2019 Vol. 5
+# chapters (first-order decay, MCF, DOC, fossil carbon fractions) could not be read: the IPCC site refuses
+# automated access (HTTP 403), so no first-order-decay model is built; the EPA typical-practice figures stand in.
+
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: msw-landfill
+    name: municipal solid waste, landfill with typical gas recovery, per kg (EPA hub 2025)
+    reference_product: municipal solid waste, for landfill
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0220462
+      source: 'Transport to the landfill and equipment use: the hub''s landfilled inert materials (concrete, clay bricks,
+        fly ash) all give 0.02 t CO2e per short ton = 0.022046 kg per kg.'
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: 0.0246918
+      source: 'EPA hub Table 9, Mixed MSW, Landfilled: 0.58 t CO2e per short ton = 0.63934 kg CO2e per kg; less the 0.022046
+        of transport and equipment, divided by the AR4 GWP of CH4 (25) the hub uses = 0.02469 kg of methane from the anaerobic
+        decomposition of the waste''s biogenic carbon (non-fossil methane; typical US landfill-gas collection, moisture and
+        non-baseload grid are inside the hub''s figure).'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed MSW, Landfilled, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). Not re-read from IPCC 2006 Vol. 5 (the IPCC site refused automated access, HTTP 403)
+      notes: 'Typical US landfill-gas collection practice, not a site-specific first-order-decay model: the DOC, DOCf, MCF
+        and oxidation of IPCC 2006 Vol. 5 could not be re-read. Climate change only; the CO2e figure is the hub''s (AR4 GWP:
+        CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure
+        of the facility is not counted.'
+    source: 'Landfill of municipal solid waste per kg: the EPA hub''s WARM landfilling factor (Mixed MSW) split into the landfill''s
+      transport and equipment (fossil CO2) and the methane of the waste''s decomposition. A treatment service: the consumer''s
+      positive amount is the service bought. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted.'
+
+  - id: food-waste-landfill
+    name: food waste, landfill with typical gas recovery, per kg (EPA hub 2025)
+    reference_product: food waste, for landfill
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0220462
+      source: 'Transport to the landfill and equipment use: the hub''s landfilled inert materials (concrete, clay bricks,
+        fly ash) all give 0.02 t CO2e per short ton = 0.022046 kg per kg.'
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: 0.029101
+      source: 'EPA hub Table 9, Food Waste, Landfilled: 0.68 t CO2e per short ton = 0.74957 kg CO2e per kg; less the 0.022046
+        of transport and equipment, divided by the AR4 GWP of CH4 (25) the hub uses = 0.0291 kg of methane from the anaerobic
+        decomposition of the waste''s biogenic carbon (non-fossil methane; typical US landfill-gas collection, moisture and
+        non-baseload grid are inside the hub''s figure).'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Food Waste, Landfilled, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). Not re-read from IPCC 2006 Vol. 5 (the IPCC site refused automated access, HTTP 403)
+      notes: 'Typical US landfill-gas collection practice, not a site-specific first-order-decay model: the DOC, DOCf, MCF
+        and oxidation of IPCC 2006 Vol. 5 could not be re-read. Climate change only; the CO2e figure is the hub''s (AR4 GWP:
+        CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure
+        of the facility is not counted.'
+    source: 'Landfill of food waste per kg: the EPA hub''s WARM landfilling factor (Food Waste) split into the landfill''s
+      transport and equipment (fossil CO2) and the methane of the waste''s decomposition. A treatment service: the consumer''s
+      positive amount is the service bought. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted.'
+
+  - id: wood-waste-landfill
+    name: wood waste, landfill, per kg (EPA hub 2025, dimensional lumber)
+    reference_product: wood waste, for landfill
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0220462
+      source: 'Transport to the landfill and equipment use: the hub''s landfilled inert materials (concrete, clay bricks,
+        fly ash) all give 0.02 t CO2e per short ton = 0.022046 kg per kg.'
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: 0.00661387
+      source: 'EPA hub Table 9, Dimensional Lumber, Landfilled: 0.17 t CO2e per short ton = 0.18739 kg CO2e per kg; less the
+        0.022046 of transport and equipment, divided by the AR4 GWP of CH4 (25) the hub uses = 0.006614 kg of methane from
+        the anaerobic decomposition of the waste''s biogenic carbon (non-fossil methane; typical US landfill-gas collection,
+        moisture and non-baseload grid are inside the hub''s figure).'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Dimensional Lumber, Landfilled, from the WARM documentation (EPA,
+          December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). Not re-read from IPCC 2006 Vol. 5 (the IPCC site refused automated access, HTTP 403)
+      notes: 'Typical US landfill-gas collection practice, not a site-specific first-order-decay model: the DOC, DOCf, MCF
+        and oxidation of IPCC 2006 Vol. 5 could not be re-read. Climate change only; the CO2e figure is the hub''s (AR4 GWP:
+        CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure
+        of the facility is not counted.'
+    source: 'Landfill of wood waste per kg: the EPA hub''s WARM landfilling factor (Dimensional Lumber) split into the landfill''s
+      transport and equipment (fossil CO2) and the methane of the waste''s decomposition. A treatment service: the consumer''s
+      positive amount is the service bought. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted.'
+
+  - id: plastic-waste-landfill
+    name: plastic waste, landfill, per kg (EPA hub 2025, mixed plastics)
+    reference_product: plastic waste, for landfill
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0220462
+      source: 'Transport to the landfill and equipment use: the hub''s landfilled inert materials (concrete, clay bricks,
+        fly ash) all give 0.02 t CO2e per short ton = 0.022046 kg per kg.'
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: !!float '0'
+      source: 'EPA hub Table 9, Mixed Plastics, Landfilled: 0.02 t CO2e per short ton = 0.022046 kg CO2e per kg; less the
+        0.022046 of transport and equipment, divided by the AR4 GWP of CH4 (25) the hub uses = 0 kg of methane from the anaerobic
+        decomposition of the waste''s biogenic carbon (non-fossil methane; typical US landfill-gas collection, moisture and
+        non-baseload grid are inside the hub''s figure).'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed Plastics, Landfilled, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). Not re-read from IPCC 2006 Vol. 5 (the IPCC site refused automated access, HTTP 403)
+      notes: 'Typical US landfill-gas collection practice, not a site-specific first-order-decay model: the DOC, DOCf, MCF
+        and oxidation of IPCC 2006 Vol. 5 could not be re-read. Climate change only; the CO2e figure is the hub''s (AR4 GWP:
+        CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure
+        of the facility is not counted. Plastic does not degrade: the figure is transport and equipment only.'
+    source: 'Landfill of plastic waste per kg: the EPA hub''s WARM landfilling factor (Mixed Plastics) split into the landfill''s
+      transport and equipment (fossil CO2) and the methane of the waste''s decomposition. A treatment service: the consumer''s
+      positive amount is the service bought. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted. Plastic does not degrade: the figure is transport and equipment only.'
+
+  - id: textile-waste-landfill
+    name: textile waste, landfill, per kg (DESNZ 2026, clothing)
+    reference_product: textile waste, for landfill
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.496806
+      source: 'DESNZ 2026 Waste disposal, Other, Clothing, Landfill, tonnes: 496.806 kg CO2e per tonne (id 20_501_5278_15_1)
+        = 0.49681 kg CO2e per kg, a CO2e figure (mainly landfill methane) carried as fossil CO2; right for climate change
+        only.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31),
+          sheet Factors by Category, Waste disposal, Other, Clothing, Landfill, tonnes (id 20_501_5278_15_1)
+        licence: OGL-UK-3.0
+        terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
+          GHG Conversion Factors 2026).
+        url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+      reference_year: 2026
+      geography: 'Great Britain: UK landfill practice (gas collection as the UK sites have it); a screening proxy elsewhere
+        (GLO)'
+      notes: 'Climate change only: one CO2e figure carried as fossil CO2 (a GWP20 or another method weighs the methane share
+        wrongly). Landfill infrastructure and leachate not counted.'
+    source: 'Landfill of textile waste (clothing) per kg from the DESNZ 2026 disposal factor (OGL v3.0). A treatment service:
+      the consumer''s positive amount is the service bought.'
+
+  - id: msw-incineration
+    name: municipal solid waste, incineration with energy recovery, no credit, per kg (EPA hub 2025)
+    reference_product: municipal solid waste, for incineration
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.473994
+      source: 'EPA hub Table 9, Mixed MSW, Combusted: 0.43 t CO2e per short ton = 0.47399 kg CO2e per kg: transport to the
+        waste-to-energy facility and the combustion''s non-biogenic CO2 and N2O (the hub reports CO2e together; carried as
+        fossil CO2 here). Avoided electricity of the plant is excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed MSW, Combusted, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). fossil carbon content as the WARM material assumes it; the IPCC 2006 Vol. 5 fossil carbon fractions
+        could not be re-read (HTTP 403)
+      notes: 'Incineration with energy recovery under the library''s cut-off rule: the treatment carries the full combustion
+        burden, the recovered electricity and heat are burden-free and no credit is given (docs/system-model.md, ADR 0056).
+        Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy or
+        materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted.'
+    source: 'Incineration with energy recovery of municipal solid waste per kg: the WARM combustion factor of the EPA hub,
+      no avoided-energy credit (cut-off). A treatment service. Climate change only; the CO2e figure is the hub''s (AR4 GWP:
+      CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure
+      of the facility is not counted.'
+
+  - id: plastic-waste-incineration
+    name: plastic waste, incineration with energy recovery, no credit, per kg (EPA hub 2025, mixed plastics)
+    reference_product: plastic waste, for incineration
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 2.57941
+      source: 'EPA hub Table 9, Mixed Plastics, Combusted: 2.34 t CO2e per short ton = 2.5794 kg CO2e per kg: transport to
+        the waste-to-energy facility and the combustion''s non-biogenic CO2 and N2O (the hub reports CO2e together; carried
+        as fossil CO2 here). Avoided electricity of the plant is excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed Plastics, Combusted, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). fossil carbon content as the WARM material assumes it; the IPCC 2006 Vol. 5 fossil carbon fractions
+        could not be re-read (HTTP 403)
+      notes: 'Incineration with energy recovery under the library''s cut-off rule: the treatment carries the full combustion
+        burden, the recovered electricity and heat are burden-free and no credit is given (docs/system-model.md, ADR 0056).
+        Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy or
+        materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted. The fossil
+        carbon of the plastic is the dominant term (about 2.3 kg CO2 per kg).'
+    source: 'Incineration with energy recovery of plastic waste per kg: the WARM combustion factor of the EPA hub, no avoided-energy
+      credit (cut-off). A treatment service. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted. The fossil carbon of the plastic is the dominant term (about 2.3 kg CO2 per kg).'
+
+  - id: wood-waste-incineration
+    name: wood waste, incineration with energy recovery, per kg (EPA hub 2025, dimensional lumber)
+    reference_product: wood waste, for incineration
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0551155
+      source: 'EPA hub Table 9, Dimensional Lumber, Combusted: 0.05 t CO2e per short ton = 0.055116 kg CO2e per kg: transport
+        to the waste-to-energy facility and the combustion''s non-biogenic CO2 and N2O (the hub reports CO2e together; carried
+        as fossil CO2 here). Avoided electricity of the plant is excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Dimensional Lumber, Combusted, from the WARM documentation (EPA,
+          December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). fossil carbon content as the WARM material assumes it; the IPCC 2006 Vol. 5 fossil carbon fractions
+        could not be re-read (HTTP 403)
+      notes: 'Incineration with energy recovery under the library''s cut-off rule: the treatment carries the full combustion
+        burden, the recovered electricity and heat are burden-free and no credit is given (docs/system-model.md, ADR 0056).
+        Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy or
+        materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted. Biogenic
+        carbon is not counted; the figure is the transport and the N2O.'
+    source: 'Incineration with energy recovery of wood waste per kg: the WARM combustion factor of the EPA hub, no avoided-energy
+      credit (cut-off). A treatment service. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted. Biogenic carbon is not counted; the figure is the transport and the N2O.'
+
+  - id: food-waste-incineration
+    name: food waste, incineration with energy recovery, per kg (EPA hub 2025)
+    reference_product: food waste, for incineration
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0551155
+      source: 'EPA hub Table 9, Food Waste (non-meat) / Food Waste, Combusted: 0.05 t CO2e per short ton = 0.055116 kg CO2e
+        per kg: transport to the waste-to-energy facility and the combustion''s non-biogenic CO2 and N2O (the hub reports
+        CO2e together; carried as fossil CO2 here). Avoided electricity of the plant is excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Food Waste (non-meat) / Food Waste, Combusted, from the WARM documentation
+          (EPA, December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). fossil carbon content as the WARM material assumes it; the IPCC 2006 Vol. 5 fossil carbon fractions
+        could not be re-read (HTTP 403)
+      notes: 'Incineration with energy recovery under the library''s cut-off rule: the treatment carries the full combustion
+        burden, the recovered electricity and heat are burden-free and no credit is given (docs/system-model.md, ADR 0056).
+        Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy or
+        materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted. Biogenic
+        carbon is not counted; the figure is the transport and the N2O.'
+    source: 'Incineration with energy recovery of food waste per kg: the WARM combustion factor of the EPA hub, no avoided-energy
+      credit (cut-off). A treatment service. Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided
+      emissions of recovered energy or materials are excluded by the source (cut-off consistent). Infrastructure of the facility
+      is not counted. Biogenic carbon is not counted; the figure is the transport and the N2O.'
+
+  - id: tyre-waste-combustion
+    name: end-of-life tyres, combustion with energy recovery, per kg (EPA hub 2025)
+    reference_product: tyre waste, for combustion
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 2.43611
+      source: 'EPA hub Table 9, Tires, Combusted: 2.21 t CO2e per short ton = 2.4361 kg CO2e per kg: transport to the waste-to-energy
+        facility and the combustion''s non-biogenic CO2 and N2O (the hub reports CO2e together; carried as fossil CO2 here).
+        Avoided electricity of the plant is excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Tires, Combusted, from the WARM documentation (EPA, December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). fossil carbon content as the WARM material assumes it; the IPCC 2006 Vol. 5 fossil carbon fractions
+        could not be re-read (HTTP 403)
+      notes: 'Incineration with energy recovery under the library''s cut-off rule: the treatment carries the full combustion
+        burden, the recovered electricity and heat are burden-free and no credit is given (docs/system-model.md, ADR 0056).
+        Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy or
+        materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted. Stands for
+        the cement kiln route of the ranking''s product (energy use in a kiln); pyrolysis is not modelled.'
+    source: 'Incineration with energy recovery of tyre waste, for combustion per kg: the WARM combustion factor of the EPA
+      hub, no avoided-energy credit (cut-off). A treatment service. Climate change only; the CO2e figure is the hub''s (AR4
+      GWP: CH4 25) and avoided emissions of recovered energy or materials are excluded by the source (cut-off consistent).
+      Infrastructure of the facility is not counted. Stands for the cement kiln route of the ranking''s product (energy use
+      in a kiln); pyrolysis is not modelled.'
+
+  - id: biowaste-composting
+    name: biowaste, composting, per kg (EPA hub 2025, mixed organics)
+    reference_product: biowaste, for composting
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.1433
+      source: 'EPA hub Table 9, Mixed Organics, Composted: 0.13 t CO2e per short ton = 0.1433 kg CO2e per kg: transport, equipment
+        use and the CH4 and N2O released during composting (AR4 GWPs); carried as fossil CO2 (the CH4 share is of biogenic
+        origin, so the figure is right for GWP100 only). Avoided fertilizer and soil carbon storage are excluded by the source.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed Organics, Composted, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). the IPCC 2006 Vol. 5 CH4 and N2O composting factors (4 and 0.3 g per kg wet waste) could not
+        be re-read (HTTP 403)
+      notes: 'Climate change only; the CO2e figure is the hub''s (AR4 GWP: CH4 25) and avoided emissions of recovered energy
+        or materials are excluded by the source (cut-off consistent). Infrastructure of the facility is not counted. Composting
+        emissions depend strongly on aeration and management; treat as a mean.'
+    source: Composting of biowaste per kg from the WARM composting factor of the EPA hub. A treatment service.
+
+  - id: plastic-waste-recycling-sorting
+    name: plastic waste, collection and sorting for mechanical recycling, per kg (EPA hub 2025, mixed plastics)
+    reference_product: plastic waste, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.242508
+      source: 'EPA hub Table 9, Mixed Plastics, Recycled: 0.22 t CO2e per short ton = 0.24251 kg CO2e per kg (transport to
+        the recycling facility and sorting at the materials recovery facility), carried as fossil CO2.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed Plastics, Recycled, from the WARM documentation (EPA, December
+          2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). collection and sorting of the recycling chain
+      notes: 'Cut-off: the burden of collection and sorting only; no avoided-virgin-material credit (the hub excludes it)
+        and the reprocessing (remelting, pelletising, re-pulping) belongs to the secondary material''s own activity. Climate
+        change only.'
+    source: Collection and sorting of plastic waste to recycling per kg, burden-only, from the EPA hub's WARM recycling factor.
+      A treatment service.
+
+  - id: paper-waste-recycling-sorting
+    name: paper and cardboard waste, collection and sorting for recycling, per kg (EPA hub 2025)
+    reference_product: paper waste, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0771618
+      source: 'EPA hub Table 9, Mixed Paper (general), Recycled: 0.07 t CO2e per short ton = 0.077162 kg CO2e per kg (transport
+        to the recycling facility and sorting at the materials recovery facility), carried as fossil CO2.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Mixed Paper (general), Recycled, from the WARM documentation (EPA,
+          December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). collection and sorting of the recycling chain
+      notes: 'Cut-off: the burden of collection and sorting only; no avoided-virgin-material credit (the hub excludes it)
+        and the reprocessing (remelting, pelletising, re-pulping) belongs to the secondary material''s own activity. Climate
+        change only.'
+    source: Collection and sorting of paper waste to recycling per kg, burden-only, from the EPA hub's WARM recycling factor.
+      A treatment service.
+
+  - id: glass-cullet-sorting
+    name: glass cullet, collection and sorting for recycling, per kg (EPA hub 2025)
+    reference_product: glass waste, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0551155
+      source: 'EPA hub Table 9, Glass, Recycled: 0.05 t CO2e per short ton = 0.055116 kg CO2e per kg (transport to the recycling
+        facility and sorting at the materials recovery facility), carried as fossil CO2.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Glass, Recycled, from the WARM documentation (EPA, December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). collection and sorting of the recycling chain
+      notes: 'Cut-off: the burden of collection and sorting only; no avoided-virgin-material credit (the hub excludes it)
+        and the reprocessing (remelting, pelletising, re-pulping) belongs to the secondary material''s own activity. Climate
+        change only.'
+    source: Collection and sorting of glass waste to recycling per kg, burden-only, from the EPA hub's WARM recycling factor.
+      A treatment service.
+
+  - id: construction-waste-recycling
+    name: construction and demolition waste (concrete), crushing and recycling, per kg (EPA hub 2025)
+    reference_product: construction waste, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0110231
+      source: 'EPA hub Table 9, Concrete, Recycled: 0.01 t CO2e per short ton = 0.011023 kg CO2e per kg (transport to the
+        recycling facility and sorting at the materials recovery facility), carried as fossil CO2.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: US EPA (2025), Emission Factors for Greenhouse Gas Inventories (GHG Emission Factors Hub), last modified
+          15 January 2025, Table 9 (Scope 3 category 5), Concrete, Recycled, from the WARM documentation (EPA, December 2023)
+        licence: public-domain
+        terms: Work of the US Government (EPA), no copyright; single factors used as facts.
+        url: https://www.epa.gov/climateleadership/ghg-emission-factors-hub
+      reference_year: 2023
+      geography: United States average practice of the EPA WARM documentation (Dec 2023), the hub of Jan 2025; a screening
+        proxy elsewhere (GLO). collection and sorting of the recycling chain
+      notes: 'Cut-off: the burden of collection and sorting only; no avoided-virgin-material credit (the hub excludes it)
+        and the reprocessing (remelting, pelletising, re-pulping) belongs to the secondary material''s own activity. Climate
+        change only.'
+    source: Collection and sorting of construction waste to recycling per kg, burden-only, from the EPA hub's WARM recycling
+      factor. A treatment service.
+
+  - id: methane-venting
+    name: methane vented to the atmosphere, per kg (stoichiometry)
+    reference_product: methane, vented
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: 'Methane, fossil', categories: [air], unit: kilogram}
+      amount: !!float '1'
+      source: 'One kilogram of methane released to air unburnt: 1 kg of fossil methane (mass balance, no source figure); the
+        GWP of CH4 does the rest.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: 'ChemE-as-Code process library, own work (mass balance: 1 kg released is 1 kg emitted)'
+        licence: own-work
+      reference_year: 2026
+      geography: world (GLO), any vent or leak of fossil natural gas treated as pure methane
+      notes: A pure-methane vent; natural gas that carries ethane, CO2 or H2S is counted by its methane share only (add a
+        factor at the consumer). The treatment is a release, not a service with its own energy use.
+    source: 'Venting of 1 kg of methane to the atmosphere. A treatment service: the consumer''s positive amount is the methane
+      released, so its climate burden (1 kg of fossil CH4) is added.'
+
+  - id: agricultural-residue-open-burning
+    name: agricultural residue, open burning in the field, per kg dry matter burnt (IPCC 2006 Vol. 4 factors, ASSUMED)
+    reference_product: agricultural residue, burnt in the field
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: 0.0027
+      source: 'ASSUMED: 2.7 g CH4 per kg of dry matter burnt, the IPCC 2006 Guidelines Vol. 4 Ch. 2 Table 2.5 default for
+        agricultural residues; entered from memory and NOT re-read (the IPCC site refused automated access, HTTP 403); the
+        CO2 is biogenic and not counted.'
+    - flow: {uuid: afd6d670-bbb0-4625-9730-04088a5b035e, name: Dinitrogen monoxide, categories: [air, non-urban air or from
+            high stacks], unit: kilogram}
+      amount: !!float '7e-05'
+      source: 'ASSUMED: 0.07 g N2O per kg of dry matter burnt, same table and caveat.'
+    data_quality:
+      status: screening
+      sources:
+      - citation: IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 4 AFOLU, Ch. 2, Table 2.5 (emission
+          factors for burning of agricultural residues), single factors cited as facts; NOT re-read
+        licence: cited-facts
+        terms: IPCC publications may be reproduced with citation; single default factors used as facts in our own form, no
+          table copied.
+        url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html
+      reference_year: 2026
+      geography: world (GLO), IPCC default for burnt agricultural residues
+      notes: 'ASSUMED factors, not re-read: treat as an order of magnitude. Per kg of DRY matter burnt (the combustion factor
+        and the share of the residue actually burnt are the consumer''s). Black carbon, CO, NOx and particulates are not counted.
+        Climate change only.'
+    source: 'Open burning of agricultural residue per kg dry matter: methane and N2O of the IPCC default; the CO2 is biogenic
+      and left out. ASSUMED factors.'
+

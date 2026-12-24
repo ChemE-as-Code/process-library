@@ -1,0 +1,72 @@
+schema: cheme-as-code/markets/v1
+markets:
+- product: hydrogen
+  region: GLO
+  layer: production-mix
+  consumption:
+    equals_production: true
+    reason: 'fixture: no trade data, consumption equals production'
+  suppliers:
+  - process: fixture-electrolysis
+    production_volume:
+      value: 350
+      unit: t/a
+      status: assumed
+      source: 'fixture: synthetic volume'
+  distribution:
+  - mode: pipeline
+    distance:
+      value: 0
+      unit: km
+      status: assumed
+      source: 'fixture: on site'
+- product: hydrogen
+  region: RAS
+  layer: production-mix
+  consumption:
+    equals_production: true
+    reason: 'fixture: no trade data, consumption equals production'
+  statistic:
+    basis: production
+    year: 2024
+  suppliers:
+  - process: fixture-electrolysis
+    technology: pem
+    share:
+      value: 0.2
+      status: cited
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+  - technology: alkaline
+    share:
+      value: 0.1
+      status: cited
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+    proxy:
+      process: fixture-electrolysis
+      reason: 'fixture: another electrolysis stands in'
+  - technology: steam-reforming
+    share:
+      value: 0.6
+      status: calculated
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+    proxy:
+      use: hydrogen
+      reason: 'fixture: the background''s hydrogen stands in'
+  - technology: coal-gasification
+    share:
+      value: 0.1
+      status: cited
+      source: 'fixture: a synthetic statistic of routes'
+      url: https://example.org/statistic.pdf
+      locator: table 1
+      accessed: '2026-12-12'
+    gap: 'fixture: no Atlas process of coal gasification'

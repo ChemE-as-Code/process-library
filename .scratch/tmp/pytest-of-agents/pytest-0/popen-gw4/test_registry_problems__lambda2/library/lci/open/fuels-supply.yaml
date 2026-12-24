@@ -1,0 +1,224 @@
+# Open background activities for the supply chains of fuels that no Atlas process consumes yet (#1811
+# batch 1, ADR 0063): gasoline, bitumen, lignite, fuelwood, wood pellets, biogas, biomethane and renewable
+# aviation fuel. Hand-written; standalone screening products that the open build exports whether or not
+# an Atlas process consumes them (ADR 0063).
+#
+# Supply chain only (well-to-tank), climate change only, as diesel-supply (lorry.yaml) and fuel-oil-supply
+# (steam-boilers.yaml): the combustion of the fuel is its user's. The DESNZ well-to-tank factors are single
+# CO2e figures that DESNZ does not split by gas; they are carried as fossil CO2 (right for GWP100 only).
+# DESNZ figures describe the UK supply; they are used as a proxy elsewhere (GLO). Biogenic CO2 of the
+# biofuels' combustion is not the supply chain's and is not counted.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: gasoline-supply
+    name: "motor gasoline, supply chain well-to-tank, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "motor gasoline"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.81594
+        source: >-
+          DESNZ 2026 "WTT- fuels", Liquid fuels, Petrol (100% mineral petrol), tonnes: 815.93523 kg CO2e per
+          tonne (id 11_101_1018_15_1), i.e. 0.81594 kg CO2e per kg; carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - &desnz
+          citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category (WTT- fuels and WTT- bioenergy rows, ids as each row states); read 2026-12-13"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "Great Britain: the UK supply chain of mineral petrol (crude production, refining, transport); a screening proxy elsewhere (GLO)"
+      notes: >-
+        The supply chain only; the combustion (DESNZ: 3.135 t CO2 per t) is the user's. Ethanol blending is
+        not included (100 % mineral petrol).
+    source: >-
+      Motor gasoline (petrol) supply chain per kg, well-to-tank: DESNZ 2026, 815.93523 kg CO2e per tonne,
+      carried as fossil CO2. The combustion is the user's.
+
+  - id: bitumen-supply
+    name: "bitumen, supply chain, per kg, as residual fuel oil (open screening proxy)"
+    reference_product: "bitumen"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: fuel-oil
+        amount: 1.0
+        source: >-
+          ASSUMED: 1 kg of bitumen carries the supply chain of 1 kg of residual fuel oil (fuel-oil-supply, DESNZ
+          2026 well-to-tank 0.71487 kg CO2e per kg): both are the vacuum residue of crude distillation; the
+          blowing of oxidised grades and the heated storage are not counted.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate: bitumen taken as residual fuel oil (the open entry fuel-oil, DESNZ 2026)"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "As fuel-oil-supply: the UK supply chain of fuel oil, a proxy elsewhere (GLO)"
+      notes: >-
+        A proxy, not a bitumen inventory. Bitumen is not burned: its carbon stays in the road or the roof
+        (no end-of-life emission counted here).
+    source: >-
+      Bitumen (asphalt binder) per kg at the refinery gate: the supply chain of residual fuel oil, ASSUMED
+      the same per kg.
+
+  - id: lignite-supply
+    name: "lignite, open-pit mining, per kg (open Tier-0 estimate)"
+    reference_product: "lignite"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.005
+        source: >-
+          ASSUMED 5 kWh per tonne for bucket-wheel excavators, conveyors and spreaders of an open-pit mine
+          next to its power plant (no transport counted) = 0.005 kWh per kg at medium voltage.
+    emissions:
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 0.000871
+        source: >-
+          ASSUMED from the IPCC 2006 Tier 1 defaults for surface mining as recalled, not re-read (the chapter
+          PDF refused automated access on 2026-12-13): 1.2 m3 CH4 per tonne mined (average) plus 0.1 m3 per
+          tonne after mining, times 0.67 kg per m3 (the Guidelines' conversion at 20 degC) = 0.871 kg per tonne.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 4 Fugitive Emissions, section 4.1 (surface mining of coal, Tier 1 methane emission factors) - values recalled, not re-read in this session"
+          licence: cited-facts
+          terms: "Single factors with their chapter cited; no table is copied. The values are marked ASSUMED until re-read from the chapter."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "Library estimate: the electricity of an open-pit lignite mine"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "A generic open-pit lignite mine at its power plant (GLO); the grid of the site's country"
+      notes: >-
+        Lignite is burned at the mine mouth: no transport. Overburden removal by diesel trucks, land use and
+        mine drainage are not counted. The combustion (IPCC 2006 Table 2.2, 101,000 kg CO2 per TJ, net
+        calorific value 11.9 MJ per kg) is the user's. To be re-sourced when the IPCC chapter is read.
+    source: >-
+      Lignite (brown coal) per kg at the mine: the methane released by surface mining and the mine's
+      electricity. The combustion is the user's.
+
+  - id: fuelwood-supply
+    name: "fuelwood (wood logs), supply chain, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "fuelwood"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.05214
+        source: >-
+          DESNZ 2026 "WTT- bioenergy", WTT- biomass, Wood logs, tonnes: 52.14 kg CO2e per tonne (id
+          12_901_1043_15_1) = 0.05214 kg per kg as delivered; carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - *desnz
+      reference_year: 2026
+      geography: "Great Britain: the UK supply of wood logs (harvest, splitting, drying, transport); a proxy elsewhere (GLO)"
+      notes: >-
+        Per kg as DESNZ delivers it (seasoned logs; the per-kWh row, 0.01277 kg CO2e, gives about 4.1 kWh per
+        kg). Forest carbon change and land use are not counted (#1816); the biogenic CO2 of burning is not a
+        flow, its CH4 and N2O are the user's.
+    source: >-
+      Fuelwood (logs) per kg, supply chain: DESNZ 2026, 52.14 kg CO2e per tonne, carried as fossil CO2.
+
+  - id: wood-pellets-supply
+    name: "wood pellets, supply chain, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "wood pellets"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.177
+        source: >-
+          DESNZ 2026 "WTT- bioenergy", WTT- biomass, Wood pellets, tonnes: 177 kg CO2e per tonne (id
+          12_901_1045_15_1) = 0.177 kg per kg; carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - *desnz
+      reference_year: 2026
+      geography: "Great Britain: the UK supply of wood pellets (largely imported: drying, pelletising, shipping); a proxy elsewhere (GLO)"
+      notes: >-
+        Forest carbon change is not counted (#1816); the biogenic CO2 of burning is not a flow.
+    source: >-
+      Wood pellets per kg, supply chain: DESNZ 2026, 177 kg CO2e per tonne, carried as fossil CO2.
+
+  - id: biogas-supply
+    name: "biogas, raw, from anaerobic digestion, supply chain, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "biogas"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.10286
+        source: >-
+          DESNZ 2026 "WTT- bioenergy", WTT- biogas, Biogas, tonnes: 102.85714 kg CO2e per tonne (id
+          12_902_1047_15_1) = 0.10286 kg per kg; 0.01851 per kWh (id 12_902_1047_5_1), so DESNZ's biogas has
+          about 5.56 kWh (20.0 MJ) per kg; carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - *desnz
+      reference_year: 2026
+      geography: "Great Britain: the UK biogas of anaerobic digestion as DESNZ counts it; a proxy elsewhere (GLO)"
+      notes: >-
+        Methane leakage of digesters varies by a factor of ten between plants; DESNZ's figure is one average.
+        Under the cut-off model the feedstock (manure, food waste) carries no burden. Used by electricity-biogas
+        (the same factor per kWh).
+    source: >-
+      Raw biogas per kg from anaerobic digestion, supply chain: DESNZ 2026, 102.85714 kg CO2e per tonne,
+      carried as fossil CO2. Its combustion's CH4 and N2O are the user's; its CO2 is biogenic.
+
+  - id: biomethane-supply
+    name: "biomethane, upgraded and compressed, supply chain, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "biomethane"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.77405
+        source: >-
+          DESNZ 2026 "WTT- bioenergy", WTT- biofuel, Biomethane (compressed), kg: 0.77405 kg CO2e per kg (id
+          12_900_1033_3_1; 15.797 per GJ); carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - *desnz
+      reference_year: 2026
+      geography: "Great Britain: the biomethane supplied under the UK's renewable fuel schemes; a proxy elsewhere (GLO)"
+      notes: >-
+        Includes digestion, upgrading and compression as DESNZ counts them; the feedstock mix is the UK's
+        (mostly wastes). Grid injection rather than compression would be lower.
+    source: >-
+      Biomethane per kg, upgraded and compressed, supply chain: DESNZ 2026, 0.77405 kg CO2e per kg, carried
+      as fossil CO2.
+
+  - id: sustainable-aviation-fuel-supply
+    name: "renewable aviation turbine fuel (HEFA-type), supply chain, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "aviation turbine fuel, renewable"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.67052
+        source: >-
+          DESNZ 2026 "WTT- bioenergy", WTT- biofuel, Avtur (renewable), kg: 0.67052 kg CO2e per kg (id
+          12_900_1049_3_1; 15.256 per GJ); carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - *desnz
+      reference_year: 2026
+      geography: "Great Britain: the renewable aviation fuel supplied under the UK's schemes (mostly hydroprocessed waste oils and fats); a proxy elsewhere (GLO)"
+      notes: >-
+        A waste-based feedstock carries no burden under the cut-off model; a crop-based fuel would be
+        higher (land use not counted, #1816). Fischer-Tropsch e-kerosene is the Atlas process e-fuels-1.
+    source: >-
+      Renewable aviation turbine fuel per kg, supply chain: DESNZ 2026, 0.67052 kg CO2e per kg, carried as
+      fossil CO2. Its combustion CO2 is biogenic; CH4 and N2O of combustion are the user's.

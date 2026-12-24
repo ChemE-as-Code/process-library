@@ -1,0 +1,3108 @@
+# Open Tier-0 screening activities for organic chemicals, monomers, rubbers, resins, surfactants, plasticisers
+# and fermentation products (#1811 batch 3, ADR 0063, ADR 0052): stoichiometry of the main industrial route
+# from library products (dataset links to the Atlas processes, technosphere entries) with an ASSUMED yield and
+# an ASSUMED energy figure. Standalone screening products that the open build exports whether or not an Atlas
+# process consumes them. Written by script from a worksheet of reactions and then maintained by hand; every
+# amount shows its arithmetic in its row's source. No value comes from a licensed database or a copied table;
+# the EU BREF on large volume organic chemicals was not read in this pass, so every electricity and steam figure is
+# ASSUMED with its basis (an order of magnitude). Process CO2 is from the carbon balance where a loss is burnt or
+# vented; co-products (HCl, glycerol, salts) are not credited (cut-off). Fermentation CO2 and biomass are biogenic
+# and not counted. Not counted unless a row says so: catalysts, solvents beyond the make-up stated, infrastructure,
+# transport, wastewater treatment. Climate change only (#1791).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: methylene-dianiline-aniline-formaldehyde
+  name: methylene dianiline (MDA), 4,4-isomer, from aniline and formaldehyde with hydrochloric acid catalyst (open Tier-0 estimate)
+  reference_product: methylene dianiline
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/aniline-1/lca/dataset.yaml
+      product: product:ANILINE
+    content:
+      component: ANL
+      fraction: 0.9995
+    amount: 0.93942
+    source: '2 C6H7N + CH2O -> C13H14N2 + H2O: 2 x 93.129 / 198.269 = 0.93942 kg C6H7N per kg, as aniline-1''s aniline counted by its ANL fraction.'
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.15144
+    source: '2 C6H7N + CH2O -> C13H14N2 + H2O: 30.026 / 198.269 = 0.15144 kg CH2O per kg, as formaldehyde-1''s formalin counted by its HCHO fraction
+      0.5.'
+  - use: sodium-hydroxide
+    amount: 0.1
+    source: 'ASSUMED 0.1 kg NaOH (100 %) per kg to neutralise the 0.03 mol HCl per mol aniline of the acid catalyst (about 3 mol % of the aniline:
+      0.94 kg aniline x 0.03 / 93.13 x 40 = 0.012 kg) plus the washing losses, rounded up to 0.1: an order of magnitude only.'
+  - use: steam-heat
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of steam heat per kg for the distillation of the excess aniline, the water wash and the melt finishing: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for pumps and the vacuum system: no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg MDA: aniline 0.93942 + CH2O 0.15144 = MDA 1 + water 0.09086. The polymeric MDA mix of MDI plants (higher oligomers,
+      ratio aniline to formaldehyde 2 to 3) is not distinguished; the HCl is ASSUMED recovered after neutralisation, the NaOH of the neutralisation
+      is the row below.'
+  source: 'Methylene dianiline per kg from aniline-1 and formaldehyde-1 (acid-catalysed condensation, rearrangement, neutralisation with caustic
+    soda, water wash and distillation). Not counted: the salt wastewater, aniline losses, infrastructure, transport.'
+- id: epoxy-resin-liquid-bpa-epichlorohydrin
+  name: epoxy resin, liquid, bisphenol A diglycidyl ether (DGEBA), from bisphenol A, epichlorohydrin and caustic soda (open Tier-0 estimate)
+  reference_product: epoxy resin, liquid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/bisphenol-a-1/lca/dataset.yaml
+      product: product:BPAP
+    content:
+      component: BPA
+      fraction: 0.999562059
+    amount: 0.67062
+    source: 'C15H16O2 + 2 C3H5ClO + 2 NaOH -> C21H24O4 + 2 NaCl + 2 H2O: 228.291 / 340.419 = 0.67062 kg C15H16O2 per kg, as bisphenol-a-1''s BPA.'
+  - dataset:
+      path: processes/epichlorohydrin-1/lca/dataset.yaml
+      product: product:ECHP
+    content:
+      component: ECH
+      fraction: 0.999999116
+    amount: 0.54358
+    source: 'C15H16O2 + 2 C3H5ClO + 2 NaOH -> C21H24O4 + 2 NaCl + 2 H2O: 2 x 92.522 / 340.419 = 0.54358 kg C3H5ClO per kg, as epichlorohydrin-1''s
+      ECH.'
+  - use: sodium-hydroxide
+    amount: 0.23499
+    source: 'C15H16O2 + 2 C3H5ClO + 2 NaOH -> C21H24O4 + 2 NaCl + 2 H2O: 2 x 39.997 / 340.419 = 0.23499 kg NaOH per kg (shared caustic entry,
+      counted as NaOH 100 %).'
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the epichlorohydrin recovery by distillation, the salt wash and the resin stripping: no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the pumps, the vacuum and the centrifuges of the salt removal: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg DGEBA (n = 0, 340.4 g/mol): BPA 0.67062 + ECH 0.54358 + NaOH 0.23499 = 1.44919 = DGEBA 1 + NaCl 0.34334 + water
+      0.10584. The oligomers of a commercial liquid resin (n about 0.1) and the excess epichlorohydrin (recycled) are not counted; the brine is
+      not treated.'
+  source: 'Liquid epoxy resin per kg from bisphenol-a-1, epichlorohydrin-1 and caustic soda by the taffy process (epoxidation, salt removal, epichlorohydrin
+    recovery). Not counted: the epichlorohydrin make-up loss, brine treatment, infrastructure, transport.'
+- id: phenol-formaldehyde-resin
+  name: phenol formaldehyde resin (resol), counted as resin solids, from phenol and formalin (open Tier-0 estimate)
+  reference_product: phenol formaldehyde resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:PHENOL
+    content:
+      component: PHEN
+      fraction: 0.999871083
+    amount: 0.72314
+    source: 'C6H6O + 1.5 CH2O -> C7.5H8O2 + 0.5 H2O: 94.113 / 130.144 = 0.72314 kg C6H6O per kg, as acetone-1''s co-product phenol (the dataset''s
+      own allocation).'
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.34607
+    source: 'C6H6O + 1.5 CH2O -> C7.5H8O2 + 0.5 H2O: 1.5 x 30.026 / 130.144 = 0.34607 kg CH2O per kg, as formaldehyde-1''s formalin counted by
+      its HCHO fraction 0.5.'
+  - use: steam-heat
+    amount: 0.9
+    source: 'ASSUMED 0.9 kWh of steam heat per kg for the reaction heat-up and the vacuum dehydration of the formalin water (0.35 kg water at
+      0.627 kWh/kg, doubled for the heat-up): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass),
+      an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the reactor stirrer, pumps and the vacuum system: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg resin solids (ASSUMED resol, molar ratio formaldehyde to phenol 1.5, 0.5 mol of water lost per mol of phenol,
+      M 130.1 g/mol): phenol 0.72314 + CH2O 0.34607 = 1.06921 = resin 1 + water 0.06921. The water of the formalin (0.346 kg) and of a 50 % resin
+      solution is removed or sold with the resin and its steam is the row below. A novolac (ratio below 1) and the cure are not modelled.'
+  source: 'Resol resin per kg of solids from the phenol co-product of acetone-1 and formalin of formaldehyde-1, ASSUMED ratio and water loss.
+    Not counted: the alkaline catalyst, additives, wastewater, infrastructure, transport.'
+- id: melamine-formaldehyde-resin
+  name: melamine formaldehyde resin, counted as resin solids (trimethylolmelamine), from melamine and formalin (open Tier-0 estimate)
+  reference_product: melamine formaldehyde resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: melamine
+    amount: 0.58336
+    source: 'C3H6N6 + 3 CH2O -> C6H12N6O3: 126.123 / 216.201 = 0.58336 kg C3H6N6 per kg (melamine of this file).'
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.41664
+    source: 'C3H6N6 + 3 CH2O -> C6H12N6O3: 3 x 30.026 / 216.201 = 0.41664 kg CH2O per kg, as formaldehyde-1''s formalin counted by its HCHO fraction
+      0.5.'
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg for the heat-up of the methylolation and a light vacuum stripping of the formalin water: no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh of electricity per kg for the reactor stirrer and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: melamine 0.58336 + CH2O 0.41664 = 1.00000 = trimethylolmelamine 1 (no water of reaction). The resin condensation
+      on cure, the etherification with methanol and the water of the 50 % formalin (0.417 kg, to the 55 % resin solution) are not modelled except
+      in the steam heat.'
+  source: 'Melamine formaldehyde resin per kg of solids from the melamine activity of this file and formalin of formaldehyde-1. Not counted: additives,
+    cure, effluent, infrastructure, transport.'
+- id: urea-formaldehyde-resin-65
+  name: urea formaldehyde resin, 65 wt% aqueous solution, from urea and formalin (open Tier-0 estimate)
+  reference_product: urea formaldehyde resin, 65 % solids
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    content:
+      component: UREA
+      fraction: 0.989
+    amount: 0.41271
+    source: 'Urea in the solution: 0.65 kg solids x 60.06 / (60.06 + 1.15 x 30.026) = 0.41271 kg, as urea-1 urea counted by its UREA fraction
+      0.989.'
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.23729
+    source: 'CH2O in the solution: 0.65 x 1.15 x 30.026 / (60.06 + 1.15 x 30.026) = 0.23729 kg, as formaldehyde-1''s formalin counted by its HCHO
+      fraction 0.5 (it carries its own 0.23729 kg of water).'
+  - use: water
+    amount: 0.11271
+    source: 'Make-up water to the 35 wt% water of the solution: 0.35 - 0.23729 (the formalin brings the rest).'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg for the heat-up to the reaction temperature and the vacuum adjustment of the solids: no open
+      source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the reactor stirrer and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg of 65 % solution (ASSUMED molar ratio formaldehyde to urea 1.15, methylolureas without water of condensation):
+      urea 0.41271 + CH2O 0.23729 = solids 0.65000; water 0.35000 = the formalin water 0.23729 + the added water 0.11271. Solid UF powders and
+      the E1 grades with a lower ratio are not distinguished.'
+  source: 'Liquid UF glue resin per kg of solution from the urea of urea-1 and formalin of formaldehyde-1, ASSUMED ratio. Not counted: the pH
+    steps and buffers, melamine fortifiers, wastewater, infrastructure, transport.'
+- id: urea-formaldehyde-concentrate-85
+  name: urea formaldehyde concentrate (UFC 85), 25 % urea, 60 % formaldehyde, 15 % water, from urea and formalin (open Tier-0 estimate)
+  reference_product: urea-formaldehyde concentrate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    content:
+      component: UREA
+      fraction: 0.989
+    amount: 0.25
+    source: Urea 0.25 kg per kg of concentrate (the 25 wt% of the usual UFC 85), as urea-1 urea counted by its UREA fraction 0.989.
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.6
+    source: CH2O 0.60 kg per kg of concentrate (60 wt%), as formaldehyde-1's formalin counted by its HCHO fraction 0.5 (it brings 0.60 kg of water,
+      of which 0.45 kg is evaporated).
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg for the vacuum evaporation of 0.45 kg of water (0.45 x 0.627 kWh/kg = 0.28 kWh, with heat-up):
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the vacuum pump and the circulation: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (the usual 85 % concentrate: urea 0.25, CH2O 0.60, water 0.15): the formalin of formaldehyde-1 carries 0.60 kg
+      of water with 0.60 kg of CH2O; 0.45 kg of water is evaporated under vacuum to leave 0.15 kg.'
+  source: 'UFC 85 per kg from the urea of urea-1 and formalin of formaldehyde-1, concentrated by vacuum evaporation. Not counted: stabiliser,
+    infrastructure, transport, formaldehyde losses.'
+- id: melamine-from-urea
+  name: melamine from urea by the high-pressure process (open Tier-0 estimate)
+  reference_product: melamine
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/urea-1/lca/dataset.yaml
+      product: product:UREA
+    content:
+      component: UREA
+      fraction: 0.989
+    amount: 2.85702
+    source: '6 CH4N2O -> C3H6N6 + 6 NH3 + 3 CO2: 6 x 60.056 / 126.123 = 2.85702 kg CH4N2O per kg, as urea-1 urea counted by its UREA fraction
+      0.989.'
+  - use: electricity
+    amount: 0.9
+    source: 'ASSUMED 0.9 kWh of electricity per kg for the compressors, the off-gas handling and the crystalliser of the high-pressure process:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of steam heat per kg for the reactor melt heating, the quench and the evaporation and drying of the crystallisation:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.04681
+    source: 'Carbon balance: 3 CO2 per melamine = 3 x 44.009 / 126.123 = 1.04681 kg per kg, fossil (the carbon of the urea of urea-1); vented,
+      the CO2 of the urea plant is already not credited to it.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg melamine: urea 2.85702 = melamine 1 + NH3 0.81021 + CO2 1.04681 (6 CH4N2O -> C3H6N6 + 6 NH3 + 3 CO2). The off-gas
+      ammonia is ASSUMED returned to the urea plant and not credited; the CO2 is vented and counted below. Carbon: urea C 0.57143 kg = melamine
+      C 0.28571 + CO2 C 0.28571 (1.04681 kg CO2).'
+  source: 'Melamine per kg from the urea of urea-1 by pyrolysis at about 350 to 400 C with a high-pressure or catalytic process. Counted: urea,
+    an ASSUMED electricity and steam, and the process CO2 by the carbon balance. Not counted: the ammonia credit, the off-gas ammonia as a loss,
+    infrastructure, transport.'
+- id: cyclohexane-benzene-hydrogenation
+  name: cyclohexane from benzene and hydrogen (open Tier-0 estimate)
+  reference_product: cyclohexane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: benzene
+    amount: 0.92814
+    source: 'C6H6 + 3 H2 -> C6H12: 78.114 / 84.162 = 0.92814 kg C6H6 per kg (benzene entry, btx-1).'
+  - use: hydrogen
+    amount: 0.07186
+    source: 'C6H6 + 3 H2 -> C6H12: 3 x 2.016 / 84.162 = 0.07186 kg H2 per kg (shared hydrogen entry).'
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg for the product stabiliser and the reactor start-up; the reaction heat (about 2.1 MJ/kg) is
+      exothermic and its steam is not credited: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass),
+      an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the hydrogen recycle compressor and the pumps: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C6H6 0.92814 + H2 0.07186 = cyclohexane 1 + the co-products of the equation. The hydrogen is ASSUMED taken at
+      stoichiometry (no excess vented). Not counted: the benzene purity pretreatment, catalyst, infrastructure, transport.'
+  source: Cyclohexane per kg by the liquid-phase hydrogenation of benzene (nickel or platinum catalyst), the nylon precursor.
+- id: dimethyl-ether-methanol-dehydration
+  name: dimethyl ether from methanol by dehydration over an acid catalyst (open Tier-0 estimate)
+  reference_product: dimethyl ether
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: methanol
+    amount: 1.39104
+    source: '2 CH4O -> C2H6O + H2O: 2 x 32.042 / 46.069 = 1.39104 kg CH4O per kg (methanol entry, methanol-1).'
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for the methanol vaporisation and the DME and methanol columns (the reaction is mildly exothermic):
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the feed pump and the recycle compressor: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: CH4O 1.39104 = dimethyl ether 1 + the co-products of the equation. Selectivity to DME ASSUMED 1.0 (the unreacted
+      methanol is recycled; the water leaves with the methanol column bottom and is not treated). Not counted: catalyst, infrastructure, transport.'
+  source: Dimethyl ether per kg by the dehydration of methanol (gas-phase over gamma-alumina or a zeolite).
+- id: ethyl-tert-butyl-ether-isobutene-ethanol
+  name: ethyl tert-butyl ether (ETBE) from isobutene and ethanol over an acid resin (open Tier-0 estimate)
+  reference_product: ethyl tert-butyl ether
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/isobutene-1/lca/dataset.yaml
+      product: product:IBP
+    content:
+      component: IB
+      fraction: 0.999732026
+    amount: 0.54913
+    source: 'C4H8 + C2H6O -> C6H14O: 56.108 / 102.177 = 0.54913 kg C4H8 per kg, as isobutene-1''s isobutene counted by its IB fraction.'
+  - dataset:
+      path: processes/ethanol-1/lca/dataset.yaml
+      product: product:ETOH
+    content:
+      component: ETOH
+      fraction: 0.997832833
+    amount: 0.45087
+    source: 'C4H8 + C2H6O -> C6H14O: 46.069 / 102.177 = 0.45087 kg C2H6O per kg, as ethanol-1''s ethanol counted by its ETOH fraction.'
+  - use: steam-heat
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of steam heat per kg for the reboiler of the reactive distillation column and the ethanol recovery (the reaction
+      is exothermic, about 1.0 MJ/kg): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an
+      order of magnitude only.'
+  - use: electricity
+    amount: 0.02
+    source: 'ASSUMED 0.02 kWh of electricity per kg for the pumps of the reactive distillation: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C4H8 0.54913 + C2H6O 0.45087 = ethyl tert-butyl ether 1 + the co-products of the equation. The ethanol is the
+      open-chain Atlas ethanol-1 (fermentation or synthetic, as the library has it). Selectivity ASSUMED 1.0 (isobutene dimers and the tert-butanol
+      are not counted). Not counted: catalyst, infrastructure, transport.'
+  source: ETBE per kg from isobutene-1 and ethanol-1 (reactive distillation over an acid ion-exchange resin).
+- id: n-butyl-acetate-esterification
+  name: n-butyl acetate from n-butanol and acetic acid by reactive distillation (open Tier-0 estimate)
+  reference_product: n-butyl acetate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: acetic-acid-glacial
+    amount: 0.51698
+    source: 'C2H4O2 + C4H10O -> C6H12O2 + H2O: 60.052 / 116.160 = 0.51698 kg C2H4O2 per kg (acetic-acid-1 entry).'
+  - use: n-butanol
+    amount: 0.63811
+    source: 'C2H4O2 + C4H10O -> C6H12O2 + H2O: 74.123 / 116.160 = 0.63811 kg C4H10O per kg (n-butanol entry, oxo route of this library).'
+  - use: steam-heat
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of steam heat per kg for the reboiler of the esterification column, the water decanter and the ester finishing column:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the pumps of the reactive distillation: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C2H4O2 0.51698 + C4H10O 0.63811 = n-butyl acetate 1 + the co-products of the equation. Conversion to the ester
+      ASSUMED complete by the removal of the water; the butanol and acid recycle is not charged. Not counted: the acid catalyst, infrastructure,
+      transport.'
+  source: n-Butyl acetate per kg from the library's n-butanol and acetic acid (Fischer esterification with continuous water removal).
+- id: isopropyl-acetate-esterification
+  name: isopropyl acetate from isopropanol and acetic acid by reactive distillation (open Tier-0 estimate)
+  reference_product: isopropyl acetate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: acetic-acid-glacial
+    amount: 0.58798
+    source: 'C2H4O2 + C3H8O -> C5H10O2 + H2O: 60.052 / 102.133 = 0.58798 kg C2H4O2 per kg (acetic-acid-1 entry).'
+  - dataset:
+      path: processes/isopropanol-1/lca/dataset.yaml
+      product: product:IPAP
+    content:
+      component: IPA
+      fraction: 0.999577516
+    amount: 0.58841
+    source: 'C2H4O2 + C3H8O -> C5H10O2 + H2O: 60.096 / 102.133 = 0.58841 kg C3H8O per kg, as isopropanol-1''s IPA.'
+  - use: steam-heat
+    amount: 1.3
+    source: 'ASSUMED 1.3 kWh of steam heat per kg for the esterification column, the azeotrope break and the finishing column (more than n-butyl
+      acetate: the ester-water azeotrope boils lower and the alcohol is volatile): no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the pumps of the reactive distillation: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C2H4O2 0.58798 + C3H8O 0.58841 = isopropyl acetate 1 + the co-products of the equation. Conversion ASSUMED complete;
+      recycles not charged. Not counted: catalyst, infrastructure, transport.'
+  source: Isopropyl acetate per kg from isopropanol-1 and acetic acid (esterification with water removal).
+- id: dioctyl-terephthalate-pta-2-ethylhexanol
+  name: dioctyl terephthalate (DOTP), bis(2-ethylhexyl) terephthalate, from terephthalic acid and 2-ethylhexanol (open Tier-0 estimate)
+  reference_product: dioctyl terephthalate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/terephthalic-acid-1/lca/dataset.yaml
+      product: product:PTA
+    content:
+      component: TA
+      fraction: 0.999923745
+    amount: 0.42536
+    source: 'C8H6O4 + 2 C8H18O -> C24H38O4 + 2 H2O: 166.132 / 390.564 = 0.42536 kg C8H6O4 per kg, as terephthalic-acid-1''s TA.'
+  - dataset:
+      path: processes/2-ethylhexanol-1/lca/dataset.yaml
+      product: product:EHP
+    content:
+      component: EH
+      fraction: 0.999764489
+    amount: 0.66689
+    source: 'C8H6O4 + 2 C8H18O -> C24H38O4 + 2 H2O: 2 x 130.231 / 390.564 = 0.66689 kg C8H18O per kg, as 2-ethylhexanol-1''s EH.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the direct esterification at 220 to 250 C, the excess alcohol stripping and the steam stripping
+      of the product: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude
+      only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh of electricity per kg for the pumps, the vacuum system and the filter: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C8H6O4 0.42536 + C8H18O 0.66689 = dioctyl terephthalate 1 + the co-products of the equation. The excess 2-ethylhexanol
+      of the esterification is recycled and not charged. Not counted: the titanate catalyst, neutralisation, infrastructure, transport. Not the
+      bis(2-ethylhexyl) phthalate (next entry).'
+  source: DOTP per kg by the direct esterification of terephthalic acid with 2-ethylhexanol.
+- id: bis-2-ethylhexyl-phthalate-pa-2-ethylhexanol
+  name: bis(2-ethylhexyl) phthalate (DEHP) from phthalic anhydride and 2-ethylhexanol (open Tier-0 estimate)
+  reference_product: bis(2-ethylhexyl) phthalate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/phthalic-anhydride-1/lca/dataset.yaml
+      product: product:PAN
+    content:
+      component: PA
+      fraction: 0.999915017
+    amount: 0.37924
+    source: 'C8H4O3 + 2 C8H18O -> C24H38O4 + H2O: 148.117 / 390.564 = 0.37924 kg C8H4O3 per kg, as phthalic-anhydride-1''s PA.'
+  - dataset:
+      path: processes/2-ethylhexanol-1/lca/dataset.yaml
+      product: product:EHP
+    content:
+      component: EH
+      fraction: 0.999764489
+    amount: 0.66689
+    source: 'C8H4O3 + 2 C8H18O -> C24H38O4 + H2O: 2 x 130.231 / 390.564 = 0.66689 kg C8H18O per kg, as 2-ethylhexanol-1''s EH.'
+  - use: steam-heat
+    amount: 0.9
+    source: 'ASSUMED 0.9 kWh of steam heat per kg for the monoester and diester steps at 140 to 230 C, the excess alcohol stripping and the steam
+      stripping: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh of electricity per kg for the pumps, the vacuum system and the filter: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C8H4O3 0.37924 + C8H18O 0.66689 = bis(2-ethylhexyl) phthalate 1 + the co-products of the equation. The excess
+      alcohol is recycled and not charged. Not counted: the catalyst, neutralisation wash, infrastructure, transport.'
+  source: DEHP per kg by the esterification of phthalic anhydride with 2-ethylhexanol.
+- id: sorbitol-glucose-hydrogenation
+  name: sorbitol from glucose by catalytic hydrogenation (open Tier-0 estimate)
+  reference_product: sorbitol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 0.98893
+    source: 'C6H12O6 + H2 -> C6H14O6: 180.156 / 182.172 = 0.98893 kg C6H12O6 per kg (glucose of this library, maize wet milling, counted as dry
+      matter).'
+  - use: hydrogen
+    amount: 0.01107
+    source: 'C6H12O6 + H2 -> C6H14O6: 2.016 / 182.172 = 0.01107 kg H2 per kg (shared hydrogen entry).'
+  - use: steam-heat
+    amount: 1.4
+    source: 'ASSUMED 1.4 kWh of steam heat per kg for the evaporation of the 40 % solution to 70 % (about 2 kg of water per kg of sorbitol at
+      0.627 kWh/kg is 1.25 kWh, rounded up): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass),
+      an order of magnitude only.'
+  - use: electricity
+    amount: 0.25
+    source: 'ASSUMED 0.25 kWh of electricity per kg for the hydrogen compressor at about 50 bar, the pumps and the ion exchange: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C6H12O6 0.98893 + H2 0.01107 = sorbitol 1 + the co-products of the equation. Selectivity ASSUMED 1.0 (mannitol
+      and the other polyols stay in the product). Not counted: the nickel catalyst, infrastructure, transport. Counted per kg of dry sorbitol.'
+  source: Sorbitol per kg as dry matter, from glucose (Raney nickel, 100 to 150 C, 40 to 60 bar), the main route for the sorbitol of food, toothpaste
+    and vitamin C.
+- id: cyclohexanol-phenol-hydrogenation
+  name: cyclohexanol from phenol by hydrogenation (open Tier-0 estimate)
+  reference_product: cyclohexanol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:PHENOL
+    content:
+      component: PHEN
+      fraction: 0.999871083
+    amount: 0.93962
+    source: 'C6H6O + 3 H2 -> C6H12O: 94.113 / 100.161 = 0.93962 kg C6H6O per kg, as acetone-1''s co-product phenol.'
+  - use: hydrogen
+    amount: 0.06038
+    source: 'C6H6O + 3 H2 -> C6H12O: 3 x 2.016 / 100.161 = 0.06038 kg H2 per kg (shared hydrogen entry).'
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg for the product distillation (the hydrogenation is exothermic, about 1.4 MJ/kg): no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh of electricity per kg for the hydrogen recycle and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C6H6O 0.93962 + H2 0.06038 = cyclohexanol 1 + the co-products of the equation. Selectivity to cyclohexanol ASSUMED
+      1.0 (the cyclohexanone co-production is not split). The cyclohexane oxidation route (KA oil) is not modelled. Not counted: catalyst, infrastructure,
+      transport.'
+  source: Cyclohexanol per kg by the nickel- or palladium-catalysed hydrogenation of phenol.
+- id: gamma-butyrolactone-bdo-dehydrogenation
+  name: gamma-butyrolactone from 1,4-butanediol by dehydrogenation over copper (open Tier-0 estimate)
+  reference_product: gamma-butyrolactone
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/1-4-butanediol-1/lca/dataset.yaml
+      product: product:BDOP
+    content:
+      component: BDO
+      fraction: 0.999470467
+    amount: 1.04683
+    source: 'C4H10O2 -> C4H6O2 + 2 H2: 90.122 / 86.090 = 1.04683 kg C4H10O2 per kg, as 1-4-butanediol-1''s BDO.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the endothermic dehydrogenation at 200 to 250 C (0.51 MJ/kg of reaction heat) and the product
+      distillation: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude
+      only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the hydrogen recycle compressor and the pumps: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C4H10O2 1.04683 = gamma-butyrolactone 1 + the co-products of the equation. Mass balance per kg: BDO 1.04683 =
+      GBL 1 + hydrogen 0.04683 (a co-product, not credited, ASSUMED used as fuel or sold). Selectivity ASSUMED 1.0. Not counted: catalyst, infrastructure,
+      transport.'
+  source: GBL per kg from 1,4-butanediol of 1-4-butanediol-1 by dehydrogenation (the alternative of the maleic anhydride route is not modelled).
+- id: methyl-isobutyl-ketone-acetone
+  name: methyl isobutyl ketone (MIBK) from acetone and hydrogen in one step (open Tier-0 estimate)
+  reference_product: methyl isobutyl ketone
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:ACETONE
+    content:
+      component: ACET
+      fraction: 0.997
+    amount: 1.28859
+    source: '2 C3H6O + H2 -> C6H12O + H2O: 2 x 58.080 / 100.161 = 1.15973 kg C3H6O per kg (x 1.1111: yield and make-up stated in the row), as
+      acetone-1''s acetone.'
+  - use: hydrogen
+    amount: 0.02236
+    source: '2 C3H6O + H2 -> C6H12O + H2O: 2.016 / 100.161 = 0.02013 kg H2 per kg (x 1.1111: yield and make-up stated in the row) (shared hydrogen
+      entry).'
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the distillation train (acetone recycle, the light and heavy cuts, the MIBK column): no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh of electricity per kg for the hydrogen recycle compressor and the pumps: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.29292
+    source: 'Carbon balance: the acetone lost to heavy by-products, 1.15974 x (1/0.90 - 1) = 0.12886 kg per kg MIBK, burnt as fuel: x 36.033 /
+      58.080 = 0.6204 kg C per kg x 44.009 / 12.011 = 0.2929 kg CO2 per kg, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C3H6O 1.28859 + H2 0.02236 at yield 0.9 = methyl isobutyl ketone 1 + the co-products of the equation. Selectivity
+      ASSUMED 0.90 on acetone (diacetone alcohol, isophorone-type heavies and propane are by-products); the 10 % lost acetone is burnt as fuel
+      on site (CO2 below, no heat credit). Not counted: catalyst, infrastructure, transport.'
+  source: MIBK per kg by the one-step condensation and hydrogenation of acetone over a palladium resin catalyst.
+- id: ethylene-glycol-monobutyl-ether
+  name: ethylene glycol monobutyl ether (2-butoxyethanol) from ethylene oxide and n-butanol (open Tier-0 estimate)
+  reference_product: ethylene glycol monobutyl ether
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.37277
+    source: 'C2H4O + C4H10O -> C6H14O2: 44.053 / 118.176 = 0.37277 kg C2H4O per kg, as ethylene-oxide-1''s EO.'
+  - use: n-butanol
+    amount: 0.62723
+    source: 'C2H4O + C4H10O -> C6H14O2: 74.123 / 118.176 = 0.62723 kg C4H10O per kg (n-butanol entry).'
+  - use: steam-heat
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of steam heat per kg for the excess butanol recovery and the product columns (the ethoxylation is exothermic, 0.9
+      MJ/kg): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh of electricity per kg for the pumps: no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C2H4O 0.37277 + C4H10O 0.62723 = ethylene glycol monobutyl ether 1 + the co-products of the equation. The excess
+      butanol is recycled; the di- and tri-ethylene glycol butyl ethers (about 10 %) stay in the product mass (no split). Not counted: catalyst,
+      infrastructure, transport.'
+  source: EGBE per kg by the base-catalysed ethoxylation of n-butanol.
+- id: glycol-ethers-mixed-p-and-e-series
+  name: 'glycol ethers, mixed: half propylene glycol methyl ether (PGME) and half ethylene glycol butyl ether (EGBE) by mass (open Tier-0 estimate)'
+  reference_product: glycol ethers, mixed
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/propylene-oxide-1/lca/dataset.yaml
+      product: product:POP
+    content:
+      component: PO
+      fraction: 0.99985288
+    amount: 0.32223
+    source: 'PO + methanol -> PGME: 58.080 / 90.122 = 0.64447 kg PO per kg PGME x 0.5 kg of PGME per kg of mix, as propylene-oxide-1''s PO.'
+  - use: methanol
+    amount: 0.17777
+    source: Methanol 32.042 / 90.122 = 0.35553 kg per kg PGME x 0.5 (methanol entry).
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.18639
+    source: 'EO + n-butanol -> EGBE: 44.053 / 118.176 = 0.37279 kg EO per kg EGBE x 0.5, as ethylene-oxide-1''s EO.'
+  - use: n-butanol
+    amount: 0.31361
+    source: n-Butanol 74.122 / 118.176 = 0.62720 kg per kg EGBE x 0.5 (n-butanol entry).
+  - use: steam-heat
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of steam heat per kg for the alcohol recovery and the product columns, as for the single glycol ethers: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh of electricity per kg for the pumps: no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'A 50 / 50 mass mix of the two largest glycol ethers is ASSUMED to stand for the mix (the P-series from propylene oxide and methanol,
+      the E-series from ethylene oxide and butanol); the excess alcohols are recycled. Mass balance per kg: PO 0.32223 + methanol 0.17777 + EO
+      0.18639 + butanol 0.31362 = 1.0000.'
+  source: 'Mixed glycol ethers per kg, 0.5 kg PGME (propylene-oxide-1 and methanol) plus 0.5 kg EGBE (ethylene-oxide-1 and n-butanol) by ethoxylation
+    or propoxylation. Not counted: catalysts, infrastructure, transport.'
+- id: ethylene-carbonate-ethylene-oxide-co2
+  name: ethylene carbonate from ethylene oxide and carbon dioxide (open Tier-0 estimate)
+  reference_product: ethylene carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.50025
+    source: 'C2H4O + CO2 -> C3H4O3: 44.053 / 88.062 = 0.50025 kg C2H4O per kg, as ethylene-oxide-1''s EO.'
+  - use: carbon-dioxide
+    amount: 0.49975
+    source: 'C2H4O + CO2 -> C3H4O3: 44.009 / 88.062 = 0.49975 kg CO2 per kg (by-product CO2 of an ammonia plant, burden-free in the cut-off model;
+      the carbon fixed in the carbonate is not credited).'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg for the product purification by distillation (the carboxylation is exothermic, 1.2 MJ/kg): no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the CO2 compressor and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C2H4O 0.50025 + CO2 0.49975 = ethylene carbonate 1 + the co-products of the equation. The CO2 input carries no
+      burden and no credit for its fixation is taken (cut-off); its own carbon is released again at the carbonate''s end of life, outside the
+      boundary. Selectivity ASSUMED 1.0. Not counted: catalyst, infrastructure, transport.'
+  source: Ethylene carbonate per kg by the quaternary-salt-catalysed carboxylation of ethylene oxide.
+- id: propylene-carbonate-propylene-oxide-co2
+  name: propylene carbonate from propylene oxide and carbon dioxide (open Tier-0 estimate)
+  reference_product: propylene carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/propylene-oxide-1/lca/dataset.yaml
+      product: product:POP
+    content:
+      component: PO
+      fraction: 0.99985288
+    amount: 0.56892
+    source: 'C3H6O + CO2 -> C4H6O3: 58.080 / 102.089 = 0.56892 kg C3H6O per kg, as propylene-oxide-1''s PO.'
+  - use: carbon-dioxide
+    amount: 0.43108
+    source: 'C3H6O + CO2 -> C4H6O3: 44.009 / 102.089 = 0.43108 kg CO2 per kg (by-product CO2 of an ammonia plant, burden-free; no credit for the
+      fixed carbon).'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg for the product purification by distillation: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.05
+    source: 'ASSUMED 0.05 kWh of electricity per kg for the CO2 compressor and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C3H6O 0.56892 + CO2 0.43108 = propylene carbonate 1 + the co-products of the equation. As ethylene carbonate:
+      no credit for the fixed CO2, selectivity ASSUMED 1.0. Not counted: catalyst, infrastructure, transport.'
+  source: Propylene carbonate per kg by the carboxylation of propylene oxide.
+- id: dimethyl-carbonate-oxidative-carbonylation
+  name: dimethyl carbonate from methanol, carbon monoxide and oxygen by oxidative carbonylation (open Tier-0 estimate)
+  reference_product: dimethyl carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: methanol
+    amount: 0.71143
+    source: '2 CH4O + CO + 0.5 O2 -> C3H6O3 + H2O: 2 x 32.042 / 90.078 = 0.71143 kg CH4O per kg (methanol entry).'
+  - use: carbon-monoxide
+    amount: 0.3455
+    source: '2 CH4O + CO + 0.5 O2 -> C3H6O3 + H2O: 28.010 / 90.078 = 0.31095 kg CO per kg (x 1/0.90: selectivity on CO) (carbon monoxide entry).'
+  - use: steam-heat
+    amount: 1.6
+    source: 'ASSUMED 1.6 kWh of steam heat per kg for the reaction-water removal and the azeotropic distillation of the methanol-DMC mixture (a
+      strongly azeotropic system): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order
+      of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the oxygen compressor and the pumps: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.05429
+    source: 'Carbon balance: the 10 % of the CO that is oxidised to CO2: 0.31096 x (1/0.9 - 1) x 44.009 / 28.010 = 0.05429 kg per kg, fossil (CO
+      from the steam reforming of natural gas).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg DMC: methanol 0.71143 + CO 0.31095 + O2 0.17761 = 1.19999 = DMC 1 + water 0.19999 (2 CH4O + CO + 0.5 O2 -> C3H6O3
+      + H2O). Selectivity on CO ASSUMED 0.90: the other 10 % goes to CO2 (CO + 0.5 O2). The transesterification route over ethylene carbonate
+      (co-producing ethylene glycol) and the urea route are not modelled.'
+  source: 'DMC per kg by the copper-chloride-catalysed oxidative carbonylation of methanol. Counted: methanol, the carbon monoxide of this library,
+    the CO2 of the CO side reaction. Not counted: air separation oxygen (taken from air), catalyst, infrastructure, transport.'
+- id: chloroform-chloromethane-chlorination
+  name: chloroform from chloromethane and chlorine (open Tier-0 estimate)
+  reference_product: chloroform
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/chloromethane-1/lca/dataset.yaml
+      product: product:MECL
+    content:
+      component: MECL
+      fraction: 0.999944
+    amount: 0.42293
+    source: 'CH3Cl + 2 Cl2 -> CHCl3 + 2 HCl: 50.485 / 119.369 = 0.42293 kg CH3Cl per kg, as chloromethane-1''s MECL.'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 1.18791
+    source: 'CH3Cl + 2 Cl2 -> CHCl3 + 2 HCl: 2 x 70.900 / 119.369 = 1.18791 kg Cl2 per kg, as chlor-alkali-1''s chlorine counted by its Cl2 fraction.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the product and recycle distillation train: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the compressors, the reactor circulation and the HCl absorber pumps: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: CH3Cl 0.42293 + Cl2 1.18791 = chloroform 1 + the co-products of the equation. The HCl (0.61 kg per kg) is ASSUMED
+      sold or recycled and not credited, so the whole chlorine burden is on the chloroform (high, as for the R-134a of chemicals-tier0.yaml).
+      The co-chlorinated dichloromethane and tetrachloromethane, the chloroform of the dichloromethane plant, are not split. Not counted: catalyst,
+      infrastructure, transport.'
+  source: Chloroform per kg by the thermal or photochemical chlorination of chloromethane (the feed to HCFC-22 and fluoropolymers).
+- id: carbon-tetrachloride-methane-chlorination
+  name: carbon tetrachloride from methane and chlorine (open Tier-0 estimate)
+  reference_product: carbon tetrachloride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: methane
+    amount: 0.1043
+    source: 'CH4 + 4 Cl2 -> CCl4 + 4 HCl: 16.043 / 153.811 = 0.10430 kg CH4 per kg (natural-gas entry, methane by mass).'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 1.84382
+    source: 'CH4 + 4 Cl2 -> CCl4 + 4 HCl: 4 x 70.900 / 153.811 = 1.84382 kg Cl2 per kg, as chlor-alkali-1''s chlorine counted by its Cl2 fraction.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the product and recycle distillation train: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the compressors, the reactor circulation and the HCl absorber pumps: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: CH4 0.10430 + Cl2 1.84382 = carbon tetrachloride 1 + the co-products of the equation. Per-kg figures: the HCl
+      (0.95 kg per kg) is ASSUMED sold or recycled and not credited, so the whole chlorine burden is on the product (high). A lot of the CCl4
+      of the market is a co-product of the other chloromethanes or of perchloroethylene; its mass-allocated share would be lower. Not counted:
+      catalyst, infrastructure, transport.'
+  source: Carbon tetrachloride per kg by the exhaustive chlorination of methane (feedstock of HFC and HFO fluorocarbons).
+- id: trichloroethylene-ethylene-chlorination
+  name: trichloroethylene from ethylene and chlorine in one overall step (open Tier-0 estimate)
+  reference_product: trichloroethylene
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ethylene
+    amount: 0.21353
+    source: 'C2H4 + 3 Cl2 -> C2HCl3 + 3 HCl: 28.054 / 131.380 = 0.21353 kg C2H4 per kg (ethylene entry, ethylene-1).'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 1.61897
+    source: 'C2H4 + 3 Cl2 -> C2HCl3 + 3 HCl: 3 x 70.900 / 131.380 = 1.61897 kg Cl2 per kg, as chlor-alkali-1''s chlorine counted by its Cl2 fraction.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the chlorination, dehydrochlorination and product distillation: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the compressors, the reactor circulation and the HCl absorber pumps: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C2H4 0.21353 + Cl2 1.61897 = trichloroethylene 1 + the co-products of the equation. Per-kg figures: the HCl (0.83
+      kg per kg) is ASSUMED sold or recycled and not credited (high); the co-produced tetrachloroethylene is not split (the same plant makes both).
+      Not counted: catalyst, infrastructure, transport.'
+  source: Trichloroethylene per kg by the chlorination of ethylene (via 1,2-dichloroethane and 1,1,2,2-tetrachloroethane) and dehydrochlorination,
+    as the library's tetrachloroethylene entry.
+- id: benzaldehyde-toluene-chlorination-hydrolysis
+  name: benzaldehyde from toluene by side-chain chlorination and hydrolysis of benzal chloride (open Tier-0 estimate)
+  reference_product: benzaldehyde
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: toluene
+    amount: 1.02146
+    source: 'C7H8 + 2 Cl2 + H2O -> C7H6O + 4 HCl: 92.141 / 106.124 = 0.86824 kg C7H8 per kg (x 1/0.85) (toluene entry, btx-1).'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 1.57197
+    source: 'C7H8 + 2 Cl2 + H2O -> C7H6O + 4 HCl: 2 x 70.900 / 106.124 = 1.33617 kg Cl2 per kg (x 1/0.85) as chlor-alkali-1''s chlorine counted
+      by its Cl2 fraction.'
+  - use: water
+    amount: 0.16975
+    source: 'C7H8 + 2 Cl2 + H2O -> C7H6O + 4 HCl: 18.015 / 106.124 = 0.16975 kg H2O per kg'
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of steam heat per kg for the photochlorination loop and the hydrolysis and product distillation: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for the UV lamps of the photochlorination, the pumps and the vacuum system: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.51227
+    source: 'Carbon balance: the 15 % of the toluene lost to tars is burnt: 0.86819 x (1/0.85 - 1) = 0.15321 kg x 84.077 / 92.14 x 44.009 / 12.011
+      = 0.5123 kg CO2 per kg, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Overall C7H8 + 2 Cl2 + H2O -> C7H6O + 4 HCl; selectivity on toluene and chlorine ASSUMED 0.85 (benzyl chloride, benzotrichloride and
+      ring-chlorinated tars). The HCl (1.37 kg per kg) is ASSUMED sold or recycled and not credited. The lost toluene (0.15) is burnt as tar fuel
+      on site (CO2 below). The air-oxidation of toluene (chlorine-free) route is not modelled.
+  source: 'Benzaldehyde per kg by the photochlorination of toluene to benzal chloride and its hydrolysis. Not counted: catalysts, infrastructure,
+    transport.'
+- id: dimethyl-sulfoxide-dimethyl-sulfide-oxidation
+  name: dimethyl sulfoxide from dimethyl sulfide by oxidation with oxygen and nitrogen dioxide catalyst (open Tier-0 estimate)
+  reference_product: dimethyl sulfoxide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/methanethiol-1/lca/dataset.yaml
+      product: product:DMSP
+    content:
+      component: DMS
+      fraction: 0.96208987
+    amount: 0.79522
+    source: 'C2H6S + 0.5 O2 -> C2H6OS: 62.130 / 78.129 = 0.79522 kg C2H6S per kg, as methanethiol-1''s co-product DMS counted by its DMS fraction.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the reactor heat-up and the vacuum distillation of the DMSO (b.p. 189 C): no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the oxygen blower, the pumps and the vacuum system: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: DMS 0.79522 + O2 0.20478 (from air) = DMSO 1.0. The nitrogen oxide catalyst loss is ASSUMED negligible. The route
+      with dimethyl sulfide from the kraft process (lignin) is a by-product of pulping and is not modelled.'
+  source: 'DMSO per kg from the dimethyl sulfide co-product of methanethiol-1 by the liquid-phase oxidation. Not counted: the NOx catalyst, distillation
+    losses, infrastructure, transport.'
+- id: silicone-oil-polydimethylsiloxane
+  name: silicone fluid, polydimethylsiloxane (PDMS), from dichlorodimethylsilane by hydrolysis and equilibration (open Tier-0 estimate)
+  reference_product: silicone oil, polydimethylsiloxane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: dichlorodimethylsilane
+    amount: 1.74035
+    source: 'C2H6Cl2Si + H2O -> C2H6OSi + 2 HCl: 129.056 / 74.155 = 1.74035 kg C2H6Cl2Si per kg (entry of methylchlorosilanes-1, DMDCS).'
+  - use: water
+    amount: 0.24294
+    source: 'C2H6Cl2Si + H2O -> C2H6OSi + 2 HCl: 18.015 / 74.155 = 0.24294 kg H2O per kg'
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the hydrolysate cracking and equilibration at 100 to 150 C and the devolatilisation of the
+      cyclics: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of electricity per kg for the pumps, the stirrers and the vacuum stripping: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg PDMS (repeat unit C2H6OSi, 74.15 g/mol, end groups ignored): dichlorodimethylsilane 1.74035 + water 0.24294 =
+      PDMS 1 + HCl 0.98329. The HCl is ASSUMED returned to the chloromethane synthesis (not credited), the cyclics are ASSUMED fully equilibrated
+      into the fluid.'
+  source: 'PDMS per kg from the dichlorodimethylsilane of methylchlorosilanes-1 by hydrolysis, cracking to cyclics and ring-opening equilibration.
+    Not counted: the end-blocker, catalyst, infrastructure, transport.'
+- id: dimethyl-terephthalate-witten-process
+  name: dimethyl terephthalate (DMT) from p-xylene and methanol by the Witten process (oxidation and esterification) (open Tier-0 estimate)
+  reference_product: dimethyl terephthalate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/p-xylene-1/lca/dataset.yaml
+      product: product:PX
+    content:
+      component: PX
+      fraction: 0.997638807
+    amount: 0.59428
+    source: 'C8H10 + 2 CH4O + 3 O2 -> C10H10O4 + 4 H2O: 106.168 / 194.186 = 0.54673 kg C8H10 per kg (x 1/0.92: yield) as p-xylene-1''s PX.'
+  - use: methanol
+    amount: 0.33001
+    source: 'C8H10 + 2 CH4O + 3 O2 -> C10H10O4 + 4 H2O: 2 x 32.042 / 194.186 = 0.33001 kg CH4O per kg (methanol entry).'
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the esterification, the crude DMT distillation at 0.1 bar and the recrystallisation (the
+      air oxidation is exothermic and raises steam, not credited): no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for the air compressor of the oxidation (about 3 kg of air per kg of DMT) and the vacuum system:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.15766
+    source: 'Carbon balance: the 8 % of the p-xylene carbon that is not in the DMT (CO, CO2, acids and heavies) leaves as CO2 after the off-gas
+      oxidiser: 0.54673 x (1/0.92 - 1) = 0.04754 kg x 96.088 / 106.17 x 44.009 / 12.011 = 0.1577 kg CO2 per kg, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg DMT: p-xylene 0.54673 / 0.92 + methanol 0.33001 + O2 0.49434 (air) = DMT 1 + water 0.37109 (C8H10 + 2 CH4O + 3
+      O2 -> C10H10O4 + 4 H2O); yield on p-xylene ASSUMED 0.92 (the rest burns to CO and CO2 or leaves as acids and heavies, burnt in the off-gas
+      oxidiser, CO2 below). The PTA-based esterification is not modelled.'
+  source: 'DMT per kg by the cobalt-manganese air oxidation of p-xylene and p-toluate ester, esterification with methanol and distillation. Not
+    counted: the catalyst, the methanol make-up beyond stoichiometry, infrastructure, transport.'
+- id: isoprene-prins-isobutene-formaldehyde
+  name: isoprene from isobutene and formaldehyde by the Prins route (on-purpose) (open Tier-0 estimate)
+  reference_product: isoprene
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/isobutene-1/lca/dataset.yaml
+      product: product:IBP
+    content:
+      component: IB
+      fraction: 0.999732026
+    amount: 1.0296
+    source: 'C4H8 + CH2O -> C5H8 + H2O: 56.108 / 68.119 = 0.82368 kg C4H8 per kg (x 1/0.8: ASSUMED yield) as isobutene-1''s IB.'
+  - dataset:
+      path: processes/formaldehyde-1/lca/dataset.yaml
+      product: product:FORMALIN
+    content:
+      component: HCHO
+      fraction: 0.499999658
+    amount: 0.55098
+    source: 'C4H8 + CH2O -> C5H8 + H2O: 30.026 / 68.119 = 0.44079 kg CH2O per kg (x 1/0.8) as formaldehyde-1''s formalin counted by its HCHO fraction
+      0.5.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the dioxane cracking, the aqueous formalin dilution and the extractive distillation to polymer-grade
+      isoprene: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the pumps and the vacuum system: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.80758
+    source: 'Carbon balance: the 20 % of isobutene and formaldehyde lost to heavies is burnt: 0.82368 x 0.25 x 48.044 / 56.108 x 3.6641 + 0.44079
+      x 0.25 x 12.011 / 30.026 x 3.6641 = 0.6460 + 0.1615 kg CO2 per kg, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg isoprene (C4H8 + CH2O -> C5H8 + H2O) at an ASSUMED 80 % yield: isobutene 0.82368 / 0.8, formaldehyde 0.44079 /
+      0.8; the 20 % lost is burnt as heavy by-products (CO2 below). MOST of the isoprene in the world is a by-product of ethylene crackers (C5
+      extraction): its burden is then the cracker''s share, not this on-purpose route, so this is an UPPER bound for extracted isoprene.'
+  source: 'On-purpose isoprene per kg from isobutene-1 and formaldehyde-1 (dioxane or one-step Prins condensation and cracking). Not counted:
+    catalysts, infrastructure, transport.'
+- id: styrene-butadiene-rubber-emulsion
+  name: styrene butadiene rubber, emulsion SBR, 23.5 % styrene, from butadiene and styrene (open Tier-0 estimate)
+  reference_product: styrene butadiene rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/butadiene-1/lca/dataset.yaml
+      product: product:BDP
+    content:
+      component: BD
+      fraction: 0.998921932
+    amount: 0.78866
+    source: 'Butadiene 76.5 wt% of the rubber, as butadiene-1''s BD: 0.765 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 0.78866 kg.'
+  - use: styrene-monomer
+    amount: 0.24227
+    source: 'Styrene 23.5 wt% of the rubber (styrene-1, styrene entry): 0.235 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 0.24227 kg.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the monomer stripping, the coagulation and the hot-air drying of the crumb (about 2 kg of
+      water per kg of rubber at 0.627 kWh/kg, doubled for the dryer): no open source was found (the EU BREF on large volume organic chemicals
+      was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of electricity per kg for the polymerisers'' agitators and refrigeration (cold SBR at 5 C), the latex pumps and the
+      finishing dryers and baler: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order
+      of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is the typical grade of the polymer'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Yield on monomer ASSUMED 0.97; the soap, the redox and the modifier chemicals, the antioxidants and the extender oil are not counted.
+      The solution SBR and the polybutadiene are not covered here.
+  source: 'Emulsion SBR per kg from butadiene-1 and styrene-1 (cold emulsion polymerisation, coagulation and drying): the tyre rubber.'
+- id: nitrile-butadiene-rubber
+  name: nitrile butadiene rubber (NBR), 33 % acrylonitrile, from butadiene and acrylonitrile (open Tier-0 estimate)
+  reference_product: nitrile butadiene rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/butadiene-1/lca/dataset.yaml
+      product: product:BDP
+    content:
+      component: BD
+      fraction: 0.998921932
+    amount: 0.69072
+    source: 'Butadiene 67 wt% of the rubber, as butadiene-1''s BD: 0.67 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled, the
+      loss is not burnt) = 0.69072 kg.'
+  - dataset:
+      path: processes/acrylonitrile-1/lca/dataset.yaml
+      product: product:ACNP
+    content:
+      component: ACN
+      fraction: 0.997488536
+    amount: 0.34021
+    source: 'Acrylonitrile 33 wt% of the rubber, as acrylonitrile-1''s ACN: 0.33 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 0.34021 kg.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the monomer stripping, the coagulation and the drying of the crumb: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of electricity per kg for the polymerisers, the refrigeration and the finishing: no open source was found (the EU
+      BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is the typical grade of the polymer'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Yield on monomer ASSUMED 0.97; the 33 % acrylonitrile grade is ASSUMED to stand for NBR (18 to 50 % in the market). Not counted: emulsifier,
+      redox, antioxidant, infrastructure, transport.'
+  source: NBR per kg from butadiene-1 and acrylonitrile-1 by cold emulsion polymerisation.
+- id: butyl-rubber-isobutene-isoprene
+  name: butyl rubber, 97.5 % isobutene and 2.5 % isoprene, in methyl chloride at minus 95 C (open Tier-0 estimate)
+  reference_product: butyl rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/isobutene-1/lca/dataset.yaml
+      product: product:IBP
+    content:
+      component: IB
+      fraction: 0.999732026
+    amount: 1.00515
+    source: 'Isobutene 97.5 wt% of the rubber, as isobutene-1''s IB: 0.975 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 1.00515 kg.'
+  - use: isoprene
+    amount: 0.02577
+    source: 'Isoprene 2.5 wt% of the rubber (isoprene entry of this file): 0.025 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 0.02577 kg.'
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of steam heat per kg for the flash-off and recovery of the methyl chloride diluent, the hot-water slurry and the drying:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 1.4
+    source: 'ASSUMED 1.4 kWh of electricity per kg for the ethylene refrigeration to minus 95 C and the polymerisation slurry pumps: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is the typical grade of the polymer'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Yield ASSUMED 0.97. The methyl chloride diluent is recycled; its make-up is ASSUMED 0.01 kg per kg (not charged here: a minor input).
+      Halobutyl (bromination or chlorination) is not covered. Not counted: aluminium chloride, antioxidants, infrastructure, transport.'
+  source: Butyl rubber per kg from isobutene-1 and the isoprene of this file (cationic slurry polymerisation).
+- id: polyisobutylene-cationic
+  name: polyisobutylene (PIB) from isobutene by cationic polymerisation (open Tier-0 estimate)
+  reference_product: polyisobutylene
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/isobutene-1/lca/dataset.yaml
+      product: product:IBP
+    content:
+      component: IB
+      fraction: 0.999732026
+    amount: 1.03093
+    source: 'Isobutene, all of the polymer, as isobutene-1''s IB: 1 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled, the loss
+      is not burnt) = 1.03093 kg.'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the catalyst quench, the stripping of the diluent and the oligomers and the drying: no open
+      source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for the refrigeration (high-molecular PIB at minus 100 C) and the pumps: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is the typical grade of the polymer'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Yield ASSUMED 0.97 on isobutene (the loss goes to light oligomers, not credited). The highly reactive grade by BF3 and the high-molecular
+      PIB of the same plant are not distinguished. Not counted: the catalyst and diluent, infrastructure, transport.'
+  source: PIB per kg from isobutene-1 (cationic polymerisation).
+- id: polyisoprene-rubber-solution
+  name: polyisoprene rubber (IR), synthetic cis-1,4, from isoprene by solution polymerisation in hexane (open Tier-0 estimate)
+  reference_product: polyisoprene rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: isoprene
+    amount: 1.03093
+    source: 'Isoprene, all of the polymer (isoprene entry of this file): 1 kg per kg of polymer / 0.97 (yield; unreacted monomer is recycled,
+      the loss is not burnt) = 1.03093 kg.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the steam stripping of the hexane solvent and the drying of the crumb: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of electricity per kg for the polymerisation stirrers, the solvent pumps and the extruder-dryer: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: n-hexane
+    amount: 0.02
+    source: 'ASSUMED hexane solvent make-up 0.02 kg per kg of rubber (a 98 % solvent recovery at an ASSUMED 1 kg of solvent per kg of rubber):
+      no open source was found, an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is the typical grade of the polymer'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Yield ASSUMED 0.97 on isoprene. The hexane solvent make-up is the next row. Not counted: the titanium or neodymium catalyst, antioxidant,
+      infrastructure, transport.'
+  source: Polyisoprene rubber per kg from the isoprene of this file (Ziegler-Natta solution polymerisation).
+- id: ethylene-propylene-diene-rubber
+  name: EPDM rubber, 50 % ethylene, 45 % propylene, 5 % diene (ENB), by solution polymerisation (open Tier-0 estimate)
+  reference_product: EPDM rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ethylene
+    amount: 0.5102
+    source: Ethylene 0.50 kg per kg of rubber / 0.98 yield (ethylene entry).
+  - use: propylene
+    amount: 0.45918
+    source: Propylene 0.45 kg per kg of rubber / 0.98 yield (propylene entry).
+  - dataset:
+      path: processes/butadiene-1/lca/dataset.yaml
+      product: product:BDP
+    content:
+      component: BD
+      fraction: 0.998921932
+    amount: 0.02296
+    source: 'ENB 0.05 kg per kg of rubber as its butadiene: 0.05 x 54.092 / 120.19 / 0.98 = 0.02296 kg, as butadiene-1''s BD (the cyclopentadiene
+      of the Diels-Alder step is not counted).'
+  - use: n-hexane
+    amount: 0.02
+    source: 'ASSUMED hexane solvent make-up 0.02 kg per kg (98 % recovery): an order of magnitude only.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the steam stripping of the solvent and the drying: no open source was found (the EU BREF on
+      large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of electricity per kg for the polymerisation stirrers, the pumps and the dryer extruder: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the composition is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Monomer shares ASSUMED 0.50 ethylene, 0.45 propylene, 0.05 ethylidene norbornene (ENB) of the rubber; yield on monomer ASSUMED 0.98
+      (the rest recycled). The ENB, made from butadiene and cyclopentadiene, is counted as its butadiene alone (0.45 kg butadiene per kg ENB,
+      M 54.09 / 120.19), a lower bound: the cyclopentadiene is a cracker by-product and the vinylnorbornene isomerisation is not counted.'
+  source: 'EPDM per kg from ethylene-1 and propylene-pdh-1, the diene ASSUMED as butadiene, by Ziegler-Natta solution polymerisation in hexane.
+    Not counted: the vanadium catalyst, the extender oil, infrastructure, transport.'
+- id: chloroprene-rubber-butadiene-chlorination
+  name: chloroprene rubber (polychloroprene) from butadiene, chlorine and caustic soda via dichlorobutene (open Tier-0 estimate)
+  reference_product: chloroprene rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/butadiene-1/lca/dataset.yaml
+      product: product:BDP
+    content:
+      component: BD
+      fraction: 0.998921932
+    amount: 0.69986
+    source: 'C4H6 + Cl2 + NaOH -> C4H5Cl + NaCl + H2O: 54.092 / 88.534 = 0.61097 kg C4H6 per kg (x 1/0.873: yield) as butadiene-1''s BD.'
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:CL2
+    content:
+      component: Cl2
+      fraction: 0.991881465
+    amount: 0.91732
+    source: 'C4H6 + Cl2 + NaOH -> C4H5Cl + NaCl + H2O: 70.900 / 88.534 = 0.80082 kg Cl2 per kg (x 1/0.873) as chlor-alkali-1''s chlorine counted
+      by its Cl2 fraction.'
+  - use: sodium-hydroxide
+    amount: 0.51749
+    source: 'C4H6 + Cl2 + NaOH -> C4H5Cl + NaCl + H2O: 39.997 / 88.534 = 0.45177 kg NaOH per kg (x 1/0.873) (counted as NaOH 100 %).'
+  - use: steam-heat
+    amount: 2.5
+    source: 'ASSUMED 2.5 kWh of steam heat per kg for the dichlorobutene distillation and isomerisation, the chloroprene purification, the latex
+      stripping and the drying: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of
+      magnitude only.'
+  - use: electricity
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of electricity per kg for the refrigeration of the polymerisation, the pumps and the dryers: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.28926
+    source: 'Carbon balance: the butadiene lost (1/0.873 - 1 = 14.5 % of the stoichiometric 0.61092 kg, 0.0889 kg) burnt as heavy chlorinated
+      residues: x 48.044 / 54.092 x 44.009 / 12.011 = 0.2894 kg CO2 per kg, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg chloroprene (C4H6 + Cl2 + NaOH -> C4H5Cl + NaCl + H2O): butadiene 0.61097, chlorine 0.80082, NaOH 0.45177 per
+      kg, each divided by an ASSUMED combined yield 0.873 (0.90 chlorination to the 3,4-dichlorobutene isomer and its isomerisation, 0.97 polymerisation).
+      The NaCl (0.66 kg per kg) is not credited or treated. The acetylene (vinylacetylene) route is not modelled. The lost butadiene is burnt
+      as heavies (CO2 below).'
+  source: 'Polychloroprene per kg from butadiene-1, chlor-alkali-1 chlorine and caustic soda, with an ASSUMED combined yield. Not counted: the
+    emulsifier and chain-transfer agent, antioxidants, infrastructure, transport.'
+- id: tyre-rubber-compound-synthetic-blend
+  name: tyre rubber compound (tread type), counted per kg, from synthetic rubber, carbon black, silica, process oil, zinc oxide and sulfur (open
+    Tier-0 estimate)
+  reference_product: tyre rubber compound
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: styrene-butadiene-rubber
+    amount: 0.22
+    source: ASSUMED 0.22 kg emulsion SBR per kg of compound (SBR entry of this file).
+  - dataset:
+      path: processes/polybutadiene-1/lca/dataset.yaml
+      product: product:BRP
+    content:
+      component: BR
+      fraction: 0.993990785
+    amount: 0.22
+    source: ASSUMED 0.22 kg polybutadiene per kg of compound, as polybutadiene-1's BR.
+  - use: carbon-black
+    amount: 0.28
+    source: ASSUMED 0.28 kg carbon black per kg of compound, through the shared carbon-black entry (lci/mappings.yaml) to the Atlas GLO market of carbon-black-1 (#1111); the Tier-0 carbon-black-furnace-aromatic-oil of this file stays as a screening record.
+  - use: silicon-dioxide
+    amount: 0.12
+    source: 'ASSUMED 0.12 kg silica per kg of compound, taken as the crushed quartz of the library: a LOWER bound for precipitated silica, which
+      needs soda ash, sulfuric acid and drying.'
+  - use: gas-oil
+    amount: 0.1
+    source: ASSUMED 0.10 kg of aromatic process oil per kg of compound, taken as the gas oil co-product of refinery-distillation-1 (an approximation
+      of a treated distillate aromatic extract).
+  - use: zinc
+    amount: 0.0161
+    source: ASSUMED 0.02 kg zinc oxide per kg of compound; as zinc metal 0.02 x 65.38 / 81.38 = 0.0161 kg (the zinc entry; the oxidation of the
+      metal is not counted).
+  - dataset:
+      path: processes/sulfur-recovery-1/lca/dataset.yaml
+      product: product:SULF
+    amount: 0.015
+    source: ASSUMED 0.015 kg sulfur per kg of compound (vulcanising agent), as sulfur-recovery-1's sulfur.
+  - use: electricity
+    amount: 0.35
+    source: 'ASSUMED 0.35 kWh of electricity per kg for the internal mixer (masterbatch and final mix), the mill and the batch-off cooling: no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the recipe is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'ASSUMED recipe per kg of compound (a passenger tread): emulsion SBR 0.22, polybutadiene (BR) 0.22, carbon black 0.28, silica 0.12,
+      process oil 0.10, zinc oxide 0.02, sulfur 0.015; the remaining 0.025 (stearic acid, antioxidants, accelerators, resin) is not counted. NATURAL
+      RUBBER, which is about 40 % of the rubber of a tyre, is NOT in the recipe (no open per-kg natural rubber figure was read, the row stays
+      skipped): it is replaced by synthetic rubber, a screening substitution. Mixing in an internal mixer at about 0.35 kWh/kg (ASSUMED).'
+  source: 'Compound per kg, ASSUMED recipe from the SBR of this file, polybutadiene-1, carbon black from the Atlas market (carbon-black-1), crushed quartz as a lower
+    bound for precipitated silica, gas oil as process oil, zinc and sulfur. Not counted: the accelerators and antioxidants, scrap and rework,
+    infrastructure, transport.'
+- id: carbon-black-furnace-aromatic-oil
+  name: carbon black, furnace process, from a heavy aromatic oil feedstock (open Tier-0 estimate)
+  reference_product: carbon black
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/fcc-1/lca/dataset.yaml
+      product: product:HCO
+    amount: 1.66667
+    source: Oil feed 1 / 0.60 = 1.66667 kg per kg of black (ASSUMED furnace yield 0.60), as fcc-1's heavy cycle oil (a polyaromatic cut, the usual
+      carbon-black feedstock family).
+  - use: electricity
+    amount: 0.45
+    source: 'ASSUMED 0.45 kWh of electricity per kg for the process-air blowers, the reactor quench pumps, the bag filter fan and the pelletiser:
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.94195
+    source: 'Carbon balance: oil carbon 1.66667 x 0.90 = 1.5000 kg C (ASSUMED 0.90 kg C per kg); black C 0.97 kg (ASSUMED); the difference 0.5300
+      kg C x 44.009 / 12.011 = 1.9420 kg CO2 per kg, burnt tail gas, fossil.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the yield and the carbon contents are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Carbon balance per kg carbon black: the oil feed is 1 / 0.60 = 1.6667 kg (ASSUMED furnace-black yield 0.60 kg per kg of oil); its
+      carbon at ASSUMED 0.90 kg C per kg is 1.5000 kg; the black holds ASSUMED 0.97 kg C per kg, so 0.5300 kg C goes to the tail gas, ASSUMED
+      burnt in the dryer, the air preheater and a boiler (no heat credit taken and no fuel import) as 0.5300 x 44.009 / 12.011 = 1.9420 kg CO2
+      per kg, fossil. The tail gas heat is ASSUMED to cover the plant heat (no steam input).'
+  source: 'Carbon black per kg from the heavy cycle oil of fcc-1 (decant oil type) by the furnace process (partial combustion in a reactor, quench,
+    filter, pelletiser and dryer). Counted: the feedstock supply (the allocated co-product of the FCC plant), an ASSUMED electricity, and the
+    tail-gas CO2. Not counted: the natural gas used as support fuel, the dust and sulfur oxides, infrastructure, transport.'
+- id: starch-maize-wet-milling
+  name: maize starch, dry, from wet milling of maize grain (open Tier-0 estimate)
+  reference_product: starch
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: corn-grain
+    amount: 1.75439
+    source: Corn 1 / (0.60 x 0.95) = 1.75439 kg per kg of dry starch (starch 0.60 kg per kg grain and 95 % recovery, both ASSUMED).
+  - use: electricity
+    amount: 0.25
+    source: 'ASSUMED 0.25 kWh of electricity per kg for steeping pumps, the mills, the hydrocyclone batteries, the centrifuges and the flash-dryer
+      fan: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 1.3
+    source: 'ASSUMED 1.3 kWh of steam heat per kg for the flash drying of the starch cake from about 40 % to 12 % moisture (about 0.7 kg of water
+      per kg at 0.627 kWh/kg, doubled for the dryer) and the steeping heat: no open source was found (the EU BREF on large volume organic chemicals
+      was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the starch content and recovery are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg dry starch: maize 1.7544 kg (starch content ASSUMED 0.60 kg per kg of grain at 15 wt% moisture, recovery ASSUMED
+      0.95: 1 / (0.60 x 0.95) = 1.75439); the germ, gluten and fibre co-products (0.7544 kg) are not credited, which makes the figure an upper
+      bound for starch, as for the glucose of this library.'
+  source: 'Dry native maize starch per kg: steeping, milling, hydrocyclone separation, washing and flash drying. Counted: the grain of this library,
+    ASSUMED electricity and steam heat. Not counted: sulfur dioxide steeping, effluent, infrastructure, transport.'
+- id: high-fructose-corn-syrup-isomerisation
+  name: high fructose corn syrup (HFCS 55), counted as dry solids, from glucose by enzymatic isomerisation (open Tier-0 estimate)
+  reference_product: high fructose corn syrup
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 1.0
+    source: Glucose 1.0 kg per kg of dry solids (the glucose of this library counted as dry matter; no mass change in the isomerisation).
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the column pumps and the chromatographic separation: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 1.4
+    source: 'ASSUMED 1.4 kWh of steam heat per kg for the evaporation from about 40 % to 77 % dry solids after the chromatography (about 1.3 kg
+      of water per kg at 0.627 kWh/kg, plus the heat-up): no open source was found (the EU BREF on large volume organic chemicals was not read
+      in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the yield is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg dry solids: glucose of this library 1.0 kg (isomerisation to 42 % fructose, chromatographic enrichment to 55 %;
+      no mass change, the yield on glucose ASSUMED 1.0). The evaporation to 77 % dry solids is the steam heat. The glucose of this library is
+      itself a counted-whole figure (no co-product credit).'
+  source: 'HFCS per kg of dry solids from the glucose entry by immobilised glucose isomerase and chromatography. Not counted: the enzyme, the
+    ion-exchange regeneration, infrastructure, transport.'
+- id: lysine-hydrochloride-fermentation-glucose
+  name: L-lysine monohydrochloride (feed grade, counted as the salt) from glucose fermentation (open Tier-0 estimate)
+  reference_product: L-lysine monohydrochloride
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 2.22222
+    source: 'ASSUMED fermentation yield 0.45 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.45
+      = 2.22222 kg.'
+  - use: ammonia
+    amount: 0.1865
+    source: 'Nitrogen of the product: 2 N = 28.014 / 182.65 = 0.15338 kg N per kg of lysine monohydrochloride, as ammonia 0.15338 / 0.8224 = 0.18650
+      kg per kg (the ammonia entry; a nitrogen balance, no loss).'
+  - use: hydrochloric-acid
+    amount: 0.19962
+    source: HCl 36.461 / 182.65 = 0.19963 kg per kg of lysine monohydrochloride (the salt formation; hydrochloric-acid entry counted as HCl 100
+      %).
+  - use: electricity
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of electricity per kg for the aeration compressors and agitators of the fermenter, the centrifuges and the ion-exchange
+      pumps: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 5.0
+    source: 'ASSUMED 5 kWh of steam heat per kg for the sterilisation, the evaporation of the broth, the crystallisation and the drying (about
+      6 kg of water per kg of product): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an
+      order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg of lysine monohydrochloride (182.65 g/mol; lysine base 146.19 g/mol is 80.0 % of it), ASSUMED yield 0.45 kg per kg of glucose.
+      Its nitrogen is the ammonia of the row; the fermentation CO2 and the biomass (a co-product, sold as feed in part) are not counted (biogenic
+      carbon, screening). Lysine sulfate liquid products are not modelled.
+  source: 'L-lysine HCl per kg from glucose (Corynebacterium glutamicum, fed batch), recovery by ion exchange, crystallisation and drying. Not
+    counted: antifoam, infrastructure, transport.'
+- id: monosodium-glutamate-fermentation-glucose
+  name: monosodium glutamate (MSG, anhydrous) from glucose fermentation and neutralisation with caustic soda (open Tier-0 estimate)
+  reference_product: monosodium glutamate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 1.66667
+    source: 'ASSUMED fermentation yield 0.6 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.6
+      = 1.66667 kg.'
+  - use: ammonia
+    amount: 0.10071
+    source: 'Nitrogen of the product: 1 N = 14.007 / 169.112 = 0.08283 kg N per kg, as ammonia 0.08283 / 0.8224 = 0.10071 kg per kg (the ammonia
+      entry; a nitrogen balance, no loss).'
+  - use: sodium-hydroxide
+    amount: 0.23653
+    source: 'NaOH for the neutralisation of the glutamic acid: 40.00 / 169.11 = 0.23654 kg per kg MSG (counted as NaOH 100 %).'
+  - use: electricity
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of electricity per kg for the aeration compressors, agitators, centrifuges and the crystalliser drives: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 6.0
+    source: 'ASSUMED 6 kWh of steam heat per kg for the sterilisation, the evaporation of the broth and the crystallisation and drying of the
+      salt: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg anhydrous MSG (169.11 g/mol), ASSUMED yield 0.60 kg MSG per kg of glucose (as a typical corn or cane sugar fermentation). Ammonia
+      as the nitrogen source by stoichiometry; the fermentation CO2 and the biomass are not counted (biogenic carbon). The cane molasses and cassava
+      feedstocks of Asia are not modelled.
+  source: 'MSG per kg from glucose by Corynebacterium fermentation, isoelectric crystallisation of glutamic acid, neutralisation and crystallisation.
+    Not counted: the acidifier of the isoelectric step, infrastructure, transport.'
+- id: citric-acid-fermentation-glucose
+  name: citric acid, anhydrous, from glucose by Aspergillus niger fermentation and lime and sulfuric acid recovery (open Tier-0 estimate)
+  reference_product: citric acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 1.17647
+    source: 'ASSUMED fermentation yield 0.85 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.85
+      = 1.17647 kg.'
+  - use: calcium-hydroxide
+    amount: 0.57849
+    source: 'Calcium hydroxide for the precipitation of the calcium citrate: 3 Ca(OH)2 per 2 citric acid = 3 x 74.093 / (2 x 192.12) = 0.57850
+      kg per kg (counted as Ca(OH)2 as its entry does).'
+  - use: sulfuric-acid
+    amount: 0.76576
+    source: 'Sulfuric acid for the acidification of the calcium citrate: 3 H2SO4 per 2 citric acid = 3 x 98.079 / (2 x 192.12) = 0.76576 kg per
+      kg (the gypsum, 0.5 kg CaSO4 per kg CA beyond the stoichiometry of the lime, is landfilled and not counted).'
+  - use: electricity
+    amount: 0.9
+    source: 'ASSUMED 0.9 kWh of electricity per kg for the aeration compressors, agitators, filters and the drive of the crystalliser: no open
+      source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 5.0
+    source: 'ASSUMED 5 kWh of steam heat per kg for the sterilisation, the decolourisation and the multiple-effect evaporation of the acid liquor
+      before crystallisation and the drying: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass),
+      an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg anhydrous citric acid (192.12 g/mol), ASSUMED yield 0.85 kg per kg of glucose. No nitrogen source is charged (urea-grade, a
+      minor feed). The gypsum (1.34 kg CaSO4 per kg, from lime and acid) is a solid waste, not counted. The fermentation CO2 is biogenic. The
+      molasses and sucrose feedstocks are not modelled.
+  source: 'Citric acid per kg from glucose (submerged A. niger fermentation), calcium citrate precipitation, sulfuric acid release, ion exchange
+    and crystallisation. Not counted: the gypsum disposal, infrastructure, transport.'
+- id: threonine-fermentation-glucose
+  name: L-threonine (feed grade) from glucose fermentation (open Tier-0 estimate)
+  reference_product: L-threonine
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 2.22222
+    source: 'ASSUMED fermentation yield 0.45 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.45
+      = 2.22222 kg.'
+  - use: ammonia
+    amount: 0.14298
+    source: 'Nitrogen of the product: 1 N = 14.007 / 119.120 = 0.11759 kg N per kg, as ammonia 0.11759 / 0.8224 = 0.14298 kg per kg (the ammonia
+      entry; a nitrogen balance, no loss).'
+  - use: electricity
+    amount: 2.5
+    source: 'ASSUMED 2.5 kWh of electricity per kg for the aeration, agitation, centrifuges and granulator: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 6.0
+    source: 'ASSUMED 6 kWh of steam heat per kg for the sterilisation, the broth evaporation and the drying: no open source was found (the EU
+      BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg L-threonine (119.12 g/mol), ASSUMED yield 0.45 kg per kg of glucose (Escherichia coli fed batch). Ammonia as the nitrogen by
+      stoichiometry. The CO2 and biomass are not counted (biogenic carbon).
+  source: 'Threonine per kg from glucose by fermentation, recovery by ion exchange or evaporation and granulation. Not counted: antifoam, infrastructure,
+    transport.'
+- id: tryptophan-fermentation-glucose
+  name: L-tryptophan (feed grade) from glucose fermentation (open Tier-0 estimate)
+  reference_product: L-tryptophan
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 8.33333
+    source: 'ASSUMED fermentation yield 0.12 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.12
+      = 8.33333 kg.'
+  - use: ammonia
+    amount: 0.16679
+    source: 'Nitrogen of the product: 2 N = 28.014 / 204.229 = 0.13717 kg N per kg, as ammonia 0.13717 / 0.8224 = 0.16679 kg per kg (the ammonia
+      entry; a nitrogen balance, no loss).'
+  - use: electricity
+    amount: 4.0
+    source: 'ASSUMED 4 kWh of electricity per kg for the aeration, agitation, centrifuges and the crystalliser: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 10.0
+    source: 'ASSUMED 10 kWh of steam heat per kg for the sterilisation, the evaporation of the dilute broth and the drying: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg L-tryptophan (204.23 g/mol), ASSUMED yield 0.12 kg per kg of glucose (a low-titre aromatic amino acid; the value is a screening
+      order only). Ammonia as the nitrogen by stoichiometry. The CO2 and biomass are not counted (biogenic carbon). The energy is ASSUMED higher
+      than for lysine because the low titre needs more water treated per kg.
+  source: 'Tryptophan per kg from glucose by fermentation, crystallisation and drying. Not counted: precursors (anthranilate), antifoam, infrastructure,
+    transport.'
+- id: gluconic-acid-fermentation-glucose
+  name: gluconic acid (as 50 % solution counted as the acid) from glucose by Aspergillus niger oxidation (open Tier-0 estimate)
+  reference_product: gluconic acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 1.11111
+    source: 'ASSUMED fermentation yield 0.9 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.9
+      = 1.11111 kg.'
+  - use: electricity
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of electricity per kg for the aeration compressor at the high oxygen demand and the agitators: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 2.5
+    source: 'ASSUMED 2.5 kWh of steam heat per kg for the evaporation of the dilute broth to 50 wt% (about 1.3 kg of water per kg at 0.627 kWh/kg,
+      doubled): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg gluconic acid (196.16 g/mol; the glucose-to-gluconic-acid mass maximum is 1.089), ASSUMED yield 0.90 kg per kg of glucose. The
+      oxygen is from air. The neutralising agent of the sodium gluconate form is not counted. The CO2 is not formed (oxidation, not fermentation).
+  source: 'Gluconic acid per kg from glucose by aerobic fermentation or glucose oxidase conversion, counted as the acid in a 50 wt% solution (the
+    evaporation to the solution is in the heat). Not counted: infrastructure, transport.'
+- id: xanthan-gum-fermentation-glucose
+  name: xanthan gum from glucose by Xanthomonas fermentation and isopropanol precipitation (open Tier-0 estimate)
+  reference_product: xanthan gum
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 1.81818
+    source: 'ASSUMED fermentation yield 0.55 kg of product per kg of glucose (a typical order for the process, not read from a source): 1 / 0.55
+      = 1.81818 kg.'
+  - use: electricity
+    amount: 3.5
+    source: 'ASSUMED 3.5 kWh of electricity per kg for the aeration and the very high agitation power of the viscous broth, the press and the
+      mill: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 5.0
+    source: 'ASSUMED 5 kWh of steam heat per kg for the sterilisation, the alcohol recovery columns and the drying: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: ammonia
+    amount: 0.02
+    source: ASSUMED 0.02 kg of ammonia per kg of xanthan as the nitrogen source (the broth takes organic nitrogen; an order of magnitude).
+  - dataset:
+      path: processes/isopropanol-1/lca/dataset.yaml
+      product: product:IPAP
+    content:
+      component: IPA
+      fraction: 0.999577516
+    amount: 0.075
+    source: 'ASSUMED 2.5 kg of isopropanol per kg of xanthan at 97 % recovery: 2.5 x 0.03 = 0.075 kg make-up per kg, as isopropanol-1''s IPA.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: ASSUMED fermentation yield and energy on the glucose of this library; the nitrogen source by stoichiometry'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: Per kg xanthan gum, ASSUMED yield 0.55 kg per kg of glucose; the nitrogen supply (peptone and ammonium) is taken as ammonia at 0.02
+      kg per kg (ASSUMED, the row below). The isopropanol precipitant (about 2.5 kg per kg of xanthan) is ASSUMED 97 % recovered, so 0.075 kg
+      per kg is the make-up (row below). The CO2 is biogenic (not counted).
+  source: 'Xanthan per kg from glucose by aerobic fermentation of a viscous broth, precipitation with isopropanol, drying and milling. Not counted:
+    infrastructure, transport.'
+- id: ascorbic-acid-sorbitol-two-step-fermentation
+  name: ascorbic acid (vitamin C) from sorbitol by the two-step fermentation via 2-keto-L-gulonic acid (open Tier-0 estimate)
+  reference_product: ascorbic acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sorbitol
+    amount: 1.59129
+    source: 'C6H14O6 + 1.5 O2 -> C6H8O6 + 3 H2O: 182.172 / 176.124 = 1.03434 kg C6H14O6 per kg (x 1/0.65: ASSUMED combined molar yield) (sorbitol
+      of this file).'
+  - use: methanol
+    amount: 0.1
+    source: ASSUMED 0.10 kg methanol per kg make-up for the esterification and lactonisation cycle (the methanol is recycled; the loss is an order
+      of magnitude).
+  - use: sodium-hydroxide
+    amount: 0.22712
+    source: NaOH 40.00 / 176.12 = 0.22712 kg per kg for the sodium ascorbate step (counted as NaOH 100 %).
+  - use: sulfuric-acid
+    amount: 0.27844
+    source: H2SO4 0.5 x 98.079 / 176.12 = 0.27844 kg per kg for the acidification of the sodium ascorbate.
+  - use: electricity
+    amount: 3.5
+    source: 'ASSUMED 3.5 kWh of electricity per kg for the aeration and agitation of the two fermentations, the centrifuges, the chromatographic
+      or electrodialysis steps and the crystalliser: no open source was found (the EU BREF on large volume organic chemicals was not read in this
+      pass), an order of magnitude only.'
+  - use: steam-heat
+    amount: 12.0
+    source: 'ASSUMED 12 kWh of steam heat per kg for the sterilisation of two media, the evaporation of the dilute broths and mother liquors,
+      the methanol recovery and the drying (about 15 kg of water per kg of product): no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the step yields and the energy are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Overall C6H14O6 + 1.5 O2 -> C6H8O6 + 3 H2O at an ASSUMED combined molar yield 0.65 on sorbitol (sorbose 0.9, 2-KLG 0.8, ascorbic acid
+      0.9): sorbitol 1.03434 / 0.65 = 1.59129 kg per kg. The 2-KLG is esterified with methanol (recycled; a make-up loss of 0.10 kg ASSUMED),
+      converted to sodium ascorbate with caustic soda (40.00 / 176.12 = 0.22712 kg NaOH) and acidified with sulfuric acid (0.5 H2SO4 per ascorbate
+      = 49.04 / 176.12 = 0.27844 kg), giving a sodium sulfate co-product (not credited, not treated). Energy ASSUMED high: a low-titre two-step
+      biotransformation and a long recovery train.'
+  source: 'Vitamin C per kg from the sorbitol of this file (Reichstein-Grussner replaced by the two-step fermentation of the 2-KLG process). Counted:
+    sorbitol, methanol loss, caustic soda, sulfuric acid, an ASSUMED energy. Not counted: the nitrogen and mineral media, the Na2SO4, infrastructure,
+    transport.'
+- id: fatty-alcohols-c12-c18-hydrogenolysis
+  name: fatty alcohols, C12 to C18, from vegetable oil by transesterification with methanol and ester hydrogenolysis (open Tier-0 estimate)
+  reference_product: fatty alcohols, C12 to C18
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: soybean-oil-refined
+    amount: 1.12044
+    source: 'Triglyceride C46.5H89O6 (744.22 g/mol) per 3 alcohols: 744.22 / (3 x 221.406) = 1.12044 kg per kg (refined soybean oil entry, a proxy
+      for the real lauric and palm oils).'
+  - use: hydrogen
+    amount: 0.01821
+    source: 'C46.5H89O6 + 6 H2 -> 3 C14.5H31O + C3H8O3: 6 x 2.016 / 664.219 = 0.01821 kg H2 per kg (shared hydrogen entry).'
+  - use: methanol
+    amount: 0.005
+    source: ASSUMED methanol make-up 0.005 kg per kg (loss of the recovered methanol of the transesterification).
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the transesterification, the methanol recovery and the product distillation: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.45
+    source: 'ASSUMED 0.45 kWh of electricity per kg for the hydrogen recycle and the 250 to 300 bar feed compressors of the hydrogenolysis: no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the chain length is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg alcohol (ASSUMED mean chain C14.5, M 221.4 g/mol): triglyceride (C46.5H89O6, 3 x C14.5 acyl groups) + 6 H2 ->
+      3 alcohol + glycerol: oil 1.1204 kg (as the library''s refined soybean oil, a PROXY for the palm kernel, coconut and palm oils of the real
+      feed, whose land-use change is a separate question), H2 0.01821 kg, glycerol 0.1387 kg (co-product, not credited). The methanol of the transesterification
+      is recovered after the hydrogenolysis (make-up 0.005 kg per kg ASSUMED).'
+  source: 'Fatty alcohols per kg from refined vegetable oil by transesterification with methanol and the hydrogenolysis of the methyl esters over
+    copper-chromite or a chromium-free catalyst at about 250 to 300 bar. Counted: oil, hydrogen, methanol make-up, ASSUMED energy. Not counted:
+    the alcohol fractionation yields (all cuts C12-C18 are ONE product here), the catalyst, infrastructure, transport. The synthetic (Ziegler
+    or oxo) alcohols are not modelled.'
+- id: lauric-acid-fat-splitting
+  name: lauric acid from vegetable oil by high-pressure fat splitting and fractional distillation (open Tier-0 estimate)
+  reference_product: lauric acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: soybean-oil-refined
+    amount: 1.06331
+    source: 'C39H74O6 + 3 H2O -> 3 C12H24O2 + C3H8O3: 639.015 / 600.966 = 1.06331 kg C39H74O6 per kg (refined soybean oil entry, a proxy for the
+      lauric oils).'
+  - use: water
+    amount: 0.08993
+    source: 'C39H74O6 + 3 H2O -> 3 C12H24O2 + C3H8O3: 3 x 18.015 / 600.966 = 0.08993 kg H2O per kg'
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of steam heat per kg for the splitting column (250 C, 50 bar), the sweetwater evaporation and the fatty acid distillation
+      (about 1 kWh for each): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of
+      magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the high-pressure water feed pump and the distillation vacuum system: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg lauric acid (C12H24O2, 200.32 g/mol) taken as trilaurin: oil 1.06331 kg + water 0.08993 kg = lauric acid 1 + glycerol
+      0.15324 (co-product, not credited). The oil is the refined soybean oil of this library, a PROXY for the lauric oils (coconut, palm kernel)
+      whose C12 share is about half of the fatty acids: the other acids (C8 to C18) are co-products allocated by mass (a mass-allocation of the
+      splitting and the distillation, so the oil is charged for lauric acid by its own mass share only).'
+  source: 'Lauric acid per kg by the Colgate-Emery high-pressure hydrolysis and the distillation of the fatty acids. Not counted: the other fatty
+    acid cuts'' credit, the sweetwater evaporation, infrastructure, transport.'
+- id: alcohol-ethoxylate-fatty-alcohol-7eo
+  name: alcohol ethoxylate, 7 mol ethylene oxide, from C12-C18 fatty alcohol and ethylene oxide (open Tier-0 estimate)
+  reference_product: alcohol ethoxylate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: fatty-alcohols-c12-c18
+    amount: 0.41792
+    source: 'C14.5H31O + 7 C2H4O -> C28.5H59O8: 221.406 / 529.778 = 0.41792 kg C14.5H31O per kg (fatty alcohol entry of this file).'
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.58208
+    source: 'C14.5H31O + 7 C2H4O -> C28.5H59O8: 7 x 44.053 / 529.778 = 0.58208 kg C2H4O per kg as ethylene-oxide-1''s EO.'
+  - use: steam-heat
+    amount: 0.3
+    source: 'ASSUMED 0.3 kWh of steam heat per kg for the stripping of the unreacted EO and the product conditioning (the reaction is highly exothermic
+      and raises no usable steam at this level): no open source was found (the EU BREF on large volume organic chemicals was not read in this
+      pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh of electricity per kg for the loop reactor circulation and the vacuum system: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the degree of ethoxylation is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (7 EO, M 529.8 g/mol, ASSUMED a typical nonionic): fatty alcohol 0.41792 + EO 0.58208 = 1.00000 (the alcohol is
+      the mean-chain product of this file, 221.4 g/mol). Hydroxyl value and the peaked or conventional distribution of a real grade are not modelled.'
+  source: 'Alcohol ethoxylate per kg by the base-catalysed ethoxylation of the fatty alcohol of this file with ethylene oxide of ethylene-oxide-1.
+    Not counted: the KOH catalyst and its neutralisation, infrastructure, transport.'
+- id: sodium-lauryl-ether-sulfate-3eo
+  name: sodium lauryl ether sulfate (SLES), 3 mol ethylene oxide, counted as active matter, from fatty alcohol, ethylene oxide, sulfur trioxide
+    and caustic soda (open Tier-0 estimate)
+  reference_product: sodium lauryl ether sulfate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: fatty-alcohols-c12-c18
+    amount: 0.48596
+    source: 'C14.5H31O + 3 C2H4O + SO3 + NaOH -> C20.5H42NaO7S + H2O: 221.406 / 455.604 = 0.48596 kg C14.5H31O per kg (fatty alcohol entry of
+      this file).'
+  - dataset:
+      path: processes/ethylene-oxide-1/lca/dataset.yaml
+      product: product:EOP
+    content:
+      component: EO
+      fraction: 0.999985121
+    amount: 0.29007
+    source: 'C14.5H31O + 3 C2H4O + SO3 + NaOH -> C20.5H42NaO7S + H2O: 3 x 44.053 / 455.604 = 0.29007 kg C2H4O per kg as ethylene-oxide-1''s EO.'
+  - use: sulfur-trioxide
+    amount: 0.17572
+    source: 'C14.5H31O + 3 C2H4O + SO3 + NaOH -> C20.5H42NaO7S + H2O: 80.057 / 455.604 = 0.17572 kg SO3 per kg (SO3 entry, contact process).'
+  - use: sodium-hydroxide
+    amount: 0.08779
+    source: 'C14.5H31O + 3 C2H4O + SO3 + NaOH -> C20.5H42NaO7S + H2O: 39.997 / 455.604 = 0.08779 kg NaOH per kg (counted as NaOH 100 %).'
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg for the stripping of the unreacted EO and the product conditioning: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the SO3 reactor blower, the in-line neutralisation and the pumps: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the chain and the degree of ethoxylation are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg active matter (C12-C18 mean-chain alcohol, 3 EO, M 455.6 g/mol): alcohol + 3 EO + SO3 + NaOH -> salt + water.
+      The product is sold as a 70 % paste or 28 % solution; the water is not counted here (counted as active matter). Sulfonation in a falling-film
+      reactor; the neutralisation is in-line.'
+  source: 'SLES per kg of active matter, the ethoxylation of the fatty alcohol of this file, sulfation with SO3 and neutralisation with NaOH.
+    Not counted: the bleach, preservative, infrastructure, transport.'
+- id: linear-alkylbenzene-sulfonate-sodium
+  name: linear alkylbenzene sulfonate, sodium salt (LAS), counted as active matter, from linear alkylbenzene, sulfur trioxide and caustic soda
+    (open Tier-0 estimate)
+  reference_product: linear alkylbenzene sulfonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/linear-alkylbenzene-1/lca/dataset.yaml
+      product: product:LAB
+    content:
+      component: LAB
+      fraction: 1.0
+    amount: 0.70719
+    source: 'C18H30 + SO3 + NaOH -> C18H29NaO3S + H2O: 246.438 / 348.477 = 0.70719 kg C18H30 per kg as linear-alkylbenzene-1''s LAB.'
+  - use: sulfur-trioxide
+    amount: 0.22973
+    source: 'C18H30 + SO3 + NaOH -> C18H29NaO3S + H2O: 80.057 / 348.477 = 0.22973 kg SO3 per kg (SO3 entry, contact process).'
+  - use: sodium-hydroxide
+    amount: 0.11478
+    source: 'C18H30 + SO3 + NaOH -> C18H29NaO3S + H2O: 39.997 / 348.477 = 0.11478 kg NaOH per kg (counted as NaOH 100 %).'
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for the digestion and the drying of the paste to a powder (about 0.8 kg of water per kg at 0.627
+      kWh/kg, shared with the slurry sales): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass),
+      an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the SO3 reactor blower, the pumps and the spray-dryer fan: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg active matter (LAB C18H30, mean M 246.4 g/mol, as C18; M LAS 348.5): LAB + SO3 + NaOH -> LAS + H2O. The product
+      is sold as a 40 to 60 % slurry or as a dried powder; here counted as active matter with an ASSUMED powder-grade drying heat.'
+  source: 'LAS per kg of active matter from linear-alkylbenzene-1''s LAB by SO3 sulfonation in a falling-film reactor and in-line neutralisation.
+    Not counted: the sulfuric acid, SO3 slip, infrastructure, transport.'
+- id: soap-sodium-fatty-acid-saponification
+  name: soap, sodium oleate type, from vegetable oil by saponification with caustic soda (open Tier-0 estimate)
+  reference_product: soap
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: soybean-oil-refined
+    amount: 0.96946
+    source: 'C57H104O6 + 3 NaOH -> 3 C18H33NaO2 + C3H8O3: 885.453 / 913.350 = 0.96946 kg C57H104O6 per kg (refined soybean oil entry).'
+  - use: sodium-hydroxide
+    amount: 0.13137
+    source: 'C57H104O6 + 3 NaOH -> 3 C18H33NaO2 + C3H8O3: 3 x 39.997 / 913.350 = 0.13137 kg NaOH per kg (counted as NaOH 100 %).'
+  - use: steam-heat
+    amount: 1.0
+    source: 'ASSUMED 1 kWh of steam heat per kg for the saponification boil, the glycerol-lye separation and the vacuum drying of the soap: no
+      open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the pumps, the stirrers and the plodder: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg dry soap (triolein C57H104O6, 885.4 g/mol, sodium oleate 304.4 g/mol, as a stand-in for the mixed fatty acids):
+      oil 0.96946 + NaOH 0.13137 = soap 1 + glycerol 0.10083 (co-product, not credited). The oil is the library''s refined soybean oil (a proxy
+      for tallow and palm oils). The salt, glycerol and moisture of a commercial bar (about 12 % water) are not counted.'
+  source: 'Soap per kg by the full-boiled or continuous saponification of oil with caustic soda, salting-out and vacuum drying. Not counted: perfume,
+    additives, infrastructure, transport.'
+- id: acrylic-polymer-dispersion-ba-mma
+  name: acrylic polymer dispersion, 50 wt% solids, from butyl acrylate, methyl methacrylate and acrylic acid by emulsion polymerisation (open
+    Tier-0 estimate)
+  reference_product: acrylic polymer dispersion
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acrylate-esters-1/lca/dataset.yaml
+      product: product:PRODUCT
+    content:
+      component: BA
+      fraction: 0.999905798
+    amount: 0.24747
+    source: Butyl acrylate 0.245 kg / 0.99 yield, as acrylate-esters-1's BA (the dataset's butyl acrylate product).
+  - dataset:
+      path: processes/methyl-methacrylate-1/lca/dataset.yaml
+      product: product:MMAP
+    content:
+      component: MMA
+      fraction: 1.0
+    amount: 0.24747
+    source: Methyl methacrylate 0.245 kg / 0.99 yield, as methyl-methacrylate-1's MMA.
+  - dataset:
+      path: processes/acrylic-acid-1/lca/dataset.yaml
+      product: product:PRODUCT
+    content:
+      component: AA
+      fraction: 0.999230487
+    amount: 0.0101
+    source: Acrylic acid 0.01 kg / 0.99 yield, as acrylic-acid-1's AA.
+  - use: water
+    amount: 0.5
+    source: Water 0.50 kg per kg of dispersion (50 wt% solids; the demineralised water entry).
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg for the heating of the reactor and the monomer feed to 80 C (the polymerisation is exothermic
+      and cooled): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the reactor agitator, the feed pumps and the filter: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the monomer split is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Per kg of 50 % dispersion: ASSUMED monomers 0.245 butyl acrylate, 0.245 methyl methacrylate, 0.01 acrylic acid = 0.50 kg solids /
+      yield 0.99 (the 1 % residual monomer is not recovered); water 0.50 kg. A styrene-acrylic grade is not modelled.'
+  source: 'Acrylic emulsion per kg from acrylate-esters-1''s butyl acrylate, methyl-methacrylate-1 and acrylic-acid-1. Not counted: the surfactant,
+    initiator, biocide and neutraliser, infrastructure, transport.'
+- id: polyvinyl-acetate-emulsion-vam
+  name: polyvinyl acetate emulsion, 50 wt% solids, from vinyl acetate with a polyvinyl alcohol protective colloid (open Tier-0 estimate)
+  reference_product: polyvinyl acetate emulsion
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/vinyl-acetate-1/lca/dataset.yaml
+      product: product:VAMP
+    content:
+      component: VAM
+      fraction: 0.999909733
+    amount: 0.50505
+    source: Vinyl acetate 0.50 kg / 0.99 yield, as vinyl-acetate-1's VAM.
+  - use: polyvinyl-alcohol
+    amount: 0.02
+    source: ASSUMED 0.02 kg polyvinyl alcohol per kg of emulsion (4 wt% of the solids; polyvinyl alcohol entry).
+  - use: water
+    amount: 0.48
+    source: Water 0.48 kg per kg of emulsion (the demineralised water entry), the rest of the 50 wt% solids.
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg for the heating of the reactor to 70 C: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.08
+    source: 'ASSUMED 0.08 kWh of electricity per kg for the reactor agitator and the feed pumps: no open source was found (the EU BREF on large
+      volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Per kg of 50 % emulsion: vinyl acetate 0.50 kg solids / 0.99 yield (the 1 % residual monomer is not recovered) = 0.50505 kg, polyvinyl
+      alcohol 0.02 kg (ASSUMED 4 wt% of the solids as a protective colloid), water 0.48 kg. The plasticiser and the copolymer (ethylene VAE) grades
+      are not modelled.'
+  source: 'PVAc emulsion per kg from vinyl-acetate-1 and the polyvinyl alcohol of the library. Not counted: the initiator and biocide, infrastructure,
+    transport.'
+- id: alkyd-resin-soybean-oil-phthalic-glycerol
+  name: alkyd resin, long-oil (55 % oil length), from soybean oil, phthalic anhydride and glycerol by alcoholysis and polyesterification (open
+    Tier-0 estimate)
+  reference_product: alkyd resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: soybean-oil-refined
+    amount: 0.5687
+    source: ASSUMED soybean oil 0.55 kg per kg of resin (oil length 55 %) x 1.034 (condensation water lost; refined soybean oil entry).
+  - dataset:
+      path: processes/phthalic-anhydride-1/lca/dataset.yaml
+      product: product:PAN
+    content:
+      component: PA
+      fraction: 0.999915017
+    amount: 0.28952
+    source: ASSUMED phthalic anhydride 0.28 kg x 1.034, as phthalic-anhydride-1's PA.
+  - dataset:
+      path: processes/glycerol-1/lca/dataset.yaml
+      product: product:GLYC
+    content:
+      component: GLY
+      fraction: 0.997
+    amount: 0.17578
+    source: ASSUMED glycerol 0.17 kg x 1.034, as glycerol-1's glycerol.
+  - use: heat-natural-gas-furnace
+    amount: 1.2
+    source: 'ASSUMED 1.2 MJ of high-temperature heat per kg for heating the charge from 20 to 240 C (about 2 kJ/kg/K, 0.44 MJ) and the 0.034 kg
+      of water off at 2.3 MJ/kg (0.08 MJ) with 50 % for the thermal oil loop and the reflux losses: no open source was found, an order of magnitude
+      only (natural gas furnace entry).'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the reactor agitator, the vacuum system and the filter: no open source was found (the EU
+      BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the recipe is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'ASSUMED recipe per kg of resin: refined soybean oil 0.55 (the oil length), phthalic anhydride 0.28, glycerol 0.17 = 1.00; the polyesterification
+      releases 0.28 / 148.12 = 1.89 mol water (one per anhydride: 0.034 kg) lost to the overhead, so the input is 1.034 for 1 kg of resin: each
+      input is scaled by 1.034. Thinner (white spirit, xylene), driers and the dissolving are not counted.'
+  source: 'Alkyd resin per kg of solids from the soybean oil of this library, phthalic-anhydride-1 and glycerol-1 (alcoholysis at 240 C and the
+    esterification). Not counted: the solvent, driers, infrastructure, transport.'
+- id: polyether-polyol-propylene-oxide-glycerol
+  name: polyether polyol, triol of molar mass 3000 g/mol, from propylene oxide and glycerol (flexible-foam grade) (open Tier-0 estimate)
+  reference_product: polyether polyol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/propylene-oxide-1/lca/dataset.yaml
+      product: product:POP
+    content:
+      component: PO
+      fraction: 0.99985288
+    amount: 0.9693
+    source: PO (3000 - 92.094) / 3000 = 0.96930 kg per kg, as propylene-oxide-1's PO.
+  - dataset:
+      path: processes/glycerol-1/lca/dataset.yaml
+      product: product:GLYC
+    content:
+      component: GLY
+      fraction: 0.997
+    amount: 0.0307
+    source: Glycerol starter 92.094 / 3000 = 0.03070 kg per kg, as glycerol-1's glycerol.
+  - use: steam-heat
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of steam heat per kg for the PO stripping, the neutralisation and the vacuum dehydration of the polyol (the polymerisation
+      is exothermic): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude
+      only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the reactor circulation pumps and the vacuum system: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the molar mass is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (ASSUMED glycerol-started triol of 3000 g/mol with propylene oxide only, no ethylene oxide cap): glycerol 0.03070
+      + PO 0.96930 = 1.0 (propoxylation adds all the oxide, no co-product). Hydroxyl value 56 mg KOH/g is the grade it stands for. The ethylene
+      oxide capped and the polymer polyols are not distinguished.'
+  source: 'Polyether polyol per kg from propylene-oxide-1 and glycerol-1 by the KOH or DMC catalysed propoxylation. Not counted: the catalyst
+    and its neutralisation or filtration, antioxidants, infrastructure, transport.'
+- id: polyester-polyol-poly-ethylene-adipate
+  name: polyester polyol, poly(ethylene adipate), diol of molar mass about 2000 g/mol, from adipic acid and ethylene glycol (open Tier-0 estimate)
+  reference_product: polyester polyol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/adipic-acid-1/lca/dataset.yaml
+      product: product:PROD
+    content:
+      component: AA
+      fraction: 0.998707582
+    amount: 0.82184
+    source: '11 C6H10O4 + 12 C2H6O2 -> C90H138O46 + 22 H2O: 11 x 146.142 / 1956.048 = 0.82184 kg C6H10O4 per kg as adipic-acid-1''s AA.'
+  - dataset:
+      path: processes/ethylene-glycol-1/lca/dataset.yaml
+      product: product:MEG
+    content:
+      component: MEG
+      fraction: 0.999
+    amount: 0.38078
+    source: '11 C6H10O4 + 12 C2H6O2 -> C90H138O46 + 22 H2O: 12 x 62.068 / 1956.048 = 0.38078 kg C2H6O2 per kg as ethylene-glycol-1''s MEG.'
+  - use: steam-heat
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of steam heat per kg for the heating to 220 C and the removal of 0.2 kg of reaction water and the excess glycol under
+      vacuum: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh of electricity per kg for the agitator and the vacuum system: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the chain length is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (n = 11 repeat units, M 1956.0 g/mol, hydroxyl value about 56): adipic acid 0.82184 + EG 0.38078 = 1 + water 0.20262.
+      A glycerol or diethylene glycol branched grade and the aromatic polyols are not modelled.'
+  source: 'Polyester polyol per kg by the melt polyesterification of the adipic acid of adipic-acid-1 with the ethylene glycol of ethylene-glycol-1
+    under vacuum at 220 C. Not counted: the titanium catalyst, infrastructure, transport.'
+- id: cellulose-acetate-pulp-acetic-anhydride
+  name: cellulose acetate (diacetate, degree of substitution 2.5) from dissolving pulp, acetic anhydride and acetic acid (open Tier-0 estimate)
+  reference_product: cellulose acetate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/kraft-pulp-1/lca/dataset.yaml
+      product: product:PULP
+    content:
+      component: CELL
+      fraction: 0.760909
+    amount: 0.60674
+    source: 'C6H10O5 + 2.5 C4H6O3 -> C11H15O7.5 + 2.5 C2H4O2: 162.141 / 267.233 = 0.60674 kg C6H10O5 per kg as kraft-pulp-1''s pulp counted by
+      its cellulose fraction 0.7609.'
+  - dataset:
+      path: processes/acetic-anhydride-1/lca/dataset.yaml
+      product: product:AC2O
+    content:
+      component: AC2O
+      fraction: 0.995000288
+    amount: 0.95505
+    source: 'C6H10O5 + 2.5 C4H6O3 -> C11H15O7.5 + 2.5 C2H4O2: 2.5 x 102.089 / 267.233 = 0.95505 kg C4H6O3 per kg as acetic-anhydride-1''s AC2O.'
+  - use: steam-heat
+    amount: 3.0
+    source: 'ASSUMED 3 kWh of steam heat per kg for the acetic acid recovery by distillation (0.56 kg per kg), the precipitation liquor concentration
+      and the flake drying: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude
+      only.'
+  - use: electricity
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of electricity per kg for the pulp shredding, the reactor mixing, the filter and the dryer fan: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the degree of substitution is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (DS 2.5, M 267.2 g/mol): cellulose 0.60674 + acetic anhydride 0.95505 = 1.56179 = cellulose acetate 1 + acetic
+      acid 0.56179 (co-product, ASSUMED recovered and sold or returned to the anhydride plant, no credit). The pulp is the bleached kraft pulp
+      of kraft-pulp-1 (its cellulose component only, the hemicellulose is not counted as cellulose) as a PROXY for dissolving pulp (a higher-purity
+      grade that needs more processing). The acetylation also makes use of a sulfuric acid catalyst (not counted).'
+  source: 'Cellulose acetate per kg from kraft-pulp-1 (proxy for dissolving pulp) and acetic-anhydride-1 by acetylation, hydrolysis to the diacetate,
+    precipitation and drying. Not counted: the catalyst, the flake additives, infrastructure, transport.'
+- id: nitrocellulose-cellulose-nitric-acid
+  name: nitrocellulose (12 % nitrogen, degree of nitration 2.2) from cellulose and mixed acid (open Tier-0 estimate)
+  reference_product: nitrocellulose
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/kraft-pulp-1/lca/dataset.yaml
+      product: product:PULP
+    content:
+      component: CELL
+      fraction: 0.760909
+    amount: 0.62091
+    source: 'C6H10O5 + 2.2 HNO3 -> C6H7.8N2.2O9.4 + 2.2 H2O: 162.141 / 261.134 = 0.62091 kg C6H10O5 per kg as kraft-pulp-1''s pulp counted by
+      its cellulose fraction 0.7609.'
+  - use: nitric-acid
+    amount: 0.97325
+    source: 'C6H10O5 + 2.2 HNO3 -> C6H7.8N2.2O9.4 + 2.2 H2O: 2.2 x 63.012 / 261.134 = 0.53086 kg HNO3 per kg (x 1.1 loss, divided by 0.60 for
+      the 60 wt% acid of the entry) (nitric acid entry, counted by mass of the 60 % solution).'
+  - use: sulfuric-acid
+    amount: 0.3
+    source: ASSUMED sulfuric acid make-up 0.30 kg per kg to the mixed acid after the spent acid concentration (sulfuric acid entry).
+  - use: steam-heat
+    amount: 5.0
+    source: 'ASSUMED 5 kWh of steam heat per kg for the stabilisation boiling in dilute acid and water (a long residence time at 100 C, about
+      20 kg of hot water per kg) and the spent-acid concentration: no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for the nitrator agitators, the centrifuges, the beaters and the pumps: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the degree of nitration and the acid make-up are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (DS 2.2, M 261.1 g/mol, 12.0 % N): cellulose 0.62091 + nitric acid 0.53086 (100 % HNO3 at stoichiometry; the build
+      takes x 1.1 for the ASSUMED 10 % loss to NOx and the spent acid) = nitrocellulose 1 + water 0.15177 (the water joins the mixed acid, recovered
+      by the spent acid concentration). Sulfuric acid make-up for the mixed acid is ASSUMED 0.30 kg per kg. The stabilisation boil (12 to 24 h)
+      is the heat. Spent acid reconcentration is not counted.'
+  source: 'Nitrocellulose per kg from the cellulose of kraft-pulp-1 (a proxy for cotton linters or dissolving pulp) and the nitric and sulfuric
+    acid of the library. Not counted: the alcohol or water wetting, the stabilisers, infrastructure, transport.'
+- id: carboxymethylcellulose-sodium-monochloroacetic
+  name: sodium carboxymethylcellulose (CMC, degree of substitution 0.8) from cellulose, monochloroacetic acid and caustic soda (open Tier-0 estimate)
+  reference_product: carboxymethylcellulose
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/kraft-pulp-1/lca/dataset.yaml
+      product: product:PULP
+    content:
+      component: CELL
+      fraction: 0.760909
+    amount: 0.71695
+    source: 'C6H10O5 + 0.8 C2H3ClO2 + 1.6 NaOH -> C7.6H10.8O6.6Na0.8 + 0.8 NaCl + 1.6 H2O: 162.141 / 226.155 = 0.71695 kg C6H10O5 per kg as kraft-pulp-1''s
+      pulp counted by its cellulose fraction 0.7609.'
+  - use: chloroacetic-acid
+    amount: 0.33426
+    source: 'C6H10O5 + 0.8 C2H3ClO2 + 1.6 NaOH -> C7.6H10.8O6.6Na0.8 + 0.8 NaCl + 1.6 H2O: 0.8 x 94.494 / 226.155 = 0.33426 kg C2H3ClO2 per kg
+      (chloroacetic acid entry of this library).'
+  - use: sodium-hydroxide
+    amount: 0.28297
+    source: 'C6H10O5 + 0.8 C2H3ClO2 + 1.6 NaOH -> C7.6H10.8O6.6Na0.8 + 0.8 NaCl + 1.6 H2O: 1.6 x 39.997 / 226.155 = 0.28297 kg NaOH per kg (counted
+      as NaOH 100 %).'
+  - dataset:
+      path: processes/isopropanol-1/lca/dataset.yaml
+      product: product:IPAP
+    content:
+      component: IPA
+      fraction: 0.999577516
+    amount: 0.1
+    source: ASSUMED isopropanol slurry solvent make-up 0.10 kg per kg (about 5 kg per kg used, 98 % recovered), as isopropanol-1's IPA.
+  - use: steam-heat
+    amount: 2.0
+    source: 'ASSUMED 2 kWh of steam heat per kg for the alcohol recovery from the slurry, the neutralisation and the drying: no open source was
+      found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.4
+    source: 'ASSUMED 0.4 kWh of electricity per kg for the kneader or reactor drives, the centrifuge and the mill: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the degree of substitution and the solvent loss are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (DS 0.8, M 226.2 g/mol): cellulose 0.71695 + monochloroacetic acid 0.33426 + NaOH 0.28297 = 1.33418 = CMC 1 +
+      NaCl 0.20673 + water 0.12745. The slurry solvent (isopropanol or ethanol, about 5 kg per kg) is ASSUMED 98 % recovered: make-up 0.10 kg
+      per kg. The NaCl is not removed (technical CMC, no wash) or credited; the purified grade needs an extra alcohol wash and drying.'
+  source: 'CMC per kg by the slurry process: alkalisation of cellulose, etherification with chloroacetic acid, neutralisation and drying. Cellulose
+    as the bleached kraft pulp of kraft-pulp-1 (a proxy for cotton linters or dissolving pulp). Not counted: infrastructure, transport.'
+- id: methyl-cellulose-chloromethane
+  name: methyl cellulose (degree of substitution 1.8) from cellulose, chloromethane and caustic soda (open Tier-0 estimate)
+  reference_product: methyl cellulose
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/kraft-pulp-1/lca/dataset.yaml
+      product: product:PULP
+    content:
+      component: CELL
+      fraction: 0.760909
+    amount: 0.86526
+    source: 'C6H10O5 + 1.8 CH3Cl + 1.8 NaOH -> C7.8H13.6O5 + 1.8 NaCl + 1.8 H2O: 162.141 / 187.390 = 0.86526 kg C6H10O5 per kg as kraft-pulp-1''s
+      pulp counted by its cellulose fraction 0.7609.'
+  - dataset:
+      path: processes/chloromethane-1/lca/dataset.yaml
+      product: product:MECL
+    content:
+      component: MECL
+      fraction: 0.999944
+    amount: 0.96988
+    source: 'C6H10O5 + 1.8 CH3Cl + 1.8 NaOH -> C7.8H13.6O5 + 1.8 NaCl + 1.8 H2O: 1.8 x 50.485 / 187.390 = 0.48494 kg CH3Cl per kg (x 1/0.50: reagent
+      efficiency) as chloromethane-1''s MECL.'
+  - use: sodium-hydroxide
+    amount: 0.76839
+    source: 'C6H10O5 + 1.8 CH3Cl + 1.8 NaOH -> C7.8H13.6O5 + 1.8 NaCl + 1.8 H2O: 1.8 x 39.997 / 187.390 = 0.38420 kg NaOH per kg (x 1/0.50) (counted
+      as NaOH 100 %).'
+  - use: steam-heat
+    amount: 4.0
+    source: 'ASSUMED 4 kWh of steam heat per kg for the hot-water washing and the drying of the swollen product (about 8 kg of wash water heated
+      per kg, plus the drying): no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of
+      magnitude only.'
+  - use: electricity
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of electricity per kg for the reactor, the pressure filter or centrifuge and the mill: no open source was found (the
+      EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the degree of substitution and the reagent efficiency are ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg (DS 1.8, M 187.4 g/mol): cellulose 0.86526 + chloromethane 0.48494 + NaOH 0.38420 per kg at stoichiometry; ASSUMED
+      reagent efficiency 0.50 (the rest hydrolyses to methanol and dimethyl ether), so CH3Cl and NaOH are both doubled (0.96988 and 0.76840).
+      The NaCl and the methanol are not credited or treated. Cellulose as the cellulose component of kraft-pulp-1 (proxy for dissolving pulp or
+      cotton linters).'
+  source: 'Methyl cellulose per kg by the gas-liquid alkali cellulose route: alkalisation, methylation with chloromethane, washing with hot water
+    and drying. Not counted: the mixed ethers (hydroxypropyl methylcellulose), infrastructure, transport.'
+- id: tall-oil-crude-soap-acidulation
+  name: crude tall oil from kraft black-liquor soap by acidulation with sulfuric acid, cut-off (open Tier-0 estimate)
+  reference_product: tall oil, crude
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: sulfuric-acid
+    amount: 0.25
+    source: 'ASSUMED 0.25 kg sulfuric acid per kg of crude tall oil (typical 150 to 300 kg per tonne): no open source was found, an order of magnitude
+      only (sulfuric acid entry).'
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for the acidulation heating, the phase separation and the drying of the oil: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.04
+    source: 'ASSUMED 0.04 kWh of electricity per kg for the agitators and pumps: no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: acidulation of kraft soap with ASSUMED acid and heat; the soap is a burden-free by-product of pulping (cut-off)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; kraft mills, a screening estimate
+    notes: 'In the cut-off model the soap skimmed from the black liquor of a kraft mill carries no pulping burden (a by-product of the recovery
+      cycle); only the acidulation is counted: sulfuric acid ASSUMED 0.25 kg per kg of crude tall oil (typical acidulation takes 150 to 300 kg/t),
+      steam ASSUMED. The sodium sulfate returns to the recovery boiler (not counted). Yields about 30 to 50 kg per tonne of pulp.'
+  source: 'Crude tall oil per kg: acidulation of the soap of kraft pulping and drying of the oil. Not counted: the credit or burden of the black
+    liquor, infrastructure, transport.'
+- id: turpentine-sulfate-digester-relief
+  name: crude sulfate turpentine from the digester relief gas of kraft pulping by condensation and decanting, cut-off (open Tier-0 estimate)
+  reference_product: sulfate turpentine
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steam-heat
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of steam heat per kg for the relief condensate decanting and the refining column (a low-load plant): no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh of electricity per kg for the pumps: no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: condensation and decanting with ASSUMED heat and electricity; the turpentine is a burden-free by-product of
+        pulping (cut-off)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; softwood kraft mills, a screening estimate
+    notes: In the cut-off model the turpentine decanted from the relief condensate of the kraft digester carries no pulping burden; only the condensation,
+      decanting and a light refinement are counted (ASSUMED). The yield of 5 to 10 kg per tonne of softwood pulp and the sulfur compounds (methyl
+      mercaptan, dimethyl sulfide) are not modelled.
+  source: 'Crude sulfate turpentine per kg: condensation of the relief vapours, decanting and refining. Not counted: the pulping burden, the sulfur
+    compounds, infrastructure, transport.'
+- id: lignosulfonate-spent-sulfite-liquor-dried
+  name: lignosulfonate, dried, from the spent liquor of sulfite pulping by evaporation and spray drying, cut-off (open Tier-0 estimate)
+  reference_product: lignosulfonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steam-heat
+    amount: 1.8
+    source: 'ASSUMED 1.8 kWh of steam heat per kg for the four-effect evaporation and the spray dryer, as in the notes: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.2
+    source: 'ASSUMED 0.2 kWh of electricity per kg for the spray dryer fan, the atomiser and the pumps: no open source was found (the EU BREF
+      on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: evaporation and spray drying with ASSUMED heat; the spent liquor is a burden-free by-product of pulping (cut-off)'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; sulfite pulp mills, a screening estimate
+    notes: 'In the cut-off model the spent sulfite liquor carries no pulping burden; the counted steam is the evaporation from about 12 % to 50
+      % dry solids (about 6 kg of water per kg of solids at 0.157 kWh/kg of water in a four-effect plant: 1.0 kWh) and the spray drying of the
+      last water (about 1 kg at 0.8 kWh/kg: 0.8 kWh), together 1.8 kWh per kg (ASSUMED). The base (calcium, sodium) of the sulfonate is not modelled.
+      A lignin from kraft pulping (sulfonated) is a different product.'
+  source: 'Lignosulfonate per kg as dry powder: evaporation of the sulfite spent liquor and spray drying. Not counted: the pulping burden, the
+    sugars (fermented to ethanol at some mills), infrastructure, transport.'
+- id: ethylene-glycol-recovered-distillation
+  name: ethylene glycol recovered by vacuum distillation of spent glycol (antifreeze and PET glycolysis liquors), cut-off (open Tier-0 estimate)
+  reference_product: ethylene glycol, recovered
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: lorry
+    amount: 0.2
+    source: 'ASSUMED 200 km road haul of the spent glycol: 0.2 tkm per kg (1.05 kg is hauled; the lorry entry).'
+  - use: steam-heat
+    amount: 0.6
+    source: 'ASSUMED 0.6 kWh of steam heat per kg for the vacuum distillation of the glycol (about 1.05 kg of liquor, the water flashed and the
+      glycol evaporated once at 190 C, two columns with heat integration): no open source was found (the EU BREF on large volume organic chemicals
+      was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the vacuum pumps and the pumps: no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: distillation of a burden-free spent glycol with ASSUMED heat and a haul'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'In the cut-off model the spent glycol is a waste of its first life and carries no burden; only the collection haul (ASSUMED 200 km:
+      0.2 tkm per kg), the vacuum distillation and the filtration are counted. The input is ASSUMED 1.05 kg spent glycol per kg (5 % lost as heavies
+      and water). The first life of the glycol is not counted.'
+  source: 'Recovered ethylene glycol per kg by vacuum distillation, the recycling route of coolant and of the glycol of PET glycolysis. Not counted:
+    the heavies disposal, the additive package, infrastructure.'
+- id: aromatic-solvent-naphtha-c9-distillation
+  name: aromatic solvent naphtha, C9 to C10 aromatics solvent, from the heavy aromatics cut of reformate (open Tier-0 estimate)
+  reference_product: aromatic solvent naphtha
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/btx-1/lca/dataset.yaml
+      product: product:C9ARO
+    content:
+      component: C9A
+      fraction: 0.994124722
+    amount: 1.03093
+    source: C9 aromatics 1 / 0.97 = 1.03093 kg per kg (ASSUMED 97 % yield of the cut), as btx-1's C9A.
+  - use: steam-heat
+    amount: 0.5
+    source: 'ASSUMED 0.5 kWh of steam heat per kg for the redistillation column reboiler (a single fractionation at a reflux ratio of about 3):
+      no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.03
+    source: 'ASSUMED 0.03 kWh of electricity per kg for the pumps: no open source was found (the EU BREF on large volume organic chemicals was
+      not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C9 aromatics of btx-1 (the heavy aromatics co-product, the dataset''s own allocation) 1 / 0.97 = 1.03093 kg (3
+      % lost as heavies, fuel not credited). A solvent grade (flash point, distillation range) is a fraction of the cut; the others are not credited.'
+  source: 'Aromatic solvent naphtha per kg by redistillation of btx-1''s C9 aromatics cut. Not counted: the hydrotreating of olefins, infrastructure,
+    transport.'
+- id: hydrocarbon-resin-c9-cationic-polymerisation
+  name: hydrocarbon resin (C9 aromatic) from the heavy aromatics cut by cationic polymerisation and stripping (open Tier-0 estimate)
+  reference_product: hydrocarbon resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/btx-1/lca/dataset.yaml
+      product: product:C9ARO
+    content:
+      component: C9A
+      fraction: 0.994124722
+    amount: 2.22222
+    source: C9 aromatics 1 / 0.45 = 2.22222 kg per kg of resin (ASSUMED yield), as btx-1's C9A.
+  - use: steam-heat
+    amount: 1.5
+    source: 'ASSUMED 1.5 kWh of steam heat per kg for the polymerisation heat-up, the catalyst quench and the stripping of the oils at 200 to
+      250 C: no open source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the pumps and the flaker: no open source was found (the EU BREF on large volume organic
+      chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the resin yield is ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: C9 aromatics of btx-1 1 / 0.45 = 2.22222 kg (ASSUMED 45 % of the cut polymerises, the rest is the unreacted solvent,
+      sold as solvent naphtha or burnt; not credited, so the figure is an upper bound). The hydrogenated grades and the C5 (piperylene) and DCPD
+      resins are not modelled.'
+  source: 'C9 hydrocarbon resin per kg from btx-1''s heavy aromatics cut (AlCl3 or BF3 catalysed polymerisation, catalyst removal, stripping of
+    the oils). Not counted: the catalyst and its waste, infrastructure, transport.'
+- id: paraffin-wax-slack-wax-hydrofinishing
+  name: paraffin wax (fully refined) from slack wax of the lube oil route by hydrofinishing, with the slack wax taken as vacuum gas oil (open
+    Tier-0 estimate)
+  reference_product: paraffin wax
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: vacuum-gas-oil
+    amount: 1.05
+    source: ASSUMED 1.05 kg vacuum gas oil per kg of wax (the slack wax proxy, 5 % deoiling loss; vacuum gas oil entry).
+  - use: hydrogen
+    amount: 0.005
+    source: 'ASSUMED hydrofinishing hydrogen 0.005 kg per kg of wax (the hydrogenation of colour bodies and olefins in the wax: 1 to 2 % of the
+      weight at the usual consumption; an order of magnitude; hydrogen entry).'
+  - use: steam-heat
+    amount: 0.8
+    source: 'ASSUMED 0.8 kWh of steam heat per kg for the deoiling, the hydrofinishing preheat and the wax stripper: no open source was found
+      (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.12
+    source: 'ASSUMED 0.12 kWh of electricity per kg for the hydrogen compressor, the pumps and the chillers: no open source was found (the EU
+      BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat; the slack wax feed is a PROXY'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Per kg: the slack wax of a lube-oil dewaxing unit is a co-product that is not a product of the library''s lube-base-oils-1; it is
+      taken as the allocated vacuum gas oil co-product of refinery-distillation-1 (1.05 kg per kg: 5 % lost to oil in the deoiling), an ASSUMED
+      PROXY (a lower bound for the slack wax, the oil-wax separation energy is in the heat). Hydrofinishing hydrogen ASSUMED 0.005 kg per kg.
+      The carbon stays in the product (the user''s end of life).'
+  source: 'Paraffin wax per kg from vacuum gas oil as the slack wax proxy by solvent or catalytic deoiling and hydrofinishing. Not counted: the
+    solvent loss, infrastructure, transport.'
+- id: oleochemical-glycerine-crude-biodiesel-proxy
+  name: crude glycerine, about 87 wt% glycerol, of the oleochemical route taken as the co-product of biodiesel production (open Tier-0 estimate)
+  reference_product: crude glycerine
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/biodiesel-1/lca/dataset.yaml
+      product: product:CGLY
+    amount: 1.0
+    source: '1 kg of the crude glycerol product of biodiesel-1 (87 wt% glycerol): the plant''s own allocation of the transesterification burden.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: the crude glycerol co-product of the library''s biodiesel plant as a proxy for oleochemical crude glycerine,
+        with the plant''s own allocation'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: The co-product crude glycerol of biodiesel-1 (87 wt% glycerol, 8 % FAME, 3 % water, its own allocation rule, cut-off) stands for the
+      crude glycerine of fat splitting or biodiesel plants. Counted per kg of the crude (not per kg of glycerol). A sweetwater crude (80 %) of
+      a fat-splitting plant is not distinguished.
+  source: 'Crude glycerine per kg as the biodiesel plant''s co-product (the plant''s dataset with its allocation); biodiesel-1 is preliminary
+    and its soybean oil is linked in the open build by the soybean-oil entry. Not counted: the refining to pharmaceutical glycerol, infrastructure,
+    transport.'
+- id: methacrylic-acid-acetone-cyanohydrin
+  name: methacrylic acid from acetone and hydrogen cyanide by the acetone cyanohydrin (ACH) route (open Tier-0 estimate)
+  reference_product: methacrylic acid
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:ACETONE
+    content:
+      component: ACET
+      fraction: 0.997
+    amount: 0.7496
+    source: 'C3H6O + HCN + H2SO4 + H2O -> C4H6O2 + NH4HSO4: 58.080 / 86.090 = 0.67464 kg C3H6O per kg (x 1/0.90: yield) as acetone-1''s acetone.'
+  - dataset:
+      path: processes/hydrogen-cyanide-1/lca/dataset.yaml
+      product: product:HCNP
+    content:
+      component: HCN
+      fraction: 0.995
+    amount: 0.34881
+    source: 'C3H6O + HCN + H2SO4 + H2O -> C4H6O2 + NH4HSO4: 27.026 / 86.090 = 0.31393 kg HCN per kg (x 1/0.90) as hydrogen-cyanide-1''s HCN.'
+  - use: sulfuric-acid
+    amount: 1.26576
+    source: 'C3H6O + HCN + H2SO4 + H2O -> C4H6O2 + NH4HSO4: 98.072 / 86.090 = 1.13918 kg H2SO4 per kg (x 1/0.90) (sulfuric acid entry).'
+  - use: water
+    amount: 0.23251
+    source: 'C3H6O + HCN + H2SO4 + H2O -> C4H6O2 + NH4HSO4: 18.015 / 86.090 = 0.20926 kg H2O per kg (x 1/0.90).'
+  - use: steam-heat
+    amount: 2.5
+    source: 'ASSUMED 2.5 kWh of steam heat per kg for the amide-sulfate reactor heating, the hydrolysis and the distillation of the acid: no open
+      source was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.15
+    source: 'ASSUMED 0.15 kWh of electricity per kg for the pumps and the vacuum system: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Overall C3H6O + HCN + H2SO4 + H2O -> C4H6O2 + NH4HSO4 (cyanohydrin, sulfuric acid amidation, hydrolysis), ASSUMED yield 0.90 on acetone,
+      HCN and the acid. The ammonium bisulfate (1.34 kg per kg) is NOT credited (a fertiliser or a regenerated acid at some plants): the whole
+      sulfuric acid is charged, an upper bound. The C4 oxidation route (isobutene via methacrolein) is not modelled.'
+  source: 'Methacrylic acid per kg from acetone-1 and hydrogen-cyanide-1 with sulfuric acid by the ACH route. Not counted: the inhibitor, the
+    ammonium bisulfate treatment, infrastructure, transport.'
+- id: diphenyl-carbonate-phenol-phosgene
+  name: diphenyl carbonate from phenol and phosgene (open Tier-0 estimate)
+  reference_product: diphenyl carbonate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:PHENOL
+    content:
+      component: PHEN
+      fraction: 0.999871083
+    amount: 0.87866
+    source: '2 C6H6O + COCl2 -> C13H10O3 + 2 HCl: 2 x 94.113 / 214.220 = 0.87866 kg C6H6O per kg as acetone-1''s co-product phenol.'
+  - dataset:
+      path: processes/phosgene-1/lca/dataset.yaml
+      product: product:PHOSGENE
+    content:
+      component: COCL2
+      fraction: 0.999965057
+    amount: 0.46172
+    source: '2 C6H6O + COCl2 -> C13H10O3 + 2 HCl: 98.910 / 214.220 = 0.46172 kg COCl2 per kg as phosgene-1''s COCl2.'
+  - use: steam-heat
+    amount: 1.2
+    source: 'ASSUMED 1.2 kWh of steam heat per kg for the reaction heating, the HCl stripping and the DPC vacuum distillation: no open source
+      was found (the EU BREF on large volume organic chemicals was not read in this pass), an order of magnitude only.'
+  - use: electricity
+    amount: 0.1
+    source: 'ASSUMED 0.1 kWh of electricity per kg for the pumps and the vacuum system: no open source was found (the EU BREF on large volume
+      organic chemicals was not read in this pass), an order of magnitude only.'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the main industrial route from library products and open entries, with ASSUMED yield, electricity
+        and steam heat'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global; generic plant, a screening estimate
+    notes: 'Mass balance per kg: phenol 0.87866 + phosgene 0.46172 = 1.34038 = DPC 1 + HCl 0.34038 (2 C6H6O + COCl2 -> C13H10O3 + 2 HCl); the
+      HCl is ASSUMED sold or recycled, not credited (high). The DMC transesterification (non-phosgene) route of the melt polycarbonate is not
+      modelled.'
+  source: 'DPC per kg by the interfacial or catalytic phosgenation of phenol (the melt-polycarbonate monomer). Not counted: the catalyst, the
+    HCl treatment, infrastructure, transport.'

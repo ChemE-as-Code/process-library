@@ -1,0 +1,1032 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1500 t/d contained NH3 as refrigerated liquid (issue #304 proposed brief)",
+    "location": "hypothetical Rotterdam-area site (no site data used)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "emission:CO2 / product:NH3",
+      "family": "ammonia",
+      "kpi": "direct-co2-total",
+      "per": "product:NH3",
+      "reason": "Below the IEA single BAT value because less natural gas is burnt on site: all machine drives are electric with the power imported (D-016 in processes/ammonia-1/DESIGN.md), so no fuel is fired for the compressors, whose emissions fall outside this boundary; the furnace fuel follows the radiant balance with complete combustion and a casing loss of 1.5 % of the fired duty (D-014, D-040). Natural gas feed plus fuel is 28.0 GJ/t (LHV), against 32.1 GJ/t in the IEA BAT row (processes/ammonia-1/runs/benchmark-kpis.md).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "global",
+          "technology": "natural gas steam methane reforming, best available technology, without CCS",
+          "year": 2021
+        },
+        "id": "iea-2021-smr-bat-direct-co2",
+        "note": "A single value as a zero-width range. The same report's world average over all routes, about 2.4 t CO2/t (executive summary), includes coal-based production and does not apply.",
+        "range": [
+          1.8,
+          1.8
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "IEA (2021) Ammonia Technology Roadmap: Towards more sustainable nitrogen fertiliser production. International Energy Agency, Paris",
+          "kind": "iea",
+          "locator": "Chapter 1, table \"Energy needs to produce one tonne of ammonia for each route using BAT\", row Natural gas SMR, column Direct CO2 intensity (PDF p. 35)",
+          "url": "https://www.iea.org/reports/ammonia-technology-roadmap"
+        }
+      },
+      "status": "explained",
+      "title": "Total direct CO2 emitted per t of ammonia (process plus combustion)",
+      "unit": "t/t",
+      "value": 1.5582042203
+    },
+    {
+      "constants": {
+        "ng-lhv": {
+          "provenance": "calculated",
+          "source": "processes/ammonia-1/runs/benchmark-kpis.md, Common basis, Heating values: lower heating value at 298.15 K (water as vapour) of the natural gas S1 (= feed:NG, D-040 composition, M 16.8555 kg/kmol) from the ideal-gas formation enthalpies dHf_298 of process/materials.yaml; reproduced by cheme run scripts/benchmark_kpis.py (\"natural gas S1: ... LHV 49.0858 MJ/kg\").",
+          "unit": "MJ/kg",
+          "value": 49.0858
+        }
+      },
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "feed:NG * const:ng-lhv / product:NH3",
+      "family": "ammonia",
+      "kpi": "natural-gas-feed-plus-fuel",
+      "per": "product:NH3",
+      "reason": "Below the IEA BAT sum (feed 21.0 plus fuel 11.1 GJ/t) in the fuel only: the design's process feed is 21.78 GJ/t, its furnace fuel 6.23 GJ/t (processes/ammonia-1/runs/benchmark-kpis.md, KPI 3). The furnace fires only for the reformer's radiant duty (D-014) and no gas is fired for machine drives, which are all electric with the power imported (D-016 in processes/ammonia-1/DESIGN.md); that power is outside this KPI.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "global",
+          "technology": "natural gas steam methane reforming, best available technology",
+          "year": 2021
+        },
+        "id": "iea-2021-smr-bat-feed-fuel",
+        "note": "Our sum of the two columns, 21.0 + 11.1 GJ/t.",
+        "range": [
+          32.1,
+          32.1
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "IEA (2021) Ammonia Technology Roadmap: Towards more sustainable nitrogen fertiliser production. International Energy Agency, Paris",
+          "kind": "iea",
+          "locator": "Chapter 1, table \"Energy needs to produce one tonne of ammonia for each route using BAT\", row Natural gas SMR, columns Feedstock (21.0) and Fuel (11.1) (PDF p. 35)",
+          "url": "https://www.iea.org/reports/ammonia-technology-roadmap"
+        }
+      },
+      "status": "explained",
+      "title": "Natural gas consumed as feedstock plus fuel per t of ammonia (LHV)",
+      "unit": "GJ/t",
+      "value": 28.0077139065
+    },
+    {
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "product:CO2V * 0.978874105 / product:NH3",
+      "family": "ammonia",
+      "kpi": "process-co2",
+      "per": "product:NH3",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "EU",
+          "technology": "steam/air reforming of natural gas, depending on the degree of air reforming",
+          "year": 2007
+        },
+        "id": "bref-lvic-aaf-process-co2",
+        "range": [
+          1.15,
+          1.4
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007; document BS/EIPPCB/LVIC-AAF_BREF_FINAL dated December 2006",
+          "kind": "bref",
+          "locator": "Chapter 2, Section 2.2.2.2 (Carbon dioxide), p. 38 (1.15-1.40 kg/kg NH3, combustion gases not included)",
+          "url": "https://eippcb.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers"
+        }
+      },
+      "status": "inside",
+      "title": "Process CO2 generated per t of ammonia (excluding combustion flue gas)",
+      "unit": "t/t",
+      "value": 1.16384432874
+    },
+    {
+      "constants": {
+        "ng-lhv": {
+          "provenance": "calculated",
+          "source": "processes/ammonia-1/runs/benchmark-kpis.md, Common basis, Heating values: lower heating value at 298.15 K (water as vapour) of the natural gas S1 (= feed:NG, D-040 composition, M 16.8555 kg/kmol) from the ideal-gas formation enthalpies dHf_298 of process/materials.yaml; reproduced by cheme run scripts/benchmark_kpis.py (\"natural gas S1: ... LHV 49.0858 MJ/kg\").",
+          "unit": "MJ/kg",
+          "value": 49.0858
+        }
+      },
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "(feed:NG * const:ng-lhv + feed:POWER) / product:NH3",
+      "family": "ammonia",
+      "kpi": "specific-energy-gross",
+      "per": "product:NH3",
+      "reason": "Below the IEA single BAT value because the drives are electric (D-016 in processes/ammonia-1/DESIGN.md): the power (2.12 GJ/t) is counted as delivered energy at 3.6 GJ/MWh, with no power-plant or primary-energy factor, in place of the natural gas a plant with steam turbine drives fires for them; the furnace fuel follows the radiant balance only (D-014). Feed gas alone is 21.78 GJ/t (processes/ammonia-1/runs/benchmark-kpis.md).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "global",
+          "technology": "natural gas steam methane reforming, best available technology",
+          "year": 2021
+        },
+        "id": "iea-2021-smr-bat-gross",
+        "range": [
+          32.4,
+          32.4
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "IEA (2021) Ammonia Technology Roadmap: Towards more sustainable nitrogen fertiliser production. International Energy Agency, Paris",
+          "kind": "iea",
+          "locator": "Chapter 1, table \"Energy needs to produce one tonne of ammonia for each route using BAT\", row Natural gas SMR, column Gross (PDF p. 35)",
+          "url": "https://www.iea.org/reports/ammonia-technology-roadmap"
+        }
+      },
+      "status": "explained",
+      "title": "Gross specific energy consumption per t of ammonia (LHV)",
+      "unit": "GJ/t",
+      "value": 30.1266709203
+    },
+    {
+      "constants": {
+        "mp-steam-enthalpy": {
+          "provenance": "calculated",
+          "source": "processes/ammonia-1/runs/benchmark-kpis.md, Common basis, Steam: enthalpy of the MP steam S68 (= product:STEAM, 4600 kPa(a), 673.15 K, 3203.78 kJ/kg) above the demineralised make-up water S70 (500 kPa(a), 298.15 K, 105.30 kJ/kg), IAPWS-IF97; reproduced by cheme run scripts/benchmark_kpis.py (\"steam export above DMW ... (3.09848 MJ/kg)\"). No boiler-efficiency equivalent.",
+          "unit": "MJ/kg",
+          "value": 3.09848
+        },
+        "ng-lhv": {
+          "provenance": "calculated",
+          "source": "processes/ammonia-1/runs/benchmark-kpis.md, Common basis, Heating values: lower heating value at 298.15 K (water as vapour) of the natural gas S1 (= feed:NG, D-040 composition, M 16.8555 kg/kmol) from the ideal-gas formation enthalpies dHf_298 of process/materials.yaml; reproduced by cheme run scripts/benchmark_kpis.py (\"natural gas S1: ... LHV 49.0858 MJ/kg\").",
+          "unit": "MJ/kg",
+          "value": 49.0858
+        }
+      },
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "(feed:NG * const:ng-lhv + feed:POWER - product:STEAM * const:mp-steam-enthalpy) / product:NH3",
+      "family": "ammonia",
+      "kpi": "specific-energy-net",
+      "per": "product:NH3",
+      "reason": "0.6 GJ/t below the BREF BAT range because the drives are electric (D-016 in processes/ammonia-1/DESIGN.md): no natural gas is fired for compressor drives, and the imported power (2.12 GJ/t) is counted as delivered energy at 3.6 GJ/MWh with no power-plant or primary-energy factor (processes/ammonia-1/runs/benchmark-kpis.md, Common basis); the furnace fires only for the reformer's radiant duty (D-014). Steam turbine drives, which D-016 names the common integrated practice, would turn most of the steam export into shaft power (a design alternative, I-09).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "EU",
+          "technology": "conventional reforming, reduced primary reforming or heat exchange autothermal reforming (BAT)",
+          "year": 2007
+        },
+        "id": "bref-lvic-aaf-bat-energy",
+        "range": [
+          27.6,
+          31.8
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007; document BS/EIPPCB/LVIC-AAF_BREF_FINAL dated December 2006",
+          "kind": "bref",
+          "locator": "Chapter 2, Section 2.5, Table 2.14 (Energy consumption levels associated with BAT), p. 93",
+          "url": "https://eippcb.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers"
+        }
+      },
+      "status": "explained",
+      "title": "Net specific energy consumption per t of ammonia (LHV)",
+      "unit": "GJ/t",
+      "value": 26.9659205577
+    },
+    {
+      "constants": {
+        "mp-steam-enthalpy": {
+          "provenance": "calculated",
+          "source": "processes/ammonia-1/runs/benchmark-kpis.md, Common basis, Steam: enthalpy of the MP steam S68 (= product:STEAM, 4600 kPa(a), 673.15 K, 3203.78 kJ/kg) above the demineralised make-up water S70 (500 kPa(a), 298.15 K, 105.30 kJ/kg), IAPWS-IF97; reproduced by cheme run scripts/benchmark_kpis.py (\"steam export above DMW ... (3.09848 MJ/kg)\"). No boiler-efficiency equivalent.",
+          "unit": "MJ/kg",
+          "value": 3.09848
+        }
+      },
+      "dataset": "ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop",
+      "expression": "product:STEAM * const:mp-steam-enthalpy / product:NH3",
+      "family": "ammonia",
+      "kpi": "steam-net-export",
+      "per": "product:NH3",
+      "reason": "Below the IEA single value: the design raises its steam at one MP level from waste heat only, the steam system U801 is not fired (D-015 in processes/ammonia-1/DESIGN.md, processes/ammonia-1/runs/benchmark-kpis.md KPI 10), and its furnace fires only for the reformer's radiant duty, leaving 2.72 MW of flue-gas heat for steam after the process coils (E-107 duty, D-014 and D-040); its fuel is 6.23 GJ/t against 11.1 GJ/t in the IEA BAT row. The export is credited at its enthalpy above the make-up water, 3.0985 MJ/kg, without a boiler-efficiency equivalent (benchmark-kpis.md, Common basis and KPI 6); whether the IEA row values steam the same way was not checked.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "product": "anhydrous ammonia",
+          "region": "global",
+          "technology": "natural gas steam methane reforming, best available technology",
+          "year": 2021
+        },
+        "id": "iea-2021-smr-bat-steam",
+        "note": "Sign changed to this KPI's convention (export positive). The BREF states no range: modern steam reforming \"can be designed with no steam export or with some export\", surplus steam typically where a gas turbine drives the process air compressor (Section 2.2.2.4, p. 38).",
+        "range": [
+          4.8,
+          4.8
+        ],
+        "source": {
+          "accessed": "2026-10-29",
+          "citation": "IEA (2021) Ammonia Technology Roadmap: Towards more sustainable nitrogen fertiliser production. International Energy Agency, Paris",
+          "kind": "iea",
+          "locator": "Chapter 1, table \"Energy needs to produce one tonne of ammonia for each route using BAT\", row Natural gas SMR, column Steam (-4.8, negative = net generation available for export) (PDF p. 35)",
+          "url": "https://www.iea.org/reports/ammonia-technology-roadmap"
+        }
+      },
+      "status": "explained",
+      "title": "Net steam export per t of ammonia (positive = export)",
+      "unit": "GJ/t",
+      "value": 3.16075036263
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:NG",
+        "note": "Natural gas (94.7 mol% CH4, plus ethane, propane, CO2, N2; representative pipeline gas, D-040), feed and furnace fuel. The registry has no natural-gas entry yet",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Process air (nitrogen source, secondary reformer) and combustion air",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DMW",
+        "note": "Demineralised water make-up to the steam system and the CO2 removal",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "ammonia",
+        "grade": null,
+        "inventory_key": "product:NH3",
+        "note": "Liquid ammonia, refrigerated, to the battery limit",
+        "role": "main-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:CO2V",
+        "note": "Process CO2 from the aMDEA regenerator, vented (no CCS, no urea)",
+        "role": "emission"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:STACK",
+        "note": "Combustion CO2 in the reformer furnace flue gas",
+        "role": "emission"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "product:STEAM",
+        "note": "MP steam export 4600 kPa(a), 673 K",
+        "role": "co-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:BD",
+        "note": "Boiler blowdown",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "All compressors, fans and pumps (ASSUMED electric drives)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Natural gas (an assumed benchmark lean gas) is desulfurised, mixed with steam (steam to\ncarbon 3.0) and reformed in a prereformer, a fired primary reformer and an air-blown\nsecondary reformer whose process air brings the nitrogen for a 3:1 H2/N2 synthesis gas.\nHigh- and low-temperature shift convert the CO; the CO2 is absorbed in activated MDEA and\nvented; methanation removes the last carbon oxides and molecular sieves dry the gas. The\nsynthesis gas is compressed to about 150 bar and converted on promoted iron in a three-bed\nconverter; ammonia condenses against cooling water and refrigeration, the purge and flash\ngases pass an NH3 wash and cryogenic hydrogen recovery, and the tail gas fuels the reformer.\nWaste heat raises MP steam for the process and for export; all machines are electric.\n\nThe reactors are equilibrium (reformers, shifts, converter with Peng-Robinson fugacity) or\ncomplete-conversion models calculated by cheme; separators, CO2 removal, purge recovery,\nsteam system and duties come from an independent balance script whose property methods are\nnot qualified by ChemE-as-Code for these mixtures. All values are concept\nestimates; see DESIGN.md of the engineering files.\n",
+  "design_basis": {
+    "assumptions": [
+      "ASSUMED feed: benchmark lean natural gas (D-004), open input I-01.",
+      "ASSUMED reforming: steam to carbon 3.0, adiabatic prereformer at 773 K, primary reformer outlet 1083 K / 3500 kPa(a), secondary reformer adiabatic with process air at 773 K, equilibrium approach 10 K (D-005, D-007).",
+      "ASSUMED shift: HTS inlet 643 K, LTS inlet 478 K, equilibrium approach 10 K (D-008).",
+      "ASSUMED CO2 removal: activated MDEA, 500 ppmv CO2 slip, regeneration 1.0 MJ/kg CO2, solvent pumping 21 kWh/t CO2 (D-009).",
+      "ASSUMED synthesis loop: 14,600-15,500 kPa(a), converter outlet 703 K at equilibrium approach 15 K (Peng-Robinson fugacity), 12 mol% inerts at the converter inlet, separator 263 K (D-011).",
+      "ASSUMED purge recovery: NH3 99 %, H2 90 % recovered (D-013); furnace 10 % excess O2, bridgewall 1323 K, stack 423 K, 1.5 % casing loss (D-014).",
+      "ASSUMED compressor isentropic efficiency 0.78 per stage, refrigeration at 0.55 of Carnot (D-016, D-017).",
+      "All flows, temperatures and duties are concept estimates on ideal-gas enthalpies and an unqualified Peng-Robinson flash (D-006); accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Concept design of a 1500 t/d natural-gas ammonia plant (steam reforming, air-fed secondary reformer, shift, aMDEA CO2 removal, methanation, Haber-Bosch loop, purge recovery); issue ChemE-as-Code/process-library#304.",
+    "name": "Ammonia (natural-gas Haber-Bosch)",
+    "requires": "cheme-as-code>=0.8",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil",
+      "atmospheric",
+      "water"
+    ],
+    "product_classes": [
+      "fertilizers",
+      "chemicals"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "heat-exchange",
+      "absorption",
+      "adsorption",
+      "flash",
+      "refrigeration"
+    ]
+  },
+  "families": [
+    "ammonia"
+  ],
+  "gap_count": 0,
+  "gates": {
+    "checks": [
+      {
+        "id": "design-basis",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Design basis exists"
+      },
+      {
+        "id": "concept-lists",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Design decisions and the equipment, line and instrument lists exist"
+      },
+      {
+        "id": "process-concept",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Materials and flowsheet exist (the BFD is generated by cheme process build)"
+      },
+      {
+        "id": "process-balances",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Every block balance is evaluable and clean, the BFD current"
+      },
+      {
+        "id": "process-links-concept",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Process links resolve (reported only)"
+      },
+      {
+        "id": "process-basic",
+        "stage": "basic",
+        "status": "pass",
+        "title": "PFD generated for the design case, process rules clean, no stale calculated values"
+      },
+      {
+        "id": "process-links",
+        "stage": "basic",
+        "status": "pass",
+        "title": "Every process link resolves against the lists and sheets"
+      },
+      {
+        "id": "assumptions-marked",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Assumed values are marked ASSUMED in the design basis"
+      },
+      {
+        "id": "pids-valid",
+        "stage": "basic",
+        "status": "pass",
+        "title": "Every P&ID and list validates"
+      },
+      {
+        "id": "drawing-clean",
+        "stage": "basic",
+        "status": "pass",
+        "title": "No line through a label, crossing, overlapping or misplaced label left unaccepted"
+      },
+      {
+        "id": "pids-exist",
+        "stage": "basic",
+        "status": "pass",
+        "title": "At least one P&ID sheet"
+      },
+      {
+        "id": "design-review",
+        "stage": "basic",
+        "status": "pass",
+        "title": "A current, independent design review is recorded"
+      },
+      {
+        "id": "layout-plot-plan",
+        "stage": "concept",
+        "status": "pass",
+        "title": "Plot plan - site, areas, roads, racks, every item placed, separations declared"
+      },
+      {
+        "id": "layout-3d",
+        "stage": "basic",
+        "status": "pass",
+        "title": "3D model current, nozzles resolved, elevated items mounted, process lines routed or skipped, no clashes, zones declared, plan and sections reviewed"
+      },
+      {
+        "id": "lifting-study",
+        "stage": "basic",
+        "status": "pass",
+        "title": "Lifting study - every heavy item has a crane, a clear lane and a laydown"
+      },
+      {
+        "id": "mto",
+        "stage": "basic",
+        "status": "pass",
+        "title": "Material take-off current with the 3D model"
+      },
+      {
+        "id": "tea",
+        "stage": "basic",
+        "status": "pass",
+        "title": "TEA priced, of the project's own premises, and current"
+      },
+      {
+        "id": "maturity-balanced",
+        "stage": "basic",
+        "status": "pass",
+        "title": "The conceptual PFD is sourced and balanced"
+      },
+      {
+        "id": "layout-review",
+        "stage": "basic",
+        "status": "pass",
+        "title": "A current, independent layout review is recorded"
+      },
+      {
+        "id": "relief-on-pid",
+        "stage": "basic",
+        "status": "pass",
+        "title": "Relief devices drawn and connected"
+      },
+      {
+        "id": "issues-concept",
+        "stage": "concept",
+        "status": "n/a",
+        "title": "No open item to close before the concept gate"
+      },
+      {
+        "id": "issues-basic",
+        "stage": "basic",
+        "status": "n/a",
+        "title": "No open item to close before the basic engineering gate"
+      }
+    ],
+    "counts": {
+      "n/a": 2,
+      "pass": 20
+    },
+    "total": 22
+  },
+  "id": "ammonia-1",
+  "issues": null,
+  "keywords": [
+    "ammonia",
+    "Haber-Bosch",
+    "steam methane reforming",
+    "secondary reformer",
+    "water-gas shift",
+    "aMDEA",
+    "CO2 removal",
+    "methanation",
+    "synthesis loop",
+    "purge gas recovery",
+    "refrigeration",
+    "natural gas"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.4648,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.93127e-08,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "ammonia",
+      "grade": null,
+      "label": "1 kg ammonia",
+      "product": "NH3",
+      "product_name": "Ammonia",
+      "product_title": "Liquid ammonia product (refrigerated, to the battery limit)",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of refrigerated liquid ammonia from a conventional natural-gas plant (1500 t/d, concept stage): the foreground exchanges per kg NH3 from the balanced flowsheet, ready to be linked to background datasets later. No impact result is claimed: every background exchange is an open gap (D-020).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:NG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 0.536386,
+        "title": "Natural gas (feed and fuel)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 3.56125,
+        "title": "Ambient air (process air and combustion air)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DMW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "given",
+        "quantity": 1.653,
+        "title": "Demineralised water make-up",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.553318,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:NH3",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Liquid ammonia product (refrigerated, to the battery limit)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CO2V",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.1177,
+        "title": "Process CO2 from the regenerator, vented",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STACK",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.68673,
+        "title": "Reformer furnace flue gas to stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:STEAM",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.0201,
+        "title": "MP steam export (4600 kPa(a), 673 K)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:BD",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0471687,
+        "title": "Boiler blowdown",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.05453,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.045667,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 6.48077e-10,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.77234e-08,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.4648,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 8.77575e-07,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.321754,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.91962,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0525743,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 5,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md",
+      "lca/uncertainty.csv"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 1.4648
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), chapter 2 (route and boundary guide only)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf"
+    },
+    {
+      "doi": "10.1002/14356007.o02_o11",
+      "title": "Appl, M. Ammonia, 2. Production Processes. Ullmann's Encyclopedia of Industrial Chemistry (chapter identity only; not read in this run)"
+    },
+    {
+      "title": "IEA (2021) Ammonia Technology Roadmap (context; not used for values)",
+      "url": "https://www.iea.org/reports/ammonia-technology-roadmap"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/ammonia-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "P-101",
+      "kind": "pid",
+      "source": "pid/P-101.xml",
+      "status": "not-generated",
+      "title": "Feed gas and prereforming"
+    },
+    {
+      "id": "P-102",
+      "kind": "pid",
+      "source": "pid/P-102.xml",
+      "status": "not-generated",
+      "title": "Reformer furnace"
+    },
+    {
+      "id": "P-103",
+      "kind": "pid",
+      "source": "pid/P-103.xml",
+      "status": "not-generated",
+      "title": "Secondary reformer, HT shift"
+    },
+    {
+      "id": "P-104",
+      "kind": "pid",
+      "source": "pid/P-104.xml",
+      "status": "not-generated",
+      "title": "LT shift and gas cooling"
+    },
+    {
+      "id": "P-105",
+      "kind": "pid",
+      "source": "pid/P-105.xml",
+      "status": "not-generated",
+      "title": "CO2 absorber and lean solvent"
+    },
+    {
+      "id": "P-106",
+      "kind": "pid",
+      "source": "pid/P-106.xml",
+      "status": "not-generated",
+      "title": "CO2 regenerator"
+    },
+    {
+      "id": "P-107",
+      "kind": "pid",
+      "source": "pid/P-107.xml",
+      "status": "not-generated",
+      "title": "Methanation and drying"
+    },
+    {
+      "id": "P-108",
+      "kind": "pid",
+      "source": "pid/P-108.xml",
+      "status": "not-generated",
+      "title": "Synthesis gas compressor"
+    },
+    {
+      "id": "P-109",
+      "kind": "pid",
+      "source": "pid/P-109.xml",
+      "status": "not-generated",
+      "title": "Synthesis loop and converter"
+    },
+    {
+      "id": "P-110",
+      "kind": "pid",
+      "source": "pid/P-110.xml",
+      "status": "not-generated",
+      "title": "Loop chilling and separation"
+    },
+    {
+      "id": "P-111",
+      "kind": "pid",
+      "source": "pid/P-111.xml",
+      "status": "not-generated",
+      "title": "NH3 flash and refrigeration"
+    },
+    {
+      "id": "P-112",
+      "kind": "pid",
+      "source": "pid/P-112.xml",
+      "status": "not-generated",
+      "title": "Purge gas recovery"
+    },
+    {
+      "id": "P-113",
+      "kind": "pid",
+      "source": "pid/P-113.xml",
+      "status": "not-generated",
+      "title": "Steam system and BFW"
+    },
+    {
+      "id": "P-114",
+      "kind": "pid",
+      "source": "pid/P-114.xml",
+      "status": "not-generated",
+      "title": "CW and flare headers"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "layout-3d",
+      "kind": "layout-3d",
+      "source": "layout/plant-model.yaml",
+      "status": "viewer",
+      "title": "3D plant layout"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "estimate",
+      "kind": "estimate",
+      "source": "estimate/estimate.md",
+      "status": "viewer",
+      "title": "Cost estimate"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Conventional natural-gas ammonia plant: desulfurisation, prereforming, fired primary and air-blown secondary reforming, HT/LT shift, aMDEA CO2 removal (CO2 vented), methanation, drying, a 150 bar synthesis loop with refrigeration and purge recovery, to refrigerated liquid ammonia. Concept stage, assumed basis, preliminary gate-to-gate LCI.",
+  "title": "Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances on every block and step (cheme validate, cheme process streams). Reactor outlets are calculated by cheme (equilibrium and conversion models from its reaction library); the separators, CO2 removal, purge recovery, steam system and all duties are specified values from scripts/plant_balance.py (ideal-gas enthalpies, thermo Peng-Robinson flash with ChemSep kij, IAPWS-IF97 steam) that core cannot qualify for syngas/ammonia/water mixtures. Energy closure is not evaluable in core. The feeds are a representative specification approved by the owner for this paper case study (S5c, I-006, D-040): a published typical pipeline gas (Enbridge), NASA dry air, IAPWS make-up water. Not reviewed. Main products and feeds are listed under chemistry with their chemicals registry entries (issue #251). `cheme maturity` reaches calculation maturity balanced (S5c, D-040; predictive fails on the excluded steps, specified splits and the property claim); concept is the lowest manifest value (DESIGN.md D-019). The LCA result is gate-to-gate direct fossil CO2 only, not a carbon footprint: every background is still a gap (D-020).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

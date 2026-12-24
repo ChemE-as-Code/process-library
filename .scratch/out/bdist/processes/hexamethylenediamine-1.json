@@ -1,0 +1,505 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "100 kt/a hexamethylenediamine: 12.5 t/h in 8000 h, ASSUMED (DESIGN.md D-002)",
+    "location": "generic site with adiponitrile, hydrogen and caustic soda supply (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "hexamethylenediamine-by-low-pressure-hydrogenation-of-adiponitrile-over-raney-nickel-100-kt-a",
+      "expression": "feed:ADNF / product:HMDAP",
+      "family": "nitrogen-organics",
+      "kpi": "hmda-specific-adiponitrile",
+      "per": "product:HMDAP",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "technology": "continuous fixed-bed hydrogenation of adiponitrile over activated iron oxide with ammonia, about 4800 psig, US patent examples",
+          "year": 1973
+        },
+        "id": "us3758584-continuous-yield",
+        "note": "Converted from the patent's continuous HMDA yields on adiponitrile, 98.1 to 99.0 % (Examples 1 to 3): 108.144 / 116.208 / yield kg/kg. A reactor yield (hydrogenation only), not a plant's net use, and the high-pressure iron route, not the dataset's Raney nickel route.",
+        "range": [
+          0.94,
+          0.949
+        ],
+        "source": {
+          "accessed": "2026-12-02",
+          "citation": "US 3 758 584 A, Bivens, Patton, Thomas (E. I. du Pont de Nemours), Hydrogenation of adiponitrile, priority 1970-12-23",
+          "kind": "other",
+          "locator": "Examples 1 to 3",
+          "url": "https://patents.google.com/patent/US3758584A/en"
+        }
+      },
+      "status": "inside",
+      "title": "Adiponitrile consumption per kg of hexamethylenediamine",
+      "unit": "kg/kg",
+      "value": 0.945999344089
+    },
+    {
+      "dataset": "hexamethylenediamine-by-low-pressure-hydrogenation-of-adiponitrile-over-raney-nickel-100-kt-a",
+      "expression": "feed:H2F / product:HMDAP",
+      "family": "nitrogen-organics",
+      "kpi": "hmda-specific-hydrogen",
+      "no_open_reference": "No open source with a plant's hydrogen use per kg of HMDA found (searched 2026-12-02: Google Patents US 3 821 305 A, US 9 446 373 B2, US 3 758 584 A, US 12 415 775 read; Wikipedia, Hexamethylenediamine). The patents give yields on adiponitrile, not the hydrogen fed or vented. The stoichiometric floor is 4 x 2.016 / 116.208 = 0.0694 kg/kg.",
+      "per": "product:HMDAP",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Hydrogen consumption (fresh, with the purge) per kg of hexamethylenediamine",
+      "unit": "kg/kg",
+      "value": 0.0727442667797
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "adiponitrile",
+        "grade": null,
+        "note": "feed:ADNF: adiponitrile from adiponitrile-1 (electrohydrodimerisation of acrylonitrile), 0.946 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "feed:H2F",
+        "note": "Hydrogen 99.9 mol% from hydrogen-1 at 2850 kPa(a), 0.0727 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOH50",
+        "note": "Caustic soda 50 wt% from chlor-alkali-1, the promoter of the Raney nickel, 0.83 g/kg of solution",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:DW",
+        "note": "Demineralised water for the caustic solution and the catalyst slurry, 0.042 kg/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "hexamethylenediamine",
+        "grade": null,
+        "inventory_key": "product:HMDAP",
+        "note": "Hexamethylenediamine 99.985 wt% (100 ppm 1,2-diaminocyclohexane), molten at 333 K, 12.5 t/h",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Aqueous effluent (the alkaline phase and the dewatering column's overhead), 0.046 kg/kg, to biological treatment",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "0.012 kWh/kg: circulator, adiponitrile pump, vacuum systems and column pumps (ASSUMED)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "0.75 kWh/kg of MP steam 1300 kPa(a) to the three reboilers, counted as heat delivered",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "1.39 kWh/kg removed: the reaction heat (core's conversion duty), the condensers and the product cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The low-pressure route as the Montedison and Radici patents describe it\n(US 3 821 305 A, US 9 446 373 B2): adiponitrile is fed into a gas-lift slurry reactor holding\nchromium-promoted Raney nickel in a medium of hexamethylenediamine with about 4 wt% water and a\nlittle sodium hydroxide, at 353 K and 2500 kPa(a); hydrogen stirs the slurry and is recycled by a\ncirculator, a purge keeping it at 95 mol%. Conversion is complete, 99.2 % of the adiponitrile\ngives hexamethylenediamine; the rest gives 1,2-diaminocyclohexane (0.2 %, the close-boiling\nimpurity), bis(hexamethylene)triamine, hexamethyleneimine and 6-aminocapronitrile, the imine and\nthe triamine releasing ammonia. The clarified crude is let down (the dissolved hydrogen and most\nof the ammonia to the off-gas), the catalyst drawn off is washed and returned and the alkali\nseparates as an aqueous phase; a dewatering column at 30 kPa(a), a lights column at 10 kPa(a)\n(the imine and the diaminocyclohexane overhead) and the HMDA column at 10 kPa(a) give\n99.985 wt% HMDA with 100 ppm diaminocyclohexane, the triamine at the bottom.\n\nThe balance is solved by cheme-as-code: three design specifications (core ADR 0070) for the\nproduct rate, the hydrogen circulation and the purge, a tear on the recycle gas (ADR 0060), the\nconversion step with selectivities and eight component separators; core writes the reactor's\nduty from the heats of reaction on the liquid basis (ADR 0059). scripts/balance.py gives the\ncolumn duties from shortcut reflux ratios, the circulator's power and the mixers' temperatures.\nAdiponitrile comes from adiponitrile-1 (electrohydrodimerisation of acrylonitrile); this\nentry's flowsheet still treats it as pure adiponitrile at the plant gate. The high-pressure iron or cobalt route with liquid ammonia is the rejected\nalternative (DESIGN.md D-001).\n",
+  "design_basis": {
+    "assumptions": [
+      "Reactor at 353 K and 2500 kPa(a) (ASSUMED inside US 3 821 305 A's 60-100 C and 20-50 atm and US 9 446 373 B2's preferred 70-90 C and 20-35 bar), D-004.",
+      "Complete conversion of adiponitrile; 99.2 % to HMDA (US 3 821 305 A Example 1), 0.2 % to 1,2-diaminocyclohexane (US 12 415 775), the rest to the triamine, the imine and aminocapronitrile in ASSUMED shares, D-004.",
+      "Hydrogen circulated at 6 mol per mol of adiponitrile and the recycle gas held at 95 mol% hydrogen by the purge, ASSUMED, D-006.",
+      "ASSUMED separator splits for the gas-liquid separation, the flash, the caustic phase and the three columns, D-005 to D-007; the columns' duties from ASSUMED reflux ratios (D-008, L-1).",
+      "No property package covers the amines, adiponitrile and caustic water: every duty but R-101's comes from scripts/balance.py on constant liquid heat capacities and the ideal gas, ASSUMED (D-008, L-2)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Hexamethylenediamine by low-pressure liquid-phase hydrogenation of adiponitrile over Raney nickel in a hexamethylenediamine-water-caustic medium (gas-lift slurry reactor, recycle hydrogen with purge), let-down flash, caustic separation and vacuum distillation (dewatering, lights and HMDA columns), continuous, concept stage (issue ChemE-as-Code/process-library#577)",
+    "name": "Hexamethylenediamine",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "compression"
+    ]
+  },
+  "families": [
+    "nitrogen-organics"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "hexamethylenediamine-1",
+  "issues": null,
+  "keywords": [
+    "hexamethylenediamine",
+    "HMDA",
+    "HMD",
+    "hexane-1,6-diamine",
+    "1,6-diaminohexane",
+    "adiponitrile",
+    "ADN",
+    "hydrogenation",
+    "nitrile hydrogenation",
+    "Raney nickel",
+    "slurry reactor",
+    "gas-lift reactor",
+    "caustic",
+    "low-pressure process",
+    "hexamethyleneimine",
+    "1,2-diaminocyclohexane",
+    "DCH",
+    "6-aminocapronitrile",
+    "bis(hexamethylene)triamine",
+    "BHMT",
+    "vacuum distillation",
+    "polyamide 66 monomer",
+    "nylon 66 monomer"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "hexamethylenediamine",
+      "grade": null,
+      "label": "1 kg hexamethylenediamine",
+      "product": "HMDAP",
+      "product_name": "Hexamethylenediamine",
+      "product_title": "Hexamethylenediamine, molten, to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of hexamethylenediamine made by low-pressure liquid-phase hydrogenation of adiponitrile over Raney nickel in a hexamethylenediamine-water- caustic medium, with a recycle-gas purge, a let-down flash, a caustic phase separation and vacuum distillation, at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of hexamethylenediamine, as the foreground for a cradle-to-gate study with the library's hydrogen and caustic soda, and the diamine of the library's polyamide 66.",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:ADNF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.945999,
+        "title": "Adiponitrile (bought in, boundary feed)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:H2F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0727443,
+        "title": "Hydrogen 99.9 mol% (hydrogen-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOH50",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000832479,
+        "title": "Caustic soda 50 wt% (chlor-alkali-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:DW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0417526,
+        "title": "Demineralised water for the caustic solution and the catalyst slurry",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.754249,
+        "title": "MP steam 1300 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0121743,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:HMDAP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Hexamethylenediamine, molten, to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OFFG",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00261524,
+        "title": "Off-gas (purge and flash gas) to the thermal oxidiser",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:LIGHTS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00658792,
+        "title": "Lights cut (hexamethyleneimine, diaminocyclohexane) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:RESIDUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0063349,
+        "title": "Distillation residue (triamine, aminocapronitrile, caustic) to incineration",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.045783,
+        "title": "Aqueous effluent to biological treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.386,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:raney-nickel",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000649912,
+        "title": "Raney nickel catalyst make-up (chromium-promoted, R-101)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.raney-nickel",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000649912,
+        "title": "Disposal: Raney nickel catalyst make-up (chromium-promoted, R-101) (nickel recovery from the spent catalyst (metal refiner), the pyrophoric catalyst kept wet)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 12,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 12,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "US 3 821 305 A, G. Bartalini, M. Giuggioli (Montedison Fibre), priority IT 53940/69 of 1969-11-07, granted 1974-06-28: Process for the manufacture of hexamethylenediamine (continuous liquid-phase hydrogenation of adiponitrile over Raney nickel in HMDA with water and caustic alkali, 60-100 C, 20-50 atm; Example 1: 75 C, 30 atm, 99.2 % yield, the caustic and water feeds, 0.6 parts catalyst per 100 parts adiponitrile, 400 ppm ammonia, imine and aminocapronitrile, 0.3 % high boilers). Facts only",
+      "url": "https://patents.google.com/patent/US3821305A/en"
+    },
+    {
+      "title": "US 9 446 373 B2 (Radici Chimica, priority 2011-04-15): Process for the production of hexamethylenediamine (gas-lift reactor, 60-100 C, 10-50 bar hydrogen, catalyst washing in a counter-flow column and return, the alkali separated as an aqueous phase from the wash water and raw HMDA, fresh catalyst 0.65 kg per t of HMDA). Facts only",
+      "url": "https://patents.google.com/patent/US9446373B2/en"
+    },
+    {
+      "title": "US 12 415 775 (BASF SE, priority EP 20165605.5 of 2020-03-25): Process for the preparation of hexamethylenediamine by hydrogenation of adiponitrile (the high-pressure ammonia and the low-pressure Raney nickel routes; 1,2-diaminocyclohexane as the troublesome by-product, 0.19 wt% in the reference example). Facts only",
+      "url": "https://patents.google.com/patent/US12415775"
+    },
+    {
+      "title": "US 3 758 584 A (E. I. du Pont de Nemours, priority 1970-12-23): Hydrogenation of adiponitrile (the high-pressure route over iron or cobalt with ammonia, 250-400 atm, at least 1.8 kg ammonia per kg adiponitrile, 98.1-99.0 % yield in a fixed bed). Facts only, the rejected alternative",
+      "url": "https://patents.google.com/patent/US3758584A/en"
+    },
+    {
+      "title": "US 8 436 212 B2 (Rhodia Operations, priority FR 0707134 of 2007-10-11): Purification of impure hexamethylenediamines (distillation at 10-300 mbar top pressure, 120-170 C bottom, 10-50 theoretical plates, short residence time). Facts only",
+      "url": "https://patents.google.com/patent/US8436212B2/en"
+    },
+    {
+      "title": "Wikipedia, Hexamethylenediamine (production by hydrogenation of adiponitrile with ammonia over cobalt or iron, or over Raney nickel in HMDA without ammonia at lower pressure; side products; properties and hazards)",
+      "url": "https://en.wikipedia.org/wiki/Hexamethylenediamine"
+    },
+    {
+      "title": "The chemicals 1.5.2 and thermo 0.6.1 Python packages, open-source packages queried for single values (facts only, the underlying works not read; library ADR 0037): formation enthalpies (CRC, NIST WebBook, ATcT), boiling and melting points, liquid heat capacities (DADGOSTAR_SHAW estimates, IAPWS-95), heats of vaporization (IAPWS-95, MORGAN_KOBAYASHI estimates), HMDA's vapour pressure (LANDOLT)",
+      "url": "https://github.com/CalebBell/chemicals"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/hexamethylenediamine-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Adiponitrile is hydrogenated in the liquid over Raney nickel suspended in a hexamethylenediamine- water-caustic medium at 353 K and 25 bar; the hydrogen is recycled with a purge, the crude let down, freed of its caustic and distilled under vacuum from water, the imine, the diaminocyclohexane and the triamine. Concept stage, 100 kt/a, preliminary gate-to-gate LCI.",
+  "title": "Hexamethylenediamine by low-pressure hydrogenation of adiponitrile over Raney nickel (100 kt/a)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 2 blocks and 13 steps within tolerance). The adiponitrile for 100 kt/a of HMDA (with the caustic and the water at US 3 821 305 A Example 1's ratios), the fresh hydrogen for 6 mol per mol of adiponitrile at the reactor and the purge for 95 mol% hydrogen in the recycle gas are solved by core's design specifications with the recycle gas torn. R101 converts all the adiponitrile by the selectivities of D-004 (99.2 % to HMDA); the separators are ASSUMED component splits. Core writes R101's duty (7.74 MW to cooling water) from the liquid-basis heats of reaction; scripts/balance.py gives the circulator's power, the three columns' duties (MP steam 9.43 MW, the lights column's close-boiling DCH split taking 5.1 MW of it at an ASSUMED relative volatility of 1.43), the product cooler and the mixers' temperatures (checked by scripts/check_balance_scripts.py). Per kg of HMDA: 0.946 kg adiponitrile, 0.0727 kg hydrogen, 0.83 g caustic soda 50 wt%, 0.042 kg water, 0.65 g Raney nickel; 0.75 kWh MP steam, 1.39 kWh to cooling water, 0.012 kWh power; 0.046 kg effluent, 13 g of lights and residue to incineration, 2.6 g off-gas. No thermal screening (core screens a conversion step with one inlet only; L-3). Preliminary gate-to-gate LCI: hydrogen linked to hydrogen-1, caustic soda to chlor-alkali-1, adiponitrile to adiponitrile-1, the steam as heat, the water, power, cooling water and effluent by the shared mappings; the off-gas, the lights and residue incineration and the Raney nickel are gaps. cheme maturity reaches no level (assumed splits and duties); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

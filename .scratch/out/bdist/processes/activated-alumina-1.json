@@ -1,0 +1,189 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "20 kt/a activated alumina (2500 kg/h) at 8000 h/a (ASSUMED)",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "aluminium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:FEED",
+        "note": "Dried Bayer hydroxide (gibbsite) with 0.07 wt% Na2O, 1.44 kg/kg product; boundary feed (D-003)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WATER",
+        "note": "Binder and rehydration water, 0.36 kg/kg product",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "aluminium-oxide",
+        "grade": null,
+        "inventory_key": "product:PROD",
+        "note": "Activated alumina balls, loss on ignition 6 wt% (transition aluminas, not the smelter-grade alpha-rich product)",
+        "role": "main-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Mill and pan agglomerator",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Dried Bayer aluminium hydroxide (soda below 0.07 wt%) is dehydrated for seconds in hot gas\nat 1050-1300 K, which gives a nearly amorphous, partly dehydrated alumina. The powder is cooled\nand finely ground, formed into spheres with water in a rotating pan agglomerator, and\nrehydrated with water so that bayerite crystallises and hardens the balls. The balls are dried\nand reactivated in a rotary activator at 675-775 K; the product has a surface area of\n320-380 m2/g and a loss on ignition set here at 6 wt%. The steam of each dehydration and the\ndryer vapour are vented.\n\nThe article gives no capacity, flows or conversions for this route: the capacity, the\ndehydration and rehydration extents, the binder water, temperatures and duties are assumed\nconcept values, with the loss on ignition carried as residual hydroxide. See DESIGN.md.\nOther routes (granules from Bayer crust or compacted hydroxide, gel, Ziegler boehmite) are\nnoted in DESIGN.md only.\n",
+  "design_basis": {
+    "assumptions": [
+      "Capacity 20 kt/a, 8000 h/a (D-002).",
+      "Flash dehydration conversion 0.80 of the hydroxide, rehydration 0.60 of the alumina formed, reactivation conversion 0.8227 chosen so that the product loss on ignition is 6 wt% (D-004).",
+      "Binder water 0.35 kg/kg powder; the dryer removes all free water; the cyclones separate perfectly (D-005, D-009).",
+      "All temperatures, pressures and duties are concept estimates (D-007, D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Activated alumina balls by flash dehydration of Bayer hydroxide, grinding, pan agglomeration, rehydration, drying and reactivation; 20 kt/a, concept",
+    "name": "Activated alumina balls (flash dehydration)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral"
+    ],
+    "product_classes": [
+      "materials",
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "calcination",
+      "drying",
+      "grinding",
+      "agglomeration"
+    ]
+  },
+  "families": [
+    "aluminium"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "activated-alumina-1",
+  "issues": null,
+  "keywords": [
+    "activated alumina",
+    "adsorbent",
+    "desiccant",
+    "flash dehydration",
+    "rho-alumina",
+    "bayerite",
+    "pan agglomerator",
+    "reactivation",
+    "Bayer hydroxide"
+  ],
+  "lca": null,
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.1002/14356007.a01_557.pub2",
+      "title": "Aluminum Oxide. Ullmann's Encyclopedia of Industrial Chemistry, Sec. 6.2-6.2.1 (adsorbent and catalytic aluminas), pp. 51-53, Table 11; Sec. 1.5, pp. 5-6"
+    },
+    {
+      "title": "Rhone-Poulenc Chimie (1993) Crush-resistant/adsorptive agglomerates of activated alumina, US 5,210,063 (flash calcination of Bayer hydrate in hot gas for seconds, spheres, maturing at 80-120 C with water vapour, thermal activation, loss on ignition 2-6 wt%, 250-400 m2/g)",
+      "url": "https://patents.google.com/patent/US5210063A/en"
+    },
+    {
+      "title": "Candidate issue ChemE-as-Code/process-library#1433 (Activated and catalytic alumina)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1433"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/activated-alumina-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    }
+  ],
+  "summary": "Bayer aluminium hydroxide is flash-calcined with hot gas to a partly dehydrated alumina, ground, formed into balls with water in a pan agglomerator, rehydrated to harden, dried and reactivated at about 725 K to a loss on ignition of 6 wt%. Concept stage with assumed capacity and conversions.",
+  "title": "Activated alumina balls by flash dehydration of Bayer hydroxide (20 kt/a, concept)",
+  "validation": {
+    "notes": "Concept stage from one Ullmann article (Aluminum Oxide), which gives no stream data for this route, and one open patent: mass, component and element balances close on every block and step (cheme validate, cheme process streams; reactive balances by extents for DEHYD and RHYD; reactor outlets calculated by cheme from assumed conversions), but the capacity, conversions, binder water, temperatures and duties are ASSUMED (DESIGN.md). Energy balances are not evaluable in core (no property data for the solids); not simulated in DWSIM (DESIGN.md D-010). The cure extent (0.60, patent minimum 0.30) is the key assumption: it moves the activator duty (1100 kW) by up to about 0.3 MW (DESIGN.md, key sensitivity). Not reviewed. No LCI dataset.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

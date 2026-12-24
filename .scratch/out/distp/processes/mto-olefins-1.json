@@ -1,0 +1,758 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1800 kt/a methanol fed (225 t/h, ASSUMED)",
+    "location": "generic (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol",
+      "expression": "emission:CO2 / product:ETHYLENE",
+      "family": "olefins",
+      "kpi": "mto-direct-co2",
+      "no_open_reference": "No open source read with a regenerator CO2 or a coke yield of a commercial unit (2026-11-19); the dataset's value follows from the coke of US 7 138 557 B2's Table 1 (2.85 % of the methanol's carbon) burnt completely.",
+      "per": "product:ETHYLENE",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Direct CO2 (regenerator coke burn) per t of ethylene by methanol-to-olefins",
+      "unit": "kg/t",
+      "value": 268.224278945
+    },
+    {
+      "dataset": "ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol",
+      "expression": "feed:MEOH / ( product:ETHYLENE + product:PROPYLENE )",
+      "family": "olefins",
+      "kpi": "mto-methanol-per-light-olefins",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "1800 kt/a methanol (first unit)",
+          "region": "China",
+          "technology": "DMTO fluidised-bed methanol-to-olefins on SAPO-34, commercial units",
+          "year": 2021
+        },
+        "id": "ye-2021-dmto-methanol-per-olefins",
+        "note": "Two commercial DMTO units, one value each: about 2.97 t of methanol per t of ethylene and propylene in a 72 h performance test of the first unit (Shenhua Baotou), 2.85 t/t in a later unit (Baofeng Ningxia phase II) with a newer catalyst; recorded as the range between them. DMTO is another licensor's fluidised-bed MTO than the UOP example whose yields the dataset takes (US 7 138 557 B2, Table 1); independent of the dataset's source. Not retracted (Crossref has no update for the DOI; checked 2026-11-19).",
+        "range": [
+          2.85,
+          2.97
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "Ye, M., Tian, P., Liu, Z. (2021) DMTO: A Sustainable Methanol-to-Olefins Technology. Engineering 7(1):17-21, doi:10.1016/j.eng.2020.12.001",
+          "kind": "peer-reviewed",
+          "locator": "section 2 (2.97 t/t, 72 h performance test) and section 5.1 (2.85 t/t, Baofeng Ningxia phase II)",
+          "url": "https://doi.org/10.1016/j.eng.2020.12.001"
+        }
+      },
+      "status": "inside",
+      "title": "Methanol per kg of ethylene and propylene by methanol-to-olefins",
+      "unit": "kg/kg",
+      "value": 2.9233573655
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "feed:MEOH",
+        "note": "Methanol from methanol-1 (Grade AA; modelled as the patent's 99.85 wt% feed, D-003), 2.92 kg per kg of ethylene and propylene; 2.335 kg per kg of any hydrocarbon product with mass allocation",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIR",
+        "note": "Regeneration air of the coke burn",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "note": "feed:CAUSTIC: fresh caustic soda solution 10 wt%, counted by mass of the solution, 3 mol NaOH per mol CO2 (ASSUMED excess)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "ethylene",
+        "grade": null,
+        "inventory_key": "product:ETHYLENE",
+        "note": "Polymer-grade ethylene, 33.3 t/h (266 kt/a)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "propylene",
+        "grade": null,
+        "inventory_key": "product:PROPYLENE",
+        "note": "Polymer-grade propylene, 43.7 t/h (349 kt/a)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "c4-olefin-cut",
+        "grade": null,
+        "inventory_key": "product:C4",
+        "note": "C4 olefin cut, 92 mol% butenes, 10.1 t/h",
+        "role": "co-product"
+      },
+      {
+        "chemical": "c5-plus-cut",
+        "grade": null,
+        "inventory_key": "product:C5PLUS",
+        "note": "C5+ cut (lumped as 1-pentene), 5.0 t/h",
+        "role": "co-product"
+      },
+      {
+        "chemical": "olefins-tail-gas",
+        "grade": null,
+        "inventory_key": "product:FUELGAS",
+        "note": "Tail gas (hydrogen, methane, CO, ethane, propane, some propylene) to the site fuel gas header, 4.2 t/h",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "Fossil CO2 of the coke burnt in the regenerator: 8.93 t/h, 0.268 kg/kg ethylene unallocated, 0.093 kg/kg ethylene with the exergy allocation (ethylene's share 34.7 %, D-012)",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WATER",
+        "note": "Stripped reaction water to wastewater treatment, 125.4 t/h; the spent caustic (product:SPENT) is a second wastewater",
+        "role": "waste"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "note": "HP steam 4000 kPa(a) raised in the catalyst coolers and the flue gas cooler, 27.5 MW (ASSUMED export), lca key product:HPS; a co-product of the exergy allocation, 0.9 % of the burdens (DESIGN.md D-012); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)",
+        "role": "co-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "22.7 MW: air blower, product gas compressor and refrigeration compressors (ASSUMED electric, D-011)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "MP steam 1800 kPa(a) to the feed vaporiser, 79.5 MW (no heat integration, D-011)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) to the oxygenate stripper and the reboilers, 98.3 MW (the demethaniser's and C2 splitter's reboilers take refrigerant, D-011)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "25/35 C (ASSUMED), 265.9 MW",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "225 t/h of methanol (from methanol-1, modelled as the patent's 99.85 wt% feed) is vaporised, mixed with the recycled methanol\nand dimethyl ether and converted at 475 C and 239 kPa(a) in a fluidised bed of SAPO-34\nmicrospheres: 99.5 % of the methanol per pass, to the yield structure of a UOP MTO fluidised\nbed in an open patent (US 7 138 557 B2): about a third of the methanol's carbon to ethylene and\n45 % to propylene, the rest to butenes, C5+, light paraffins, coke, CO and CO2. The reactor is\na conversion model with those selectivities, not kinetics. The coke is burnt off with air in a\nregenerator at 650 C; the heat of reaction and of the coke burn raises HP steam in catalyst\ncoolers. The product gas is quenched with water (the reaction water condenses, the oxygenates\nare stripped from it and recycled), compressed in five stages to 2.07 MPa with a caustic wash\nfor CO2, a three-phase discharge drum and molecular-sieve dryers, and separated in a deethaniser, demethaniser, C2 splitter,\ndepropaniser, C3 splitter and debutaniser.\n\nThe separations are specified recoveries and the duties shortcut estimates of an independent\nscript (scripts/balance.py) on ideal-gas enthalpies, because core has no qualified property\npackage for this mixture; no heat integration is counted. See DESIGN.md for every assumption\nand gated step.\n",
+  "design_basis": {
+    "assumptions": [
+      "Reactor: 99.5 % methanol conversion per pass and the yield structure of US 7 138 557 B2 Table 1 (UOP MTO, fluidised bed, SAPO-34, 475 C, 239 kPa), read as shares of the methanol's carbon, as a conversion model with selectivities (D-005). Sourced yields, not kinetics.",
+      "Oxygenates (unconverted methanol, DME) recovered from the quench water and recycled; recycled DME taken to give the yields of methanol (D-006).",
+      "Coke burnt off completely to CO2 in the regenerator at 923 K with 2 vol% O2 in the dry flue gas (D-007).",
+      "Separations are specified recoveries, not rigorous columns; duties are shortcut estimates in scripts/balance.py (D-008 to D-011).",
+      "No heat integration counted: feed vaporisation on MP steam, the quench heat to cooling water (D-011).",
+      "All values are concept estimates; accuracy not stated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Ethylene and propylene from methanol by methanol-to-olefins on SAPO-34 in a fluidised bed with continuous catalyst regeneration, quench, oxygenate recycle, compression with caustic wash and drying, and a front-end deethaniser recovery train, 1800 kt/a methanol, concept stage (issue ChemE-as-Code/process-library#466)",
+    "name": "Ethylene and propylene from methanol (MTO)",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "compression",
+      "cryogenic-distillation",
+      "distillation",
+      "absorption",
+      "adsorption",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "olefins"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "mto-olefins-1",
+  "issues": null,
+  "keywords": [
+    "ethylene",
+    "propylene",
+    "methanol to olefins",
+    "MTO",
+    "DMTO",
+    "SAPO-34",
+    "fluidised bed",
+    "catalyst regeneration",
+    "coke",
+    "quench",
+    "caustic wash",
+    "deethaniser",
+    "C2 splitter",
+    "C3 splitter"
+  ],
+  "lca": {
+    "allocation": "exergy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0930793,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 1.0,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "ethylene",
+      "grade": null,
+      "label": "1 kg ethylene",
+      "product": "ETHYLENE",
+      "product_name": "Ethylene",
+      "product_title": "Polymer-grade ethylene",
+      "unit": "kg"
+    },
+    "goal": "Preliminary life cycle inventory of polymer-grade ethylene and propylene from methanol by methanol-to-olefins (fluidised bed on SAPO-34 with continuous catalyst regeneration, oxygenate recycle, front-end deethaniser recovery train) at the concept stage: which raw materials, utilities, emissions and wastes the plant exchanges per kg of ethylene, as the foreground for a cradle-to-gate study with methanol-1's methanol. Not an impact assessment: most backgrounds are not mapped yet (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:MEOH",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.34475,
+        "title": "Methanol from methanol-1 (Grade AA; modelled as the patent's 99.85 wt% feed)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIR",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.321146,
+        "title": "Regeneration air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:CAUSTIC",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.222612,
+        "title": "Fresh caustic soda solution 10 wt%",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.236996,
+        "title": "Electric power (machine drives, D-011)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.828799,
+        "title": "MP steam 1800 kPa(a) to the feed vaporiser",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.02467,
+        "title": "LP steam 450 kPa(a) to the reboilers",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:ETHYLENE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Polymer-grade ethylene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PROPYLENE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.31131,
+        "title": "Polymer-grade propylene",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C4",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.304533,
+        "title": "C4 olefin cut (butenes)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:C5PLUS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.150022,
+        "title": "C5+ cut",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FUELGAS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.127589,
+        "title": "Tail gas (methane, hydrogen, CO, ethane, propane) to the site fuel gas header",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:FLUE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.346549,
+        "title": "Regenerator flue gas to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WATER",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.30677,
+        "title": "Process water (reaction water) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:SPENT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.231087,
+        "title": "Spent caustic to treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:HPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.82465,
+        "title": "HP steam 4000 kPa(a) raised in the catalyst coolers and the flue gas cooler (export)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.77077,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C2H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C2H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C3H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C3H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C4H10",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C4H10 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C4H6",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C4H6 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C4H8",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C4H8 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:C5H10",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "C5H10 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "CO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0930793,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:COKE",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "COKE to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:DME",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "DME to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MEOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MEOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.246346,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00712381,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 8,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.093079
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "Senetar, J. J. (UOP LLC) (2006) US 7 138 557 B2: Selective dimethylether recovery and recycle in a methanol-to-olefin process (examples: fluidised-bed MTO on SAPO-34, Table 1 yield structure)",
+      "url": "https://patents.google.com/patent/US7138557B2/en"
+    },
+    {
+      "title": "Miller, L. W. (UOP LLC) (2000) US 6 166 282 A: Fast-fluidized bed reactor for MTO process",
+      "url": "https://patents.google.com/patent/US6166282A/en"
+    },
+    {
+      "title": "Qi, G. et al. (China Petroleum and Chemical Corp, Sinopec Shanghai Research Institute) (2016) US 9 233 350 B2: Start-up method for reaction-regeneration unit used to prepare light olefins from methanol",
+      "url": "https://patents.google.com/patent/US9233350B2/en"
+    },
+    {
+      "title": "Lattner, J. R. et al. (ExxonMobil Chemical Patents) (2007) US 7 256 318 B2: Regeneration temperature control in a catalytic reaction system",
+      "url": "https://patents.google.com/patent/US7256318B2/en"
+    },
+    {
+      "title": "Miller, L. W., Senetar, J. J. (UOP LLC) (2002) US 6 403 854 B1: Two-stage quench tower for use with oxygenate conversion process",
+      "url": "https://patents.google.com/patent/US6403854B1/en"
+    },
+    {
+      "title": "Ye, M., Tian, P., Liu, Z. (2021) DMTO: A Sustainable Methanol-to-Olefins Technology. Engineering 7(1):17-21 (methanol per t of light olefins of commercial DMTO units)",
+      "url": "https://doi.org/10.1016/j.eng.2020.12.001"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/mto-olefins-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Methanol converted over SAPO-34 in a fluidised bed with continuous catalyst regeneration; quench, oxygenate recycle, compression, caustic wash, drying and a deethaniser-first recovery train to polymer-grade ethylene and propylene. Concept stage, assumed basis, preliminary gate-to-gate LCI.",
+  "title": "Ethylene and propylene from methanol by MTO in a fluidised bed with catalyst regeneration (1800 kt/a methanol, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate: 0 errors, 0 warnings). The reactor is calculated by cheme from the sourced per-pass conversion and yield structure (US 7 138 557 B2 Table 1, a `selectivity:` model); the oxygenate recycle converges at the tear S37 (Wegstein); the regenerator, the caustic tower and every separator outlet are calculated by cheme from ASSUMED recoveries; the reactor's and the regenerator's steam duties are core's conversion-step duties. The other duties are shortcut estimates of scripts/balance.py (ideal-gas enthalpies, the chemicals package's CRC heats of vaporisation, ASSUMED reflux ratios and efficiencies, no heat integration), so the energy figures are gross upper estimates; the script's plant energy balance over feeds, products and utilities closes within 1.7 MW of about 290 MW. Capacity, splits, purities and utility levels are ASSUMED. The preliminary gate-to-gate LCI closes in mass; methanol is linked to methanol-1, the steam counted as heat, every other background a gap. Not reviewed. cheme maturity reaches no calculation level (capacity and recoveries are ASSUMED); concept is claimed as the lowest level of the manifest.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

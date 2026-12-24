@@ -1,0 +1,755 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "1000 t/h of crude oil as received (8 Mt/a in 8000 h), ASSUMED (DESIGN.md D-002)",
+    "location": "generic EU refinery, not chosen",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a",
+      "expression": "emission:CO2 / feed:crude-oil",
+      "family": "refining",
+      "kpi": "crude-vacuum-specific-co2",
+      "reason": "About 27 kg/t, below the one plant's 47.4 kg/t: less fuel (the reason on crude-vacuum-specific-fuel) and natural gas at about 55 kg CO2/GJ, while the plant's loads imply about 54 kg/GJ for its crude unit and about 80 kg/GJ for its vacuum unit, which suggests a liquid fuel there (processes/refinery-distillation-1 DESIGN.md D-013).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "atmospheric and vacuum crude distillation"
+        },
+        "id": "bref-ref-crude-vacuum-co2-plant",
+        "note": "One EU plant's loads (TOTAL Mitteldeutschland, 220 927 t/yr CO2 from the crude unit and 182 252 t/yr from the vacuum unit, over 8 500 000 t/yr of crude), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened.",
+        "range": [
+          47.4,
+          47.4
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758",
+          "kind": "bref",
+          "locator": "Section 3.19, Table 3.78, p. 208",
+          "url": "https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Direct CO2 per t of crude oil, atmospheric and vacuum units together",
+      "unit": "kg/t",
+      "value": 26.96723267
+    },
+    {
+      "dataset": "crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a",
+      "expression": "feed:electricity / feed:crude-oil",
+      "family": "refining",
+      "kpi": "crude-vacuum-specific-electricity",
+      "no_open_reference": "No open per-tonne range for both units together found (2026-12-03). The REF BREF gives 4 to 6 kWh per t of crude for the atmospheric and 1.5 to 4.5 kWh per t of feed for the vacuum unit (Table 3.77); combining them per t of crude needs the residue yield, a modelling step, and PRELIM (Table 4) gives per-barrel figures (file comment).",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity per t of crude oil, atmospheric and vacuum units together",
+      "unit": "kWh/t",
+      "value": 4.1607
+    },
+    {
+      "constants": {
+        "ch4-lhv": {
+          "provenance": "sourced",
+          "source": "LHV of methane, chemicals/chemicals.yaml; the dataset's heater fuel is natural gas taken as methane (processes/refinery-distillation-1 DESIGN.md D-009)",
+          "unit": "MJ/kg",
+          "value": 50.01
+        }
+      },
+      "dataset": "crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a",
+      "expression": "feed:heater-fuel * const:ch4-lhv / feed:crude-oil",
+      "family": "refining",
+      "kpi": "crude-vacuum-specific-fuel",
+      "reason": "About 137 kWh/t (492 MJ/t), below the one plant's 209 kWh/t: the dataset is a clean design case without heat losses or fouling, with 280 degC of preheat and 2 % heater wall losses; the gap is the cut-off heater-losses-fouling-margin of its lca/lca.yaml (processes/refinery-distillation-1 DESIGN.md D-013).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "atmospheric and vacuum crude distillation"
+        },
+        "id": "bref-ref-crude-vacuum-fuel-plant",
+        "note": "One EU plant (TOTAL Mitteldeutschland): fuel of its crude unit, 1138.8 GWh/yr, and of its vacuum unit, 639.5 GWh/yr, over its 8 500 000 t/yr of crude (Table 3.78); a zero-width range, not widened. The REF BREF's ranges per unit (Table 3.77) are not combined here (file comment).",
+        "range": [
+          209.2,
+          209.2
+        ],
+        "source": {
+          "accessed": "2026-12-03",
+          "citation": "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758",
+          "kind": "bref",
+          "locator": "Section 3.19, Table 3.78, p. 208",
+          "url": "https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Heater fuel (LHV) per t of crude oil, atmospheric and vacuum units together",
+      "unit": "kWh/t",
+      "value": 136.55188825
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "crude-oil",
+        "grade": null,
+        "inventory_key": "feed:crude-oil",
+        "note": "Johan Sverdrup crude as received (28.7 API, 0.81 wt-% S, 0.2 wt-% water and 30 mg/kg salt ASSUMED), 32 surrogate lumps (DESIGN.md D-003); a reported gap (no crude production entry)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:water",
+        "note": "desalter wash water, 96 kg per t of crude (8.5 % v/v)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:steam",
+        "note": "MP steam by mass for stripping, the vacuum coil and the ejectors, 38 kg per t of crude; it leaves in the sour water",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "methane",
+        "grade": null,
+        "inventory_key": "feed:heater-fuel",
+        "note": "fuel of the crude and vacuum heaters, refinery fuel gas or natural gas taken as methane (ASSUMED), 9.8 kg (492 MJ) per t of crude, linked to the shared natural-gas entry",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "note": "feed:air: combustion air of the heaters, free",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "gas-oil",
+        "grade": null,
+        "inventory_key": "product:gas-oil",
+        "note": "240 to 360 degC, light and heavy, 227 kg per t of crude, 0.49 wt-% S on hydrotreating-1's lumps (the assay's 230 to 375 degC cut). Main product for the catalog label and the functional unit only: every cut is a co-product allocated by energy (D-011)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "liquefied-petroleum-gas",
+        "grade": null,
+        "inventory_key": "product:lpg",
+        "note": "C3 and C4 with the crude's ethane (8 mol-%), 21 kg per t of crude, from the stabiliser",
+        "role": "co-product"
+      },
+      {
+        "chemical": "naphtha",
+        "grade": null,
+        "inventory_key": "product:naphtha",
+        "note": "stabilised full-range naphtha, C5 to 180 degC, untreated, 144 kg per t of crude",
+        "role": "co-product"
+      },
+      {
+        "chemical": "kerosene",
+        "grade": null,
+        "inventory_key": "product:kerosene",
+        "note": "180 to 240 degC, 0.05 wt-% S, 82 kg per t of crude",
+        "role": "co-product"
+      },
+      {
+        "chemical": "vacuum-gas-oil",
+        "grade": null,
+        "inventory_key": "product:vacuum-gas-oil",
+        "note": "360 to 560 degC (cut point ASSUMED), light and heavy, 316 kg per t of crude; 1.00 wt-% S and 0.17 wt-% N as the assay's 375 to 565 degC cut, the feed hydrocracking-1 and fcc-1 take",
+        "role": "co-product"
+      },
+      {
+        "chemical": "vacuum-residue",
+        "grade": null,
+        "inventory_key": "product:vacuum-residue",
+        "note": "above 560 degC, 1.84 wt-% S, 209 kg per t of crude",
+        "role": "co-product"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "emission:CO2",
+        "note": "flue gas of both heaters, 27 kg per t of crude",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:brine",
+        "note": "desalter brine to wastewater treatment, 95 kg per t of crude",
+        "role": "waste"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:sour-water",
+        "note": "reflux drum water and ejector condensate to the sour water stripper, 41 kg per t of crude",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:electricity",
+        "note": "4.2 kWh per t of crude: pumps, off-gas compressor, air cooler fans, desalter transformers",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:cooling-water",
+        "note": "heat rejected, 38 kWh per t of crude; 70 kWh per t more go to air coolers",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The first separation of a refinery. Crude oil from the tank farm is pumped through a cold\npreheat train with wash water to an electrostatic desalter at 145 degC, which takes the\ncrude's brine and most of its salt. The desalted crude is heated against pumparounds and hot\nproducts to 280 degC and in a natural-gas-fired heater to 350 degC, and flashes into the\natmospheric column at 1 barg, where steam strips the residue and the kerosene and gas oil side\nstrippers. The overhead is condensed into a three-phase reflux drum; its gas is compressed and\nrecontacted with the naphtha, and a stabiliser splits LPG from stabilised naphtha, its reboiler\nheated by the bottom pumparound. The atmospheric residue goes hot through the vacuum heater to\n400 degC into a wet vacuum column at 70 mbar held by steam ejectors, which gives vacuum gas oil\nin two side draws and vacuum residue at 355 degC. Cut points are the REF BREF's (180, 240 and\n360 degC) and 560 degC for the vacuum gas oil.\n\nCrude oil is a mixture that core cannot carry as pseudocomponents in a flowsheet, so the crude\nof the TotalEnergies Johan Sverdrup assay (28.7 API, 0.81 wt-% S) is 32 defined surrogate lumps:\nthe assay's light ends, paraffin, naphthene and aromatic lumps per cut fitted to the assay's\nyields and type analyses, and one sulfur and one nitrogen lump per heavy cut that carry the\nassay's sulfur and nitrogen. The gas oil lumps are those of hydrotreating-1's feed, so the two\nentries describe the same gas oil. The material balance is solved by cheme-as-code: every column\nand drum is a component split, each lump leaving in its own cut, and design specifications set\nthe heaters' combustion air. A balance script gives the feed composition, the steam rates, the\ntemperatures, the heat recovery (the preheat temperature is the highest that the hot streams\nreach with a 30 K approach), every duty and power and the heater fuels. Per tonne of crude: 21\nkg of LPG, 144 kg of naphtha, 82 kg of kerosene, 227 kg of gas oil, 316 kg of vacuum gas oil and\n209 kg of vacuum residue; 492 MJ of heater fuel (333 MJ crude heater, 159 MJ vacuum heater), 4.2\nkWh of electricity, 38 kg of steam, 27 kg of CO2. The fuel, the crude unit's electricity and\nits steam lie below the REF BREF's ranges; the cut-offs in lca/lca.yaml give the gaps. See\nDESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "The crude is 32 defined surrogate lumps fitted to the assay's yields, sulfur and nitrogen, because core takes no pseudocomponents in a flowsheet (D-003, L-1); ASSUMED type splits and hydrogen targets for the kerosene, vacuum gas oil and residue.",
+      "The assay's TBP yields at the REF BREF's cut points are taken as the plant's yields: sharp cuts, no thermal cracking (D-004).",
+      "Columns and drums are component splits; the vaporised share at each heater outlet is set by design (distillates plus 3 wt-% overflash in the crude heater, the vacuum gas oil in the vacuum heater), not flashed (D-006, D-008, L-3).",
+      "Pumparound shares, draw and rundown temperatures, reflux ratios and the 30 K heat recovery approach ASSUMED (D-006 to D-010).",
+      "Energy balance without heat losses of columns and piping and without exchanger fouling; heater wall losses 2 % of the fuel (D-009, D-010)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Atmospheric and vacuum distillation of Johan Sverdrup crude (8 Mt/a): desalter, cold and hot preheat trains, crude heater, atmospheric column with kerosene and gas oil side strippers and pumparounds, overhead drum, off-gas compressor and naphtha stabiliser, vacuum heater, vacuum column with steam ejectors; LPG, naphtha, kerosene, gas oil, vacuum gas oil and vacuum residue; continuous, concept stage (ChemE-as-Code/process-library, refinery-distillation-1)",
+    "name": "Crude oil atmospheric and vacuum distillation",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "fuels",
+      "chemicals"
+    ],
+    "region": "EU",
+    "unit_operations": [
+      "distillation",
+      "stripping",
+      "flash",
+      "heat-exchange",
+      "compression",
+      "combustion"
+    ]
+  },
+  "families": [
+    "refining"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "refinery-distillation-1",
+  "issues": null,
+  "keywords": [
+    "crude oil",
+    "crude distillation unit",
+    "CDU",
+    "vacuum distillation",
+    "high vacuum unit",
+    "HVU",
+    "desalting",
+    "desalter",
+    "preheat train",
+    "pumparound",
+    "side stripper",
+    "naphtha stabiliser",
+    "steam ejector",
+    "naphtha",
+    "kerosene",
+    "gas oil",
+    "vacuum gas oil",
+    "atmospheric residue",
+    "vacuum residue",
+    "LPG",
+    "refinery",
+    "Johan Sverdrup",
+    "surrogate lumps"
+  ],
+  "lca": {
+    "allocation": "energy",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, fossil)",
+        "category": "climate-change",
+        "impact": 0.0271302,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": 0.999,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (74-82-8, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.47378e-05,
+        "key": "emission:CH4",
+        "phase": "operation",
+        "share": 0.0005,
+        "status": "PUBLISHED"
+      },
+      {
+        "basis": "ipcc2021-gwp100 (10024-97-2, air, fossil)",
+        "category": "climate-change",
+        "impact": 1.35014e-05,
+        "key": "emission:N2O",
+        "phase": "operation",
+        "share": 0.0005,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "gas-oil",
+      "grade": null,
+      "label": "1 kg gas oil (straight-run)",
+      "product": "gas-oil",
+      "product_name": "Gas oil (straight-run)",
+      "product_title": "Straight-run gas oil (240 to 360 degC, light and heavy)",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of the straight-run cuts of crude oil (LPG, naphtha, kerosene, gas oil, vacuum gas oil, vacuum residue) from desalting and atmospheric and vacuum distillation at the concept stage: which inputs, co-products and emissions the units exchange per kg of gas oil, as the first step of the library's refinery chain (hydrotreating-1, fcc-1, hydrocracking-1, catalytic-reforming-1).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:crude-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.00604,
+        "title": "Crude oil as received (Johan Sverdrup, 0.2 wt-% water)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:water",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0968669,
+        "title": "Desalter wash water",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:steam",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0385829,
+        "title": "MP steam for stripping and the vacuum ejectors (by mass)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:heater-fuel",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00988918,
+        "title": "Heater fuel (natural gas taken as methane)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:air",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.195853,
+        "title": "Combustion air",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:electricity",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00418584,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:gas-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Straight-run gas oil (240 to 360 degC, light and heavy)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:lpg",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0932589,
+        "title": "Liquefied petroleum gas (C3 and C4)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:naphtha",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.633614,
+        "title": "Stabilised full-range naphtha (C5 to 180 degC)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:kerosene",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.361233,
+        "title": "Kerosene (180 to 240 degC)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:vacuum-gas-oil",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.39648,
+        "title": "Vacuum gas oil (360 to 560 degC, light and heavy)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:vacuum-residue",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.920711,
+        "title": "Vacuum residue (above 560 degC)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:brine",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0958914,
+        "title": "Desalter effluent (brine) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:sour-water",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0415986,
+        "title": "Sour water (reflux drum, ejector condensers) to the sour water stripper",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:stack",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.205742,
+        "title": "Heater flue gas to the stack",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:air-cooling",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0704124,
+        "title": "Heat rejected to air (overhead and product air coolers)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:cooling-water",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0379988,
+        "title": "Heat rejected to cooling water",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AR",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00251258,
+        "title": "AR to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CH4",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 4.94558e-07,
+        "title": "CH4 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0271302,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0222109,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.147985,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00590333,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NOx",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.85249e-05,
+        "title": "NOx to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 6.48867e-06,
+        "title": "SO2 to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 1.85249e-05,
+        "title": "CO to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 9.20033e-07,
+        "title": "PM to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "estimated",
+        "quantity": 4.94558e-08,
+        "title": "N2O to the environment (estimated)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:demulsifier",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7.54533e-06,
+        "title": "Desalter demulsifier (surfactant blend, composition not stated)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 10,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.027158
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": null,
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": null
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.2791/010758",
+      "title": "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879), sections 2.9, 2.19, 3.9 (Tables 3.52, 3.53) and 3.19 (Tables 3.77, 3.78)"
+    },
+    {
+      "title": "TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021, sheet July 2021): TBP curve, light ends and properties of the TBP cuts; manufacturer literature",
+      "url": "https://trading.totalenergies.com/wp-content/uploads/2025/11/JOHAN-SVERDRUP.pdf"
+    },
+    {
+      "title": "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary: Table 4 with its note d (stripping steam per barrel of fraction), Table 6 (hydrogen of crude fractions)",
+      "url": "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"
+    },
+    {
+      "title": "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 1 (Table 1.2, net calorific values) and ch. 2 (Table 2.2, CH4 and N2O of natural gas)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf"
+    },
+    {
+      "title": "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): critical constants, ideal-gas heat capacities and formation enthalpies of the surrogate components, Peng-Robinson, IAPWS-97; single values with the package named (library ADR 0037)",
+      "url": "https://github.com/CalebBell/thermo"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/refinery-distillation-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Crude unit and high vacuum unit for Johan Sverdrup crude (8 Mt/a): desalter, preheat trains, crude heater, atmospheric column with side strippers and naphtha stabiliser, vacuum heater and column with steam ejectors; six cuts allocated by energy. Concept stage, balance solved by core on surrogate lumps, preliminary LCI.",
+  "title": "Crude oil atmospheric and vacuum distillation (crude and high vacuum units)",
+  "validation": {
+    "notes": "Concept continuous PFD with closed mass and component balances (cheme validate, cheme process streams: 4 blocks and 21 steps within tolerance). cheme process propagate solves the desalter, the atmospheric and vacuum columns, the reflux drum and the stabiliser as component splits of 32 surrogate lumps (L-1, L-3) and two design specifications (heater air for 2.5 mol-% O2). The reflux drum split is rounded from a Peng-Robinson flash (no kij) of thermo 0.6.1. scripts/balance.py gives the feed composition, steam rates, temperatures, heat recovery, duties and powers on Peng-Robinson enthalpies of given phases and IAPWS-97 for water, and closes the process energy balance within 0.2 MW of about 770 MW. Clean design case without heat losses. Preliminary gate-to-gate LCI with energy allocation between the six cuts; the crude oil stays a reported gap. cheme maturity reaches no level (assumed yields and splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

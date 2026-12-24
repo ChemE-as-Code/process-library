@@ -1,0 +1,61 @@
+schema: cheme-as-code/markets/v1
+markets:
+- product: hydrogen
+  region: GLO
+  layer: production-mix
+  consumption:
+    equals_production: true
+    reason: 'fixture: no trade data, consumption equals production'
+  suppliers:
+  - process: fixture-electrolysis
+    production_volume:
+      value: 350
+      unit: t/a
+      status: assumed
+      source: 'fixture: synthetic volume'
+  distribution:
+  - mode: pipeline
+    distance:
+      value: 0
+      unit: km
+      status: assumed
+      source: 'fixture: on site'
+- product: hydrogen
+  region: DE
+  layer: consumption-mix
+  trade_source: 'fixture: synthetic trade shares'
+  suppliers:
+  - process: fixture-electrolysis
+    share:
+      value: 0.6
+      status: assumed
+      source: 'fixture: domestic share'
+  - market: GLO
+    share:
+      value: 0.4
+      status: assumed
+      source: 'fixture: import share'
+    transport:
+    - mode: pipeline
+      distance:
+        value: 300
+        unit: km
+        status: assumed
+        source: 'fixture: import pipeline'
+  losses:
+  - kind: pipeline-leakage
+    fraction: 0.01
+    released_as: H2
+    status: assumed
+    source: 'fixture: leakage'
+- product: hydrogen
+  region: GLO
+  layer: technology
+  technology: pem
+  suppliers:
+  - process: fixture-electrolysis
+    technology: pem
+    share:
+      value: 1
+      status: assumed
+      source: 'fixture: one plant'

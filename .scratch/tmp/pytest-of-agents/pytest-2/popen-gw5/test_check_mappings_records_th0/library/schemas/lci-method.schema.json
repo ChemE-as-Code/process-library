@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.cheme-as-code.org/schemas/lci-method/v1.json",
+  "title": "Atlas impact method keyed by the open flow list (lci/methods/*.yaml)",
+  "description": "ADR 0060: characterisation factors per FEDEFL flowable, each with its source (a cited single number), installed by the installer as a Brightway method for the open background profile. Factors, never results (ADR 0015).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "indicators",
+    "flow_list",
+    "source",
+    "licence",
+    "convention",
+    "factors",
+    "not_characterised"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cheme-as-code/lci-method/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "indicators": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "unit",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "flow_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "version",
+        "contexts"
+      ],
+      "properties": {
+        "list": {
+          "const": "fedefl"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contexts": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licence": {
+      "enum": [
+        "cited-facts",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "public-domain"
+      ]
+    },
+    "convention": {
+      "type": "string",
+      "minLength": 1
+    },
+    "factors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "required": [
+          "flowable",
+          "flow",
+          "source"
+        ],
+        "properties": {
+          "flowable": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cas": {
+            "type": "string",
+            "pattern": "^[0-9]+-[0-9]{2}-[0-9]$"
+          },
+          "flow": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "uuid",
+              "context",
+              "unit"
+            ],
+            "properties": {
+              "uuid": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "context": {
+                "const": "emission/air"
+              },
+              "unit": {
+                "const": "kg"
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "not_characterised": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

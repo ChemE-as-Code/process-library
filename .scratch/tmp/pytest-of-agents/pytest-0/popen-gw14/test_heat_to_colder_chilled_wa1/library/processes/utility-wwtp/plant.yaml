@@ -1,0 +1,17 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Wastewater treatment, activated sludge with pre-denitrification (BSM1 plant)"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.13
+description: "Library utility: an activated-sludge plant with pre-denitrification (MLE) at the IWA BSM1 plant's influent and steady state, as the Atlas's wastewater treatment service per kg (1 m3 = 1000 kg) of wastewater, concept stage (issues ChemE-as-Code/process-library#45, #124)"
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# The block and process flow diagrams are generated from process/flowsheet.yaml by
+# `cheme process build`; never edit the XML.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}

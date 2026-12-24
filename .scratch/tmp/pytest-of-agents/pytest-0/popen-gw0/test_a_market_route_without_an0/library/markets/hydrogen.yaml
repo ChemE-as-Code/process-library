@@ -1,0 +1,16 @@
+schema: cheme-as-code/markets/v1
+markets:
+  - product: hydrogen
+    region: GLO
+    layer: production-mix
+    consumption: {equals_production: true, reason: "fixture: a world market"}
+    statistic: {basis: production, year: 2025}
+    suppliers:
+      - process: fixture-electrolysis
+        technology: electrolysis
+        share: {value: 0.75, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+      - technology: coal-gasification
+        gap: "fixture: no Atlas process of the route"
+        share: {value: 0.25, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+    distribution:
+      - {mode: pipeline, distance: {value: 0, unit: km, status: assumed, source: "fixture: on site"}}

@@ -1,0 +1,11 @@
+# utility-brine-minus-15's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys.
+#
+# Linked by their process.yaml inventory_key (registry slugs, DESIGN.md D-006): the electricity
+# (feed:electricity, the shared grid entry), the condenser heat (product:heat-rejected, the
+# Atlas cooling tower utility-cooling-tower) and the ammonia make-up (feed:NH3, ammonia-1 in the
+# Atlas, the shared entry `ammonia` as its background). The ammonia lost is an emission to air.
+# Here: the compressor oil, a consumable, to the shared lubricating-oil entry.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "consumable:lube-oil": {use: lube-oil, source: "machine lubricating oil top-up, as utility-chiller's compressor (D-006)"}

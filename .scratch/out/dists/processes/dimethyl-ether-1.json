@@ -1,0 +1,510 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "6.25 t/h dimethyl ether (50 kt/a in 8000 h), ASSUMED after the permitted capacity of the Rotterdam plant (DESIGN.md D-002)",
+    "location": "generic site with a methanol supply, a steam header and wastewater treatment; the Port of Rotterdam plant is the reference, not the chosen site",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a",
+      "expression": "feed:POWER / product:DMEP",
+      "family": "oxygenates",
+      "kpi": "dme-specific-electricity",
+      "per": "product:DMEP",
+      "reason": "0.0009 kWh/kg, far below both references: the dataset counts only the reactor feed pump P-101. Reflux, bottoms and product pumps, the cooling-water circulation (counted in the cooling-water utility), instruments, buildings and any refrigeration are not in the flowsheet; the permit's figure covers the whole site (DESIGN.md D-007).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "NL",
+          "technology": "methanol dehydration to DME, one plant, whole site",
+          "year": 2022
+        },
+        "id": "dcmr-2022-rotterdam-dme-electricity",
+        "note": "The 2022 permit of the Rotterdam DME plant states 1,400,000 kWh of electricity a year; at the permitted 50 kt/a that is 0.028 kWh/kg (our conversion), a lower bound for the same reason as dcmr-2022-rotterdam-dme-heat. It covers the whole site, buildings and lighting included. A single value, recorded as a zero-width range.",
+        "range": [
+          0.028,
+          0.028
+        ],
+        "source": {
+          "accessed": "2026-12-16",
+          "citation": "DCMR Milieudienst Rijnmond (2022) Draft decision on the environmental permit of the dimethyl ether plant of Nouryon Performance Formulations B.V., Rotterdam-Europoort (published for inspection, til-2022-1030, annex 1033682)",
+          "kind": "government",
+          "locator": "pp. 14-15 (Blad 14 and 15 of 18): production of 50 kt/a of DME from methanol (Blad 14; the 2012 permit expanding production to 50 kt/a is listed on Blad 10); section on the BAT conclusions for energy efficiency, heat demand and yearly energy use (Blad 15)",
+          "url": "https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Electricity per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)",
+      "unit": "kWh/kg",
+      "value": 0.00088787579655
+    },
+    {
+      "dataset": "dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a",
+      "expression": "(feed:MPS + feed:LPS) / product:DMEP",
+      "family": "oxygenates",
+      "kpi": "dme-specific-heat",
+      "per": "product:DMEP",
+      "reason": "1.12 kWh/kg (4.0 GJ/t), between the plant's permit figure (0.40 kWh/kg, a lower bound) and Tan et al.'s model (3.34 kWh/kg). The dataset recovers heat only in the feed superheater E-102: the methanol vaporiser takes 4.0 MW of MP steam and the effluent cooler rejects 3.2 MW to cooling water, while a real plant can vaporise the feed and boil the methanol column against the reactor effluent and the DME column's overhead. That integration is an open item (DESIGN.md D-010), not modelled; the permit's figure shows how far it goes.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "NL",
+          "technology": "methanol dehydration to DME, one plant, steam bought from a neighbour",
+          "year": 2022
+        },
+        "id": "dcmr-2022-rotterdam-dme-heat",
+        "note": "The 2022 environmental permit of the Rotterdam DME plant (50 kt/a of DME from methanol, steam from the neighbouring Exxon site, no furnaces) states a yearly heat use of 72,000 GJ; at the permitted 50 kt/a that is 1.44 GJ/t, 0.40 kWh/kg (our conversion). The production of the year the figure stands for is not given; below capacity the specific heat is higher, so the value is a lower bound. The same text also gives an average heat demand of 3.2 MW, about 2 GJ/t at 50 kt/a over 8760 h. A single value, recorded as a zero-width range.",
+        "range": [
+          0.4,
+          0.4
+        ],
+        "source": {
+          "accessed": "2026-12-16",
+          "citation": "DCMR Milieudienst Rijnmond (2022) Draft decision on the environmental permit of the dimethyl ether plant of Nouryon Performance Formulations B.V., Rotterdam-Europoort (published for inspection, til-2022-1030, annex 1033682)",
+          "kind": "government",
+          "locator": "pp. 14-15 (Blad 14 and 15 of 18): production of 50 kt/a of DME from methanol (Blad 14; the 2012 permit expanding production to 50 kt/a is listed on Blad 10); section on the BAT conclusions for energy efficiency, heat demand and yearly energy use (Blad 15)",
+          "url": "https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Steam heat bought per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)",
+      "unit": "kWh/kg",
+      "value": 1.12043888461
+    },
+    {
+      "dataset": "dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a",
+      "expression": "feed:MEOHF / product:DMEP",
+      "family": "oxygenates",
+      "kpi": "dme-specific-methanol",
+      "per": "product:DMEP",
+      "reason": "0.3 % below the single modelled value (1.392 against 1.3957 kg/kg). The dataset's feed carries no ethanol and it has no purge: only the methanol dissolved in the process water (250 ppm mol, the node's figure) and the trace in the product are lost. The dataset is 0.06 % above the stoichiometric floor of 1.3910: about 0.05 % is the 0.05 wt% water of the grade AA feed, which feed:MEOHF counts as feed mass, and about 0.01 % the methanol lost in the process water and the product. Tan et al.'s node also loses the feed's ethanol and a 0.13 kt/a purge stream. Partly dependent: the process water's methanol is taken from the same node.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "NL",
+          "technology": "methanol dehydration to DME, Aspen Plus model of the authors; DME product at 10 bar and 99.99 wt%, process water and a small purge leave; methanol feed with 0.05 wt% ethanol",
+          "year": 2024
+        },
+        "id": "tan-2024-rotterdam-m4-methanol",
+        "note": "Node M4 (dimethyl ether) of the Rotterdam cluster model: 90.086 kt/a of methanol stream from node M1 for 64.546 kt/a of the DME product stream, 1.3957 kg/kg (our division of the two stream totals). A single modelled value, recorded as a zero-width range. The stoichiometric floor is 1.3910 kg/kg (2 x 32.042 / 46.069).",
+        "range": [
+          1.3957,
+          1.3957
+        ],
+        "source": {
+          "accessed": "2026-12-16",
+          "citation": "Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0. Dataset of the paper: Tan, M. et al. Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146 (online 2024), doi:10.1007/s43615-024-00410-5",
+          "kind": "peer-reviewed",
+          "locator": "node M4 (Dimethyl ether): input stream from M1, product stream PS-DME, energy flows",
+          "url": "https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+        }
+      },
+      "status": "explained",
+      "title": "Methanol feed per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)",
+      "unit": "kg/kg",
+      "value": 1.39191314462
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "methanol",
+        "grade": null,
+        "inventory_key": "feed:MEOHF",
+        "note": "Methanol grade AA, the product of methanol-1",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "dimethyl-ether",
+        "grade": null,
+        "inventory_key": "product:DMEP",
+        "note": "Liquid DME, 99.99 wt% (aerosol grade), to pressurised storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WW",
+        "note": "Methanol column bottoms: the reaction water with methanol traces",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "Reactor feed pump",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:MPS",
+        "note": "MP steam 1100 kPa(a): methanol vaporiser and DME column reboiler",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a): methanol column reboiler",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "Effluent cooler, both condensers and the water cooler",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Fresh methanol (grade AA, from methanol-1) and the recycled methanol are pumped to about\n10 bar(a), vaporised with MP steam, superheated to 220 C against the reactor effluent and passed\nover a fixed bed of gamma-alumina, where 2 CH3OH = CH3OCH3 + H2O runs adiabatically to about\n80 % methanol conversion per pass (equilibrium allows about 84 % at the outlet temperature). The\neffluent is cooled and partly condensed with cooling water and fed to the DME column, which\ntakes dimethyl ether overhead at about 880 kPa(a) against cooling water. Its bottoms, methanol\nand water, are let down to a methanol column near atmospheric pressure, whose overhead\nmethanol returns to the feed drum and whose bottoms leave as process water to treatment.\n\nThe flowsheet is solved in DWSIM 9.0.5 with NRTL (ideal vapour). The reactor is a conversion\nreactor at an assumed 80 % conversion, checked against the gas-phase equilibrium computed from\nopen ideal-gas data (scripts/equilibrium.py); it is adiabatic, its outlet about 616 K. The two\ncolumns are shortcut (Fenske-Underwood-Gilliland) models. Side reactions (hydrocarbons, methyl formate, light gases) are not modelled. The\nplant's material and energy figures are compared with the Port of Rotterdam industrial cluster\ndataset of Tan et al. (2024), node M4, and with the site's environmental permit, in DESIGN.md.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: gas-phase dehydration of methanol over gamma-alumina in an adiabatic fixed bed, DME column and methanol column with the methanol recycled (D-001); direct synthesis from synthesis gas is a variant, not modelled.",
+      "Per-pass conversion of methanol 80 % (D-004), the upper end of the Toyo brochure's 75 to 80 %, checked below the equilibrium at the adiabatic outlet temperature (scripts/equilibrium.py).",
+      "No side reactions and no light ends (D-004): the patents name methane, ethane and methyl formate (US 4,560,807 A) and CO2, light hydrocarbons and methyl formate (EP 0 270 852 B1) as traces, with no open selectivity; CO and hydrogen from methanol decomposition are our own expectation (ASSUMED). There is therefore no off-gas or purge stream.",
+      "Reactor section at 10 bar(a) and the DME column at 8.8 to 9 bar(a) (D-005, D-006), so that DME condenses against cooling water.",
+      "Column stages, the C-202 reflux ratio and the end specifications are ASSUMED; the C-201 reflux ratio 2.0 is US 4,560,807 A's (D-006).",
+      "Heat recovery limited to the feed superheater E-102 against the reactor effluent (D-005); the further integration a real plant has (D-010) is an open item.",
+      "Property package NRTL with an ideal vapour (D-008)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Concept design of a 50 kt/a dimethyl ether plant: gas-phase dehydration of methanol over gamma-alumina, a DME column and a methanol column, the unconverted methanol recycled. Open sources only; see DESIGN.md.",
+    "name": "Dimethyl ether (dehydration of methanol)",
+    "requires": "cheme-as-code>=1.17",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "fossil"
+    ],
+    "product_classes": [
+      "chemicals",
+      "fuels"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "distillation",
+      "heat-exchange"
+    ]
+  },
+  "families": [
+    "oxygenates"
+  ],
+  "gap_count": 1,
+  "gates": null,
+  "id": "dimethyl-ether-1",
+  "issues": null,
+  "keywords": [
+    "dimethyl ether",
+    "DME",
+    "methanol dehydration",
+    "gamma-alumina",
+    "fixed bed",
+    "distillation",
+    "aerosol propellant",
+    "fuel",
+    "Port of Rotterdam"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "gate-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "dimethyl-ether",
+      "grade": null,
+      "label": "1 kg dimethyl ether",
+      "product": "DMEP",
+      "product_name": "Dimethyl ether",
+      "product_title": "Dimethyl ether 99.99 wt% (aerosol grade) to pressurised storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of dimethyl ether from methanol by gas-phase dehydration over gamma-alumina, at the concept stage: the foreground exchanges per kg of DME at the plant gate with their provenance, ready to be linked to the library's methanol dataset and the site utilities. Flows are concept estimates from a DWSIM model with an assumed per-pass conversion, assumed column specifications and limited heat recovery (D-004 to D-007, D-010).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:MEOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 1.39191,
+        "title": "Methanol grade AA (methanol-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000887876,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.869877,
+        "title": "MP steam 1100 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.250562,
+        "title": "LP steam 450 kPa(a)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:DMEP",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Dimethyl ether 99.99 wt% (aerosol grade) to pressurised storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.391921,
+        "title": "Process water (methanol traces) to wastewater treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.15256,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:dehydration-catalyst",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0,
+        "title": "Gamma-alumina catalyst, replacement charge of R-101",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 7,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 7,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [
+    {
+      "dataset": "dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a",
+      "key": "consumable:dehydration-catalyst",
+      "link": "technosphere",
+      "type": "input"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": true,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "1bf1facf150efa7734e64046fdff4436c8c9c784"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "ChemE-as-Code/process-library issue 951 (request for this process)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/951"
+    },
+    {
+      "title": "ChemE-as-Code/process-library issue 1887 (Port of Rotterdam dataset as a cross-check)",
+      "url": "https://github.com/ChemE-as-Code/process-library/issues/1887"
+    },
+    {
+      "doi": "10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545",
+      "title": "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0 (node M4, dimethyl ether; NOTICE.md)"
+    },
+    {
+      "doi": "10.1007/s43615-024-00410-5",
+      "title": "Tan et al. (2024) Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146 (the paper of the dataset above)"
+    },
+    {
+      "title": "Mitsubishi Chemical, US 4,560,807 A: Process for the production of dimethyl ether useful as a propellant",
+      "url": "https://patents.google.com/patent/US4560807A/en"
+    },
+    {
+      "title": "RWE-DEA, EP 0 270 852 B1: Process for the preparation of pure dimethyl ether",
+      "url": "https://patents.google.com/patent/EP0270852B1/en"
+    },
+    {
+      "title": "Toyo Engineering, DME production technology brochure (2012)",
+      "url": "https://toyo-eng.com/wordpress/wp-content/uploads/2022/12/TOYO_DME.pdf"
+    },
+    {
+      "title": "Nouryon, dimethyl ether technical bulletin (2025): product purity and properties",
+      "url": "https://www.nouryon.com/globalassets/inriver/resources/technical-bulletin-personalcare-dimethyl-ether-global-en.pdf"
+    },
+    {
+      "title": "DCMR / Provincie Zuid-Holland (2022) draft decision, environmental permit of the dimethyl ether plant at Europoort (capacity, energy use)",
+      "url": "https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf"
+    },
+    {
+      "doi": "10.3390/methane5020016",
+      "title": "Cabrera-Gallardo et al. (2026) A narrative review of dimethyl ether production technologies, Methane 5, 16 (CC BY)"
+    },
+    {
+      "title": "Ohno et al. (2006) New direct synthesis technology for DME (dimethyl ether) and its application technology. JFE Technical Report No. 8, pp. 34-40 (demonstrated scale of direct synthesis)",
+      "url": "https://www.jfe-steel.co.jp/en/research/report/008/pdf/008-06.pdf"
+    },
+    {
+      "title": "PubChem: dimethyl ether (CID 8254, GHS classification), methanol (CID 887)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/dimethyl-ether-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "source": "process/simulation.yaml",
+      "status": "viewer",
+      "title": "Process simulation"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Methanol from methanol-1 vaporised, dehydrated over gamma-alumina in an adiabatic fixed bed at about 10 bar(a) (80 % per pass), DME taken overhead in a DME column at 99.99 wt%, unconverted methanol recovered in a second column and recycled, water to treatment. 50 kt/a, concept, DWSIM (NRTL); cross-checked against the Port of Rotterdam node M4 (Tan et al. 2024).",
+  "title": "Dimethyl ether by gas-phase dehydration of methanol over gamma-alumina (50 kt/a, concept)",
+  "validation": {
+    "notes": "Concept design from open sources; not reviewed by a person. The per-pass conversion (80 %), the reflux ratios, column specifications and pressures are assumed (DESIGN.md); the columns are shortcut models; the reactor's adiabatic outlet (616 K in DWSIM, 629 K on ideal-gas data) is checked against the equilibrium outside DWSIM; side reactions are left out; the NRTL parameters are DWSIM's own and not checked against data for the DME-water pair. Heat integration is limited to one feed / effluent exchanger, so the steam use is well above what the Rotterdam site's permit implies (DESIGN.md D-010).",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

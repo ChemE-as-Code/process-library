@@ -1,0 +1,1003 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "123 kg/a of antibody in 48.27 kg per batch of formulated drug substance: 60 batches (4 bioreactors x 15) in 8040 h, cycle 134 h (Brechmann et al. 2024; DESIGN.md D-002, D-003)",
+    "location": "generic single-use biopharmaceutical site with water-for-injection and clean-steam utilities (not chosen)",
+    "operating_hours_per_year": 8040
+  },
+  "benchmarks": [
+    {
+      "constants": {
+        "mab-content": {
+          "provenance": "calculated",
+          "source": "the drug substance's antibody content, 2.0469 kg of antibody in 48.2671 kg of solution (scripts/balance.py of processes/monoclonal-antibody-1, D-008); the LCA's functional unit is 1 kg of drug substance, so each KPI divides by this to read per kg of antibody",
+          "unit": "kg/kg",
+          "value": 0.042407
+        }
+      },
+      "dataset": "monoclonal-antibody-by-cho-fed-batch-culture-500-l-123-kg-a",
+      "expression": "feed:POWER / product:DS / const:mab-content",
+      "family": "biopharmaceuticals",
+      "kpi": "mab-specific-electricity",
+      "no_open_reference": "No open source gives the electricity of a mAb plant's process equipment per kg of product. Searched 2026-12-02: the two open process-economics papers of this entry's source register report cost of goods, yields and facility output but no energy; published biopharmaceutical energy figures are facility-wide (HVAC, water for injection, utilities), which is a different boundary from this entry's process drives, and were not read. The KPI is computed and shown without a reference.",
+      "per": "product:DS",
+      "reference": null,
+      "status": "no-reference",
+      "title": "Electricity of the process drives per kg of antibody in the drug substance",
+      "unit": "kWh/kg",
+      "value": 248.185409345
+    },
+    {
+      "constants": {
+        "mab-content": {
+          "provenance": "calculated",
+          "source": "the drug substance's antibody content, 2.0469 kg of antibody in 48.2671 kg of solution (scripts/balance.py of processes/monoclonal-antibody-1, D-008); the LCA's functional unit is 1 kg of drug substance, so each KPI divides by this to read per kg of antibody",
+          "unit": "kg/kg",
+          "value": 0.042407
+        }
+      },
+      "dataset": "monoclonal-antibody-by-cho-fed-batch-culture-500-l-123-kg-a",
+      "expression": "feed:MEDF / product:DS / const:mab-content",
+      "family": "biopharmaceuticals",
+      "kpi": "mab-specific-medium",
+      "per": "product:DS",
+      "reason": "7.30 against 23.0 kg/kg, a third of the reference, and the entry's figure is a lower bound, not a specific consumption. Part of the difference is real: the medium per litre of culture is the same (29.9 g/L here, taken from that very paper, D-004) while this culture reaches 6.6 g/L against the reference's about 2 g/L, and a high-titre platform does spend less medium per gram. The rest is an under-specified medium: that 29.9 g/L comes from a 2 g/L process and cannot support 6.6 g/L. On this entry's own ASSUMED split it would mean 59 % of all amino acids fed ending up in secreted protein, with nothing left for biomass protein, maintenance or catabolism, and 10.5 g/L of glucose for 4.6 g/L of dry cell mass. The oxygen uptake that follows, 0.58 mmol/(L h), is three to five times below a real CHO culture's, so the entry's medium, glucose, oxygen and off-gas carbon dioxide are all low (D-004, D-005). A measured medium consumption per gram of antibody would raise this KPI towards, and possibly past, the reference.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "19.5 kg of purified antibody per batch",
+          "product": "purified monoclonal antibody",
+          "technology": "serum-free low-protein medium powder, 17 g/L in the initial charge plus a fed-batch feed, 15 000 L culture at about 2 g/L",
+          "year": 2014
+        },
+        "id": "petrides-2014-medium",
+        "note": "One modelled plant, a zero-width range.",
+        "range": [
+          23.0,
+          23.0
+        ],
+        "source": {
+          "accessed": "2026-12-02",
+          "citation": "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0), raw-material table: serum-free medium per kg of main product",
+          "kind": "peer-reviewed",
+          "locator": "Table 1",
+          "url": "https://doi.org/10.3390/bioengineering1040154"
+        }
+      },
+      "status": "explained",
+      "title": "Cell-culture medium powder per kg of antibody in the drug substance",
+      "unit": "kg/kg",
+      "value": 7.30387430698
+    },
+    {
+      "constants": {
+        "mab-content": {
+          "provenance": "calculated",
+          "source": "the drug substance's antibody content, 2.0469 kg of antibody in 48.2671 kg of solution (scripts/balance.py of processes/monoclonal-antibody-1, D-008); the LCA's functional unit is 1 kg of drug substance, so each KPI divides by this to read per kg of antibody",
+          "unit": "kg/kg",
+          "value": 0.042407
+        }
+      },
+      "dataset": "monoclonal-antibody-by-cho-fed-batch-culture-500-l-123-kg-a",
+      "expression": "feed:WFIF / product:DS / const:mab-content",
+      "family": "biopharmaceuticals",
+      "kpi": "mab-specific-wfi",
+      "per": "product:DS",
+      "reason": "3082 against 2618 kg/kg, 18 % above the reference. Expected, and the direction is right: the buffers are 84 % of this entry's water and they follow the column volumes, which follow the antibody loaded per batch, while the reference's plant purifies 19.5 kg per batch against this plant's 2.05 kg and so spreads its column, cleaning and flush volumes over ten times more product. This entry's figure also leaves out the cleaning and sterilisation water that the reference's includes (D-009, D-012), so the like-for-like gap is larger. Not a correction of the dataset: the buffer volumes are what the column volumes and cycles of D-007 and D-008 give.",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "capacity": "19.5 kg of purified antibody per batch, 1580 kg/a",
+          "product": "purified monoclonal antibody",
+          "technology": "Protein A capture, UF/DF, ion exchange, hydrophobic interaction, viral exclusion and buffer exchange after a 15 000 L fed-batch culture at about 2 g/L",
+          "year": 2014
+        },
+        "id": "petrides-2014-wfi",
+        "note": "One modelled plant, not a range of plants: recorded as a zero-width range (docs/benchmarks.md: never invent a range). The water for injection includes the paper's cleaning and buffer preparation.",
+        "range": [
+          2617.62,
+          2617.62
+        ],
+        "source": {
+          "accessed": "2026-12-02",
+          "citation": "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0), raw-material table: water for injection per kg of main product",
+          "kind": "peer-reviewed",
+          "locator": "Table 1",
+          "url": "https://doi.org/10.3390/bioengineering1040154"
+        }
+      },
+      "status": "explained",
+      "title": "Water for injection per kg of antibody in the drug substance",
+      "unit": "kg/kg",
+      "value": 3081.76984595
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "cell-culture-medium",
+        "grade": null,
+        "inventory_key": "feed:MEDF",
+        "note": "Chemically defined CHO medium powder (basal and feed), 14.9 kg per batch, 7.30 kg per kg of antibody; composition ASSUMED (D-004)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:WFIF",
+        "note": "Water for injection for the medium, the pH-control base and both buffers, 6308 kg per batch, 3082 kg per kg of antibody; generated outside the battery limit (D-004, D-008, D-012)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "air",
+        "grade": null,
+        "inventory_key": "feed:AIRF",
+        "note": "Sterile compressed air sparged into the seed and production bioreactors, 132 kg per batch at 0.01 vvm (ASSUMED, D-005)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "feed:NAOHF",
+        "note": "Sodium hydroxide (chlor-alkali-1) for the 1 M pH-control base and the 0.1 M regeneration and cleaning buffers, 3.38 kg per batch (D-005, D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-chloride",
+        "grade": null,
+        "inventory_key": "feed:NACLF",
+        "note": "Sodium chloride of the phosphate-saline, elution and regeneration buffers, 29.1 kg per batch (D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-dihydrogen-phosphate",
+        "grade": null,
+        "inventory_key": "feed:NAPHOSF",
+        "note": "Sodium dihydrogen phosphate of the Protein A equilibration and wash buffer, 5.81 kg per batch (D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "acetic-acid",
+        "grade": null,
+        "inventory_key": "feed:ACOHF",
+        "note": "Acetic acid (acetic-acid-1) of the Protein A elution buffer and the acetate buffers, 7.32 kg per batch (D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "tromethamine",
+        "grade": null,
+        "inventory_key": "feed:TRISF",
+        "note": "Tris base: the 1 M neutralisation of the low-pH hold and the anion-exchange buffer, 2.73 kg per batch (D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "histidine",
+        "grade": null,
+        "inventory_key": "feed:HISF",
+        "note": "L-Histidine of the formulation buffer, 1.56 kg per batch, 20 mM (ASSUMED, D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sucrose",
+        "grade": null,
+        "inventory_key": "feed:SUCF",
+        "note": "Sucrose of the formulation buffer, 40.2 kg per batch, 8 wt% (ASSUMED, D-008)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "polysorbate-80",
+        "grade": null,
+        "inventory_key": "feed:PS80F",
+        "note": "Polysorbate 80 of the formulation buffer, 0.10 kg per batch, 0.02 wt% (ASSUMED, D-008)",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "monoclonal-antibody",
+        "grade": null,
+        "inventory_key": "product:DS",
+        "note": "Formulated bulk drug substance, 48.27 kg per batch holding 2.047 kg of antibody (about 42 g/kg), to frozen storage; the LCA's functional unit is 1 kg of this drug substance, i.e. 1 kg of antibody is 23.58 kg of it (D-002, D-012)",
+        "role": "main-product"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:WASTE",
+        "note": "Spent buffers, filtrates and permeates, 6.33 t per batch of dilute salt solutions with the medium's residues; inactivated, then to the site's biological treatment (D-010)",
+        "role": "waste"
+      },
+      {
+        "chemical": "cell-mass",
+        "grade": null,
+        "inventory_key": "product:CELLS",
+        "note": "Cell concentrate and spent depth-filter solids, 33 kg per batch, to inactivation and disposal (D-010)",
+        "role": "waste"
+      },
+      {
+        "chemical": "carbon-dioxide",
+        "grade": null,
+        "inventory_key": "product:OFFGAS",
+        "note": "Bioreactor off-gas, 133 kg per batch of air carrying 4.3 kg of biogenic carbon dioxide from the culture (D-005, D-010)",
+        "role": "by-product"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "10.5 kWh per kg of drug substance (248 kWh per kg of antibody, 508 kWh per batch): bioreactor agitators and blowers, the centrifuge and the downstream skids; the clean-room HVAC is outside the boundary and not estimated (ASSUMED, D-009, D-012)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) warming the medium to 310.15 K through the tank's hot-water loop, 0.207 kWh per kg of drug substance, 9.97 kWh per batch (D-009)",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "Heat removed by cooling water from the bioreactor jackets, 0.247 kWh per kg of drug substance, 11.9 kWh per batch: the metabolic heat and the agitator power (D-009)",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "The library's first biopharmaceutical entry. A generic IgG1 is made in chemically defined\nmedium by Chinese hamster ovary cells: a seed train of 15 days, then a 14-day fed batch in a\n500 L single-use bioreactor at 310.15 K and pH 7.0 that reaches 6.6 g/L. Four bioreactors are\nharvested in turn into one downstream train of two days: a hermetic disc-stack centrifuge and\na depth filter clarify the broth (92 % and 95 % of the antibody), Protein A affinity\nchromatography captures it in four cycles on a 50 L column (90 %), the acidic eluate is held\nat pH 3.5 for an hour to inactivate enveloped viruses and neutralised with Tris, a\ncation-exchange column polishes it in bind-and-elute mode (90 %), an anion exchanger in\nflow-through takes the remaining DNA and host-cell protein (95 %), a 20 nm filter removes\nnon-enveloped viruses (98 %), and ultrafiltration and diafiltration against the formulation\nbuffer (97 %) concentrate the batch to about 48 g/L before sterile filtration and filling\n(98 %). The overall yield is 62.0 %, which is the yield the source models for this route, and\nthe plant makes 123 kg of antibody a year in 60 batches.\n\nThe balance is dominated by what surrounds the product: 6.3 t of water for injection per batch\n(3082 kg per kg of antibody), 5305 L of chromatography buffers and 502 L of formulation buffer,\nagainst 2.05 kg of product. Those buffers, their salts and the single-use consumables (bags,\nfilter capsules, resin and membranes) are the LCI, and the entry models them explicitly.\nCore 1.13.0 has no cell-culture, chromatography, membrane or virus-filtration model, so the\nculture is six lumped conversions calibrated to the source's titre and every separation is a\ncomponent separator with sourced step yields and assumed impurity clearances (DESIGN.md L-1 to\nL-9). Nothing here is a validated GMP process: cell line, medium recipe, resin and membrane\nselection, hold times, product quality (aggregates, charge and glycan variants, leached\nProtein A, endotoxin) and the virus-clearance claims of a licence file are outside this concept\ndesign, and the entry needs review by a bioprocess engineer.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: CHO fed-batch culture at 500 L working volume and a harvest titre of 6.6 g/L, seed train 15 d and production culture 14 d, four bioreactors in staggered mode feeding one downstream train of 2 d; 60 batches a year (SRC-1 Table 1), D-001 to D-003.",
+      "Step yields: centrifuge 92 %, depth filtration 95 % (SRC-1 at 10 % biomass content); Protein A 90 %, cation exchange 90 %, UF/DF 97 % (SRC-2); virus inactivation 99 %, anion-exchange flow-through 95 %, virus filtration 98 %, formulation and sterile filtration 98 %, ASSUMED. Overall 62.0 %, which reproduces SRC-1's 62 % for this route (D-007, D-008).",
+      "Buffer volumes from column volumes: Protein A 50 L packed, 4 cycles, 19 CV per cycle (14 CV equilibration, wash and regeneration and 5 CV elution, SRC-2); cation exchange 65 L, one cycle, 21 CV (16 + 5, SRC-2); anion exchange 10 L, 10 CV, ASSUMED. Buffer recipes ASSUMED (D-008).",
+      "The culture is six lumped conversions over glucose, glutamine and an amino-acid lump, calibrated to the titre; no kinetics, no viable-cell count, no metabolite control (limit L-1, D-005).",
+      "The separations are component separators with specified recoveries; core has no chromatography, membrane or virus-filtration model (limits L-2 to L-4, D-007, D-008).",
+      "Single-use bioreactor bags, filter capsules, chromatography resins and membranes are consumables of lca/lca.yaml, not streams (D-012); cleaning in place of the stainless parts is not in the balance (D-009)."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "A monoclonal antibody (generic IgG1) by fed-batch CHO cell culture in single-use bioreactors (seed train and four 500 L production bioreactors in staggered mode), harvest by disc-stack centrifuge and depth filtration, Protein A capture, low-pH virus inactivation, cation-exchange and anion-exchange polishing, virus filtration, UF/DF and formulation into a bulk drug substance; a batch plant on one downstream train, 60 batches a year, concept stage (issue ChemE-as-Code/process-library#572)",
+    "name": "Monoclonal antibody by CHO fed-batch culture",
+    "requires": "cheme-as-code>=1.13",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "biogenic",
+      "water",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "reaction",
+      "filtration",
+      "adsorption",
+      "membrane-separation"
+    ]
+  },
+  "families": [
+    "biopharmaceuticals"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "monoclonal-antibody-1",
+  "issues": null,
+  "keywords": [
+    "monoclonal antibody",
+    "mAb",
+    "IgG",
+    "antibody",
+    "CHO",
+    "Chinese hamster ovary",
+    "cell culture",
+    "fed batch",
+    "bioreactor",
+    "single use",
+    "seed train",
+    "upstream",
+    "downstream",
+    "harvest",
+    "disc-stack centrifuge",
+    "depth filtration",
+    "Protein A",
+    "affinity chromatography",
+    "virus inactivation",
+    "cation exchange",
+    "anion exchange",
+    "polishing",
+    "virus filtration",
+    "ultrafiltration",
+    "diafiltration",
+    "UF/DF",
+    "formulation",
+    "drug substance",
+    "buffers",
+    "water for injection",
+    "biopharmaceutical",
+    "biologics",
+    "batch"
+  ],
+  "lca": {
+    "allocation": null,
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [
+      {
+        "basis": "ipcc2021-gwp100 (124-38-9, air, biogenic)",
+        "category": "climate-change",
+        "impact": 0.0,
+        "key": "emission:CO2",
+        "phase": "operation",
+        "share": null,
+        "status": "PUBLISHED"
+      }
+    ],
+    "data_sources": [],
+    "factors_status": "published",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "monoclonal-antibody",
+      "grade": null,
+      "label": "1 kg monoclonal antibody (generic IgG1)",
+      "product": "DS",
+      "product_name": "Monoclonal antibody (generic IgG1)",
+      "product_title": "Formulated drug substance (bulk, to frozen storage)",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of a monoclonal antibody made by CHO fed-batch culture and a Protein A platform purification at the concept stage: which raw materials, utilities, consumables and wastes the single-use batch plant exchanges per kg of antibody, as the foreground for a later cradle-to-gate study. No impact results: the medium, most buffer chemicals, every single-use consumable, the resins and the clean-room services have no background yet (D-012).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:WFIF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 130.689,
+        "title": "Water for injection (site utility, generated outside the battery limit)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:MEDF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.309735,
+        "title": "Chemically defined CHO medium, powder (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:AIRF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.73758,
+        "title": "Sterile-filtered compressed air (sparge)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0700938,
+        "title": "Sodium hydroxide, 32 wt% concentrate as delivered (chlor-alkali-1), diluted on site",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NACLF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.602961,
+        "title": "Sodium chloride (chlor-alkali-1 feed grade, pharmacopoeial)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:NAPHOSF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.120331,
+        "title": "Sodium dihydrogen phosphate (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:ACOHF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.151599,
+        "title": "Acetic acid, glacial (acetic-acid-1)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:TRISF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0564674,
+        "title": "Tris base (tromethamine; no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:HISF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0323,
+        "title": "L-Histidine (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:SUCF",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.832746,
+        "title": "Sucrose, pharmacopoeial grade (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PS80F",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00208186,
+        "title": "Polysorbate 80 (no library process)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.20657,
+        "title": "LP steam 450 kPa(a) (the medium tank's hot-water loop, condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 10.5248,
+        "title": "Electric power",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:DS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Formulated drug substance (bulk, to frozen storage)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CELLS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.684204,
+        "title": "Cell concentrate and spent depth-filter solids (to inactivation and disposal)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:WASTE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 131.155,
+        "title": "Spent buffers, filtrates and permeates (to inactivation and the site's wastewater treatment)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:OFFGAS",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.76562,
+        "title": "Bioreactor off-gas (through the exhaust filters)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 7.44361,
+        "title": "Cooling water return (bioreactor jackets)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:AAM",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "AAM to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:ACOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "ACOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:BIO",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "BIO to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:CO2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.089026,
+        "title": "CO2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GLC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "GLC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:GLN",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "GLN to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HCP",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HCP to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:HIS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "HIS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:LAC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "LAC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:MAB",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "MAB to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:N2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 2.1,
+        "title": "N2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NACL",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NACL to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAOH",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAOH to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NAPHOS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NAPHOS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NH3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NH3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.576591,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:PS80",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "PS80 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SALT",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SALT to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:SUC",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "SUC to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:TRIS",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "TRIS to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:single-use-bioreactor-bags",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.248617,
+        "title": "Single-use bioreactor bags and their tubing sets (seed and production bioreactors)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.single-use-bioreactor-bags",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.248617,
+        "title": "Disposal: Single-use bioreactor bags and their tubing sets (seed and production bioreactors) (inactivated and incinerated as clinical or industrial plastic waste (D-010))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:single-use-mixers-and-bags",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.517953,
+        "title": "Single-use mixer liners, buffer hold bags and transfer assemblies of the medium, buffer and downstream steps",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.single-use-mixers-and-bags",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.517953,
+        "title": "Disposal: Single-use mixer liners, buffer hold bags and transfer assemblies of the medium, buffer and downstream steps (inactivated and incinerated (D-010))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:depth-and-sterilising-filters",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.165745,
+        "title": "Depth-filter capsules and 0.2 um sterilising filters (medium, buffers, harvest, post-hold, drug substance)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.depth-and-sterilising-filters",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.165745,
+        "title": "Disposal: Depth-filter capsules and 0.2 um sterilising filters (medium, buffers, harvest, post-hold, drug substance) (spent filters with their retained cells and solids to inactivation and incineration (D-010))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:protein-a-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0290054,
+        "title": "Protein A affinity resin consumed by the capture column",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.protein-a-resin",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0290054,
+        "title": "Disposal: Protein A affinity resin consumed by the capture column (spent resin inactivated and incinerated (D-010))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:polishing-resins",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0109806,
+        "title": "Cation- and anion-exchange resins consumed by the two polishing columns",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.polishing-resins",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0109806,
+        "title": "Disposal: Cation- and anion-exchange resins consumed by the two polishing columns (spent resin inactivated and incinerated (D-010))",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:membranes",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0621544,
+        "title": "Virus filter and UF/DF cassettes (single use)",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "disposal:consumable.membranes",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0621544,
+        "title": "Disposal: Virus filter and UF/DF cassettes (single use) (inactivated and incinerated (D-010))",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {},
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 46,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {
+        "climate-change": 0.0
+      }
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "f058b2afde43f7238f1a9262e62aa21f517de8d3"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "doi": "10.3390/pr12112563",
+      "title": "Brechmann, N. A.; Stamatis, C.; Farid, S. S.; Chotteau, V.; Eriksson, K. (2024) Side-by-Side Economic Process Model for the Comparison and Evaluation of Magnetic Bead-Based Processes and Legacy Process for the Manufacturing of Monoclonal Antibodies, Processes 12, 2563 (CC BY 4.0; the CHROM legacy route: 500 L bioreactors, titre 6.6 and 10.8 g/L, 4 reactors x 15 batches, seed train 15 d, culture 14 d, 2 d downstream, centrifuge and depth-filter yields, overall yield and annual output)"
+    },
+    {
+      "doi": "10.3390/bioengineering1040154",
+      "title": "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0; a 15 000 L mAb platform process: Protein A binding capacity, column volumes per cycle for equilibration, wash, elution and regeneration, step yields of capture, ion exchange and UF/DF, and the water-for-injection and buffer amounts per batch)"
+    },
+    {
+      "title": "PubChem compound records 5988 (sucrose), 6274 (L-histidine), 6503 (tromethamine) and 23672064 (sodium dihydrogen phosphate), and the EBI OLS ChEBI entries for them and for polysorbate 80 (identity of the buffer and formulation chemicals)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/monoclonal-antibody-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "A single-use biopharmaceutical batch plant: four 500 L CHO fed-batch bioreactors in staggered mode at a harvest titre of 6.6 g/L, harvest by centrifuge and depth filtration, Protein A capture, low-pH virus inactivation, cation- and anion-exchange polishing, virus filtration, UF/DF and formulation. Concept stage, 2.05 kg of antibody per batch, 60 batches a year.",
+  "title": "Monoclonal antibody by CHO fed-batch culture and a Protein A platform purification (123 kg/a)",
+  "validation": {
+    "notes": "Concept batch PFD with closed mass and component balances (cheme validate 0 errors, 0 warnings; cheme process streams: 6 blocks and 25 steps within tolerance; no recycle). The seed train and the production bioreactor are conversion reactors over six lumped culture reactions (process/reactions.yaml), their vents phase separators, and the centrifuge, depth filter, three chromatography steps, three filtrations and the UF/DF are component separators with specified recoveries; cheme process propagate --fill writes every interior stream and the two jacket duties. scripts/balance.py (library ADR 0027) holds the batch arithmetic core cannot do: the medium charge, the air, the pH-control base, the column volumes and cycles, the buffer volumes and recipes, the recoveries that give each eluate's volume, and the year averages the flowsheet's boundary streams carry. The overall antibody yield, 62.0 %, and the annual output, 122.8 kg, reproduce the source's 62 % and 123 kg for this route without being fitted to them (the step yields are the inputs). The batch recipe gives a cycle of 134 h with the production bioreactors as the bottleneck and 60 batches in 8040 h, which agrees with the flowsheet (no cheme.recipe-basis finding). No property package covers these streams (cheme process props --coverage: no package), so no density, enthalpy or phase is calculated, and the energy balance is thin: the medium's warming, the metabolic heat and three assumed electricity loads. Preliminary gate-to-gate LCI with the single-use consumables and the resins per batch; in the Atlas build the water for injection, electricity, steam, cooling water and wastewater link through the shared proxies and the sodium hydroxide, sodium chloride and acetic acid to their library producers; the medium, the phosphate, Tris, histidine, sucrose, polysorbate 80, the consumables and the clean-room HVAC are gaps. cheme maturity reaches no level (assumed conversions, recoveries and consumables); the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed: the issue asks for a review by a person with bioprocess experience before the entry is presented. Needs cheme-as-code 1.13.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}

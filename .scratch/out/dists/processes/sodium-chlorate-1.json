@@ -1,0 +1,677 @@
+{
+  "authors": [],
+  "basis": {
+    "capacity": "50 000 t/a sodium chlorate crystal, 6250 kg/h (6350.7 kg/h of dried product with the cake liquor's salts) in 8000 h, ASSUMED (DESIGN.md D-002)",
+    "location": "generic chemicals site with salt supply, grid power and a hydrogen user nearby (not chosen)",
+    "operating_hours_per_year": 8000
+  },
+  "benchmarks": [
+    {
+      "dataset": "sodium-chlorate-by-electrolysis-of-brine-in-undivided-cells-crystallisation-and-drying-6250-kg-h",
+      "expression": "feed:POWER / product:NACLO3P",
+      "family": "inorganic-chemicals",
+      "kpi": "naclo3-specific-electricity",
+      "per": "product:NACLO3P",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "electrolysis of NaCl brine in chlorate cells at 1.0-3.0 kA/m2 and 2.6-3.6 V, European plants",
+          "year": 2004
+        },
+        "id": "bref-lvics-2007-naclo3-electricity",
+        "note": "5000-6000 AC kWh per t in total, typical use, depending on the current density: 4700-5200 for the electrolysis and 100-500 for other equipment. Not fully independent of the dataset, whose auxiliary power (0.30 kWh/kg) is the midpoint of the 100-500 kWh/t; without it the dataset's 4.90 kWh/kg would be below this range.",
+        "range": [
+          5.0,
+          6.0
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry",
+          "kind": "government",
+          "locator": "Section 7.13.3, Tables 7.79 and 7.80",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Electricity (AC) per kg of sodium chlorate",
+      "unit": "kWh/kg",
+      "value": 5.19555293818
+    },
+    {
+      "dataset": "sodium-chlorate-by-electrolysis-of-brine-in-undivided-cells-crystallisation-and-drying-6250-kg-h",
+      "expression": "feed:SALT / product:NACLO3P",
+      "family": "inorganic-chemicals",
+      "kpi": "naclo3-specific-salt",
+      "per": "product:NACLO3P",
+      "reason": "The product stream is the dried crystal with its cake liquor's salts (99.6 wt% NaClO3, 0.28 wt% NaCl), so the salt per kg of product, 0.5499, lies 0.01 % under the BREF's 0.55 per kg of chlorate; per kg of NaClO3 in the product it is 0.552. The model's salt is pure NaCl with no losses but the product's and the bleed's chloride (D-005, L-3).",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "electrolysis of NaCl brine in chlorate cells with crystallisation, European plants",
+          "year": 2004
+        },
+        "id": "bref-lvics-2007-naclo3-salt",
+        "note": "550-580 kg per t of sodium chlorate produced, against 549 kg in theory; higher with less pure salt.",
+        "range": [
+          0.55,
+          0.58
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry",
+          "kind": "government",
+          "locator": "Section 7.13.3.1, Table 7.79",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"
+        }
+      },
+      "status": "explained",
+      "title": "Salt (NaCl) consumption per kg of sodium chlorate",
+      "unit": "kg/kg",
+      "value": 0.549932212304
+    },
+    {
+      "dataset": "sodium-chlorate-by-electrolysis-of-brine-in-undivided-cells-crystallisation-and-drying-6250-kg-h",
+      "expression": "feed:PW / product:NACLO3P",
+      "family": "inorganic-chemicals",
+      "kpi": "naclo3-specific-water",
+      "per": "product:NACLO3P",
+      "reference": {
+        "basis": "unallocated",
+        "conditions": {
+          "region": "EU",
+          "technology": "electrolysis of NaCl brine in chlorate cells with crystallisation, European plants",
+          "year": 2004
+        },
+        "id": "bref-lvics-2007-naclo3-water",
+        "note": "0.4-2.7 m3 of demineralised water or condensate per t of sodium chlorate (taken as 1 t per m3).",
+        "range": [
+          0.4,
+          2.7
+        ],
+        "source": {
+          "accessed": "2026-11-19",
+          "citation": "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry",
+          "kind": "government",
+          "locator": "Section 7.13.3.1, Table 7.79",
+          "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"
+        }
+      },
+      "status": "inside",
+      "title": "Process water per kg of sodium chlorate",
+      "unit": "kg/kg",
+      "value": 0.544720196639
+    }
+  ],
+  "chemistry": {
+    "inputs": [
+      {
+        "chemical": "sodium-chloride",
+        "grade": null,
+        "inventory_key": "feed:SALT",
+        "note": "Salt (vacuum or rock salt) as NaCl, 0.550 kg/kg crystal product (BREF: 0.550-0.580 per kg chlorate)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "water",
+        "grade": null,
+        "inventory_key": "feed:PW",
+        "note": "Demineralised process water, 0.545 kg/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-hydroxide",
+        "grade": null,
+        "inventory_key": "consumable:sodium-hydroxide",
+        "note": "Caustic soda 50 wt% (chlor-alkali-1) for pH control and alkalising, 45 g/kg (BREF Table 7.81 middle)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-chloride",
+        "grade": null,
+        "inventory_key": "consumable:hydrochloric-acid",
+        "note": "Hydrochloric acid 33 wt% (hydrogen-chloride-1) for pH adjustment, 68 g/kg (BREF Table 7.81 middle)",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "sodium-carbonate",
+        "grade": null,
+        "inventory_key": "consumable:sodium-carbonate",
+        "note": "Soda ash (soda-ash-1) for the brine treatment, 1.0 g/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "hydrogen-peroxide",
+        "grade": null,
+        "inventory_key": "consumable:hydrogen-peroxide",
+        "note": "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1) to reduce hypochlorite, 4 g/kg",
+        "role": "feedstock"
+      },
+      {
+        "chemical": "nitrogen",
+        "grade": null,
+        "inventory_key": "consumable:nitrogen",
+        "note": "Nitrogen (asu-1) for purging, 3.2 g/kg",
+        "role": "feedstock"
+      }
+    ],
+    "outputs": [
+      {
+        "chemical": "sodium-chlorate",
+        "grade": null,
+        "inventory_key": "product:NACLO3P",
+        "note": "Sodium chlorate crystal, dried (modelled 99.6 wt% NaClO3, 0.28 wt% NaCl), to storage",
+        "role": "main-product"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "product:H2P",
+        "note": "Hydrogen used as fuel or feedstock, 69 % of the cell gas (40.9 g H2 per kg, with 14.7 g O2); mass allocation 3.9 % (DESIGN.md D-011)",
+        "role": "co-product"
+      },
+      {
+        "chemical": "hydrogen",
+        "grade": null,
+        "inventory_key": "product:H2V",
+        "note": "Hydrogen not used, vented, 18.4 g/kg (BREF: 9-28 g/kg)",
+        "role": "emission"
+      },
+      {
+        "chemical": "wastewater",
+        "grade": null,
+        "inventory_key": "product:PURGE",
+        "note": "Mother-liquor bleed to effluent treatment, 0.41 g/kg",
+        "role": "waste"
+      }
+    ],
+    "utilities": [
+      {
+        "chemical": "electricity",
+        "grade": null,
+        "inventory_key": "feed:POWER",
+        "note": "5.196 kWh/kg: rectifiers 4.90 (cells 4.75 DC) and auxiliaries 0.30 (BREF: 5.0-6.0 kWh/kg)",
+        "role": "utility"
+      },
+      {
+        "chemical": "steam",
+        "grade": null,
+        "inventory_key": "feed:LPS",
+        "note": "LP steam 450 kPa(a) for the dryer's air heater, 0.034 kWh/kg (counted as heat); the crystallizer runs on the cells' heat",
+        "role": "utility"
+      },
+      {
+        "chemical": "cooling-water",
+        "grade": null,
+        "inventory_key": "product:CW",
+        "note": "2.42 kWh/kg removed: the cells' heat not recovered, the crystallizer condenser, the rectifier losses",
+        "role": "utility"
+      }
+    ]
+  },
+  "description": "Solid salt is dissolved in the recycled mother liquor and the crystallizer's condensate and\njoins the circulating electrolyte (about 121 g/L NaCl and 565 g/L NaClO3, 98 m3 per t of\nchlorate through the cells). 400 undivided cells with titanium anodes and steel cathodes run at\n70 C, 2.5 kA/m2 and 3.0 V with a current efficiency of 0.95 and 3-5 g/L sodium dichromate:\nchlorine formed at the anode hydrolyses to hypochlorous acid and hypochlorite, which\ndisproportionate to chlorate in the reaction tanks (about 650 m3, sized from the third-order\nrate of Spasojevic et al. 2018 at pH 6.4); hydrogen forms at the cathode, with 2.2 mol% oxygen\nfrom the efficiency loss. Overall NaCl + 3 H2O -> NaClO3 + 3 H2. A 12 % side stream goes to a\nvacuum crystallizer at 323 K, heated by the cells' heat through a hot-water loop: 15 % of its\nwater evaporates and 15 % of its chlorate crystallises; the crystal is centrifuged and dried in\na fluidised bed; the condensate dissolves the next salt. 69 % of the hydrogen goes to users,\nthe rest is vented.\n\ncheme process propagate solves the whole flowsheet: the cells and tanks as conversion reactors,\ncore's crystallizer, centrifuge and dryer, the recycle torn at the cell feed and two design\nspecifications (the salt for 6250 kg/h of crystal, the water for 565 g/L of chlorate). The\ncells' power and heat are core's Faraday balance (cheme process cell): 4771 DC kWh per t of\nchlorate formed, 48 % of it heat, 59.5 kg of hydrogen per t; each checks against the BREF\nLVIC-S 2007. The crystallizer's yield is ASSUMED (no open solubility data of NaClO3 in the\nchloride liquor were read). See DESIGN.md for every assumption.\n",
+  "design_basis": {
+    "assumptions": [
+      "Route: electrolysis of NaCl brine in undivided cells with dichromate as the BREF LVIC-S 2007, section 7.13, and US 5 419 818 A describe it (D-001).",
+      "Cells at 70 C, 2.5 kA/m2, 3.0 V (ASSUMED inside the BREF's 2.6-3.6 V and 1.0-3.0 kA/m2), current efficiency 0.95 (BREF), 4.5 % of the current to oxygen (ASSUMED, 2.2 mol% O2 in the hydrogen) (D-006).",
+      "Liquor 565 g/L NaClO3 (US 5 419 818 A) at an ASSUMED density of 1.40 kg/L; NaCl follows from the per-pass conversion at about 121 g/L (D-005).",
+      "Crystallizer: 15 % of the side stream's water evaporated and the same share of its chlorate crystallised (ASSUMED, no open solubility data, L-5) (D-008).",
+      "Small auxiliaries (HCl, NaOH, dichromate, soda ash, H2O2, N2) at the middle of the BREF's ranges, as LCA consumables (D-010).",
+      "All flows are concept estimates; accuracy +/-30 % not demonstrated."
+    ],
+    "source": "process/design-basis.yaml"
+  },
+  "engineering": {
+    "description": "Sodium chlorate by electrolysis of purified brine in undivided cells with dichromate, reaction tanks, vacuum crystallisation, centrifuging and drying, hydrogen a co-product; a continuous plant, concept stage (issue ChemE-as-Code/process-library#512)",
+    "name": "Sodium chlorate",
+    "requires": "cheme-as-code>=1.12",
+    "stage": "concept",
+    "stages": [
+      {
+        "id": "concept",
+        "title": "Concept and feasibility"
+      },
+      {
+        "id": "basic",
+        "title": "Basic engineering"
+      },
+      {
+        "id": "detail",
+        "title": "Detail engineering"
+      }
+    ],
+    "tool": "plantcode"
+  },
+  "estimate_count": 0,
+  "estimated": false,
+  "facets": {
+    "feedstock_basis": [
+      "mineral",
+      "water",
+      "electricity"
+    ],
+    "product_classes": [
+      "chemicals"
+    ],
+    "region": "generic",
+    "unit_operations": [
+      "electrolysis",
+      "reaction",
+      "crystallization",
+      "drying"
+    ]
+  },
+  "families": [
+    "inorganic-chemicals",
+    "electrolysis"
+  ],
+  "gap_count": 0,
+  "gates": null,
+  "id": "sodium-chlorate-1",
+  "issues": null,
+  "keywords": [
+    "sodium chlorate",
+    "NaClO3",
+    "chlorate cell",
+    "undivided cell",
+    "electrolysis",
+    "brine",
+    "sodium chloride",
+    "sodium dichromate",
+    "hypochlorite",
+    "hypochlorous acid",
+    "disproportionation",
+    "reaction tank",
+    "crystallisation",
+    "vacuum crystallizer",
+    "centrifuge",
+    "fluidised-bed dryer",
+    "hydrogen",
+    "chlorine dioxide",
+    "pulp bleaching"
+  ],
+  "lca": {
+    "allocation": "shares",
+    "backend": "factors",
+    "boundary": "cradle-to-gate",
+    "categories": [
+      {
+        "id": "climate-change",
+        "method": "GWP100",
+        "title": "Climate change",
+        "unit": "kg CO2-eq"
+      }
+    ],
+    "contributions": [],
+    "data_sources": [],
+    "factors_status": "none",
+    "functional_unit": {
+      "amount": 1,
+      "chemical": "sodium-chlorate",
+      "grade": null,
+      "label": "1 kg sodium chlorate",
+      "product": "NACLO3P",
+      "product_name": "Sodium chlorate",
+      "product_title": "Sodium chlorate crystal (dried) to storage",
+      "unit": "kg"
+    },
+    "goal": "Preliminary gate-to-gate life cycle inventory of sodium chlorate made by electrolysis of salt brine in undivided cells with dichromate, crystallised and dried, at the concept stage: which raw materials, electricity, utilities and emissions the plant exchanges per kg of crystal, as the foreground for a later cradle-to-gate study (and for the chlorine dioxide feed that kraft-pulp-1 records as a gap). Electricity dominates (about 5.2 kWh per kg).",
+    "inventory": [
+      {
+        "direction": "input",
+        "key": "feed:SALT",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.52832,
+        "title": "Salt (vacuum or rock salt, as NaCl)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:PW",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.523313,
+        "title": "Process water (demineralised)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "feed:POWER",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 4.99137,
+        "title": "Electric power (AC, grid)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "input",
+        "key": "feed:LPS",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0330625,
+        "title": "LP steam 450 kPa(a) (dryer air heater; condensate returned)",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "product:NACLO3P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 1.0,
+        "title": "Sodium chlorate crystal (dried) to storage",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:H2P",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0555968,
+        "title": "Hydrogen (scrubbed) to users as fuel or feedstock",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:H2V",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0239967,
+        "title": "Hydrogen not used to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:PURGE",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.000395894,
+        "title": "Mother-liquor bleed to effluent treatment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:DRYV",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0131267,
+        "title": "Dryer exhaust vapour (with the dryer air) to atmosphere",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "product:CW",
+        "kind": "energy",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 2.32534,
+        "title": "Cooling water return",
+        "unit": "kWh"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0176588,
+        "title": "H2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:H2O",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0131267,
+        "title": "H2O to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NaCl",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NaCl to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NaClO3",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NaClO3 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NaClO3_s",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NaClO3_s to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:NaOCl",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.0,
+        "title": "NaOCl to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "output",
+        "key": "emission:O2",
+        "kind": "emission",
+        "phase": "operation",
+        "provenance": "calculated",
+        "quantity": 0.00633783,
+        "title": "O2 to the environment",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:sodium-hydroxide",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0432318,
+        "title": "Caustic soda 50 wt% for pH control, alkalising the crystallizer feed, brine treatment and the scrubbers",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:hydrochloric-acid",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.0655027,
+        "title": "Hydrochloric acid 33 wt% for pH adjustment of the cell liquor and the cells' acid wash",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:sodium-carbonate",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.000979918,
+        "title": "Soda ash for the brine treatment (calcium precipitated as carbonate)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:sodium-dichromate",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 7.68474e-05,
+        "title": "Sodium dichromate make-up (buffer and cathode film in the liquor)",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:hydrogen-peroxide",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00384282,
+        "title": "Hydrogen peroxide 50 wt% to reduce the liquor's hypochlorite before crystallisation",
+        "unit": "kg"
+      },
+      {
+        "direction": "input",
+        "key": "consumable:nitrogen",
+        "kind": "material",
+        "phase": "operation",
+        "provenance": "assumed",
+        "quantity": 0.00307426,
+        "title": "Nitrogen for purging the cell gas and hydrogen systems (safety)",
+        "unit": "kg"
+      }
+    ],
+    "no_total": {
+      "baseline": {
+        "climate-change": {
+          "gaps": 16,
+          "reason": "every-contribution-a-gap"
+        }
+      }
+    },
+    "not_computed": [
+      "climate-change"
+    ],
+    "pcf": [],
+    "publishable": true,
+    "result": {
+      "classification": "partial",
+      "gaps": 16,
+      "label": "partial screening carbon footprint",
+      "publication": "public"
+    },
+    "sources": [
+      "lca/README.md",
+      "lca/dataset.yaml",
+      "lca/factors.yaml",
+      "lca/gaps.csv",
+      "lca/inventory.csv",
+      "lca/lca.yaml",
+      "lca/mappings.yaml",
+      "lca/results.csv",
+      "lca/results.md"
+    ],
+    "totals": {
+      "baseline": {}
+    },
+    "withheld_reason": null
+  },
+  "lci_estimates": [],
+  "lci_gaps": [],
+  "maintainers": [
+    {
+      "name": "Artur Schweidtmann"
+    }
+  ],
+  "maturity": "concept",
+  "preliminary": false,
+  "provenance": {
+    "library_commit": "45a0ffee20da1b4f3f44e100124c8ece8dfa4060",
+    "previews": null,
+    "previews_stale": false,
+    "source_commit": "c772d6edbf0cf447f6ee20e3ee979363f83b7003"
+  },
+  "publication": {
+    "license": "CC-BY-4.0",
+    "status": "public"
+  },
+  "references": [
+    {
+      "title": "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), section 7.13 Sodium chlorate: process description, Tables 7.78-7.81 (sites, consumptions and emissions per t, electrical energy, auxiliaries), 7.13.4.1 (cell voltage 2.75-3.6 V, current efficiency 95 %, 2-2.5 % O2 in H2, dichromate 3-5 g/L)",
+      "url": "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"
+    },
+    {
+      "title": "Eka Nobel AB (1995) Process for the production of alkali metal chlorate. US Patent 5,419,818 A: electrolyte 100-140 g/L NaCl and 500-650 g/L NaClO3 (preferably 110-125 and 550-580), cells at 60-80 C, 75-200 m3 of electrolyte through the cells per t, crystallisation by evaporation with mother-liquor recycle",
+      "url": "https://patents.google.com/patent/US5419818A/en"
+    },
+    {
+      "doi": "10.1149/2.0291802jes",
+      "title": "Spasojevic, M.; Markovic, D.; Trisovic, T.; Spasojevic, M. (2018) Mathematical model of the catalytic effect of chromium(VI) on hypochlorite disproportionation in chlorate electrolysis. J. Electrochem. Soc. 165, E8-E19 (peer-reviewed version, CC BY-NC-ND 4.0; facts only): third-order disproportionation, k1 7.19 mol-2 dm6 s-1 at 70 C, maximum rate at pH 6.1-6.5, current efficiency 94-96 %"
+    },
+    {
+      "title": "Bell, C.; Bell, I.; et al.: chemicals 1.5.2 and thermo 0.6.1 Python packages (formation enthalpies of NaCl(s), NaClO3(s) from the CRC tables and H2O(l) from ATcT; heat of vaporisation of water, HEOS_FIT; single values, ADR 0037)",
+      "url": "https://github.com/CalebBell/chemicals"
+    },
+    {
+      "title": "PubChem CID 516902 (sodium chlorate), CID 25408 (sodium dichromate); ChEBI 65242, 39483 (identity)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  ],
+  "repository": {
+    "access": "public",
+    "path": "processes/sodium-chlorate-1",
+    "url": "https://github.com/ChemE-as-Code/process-library"
+  },
+  "representations": [
+    {
+      "id": "BFD",
+      "kind": "bfd",
+      "source": "process/BFD.xml",
+      "status": "not-generated",
+      "title": "Block flow diagram"
+    },
+    {
+      "id": "PFD",
+      "kind": "pfd",
+      "source": "process/PFD.xml",
+      "status": "not-generated",
+      "title": "Process flow diagram"
+    },
+    {
+      "id": "process-model",
+      "kind": "process-model",
+      "source": "process/flowsheet.yaml",
+      "status": "viewer",
+      "title": "Flowsheet and stream table"
+    },
+    {
+      "id": "equipment-list",
+      "kind": "equipment-list",
+      "source": "equipment/equipment-list.yaml",
+      "status": "viewer",
+      "title": "Equipment list"
+    },
+    {
+      "id": "lca",
+      "kind": "lca",
+      "source": "lca/lca.yaml",
+      "status": "viewer",
+      "title": "Life cycle assessment"
+    }
+  ],
+  "summary": "Sodium chlorate crystal from salt, water and electricity: brine electrolysed in undivided cells with dichromate, the active chlorine turned into chlorate in reaction tanks, a side stream crystallised under vacuum with the cells' heat, centrifuged and dried, the mother liquor recycled; hydrogen a co-product. Concept stage, 4.9 MWh per t at the rectifiers, preliminary gate-to-gate LCI.",
+  "title": "Sodium chlorate by electrolysis of brine in undivided cells, crystallisation and drying (50 000 t/a, concept)",
+  "validation": {
+    "notes": "Concept PFD with closed mass, component and element balances (cheme validate, cheme process streams: 4 blocks and 14 steps within tolerance; the loop converged at the tear S6 with the design specifications rate and liquor). The cells are a conversion of the chloride to active chlorine per pass (HYPO) and the reaction tanks its conversion to chlorate (CHEM) and, for the cell's oxygen, to oxygen (OXY); the conversions are set so that the extents equal core's Faraday balance of process/cells.yaml (the step lists HYPO, the cell the overall CHLORATE: a core limit, its cell-flowsheet warning accepted, DESIGN.md L-7). Power 30.19 MW DC, heat 14.61 MW, 4771 kWh/t (cheme process cell) against 4700-5200 AC kWh/t in the BREF with an ASSUMED rectifier efficiency of 0.97; hydrogen 59.5 kg/t (BREF: 60); heat 48 % of the power (BREF: about 50 %). The crystallizer is core's model on an imposed, ASSUMED yield and evaporation; its duty (3.44 MW) comes from the cells' heat; the dryer is core's model with ASSUMED parameters. The reaction tanks are sized by hand from the open rate constant (D-007). Heats of solution and dilution are left out (no electrolyte package). Preliminary gate-to-gate LCI with the BREF's auxiliary chemicals as consumables, mass allocation to the hydrogen used; the salt, water, steam and the consumables linked to library producers or shared entries, electricity (in cheme assess lca; the Atlas build links it to the shared grid entry) and dichromate gaps. cheme maturity reaches no level; the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.12.0.",
+    "status": "unreviewed"
+  },
+  "viewer": null
+}
