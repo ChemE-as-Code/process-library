@@ -7,6 +7,8 @@ Fast and without core: the flowsheet's streams (propagated by core) are read as 
   nitrogen balance alone, agree with the feeds of the converged flowsheet;
 - every component and element closes over the plant, the recycles are consistent;
 - the reactor's steam (core) agrees with the formation enthalpies within the 1 % DESIGN.md states;
+- the oxidiser's recovered heat and casing loss add up to what its gas gives up, and only the
+  recovered part is credited against the bought steam;
 - the feed is above the upper flammability limit, and the stated Le Chatelier limits hold;
 - no steam leaves the plant, so the LCI allocates nothing, and lca/README.md says so;
 - the figures of DESIGN.md and README.md are those of the flowsheet; links, registry, coverage,
@@ -189,6 +191,43 @@ def test_reactor_steam_agrees_with_the_formation_enthalpies(states, balance):
     text = "DESIGN.md"
     _stated(q4["value"], text, r"and (\d+) kW leaves as steam")
     _stated(info["reaction heat at 298.15 K kW"], text, r"the reactor (\d+) kW with its burning")
+
+
+def test_the_oxidiser_heat_balance_closes_with_its_loss(sheet, states, kmol, comps, balance):
+    """Recomputed here from the streams: combustion + gas in - gas out = steam + casing loss."""
+    t0 = 298.15
+
+    def sensible(sid):  # kW above 298.15 K, ideal gas
+        t = states[sid]["temperature"]["value"]
+        return sum(n * 8.314462618 * c * (t ** (i + 1) - t0 ** (i + 1)) / (i + 1)
+                   for k, n in kmol[sid].items()
+                   for i, c in enumerate(comps[k]["ideal_gas"]["cp_R"])) / 3600
+
+    released = sum((kmol["S31"][k] - kmol["S32"][k]) * comps[k]["ideal_gas"]["dHf_298"] for k in comps) / 3600
+    given_up = released + sensible("S31") - sensible("S32")
+    duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("kind") == "energy"}
+    assert duty["Q15"] == pytest.approx(0.03 * released, abs=0.1)
+    assert duty["Q6"] + duty["Q15"] == pytest.approx(given_up, abs=1.0)
+    # the loss is no steam: tight enough to fail if it were counted (24 kW)
+    assert duty["Q6"] == pytest.approx(given_up - 0.03 * released, abs=1.0)
+    ends = {s["id"]: (s["from"], s["to"]) for s in sheet["streams"]}
+    assert ends["Q15"] == ("R401.loss", "AMBIENT.r401")
+    # the stripper: own steam and bought steam make up its duty, the loss does not
+    stripper = balance.calculate()[1]["stripper duty kW"]
+    assert duty["Q4"] + duty["Q5"] + duty["Q6"] + duty["Q7"] == pytest.approx(stripper, abs=0.5)
+    into = {i for i, (_, to) in ends.items() if to.startswith("A301.") and i.startswith("Q")}
+    assert into == {"Q3", "Q4", "Q5", "Q6", "Q7"}  # Q3 is power
+    # and the bought steam of the inventory is that of the flowsheet
+    with (PROCESS / "lca/inventory.csv").open(encoding="utf-8") as f:
+        inventory = {row["key"]: float(row["quantity"]) for row in csv.DictReader(f)}
+    bought = sum(duty[q] for q in ("Q7", "Q8", "Q9", "Q10")) / states["S15"]["flow"]["value"]
+    assert inventory["feed:MPS"] == pytest.approx(bought, rel=1e-4)
+    text = "DESIGN.md"
+    _stated(released, text, r"burning releases (\d+) kW")
+    _stated(given_up, text, r"gives up (\d+) kW")
+    _stated(duty["Q15"], text, r"3 % loss, (\d+) kW through")
+    _stated(duty["Q6"], text, r"so (\d+) kW raises steam")
+    _stated(duty["Q7"], text, r"D-201 \| (\d+) /")
 
 
 def test_the_feed_is_above_its_flammable_range(balance):

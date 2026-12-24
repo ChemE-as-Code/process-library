@@ -25,7 +25,7 @@ Headline numbers and their caveats:
   run from 65 to 93 %.
 - The reactor gives 2556 kW to steam (cheme, ideal gas; recalculated by `scripts/balance.py`).
 - Stripping the ammonia is the largest energy use, 10.4 MW. It takes all steam the plant raises
-  and 5.23 kWh per kg of bought steam in total with the other users. **None is exported.** The
+  and 5.25 kWh per kg of bought steam in total with the other users. **None is exported.** The
   figure rests on ASSUMED boil-up and solution data (D-006); a loop on oxygen without nitrogen
   would avoid most of it and is the first alternative to compare (D-001).
 - Fossil CO2 0.54 kg/kg; NO 3.75 g/kg and HCN 0.05 g/kg are estimates (D-008).

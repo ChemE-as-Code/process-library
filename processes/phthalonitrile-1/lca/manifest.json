@@ -7,12 +7,12 @@
   "inputs": {
     "process.yaml": "sha256:4b6736cf6455690ff92197c1bb55c4d57a0acec1993cdad671a6b87ccf03e34c",
     "process/materials.yaml": "sha256:eaf82457b19fe77e1f5214e292dcaec221c4397057d3df7bb2ff7f1b7d1b5e89",
-    "process/flowsheet.yaml": "sha256:58e2ae4bc1ce71f9229ae703129879aa828464d7cba114666ca7b2d77e70aa11",
-    "lca/lca.yaml": "sha256:39647ee2cbb407b0774f6beb2637e6baa264f08b0cb24eaef99dba78d256711f",
+    "process/flowsheet.yaml": "sha256:da3e5a44b4cce58cb9e6d83df38d90d3dfe1b97f48ad4df59137b4aa71120ee4",
+    "lca/lca.yaml": "sha256:a413788c5aac5965c96ef94d67cd8046dbfd54613ad9971737d6cb9ea4a74fb8",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
   },
   "results": "sha256:7a5995d0c15623b3953787731b14631c9d26fa68239bcb8b22dea6db3bdbcbd5",
-  "mapping": "sha256:7fc7dac82ca969f2180596cadee094507f5f7e67f1590675bcb88b7a5963f04e",
+  "mapping": "sha256:421e2a7f09046c6058dfac229560484540a656cec4602a3ebd1eaba73745a707",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -58,6 +58,7 @@
       "product:WW": "gap",
       "product:STACK": "none",
       "product:CW": "gap",
+      "product:AMBIENT": "none",
       "emission:AR": "none",
       "emission:CH4": "PUBLISHED",
       "emission:CO": "none",
@@ -180,17 +181,20 @@
       "unit": "kWh",
       "inputs": {
         "electricity": 384.5,
-        "steam": 6541.8,
+        "steam": 6565.7,
         "heat rejected": 13028.2
       },
       "outputs": {},
       "closure": 0.0,
-      "unclassified": [],
+      "unclassified": [
+        "product:AMBIENT"
+      ],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
       "feed:MPS": "energy: in the energy closure",
       "feed:POWER": "energy: in the energy closure",
+      "product:AMBIENT": "energy: in the energy closure",
       "product:CW": "energy: in the energy closure",
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },

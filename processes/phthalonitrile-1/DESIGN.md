@@ -150,7 +150,10 @@ leaves to the oxidiser.
 Tail gas (87 wt% nitrogen) with ammonia, HCN, CO and o-tolunitrile, plus 0.034 kg natural gas and
 0.92 kg air per kg o-xylene. Preheated by a recuperator to 823 K (ASSUMED) the firebox reaches
 about 1116 K with 2.8 vol% oxygen (scripts/balance.py, 3 % loss ASSUMED). 99 % destruction and 10 %
-of the fuel nitrogen to NO, ASSUMED. Emissions, all **estimated cut flows, not measurements**: NO
+of the fuel nitrogen to NO, ASSUMED.
+Heat balance: burning releases 798 kW at 298 K; the gas, from 302 K in to 453 K at the stack, gives
+up 447 kW. The 3 % loss, 24 kW through the casing (Q15, to the ambient air), comes off that, so
+423 kW raises steam (Q6). Core computes Q6 net of Q15; the test closes the balance. Emissions, all **estimated cut flows, not measurements**: NO
 3.75 g, HCN 0.05 g, ammonia 0.18 g, CO 0.13 g per kg product. Almost all NO comes from the 0.5 %
 ammonia slip of D-006; a denitrification unit is likely needed (open input). Thermal NOx is
 excluded (lca.yaml).
@@ -158,14 +161,15 @@ excluded (lca.yaml).
 ## D-009 Energy (2026-12-24)
 | kW | |
 |---|---|
-| steam raised at 1000 kPa(a): R-101 / E-101 / H-401 | 2556 / 1515 / 447 |
+| steam raised at 1000 kPa(a): R-101 / E-101 / H-401 | 2556 / 1515 / 423 |
 | used in C-302 | 10405 |
-| steam bought: C-302 / E-102 / E-103 / D-201 | 5887 / 224 / 148 / 283 |
+| lost through the casing of H-401, not recovered | 24 |
+| steam bought: C-302 / E-102 / E-103 / D-201 | 5911 / 224 / 148 / 283 |
 | cooling water: quench / ammonia recovery / tail gas and chiller | 653 / 11745 / 630 |
 | power: K-101 / chiller / pumps, filter, dryer (lump, ASSUMED) | 184 / 51 / 150 |
 
-- **No steam is exported.** All 4519 kW the plant raises is used in the stripper, 43 % of its
-  need; 5.23 kWh of steam per kg product is bought.
+- **No steam is exported.** All 4495 kW the plant raises is used in the stripper, 43 % of its
+  need; 5.25 kWh of steam per kg product is bought.
 - Bought steam is a consequence of the air route (D-001). With an ammonia gas loop most of it
   would go. It is an estimate from D-006's ASSUMED figures, not a plant's consumption.
 - Steam at 1000 kPa(a) (453 K) ASSUMED, one level: E-102 sets it.
@@ -177,7 +181,7 @@ modelling nodes. Design pressures and temperatures are operating values plus mar
 
 ## D-011 Preliminary gate-to-gate LCI (2026-12-24)
 `lca/lca.yaml`, written by `cheme assess lca --write`. Per kg of product: o-xylene 0.962 kg,
-ammonia 0.366 kg, natural gas 0.033 kg, steam 5.23 kWh, electricity 0.31 kWh, cooling 10.42 kWh,
+ammonia 0.366 kg, natural gas 0.033 kg, steam 5.25 kWh, electricity 0.31 kWh, cooling 10.42 kWh,
 wastewater 1.06 kg, fossil CO2 0.544 kg (0.418 from the reactor, 0.126 from the oxidiser).
 - **One product, no co-product, no exported steam: no allocation** (library ADR 0056 and 0070;
   stated in lca/README.md). The o-tolunitrile returns inside the boundary.
@@ -200,7 +204,7 @@ wastewater 1.06 kg, fossil CO2 0.544 kg (0.418 from the reactor, 0.126 from the 
 | recycles S14 (filtrate), S19 (ammonia), S25 (organics), S27 (water) | `tears:` | calculated (cheme) |
 | R101, R401 outlets, Q4, Q6 | conversion steps, ideal gas | calculated (cheme) |
 | separators | `recovery:` (sourced or ASSUMED splits) | calculated (cheme) |
-| Q1, Q2, Q5, Q7 to Q14; S2, S7, S8, S27, S31 temperatures | scripts/balance.py | assumed (script) |
+| Q1, Q2, Q5, Q7 to Q15; S2, S7, S8, S27, S31 temperatures | scripts/balance.py | assumed (script) |
 | Q3 | ASSUMED lump | assumed |
 
 ## Core limits hit

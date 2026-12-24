@@ -194,7 +194,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam bought
   type: input
-  amount: 6541.8
+  amount: 6565.7
   unit: kWh
   link:
     source: 'flowsheet energy streams Q7 to Q10: the ammonia stripper beyond the plant''s own steam, the
@@ -338,6 +338,20 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: product:AMBIENT
+  title: Heat lost from the thermal oxidiser's casing to the ambient air
+  type: output
+  amount: 23.9
+  unit: kWh
+  free: true
+  streams:
+  - Q15
+  source: 'the oxidiser''s casing loss Q15, 3 % of the heat it releases, ASSUMED (D-008): warm air leaves
+    without a burden and is no emission of any category used here'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 - key: emission:AR
   title: AR to the environment
   type: emission
@@ -730,8 +744,8 @@ provenance:
   plant: Phthalonitrile (o-xylene ammoxidation), 1250 kg/h
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:f71815d3fa9dc8b5d842d855260a49505742452d2b89b75ea9fac326dd361579
-    lca/lca.yaml: sha256:39647ee2cbb407b0774f6beb2637e6baa264f08b0cb24eaef99dba78d256711f
+    equipment/equipment-list.yaml: sha256:bf8221ce903d1e773853fb1663b7f0b9a17407f05de8925ae824635eec78b7ad
+    lca/lca.yaml: sha256:a413788c5aac5965c96ef94d67cd8046dbfd54613ad9971737d6cb9ea4a74fb8
     process.yaml: sha256:4b6736cf6455690ff92197c1bb55c4d57a0acec1993cdad671a6b87ccf03e34c
-    process/flowsheet.yaml: sha256:58e2ae4bc1ce71f9229ae703129879aa828464d7cba114666ca7b2d77e70aa11
+    process/flowsheet.yaml: sha256:da3e5a44b4cce58cb9e6d83df38d90d3dfe1b97f48ad4df59137b4aa71120ee4
     process/materials.yaml: sha256:eaf82457b19fe77e1f5214e292dcaec221c4397057d3df7bb2ff7f1b7d1b5e89

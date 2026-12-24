@@ -8,12 +8,14 @@ data of process/materials.yaml, and gives:
 - the electric power of K-101 (Q1) and of the off-gas chiller (Q2);
 - the effluent cooler E-101 (Q5), the vaporisers (Q8, Q9), the dryer (Q10), the cold recovered
   from the tail gas (Q14) and the cooling water (Q11 to Q13);
+- the casing loss of the oxidiser (Q15), a share of the heat it releases, which raises no steam;
 - the bought steam of the ammonia stripper (Q7): its duty less the steam that the reactor (Q4),
   E-101 (Q5) and the oxidiser (Q6) raise.
 
-Q4 and Q6 are core's (`cheme process propagate`, conversion duty); the script reads them.
+Q4 and Q6 are core's (`cheme process propagate`, conversion duty; Q6 net of Q15); the script reads
+them, so after a change of Q15 propagate runs again before Q7 is taken.
 Printed only: the reaction heat of R-101 recalculated from the formation enthalpies, the firebox
-temperature of the oxidiser and the oxygen in its flue gas, the water partial pressures behind the
+temperature of the oxidiser, its heat balance and the oxygen in its flue gas, the water partial pressures behind the
 recovery splits, and the feed gas against the flammability limits.
 
 With BALANCE_OUTPUT set, writes the values the flowsheet cites from this script (balance-output
@@ -43,7 +45,7 @@ LOADING = 1.07  # kmol ammonia per m3 of solution, rich less lean (US 4 287 162,
 RHO_SOL, CP_SOL = 1350.0, 3.0  # kg/m3, kJ/(kg K), concentrated phosphate solution
 APPROACH = 10.0  # K, lean/rich exchanger
 T_PREHEAT = 823.15  # K, tail gas behind the oxidiser's recuperator
-OXIDISER_LOSS = 0.03  # of the heat released
+OXIDISER_LOSS = 0.03  # of the heat released, lost through the casing of H-401 (Q15)
 CP_SOLID = 1.3  # kJ/(kg K), phthalonitrile crystals
 
 # --- sourced data (source register, DESIGN.md)
@@ -201,11 +203,16 @@ def calculate():
     out["S31"] = {"temperature": t31}
     released = sum((n["S31"].get(k, 0.0) - n["S32"].get(k, 0.0)) * comps[k]["ideal_gas"]["dHf_298"]
                    for k in comps) / 3600.0
+    loss = OXIDISER_LOSS * released
+    out["Q15"] = {"duty": loss}
     info["firebox K"] = bisect(lambda x: gas(n["S32"], comps, T0, x) - gas(n["S31"], comps, T0, T_PREHEAT)
-                               - released * (1 - OXIDISER_LOSS), 700.0, 2500.0)
+                               - (released - loss), 700.0, 2500.0)
     info["heat released in the oxidiser kW"] = released
     info["flue O2 vol%"] = 100 * n["S32"]["O2"] / sum(n["S32"].values())
-    info["Q6 from formation enthalpies kW"] = released + gas(n["S31"], comps, T0, t31) - gas(n["S32"], comps, T0, t["S32"])
+    given_up = released + gas(n["S31"], comps, T0, t31) - gas(n["S32"], comps, T0, t["S32"])
+    info["heat given up by the oxidiser's gas kW (Q6 + Q15)"] = given_up
+    info["Q6 from formation enthalpies kW"] = given_up - loss
+    info["Q6 of the flowsheet kW"] = own["Q6"]
 
     # cross-checks
     reaction = sum((n["S8"].get(k, 0.0) - n["S9"].get(k, 0.0)) * comps[k]["ideal_gas"]["dHf_298"] for k in comps) / 3600.0
