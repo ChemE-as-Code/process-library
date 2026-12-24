@@ -1351,6 +1351,14 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  cpo-acid:
+    title: Adipic acid per t of distilled cyclopentanone
+    unit: kg/t
+    no_open_reference: No independent industrial melt consumption found in the laboratory preparation or fluid-bed patent reviewed for issue 1491 (2026-12-24).
+  cpo-power:
+    title: Electricity per t of distilled cyclopentanone
+    unit: kWh/t
+    no_open_reference: No comparable electrically heated melt train in the references reviewed for issue 1491 (2026-12-24).
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1827,3 +1835,9 @@ datasets:
           node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
           CC BY 4.0) gives 54 kWh/t, inside the range.
 
+  - process: cyclopentanone-1
+    dataset: cyclopentanone-by-melt-ketonisation-of-adipic-acid
+    conditions: {technology: "Melt ketonisation and electric heat", basis: "ASSUMED 90% yield and decanter split, DESIGN.md D-01 to D-03"}
+    kpis:
+      cpo-acid: {expression: feed:ACID / product:PROD, per: product:PROD}
+      cpo-power: {expression: feed:POWER / product:PROD, per: product:PROD}
