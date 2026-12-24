@@ -313,7 +313,7 @@ producer, and add a coking coal entry.
 - New slugs `coke-oven-gas` and `crude-benzole`, without a composition.
 - `benchmarks/iron-steel.yaml`: dry coal, tar, benzole, electricity and direct CO2, all from Table 5.2.
   Tar, benzole and electricity are not independent of the model (D-004, D-008); dry coal is only partly so.
-- `coverage.yaml` rank 211, provisional.
+- `coverage.yaml` rank 214, provisional.
 
 ## D-015 Main items and a notional plot plan (2026-12-23)
 
