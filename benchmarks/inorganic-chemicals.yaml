@@ -546,6 +546,31 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
 
+  p2o5-specific-phosphorus:
+    title: White phosphorus consumption per kg of phosphorus pentoxide powder
+    unit: kg/kg
+    description: >-
+      White phosphorus fed to the burner per kg of powder collected, all of it on the powder; the
+      phosphorus that leaves in the scrubber acid is not credited.
+    references:
+      - id: us4219533-powder-yield
+        range: [0.464, 0.485]
+        basis: unallocated
+        conditions: {technology: "combustion in dry air or air enriched to about 40 vol% O2, condensation chamber with cooled walls", year: 1980}
+        source:
+          citation: "Hoechst AG (1980) US 4,219,533 A, Apparatus for the production of hexagonal phosphorus pentoxide: at least 90 % of the phosphorus collected as powder with air, more than 94 % with enriched air"
+          url: https://patents.google.com/patent/US4219533A/en
+          kind: other
+          accessed: "2026-12-24"
+        note: >-
+          Calculated from the patent's yields: the stoichiometric 0.4364 kg/kg over 0.94 and over
+          0.90. A patent, not plant statistics, and not an independent check: the dataset takes its
+          yield (91 %) from this patent's example (phosphorus-pentoxide-1 DESIGN.md D-006).
+  p2o5-specific-electricity:
+    title: Electricity per kg of phosphorus pentoxide powder
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity use per kg of phosphorus pentoxide found (searched 2026-12-24: Google Patents US 4,219,533 A, US 4,379,131 A, US 4,525,329 A and US 4,603,039 A read, which give the pressure of the air but no power; US EPA AP-42 section 8.9; web search for consumption per tonne, in English and Chinese). The dataset's value is the calculated power of its air compressor (ASSUMED 600 kPa(a) and efficiencies) and acid pump."
+
 datasets:
   - process: phosphorus-tribromide-1
     dataset: phosphorus-tribromide-by-semi-batch-bromination-of-white-phosphorus-in-a-pbr3-heel-1000-t-a
@@ -684,3 +709,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: phosphorus-pentoxide-1
+    dataset: phosphorus-pentoxide-by-combustion-of-white-phosphorus-in-dried-air-5-kt-a-concept
+    conditions: {technology: "white phosphorus burnt in dried air (2 % O2 in the burnt gas), condensation chamber with cooled walls, tail gas scrubbed with 85 wt% phosphoric acid", basis: "concept balance by scripts/balance.py on the example of US 4,219,533 A (phosphorus-pentoxide-1 DESIGN.md D-003 to D-007)"}
+    kpis:
+      p2o5-specific-phosphorus: {expression: feed:P4F / product:P2O5P, per: product:P2O5P, reference: us4219533-powder-yield}
+      p2o5-specific-electricity: {expression: feed:POWER / product:P2O5P, per: product:P2O5P}
