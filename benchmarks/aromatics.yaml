@@ -283,6 +283,14 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  biphenyl-benzene:
+    title: Fresh benzene per kg molten biphenyl
+    unit: kg/kg
+    no_open_reference: "US2702307A process description reviewed 2026-12-24 gives no matching plant consumption at this co-product split."
+  biphenyl-terphenyls:
+    title: Terphenyl cut per kg molten biphenyl
+    unit: kg/kg
+    no_open_reference: "US2702307A process description reviewed 2026-12-24 does not establish a saleable mixed cut yield at this boundary."
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
   # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
@@ -385,3 +393,9 @@ datasets:
     kpis:
       isobutylbenzene-toluene-consumption: {expression: feed:TOLF / product:IBBP, per: product:IBBP}
       isobutylbenzene-propylene-consumption: {expression: feed:PROPF / product:IBBP, per: product:IBBP}
+  - process: biphenyl-1
+    dataset: biphenyl-from-benzene
+    conditions: {technology: thermal benzene coupling, basis: conceptual design}
+    kpis:
+      biphenyl-benzene: {expression: feed:BZ / product:BP, per: product:BP}
+      biphenyl-terphenyls: {expression: product:TP / product:BP, per: product:BP}
