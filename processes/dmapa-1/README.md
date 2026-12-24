@@ -26,14 +26,14 @@ and curing agents, after the examples of US 9,079,823 B2:
 | acrylonitrile | 0.522 kg (stoichiometric 0.519) |
 | dimethylamine | 0.445 kg (0.441) |
 | hydrogen | 0.0409 kg (0.0395) |
-| MP and LP steam | 0.26 and 0.16 kWh |
-| cooling water, chilled water, electricity | 0.91, 0.016 and 0.021 kWh |
+| MP and LP steam | 0.27 and 0.16 kWh |
+| cooling water, chilled water, electricity | 0.93, 0.016 and 0.021 kWh |
 
 **What rests on what.** Flow rates, temperatures and pressures of the main steps come from the
 patent. The conversions, separator splits, hydrogen excess and reflux ratios are ASSUMED, set so
 that the streams repeat its examples; they are not predictions. Duties outside the reactors come from
 `scripts/balance.py` with estimated heat capacities. DWSIM confirms the addition section's flows but
-gives duties about a quarter higher, and it could not solve the DMAPA column (DESIGN.md D-011).
+gives duties 16 to 27 % higher, and it could not solve the DMAPA column (DESIGN.md D-011).
 
 **Not covered.** The Raney nickel consumption was not found in an open source and is a gap in the
 inventory. 1,3-Diaminopropane, 3-(diethylamino)propylamine and other analogues are out of scope.

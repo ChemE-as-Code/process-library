@@ -9,6 +9,9 @@ process.yaml and lca/ are checked against them:
 - the feeds are at or above the stoichiometric minimum, and the plant closes its mass and its C, H
   and N balances with every loss in a named stream;
 - the reaction heats follow from the formation enthalpies, and both reactors have a duty;
+- the gas leaving C-101's partial condenser is saturated and its reflux is the liquid in equilibrium
+  with it; the crude vapour S19 is all vapour at its temperature and pressure (vapour pressures of
+  process/materials.yaml); the duties Q3, Q2 and Q7 follow from both;
 - the refluxes of C-101 and C-301 are above the Underwood minimum of a binary estimate;
 - the LCI links the feeds to their library producers and states the catalyst as a gap;
 - the process is public with CC-BY-4.0, concept and unreviewed.
@@ -120,13 +123,51 @@ def _binary_minimum_reflux(z: float, xd: float, alpha: float, q: float) -> float
     return (xd - y) / (y - x)
 
 
+def _condensate(streams: dict, sid: str, psat_kpa: dict[str, float]) -> dict[str, float]:
+    """Raoult: mole fractions x = y P / psat of the liquid in equilibrium with a stream's vapour, with
+    the fits of materials.yaml and the pressures given here; their sum is 1 at the dew point."""
+    state = streams[sid]["state"]["design"]
+    t, p = state["temperature"]["value"], state["pressure"]["value"]
+    fits = {c["id"]: c["vapour_pressure"] for c in _load("process/materials.yaml")["components"]
+            if "vapour_pressure" in c}
+    psat = psat_kpa | {c: 100 * 10 ** (f["a"] - f["b"] / (t + f["c"])) for c, f in fits.items()}
+    vapour = {c: n for c, n in _kmol(streams, sid).items() if n > 0}
+    return {c: n / sum(vapour.values()) * p / psat[c] for c, n in vapour.items()}
+
+
+def test_partial_condenser_of_c101(streams: dict) -> None:
+    state = streams["S6"]["state"]["design"]
+    assert state["temperature"]["value"] == 313.15
+    liquid = _condensate(streams, "S6", {"DMA": 339.6, "AN": 27.2})  # thermo 0.6.1 at 313.15 K
+    assert sum(liquid.values()) == pytest.approx(1.0, abs=0.01)  # saturated gas
+    assert liquid["DMAPN"] == pytest.approx(0.847, abs=0.005)  # the gas itself holds 0.012
+    # latent heat alone of 0.5 mol of condensate per mol of gas (heats of D-008), then its cooling
+    reflux = 0.5 * sum(_kmol(streams, "S6").values()) / sum(liquid.values())
+    latent = reflux * (liquid["DMAPN"] * 48100 + liquid["DMA"] * 25280 + liquid["AN"] * 33250) / 3600
+    assert latent == pytest.approx(15.9, abs=0.3)
+    assert latent < _duty(streams, "Q3") < 1.6 * latent
+    assert _duty(streams, "Q3") == pytest.approx(23.3, abs=0.2)
+    assert _duty(streams, "Q2") == pytest.approx(156.6, abs=0.5)
+
+
+def test_crude_vapour_is_at_its_dew_point(streams: dict) -> None:
+    for sid in ("S19", "S20"):  # vapour and liquid leave the evaporator together
+        assert streams[sid]["state"]["design"]["temperature"]["value"] == 403.0
+    assert streams["S19"]["state"]["design"]["phase"]["value"] == "vapor"
+    # thermo 0.6.1 at 403 K; ammonia and the light amines hardly count
+    liquid = _condensate(streams, "S19", {"H2O": 269.1, "NH3": 10859.0, "DMA": 2868.0, "NPA": 976.0})
+    assert sum(liquid.values()) == pytest.approx(1.0, abs=0.005)
+    assert _duty(streams, "Q7") == pytest.approx(208.5, abs=0.3)
+
+
 def test_reflux_above_the_minimum(streams: dict) -> None:
     script = (PROCESS / "scripts/balance.py").read_text(encoding="utf-8")
     design = {c: float(re.search(rf"^REFLUX_{c} = ([0-9.]+)", script, re.M)[1]) for c in ("C101", "C301")}
     feed, top = _kmol(streams, "S19"), _kmol(streams, "S24")
     minimum = _binary_minimum_reflux(feed["H2O"] / (feed["H2O"] + feed["DMAPA"]),
-                                     top["H2O"] / (top["H2O"] + top["DMAPA"]), 3.04, 0.0)
-    assert minimum == pytest.approx(6.8, abs=0.1)
+                                     top["H2O"] / (top["H2O"] + top["DMAPA"]), 2.974, -0.0063)
+    # volatility and q at S19's dew point at the column's 97 kPa(a), 401.6 K (scripts/balance.py)
+    assert minimum == pytest.approx(6.94, abs=0.03)
     assert design["C301"] > 1.2 * minimum
     feed, top = _kmol(streams, "S5"), _kmol(streams, "S6")
     # DMA over the aminonitrile: 88 at the bottoms temperature of 419 K, the lowest in the column
@@ -138,9 +179,9 @@ def test_reflux_above_the_minimum(streams: dict) -> None:
 def test_stated_utilities(streams: dict) -> None:
     product = _kg(streams, "S26")
     total = lambda *ids: sum(_duty(streams, i) for i in ids) / product
-    assert total("Q2", "Q8") == pytest.approx(0.261, abs=0.001)
-    assert total("Q7") == pytest.approx(0.158, abs=0.001)
-    assert total("Q1", "Q3", "Q4", "Q5", "Q9", "Q10") == pytest.approx(0.914, abs=0.001)
+    assert total("Q2", "Q8") == pytest.approx(0.271, abs=0.001)
+    assert total("Q7") == pytest.approx(0.160, abs=0.001)
+    assert total("Q1", "Q3", "Q4", "Q5", "Q9", "Q10") == pytest.approx(0.925, abs=0.001)
     assert total("Q6") == pytest.approx(0.016, abs=0.0005)
     assert total("P1", "P2", "P3", "P4") == pytest.approx(0.0213, abs=0.0002)
 

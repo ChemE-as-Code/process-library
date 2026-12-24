@@ -25,8 +25,8 @@ description: |
   the two reaction heats (0.17 and 0.41 MW removed). The conversions and separator splits are
   ASSUMED so that the streams repeat the patent's examples, which they do within about 6 %, most
   within 1 %. The other duties come from scripts/balance.py. Per kg of DMAPA: 0.522 kg
-  acrylonitrile, 0.445 kg dimethylamine, 0.0409 kg hydrogen; 0.26 kWh MP and 0.16 kWh LP steam,
-  0.91 kWh to cooling water, 0.016 kWh to chilled water, 0.021 kWh electricity. The Raney nickel consumption was not found in
+  acrylonitrile, 0.445 kg dimethylamine, 0.0409 kg hydrogen; 0.27 kWh MP and 0.16 kWh LP steam,
+  0.93 kWh to cooling water, 0.016 kWh to chilled water, 0.021 kWh electricity. The Raney nickel consumption was not found in
   an open source and is a gap. See DESIGN.md for every assumption.
 families: [nitrogen-organics]
 keywords: [DMAPA, 3-dimethylaminopropylamine, 3-dimethylaminopropionitrile, DMAPN, cyanoethylation, aza-Michael addition, dimethylamine, acrylonitrile, nitrile hydrogenation, Raney nickel, side-draw column, dimethylamine recycle, design specification]
@@ -51,7 +51,7 @@ validation:
     vaporization and Raoult's law, and closes the plant's energy balance within 0.2 kW; it finds
     both design refluxes above their Underwood minimum. DWSIM (Peng-Robinson, user-defined
     aminonitrile) cross-checks the addition reactor, the dimethylamine column, the cooler and the
-    splitter: flows and compositions agree, its duties are 26 to 27 % higher (reactor, column
+    splitter: flows and compositions agree, its duties are 16 to 27 % higher (reactor, column
     reboiler, cooler). The DMAPA column did not converge there and the caustic-bearing steps are
     refused; they rest on hand checks (DESIGN.md D-011). The reactor hazard screen flags the addition: without
     cooling it would pass its 383 K limit. Preliminary gate-to-gate LCI; the Raney nickel make-up
@@ -69,10 +69,10 @@ chemistry:
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Column water with about 3 wt% of amines and ammonia, 0.043 kg per kg"}
     - {chemical: wastewater, role: waste, inventory_key: "product:CAUS", note: "Spent aqueous caustic, 0.3 g per kg"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.26 kWh per kg: the reboilers of C-101 and C-301"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.27 kWh per kg: the reboilers of C-101 and C-301"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 0.16 kWh per kg: the evaporator"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.021 kWh per kg: vacuum pump, agitator and filter loop, pumps (mostly ASSUMED)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.91 kWh per kg removed by cooling water: both reactors, condensers and coolers"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.93 kWh per kg removed by cooling water: both reactors, condensers and coolers"}
     - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.016 kWh of cold per kg: the absorber at 303 K"}
 basis:
   capacity: "10.4 kt/a of DMAPA (1.30 t/h in 8000 h, ASSUMED hours), at the 680 kg/h of acrylonitrile of US 9,079,823 B2's Example 1 (DESIGN.md D-002)"

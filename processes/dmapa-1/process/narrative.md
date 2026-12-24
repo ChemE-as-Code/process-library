@@ -37,7 +37,7 @@ aminonitrile are combined in the static mixer M-101. The fresh dimethylamine is 
 reactor feed holds a fixed excess of dimethylamine over acrylonitrile. In the tubular reactor
 R-101 the two add in the liquid without a catalyst; cooling water takes the reaction heat, and
 the recycled aminonitrile dilutes the feed. C-101 strips the excess dimethylamine from the
-effluent under vacuum. Its knock-back condenser returns the aminonitrile vapour, and the vacuum
+effluent under vacuum. Its knock-back condenser returns a condensate of mostly aminonitrile, and the vacuum
 pump K-101 sends the dimethylamine gas to the absorber A-101. The bottoms are cooled in E-102;
 half of them absorb the dimethylamine in A-101, which chilled water holds cold, and return to M-101 with P-102, the other half is
 the feed of the hydrogenation.

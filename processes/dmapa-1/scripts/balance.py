@@ -5,8 +5,8 @@ dimethylamine recycle, the fresh dimethylamine and hydrogen by design specificat
 conversion steps, the separators' splits) and writes the heats of R-101 (Q1) and R-201 (Q5).
 This script reads the streams propagate wrote and gives what core has no model for:
 
-- the temperatures of the mixed feeds S4 and S15, of the aminonitrile bottoms S7 (bubble point)
-  and of the vacuum pump's discharge S11;
+- the temperatures of the mixed feeds S4 and S15, of the aminonitrile bottoms S7 (bubble point), of
+  the vacuum pump's discharge S11 and of the evaporator E-301 (S19 and S20: the vapour's dew point);
 - the other duties and powers: Q2 to Q4, Q6 to Q10 and P1 to P4, on one enthalpy basis, the
   liquid at 298.15 K: a liquid by the constant liquid heat capacity of process/materials.yaml, a
   vapour by the heat of vaporization at 298.15 K plus the ideal-gas heat capacity. Hydrogen and
@@ -14,8 +14,9 @@ This script reads the streams propagate wrote and gives what core has no model f
   core covers these amines with water and caustic soda).
 
 It also prints checks that are not flowsheet values: the streams against the examples of
-US 9,079,823 B2, the minimum reflux of C-101 and C-301 (Underwood) against the design reflux, the
-bubble point of the absorber's liquor and of the tails, the adiabatic temperature rise of the
+US 9,079,823 B2, the saturation of the gas that leaves C-101's partial condenser and the liquid in
+equilibrium with it (the reflux), the minimum reflux of C-101 and C-301 (Underwood) against the
+design reflux, the bubble point of the absorber's liquor and of the tails, the adiabatic temperature rise of the
 addition, the heats Q1 and Q5 by hand, and the plant's energy closure.
 
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON of the
@@ -46,7 +47,7 @@ THERMO_NAME = {"DMA": "dimethylamine", "AN": "acrylonitrile", "NPA": "propylamin
 HEATS = {"ADD": -62400.0, "HYD": -120650.0, "SEC": -265000.0, "LITE": -248600.0}
 
 # design choices, ASSUMED
-REFLUX_C101 = 0.5  # mol per mol of overhead gas (D-005)
+REFLUX_C101 = 0.5  # mol of condensate per mol of overhead gas (D-005)
 REFLUX_C301 = 9.5  # mol per mol of distillate (D-007)
 ETA_VACUUM = 0.6  # K-101, isentropic
 ETA_DRIVE = 0.95
@@ -128,6 +129,18 @@ def bubble_t(flows, p, comps):
     return bisect(lambda t: bubble_p(flows, t, comps), p, 250.0, 520.0)
 
 
+def equilibrium_liquid(flows, t, p, comps):
+    """Mole fractions of the liquid in equilibrium with a vapour, x = y P / psat (Raoult). They add
+    up to 1 at the vapour's dew point, to less where it is superheated, to more where part of it
+    would condense."""
+    total = sum(flows.values())
+    return {c: n / total * p / psat(c, t, comps) for c, n in flows.items() if c not in ("H2", "NAOH")}
+
+
+def dew_t(flows, p, comps):
+    return bisect(lambda t: -sum(equilibrium_liquid(flows, t, p, comps).values()), -1.0, 250.0, 520.0)
+
+
 def underwood(feed, dist, alpha, q):
     """Minimum reflux ratio: the largest over the roots between neighbouring volatilities."""
     total, d_tot = sum(feed.values()), sum(dist.values())
@@ -161,6 +174,8 @@ def main() -> None:
     h = sum(h_liq(n[s], t[s], comps) for s in ("S10", "S12", "S13"))
     t["S15"] = round(bisect(lambda x: h_liq(n["S15"], x, comps), h, 280, 340), 2)
     t["S7"] = round(bubble_t(n["S7"], p["S7"], comps), 1)
+    # E-301 (D-007): S19 is all vapour, so the evaporator boils at the vapour's dew point
+    t["S19"] = t["S20"] = round(dew_t(n["S19"], p["S19"], comps), 1)
 
     # ---- K-101 (D-005): ideal gas, isentropic efficiency 0.6
     gas = n["S6"]
@@ -168,12 +183,18 @@ def main() -> None:
     t2s = t["S6"] * (p["S11"] / p["S6"]) ** (R / cp)
     w_shaft = (h_vap(gas, t2s, comps) - h_vap(gas, t["S6"], comps)) / ETA_VACUUM
     t["S11"] = round(bisect(lambda x: h_vap(gas, x, comps), h_vap(gas, t["S6"], comps) + w_shaft, 300, 600), 1)
-    for sid in ("S4", "S7", "S11", "S15"):
+    for sid in ("S4", "S7", "S11", "S15", "S19", "S20"):
         out[sid] = {"temperature": t[sid]}
 
     # ---- C-101, E-102 and A-101 (D-005)
-    refl = {c: REFLUX_C101 * v for c, v in n["S6"].items()}
-    q3 = latent(refl, t["S6"], comps)
+    # partial condenser: the gas S6 leaves saturated and the reflux is the liquid in equilibrium
+    # with it, so mostly aminonitrile; the vapour from the top stage is both together, at its dew point
+    x_refl = equilibrium_liquid(n["S6"], t["S6"], p["S6"], comps)
+    x_sum = sum(x_refl.values())
+    refl = {c: REFLUX_C101 * sum(n["S6"].values()) * x / x_sum for c, x in x_refl.items()}
+    top = {c: n["S6"][c] + refl[c] for c in n["S6"]}
+    t_c101 = dew_t(top, p["S6"], comps)
+    q3 = h_vap(top, t_c101, comps) - h_vap(n["S6"], t["S6"], comps) - h_liq(refl, t["S6"], comps)
     q2 = q3 + h_vap(n["S6"], t["S6"], comps) + h_liq(n["S7"], t["S7"], comps) - h_liq(n["S5"], t["S5"], comps)
     q4 = h_liq(n["S7"], t["S7"], comps) - h_liq(n["S8"], t["S8"], comps)
     q6 = h_vap(n["S11"], t["S11"], comps) + h_liq(n["S9"], t["S9"], comps) - h_liq(n["S3"], t["S3"], comps)
@@ -217,19 +238,33 @@ def main() -> None:
           f"patent 418.2 K; side draw S25 at {p['S25']:.0f}: {bubble_t(n['S25'], p['S25'], comps):.1f} K, patent 406.2 K; "
           f"C-301 top {t_top:.1f} K")
 
-    # ---- minimum reflux (Underwood, Raoult): C-101 liquid feed below its bubble point taken as
-    # q = 1; C-301 the vapour feed S19 (q = 0), the side draw counted with the bottoms
+    dew6 = dew_t(n["S6"], p["S6"], comps)
+    print(f"C-101 partial condenser: gas S6 at {t['S6']} K, dew point {dew6:.2f} K; reflux "
+          + ", ".join(f"{c} {100 * x / x_sum:.1f}" for c, x in x_refl.items())
+          + f" mol%, {sum(refl.values()):.3f} kmol/h; vapour from the top stage "
+          + f"{100 * top['DMAPN'] / sum(top.values()):.1f} mol% DMAPN at {t_c101:.1f} K")
+    if abs(dew6 - t["S6"]) > 0.1:
+        raise SystemExit("S6 is not saturated at the condenser's temperature: correct C101's DMAPN split")
+    p19 = p["S19"] / sum(equilibrium_liquid(n["S19"], 400.15, p["S19"], comps).values())
+    print(f"E-301: S19 is all vapour at {p['S19']} kPa(a) from {dew_t(n['S19'], p['S19'], comps):.2f} K; at the "
+          f"patent's 400.15 K only below about {p19:.1f} kPa(a); bubble point of S20 {bubble_t(n['S20'], p['S20'], comps):.1f} K")
+
+    # ---- minimum reflux (Underwood, Raoult): C-101 liquid feed taken as q = 1, volatilities at the
+    # mean column temperature; C-301 the vapour feed S19 let down to the column's 97 kPa(a), slightly
+    # superheated (q just below 0), volatility at its dew point there, where the pinch lies; the side
+    # draw is counted with the bottoms
     t1 = (bubble_t(n["S7"], 52.0, comps) + 313.15) / 2
     a1 = {c: psat(c, t1, comps) / psat("DMAPN", t1, comps) for c in n["S5"]}
     r1 = underwood(n["S5"], n["S6"], a1, 1.0)
-    t3 = (t_top + t["S25"]) / 2
+    t3 = dew_t(n["S19"], p["S25"], comps)
+    q301 = (h_vap(n["S19"], t3, comps) - h_vap(n["S19"], t["S19"], comps)) / latent(n["S19"], t3, comps)
     feed3 = {c: v for c, v in n["S19"].items() if c in ("H2O", "DMAPN", "DMAPA", "BIS", "DMA", "NPA", "NH3")}
     a3 = {c: psat(c, t3, comps) / psat("DMAPA", t3, comps) for c in feed3}
     key3 = {c: v for c, v in feed3.items() if c in ("H2O", "DMAPA")}
     dist3 = {c: v for c, v in n["S24"].items() if c in key3}
-    r3 = underwood(key3, dist3, a3, 0.0)
+    r3 = underwood(key3, dist3, a3, q301)
     print(f"minimum reflux: C-101 {r1:.3f}, design {REFLUX_C101} ({REFLUX_C101 / r1:.0f} times); C-301 {r3:.2f} "
-          f"(water/DMAPA relative volatility {a3['H2O']:.2f}), design {REFLUX_C301} ({REFLUX_C301 / r3:.2f} times)")
+          f"(water/DMAPA relative volatility {a3['H2O']:.3f} at {t3:.1f} K, q {q301:.4f}), design {REFLUX_C301} ({REFLUX_C301 / r3:.2f} times)")
     v_top = (1 + REFLUX_C301) * sum(n["S24"].values())
     print(f"C-301: overhead vapour {v_top:.1f} kmol/h, of which the feed vapour {sum(n['S19'].values()):.1f}")
     if REFLUX_C101 <= r1 or REFLUX_C301 <= r3:
