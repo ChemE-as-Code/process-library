@@ -8,5 +8,5 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2026-12-24 | lca/, process.yaml, README.md | preliminary cradle-to-gate LCI per kg of powder (`cheme assess lca --write`), mass allocation with methyl acetate stated as a deviation; Atlas links to vinyl-acetate-1, methanol-1, sodium-methoxide-1, acetic-acid-1 and demineralised-water-1 | D-010 |
 | 2026-12-24 | scripts/columns_check.py, DESIGN.md D-005, D-008 | stage-by-stage check of C-101, C-201, C-301 and C-302 with NRTL and, for C-301, UNIFAC; reflux of C-302 raised to 2.3 and the extraction water to 6 kg per kg of methanol, because lower values missed the specifications or sat at the minimum | D-008 |
 | 2026-12-24 | scripts/balance.py, process/, equipment/ | balance script of the plant with its recycles, flowsheet (4 blocks), BFD and PFD built, equipment list, design basis, materials, reactions | D-001 to D-009, open sources |
-| 2026-12-24 | coverage.yaml, docs/coverage.md (library) | rank 216 appended for polyvinyl alcohol (provisional) | coverage roadmap |
+| 2026-12-24 | coverage.yaml, docs/coverage.md (library) | rank 217 appended for polyvinyl alcohol (provisional) | coverage roadmap |
 | 2026-12-24 | all | scaffold from `cheme init` | issue ChemE-as-Code/process-library#1153 |
