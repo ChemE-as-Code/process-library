@@ -1,0 +1,40 @@
+; ethyl-acetate-1, case design: drafted by cheme process aspen-input from
+; process/flowsheet.yaml and process/simulation.yaml (simulator model b9ea55f1ed2c2c89).
+; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
+; REVIEW P101 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
+; REVIEW P103 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
+
+TITLE 'ethyl-acetate-1 property study: Aspen databank set'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG'
+COMPONENTS
+    ETOH C2H6O-2 /
+    HAC C2H4O2-1 /
+    EAC C4H8O2-3 /
+    H2O H2O
+PROPERTIES NRTL
+; NRTL binary parameters as retrieved from APV140 VLE-IG (ETOH/EAC, ETOH/H2O) and APV140 LLE-ASPEN (EAC/H2O), PROPERTY-REP PARAMS
+PROP-DATA NRTL-1
+    IN-UNITS SI
+    PROP-LIST NRTL
+    BPVAL ETOH EAC -1.1512 524.424 0.3 0. 0. 0. 313.15 351.6
+    BPVAL EAC ETOH -0.2431 282.956 0.3 0. 0. 0. 313.15 351.6
+    BPVAL ETOH H2O -0.8009 246.18 0.3 0. 0. 0. 298.14 373.15
+    BPVAL H2O ETOH 3.4578 -586.081 0.3 0. 0. 0. 298.14 373.15
+    BPVAL EAC H2O -3.7198 1286.14 0.2 0. 0. 0. 273.15 343.55
+    BPVAL H2O EAC 9.4632 -1705.68 0.2 0. 0. 0. 273.15 343.55
+FLOWSHEET
+    BLOCK B1 IN=F1 OUT=V1 L1 M1
+    BLOCK B2 IN=F2 OUT=V2 L2 M2
+STREAM F1
+    SUBSTREAM MIXED TEMP=313.15 PRES=101325. MOLE-FLOW=1.0
+    MOLE-FRAC ETOH 0.00387 / EAC 0.019835 / H2O 0.976295
+STREAM F2
+    SUBSTREAM MIXED TEMP=298.15 PRES=101325. MOLE-FLOW=1.0
+    MOLE-FRAC EAC 0.5 / H2O 0.5
+BLOCK B1 FLASH3
+    PARAM TEMP=313.15 PRES=101325.
+BLOCK B2 FLASH3
+    PARAM TEMP=298.15 PRES=101325.
