@@ -4,7 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
-| 2026-12-24 | shared coverage.yaml, docs/coverage.md | coverage rank 217 instead of 212 | phosphorus-pentoxide-1 and four others took 212 to 216 on main (merge) |
+| 2026-12-24 | shared coverage.yaml, docs/coverage.md | coverage rank 218 instead of 212 | phosphorus-pentoxide-1 and five others took 212 to 217 on main (merge) |
 | 2026-12-24 | scripts/balance.py, DESIGN.md D-006 D-008 A-19, process/flowsheet.yaml (Q1, W2, W4), lca/, process.yaml, tests | nitrogen heat capacities (JANAF N-023) and liquid sulfur density (CHRIS) sourced, liquid phosphorus density marked ASSUMED; condenser loop 1.08 instead of 1.07 kJ/(kg K), its fan 30.9 instead of 31.1 kW, electricity 0.0795 instead of 0.0797 kWh/kg | review of #1457: properties without a source |
 | 2026-12-24 | shared coverage.yaml, docs/coverage.md | coverage rank 212 instead of 211 | lubricants-1 took 211 on main (merge) |
 | 2026-12-24 | scripts/balance.py, process/flowsheet.yaml (S16, S24, S25, step E202, Q4, W8), BFD/PFD, lca/, DESIGN.md D-006 D-008, equipment list, tests | mill nitrogen loop sized on its heat balance (35 to 50 C, 10.6 t/h instead of 2.25 t/h) and drawn as a loop; fan 46.5 instead of 9.1 kW, electricity 0.080 instead of 0.063 kWh/kg, cooling 0.321 instead of 0.305 kWh/kg | review of #1457: the assumed circulation could not remove the heat at the stated temperatures |
