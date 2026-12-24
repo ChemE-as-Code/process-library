@@ -84,8 +84,17 @@ products:
     ports:
       - {id: c101, direction: in, kind: energy}
       - {id: e102, direction: in, kind: energy}
-      - {id: e103, direction: in, kind: energy}
       - {id: h102, direction: in, kind: energy}
+  - id: CWV
+    title: Cooling water return from the vacuum condenser (5 K rise)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis (D-008): the site's cooling water, as CW"}
+      return_temperature: {value: 303.15, provenance: assumed, source: "design basis (D-008): half of CW's rise, so that the water leaves 6.2 K below water's saturation at 6 kPa(a), 309.3 K (IAPWS-95); CW's 308.15 K would leave 1.2 K"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008; checked in scripts/balance.py"}
+    ports:
+      - {id: e103, direction: in, kind: energy}
 
 blocks:
   - id: ESTER
@@ -493,7 +502,7 @@ streams:
   - {id: Q4, title: "Column reflux condenser E-101 to cooling water", kind: energy, from: C101.q, to: CW.c101, state: {design: {duty: {value: 32.3925, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-101, vapour S8 in, return S9 and vapour S11 out (D-006, D-008)"}}}}
   - {id: Q5, title: "Distillate condenser E-102 to cooling water", kind: energy, from: E102.q, to: CW.e102, state: {design: {duty: {value: 79.0114, provenance: assumed, source: "scripts/balance.py: S11 condensed and cooled to 313.15 K (D-008)"}}}}
   - {id: Q6, title: "Evaporation under vacuum (hot oil)", kind: energy, from: HOTOIL.x102, to: X102.oil, state: {design: {duty: {value: 4.2662, provenance: assumed, source: "scripts/balance.py: the water and glycol of S14 evaporated at 483.15 K, less the heat of reaction Q9 (D-008)"}}}}
-  - {id: Q7, title: "Vacuum condenser E-103 to cooling water", kind: energy, from: E103.q, to: CW.e103, state: {design: {duty: {value: 6.6389, provenance: assumed, source: "scripts/balance.py: S14 condensed and cooled to 303.15 K (D-008)"}}}}
+  - {id: Q7, title: "Vacuum condenser E-103 to cooling water", kind: energy, from: E103.q, to: CWV.e103, state: {design: {duty: {value: 6.6389, provenance: assumed, source: "scripts/balance.py: S14 condensed and cooled to 303.15 K, in E-103 and in the seal circuit of P-101 (D-008)"}}}}
   - {id: Q8, title: "Polyol cooling to cooling water", kind: energy, from: H102.q, to: CW.h102, state: {design: {duty: {value: 39.5824, provenance: assumed, source: "scripts/balance.py: the polyol from 483.15 to 358.15 K (D-007, D-008)"}}}}
   - {id: P1, title: "Reactor agitator", kind: energy, from: POWER.m101, to: M101.power, state: {design: {duty: {value: 9.5, provenance: assumed, source: "ASSUMED 10 kW (0.5 kW per m3 of charge) over 28.5 h of the 30 h cycle; its heat is not credited to the hot oil (D-008)"}}}}
   - {id: P2, title: "Vacuum pump", kind: energy, from: POWER.e103, to: E103.power, state: {design: {duty: {value: 4.0, provenance: assumed, source: "ASSUMED 7.5 kW liquid-ring pump over the 16 h under vacuum of the 30 h cycle (D-008)"}}}}

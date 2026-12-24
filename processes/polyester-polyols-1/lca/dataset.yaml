@@ -226,18 +226,17 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 157.6252
+  amount: 150.9863
   unit: kWh
   link:
-    source: flowsheet energy streams Q4, Q5, Q7 and Q8 (scripts/balance.py, D-008)
+    source: flowsheet energy streams Q4, Q5 and Q8 (scripts/balance.py, D-008)
     missing: 'background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower),
       per kWh removed; the shared entry `cooling-water` links it (D-011)'
   streams:
   - Q4
   - Q5
-  - Q7
   - Q8
-  source: flowsheet energy streams Q4, Q5, Q7 and Q8 (scripts/balance.py, D-008)
+  source: flowsheet energy streams Q4, Q5 and Q8 (scripts/balance.py, D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -246,6 +245,28 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: product:CWV
+  title: Cooling water return from the vacuum condenser (5 K rise)
+  type: output
+  amount: 6.6389
+  unit: kWh
+  link:
+    source: flowsheet energy stream Q7, the vacuum condenser E-103 on the same cooling water with a 5
+      K rise (scripts/balance.py, D-008)
+    missing: 'background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower),
+      per kWh removed; the shared entry `cooling-water` links it (D-011)'
+  streams:
+  - Q7
+  source: flowsheet energy stream Q7, the vacuum condenser E-103 on the same cooling water with a 5 K
+    rise (scripts/balance.py, D-008)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    temperature: 25.0
+    source: utility of CWV in process/flowsheet.yaml
 - key: consumable:catalyst
   title: Tin(II) 2-ethylhexanoate (stannous octoate), esterification catalyst
   type: input
@@ -308,8 +329,8 @@ provenance:
   plant: Adipate polyester polyol by batch melt polycondensation (5000 t/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:3bdcea066dbe0635016e3a74544664f7695ff608d85de5a8cb6128117cae28d0
-    lca/lca.yaml: sha256:3e988dc8e09e24c9c9c04bc29b899ca1ba01efddb80809fe48b25eb78ee0951e
-    process.yaml: sha256:7b3378576baa73635be46d7ad7c1d154ef2ac17fc56a4c6ca0efa57d45fa88c5
-    process/flowsheet.yaml: sha256:5ed2202a4072a47da3eac321f486ec9bc205c9b1fab5db28e8c9f025b0cc62d8
+    equipment/equipment-list.yaml: sha256:35a78576726d88dd1725779a1ca092575c4ebf0af95cb35188ebde1fffda4762
+    lca/lca.yaml: sha256:60ba9a2cc2f9a0978bb8fddd6ea58412eb59fffababb2593dd709be4d2887736
+    process.yaml: sha256:6b58b0d1f788c5a5d5221783308c1d08e3fad4ae47ba02e4ebb88d450f6849c2
+    process/flowsheet.yaml: sha256:6a20b195d65c6918ea5c4a07366833200a510a7624a8e39d2515aee20d28a0c7
     process/materials.yaml: sha256:7e611da1d611c4d44759b176830415f194aa10b77f348a737d4d0a0c295fd264

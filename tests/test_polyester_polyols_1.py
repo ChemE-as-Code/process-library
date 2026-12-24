@@ -8,7 +8,8 @@ Fast and without core: the flowsheet's streams (propagated by core) are read as 
   groups alone and compared with the flowsheet, the glycol loss as the difference;
 - the elements close over the battery limit;
 - the feed ratios, conversions and conditions are those of US 4 845 266 A, Comparative Example A;
-- the heat balance, the recipe's rate, the utility levels and the LCI's completeness;
+- the heat balance, the recipe's rate, the utility levels, the coolers' approach to the
+  cooling water (E-103 at 6 kPa(a) above all) and the LCI's completeness;
 - the lci/open screening estimate the entry differs from is still there.
 """
 
@@ -189,6 +190,43 @@ def test_heating_and_cooling_levels(sheet):
     for sid in ("R101", "R102"):
         step = next(s for s in sheet["steps"] if s["id"] == sid)
         assert 483.15 < step["hazard"]["mtt"] < oil["supply_temperature"]["value"], sid
+
+
+def _cooling_water(sheet, duty: str) -> dict:
+    """The utility data of the cooling-water terminal an energy stream ends at."""
+    terminal = next(s for s in sheet["streams"] if s["id"] == duty)["to"].split(".")[0]
+    utility = next(p for p in sheet["products"] if p["id"] == terminal)["utility"]
+    assert utility["kind"] == "cooling_water"
+    return {k: utility[k]["value"] for k in ("supply_temperature", "return_temperature", "min_approach")}
+
+
+def test_vacuum_condenser_keeps_its_approach_to_the_cooling_water(sheet, states):
+    """E-103 (D-008): at 6 kPa(a) water condenses at 309.3 K, too close to a 308.15 K return."""
+    from chemicals.iapws import iapws95_Tsat
+
+    water = _cooling_water(sheet, "Q7")
+    approach = water["min_approach"]
+    assert approach >= 5
+    saturation = iapws95_Tsat(states["S14"]["pressure"]["value"] * 1000)
+    assert saturation == pytest.approx(309.31, abs=0.02)
+    # glycol only raises the condensing temperature, so pure water's is the closest plateau
+    assert saturation - water["return_temperature"] >= approach
+    condensate = states["S18"]["temperature"]["value"]
+    assert condensate < saturation
+    assert condensate - water["supply_temperature"] >= approach - 1e-6
+    # the design basis states the same utility
+    basis = next(u for u in _load("process/design-basis.yaml")["utilities"] if u["name"] == "Cooling water to the vacuum condenser")
+    for key in ("supply_temperature", "return_temperature"):
+        assert basis[key]["value"] == water[key], key
+    assert "303.15 K water outlet" in _text("DESIGN.md")
+
+
+@pytest.mark.parametrize(("duty", "hot_in", "hot_out"), [("Q4", "S11", "S11"), ("Q5", "S11", "S12"), ("Q8", "S15", "S16")])
+def test_other_coolers_keep_their_approach(sheet, states, duty, hot_in, hot_out):
+    """E-101 condenses at the column's head temperature, S11; the others are counter-current."""
+    water = _cooling_water(sheet, duty)
+    assert states[hot_in]["temperature"]["value"] - water["return_temperature"] >= water["min_approach"]
+    assert states[hot_out]["temperature"]["value"] - water["supply_temperature"] >= water["min_approach"]
 
 
 def test_every_terminal_is_in_the_lci_and_the_manifest(sheet):

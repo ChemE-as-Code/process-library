@@ -124,13 +124,31 @@ Year averages; core writes Q2, `scripts/balance.py` the others.
   upper bound.
 - Power 15.5 kW, 0.025 kWh/kg, all ASSUMED: agitator 10 kW over 28.5 of 30 h (P1), a 7.5 kW
   liquid-ring vacuum pump over 16 h (P2, 4.0 kW), small pumps (P3, 2 kW). The ideal isothermal power
-  to lift an ASSUMED 5 kg/h of leakage air from 6 kPa(a) is 0.34 kW, so P2 has a wide margin.
+  to lift an ASSUMED 5 kg/h of leakage air with its water vapour from 6 kPa(a) is 0.84 kW, so P2 has
+  a wide margin.
 - **Not counted (cut flows).** The steel of R-101, an ASSUMED 12 t cycled over 125 K: 0.011 kWh/kg.
   Heat losses, an ASSUMED 5.5 kW through 55 m2 of insulated surface over 25.5 hot hours: 0.007
   kWh/kg. The agitator's heat, about 9 kW, is not credited and more than covers those losses.
   Together the two are 6 % of the hot oil.
-- Condensing at 6 kPa(a) leaves only 6 K between water's 309 K and the 303 K outlet; chilled water
-  may be needed in summer (open input).
+- **Cooling water, two returns (ASSUMED).** One supply at 298.15 K. E-101, E-102 and the polyol
+  cooling return it at 308.15 K (terminal CW, 0.239 kWh/kg); E-103 returns it at 303.15 K (terminal
+  CWV, 0.011 kWh/kg). The minimum approach is 5 K for both.
+- **E-103 condenses at 6 kPa(a).** Water saturates there at 309.31 K (IAPWS-95), 6.2 K above the
+  303.15 K water outlet; a return at 308.15 K would leave 1.2 K, below the minimum. The glycol only
+  raises the condensing temperature. The condensate at 303.15 K is 5.0 K above the 298.15 K inlet:
+  no margin beyond the minimum. Over the 16 h under vacuum the duty averages 12.4 kW and takes 2.2
+  m3/h of water, twice the flow of a 10 K rise.
+- **Leakage air.** With the ASSUMED 5 kg/h, Raoult's law and gas and water in counter-current, the
+  smallest approach is again the 5.0 K at the cold end. The air carries 34 % of the water vapour (0.2
+  % of the glycol) at 303.15 K on to P-101, which draws 178 m3/h; the liquid ring condenses it, on
+  the same cooling water. So E-103 itself takes 9.7 kW of the 12.4, and Q7 and S18 cover the
+  condenser and the pump together. The ideal isothermal power with this vapour is 0.84 kW of the
+  pump's 7.5 kW. The air must leave at the cold end, so counter-current flow is required.
+- *Rejected for E-103:* the common 308.15 K return (above); chilled water in the design case, a
+  refrigeration unit for 4 % of the cooling, which the 298.15 K supply does not need. A supply
+  warmer than 298.15 K breaks the approach, so a warm season does need it (open input).
+  `scripts/balance.py` stops, and `tests/test_polyester_polyols_1.py` fails, when an approach falls
+  below the minimum.
 - Nitrogen, 80 kg a batch (ASSUMED, arithmetic in lca/lca.yaml).
 - No heat integration: the distillate condenser or the hot polyol could preheat the charge (open
   input).
@@ -197,6 +215,8 @@ gives no gate-to-gate split.
 
 - Plant data: cycle time, glycol loss, energy use, by-products, catalyst practice.
 - Kinetics, to replace the assumed split of the 24 h, and calorimetry with a decomposition onset.
-- Return of the vacuum condensate; heat recovery; chilled water for E-103.
+- Return of the vacuum condensate; heat recovery.
+- The site's cooling-water temperature over the year: above 298.15 K E-103 needs chilled water; the
+  leakage air, which sets what passes on to P-101 (D-008).
 - The hot-oil high-temperature trip, relief of R-101, foaming (D-010).
 - Aromatic (phthalic) and recycled-PET polyols: separate entries.

@@ -24,7 +24,8 @@ that liquid heating, so that Q2 + Q3 carry the real path.
 Properties: water by IAPWS-95 (chemicals 1.5.2), the glycols' vapour pressures, heats of
 vaporisation and heat capacities from thermo 0.6.1 (methods in process/materials.yaml), queried
 as single values (library ADR 0037). Heat losses and the vessel's steel are not in the duties:
-part 3 prints their estimates (D-008).
+the script prints their estimates (D-008). It also checks that E-103 condenses at 6 kPa(a) against its
+own cooling water with the flowsheet's minimum approach, and stops when it does not.
 
 Run: `cheme run scripts/balance.py`, after `cheme process propagate --fill`. With BALANCE_OUTPUT
 set it writes the values the flowsheet cites (library ADR 0027).
@@ -38,7 +39,7 @@ import os
 from pathlib import Path
 
 import yaml
-from chemicals.iapws import iapws95_properties, iapws95_Psat
+from chemicals.iapws import iapws95_properties, iapws95_Psat, iapws95_Tsat
 from thermo import ChemicalConstantsPackage
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +63,8 @@ T_HEAD = 373.15
 T_COND = 313.15
 T_VCOND = 303.15
 T_POLYOL = 358.15  # 85 C, the filling temperature (SRC-1)
+H_CYCLE, H_VACUUM = 30.0, 16.0  # h, process/recipe.yaml (D-003)
+AIR_LEAK = 5.0  # kg/h of air into the vacuum system (ASSUMED, D-008)
 CP_AA_SOLID = 208.5  # kJ/(kmol K), mean 298 to 413 K (thermo 0.6.1, LASTOVKA_S)
 HFUS_AA = 36300.0  # kJ/kmol (chemicals 1.5.2, CRC)
 
@@ -266,6 +269,79 @@ def duties(s: dict[str, dict]) -> dict[str, float]:
     return {"Q1": q1, "Q3": q3, "Q4": q4, "Q5": q5, "Q6": q6, "Q7": q7, "Q8": q8}
 
 
+def uncondensed(t: float, n_w: float, n_g: float, air: float) -> tuple[float, float]:
+    """kmol/h of water and glycol still vapour at t (K) and P_VAC beside the air (Raoult)."""
+    k_w, k_g = iapws95_Psat(t) / 1000.0 / P_VAC, PV["EG"](t) / 1000.0 / P_VAC
+    total = n_w + n_g + air
+    if n_w / k_w + n_g / k_g <= total:
+        return n_w, n_g  # above the dew point
+    lo, hi = air, total
+    for _ in range(80):
+        v = 0.5 * (lo + hi)
+        liquid = total - v
+        if n_w / (liquid + k_w * v) + n_g / (liquid + k_g * v) > 1.0:
+            hi = v
+        else:
+            lo = v
+    if v - air < 1e-9 * total:
+        return 0.0, 0.0  # without air, below the bubble point
+    return k_w * n_w * v / (liquid + k_w * v), k_g * n_g * v / (liquid + k_g * v)
+
+
+def vacuum_condenser(s: dict[str, dict], q7: float) -> dict[str, float]:
+    """E-103 against its own cooling water (D-008), at the mean rate of the hours under vacuum.
+
+    The utility's temperatures are read from the terminal of Q7 in the flowsheet. Two approaches:
+    of the plateau, pure water's saturation at 6 kPa(a) less the water's outlet (safe for any flow
+    arrangement when no air is present, since the glycol only raises the condensing temperature),
+    and the smallest along a counter-current exchanger with the leakage air in the gas.
+    """
+    sheet = _load("flowsheet.yaml")
+    sink = next(e for e in sheet["streams"] if e["id"] == "Q7")["to"].split(".")[0]
+    water = next(p for p in sheet["products"] if p["id"] == sink)["utility"]
+    t_in, t_out = water["supply_temperature"]["value"], water["return_temperature"]["value"]
+    n_w, n_g = (s["S14"]["n"][c] * H_CYCLE / H_VACUUM for c in ("H2O", "EG"))
+    air = AIR_LEAK / 28.97
+
+    def enthalpy(t: float) -> float:  # kW above liquid at T_VCOND, air 29.1 kJ/(kmol K)
+        v_w, v_g = uncondensed(t, n_w, n_g, air)
+        p_low = min(P_VAC, 0.9 * iapws95_Psat(t) / 1000.0)  # keeps IAPWS-95 on the vapour side
+        h = v_w * h_water(t, p_low) if v_w else 0.0
+        if n_w > v_w:
+            h += (n_w - v_w) * h_water(t, 1000.0)
+        h -= n_w * h_water(T_VCOND, 1000.0)
+        h += v_g * HV["EG"](t) + (n_g * CP["EG"] + air * 29.1) * (t - T_VCOND)
+        return h / 3600.0
+
+    h_out = enthalpy(T_VCOND)
+    duty = enthalpy(T_REACT) - h_out
+    least = min(
+        (t - (t_in + (t_out - t_in) * (enthalpy(t) - h_out) / duty), t)
+        for t in (T_VCOND + (T_REACT - T_VCOND) * k / 900 for k in range(901))
+    )
+    v_w, v_g = uncondensed(T_VCOND, n_w, n_g, air)
+    gas = air + v_w + v_g
+    t_sat = iapws95_Tsat(P_VAC * 1000.0)
+    q_batch = q7 * H_CYCLE / H_VACUUM
+    return {
+        "supply": t_in,
+        "return": t_out,
+        "required": water["min_approach"]["value"],
+        "t_sat": t_sat,
+        "plateau": t_sat - t_out,
+        "cold_end": T_VCOND - t_in,
+        "least": least[0],
+        "least_at": least[1],
+        "duty_e103": duty,
+        "q_batch": q_batch,
+        "water_m3h": q_batch * 3600.0 / (4.18 * (t_out - t_in)) / 997.0,
+        "to_pump_water": v_w / n_w,
+        "to_pump_glycol": v_g / n_g,
+        "pump_m3h": gas * 8.314 * T_VCOND / P_VAC,
+        "pump_ideal_kw": gas * 8.314 * T_VCOND * math.log(P_ATM / P_VAC) / 3600.0,
+    }
+
+
 def main() -> None:
     r = recipe()
     c = column(r)
@@ -305,9 +381,16 @@ def main() -> None:
     batch = polyol * 7920.0 / batches
     steel = 12000.0 * 0.5 * (T_REACT - T_POLYOL) / 3600.0 / batch
     loss = 5.5 * 25.5 / batch
-    leak = 5.0 / 28.97 * 8.314 * T_VCOND * math.log(P_ATM / P_VAC) / 3600.0
     print(f"Not counted: vessel steel {steel:.4f} kWh/kg, heat loss {loss:.4f} kWh/kg")
-    print(f"Vacuum pump, ideal isothermal power for 5 kg/h of air: {leak:.2f} kW")
+
+    e = vacuum_condenser(s, q["Q7"])
+    print(f"Vacuum condenser E-103 at {P_VAC:g} kPa(a), cooling water {e['supply']:.2f}/{e['return']:.2f} K, mean of the {H_VACUUM:g} h under vacuum")
+    print(f"  water saturates at {e['t_sat']:.2f} K: {e['plateau']:.2f} K above the water's outlet; condensate {e['cold_end']:.2f} K above its inlet; required {e['required']:g} K")
+    print(f"  counter-current with {AIR_LEAK:g} kg/h of air: least approach {e['least']:.2f} K, at {e['least_at']:.2f} K")
+    print(f"  Q7 {e['q_batch']:.1f} kW, of which E-103 {e['duty_e103']:.1f} kW and the pump's seal circuit the rest; cooling water {e['water_m3h']:.1f} m3/h")
+    print(f"  to the vacuum pump: {100 * e['to_pump_water']:.0f} % of the water, {100 * e['to_pump_glycol']:.1f} % of the glycol, {e['pump_m3h']:.0f} m3/h with the air; ideal isothermal power {e['pump_ideal_kw']:.2f} kW")
+    if min(e["plateau"], e["cold_end"], e["least"]) < e["required"] - 1e-6:
+        raise SystemExit("E-103: the cooling water comes closer than its min_approach (D-008)")
 
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
