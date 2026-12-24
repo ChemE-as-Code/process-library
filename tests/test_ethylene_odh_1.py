@@ -1,0 +1,173 @@
+"""ethylene-odh-1: ethylene and acetic acid by oxidative dehydrogenation of ethane (#1479).
+
+Reads the files of the folder only: the reactor's operating point, the plant's mass and element
+balances, the products' specifications, the reactor's heat from the formation enthalpies, the two
+CO2 sources, the allocation and the links of the LCI.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CASE = ROOT / "processes" / "ethylene-odh-1"
+ATOMS = {"C2H6": (2, 6, 0), "C2H4": (2, 4, 0), "C2H2": (2, 2, 0), "ACOH": (2, 4, 2), "CH4": (1, 4, 0), "CO": (1, 0, 1), "CO2": (1, 0, 2),
+         "O2": (0, 0, 2), "H2O": (0, 2, 1), "ETAC": (4, 8, 2), "NAOH": (0, 1, 1), "NA2CO3": (1, 0, 3), "AR": (0, 0, 0), "N2": (0, 0, 0)}
+FEEDS = ("S1", "S4", "S6", "S24", "S39", "S53")
+PRODUCTS = ("S22", "S26", "S33", "S40", "S45", "S52")
+
+
+def load(name: str) -> dict:
+    return yaml.safe_load((CASE / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def materials() -> dict:
+    return {c["id"]: c for c in load("process/materials.yaml")["components"]}
+
+
+@pytest.fixture(scope="module")
+def flowsheet() -> dict:
+    return load("process/flowsheet.yaml")
+
+
+@pytest.fixture(scope="module")
+def streams(flowsheet) -> dict:
+    return {s["id"]: s["state"]["design"] for s in flowsheet["streams"]}
+
+
+@pytest.fixture(scope="module")
+def kmol(streams, materials):
+    def of(sid: str) -> dict[str, float]:
+        flow, comp = streams[sid]["flow"]["value"], streams[sid]["composition"]
+        mw = {c: materials[c]["molar_mass"] for c in comp["values"]}
+        if comp["basis"] == "mass_fraction":
+            return {c: flow * v / mw[c] for c, v in comp["values"].items()}
+        mean = sum(v * mw[c] for c, v in comp["values"].items())
+        return {c: flow * v / mean for c, v in comp["values"].items()}
+    return of
+
+
+def enthalpy(n: dict[str, float], t: float, materials: dict) -> float:
+    """Ideal-gas enthalpy flow with formation enthalpies, kW."""
+    total = 0.0
+    for c, v in n.items():
+        if v:
+            gas = materials[c]["ideal_gas"]
+            sensible = sum(float(a) / (i + 1) * (t ** (i + 1) - 298.15 ** (i + 1)) for i, a in enumerate(gas["cp_R"]))
+            total += v * (gas["dHf_298"] + 8.314462618 * sensible)
+    return total / 3600.0
+
+
+def test_reactor_runs_at_the_pilot_point(flowsheet, streams, kmol):
+    feed, out = kmol("S7"), kmol("S8")
+    assert feed["O2"] / feed["C2H6"] == pytest.approx(24 / 59, rel=1e-4)
+    assert feed["H2O"] / feed["C2H6"] == pytest.approx(17 / 59, rel=1e-4)
+    assert streams["S7"]["pressure"]["value"] == 381  # US 12 829 514 B2, Table 3
+    converted = feed["C2H6"] - out["C2H6"]
+    assert converted / feed["C2H6"] == pytest.approx(0.525, abs=1e-4)
+    assert (out["C2H4"] - feed["C2H4"]) / converted == pytest.approx(0.825, abs=1e-4)
+    assert out["ACOH"] / converted == pytest.approx(0.12, abs=1e-4)
+    carbon = {c: out[c] / converted * n / 2 for c, n in {"CO": 1, "CO2": 1, "C2H2": 2}.items()}
+    assert sum(carbon.values()) == pytest.approx(0.055, abs=1e-4)
+    assert carbon["CO"] / carbon["CO2"] == pytest.approx(3.6 / 1.5, rel=1e-3)
+    r101 = next(s for s in flowsheet["steps"] if s["id"] == "R101")
+    assert r101["selectivity"]["provenance"] == "given" and "US 12 829 514 B2" in r101["selectivity"]["source"]
+
+
+def test_total_mass_and_elements_close(streams, kmol):
+    feeds, products = (sum(streams[s]["flow"]["value"] for s in group) for group in (FEEDS, PRODUCTS))
+    assert products == pytest.approx(feeds, rel=1e-3)
+    for i, element in enumerate("CHO"):
+        inn, out = (sum(n * ATOMS[c][i] for s in group for c, n in kmol(s).items()) for group in (FEEDS, PRODUCTS))
+        assert out == pytest.approx(inn, rel=5e-3), element
+
+
+def test_ethane_recycle_is_converged(flowsheet, streams):
+    assert {t["stream"] for t in flowsheet["tears"]} >= {"S37"}
+    assert streams["S37"]["flow"]["provenance"] == "calculated"
+    purge, bottoms = streams["S35"]["flow"]["value"], streams["S34"]["flow"]["value"]
+    assert streams["S37"]["flow"]["value"] == pytest.approx(bottoms - purge, rel=1e-4)
+    assert purge / bottoms == pytest.approx(0.005, rel=1e-3)
+
+
+def test_products_meet_their_specifications(streams, kmol):
+    ethylene = kmol("S33")
+    total = sum(ethylene.values())
+    assert ethylene["C2H4"] / total >= 0.999
+    for component, ppm in {"C2H2": 1.0, "CO2": 5.0, "O2": 5.0}.items():
+        assert 1e6 * ethylene[component] / total <= ppm, component
+    assert ethylene["C2H4"] * 28.054 * 8000 / 1e6 == pytest.approx(400, rel=1e-3)
+    acid = streams["S45"]["flow"]["value"]
+    assert kmol("S45")["ACOH"] * 60.052 / acid >= 0.998
+
+
+def test_reactor_heat_from_formation_enthalpies(streams, kmol, materials):
+    released = enthalpy(kmol("S7"), streams["S7"]["temperature"]["value"], materials) - enthalpy(kmol("S8"), streams["S8"]["temperature"]["value"], materials)
+    assert streams["Q2"]["duty"]["value"] == pytest.approx(released, rel=0.02)
+    odh = materials["C2H4"]["ideal_gas"]["dHf_298"] + materials["H2O"]["ideal_gas"]["dHf_298"] - materials["C2H6"]["ideal_gas"]["dHf_298"]
+    assert odh / 1000 == pytest.approx(-105, abs=1.0)  # US 12 829 514 B2 states -105 kJ/mol
+
+
+def test_oxygen_is_gone_before_the_cold_section(kmol):
+    assert 1e6 * kmol("S21")["O2"] / sum(kmol("S21").values()) < 1.0
+    overhead = kmol("S31")
+    assert 100 * overhead["O2"] / sum(overhead.values()) < 1.0  # least O2 for ethane is about 9 % at 26 bar (DESIGN.md D-014)
+    raw = kmol("S15")
+    assert raw["CO"] / raw["O2"] > 0.5  # the oxygen can burn on CO
+
+
+def test_process_and_fired_co2_are_kept_apart(kmol):
+    rows = {r["key"]: r for r in csv.DictReader((CASE / "lca" / "inventory.csv").open(encoding="utf-8"))}
+    process, fired = (kmol(s)["CO2"] * 44.009 for s in ("S22", "S40"))
+    assert process == pytest.approx(7001, rel=0.01) and fired == pytest.approx(7118, rel=0.01)
+    assert float(rows["emission:CO2"]["plant"]) == pytest.approx(process + fired, rel=1e-3)
+    design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
+    assert "process 0.140 and fired 0.142 kg per kg of ethylene" in design
+
+
+def test_power_counts_compression_and_refrigeration(streams):
+    rows = {r["key"]: r for r in csv.DictReader((CASE / "lca" / "inventory.csv").open(encoding="utf-8"))}
+    drives = streams["Q6"]["duty"]["value"] + streams["Q18"]["duty"]["value"]
+    assert min(streams["Q6"]["duty"]["value"], streams["Q18"]["duty"]["value"]) > 0
+    assert float(rows["feed:POWER"]["plant"]) == pytest.approx(drives, rel=1e-4)
+
+
+def test_steam_balance_closes(streams):
+    duty = {q: streams[q]["duty"]["value"] for q in ("Q2", "Q3", "Q9", "Q11", "Q20", "Q21", "Q23", "Q25")}
+    assert duty["Q2"] + duty["Q20"] == pytest.approx(sum(duty[q] for q in ("Q3", "Q9", "Q11", "Q21", "Q23", "Q25")), rel=1e-4)
+
+
+def test_allocation_shares_sum_to_one_and_are_stated():
+    line = next(x for x in (CASE / "lca" / "results.md").read_text(encoding="utf-8").splitlines() if x.startswith("- allocation:"))
+    shares = {k: float(v) for k, v in re.findall(r"(\w+) ([\d.]+)%", line)}
+    assert set(shares) == {"ETHYLENE", "ACETIC", "HPS"}
+    assert sum(shares.values()) == pytest.approx(100, abs=0.15)
+    readme = (CASE / "lca" / "README.md").read_text(encoding="utf-8")
+    assert all(f"{k} {v} %" in readme for k, v in shares.items())
+    curated = yaml.safe_load((ROOT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))["allocation"]["ethylene-odh-1"]
+    assert (curated["method"], curated["rule"]) == ("exergy", "physical-exergy") and load("lca/lca.yaml")["allocation"]["method"] == "exergy"
+
+
+def test_lci_links_and_the_recorded_catalyst_gap():
+    exchanges = load("lca/mappings.yaml")["exchanges"]
+    assert exchanges["feed:OXY"]["dataset"] == {"path": "processes/asu-1/lca/dataset.yaml", "product": "product:GOXP"}
+    ethane = next(i for i in load("process.yaml")["chemistry"]["inputs"] if i["chemical"] == "ethane")
+    assert ethane["inventory_key"] == "feed:ETH"  # linked by the shared mapping `ethane`
+    assert not any("catalyst" in k for k in exchanges)
+    gaps = {r["key"] for r in csv.DictReader((CASE / "lca" / "gaps.csv").open(encoding="utf-8"))}
+    assert "consumable:odh-catalyst" in gaps
+
+
+def test_status_is_honest_and_the_flammability_hold_is_open():
+    manifest = load("process.yaml")
+    assert manifest["maturity"] == "concept" and manifest["validation"]["status"] == "unreviewed"
+    design = (CASE / "DESIGN.md").read_text(encoding="utf-8")
+    assert "must be taken as\n  flammable at reactor inlet conditions" in design and "H-1 flammability of the mixed feed" in design
+    market = (ROOT / "markets" / "ethylene.yaml").read_text(encoding="utf-8")
+    assert "ethylene-odh-1" not in market  # the route is not in today's production mix
