@@ -220,6 +220,15 @@ def test_slow_plants_first_and_in_parts(tmp_path, monkeypatch):
     ]
 
 
+def test_matrix_reserves_space_for_every_plant(monkeypatch):
+    monkeypatch.setattr(ci_scope, "SLOW", {"slow": 20, "next": 6})
+    plants = ["slow", "next", *(str(i) for i in range(252))]
+    jobs = ci_scope.validate_matrix(plants)
+    assert len(jobs) == 256
+    assert [job["part"] for job in jobs[:3]] == list(ci_scope.PARTS)
+    assert jobs[3:] == [{"plant": plant, "part": "all"} for plant in plants[1:]]
+
+
 def test_marker_inside_a_string_does_not_count(tmp_path):
     lib = _library(tmp_path)
     (lib / "tests" / "test_scope.py").write_text("FIXTURE = 'x = pytest.mark.engineering'\n")
