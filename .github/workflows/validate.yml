@@ -59,6 +59,7 @@ jobs:
     outputs:
       plants: ${{ steps.find.outputs.plants }}
       matrix: ${{ steps.find.outputs.matrix }}
+      matrix2: ${{ steps.find.outputs.matrix2 }}
       processes: ${{ steps.find.outputs.processes }}
       full: ${{ steps.find.outputs.full }}
       engineering: ${{ steps.find.outputs.engineering }}
@@ -89,6 +90,8 @@ jobs:
           grep -E '^(full|processes|engineering)=' "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # One job per plant, slowest first; a slow plant (ci_scope.py SLOW) in three parallel parts,
+  # over two matrix jobs: GitHub expands at most 256 jobs from one matrix, so validate takes the
+  # first 256 (matrix) and validate-2 the rest (matrix2) with the same steps (ADR 0072).
   # each running only its steps: validate (fmt, validate), lca (the LCA checks) and gates
   # (ADR 0046). part `all` runs every step.
   validate:
@@ -106,7 +109,7 @@ jobs:
     defaults:
       run:
         working-directory: ${{ matrix.plant }}
-    steps:
+    steps: &validate-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
@@ -182,6 +185,22 @@ jobs:
           fi
           exit "$status"
         continue-on-error: true
+
+  # The rest of the validate jobs (ci_scope.py matrix2), with validate's steps
+  validate-2:
+    needs: discover
+    if: needs.discover.outputs.matrix2 != '' && needs.discover.outputs.matrix2 != '[]'
+    name: validate (${{ matrix.plant }}${{ matrix.part != 'all' && format(', {0}', matrix.part) || '' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.discover.outputs.matrix2) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.plant }}
+    steps: *validate-steps
 
   # The tooling's tests, including the Brightway round trip, in four parallel shards (ADR 0071).
   # A pull request that changes only process folders runs every module except the other
