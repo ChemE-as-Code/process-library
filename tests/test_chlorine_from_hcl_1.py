@@ -1,4 +1,4 @@
-"""chlorine-from-hcl-1 (coverage rank 222): the folder's stated numbers against its own flowsheet.
+"""chlorine-from-hcl-1 (coverage rank 223): the folder's stated numbers against its own flowsheet.
 
 Fast and without core. The streams of process/flowsheet.yaml are read as YAML and checked against
 what DESIGN.md, process.yaml and lca/ state: the basis (tdi-1's by-product HCl), the reactor, the
@@ -148,6 +148,6 @@ def test_registry_and_status():
     assert manifest["maturity"] == "concept" and manifest["validation"]["status"] == "unreviewed"
     assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     row = next(p for p in _yaml(KIT / "coverage.yaml")["entries"] if p["id"] == "chlorine-from-hcl")
-    assert row["rank"] == 222 and row["covered_by"][0]["process"] == "chlorine-from-hcl-1"
+    assert row["rank"] == 223 and row["covered_by"][0]["process"] == "chlorine-from-hcl-1"
     bound = [d for d in _yaml(KIT / "benchmarks/chlor-alkali.yaml")["datasets"] if d["process"] == "chlorine-from-hcl-1"]
     assert len(bound) == 1 and len(bound[0]["kpis"]) >= 2
