@@ -546,6 +546,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
 
+  sulfite-ash:
+    title: Soda ash per kg of dry sodium sulfite product
+    unit: kg/kg
+    no_open_reference: "US4003985 Example I gives reactor feeds but no independent integrated consumption including purge and scrubber."
+  sulfite-steam:
+    title: Imported steam heat per kg of dry sodium sulfite product
+    unit: kWh/kg
+    no_open_reference: "US4003985 gives no integrated steam demand with burner recovery. The open Tier 0 estimate is assumed."
+
 datasets:
   - process: phosphorus-tribromide-1
     dataset: phosphorus-tribromide-by-semi-batch-bromination-of-white-phosphorus-in-a-pbr3-heel-1000-t-a
@@ -684,3 +693,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: sodium-sulfite-1
+    dataset: anhydrous-sodium-sulfite
+    conditions: {technology: "Soda ash and sulfur combustion with heat recovery and evaporative crystallisation"}
+    kpis:
+      sulfite-ash: {expression: feed:ASH / product:SALT, per: product:SALT}
+      sulfite-steam: {expression: feed:LPS / product:SALT, per: product:SALT}

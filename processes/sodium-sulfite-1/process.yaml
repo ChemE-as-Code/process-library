@@ -1,0 +1,28 @@
+schema: cheme-as-code/process/v1
+id: sodium-sulfite-1
+title: Anhydrous sodium sulfite from soda ash and sulfur
+summary: >-
+  On-site sulfur combustion, soda ash absorption and evaporative crystallisation
+  for 8 kt/a of anhydrous sodium sulfite. Electrolyte operations use specified splits.
+families: [inorganic-chemicals]
+keywords: [sodium sulfite, Na2SO3, sulfur dioxide]
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: sodium-carbonate, role: feedstock, inventory_key: "feed:ASH"}
+    - {chemical: sulfur, role: feedstock, inventory_key: "feed:SULF"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER"}
+    - {chemical: air, role: feedstock, note: "feed:AIR dry combustion air from atmosphere"}
+  outputs:
+    - {chemical: sodium-sulfite, role: main-product, inventory_key: "product:SALT"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+    - {chemical: steam, role: utility, note: "feed:LPS condensing heat"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "US4003985, Production of sodium sulfite, Examples I and II", url: "https://patents.justia.com/patent/4003985"}
