@@ -194,6 +194,53 @@ def test_wwtp_ferric_chloride_alkalinity_co2() -> None:
     assert (a["emission:chloride"] + a["output:sludge-chloride"]) / 36.458 == pytest.approx(p_prec, rel=1e-3)
 
 
+def test_wwtp_nitrogen_alkalinity_co2() -> None:
+    # #124, D-013: BSM1's alkalinity falls from 7.00 to 4.13 mol/m3 (Tables 5 and 8), each HCO3- leaving
+    # as CO2; the same from its nitrogen: ammonium removed plus nitrate formed, 1/14 mol per g N each
+    a = _amounts(_load("utility-wwtp"))
+    co2 = a["emission:CO2-nitrogen"] / 44.009  # kmol per m3
+    assert co2 == pytest.approx((7.00 - 4.13) * 1e-3, rel=1e-4)
+    assert co2 == pytest.approx((31.56 - 1.73 + 10.4) / 14.007 * 1e-3, rel=2e-3)
+    assert a["feed:alkalinity-nitrogen"] / 62.024 == pytest.approx(co2, rel=1e-6)
+    assert co2 + a["emission:CO2-alkalinity"] / 44.009 < 7.00e-3  # no more than the influent brings
+
+
+def test_wwtp_effluent_methane() -> None:
+    # #124, D-017: IPCC 2019 Tier 1, 0.028 kg CH4 per kg COD discharged (US EPA GHG inventory 2024, Eq. 7-25)
+    data = _load("utility-wwtp")
+    a = _amounts(data)
+    cod = a["emission:COD"] * 32.0 / 30.026 + a["emission:COD-biomass"] * 5 * 31.998 / 113.116
+    assert a["emission:CH4-effluent"] == pytest.approx(0.028 * cod, rel=1e-6)
+    assert a["emission:CH4-effluent"] == pytest.approx(0.028 * 46.56e-3, rel=0.01)  # BSM1 Table 8 x Qe/Q0
+    assert data["generation"]["balance"]["closed"] is True
+
+
+def test_wwtp_conversions_are_the_balance_scripts() -> None:
+    # check_balance_scripts.py compares streams only: the conversions of R101 against scripts/balance.py
+    import importlib.util
+
+    folder = KIT / "processes" / "utility-wwtp"
+    spec = importlib.util.spec_from_file_location("utility_wwtp_balance", folder / "scripts" / "balance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    design = module.design()
+    reactions = yaml.safe_load((folder / "process" / "reactions.yaml").read_text(encoding="utf-8"))["reactions"]
+    conversions = {r["id"]: r["conversion"]["value"] for r in reactions}
+    assert set(conversions) == set(design["x"]) | {"PREC", "ALK", "ALKN"}
+    for rid, value in design["x"].items():
+        assert conversions[rid] == pytest.approx(value, rel=1e-5), rid
+    assert [conversions[r] for r in ("PREC", "ALK", "ALKN")] == [1.0, 1.0, 1.0]
+
+
+def test_wwtp_benchmark_constants_follow_the_flowsheet() -> None:
+    p = _params(_load("utility-wwtp"))
+    registry = yaml.safe_load((KIT / "benchmarks" / "wastewater-treatment.yaml").read_text(encoding="utf-8"))
+    constants = next(d for d in registry["datasets"] if d["process"] == "utility-wwtp")["constants"]
+    assert constants["aeration-share"]["value"] == pytest.approx(p["e_aer"] / (p["e_lift"] + p["e_aer"] + p["e_aux"]), rel=1e-4)
+    bod5 = 0.65 * (69.50 + 202.32 + (1 - 0.08) * 28.17)  # g/m3, BSM1 Table 5
+    assert constants["influent-bod5"]["value"] == pytest.approx(bod5 * 1e-6, rel=1e-4)
+
+
 def test_flare_stoichiometry() -> None:
     a, p = _amounts(_load("utility-flare")), _params(_load("utility-flare"))
     ch4_in = a["feed:gas"] + a["feed:natural-gas"]

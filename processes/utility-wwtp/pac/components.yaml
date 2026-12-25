@@ -1,7 +1,7 @@
 # Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/materials.yaml sha256:e56e9db15493c0c8cf749ec4f0c033f566f008256106090a25792b26cd3a65da
+# cheme-derived-from: process/materials.yaml sha256:4235913d15eb1c0254087d322b4b0b8b4e9ad6c6bb7e0c49b092bfaed35bc661
 #
 # The header of process/materials.yaml:
 # Components and templates of utility-wwtp. Schema cheme/process/v1 (`cheme schema
@@ -17,8 +17,9 @@
 # Phosphorus precipitation (D-008): FECL3 the ferric chloride dosed (counted without water),
 # FEPO4 and FEOH3 the chemical sludge, HCL the acid it releases (in the effluent as chloride).
 # Alkalinity (D-012): ALK the influent's bicarbonate the precipitation consumes, as NaHCO3 (the
-# cation ASSUMED), NACL what it leaves (in the effluent as chloride); the rest of the influent's
-# alkalinity, and what nitrification consumes, is not carried (L-2).
+# cation ASSUMED), NACL what it leaves (in the effluent as chloride); ALKN the bicarbonate
+# the nitrogen conversion consumes (D-013), as H2CO3: HCO3- with the proton that the model's neutral
+# NH3 and HNO3 stand for. The alkalinity left in the effluent is not carried (L-2).
 schema: pac/components/0.1
 provenance: given
 
@@ -125,3 +126,7 @@ components:
     CASRegistryNumber: 7647-14-5
     MolecularFormula: NaCl
     MolecularWeight: {value: 58.44, unit: kg/kmol}
+  - id: alkn
+    Label: Bicarbonate consumed by the nitrogen conversion (as H2CO3)
+    MolecularFormula: CH2O3
+    MolecularWeight: {value: 62.024, unit: kg/kmol}
