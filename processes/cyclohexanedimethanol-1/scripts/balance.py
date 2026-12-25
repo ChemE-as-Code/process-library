@@ -56,10 +56,44 @@ def shortcut(alpha, z, xd, xb):
     return (xd - y) / (y - z), math.log(xd * (1 - xb) / xb / (1 - xd)) / math.log(alpha)
 
 
+# Two-point Clausius-Clapeyron fits and NIST methanol Antoine (D-004).
+def psat(t):
+    def fit(tb, tref, pref):
+        b = math.log(101.325 / pref) / (1 / tref - 1 / tb)
+        return 101.325 * math.exp(b * (1 / tb - 1 / t))
+
+    return dict(
+        CHDM=fit(556, 459.5, 5.3),
+        DMCD=fit(536, 405.2, 1.5),
+        DMT=13.332 * math.exp(62000 / 8.314 * (1 / 481.15 - 1 / t)),
+    )
+
+
+def bubble(pressure, mol):
+    low, high = 420, 550
+    for _ in range(50):
+        t = (low + high) / 2
+        p = psat(t)
+        if sum(n * p[k] for k, n in mol.items()) < pressure * sum(mol.values()):
+            low = t
+        else:
+            high = t
+    return t
+
+
+bottoms = [bubble(40, dict(residue, CHDM=ester)), bubble(5.3, dict(CHDM=ester))]
+methanol_top = 33.50 + 1581.341 / (5.20409 - math.log10(0.4))
+p2 = psat(bottoms[1])
+ester_top = bubble(5.3, dict(residue, CHDM=0.01 * ester))
+alpha1 = 100 * 10 ** (5.15853 - 1569.613 / (500 - 34.846)) / max(psat(500).values())
+alpha2 = min(p2[k] for k in residue) / p2["CHDM"]
+lights = sum(residue.values())
+distillate = lights + 0.01 * ester
 columns = [
-    shortcut(20, released / (released + acid), 0.999, 0.001),
-    shortcut(3, ester / acid, 0.9999, 0.01 * ester / (acid - 0.99 * ester)),
+    shortcut(alpha1, released / (released + acid), 0.999, 0.001),
+    shortcut(alpha2, lights / acid, lights / distillate, 0.0001),
 ]
+reflux = [1, 150]
 # Isothermal compression with overall efficiency
 power = (
     8.314
@@ -74,8 +108,8 @@ for i, duty in enumerate(
         ring * 205000 / 3600,
         ester * 130000 / 3600,
         20 * 41000 / 3600 + 250,
-        released * 2 * 35000 / 3600,
-        0.99 * ester * 3 * 60000 / 3600,
+        released * (1 + reflux[0]) * 35000 / 3600,
+        distillate * (1 + reflux[1]) * 60000 / 3600,
     ],
     1,
 ):
@@ -84,7 +118,7 @@ for i in range(4, 7):
     data[f"Q{i + 3}"] = dict(duty=data[f"Q{i}"]["duty"] - (250 if i == 4 else 0))
 
 if __name__ == "__main__":
-    print(columns, data)
+    print(bottoms, methanol_top, alpha1, alpha2, columns, data)
     if path := os.getenv("BALANCE_OUTPUT"):
         Path(path).write_text(
             json.dumps(

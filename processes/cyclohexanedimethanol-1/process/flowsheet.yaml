@@ -65,11 +65,11 @@ feeds:
     pressure:
       provenance: assumed
       source: D-004
-      value: 4000
+      value: 5500
     supply_temperature:
       provenance: assumed
       source: D-004
-      value: 523
+      value: 543
 products:
 - id: CW
   title: Cooling water
@@ -125,13 +125,13 @@ products:
   - id: s13
     direction: in
 - id: RES
-  title: Heavy ends to incineration
+  title: Ester overhead to incineration
   category: by_product
   ports:
   - id: s16
     direction: in
 - id: PROD
-  title: Molten CHDM
+  title: Molten CHDM bottoms
   category: product
   ports:
   - id: s15
@@ -219,7 +219,7 @@ blocks:
     kind: energy
   class: Distilling
 - id: BC102
-  title: Vacuum finishing
+  title: Ester stripping
   ports:
   - id: s14
     direction: in
@@ -370,7 +370,7 @@ steps:
   - target: equipment
     ref: C-101
 - id: C102
-  title: Vacuum finishing
+  title: Ester stripping
   ports:
   - id: s14
     direction: in
@@ -725,16 +725,16 @@ streams:
   to: LOSS.s13
   template: mix
 - id: S14
-  title: Methanol recovery and bleed to Vacuum finishing
+  title: Methanol recovery and bleed to Ester stripping
   state:
     design:
       temperature:
         provenance: assumed
-        source: D-002
-        value: 507
+        source: D-004
+        value: 520.94
       pressure:
         provenance: assumed
-        source: D-002
+        source: D-004
         value: 40
       flow:
         provenance: assumed
@@ -752,7 +752,7 @@ streams:
   to: C102.s14
   template: mix
 - id: S15
-  title: Vacuum finishing to Molten CHDM
+  title: Ester stripping to Molten CHDM bottoms
   state:
     design:
       temperature:
@@ -777,17 +777,17 @@ streams:
   to: PROD.s15
   template: mix
 - id: S16
-  title: Vacuum finishing to Heavy ends to incineration
+  title: Ester stripping to Ester overhead to incineration
   state:
     design:
       temperature:
         provenance: assumed
-        source: D-002
-        value: 483
+        source: D-004
+        value: 445.38
       pressure:
         provenance: assumed
-        source: D-002
-        value: 10
+        source: D-004
+        value: 5.3
       flow:
         provenance: assumed
         source: 'scripts/balance.py: D-002 to D-004'
@@ -859,13 +859,13 @@ streams:
   to: C101.q5
   kind: energy
 - id: Q6
-  title: High pressure steam to Vacuum finishing
+  title: High pressure steam to Ester stripping
   state:
     design:
       duty:
         provenance: assumed
         source: 'scripts/balance.py: D-002 to D-004'
-        value: 480.24899999999997
+        value: 994.1336666666667
   from: HP.q6
   to: C102.q6
   kind: energy
@@ -892,13 +892,13 @@ streams:
   to: CW.q8
   kind: energy
 - id: Q9
-  title: Vacuum finishing to Cooling water
+  title: Ester stripping to Cooling water
   state:
     design:
       duty:
         provenance: assumed
         source: 'scripts/balance.py: D-002 to D-004'
-        value: 480.24899999999997
+        value: 994.1336666666667
   from: C102.q9
   to: CW.q9
   kind: energy

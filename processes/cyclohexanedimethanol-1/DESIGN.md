@@ -63,22 +63,45 @@ K-101 models separate intercooled branches from hydrogen-1 at 2.85 MPa,
 
 ## D-004 Finishing and utilities
 
-C-101 takes methanol overhead at 40 kPa, C-102 takes CHDM overhead at
-10 kPa. Assumed bottoms of 507 and 483 K allow at least 10 K approach to
-523 K steam at 4 MPa. Condensates return or leave after pumping and cooling.
-For saturated liquid binary screening use constant relative volatilities
-20 and 3 against lumped bottoms. The feed pinch and Fenske checks in
-scripts/balance.py use finite key targets (the material balance rounds sharp
-splits to complete recovery except for CHDM). Minimum reflux and minimum
-equilibrium stages are respectively 0.077 and 4.62 rounded up for C-101,
-0.511 and 9.41 for C-102. Screen at reflux 1 and 2 with 12 and 24 ideal stages.
-These separate minima cannot establish simultaneous performance. Verify even
-the volatility ordering of DMCD and CHDM before relying on the cut.
+Use ideal liquid bubble points (sum of mole fraction times saturation
+pressure equals column pressure), neglecting pressure drop. Fit log pressure
+linearly against reciprocal temperature. For CHDM use 459.5 K at 5.3 kPa
+(midpoint of the 458–461 K distillation in [EP0353990B1](https://patents.google.com/patent/EP0353990B1/en))
+and 556 K at atmospheric pressure (#1426 review). For DMCD use
+[NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C94600&Mask=4)
+405.2 K at 1.5 kPa and the review's approximate thermo normal point of
+536 K. For DMT use [OECD SIDS](https://hpvchemicals.oecd.org/ui/handler.axd?id=c5868f71-8727-4b9a-9e0a-17596521e090#page=5)
+100 mmHg at 481.15 K and constant vaporisation heat about 62 kJ/mol
+([NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C120616&Mask=4)).
+At 483 K this gives DMCD/CHDM and DMT/CHDM pressure ratios of 2.00 and 1.17.
+
+C-101 at 40 kPa gives S14 at 520.94 K. Use hotter condensing steam
+(about 543 K at 5.5 MPa), giving 22 K margin. [NIST methanol Antoine sets](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4)
+give 315.78 K condensation, 7.63 K above water return (5 K minimum).
+Use the high-temperature set at 500 K within its range for a hot-section
+methanol/most volatile ester ratio of 153.64. This is a screening proxy
+given the wide temperature span and supercritical pure methanol at the base.
+
+C-102 at 5.3 kPa purges both esters and 1% of CHDM overhead (S16,
+0.39502 kmol/h, condensed near 445.38 K). Keep lines hot to avoid DMT
+deposition. Pump and cool CHDM bottoms from 459.50 K to S15 delivery
+conditions. No heavy byproducts are modelled or removed. Total impurities
+must stay below 1 wt% (about 14 kg/h), otherwise add a heavies separation.
+Verify thermal stability and actual vacuum pressure drop before design.
+
+For saturated liquid feed pinch and Fenske checks use distillate/bottom
+light mole fractions 0.999/0.001 for methanol and 0.7544/0.0001 for
+combined esters (balance rounds trace leakage to zero). Use the lower
+ester/CHDM ratio at the C-102 base, DMT/CHDM = 1.212. Minimum reflux
+and total-reflux stages are 0.007 and 2.74 for C-101, 118.01 and 53.76
+for C-102. Screen at reflux 1 and 150 with 12 and 120 ideal stages.
+These separate minima do not prove simultaneous performance. Small VLE
+errors could eliminate the DMT split. Confirm with measured data.
 
 Use overhead molar rate times (1 + reflux) times latent heat of 35 and
 60 MJ/kmol respectively, with matching condenser loads. R-101 evaporates
 water at 41 MJ/kmol plus 250 kW for feed heating. Per kg product allow
-0.964 kWh steam, 1.443 kWh cooling (298 to 308 K) and 0.0875 kWh power.
+1.335 kWh steam, 1.814 kWh cooling (298 to 308 K) and 0.0875 kWh power.
 No direct firing. Sensible loads beyond the allowance, losses and heat
 integration remain unresolved. This is a partial utility inventory.
 
@@ -86,7 +109,7 @@ integration remain unresolved. This is a partial utility inventory.
 
 The gate includes conditioning through product discharge. No waste credits.
 Send aqueous condensate to treatment, hydrogen to flare and methanol bleed
-and residue to incineration. Treatment, emissions, catalyst loading, lifetime,
+and ester overhead to incineration. Treatment, emissions, catalyst loading, lifetime,
 spent metals and regeneration remain gaps. Review hydrogen containment,
 methanol ignition, blocked molten lines, exotherm protection and chromium
 handling before equipment selection. Metallurgy awaits corrosion and

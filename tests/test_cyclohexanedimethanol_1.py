@@ -50,6 +50,24 @@ def test_energy_and_column_limits():
     assert [DATA[k]["duty"] for k in ("Q1", "Q2", "Q3")] == pytest.approx(
         [121.23746, 563.75, 350.35]
     )
-    for (rmin, nmin), reflux, stages in zip(CASE["columns"], [1, 2], [12, 24]):
+    for (rmin, nmin), reflux, stages in zip(CASE["columns"], CASE["reflux"], [12, 120]):
         assert 0 < rmin < reflux
         assert 0 < nmin < stages
+
+
+def test_vacuum_finishing():
+    sheet = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text())
+    states = {s["id"]: s["state"]["design"] for s in sheet["streams"]}
+    assert CASE["bottoms"] == pytest.approx([520.94, 459.5], abs=0.01)
+    assert states["S14"]["temperature"]["value"] == pytest.approx(CASE["bottoms"][0], abs=0.01)
+    assert states["S16"]["temperature"]["value"] == pytest.approx(CASE["ester_top"], abs=0.01)
+    assert CASE["methanol_top"] - 308.15 >= 5
+    assert 543 - max(CASE["bottoms"]) >= 10
+    p = CASE["psat"](483)
+    assert p["DMCD"] / p["CHDM"] == pytest.approx(2, abs=0.01)
+    assert p["DMCD"] > p["DMT"] > p["CHDM"]
+    assert CASE["columns"][1] == pytest.approx((118.01, 53.76), abs=0.01)
+    assert DATA["S15"]["composition"] == {"CHDM": 1}
+    assert set(DATA["S16"]["composition"]) == {"DMT", "DMCD", "CHDM"}
+    for tag in ("Q6", "Q9"):
+        assert states[tag]["duty"]["value"] == DATA[tag]["duty"] == pytest.approx(994.134, abs=0.001)

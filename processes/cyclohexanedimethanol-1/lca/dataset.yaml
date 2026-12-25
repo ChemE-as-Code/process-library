@@ -14,6 +14,17 @@ year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: CHDM via DMT
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+cutoff:
+- key: emission-excluded:ruthenium-carbon
+  title: non-routine emissions of R-102
+  direction: output
+  reason: GAP Ru/C consumption and spent catalyst treatment unknown pending loading and lifetime data
+    (D-005).
+- key: emission-excluded:copper-chromite
+  title: non-routine emissions of R-103
+  direction: output
+  reason: GAP Copper chromite consumption and spent catalyst treatment unknown pending loading and lifetime
+    data (D-005).
 uuid: 4ffba08c-6437-53ad-8e1c-e989de9d8bcb
 version: 0.1.0
 geography:
@@ -120,7 +131,7 @@ exchanges:
 - key: feed:HP
   title: High pressure steam
   type: input
-  amount: 1335.326778
+  amount: 1849.211444
   unit: kWh
   link:
     source: D-005
@@ -136,14 +147,14 @@ exchanges:
   basic_uncertainty: 1.05
   carrier:
     kind: steam
-    temperature: 249.85
-    pressure: 40.0
+    temperature: 269.85
+    pressure: 55.0
     level: HP
     source: utility of HP in process/flowsheet.yaml
 - key: product:CW
   title: Cooling water
   type: output
-  amount: 1999.426778
+  amount: 2513.311444
   unit: kWh
   link:
     source: D-005
@@ -228,13 +239,13 @@ exchanges:
       MeOH: CH4O
     source: stream table (S13)
 - key: product:RES
-  title: Heavy ends to incineration
+  title: Ester overhead to incineration
   type: output
   amount: 73.05657428
   unit: kg
   link:
     source: D-005
-    missing: Heavy ends to incineration pending background link or treatment model
+    missing: Ester overhead to incineration pending background link or treatment model
   streams:
   - S16
   source: D-005
@@ -253,7 +264,7 @@ exchanges:
       CHDM: C8H16O2
     source: stream table (S16)
 - key: product:PROD
-  title: Molten CHDM
+  title: Molten CHDM bottoms
   type: product
   amount: 1385.172586
   unit: kg
@@ -281,8 +292,8 @@ provenance:
   plant: CHDM via DMT
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:c0185f384991e95349de52dc6699086e389e591d5f1fe2f6228e95e86b90dd1a
-    lca/lca.yaml: sha256:fccdcd0013f0a0fd7929872cf496ca693f8f000e706b2d6685213185bc51bbfa
-    process.yaml: sha256:2d1c20d60df6c8d41a56018e87175ebdef423d48ba0c27ae6b0a7bf68a479e01
-    process/flowsheet.yaml: sha256:7fe9ef7a90f81bcce2613c85c6944793e3a532f6a6e398dbce5729e77f8ce82d
+    equipment/equipment-list.yaml: sha256:95eacca70ef867b2547d93e5f4c3bf9bc37b6c9c7701b1fedf38ef464ff04637
+    lca/lca.yaml: sha256:186e9450ac6c8eb455c26edab4f236de4eedca68aaee08b5df1ad32d573f5c6e
+    process.yaml: sha256:42dc84eaeac96c2040fbd28aae0a8af15c8fb30a8f7e50513dc86998d877e89d
+    process/flowsheet.yaml: sha256:a7d997f1fcf83b8552c1c8c988300f512c80d40a2a7b227ad888e9571ef6d02e
     process/materials.yaml: sha256:e5d0d6c87455e5706e03c2e7c055effee1a2376268a45d083355a74d44657ebb
