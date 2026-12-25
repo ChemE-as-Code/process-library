@@ -50,7 +50,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 2499987.6
+  amount: 2500003.44
   unit: kg/a
   source: product:AQ per hour x operation.hours_per_year (7920 h/a)
 classification:
@@ -68,7 +68,7 @@ exchanges:
 - key: feed:BENZ
   title: Benzene (btx-1)
   type: input
-  amount: 137.4675
+  amount: 140.31
   unit: kg
   link:
     source: flowsheet stream S1 (D-004)
@@ -202,10 +202,33 @@ exchanges:
     formulas:
       H2O: H2O
     source: stream table (S8, S12, S17, S24, S26, S30, S33)
+- key: feed:N2
+  title: Nitrogen for inerting (asu-1)
+  type: input
+  amount: 12.1418
+  unit: kg
+  link:
+    source: 'flowsheet streams S40, S41 and S42: 100 kg per batch, ASSUMED (D-007)'
+    missing: linked in the Atlas LCI to asu-1 gaseous nitrogen (lca/mappings.yaml)
+  streams:
+  - S40
+  - S41
+  - S42
+  source: 'flowsheet streams S40, S41 and S42: 100 kg per batch, ASSUMED (D-007)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      N2: 1.0
+    formulas:
+      N2: N2
+    source: stream table (S40, S41, S42)
 - key: feed:MPS
   title: MP steam 1100 kPa(a)
   type: input
-  amount: 493.536
+  amount: 467.85
   unit: kWh
   link:
     source: flowsheet energy streams Q5, Q8, Q10, Q12 and Q13 (D-008)
@@ -252,7 +275,7 @@ exchanges:
 - key: product:AQ
   title: Anthraquinone, dried, to packing
   type: product
-  amount: 315.655
+  amount: 315.657
   unit: kg
   provenance: calculated
   streams:
@@ -269,11 +292,11 @@ exchanges:
     component: AQ
   composition:
     fractions:
-      AQ: 0.998705008
-      H2O: 0.000914545
-      NAOH: 0.000168096
+      AQ: 0.998705019
+      H2O: 0.000914536
+      NAOH: 0.000168095
       NAOBB: 0.000153401
-      NA2SO4: 5.8635e-05
+      NA2SO4: 5.8634e-05
       ALCL3: 2.52e-07
       ALS: 5.7e-08
       PHA: 6.0e-09
@@ -317,7 +340,7 @@ exchanges:
 - key: product:ALIQ
   title: Acidic aluminium chloride and sulfate liquor to neutralisation
   type: output
-  amount: 2947.98
+  amount: 2947.97
   unit: kg
   provenance: calculated
   link:
@@ -337,13 +360,13 @@ exchanges:
       not designed (D-007)
   composition:
     fractions:
-      OBB: 0.000601839
-      PHA: 0.003341817
-      ALCL3: 0.134383394
-      ALS: 0.030278288
-      H2SO4: 0.012336688
-      H2O: 0.817998645
-      BZ: 0.00105933
+      OBB: 0.000601844
+      PHA: 0.003341856
+      ALCL3: 0.134384335
+      ALS: 0.030278519
+      H2SO4: 0.012336534
+      H2O: 0.818001426
+      BZ: 0.001055486
     formulas:
       OBB: C14H10O3
       PHA: C8H6O4
@@ -375,10 +398,10 @@ exchanges:
     route: neutralisation with lime, not designed; re-use in the hydrolysis is a design option (D-007)
   composition:
     fractions:
-      AQ: 0.000469431
-      H2SO4: 0.074225023
-      H2O: 0.924729075
-      ALCL3: 0.00046111
+      AQ: 0.000469433
+      H2SO4: 0.07422455
+      H2O: 0.924729548
+      ALCL3: 0.000461108
       ALS: 0.000103894
       PHA: 1.1467e-05
     formulas:
@@ -410,11 +433,11 @@ exchanges:
     route: the site's wastewater treatment
   composition:
     fractions:
-      AQ: 0.000475245
-      H2O: 0.98515004
-      NAOH: 0.006351288
+      AQ: 0.000475248
+      H2O: 0.985150024
+      NAOH: 0.00635131
       NAOBB: 0.005796097
-      NA2SO4: 0.002215449
+      NA2SO4: 0.002215441
       ALCL3: 9.503e-06
       ALS: 2.141e-06
       PHA: 2.36e-07
@@ -429,34 +452,61 @@ exchanges:
       PHA: C8H6O4
     source: stream table (S38)
 - key: product:VENT
-  title: Benzene vents to thermal oxidation
+  title: Nitrogen with benzene vapour to thermal oxidation
   type: output
-  amount: 11.8228
+  amount: 17.9431
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S39 (D-007)
+    source: flowsheet stream S39, nitrogen included (D-007)
     missing: linked in the Atlas LCI to thermal oxidation (lca/mappings.yaml)
   streams:
   - S39
-  source: flowsheet stream S39 (D-007)
+  source: flowsheet stream S39, nitrogen included (D-007)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: thermal oxidation of the benzene vents without heat recovery (D-007)
+    route: thermal oxidation of the nitrogen with its benzene vapour, without heat recovery (D-007)
+  composition:
+    fractions:
+      BZ: 0.323317423
+      N2: 0.676682577
+    formulas:
+      BZ: C6H6
+      N2: N2
+    source: stream table (S39)
+- key: product:BZW
+  title: Benzene condensed in the HCl absorber, to incineration
+  type: output
+  amount: 8.8754
+  unit: kg
+  provenance: calculated
+  link:
+    source: flowsheet stream S43 (D-007)
+    missing: linked in the Atlas LCI to incineration (lca/mappings.yaml)
+  streams:
+  - S43
+  source: flowsheet stream S43 (D-007)
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: incineration of the benzene condensed in the absorber, without heat recovery (D-007)
   composition:
     fractions:
       BZ: 1.0
     formulas:
       BZ: C6H6
-    source: stream table (S39)
+    source: stream table (S43)
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 697.6451
+  amount: 702.9863
   unit: kWh
   link:
     source: flowsheet energy streams Q1, Q3, Q4, Q6, Q7, Q9, Q11 and Q14 (D-008)
@@ -482,7 +532,7 @@ exchanges:
 - key: product:CHW
   title: Chilled water return
   type: output
-  amount: 9.27669
+  amount: 10.3048
   unit: kWh
   provenance: calculated
   link:
@@ -499,20 +549,6 @@ exchanges:
     kind: cold
     temperature: 7.0
     source: utility of CHW in process/flowsheet.yaml
-- key: consumable:nitrogen
-  title: Nitrogen for inerting R-101, H-101, R-201 and the filter-dryers
-  type: input
-  amount: 12.13612686
-  unit: kg
-  link:
-    source: '80 Nm3 per batch: three volume changes of about 25 m3 of vapour space, ASSUMED (D-008)'
-    missing: linked in the Atlas LCI to asu-1 gaseous nitrogen (lca/mappings.yaml)
-  source: '80 Nm3 per batch: three volume changes of about 25 m3 of vapour space, ASSUMED (D-008); 100
-    kg per batch x 961.181 batches in 7920 h (process/recipe.yaml, case design, bottleneck ACYLATE)'
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
 allocation:
   method: shares
   coproducts:
@@ -533,9 +569,9 @@ provenance:
     (2500 t/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:5fad8ba462980ae4090e4cb9bcf312c70a342450dde3c42086776db84518f716
-    lca/lca.yaml: sha256:3947cb02047176f7e42701fd491e2107990dae7019314dc49a6488a8f8907318
-    process.yaml: sha256:e1bd972a5aca0119ab89d921447f26d88bb79833a7d9e83b582e8344c091d2b9
-    process/flowsheet.yaml: sha256:59d3d85353a1245b55d2ffeff2d7411ddc2f03e47da188fd6705a9c9dc633368
-    process/materials.yaml: sha256:c5652eef2258ef26264a158e4dbd8ef3b2557839465125d8602d10f4f2e98c02
+    equipment/equipment-list.yaml: sha256:44cfd9318d740aeec8dd4fb0aebce78b957683928cfdbaa3dff40a143ee74a97
+    lca/lca.yaml: sha256:ab55ad7c7a935fe01978985dcb782e51cc04f9d174abc8ca5ae652c941c043a6
+    process.yaml: sha256:7eeee40e3182928d19f7b59893785a0b788af7562c2101f55cda50766b19154e
+    process/flowsheet.yaml: sha256:f2d4ae31972cf65ed941d8cb0665b4e49bdb1b626465f5be943fe405a7e06b88
+    process/materials.yaml: sha256:df4155b8b41cfdff091defa79e2b5559831f789a59456f19f87e0c3d586e7594
     process/simulation.yaml: sha256:d777a9d841336197d2b0e24604fb847954dae8f888d29593596800a7ab380d1e

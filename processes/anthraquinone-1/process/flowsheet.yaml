@@ -38,6 +38,7 @@ feeds:
   - {id: ACID, title: "Sulfuric acid 98.5 wt% (sulfuric-acid-1)", category: raw_material, ports: [{id: h101, direction: out}, {id: r102, direction: out}]}
   - {id: NAOHF, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: PW, title: "Process water", category: raw_material, ports: [{id: a101, direction: out}, {id: h101, direction: out}, {id: f101, direction: out}, {id: x101, direction: out}, {id: f102, direction: out}, {id: m102, direction: out}, {id: f103, direction: out}]}
+  - {id: N2, title: "Nitrogen for inerting (asu-1)", category: raw_material, ports: [{id: r101, direction: out}, {id: d101, direction: out}, {id: m103, direction: out}]}
   - id: MPS
     title: "MP steam 1100 kPa(a)"
     category: utility
@@ -59,7 +60,8 @@ products:
   - {id: ALIQ, title: "Acidic aluminium chloride and sulfate liquor to neutralisation", category: wastewater, ports: [{id: in, direction: in}]}
   - {id: SPACID, title: "Dilute spent sulfuric acid to neutralisation", category: wastewater, ports: [{id: in, direction: in}]}
   - {id: WW, title: "Alkaline filtrate and dryer condensates to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
-  - {id: VENT, title: "Benzene vents to thermal oxidation", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Nitrogen with benzene vapour to thermal oxidation", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: BZW, title: "Benzene condensed in the HCl absorber, to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
   - id: CW
     title: "Cooling water return"
     category: utility
@@ -87,6 +89,7 @@ blocks:
       - {id: m101_pa, direction: in}
       - {id: m101_recycle, direction: in}
       - {id: r101_alcl3, direction: in}
+      - {id: r101_n2, direction: in}
       - {id: r101_vent, direction: out}
       - {id: r101_out, direction: out}
       - {id: r101_q, direction: out, kind: energy}
@@ -99,7 +102,9 @@ blocks:
       - {id: a101_gas, direction: in}
       - {id: a101_water, direction: in}
       - {id: a101_acid, direction: out}
+      - {id: a101_benzene, direction: out}
       - {id: m103_b, direction: in}
+      - {id: m103_n2, direction: in}
       - {id: m103_out, direction: out}
       - {id: a101_q, direction: out, kind: energy}
   - id: HYDRO
@@ -110,6 +115,7 @@ blocks:
       - {id: h101_mass, direction: in}
       - {id: h101_acid, direction: in}
       - {id: h101_water, direction: in}
+      - {id: d101_n2, direction: in}
       - {id: d101_vent, direction: out}
       - {id: e102_out, direction: out}
       - {id: h101_q, direction: out, kind: energy}
@@ -175,13 +181,14 @@ steps:
     reactions: [ACYL]
     reactor: semibatch
     batch:
-      dosing: [{stream: S5, time: 15300}]
+      dosing: [{stream: S5, time: 15300}, {stream: S40, time: 15300}]
       target: {key: PA, conversion: 0.9635}
       heat: isothermal
       vent:
         stream: S6
         components: [HCL]
-        vapour: {components: [BZ], source: "the HCl leaves saturated with benzene at 333 K: Raoult's law, ideal liquid ASSUMED, NIST WebBook Antoine constants (materials.yaml)"}
+        inerts: [N2]
+        vapour: {components: [BZ], source: "the HCl and the nitrogen sweep, which is spread over the dosing (D-007), leave saturated with benzene at 333 K: Raoult's law, ideal liquid ASSUMED, NIST WebBook Antoine constants (materials.yaml)"}
         condenser:
           temperature: 288.15
           returns: vessel
@@ -199,6 +206,7 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: alcl3, direction: in, delegates: r101_alcl3}
+      - {id: n2, direction: in, delegates: r101_n2}
       - {id: vent, direction: out, delegates: r101_vent}
       - {id: out, direction: out, delegates: r101_out}
       - {id: q, direction: out, kind: energy, delegates: r101_q}
@@ -206,19 +214,21 @@ steps:
       - {id: power, direction: in, kind: energy, delegates: r101_power}
   - id: A101
     block: OFFGAS
-    title: "HCl absorber to 30 wt% acid, benzene in the tail gas"
+    title: "HCl absorber to 30 wt% acid, benzene condensed and in the tail gas"
     class: SeparatingByContact
     recovery:
       outlets:
-        tail: {BZ: 1.0}
+        tail: {BZ: 0.221156, N2: 1.0}
+        benzene: {BZ: 0.778844}
       provenance: assumed
-      source: "D-007: ASSUMED; all HCl to the acid, all benzene to the tail gas"
+      source: "scripts/balance.py (D-007): the tail gas is the nitrogen saturated with benzene at 303 K; the benzene it cannot hold condenses and is decanted off the acid. ASSUMED: all HCl to the acid, no benzene dissolved in it"
     links: [{target: equipment, ref: A-101}]
     ports:
       - {id: gas, direction: in, delegates: a101_gas}
       - {id: water, direction: in, delegates: a101_water}
       - {id: acid, direction: out, delegates: a101_acid}
       - {id: tail, direction: out}
+      - {id: benzene, direction: out, delegates: a101_benzene}
       - {id: q, direction: out, kind: energy, delegates: a101_q}
   - id: M103
     block: OFFGAS
@@ -227,6 +237,7 @@ steps:
     ports:
       - {id: a, direction: in}
       - {id: b, direction: in, delegates: m103_b}
+      - {id: n2, direction: in, delegates: m103_n2}
       - {id: out, direction: out, delegates: m103_out}
   - id: H101
     block: HYDRO
@@ -248,14 +259,15 @@ steps:
     class: Distilling
     recovery:
       outlets:
-        top: {BZ: 0.985}
-        vent: {BZ: 0.005}
+        top: {BZ: 0.979455}
+        vent: {BZ: 0.010545, N2: 1.0}
       provenance: assumed
-      source: "D-006: ASSUMED; the water distilled with the benzene is decanted and returned to H-101 (internal), the benzene dried before R-101 (not modelled)"
+      source: "scripts/balance.py (D-006, D-007): 1 % of the benzene left in the liquor, ASSUMED; the vent is H-101's nitrogen saturated with benzene at 308 K; the rest is recycled; the water distilled with the benzene is decanted and returned to H-101 (internal), the benzene dried before R-101 (not modelled)"
     links: [{target: equipment, ref: H-101}, {target: equipment, ref: E-102}, {target: equipment, ref: V-101}]
     ports:
       - {id: top, direction: out, delegates: d101_top}
       - {id: in, direction: in}
+      - {id: n2, direction: in, delegates: d101_n2}
       - {id: vent, direction: out, delegates: d101_vent}
       - {id: slurry, direction: out}
       - {id: steam, direction: in, kind: energy, delegates: d101_steam}
@@ -416,7 +428,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "from storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "design basis"}
-        flow: {value: 137.4675, basis: mass, provenance: assumed, source: "scripts/balance.py: D-004"}
+        flow: {value: 140.31, basis: mass, provenance: assumed, source: "scripts/balance.py: D-004"}
         composition: {basis: mass_fraction, values: {BZ: 1.0}, provenance: assumed, source: "technical grade, impurities not modelled (D-004)"}
   - id: S2
     title: "Phthalic anhydride (flakes)"
@@ -439,8 +451,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "condensed and decanted on cooling water (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "condensed and decanted on cooling water (D-006)"}
-        flow: {value: 307.604, provenance: calculated, source: 'cheme process propagate: recycle D101 from S13 (tear, wegstein)', fingerprint: 998012e99d9792b3}
-        composition: {basis: mole_fraction, values: {PA: 0.0, BZ: 1.0, ALCL3: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D101 from S13 (tear, wegstein)', fingerprint: 998012e99d9792b3}
+        flow: {value: 304.76, provenance: calculated, source: 'cheme process propagate: recycle D101 from S13 S41 (tear, wegstein)', fingerprint: cf090b4430ee7d07}
+        composition: {basis: mole_fraction, values: {PA: 0.0, BZ: 1.0, ALCL3: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D101 from S13 S41 (tear, wegstein)', fingerprint: cf090b4430ee7d07}
   - id: S4
     title: "Phthalic anhydride in benzene"
     from: M101.out
@@ -450,8 +462,8 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "the reaction temperature; the heat-up is inside the dosing heat (D-008)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 686.194, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 97a757c687151b7a}
-        composition: {basis: mole_fraction, values: {PA: 0.222222, BZ: 0.777778, ALCL3: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 9775343ed0eafc7c}
+        flow: {value: 686.192, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: f67f76fbec326931}
+        composition: {basis: mole_fraction, values: {PA: 0.222223, BZ: 0.777777, ALCL3: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: a8eef3a71de235f1}
   - id: S5
     title: "Aluminium chloride (dosed)"
     from: ALCL.out
@@ -471,10 +483,10 @@ streams:
     state:
       design:
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        pressure: {value: 101.325, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
-        temperature: {value: 288.15, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
-        flow: {value: 67.4457, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
-        composition: {basis: mole_fraction, values: {HCL: 0.922721, BZ: 0.0772794}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
+        pressure: {value: 101.325, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
+        temperature: {value: 288.15, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
+        flow: {value: 73.4367, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
+        composition: {basis: mole_fraction, values: {HCL: 0.830883, N2: 0.0918378, BZ: 0.0772794}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
   - id: S7
     title: "Acylation mass (aluminium chloride complex in benzene)"
     from: R101.out
@@ -483,9 +495,9 @@ streams:
     state:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric (design basis)"}
-        temperature: {value: 333.15, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
-        flow: {value: 1085.41, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
-        composition: {basis: mole_fraction, values: {PA: 0.00992168, BZ: 0.667555, ALCL3: 0.0606178, CPX: 0.261905, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: c0824ff1d45b83b1}
+        temperature: {value: 333.15, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
+        flow: {value: 1084.28, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
+        composition: {basis: mole_fraction, values: {PA: 0.00994586, BZ: 0.666746, ALCL3: 0.060765, CPX: 0.262543, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S40', fingerprint: f7789763aad51678}
   - id: S8
     title: "Absorber water"
     from: PW.a101
@@ -508,20 +520,20 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "absorber outlet on cooling water (D-007)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "absorber outlet on cooling water (D-007)"}
-        flow: {value: 190.615, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: dd6c827d5e4f4871}
-        composition: {basis: mole_fraction, values: {HCL: 0.174761, BZ: 0.0, H2O: 0.825239, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: dd6c827d5e4f4871}
+        flow: {value: 190.615, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
+        composition: {basis: mole_fraction, values: {HCL: 0.174761, BZ: 0.0, N2: 0.0, H2O: 0.825239, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
   - id: S10
-    title: "Absorber tail gas (benzene)"
+    title: "Absorber tail gas (nitrogen saturated with benzene)"
     from: A101.tail
     to: M103.a
     template: gas
     state:
       design:
-        temperature: {value: 298.15, provenance: assumed, source: "D-007; the nitrogen that carries it is not modelled"}
+        temperature: {value: 303.15, provenance: assumed, source: "5 K above the cooling water supply (D-007)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        phase: {value: vapor, provenance: assumed, source: "D-007; the nitrogen that carries it is not modelled"}
-        flow: {value: 10.2614, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: dd6c827d5e4f4871}
-        composition: {basis: mole_fraction, values: {HCL: 0.0, BZ: 1.0, H2O: 0.0, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: dd6c827d5e4f4871}
+        phase: {value: vapor, provenance: assumed, source: "saturated nitrogen (D-007)"}
+        flow: {value: 7.37691, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
+        composition: {basis: mole_fraction, values: {HCL: 0.0, BZ: 0.156899, N2: 0.843101, H2O: 0.0, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
   - id: S11
     title: "Sulfuric acid to hydrolysis"
     from: ACID.h101
@@ -555,10 +567,10 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "quenched under cooling (D-008)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 2647.22, provenance: calculated, source: 'cheme process propagate: reactor H101 from S7 S11 S12', fingerprint: 62c45ab46314aaf5}
-        composition: {basis: mole_fraction, values: {PA: 0.0, BZ: 0.044629, ALCL3: 0.0332351, CPX: 0.0, HCL: 0.0, OBB: 0.0175095, PHA: 0.000663308, ALS: 0.00291825, H2SO4: 0.004148, H2O: 0.896897}, provenance: calculated, source: 'cheme process propagate: reactor H101 from S7 S11 S12', fingerprint: 63306033a7df5835}
+        flow: {value: 2646.09, provenance: calculated, source: 'cheme process propagate: reactor H101 from S7 S11 S12', fingerprint: 3c2af5256961895b}
+        composition: {basis: mole_fraction, values: {PA: 0.0, BZ: 0.0444741, ALCL3: 0.0332406, CPX: 0.0, HCL: 0.0, N2: 0.0, OBB: 0.0175124, PHA: 0.00066342, ALS: 0.00291874, H2SO4: 0.00414861, H2O: 0.897042}, provenance: calculated, source: 'cheme process propagate: reactor H101 from S7 S11 S12', fingerprint: bbf175260c3ab618}
   - id: S14
-    title: "Benzene vent of the stripper condenser"
+    title: "Vent of the stripper condenser (nitrogen saturated with benzene)"
     from: D101.vent
     to: M103.b
     template: gas
@@ -567,8 +579,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "as S3"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: vapor, provenance: assumed, source: "as S3"}
-        flow: {value: 1.56144, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: dba40f2ca584c447}
-        composition: {basis: mole_fraction, values: {OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, H2O: 0.0, BZ: 1.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: dba40f2ca584c447}
+        flow: {value: 8.13781, provenance: calculated, source: 'cheme process propagate: separator D101 from S13 S41', fingerprint: 6ba61a4df24ab1b1}
+        composition: {basis: mole_fraction, values: {OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, H2O: 0.0, BZ: 0.195031, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.804969}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13 S41', fingerprint: 6ba61a4df24ab1b1}
   - id: S15
     title: "Stripped slurry"
     from: D101.slurry
@@ -578,8 +590,8 @@ streams:
       design:
         temperature: {value: 373.15, provenance: assumed, source: "benzene distilled off at the boil at atmospheric pressure (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 2338.06, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: dba40f2ca584c447}
-        composition: {basis: mole_fraction, values: {OBB: 0.0183189, PHA: 0.000693969, ALCL3: 0.0347714, ALS: 0.00305315, H2SO4: 0.00433974, H2O: 0.938356, BZ: 0.00046692, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: dba40f2ca584c447}
+        flow: {value: 2338.05, provenance: calculated, source: 'cheme process propagate: separator D101 from S13 S41', fingerprint: 6ba61a4df24ab1b1}
+        composition: {basis: mole_fraction, values: {OBB: 0.018319, PHA: 0.000693975, ALCL3: 0.0347716, ALS: 0.00305317, H2SO4: 0.00433968, H2O: 0.938357, BZ: 0.000465225, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13 S41', fingerprint: 6ba61a4df24ab1b1}
   - id: S16
     title: "Cooled slurry"
     from: E102.out
@@ -589,8 +601,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-006 (SRC-1: 20 to 30 C)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 2338.06, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 968e8ad66507e9ca}
-        composition: {basis: mole_fraction, values: {OBB: 0.0183189, PHA: 0.000693969, ALCL3: 0.0347714, ALS: 0.00305315, H2SO4: 0.00433974, H2O: 0.938356, BZ: 0.00046692, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 968e8ad66507e9ca}
+        flow: {value: 2338.05, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 63f6cffe28d633fe}
+        composition: {basis: mole_fraction, values: {OBB: 0.018319, PHA: 0.000693975, ALCL3: 0.0347716, ALS: 0.00305317, H2SO4: 0.00433968, H2O: 0.938357, BZ: 0.000465225, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S15', fingerprint: 63f6cffe28d633fe}
   - id: S17
     title: "Wash water"
     from: PW.f101
@@ -612,8 +624,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 454.61, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4e0e46f6ad7992db}
-        composition: {basis: mole_fraction, values: {OBB: 0.218414, PHA: 1.66314e-05, ALCL3: 0.000833317, ALS: 7.31705e-05, H2SO4: 0.000104004, H2O: 0.780559, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4e0e46f6ad7992db}
+        flow: {value: 454.611, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4bbb0949465eeeb8}
+        composition: {basis: mole_fraction, values: {OBB: 0.218415, PHA: 1.66315e-05, ALCL3: 0.000833319, ALS: 7.31708e-05, H2SO4: 0.000104003, H2O: 0.780558, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4bbb0949465eeeb8}
   - id: S19
     title: "Acidic aluminium liquor and wash filtrate"
     from: F101.filtrate
@@ -624,8 +636,8 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 2947.98, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4e0e46f6ad7992db}
-        composition: {basis: mole_fraction, values: {OBB: 5.70081e-05, PHA: 0.00043106, ALCL3: 0.0215983, ALS: 0.00189647, H2SO4: 0.00269564, H2O: 0.973031, BZ: 0.00029061, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4e0e46f6ad7992db}
+        flow: {value: 2947.97, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4bbb0949465eeeb8}
+        composition: {basis: mole_fraction, values: {OBB: 5.70084e-05, PHA: 0.000431064, ALCL3: 0.0215984, ALS: 0.00189648, H2SO4: 0.0026956, H2O: 0.973032, BZ: 0.000289555, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F101 from S16 S17', fingerprint: 4bbb0949465eeeb8}
   - id: S20
     title: "Dried o-benzoylbenzoic acid"
     from: DR101.solid
@@ -635,8 +647,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "cooled before discharge; the heat-up of R-201 is counted from 298 K (D-008)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 356.143, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: 732a11f0ff212f64}
-        composition: {basis: mole_fraction, values: {OBB: 0.929214, PHA: 7.07562e-05, ALCL3: 0.00354524, ALS: 0.000311295, H2SO4: 0.000442472, H2O: 0.0664158, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: 732a11f0ff212f64}
+        flow: {value: 356.144, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: bf0f90a14e2b1fcd}
+        composition: {basis: mole_fraction, values: {OBB: 0.929215, PHA: 7.07563e-05, ALCL3: 0.00354523, ALS: 0.000311295, H2SO4: 0.000442466, H2O: 0.0664154, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: bf0f90a14e2b1fcd}
   - id: S21
     title: "Dryer condensate"
     from: DR101.vapour
@@ -647,8 +659,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "condensed in E-103 (D-008)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "condensed in E-103 (D-008)"}
-        flow: {value: 98.4672, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: 732a11f0ff212f64}
-        composition: {basis: mole_fraction, values: {OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, H2O: 1.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: 732a11f0ff212f64}
+        flow: {value: 98.467, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: bf0f90a14e2b1fcd}
+        composition: {basis: mole_fraction, values: {OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, H2O: 1.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DR101 from S18', fingerprint: bf0f90a14e2b1fcd}
   - id: S22
     title: "Sulfuric acid to ring closure"
     from: ACID.r102
@@ -670,8 +682,8 @@ streams:
       design:
         temperature: {value: 405.15, provenance: assumed, source: "SRC-1: 130 to 135 C (D-005)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 485.811, provenance: calculated, source: 'cheme process propagate: reactor R102 from S20 S22', fingerprint: 3b6d0a52e97d6486}
-        composition: {basis: mole_fraction, values: {AQ: 0.329967, OBB: 0.0084607, H2SO4: 0.282573, H2O: 0.377569, ALCL3: 0.00129121, ALS: 0.000113376, PHA: 2.577e-05, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S20 S22', fingerprint: 7a059aa8078266ad}
+        flow: {value: 485.812, provenance: calculated, source: 'cheme process propagate: reactor R102 from S20 S22', fingerprint: d074bcf447a5f147}
+        composition: {basis: mole_fraction, values: {AQ: 0.329968, OBB: 0.00846071, H2SO4: 0.282572, H2O: 0.377569, ALCL3: 0.0012912, ALS: 0.000113376, PHA: 2.57701e-05, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S20 S22', fingerprint: 08905acfb8ccf62e}
   - id: S24
     title: "Drowning water"
     from: PW.x101
@@ -693,8 +705,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 1507.59, provenance: calculated, source: 'cheme process propagate: mixer X101 from S23 S24', fingerprint: 9720e1f40407eaa3}
-        composition: {basis: mole_fraction, values: {AQ: 0.0248107, OBB: 0.000636173, H2SO4: 0.0212471, H2O: 0.953198, ALCL3: 9.7088e-05, ALS: 8.52491e-06, PHA: 1.93769e-06, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer X101 from S23 S24', fingerprint: ad4d10a15b06beb9}
+        flow: {value: 1507.59, provenance: calculated, source: 'cheme process propagate: mixer X101 from S23 S24', fingerprint: 9153ca4888d2a61a}
+        composition: {basis: mole_fraction, values: {AQ: 0.0248108, OBB: 0.000636174, H2SO4: 0.021247, H2O: 0.953198, ALCL3: 9.70874e-05, ALS: 8.52492e-06, PHA: 1.93769e-06, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer X101 from S23 S24', fingerprint: b1dcff1287a7ff21}
   - id: S26
     title: "Wash water"
     from: PW.f102
@@ -716,8 +728,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 453.95, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: f83e5cdd567a2998}
-        composition: {basis: mole_fraction, values: {AQ: 0.176378, OBB: 0.00453386, H2SO4: 0.00302846, H2O: 0.816044, ALCL3: 1.38385e-05, ALS: 1.2151e-06, PHA: 2.76189e-07, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: f83e5cdd567a2998}
+        flow: {value: 453.951, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: 89782343b93e86c1}
+        composition: {basis: mole_fraction, values: {AQ: 0.176379, OBB: 0.00453386, H2SO4: 0.00302845, H2O: 0.816044, ALCL3: 1.38384e-05, ALS: 1.2151e-06, PHA: 2.76189e-07, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: 89782343b93e86c1}
   - id: S28
     title: "Dilute spent sulfuric acid and wash filtrate"
     from: F102.filtrate
@@ -728,8 +740,8 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 1687.3, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: f83e5cdd567a2998}
-        composition: {basis: mole_fraction, values: {AQ: 4.32783e-05, OBB: 0.0, H2SO4: 0.0145284, H2O: 0.985355, ALCL3: 6.6387e-05, ALS: 5.82918e-06, PHA: 1.32496e-06, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: f83e5cdd567a2998}
+        flow: {value: 1687.3, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: 89782343b93e86c1}
+        composition: {basis: mole_fraction, values: {AQ: 4.32785e-05, OBB: 0.0, H2SO4: 0.0145283, H2O: 0.985355, ALCL3: 6.63866e-05, ALS: 5.82918e-06, PHA: 1.32496e-06, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F102 from S25 S26', fingerprint: 89782343b93e86c1}
   - id: S29
     title: "Caustic soda 50 wt%"
     from: NAOHF.out
@@ -765,7 +777,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "D-006, the heat of dilution neglected"}
         flow: {value: 475.245, provenance: calculated, source: 'cheme process propagate: mixer M102 from S29 S30', fingerprint: ee244cbebf3d710f}
-        composition: {basis: mole_fraction, values: {AQ: 0.0, H2O: 0.986261, NAOH: 0.0137388, NAOBB: 0.0, NA2SO4: 0.0, OBB: 0.0, H2SO4: 0.0, ALCL3: 0.0, ALS: 0.0, PHA: 0.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S29 S30', fingerprint: a17442354f476bc5}
+        composition: {basis: mole_fraction, values: {AQ: 0.0, H2O: 0.986261, NAOH: 0.0137388, NAOBB: 0.0, NA2SO4: 0.0, OBB: 0.0, H2SO4: 0.0, ALCL3: 0.0, ALS: 0.0, PHA: 0.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S29 S30', fingerprint: 48605ba07673bb21}
   - id: S32
     title: "Alkaline slurry"
     from: R103.out
@@ -775,8 +787,8 @@ streams:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 929.195, provenance: calculated, source: 'cheme process propagate: reactor R103 from S27 S31', fingerprint: 18a6349e351afab0}
-        composition: {basis: mole_fraction, values: {AQ: 0.04393, H2O: 0.946504, NAOH: 0.00767909, NAOBB: 0.00112924, NA2SO4: 0.000754291, OBB: 0.0, H2SO4: 0.0, ALCL3: 3.44672e-06, ALS: 3.02642e-07, PHA: 6.87897e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S27 S31', fingerprint: e0a4478a96dbc5c5}
+        flow: {value: 929.196, provenance: calculated, source: 'cheme process propagate: reactor R103 from S27 S31', fingerprint: f2d4251cb1b6fd28}
+        composition: {basis: mole_fraction, values: {AQ: 0.0439302, H2O: 0.946503, NAOH: 0.00767911, NAOBB: 0.00112924, NA2SO4: 0.000754287, OBB: 0.0, H2SO4: 0.0, ALCL3: 3.44669e-06, ALS: 3.02641e-07, PHA: 6.87896e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S27 S31', fingerprint: 58363e6cb4e3badd}
   - id: S33
     title: "Hot wash water"
     from: PW.f103
@@ -798,8 +810,8 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "warmed by the hot wash (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 430.839, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: eb8eef0e47047524}
-        composition: {basis: mole_fraction, values: {AQ: 0.191034, H2O: 0.808757, NAOH: 0.000167385, NAOBB: 2.46146e-05, NA2SO4: 1.64417e-05, OBB: 0.0, H2SO4: 0.0, ALCL3: 7.51299e-08, ALS: 6.59684e-09, PHA: 1.49944e-09, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: eb8eef0e47047524}
+        flow: {value: 430.84, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: 4c23ed600672f8cd}
+        composition: {basis: mole_fraction, values: {AQ: 0.191035, H2O: 0.808757, NAOH: 0.000167385, NAOBB: 2.46146e-05, NA2SO4: 1.64416e-05, OBB: 0.0, H2SO4: 0.0, ALCL3: 7.51292e-08, ALS: 6.59682e-09, PHA: 1.49944e-09, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: 4c23ed600672f8cd}
   - id: S35
     title: "Alkaline filtrate and wash"
     from: F103.filtrate
@@ -810,8 +822,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "mixed with the hot wash (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "mixed with the hot wash (D-006)"}
-        flow: {value: 1448.85, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: eb8eef0e47047524}
-        composition: {basis: mole_fraction, values: {AQ: 4.77987e-05, H2O: 0.995809, NAOH: 0.00332543, NAOBB: 0.000489017, NA2SO4: 0.000326645, OBB: 0.0, H2SO4: 0.0, ALCL3: 1.4926e-06, ALS: 1.31059e-07, PHA: 2.97893e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: eb8eef0e47047524}
+        flow: {value: 1448.85, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: 4c23ed600672f8cd}
+        composition: {basis: mole_fraction, values: {AQ: 4.77989e-05, H2O: 0.995809, NAOH: 0.00332544, NAOBB: 0.000489017, NA2SO4: 0.000326644, OBB: 0.0, H2SO4: 0.0, ALCL3: 1.49259e-06, ALS: 1.31059e-07, PHA: 2.97893e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F103 from S32 S33', fingerprint: 4c23ed600672f8cd}
   - id: S36
     title: "Anthraquinone"
     from: D102.solid
@@ -821,8 +833,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "cooled before packing (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
-        flow: {value: 315.655, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a6cee441e0498f7}
-        composition: {basis: mole_fraction, values: {AQ: 0.988459, H2O: 0.0104618, NAOH: 0.000866093, NAOBB: 0.000127362, NA2SO4: 8.50736e-05, OBB: 0.0, H2SO4: 0.0, ALCL3: 3.88742e-07, ALS: 3.41338e-08, PHA: 7.75849e-09, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a6cee441e0498f7}
+        flow: {value: 315.657, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a659bec68e3e71a}
+        composition: {basis: mole_fraction, values: {AQ: 0.988459, H2O: 0.0104617, NAOH: 0.000866089, NAOBB: 0.000127362, NA2SO4: 8.50726e-05, OBB: 0.0, H2SO4: 0.0, ALCL3: 3.88736e-07, ALS: 3.41335e-08, PHA: 7.75845e-09, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a659bec68e3e71a}
   - id: S37
     title: "Dryer condensate"
     from: D102.vapour
@@ -833,8 +845,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "condensed in E-201 (D-008)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "condensed in E-201 (D-008)"}
-        flow: {value: 115.184, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a6cee441e0498f7}
-        composition: {basis: mole_fraction, values: {AQ: 0.0, H2O: 1.0, NAOH: 0.0, NAOBB: 0.0, NA2SO4: 0.0, OBB: 0.0, H2SO4: 0.0, ALCL3: 0.0, ALS: 0.0, PHA: 0.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a6cee441e0498f7}
+        flow: {value: 115.183, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a659bec68e3e71a}
+        composition: {basis: mole_fraction, values: {AQ: 0.0, H2O: 1.0, NAOH: 0.0, NAOBB: 0.0, NA2SO4: 0.0, OBB: 0.0, H2SO4: 0.0, ALCL3: 0.0, ALS: 0.0, PHA: 0.0, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S34', fingerprint: 2a659bec68e3e71a}
   - id: S38
     title: "Wastewater"
     from: M104.out
@@ -845,31 +857,79 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "mixing temperature, rounded (D-006)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: liquid, provenance: assumed, source: "mixing temperature, rounded (D-006)"}
-        flow: {value: 1662.5, provenance: calculated, source: 'cheme process propagate: mixer M104 from S21 S35 S37', fingerprint: 038da8c621eb61df}
-        composition: {basis: mole_fraction, values: {AQ: 4.15862e-05, H2O: 0.996354, NAOH: 0.00289321, NAOBB: 0.000425458, NA2SO4: 0.00028419, OBB: 0.0, H2SO4: 0.0, ALCL3: 1.2986e-06, ALS: 1.14025e-07, PHA: 2.59175e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M104 from S21 S35 S37', fingerprint: 36a49a52d46c2262}
+        flow: {value: 1662.5, provenance: calculated, source: 'cheme process propagate: mixer M104 from S21 S35 S37', fingerprint: ceb7d17a7dbddab8}
+        composition: {basis: mole_fraction, values: {AQ: 4.15864e-05, H2O: 0.996354, NAOH: 0.00289322, NAOBB: 0.000425458, NA2SO4: 0.000284189, OBB: 0.0, H2SO4: 0.0, ALCL3: 1.29859e-06, ALS: 1.14025e-07, PHA: 2.59175e-08, BZ: 0.0, PA: 0.0, CPX: 0.0, HCL: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M104 from S21 S35 S37', fingerprint: 9e91bea14ca51bac}
   - id: S39
-    title: "Benzene vents"
+    title: "Nitrogen with benzene vapour"
     from: M103.out
     to: VENT.in
     template: gas
     state:
       design:
-        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        temperature: {value: 303.15, provenance: assumed, source: "mixing temperature, rounded (D-007)"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        flow: {value: 11.8228, provenance: calculated, source: 'cheme process propagate: mixer M103 from S10 S14', fingerprint: 5fa3b6d7bc604235}
-        composition: {basis: mole_fraction, values: {HCL: 0.0, BZ: 1.0, H2O: 0.0, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S10 S14', fingerprint: fefecc32fd004274}
-  - {id: Q1, title: "Heat of acylation to cooling water", kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 52.4911, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S4 S5', fingerprint: 3b39d51f7dc74c51}}}}
-  - {id: Q2, title: "Vent condenser E-101 to chilled water", kind: energy, from: R101.q_vent, to: CHW.e101, state: {design: {duty: {value: 9.27669, provenance: calculated, source: 'cheme process propagate: vent condenser duty R101 from S4 S5', fingerprint: 621c6a2bac9304e1}}}}
-  - {id: Q3, title: "Heat of HCl absorption", kind: energy, from: A101.q, to: CW.a101, state: {design: {duty: {value: 25.555, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
-  - {id: Q4, title: "Heat of hydrolysis to cooling water", kind: energy, from: H101.q, to: CW.h101, state: {design: {duty: {value: 207.236, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
-  - {id: Q5, title: "Heating and benzene distillation (steam)", kind: energy, from: MPS.d101, to: D101.steam, state: {design: {duty: {value: 195.138, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
-  - {id: Q6, title: "Benzene condenser E-102", kind: energy, from: D101.q, to: CW.d101, state: {design: {duty: {value: 109.303, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+        flow: {value: 17.9431, provenance: calculated, source: 'cheme process propagate: mixer M103 from S10 S14 S42', fingerprint: 177266d37f5884b7}
+        composition: {basis: mole_fraction, values: {HCL: 0.0, BZ: 0.146286, N2: 0.853714, H2O: 0.0, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S10 S14 S42', fingerprint: d0494cad8da22fb3}
+  - id: S40
+    title: "Nitrogen sweep of R-101"
+    from: N2.r101
+    to: R101.n2
+    template: organic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "from the site's nitrogen main (design basis)"}
+        pressure: {value: 101.325, provenance: assumed, source: "let down to the vessel (design basis)"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        flow: {value: 4.8567, basis: mass, provenance: assumed, source: "scripts/balance.py: D-007, 40 kg per batch"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "the product of asu-1, taken as pure (D-007)"}
+  - id: S41
+    title: "Nitrogen for H-101"
+    from: N2.d101
+    to: D101.n2
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "from the site's nitrogen main (design basis)"}
+        pressure: {value: 101.325, provenance: assumed, source: "let down to the vessel (design basis)"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        flow: {value: 4.8567, basis: mass, provenance: assumed, source: "scripts/balance.py: D-007, 40 kg per batch"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "the product of asu-1, taken as pure (D-007)"}
+  - id: S42
+    title: "Nitrogen of R-201 and the filter-dryers"
+    from: N2.m103
+    to: M103.n2
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "from the site's nitrogen main (design basis)"}
+        pressure: {value: 101.325, provenance: assumed, source: "let down to the vessels (design basis)"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        flow: {value: 2.4284, basis: mass, provenance: assumed, source: "scripts/balance.py: D-007, 20 kg per batch, free of benzene"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "the product of asu-1, taken as pure (D-007)"}
+  - id: S43
+    title: "Benzene condensed in the absorber"
+    from: A101.benzene
+    to: BZW.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "as the tail gas S10 (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, pumping heads not modelled (design basis)"}
+        phase: {value: liquid, provenance: assumed, source: "decanted off the acid (D-007)"}
+        flow: {value: 8.8754, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
+        composition: {basis: mole_fraction, values: {HCL: 0.0, BZ: 1.0, N2: 0.0, H2O: 0.0, OBB: 0.0, PHA: 0.0, ALCL3: 0.0, ALS: 0.0, H2SO4: 0.0, PA: 0.0, CPX: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S6 S8', fingerprint: b0e065446e301029}
+  - {id: Q1, title: "Heat of acylation to cooling water", kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 51.3713, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S4 S5 S40', fingerprint: 454f507a9e9e335c}}}}
+  - {id: Q2, title: "Vent condenser E-101 to chilled water", kind: energy, from: R101.q_vent, to: CHW.e101, state: {design: {duty: {value: 10.3048, provenance: calculated, source: 'cheme process propagate: vent condenser duty R101 from S4 S5 S40', fingerprint: f55f5ff8893d5728}}}}
+  - {id: Q3, title: "Heat of HCl absorption", kind: energy, from: A101.q, to: CW.a101, state: {design: {duty: {value: 26.587, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q4, title: "Heat of hydrolysis to cooling water", kind: energy, from: H101.q, to: CW.h101, state: {design: {duty: {value: 213.136, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q5, title: "Heating and benzene distillation (steam)", kind: energy, from: MPS.d101, to: D101.steam, state: {design: {duty: {value: 194.741, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q6, title: "Benzene condenser E-102", kind: energy, from: D101.q, to: CW.d101, state: {design: {duty: {value: 108.438, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q7, title: "Slurry cooling", kind: energy, from: E102.q, to: CW.e102, state: {design: {duty: {value: 135.292, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q8, title: "Dryer heat, o-benzoylbenzoic acid (steam)", kind: energy, from: MPS.dr101, to: DR101.steam, state: {design: {duty: {value: 91.825, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q9, title: "Dryer condenser E-103", kind: energy, from: DR101.q, to: CW.dr101, state: {design: {duty: {value: 64.277, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
-  - {id: Q10, title: "Ring closure heating (steam)", kind: energy, from: MPS.r102, to: R102.steam, state: {design: {duty: {value: 31.555, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
-  - {id: Q11, title: "Drowning heat to cooling water", kind: energy, from: X101.q, to: CW.x101, state: {design: {duty: {value: 28.302, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q10, title: "Ring closure heating (steam)", kind: energy, from: MPS.r102, to: R102.steam, state: {design: {duty: {value: 6.266, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q11, title: "Drowning heat to cooling water", kind: energy, from: X101.q, to: CW.x101, state: {design: {duty: {value: 28.696, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q12, title: "Hot wash water heating (steam)", kind: energy, from: MPS.f103, to: F103.steam, state: {design: {duty: {value: 67.605, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q13, title: "Dryer heat, anthraquinone (steam)", kind: energy, from: MPS.d102, to: D102.steam, state: {design: {duty: {value: 107.413, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
   - {id: Q14, title: "Dryer condenser E-201", kind: energy, from: D102.q, to: CW.d102, state: {design: {duty: {value: 75.189, provenance: assumed, source: "scripts/balance.py: D-008"}}}}

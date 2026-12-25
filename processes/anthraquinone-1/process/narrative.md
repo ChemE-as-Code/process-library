@@ -22,7 +22,10 @@ Values are in `process/flowsheet.yaml`, the step times in `process/recipe.yaml`,
 
 Phthalic anhydride is slurried in dry benzene in R-101 under nitrogen. Aluminium chloride is dosed as
 a solid while the jacket holds the temperature. One mole of hydrogen chloride per mole acylated
-leaves through the vent condenser E-101, which returns benzene, to the absorber A-101.
+leaves with a nitrogen sweep through the vent condenser E-101, which returns benzene, to the absorber
+A-101. There the acid takes up the hydrogen chloride, and the benzene that the nitrogen alone cannot
+carry condenses and is decanted to incineration. The tail gas, the vent of V-101 and the nitrogen of
+the other vessels go to thermal oxidation.
 
 ## HYDR Hydrolysis and benzene recovery
 

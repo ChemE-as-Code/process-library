@@ -14,13 +14,14 @@ yield of 93 % come from patents; the capacity, the separations and most energy i
 
 | per kg of anthraquinone | |
 |---|---|
-| phthalic anhydride / benzene | 0.764 / 0.436 kg |
+| phthalic anhydride / benzene | 0.764 / 0.445 kg |
 | aluminium chloride | 1.478 kg |
 | sulfuric acid, 98.5 wt% | 0.775 kg |
-| steam heat / electricity | 1.56 / 0.114 kWh |
+| steam heat / electricity | 1.48 / 0.114 kWh |
 | hydrochloric acid, 30 wt% (by-product) | 0.604 kg |
 | acidic aluminium liquor | 9.34 kg |
 | dilute spent sulfuric acid | 5.35 kg |
+| benzene to thermal oxidation (in nitrogen) / incineration | 0.018 / 0.028 kg |
 
 **What is weak**
 
@@ -29,7 +30,8 @@ yield of 93 % come from patents; the capacity, the separations and most energy i
 - **Benzene is optimistic.** The one industrial figure read is about 0.62 kg/kg (D-006).
 - **Rate and heat of the acylation are ASSUMED.** With them, a cooling failure during the dosing takes
   the reactor above the boiling point of benzene (D-009). Calorimetry is needed.
-- **Energy has no open comparison** (D-008), and the product purity is not predicted.
+- **Energy has no open comparison** (D-008). The formation enthalpy of o-benzoylbenzoic acid is an
+  estimate, the nitrogen use is ASSUMED, and the product purity is not predicted.
 - **Not covered:** the anthracene and naphthalene routes, fugitive benzene, packaging.
 
 ## What is where

@@ -13,10 +13,12 @@ ChemE-as-Code/process-library#1465. Concept stage. The numbers live in `process/
 | SRC-3 | US 2,842,562 A, Examples II and III | text | ring closure yields of a catalytic-acid variant at 523 to 533 K, for comparison (D-005) |
 | SRC-4 | US 1,656,575 A | text | aluminium chloride ratio, dry HCl led off, benzene recovered by steam distillation (D-004, D-006, benchmark) |
 | SRC-5 | US 4,379,092 A | text | the HF/BF3 variant: 82 % overall; its statement of 2 mol AlCl3 per mol for the classic route (D-001, D-005, benchmark) |
-| SRC-6 | NIST Chemistry WebBook, SRD 69 | pages of anthraquinone, phthalic anhydride, benzene | formation enthalpies, benzene vapour pressure (D-007, D-008) |
-| SRC-7 | Python packages chemicals 1.5.2 and thermo 0.6.1 | queried, single values | heat capacities, heats of vaporization, formation enthalpies not in SRC-6 (D-008) |
+| SRC-6 | NIST Chemistry WebBook, SRD 69 | pages of anthraquinone, phthalic anhydride, benzene, aluminium chloride, o-benzoylbenzoic acid | formation enthalpies, benzene vapour pressure (D-007, D-008); it has no enthalpy of o-benzoylbenzoic acid |
+| SRC-7 | Python packages chemicals 1.5.2 and thermo 0.6.1 | queried, single values | heat capacities, heats of vaporization, formation enthalpy of phthalic acid, Joback estimate for o-benzoylbenzoic acid gas (D-008) |
 | SRC-8 | PubChem CID 6780 and 6813 | PUG REST | identity of anthraquinone and o-benzoylbenzoic acid |
 | SRC-9 | CN 101125808 A | background only | overview of the routes (D-001) |
+| SRC-10 | CODATA key values for thermodynamics (Cox, Wagman, Medvedev 1989), https://www.codata.info/resources/databases/key1.html | the web table | formation enthalpies of water, HCl gas, aqueous Al3+ and Cl- (D-008) |
+| SRC-11 | Craig and Vinal (1940), J. Res. Natl. Bur. Stand. 24, 475 (RP1294), https://nvlpubs.nist.gov/nistpubs/jres/24/jresv24n4p475_A1b.pdf | tables 1 and 2, on the page image | heat content and heat capacity of sulfuric acid against its water (D-008) |
 
 - He Yan (2002), Chemical Intermediates no. 23, is where SRC-1 takes the industrial procedure and
   consumption from. It was not read: those figures are second-hand.
@@ -43,7 +45,7 @@ all of which ends as waste.
 2500 t/a in 7920 h/a, 315.66 kg/h. ASSUMED: one batch train; no open plant size was read.
 
 ## D-003 Batch recipe (2026-12-24)
-2601 kg per batch on an 8.24 h cycle, set by R-101 (`process/recipe.yaml`). The dosing and post-reaction
+2600 kg per batch on an 8.24 h cycle, set by R-101 (`process/recipe.yaml`). The dosing and post-reaction
 times come from the reactor model on an ASSUMED rate (D-005), the hold of the ring closure from SRC-1,
 all other times are ASSUMED. The hydrolysis vessels and the filter-dryers are doubled so that R-101
 stays the bottleneck. R-101 holds 7.4 m3 in 10 m3; its jacket, on water at 303 K on average, removes 131 kW against
@@ -84,20 +86,35 @@ drowning, filtration, water, 3 % caustic, hot water. All recoveries, cake moistu
 amounts are ASSUMED and written next to each step in `process/flowsheet.yaml`.
 - Drowning water is 8 kg per kg of acid. SRC-2 used about 30 parts of water in its laboratory
   example; that would make the spent acid too thin to use again.
-- 98.5 % of the unreacted benzene is recycled, 0.5 % vented, 1 % left in the liquor (ASSUMED).
+- Of the benzene that reaches H-101, 1 % stays in the liquor (ASSUMED), 1.05 % leaves with H-101's
+  nitrogen (calculated, D-007) and the rest, 97.9 %, is recycled.
 - The water that distils with the benzene returns to H-101 and is internal. Drying the recycled
   benzene is needed and not modelled.
 
-**Benzene is optimistic against the source.** The balance uses 0.436 kg/kg. SRC-1's industrial
+**Benzene is optimistic against the source.** The balance uses 0.445 kg/kg. SRC-1's industrial
 consumption, 1.54 mol per 0.93 mol of product, is 0.62 kg/kg. The difference is the ASSUMED recovery.
 
-## D-007 Off-gas, benzene vents and acidic liquors (2026-12-24)
+## D-007 Off-gas, nitrogen, benzene vents and acidic liquors (2026-12-24, vents revised 2026-12-25)
 - One mol of HCl per mol acylated leaves dry, passes the vent condenser at 288 K and is absorbed to
   30 wt% acid: 0.604 kg of acid per kg. The other chloride stays in solution as aluminium chloride.
 - The condenser runs on 280 K water, because benzene freezes at 278.65 K.
-- The off-gas is saturated with benzene (Raoult's law, SRC-6), so 0.033 kg/kg goes to the tail gas;
-  with the stripper vent 0.037 kg/kg goes to thermal oxidation. ASSUMED: the acid takes no benzene and
-  the tail gas no HCl. Real by-product acid would hold benzene and need stripping before sale.
+- **Nitrogen** is in the balance: 100 kg per batch, ASSUMED (80 Nm3, three volume changes of about
+  25 m3 of vapour space), split 40 kg to R-101, 40 kg to H-101 and 20 kg to R-201 and the
+  filter-dryers, ASSUMED. All of it leaves through the vent header. R-101's share is taken as a
+  sweep during the dosing, so all of it carries benzene.
+- **Benzene leaves only with a gas that can carry it** (Raoult's law, SRC-6). Behind E-101 the HCl and
+  the nitrogen are saturated at 288 K: 0.036 kg/kg. In A-101 the HCl dissolves and only the nitrogen is
+  left. Saturated at 303 K (ASSUMED, 5 K above the cooling water) it keeps 22 % of that benzene. The
+  other 78 %, 0.028 kg/kg, condenses, is decanted off the acid and incinerated. Before
+  2026-12-25 all of it was written as a pure benzene vapour at 298 K, which cannot exist at
+  atmospheric pressure.
+- H-101's nitrogen leaves V-101 saturated at 308 K, with 0.010 kg/kg. This replaces an ASSUMED 0.5 %
+  vent. The water vapour in the vents is left out.
+- To thermal oxidation: 0.057 kg/kg, of it 0.038 nitrogen and 0.018 benzene. The two benzene losses
+  together are 0.047 kg/kg. Recycling the condensed benzene would save up to 0.028 kg/kg; it is wet with
+  hydrochloric acid and would need washing and drying, not designed.
+- ASSUMED: the acid dissolves no benzene and the tail gas holds no HCl. Real by-product acid would hold
+  some benzene and need stripping before sale.
 - Aluminium liquor, 9.34 kg/kg: 13.4 wt% AlCl3, 3 wt% aluminium sulfate, 1.2 wt% sulfuric acid, 0.1 wt%
   benzene. Dilute spent sulfuric acid, 5.35 kg/kg at 7.4 wt%. ASSUMED route of both: lime
   neutralisation, with aluminium hydroxide and gypsum sludge to landfill. It is not designed.
@@ -105,23 +122,39 @@ consumption, 1.54 mol per 0.93 mol of product, is 0.62 kg/kg. The difference is 
   carries more sulfuric acid than the hydrolysis takes, so re-use could replace that fresh acid,
   0.365 kg/kg.
 
-## D-008 Heats, duties and power (2026-12-24)
+## D-008 Heats, duties and power (2026-12-24, ring closure and sources revised 2026-12-25)
 `scripts/balance.py` calculates the duties; the acylation and its vent condenser come from core's
 semi-batch model.
 - Heat of acylation -150 kJ/mol, ASSUMED: no calorimetry was found. The hydrolysis follows by
   difference (Hess), so the sum of the two does not depend on that assumption.
-- Formation enthalpies: SRC-6 and SRC-7. That of solid o-benzoylbenzoic acid is an ESTIMATE from a
-  group contribution and an ASSUMED heat of sublimation. The values of aqueous Al3+ and Cl-, of water
-  and HCl, and of acid dilution are the usual NBS-type standard values; the table itself was not opened.
+- Formation enthalpies at 298 K, kJ/mol. Solids and liquid benzene from SRC-6: phthalic anhydride
+  -460.37, benzene 49.0, anthraquinone -188.5, aluminium chloride -705.63. Phthalic acid -782.1 from
+  SRC-7. From SRC-10: water -285.83, HCl gas -92.31, aqueous Al3+ -538.4 and Cl- -167.08.
+- Solid o-benzoylbenzoic acid, -464.6 kJ/mol, is an ESTIMATE: Joback's groups for the gas (-333.55, SRC-7)
+  less an ASSUMED heat of sublimation of 131. No measured value was found. It moves heat between the
+  hydrolysis and the ring closure; an error of 30 kJ/mol is 13 kW in each.
+- Heat of dilution of the acid: SRC-11, by its water content before and after each step.
+- **Ring closure and drowning are one enthalpy balance**, which the script asserts. Reaction and
+  mixing are taken at 298 K, and R-201 heats and X-201 cools the same mass with the same heat
+  capacities. In R-201: heating 298 to 405 K takes 21.0 kW, the reaction (-9.8 kJ/mol) gives 4.1 kW and the
+  acid, which takes up the water of the reaction, 11.2 kW. Steam covers the remaining 5.6 kW and the
+  10 % loss, 6.3 kW. The other 14.6 kW of the dilution heat comes free in X-201.
+  - What was wrong before: 40 % of the dilution heat was left out of X-201 but not credited in R-201, so
+    it was lost from the balance; and the melting heat of o-benzoylbenzoic acid, an unlabelled Joback
+    estimate, was added to a reaction already written between solids and never returned. (For
+    anthraquinone Joback gives 17.5 kJ/mol against 32.6 measured, SRC-6.)
+  - Limit: the credit assumes that the acid closes while it is heated. If none of that heat were used,
+    R-201 would need 23.4 kW, 0.054 kWh/kg more steam. The heats of dissolving both solids in the acid
+    are not known and left out.
 - ASSUMED: 10 % loss of steam heat, 70 % dryer efficiency, 0.30 kg of water distilled per kg of
-  benzene, 60 % of the acid's heat of dilution left after the ring closure.
+  benzene, the heat capacities of the organic solids.
 - The hydrolysis gives off more heat than the stripping needs. At the 333 K of
   the quench it is too cold to use, so all of it is cooled away. A hydrolysis at the boil could use
-  it, which is not designed; the steam figure is therefore conservative.
+  it, which is not designed; the steam for the stripping is therefore conservative.
 - Electricity is 36 kW on average, ASSUMED per section, and the weakest energy number.
-- Nitrogen, 100 kg per batch, is ASSUMED. Neutralisation heat of the alkaline wash is not counted.
+- Neutralisation heat of the alkaline wash is not counted.
 
-Per kg: 1.56 kWh of steam heat, 0.114 kWh of electricity, 2.21 kWh to cooling water and 0.029 kWh to
+Per kg: 1.48 kWh of steam heat, 0.114 kWh of electricity, 2.23 kWh to cooling water and 0.033 kWh to
 chilled water. No open figure was found to compare them with.
 
 ## D-009 Thermal hazard of the acylation (2026-12-24)
@@ -138,8 +171,10 @@ chloride and release HCl. The ring closure mass always goes into water, never th
 - **Gaps:** neutralisation of the aluminium liquor (9.34 kg/kg) and of the spent acid (5.35 kg/kg),
   with their lime and sludge. These are the main wastes of the route, so the footprint is
   understated. They are not linked to ordinary wastewater treatment, which would hide them.
-- The benzene vent links to the highest carbon level of the thermal oxidation service, 75 wt%. Benzene
-  holds 92 wt%, so the CO2 of this small stream is understated by about a fifth.
+- The vent (nitrogen with benzene, 29.8 wt% carbon) links to thermal oxidation at the 30 wt% level, and
+  the condensed benzene (92.3 wt% carbon) to incineration at the 90 wt% level. The CO2 of both together
+  is within 2 % of their carbon.
+- Nitrogen is a feed of the flowsheet (`feed:N2`), no longer a consumable beside it.
 - All burdens go to the anthraquinone (shares 1 and 0). The hydrochloric acid carries no burden and
   gives no credit, as in benzoyl-chloride-1. For the LCA practitioner to confirm.
 - Not estimated and not claimed zero: fugitive benzene, HCl in the tail gas.

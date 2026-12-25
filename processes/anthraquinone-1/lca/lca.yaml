@@ -34,6 +34,7 @@ flows:
   - {key: feed:ACID, missing: "linked in the Atlas LCI to sulfuric-acid-1, per kg of 98.5 wt% acid (lca/mappings.yaml)", source: "flowsheet streams S11 and S22 (D-004)"}
   - {key: feed:NAOHF, missing: "linked in the Atlas LCI to chlor-alkali-1, per kg of 50 wt% solution (lca/mappings.yaml)", source: "flowsheet stream S29 (D-006)"}
   - {key: feed:PW, missing: "linked in the Atlas LCI to process water (lca/mappings.yaml)", source: "flowsheet streams S8, S12, S17, S24, S26, S30 and S33 (D-006, D-007)"}
+  - {key: feed:N2, missing: "linked in the Atlas LCI to asu-1 gaseous nitrogen (lca/mappings.yaml)", source: "flowsheet streams S40, S41 and S42: 100 kg per batch, ASSUMED (D-007)"}
   - {key: feed:MPS, missing: "linked in the Atlas LCI as heat from steam (lca/mappings.yaml), per kWh of condensing heat", source: "flowsheet energy streams Q5, Q8, Q10, Q12 and Q13 (D-008)"}
   - {key: feed:POWER, missing: "linked in the Atlas LCI to medium-voltage electricity", source: "flowsheet energy streams P1 to P5 (D-008)"}
   - {key: product:CW, missing: "linked in the Atlas LCI to the cooling water service, per kWh of heat rejected", source: "flowsheet energy streams Q1, Q3, Q4, Q6, Q7, Q9, Q11 and Q14 (D-008)"}
@@ -51,16 +52,13 @@ flows:
     missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml)"
     source: "flowsheet stream S38 (D-007)"
   - key: product:VENT
-    treatment: {kind: waste, route: "thermal oxidation of the benzene vents without heat recovery (D-007)"}
+    treatment: {kind: waste, route: "thermal oxidation of the nitrogen with its benzene vapour, without heat recovery (D-007)"}
     missing: "linked in the Atlas LCI to thermal oxidation (lca/mappings.yaml)"
-    source: "flowsheet stream S39 (D-007)"
-consumables:
-  - id: nitrogen
-    title: Nitrogen for inerting R-101, H-101, R-201 and the filter-dryers
-    unit: kg
-    per_batch: 100
-    source: "80 Nm3 per batch: three volume changes of about 25 m3 of vapour space, ASSUMED (D-008)"
-    missing: "linked in the Atlas LCI to asu-1 gaseous nitrogen (lca/mappings.yaml)"
+    source: "flowsheet stream S39, nitrogen included (D-007)"
+  - key: product:BZW
+    treatment: {kind: waste, route: "incineration of the benzene condensed in the absorber, without heat recovery (D-007)"}
+    missing: "linked in the Atlas LCI to incineration (lca/mappings.yaml)"
+    source: "flowsheet stream S43 (D-007)"
 operation:
   hours_per_year: 7920
   life_years: 25
