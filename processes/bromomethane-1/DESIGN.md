@@ -256,6 +256,44 @@ output may not link to the acid supply (ADR 0042).
 Not counted: the burden of neutralising the acid, the second route. If I-09 settles on it, the
 link must change to a treatment (the library has none for this acid yet).
 
+## D-016 Aspen Plus V14 cross-check of K-301 and E-301 and the bubble pressure (2026-12-25)
+Decision: no design value changes. Aspen Plus V14 (Peng-Robinson, `process/aspen/bromomethane-1.inp`
+and `.bkp`, core ADR 0097) models the same scope as DWSIM (D-006): the boundary stream S9 (500 kg/h,
+313.15 K, 95 kPa(a), 99.97 mol-% bromomethane), K-301 (COMPR, isentropic, 400 kPa(a), 0.75) and E-301
+(HEATER, 313.15 K, 10 kPa drop). Aspen found both compounds in its databank (METHYL-BROMIDE, DIMETHYL-ETHER).
+The run had no error or warning.
+
+| value | Aspen | DWSIM | script | Aspen against DWSIM | against script |
+|---|---|---|---|---|---|
+| K-301 shaft power | 8.173 kW | 8.196 kW | 8.344 kW | -0.3 % | -2.1 % |
+| S11 temperature | 433.27 K | 433.02 K | 432.0 K | +0.25 K | +1.3 K |
+| E-301 duty | 41.47 kW | 42.26 kW | 41.93 kW | -1.9 % | -1.1 % |
+| bubble pressure, S12 at 313.15 K, Peng-Robinson | 349.0 kPa | 380.6 kPa | - | -8.3 % | - |
+| bubble pressure, S12 at 313.15 K, Aspen databank vapour pressure (IDEAL) | 349.9 kPa | - | 345.6 kPa (correlation) | - | +1.2 % |
+
+Classification (core ADR 0113):
+- Power, against the script (-2.1 %) and S11 temperature against the script (+1.3 K): model choice,
+  the script's ideal gas against the real-gas Peng-Robinson of both simulators (I-11). Against DWSIM
+  (-0.3 %, +0.25 K): property data, small, below the listing threshold.
+- E-301 duty: -1.9 % against DWSIM is property data (the two Peng-Robinson implementations take
+  different pure-component constants for the liquid and the vapour enthalpy); -1.1 % against the
+  script is model choice (I-11). The more demanding value for sizing stays DWSIM's 42.26 kW for
+  E-301 and the script's 8.344 kW for K-301 (D-006), both unchanged.
+- Bubble pressure: Aspen's Peng-Robinson, 349.0 kPa, is 8.3 % below DWSIM's 380.6 kPa and 1 % above
+  the correlation; Aspen's databank vapour pressure gives 349.9 kPa, 1.2 % above the correlation.
+  The difference between the two Peng-Robinson results is property data: Aspen's databank
+  constants of bromomethane against the PSRK critical data DWSIM takes (D-006). Three sources
+  (correlation, Aspen Peng-Robinson, Aspen databank) lie within 1.3 % of each other, DWSIM's is the outlier.
+  The more demanding value, DWSIM's 380.6 kPa, still governs the sizing, so 390 and 400 kPa(a) stay.
+Finding, not a change: on Aspen's values E-301 at 390 kPa(a) has 40 kPa (11 %) and K-301 at
+400 kPa(a) 51 kPa (14 %) over the bubble pressure, against 9.4 kPa (2.5 %) and 19.4 kPa (5.1 %)
+on DWSIM's. Lower pressures are possible only if the property data are settled on measured data
+(I-08); the pressures are not changed here.
+Aspen's flashes `BP-PR` and `BP-ID` are in the input file. The mapped record
+(`cheme process crosscheck aspen-plus --record`) is not written: every value of S11, S12, Q5 and
+Q6 is `assumed` (the balance script), so the Aspen outputs hit `cheme.aspen-mapping-target-protected`
+and no cell is cleared for the comparison (library issue filed, see PR).
+
 ## ASSUMED values (summary)
 1. Capacity 4 kt/a, 8000 h/a (D-002). 2. Feed purities and states (D-003). 3. Pot 121 C, head 97 C,
 pressures (D-004). 4. Overall yield 98.5 %, 0.5 % to dimethyl ether, distillate HBr 0.2 and
@@ -279,7 +317,10 @@ and the 5 kW allowance (D-010). 12. Stream temperatures and pressures between un
 - I-07 An electrolyte package in the toolchain for HBr-water and sulfuric acid-water, so that
   R-101, E-101, C-101 and C-201 can be simulated; until then they stay on the script (D-006).
 - I-08 Settle the bromomethane vapour pressure of Peng-Robinson against measured data before the
-  compressor discharge pressure is fixed (D-006).
+  compressor discharge pressure is fixed (D-006). Aspen Plus evidence (D-016): bubble pressure
+  at 313.15 K 349.0 kPa (Peng-Robinson) and 349.9 kPa (databank vapour pressure), next to 345.6 kPa
+  on the correlation and 380.6 kPa in DWSIM; DWSIM is the outlier. Still open: not settled on
+  measured data, the pressures stay.
 - I-09 Fate of the spent sulfuric acid and of the absorbed dimethyl ether (D-008).
 - I-10 Draw the reflux loop and the stripper return explicitly (D-007).
 - I-11 Ideal-gas against real-gas basis of the compressor power, outlet temperature and condenser
