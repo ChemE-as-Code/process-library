@@ -169,6 +169,8 @@ NO_REGISTRY_IDENTITY = {
     "oleum-1/feed:CGR": "sulfuric-acid-1's contact gas passing the oleum tower (N2 with O2, Ar, SO2 and SO3), a mixture, not a supply",
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",
     "pet-1/consumable:phosphorus-stabiliser": "a phosphorus stabiliser, compound not fixed in the dataset (phosphoric or polyphosphoric acid as examples)",
+    "phthalonitrile-1/consumable:ammox-catalyst": CATALYST,
+    "phthalonitrile-1/consumable:ammonium-phosphate": "the ammonia absorption solution's ammonium phosphates (mono- and dibasic mixed), not one substance",
     "polyamide-6-1/consumable:htm-make-up": "a synthetic heat-transfer fluid of the oil heater, its type not fixed in the dataset",
     "neopentyl-glycol-1/consumable:copper-chromite": CATALYST,
     "ldpe-1/consumable:peroxide": "a mixture of organic peroxides chosen by half-life temperature, compounds and shares not fixed in the dataset",

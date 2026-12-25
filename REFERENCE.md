@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 182 public process folders: 182 engineering projects (a `plant.yaml` with a process
+The table lists 197 public process folders: 197 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -180,6 +180,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`phosphorus-tribromide-1`](processes/phosphorus-tribromide-1/) | Phosphorus tribromide by semi-batch bromination of white phosphorus in a PBr3 heel, red-phosphorus treatment and vacuum distillation (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`phthalic-anhydride-1`](processes/phthalic-anhydride-1/) | Phthalic anhydride by o-xylene oxidation over V2O5/TiO2, switch condensers and vacuum distillation (40 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phthalimide-1`](processes/phthalimide-1/) | Phthalimide by continuous reaction of molten phthalic anhydride with ammonia in an ejector and jacketed tubes, receiver, drum flaker and off-gas quench with centrifuge and dryer (10 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`phthalonitrile-1`](processes/phthalonitrile-1/) | Phthalonitrile by fluid-bed ammoxidation of o-xylene with ammonia recovery (10 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`plastic-pyrolysis-1`](processes/plastic-pyrolysis-1/) | Raw pyrolysis oil by continuous thermal pyrolysis of sorted mixed polyolefin waste: shredder, dryer, degassing extruder, gas-fired rotary kiln at 475 degC, wax reflux, caustic HCl scrubber (5 t/h of bales) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`pmma-1`](processes/pmma-1/) | PMMA moulding compound by continuous bulk copolymerisation of methyl methacrylate with 5 wt% methyl acrylate: two stirred reactors, twin-screw extruder devolatilisation, monomer recovery (DWSIM) with recycle and purge, strand pelletising (60 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polyamide-6-1`](processes/polyamide-6-1/) | Polyamide 6 by hydrolytic polymerisation of caprolactam in a VK tube with extraction and monomer recovery (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
