@@ -2,7 +2,7 @@
 
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 High-impact polystyrene (HIPS) by continuous bulk polymerisation of styrene with dissolved
-polybutadiene, issue ChemE-as-Code/process-library#1515, coverage rank 219. Concept stage: design
+polybutadiene, issue ChemE-as-Code/process-library#1515, coverage rank 220. Concept stage: design
 basis, balanced BFD/PFD with the feeds, the purge and the recycle solved by design
 specifications, an independent balance script, equipment, line and instrument lists, a hand screening of the
 reactors' runaway and a preliminary gate-to-gate LCI. No P&IDs, layout, HAZOP, TEA or datasheets.
