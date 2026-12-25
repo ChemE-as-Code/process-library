@@ -32,6 +32,11 @@ formula weights made consistent across reactions (kg/kmol).
 
 ## D-002 Material balance (2026-12-24)
 
+S1 counts pure aniline. The aniline-1 dataset reports 99.95 wt% ANL.
+The LCI content link therefore requires 940.613/0.9995 kg/h of supplier
+product. ASSUMED feed conditioning removes the accompanying 0.471 kg/h
+water outside the balance. Conditioning energy and disposal are gaps.
+
 Feed 10.1 kmol/h neat aniline equivalent from aniline-1 and 10 kmol/h H2SO4
 from sulfuric-acid-1. The salt former binds all acid. The oven converts
 all 10 kmol/h salt with 99% selectivity to acid and 1% to insoluble residue.
@@ -86,7 +91,7 @@ vent losses and fugitive emissions remain unquantified. Review corrosive
 acid and caustic dosing, mixing exotherms, bed overheating, dust ignition,
 plugging and relief before equipment selection. Materials await corrosion tests.
 
-Use the upstream links per kg delivered. Waste treatment and utility mapping
+Use delivered solution masses for acid and caustic. Waste treatment and utility mapping
 need site review. No benchmark range verified for either gross feed.
 Next obtain bed temperature profiles and kinetics, aniline–water VLE/LLE
 and salt solubility data for an electrolyte NRTL fit. The property adapter is

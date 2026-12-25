@@ -53,3 +53,28 @@ def test_bake_heat():
     sensible = mass("S3", "B") * 1.5 * 150
     evaporation = (mass("S3", "W") + 10 * 18.02) * 2600
     assert STATE["S16"]["duty"]["value"] == pytest.approx((sensible + evaporation + 500000) / 3600)
+
+
+@pytest.mark.parametrize("feed, supplier, streams, component, fraction", [
+    ("ANI", "aniline-1", ["S1"], "A", 0.9995),
+    ("HSA", "sulfuric-acid-1", ["S2", "S11"], "H", 0.985),
+    ("LYE", "chlor-alkali-1", ["S7"], "N", 0.5),
+])
+def test_supplier_basis(feed, supplier, streams, component, fraction):
+    lca = ROOT.parent / "lca"
+    link = yaml.safe_load((lca / "mappings.yaml").read_text())["exchanges"]["feed:" + feed]
+    path = ROOT.parents[2] / link["dataset"]["path"]
+    assert path.parent.parent.name == supplier
+
+    def exchange(dataset, key):
+        rows = yaml.safe_load(dataset.read_text())["exchanges"]
+        return next(row for row in rows if row["key"] == key)
+
+    product = exchange(path, link["dataset"]["product"])
+    fractions = product["composition"]["fractions"]
+    assert max(fractions.values()) == pytest.approx(fraction)
+    if feed == "ANI":
+        assert link["content"] == {"component": "ANL", "fraction": fractions["ANL"]}
+    gross = exchange(lca / "dataset.yaml", "feed:" + feed)["amount"]
+    delivered = gross / link.get("content", {}).get("fraction", 1)
+    assert delivered * fraction == pytest.approx(sum(mass(s, component) for s in streams))
