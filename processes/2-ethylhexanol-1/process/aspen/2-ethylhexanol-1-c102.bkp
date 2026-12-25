@@ -1,0 +1,34 @@
+ ASPEN "40.0" DATETIME "12/24/2026  10:27:45:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; 2-ethylhexanol-1, C-102 study: the n/iso-butanal column as an Aspen Plus R" 
+ "; The dry, degassed feed of C-102: process/flowsheet.yaml S15 + S17 (the wat" 
+ "; column, as in n-butyraldehyde-1 C102V), at S13's temperature and pressure"  
+ "; Not drafted by cheme process aspen-input: C-102 is excluded from this plan" 
+ ) \ \ TITLE TITLE = "2-ETHYLHEXANOL-1 C-102 STUDY" \ ? %M FLOWSHEET GLOBAL ? ; 
+ SI ; \ BLOCK BLKID = C102 IN = (S13D X) OUT = (S15 X S17 X) \ ?                
+ COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID = NBAL ANAME = "C4H8O-1" / CID =     
+ IBAL ANAME = "C4H8O-2" / CID = BUBU ANAME = "C8H16O2-D1" \ ? %M                
+ PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = NRTL \ ? %M DATABANKS ? \         
+ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS"    
+ "APV140 INORGANIC" "APV140 VLE-IG" NOASPENP ) \ ? %M PROPERTIES PROP-DATA      
+ BI-CORRS NRTL-1 ? ; SI ; \ PROP-LIST PARAMNAME = NRTL \ \ BPVAL PARAMNAME2 =   
+ NRTL CID1 = NBAL CID2 = IBAL UVAL1 = 0.0 <0> <0> UVAL2 = 0.0 <0> <0>           
+ UVAL3 = -203.4270 <0> <0> UVAL4 = 257.5650 <0> <0> UVAL5 = .30 <0> <0>         
+ UVAL6 = 0.0 <0> <0> UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0>    
+ <0> UVAL10 = 0.0 <0> <0> UVAL11 = 337.350 <0> <0> UVAL12 = 347.850 <0> <0> \ \ 
+ COMMENTS COMMENTS = (                                                          
+ "; NRTL binary parameters as retrieved from APV140 VLE-IG (PROPERTY-REP PARAM" 
+ ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S13D ? 
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 373.40 <22> <1> PRES = 5080000.0 <20>   
+ <1> FLOWBASE = MASS TOTFLOW = 5.0270336110 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = NBAL FLOW = .9440743820 <-4> <0> / SSID1 = MIXED 
+ CID = IBAL FLOW = .05074789340 <-4> <0> / SSID1 = MIXED CID = BUBU FLOW =      
+ .00517772456 <-4> <0> \ ? BLOCK RADFRAC C102 ? ; SI ; \ PARAM NSTAGE = 94 \ \  
+ COL-SPECS RR-BASIS = MOLE BASIS-RR = 100.0 <-1> <0> B-BASIS = MOLE BASIS-B =   
+ .06596904976 <-89> <1> \ \ FEEDS FEED-SID = S13D FEED-STAGE = 78 FEED-CONVEN = 
+ ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 100000.0 <20> <1> / PRES-STAGE 
+ = 94 STAGE-PRES = 170000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S15 PROD-STAGE  
+ = 1 PROD-PHASE = L / PROD-STREAM = S17 PROD-STAGE = 94 PROD-PHASE = L \ \      
+ COL-CONFIG CONDENSER = TOTAL \ "\@"                                            
