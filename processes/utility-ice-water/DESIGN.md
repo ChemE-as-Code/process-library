@@ -155,6 +155,9 @@ concept entries.
 
 ## Open inputs
 
+- Confirm the built-in volume ratio (D-003). If the screw is matched to the rating pressure
+  ratio of 2.81, the undercompression formula used for utility-brine-minus-30 would lower
+  compressor efficiency by about 2 % at the design pressure ratio of 3.59.
 - A vendor rating of a 1 MW water-cooled ammonia screw chiller at 6/1 and 30/35 degC (COP,
   volume ratio, charge).
 - The site's ice-water network head (D-004) and leakage record (D-005).
