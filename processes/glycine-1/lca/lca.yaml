@@ -6,11 +6,11 @@
 # with its amount per kg of dried glycine from the design case of process/flowsheet.yaml. This
 # study links no background, so every feed, utility and waste carries `missing:` with the activity
 # it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml
-# links the ammonia to ammonia-1, the methanol to methanol-1 and the LP steam as heat; the shared
-# lci/mappings.yaml links electricity, cooling water and the wastewaters through its entries. The
-# monochloroacetic acid, the hexamethylenetetramine and the chilled water have no producer or
-# entry yet and stay gaps. The plant has no emission to air in the model (no vent is modelled,
-# emission_exclusions below).
+# links the monochloroacetic acid solution to chloroacetic-acid-1, the ammonia to ammonia-1, the
+# methanol to methanol-1 and the LP steam as heat; the shared lci/mappings.yaml links electricity,
+# cooling water, the chilled water and the wastewaters through its entries. The
+# hexamethylenetetramine has no library producer yet: the shared background entry stands for it.
+# The plant has no emission to air in the model (no vent is modelled, emission_exclusions below).
 #
 # Two products leave: glycine and ammonium chloride, allocated by mass (D-011): the library's
 # fallback when no open price is recorded for both (docs/registry.md, "Missing prices"). This
@@ -52,7 +52,7 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:MCAF
-    missing: "no library producer of monochloroacetic acid yet (process-library#911); connect to: monochloroacetic acid by chlorination of acetic acid (with hydrogenation of the dichloroacetic acid), counted as a 75 wt% aqueous solution, per kg of solution"
+    missing: "linked to processes/chloroacetic-acid-1 (lca/mappings.yaml), its 75 wt% solution, kg for kg; connect otherwise to: monochloroacetic acid by chlorination of acetic acid (with hydrogenation of the dichloroacetic acid), counted as a 75 wt% aqueous solution, per kg of solution"
     source: "flowsheet stream S01, 1.776 kg of 75 wt% solution per kg (1.332 kg MCA, D-003)"
   - key: feed:NHF
     missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"

@@ -256,14 +256,15 @@ longer a gap. Each hydrocarbon product's standard chemical exergy (kJ/kg) is com
 stream composition: ideal-gas formation enthalpy and absolute entropy of each component (the
 chemicals package 1.5.2) with the element exergies of Szargut, Morris and Steward (1988,
 model II, 298.15 K); ethylene 48 524, propylene 47 575, C4 47 280, C5+ 47 200, tail gas 48 911.
-The steam's exergy per kWh is core's Carnot factor of its carrier. Shares: ethylene 34.7 %,
+The steam's exergy per kWh is the Carnot factor at the mean temperature of raising steam from
+feed water (D-014). Shares: ethylene 34.7 %,
 propylene 44.6 %, C4 10.3 %, C5+ 5.1 %, tail gas 4.5 %, HP steam 0.9 %; among the hydrocarbons
 exergy is within 4 % of mass. The steam has no `inventory_key` in process.yaml, so it does not
 become an Atlas supplier of `steam` to other plants. Rejected: energy allocation (heat and
 chemical energy weighed alike); a substitution credit (the cut-off model gives none).
-Per kg of ethylene (exergy allocation, lca/inventory.csv): methanol 2.343 kg,
-electricity 0.237 kWh, MP steam 0.828 kWh, LP steam 1.024 kWh, HP steam exported 0.825 kWh,
-cooling water 2.77 kWh removed, caustic solution 0.222 kg, CO2 0.093 kg (fossil, from the coke),
+Per kg of ethylene (exergy allocation, lca/inventory.csv): methanol 2.345 kg,
+electricity 0.237 kWh, MP steam 0.829 kWh, LP steam 1.025 kWh, HP steam exported 0.825 kWh,
+cooling water 2.77 kWh removed, caustic solution 0.223 kg, CO2 0.093 kg (fossil, from the coke),
 reaction water 1.31 kg, spent caustic 0.231 kg. Unallocated per kg of ethylene: CO2 0.268 kg.
 Not counted (`emission_exclusions`): the regenerator's CO, NOx and dust, catalyst fines,
 fugitives, flaring, the organic acids of the reaction water and the spent caustic's
@@ -337,3 +338,19 @@ gas (CO, NOx, dust) and the catalyst fines; the reaction water's organic acids a
 treatment; heat integration (feed vaporisation on effluent and quench water, steam turbine
 drives); a C4+ cracking step (DMTO-II or olefin cracking) as an alternative case; prices for an
 economic allocation; the hazards of D-013.
+
+## D-014 Feed water for steam exergy (2026-12-23)
+
+Neither the balance scripts nor the design basis specifies boiler feed water temperature. Use
+378.15 K (ASSUMED), the deaerator outlet used by core by default. Set the steam utility's
+`return_temperature` explicitly so the allocation basis survives changes to defaults. The
+supply-temperature Carnot factor overstates the value of the heat absorbed below saturation.
+Keep exergy allocation and the existing steam duty.
+
+At 4000 kPa(a), core gives Tm = Δh/Δs = 500.63 K and 1456.04 kJ/kWh (`lca/dataset.yaml`).
+Independent check with CoolProp (Water, liquid feed to saturated vapour at that pressure) gives
+Δh = 2357.675 kJ/kg and Δs = 4.709365 kJ/(kg K), hence Tm = 500.64 K and 3600 × (1 − 298.15
+K/Tm) = 1456.04 kJ/kWh. Both agree within 0.5 %.
+
+The previous prose gave 34.7 % to ethylene and 0.9 % to steam. The generated shares remain 34.7
+% and 0.9 % before and after the explicit feed temperature (one decimal place).
