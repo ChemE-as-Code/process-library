@@ -132,7 +132,7 @@ The inventory above excludes:
 
 | rule | level | ids | where |
 |---|---|---|---|
-| cheme.boundary-utility-unassigned | warning | R102 | process/flowsheet.yaml:224 |
+| cheme.boundary-utility-unassigned | warning | R102 | process/flowsheet.yaml:225 |
 
 ## Limitations
 

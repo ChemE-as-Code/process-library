@@ -99,6 +99,14 @@
 # Independent of the dataset, whose selectivity is US 6 011 186 A's (Shell) Example 1. No open
 # source gives the chlorine use per kg; its stoichiometric floor is 0.9265 kg/kg.
 #
+#
+# Monochloroacetic acid (chloroacetic-acid-1, #911): a trade-journal article gives the usual
+# consumptions of the two catalyst routes in China (acetic anhydride and sulfur) per tonne of
+# technical acid. They are independent of the dataset, whose consumptions follow from patent
+# examples and ASSUMED splits. The article describes the anhydride route with the same
+# hydrogenation on palladium, so the concept's lower figures show how optimistic it is, not
+# another process. The stoichiometric floors, 0.6355 kg acetic acid and 0.7503 kg chlorine per kg, are limits, not
+# ranges.
 schema: cheme-as-code/benchmarks/v1
 family: chlorinated-organics
 
@@ -348,6 +356,36 @@ kpis:
     title: Chlorine consumption per kg of allyl chloride (high-temperature chlorination)
     unit: kg/kg
     no_open_reference: "No open source with a plant's chlorine use per kg of allyl chloride found (searched 2026-12-10: Google Patents US 6 011 186 A, US 6 004 517 A, US 4 319 062 A, US 5 118 889 A and US 3 085 117 A read; PubChem CID 7850 (HSDB) gives the route only). US 6 011 186 A's Example 1 is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.9265 kg/kg, is known."
+  mca-specific-acetic-acid:
+    title: Acetic acid consumption per kg of monochloroacetic acid (chlorination)
+    unit: kg/kg
+    references:
+      - id: ccn-2018-mca-acetic-acid
+        range: [0.70, 0.80]
+        basis: unallocated
+        note: "Acetic acid per tonne of technical monochloroacetic acid: 0.7 t with acetic anhydride as catalyst (which itself adds 0.07 t of anhydride), 0.8 t with sulfur. Rounded typical figures of one author, not a survey."
+        conditions: {technology: "chlorination of acetic acid with acetic anhydride or sulfur as catalyst, Chinese plants, about 2018"}
+        source:
+          citation: "Luo Yan (Xinjiang Tianye Group), article on chloroacetic acid and the chlor-alkali balance, China Chemical Industry News (weekly) 2018 no. 13, 2 July 2018 (in Chinese)"
+          url: https://www.chemnews.com.cn/c/2018-07-02/583614.shtml
+          locator: "consumptions per tonne of product of the acetic anhydride route and the sulfur route"
+          kind: other
+          accessed: "2026-12-23"
+  mca-specific-chlorine:
+    title: Chlorine consumption per kg of monochloroacetic acid (chlorination)
+    unit: kg/kg
+    references:
+      - id: ccn-2018-mca-chlorine
+        range: [0.90, 1.00]
+        basis: unallocated
+        note: "Chlorine per tonne of technical monochloroacetic acid: 0.9 t with acetic anhydride as catalyst, 1.0 t with sulfur. Rounded typical figures of one author, not a survey."
+        conditions: {technology: "chlorination of acetic acid with acetic anhydride or sulfur as catalyst, Chinese plants, about 2018"}
+        source:
+          citation: "Luo Yan (Xinjiang Tianye Group), article on chloroacetic acid and the chlor-alkali balance, China Chemical Industry News (weekly) 2018 no. 13, 2 July 2018 (in Chinese)"
+          url: https://www.chemnews.com.cn/c/2018-07-02/583614.shtml
+          locator: "consumptions per tonne of product of the acetic anhydride route and the sulfur route"
+          kind: other
+          accessed: "2026-12-23"
   ech-specific-allyl-chloride:
     title: Allyl chloride consumption per kg of epichlorohydrin (hypochlorination route)
     unit: kg/kg
@@ -499,3 +537,9 @@ datasets:
     kpis:
       bromomethane-specific-methanol: {expression: feed:MEOH / product:MEBR, per: product:MEBR}
       bromomethane-specific-hbr-acid: {expression: feed:HBRAC / product:MEBR, per: product:MEBR}
+  - process: chloroacetic-acid-1
+    dataset: monochloroacetic-acid-from-acetic-acid-and-chlorine-30-kt-a-sold-as-a-75-wt-solution
+    conditions: {technology: "chlorination of acetic acid at 392 K to 68 wt% monochloroacetic acid with acid chlorides as catalyst, catalyst recovery, hydrodechlorination of the dichloroacetic acid on palladium, two vacuum columns, 75 wt% solution", basis: "concept balance from patent examples, ASSUMED splits, over-hydrogenation and heavies (DESIGN.md D-004 to D-009); per kg of 100 % acid"}
+    kpis:
+      mca-specific-acetic-acid: {expression: feed:HACF / (0.75 * product:MCAP), per: product:MCAP, reference: ccn-2018-mca-acetic-acid, out_of_range_reason: "0.638 kg/kg, below the range: an idealised concept balance that recycles all the acetic acid but 2.5 % and counts no storage, cleaning, start-up or off-specification losses; the source's anhydride route hydrogenates the dichloroacetic acid too, so the difference is optimism of this design, not another process (DESIGN.md D-012)"}
+      mca-specific-chlorine: {expression: feed:CL2F / (0.75 * product:MCAP), per: product:MCAP, reference: ccn-2018-mca-chlorine, out_of_range_reason: "0.817 kg/kg, below the range: one patent example's dichloroacetic acid (4.3 wt% of the crude), no trichloroacetic acid and 99.9 % conversion of the chlorine; the source gives no breakdown, so what its plants lose more is not known, and this design is taken as optimistic (DESIGN.md D-012)"}

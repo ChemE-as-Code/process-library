@@ -55,6 +55,13 @@ def _kmol(sid: str) -> dict[str, float]:
     return {c: st["flow"]["value"] * x[c] / MW[c] for c in x}
 
 
+def _utility(terminal: str) -> float:
+    """kW of every energy stream from or to a utility terminal."""
+    ids = [s["id"] for s in _flowsheet()["streams"]
+           if s.get("kind") == "energy" and terminal in (s["from"].split(".")[0], s["to"].split(".")[0])]
+    return sum(_duty(sid) for sid in ids)
+
+
 def _mole_fraction(sid: str, comp: str) -> float:
     n = _kmol(sid)
     return n.get(comp, 0.0) / sum(n.values())
@@ -99,10 +106,10 @@ def test_specific_consumptions_stated_and_inside_the_bref() -> None:
     co2 = _kmol("S19")["CO2"] * MW["CO2"] / product
     assert (round(ethylene, 3), round(oxygen, 3), round(co2, 3)) == (0.770, 0.761, 0.352)
     assert 0.70 <= ethylene <= 0.85 and 0.60 <= oxygen <= 1.10 and 0.22 <= co2 <= 0.86
-    power = sum(_duty(p) for p in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8")) / product
-    cw = sum(_duty(q) for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17")) / product
-    mps = _duty("Q5") / product
-    # D-019 adds refrigeration for the overhead trim and reabsorber solvent coolers.
+    # every energy stream of the utility, so that a new one is counted (C-103's trim and C-106 included)
+    power, cw, mps = (_utility(u) / product for u in ("POWER", "CW", "MPS"))
+    # with the EO stripper's 303 K reflux, the chilled overhead trim and the light-ends reabsorber
+    # (DESIGN.md D-015, D-019)
     assert (round(power, 3), round(cw, 2), round(mps, 3)) == (0.234, 3.07, 0.441)
     manifest = (PROCESS / "process.yaml").read_text(encoding="utf-8")
     for stated in ("0.770 kg ethylene", "0.761 kg oxygen", "0.441 kWh", "0.234 kWh", "3.07 kWh", "0.352 kg CO2"):

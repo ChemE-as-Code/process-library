@@ -11,9 +11,10 @@ README.md, process.yaml and lca/ are checked against them:
   enthalpies scripts/balance.py uses (read from the script);
 - the separators' outlets close on their inlets per component, and the folder states their
   number;
-- scripts/balance.py closes every step's energy balance; R-101's heat covers C-102's reboiler
-  and the rest goes to its trim cooler; C-102's condenser boils up only the organic overhead;
-  the light gases are gaseous in M101's outlet; the three vacuum columns have their vacuum
+- scripts/balance.py closes every step's energy balance; all of R-101's heat goes to C-102's
+  reboiler, MP steam covers the rest and the trim cooler has no duty (D-015); C-102's
+  condenser boils up only the organic overhead; the light gases are gaseous in M101's outlet;
+  the three vacuum columns have their vacuum
   pumps' power and C-102 (at 100 kPa(a)) its vent compressor; DESIGN.md's duty table matches
   the energy streams;
 - C-101's pressures fall from the synthesis gas to the reactor, with the crude pumped up;
@@ -162,14 +163,17 @@ def test_separators_close(sheet, streams, comps):
 
 
 def test_reactor_heat_to_c102(duties):
-    # R-101's heat covers C-102's whole reboiler, the rest to its trim cooler; R-301's steam
-    # serves R-302 and the export; no steam goes to C-102 (the former Q2)
-    assert duties["Q1"] + duties["Q17"] == pytest.approx(5205.7, abs=0.2)
-    assert duties["Q1"] + duties["Q17"] + duties["Q18"] == pytest.approx(8697.6, abs=0.2)
+    # at C-102's design reflux of 100 (D-015) its reboiler takes all of R-101's heat, none is left
+    # for the trim cooler (Q18), and MP steam covers the rest (Q19); R-301's steam serves R-302
+    # and the export, no LP steam goes to C-102 (the former Q2)
+    assert _balance().C102_REFLUX == 100.0
+    assert duties["Q1"] + duties["Q17"] == pytest.approx(8697.6, abs=0.2)
+    assert duties["Q18"] == 0.0
+    assert duties["Q1"] + duties["Q17"] + duties["Q19"] == pytest.approx(10256.2, abs=0.2)
     assert duties["Q3"] + duties["Q4"] == pytest.approx(4906.5, abs=0.2)
     assert "Q2" not in duties
     design = _text("DESIGN.md")
-    for q in ("Q3", "Q4", "Q5", "Q8", "Q9", "Q12", "Q13", "Q18", "P4", "P5", "P6"):
+    for q in ("Q3", "Q4", "Q5", "Q8", "Q9", "Q12", "Q13", "Q18", "Q19", "P4", "P5", "P6"):
         assert f"{duties[q]:.1f}" in design, q
     assert f"{duties['Q1']:.1f} + {duties['Q17']:.1f}" in design
 
@@ -278,7 +282,7 @@ def test_specific_consumptions(streams, comps, duties):
     assert f"{per['S2']:.3f} kg synthesis gas" in desc
     assert f"{per['S35']:.3f} kg hydrogen" in desc
     assert f"{per['S15']:.3f} kg isobutanal" in desc
-    mps = (duties["Q8"] + duties["Q10"] + duties["Q12"] + duties["Q15"]) / eh
+    mps = (duties["Q8"] + duties["Q10"] + duties["Q12"] + duties["Q15"] + duties["Q19"]) / eh
     assert f"{mps:.3f} kWh" in desc or f"{mps:.2f} kWh" in desc
     cw = sum(v for k, v in duties.items() if k in {"Q5", "Q6", "Q7", "Q9", "Q11", "Q13", "Q14",
                                                    "Q16", "Q18"}) / eh
