@@ -128,6 +128,7 @@ NO_REGISTRY_IDENTITY = {
     "lube-base-oils-1/consumable:dewaxing-finishing-catalyst": CATALYST,
     "hydrogen-peroxide-1/feed:MKS": "the working-solution solvent make-up, a blend of C9 aromatic solvent and diisobutylcarbinol (process.yaml note), not one substance",
     "hydrogen-peroxide-1/consumable:ion-exchange-resin": SORBENT,
+    "water-softening-1/consumable:softening-resin": SORBENT,
     "hydrogen-peroxide-1/consumable:palladium-catalyst-loss": PRECIOUS_METAL_LOSS,
     "hydrogen-pem-electrolysis-1/consumable:anode-ir-catalyst": CATALYST,
     "hydrogen-pem-electrolysis-1/consumable:pt-cathode-catalyst": CATALYST,
