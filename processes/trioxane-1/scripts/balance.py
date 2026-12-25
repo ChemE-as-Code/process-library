@@ -43,9 +43,26 @@ def balance():
     results = {key: dict(flow=sum(parts.values()),
                          composition={c: m/sum(parts.values()) for c,m in parts.items()})
                for key,parts in streams.items() if key != 'S11'}
-    # Effective heat loads in kJ/kg of condensate, overhead, solvent and product.
-    for i, load in enumerate([fresh*2500, sum(streams['S4'].values())*1800,
-                              solvent*600, product*1200], 1):
+    # kJ/h at 1 t/h product. ASSUMED cp and vaporisation bases in D-003.
+    def mass(key):
+        return sum(streams[key].values())
+
+    overhead = streams['S4']
+    sensible = [
+        3 * (mass('S1') * (365-323) + mass('S5') * (365-313)),
+        3 * mass('S2') * (373-365),
+        2 * (mass('S6') * (353-313) + mass('S8') * (370-353)),
+        2 * mass('S8') * (388-370),
+    ]
+    latent = [
+        mass('S3') * 2280,
+        overhead['W'] * 2260 + overhead['FA'] * 1800
+        + (overhead['TX'] + overhead['MF']) * 400,
+        1.3 * solvent * 395,
+        2 * product * 400,
+    ]
+    for i, (heating, boilup) in enumerate(zip(sensible, latent), 1):
+        load = heating + boilup
         results[f'Q{i}'] = dict(duty=load/3600)
     return results
 

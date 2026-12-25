@@ -14,7 +14,14 @@ formaldehyde and benzene limits before specifying final drying or releasing prod
 was read in indexed English extracts only. Its sulfuric acid charge (2 wt%)
 and benzene extraction inform the route. The reported 200 mL/h solvent for
 42 g/h product implies 4.76 L/kg or about 4.2 kg/kg at ASSUMED 0.88 kg/L.
-This is a laboratory comparison. Ullmann, Formaldehyde, pub2,
+The laboratory run concentrated 50 wt% formalin to 60 wt% CH2O
+and distilled the 17 wt% trioxane reactor overhead to 41 wt% before
+benzene extraction. Here the concentrate is 65.7 wt% CH2O and the
+16.34 wt% overhead goes directly to X101. We omit enrichment to screen
+the simplest recycle train under ideal extraction. At fixed benzene per
+tonne of product this sends about 2.5 times as much liquor to X101
+(41/16.34). Verify solvent ratio, stages and recovery with tie lines
+before ruling out the enrichment column. Ullmann, Formaldehyde, pub2,
 DOI 10.1002/14356007.a11_619.pub2, sections 2.2 and 11.2.1 (pp. 26–27 for the
 route), is an issue pointer only. No chapter data or drawings used.
 Identity and formula checks use chemicals 1.5.2 by CAS, with formula masses
@@ -42,6 +49,11 @@ methylal and tetraoxane have no separate yield evidence here. The single
 side reaction is a sensitivity allowance. Changing it to acid production
 would require a new hydrogen balance and wash inventory.
 
+Comparative Example 6 makes 42 g/h from 100 g/h of 50 wt% feed,
+or 42/50 = 84% yield on CH2O. At that yield formalin consumption rises
+to 1/(0.50 × 0.84) = 2.381 t/t, 17% above the optimistic 2.040 t/t.
+This feed sensitivity leaves the fate of additional losses unspecified.
+
 The condensed overhead at 313 K contains 16.34 wt% trioxane. X101 transfers
 all monomer, methyl formate and 10 kg/h CH2O equivalent to the organic side,
 returning 3,000 kg/h CH2O and 2,100 kg/h water. C201 returns all benzene.
@@ -62,22 +74,41 @@ removing 71.16 kW. See process/simulation-run.json.
 
 ## D-003 — Steam screening
 
-ASSUMED effective heat loads include approximate sensible heating and
-boilup. No heat recovery or reaction heat credit. Divide by 2.1 MJ/kg
-delivered steam (ASSUMED).
+At 1 t/h, sensible heat is mass flow × cp × temperature rise and latent
+heat is vapour flow × specific vaporisation duty. All properties and
+boilup ratios below are ASSUMED screening values. Use cp of 3 kJ/(kg K)
+for aqueous feeds and 2 for organics. No heat recovery, reaction heat,
+hydration correction or credit for cooling products. Steam delivers
+2.1 MJ/kg.
 
-| Service | Load basis per tonne | GJ/t | t steam/t |
-|---|---|---:|---:|
-| Concentration | 1.02 t water at 2.5 MJ/kg | 2.55 | 1.21 |
-| Reactive still | 6.12 t overhead at 1.8 MJ/kg | 11.016 | 5.25 |
-| Solvent recovery | 4.2 t benzene at 0.6 MJ/kg | 2.52 | 1.20 |
-| Purification | 1 t melt at 1.2 MJ/kg | 1.2 | 0.57 |
+| Service | Sensible GJ/t | Latent GJ/t | Total GJ/t | t steam/t |
+|---|---:|---:|---:|---:|
+| C101 | 1.05264 | 2.32560 | 3.37824 | 1.61 |
+| R101 | 0.14688 | 10.56800 | 10.71488 | 5.10 |
+| C201 | 0.45228 | 2.15670 | 2.60898 | 1.24 |
+| C202 | 0.03672 | 0.80000 | 0.83672 | 0.40 |
 
-Total 4.802 kWh/kg or 8.23 t/t is about 9% below the 9 t/t of JP3096202B2
-Comparative Example 6. Its steam rate was withheld from the calculation.
-Solvent choice is shared and scale, reflux and steam conditions differ or
-are uncertain. This checks magnitude only. A 20% increase in still duty
-alone adds 1.05 t/t.
+- C101 heats 2,040 kg/h from 323 K and 5,100 from 313 K to 365 K.
+  Evaporate 1,020 kg/h water at 2,280 kJ/kg.
+- R101 heats 6,120 kg/h from 365 to 373 K and evaporates the full
+  overhead once. Use 2,260 kJ/kg for water, an effective 1,800 for
+  aqueous CH2O equivalents and 400 for trioxane and methyl formate.
+  The CH2O term needs reactive enthalpy data for validation.
+- C201 heats 5,220 kg/h from 313 to 353 K and the 1,020 kg/h residue
+  onward to 370 K. Allow 1.3 times recovered benzene for vapour
+  including reflux at 395 kJ/kg.
+- C202 heats 1,020 kg/h from 370 to an assumed 388 K boiling zone.
+  Allow two kg of internal vapour per kg melt at 400 kJ/kg for
+  stripping traces of lights. Both column boilups need separation data.
+
+Total 17.539 GJ/t (4.872 kWh/kg) gives 8.35 t steam/t. Increasing
+R101 duty alone by 20% adds 1.02 t/t. The total is about 7% below
+[JP3096202B2](https://patents.google.com/patent/JP3096202B2/en)
+Comparative Example 6 at 9 t/t, which includes the extra enrichment
+column. Example 1 and Comparative Example 1 use resin catalyst and
+o-dichlorobenzene and report 1.87 and 1.80 t/t respectively. These
+laboratory routes differ in separation and recycle conditions. The
+figures serve as comparisons only and cannot isolate a catalyst effect.
 
 ## D-004 — Inventory gaps and review
 
