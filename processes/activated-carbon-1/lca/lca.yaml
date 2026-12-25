@@ -1,0 +1,24 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary inventory for granular coal carbon at the European plant gate.
+functional_unit: {product: GAC, amount: 1, unit: kg, source: "Dry screened product S6"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: Coal carbonisation and steam activation in rotary kilns with internal steam generation
+rights: CC-BY-4.0
+system_model: cutoff
+flows:
+  - {key: feed:COAL, missing: hard coal at plant, source: ASSUMED sized coal S1}
+  - {key: feed:WATER, missing: boiler water, source: ASSUMED steam makeup S4}
+  - {key: feed:AIR, free: true, source: ambient air}
+  - {key: feed:POWER, missing: grid electricity, source: ASSUMED drives and fans P1 through P3}
+  - {key: product:STACK, emission: true, source: afterburner exhaust S8}
+  - {key: emission:N2, free: true, source: atmospheric nitrogen returned}
+  - {key: emission:O2, free: true, source: excess oxygen returned}
+  - {key: emission:H2O, free: true, source: water vapour}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: coal carbon balance}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: all coal sulfur oxidised}
+  - {key: emission:NO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: ASSUMED thermal NOx as NO2}
+  - {key: emission:ASH, missing: filter dust to air, source: ASSUMED ash carryover}

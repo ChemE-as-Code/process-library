@@ -537,6 +537,14 @@ kpis:
     title: Hydrochloric acid (as HCl) per kg of iron(III) chloride solution, 40 wt% FeCl3
     unit: kg/kg
     no_open_reference: "No open source with a plant's acid use per t of 40 % FeCl3 by the scrap/HCl route found independent of the dataset (searched 2026-12-17 as for fecl3-specific-chlorine; the US EPA's 2022 supply-chain profile gives no consumption). Only the stoichiometric floor, 0.180 kg HCl/kg of 40 % solution, is known."
+  gac-coal:
+    title: Hard coal per kg of granular activated carbon
+    unit: kg/kg
+    no_open_reference: "EP0002275A1 p. 26 gives dry brown coal yields. Its different precursor and pretreatment preclude a hard coal acceptance interval."
+  gac-power:
+    title: Drives and blowers per kg of granular activated carbon
+    unit: kWh/kg
+    no_open_reference: "The open coal estimate in chemicals-feeds-b assumes electricity. EP0002275A1 p. 26 gives no plant electricity intensity."
   naome-specific-caustic:
     title: Caustic soda (50 wt%) consumption per kg of sodium methoxide solution (30 wt%)
     unit: kg/kg
@@ -684,3 +692,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: activated-carbon-1
+    dataset: coal-to-granular-activated-carbon
+    conditions: {technology: "Steam activation of carbonised hard coal with internal steam generation"}
+    kpis:
+      gac-coal: {expression: feed:COAL / product:GAC, per: product:GAC}
+      gac-power: {expression: feed:POWER / product:GAC, per: product:GAC}

@@ -79,7 +79,7 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:acetone:GLO", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
+        "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
         "market:aluminium:RAF", "market:aluminium:RAS", "market:aluminium:RER", "market:aluminium:RLA", "market:aluminium:RME",
         "market:aluminium:RNA", "market:ammonia:CN", "market:ammonia:GLO", "market:ammonia:IN", "market:ammonia:RER",
         "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:bromomethane:GLO", "market:calcium-hydroxide:RER",
