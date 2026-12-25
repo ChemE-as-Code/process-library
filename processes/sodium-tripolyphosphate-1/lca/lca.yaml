@@ -1,0 +1,86 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Sodium tripolyphosphate from purified phosphoric acid and caustic soda
+functional_unit:
+  product: SALE
+  amount: 1
+  unit: kg
+  source: Mill outlet P
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+  excludes purification.
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:ACID
+  missing: Purified acid via library mappings
+  source: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+    excludes purification.
+- key: feed:CAUS
+  missing: Caustic soda via library mappings
+  source: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+    excludes purification.
+- key: feed:NG
+  missing: Natural gas via library mappings
+  source: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+    excludes purification.
+- key: feed:POWER
+  missing: Plant power via library mappings
+  source: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+    excludes purification.
+- key: feed:AIR
+  free: true
+  source: Ambient combustion air
+- key: product:STACK
+  emission: true
+  source: Filtered exhaust VENT
+- key: emission:CO2
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+    origin: fossil
+  source: Methane combustion
+- key: emission:NO2
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+  source: ASSUMED burner NOx
+- key: emission:STPP
+  missing: Filter slip as particulate matter
+  source: ASSUMED dust balance
+- key: emission:H2O
+  free: true
+  source: Water vapour or residual combustion air
+- key: emission:N2
+  free: true
+  source: Water vapour or residual combustion air
+- key: emission:O2
+  free: true
+  source: Water vapour or residual combustion air
+emission_exclusions: []
+cutoff:
+- id: purification
+  title: Acid purification
+  unit: kg
+  reason: Merchant acid proxy only
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory
+    at this stage (no take-off)
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2011'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic phosphate complex beside its phosphoric acid plant, not chosen (GLO)
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: ChemE-as-Code issue 1456, unreviewed
