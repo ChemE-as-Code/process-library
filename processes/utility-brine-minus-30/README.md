@@ -15,14 +15,13 @@ this one.
 
 | per 1000 kWh of cold | |
 |---|---|
-| electricity | 532.0 kWh: low stage 203.6, high stage 300.6 (COP 2.04), brine pump 27.7 |
-| heat to cooling water | 1532.0 kWh |
+| electricity | 553.7 kWh: low stage 211.6, high stage 314.4 (COP 1.95), brine pump 27.7 |
+| heat to cooling water | 1553.7 kWh |
 | ammonia make-up / ammonia to air | 1.95 g / 1.95 g (no direct GWP) |
 | compressor oil | 2.5 g (re-refined, burden-free under cut-off) |
 
-The compressors' efficiency is the one the ASHRAE 90.1 Path A full-load minimum gives on the
-ammonia cycle at AHRI rating conditions (pressure ratio 2.81); each stage here works across 3.92,
-so the electricity leans optimistic (DESIGN.md D-003).
+Both stages use an estimated efficiency of 0.7169 after correcting the rating point for
+undercompression at pressure ratio 3.92 (ASSUMED, DESIGN.md D-003).
 
 ## How it is built
 
