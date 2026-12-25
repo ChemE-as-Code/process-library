@@ -603,6 +603,52 @@ kpis:
           kind: government
           accessed: "2026-12-23"
 
+  nahco3-specific-soda-ash:
+    title: Soda ash consumption per kg of refined sodium bicarbonate
+    unit: kg/kg
+    references:
+      - id: bref-lvics-2007-nahco3-soda-ash
+        range: [0.7, 0.7]
+        basis: unallocated
+        note: "Given as approximately 0.7 t of raw soda ash per t, a rounded single value recorded as a zero-width range."
+        conditions: {technology: "carbonation of a soda ash solution, mostly with lime kiln gas, integrated with a soda ash plant", region: EU, year: 2004}
+        source:
+          citation: "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 2.3.6.2.3, p. 67, Integration with the soda ash plant"
+          kind: government
+          accessed: "2026-12-25"
+      - id: us3870784-nahco3-soda-ash
+        range: [0.684, 0.684]
+        basis: unallocated
+        note: "A patent example, not a plant: crude light soda ash charged per kg of coarse dried product."
+        conditions: {technology: "spray absorber-crystalliser on washed stack gas, 57 C"}
+        source:
+          citation: "US 3,870,784 A, Sodium bicarbonate production"
+          url: https://patents.google.com/patent/US3870784A/en
+          locator: "Example III: 8,620 lb/h of soda ash for 12,600 lb/h of product; converted by us"
+          kind: other
+          accessed: "2026-12-25"
+  nahco3-specific-co2:
+    title: Carbon dioxide fed per kg of refined sodium bicarbonate
+    unit: kg/kg
+    references:
+      - id: bref-lvics-2007-nahco3-co2
+        range: [0.55, 0.55]
+        basis: unallocated
+        note: "An assumed average of the BREF, as 100 % CO2, recorded as a zero-width range; 0.26 of it ends in the product and 0.29 is vented."
+        conditions: {technology: "carbonation columns on lime kiln gas of about 40 % CO2", region: EU, year: 2004}
+        source:
+          citation: "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 2.3.6.2.3, p. 67, Integration with the soda ash plant"
+          kind: government
+          accessed: "2026-12-25"
+  nahco3-specific-electricity:
+    title: Electricity per kg of refined sodium bicarbonate
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity use per kg of refined sodium bicarbonate found (searched 2026-12-25: LVIC-S BREF 2007 section 2.3.6.2, which gives materials and emissions but no energy; EP 0 005 981 A1 and US 3,870,784 A read; two web searches for consumption figures and environmental product declarations). The 0.15 kWh/kg of the library's Tier 0 estimate is ASSUMED and is no reference."
+
   p2o5-specific-phosphorus:
     title: White phosphorus consumption per kg of phosphorus pentoxide powder
     unit: kg/kg
@@ -808,3 +854,18 @@ datasets:
     kpis:
       p2o5-specific-phosphorus: {expression: feed:P4F / product:P2O5P, per: product:P2O5P, reference: us4219533-powder-yield}
       p2o5-specific-electricity: {expression: feed:POWER / product:P2O5P, per: product:P2O5P}
+  - process: sodium-bicarbonate-1
+    dataset: refined-sodium-bicarbonate-from-soda-ash-and-carbon-dioxide-50-kt-a
+    conditions: {technology: "soda ash solution carbonated with concentrated by-product CO2 in a stirred, cooled crystalliser, mother liquor recycled with a chloride purge", basis: "concept balance script (sodium-bicarbonate-1 DESIGN.md D-004 to D-007)"}
+    kpis:
+      nahco3-specific-soda-ash:
+        expression: feed:ASH / product:BICARB
+        per: product:BICARB
+        reference: bref-lvics-2007-nahco3-soda-ash
+        out_of_range_reason: "0.658 kg/kg, 6 % below the BREF's rounded 0.7: only a purge at an ASSUMED 2 wt% NaCl in the liquor loses sodium here; dust, spills and wash-outs are not counted (D-005)."
+      nahco3-specific-co2:
+        expression: feed:CO2F * 0.978875 / product:BICARB
+        per: product:BICARB
+        reference: bref-lvics-2007-nahco3-co2
+        out_of_range_reason: "0.281 kg/kg, about half the BREF's 0.55, which is for dilute kiln gas; concentrated CO2 with an ASSUMED uptake of 95 % is used here (D-004)."
+      nahco3-specific-electricity: {expression: feed:POWER / product:BICARB, per: product:BICARB}

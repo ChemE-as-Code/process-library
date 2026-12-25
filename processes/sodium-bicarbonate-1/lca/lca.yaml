@@ -1,0 +1,58 @@
+# Goal and scope of the sodium-bicarbonate-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008). This study links no
+# background: every purchased input is `missing:` with the activity it should connect to, never
+# zero. The Atlas build links what the library holds through lca/mappings.yaml and the shared
+# lci/mappings.yaml. No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of refined sodium bicarbonate made from soda ash and
+  concentrated by-product carbon dioxide, at the concept stage: what the plant exchanges per kg of
+  dried, sized product.
+functional_unit: {product: BICARB, amount: 1, unit: kg, source: "1 kg of refined sodium bicarbonate (99.7 wt% NaHCO3) at the screen discharge, unpacked, stream S18 (D-002, D-008)"}
+# cradle-to-gate, so that the purchased inputs stay gaps or links (gate-to-gate maps every feed free)
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Soda ash dissolved in recycled mother liquor at 85 C, filtered, carbonated with concentrated CO2 in a stirred, cooled crystalliser at 75 C and 157 kPa(a), centrifuge with cake wash, steam-heated air dryer, screening"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - {key: feed:ASH, missing: "linked to soda-ash-1 (lca/mappings.yaml); connect to: soda ash, light, per kg", source: "stream S1 (D-003, D-005)"}
+  - {key: feed:CO2F, missing: "linked to the shared by-product CO2 entry (lca/mappings.yaml); connect to: carbon dioxide gas from the CO2 removal of an ammonia plant, uncompressed, per kg", source: "stream S5, 97.9 wt% CO2 (D-003, D-004)"}
+  - {key: feed:PW, missing: "linked to the shared water entry (lca/mappings.yaml); connect to: treated process water, per kg", source: "streams S2 and S9 (D-005)"}
+  - {key: feed:AIR, free: true, source: "stream S14: ambient air to the dryer (D-006)"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam 450 kPa(a), per kWh of condensing heat", source: "energy streams Q1 and Q2 (D-006, D-007)"}
+  - {key: feed:POWER, missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site country", source: "energy streams P1 to P7 (D-007)"}
+  - {key: product:CW, missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system, per kWh", source: "energy stream Q3 (D-007)"}
+  - key: product:PURGE
+    treatment: {kind: waste, route: "mother-liquor purge (soda, bicarbonate and salt brine, 78 wt% water) to wastewater treatment; beside a soda ash plant it would go to the brine purification"}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml); connect to: neutralisation and treatment of an alkaline brine, per kg"
+    source: "stream S12 (D-005)"
+  - {key: product:VENT, emission: true, source: "stream S8, the unreacted CO2 (D-004)"}
+  - {key: product:EXH, emission: true, source: "stream S17, the dryer air with the CO2 of the decomposed bicarbonate (D-006)"}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "streams S8 and S17: CO2 of the ammonia plant (natural gas) not taken up, and CO2 set free in the dryer, half of it from the soda ash's carbon; all counted as fossil (D-008)"}
+  - {key: emission:O2, free: true, source: "oxygen of the dryer air returned to the atmosphere"}
+  - {key: emission:N2, free: true, source: "nitrogen of the dryer air returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour of the vent and the dryer exhaust"}
+emission_exclusions:
+  - {id: product-dust, method: non-routine, reason: "Residual sodium bicarbonate dust behind F-301 and from screening is not estimated: no emission figure was read (DESIGN.md L-4)."}
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "No P&ID yet: fugitive CO2 is not estimated at the concept stage."}
+  - {id: purge-neutralisation, method: effluent, reason: "CO2 set free if the purge is neutralised, at most 0.015 kg per kg product, belongs to its treatment and is not counted there either (DESIGN.md D-008)."}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside an ammonia plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1531, unreviewed"
