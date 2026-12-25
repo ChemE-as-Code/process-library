@@ -1,0 +1,30 @@
+# Reactions of phosphorus-pentoxide-1 (DESIGN.md D-004, D-007). Schema cheme/reactions/v1.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+- id: COMB
+  title: Combustion of white phosphorus to phosphorus pentoxide vapour
+  equation: P4 + 5 O2 -> P4O10
+  stoichiometry: {P4: -1.0, O2: -5.0, P4O10: 1.0}
+  phase: vapor
+  reversible: false
+  conversion: {key: P4, value: 1.0, provenance: given, source: "D-004: US 4,525,329 A, Example: quantitative conversion of the phosphorus; lower oxides are not modelled"}
+  heat_of_reaction:
+    value: -2904090.0
+    provenance: given
+    source: "enthalpy of formation of P4O10 gas, -2904.09 kJ/mol at 298.15 K, from white phosphorus (its reference state) and O2: NIST-JANAF (Chase 1998) by the NIST Chemistry WebBook, CAS 16752-60-6; -3009.94 kJ/mol to the solid"
+  catalyst: none
+  sources: ["US 4,219,533 A (Hoechst, 1980), description and Example", "US 4,525,329 A (Hoechst, 1985), Example"]
+- id: HYDR
+  title: Hydration of the oxide fume to orthophosphoric acid
+  equation: P4O10 + 6 H2O -> 4 H3PO4
+  stoichiometry: {P4O10: -1.0, H2O: -6.0, H3PO4: 4.0}
+  phase: liquid
+  reversible: false
+  conversion: {key: P4O10, value: 1.0, provenance: given, source: "D-007: US 4,603,039 A, Example: quantitative absorption in circulated 87 to 89 % acid; condensed acids are not modelled"}
+  heat_of_reaction:
+    value: -361736.0
+    provenance: calculated
+    source: "4 x -1271.664 - (-3009.940) - 6 x -285.830 = -361.736 kJ/mol at 298.15 K, from solid P4O10 and liquid water to liquid H3PO4: NIST-JANAF (Chase 1998) by the NIST Chemistry WebBook, water CODATA (Cox et al. 1989)"
+  catalyst: none
+  sources: ["US 4,603,039 A (Hoechst, 1986), Example", "US EPA AP-42 section 8.9.2.2, reaction 3"]

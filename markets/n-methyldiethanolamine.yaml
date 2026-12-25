@@ -1,0 +1,32 @@
+# Market of N-methyldiethanolamine (docs/markets.md; schema: schemas/markets.schema.json).
+#
+# The library's only MDEA process is mdea-1 (methylamine and ethylene oxide, water-free), and its
+# first consumer is natural-gas-processing-1 (the solvent make-up of the acid gas removal). The
+# market stands for that route alone: no open statistic of MDEA production or of its routes was
+# read, so the share is ASSUMED, not cited.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: n-methyldiethanolamine
+    region: GLO
+    layer: production-mix
+    title: N-Methyldiethanolamine, world production mix (the library's methylamine and ethylene oxide route only)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    suppliers:
+      - process: mdea-1
+        technology: methylamine-ethoxylation
+        share:
+          value: 1
+          status: assumed
+          source: >-
+            ASSUMED: mdea-1 is the only MDEA process of the library, so it takes the whole market.
+            CN 116283617 B (background section, read 2026-12-24) calls methylamine with ethylene
+            oxide the most used of four routes but gives no shares, so a single route is not a
+            finding. To be replaced by cited route shares.
+    excluded:
+      - "Transport from the plant to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Other production routes of MDEA: no Atlas process."
