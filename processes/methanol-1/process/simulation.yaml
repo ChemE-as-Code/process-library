@@ -14,7 +14,7 @@ method_selection:
     is_polar: true                    # methanol and water (converter effluent, crude, both columns)
     is_electrolyte: false             # no salts, acids or ions in the model (D-005: no by-products, no formic acid)
     has_pseudocomponents: false       # seven pure compounds with CAS numbers (process/materials.yaml)
-    interaction_parameters_available: false  # uncertain: no sourced PR kij for the syngas/methanol/water pairs is recorded in this project (the balance script uses thermo's ChemSep set, DWSIM its own database); the conservative answer
+    interaction_parameters_available: false  # the conservative answer: five gas-solvent pairs are fitted (interaction_parameters below, D-025), the others (CO and N2 with methanol, methanol-water, H2-water) rest on DWSIM's own table or 0
     liquid_liquid_expected: false     # methanol and water are fully miscible; the dissolved gases do not form a second liquid
     vapor_association_expected: false # no carboxylic acids or HF (methanol's weak vapour-phase association is not this fact)
   substitution: >-
@@ -32,6 +32,23 @@ method_selection:
     PR for nitrogen, oxygen and argon only and DWSIM NRTL for ethanol-water bubble points at
     101.3 kPa only, not methanol-water. PR is used on that basis, as in the balance script
     (D-006), so that the run checks the script; to be confirmed by the reviewer (D-013).
+# D-025: PR kij fitted to measured solubilities by scripts/fit_gas_methanol_kij.py (papers in the
+# source register, DESIGN.md section 4), for DWSIM's PR and its critical constants. They replace
+# DWSIM's CO2-CH3OH 0.022, CO2-H2O -0.12155 and CH4-H2O 0.5; it has none for the other two pairs.
+# The two gas-water values hold for the crude methanol (solvent with at least 50 mol% methanol),
+# not for gases in water. The recorded run and process/flowsheet.yaml are from before them
+# (D-014); the reruns are process-library#1935.
+interaction_parameters:
+  - components: [CH4, CH3OH]
+    kij: {value: -0.031, provenance: assumed, source: "D-025: fitted to CH4 in methanol, 23 points, 294-323 K, 1.1-10.1 MPa (Nourozieh 2012, Frost 2014 and 2015, Xia S. 2004, Oliveira 2016); mean absolute deviation 8 %"}
+  - components: [CH4, H2O]
+    kij: {value: -0.139, provenance: assumed, source: "D-025: fitted to CH4 in methanol-water with 57 mol% methanol, 5 points, 293 K, 4.3-10.3 MPa (Wise 2016), CH4-CH3OH held; mean absolute deviation 3 %"}
+  - components: [H2, CH3OH]
+    kij: {value: -0.268, provenance: assumed, source: "D-025: fitted to H2 in methanol, 21 points, 291-320 K, 0.2-3.4 MPa (Descamps 2005, Wu 2019); mean absolute deviation 7 %"}
+  - components: [CO2, CH3OH]
+    kij: {value: 0.053, provenance: assumed, source: "D-025: fitted to CO2 in methanol, 180 points, 293-323 K, 0.1-3.2 MPa (11 papers); mean absolute deviation 7 %"}
+  - components: [CO2, H2O]
+    kij: {value: 0.126, provenance: assumed, source: "D-025: fitted to CO2 in methanol-water with 75-95 mol% methanol, 24 points, 298-314 K, 0.07-3.1 MPa (Xia J. 2004, Hohler 2018), CO2-CH3OH held; mean absolute deviation 8 %"}
 # Tears: the recycle loop (S12, recycle gas to the junction M-101) and the converter
 # feed/effluent exchanger (S6, E-102 cold outlet = converter feed, whose hot side is the
 # converter effluent). First guesses are the flowsheet's values (scripts/loop_balance.py,
