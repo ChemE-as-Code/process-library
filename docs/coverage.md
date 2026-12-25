@@ -327,7 +327,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 216 | `isophthalic-acid` | Purified isophthalic acid (comonomer of PET) | oxygenates | n/a, to be sourced | n/a | - | pet | 2 | isophthalic-acid-1 (T2) |
 | 217 | `n-methyldiethanolamine` | N-Methyldiethanolamine (MDEA, from methylamine and ethylene oxide) | nitrogen-organics | n/a, to be sourced | n/a | - | natural-gas-processing | 2 | mdea-1 (T2) |
 | 218 | `phosphorus-pentasulfide` | Phosphorus pentasulfide (P4S10) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | phosphorus-pentasulfide-1 (T2) |
-| 219 | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
+| 219 | `peracetic-acid` | Peracetic acid (15 % equilibrium solution) | oxygenates | n/a, to be sourced | low | - | - | 2 | peracetic-acid-1 (T2) |
+| 220 | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
