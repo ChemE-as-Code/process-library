@@ -34,7 +34,11 @@ The assumed accounting life is 25 years.
 Use a vapour bed at 400 °C and 25 bar absolute inlet. The adiabatic
 temperature change is neglected for the nearly thermoneutral methyl
 transfer approximation. Hydrogen at 2 mol/mol reactor toluene provides
-a protective atmosphere. The cold separator recycles 99% of both gas
+a protective atmosphere. Both this ratio and the 25 bar absolute inlet
+pressure (about 348 psig) fall within the broad ranges of US3281483A
+but below its preferred ranges of 5–25 mol/mol and 500–1000 psig.
+
+The cold separator recycles 99% of both gas
 species, internal to the heating, bed and cooling section. Thus 500 kmol/h
 H2 circulates including 5 kmol/h make-up. PSA gas at 99.9 mol% from
 hydrogen-1 supplies exactly the purge including nitrogen. No net chemical
@@ -98,26 +102,6 @@ H2), 1.36335 kWh steam heat, 0.22172 kWh absorbed fired heat and
 At an illustrative 85% furnace efficiency the fuel input would be
 0.26084 kWh/kg on a lower heating value basis.
 
-## D-008 Utility calculation
-
-The script estimates reboiler heat as distillate times (1 + reflux ratio)
-times 31, 33 and 36 MJ/kmol for the three successive cuts. These are
-rounded ASSUMED latent heats increasing with boiling point. MP steam
-at 1.5 MPa condenses near 471 K above the screened hottest bottom
-(446 K). The model omits net sensible heating of the column feeds,
-effectively assuming heat exchange with hot products. Verify this
-optimistic simplification with a temperature profile.
-
-Recover 75% of charge heating against hot effluent as a screening
-target. Use average heat capacities of 175 and 29 kJ/kmol/K for
-toluene and gas, 33 MJ/kmol vaporisation and 360 K temperature rise.
-Recycle work uses isothermal compression from 22 to 25 bar at 313 K
-and 70% efficiency plus a lumped 50 kW pump allowance. Equal inlet
-and outlet temperatures and negligible reaction heat make total
-cooling approximately the sum of heat and work supplied. Cooling
-water runs from 25 to 35 °C. Confirm exchanger approaches, pump heads
-and catalyst pressure drop before relying on these duties.
-
 ## D-005 Plot reservation
 
 The concept plot reserves two rows across a central rack with access
@@ -127,3 +111,29 @@ at the west end to separate firing from the compressor and drum.
 All distances and spacing targets are ASSUMED. Site constraints, actual
 equipment dimensions, fire and explosion studies and the owner's spacing
 requirements remain open. No safety clearance is established by this plot.
+
+## D-006 Reboiler steam
+
+The script estimates reboiler heat as distillate times (1 + reflux ratio)
+times 31, 33 and 36 MJ/kmol for the three successive cuts. These are
+rounded ASSUMED latent heats increasing with boiling point. MP steam
+at 1.5 MPa condenses near 471 K above the screened hottest bottom
+(446 K). The model omits net sensible heating of the column feeds,
+effectively assuming heat exchange with hot products. Verify this
+optimistic simplification with a temperature profile.
+
+## D-007 Charge heat recovery
+
+Recover 75% of charge heating against hot effluent as a screening
+target. Use average heat capacities of 175 and 29 kJ/kmol/K for
+toluene and gas, 33 MJ/kmol vaporisation and 360 K temperature rise.
+
+## D-008 Utility calculation
+
+Use D-006 and D-007 for steam and fired heat respectively.
+Recycle work uses isothermal compression from 22 to 25 bar at 313 K
+and 70% efficiency plus a lumped 50 kW pump allowance. Equal inlet
+and outlet temperatures and negligible reaction heat make total
+cooling approximately the sum of heat and work supplied. Cooling
+water runs from 25 to 35 °C. Confirm exchanger approaches, pump heads
+and catalyst pressure drop before relying on these duties.
