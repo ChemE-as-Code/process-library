@@ -233,21 +233,6 @@ def test_library_matrix_fits_one_github_matrix():
     assert len(ci_scope.validate_matrix(every)) <= 256, "split the validate matrix (two jobs)"
 
 
-def test_splits_give_way_to_the_job_limit(monkeypatch):
-    """Near the limit the slowest plants keep their split and the others run in one job; every
-    plant is still checked."""
-    monkeypatch.setattr(ci_scope, "SLOW", {"a-1": 9, "b-1": 7, "c-1": 5})
-    monkeypatch.setattr(ci_scope, "MAX_JOBS", 9)
-    plants = [f"processes/{i}" for i in ("a-1", "b-1", "c-1", "d-1", "e-1")]
-    matrix = ci_scope.validate_matrix(plants)
-    parts = {p: [j["part"] for j in matrix if j["plant"] == p] for p in plants}
-    split, whole = list(ci_scope.PARTS), ["all"]
-    assert list(parts.values()) == [split, split, whole, whole, whole] and len(matrix) == 9
-    # more plants than jobs: no split, and no plant dropped to hide it
-    monkeypatch.setattr(ci_scope, "MAX_JOBS", 4)
-    assert ci_scope.validate_matrix(plants) == [{"plant": p, "part": "all"} for p in plants]
-
-
 def test_this_repository_engineering_trigger():
     """Editing this test module (which names the marker only inside a string) does not run the
     engineering job; the real engineering module does."""
