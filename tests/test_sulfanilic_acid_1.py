@@ -19,13 +19,13 @@ def mass(stream, component):
 
 def test_consumption():
     product = mass("S14", "P")
-    assert product == pytest.approx(9.6 * 173.19)
+    assert product == pytest.approx(9.28 * 173.19)
     for stream, key, mw, floor, excess in [
         ("S1", "A", 93.13, 0.538, 9.313),
         ("S2", "H", 98.08, 0.566, 0),
     ]:
         assert mw / 173.19 == pytest.approx(floor, abs=0.0005)
-        assert mass(stream, key) == pytest.approx(product * mw / 173.19 / 0.96 + excess)
+        assert mass(stream, key) == pytest.approx(product * mw / 173.19 / 0.928 + excess)
     assert mass("S11", "H") == pytest.approx(4.95 * 98.08)
     assert mass("S7", "N") == pytest.approx(9.9 * 40)
     assert mass("S12", "S") == pytest.approx(4.95 * 142.04)
@@ -78,3 +78,11 @@ def test_supplier_basis(feed, supplier, streams, component, fraction):
     gross = exchange(lca / "dataset.yaml", "feed:" + feed)["amount"]
     delivered = gross / link.get("content", {}).get("fraction", 1)
     assert delivered * fraction == pytest.approx(sum(mass(s, component) for s in streams))
+
+
+def test_mother_liquor_solubility():
+    # Yalkowsky via PubChem CID 8479, water approximated as 1 kg/L (D-002).
+    temperature = STATE["S12"]["temperature"]["value"] - 273.15
+    assert 20 <= temperature <= 30
+    saturation = 10.68 + (temperature - 20) * (14.68 - 10.68) / 10
+    assert 1000 * mass("S12", "P") / mass("S12", "W") >= saturation

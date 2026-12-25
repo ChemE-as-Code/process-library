@@ -14,17 +14,18 @@ The main scale-up risk is an insulating crust over incompletely converted salt.
 
 [DE4038285A1](https://patents.google.com/patent/DE4038285A1/en), published
 1992-06-04, description and comparative examples 1–2, read in open translation.
-The additive-free batch comparison reports 99% conversion after four hours
-with visible carbon. The screw comparison has different solids transport.
-Neither establishes isolated yield or belt residence. Use 230 °C (description,
-discussion of baking rate) and ASSUMED four hours at atmospheric pressure as a
-screening case only. No added catalyst. Ullmann, *Benzenesulfonic Acids and
+Comparative example 1 followed example 2 at 250 °C and reported 99%
+conversion after four hours with visible carbon. The description identifies
+230 °C as the onset of vigorous baking. At the selected 230 °C and atmospheric
+pressure, both four hours of belt residence and complete conversion are
+ASSUMED. The batch comparison supports neither assumption at that temperature.
+Verify kinetics and selectivity in a shallow bed. No added catalyst. Ullmann, *Benzenesulfonic Acids and
 Their Derivatives*, original edition, DOI 10.1002/14356007.a03_507,
 §1.3.1 p. 273 and §2.6 pp. 289–293, is an issue pointer only, not independently
 accessed. All calculations here are original. No source artwork or tables reused.
 
 Generic site, gate to gate. ASSUMED continuous 10 kmol/h salt basis for easy
-scaling, 8000 h/a, 13.301 kt/a dry technical solid targeting ≥99 wt% acid.
+scaling, 8000 h/a, 12.858 kt/a dry technical solid targeting ≥99 wt% acid.
 Represent it as pure and dry at 25 °C. Impurity, colour and moisture tests
 are outstanding. All states, splits and rates below are ASSUMED or calculated
 from assumptions except supplier concentrations. Molecular masses use rounded
@@ -52,15 +53,25 @@ from chlor-alkali-1, one NaOH per acid. Clarify to remove the dry residue
 equivalent for hazardous incineration. Precipitate with 4.95 kmol/h H2SO4.
 Both acid feeds use 98.5 wt% solution. Their delivered masses include water
 at 0.015/0.985 kg per kg H2SO4. Discharge 4.95 kmol/h sodium sulfate and
-0.3 kmol/h dissolved acid to brine treatment. Filter 9.6 kmol/h crystals
+0.62 kmol/h dissolved acid to brine treatment. Filter 9.28 kmol/h crystals
 with 200 kg/h water, evaporated and condensed in finishing. No mother
 liquor recycle. Verify caustic demand, crystal recovery and sulfate entrainment
 with measured electrolyte solubilities and cake washing trials.
 
+Yalkowsky in [PubChem CID 8479](https://pubchem.ncbi.nlm.nih.gov/compound/8479#section=Solubility)
+reports water solubilities of 10.68 g/L at 20 °C and 14.68 g/L at 30 °C.
+Prefer this temperature series for interpolation because the conflicting
+NTP value (<1 mg/mL at 20 °C in the same record) gives only a single upper
+bound. Linear interpolation gives 12.68 g/L at 25 °C. With water approximated
+as 1 kg/L, 8381.8 kg/h water in S12 requires about 106.3 kg/h dissolved acid.
+Round up to 0.62 kmol/h (107.38 kg/h), leaving 1607.2032 kg/h dry product
+or 92.8% yield on salt. The effect of sodium sulfate on solubility remains
+open pending measurements in actual mother liquor.
+
 At full yield the mass ratios are 93.13/173.19 and 98.08/173.19 for aniline
-and pure baking acid respectively. Divide by 0.96 isolated yield on salt,
+and pure baking acid respectively. Divide by 0.928 isolated yield on salt,
 then add 9.313 kg/h excess aniline and 485.496 kg/h pure precipitation acid
-to the respective hourly totals. Gross aniline yield is 9.6/10.1 on moles.
+to the respective hourly totals. Gross aniline yield is 9.28/10.1 on moles.
 
 ## D-003 Heat screen (2026-12-24)
 
