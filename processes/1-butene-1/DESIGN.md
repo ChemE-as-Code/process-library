@@ -25,12 +25,20 @@ solvent and pretreatment are not an industrial recipe for this study.
 [Taguchi study](https://doi.org/10.1155/2022/1699196) (indexed process
 description read only) supports liquid reaction with fresh and recycled
 ethylene and identifies fouling. [US20210206890A1](https://patents.google.com/patent/US20210206890A1/en)
-(indexed excerpts only) describes external circulation cooling and a
-50–55 °C operating region. All operating choices below are ASSUMED.
+(commercial plant discussion) describes external circulation cooling and a
+50–55 °C operating region. It reports up to 93% 1-butene selectivity
+under commercial plant conditions and about 80–85% ethylene conversion
+without specifying whether conversion is per pass. We assume the low
+end per pass because it gives the largest recycle load within that range.
+We use the commercial selectivity ceiling as an optimistic case for
+fresh feed demand. Example 1 of US4101600A gives only about 78 wt%
+1-butene by difference after hexenes and polymer in a bench experiment.
+Lower selectivity would increase feed and heavy residue per kg of S7.
+All operating choices below are ASSUMED.
 
 ## Basis and hydrocarbon balance
 
-At 8000 h/a, 5000 kg/h fresh gives about 38 kt/a of product, comparable
+At 8000 h/a, 5000 kg/h fresh gives about 37.2 kt/a of product, comparable
 in order to the individual projects on slide 9. Generic EU cracker site.
 Count polymer-grade ethylene from ethylene-1 as pure. No inerts enter,
 so purge is zero. Actual feed conditioning, inert buildup and purge losses
@@ -39,8 +47,8 @@ access distances reserve space only and require site review.
 
 * M-101 combines fresh gas at 2.5 MPa and recycle. S2 represents the
   warmed feed at reactor temperature. Sensible heating is omitted.
-* R-101 operates at 52 °C and 2.4 MPa with ASSUMED 50% conversion per
-  pass and 95% mass selectivity to 1-butene. The remaining 5% forms
+* R-101 operates at 52 °C and 2.4 MPa with ASSUMED 80% conversion per
+  pass and 93% mass selectivity to 1-butene. The remaining 7% forms
   C6+ represented by 1-hexene. These are screening choices to expose
   recycle and by-product loads. No kinetics or catalyst performance fit.
   Two or three ethylene molecules form one C4 or C6 molecule respectively.
@@ -53,15 +61,15 @@ access distances reserve space only and require site review.
   heat of quench and polymer fouling require supplier data.
 * V-102 combines staged degassing, stripping and recompression in one
   specified split. Leave 0.1 kg/h of ethylene in S6. Reacted mass must
-  be 4999.9 kg/h, so reactor feed is 9999.8 and return is 4999.8 kg/h.
+  be 4999.9 kg/h, so reactor feed is 6249.875 and return is 1249.875 kg/h.
   C4 and C6 pass entirely to finishing. A single equilibrium flash would
   not justify these recoveries. Reflux, stages and losses for stripping
   are unresolved and its thermal duty is omitted.
-* C-101 sends 4749.905 kg/h butene and all residual ethylene overhead
-  and 249.995 kg/h C6+ to technical olefin service. Sharp separation is
-  an ideal limit. S7 at 700 kPa and 313.15 K contains 99.9979 wt% butene
-  with 21 ppm by mass ethylene. The [Ruspetrochem sheet](https://ruspetrochem.ru/pdfs/Butene-1-Datasheet.pdf)
-  (page 1 read) gives a commercial HDPE comparison of at least 99.5 wt%
+* C-101 sends 4649.907 kg/h butene and all residual ethylene overhead
+  and 349.993 kg/h C6+ to technical olefin service. Sharp separation is
+  an ideal limit. S7 at 700 kPa and 313.15 K contains 99.9978 wt% butene
+  with 21.5 ppm by mass ethylene. The [Ruspetrochem sheet](https://ruspetrochem.ru/pdfs/Butene-1-Datasheet.pdf)
+  (indexed page 1, direct link returned HTTP 404 on recheck) gives a commercial HDPE comparison of at least 99.5 wt%
   and at most 500 ppm by mass ethylene. Both pass on paper, including
   our tighter 99.9 wt% target. Actual C6 carryover, other C4 isomers,
   moisture, poisons and catalyst traces need analysis before release.
@@ -74,7 +82,7 @@ Run `cheme run scripts/balance.py`. Formation enthalpies use the same
 three components as linear-alpha-olefins-1, with methods in materials.yaml.
 Subtract reactant from product gas enthalpies at 298.15 K to obtain
 −105150 and −201180 kJ/kmol of C4 and C6 respectively. Multiplying by
-production in kmol/h and dividing by 3600 gives 2639 kW removed by
+production in kmol/h and dividing by 3600 gives 2653 kW removed by
 recirculation cooling Q1. This estimate omits solution and phase effects.
 
 ASSUMED 0.04 kWh/kg recycle covers compression (order of isothermal
@@ -88,11 +96,12 @@ shortcut specification uses ASSUMED key leakages of 0.00001 to approximate
 the sharp split. Only its reflux enters the calculation. Check rigorous VLE, column
 sizing and subcooling before using this utility estimate.
 
-Per kg of S7 before allocation, fresh ethylene is 1.05263 kg and heavy
-cut 0.05263 kg. Steam delivers 0.275 kWh, drive power is 0.0421 kWh
-and cooling removes 0.8726 kWh. No pump loads or heat integration.
+Per kg of S7 before allocation, fresh ethylene is 1.07527 kg and heavy
+cut 0.07527 kg. Steam delivers 0.275 kWh, drive power is 0.01075 kWh
+and cooling removes 0.85629 kWh. Steam and cooling are lower bounds because
+the V-102 stripping duty is omitted. No pump loads or heat integration.
 Under [system model §2](../../docs/system-model.md), allocate by mass
-(95% to S7) provisionally. Shared reaction and recovery prevent clean
+(93.00014% to S7 and 6.99986% to S8) provisionally. Shared reaction and recovery prevent clean
 subdivision, both saleable olefin streams have similar energy per mass
 and no comparable prices were established to test the fivefold rule.
 Revisit with measured cut quality and prices. Catalyst supply and waste

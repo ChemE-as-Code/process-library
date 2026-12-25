@@ -1,7 +1,7 @@
 # 1-Butene for polyethylene
 
-This unreviewed concept converts 5 t/h of ethylene into 4.75 t/h of liquid
-comonomer and 0.25 t/h of heavy olefins. A homogeneous titanium catalyst
+This unreviewed concept converts 5 t/h of ethylene into 4.65 t/h of liquid
+comonomer and 0.35 t/h of heavy olefins. A homogeneous titanium catalyst
 favours dimerisation. Ethylene returns to the reactor after catalyst removal.
 
 [Design and evidence](DESIGN.md) explains the assumed splits and the limits

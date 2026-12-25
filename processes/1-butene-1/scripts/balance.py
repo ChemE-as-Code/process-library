@@ -10,7 +10,7 @@ def balance():
     materials = yaml.safe_load((Path(__file__).parents[1] / "process/materials.yaml").read_text())
     mw = {c["id"]: c["molar_mass"] for c in materials["components"]}
     hf = {c["id"]: c["ideal_gas"]["dHf_298"] for c in materials["components"]}
-    fresh, conversion, selectivity = 5000, 0.50, 0.95
+    fresh, conversion, selectivity = 5000, 0.80, 0.93  # US20210206890A1, see DESIGN.md
     slip = 0.1
     reacted = fresh - slip
     inlet = reacted / conversion
