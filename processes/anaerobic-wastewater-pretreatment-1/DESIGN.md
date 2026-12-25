@@ -109,8 +109,13 @@ mean of 2450 has a larger standard deviation than itself. This makes the dose an
 |---|---|---|---|---|---|
 | NaOH at pH 6.8, kg/m3 | 0.71 | 0.43 | 0.19 | 0.01 | 0 |
 
-At the design alkalinity the dose is 0.24 kg/m3 at pH 6.5 and 1.10 at pH 7.0. Effluent recycle,
-which saves alkali, is not designed.
+At the design alkalinity the dose is 0.24 kg/m3 at pH 6.5 and 1.09 at pH 7.0. From about pH 6.9
+the dose exceeds the acetic acid available to neutralise (all of it except what the sulfate
+reduction uses); the balance turns the excess, 0.24 of the 1.09 kg/m3 at pH 7.0, into bicarbonate
+with the reactor's CO2. The design case has no excess, so the flowsheet does not carry this
+reaction. `scripts/balance.py` stops on a negative component flow; it finds no valid solution at
+pH 7.2 and 7.5, so no dose is stated above pH 7.0. Effluent recycle, which saves alkali, is not
+designed.
 Nitrogen: the biomass needs more than the influent's ammonium and protein give; 18 g urea/m3
 leaves 10 g N/m3 (ASSUMED). Phosphorus is in excess. Trace elements are not quantified. The urea's
 carbon is counted as fossil CO2.

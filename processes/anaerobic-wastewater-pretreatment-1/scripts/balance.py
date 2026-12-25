@@ -150,6 +150,7 @@ def react(n: dict, key: str, x_mol: float, nu: dict) -> None:
 R = {
     "ACID": {"SUB": -1, "HAC": 3},
     "NEUT": {"NAOH": -1, "HAC": -1, "NAAC": 1, "H2O": 1},
+    "CARB": {"NAOH": -1, "CO2": -1, "ALK": 1},   # caustic beyond the acid; none in the design case (D-005)
     "HYDR": {"UREA": -1, "H2O": -1, "NH3": 2, "CO2": 1},
     "METS": {"SUB": -1, "CH4": 3, "CO2": 3},
     "GROW": {"SUB": -5, "NH3": -6, "BIO": 6, "H2O": 18},
@@ -181,7 +182,9 @@ def liquid(naoh: float, urea: float, x: float) -> dict:
     n["NAOH"], n["UREA"] = naoh, urea
     n["H2O"] += naoh * M["NAOH"] * (1 / NAOH_W - 1) / M["H2O"]
     react(n, "SUB", PREACID * n["SUB"], R["ACID"])
-    react(n, "NAOH", n["NAOH"], R["NEUT"])
+    # caustic neutralises the acid, except what the sulfate reduction takes within X_VFA; any caustic
+    # beyond that stays NAOH in the tank and becomes bicarbonate with the reactor's CO2 (CARB below)
+    react(n, "NAOH", min(n["NAOH"], n["HAC"] - n["NA2SO4"] / X_VFA), R["NEUT"])
     react(n, "UREA", n["UREA"], R["HYDR"])
     tank = dict(n)
     bio = Y_BIO * COD_T * Q / 1000 / M["BIO"]              # kmol/h of biomass formed
@@ -191,6 +194,7 @@ def liquid(naoh: float, urea: float, x: float) -> dict:
     key = {"METS": "SUB", "GROW": "SUB", "METX": "XS", "METP": "PROT", "METH": "HAC", "SRED": "NA2SO4", "METN": "NAAC"}
     for k, v in conv.items():
         react(n, key[k], v * tank[key[k]], R[k])
+    react(n, "NAOH", n["NAOH"], R["CARB"])
     return {"inf": inf, "tank": tank, "out": n, "conv": conv}
 
 
@@ -221,6 +225,14 @@ def total_cod(n: dict, only=None) -> float:
     return sum(n.get(c, 0.0) * M[c] * COD[c] for c in COD if only is None or c in only)
 
 
+def check_flows(r: dict) -> None:
+    """Refuse a solved balance with a negative (or undefined) component flow, kmol/h."""
+    bad = [f"{part} {c} {v:.4g}" for part in ("inf", "tank", "out", "liq", "gas")
+           for c, v in r[part].items() if not v >= -1e-9]   # -1e-9: rounding of a flow used up
+    if bad:
+        raise ValueError(f"negative component flow at pH {PH}, alkalinity {ALK_IN} g CaCO3/m3: {', '.join(bad)}")
+
+
 def design() -> dict:
     load = COD_T * Q / 1000                                # kg COD/h
     naoh, urea, x = 1.0, 0.02, 0.8
@@ -233,6 +245,7 @@ def design() -> dict:
         eff = total_cod(o, ("SUB", "XS", "PROT", "HAC", "NAAC")) + VSS_EFF * COD["BIO"] * Q / 1000
         x += 0.5 * (eff / load - (1 - REMOVAL)) / 0.7
     r.update(fl, naoh=naoh, urea=urea, x=x, load=load, eff_org=eff)
+    check_flows(r)                                         # the solved state; iterates may pass through others
     # reactor outlet: gas, effluent and excess sludge
     bio = o["BIO"] * M["BIO"]
     r["bio"], r["vss_sludge"] = bio, bio - VSS_EFF * Q / 1000

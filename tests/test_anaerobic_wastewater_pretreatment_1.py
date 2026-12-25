@@ -2,7 +2,7 @@
 
 Fast, without core, except the last test. The flows are read from process/flowsheet.yaml and the Atlas
 dataset and checked with this module's own atomic weights and COD equivalents, not with
-scripts/balance.py's:
+scripts/balance.py's (only the caustic-dose sensitivities of D-005 run that script):
 
 - the influent's COD, by component, is the measured total and closes over effluent, sludge,
   methane (biogas and dissolved) and sulfide;
@@ -15,6 +15,7 @@ scripts/balance.py's:
 
 from __future__ import annotations
 
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -188,6 +189,53 @@ def test_the_wastewater_link_of_other_plants_is_untouched():
     mappings = _yaml(PROCESS / "lca" / "mappings.yaml")["exchanges"]
     assert mappings["output:effluent"]["use"] == "wastewater"
     assert mappings["feed:sodium-hydroxide"]["content"]["fraction"] == 0.5
+
+
+@pytest.fixture
+def script():
+    """A fresh scripts/balance.py, whose inputs a test may change."""
+    spec = importlib.util.spec_from_file_location("anaerobic_pretreatment_balance", PROCESS / "scripts" / "balance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize(("ph", "alkalinity", "dose"), [
+    (6.8, 500, 0.71), (6.8, 1000, 0.43), (6.8, 1400, 0.19), (6.8, 1700, 0.01), (6.8, 2450, 0.0),
+    (6.5, 500, 0.24), (6.9, 500, 0.90), (7.0, 500, 1.09)])
+def test_caustic_dose_sensitivities_have_no_negative_flow(script, ph, alkalinity, dose):
+    """D-005: at pH 7.0 the caustic once took more acetic acid than there is (-0.675 kmol/h left)."""
+    script.PH, script.ALK_IN = ph, float(alkalinity)
+    r = script.design()
+    assert r["naoh"] * script.M["NAOH"] / script.Q == pytest.approx(dose, abs=0.005)
+    for part in ("inf", "tank", "out", "liq", "gas", "raw", "leak", "clean"):
+        assert min(r[part].values()) >= -1e-9, (part, r[part])
+    assert min(r["conv"].values()) >= -1e-9
+    # the tank and the reactor keep every element, on either side of the acid's end point
+    fed = {c: g * script.Q / 1000 / script.M[c] for c, g in r["inf"].items()}
+    fed["NAOH"], fed["UREA"] = r["naoh"], r["urea"]
+    fed["H2O"] += r["naoh"] * script.M["NAOH"] / script.M["H2O"]   # 50 wt% solution
+    for part in ("tank", "out"):
+        for element in ("C", "H", "O", "N", "Na", "S"):
+            def amount(n, element=element):
+                return sum(v * script.F[c].get(element, 0) for c, v in n.items())
+            assert amount(r[part]) == pytest.approx(amount(fed), rel=1e-9), (part, element)
+
+
+def test_design_document_states_the_calculated_caustic_doses():
+    design = " ".join((PROCESS / "DESIGN.md").read_text(encoding="utf-8").split())
+    assert "| NaOH at pH 6.8, kg/m3 | 0.71 | 0.43 | 0.19 | 0.01 | 0 |" in design
+    assert "the dose is 0.24 kg/m3 at pH 6.5 and 1.09 at pH 7.0" in design
+
+
+def test_balance_refuses_a_negative_component_flow(script):
+    r = script.design()
+    for value in (-0.675, float("nan")):
+        with pytest.raises(ValueError, match="negative component flow.*tank HAC"):
+            script.check_flows({**r, "tank": {**r["tank"], "HAC": value}})
+    script.PH = 7.5   # no valid solution: design() itself has to stop
+    with pytest.raises(ValueError, match="negative component flow at pH 7.5"):
+        script.design()
 
 
 def test_documents_state_the_limits():
