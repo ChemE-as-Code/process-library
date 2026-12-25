@@ -1,0 +1,49 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# N-Methyldiethanolamine from methylamine and ethylene oxide, issue
+# ChemE-as-Code/process-library#1449. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: N-methyldiethanolamine, 99.7 wt%, from 1000 kg/h of ethylene oxide
+  product: {value: 30.3, unit: t/d, provenance: assumed}   # ASSUMED (D-002): 10.1 kt/a
+  product_kg_per_h: 1261
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+  turndown_percent: null   # not set at this stage
+feeds:
+  - name: Ethylene oxide (high purity)
+    terminal: EOF
+    source_of_values: "1000 kg/h (D-002): library process ethylene-oxide-1 (product EOP)"
+    composition_wt: {EO: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 283.15, unit: K, provenance: assumed}}
+  - name: Methylamine, anhydrous
+    terminal: MMAF
+    source_of_values: "library process methylamines-1 (product MMAP); the flow is solved for 1.7 mol/mol at the reactor (D-004)"
+    composition_wt: {MMA: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 314.97, unit: K, provenance: assumed}}
+products:
+  - name: N-Methyldiethanolamine
+    terminal: MDEAP
+    purity: "MDEA 99.7 wt%, MMEA 0.25 wt%, ethoxylated MDEA 0.06 wt% (calculated from the ASSUMED splits, D-006)"
+  - name: MDEA column residue
+    terminal: RES
+    use: "ethoxylated MDEA with 1 % of the MDEA, to incineration (D-006)"
+  - name: Methylamine drum vent
+    terminal: VENT
+    use: "0.1 % of the desorbed methylamine with the inerts, to the site's acid scrubber (ASSUMED, D-005)"
+utilities:
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "desorber V-102 and the reboiler of C-102 (D-008)", note: ASSUMED level}
+  - {name: HP steam, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: "reboilers of C-101 and C-103 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101's cooling loop, the methylamine condenser, the condensers of C-102 and C-103, the MMEA recycle and product coolers", note: ASSUMED (D-008)}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 287.15, unit: K, provenance: assumed}, use: "condenser of C-101 (302 K)", note: ASSUMED (D-008)}
+  - {name: Electric power, use: "feed pumps, the reactor's cooling loop, vacuum pumps (D-007)"}
+  - {name: Nitrogen, use: "blanketing of ethylene oxide, methylamine and amine vessels; not quantified (D-009, D-010)"}
+site:
+  location: ASSUMED generic site with ethylene oxide and methylamine supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Reaction as in Example 8 of RU 2 380 354 C1: 1.7 mol methylamine per mol ethylene oxide, 358 K, 1013 kPa(a), 83 % conversion in the reactor, the rest in the desorber at 413 K (D-004, D-005)."
+  - "Rate constants fitted to that one run; heavies lumped as MDEA with one more ethylene oxide (D-004, L-3, L-4)."
+  - "ASSUMED column splits, vent, reflux ratios, vacuum power and pump efficiencies (D-005 to D-007)."
+  - "Raoult's law for every flash and column; no process simulator was run (L-1, L-2)."

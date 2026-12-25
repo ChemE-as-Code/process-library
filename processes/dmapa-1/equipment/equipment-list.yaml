@@ -1,0 +1,48 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: eq_m101, TagName: M-101, type: StaticMixer, EquipmentDescription: "Static mixer of acrylonitrile, fresh and recycled dimethylamine",
+     note: "2.66 t/h of feed, liquid at 550 kPa(a) (S4, ASSUMED: 500 kPa(a) in R-101 plus 50 kPa of pressure drop); static mixer as US 9,079,823 B2, Example 1 (D-004)."}
+  - {id: eq_p101, TagName: P-101, type: Pump, EquipmentDescription: "Acrylonitrile and dimethylamine feed pumps",
+     note: "680 and 579 kg/h; part of the 2 kW of P2 (ASSUMED, D-008)."}
+  - {id: eq_r101, TagName: R-101, type: TubularReactor, EquipmentDescription: "Addition reactor: tubular, liquid phase, no catalyst, cooling-water jacket",
+     note: "338 K (65 C, US 9,079,823 B2, Example 1), 500 kPa(a) at the outlet (5 bar, US 9,126,901 B2), pressure drop 50 kPa ASSUMED (D-004); 0.17 MW to cooling water (Q1, cheme process propagate). Residence time about 10 min in US 9,126,901 B2 (SRC-3); volume not set. Without cooling the feed would reach about 448 K (D-009)."}
+  - {id: eq_c101, TagName: C-101, type: Column, EquipmentDescription: "Dimethylamine column with knock-back condenser and reboiler",
+     note: "50 kPa(a) (US 9,079,823 B2, Example 1), bottoms 419 K; reflux 0.5 ASSUMED against a calculated minimum of 0.05; reboiler 0.16 MW of MP steam (Q2), partial condenser 23 kW at 313 K (Q3), D-005."}
+  - {id: eq_e102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Aminonitrile cooler",
+     note: "0.17 MW to cooling water (Q4): 2.54 t/h from 419 to 303 K, 5 K above the water's supply: a counter-current exchanger (D-005)."}
+  - {id: eq_k101, TagName: K-101, type: Compressor, EquipmentDescription: "Vacuum pump for the dimethylamine gas",
+     note: "117 kg/h from 50 to 110 kPa(a), 3 kW electric (P1); type not chosen; no copper, zinc or aluminium in contact with dimethylamine (SRC-10, D-009)."}
+  - {id: eq_a101, TagName: A-101, type: Column, EquipmentDescription: "Absorber: dimethylamine gas into cold aminonitrile, cooled",
+     note: "303 K (30 C, US 9,079,823 B2, Example 1), 110 kPa(a); 21 kW to chilled water (Q6), because cooling water returns at 308 K; the liquor's bubble pressure is 40 kPa by Raoult's law (D-005)."}
+  - {id: eq_p102, TagName: P-102, type: Pump, EquipmentDescription: "Absorber liquor pump back to M-101",
+     note: "1.40 t/h to 600 kPa(a); part of the 2 kW of P2 (ASSUMED, D-008)."}
+  - {id: eq_p201, TagName: P-201, type: Pump, EquipmentDescription: "Hydrogenation feed pump",
+     note: "1.31 t/h to 2700 kPa(a); part of the 20 kW of P3 (ASSUMED, D-008)."}
+  - {id: eq_r201, TagName: R-201, type: StirredTankReactor, EquipmentDescription: "Hydrogenation reactor: stirred slurry of 5 wt% Raney nickel, cooled",
+     note: "353 K, 2500 kPa(a) (80 C, 2.5 MPa, US 9,079,823 B2, Example 2); 0.41 MW to cooling water (Q5, cheme process propagate, with 20 kW of agitation); volume not set (D-006)."}
+  - {id: eq_f201, TagName: F-201, type: Filter, EquipmentDescription: "Tangential filter that keeps the catalyst in R-201",
+     note: "As US 9,079,823 B2, Example 2; 1.36 t/h of filtrate; Raney nickel is pyrophoric when dry (D-009)."}
+  - {id: eq_p202, TagName: P-202, type: Pump, EquipmentDescription: "Slurry circulation pump over F-201",
+     note: "Part of the 20 kW of P3 (ASSUMED, D-008)."}
+  - {id: eq_v201, TagName: V-201, type: Vessel, EquipmentDescription: "Let-down vessel of the crude",
+     note: "2500 to 150 kPa(a), 351.6 K after the let-down; 10 kg/h of gas with the reactor's purge to E-202 (D-006)."}
+  - {id: eq_e202, TagName: E-202, type: HeatExchanger, EquipmentDescription: "Vent condenser of the let-down gas and purge",
+     note: "2 kW to chilled water (Q11): gas from 351.6 to 288 K at 150 kPa(a), 7.8 kg/h of condensate back to E-301, 2.3 kg/h of hydrogen-rich vent to the flare; not in US 9,079,823 B2, added so that the vent agrees with the vapour-liquid equilibrium (D-006)."}
+  - {id: eq_e301, TagName: E-301, type: Evaporator, EquipmentDescription: "Crude evaporator",
+     note: "Atmospheric, 403 K, the dew point of its vapour (US 9,079,823 B2, Example 3: 127 C); 0.21 MW of LP steam (Q7), D-007."}
+  - {id: eq_v302, TagName: V-302, type: Vessel, EquipmentDescription: "Caustic decanter",
+     note: "7.3 kg/h of evaporator bottoms washed with 0.25 kg/h of water (US 9,079,823 B2, Example 3), D-007."}
+  - {id: eq_c301, TagName: C-301, type: Column, EquipmentDescription: "DMAPA column with liquid side draw",
+     note: "95 kPa(a) at the top, side draw 405 K, its bubble point at 97 kPa(a) (133 C in US 9,079,823 B2, Example 3), bottoms 418 K; reflux 9.5 ASSUMED, 1.4 times the calculated minimum of 6.9; condenser 0.36 MW (Q9), reboiler 0.19 MW of MP steam (Q8); stages not sourced (D-007)."}
+  - {id: eq_v303, TagName: V-303, type: Vessel, EquipmentDescription: "Reflux drum of C-301",
+     note: "Water with about 3 wt% of light amines (D-007)."}
+  - {id: eq_e303, TagName: E-303, type: HeatExchanger, EquipmentDescription: "Product cooler",
+     note: "75 kW to cooling water (Q10): 1.30 t/h from 405 to 313 K, still above the product's flash point of 308 K: closed, inerted storage (D-007, D-009)."}
+  - {id: eq_p301, TagName: P-301, type: Pump, EquipmentDescription: "Product, reflux and transfer pumps of the purification",
+     note: "3 kW (P4, ASSUMED, D-008)."}

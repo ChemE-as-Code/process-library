@@ -1,0 +1,69 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Purified isophthalic acid by air oxidation of m-xylene in acetic acid and hydropurification,
+# issue ChemE-as-Code/process-library#733. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; sources in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the issue's requirements; a value marked otherwise says so
+capacity:
+  basis: dry purified isophthalic acid from the dryer D-401 to the silos
+  product: {value: 150, unit: t/d, provenance: assumed}      # 6.25 t/h
+  product_kg_per_h: 6250                # 50 kt/a, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: m-Xylene
+    terminal: MX
+    source_of_values: "bought m-xylene taken as pure (D-003); flow solved for 50 kt/a of product"
+    composition: {basis: mole, unit: "%", values: {m_xylene: 100}}
+    conditions: {pressure: {value: 2200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from storage
+  - name: Acetic acid (make-up)
+    terminal: HAC
+    source_of_values: "glacial acetic acid (acetic-acid-1's product); flow solved for 4.0 kg acetic acid per kg m-xylene in the reactor feed (ASSUMED, D-005)"
+    composition: {basis: mole, unit: "%", values: {acetic_acid: 100}}
+  - name: Hydrobromic acid 48 wt% (bromide promoter make-up)
+    terminal: HBRA
+    source_of_values: "flow solved for 600 ppm(wt) HBr in the reactor feed (ASSUMED, D-004); cobalt and manganese acetates are bought per year outside the flowsheet (lca/lca.yaml consumables, D-011)"
+    composition_wt: {hydrogen bromide: {value: 48, unit: "%", provenance: assumed}, water: {value: 52, unit: "%", provenance: assumed}}
+  - name: Process air
+    terminal: AIR
+    source_of_values: "flow solved for 4.0 mol% O2 in the off-gas after the high-pressure absorber (ASSUMED inside US 5 132 450 A's preferred 3 to 6 vol%)"
+    composition_mol_percent: {oxygen: 21, nitrogen: 79}
+  - name: Demineralised water for the high-pressure absorber
+    terminal: SCW
+    source_of_values: "0.18 kg per kg m-xylene, ASSUMED (D-005)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+  - name: Demineralised water for the purification
+    terminal: DMW
+    source_of_values: "flow solved for a slurry of 30 wt% isophthalic acid with a quarter of the mother liquor recycled (ASSUMED, D-006)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+  - name: Hydrogen
+    terminal: H2
+    source_of_values: "about 3 times what the 3-carboxybenzaldehyde takes, ASSUMED (D-006); hydrogen-1's product"
+    composition: {basis: mole, unit: "%", values: {hydrogen: 100}}
+  - name: Caustic soda 50 wt%
+    terminal: NAOH
+    source_of_values: "about 1.2 times the HBr the catalytic oxidiser forms, ASSUMED (D-007); chlor-alkali-1's product"
+    composition_wt: {sodium hydroxide: {value: 50, unit: "%", provenance: assumed}, water: {value: 50, unit: "%", provenance: assumed}}
+products:
+  - name: Purified isophthalic acid
+    terminal: PIA
+    purity: "polyester comonomer grade: at least 99.9 wt% acid, at most 25 ppm 3-carboxybenzaldehyde and 150 ppm m-toluic acid (a producer's sales specification, SRC-13); the balance gives 99.99 wt%, 22 ppm and 74 ppm on ASSUMED splits (D-002, D-006)"
+  - name: LP steam export
+    terminal: LPX
+    use: "LP steam 500 kPa(a) raised in the oxidation reactor's overhead condensers, beyond the plant's own LP users; to the site (D-009)"
+utilities:
+  - {name: LP steam (own), pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 425.0, unit: K, provenance: assumed}, use: "raised from the reactor overhead; the dehydration column, the residue still's evaporator up to 415 K, both dryers and the off-gas preheat to 413 K", note: ASSUMED level}
+  - {name: Hot oil, supply_temperature: {value: 623.15, unit: K, provenance: assumed}, return_temperature: {value: 593.15, unit: K, provenance: assumed}, use: "the off-gas preheat above 413 K, the final slurry heater and the residue still's finisher", note: "ASSUMED, natural-gas-fired heater (D-009)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009); trim condensers, crystallisers' flash condensers, the dehydration column's condenser, the purification crystallisers' remaining flash, the air compressor's two intercoolers, the expanded off-gas's cooler ahead of the caustic scrubber"}
+  - {name: Electric power, use: "the air compressor's motor beside the expander, pumps, vacuum filter, agitators, dryers (D-009)"}
+site:
+  location: ASSUMED generic site with an m-xylene supply and a steam header that takes LP steam, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Oxidation at 473 K and 2000 kPa(a) as one conversion step, ASSUMED conversions tuned to the 690 kg m-xylene and 55 kg acetic acid per t that CN 109251139 A states for an existing 50 kt/a plant (D-004)."
+  - "The m-xylene that no source locates (6 % of the feed) is counted as burnt: upper value for the CO2 and the air (D-004)."
+  - "The condensers, crystallisers, filters, dryers, absorber, residue still and dehydration column are component splits with ASSUMED shares; the off-gas leaves the trim condensers and the absorber just saturated with water and acetic acid (Raoult), and the two mother liquors are set saturated with isophthalic acid at their filters' temperatures (D-005, D-006)."
+  - "Mother liquor of the oxidation: 80 % recycled, 20 % to the residue still, the low end of CN 109251139 A's 20 to 40 % (D-005)."
+  - "Purification: 30 wt% acid in water, 495 K, 96 % of the 3-carboxybenzaldehyde hydrogenated, three flash crystallisers to 373 K, a quarter of the mother liquor recycled (D-006)."
+  - "Off-gas: preheated so that an adiabatic Pt/Pd catalytic oxidiser leaves at 673 K, expanded to 120 kPa(a) at an isentropic efficiency of 0.82 on the air compressor's shaft, then cooled to 323 K on cooling water and scrubbed with caustic (D-007)."
