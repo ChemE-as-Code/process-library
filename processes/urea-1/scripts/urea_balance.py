@@ -255,11 +255,24 @@ q_e301 = (ev1_vap["CO2"] * H_CARB + ev1_vap["H2O"] * MW["H2O"] * LAMBDA) / 3600
 q_e302 = ev2_vap["H2O"] * MW["H2O"] * LAMBDA / 3600
 q_des = ((S32["CO2"]) * H_CARB + (S32["H2O"] + s42["H2O"]) * MW["H2O"] * LAMBDA) / 3600
 q_strip = q_mps - q_e302 - Q_HYD
+# D-016: S42 carries its own latent heat. Supply the shortfall directly to C401.
+q_c401 = ((S32["CO2"] - s42["CO2"]) * H_CARB
+          + (S32["H2O"] - s42["H2O"]) * MW["H2O"] * LAMBDA) / 3600
 q_lp = q_c201 + q_e301 + q_des
 q_e102_pot = (S13["CO2"] + S1["NH3"] * 0) * H_CARB / 3600 - U * 28000 / 3600  # carbamate formed less urea dehydration (ASSUMED +28 MJ/kmol)
 q_e201 = (S24["CO2"] * H_CARB + S24["H2O"] * MW["H2O"] * LAMBDA) / 3600
 q_e303 = (cond["CO2"] * H_CARB + cond["H2O"] * MW["H2O"] * LAMBDA) / 3600
 q_k101cw = 0.9 * w_k101
+
+# ASSUMED effective heat capacities, post-pump feeds to S15 temperature.
+q_nh3 = mass(S1) * 4.7 * (440.15 - 300.15) / 3600
+q_recycle = mass(S30) * 3.5 * (440.15 - 318.15) / 3600
+q_hp = q_e102_pot - q_lp - q_nh3 - q_recycle
+w_cond = mass(S38) / 3600 / 1000 * (1900 - 300) / 0.65
+# Frozen net material enthalpy release (kW), D-016 independent BL ledger.
+# Allocate all unidentified heat to CW, without taking an export credit.
+cw_total = 24891 + q_mps + w_k101 + w_p101 + w_p102 + w_fan + w_cond
+q_other = cw_total - q_k101cw - q_e201 - q_e303 - q_hp
 
 STREAMS = [
     # id, title, from, to, T, P, kmol dict, calc (pass-through: propagate fills flow+composition)
@@ -349,29 +362,31 @@ if __name__ == "__main__":
                           "flow": {"value": mass(d), "basis": "mass"},
                           "composition": {"values": {c: d[c] / n for c in COMPS if d[c] > 1e-12},
                                           "basis": "mole_fraction"}}
-    for qid, q in {"Q1": w_k101, "Q2": w_p101, "Q3": w_p102, "Q4": w_fan, "Q5": q_strip,
-                   "Q6": q_e302, "Q7": Q_HYD, "Q8": q_c201, "Q9": q_e301, "Q10": q_des,
-                   "Q11": q_k101cw, "Q12": q_e201, "Q13": q_e303}.items():
+    ENERGY = [
+        ("Q1", "K-101 shaft power", "POWER.k101", "K101.power", w_k101, "4 intercooled stages, eta 0.78 (D-010)"),
+        ("Q2", "P-101 shaft power", "POWER.p101", "P101.power", w_p101, "V dp / 0.65 (D-010)"),
+        ("Q3", "P-102 shaft power", "POWER.p102", "P102.power", w_p102, "V dp / 0.60 (D-010)"),
+        ("Q4", "Prilling fan power", "POWER.t501", "T501.power", w_fan, "2.0 kPa, eta 0.70 (D-010)"),
+        ("Q5", "HP stripper MP steam", "MPS.e101", "E101.steam", q_strip, "BREF Table 8.5 total 0.8 t/t less E-302 and R-401 (D-010)"),
+        ("Q6", "2nd evaporator MP steam", "MPS.e302", "E302.steam", q_e302, "water evaporated x 2300 kJ/kg (D-010)"),
+        ("Q7", "Hydrolyser MP steam", "MPS.r401", "R401.steam", Q_HYD, "net after feed/effluent exchange, ASSUMED (D-010)"),
+        ("Q8", "LP steam from E-102 to the LP rectifier heater", "E102.lps1", "C201.heat", q_c201, "carbamate decomposition 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"),
+        ("Q9", "LP steam from E-102 to the 1st evaporator", "E102.lps2", "E301.heat", q_e301, "water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"),
+        ("Q10", "LP steam from E-102 to second desorber", "E102.lps3", "C402.heat", q_des - q_c401, "desorber total less C401 supplement (D-016)"),
+        ("Q11", "K-101 intercoolers", "K101.cw", "CW.k101", q_k101cw, "0.9 x shaft power (D-010)"),
+        ("Q12", "LP carbamate condenser", "E201.cw", "CW.e201", q_e201, "carbamate 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"),
+        ("Q13", "Evaporator condensers", "E303.cw", "CW.e303", q_e303, "water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"),
+        ("Q14", "HP loop surplus", "R101.cw", "CW.hp", q_hp, "net after LP and feed heating (D-016)"),
+        ("Q15", "Unlocated plant cooling", "E102.balance", "CW.balance", q_other, "plant residual booked here only for accounting (D-016)"),
+        ("Q16", "Condensate pumping", "POWER.cond", "R401.power", w_cond, "S38 pressure lift at efficiency 0.65 (D-016)"),
+        ("Q17", "LP supplement to first desorber", "E102.lps4", "C401.heat", q_c401, "S32 less S42 (D-016)"),
+    ]
+    for qid, _, _, _, q, _ in ENERGY:
         flowsheet[qid] = {"duty": q}
     write_balance_output({"design": flowsheet})
     if "--streams" in sys.argv:
         for s in STREAMS:
             print(fmt_stream(*s))
-        ENERGY = [
-            ("Q1", "K-101 shaft power", "POWER.k101", "K101.power", w_k101, "4 intercooled stages, eta 0.78 (D-010)"),
-            ("Q2", "P-101 shaft power", "POWER.p101", "P101.power", w_p101, "V dp / 0.65 (D-010)"),
-            ("Q3", "P-102 shaft power", "POWER.p102", "P102.power", w_p102, "V dp / 0.60 (D-010)"),
-            ("Q4", "Prilling fan power", "POWER.t501", "T501.power", w_fan, "2.0 kPa, eta 0.70 (D-010)"),
-            ("Q5", "HP stripper MP steam", "MPS.e101", "E101.steam", q_strip, "BREF Table 8.5 total 0.8 t/t less E-302 and R-401 (D-010)"),
-            ("Q6", "2nd evaporator MP steam", "MPS.e302", "E302.steam", q_e302, "water evaporated x 2300 kJ/kg (D-010)"),
-            ("Q7", "Hydrolyser MP steam", "MPS.r401", "R401.steam", Q_HYD, "net after feed/effluent exchange, ASSUMED (D-010)"),
-            ("Q8", "LP steam from E-102 to the LP rectifier heater", "E102.lps1", "C201.heat", q_c201, "carbamate decomposition 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"),
-            ("Q9", "LP steam from E-102 to the 1st evaporator", "E102.lps2", "E301.heat", q_e301, "water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"),
-            ("Q10", "LP steam from E-102 to the desorbers", "E102.lps3", "C402.heat", q_des, "overhead water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"),
-            ("Q11", "K-101 intercoolers", "K101.cw", "CW.k101", q_k101cw, "0.9 x shaft power (D-010)"),
-            ("Q12", "LP carbamate condenser", "E201.cw", "CW.e201", q_e201, "carbamate 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"),
-            ("Q13", "Evaporator condensers", "E303.cw", "CW.e303", q_e303, "water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"),
-        ]
         for qid, title, frm, to, q, basis in ENERGY:
             print(f"  - {{id: {qid}, title: {title}, kind: energy, from: {frm}, to: {to}, state: {{design: "
                   f"{{duty: {{value: {q:.0f}, provenance: assumed, source: \"scripts/urea_balance.py, {basis}\"}}}}}}}}")
@@ -392,9 +407,11 @@ if __name__ == "__main__":
     t = PRODUCT / 1000
     print(f"per t product: NH3 {mass(S1) / t:.1f} kg, CO2 gas {mass(S3) / t:.1f} kg (CO2 {S3['CO2'] * MW['CO2'] / t:.1f})")
     print(f"power kW: K101 {w_k101:.0f} P101 {w_p101:.0f} P102 {w_p102:.0f} fan {w_fan:.0f}; total "
-          f"{(w_k101 + w_p101 + w_p102 + w_fan):.0f} = {(w_k101 + w_p101 + w_p102 + w_fan) / t:.1f} kWh/t (BREF 110)")
+          f"{(w_k101 + w_p101 + w_p102 + w_fan + w_cond):.0f} = {(w_k101 + w_p101 + w_p102 + w_fan + w_cond) / t:.1f} kWh/t (BREF 110)")
     print(f"MP steam {q_mps:.0f} kW: E302 {q_e302:.0f} R401 {Q_HYD:.0f} stripper {q_strip:.0f}")
     print(f"LP demand kW: C201 {q_c201:.0f} E301 {q_e301:.0f} desorbers {q_des:.0f} sum {q_lp:.0f}; E102 potential {q_e102_pot:.0f}")
-    cw = q_e201 + q_e303 + q_k101cw
+    print(f"kW: NH3 {q_nh3:.1f} recycle {q_recycle:.1f} HP surplus {q_hp:.1f} other CW {q_other:.1f}"
+          f" condensate pump {w_cond:.1f} C401 supplement {q_c401:.1f}")
+    cw = cw_total
     print(f"CW kW: E201 {q_e201:.0f} E303 {q_e303:.0f} K101 {q_k101cw:.0f} sum {cw:.0f} = "
           f"{cw * 3600 / 4.18 / 10 / 1000 / t:.1f} m3/t at 10 K (BREF 60)")

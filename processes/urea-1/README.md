@@ -10,6 +10,8 @@ A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineer
 YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
+D-016 estimates 96.4 kWh electricity (including CO2 compression), 0.8 t MP steam and 803.1 kWh cooling (69.2 m³ at 10 K) per tonne of prills. Of the cooling, 12.002 MW remains unlocated. No steam is exported.
+
 | path | what |
 |---|---|
 | `plant.yaml` | name, stage, sheets |
