@@ -66,7 +66,9 @@ co-product gas (S23) and flue gas (S25) out.
 
 **Normal operation.** The dimer is vaporised and superheated in the heater's convection coil, mixed
 with the recycle hydrogen that acts as carrier gas, and passes through catalyst-filled tubes in the
-radiant section. The effluent is condensed with cooling water and flashed; part of the gas is
+radiant section. The effluent is condensed with cooling water to 353 K and flashed there: the crude
+it drops out is nearly all 2-phenylphenol and freezes about 27 K lower, so the separator and the
+crude line are kept warm rather than cooled to cooling-water temperature. Part of the gas is
 compressed back to the reactor as carrier, the rest is split between the heater's burners and the
 co-product header. The burners run on the plant's own gas, so the section imports no fuel; the
 combustion air is trimmed to the flue-gas oxygen and the flue gas leaves above its water dew point.
@@ -74,7 +76,9 @@ combustion air is trimmed to the flue-gas oxygen and the flue gas leaves above i
 **Assumptions and open points.** The by-product split between dibenzofuran, 2-cyclohexylphenol and
 the biphenyl-lumped light cut is taken from the analysis of a crude of another origin and is
 ASSUMED. The flash split is a Raoult equilibrium with the hydrogen's solubility in the crude
-neglected. The catalyst volume, its noble-metal loading and the make-up that loading needs are open
+neglected, and its 353 K rests on an ideal-solution freezing point of the crude, not on measured
+solid-liquid data (open item O-11); the warmer the flash, the more cyclohexanone and water leave
+with the gas and burn in the heater. The catalyst volume, its noble-metal loading and the make-up that loading needs are open
 items; the balance counts no catalyst make-up, which is a reported gap in the LCI (D-006, D-008,
 D-012).
 
@@ -87,13 +91,18 @@ D-012).
 **Normal operation.** C-401 takes the water, the cyclohexanone and the light aromatic cut overhead
 under vacuum; C-402 takes 2-phenylphenol overhead and leaves the 2-cyclohexylphenol cut in its
 bottoms. The distillate, still largely dibenzofuran-bearing, goes to a three-stage melt crystalliser
-whose drawn crystallizate is remelted and whose last mother liquor joins the residue. The melt never
-falls below the product's melting point until it reaches the flaker belt, where it solidifies and is
+whose drawn crystallizate is remelted and whose last mother liquor joins the residue. Freezing and
+remelting are two services and are counted as two: cooling water takes the sensible heat of the
+feed and the heat of fusion of the product that crystallises, and HP steam puts that heat of fusion
+back to lift the crystallizate into a melt; the cooling side leaves below the melting point, so it
+cannot serve the remelt and no recovery between them is claimed. Outside the crystalliser the
+product stays above its melting point until it reaches the flaker belt, where it solidifies and is
 broken into flakes for bagging.
 
 **Assumptions and open points.** Both columns are component splits with ASSUMED recoveries; their
 duties and their minimum stages and minimum reflux come from a Fenske-Underwood check in
 scripts/balance.py, not from a rigorous column model, and C-402 separates two close boilers
 (relative volatility 1.60), which makes it by far the largest duty in the plant. The crystalliser's
-recovery and stage temperatures are ASSUMED. The residue goes to a hazardous-waste incinerator and is
+recovery and stage temperatures are ASSUMED, and it is modelled as a steady split with two steady
+duties, not as the cyclic unit it really is (open item O-10). The residue goes to a hazardous-waste incinerator and is
 counted as a burden in the LCI (D-007, D-012).

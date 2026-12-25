@@ -63,8 +63,8 @@ Assumptions: 8000 h is a usual figure, not sourced; no commercial sales specific
 ## D-003 Feed: cyclohexanone from cyclohexanone-1 (2026-12-24)
 
 Decision: the fresh feed is the 99.95 wt% cyclohexanone of `cyclohexanone-1` (SRC-11), taken as
-pure in the balance, 889.6 kg/h at 298 K and 300 kPa(a) (what the 5 kt/a design specification
-asks for, 1.4234 kg per kg of product), mixed in the feed drum V-101 with the recycle from
+pure in the balance, 889.7 kg/h at 298 K and 300 kPa(a) (what the 5 kt/a design specification
+asks for, 1.4235 kg per kg of product), mixed in the feed drum V-101 with the recycle from
 C-201 and preheated with HP steam.
 
 Reason: the library has a cyclohexanone producer, so the LCA link is a real dataset rather than a
@@ -154,8 +154,22 @@ Decision: the dimer is vaporised to 513 K in H-301's convection coil, mixed with
 recycle hydrogen per mol of dimer and fully converted at 633 K and 140 kPa(a) in catalyst-filled
 radiant tubes: 91.89 % to 2-phenylphenol (DHY), the remaining 8.11 % split between dibenzofuran
 (DBF, 3.445 %), 2-cyclohexylphenol (CHP, 2.326 %) and a biphenyl-lumped light cut (BIP, 2.339 %).
-The effluent is condensed to 313 K and flashed in V-301; 20 % of the gas returns as carrier through
-K-301, and of the net gas 46.7 % fires H-301 and 53.3 % leaves as co-product.
+The effluent is condensed to **353 K** and flashed in V-301; 20 % of the gas returns as carrier
+through K-301, and of the net gas 46.1 % fires H-301 and 53.9 % leaves as co-product.
+
+The 353 K (corrected; the first version of this entry flashed at 313 K): the crude that drops out
+of V-301 is 89.7 mol% 2-phenylphenol, which melts at 331.2 K (SRC-10), and in an ideal solution on
+the heat of fusion of SRC-8 that crude begins to crystallise at **326.9 K**
+(`scripts/balance.py`'s `crude_freezing_T_K`). A 313 K separator would therefore have been a
+vessel full of solid, and the crude line, the pump and C-401's feed with it. E-302 now cools the
+effluent to 353 K, 26 K above that freezing point and 22 K above the pure product's melting point,
+which cooling water at 298/308 K still does with a wide approach. The warmer flash is not free:
+27.8 % of the cyclohexanone and 67.8 % of the water leave with the gas instead of 5.4 % and 24.4 %,
+so the net gas is wetter (99.59 mol% H2 against 99.87 %), the fired gas carries more organic carbon
+(the plant's CO2 emission rises from 0.0002 to 0.0015 kg/kg of product, D-012), the carrier-gas
+compressor takes 1.9 kW instead of 1.7 kW, and E-302's duty falls from 255 to 234 kW. The split
+SP-302 was retuned with it (46.1 % to the burners) to hold the heater's casing loss near the
+ASSUMED 1.5 % of the fired heat (D-008).
 
 Reason: SRC-4's Example 1 gives the conditions, the carrier gas, complete conversion and the
 91.89 % selectivity of its Tables 5 and 6 (its Tables 1, 3 and 4 give the same example as 92.44 %,
@@ -173,8 +187,10 @@ chemistry in this model.
 Assumptions: the by-product split is ASSUMED, because SRC-7's crude comes from an unnamed route;
 the biphenyl lump stands for biphenyl, phenol and the light ends SRC-7 lists together; the split
 fractions of SP-301 and SP-302 are ASSUMED; V-301's component splits are the gas shares of a
-Raoult flash at 313 K and 110 kPa(a) (thermo 0.6.1 vapour pressures, hydrogen solubility in the
-crude neglected, `scripts/balance.py`); the heats of reaction, +236.5 kJ/mol for DHY and +302.9,
+Raoult flash at 353 K and 110 kPa(a) (thermo 0.6.1 vapour pressures, hydrogen solubility in the
+crude neglected, `scripts/balance.py`); the 353 K itself is this study's choice, and the freezing
+point it keeps away from is an ideal-solution estimate on a heat of fusion, not measured
+solid-liquid data (open item O-11); the heats of reaction, +236.5 kJ/mol for DHY and +302.9,
 +42.0 and +159.1 kJ/mol for the three by-product reactions, rest on SRC-8 formation enthalpies, of
 which the dimer's entropy and 2-cyclohexylphenol's whole set are estimated.
 
@@ -184,8 +200,23 @@ Decision: C-401 at 8/12 kPa(a) takes the water, the cyclohexanone and the light 
 C-402 at 3/6 kPa(a) takes 2-phenylphenol overhead and leaves the 2-cyclohexylphenol cut in the
 bottoms; X-401, a three-stage melt crystalliser, recovers 95 % of the 2-phenylphenol as a melt
 remelted at 343 K; FL-401 solidifies that melt to flakes at 313 K. The C-202 heavies, the C-401
-light ends, the C-402 bottoms and X-401's last mother liquor are combined in V-501 (142 kg/h,
-0.228 kg per kg of product) and sent off site to a hazardous-waste incinerator.
+light ends, the C-402 bottoms and X-401's last mother liquor are combined in V-501 (141 kg/h,
+0.226 kg per kg of product) and sent off site to a hazardous-waste incinerator.
+
+Energy of the crystalliser (corrected; the first version of this entry carried one netted duty of
+38 kW): freezing and remelting are two duties on two sides of the melting point and are now
+counted separately. X-401 rejects **66 kW to cooling water** (Q14: the 0.68 t/h feed cooled from
+C-402's condenser temperature to the last stage's 318 K, with the 21 kW heat of fusion of the
+0.625 t/h of product that crystallises) and takes **28 kW of HP steam** (Q19: the drawn crystals
+warmed from 318 K to the 331.2 K melting point, melted, and the melt brought to 343 K). The two are
+not netted, and no heat recovery is claimed between them: Q14 leaves at 318 K, below the melting
+point the remelt has to reach, so that heat cannot drive the remelt without a heat pump, and a real
+unit would in any case melt and freeze in the same tubes in alternating steps rather than
+continuously (open item O-10). FL-401 then takes the same heat of fusion out again, 29 kW to
+cooling water (Q15); a plant that flaked the crystals directly would save both Q19 and that part of
+Q15, which is the first thing O-10 should look at. 343 K melting with 523.5 K steam is a large
+temperature cross and the duty would in practice come from a hot-water or low-pressure level; the
+plant has only the one header (D-010), so it is counted there.
 
 Reason: SRC-7 is the open description of this duty: distillation first (its Example 2, part a),
 then the three-stage melt crystallisation with the liquor recycled between stages whose second and
@@ -199,42 +230,49 @@ effluent; and distillation to product purity, which the volatilities refuse.
 
 Assumptions: the column pressures, the component recoveries, the crystalliser's 95 % recovery and
 its stage temperatures are ASSUMED; stage counts are not calculated (SRC-7's 30 plates at a reflux
-ratio of 30 are for a crude of another origin). The product stays above its 331 K melting point
-(SRC-10) from C-402's condenser (446 K) through the crystalliser's remelt (343 K) to the flaker
-belt. C-401's overhead bubble point is low (335 K) because the flash leaves water in the crude; a
-real unit would decant it, which is an open item (O-4).
+ratio of 30 are for a crude of another origin). The crystalliser is a steady-state component split
+with two steady duties, not a cycle: the stage count, the cycle time and the sweating step are not
+modelled (O-10). Inside the crystalliser the melt is of course below its freezing point -- that is
+the point of the unit -- but everywhere else the product stays above its 331 K melting point
+(SRC-10): V-301 and the crude line at 353 K (D-006), C-402's condenser at 446 K, the remelt at
+343 K and the flaker feed. C-401's overhead bubble point is low (345 K) because the flash leaves
+some water in the crude; a real unit would decant it, which is an open item (O-4).
 
 ## D-008 Heat supply: a fired heater on the plant's own gas (2026-12-24)
 
 Decision: H-301 is a fired heater whose radiant section holds the reactor tubes and whose
 convection section carries the dimer vaporiser E-301; its burners run on 16 kg/h of the plant's own
-net gas (525 kW LHV), with the combustion air trimmed to 3 mol% O2 in the flue gas and the stack at
+net gas (521 kW LHV), with the combustion air trimmed to 3 mol% O2 in the flue gas and the stack at
 523 K. No natural gas is imported.
 
-Reason: the endothermic duty is 363 kW at 633 K, which is a fired duty; the cited patents heat
+Reason: the endothermic duty is 361 kW at 633 K, which is a fired duty; the cited patents heat
 their reactors electrically or in a bath and say nothing about plant scale, so the choice is the
 library's. Firing the plant's own hydrogen avoids importing fossil fuel and makes the only CO2
-emission the 0.0002 kg/kg that comes from the organics the gas carries.
+emission the 0.0015 kg/kg that comes from the organics the gas carries (the warmer V-301 of D-006
+leaves more cyclohexanone in that gas than the first version of this design did).
 
 Rejected: electric heating (no open basis at this scale, and it would move the burden to the grid);
 molten salt (an extra loop); burning the whole net gas, which would produce more heat than the
 plant can use and only move the export problem to steam.
 
 Assumptions: 3 mol% O2, the 523 K stack (above the dew point of a flue gas that is 30 mol% water)
-and the split between fuel and export are ASSUMED. The casing loss, 7.9 kW or 1.5 % of the fired
-heat, is the residual of the heater's energy balance in `scripts/balance.py`; 89.1 % of the fired
+and the split between fuel and export are ASSUMED. The casing loss, 8.3 kW or 1.6 % of the fired
+heat, is the residual of the heater's energy balance in `scripts/balance.py`, and the fuel share
+(46.1 %) is set so that this residual stays near the 1.5 % such a heater loses; 89.4 % of the fired
 heat reaches the tubes and the vaporiser. No air preheat and no flue-gas heat recovery (O-5).
 
 ## D-009 What the balance script computes, and its checks (2026-12-24)
 
 Decision: `cheme process propagate --fill` solves the material balance, the two tears and the two
 design specifications and writes the duties of the two reactors; everything else -- the stream
-temperatures, the exchanger, column, crystalliser and flaker duties, the dehydration take-off's
-steam duty (Q17) and E-102's condenser duty (Q18), the pump and compressor powers, the flash split
+temperatures, the exchanger and column duties, the crystalliser's two duties (Q14 cooling and Q19
+remelting) and the flaker's, the dehydration take-off's steam duty (Q17) and E-102's condenser duty
+(Q18), the pump and compressor powers, the flash split
 and the heater's casing loss -- comes from `scripts/balance.py` and is re-checked against the
 flowsheet by `scripts/check_balance_scripts.py` (library ADR 0027). The script also prints the
 Raoult flash of the reactor effluent at 453 K and 250 kPa(a) that the take-off's ASSUMED split
-rests on (D-004) and the 434 K bubble point that says the reactor boils.
+rests on (D-004), the 434 K bubble point that says the reactor boils, and the 326.9 K
+ideal-solution freezing point of the crude that sets V-301's 353 K (D-006).
 
 The script also prints the checks the issue asks for. Each vacuum column gets a minimum-stage
 (Fenske) and minimum-reflux (Underwood) figure on the chosen key pair, and is run at 1.3 times the
@@ -244,15 +282,15 @@ minimum reflux:
 |---|---|---|---|---|---|---|---|---|
 | C-201 | 20 / 30 | 374 / 484 | 18.4 | 4.2 | 0.10 | 0.14 | 97 | 40 |
 | C-202 | 2.5 / 4 | 404 / 444 | 3.59 | 7.7 | 0.39 | 0.51 | 92 | 80 |
-| C-401 | 8 / 12 | 335 / 476 | 13.2 | 3.6 | 1.57 | 2.04 | 30 | 48 |
+| C-401 | 8 / 12 | 345 / 476 | 11.0 | 3.8 | 2.58 | 3.35 | 24 | 48 |
 | C-402 | 3 / 6 | 446 / 469 | 1.60 | 19.5 | 1.62 | 2.10 | 235 | 54 |
 
 Every bottoms temperature stays at least 40 K below the 523.5 K saturation of the 4000 kPa(a) HP
 steam (D-010), so the heating medium fits.
 
-Closure of the design case: total mass closes to 0.0003 %, and carbon, hydrogen, oxygen and
+Closure of the design case: total mass closes to 0.0002 %, and carbon, hydrogen, oxygen and
 nitrogen each to better than 0.001 % -- well inside the 0.1 % the issue asks for. Core's own duty
-for R-301 and the script's are the same 362.6 kW (the script computes exactly what core's
+for R-301 and the script's are the same 361.1 kW (the script computes exactly what core's
 conversion model does, so the flowsheet carries core's value and the script's is a cross-check
 only, library ADR 0027).
 
@@ -267,9 +305,10 @@ stages and the minimum reflux, not a stage count (O-3).
 ## D-010 Utilities (2026-12-24)
 
 Decision: HP steam at 4000 kPa(a) (523.5 K saturated) for the preheater, the dehydration take-off
-of R-101 and all four reboilers; cooling water 298/308 K; electric power for two pumps and one
-compressor. Per kg of product: 1.423 kg cyclohexanone, 1.003 kWh HP steam, 1.344 kWh to cooling
-water, 0.0029 kWh electricity; 0.0288 kg of hydrogen-rich gas exported and 0.228 kg of residue.
+of R-101, all four reboilers and the crystalliser's remelt; cooling water 298/308 K; electric power
+for two pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 1.038 kWh HP steam
+(649 kW), 1.358 kWh to cooling water (849 kW), 0.0033 kWh electricity; 0.031 kg of hydrogen-rich
+gas exported and 0.226 kg of residue.
 
 Reason: the 4000 kPa(a) header is the one `cyclohexanone-1` (SRC-11) already uses, so a site that
 has both plants has it; C-402's 469 K bottoms needs it.
@@ -277,16 +316,19 @@ has both plants has it; C-402's 469 K bottoms needs it.
 Rejected: a lower steam level (C-402 and C-201 would not reach their bottoms temperatures).
 
 Assumptions: the utility levels, the cooling-water temperatures, the 0.65 pump efficiency and the
-0.75/0.95 compressor efficiencies are ASSUMED.
+0.75/0.95 compressor efficiencies are ASSUMED. One steam level serves everything, including the
+343 K remelt of X-401 (28 kW), which only needs a hot-water or low-pressure level: a second, low
+level is an open item (O-10), and until it exists that duty is counted on the HP header, which is
+the conservative way round.
 
 ## D-011 The hydrogen-rich gas is a co-product, allocated by energy (2026-12-24)
 
-Decision: after the carrier recycle and the heater's fuel draw, 18.24 kg/h of gas (99.87 mol% H2,
-98.6 wt%, 0.0288 kg per kg of product, 110 kPa(a), 313 K) leaves as a co-product, registered as
+Decision: after the carrier recycle and the heater's fuel draw, 19.22 kg/h of gas (99.59 mol% H2,
+94.6 wt%, 0.031 kg per kg of product, 110 kPa(a), 353 K) leaves as a co-product, registered as
 the grade `hydrogen/phenylphenol-dehydrogenation-gas`. The burdens are allocated between it and
 the product by lower heating value (`docs/system-model.md`, the energy rule for co-produced
-fuels): the product carries 90.9 % (34 330 kJ/kg of flakes, 5.96 MW) and the gas 9.1 %
-(118 361 kJ/kg of gas, 0.60 MW, the 599.5 kW `scripts/balance.py` prints as a cross-check). Mass
+fuels): the product carries 90.7 % (34 330 kJ/kg of flakes, 5.96 MW) and the gas 9.3 %
+(114 154 kJ/kg of gas, 0.61 MW, the 609.6 kW `scripts/balance.py` prints as a cross-check). Mass
 allocation is shown alongside as a sensitivity, and `lca/README.md` carries the allocation note
 of ADR 0070.
 
@@ -319,7 +361,7 @@ Reason: SRC-4 (its Example 21) and SRC-5 (its Examples 1 and 14) report 2000 to 
 life but say nothing about metal loss, reclaim or make-up, and inventing a figure would be worse
 than naming the gap. The residue's fate
 (off-site incineration as hazardous waste) is counted as a burden, not cut off: the LCI links it
-to the shared 90 wt%-carbon incineration entry at its own carbon content of 0.840 kg/kg (ADR
+to the shared 90 wt%-carbon incineration entry at its own carbon content of 0.844 kg/kg (ADR
 0054), and no credit is taken for energy recovery. The reaction
 water goes to biological treatment and is counted as wastewater.
 
@@ -331,11 +373,13 @@ vacuum-system ejector steam or liquid-ring seal water (O-6).
 Operating time 8000 h; the capacity itself; the reaction pressures and the condensation
 temperature; the identity and every property of the lumped condensation heavy; the phase split in
 V-102; the column pressures and every component recovery; the 1.3 factor over the minimum reflux;
-the by-product split of the dehydrogenation; the carrier-gas and fuel-gas split fractions; the
-crystalliser's recovery and temperatures; 3 mol% O2, the 523 K stack and the heater's 1.5 % casing
-loss; the utility levels and the machine efficiencies. Of the 627 kW of HP steam, the four
-reboilers (455 kW, or 73 %) rest on ASSUMED splits and the reflux factor and the dehydration
-take-off (67 kW, 11 %) on the ASSUMED take-off vapour of D-004; the preheater (105 kW) and the
+the by-product split of the dehydrogenation; the carrier-gas and fuel-gas split fractions; V-301's
+353 K and the ideal-solution freezing point behind it; the crystalliser's recovery and
+temperatures; 3 mol% O2, the 523 K stack and the heater's 1.6 % casing
+loss; the utility levels and the machine efficiencies. Of the 649 kW of HP steam, the four
+reboilers (449 kW, or 69 %) rest on ASSUMED splits and the reflux factor, the dehydration
+take-off (67 kW, 10 %) on the ASSUMED take-off vapour of D-004 and the crystalliser's remelt
+(28 kW, 4 %) on its ASSUMED stage temperatures; the preheater (105 kW) and the
 condensers are calculated from SRC-8 data at sourced or stated conditions, as are the two reactor
 duties.
 
@@ -360,6 +404,18 @@ duties.
   E-102 rejects move together with that assumption, by up to a factor of 20 at the far end of its
   bracket, so they are the least certain energy figures of the condensation section. Measured
   water activities in this mixture, or a stage model of the take-off, would close it.
+- O-10 The melt crystalliser X-401 is a steady-state split with two steady duties (66 kW of
+  cooling and 28 kW of remelting), not the cyclic unit a tube-bundle crystalliser really is: no
+  stage count, no cycle time, no sweating step, and no heat recovery between the freezing and the
+  melting side (none is possible as modelled: the cooling leaves at 318 K, below the 331 K melting
+  point). Three things to look at: a low-level heat source for the 343 K remelt instead of the
+  4000 kPa(a) header; flaking the crystals without remelting them, which would save Q19 and part
+  of the flaker's Q15; and a heat pump across the crystalliser.
+- O-11 The 353 K of V-301 (D-006) rests on an ideal-solution freezing point of the crude, 326.9 K,
+  computed from one heat of fusion. No measured solid-liquid equilibrium of this crude was found,
+  and the real crystallisation point of a 7-component mixture may differ; a measured liquidus, or
+  simply a larger margin, would settle how cold the separator may run (every degree colder leaves
+  less cyclohexanone and water in the gas and cuts the plant's CO2).
 
 ## Limits
 

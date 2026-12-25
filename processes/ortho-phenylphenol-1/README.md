@@ -20,14 +20,15 @@ ChemE-as-Code/process-library#1502). Two reactions make the product:
   vapour phase over a supported platinum catalyst at 633 K and 140 kPa(a) in the radiant tubes of
   a fired heater, with recycle hydrogen as carrier gas.
 
-The effluent is condensed and flashed; part of the gas fires the heater's burners and the rest
+The effluent is condensed and flashed at 353 K, above the freezing point of the crude; part of the
+gas fires the heater's burners and the rest
 leaves as a hydrogen-rich co-product. Two vacuum columns and a three-stage melt crystalliser take
 the crude to 99.9 wt%, and a flaker turns the melt into flakes. The sodium salt and the route that
 recovers the product from the high boilers of chlorobenzene hydrolysis are **not covered**
 (DESIGN.md D-001).
 
 Headline numbers and their caveats:
-- 5 kt/a of 99.9 wt% 2-phenylphenol flakes (625 kg/h, 8000 h ASSUMED) with 18 kg/h of
+- 5 kt/a of 99.9 wt% 2-phenylphenol flakes (625 kg/h, 8000 h ASSUMED) with 19 kg/h of
   hydrogen-rich co-product gas. No open source gives a real plant's capacity: the size is this
   study's own (D-002).
 - 63.9 % of the cyclohexanone converted per pass at 95.5 % selectivity to the dimer
@@ -35,12 +36,20 @@ Headline numbers and their caveats:
 - **1.423 kg of cyclohexanone per kg of product**, against the stoichiometric 1.153 kg/kg. The
   23 % excess is the lumped condensation heavy (4.5 % of the converted ketone), the three
   dehydrogenation by-products (8.11 %) and the product left in the crystalliser's mother liquor.
-- **0.0288 kg of net hydrogen per kg of product** exported, against the stoichiometric 0.0474
+- **0.029 kg of net hydrogen per kg of product** exported (0.031 kg/kg of gas, 94.6 wt% H2),
+  against the stoichiometric 0.0474
   kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
-- Per kg of product: 1.003 kWh HP steam (4000 kPa(a)), 1.344 kWh to cooling water, 0.0029 kWh
-  electricity, 0.228 kg of residue to off-site incineration and 0.141 kg of reaction water to
+- Per kg of product: 1.038 kWh HP steam (4000 kPa(a)), 1.358 kWh to cooling water, 0.0033 kWh
+  electricity, 0.226 kg of residue to off-site incineration and 0.141 kg of reaction water to
   treatment. Raising the dehydration vapour takes 67 kW of that steam and condensing it 99 kW of
   the cooling water, and both move with the ASSUMED take-off vapour (D-004, open item O-9).
+- The crude leaves the flash drum V-301 at **353 K**, not at cooling-water temperature: it is
+  89.7 mol% 2-phenylphenol and starts to crystallise at about 327 K, so the separator, its
+  condenser and the line to the first column are kept 26 K above that (D-006, open item O-11).
+- The melt crystalliser carries **two** duties, never netted: 66 kW of crystallisation cooling
+  (including the product's heat of fusion) and 28 kW of HP steam to remelt the crystallizate, which
+  the flaker then freezes again (29 kW). No heat recovery between them is claimed -- the cooling
+  leaves below the melting point (D-007, open item O-10).
 - Mass, carbon, hydrogen and oxygen each close to better than 0.001 % on the design case.
 - The two reactor duties are core's conversion-step duties from formation enthalpies; everything
   else comes from `scripts/balance.py`, which also gives each vacuum column a Fenske minimum-stage

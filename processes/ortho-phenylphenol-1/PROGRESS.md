@@ -51,3 +51,40 @@ are unchanged, S8 now arrives at C-201 at 432 K instead of 453 K).
   corrected what US 4,052,458 A, US 4,080,390 A and DE 2 102 476 C3 are cited for.
 - The library's four issue forms (`.github/ISSUE_TEMPLATE/1` to `4`) list the process.
 
+## 2026-12-25 Flash temperature and crystalliser duties corrected (second review of #1502)
+
+Two findings of the pull-request review:
+
+1. **V-301 flashed a frozen crude.** The separator and its condenser E-302 ran at 313 K, but the
+   crude they drop out is 89.7 mol% 2-phenylphenol (melting point 331.2 K) and starts to
+   crystallise at about 327 K in an ideal solution. V-301, E-302 and the crude line to C-401 now
+   run at **353 K**, 26 K above that, and `scripts/balance.py` prints the freezing point and the
+   margin as a check. The whole gas loop moves with it: the flash shares were recomputed at 353 K
+   (28 % of the cyclohexanone and 68 % of the water now leave with the gas), the fuel split was
+   retuned to 46.1 % so that the heater's casing loss stays near the ASSUMED 1.5 %, E-302 falls
+   from 255 to 234 kW, C-401's reboiler from 30 to 24 kW, K-301 rises to 1.9 kW, and the plant's
+   CO2 emission rises from 0.0002 to 0.0015 kg/kg because the fired gas carries more organics.
+2. **X-401 netted its freezing and its melting heat into one 38 kW duty.** The crystalliser now
+   carries two: **Q14, 66 kW of crystallisation cooling** (the feed cooled to 318 K plus the
+   21 kW heat of fusion of the product that freezes) and the new **Q19, 28 kW of HP steam** to
+   remelt the crystallizate at 343 K. They are not netted and no heat recovery between them is
+   claimed -- Q14 leaves at 318 K, below the 331 K melting point (new open item O-10).
+
+- `scripts/balance.py`: the flash temperature, a Rachford-Rice form of the gas-share flash (the
+  old successive-substitution loop lost the water above 340 K), the ideal-solution freezing point
+  of the crude, and the two crystalliser duties.
+- `process/flowsheet.yaml`: V-301's recovery and the temperatures of S17 to S23, the SP302 split,
+  the new energy stream Q19 (HPS.x401 to X401.melt) and the updated duties; BFD and PFD rebuilt.
+- Utilities per kg of product: HP steam 1.003 -> 1.038 kWh, cooling water 1.344 -> 1.358 kWh,
+  electricity 0.0029 -> 0.0033 kWh; residue 0.228 -> 0.226 kg, co-product gas 0.029 -> 0.031 kg
+  at 99.6 mol% H2. `lca/` rewritten by `cheme assess lca --write` (energy allocation 90.7/9.3,
+  climate result 0.00139 kg CO2-eq/kg), the allocation note by `scripts/lca_allocation_notes.py`.
+- `chemicals/chemicals.yaml`: the co-product gas grade and the residue's carbon content (0.844)
+  follow the new balance.
+- `DESIGN.md`: D-006 and D-007 rewritten with the two corrections, D-008 to D-012 and the ASSUMED
+  summary updated, new open items O-10 (the crystalliser's cycle, its heat source and the
+  remelt/reflake loop) and O-11 (the estimated freezing point behind the 353 K).
+- `tests/test_ortho_phenylphenol_1.py`: two new tests -- the flash and the crude line stay above
+  the crude's freezing point, and the crystalliser's two duties each carry at least the heat of
+  fusion and are not netted -- and the quoted utilities follow.
+

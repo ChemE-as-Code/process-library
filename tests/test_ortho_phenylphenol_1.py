@@ -11,6 +11,10 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
 - the cyclohexanone use is above the stoichiometric 1.1532 kg/kg and equals the quoted figure,
   and the net hydrogen is reported against the stoichiometric 0.0474 kg/kg;
 - the product is 99.9 wt% and leaves above the melting point of 2-phenylphenol until the flaker;
+- the flash drum V-301, its condenser and the crude line stay above the ideal-solution freezing
+  point of the 90 mol% 2-phenylphenol crude, so the separator runs on a liquid;
+- the melt crystalliser carries its crystallisation cooling and its remelting heat as two duties
+  on two utilities, each at least the heat of fusion of the drawn product, never netted;
 - every component separator closes per component;
 - the vacuum columns' bottoms stay below the HP steam's saturation temperature, and the
   dehydration loop carries both its duties (the take-off's steam and E-102's cooling water);
@@ -21,6 +25,7 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -128,12 +133,12 @@ def test_cyclohexanone_use_and_net_hydrogen(streams, comps):
     stoichiometric = 2 * comps["CHN"]["molar_mass"] / comps["OPP"]["molar_mass"]
     assert stoichiometric == pytest.approx(1.1532, abs=1e-4)
     assert chn_per_kg > stoichiometric
-    assert chn_per_kg == pytest.approx(1.4234, abs=2e-3)       # process.yaml, README.md
+    assert chn_per_kg == pytest.approx(1.4235, abs=2e-3)       # process.yaml, README.md
 
     h2_stoichiometric = 4 * comps["H2"]["molar_mass"] / comps["OPP"]["molar_mass"]
     assert h2_stoichiometric == pytest.approx(0.0474, abs=1e-4)
     net = _kg(streams["S23"], comps)["H2"] / prod
-    assert net == pytest.approx(0.0288, abs=5e-4)              # README.md
+    assert net == pytest.approx(0.0291, abs=5e-4)              # README.md
     made = _kg(streams["S21"], comps)["H2"] / prod
     assert h2_stoichiometric < made                            # the by-products release more
     assert net < made                                          # the rest fires H-301
@@ -154,6 +159,63 @@ def test_the_dehydration_loop_has_both_of_its_duties(streams, comps):
     assert _kmol(streams["S36"], comps) == pytest.approx(vapour, rel=1e-6)
     # the junction M-102 brings the organic phase back at a lower temperature
     assert streams["S8"]["temperature"]["value"] < streams["S35"]["temperature"]["value"]
+
+
+def test_the_flash_and_the_crude_line_stay_above_the_crude_s_freezing_point(streams, comps):
+    """V-301 drops out a crude that is nearly all 2-phenylphenol: it must not freeze there.
+
+    The ideal-solution freezing point of the crude (ln x = -dHfus/R (1/T - 1/Tm) on the heat of
+    fusion of the chemicals package, 20.7 kJ/mol) is about 327 K, so every stream from the
+    effluent condenser E-302 to the feed of C-401 is held above it with a margin (D-006, O-11).
+    """
+    hfus_opp = 20_700.0       # J/mol, chemicals 1.5.2 (lca/lca.yaml quotes the same value)
+    r = 8.314462618
+    crude = _kmol(streams["S19"], comps)
+    x = crude["OPP"] / sum(crude.values())
+    assert x == pytest.approx(0.907, abs=0.02)                 # DESIGN.md D-006, about 90 mol%
+    melting = {c["id"]: c.get("melting_point")
+               for c in _load("process/materials.yaml")["components"]}
+    freezing = 1.0 / (1.0 / melting["OPP"] - r * math.log(x) / hfus_opp)
+    assert freezing == pytest.approx(326.9, abs=1.5)
+    # E-302 outlet, the drum and both of its products, and the gas loop behind them
+    for sid in ("S17", "S18", "S19", "S20", "S21", "S22", "S23"):
+        assert streams[sid]["temperature"]["value"] > freezing + 15.0, sid
+    assert streams["S19"]["temperature"]["value"] == pytest.approx(353.15, abs=0.5)
+    # and the crude still arrives liquid at the first column
+    assert streams["S19"]["temperature"]["value"] > melting["OPP"]
+
+
+def test_the_crystalliser_counts_its_cooling_and_its_remelt_separately(streams, comps):
+    """X-401 freezes the product and melts it again: two duties on two utilities (D-007, O-10)."""
+    sheet = _load("process/flowsheet.yaml")
+    energy = {s["id"]: s for s in sheet["streams"] if s.get("kind") == "energy"}
+    # Q14 goes to the cooling-water terminal, Q19 comes from the HP steam terminal
+    assert energy["Q14"]["from"].startswith("X401") and energy["Q14"]["to"].startswith("CW.")
+    assert energy["Q19"]["from"].startswith("HPS.") and energy["Q19"]["to"].startswith("X401")
+    q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
+    assert q["Q14"] > 0 and q["Q19"] > 0
+
+    # the heat of fusion of the drawn product, which the cooling side must take out and the
+    # remelt must put back
+    from chemicals.phase_change import Hfus
+    cas = {"OPP": "90-43-7", "DBF": "132-64-9", "CHP": "119-42-6"}
+    melt = _kmol(streams["S30"], comps)
+    fusion = sum(melt[c] * (Hfus(CASRN=cas[c]) or 0.0) for c in melt if c in cas) / 3600.0
+    assert fusion == pytest.approx(21.1, abs=2.0)              # kW, about 21 kW
+    # the remelt is that heat of fusion plus the sensible heat from 318 K to 343 K
+    assert q["Q19"] > fusion
+    assert q["Q19"] == pytest.approx(27.9, abs=1.5)
+    # the cooling side carries it too, on top of cooling the feed: the two are not netted
+    assert q["Q14"] > fusion
+    assert q["Q14"] == pytest.approx(66.1, abs=2.0)
+    assert q["Q14"] - q["Q19"] == pytest.approx(38.3, abs=2.0)  # what a netted duty would be
+    # the flaker takes the same heat of fusion out again
+    assert q["Q15"] > fusion
+    # no heat recovery is claimed: the cooling side leaves below the melting point
+    melting = {c["id"]: c.get("melting_point")
+               for c in _load("process/materials.yaml")["components"]}
+    assert streams["S31"]["temperature"]["value"] < melting["OPP"]
+    assert streams["S30"]["temperature"]["value"] > melting["OPP"]
 
 
 def test_the_product_grade_and_that_it_stays_molten_until_the_flaker(streams, comps):
@@ -201,13 +263,13 @@ def test_the_hp_steam_can_reach_every_reboiler(streams):
 def test_quoted_utilities_follow_from_the_duties(streams):
     q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
     prod = streams["S32"]["flow"]["value"]
-    steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"]) / prod
-    assert steam == pytest.approx(1.003, abs=5e-3)             # process.yaml, README.md
+    steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"] + q["Q19"]) / prod
+    assert steam == pytest.approx(1.038, abs=5e-3)             # process.yaml, README.md
     power = (q["P1"] + q["P2"] + q["P3"]) / prod
-    assert power == pytest.approx(0.0029, abs=2e-4)
+    assert power == pytest.approx(0.0033, abs=2e-4)
     cooling = sum(q[k] for k in ("Q2", "Q18", "Q4", "Q6", "Q9", "Q11",
                                  "Q13", "Q14", "Q15")) / prod
-    assert cooling == pytest.approx(1.344, abs=5e-3)
+    assert cooling == pytest.approx(1.358, abs=5e-3)
 
 
 def test_registry_coverage_benchmarks_and_docs_name_the_entry():

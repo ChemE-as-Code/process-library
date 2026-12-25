@@ -32,12 +32,14 @@ description: |
   and a biphenyl-lumped light cut in the molar ratio of the crude analysed in DE 2 102 476 C3,
   Example 1.
 
-  Purification and the gas. The effluent is condensed, flashed at 313 K and the gas split: 46.7 %
-  fires the burners of H-301 and the rest, 0.029 kg/kg at 99.9 mol% H2, leaves as a co-product.
+  Purification and the gas. The effluent is condensed and flashed at 353 K -- above the 327 K
+  freezing point of the 89.7 mol% 2-phenylphenol crude -- and the gas split: 46.1 %
+  fires the burners of H-301 and the rest, 0.031 kg/kg at 99.6 mol% H2, leaves as a co-product.
   C-401 takes the light ends overhead at 8 kPa(a), C-402 takes 2-phenylphenol overhead at 3 kPa(a)
   and leaves the 2-cyclohexylphenol cut in the bottoms, and a melt crystalliser X-401 lifts the
-  distillate to 99.9 wt%; the melt stays above the 331 K melting point until the flaker FL-401.
-  The combined residue, 0.228 kg/kg, goes off site to a hazardous-waste incinerator.
+  distillate to 99.9 wt% (66 kW of crystallisation cooling and 28 kW of remelting steam, counted
+  separately); the melt stays above the 331 K melting point until the flaker FL-401.
+  The combined residue, 0.226 kg/kg, goes off site to a hazardous-waste incinerator.
 
   The material balance is solved by cheme-as-code (core ADRs 0059, 0060, 0070): the two reactors and
   the heater's firebox are conversion steps, the separators component splits, and two design
@@ -45,8 +47,8 @@ description: |
   scripts/balance.py gives the exchanger and column duties, the bubble points, the flash split
   (Raoult with thermo 0.6.1 vapour pressures) and the minimum-stage and minimum-reflux check of the
   four vacuum columns, with the columns at 1.3 times the minimum reflux. Per kg of product:
-  1.423 kg cyclohexanone, 1.003 kWh HP steam, 1.344 kWh to cooling water, 0.003 kWh electricity;
-  0.029 kg hydrogen-rich gas as co-product and 0.228 kg residue. No open source was found for an
+  1.423 kg cyclohexanone, 1.038 kWh HP steam, 1.358 kWh to cooling water, 0.003 kWh electricity;
+  0.031 kg hydrogen-rich gas as co-product and 0.226 kg residue. No open source was found for an
   overall yield, a cyclohexanone consumption or a vacuum column pressure of a real plant, so those
   are the design's own figures (DESIGN.md).
 families: [oxygenates]
@@ -83,15 +85,15 @@ chemistry:
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of H-301, free (D-008)"}
   outputs:
     - {chemical: 2-phenylphenol/technical-flakes, role: main-product, inventory_key: "product:PROD", note: "2-Phenylphenol flakes, 99.9 wt% with 0.1 wt% dibenzofuran, 0.625 t/h; allocated about 91 % of the burdens by energy content (D-011)"}
-    - {chemical: hydrogen/phenylphenol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 99.9 mol% H2 (98.6 wt%) with water vapour, 110 kPa(a), 0.029 kg/kg; allocated about 9 % by energy content (D-011)"}
-    - {chemical: phenylphenol-plant-residue, role: waste, inventory_key: "product:RESI", note: "Combined distillation and crystallisation residue to off-site incineration as hazardous waste, no energy credit, 0.228 kg/kg (D-007)"}
+    - {chemical: hydrogen/phenylphenol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 99.6 mol% H2 (94.6 wt%) with water vapour, 110 kPa(a) and 353 K, 0.031 kg/kg; allocated about 9 % by energy content (D-011)"}
+    - {chemical: phenylphenol-plant-residue, role: waste, inventory_key: "product:RESI", note: "Combined distillation and crystallisation residue to off-site incineration as hazardous waste, no energy credit, 0.226 kg/kg (D-007)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water decanted in V-102, with 1.3 mol% (6.8 wt%) cyclohexanone, to biological treatment, 0.141 kg/kg (D-004)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 of the heater's fuel gas, 0.0002 kg/kg before allocation: the gas is almost pure hydrogen (D-008)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 of the heater's fuel gas, 0.0015 kg/kg before allocation: the gas is almost pure hydrogen, and the carbon is the cyclohexanone and aromatics the 353 K flash leaves in it (D-006, D-008)"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Combustion water vapour of the hydrogen-fired heater"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.003 kWh/kg of HP steam 4000 kPa(a), 523.5 K saturated: feed preheater E-101 (105 kW), the dehydration take-off of R-101 (67 kW) and the reboilers of C-201 (97 kW), C-202 (92 kW), C-401 (30 kW) and C-402 (235 kW); the hottest bottoms, C-402 at 469 K, leaves 54 K of driving force (D-010)"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.003 kWh/kg: two pumps and the carrier-gas compressor K-301 (1.7 kW)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.344 kWh/kg removed: the condensation reactor's jacket (11 kW), the dehydration condenser E-102 (99 kW), the effluent condenser, four column condensers, the crystalliser and the flaker"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.038 kWh/kg of HP steam 4000 kPa(a), 523.5 K saturated: feed preheater E-101 (105 kW), the dehydration take-off of R-101 (67 kW), the reboilers of C-201 (97 kW), C-202 (92 kW), C-401 (24 kW) and C-402 (235 kW), and the remelt of the crystallizate in X-401 (28 kW); the hottest bottoms, C-402 at 469 K, leaves 54 K of driving force (D-007, D-010)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.003 kWh/kg: two pumps and the carrier-gas compressor K-301 (1.9 kW)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.358 kWh/kg removed: the condensation reactor's jacket (11 kW), the dehydration condenser E-102 (99 kW), the effluent condenser (234 kW), four column condensers, the crystalliser's freezing side (66 kW, not netted against its remelt) and the flaker (29 kW)"}
 basis:
   capacity: "5 kt/a of 2-phenylphenol (0.625 t/h in 8000 h), a single-train plant of the size the cited patents' space velocities give; no open figure for a real plant's capacity was found (D-002)"
   operating_hours_per_year: 8000

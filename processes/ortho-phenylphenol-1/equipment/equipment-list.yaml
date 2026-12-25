@@ -61,32 +61,32 @@ equipment:
     TagName: R-301
     type: Reactor
     EquipmentDescription: 'Dehydrogenation reactor: catalyst-filled tubes in the radiant section of H-301'
-    note: 'Inlet 502 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Example 1, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 363 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 (Example 21, WHSV 0.3 h-1) and SRC-5 (Examples 1 and 14, which state no space velocity) report 2400 and 2000 h of life.'
+    note: 'Inlet 505 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Example 1, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 361 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 (Example 21, WHSV 0.3 h-1) and SRC-5 (Examples 1 and 14, which state no space velocity) report 2400 and 2000 h of life.'
   - id: eq_h301
     TagName: H-301
     type: Furnace
     EquipmentDescription: 'Fired heater on the plant''s own net gas: radiant section around R-301, convection section with E-301'
-    note: '525 kW fired (LHV, 16 kg/h of hydrogen-rich gas, 46.7 % of the net gas), 3 mol% O2 in the flue gas (about 17 % excess air), stack at 523 K (ASSUMED, above the dew point of a flue gas that is 30 mol% water), casing loss 7.9 kW (1.5 % of the fired heat, the residual of the energy balance); 89.1 % of the fired heat absorbed by the tubes and the vaporiser. A fired heater is this study''s choice: the patents heat the reactor electrically or in a bath and say nothing about plant scale (D-008).'
+    note: '521 kW fired (LHV, 16 kg/h of hydrogen-rich gas, 46.1 % of the net gas), 3 mol% O2 in the flue gas (about 17 % excess air), stack at 523 K (ASSUMED, above the dew point of a flue gas that is 30 mol% water), casing loss 8.3 kW (1.6 % of the fired heat, the residual of the energy balance); 89.4 % of the fired heat absorbed by the tubes and the vaporiser. A fired heater is this study''s choice: the patents heat the reactor electrically or in a bath and say nothing about plant scale (D-008).'
   - id: eq_e302
     TagName: E-302
     type: HeatExchanger
     EquipmentDescription: 'Reactor effluent condenser (cooling water)'
-    note: '255 kW: the effluent from 633 K to 313 K, the crude condensed and the hydrogen left as gas (D-006).'
+    note: '234 kW: the effluent from 633 K to 353 K, the crude condensed and the hydrogen left as gas. It is cooled no further because the crude it condenses is 89.7 mol% 2-phenylphenol and freezes at about 327 K (D-006).'
   - id: eq_v301
     TagName: V-301
     type: Vessel
     EquipmentDescription: 'Flash drum: hydrogen-rich gas overhead, crude 2-phenylphenol at the bottom'
-    note: '313 K and 110 kPa(a); 46 kg/h of gas (99.9 mol% H2) and 0.73 t/h of crude. The component splits are the gas shares of a Raoult flash at those conditions (thermo 0.6.1 vapour pressures, hydrogen solubility in the crude neglected, scripts/balance.py); 24 % of the water and 5.4 % of the cyclohexanone leave with the gas (D-006).'
+    note: '353 K and 110 kPa(a); 45 kg/h of gas (99.6 mol% H2) and 0.72 t/h of crude. 353 K, not 313 K: the crude is 89.7 mol% 2-phenylphenol and would start to crystallise at about 327 K (ideal solubility, scripts/balance.py), so the drum and its outlets are held 26 K above that. The component splits are the gas shares of a Raoult flash at those conditions (thermo 0.6.1 vapour pressures, hydrogen solubility in the crude neglected, scripts/balance.py); 68 % of the water and 28 % of the cyclohexanone leave with the gas (D-006).'
   - id: eq_k301
     TagName: K-301
     type: Compressor
     EquipmentDescription: 'Carrier-gas (hydrogen recycle) compressor'
-    note: '9 kg/h from 110 to 160 kPa(a), 1.7 kW at an ASSUMED 0.75 isentropic and 0.95 mechanical efficiency; discharge 361 K (D-010).'
+    note: '9 kg/h from 110 to 160 kPa(a), 1.9 kW at an ASSUMED 0.75 isentropic and 0.95 mechanical efficiency; suction 353 K from V-301, discharge 406 K (D-010).'
   - id: eq_c401
     TagName: C-401
     type: Column
     EquipmentDescription: 'Light-ends column (vacuum): water, cyclohexanone and the biphenyl-lumped light cut overhead, crude 2-phenylphenol at the bottom'
-    note: '8 kPa(a) top at 335 K, 12 kPa(a) bottom at 476 K; 3.6 minimum stages and a minimum reflux of 1.57 (light key the biphenyl lump against 2-phenylphenol, alpha 13.2), run at 2.04; reboiler 30 kW HP steam (48 K of driving force), condenser 10 kW cooling water; 98 % of the light cut overhead (ASSUMED split). The overhead bubble point is low because of the water the flash leaves in the crude; a real unit would decant it (D-007).'
+    note: '8 kPa(a) top at 345 K, 12 kPa(a) bottom at 476 K; 3.8 minimum stages and a minimum reflux of 2.58 (light key the biphenyl lump against 2-phenylphenol, alpha 11.0), run at 3.35; reboiler 24 kW HP steam (48 K of driving force), condenser 12 kW cooling water; 98 % of the light cut overhead (ASSUMED split). The overhead bubble point is low because of the water the flash leaves in the crude; a real unit would decant it (D-007).'
   - id: eq_c402
     TagName: C-402
     type: Column
@@ -96,7 +96,7 @@ equipment:
     TagName: X-401
     type: Crystallizer
     EquipmentDescription: 'Melt crystalliser (static layer, three stages): 99.9 wt% 2-phenylphenol drawn as a melt'
-    note: 'Feed 0.68 t/h at 446 K cooled to 318 K, the crystallizate remelted at 343 K; 95 % of the 2-phenylphenol recovered, the mother liquor (0.06 t/h, 41 wt% dibenzofuran) to the residue header. Net duty 38 kW to cooling water. Three stages with the liquor recycled between them follow DE 2 102 476 C3 (SRC-7), which reaches 99.9 wt%; the recovery and the stage temperatures are ASSUMED (D-007).'
+    note: 'Feed 0.68 t/h at 446 K cooled to 318 K, the crystallizate remelted at 343 K; 95 % of the 2-phenylphenol recovered, the mother liquor (0.06 t/h, 41 wt% dibenzofuran) to the residue header. Two duties, not netted (D-007): 66 kW to cooling water (the feed cooled and 0.625 t/h of product frozen, 21 kW of it the heat of fusion) and 28 kW of HP steam to remelt the crystallizate; the cooling leaves at 318 K, below the 331 K melting point, so it cannot serve the remelt. Three stages with the liquor recycled between them follow DE 2 102 476 C3 (SRC-7), which reaches 99.9 wt%; the recovery and the stage temperatures are ASSUMED (D-007).'
   - id: eq_fl401
     TagName: FL-401
     type: HeatExchanger
@@ -106,4 +106,4 @@ equipment:
     TagName: V-501
     type: Vessel
     EquipmentDescription: 'Residue drum: the four residue streams combined before they leave the plant'
-    note: '0.14 t/h at 382 K and 110 kPa(a): the C-202 heavies, the C-401 light ends, the C-402 bottoms and the last mother liquor of X-401, to off-site incineration as hazardous waste (D-007).'
+    note: '0.14 t/h at 385 K and 110 kPa(a): the C-202 heavies, the C-401 light ends, the C-402 bottoms and the last mother liquor of X-401, to off-site incineration as hazardous waste (D-007).'

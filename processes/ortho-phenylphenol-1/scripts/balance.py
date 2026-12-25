@@ -11,8 +11,10 @@ the propagated streams and gives what core has no model for:
   mixers (adiabatic, M101, M102 and M501) and of the compressor discharge;
 - the duties of the feed preheater (Q1), the dehydration take-off of R-101 (Q17) and its
   condenser E-102 (Q18), the four columns' condensers and reboilers (Q3 to Q6, Q10 to Q13), the
-  dimer vaporiser and superheater (Q7), the effluent condenser (Q9), the melt crystalliser (Q14)
-  and the flaker (Q15), and the shaft powers P1 to P3;
+  dimer vaporiser and superheater (Q7), the effluent condenser (Q9), the two sides of the melt
+  crystalliser -- the crystallisation cooling Q14 and the remelting heat Q19, which are separate
+  duties on separate utilities and are never netted against each other (D-007) -- and the flaker
+  (Q15), and the shaft powers P1 to P3;
 - the duty Q8 that the heater puts into the reactor tubes: the ideal-gas enthalpy of S16 less
   S15 with the formation enthalpies of process/materials.yaml, which is what core's own
   conversion duty of R301 is. The heater's energy balance needs it as a given number, so the
@@ -20,7 +22,9 @@ the propagated streams and gives what core has no model for:
 
 It also prints, as cross-checks that no flowsheet value depends on:
 
-- the Raoult flash of S17 at 313.15 K and 110 kPa(a), the basis of V301's ASSUMED `recovery:`;
+- the Raoult flash of S17 at 353.15 K and 110 kPa(a), the basis of V301's ASSUMED `recovery:`,
+  and the ideal-solution freezing point of the crude it leaves behind, which is what sets that
+  353.15 K: the crude is 89.7 mol% 2-phenylphenol and would crystallise at 326 K (D-007);
 - the Raoult flash of S6 at the reactor's own 453.15 K and 250 kPa(a), the basis of D102's
   ASSUMED `recovery:` (the organics the dehydration vapour carries per mol of water), and the
   bubble point of S6 at 250 kPa(a), which says the reactor liquid boils at 453 K (D-004);
@@ -79,7 +83,11 @@ RMIN_FACTOR = 1.3      # reflux over the minimum (D-005, D-007)
 PUMP_EFF = 0.65        # pump and motor (D-010)
 COMP_EFF, COMP_MECH = 0.75, 0.95   # K-301 isentropic and mechanical (D-010)
 HPS_TSAT = 523.5       # K, saturation of HP steam 4000 kPa(a) (D-010)
-T_FLASH, P_FLASH = 313.15, 110.0   # V-301 (D-007)
+# V-301 (D-006): 353.15 K, not 313.15 K. The crude it drops out is 89.7 mol% 2-phenylphenol and
+# freezes at about 326 K (ideal solubility on the heat of fusion of chemicals 1.5.2, printed as
+# crude_freezing_T_K), so the separator, its condenser E-302 and the line to C-401 are held 27 K
+# above that.
+T_FLASH, P_FLASH = 353.15, 110.0
 T_REACT, P_REACT = 453.15, 250.0   # R-101 and its dehydration take-off D-102 (D-004)
 T_DECANT = 313.15      # K, the dehydration condensate decanted in V-102 (D-004)
 T_PROD_MELT = 343.15   # K, the crystallizate remelted (D-007)
@@ -148,19 +156,26 @@ def psat(c: str, t: float) -> float:
 
 
 def raoult_flash(n: dict[str, float], t: float, p: float) -> dict[str, float]:
-    """Share of each component that leaves in the gas of an isothermal Raoult flash."""
-    nc = {c: v for c, v in n.items() if c in NONCOND}
-    cond = {c: v for c, v in n.items() if c not in NONCOND}
-    gas = {c: v for c, v in nc.items()}
-    for _ in range(300):
-        liq = {c: max(cond[c] - gas.get(c, 0.0), 0.0) for c in cond}
-        ltot = sum(liq.values()) or 1e-30
-        y = {c: liq[c] / ltot * psat(c, t) / p for c in cond}
-        ync = max(1.0 - sum(y.values()), 1e-9)
-        g = sum(nc.values()) / ync
-        for c in cond:
-            gas[c] = min(0.9999 * cond[c], g * y[c])
-    return {c: (gas.get(c, 0.0) / v if v else 0.0) for c, v in n.items()}
+    """Share of each component that leaves in the gas of an isothermal Raoult flash.
+
+    From the same Rachford-Rice solution as flash_tp, so that it stays right when most of a
+    component vaporises (a successive-substitution form of this loses the water at 353 K).
+    """
+    f = flash_tp(n, t, p)
+    tot = sum(n.values())
+    return {c: min(f["V"] * f["y"][c] * tot / v, 1.0) if v else 0.0 for c, v in n.items()}
+
+
+def freezing_point(n: dict[str, float], c: str) -> float:
+    """Ideal-solution saturation temperature of component c in the liquid mixture n, K.
+
+    ln x = -dHfus/R (1/T - 1/Tm): the temperature at which the first crystals of c appear
+    (an ideal-solution estimate; no measured solid-liquid data was used, D-007).
+    """
+    from chemicals.phase_change import Hfus
+    x = n[c] / sum(n.values())
+    h = Hfus(CASRN=CAS[c])
+    return 1.0 / (1.0 / COMPS[c]["melting_point"] - R * math.log(x) / h)
 
 
 def flash_tp(n: dict[str, float], t: float, p: float) -> dict:
@@ -319,16 +334,32 @@ def main() -> None:
     gas17 = {c: v for c, v in S["S17"].items() if c in NONCOND}
     h17 = h_liq(liq17, T["S17"], True) + h_gas(gas17, T["S17"], True)
     q["Q9"] = h_gas(S["S16"], T["S16"], True) - h17
-    q["Q14"] = (h_liq(S["S28"], T["S28"], True)
-                - h_liq(S["S30"], T["S30"], True) - h_liq(S["S31"], T["S31"], True))
-    # FL-401: the melt cooled to its freezing point, frozen and cooled to 313 K
+    # X-401 and FL-401 carry the heat of fusion of the product explicitly. The crystals leave the
+    # last stage at T_MOTHER as a solid, are remelted at T_PROD_MELT and are frozen again on the
+    # flaker belt, so three duties on three sides and none of them is netted against another
+    # (D-007): Q14 cooling water, Q19 HP steam, Q15 cooling water.
     from chemicals.phase_change import Hfus
     hfus = {c: Hfus(CASRN=CAS[c]) or 0.0 for c in S["S30"] if c in CAS}
     tm = COMPS["OPP"]["melting_point"]
+    h_fusion = sum(S["S30"][c] * hfus[c] for c in hfus) / 3600.0        # kW
     cpl = sum(S["S30"][c] * chem(c).HeatCapacityLiquid.T_dependent_property(0.5 * (T_PROD_MELT + tm))
               for c in S["S30"] if c in CAS)
+    cps_melt = sum(S["S30"][c] * chem(c).HeatCapacitySolid.T_dependent_property(0.5 * (tm + T_MOTHER))
+                   for c in S["S30"] if c in CAS)
     cps = sum(S["S30"][c] * chem(c).HeatCapacitySolid.T_dependent_property(0.5 * (tm + T_FLAKE))
               for c in S["S30"] if c in CAS)
+    # the crystals as a solid at the last stage's temperature: the melt at its melting point,
+    # less the heat of fusion, less the solid's sensible heat down to T_MOTHER
+    h_crystals = (h_liq(S["S30"], tm, True) - h_fusion
+                  - cps_melt * (tm - T_MOTHER) / 3600.0)
+    # X-401, cooling water: the feed cooled from C-402's condenser temperature to the last
+    # stage's, the crystallised product frozen and the mother liquor left behind
+    q["Q14"] = h_liq(S["S28"], T["S28"], True) - h_crystals - h_liq(S["S31"], T["S31"], True)
+    # X-401, HP steam: the drawn crystals warmed to the melting point, melted and the melt
+    # brought to T_PROD_MELT. No heat recovery from Q14 is claimed: that heat is rejected at
+    # 318 K, below the 331 K melting point, so it cannot drive this remelt (D-007, O-10).
+    q["Q19"] = h_liq(S["S30"], T["S30"], True) - h_crystals
+    # FL-401: the melt cooled to its freezing point, frozen and cooled to 313 K
     q["Q15"] = (cpl * (T_PROD_MELT - tm) + sum(S["S30"][c] * hfus[c] for c in hfus)
                 + cps * (tm - T_FLAKE)) / 3600.0
     # pumps and the compressor
@@ -394,7 +425,7 @@ def main() -> None:
                                                        / COMPS["OPP"]["molar_mass"], 5),
             "carrier_H2_per_dimer_mol": round(S["S14"].get("H2", 0.0) / S["S13"]["DIM"], 3),
             "HP_steam_kWh_per_kg": round((q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"]
-                                          + q["Q12"]) / prod, 4),
+                                          + q["Q12"] + q["Q19"]) / prod, 4),
             "power_kWh_per_kg": round((q["P1"] + q["P2"] + q["P3"]) / prod, 6),
             "cooling_water_kWh_per_kg": round((st["Q2"]["duty"]["value"] + q["Q18"] + q["Q4"]
                                                + q["Q6"] + q["Q9"] + q["Q11"] + q["Q13"]
@@ -407,6 +438,11 @@ def main() -> None:
             "heater_casing_share": round((available - absorbed) / fired, 4) if fired else None,
             "coproduct_gas_LHV_kW": round(sum(S["S23"].get(c, 0.0) * lhv[c] for c in lhv) / 3600.0, 2),
             "V301_gas_share_from_Raoult": {c: round(v, 6) for c, v in flash.items()},
+            "V301_T_K": T_FLASH,
+            "crude_freezing_T_K": round(freezing_point(S["S19"], "OPP"), 2),
+            "crude_freezing_margin_K": round(T_FLASH - freezing_point(S["S19"], "OPP"), 2),
+            "crystalliser_cooling_kW": round(q["Q14"], 2),
+            "crystalliser_remelt_kW": round(q["Q19"], 2),
             "R101_bubble_T_at_250_kPa": round(bubble(S["S6"], P_REACT), 2),
             "dehydration_vapour_fraction_of_S6": round(dehy["V"], 5),
             "dehydration_vapour_mol_per_mol_water": {c: round(v, 6) for c, v in dehy["ratio"].items()},
@@ -427,7 +463,7 @@ def main() -> None:
     # Q2 and Q8 are reactor duties that `cheme process propagate` itself writes; the contract
     # refuses a value given twice, so they stay out of the output.
     for k in ("Q1", "Q3", "Q4", "Q5", "Q6", "Q7", "Q9", "Q10", "Q11", "Q12", "Q13",
-              "Q14", "Q15", "Q16", "Q17", "Q18", "P1", "P2", "P3"):
+              "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "P1", "P2", "P3"):
         cited[k] = {"duty": q[k]}
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
