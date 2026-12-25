@@ -1,0 +1,38 @@
+ ASPEN "40.0" DATETIME "12/25/2026  20:54:54:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; bromomethane-1, case design: drafted by cheme process aspen-input from"     
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model 6c5565" 
+ "; then reviewed: the unused components removed, the dimethyl ether alias che" 
+ "; bubble-pressure blocks BP-PR and BP-ID added (D-016)." ";"                  
+ "; BP-PR and BP-ID flash the product at 313.15 K to its bubble point (vapour"  
+ "; and report the bubble pressure: BP-PR on PENG-ROB (the plant's method), BP" 
+ "; pure-component vapour pressure is Aspen's databank (PLXANT) correlation." ) 
+ \ \ TITLE TITLE = "BROMOMETHANE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ; SI  
+ ; \ BLOCK BLKID = K301 IN = (S9 X) OUT = (S11 X) \ \ BLOCK BLKID = E301 IN =   
+ (S11 X) OUT = (S12 X) \ \ BLOCK BLKID = BP-PR IN = (BPF1 X) OUT = (BPV1 X BPL1 
+ X) \ \ BLOCK BLKID = BP-ID IN = (BPF2 X) OUT = (BPV2 X BPL2 X) \ ?             
+ COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID = MEBR ANAME = "CH3BR" / CID = DME   
+ ANAME = "C2H6O-1" \ ? %M PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = PENG-ROB 
+ \ ? %M PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = IDEAL \ ? %M DATABANKS ? \ 
+ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS"    
+ "APV140 INORGANIC" NOASPENP ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS =       
+ CONVEN \ ? STREAM MATERIAL S9 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP =         
+ 313.150 <22> <1> PRES = 95000.0 <20> <1> FLOWBASE = MASS TOTFLOW =             
+ .13888888890 <-80> <1> BASIS = MASS-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =     
+ MEBR FLOW = .99987690 <-3> <0> / SSID1 = MIXED CID = DME FLOW = .00012310 <-3> 
+ <0> \ ? STREAM MATERIAL BPF1 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP =          
+ 313.150 <22> <1> PRES = 500000.0 <20> <1> FLOWBASE = MASS TOTFLOW =            
+ .13888888890 <-80> <1> BASIS = MASS-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =     
+ MEBR FLOW = .99987690 <-3> <0> / SSID1 = MIXED CID = DME FLOW = .00012310 <-3> 
+ <0> \ ? STREAM MATERIAL BPF2 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP =          
+ 313.150 <22> <1> PRES = 500000.0 <20> <1> FLOWBASE = MASS TOTFLOW =            
+ .13888888890 <-80> <1> BASIS = MASS-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =     
+ MEBR FLOW = .99987690 <-3> <0> / SSID1 = MIXED CID = DME FLOW = .00012310 <-3> 
+ <0> \ ? BLOCK COMPR K301 ? ; SI ; \ PARAM TYPE = ISENTROPIC PRES =             
+ 400000.0 <20> <1> SEFF = .750 <0> <0> \ ? BLOCK HEATER E301 ? ; SI ; \ PARAM   
+ TEMP = 313.150 <22> <1> PRES = -10000.0 <20> <1> \ ? BLOCK FLASH2 BP-PR ? ; SI 
+ ; \ PARAM TEMP = 313.150 <22> <1> VFRAC = 0.0 <0> <0> \ ? BLOCK FLASH2 BP-ID ? 
+ ; SI ; \ PROPERTIES OPSETNAME = IDEAL \ \ PARAM TEMP = 313.150 <22> <1> VFRAC  
+ = 0.0 <0> <0> \ "\@"                                                           
