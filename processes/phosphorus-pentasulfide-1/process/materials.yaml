@@ -1,0 +1,33 @@
+# Components and templates of phosphorus-pentasulfide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 abridged standard atomic weights
+# (P 30.974, S 32.06, N 14.007, Na 22.990, O 15.999, H 1.008); identities from PubChem and the
+# chemicals package 1.5.2. No property package of the toolchain covers the sulfides of phosphorus:
+# every flow and duty comes from scripts/balance.py (DESIGN.md D-006).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: P4, name: White phosphorus, formula: P4, cas: 12185-10-3, molar_mass: 123.896, normal_boiling_point: 553.65, melting_point: 317.3}
+  - {id: S8, name: "Sulfur (counted as S8)", formula: S8, cas: 10544-50-0, inchikey: JLQNHALFVCURHW-UHFFFAOYSA-N, molar_mass: 256.48, normal_boiling_point: 717.76, melting_point: 388.36}
+  - {id: P4S10, name: "Phosphorus pentasulfide (tetraphosphorus decasulfide)", formula: P4S10, cas: 1314-80-3, inchikey: CYQAYERJWZKYML-UHFFFAOYSA-N, molar_mass: 444.496, normal_boiling_point: 787.15, melting_point: 561.0}
+  - {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, inchikey: IJGRMHOSHXDMSA-UHFFFAOYSA-N, molar_mass: 28.014, normal_boiling_point: 77.355}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N, molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15}
+  - {id: NaOH, name: "Sodium hydroxide (dissolved)", formula: NaOH, cas: 1310-73-2, inchikey: HEMHJVSKTPXQMS-UHFFFAOYSA-M, molar_mass: 39.997}
+  - {id: Na2HPO4, name: "Disodium hydrogen phosphate (dissolved)", formula: Na2HPO4, cas: 7558-79-4, inchikey: BNIILDVGGAEEIG-UHFFFAOYSA-L, molar_mass: 141.958}
+  - {id: NaHS, name: "Sodium hydrosulfide (dissolved)", formula: NaHS, cas: 16721-80-5, inchikey: HYHCSLBZRBJJCH-UHFFFAOYSA-M, molar_mass: 56.058}
+  - {id: H2S, name: Hydrogen sulfide, formula: H2S, cas: 7783-06-4, inchikey: RWSOTUBLDIXVET-UHFFFAOYSA-N, molar_mass: 34.076, normal_boiling_point: 212.85}
+templates:
+  - {id: p4, title: "White phosphorus, molten", components: [P4]}
+  - {id: s8, title: "Sulfur, molten", components: [S8]}
+  - {id: n2, title: "Nitrogen", components: [N2]}
+  - {id: vapour, title: "Phosphorus pentasulfide vapour or condensate with nitrogen", components: [P4S10, N2]}
+  - {id: melt, title: "Phosphorus pentasulfide, molten", components: [P4S10]}
+  - {id: solid, title: "Phosphorus pentasulfide, solid", components: [P4S10]}
+  - {id: powder, title: "Phosphorus pentasulfide powder in nitrogen", components: [P4S10, N2]}
+  - {id: caustic, title: "Caustic soda 50 wt%", components: [NaOH, H2O]}
+  - {id: water, title: "Process water", components: [H2O]}
+  - {id: stack, title: "Scrubbed vent gas", components: [N2, H2O, H2S]}
+  - {id: effluent, title: "Scrubber effluent", components: [H2O, NaOH, Na2HPO4, NaHS]}
+# Nothing is calculated with it: no package covers molten sulfur, phosphorus and P4S10.
+property_method:
+  adapter: thermo
+  status: placeholder
