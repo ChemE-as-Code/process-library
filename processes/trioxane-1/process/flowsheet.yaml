@@ -1,0 +1,618 @@
+schema: cheme/process/v1
+kind: flowsheet
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+title: Trioxane from aqueous formaldehyde
+cases:
+- id: design
+  description: ASSUMED 1 t/h
+  default: true
+tolerance:
+  abs: 1.0e-05
+  rel: 1.0e-08
+feeds:
+- id: FORM
+  title: Formalin
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: LPS
+  title: LP steam
+  category: utility
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 450
+      provenance: assumed
+      source: design basis, D-008
+    supply_temperature:
+      value: 420.8
+      provenance: assumed
+      source: saturation at 450 kPa(a), D-008
+    min_approach:
+      value: 10
+      provenance: assumed
+      source: D-008
+products:
+- id: TXP
+  title: Trioxane melt
+  category: product
+  ports:
+  - id: s9
+    direction: in
+- id: RES
+  title: Organic heads
+  category: off_gas
+  ports:
+  - id: s10
+    direction: in
+- id: WW
+  title: Condensate
+  category: wastewater
+  ports:
+  - id: s11
+    direction: in
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - id: q5
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: design basis, D-008
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: design basis, D-008
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: D-008
+blocks:
+- id: BC101
+  title: Formalin concentration
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: out
+  - id: s3
+    direction: out
+  - id: s5
+    direction: in
+  - id: q1
+    direction: in
+    kind: energy
+  class: Distilling
+- id: BR101
+  title: Reactive still
+  ports:
+  - id: s2
+    direction: in
+  - id: s4
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BX101
+  title: Benzene extraction
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  - id: s7
+    direction: in
+  class: SeparatingByContact
+- id: BC201
+  title: Solvent recovery
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+  class: Distilling
+- id: BC202
+  title: Monomer purification
+  ports:
+  - id: s8
+    direction: in
+  - id: s9
+    direction: out
+  - id: s10
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+  class: Distilling
+- id: BE101
+  title: Condensate cooler
+  ports:
+  - id: s3
+    direction: in
+  - id: s11
+    direction: out
+  - id: q5
+    direction: out
+    kind: energy
+  class: Cooling
+steps:
+- id: C101
+  title: Formalin concentration
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: out
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: Distilling
+  block: BC101
+- id: R101
+  title: Reactive still
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  class: ReactingChemicals
+  block: BR101
+  reactor: conversion
+  reactions:
+  - TRI
+  - SIDE
+- id: X101
+  title: Benzene extraction
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: in
+    delegates: s7
+  class: SeparatingByContact
+  block: BX101
+- id: C201
+  title: Solvent recovery
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  class: Distilling
+  block: BC201
+- id: C202
+  title: Monomer purification
+  ports:
+  - id: s8
+    direction: in
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  class: Distilling
+  block: BC202
+- id: E101
+  title: Condensate cooler
+  ports:
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: q5
+    direction: out
+    kind: energy
+    delegates: q5
+  class: Cooling
+  block: BE101
+streams:
+- id: S1
+  title: Formalin
+  from: FORM.s1
+  to: C101.s1
+  template: mix1
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 2040
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          FA: 0.5
+          W: 0.5
+- id: S2
+  title: Concentrate
+  from: C101.s2
+  to: R101.s2
+  template: mix2
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 365
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 6120
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          FA: 0.6568627450980392
+          W: 0.3431372549019608
+- id: S3
+  title: Hot condensate
+  from: C101.s3
+  to: E101.s3
+  template: mix3
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 360
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 1020
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          W: 1.0
+- id: S4
+  title: Condensed overhead
+  from: R101.s4
+  to: X101.s4
+  template: mix4
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 6120
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          FA: 0.4918300653594771
+          W: 0.3431372549019608
+          TX: 0.16339869281045752
+          MF: 0.0016339869281045752
+- id: S5
+  title: Weak liquor
+  from: X101.s5
+  to: C101.s5
+  template: mix5
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 5100
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          FA: 0.5882352941176471
+          W: 0.4117647058823529
+- id: S6
+  title: Extract
+  from: X101.s6
+  to: C201.s6
+  template: mix6
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 5220
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          BZ: 0.8045977011494253
+          TX: 0.19157088122605365
+          MF: 0.0019157088122605363
+          FA: 0.0019157088122605363
+- id: S7
+  title: Recovered solvent
+  from: C201.s7
+  to: X101.s7
+  template: mix7
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 4200
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+- id: S8
+  title: Crude melt
+  from: C201.s8
+  to: C202.s8
+  template: mix8
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 370
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 1020
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          TX: 0.9803921568627451
+          MF: 0.00980392156862745
+          FA: 0.00980392156862745
+- id: S9
+  title: Monomer
+  from: C202.s9
+  to: TXP.s9
+  template: mix9
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 348
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 1000
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          TX: 1.0
+- id: S10
+  title: Light ends
+  from: C202.s10
+  to: RES.s10
+  template: mix10
+  state:
+    design:
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002
+      temperature:
+        value: 300
+        provenance: assumed
+        source: DESIGN.md D-002
+      flow:
+        value: 20
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+        basis: mass_fraction
+        values:
+          MF: 0.5
+          FA: 0.5
+- id: S11
+  title: Cold condensate
+  from: E101.s11
+  to: WW.s11
+  template: mix11
+  state:
+    design:
+      temperature: {value: 313.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 5e482cf18adda410, origin: simulated}
+      pressure: {value: 101.325, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 5e482cf18adda410, origin: simulated}
+      flow: {value: 1020.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 5e482cf18adda410, origin: simulated}
+      composition: {basis: mole_fraction, values: {W: 1.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 5e482cf18adda410, origin: simulated}
+- id: Q1
+  title: C101 heat
+  from: LPS.q1
+  to: C101.q1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 708.3333333333334
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+- id: Q2
+  title: R101 heat
+  from: LPS.q2
+  to: R101.q2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 3060.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+- id: Q3
+  title: C201 heat
+  from: LPS.q3
+  to: C201.q3
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 700.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+- id: Q4
+  title: C202 heat
+  from: LPS.q4
+  to: C202.q4
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 333.3333333333333
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 and D-003'
+- id: Q5
+  title: Cooling load
+  from: E101.q5
+  to: CW.q5
+  kind: energy
+  state:
+    design:
+      duty: {value: 71.1569, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 5e482cf18adda410, origin: simulated}

@@ -1351,6 +1351,14 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  trioxane-formalin:
+    title: Formalin solution per kg of trioxane
+    unit: kg/kg
+    no_open_reference: "Google Patents JP3096202B2 Comparative Example 6 searched for formalin use. No comparable industrial consumption on a 50 wt% basis verified. Stoichiometric minimum 2 kg/kg."
+  trioxane-steam:
+    title: Delivered steam heat per kg of trioxane
+    unit: kWh/kg
+    no_open_reference: "Google Patents JP3096202B2 Comparative Example 6 reports steam mass at laboratory scale without a verified enthalpy basis. No comparable plant heat figure found. See DESIGN.md D-003 for the mass comparison."
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1827,3 +1835,9 @@ datasets:
           node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
           CC BY 4.0) gives 54 kWh/t, inside the range.
 
+  - process: trioxane-1
+    dataset: trioxane-from-aqueous-formaldehyde
+    conditions: {technology: "Sulfuric acid still and benzene extraction with two recycle loops", basis: "ASSUMED 1 t/h concept balance, trioxane-1 DESIGN.md D-002 and D-003", region: generic, year: 2026}
+    kpis:
+      trioxane-formalin: {expression: feed:FORM / product:TXP, per: product:TXP}
+      trioxane-steam: {expression: feed:LPS / product:TXP, per: product:TXP}
