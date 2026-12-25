@@ -21,7 +21,7 @@ this work. All accessed 2026-12-25.
 | SRC-1 | US 6,586,645 B2 (Bayer, 2003), adiabatic nitration of chlorobenzene, https://patents.google.com/patent/US6586645B2/en | Example 1: 186 kg/h of 81 % sulfuric acid, 13.3 kg/h of 70.6 % nitric acid, 19.7 kg/h of chlorobenzene (7 to 8 % chloronitrobenzene in it), 40 C on mixing, about 180 s, 92 to 94 C out, heated to about 120 C and separated within 90 s; crude 8.97 chlorobenzene, 34.14 ortho, 0.87 meta, 55.83 para, 0.19 % dinitro. Claim 4: 1 to 1.3 mol chlorobenzene per mol nitric acid. Description: evaporator at 80 to 150 mbar and 145 to 165 C, cascade with tantalum, condenser sprayed with chlorobenzene | read; patent, facts only | D-001, D-004, D-005, D-009 |
 | SRC-2 | US 6,794,549 B2 (Bayer), the same with phosphoric acid, https://patents.google.com/patent/US6794549B2/en | Example 3 (comparison, sulfuric acid only): 646.2 g of 81 % acid, 53.8 g of 65 % nitric acid, 68.7 g chlorobenzene, 40 to 94 C in 135 s, para/ortho 1.62; description: usual para/ortho about 1.95, phosphoric acid raises the ortho share | read; patent, facts only | D-004, D-009 (check) |
 | SRC-3 | US 3,368,365 A (Phillips Petroleum, 1968), isomer separation by crystallisation and fractionation, https://patents.google.com/patent/US3368365A/en | eutectic at 14 C with 33.5 % para and 66.5 % ortho; para crystalliser, 200-tray column, second column, ortho crystalliser; para product 99.0 para/0.9 ortho/0.1 meta, ortho product 99.2 ortho/0.7 para/0.1 dinitro; purge 52 meta/47 para/1 ortho; column bottoms 14.7 para/81.5 ortho/3.7 dinitro; a batch still for the dinitro compound, which it calls explosive; about twice the para product circulates as crystals in the purifier | read (machine-made text); patent, facts only | D-001, D-008, D-009, D-010 |
-| SRC-4 | Acceptance monitoring report of the chlorobenzene, nitrochlorobenzene and chloroethane projects of Zhejiang Runtu, provincial environmental monitoring centre (in Chinese), https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1756/site/attach/-1/1707200831273347924.pdf | section 2.3.4.2, Tables 2.3 and 2.6: 30 kt/a of para, ortho and meta isomer; per year 21 742.56 t of 99 % chlorobenzene, 12 314.88 t of 98 % nitric acid, 156.96 t of 98 % sulfuric acid, 413.28 t of 30 % caustic soda; conversion up to 99.6 %; four isothermal stages, spent acid from 72 to 98 %; distillation first, then crystallisation | read (own translation); public report, facts only | D-001, D-004, D-011 (benchmark) |
+| SRC-4 | Acceptance monitoring report of the chlorobenzene, nitrochlorobenzene and chloroethane projects of Zhejiang Runtu, provincial environmental monitoring centre (in Chinese), https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1756/site/attach/-1/1707200831273347924.pdf | section 2.2.1: 30 kt/a of para, ortho and meta isomer; section 2.3.4.2, Table 2.6: per year (hourly rate x 7200 h) 21 742.56 t of 99 % chlorobenzene, 12 314.88 t of 98 % nitric acid, 156.96 t of 98 % sulfuric acid, 413.28 t of 30 % caustic soda; conversion up to 99.6 % (reactant not named); nitrous gases returned as dilute nitric acid; four isothermal stages, spent acid from 72 to 98 %; distillation first, then crystallisation | read (own translation); public report, facts only | D-001, D-004, D-011 (benchmark) |
 | SRC-5 | Zeleznik (1991), J. Phys. Chem. Ref. Data 20, 1157, doi:10.1063/1.555899 | Table 7: heat capacity of the acid, partial enthalpy of its water (16.6 and 18.9 kJ/mol at 350 K, x 0.397 and 0.456), water activity | read; single values, facts only | D-005, D-009 |
 | SRC-6 | `thermo` 0.6.1 and `chemicals` 1.5.2 (core's environment) | vapour pressures, melting points, heats of fusion and vaporisation, heat capacities, formation enthalpies | open-source packages; single values (library ADR 0037) | materials, D-008, D-009 |
 | SRC-7 | PubChem CID 6945, 8489, 7474 (the isomers), 6952 (4-chloro-2,6-dinitrophenol) | identifiers; GHS classification of the para isomer (toxic by mouth, skin and inhalation, suspected mutagen) and its solubility in water | read; US government database | registry, D-006, D-010 |
@@ -73,9 +73,10 @@ Decision: a conversion step on **one source's isomer shares, SRC-1 Example 1**, 
 | dinitrochlorobenzene | 0.21 | SRC-1 |
 | nitrophenols, as 4-chloro-2,6-dinitrophenol | 0.05 | **ASSUMED**: no open figure for chlorobenzene |
 
-99.6 % of the nitric acid converts, the upper figure of SRC-4's isothermal plant; SRC-1 does not
-state it. The rest leaves with the evaporator vapour. SRC-1 fed chlorobenzene that already held 7
-to 8 % chloronitrobenzene of unstated isomers, which enters its shares.
+99.6 % of the nitric acid converts: the upper figure of SRC-4's isothermal plant, which does not
+name the reactant; applying it to the nitric acid is **ASSUMED**. SRC-1 does not state it. The rest
+leaves with the evaporator vapour. SRC-1 fed chlorobenzene that already held 7 to 8 %
+chloronitrobenzene of unstated isomers, which enters its shares.
 SRC-2's comparison run gives para/ortho 1.62 at nearly the same conditions and calls 1.95 usual. At
 1.95 the ortho product would fall to about 1280 kg/h for the same para isomer.
 
@@ -190,9 +191,17 @@ chilled water 0.090 kWh; meta-rich cut 17.7 g, residue 3.5 g, effluents 0.398 an
 - Fugitive losses, tank breathing and vacuum vents are not estimated (declared exclusions).
 - Benchmarks (`benchmarks/chlorinated-organics.yaml`), per kg of all chloronitrobenzenes as SRC-4
   counts them, so with the meta-rich cut: chlorobenzene 0.7175 and nitric acid 0.404 kg/kg, against
-  0.717 to 0.725 and 0.402 to 0.411 from SRC-4. The stoichiometric floors are 0.714 and 0.400. This
-  design took only the conversion from SRC-4. It sits at the low end: no storage, start-up or
-  cleaning losses.
+  0.7175 and 0.4023 from SRC-4. **All as pure component**: SRC-4's masses are read as those of the 99 %
+  chlorobenzene and 98 % acid and multiplied by these concentrations (21 742.56 x 0.99 / 30 000 and
+  12 314.88 x 0.98 / 30 000). One plant gives one value per feed, so each reference is a zero-width
+  range, not widened; no second open plant figure was found (two web searches,
+  Chinese and English, 2026-12-25). The stoichiometric floors are 0.714 and 0.400.
+  - Chlorobenzene agrees to four digits. Nitric acid is 0.4 % above: the unconverted 0.4 % leaves with
+    the evaporator vapour here, while SRC-4's plant returns nitric acid made from its nitrous gases.
+    Both are recorded as explained values, since any value differs from a single point.
+  - This is a weak check. SRC-4's masses are hourly rates times 7200 h over the nominal capacity, not
+    metered; this design took its conversion from SRC-4; and all figures are within 1.1 % of the
+    floors, which leaves little room for storage, start-up or cleaning losses.
 
 ## D-012 Not covered (2026-12-25)
 3-Chloronitrobenzene as a product and 1-chloro-2,4-dinitrobenzene (D-001): that part of issue #1525

@@ -22,8 +22,8 @@ Headline numbers and their caveats:
 - Isomer shares from one patent example (US 6,586,645 B2, Example 1: para/ortho 1.64, 0.96 % meta),
   not kinetics; another patent calls 1.95 usual, which would mean less ortho product (D-004).
 - Per kg of both products 0.730 kg chlorobenzene and 0.411 kg nitric acid (as 100 %). Per kg of all
-  chloronitrobenzenes, the meta-rich cut included, 0.7175 and 0.404 kg, at the low end of a Chinese
-  plant's reported use (D-011).
+  chloronitrobenzenes, the meta-rich cut included, 0.7175 and 0.404 kg, against 0.7175 and
+  0.4023 kg from one Chinese plant's stated rates, all as 100 % (D-011).
 - The isomer separation is set for the stream compositions of US 3,368,365 A; recoveries per pass stay
   below what the eutectic allows (D-008).
 - Steam 1.29 kWh/kg, about half of it for the isomer columns. **No measured volatility of the isomers

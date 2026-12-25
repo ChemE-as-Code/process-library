@@ -108,9 +108,11 @@
 # another process. The stoichiometric floors, 0.6355 kg acetic acid and 0.7503 kg chlorine per kg, are limits, not
 # ranges.
 #
-# Chloronitrobenzenes (chloronitrobenzenes-1, #1525): one plant's stated yearly raw materials (an
-# acceptance report of a Chinese environmental authority). The dataset takes from that report only
-# the 99.6 % conversion of the nitric acid; isomers, feeds ratio and separation come from patents.
+# Chloronitrobenzenes (chloronitrobenzenes-1, #1525): one plant's stated raw materials (an
+# acceptance report of a Chinese environmental authority), as pure component: the stated mass times
+# the stated concentration, per kg of nominal capacity. One figure per feed, so zero-width ranges, not
+# widened. The dataset counts its feeds as pure component too. It takes from that report only the
+# 99.6 % conversion, applied to the nitric acid; isomers, feed ratio and separation come from patents.
 # The report counts all three isomers, so the KPIs count the dataset's meta-rich cut with its two
 # products. The stoichiometric floors, 0.714 and 0.400 kg/kg, are limits, not ranges.
 schema: cheme-as-code/benchmarks/v1
@@ -425,18 +427,18 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source independent of the dataset with a plant's hydrogen bromide use per kg of bromomethane found (searched 2026-12-16 as for bromomethane-specific-methanol). The stoichiometric floor is 0.852 kg HBr per kg, 1.776 kg of 48 wt-% acid."
   chloronitrobenzene-specific-chlorobenzene:
-    title: Chlorobenzene consumption per kg of chloronitrobenzenes (all isomers)
+    title: Chlorobenzene (as 100 %) consumption per kg of chloronitrobenzenes (all isomers)
     unit: kg/kg
     references:
       - id: runtu-ncb-chlorobenzene
-        range: [0.717, 0.725]
+        range: [0.7175, 0.7175]
         basis: unallocated
-        note: "Calculated from one plant's stated yearly use of 21 742.56 t of 99 % chlorobenzene and its 30 kt/a of para, ortho and meta isomer: 0.7175 as 100 % chlorobenzene, 0.7247 as delivered. The width is only that of the concentration, not a spread of plants. The stoichiometric floor is 112.556 / 157.553 = 0.7144 kg/kg."
+        note: "Our calculation, as 100 % chlorobenzene: 21 742.56 t/a x 0.99 / 30 000 t/a of para, ortho and meta isomer. One plant's figure, recorded as a zero-width range and not widened. The table's mass is read as that of the 99 % material. It is an hourly rate (3019.80 kg/h) times 7200 h/a over the nominal capacity, not a metered consumption. The stoichiometric floor is 112.556 / 157.553 = 0.7144 kg/kg."
         conditions: {technology: "isothermal four-stage mixed-acid nitration with acid reconcentration, isomers separated by distillation and crystallisation, China"}
         source:
           citation: "Acceptance monitoring report of the chlorobenzene, nitrochlorobenzene and chloroethane projects of Zhejiang Runtu Co., Ltd. (Zhejiang Provincial Environmental Monitoring Centre, in Chinese)"
           url: "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1756/site/attach/-1/1707200831273347924.pdf"
-          locator: "section 2.3.4.2, Table 2.6 (raw materials per year) and Table 2.3 (30 kt/a of the three isomers)"
+          locator: "section 2.3.4.2, Table 2.6 (raw materials, printed p. 29); section 2.2.1 (30 kt/a of the three isomers, printed p. 16)"
           kind: government
           accessed: "2026-12-25"
   chloronitrobenzene-specific-nitric-acid:
@@ -444,14 +446,14 @@ kpis:
     unit: kg/kg
     references:
       - id: runtu-ncb-nitric-acid
-        range: [0.402, 0.411]
+        range: [0.4023, 0.4023]
         basis: unallocated
-        note: "Calculated from the same plant's 12 314.88 t/a of 98 % nitric acid: 0.4023 as 100 % acid, 0.4105 as delivered. The width is only that of the concentration, not a spread of plants. The stoichiometric floor is 63.012 / 157.553 = 0.3999 kg/kg."
+        note: "Our calculation, as 100 % HNO3: 12 314.88 t/a x 0.98 / 30 000 t/a of para, ortho and meta isomer. One plant's figure, recorded as a zero-width range and not widened. The table's mass is read as that of the 98 % acid. It is an hourly rate (1710.40 kg/h) times 7200 h/a over the nominal capacity, not a metered consumption. The plant also returns dilute nitric acid made from its nitrous gases. The stoichiometric floor is 63.012 / 157.553 = 0.3999 kg/kg."
         conditions: {technology: "isothermal four-stage mixed-acid nitration with acid reconcentration, isomers separated by distillation and crystallisation, China"}
         source:
           citation: "Acceptance monitoring report of the chlorobenzene, nitrochlorobenzene and chloroethane projects of Zhejiang Runtu Co., Ltd. (Zhejiang Provincial Environmental Monitoring Centre, in Chinese)"
           url: "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1756/site/attach/-1/1707200831273347924.pdf"
-          locator: "section 2.3.4.2, Table 2.6 (raw materials per year) and Table 2.3 (30 kt/a of the three isomers)"
+          locator: "section 2.3.4.2, Table 2.6 (raw materials, printed p. 29); section 2.2.1 (30 kt/a of the three isomers, printed p. 16)"
           kind: government
           accessed: "2026-12-25"
   chloronitrobenzene-specific-steam:
@@ -587,6 +589,6 @@ datasets:
     dataset: 4--and-2-chloronitrobenzene-by-adiabatic-nitration-of-chlorobenzene
     conditions: {technology: "adiabatic mixed-acid nitration, 1.09 mol chlorobenzene per mol nitric acid, 313 to 365 K, sulfuric acid reconcentrated at 10 kPa(a), melt crystallisation and vacuum distillation of the isomers", basis: "concept balance, isomer shares of US 6,586,645 B2 Example 1, stream compositions of US 3,368,365 A, washes ASSUMED (DESIGN.md D-004 to D-008); the meta-rich cut counted with the products, as the reference counts all isomers"}
     kpis:
-      chloronitrobenzene-specific-chlorobenzene: {expression: feed:CBF / (product:PCNP + product:OCNP + product:MCUT), reference: runtu-ncb-chlorobenzene}
-      chloronitrobenzene-specific-nitric-acid: {expression: 0.6 * feed:NAF / (product:PCNP + product:OCNP + product:MCUT), reference: runtu-ncb-nitric-acid}
+      chloronitrobenzene-specific-chlorobenzene: {expression: feed:CBF / (product:PCNP + product:OCNP + product:MCUT), reference: runtu-ncb-chlorobenzene, out_of_range_reason: "0.71749 kg/kg, equal to the single value 0.7175 to its four digits; outside only because the reference has no width. Both are as 100 % chlorobenzene (DESIGN.md D-011)"}
+      chloronitrobenzene-specific-nitric-acid: {expression: 0.6 * feed:NAF / (product:PCNP + product:OCNP + product:MCUT), reference: runtu-ncb-nitric-acid, out_of_range_reason: "0.4039 kg/kg, 0.4 % above the single value 0.4023, both as 100 % HNO3: this design loses the unconverted 0.4 % of the acid with the evaporator vapour, while the plant returns nitric acid made from its nitrous gases (DESIGN.md D-011)"}
       chloronitrobenzene-specific-steam: {expression: (feed:MPS + feed:LPS) / (product:PCNP + product:OCNP + product:MCUT)}

@@ -304,5 +304,9 @@ def test_the_library_names_the_process(mass):
     isomers = sum(sum(mass[s].values()) for s in ("S36", "S49", "S40"))
     _stated(mass["S1"]["CB"] / isomers, "DESIGN.md", r"meta-rich cut: chlorobenzene ([\d.]+)")
     _stated(mass["S2"]["HNO3"] / isomers, "DESIGN.md", r"and nitric acid ([\d.]+) kg/kg, against")
+    # the plant's stated t/a times its concentration, per 30 kt/a: pure component, one value, no width
+    for kpi, tonnes, strength in (("chlorobenzene", 21742.56, 0.99), ("nitric-acid", 12314.88, 0.98)):
+        (reference,) = bench["kpis"][f"chloronitrobenzene-specific-{kpi}"]["references"]
+        assert reference["range"] == [round(tonnes * strength / 30000, 4)] * 2
     for form in ("1-action-item", "2-engineering-hold", "3-technical-query", "4-design-change"):
         assert '- "chloronitrobenzenes-1"' in (KIT / f".github/ISSUE_TEMPLATE/{form}.yml").read_text(encoding="utf-8")
