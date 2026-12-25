@@ -1,0 +1,32 @@
+# Reactions of phosphorus-pentasulfide-1 (DESIGN.md D-004, D-007). Schema cheme/reactions/v1.
+# SYN is the synthesis in R-101; ABS and SLP are the fate of the product vapour in the caustic
+# scrubber C-301. scripts/balance.py uses all three; the scrubber's heat is not counted (about
+# 2 kg/h of P4S10).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: SYN
+    title: Phosphorus pentasulfide from the elements (sulfur written as S8)
+    equation: 4 P4 + 5 S8 -> 4 P4S10
+    stoichiometry: {P4: -4.0, S8: -5.0, P4S10: 4.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: P4, value: 1.0, provenance: assumed, source: "D-004: stoichiometric feed, complete conversion; the example of US 5,198,202 A turns 280 kg/h of phosphorus and 720 kg/h of sulfur into 1000 kg/h of product with 27.8-28.5 wt% P (27.9 wt% in pure P4S10)"}
+    heat_of_reaction: {value: -1517955, provenance: given, source: "D-006: 4 x the enthalpy of formation of crystalline P4S10 at 298.15 K from white phosphorus and orthorhombic sulfur, -90.700 kcal/mol = -379.5 kJ/mol (US Bureau of Mines Bulletin 689, p. 237); kJ per kmol of the equation as written (4 kmol P4S10)"}
+    sources: ["US 5,198,202 A (Atochem, 1993): liquid phosphorus and sulfur into a circulating melt of P4S10, 520 C, about 1 bar, product drawn off as vapour", "US 2,794,705 A (Monsanto, 1957): the same with a boiling heel, 505-525 C"]
+  - id: ABS
+    title: Absorption of the product vapour in caustic soda
+    equation: P4S10 + 18 NaOH -> 4 Na2HPO4 + 10 NaHS + 2 H2O
+    stoichiometry: {P4S10: -1.0, NaOH: -18.0, Na2HPO4: 4.0, NaHS: 10.0, H2O: 2.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: P4S10, value: 0.99, provenance: assumed, source: "D-007: hydrolysis to phosphate and sulfide (US 4,301,014 A: thiophosphates and sulfides at high pH, not modelled); 1 % of the sulfur escapes (SLP), ASSUMED"}
+    sources: ["US 4,301,014 A: P4S10 in water gives hydrogen sulfide and orthophosphoric acid; products in alkali are thiophosphates and sulfides"]
+  - id: SLP
+    title: Hydrogen sulfide slip of the scrubber
+    equation: P4S10 + 8 NaOH + 8 H2O -> 4 Na2HPO4 + 10 H2S
+    stoichiometry: {P4S10: -1.0, NaOH: -8.0, H2O: -8.0, Na2HPO4: 4.0, H2S: 10.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: P4S10, value: 0.01, provenance: assumed, source: "D-007: 1 % of the vent's sulfur leaves as H2S (ASSUMED)"}
+    sources: ["US EPA (2000), Phosphorous Pentasulfide Listing Background Document, section 2.1: the reactor vents to a scrubber that removes sulfur dioxide and residual hydrogen sulfide"]

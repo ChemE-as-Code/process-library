@@ -11,9 +11,10 @@ README.md, process.yaml and lca/ are checked against them:
   enthalpies scripts/balance.py uses (read from the script);
 - the separators' outlets close on their inlets per component, and the folder states their
   number;
-- scripts/balance.py closes every step's energy balance; R-101's heat covers C-102's reboiler
-  and the rest goes to its trim cooler; C-102's condenser boils up only the organic overhead;
-  the light gases are gaseous in M101's outlet; the three vacuum columns have their vacuum
+- scripts/balance.py closes every step's energy balance; all of R-101's heat goes to C-102's
+  reboiler, MP steam covers the rest and the trim cooler has no duty (D-015); C-102's
+  condenser boils up only the organic overhead; the light gases are gaseous in M101's outlet;
+  the three vacuum columns have their vacuum
   pumps' power and C-102 (at 100 kPa(a)) its vent compressor; DESIGN.md's duty table matches
   the energy streams;
 - C-101's pressures fall from the synthesis gas to the reactor, with the crude pumped up;
@@ -162,11 +163,12 @@ def test_separators_close(sheet, streams, comps):
 
 
 def test_reactor_heat_to_c102(duties):
-    # C-102 at its design reflux of 100 (D-015): the reboiler takes all of R-101's heat, none is
-    # left for the trim cooler (Q18), and MP steam covers the rest (Q19); R-301's steam serves
-    # R-302 and the export, none goes to C-102 (the former Q2)
+    # at C-102's design reflux of 100 (D-015) its reboiler takes all of R-101's heat, none is left
+    # for the trim cooler (Q18), and MP steam covers the rest (Q19); R-301's steam serves R-302
+    # and the export, no LP steam goes to C-102 (the former Q2)
+    assert _balance().C102_REFLUX == 100.0
     assert duties["Q1"] + duties["Q17"] == pytest.approx(8697.6, abs=0.2)
-    assert duties["Q18"] == 0
+    assert duties["Q18"] == 0.0
     assert duties["Q1"] + duties["Q17"] + duties["Q19"] == pytest.approx(10256.2, abs=0.2)
     assert duties["Q3"] + duties["Q4"] == pytest.approx(4906.5, abs=0.2)
     assert "Q2" not in duties
