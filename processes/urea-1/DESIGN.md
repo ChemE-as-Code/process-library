@@ -397,6 +397,30 @@ ASSUMED allocations in scripts/urea_balance.py supersede D-010 as follows.
   head available. Product cooling beyond S51 remains outside. ZEC's 20 kWh/t
   also ends at liquid urea. These scope differences prevent direct calibration.
 
+## D-017 Verify the utility inventory against D-016 (2026-12-25)
+
+Keep D-016's allocation and 5 kW tolerance. After regenerating the LCI, run
+`cheme run scripts/energy_balance.py`. In addition to the signed enthalpy sum,
+check each external utility separately against [inventory.csv](lca/inventory.csv).
+Require matching stream IDs and whole-kW totals. Divide by the S51 prill rate
+and allow half a unit in the sixth decimal place for CSV rounding. Internal LP
+transfers stay out of the inventory. This catches compensating errors that a
+single residual would miss.
+
+| Exchange (kWh/kg prills) | Before D-016 (9b144d043) | D-016 (dc65ec306) |
+|---|---:|---:|
+| Electricity in | 0.096132 | 0.096372 |
+| MP steam heat in | 0.408000 | 0.408000 |
+| Cooling heat out | 0.524328 | 0.803076 |
+
+Core b20bbccdba024e847b2f903ddc02fb7f1d056707 `assess lca --balance` reports
+0.0% energy closure on its carrier basis. It lists heat rejected alongside
+utilities, counts no product energy and omits material sensible and latent
+terms. Use D-016 for the first-law check. Its small residual follows from
+assigning the difference to Q15 and cannot validate the cooling estimate.
+Mass closes within +1.51 kg/h and C, H, N and O pass the core balance check.
+The stage report remains incomplete, including plot plan and independent review.
+
 ## Open inputs
 - O-1 Ammonia plant interface (issue #304): NH3 and CO2 conditions, CO2 impurities (H2, see
   O-8), and

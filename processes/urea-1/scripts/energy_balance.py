@@ -1,5 +1,7 @@
 # check-script: DESIGN.md D-016 (battery-limit enthalpy residual)
 """Independent 298.15 K ledger from the recorded design case. See D-016."""
+import csv
+import math
 from pathlib import Path
 
 import yaml
@@ -36,9 +38,31 @@ def enthalpy(key, state):
     return formation + latent + sensible
 
 
+def check_inventory(path, utilities, product_rate):
+    """Check both the contributing stream IDs and the per-kg normalization."""
+    with path.open(newline="", encoding="utf-8") as file:
+        rows = [r for r in csv.DictReader(file) if r["kind"] == "energy"]
+    if sorted(r["key"] for r in rows) != sorted(utilities):
+        raise SystemExit("Unexpected or missing energy exchanges")
+    for row in rows:
+        key = row["key"]
+        duties = utilities[key]
+        total = sum(duties.values())
+        specific = total / product_rate
+        print(f"{key} {total} kW, {specific:.6f} kWh/kg")
+        if (sorted(row["streams"].split()) != sorted(duties)
+                or row["plant_unit"] != "kWh/h" or row["unit"] != "kWh"
+                or float(row["plant"]) != total
+                or not math.isclose(float(row["quantity"]), specific, rel_tol=0, abs_tol=5e-7)):
+            raise SystemExit(f"{key} disagrees with flowsheet duties or S51 basis")
+
+
 def main():
-    sheet = yaml.safe_load((Path(__file__).resolve().parents[1] / "process/flowsheet.yaml").read_text())
+    root = Path(__file__).resolve().parents[1]
+    sheet = yaml.safe_load((root / "process/flowsheet.yaml").read_text())
+    utilities = {"feed:POWER": {}, "feed:MPS": {}, "product:CW": {}}
     residual = 0
+    product_rate = None
     for stream in sheet["streams"]:
         key = stream["id"]
         state = stream["state"]["design"]
@@ -46,14 +70,23 @@ def main():
             residual += enthalpy(key, state)
         elif key in ("S31", "S45", "S51", "S54"):
             residual -= enthalpy(key, state)
+            if key == "S51":
+                product_rate = state["flow"]["value"]
         elif stream.get("kind") == "energy":
             sign = int(stream["from"].startswith(("POWER.", "MPS."))) - int(stream["to"].startswith("CW."))
             duty = state["duty"]["value"]
+            if sign:
+                port = stream["from"] if sign > 0 else stream["to"]
+                exchange = ("feed:" if sign > 0 else "product:") + port.split(".")[0]
+                utilities[exchange][key] = duty
             print(f"{key} {duty} kW, boundary sign {sign}")
             residual += sign * duty
     print(f"in minus out {residual:.2f} kW")
-    if abs(residual) > 5:
+    if not math.isfinite(residual) or abs(residual) > 5:
         raise SystemExit("Outside D-016 tolerance")
+    if not product_rate or product_rate <= 0:
+        raise SystemExit("Missing or invalid S51 production rate")
+    check_inventory(root / "lca/inventory.csv", utilities, product_rate)
 
 
 if __name__ == "__main__":
