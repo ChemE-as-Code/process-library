@@ -94,9 +94,20 @@ rejected, no external steam or heat recovery. This omits the open estimate's
 Power uses the same BREF midpoint (90–180 kWh/t) lumped at M101 for all
 fans, atomiser, pumps and drives. Individual duties remain unknown.
 
-Dry filtration returns 35.82 of 36 kg/h entrained STPP. Stack losses are
-0.18 kg/h dust (lime kiln filter size proxy only) and 0.03 kg/h burner
-NOx as NO2. Zero fluoride and scrubber water by feed and dry recovery
+Dryer exhaust VD is ASSUMED dust-free. S101 returns 35.82 of 36 kg/h
+of STPP entrained in kiln exhaust VK, leaving 0.18 kg/h stack dust
+(lime kiln filter size proxy only).
+
+Burner NOx uses US EPA AP-42 §1.4, Table 1.4-1, via
+[utility-steam-ng-boiler](../utility-steam-ng-boiler/DESIGN.md) SRC-5 and SRC-7.
+The uncontrolled small gas boiler factor is an ASSUMED proxy for direct firing.
+At 1,020 Btu/scf, 100 lb NOx as NO2 per million scf gives
+45,359 g / (1,020 × 1.05506 GJ) ≈ 42.15 g/GJ HHV. Methane at
+55.49 MJ/kg HHV gives about 1.02 kg/h as NO2, split by heat load.
+The balance represents all NOx as NO2 and deducts its nitrogen and oxygen
+from combustion air.
+
+Zero fluoride and scrubber water by feed and dry recovery
 assumptions. Confirm emissions by stack tests. Check corrosion of wetted
 alloys, refractory compatibility, caustic splash protection, neutralisation
 heat removal, gas flame safeguards, hot dust containment and mill isolation

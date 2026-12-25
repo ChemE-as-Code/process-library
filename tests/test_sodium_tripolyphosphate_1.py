@@ -41,6 +41,9 @@ def test_stpp_burner_trace_oxidation():
     def mass(key, species):
         return streams[key]["flow"] * streams[key]["composition"][species]
 
+    # AP-42 small boiler proxy on the methane higher heating value.
+    heat_gj = mass("F", "CH4") * 55.49 / 1000
+    assert mass("VENT", "NO2") * 1000 / heat_gj == pytest.approx(42.15)
     no2 = mass("G", "NO2") / 46.005
     methane = mass("F", "CH4") / 16.043
     assert (mass("AIRIN", "N2") - mass("G", "N2")) / 28.014 == pytest.approx(no2 / 2)

@@ -30,9 +30,11 @@ def balance():
     gas = fuel/16.043
     add('F', 298, CH4=fuel)
     add('AIRIN', 298, N2=gas*22*28.014, O2=gas*5.85*31.998)
-    no2 = .03 / 46.005  # kmol/h, N2 + 2 O2 -> 2 NO2
+    # AP-42 Table 1.4-1 proxy, 42.15 g NOx as NO2/GJ HHV.
+    no2_mass = fuel * 55.49 / 1000 * 42.15 / 1000
+    no2 = no2_mass / 46.005  # kmol/h, N2 + 2 O2 -> 2 NO2
     exhaust = dict(N2=(gas*22-no2/2)*28.014, O2=(gas*3.85-no2)*31.998,
-                   CO2=gas*44.009, H2O=gas*2*18.015, NO2=.03)
+                   CO2=gas*44.009, H2O=gas*2*18.015, NO2=no2_mass)
     add('G', 1073, **exhaust)
     for key, t, fraction in [('GD', 1073, dryer/(dryer+kiln)), ('GK', 1073, kiln/(dryer+kiln)),
                               ('VD', 423, dryer/(dryer+kiln)), ('VK', 523, kiln/(dryer+kiln)),
