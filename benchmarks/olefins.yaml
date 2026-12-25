@@ -1,5 +1,5 @@
 # Benchmarks of olefins: naphtha steam cracking, propane dehydrogenation, butadiene by C4
-# extraction and methanol-to-olefins. Schema:
+# extraction, methanol-to-olefins and ethane oxidative dehydrogenation. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
@@ -30,6 +30,13 @@
 # isobutene-tba-1:
 # No open plant figure of the tert-butanol dehydration route was found; both KPIs record
 # no_open_reference and are computed for the record (process-library#1909).
+#
+# ethylene-odh-1:
+# The dataset's reactor takes its conversion and selectivities from one pilot run (US 12 829 514
+# B2). The two material references are the selectivities of another source's industrial reference
+# case (Weis et al. 2026), converted at complete ethane recycle: a stoichiometric bound of that case,
+# not a plant figure. The one open process study (Baroi et al. 2017) is recorded beside it. No open
+# figure of the route's electricity or direct CO2 was found (process-library#1479).
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -104,6 +111,61 @@ kpis:
       gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value (419 kg/t, unallocated) is
       the flowsheet's combustion of the PSA tail gas and the deethaniser off-gas in the fired heaters
       and of the coke in the regenerator; the hydrogen is exported, not burnt.
+  odh-ethane-per-ethylene:
+    title: Ethane per mass of ethylene by oxidative dehydrogenation
+    unit: kg/kg
+    references:
+      - id: weis-2026-odh-ethane
+        range: [1.320, 1.320]
+        basis: unallocated
+        note: >-
+          Converted by us from the reference case's ethylene selectivity of 81.20 % at complete recycle of
+          the unconverted ethane: 30.070 / (0.8120 x 28.054). One value, recorded as a zero-width range and
+          not widened; it leaves out every loss behind the reactor.
+        conditions: {technology: "modelled industrial multitubular reactor, MoVNbTe mixed oxide, oxygen and steam, 300 C, 3.0 bar", year: 2026}
+        source: &weis
+          citation: "Weis, Y. et al. (2026) Hybrid Modeling of Multi-Tubular Reactors for Oxidative Dehydrogenation of Ethane over MoVNbTeOx Catalysts. Ind. Eng. Chem. Res. 65(48):24965-24984, doi:10.1021/acs.iecr.6c04872 (CC BY 4.0)"
+          url: https://doi.org/10.1021/acs.iecr.6c04872
+          locator: reference case, conversions and selectivities
+          kind: peer-reviewed
+          accessed: "2026-12-24"
+      - id: baroi-2017-odh-ethane
+        range: [1.86, 1.86]
+        basis: unallocated
+        note: "One value of a process study of a proposed staged process with oxygen, recorded as a zero-width range and not widened."
+        conditions: {technology: "staged ODH of ethane with oxygen over the M1 catalyst, process study", year: 2017}
+        source:
+          citation: "Baroi, C., Gaffney, A. M., Fushimi, R. (2017) Process economics and safety considerations for the oxidative dehydrogenation of ethane using the M1 catalyst. Catalysis Today 298:138-144, doi:10.1016/j.cattod.2017.05.041 (accepted manuscript, OSTI 1361427)"
+          url: https://www.osti.gov/servlets/purl/1361427
+          locator: Table 3
+          kind: peer-reviewed
+          accessed: "2026-12-24"
+  odh-acetic-acid-per-ethylene:
+    title: Acetic acid co-produced per mass of ethylene by oxidative dehydrogenation
+    unit: kg/kg
+    references:
+      - id: weis-2026-odh-acid
+        range: [0.324, 0.324]
+        basis: unallocated
+        note: >-
+          Converted by us from the reference case's selectivities of 12.28 % to acetic acid and 81.20 % to
+          ethylene: 0.1228 x 60.052 / (0.8120 x 28.054). One value, recorded as a zero-width range and not
+          widened; the steam content of the feed moves this ratio.
+        conditions: {technology: "modelled industrial multitubular reactor, MoVNbTe mixed oxide, oxygen and steam, 300 C, 3.0 bar", year: 2026}
+        source: *weis
+  odh-specific-electricity:
+    title: Electricity per t of ethylene by oxidative dehydrogenation
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant, licensor or design figure of the route's electricity was found (2026-12-24). Baroi et
+      al. (2017, Table 3) give a specific energy consumption without its split into heat and power, so it is
+      not recorded. The dataset's value counts the product gas and refrigeration compressors only.
+  odh-direct-co2:
+    title: Direct CO2 per t of ethylene by oxidative dehydrogenation
+    unit: kg/t
+    no_open_reference: >-
+      No open source read with a direct CO2 figure of the route (2026-12-24). The dataset's value is the
+      process CO2 of the amine unit and the fired CO2 of the tail gas boiler, about half each, unallocated.
   bd-specific-electricity:
     title: Electricity per t of butadiene by C4 extraction
     unit: kWh/t
@@ -285,6 +347,20 @@ datasets:
     kpis:
       mto-methanol-per-light-olefins: {expression: feed:MEOH / ( product:ETHYLENE + product:PROPYLENE ), reference: ye-2021-dmto-methanol-per-olefins}
       mto-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
+  - process: ethylene-odh-1
+    dataset: ethylene-and-acetic-acid-by-oxidative-dehydrogenation-of-ethane-400-kt-a-ethylene
+    conditions: {technology: "oxidative dehydrogenation with oxygen and steam over MoVNbTe mixed oxide, ethane recycled", basis: "concept flowsheet, one open pilot run"}
+    kpis:
+      odh-ethane-per-ethylene:
+        expression: feed:ETH / product:ETHYLENE
+        reference: weis-2026-odh-ethane
+        out_of_range_reason: "1.329 kg/kg, 0.7 % above the reference, a stoichiometric bound without losses. The dataset's pilot selectivity is higher (82.3 against 81.2 %), which alone gives 1.303; the losses in the raw gas treatment, the tail gas, the CO2 vent and the ethane purge and the 1 mol% of methane in the feed (DESIGN.md D-003, D-007 to D-009) add 2.0 %."
+      odh-acetic-acid-per-ethylene:
+        expression: product:ACETIC / product:ETHYLENE
+        reference: weis-2026-odh-acid
+        out_of_range_reason: "0.319 kg/kg, 1.5 % below the reference: the dataset's pilot run has 12.16 % selectivity to the acid against 12.28 % and 82.3 % to ethylene against 81.2 %, which gives 0.316; the ethylene lost behind the reactor raises it (DESIGN.md D-004)."
+      odh-specific-electricity: {expression: feed:POWER / product:ETHYLENE, per: product:ETHYLENE}
+      odh-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
   - process: propylene-pdh-1
     dataset: propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a
     conditions: {technology: "moving bed with continuous catalyst regeneration (Oleflex type), PSA hydrogen exported, fuel gas fired and its surplus heat exported as steam", basis: "concept flowsheet, balance solved by core; equilibrium-limited dehydrogenation, ASSUMED side reactions and splits"}
@@ -296,7 +372,7 @@ datasets:
         expression: feed:POWER / product:propylene
         per: product:propylene
         reference: ceyhan-2022-pdh-electricity
-        out_of_range_reason: "809 kWh/t, 4.5 % below the design's 847 (755 before the splitter's reflux was raised to 20.5, DESIGN.md D-014): the concept counts the effluent compressor, the cold box's refrigeration, the splitter's heat pump and the small drives (DESIGN.md D-010), but not the PDH unit's share of cooling-water pumping and fans (in the shared cooling-water proxy), the feed treatment, the nitrogen and instrument air, the buildings and lighting; the refrigeration and heat-pump powers rest on ASSUMED efficiencies."
+        out_of_range_reason: "862 kWh/t, 1.8 % above the design's 847 (809 before the deethaniser's reflux was raised to 19 per mol of distillate, DESIGN.md D-015; 755 before the splitter's was raised to 20.5, D-014): the concept counts the effluent compressor, the cold box's refrigeration, the splitter's heat pump, the deethaniser condenser's refrigeration (55 kWh/t) and the small drives (DESIGN.md D-010), but not the PDH unit's share of cooling-water pumping and fans (in the shared cooling-water proxy), the feed treatment, the nitrogen and instrument air, the buildings and lighting; the refrigeration and heat-pump powers rest on ASSUMED efficiencies."
       pdh-direct-co2: {expression: emission:CO2 / product:propylene, per: product:propylene}
   - process: butadiene-1
     dataset: 1-3-butadiene-by-extractive-distillation-of-a-crude-c4-cut-with-aqueous-nmp-100-kt-a
