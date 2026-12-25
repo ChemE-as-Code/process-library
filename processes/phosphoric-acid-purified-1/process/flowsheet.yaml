@@ -1,0 +1,991 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Purified phosphoric acid by MIBK extraction
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: MGA
+  title: Merchant wet acid
+  category: raw_material
+  ports:
+  - id: feed
+    direction: out
+- id: SOL
+  title: Fresh MIBK
+  category: raw_material
+  ports:
+  - id: makeup
+    direction: out
+- id: WW
+  title: Scrub water
+  category: raw_material
+  ports:
+  - id: wash
+    direction: out
+- id: SW
+  title: Strip water
+  category: raw_material
+  ports:
+  - id: strip
+    direction: out
+- id: LPS
+  title: Steam heat
+  category: utility
+  ports:
+  - id: qev
+    direction: out
+    kind: energy
+  - id: qstrip
+    direction: out
+    kind: energy
+  - id: qrec
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 300
+      provenance: assumed
+      source: DESIGN.md
+    supply_temperature:
+      value: 406.7
+      provenance: assumed
+      source: phosphoric-acid-1 LPS
+- id: POWER
+  title: Grid electricity
+  category: utility
+  ports:
+  - id: work
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: PPA
+  title: Technical phosphoric acid
+  category: product
+  ports:
+  - id: acid
+    direction: in
+- id: RAF
+  title: Fertiliser raffinate
+  category: by_product
+  ports:
+  - id: return
+    direction: in
+- id: BLEED
+  title: Solvent-bearing water purge for hazardous waste treatment
+  ports:
+  - id: purge
+    direction: in
+  category: wastewater
+- id: SUL
+  title: Sulfate liquor
+  category: wastewater
+  ports:
+  - id: reject
+    direction: in
+- id: EFF
+  title: Fluoride wastewater
+  category: wastewater
+  ports:
+  - id: drain
+    direction: in
+- id: COND
+  title: Evaporator condensate
+  category: wastewater
+  ports:
+  - id: condensate
+    direction: in
+blocks:
+- id: BP101
+  title: Sulfate removal and clarification
+  ports:
+  - id: feed
+    direction: in
+  - id: reject
+    direction: out
+  - id: clean
+    direction: out
+  class: SeparatingByPhaseSeparation
+- id: BX201
+  title: Countercurrent extraction
+  ports:
+  - id: clean
+    direction: in
+  - id: makeup
+    direction: in
+  - id: recycle
+    direction: in
+  - id: loaded
+    direction: out
+  - id: bottom
+    direction: out
+  - id: work
+    direction: in
+    kind: energy
+  class: SeparatingByPhaseSeparation
+- id: BX202
+  title: Loaded solvent scrub
+  ports:
+  - id: loaded
+    direction: in
+  - id: wash
+    direction: in
+  - id: spent
+    direction: out
+  - id: washed
+    direction: out
+  class: SeparatingByPhaseSeparation
+- id: BM201
+  title: Raffinate blending
+  ports:
+  - id: bottom
+    direction: in
+  - id: spent
+    direction: in
+  - id: return
+    direction: out
+  class: Mixing
+- id: BX203
+  title: Water back extraction
+  ports:
+  - id: washed
+    direction: in
+  - id: strip
+    direction: in
+  - id: lean
+    direction: out
+  - id: weak
+    direction: out
+  class: SeparatingByPhaseSeparation
+- id: BD301
+  title: Solvent recovery and purge
+  ports:
+  - id: recycle
+    direction: out
+  - id: lean
+    direction: in
+  - id: heads
+    direction: in
+  - id: drain
+    direction: out
+  - id: purge
+    direction: out
+  - id: qrec
+    direction: in
+    kind: energy
+  class: SeparatingByPhaseSeparation
+- id: BD401
+  title: Steam defluorination
+  ports:
+  - id: weak
+    direction: in
+  - id: heads
+    direction: out
+  - id: polished
+    direction: out
+  - id: qstrip
+    direction: in
+    kind: energy
+  class: SeparatingByPhaseSeparation
+- id: BE402
+  title: Vacuum concentration and condensation
+  ports:
+  - id: polished
+    direction: in
+  - id: acid
+    direction: out
+  - id: condensate
+    direction: out
+  - id: qev
+    direction: in
+    kind: energy
+  class: Evaporating
+steps:
+- id: P101
+  title: Sulfate removal and clarification
+  ports:
+  - id: feed
+    direction: in
+    delegates: feed
+  - id: reject
+    direction: out
+    delegates: reject
+  - id: clean
+    direction: out
+    delegates: clean
+  class: SeparatingByPhaseSeparation
+  block: BP101
+- id: X201
+  title: Countercurrent extraction
+  ports:
+  - id: clean
+    direction: in
+    delegates: clean
+  - id: makeup
+    direction: in
+    delegates: makeup
+  - id: recycle
+    direction: in
+    delegates: recycle
+  - id: loaded
+    direction: out
+    delegates: loaded
+  - id: bottom
+    direction: out
+    delegates: bottom
+  - id: work
+    direction: in
+    kind: energy
+    delegates: work
+  class: SeparatingByPhaseSeparation
+  block: BX201
+- id: X202
+  title: Loaded solvent scrub
+  ports:
+  - id: loaded
+    direction: in
+    delegates: loaded
+  - id: wash
+    direction: in
+    delegates: wash
+  - id: spent
+    direction: out
+    delegates: spent
+  - id: washed
+    direction: out
+    delegates: washed
+  class: SeparatingByPhaseSeparation
+  block: BX202
+- id: M201
+  title: Raffinate blending
+  ports:
+  - id: bottom
+    direction: in
+    delegates: bottom
+  - id: spent
+    direction: in
+    delegates: spent
+  - id: return
+    direction: out
+    delegates: return
+  class: Mixing
+  block: BM201
+- id: X203
+  title: Water back extraction
+  ports:
+  - id: washed
+    direction: in
+    delegates: washed
+  - id: strip
+    direction: in
+    delegates: strip
+  - id: lean
+    direction: out
+    delegates: lean
+  - id: weak
+    direction: out
+    delegates: weak
+  class: SeparatingByPhaseSeparation
+  block: BX203
+- id: D301
+  title: Solvent recovery and purge
+  ports:
+  - id: recycle
+    direction: out
+    delegates: recycle
+  - id: lean
+    direction: in
+    delegates: lean
+  - id: heads
+    direction: in
+    delegates: heads
+  - id: drain
+    direction: out
+    delegates: drain
+  - id: purge
+    direction: out
+    delegates: purge
+  - id: qrec
+    direction: in
+    kind: energy
+    delegates: qrec
+  class: SeparatingByPhaseSeparation
+  block: BD301
+- id: D401
+  title: Steam defluorination
+  ports:
+  - id: weak
+    direction: in
+    delegates: weak
+  - id: heads
+    direction: out
+    delegates: heads
+  - id: polished
+    direction: out
+    delegates: polished
+  - id: qstrip
+    direction: in
+    kind: energy
+    delegates: qstrip
+  class: SeparatingByPhaseSeparation
+  block: BD401
+- id: E402
+  title: Vacuum concentration and condensation
+  ports:
+  - id: polished
+    direction: in
+    delegates: polished
+  - id: acid
+    direction: out
+    delegates: acid
+  - id: condensate
+    direction: out
+    delegates: condensate
+  - id: qev
+    direction: in
+    kind: energy
+    delegates: qev
+  class: Evaporating
+  block: BE402
+streams:
+- id: Feed
+  title: Feed
+  from: MGA.feed
+  to: P101.feed
+  state:
+    design:
+      flow:
+        value: 10000.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.745606
+          H2O: 0.202994
+          H2SO4: 0.0386
+          H2SIF6: 0.0128
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 318.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Reject
+  title: Reject
+  from: P101.reject
+  to: SUL.reject
+  state:
+    design:
+      flow:
+        value: 293
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.3412969283276451
+          H2SO4: 0.658703071672355
+          H2SIF6: 0.0
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Clean
+  title: Clean
+  from: P101.clean
+  to: X201.clean
+  state:
+    design:
+      flow:
+        value: 9707.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.7681116719892861
+          H2O: 0.19881940867415268
+          H2SO4: 0.01988255897805707
+          H2SIF6: 0.013186360358504172
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Makeup
+  title: Makeup
+  from: SOL.makeup
+  to: X201.makeup
+  state:
+    design:
+      flow:
+        value: 9.707000000002154
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.0
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Recycle
+  title: Recycle
+  from: D301.recycle
+  to: X201.recycle
+  state:
+    design:
+      flow:
+        value: 48525.293
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.0
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Loaded
+  title: Loaded
+  from: X201.loaded
+  to: X202.loaded
+  state:
+    design:
+      flow:
+        value: 54060.242
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.09654492482664062
+          H2O: 0.005549364725374334
+          H2SO4: 3.699576483582889e-05
+          H2SIF6: 7.399152967165777e-05
+          MIBK: 0.8977947231534776
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Bottom
+  title: Bottom
+  from: X201.bottom
+  to: M201.bottom
+  state:
+    design:
+      flow:
+        value: 4181.758
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.5348989587632762
+          H2O: 0.3897738702239585
+          H2SO4: 0.04567457036012127
+          H2SIF6: 0.029652600652644176
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Wash
+  title: Wash
+  from: WW.wash
+  to: X202.wash
+  state:
+    design:
+      flow:
+        value: 200
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 1.0
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Spent
+  title: Spent
+  from: X202.spent
+  to: M201.spent
+  state:
+    design:
+      flow:
+        value: 204.8
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.9765625
+          H2SO4: 0.0087890625
+          H2SIF6: 0.0146484375
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Washed
+  title: Washed
+  from: X202.washed
+  to: X203.washed
+  state:
+    design:
+      flow:
+        value: 54055.442
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.09655349779583709
+          H2O: 0.005549857496309067
+          H2SO4: 3.699904997539378e-06
+          H2SIF6: 1.849952498769689e-05
+          MIBK: 0.8978744452778685
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Return
+  title: Return
+  from: M201.return
+  to: RAF.return
+  state:
+    design:
+      flow:
+        value: 4386.558
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.5099255498274502
+          H2O: 0.4171699086162773
+          H2SO4: 0.043952456573012375
+          H2SIF6: 0.028952084983260223
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Strip
+  title: Strip
+  from: SW.strip
+  to: X203.strip
+  state:
+    design:
+      flow:
+        value: 4000
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 1.0
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Lean
+  title: Lean
+  from: X203.lean
+  to: D301.lean
+  state:
+    design:
+      flow:
+        value: 48633.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.002056216972014887
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 0.9979437830279851
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Weak
+  title: Weak
+  from: X203.weak
+  to: D401.weak
+  state:
+    design:
+      flow:
+        value: 9422.442000000001
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.5539160654955477
+          H2O: 0.4457443197846163
+          H2SO4: 2.1225919989743635e-05
+          H2SIF6: 0.00010612959994871817
+          MIBK: 0.00021225919989743635
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Heads
+  title: Heads
+  from: D401.heads
+  to: D301.heads
+  state:
+    design:
+      flow:
+        value: 102.99
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.9709680551509856
+          H2SO4: 0.0
+          H2SIF6: 0.009612583745994756
+          MIBK: 0.01941936110301971
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Drain
+  title: Drain
+  from: D301.drain
+  to: EFF.drain
+  state:
+    design:
+      flow:
+        value: 100.99
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.9901970492127934
+          H2SO4: 0.0
+          H2SIF6: 0.009802950787206655
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Purge
+  title: Purge
+  from: D301.purge
+  to: BLEED.purge
+  state:
+    design:
+      flow:
+        value: 109.70700000000215
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 0.9115188638828702
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 0.08848113611712984
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Polished
+  title: Polished
+  from: D401.polished
+  to: E402.polished
+  state:
+    design:
+      flow:
+        value: 9319.452
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.5600374356775485
+          H2O: 0.4399400308086785
+          H2SO4: 2.1460489307740414e-05
+          H2SIF6: 1.0730244653870206e-06
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Acid
+  title: Acid
+  from: E402.acid
+  to: PPA.acid
+  state:
+    design:
+      flow:
+        value: 6140.284705882354
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.85
+          H2O: 0.1499657996314408
+          H2SO4: 3.257177958025322e-05
+          H2SIF6: 1.6285889790126611e-06
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Condensate
+  title: Condensate
+  from: E402.condensate
+  to: COND.condensate
+  state:
+    design:
+      flow:
+        value: 3179.1672941176466
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      composition:
+        basis: mass_fraction
+        values:
+          H3PO4: 0.0
+          H2O: 1.0
+          H2SO4: 0.0
+          H2SIF6: 0.0
+          MIBK: 0.0
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md cooled transfers
+  template: liquid
+- id: Qev
+  title: Qev
+  from: LPS.qev
+  to: E402.qev
+  state:
+    design:
+      duty:
+        value: 2538.9183251633985
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+  kind: energy
+- id: Qstrip
+  title: Qstrip
+  from: LPS.qstrip
+  to: D401.qstrip
+  state:
+    design:
+      duty:
+        value: 79.86111111111111
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+  kind: energy
+- id: Qrec
+  title: Qrec
+  from: LPS.qrec
+  to: D301.qrec
+  state:
+    design:
+      duty:
+        value: 277.6892361111111
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+  kind: energy
+- id: Work
+  title: Work
+  from: POWER.work
+  to: X201.work
+  state:
+    design:
+      duty:
+        value: 150
+        provenance: assumed
+        source: 'scripts/balance.py: design splits and utility estimates (DESIGN.md)'
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

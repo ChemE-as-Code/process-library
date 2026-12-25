@@ -1,0 +1,82 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen wet acid purification inputs and wastes per kg technical solution.
+functional_unit:
+  product: PPA
+  amount: 1
+  unit: kg
+  source: DESIGN.md 85 wt% solution
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Purified phosphoric acid by MIBK extraction
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+allocation:
+  method: none
+  source: Internal fertiliser return at cut-off, all burdens to technical solution
+  deviation: Unsold raffinate treated as site return pending prices and acceptance, see lca/README.md
+flows:
+- key: feed:MGA
+  source: DESIGN.md Merchant wet acid
+  missing: Connect to supply or treatment for Merchant wet acid
+- key: feed:SOL
+  source: DESIGN.md Fresh MIBK
+  missing: Connect to supply or treatment for Fresh MIBK
+- key: feed:WW
+  source: DESIGN.md Scrub water
+  missing: Connect to supply or treatment for Scrub water
+- key: feed:SW
+  source: DESIGN.md Strip water
+  missing: Connect to supply or treatment for Strip water
+- key: feed:LPS
+  source: DESIGN.md Steam heat
+  missing: Connect to supply or treatment for Steam heat
+- key: feed:POWER
+  source: DESIGN.md Grid electricity
+  missing: Connect to supply or treatment for Grid electricity
+- key: product:RAF
+  source: DESIGN.md Fertiliser raffinate
+  free: true
+- key: product:BLEED
+  source: DESIGN.md Solvent-bearing water purge
+  missing: Connect to supply or treatment for Solvent-bearing water purge
+  treatment:
+    kind: waste
+    route: Offsite specialist treatment for Solvent-bearing water purge
+- key: product:SUL
+  source: DESIGN.md Sulfate liquor
+  missing: Connect to supply or treatment for Sulfate liquor
+  treatment:
+    kind: waste
+    route: Offsite specialist treatment for Sulfate liquor
+- key: product:EFF
+  source: DESIGN.md Fluoride wastewater
+  missing: Connect to supply or treatment for Fluoride wastewater
+  treatment:
+    kind: waste
+    route: Offsite specialist treatment for Fluoride wastewater
+- key: product:COND
+  source: DESIGN.md Evaporator condensate
+  missing: Connect to supply or treatment for Evaporator condensate
+  treatment:
+    kind: waste
+    route: Offsite specialist treatment for Evaporator condensate
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: ASSUMED screening life and utilisation
+dataset:
+  version: 1.0.0
+  classification:
+    isic: '2011'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic integrated fertiliser site
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: ChemE-as-Code issue 1455, unreviewed
