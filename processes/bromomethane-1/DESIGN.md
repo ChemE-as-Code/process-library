@@ -292,7 +292,7 @@ on DWSIM's. Lower pressures are possible only if the property data are settled o
 Aspen's flashes `BP-PR` and `BP-ID` are in the input file. The mapped record
 (`cheme process crosscheck aspen-plus --record`) is not written: every value of S11, S12, Q5 and
 Q6 is `assumed` (the balance script), so the Aspen outputs hit `cheme.aspen-mapping-target-protected`
-and no cell is cleared for the comparison (library issue filed, see PR).
+and no cell is cleared for the comparison (library #2066, open: how to record it).
 
 ## ASSUMED values (summary)
 1. Capacity 4 kt/a, 8000 h/a (D-002). 2. Feed purities and states (D-003). 3. Pot 121 C, head 97 C,
