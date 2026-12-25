@@ -3,9 +3,10 @@
 # ///
 """Decide which process folders the validate workflow checks for a change.
 
-Each plant is validated in a job of its own (``validate.yml``), about 175 plants and 190 jobs
-for the whole library in December 2026 (GitHub allows 256 jobs in one matrix,
-``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
+Each plant is validated in a job of its own (``validate.yml``), about 240 plants and 257 jobs
+for the whole library at the end of December 2026. GitHub expands at most 256 jobs from one
+matrix, so the jobs are split over two matrix jobs, ``validate`` and ``validate-2`` (``matrix``
+and ``matrix2``, ``MATRIX_MAX`` jobs each, ADR 0072; ``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
 the LCA checks read the plant folder alone, and what crosses folders (catalog, LCI database,
 the tooling tests) is checked by the library job on every run. So:
 
@@ -40,7 +41,8 @@ free runners, and the slowest plant, started last in alphabetical order, set the
 
 Reads the changed paths, one per line, from ``--changed`` (``-`` for stdin) and writes
 ``full``, ``plants`` (JSON list of plant folders), ``matrix`` (JSON list of the validate jobs,
-``{"plant", "part"}`` each, part ``all`` for a plant in one job), ``processes`` (space-separated
+``{"plant", "part"}`` each, part ``all`` for a plant in one job; its first ``MATRIX_MAX`` jobs, with
+``matrix2`` the rest, empty when there is none), ``processes`` (space-separated
 ids for ``check_balance_scripts.py --process``) and ``engineering`` as ``key=value`` lines, the
 format of ``$GITHUB_OUTPUT``.
 """
@@ -199,6 +201,21 @@ def _engineering_test_input(library: Path, path: str) -> bool:
     return module.is_file() and bool(MARKER.search(module.read_text(encoding="utf-8")))
 
 
+#: GitHub expands at most 256 jobs from one matrix (ADR 0072)
+MATRIX_MAX = 256
+#: the matrix jobs of validate.yml: validate and validate-2
+MATRIX_JOBS = 2
+
+
+def matrix_halves(jobs: list[dict[str, str]]) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """The validate jobs for ``validate`` and ``validate-2``: the first ``MATRIX_MAX`` jobs
+    (slowest first, so they start first) and the rest."""
+    if len(jobs) > MATRIX_MAX * MATRIX_JOBS:
+        raise SystemExit(f"{len(jobs)} validate jobs exceed {MATRIX_JOBS} matrices of {MATRIX_MAX}: "
+                         "add a matrix job to validate.yml (ADR 0072)")
+    return jobs[:MATRIX_MAX], jobs[MATRIX_MAX:]
+
+
 def validate_matrix(plants: list[str]) -> list[dict[str, str]]:
     """The validate jobs: a plant of SLOW in its three parts, every other plant in one job, in
     the order of ``plants`` (slowest first)."""
@@ -224,7 +241,9 @@ def main(argv: list[str] | None = None) -> int:
     result = scope(args.library, changed)
     print(f"full={str(result['full']).lower()}")
     print(f"plants={json.dumps(result['plants'])}")
-    print(f"matrix={json.dumps(validate_matrix(result['plants']))}")
+    first, rest = matrix_halves(validate_matrix(result["plants"]))
+    print(f"matrix={json.dumps(first)}")
+    print(f"matrix2={json.dumps(rest)}")
     print(f"processes={' '.join(result['processes'])}")
     print(f"engineering={str(result['engineering']).lower()}")
     return 0
