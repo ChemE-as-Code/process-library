@@ -151,7 +151,11 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: polyester-polyols-1 (#1511) added polyester polyol, poly(ethylene-co-butylene adipate): the package
 #: resolves its CAS 26570-73-0 to the mixture of the three monomers (LBXDJRWWKSGUOY-UHFFFAOYSA-N);
 #: checked against PubChem Substance records (PUG REST, 2026-12-24).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+#: phosphorus-pentasulfide-1 (#1457) added phosphorus pentasulfide as the molecule P4S10: PubChem
+#: gives CID 14817 (P4S10, CYQAYERJWZKYML-UHFFFAOYSA-N) the trade product's CAS 1314-80-3 (PUG REST,
+#: 2026-12-24); the package resolves that CAS to the empirical P2S5 (HWVAJUNEPOKXLF-UHFFFAOYSA-N,
+#: CID 16136710) and holds P4S10 under CAS 12066-62-5 (chemicals 1.5.2).
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:
