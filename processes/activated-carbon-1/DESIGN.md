@@ -11,11 +11,25 @@ wood powder needs impregnation, washing and acid recovery. Spent-bed
 reactivation needs a contaminant inventory, desorption and makeup carbon.
 Both variants stay outside this balance, as do solvent recovery and PSA.
 
-* [EP0002275A1, PDF p. 26](https://patentimages.storage.googleapis.com/0d/d8/5e/ab573711e47519/EP0002275A1.pdf#page=26),
-  yield passage read in indexed excerpt only. The acid-treated brown coal
-  example yields 20–25% on dry coal. Here 429.99/955 = 45.0% on dry coal,
-  above that range. The assumed high fixed carbon retention, no acid wash
-  and no screening rejects favour yield. A matched hard-coal trial is needed.
+* [EP0002275A1, p. 26 and Examples 6–7](https://patentimages.storage.googleapis.com/0d/d8/5e/ab573711e47519/EP0002275A1.pdf#page=26).
+  Acid-treated brown coal yielded 20–25% on dry coal. The closest examples
+  used highly coking eastern bituminous coal with 10% coal-tar pitch binder.
+  On the dry coal/pitch mixture, Example 6 (no acid) yielded 34.0% at
+  1040 m²/g and Example 7 (dilute H₃PO₄) yielded 35% at 1000 m²/g.
+  Both surface areas exceed our 900 m²/g target.
+
+  **ASSUMED dry-coal yield of 45.0%** (429.99/955) is 10 percentage points
+  above the nearest open value. Retaining 60% of fixed carbon and assuming
+  no screening losses favour yield. The lower surface area target may
+  require less burn-off, but a binder-free non-caking coal trial is needed
+  to justify the gap.
+
+  As a sensitivity, applying 35% to dry coal alone at unchanged feed moisture
+  raises as-received coal from 2.326 to 2.992 kg/kg GAC (1/(0.955 × 0.35)).
+  Holding product carbon at 390/429.99 kg/kg and oxidising all other feed
+  carbon raises fossil CO₂ from 3.578 to 5.56 kg/kg GAC
+  ((0.80964 × coal input − product carbon) × 44/12). This isolates yield
+  at constant product composition and excludes pitch.
 * [Kabi et al., ACS Omega (2025)](https://doi.org/10.1021/acsomega.5c08670),
   Tables 1 and 4 and §3.1.1 via the issue's CC BY 4.0 reading notes only.
   Amarula shell burn-off varies with exposure. Its lab BET data cannot
