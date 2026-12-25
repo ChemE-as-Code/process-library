@@ -1,0 +1,58 @@
+# Goal and scope of the lubricants-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write`; never edit those by hand. Preliminary: the backgrounds are `missing:` here and linked
+# in the Atlas LCI build by lca/mappings.yaml; what is linked to nothing stays a gap (D-008).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary life cycle inventory of a finished mineral hydraulic oil (ISO VG 46, anti-wear) at
+  the concept stage: base oils, additives, heat, electricity and oil loss of batch blending per kg
+  of bulk oil at the plant gate, for consumers that count machine or hydraulic oil.
+functional_unit: {product: HYD46, amount: 1, unit: kg, source: "1 kg of finished oil in bulk at the plant gate, stream S14 (D-001)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Batch blending of two API Group II base oils (72:28 by mass) with 1.06 wt% of additives at 60 C in a 20 t vessel, 2 um filtration, bulk product; one dedicated train, 25 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  - {key: feed:BO150, missing: "linked in the Atlas LCI to lube-base-oils-1, medium neutral base oil (lca/mappings.yaml)", source: "flowsheet stream S1 (D-003)"}
+  - {key: feed:BO500, missing: "linked in the Atlas LCI to lube-base-oils-1, heavy neutral base oil (lca/mappings.yaml)", source: "flowsheet stream S2 (D-003)"}
+  - {key: feed:ZDDP, missing: "a gap: no library process, estimate or shared entry makes zinc dialkyldithiophosphate; connect to: its production from phosphorus pentasulfide, alcohols and zinc oxide, per kg (D-008)", source: "flowsheet stream S6 (D-003)"}
+  - {key: feed:AOX, missing: "linked in the Atlas LCI to the shared generic organic additive (lca/mappings.yaml), a screening estimate (D-008)", source: "flowsheet stream S7 (D-003)"}
+  - {key: feed:MINOR, missing: "linked in the Atlas LCI to the shared generic organic additive (lca/mappings.yaml), a screening estimate (D-008)", source: "flowsheet stream S8 (D-003)"}
+  - {key: feed:DEFOAM, missing: "a gap: no shared entry fits a siloxane; connect to: polydimethylsiloxane in a hydrocarbon carrier, per kg (D-008)", source: "flowsheet stream S9 (D-003)"}
+  - {key: feed:LPS, missing: "linked in the Atlas LCI as heat from steam (lca/mappings.yaml), per kWh of condensing heat", source: "flowsheet energy stream Q1 (D-006)"}
+  - {key: feed:POWER, missing: "linked in the Atlas LCI to medium-voltage electricity", source: "flowsheet energy streams P1 to P3 (D-006)"}
+  - {key: product:CW, missing: "linked in the Atlas LCI to the cooling water service, per kWh of heat rejected", source: "flowsheet energy stream Q2 (D-006)"}
+  - key: product:WASTE
+    treatment: {kind: recyclable, route: "waste oil collected and re-refined to base oil (D-005)"}
+    missing: "a cut-off exclusion in the Atlas LCI (lca/mappings.yaml): the re-refiner carries the recovery, no credit"
+    source: "flowsheet stream S13 (D-005)"
+consumables:
+  - id: filter-elements
+    title: Spent filter elements of F-101
+    unit: kg
+    per_year: 500
+    source: "20 g per t of oil, ASSUMED (D-005); no open figure was read"
+    missing: "a gap: filter elements (glass fibre and polymer on a steel core), per kg (D-008)"
+    disposal: {kind: waste, route: "oily filter elements to hazardous-waste incineration; the oil they hold is in product:WASTE", missing: "a gap: incineration of oily filter elements, per kg (D-008)", source: "D-005"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+emission_exclusions:
+  - {id: tank-breathing, method: storage-tank, equipment: [V-101], reason: "oil mist and vapour from the vessel and storage tanks are not estimated, not claimed zero: base oils of this grade have a very low vapour pressure at 60 C, but no value was read"}
+cutoff:
+  - {id: heat-losses, title: "Heat losses of the insulated blending vessel", unit: kWh, per_year: 16000, reason: "about 48 m2 x 1 W/(m2 K) x 40 K = 1.9 kW over 8000 h, 3 % of the heater duty; ASSUMED, not in the flowsheet", source: D-006}
+  - {id: tank-farm-heating, title: "Heating of base oil and additive storage, space heating, laboratory, compressed air", unit: kWh, per_year: 0, reason: "not modelled and not claimed zero: a real plant heats viscous stocks and pipework; a trade-press figure for whole blending operations is 95 kWh/t against 24 kWh/t here (D-007)", source: D-007}
+  - {id: packaging, title: "Drums, cans and filling lines", unit: kg, per_year: 0, reason: "outside the boundary: bulk product", source: D-001}
+  - {id: grade-change-flushing, title: "Flushing oil between grades", unit: kg, per_year: 0, reason: "none on a dedicated train; a multi-product plant has it", source: D-005}
+dataset:
+  version: 0.1.0
+  classification: {isic: "1920"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic European site, not chosen"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1071, unreviewed"
