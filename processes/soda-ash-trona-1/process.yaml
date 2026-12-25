@@ -1,0 +1,89 @@
+# Process Atlas manifest of soda-ash-trona-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: soda-ash-trona-1
+title: Dense soda ash from trona by the monohydrate process (100 t/h, concept)
+summary: >-
+  Natural soda ash from crushed trona ore: rotary calcination, dissolution, insolubles removal,
+  triple-effect evaporative crystallisation of sodium carbonate monohydrate, centrifuging and
+  steam-tube drying to dense soda ash. Concept stage, 1.60 t of ore and about 5.2 GJ of
+  fuel-equivalent energy per t, process CO2 from the trona apart from fuel CO2, preliminary LCI.
+description: |
+  Crushed trona ore (92.5 wt% trona) is calcined at 448 K in a direct gas-fired rotary kiln, where
+  the trona gives off CO2 and water and becomes crude soda ash. The ash is dissolved in weak liquor
+  to a 30 wt% sodium carbonate liquor at 363 K; a clarifier removes the insolubles, whose liquor is
+  washed out in a thickener with the plant's own condensate and make-up water. Activated carbon and
+  a filter clean the liquor. Triple-effect evaporators crystallise sodium carbonate monohydrate;
+  centrifuges separate the crystals, the mother liquor returns less a 3.3 % purge that limits the
+  organic carbon, and a steam-tube dryer drives off the crystal water to give dense soda ash.
+
+  The plant starts at the crushed ore; mining is upstream and a reported gap. The sesquicarbonate
+  process, solution mining and lake brines are not covered. All flows and duties come from an
+  independent heat and material balance (scripts/monohydrate_balance.py) on sourced and assumed
+  parameters: core has no model of the sodium carbonate liquor. See DESIGN.md for every
+  assumption and for the comparison with the Solvay process of soda-ash-1.
+families: [soda-ash, inorganic-chemicals]
+keywords: [soda ash, dense soda ash, sodium carbonate, natural soda ash, trona, monohydrate process, sodium carbonate monohydrate, calcination, evaporative crystallisation, triple effect, steam-tube dryer, Wyoming]
+facets:
+  feedstock_basis: [mineral, fossil, water]
+  product_classes: [chemicals]
+  unit_operations: [calcination, leaching, adsorption, filtration, evaporation, crystallization, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Route, ore analysis, liquor strength,
+# purge rule and dust factors from open sources; losses, solids contents and heat capacities assumed.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept BFD/PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams: 4 blocks, 11 steps). Every flow, composition, temperature and duty is a specified value
+    of an independent balance (scripts/monohydrate_balance.py, balance-output contract) on sourced
+    and ASSUMED parameters; no electrolyte model, solubility calculation or property package covers
+    the liquor and the solids, so core does not check the energy balance: the script closes it from
+    formation enthalpies (USGS Bulletin 2131) and ASSUMED constant heat capacities. The energy per t
+    is inside a producer's published range and below the older range of the LVIC-S BREF (DESIGN.md
+    D-011). Preliminary gate-to-gate LCI, one product, no allocation; the ore, tailings, purge
+    liquor, dust and filter materials are gaps. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: trona, role: feedstock, inventory_key: "feed:ORE", note: "Crushed trona ore (92.5 wt% trona) at the plant gate, 1.596 kg/kg; no library producer (gap)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water make-up, 0.456 kg/kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Calciner combustion air"}
+  outputs:
+    - {chemical: sodium-carbonate/dense, role: main-product, inventory_key: "product:SODA", note: "Dense soda ash (modelled 99.94 wt% Na2CO3) at the dryer outlet"}
+    - {chemical: trona-tailings, role: waste, inventory_key: "product:TAIL", note: "Washed insolubles as a slurry of 40 wt% solids, 0.295 kg/kg (0.118 dry); a gap (no disposal entry)"}
+    - {chemical: soda-ash-purge-liquor, role: waste, inventory_key: "product:PURGE", note: "Purge of the mother liquor (31 wt% Na2CO3) to an evaporation pond, 0.111 kg/kg; a gap (no entry)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2P", note: "Process CO2 released from the trona, 0.144 kg/kg; the fuel's CO2 is emission:CO2F, 0.098 kg/kg"}
+  utilities:
+    - {chemical: methane, role: utility, inventory_key: "feed:NG", note: "Natural gas to the ore calciner (taken as methane), 0.0358 kg/kg, 1.79 MJ/kg"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 300 kPa(a) to the first evaporator effect, 0.483 kWh/kg, counted as heat"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "HP steam 2000 kPa(a) to the steam-tube dryer, 0.219 kWh/kg, counted as heat"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.111 kWh/kg, all drives lumped (ASSUMED from sector figures, mining included)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.503 kWh/kg removed in the third effect's condenser and the condensate cooler"}
+basis:
+  capacity: "0.8 Mt/a dense soda ash, 100 t/h in 8000 h, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside an underground trona mine, not chosen
+references:
+  - {title: "US EPA (1993, reformatted 1995) AP-42 Compilation of Air Pollutant Emission Factors, section 8.12 Sodium Carbonate: process description (p. 8.12-1, 8.12-2), Table 8.12-1 (controlled particulate), Table 8.12-3 (uncontrolled calciner dust), Table 8.12-4 (CO2)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.12_sodium_carbonate.pdf"}
+  - {title: "BCS for the US Department of Energy (2002) Energy and Environmental Profile of the U.S. Mining Industry, chapter 3 Potash, Soda Ash and Borates: p. 3-13 (energy of natural and synthetic soda ash), Table 3-1 (purchased electricity and production), Tables 3-7 and 3-8 (wastes)", url: "https://www.energy.gov/sites/default/files/2013/11/f4/potash_soda_borate.pdf"}
+  - {title: "U.S. Geological Survey (2026) Mineral Commodity Summaries, Soda Ash: p. 2, footnote 5 (trona per t of soda ash)", url: "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf"}
+  - {title: "US EPA (2009) Technical Support Document for the Soda Ash Manufacturing Sector (40 CFR 98 Subpart CC): the IPCC 2006 default CO2 factors of trona and soda ash, fuels per t", url: "https://www.epa.gov/sites/production/files/2015-03/documents/subpartcc-tsd-sodaash.pdf"}
+  - {title: "Ciner Resources LP (June 2016) investor presentation: PDF p. 8 (energy of the trona and synthetic routes), p. 11 (ore-to-ash ratio)", url: "https://www.mlpassociation.org/wp-content/uploads/2016/06/Ciner-Q1-2016-IR-Presentation.pdf"}
+  - {title: "Texasgulf (1979) US Patent 4,160,812 A: ore grade, calcination temperature, 30 wt% liquor, mother liquor share, three effects, purge and organic carbon limit", url: "https://patents.google.com/patent/US4160812A/en"}
+  - {title: "FMC (1976) US Patent 3,975,499 A: typical ore analysis, calcination at 175 C, carbon-treated liquor of 50 ppm carbon, boiling point, dense ash from the monohydrate", url: "https://patents.google.com/patent/US3975499A/en"}
+  - {title: "FMC (1981) US Patent 4,299,799 A: dissolver at 85-95 C, clarification, sludge washing with make-up water, condensate reuse", url: "https://patents.google.com/patent/US4299799A/en"}
+  - {title: "US Patent 10,059,600 B2 (2018): transition of the monohydrate at about 107 C and 31.4 wt% Na2CO3, crystallizer scale", url: "https://patents.google.com/patent/US10059600B2/en"}
+  - {title: "Robie, R. A.; Hemingway, B. S. (1995) Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar. U.S. Geological Survey Bulletin 2131: enthalpies of formation", url: "https://pubs.usgs.gov/bul/2131/report.pdf"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/soda-ash-trona-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

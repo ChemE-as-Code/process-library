@@ -1,0 +1,18 @@
+# soda-ash-trona-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here (DESIGN.md D-010): natural gas by mass, make-up water, and both steam levels as heat
+# delivered (kWh). The build itself links the electricity (the shared grid entry) and the cooling
+# water (the shared cooling-tower utility). Gaps (CONTRIBUTING, "Gaps"): the ore (slug trona, no
+# library process mines it), the tailings (trona-tailings), the purge (soda-ash-purge-liquor: an
+# alkaline brine to a pond, not wastewater for biological treatment), the activated carbon and
+# filter aid with their disposal, and the soda ash dust.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas to the calciner, by mass, taken as methane (S2, D-004); its combustion CO2 is an emission of this dataset"}
+  "feed:PW": {use: water, chemical: water, source: "process water make-up to the tailings thickener, by mass (S14, D-005)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 300 kPa(a) to the first evaporator effect, counted as heat delivered (kWh), D-007"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 2000 kPa(a) to the steam-tube dryer, counted as heat delivered (kWh), D-008"}

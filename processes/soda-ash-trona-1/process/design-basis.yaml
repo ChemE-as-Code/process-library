@@ -1,0 +1,46 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Dense soda ash from crushed trona ore by the monohydrate process, issue
+# ChemE-as-Code/process-library#1530. Values marked ASSUMED are engineering choices of this concept
+# study, not client or licensor data; every decision and source (SRC-n) is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: dense soda ash (99.94 wt% Na2CO3 in the model) at the dryer outlet, before screening and storage
+  dense_soda_ash: {value: 800000, unit: t/a, provenance: assumed}      # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  design_rate: {value: 100000, unit: kg/h, provenance: assumed}        # ASSUMED (D-002): the usual crystallizer scale of SRC-9
+feeds:
+  - name: Crushed trona ore at the plant gate
+    source_of_values: "D-003: 92.5 wt% trona, the middle of the 90-95 % of US 4,160,812 A (SRC-6); NaCl and Na2SO4 from the typical analysis of US 3,975,499 A (SRC-7); the rest insolubles, ASSUMED"
+    composition: "trona 92.5, NaCl 0.09, Na2SO4 0.02, insolubles with iron oxide and organics 7.39 wt%"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+  - name: Process water make-up
+    source_of_values: "calculated by scripts/monohydrate_balance.py: closes the water balance around the 30 wt% liquor (D-005)"
+    composition: water
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
+products:
+  - name: Dense soda ash
+    purity: "modelled 99.94 wt% Na2CO3, 0.05 wt% NaCl, 0.01 wt% Na2SO4; insolubles carried through the filter and the product's moisture are not modelled (L-3)"
+    delivery: {temperature: {value: 423.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: "dryer outlet; screening, cooling, storage and loading outside the model"}
+  - name: Washed insolubles (tailings slurry, 40 wt% solids, ASSUMED)
+    note: "to the tailings pond or back into the mine (D-005)"
+  - name: Purge liquor
+    note: "3.33 % of the soda, sized by the organic carbon of the mother liquor (D-006), to an evaporation pond"
+  - name: Calciner and dryer stacks
+    note: "process CO2, combustion CO2, water vapour, air and dust after collection (D-004, D-008)"
+utilities:
+  - {name: Natural gas, use: "ore calciner, direct-fired, LHV 50.0 MJ/kg (D-004)", note: "ASSUMED fuel: SRC-2 names gas-fired calciners, SRC-4 lists coal, gas and oil at the Wyoming plants"}
+  - {name: LP steam, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, use: "first effect of the triple-effect crystallizers (D-007)", note: "ASSUMED level; bought as heat, the boiler outside the plant"}
+  - {name: HP steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, use: "steam-tube dryer (D-008)", note: "ASSUMED level"}
+  - {name: Electric power, use: "all drives lumped, 111 kWh per t of product (D-008)", note: "ASSUMED from the sector census figures in SRC-2, Table 3-1, mining included"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "surface condenser of the third effect, condensate trim cooler (D-005, D-007)", note: ASSUMED}
+site:
+  location: ASSUMED generic site beside an underground trona mine; the Wyoming plants are the model for the ore and the route
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: the monohydrate process on dry-mined ore (D-001). The sesquicarbonate process, solution mining and lake brines are not covered."
+  - "The plant starts at the crushed ore; mining, hoisting and crushing are upstream and a reported gap of the inventory (D-010)."
+  - "Evaporator arrangement: triple effect at 373, 348 and 323 K, parallel feed, steam-driven (SRC-3 and SRC-6 name triple effects; the parallel feed is ASSUMED); mechanical vapour recompression is the recorded alternative (D-007)."
+  - "Air ratio, off-gas temperature, heat losses, solids contents of the underflow, tailings and cake, and heat capacities are ASSUMED (D-004 to D-008)."
+  - "All flows are concept estimates; no accuracy is demonstrated."

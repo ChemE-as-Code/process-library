@@ -1,0 +1,62 @@
+# Equipment list. Schema: `cheme schema equipment`.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet). Flows
+# and duties are in the flowsheet's streams (scripts/monohydrate_balance.py), all ASSUMED; trains,
+# spares, sizes, design conditions and materials come at basic engineering.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Kiln
+    EquipmentDescription: Rotary ore calciner, direct gas-fired
+    note: 'S1, S2, S3 and the returned dust S6 -> S4 and S5; ore calcined at 448 K (D-004). ASSUMED.'
+  - id: eq_f101
+    TagName: F-101
+    type: ElectrostaticPrecipitator
+    EquipmentDescription: Cyclones and electrostatic precipitator of the calciner gas
+    note: 'S5 -> S7, dust S6 returned to R-101 (D-004). ASSUMED.'
+  - id: eq_r201
+    TagName: R-201
+    type: Tank
+    EquipmentDescription: Dissolver, agitated
+    note: '363 K, liquor of 30 wt% Na2CO3 (D-005). ASSUMED.'
+  - id: eq_t201
+    TagName: T-201
+    type: Thickener
+    EquipmentDescription: Clarifier
+    note: 'Underflow of 35 wt% solids (D-005). ASSUMED.'
+  - id: eq_t202
+    TagName: T-202
+    type: Thickener
+    EquipmentDescription: Tailings wash thickener
+    note: 'One ideal wash stage with condensate and make-up water, tailings of 40 wt% solids (D-005). ASSUMED.'
+  - id: eq_a201
+    TagName: A-201
+    type: Adsorber
+    EquipmentDescription: Activated carbon treatment and polishing filter
+    note: 'Organics to 50 ppm carbon in the liquor (D-006). ASSUMED.'
+  - id: eq_e202
+    TagName: E-202
+    type: PlateHeatExchanger
+    EquipmentDescription: Condensate trim cooler
+    note: 'Duty Q3: surplus heat of the dissolving section to cooling water (D-005). ASSUMED.'
+  - id: eq_x301
+    TagName: X-301
+    type: Crystallizer
+    EquipmentDescription: Triple-effect evaporative crystallizers with surface condenser and vacuum system
+    note: '373, 348 and 323 K, parallel feed; steam Q1, condenser Q2; the lumped plant electricity P1 is counted here (D-007, D-008). ASSUMED.'
+  - id: eq_s301
+    TagName: S-301
+    type: Centrifuge
+    EquipmentDescription: Monohydrate centrifuges
+    note: 'Cake with 5 wt% liquor (D-006). ASSUMED.'
+  - id: eq_v301
+    TagName: V-301
+    type: Tank
+    EquipmentDescription: Mother liquor tank
+    note: 'Purge S21 set by the organic carbon (D-006). ASSUMED.'
+  - id: eq_dr401
+    TagName: DR-401
+    type: Dryer
+    EquipmentDescription: Rotary steam-tube dryer with dust collection
+    note: 'Monohydrate to dense soda ash at 423 K, steam Q4 (D-008). ASSUMED.'

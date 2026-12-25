@@ -209,6 +209,7 @@ NO_REGISTRY_IDENTITY = {
     "utility-brine-minus-15/consumable:lube-oil": "a mineral or synthetic ammonia compressor oil of no fixed composition",
     "utility-brine-minus-30/consumable:lube-oil": "a mineral or synthetic ammonia compressor oil of no fixed composition",
     "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
+    "soda-ash-trona-1/consumable:carbon-filter-aid": "activated carbon and filter aid as one sum, which the source does not split, not one substance",
 }
 
 

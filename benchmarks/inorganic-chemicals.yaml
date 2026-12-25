@@ -59,6 +59,12 @@
 # gas (not from Table 4.9); its steam from its own boiler balance. Its NOx (10.5 kg/t) and dust
 # (0.3 kg/t) are Table 4.9 midpoints and its electricity (430 kWh/t) is Table 4.10's value, so
 # they are not bound: the check would only repeat the transcription.
+# Soda ash from trona (soda-ash-trona-1, #1530): the energy is bound to the older range of the LVIC-S
+# BREF, which the dataset misses, with the reason; the producer's newer range, which it meets, is
+# recorded beside it. The BREF itself was not read for this entry (its site was not available): the
+# range is the one lci/open/inorganics-gases-fertilisers.yaml cites. The insolubles follow from the
+# dataset's ore grade, which is not from the DOE profile. The process CO2 (0.138 kg/kg Na2CO3, the
+# IPCC factor) is stoichiometry, not a range of plants, so it is not a KPI.
 schema: cheme-as-code/benchmarks/v1
 family: inorganic-chemicals
 
@@ -627,6 +633,62 @@ kpis:
     title: Electricity per kg of phosphorus pentoxide powder
     unit: kWh/kg
     no_open_reference: "No open source with a plant's electricity use per kg of phosphorus pentoxide found (searched 2026-12-24: Google Patents US 4,219,533 A, US 4,379,131 A, US 4,525,329 A and US 4,603,039 A read, which give the pressure of the air but no power; US EPA AP-42 section 8.9; web search for consumption per tonne, in English and Chinese). The dataset's value is the calculated power of its air compressor (ASSUMED 600 kPa(a) and efficiencies) and acid pump."
+  trona-soda-ash-energy:
+    title: Total energy per t of soda ash from trona (fuel, steam as fuel, electricity)
+    unit: GJ/t
+    description: >-
+      Fuel of the ore calciner (LHV), steam heat divided by a boiler efficiency, and electricity at
+      3.6 MJ per kWh.
+    references:
+      - id: lvic-s-miyata-1983-natural
+        range: [6.1, 7.7]
+        basis: unallocated
+        conditions: {technology: "refining of North American sodium minerals (trona, nahcolite)", region: North America, year: 1983}
+        source:
+          citation: "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), citing Takuji Miyata (1983)"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Table 2.1, as cited in lci/open/inorganics-gases-fertilisers.yaml (soda-ash-natural-trona-calcination); not read for this entry"
+          kind: bref
+        note: "Whether electricity is counted as primary energy and whether mining is included is not known from the citation."
+      - id: ciner-2016-trona
+        range: [4.65, 6.98]
+        basis: unallocated
+        conditions: {technology: "soda ash from trona", region: Wyoming, year: 2016}
+        source:
+          citation: "Ciner Resources LP (June 2016) investor presentation, first quarter 2016"
+          url: https://www.mlpassociation.org/wp-content/uploads/2016/06/Ciner-Q1-2016-IR-Presentation.pdf
+          locator: "PDF p. 8: 4 to 6 MMBtu per ton, converted by us as short tons (1.05506 GJ/MMBtu, 0.90718 t)"
+          kind: manufacturer
+          accessed: "2026-12-25"
+  trona-ore-per-soda-ash:
+    title: Trona ore per kg of soda ash
+    unit: kg/kg
+    references:
+      - id: ciner-2016-ore-to-ash
+        range: [1.52, 1.80]
+        basis: unallocated
+        conditions: {technology: "dry-mined trona, monohydrate process, soda recovered from the purge ponds in the later years", region: Wyoming, year: 2016}
+        source:
+          citation: "Ciner Resources LP (June 2016) investor presentation, first quarter 2016"
+          url: https://www.mlpassociation.org/wp-content/uploads/2016/06/Ciner-Q1-2016-IR-Presentation.pdf
+          locator: "PDF p. 11: ore-to-ash ratio over the years shown, highest 1.80, lowest 1.52"
+          kind: manufacturer
+          accessed: "2026-12-25"
+        note: "The USGS gives about 1.8 t of trona per t (Mineral Commodity Summaries 2026, Soda Ash, p. 2, footnote 5)."
+  trona-insolubles-per-soda-ash:
+    title: Insolubles of the ore (dry) per kg of soda ash from trona
+    unit: kg/kg
+    references:
+      - id: doe-2002-ore-insolubles
+        range: [0.110, 0.150]
+        basis: unallocated
+        conditions: {technology: "monohydrate process on Wyoming trona", region: US, year: 2002}
+        source:
+          citation: "BCS for the US Department of Energy (2002) Energy and Environmental Profile of the U.S. Mining Industry, chapter 3 Potash, Soda Ash and Borates"
+          url: https://www.energy.gov/sites/default/files/2013/11/f4/potash_soda_borate.pdf
+          locator: "Tables 3-7 and 3-8, p. 3-18 and 3-19: 110 to 150 kg per t of product"
+          kind: government
+          accessed: "2026-12-25"
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -808,3 +870,25 @@ datasets:
     kpis:
       p2o5-specific-phosphorus: {expression: feed:P4F / product:P2O5P, per: product:P2O5P, reference: us4219533-powder-yield}
       p2o5-specific-electricity: {expression: feed:POWER / product:P2O5P, per: product:P2O5P}
+  - process: soda-ash-trona-1
+    dataset: dense-soda-ash-from-trona-by-the-monohydrate-process-100-t-h
+    conditions: {technology: "monohydrate process on dry-mined trona ore (92.5 wt% trona), gas-fired rotary calciner, steam-driven triple-effect crystallizers, steam-tube dryer", basis: "concept balance by scripts/monohydrate_balance.py (soda-ash-trona-1 DESIGN.md D-003 to D-008)"}
+    constants:
+      methane-lhv:
+        value: 50.009
+        unit: MJ/kg
+        provenance: calculated
+        source: "formation enthalpies of USGS Bulletin 2131 (CH4 -74.8, CO2 -393.5, steam -241.8 kJ/mol), 802.3 kJ/mol over 16.043 g/mol (processes/soda-ash-trona-1/scripts/monohydrate_balance.py)"
+      tailings-insolubles:
+        value: 0.4
+        unit: kg/kg
+        provenance: assumed
+        source: "solids of the washed tailings, ASSUMED (soda-ash-trona-1 DESIGN.md D-005)"
+    kpis:
+      trona-soda-ash-energy:
+        expression: ( feed:NG * const:methane-lhv + ( feed:LPS + feed:HPS ) / 0.85 + feed:POWER ) / product:SODA
+        per: product:SODA
+        reference: lvic-s-miyata-1983-natural
+        out_of_range_reason: "5.2 GJ/t, 0.9 below the range and inside the producer's 4.65 to 6.98 GJ/t of 2016 (ciner-2016-trona). The range dates from 1983 or before, may count electricity as primary energy and may include mining; the concept is an ideal steady state without start-ups, blowdown, vacuum ejectors or building heat. The boiler efficiency of 0.85 is ASSUMED. Not tuned to the range: D-011 in processes/soda-ash-trona-1/DESIGN.md."
+      trona-ore-per-soda-ash: {expression: feed:ORE / product:SODA, per: product:SODA, reference: ciner-2016-ore-to-ash}
+      trona-insolubles-per-soda-ash: {expression: product:TAIL * const:tailings-insolubles / product:SODA, per: product:SODA, reference: doe-2002-ore-insolubles}

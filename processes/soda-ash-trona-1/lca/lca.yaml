@@ -1,0 +1,113 @@
+# Goal and scope of the soda-ash-trona-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant per
+# kg of dense soda ash, from the flowsheet's design case. The backgrounds are left unmapped
+# (`missing:` with the activity each should connect to), except where lca/mappings.yaml or the
+# shared lci/mappings.yaml links an entry in the Atlas build: a gap, never zero, and no values from
+# licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of dense soda ash made from mined trona ore by the
+  monohydrate process, at the concept stage: which ore, fuel, steam, electricity, water, wastes and
+  emissions the plant exchanges per kg of product, as the foreground for a cradle-to-gate study and
+  as the natural soda ash of the library's soda ash markets.
+functional_unit: {product: SODA, amount: 1, unit: kg, source: "1 kg of dense soda ash (99.94 wt% Na2CO3 in the model), stream S22, at the dryer outlet (D-002, D-008)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as other entries do.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Monohydrate process on dry-mined trona: crushed ore (92.5 wt% trona) calcined at 448 K in a direct gas-fired rotary kiln, dissolved to a 30 wt% liquor at 363 K, insolubles settled and washed, liquor treated with activated carbon and filtered, sodium carbonate monohydrate crystallised in steam-driven triple-effect evaporators, centrifuged and dehydrated in a steam-tube dryer to dense soda ash; 100 t/h (AP-42 section 8.12, US 4,160,812 A, US 3,975,499 A)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: none
+  source: "D-010: one product; the tailings and the purge liquor are wastes (no recovery of soda from the purge ponds is credited)"
+flows:
+  # raw materials and fuel
+  - key: feed:ORE
+    missing: "not mapped (D-010): no library process mines trona and no open inventory of trona mining was read. Connect to: trona ore, underground mechanised mining (room-and-pillar or longwall), hoisted and crushed, at the plant gate, per kg, with the methane the mine vents"
+    source: "flowsheet stream S1: 1.596 kg/kg, set by the soda balance (D-003)"
+  - key: feed:NG
+    missing: "linked to the shared natural-gas entry by mass (lca/mappings.yaml): the supply only, since the combustion is in this inventory's stack gas"
+    source: "flowsheet stream S2: the fuel that closes the calciner's enthalpy balance, 35.8 g/kg, 1.79 MJ/kg (LHV) (D-004)"
+  - {key: feed:AIR, free: true, source: "combustion air S3: a resource taken from nature without burden; its nitrogen and excess oxygen leave in the stack gas"}
+  - key: feed:PW
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water make-up"
+    source: "flowsheet stream S14: closes the water balance (D-005)"
+  # utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam from the site's boilers, per kWh of condensing heat"
+    source: "flowsheet energy stream Q1: the first effect (D-007)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: HP steam from the site's boilers, per kWh of condensing heat"
+    source: "flowsheet energy stream Q4: the steam-tube dryer (D-008)"
+  - key: feed:POWER
+    missing: "not mapped in this folder (D-010; the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy stream P1: 111 kWh per t (ASSUMED from the sector figures of the DOE mining profile, Table 3-1, mining included), D-008"
+  - key: product:CW
+    missing: "heat rejected to a recirculating cooling-water system, per kWh; a gap here, the Atlas build links the shared cooling-tower utility (processes/utility-cooling-tower) by the slug cooling-water (D-010)"
+    source: "flowsheet energy streams Q2 and Q3 (D-005, D-007)"
+  # wastes
+  - key: product:TAIL
+    treatment: {kind: waste, route: "washed insolubles as a slurry of 40 wt% solids to a tailings pond, or back into the mine"}
+    missing: "not mapped (D-010; slug trona-tailings, no entry, a gap in the Atlas build too): disposal of trona insolubles (shale, dolomite, quartz) with a dilute soda liquor, per kg of slurry"
+    source: "flowsheet stream S13 (D-005)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "purge liquor (31 wt% Na2CO3 with chloride, sulfate and organics) to an evaporation pond"}
+    missing: "not mapped (D-010; slug soda-ash-purge-liquor, no entry, a gap in the Atlas build too): evaporation pond for an alkaline brine, per kg"
+    source: "flowsheet stream S21 (D-006)"
+  # stacks
+  - {key: product:STACK, emission: true, source: "calciner stack gas S7 and dryer vent S23 after dust collection (D-004, D-008)"}
+  - key: emission:CO2P
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "process CO2 released from the trona (reaction CAL): geogenic bicarbonate carbon, counted as fossil, 0.1437 kg/kg (D-004)"
+  - key: emission:CO2F
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "combustion CO2 of the calciner's natural gas (reaction COMB), 0.0981 kg/kg (D-004)"
+  - {key: emission:H2O, free: true, source: "water vapour of the calciner and dryer stacks"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air"}
+  - key: emission:NA2CO3
+    missing: "elementary flow to name later: particulate matter (soda ash dust, size not known) to air, high stack; no dust entry of the shared mappings fits it"
+    source: "dust after collection, 0.12 kg/t from the calciner and 0.25 kg/t from the dryer (AP-42 Table 8.12-1, total particulate) (D-004, D-008)"
+consumables:
+  - id: carbon-filter-aid
+    title: Activated carbon and filter aid of the liquor treatment
+    unit: kg
+    per_year: 1000000
+    missing: "not mapped (D-010): the source gives one sum for activated carbon, filter aid and similar wastes, and no split; connect to: activated carbon and diatomaceous earth or perlite once the split is known"
+    source: "1.25 kg per t of product, the middle of the 0.5 to 2 kg/t of spent filter aid and carbon in the DOE mining profile (SRC-2, Tables 3-7 and 3-8), x 800,000 t/a (D-006); ASSUMED that what is discarded equals what is bought"
+    disposal: {kind: waste, route: "landfill or tailings pond", missing: "not mapped (D-010): disposal of spent activated carbon and filter aid", source: "the same mass, spent (D-006)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+emission_exclusions:
+  - id: calciner-trace-pollutants
+    method: combustion
+    equipment: [R-101]
+    reason: "NOx, CO, SO2 and organic compounds of the calciner (combustion products and the ore's own organics, about 0.3 wt% of the ore) are not estimated, not claimed negligible: AP-42 section 8.12 states that the data were insufficient for factors of CO, NOx and SO2 (D-004, L-4)"
+    source: "DESIGN.md D-004"
+  - id: ponds-and-tanks
+    method: storage-tank
+    equipment: [R-201, V-301]
+    reason: "The tanks hold aqueous soda liquors without volatile components in the model; their steam plumes and the ponds' emissions are not estimated (D-010)"
+    source: "DESIGN.md D-010"
+  - id: handling-dust
+    method: non-routine
+    reason: "Dust from ore handling, product screening, storage and loading is outside the boundary (crushed ore at the gate, product at the dryer outlet); AP-42 Table 8.12-1 has factors for them (D-010)"
+    source: "DESIGN.md D-010"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside an underground trona mine, country not chosen (GLO); ore and route after the Wyoming plants; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1530, unreviewed"
