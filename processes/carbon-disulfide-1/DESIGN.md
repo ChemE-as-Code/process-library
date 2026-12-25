@@ -86,7 +86,7 @@ space and service reservations only. Verify siting by fire and dispersion studie
 
 Per kg delivered, S1 is 0.21304 kg methane and S2 is 1.68619 kg fresh sulfur
 before Claus return. Including internal recycle gives 1.87355 kg furnace sulfur.
-S7 contains 0.895 kg H₂S plus 0.00213 kg methane and 0.00100 kg CS₂.
+S7 contains 0.8961 kg H₂S plus 0.00213 kg methane and 0.00100 kg CS₂.
 Under [system model section 3](../../docs/system-model.md), this residue
 passes burden-free to external Claus recovery. No return link or displacement
 credit is made. Incoming sulfur links independently by S8 content. The Atlas
