@@ -26,6 +26,9 @@ curves used.
 - [US4722797A](https://patents.google.com/patent/US4722797A/en), description
   discussing Fig. 2 and claim 8, read in part. Residual capacity affects the
   salt needed to regenerate. The fixed dose here simplifies that operation.
+  Its salt efficiency of at least 2,850 grains of hardness per lb of salt
+  corresponds to at most about 123 g NaCl/eq (453.6 g divided by
+  2,850 × 0.0648 g CaCO₃ / 50.045 g per eq), consistent with our 121 g/eq.
 - [Penn State Extension, Water Softening](https://extension.psu.edu/water-softening),
   indexed excerpts on exhaustion and timed regeneration only. Full page
   inaccessible. Qualitative support for sodium exchange only. The suggested
@@ -89,8 +92,11 @@ Per kg of delivered water the foreground requires 1.050 kg site water,
 0.720 g salt and 0.125 Wh electricity. The combined drain is 50.69 g/kg.
 The local assessment leaves backgrounds open. The Atlas can match salt and
 electricity by registry key. Raw water is a river withdrawal including naturally dissolved salts.
-The Atlas wastewater mass proxy covers generic treatment only. Chloride fate
-and site-specific waste handling remain gaps.
+For screening, assume S10 reaches fresh surface water without salt removal.
+The inventory releases H2O, NaCl, CaCl2 and MgCl2 separately. Atlas counts
+each salt as dissolved solids by mass. This preserves the chloride load
+without double counting the drain as generic wastewater. Collection and
+site-specific treatment burdens remain outside this estimate.
 The drain carries 3.5 mol/h chloride from the 500 kg/h wash supply plus
 7,200 / 58.44 mol/h from salt. At 35.45 g/mol this gives 4.492 kg/h Cl⁻,
 or 0.449 g per kg delivered. The 89.8 kg per switch is intermittent.
@@ -100,7 +106,8 @@ Send washes to a segregated sump for utility-wwtp acceptance review. Carry
 all drain chloride through any biological treatment to final disposal unless
 a separate removal step is demonstrated. Salinity, shock loads and permits
 need review. Resin replacement and spent resin solid waste are unquantified
-gaps pending service life and wet density. Cartridge disposal is also open.
+gaps pending service life and wet density. The zero annual quantity flags
+missing data for both replacement and disposal. Cartridge disposal is also open.
 Check chloride corrosion, pressure isolation, brine containment and salt dust
 before equipment selection. Next work is verification of dose, leakage,
 wash hydraulics and disposal with site and supplier evidence.

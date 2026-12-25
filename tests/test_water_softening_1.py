@@ -26,6 +26,14 @@ def test_sodium_cycle():
             mass(raw, component) + mass(salt, component), rel=1e-5
         )
 
+        emission = flows[f"emission:{component}"]
+        assert emission["type"] == "emission"
+        assert emission["link"]["elementary"]["compartment"] == "water"
+        assert emission["amount"] == pytest.approx(mass(drain, component), rel=1e-5)
+
+    for key in ("consumable:softening-resin", "disposal:consumable.softening-resin"):
+        assert flows[key]["link"]["missing"]
+
     def exchanged(component, mw):
         return (mass(raw, component) * 20 / 21 - mass(product, component)) * 1000 / mw
 

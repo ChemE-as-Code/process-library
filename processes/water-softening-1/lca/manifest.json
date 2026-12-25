@@ -8,11 +8,11 @@
     "process.yaml": "sha256:0f35be94c32b7bc40db46680709fd677992c51b53852886e799b4de5dac79a04",
     "process/materials.yaml": "sha256:7e0a1f2cd0a349e294c1c1745145c6f999ad1331e471d9e452599b8df45e1b24",
     "process/flowsheet.yaml": "sha256:0735d5bc316bd78db257fef9c2cea5976e6fb6b83f448ed3f8bdb4d8dfa27b73",
-    "lca/lca.yaml": "sha256:f39aff8eba52e436d4caa558111c052c19554ad83c0aa97f3d50d4f090c95acb",
+    "lca/lca.yaml": "sha256:031a3103ba103ec3dd4a18bc19d5bd50ac4e9741b489d96c3978f989554d7ff8",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
   },
   "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
-  "mapping": "sha256:1a415b8dad712f7305e2a950003f1ec755066dd5088672b4fc355b355a1cbd44",
+  "mapping": "sha256:4c499e880b4d23445b37adecaf7ad4170c4d23802c13da6ab7b2ee5919b77383",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -42,7 +42,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 3,
+    "gaps": 4,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -51,34 +51,40 @@
       "feed:SALT": "gap",
       "feed:POWER": "gap",
       "product:SOFT": "none",
-      "product:WW": "gap",
+      "product:WW": "none",
+      "emission:CaCl2": "none",
+      "emission:H2O": "none",
+      "emission:MgCl2": "none",
+      "emission:NaCl": "none",
       "resource:CaCl2": "none",
       "resource:H2O": "none",
       "resource:MgCl2": "none",
-      "resource:NaCl": "none"
+      "resource:NaCl": "none",
+      "consumable:softening-resin": "gap",
+      "disposal:consumable.softening-resin": "gap"
     }
   },
   "water": {
     "basis": "1 h of operation",
     "unit": "m3",
     "withdrawal": 10.4960561,
-    "returned": 0.0,
+    "returned": 0.499812541,
     "evaporated": 0.0,
-    "consumption": 10.4960561
+    "consumption": 9.996243554
   },
   "data_quality": {
     "TeR": 3.0,
     "GeR": 3.0,
     "TiR": 1.0,
     "dqr": 2.3333,
-    "P": 3.75,
+    "P": 3.5556,
     "C": 4.0,
-    "dqr_pef": 2.6875,
+    "dqr_pef": 2.6389,
     "primary_share": 0.0,
     "weighted": false,
     "basis": "unit process (unweighted)",
     "weakest": "TeR",
-    "exchanges": 4
+    "exchanges": 9
   },
   "balance": {
     "dataset": "sodium-cycle-water-softening",
@@ -87,10 +93,13 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "closed",
-      "lci-carbon-origin": "closed"
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
     },
-    "problems": [],
+    "problems": [
+      "element balance not assessable: no composition for consumable:softening-resin (no composition), disposal:consumable.softening-resin (no composition)",
+      "carbon balance not assessable: no composition for consumable:softening-resin (no composition), disposal:consumable.softening-resin (no composition)"
+    ],
     "mass": {
       "unit": "kg",
       "in": 10507.2,
@@ -103,48 +112,51 @@
     "elements": {
       "Ca": {
         "in": 0.841653168,
-        "out": 0.841654236,
-        "residual": -1.069e-06,
+        "out": 0.841654195,
+        "residual": -1.027e-06,
         "relative": -1e-06,
         "closed": true
       },
       "Cl": {
         "in": 6.973197398,
-        "out": 6.973189984,
-        "residual": 7.413e-06,
+        "out": 6.973189697,
+        "residual": 7.701e-06,
         "relative": 1e-06,
         "closed": true
       },
       "H": {
         "in": 1174.579466,
         "out": 1174.575999,
-        "residual": 0.0034676,
+        "residual": 0.003467608,
         "relative": 3e-06,
         "closed": true
       },
       "Mg": {
         "in": 0.255215903,
-        "out": 0.255216575,
-        "residual": -6.72e-07,
-        "relative": -3e-06,
+        "out": 0.255216536,
+        "residual": -6.33e-07,
+        "relative": -2e-06,
         "closed": true
       },
       "Na": {
         "in": 3.073838532,
-        "out": 3.073831227,
-        "residual": 7.304e-06,
+        "out": 3.073831161,
+        "residual": 7.371e-06,
         "relative": 2e-06,
         "closed": true
       },
       "O": {
         "in": 9321.476629,
         "out": 9321.44911,
-        "residual": 0.027518916,
+        "residual": 0.027518981,
         "relative": 3e-06,
         "closed": true
       }
     },
-    "no_composition": {},
+    "no_composition": {
+      "consumable:softening-resin": "no composition",
+      "disposal:consumable.softening-resin": "no composition"
+    },
     "carbon": {
       "unit": "kg C",
       "inputs": {
@@ -174,10 +186,16 @@
     },
     "excluded": {
       "feed:POWER": "energy: in the energy closure",
-      "feed:RAW": "counted by its emission:* or resource:* exchanges"
+      "feed:RAW": "counted by its emission:* or resource:* exchanges",
+      "product:WW": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
       "emission-excluded:brine": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:drain-traces": {
         "direction": "output",
         "amount": null,
         "unit": "kg"
