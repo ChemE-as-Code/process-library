@@ -1,4 +1,219 @@
-# Instrument list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
-# Schema: `cheme schema instruments`; the fields: skill lists-sync.
+# Instrument list. Schema: `cheme schema instruments`.
+# Concept stage, before any P&ID (DESIGN.md D-013): the control, analysis and trip functions that
+# the flowsheet's specifications, its operating point, the product limits and the hazards of D-010
+# ask for, grouped by section. Not a complete list: local gauges, relief devices, the drives' own
+# instruments and the hot-oil, cooling-water and nitrogen systems follow with the P&IDs. No sheet is
+# named because none exists. "TRIP candidate" is a proposal for the HAZOP, not an accepted
+# safeguard: no limit, voting or SIL is set, and control/cause-effect.yaml stays empty. Values are
+# the model's operating points (process/flowsheet.yaml), ASSUMED there, not instrument settings.
 schema: pac/instrument-list/0.1
-instruments: []
+instruments:
+  # ---- Feeds, rubber grinding and dissolving (T-101, X-101, D-101)
+  - id: in_li_101
+    tag: LI-101
+    service: 'Styrene feed tank T-101 level'
+  - id: in_tia_102
+    tag: TIA-102
+    service: 'Styrene feed tank T-101 temperature, high alarm'
+    note: 'Kept below about 298 K against polymerisation in storage.'
+  - id: in_wqic_103
+    tag: WQIC-103
+    service: 'Rubber charged per dissolver batch (RC-104)'
+    note: 'Sets the rubber content; the flowsheet''s spec `rubber`, 7 wt% in the pellets (D-002).'
+  - id: in_fqic_104
+    tag: FQIC-104
+    service: 'Fresh styrene charged per batch (SM-101)'
+    note: 'The spec `rate` (D-002).'
+  - id: in_fqic_105
+    tag: FQIC-105
+    service: 'Recycled monomer charged per batch (RM-102)'
+  - id: in_fqic_106
+    tag: FQIC-106
+    service: 'Mineral oil charged per batch (MO-105)'
+    note: 'The spec `oil`, 2 wt% in the pellets (D-003).'
+  - id: in_wqic_107
+    tag: WQIC-107
+    service: 'Antioxidant charged per batch'
+    note: 'The spec `antioxidant`, 0.3 wt% in the pellets (D-003).'
+  - id: in_tia_108
+    tag: TIA-108
+    service: 'Dissolver and feed tank temperature, high alarm (D-101)'
+    note: '308 K (D-004); about 40 t of styrene with rubber in each tank, so temperature and time are limited (D-010).'
+  - id: in_lia_109
+    tag: LIA-109
+    service: 'Dissolver and feed tank levels (D-101)'
+    note: 'One function per tank on the P&ID; decides the change-over of the batches.'
+  - id: in_sia_110
+    tag: SIA-110
+    service: 'Dissolver and feed tank agitators running (D-101)'
+  - id: in_pic_111
+    tag: PIC-111
+    service: 'Nitrogen blanket pressure of the dissolvers (D-101)'
+  - id: in_aia_112
+    tag: AIA-112
+    service: 'Oxygen in the dissolver blanket (D-101)'
+    note: 'Two opposite limits: the inhibitor needs oxygen, the blanket keeps the vapour space from burning (D-010); the window is open.'
+  - id: in_pdia_113
+    tag: PDIA-113
+    service: 'Conveying-air cyclone and filter of the grinder, differential pressure (X-101)'
+    note: 'Rubber dust as a dust-explosion case (D-010).'
+  # ---- Prepolymeriser (R-101)
+  - id: in_fic_121
+    tag: FIC-121
+    service: 'Rubber solution to R-101 (PS-107)'
+    note: 'Sets the residence time and with it the throughput; 10 369 kg/h.'
+  - id: in_ai_122
+    tag: AI-122
+    service: 'Ethylbenzene in the rubber solution (PS-107)'
+    note: 'The spec `purge`, 7 wt% (D-004); resets FIC-155.'
+  - id: in_tic_123
+    tag: TIC-123
+    service: 'R-101 temperature'
+    note: '400 K, on the coolant of the coils and jacket (D-005).'
+  - id: in_lic_124
+    tag: LIC-124
+    service: 'R-101 level'
+    note: 'Holds the residence time, on the transfer to the towers (PS-108).'
+  - id: in_pic_125
+    tag: PIC-125
+    service: 'R-101 pressure'
+    note: 'Atmospheric, above the bubble pressure of 63 kPa (D-005).'
+  - id: in_sic_126
+    tag: SIC-126
+    service: 'R-101 agitator speed'
+    note: 'Shear in the phase inversion sets the rubber particle size, which is not modelled (L-1); no set point is proposed.'
+  - id: in_ji_127
+    tag: JI-127
+    service: 'R-101 agitator power'
+    note: 'Follows the viscosity and so the conversion.'
+  - id: in_ai_128
+    tag: AI-128
+    service: 'Solids in the prepolymer solution (PS-108)'
+    note: '34 wt% of polymer and rubber: the conversion of 0.34 (D-005). Rubber particle size by laboratory sample.'
+  - id: in_tz_129
+    tag: TZ-129
+    service: 'R-101 temperature high-high'
+    note: 'TRIP candidate: stops the feed (PS-107) and injects inhibitor (D-010). Measurement independent of TIC-123.'
+  - id: in_fz_130
+    tag: FZ-130
+    service: 'R-101 coolant flow low'
+    note: 'TRIP candidate: loss of cooling, action as TZ-129 (D-010).'
+  - id: in_sz_131
+    tag: SZ-131
+    service: 'R-101 agitator stopped'
+    note: 'TRIP candidate: loss of agitation, action as TZ-129 (D-010).'
+  # ---- Postpolymerisation towers (R-102)
+  - id: in_tic_132
+    tag: TIC-132
+    service: 'First tower temperature (R-102)'
+    note: 'On the heat-transfer oil of its tubes; the profile between 400 and 433 K is open.'
+  - id: in_tic_133
+    tag: TIC-133
+    service: 'Second tower temperature (R-102)'
+  - id: in_tic_134
+    tag: TIC-134
+    service: 'Third tower temperature (R-102)'
+    note: '433 K at the outlet (D-005).'
+  - id: in_pic_135
+    tag: PIC-135
+    service: 'Tower outlet pressure (PS-109)'
+    note: '400 kPa(a), keeps the towers liquid-full above the bubble pressure of 157 kPa (D-005).'
+  - id: in_ai_136
+    tag: AI-136
+    service: 'Solids in the polymer solution (PS-109)'
+    note: '71 wt% of polymer and rubber: the conversion of 0.64 (D-005).'
+  - id: in_tz_137
+    tag: TZ-137
+    service: 'Tower temperature high-high (R-102)'
+    note: 'TRIP candidate: stops the feed and injects inhibitor (D-010); one per tower on the P&ID.'
+  - id: in_fz_138
+    tag: FZ-138
+    service: 'Tower heat-transfer oil flow low (R-102)'
+    note: 'TRIP candidate: loss of cooling (D-010).'
+  # ---- Devolatilisation and monomer recovery (E-101, V-101, V-102, K-101, E-103, V-103, T-201)
+  - id: in_tic_141
+    tag: TIC-141
+    service: 'Melt temperature behind E-101'
+    note: '503 K, on the hot oil (D-007); an upper limit protects the rubber.'
+  - id: in_pic_142
+    tag: PIC-142
+    service: 'First-stage vacuum (V-101)'
+    note: '4 kPa(a) (D-007).'
+  - id: in_lic_143
+    tag: LIC-143
+    service: 'V-101 melt level'
+    note: 'On the melt to V-102 (PM-112).'
+  - id: in_pic_144
+    tag: PIC-144
+    service: 'Second-stage vacuum (V-102)'
+    note: '1 kPa(a), on K-101 (D-007); sets the residual monomer.'
+  - id: in_lic_145
+    tag: LIC-145
+    service: 'V-102 melt level'
+    note: 'On the speed of P-201; the hold-up also sets the crosslinking time, which is not modelled (L-1).'
+  - id: in_ti_146
+    tag: TI-146
+    service: 'V-102 melt temperature'
+    note: '503 K (D-007).'
+  - id: in_tic_147
+    tag: TIC-147
+    service: 'Condensate temperature behind E-103 (RM-122)'
+    note: '313 K, on the cooling water (D-008).'
+  - id: in_lic_148
+    tag: LIC-148
+    service: 'Condensate receiver V-103 level'
+    note: 'On the condensate to T-201 (RM-124).'
+  - id: in_aia_149
+    tag: AIA-149
+    service: 'Oxygen in the vacuum vent (VG-123)'
+    note: 'Air leaking into a hot vacuum system with styrene; high alarm.'
+  - id: in_lia_151
+    tag: LIA-151
+    service: 'Recycle tank T-201 level'
+  - id: in_tia_152
+    tag: TIA-152
+    service: 'Recycle tank T-201 temperature, high alarm'
+    note: 'Inhibited styrene, kept cool.'
+  - id: in_pic_153
+    tag: PIC-153
+    service: 'Recycle tank T-201 nitrogen blanket pressure'
+  - id: in_fic_155
+    tag: FIC-155
+    service: 'Recycle purge (RM-125)'
+    note: '1.25 % of the condensate, 36 kg/h (D-004); set point from AI-122.'
+  # ---- Finishing (P-201, X-301)
+  - id: in_sic_161
+    tag: SIC-161
+    service: 'Melt gear pump P-201 speed'
+    note: 'Set by LIC-145.'
+  - id: in_pia_162
+    tag: PIA-162
+    service: 'Melt pressure at the die plate (PM-116)'
+    note: 'About 15 MPa (D-009).'
+  - id: in_pz_163
+    tag: PZ-163
+    service: 'P-201 discharge pressure high-high'
+    note: 'TRIP candidate: stops P-201 against a frozen or blocked die plate.'
+  - id: in_tic_164
+    tag: TIC-164
+    service: 'Pelletiser water loop temperature (X-301)'
+    note: '323 K, on the cooling water (D-009).'
+  - id: in_fia_165
+    tag: FIA-165
+    service: 'Pelletiser water loop flow, low alarm (X-301)'
+  - id: in_fic_166
+    tag: FIC-166
+    service: 'Process water make-up (PW-117)'
+    note: '0.519 kg per kg of pellets (D-009); the loop''s overflow leaves as WW-120.'
+  - id: in_tia_167
+    tag: TIA-167
+    service: 'Pellet temperature behind the dryer (PP-118)'
+    note: '323 K (D-009).'
+  - id: in_wqi_168
+    tag: WQI-168
+    service: 'Pellets to the silos (PP-118)'
+    note: '7.5 t/h (D-002); the check on the spec `rate`.'
+  - id: in_ai_169
+    tag: AI-169
+    service: 'Residual styrene and ethylbenzene in the pellets'
+    note: 'Laboratory sample; 568 ppm in the model (D-007).'

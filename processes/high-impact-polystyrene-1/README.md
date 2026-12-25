@@ -40,11 +40,13 @@ Headline numbers and their caveats:
 | `process/materials.yaml`, `reactions.yaml`, `flowsheet.yaml` | components, the polymerisation, blocks, steps, streams, the tear and the five design specifications: the source of the generated BFD and PFD (`process/*.xml`) |
 | `scripts/hips_balance.py` | the independent balance, the rubber solution's temperature, the duties of E-101, E-103 and the pelletiser, and the checks DESIGN.md quotes |
 | `equipment/equipment-list.yaml` | the items the PFD links to, with ASSUMED sizes |
+| `piping/line-list.yaml`, `control/instrument-list.yaml` | lists at concept: the PFD's lines with a first-pass DN, and the control, analysis and proposed trip functions (D-013) |
+| `scripts/line_sizes.py` | the line list's DN, calculated from the flowsheet and compared with the list (D-013) |
 | `lca/` | the preliminary gate-to-gate LCI (`lca.yaml`, `mappings.yaml`; the rest written by `cheme assess lca --write`) |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 
-The line and instrument lists, control files, layout and safety folders are the empty scaffold of
-`cheme init`: nothing is designed there yet.
+The other control files (loops, sequences, trips, philosophy), the layout and safety folders are
+the empty scaffold of `cheme init`: nothing is designed there yet.
 
 ## Working here
 
@@ -55,6 +57,7 @@ skills in `.claude/skills/` are not in git: run `cheme skills update` once after
 cheme validate                    # after every change
 cheme process propagate --fill    # the specs, the recycle, the reactors and their duties
 cheme run scripts/hips_balance.py # the independent balance and the heats core does not give
+cheme run scripts/line_sizes.py   # the line list's DN against the flowsheet
 cheme process build               # BFD and PFD from process/*.yaml
 cheme assess lca --write          # the preliminary LCI
 ```

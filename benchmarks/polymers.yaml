@@ -1,4 +1,4 @@
-# Benchmarks of polymers: PET, general-purpose and high-impact polystyrene (GPPS, HIPS), suspension PVC, batch polyamide 66, continuous polyamide 6 and interfacial polycarbonate. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6 and interfacial polycarbonate. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
@@ -31,10 +31,6 @@
 #   recovered concentrate returned; nothing is fitted to the BREF's range, and it falls 0.3 %
 #   below the range's lower end (out_of_range_reason). The PA6 energy is the flowsheet's process
 #   duties with an ASSUMED evaporator economy and ASSUMED powers, independent of the range.
-# - The HIPS styrene (high-impact-polystyrene-1) is not independent: the product's rubber, oil and
-#   additives are set from the BREF's own table (Table 13.7), so the styrene left to supply follows
-#   from it; only the losses are the flowsheet's. Its rubber, oil, process water and nitrogen are
-#   the BREF's figures by construction and so are not bound. The HIPS energy is independent.
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
 # 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
 # for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
@@ -331,6 +327,11 @@ kpis:
       (2026-12-13). 40 CFR 63 subpart U sets control requirements for the elastomer group but no
       figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
       (polybutadiene-1 DESIGN.md D-011).
+  # HIPS (high-impact-polystyrene-1), how independent these are: the styrene is not, because the
+  # product's rubber, oil and additives are set from the BREF's own table (Table 13.7) and the
+  # styrene left to supply follows from it; only the losses are the flowsheet's. The rubber, oil,
+  # process water and nitrogen are the BREF's figures by construction and so are not bound. The
+  # energy is independent.
   hips-specific-styrene:
     title: Styrene per t of high-impact polystyrene
     unit: t/t

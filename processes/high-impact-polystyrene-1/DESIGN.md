@@ -4,7 +4,7 @@ One entry per decision: what was decided, why, what was rejected, and what it as
 High-impact polystyrene (HIPS) by continuous bulk polymerisation of styrene with dissolved
 polybutadiene, issue ChemE-as-Code/process-library#1515, coverage rank 219. Concept stage: design
 basis, balanced BFD/PFD with the feeds, the purge and the recycle solved by design
-specifications, an independent balance script, an equipment list, a hand screening of the
+specifications, an independent balance script, equipment, line and instrument lists, a hand screening of the
 reactors' runaway and a preliminary gate-to-gate LCI. No P&IDs, layout, HAZOP, TEA or datasheets.
 The decisions were made by an AI agent (Claude Opus 5.6) under the maintainer's brief and are
 unreviewed. Values marked ASSUMED are choices of this study, not licensor or plant data.
@@ -208,6 +208,25 @@ dissolvers, reactors and tanks, dust. Hazardous waste (SRC-1: 0.5 kg/t) is not i
   the BREF does not say how it adds fuel and power. The difference is not resolved here.
 - Water and nitrogen are the BREF's by construction. Wastewater 0.519 t against 0.8: cleaning and
   other sources are not in this concept.
+
+## D-013 Line and instrument lists at concept (2026-12-25)
+Decision: both lists are filled as far as a flowsheet without P&IDs carries them, as the plan of
+#1515 asks.
+- piping/line-list.yaml: 21 lines, one for each material stream that runs in a pipe between two items
+  or to the battery limit, with service and ends; 18 of them with a first-pass DN. Four streams have no
+  line (S3 bales, S6 dosed solid, S10 inside E-101 and V-101, S19 scrap); three lines have no DN
+  (S4, S18, S23), because the conveying and leak air that sets it is not modelled.
+  scripts/line_sizes.py calculates the DN and fails when the list or its stream coverage differs.
+- control/instrument-list.yaml: 53 functions, those that the five specifications, the operating
+  point, the product limits and D-010's findings ask for.
+Assumptions (velocities, all ASSUMED): vapour under vacuum 40 m/s with ideal-gas density; monomer
+and water 1.5 m/s pumped and 0.6 m/s by gravity; mineral oil 0.5 m/s; polymer solutions 0.3, 0.2
+and 0.1 m/s from the dissolvers to E-101; melt 0.05 m/s, 0.1 m/s behind the gear pump. The polymer
+lines' sizes are indicative: a pressure-drop calculation needs the viscosity (L-2).
+Left to the P&IDs, because nothing in the design fixes them yet: utility lines, the pumps the
+equipment list does not hold (feed, transfer, condensate, recycle), pressure classes, materials,
+insulation and tracing; local instruments, relief devices, loops and set points; trips, which the
+instrument list only proposes for the HAZOP (control/cause-effect.yaml stays empty).
 
 ## Balance method
 

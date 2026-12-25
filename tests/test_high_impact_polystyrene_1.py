@@ -165,6 +165,30 @@ def test_balance_script_solves_the_same_plant(streams, kg):
     assert round(module.q5_duty(s, duty), 1) == _duty(streams, "Q5")
 
 
+def test_line_and_instrument_lists_follow_the_flowsheet(capsys):
+    lines = _load("piping/line-list.yaml")["lines"]
+    instruments = _load("control/instrument-list.yaml")["instruments"]
+    numbers, tags = [x["LineNumber"] for x in lines], [x["tag"] for x in instruments]
+    assert len(set(numbers)) == len(numbers) and len(set(tags)) == len(tags)
+    equipment = {e["id"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    ends = equipment | {x["id"] for x in lines} | {"battery_limit"}
+    for line in lines:
+        assert {line["from"], line["to"]} <= ends, line["LineNumber"]
+        assert line["LineNumber"].split("-")[1] == str(100 + int(re.match(r"S(\d+) ", line["note"])[1]))
+    design = _text("DESIGN.md")
+    sized = sum("NominalDiameterRepresentation" in x for x in lines)
+    assert f"{len(lines)} lines, one for each" in design and f"{sized} of them with a first-pass DN" in design
+    assert f"control/instrument-list.yaml: {len(tags)} functions" in design
+    for item in instruments:  # the lines and functions a service or note names exist
+        text = f"{item['service']} {item.get('note', '')}"
+        assert set(re.findall(r"\b(?:SM|RM|RC|MO|PS|PM|MV|VG|PW|WW|PP)-1\d\d\b", text)) <= set(numbers), item["tag"]
+        assert set(re.findall(r"\b[A-Z]{2,4}-1[2-6]\d\b", text)) <= set(numbers) | set(tags), item["tag"]
+    spec = importlib.util.spec_from_file_location("hips_line_sizes", PROCESS / "scripts" / "line_sizes.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.main() == 0, capsys.readouterr().out
+
+
 def test_limits_are_stated_and_no_property_is_claimed():
     design = _text("DESIGN.md")
     assert "grafting, gel content, rubber particle size and phase inversion are not modelled" in design
