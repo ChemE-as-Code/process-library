@@ -33,7 +33,7 @@ The engineering tests (pytest marker ``engineering``) regenerate whole processes
 full check, when a process they name changed, or when a module carrying the marker, or any
 other file under ``tests/`` that is not a test module (``conftest.py``, fixtures), changed.
 
-The plants come slowest first, and each plant of ``SLOW`` is checked in three parallel parts
+The plants come slowest first, and as many plants of ``SLOW`` as the 256-job limit allows run in three parallel parts
 (``validate``, ``lca``, ``gates``) instead of one job: on a full check the matrix waits for
 free runners, and the slowest plant, started last in alphabetical order, set the run's length
 (ADR 0046).
@@ -128,7 +128,7 @@ MARKER = re.compile(r"^[ \t]*(?:@|\w+[ \t]*=[ \t]*\[?[ \t]*)pytest\.mark\.engine
 
 #: Minutes of each plant's validate job on the runner, when one takes more than 5 (validate run
 #: 48573425515, core 067587f, 2026-12-10: validate, LCA check, gates): these start first and
-#: run in three parallel parts. Add a plant here when its job grows past 5 minutes.
+#: run in three parallel parts when space permits. Add a plant here when its job grows past 5 minutes.
 SLOW = {
     "tert-butyldimethylsilyl-chloride-1": 28,
     "oxalyl-chloride-1": 18,
@@ -200,11 +200,14 @@ def _engineering_test_input(library: Path, path: str) -> bool:
 
 
 def validate_matrix(plants: list[str]) -> list[dict[str, str]]:
-    """The validate jobs: a plant of SLOW in its three parts, every other plant in one job, in
-    the order of ``plants`` (slowest first)."""
+    """Reserve one job per plant, then parallelise the slowest checks first."""
+    spare = 256 - len(plants)
     jobs = []
     for plant in plants:
-        parts = PARTS if plant.removeprefix("processes/") in SLOW else ("all",)
+        parts = ("all",)
+        if plant.removeprefix("processes/") in SLOW and spare >= len(PARTS) - 1:
+            parts = PARTS
+            spare -= len(PARTS) - 1
         jobs += [{"plant": plant, "part": part} for part in parts]
     return jobs
 
