@@ -2,18 +2,18 @@
   "schema": "cheme/maturity-report/v1",
   "kind": "maturity-report",
   "core_version": "1.17.0",
-  "checked_at": "2026-12-24T05:24:50Z",
-  "level": "sourced",
-  "level_index": 1,
+  "checked_at": "2026-12-25T16:44:56Z",
+  "level": null,
+  "level_index": 0,
   "evaluated_through": "engineering",
-  "library_maturity": "concept",
+  "library_maturity": null,
   "levels": [
     {
       "id": "sourced",
       "title": "Sourced process description",
       "library_maturity": "concept",
-      "status": "pass",
-      "reached": true,
+      "status": "fail",
+      "reached": false,
       "requirements": [
         {
           "id": "sourced.flowsheet",
@@ -45,15 +45,18 @@
         {
           "id": "sourced.boundary",
           "title": "feeds and products declared; feed flows and compositions given with a source",
-          "status": "pass",
+          "status": "fail",
           "required": true,
           "rule": "cheme.maturity-sourced-boundary",
           "file": "process/flowsheet.yaml",
-          "line": null,
-          "detail": "",
-          "hint": "",
+          "line": 456,
+          "detail": "not given with a source: S38 flow (design), S38 composition (design)",
+          "hint": "give the feed flows and compositions with provenance given and a source",
           "evidence": {
-            "feed_values_unsourced": []
+            "feed_values_unsourced": [
+              "S38 flow (design)",
+              "S38 composition (design)"
+            ]
           }
         }
       ]
@@ -232,8 +235,8 @@
                   "node": "CLT",
                   "kind": "block",
                   "status": "ok",
-                  "in_kg_h": 16565.37,
-                  "out_kg_h": 16565.36,
+                  "in_kg_h": 16560.6,
+                  "out_kg_h": 16560.59,
                   "missing": [],
                   "failing": [],
                   "streams_in": [
@@ -625,8 +628,8 @@
                   "node": "C502",
                   "kind": "step",
                   "status": "ok",
-                  "in_kg_h": 12912.68,
-                  "out_kg_h": 12912.68,
+                  "in_kg_h": 12907.91,
+                  "out_kg_h": 12907.91,
                   "missing": [],
                   "failing": [],
                   "streams_in": [
@@ -1887,7 +1890,7 @@
       "Construction, transport and end of life are outside the preliminary LCI (D-013)"
     ],
     "assumed_values": {
-      "process/flowsheet.yaml": 178,
+      "process/flowsheet.yaml": 176,
       "process/simulation.yaml": 0,
       "process/reactions.yaml": 0
     },
@@ -1905,6 +1908,12 @@
     }
   },
   "unresolved": [
+    {
+      "requirement": "sourced.boundary",
+      "status": "fail",
+      "file": "process/flowsheet.yaml",
+      "detail": "not given with a source: S38 flow (design), S38 composition (design)"
+    },
     {
       "requirement": "balanced.model-basis",
       "status": "fail",
@@ -2085,7 +2094,7 @@
         "file": "process/BFD.xml",
         "exists": true,
         "generated": true,
-        "fingerprint": "sha256:1d86ef48d2b5ac61420c7ed478a37db683b10cdf6e7a9e8920d376e27161e4a8"
+        "fingerprint": "sha256:f44b11dc53aee8a38e8af6b91cae11f552d6908f1a2652228a2668546a6f3807"
       },
       {
         "id": "PFD",
@@ -2093,7 +2102,7 @@
         "file": "process/PFD.xml",
         "exists": true,
         "generated": true,
-        "fingerprint": "sha256:a2d10d3185107fae9a4cdfc4aaf8e695d591b07431279837de2e96788e3c5c28"
+        "fingerprint": "sha256:2b5e61ca17085bb8368a74b8d11809aa331666d7a09d9bcaf99ee83a6007349b"
       }
     ],
     "files": {
@@ -2180,29 +2189,38 @@
   },
   "manifest": {
     "file": "process.yaml",
-    "supported_maturity": "concept",
+    "supported_maturity": null,
     "claimed_maturity": "concept",
     "review_status": "unreviewed",
-    "claim_exceeds_evidence": false
+    "claim_exceeds_evidence": true
   },
   "source": {
-    "commit": "1e11375e87a20d329a33f1d561bcd94529a742db",
+    "commit": "9714bb247feea982a4f9fd426b3a9cd5692c037d",
     "dirty": [
+      "equipment/equipment-list.yaml",
       "process.yaml",
       "process/flowsheet.yaml"
     ],
     "fingerprints": {
-      "equipment/equipment-list.yaml": "sha256:75b226a06c9e6131439abddfa9f47b970b037cbb28146939a1a7d9522fe9bcfb",
+      "equipment/equipment-list.yaml": "sha256:e15520f5aabd6e67b5b3d99d370c2b287ea38dde8d4868138ccc6451c7c339cb",
       "plant.yaml": "sha256:767c21190992a84bd075445ea9b4cecb2aebcd1db94003c61bd00dcd2037ab0b",
-      "process.yaml": "sha256:cf1a826e472ee84d4344256a218a36bf0c759256cb2f646b07ab430873ccc710",
+      "process.yaml": "sha256:2e0b01b95cdba8dd5e948ba739bd59fc5755c7e1718c98f620143c64b3ffae84",
       "process/design-basis.yaml": "sha256:a89c3b3f0799655b48db6ad913764c7f79754bf817401749576a0b0cb8741d2e",
-      "process/flowsheet.yaml": "sha256:9cbafebe90e3d8b677e0108a3248eeea81f1f6743e3068c7ae0cf47321de6cd4",
+      "process/flowsheet.yaml": "sha256:b3d7124721d9b1c27e18591d3977b9b3e5850995301249197d49acabf0fa6891",
       "process/materials.yaml": "sha256:5a8aab8ae40812bfe0d4020aff35f096cc06e7417daf97d25d231d7a5627801a",
       "process/reactions.yaml": "sha256:14ba4a5cd555c2722c06940c3ee9c38835a990268f533546cd929d0c8607ce63",
       "process/simulation.yaml": "sha256:017935a43814143fe6992d25f3ff1da3923f86fa23a204d5f6a0c9bd52773c44"
     }
   },
   "findings": [
+    {
+      "file": "process/flowsheet.yaml",
+      "line": 456,
+      "level": "error",
+      "rule": "cheme.maturity-sourced-boundary",
+      "message": "fail: feeds and products declared; feed flows and compositions given with a source (not given with a source: S38 flow (design), S38 composition (design))",
+      "hint": "give the feed flows and compositions with provenance given and a source"
+    },
     {
       "file": "process/flowsheet.yaml",
       "line": 195,
@@ -2330,6 +2348,14 @@
       "rule": "cheme.maturity-engineering-consistency",
       "message": "unsupported: datasheet duties and sizes cross-checked against the current simulation (not cross-checked by this command)",
       "hint": "see docs/framework/maturity.md, requirement engineering.consistency"
+    },
+    {
+      "file": "process.yaml",
+      "line": 34,
+      "level": "warning",
+      "rule": "cheme.maturity-claim-exceeds",
+      "message": "design maturity concept claimed; the calculation maturity the evidence reaches supports no design maturity",
+      "hint": "lower the claim, or add the evidence the failing requirements name"
     }
   ]
 }

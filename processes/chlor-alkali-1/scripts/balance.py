@@ -303,8 +303,8 @@ def main():
     t_h = CL2_PRODUCT * 3.6  # t Cl2 per hour
     # drying: water absorbed by the acid
     water_abs = g["cooled"]["H2O"]
-    acid = water_abs * W_H2SO4_SPENT / (W_H2SO4_FEED - W_H2SO4_SPENT)  # kg/s H2SO4 (100 %)
-    acid_feed = {"H2SO4": acid, "H2O": acid * (1 - W_H2SO4_FEED) / W_H2SO4_FEED}
+    acid_total = water_abs * W_H2SO4_SPENT / (W_H2SO4_FEED - W_H2SO4_SPENT)  # kg/s of feed solution
+    acid_feed = {"H2SO4": acid_total * W_H2SO4_FEED, "H2O": acid_total * (1 - W_H2SO4_FEED)}
     spent = add(acid_feed, {"H2O": water_abs})
     dry = {k: v for k, v in g["cooled"].items() if k != "H2O"}
     # caustic
@@ -460,7 +460,7 @@ def main():
     hcl = b["hcl_ix"]["HCl"] + b["hcl_feed"]["HCl"] + g["hcl_dcl"]["HCl"]
     print(f"HCl {per_t(hcl) * 1000:.2f} kg/t; Na2CO3 {per_t(b['carb']['Na2CO3']) * 1000:.2f}; "
           f"Na2SO3 {per_t(g['sulfite']['Na2SO3']) * 1000:.3f}; NaOH internal {per_t(naoh_int) * 1000:.2f}; "
-          f"H2SO4 {per_t(acid) * 1000:.2f} kg/t")
+          f"H2SO4 {per_t(acid_feed['H2SO4']) * 1000:.2f} kg/t")
     print(f"purge fraction {b['purge'] and total(b['purge']) / total(g['dechl']):.5f}, purge {per_t(total(b['purge'])):.4f} t/t, "
           f"sludge {per_t(total(b['sludge'])) * 1000:.2f} kg/t, CO2 {per_t(b['vent']['CO2']) * 1000:.3f} kg/t")
     print(f"water make-up {per_t(b['water']['H2O']):.4f} t/t, DMW {per_t(c['dmw']['H2O'] + b['rinse']['H2O']):.4f} t/t, "
