@@ -112,6 +112,11 @@
 # US 5 254 711 A (nitrile) and US 8 884 063 B2 (diamine), so these are not bound. US 5 235 089 A
 # and US 8 877 976 B2 give the yields of one stage each, not a plant's use per kg of diamine. The
 # stoichiometric floors (0.812 kg isophorone and 0.159 kg HCN per kg) are limits, not ranges.
+#
+# Phthalonitrile (phthalonitrile-1, #1506): the dataset takes its reactor slate from
+# EP 0 222 249 B1, Example 1, so that patent is not bound. The o-xylene KPI is bound to the yields
+# of US 3,637,797 (same company, an earlier catalyst; the dataset takes only its oxygen ratio and
+# product grade from it). No open plant figure for the ammonia make-up.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -528,6 +533,25 @@ kpis:
     title: Steam (heat delivered) per kg of N-methyldiethanolamine
     unit: kWh/kg
     no_open_reference: "No open source with a plant's steam use per kg of MDEA found (searched 2026-12-24: the patents above). They give column temperatures and pressures, not duties."
+  phthalonitrile-specific-o-xylene:
+    title: o-Xylene consumption per kg of phthalonitrile (pure)
+    unit: kg/kg
+    references:
+      - id: us3637797-ammoxidation-yields
+        range: [1.006, 1.054]
+        basis: unallocated
+        note: "Converted from the patent's molar yields of phthalonitrile on o-xylene, 78.6 to 82.4 %: 106.165 / 128.131 / yield kg/kg. Bench runs once through, and a pilot reactor (Example 8, 82.4 %) with the o-tolunitrile returned; oxygen and an ammonia gas loop, not the dataset's air. A reactor and work-up yield, not a plant's yearly net use."
+        conditions: {technology: "fluid-bed ammoxidation of o-xylene over vanadium-antimony oxide on alumina, 460 to 475 C, 60 mm bench and 700 mm pilot reactors", year: 1972}
+        source:
+          citation: "US 3,637,797 A, Production of aromatic nitriles by ammoxidation in a fluidised bed (BASF AG, 1972)"
+          url: https://patents.google.com/patent/US3637797A/en
+          locator: "Example 1, the o-xylene runs of the table of examples, Example 8"
+          kind: other
+          accessed: "2026-12-24"
+  phthalonitrile-specific-ammonia:
+    title: Ammonia consumption (make-up) per kg of phthalonitrile (pure)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of phthalonitrile found (searched 2026-12-24: Google Patents EP 0 222 249 B1, US 3,637,797 A, US 4,287,162 A, US 5,747,411 A and US 4,062,885 A read; they give the reactor feed ratio, 8 to 28 mol per mol o-xylene, or the recovery scheme, not the make-up; the Ullmann article is licensed and was not read). The stoichiometric floor is 2 x 17.031 / 128.131 = 0.2658 kg/kg, a limit, not a range of plants."
 
 datasets:
   - process: caprolactam-1
@@ -722,3 +746,13 @@ datasets:
       mdea-specific-ethylene-oxide: {expression: feed:EOF / product:MDEAP, per: product:MDEAP, reference: ru1783771-distilled-yield}
       mdea-specific-methylamine: {expression: feed:MMAF / product:MDEAP, per: product:MDEAP}
       mdea-specific-steam: {expression: (feed:MPS + feed:HPS) / product:MDEAP, per: product:MDEAP}
+  - process: phthalonitrile-1
+    dataset: phthalonitrile-o-xylene-ammoxidation-1250-kg-h
+    conditions: {technology: "fluid-bed ammoxidation of o-xylene with ammonia and air (1/25.8/5.0 mol O2) over V-Sb oxide on alumina at 743 K, aqueous quench, drum filter, dryer, phosphate ammonia recovery, o-tolunitrile returned", basis: "concept balance, the reactor slate of EP 0 222 249 B1 Example 1, side reactions and separator splits ASSUMED (DESIGN.md D-004 to D-008); 98.3 wt% phthalonitrile in the product"}
+    kpis:
+      phthalonitrile-specific-o-xylene:
+        expression: feed:OXF / (0.983 * product:PNP)
+        per: product:PNP
+        reference: us3637797-ammoxidation-yields
+        out_of_range_reason: "Another, later catalyst: the dataset's 0.979 kg/kg (84.6 mol%) follows EP 0 222 249 B1 Example 1, 79.6 mol% per pass and 84.8 mol% with the o-tolunitrile returned, above the 78.6 to 82.4 mol% of US 3,637,797; a laboratory slate scaled to a plant, so it may be optimistic (processes/phthalonitrile-1/DESIGN.md D-004)."
+      phthalonitrile-specific-ammonia: {expression: feed:AMMF / (0.983 * product:PNP), per: product:PNP}
