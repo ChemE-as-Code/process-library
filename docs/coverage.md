@@ -332,6 +332,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 221 | `paraformaldehyde` | Paraformaldehyde flakes | oxygenates | n/a, to be sourced | low | - | - | 2 | paraformaldehyde-1 (T2) |
 | 222 | `toluene-disproportionation` | Toluene disproportionation to benzene and mixed xylenes | aromatics | n/a, to be sourced | low | - | p-xylene | 2 | toluene-disproportionation-1 (T2) |
 | 223 | `1-butene` | 1-Butene for polyethylene | olefins | n/a, to be sourced | low | - | polyethylene | 2 | 1-butene-1 (T2) |
+| 224 | `chlorine-from-hcl` | Chlorine from by-product hydrogen chloride (catalytic oxidation) | chlor-alkali | n/a, to be sourced | low | catalytic-oxidation, hydrochloric-acid-electrolysis | mdi-tdi | 2 | chlorine-from-hcl-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
