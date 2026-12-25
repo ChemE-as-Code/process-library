@@ -36,7 +36,8 @@ other file under ``tests/`` that is not a test module (``conftest.py``, fixtures
 The plants come slowest first, and each plant of ``SLOW`` is checked in three parallel parts
 (``validate``, ``lca``, ``gates``) instead of one job: on a full check the matrix waits for
 free runners, and the slowest plant, started last in alphabetical order, set the run's length
-(ADR 0046).
+(ADR 0046). When the splits would take the matrix over GitHub's 256 jobs, only the slowest plants
+that fit are split; the others run every step in one job.
 
 Reads the changed paths, one per line, from ``--changed`` (``-`` for stdin) and writes
 ``full``, ``plants`` (JSON list of plant folders), ``matrix`` (JSON list of the validate jobs,
@@ -141,6 +142,8 @@ SLOW = {
 }
 #: The parts of a slow plant's check (validate.yml runs each step in the part named here).
 PARTS = ("validate", "lca", "gates")
+#: GitHub expands at most this many jobs from one matrix.
+MAX_JOBS = 256
 
 
 def engineering_processes(library: Path) -> set[str]:
@@ -201,10 +204,14 @@ def _engineering_test_input(library: Path, path: str) -> bool:
 
 def validate_matrix(plants: list[str]) -> list[dict[str, str]]:
     """The validate jobs: a plant of SLOW in its three parts, every other plant in one job, in
-    the order of ``plants`` (slowest first)."""
+    the order of ``plants`` (slowest first). Only as many plants are split as MAX_JOBS leaves room
+    for, the first ones; no plant or step is left out."""
     jobs = []
+    splits = max(0, MAX_JOBS - len(plants)) // (len(PARTS) - 1)
     for plant in plants:
-        parts = PARTS if plant.removeprefix("processes/") in SLOW else ("all",)
+        split = splits > 0 and plant.removeprefix("processes/") in SLOW
+        splits -= split
+        parts = PARTS if split else ("all",)
         jobs += [{"plant": plant, "part": part} for part in parts]
     return jobs
 
