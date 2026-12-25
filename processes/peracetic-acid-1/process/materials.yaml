@@ -1,0 +1,33 @@
+# Components and templates of peracetic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 abridged standard atomic weights,
+# as the library's chemicals registry; identities from PubChem and the chemicals package 1.5.2.
+# Every liquid is a reactive peroxide solution with sulfuric acid in it: no property package of the
+# toolchain covers it (`cheme process methods`), so no stream property is calculated and the
+# energies come from scripts/balance.py (DESIGN.md D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: PAA, name: Peracetic acid, formula: C2H4O3, cas: 79-21-0, inchikey: KFSLWBXXFJQRDL-UHFFFAOYSA-N, molar_mass: 76.051}
+  - {id: H2O2, name: Hydrogen peroxide, formula: H2O2, cas: 7722-84-1, inchikey: MHAJPDPJQMAIIY-UHFFFAOYSA-N, molar_mass: 34.014}
+  - {id: HAC, name: Acetic acid, formula: C2H4O2, cas: 64-19-7, inchikey: QTBSBXVTEAMEQO-UHFFFAOYSA-N, molar_mass: 60.052}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N, molar_mass: 18.015}
+  - {id: H2SO4, name: Sulfuric acid (dissolved catalyst), formula: H2SO4, cas: 7664-93-9, inchikey: QAOWNCQODCNURD-UHFFFAOYSA-N, molar_mass: 98.072}
+  - {id: HEDP, name: "1-Hydroxyethane-1,1-diphosphonic acid (HEDP, stabiliser)", formula: C2H8O7P2, cas: 2809-21-4, inchikey: DBVJJBKOTRCVKF-UHFFFAOYSA-N, molar_mass: 206.027}
+  - {id: DPA, name: "Pyridine-2,6-dicarboxylic acid (dipicolinic acid, stabiliser)", formula: C7H5NO4, cas: 499-83-2, inchikey: WJJMNDUMQPNECX-UHFFFAOYSA-N, molar_mass: 167.120}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N, molar_mass: 31.998, normal_boiling_point: 90.19}
+templates:
+  - {id: peroxide, title: "Hydrogen peroxide 50 wt%", components: [H2O2, H2O]}
+  - {id: acetic, title: "Glacial acetic acid", components: [HAC]}
+  - {id: acid, title: "Sulfuric acid 98.5 wt%", components: [H2SO4, H2O]}
+  - {id: water, title: "Demineralised water", components: [H2O]}
+  - {id: hedp, title: "HEDP, counted as the pure acid", components: [HEDP]}
+  - {id: dpa, title: "Dipicolinic acid", components: [DPA]}
+  - {id: stabwater, title: "Stabilised dilution water", components: [H2O, HEDP, DPA]}
+  - {id: charge, title: "Mixed charge before reaction", components: [H2O2, H2O, HAC, H2SO4, HEDP, DPA]}
+  - {id: aged, title: "Aged solution with the oxygen evolved", components: [PAA, H2O2, HAC, H2O, H2SO4, HEDP, DPA, O2]}
+  - {id: solution, title: "Peracetic acid, 15 % equilibrium grade", components: [PAA, H2O2, HAC, H2O, H2SO4, HEDP, DPA]}
+  - {id: oxygen, title: "Oxygen vent", components: [O2]}
+# Nothing is calculated with a property method (see above).
+property_method:
+  adapter: thermo
+  status: placeholder
