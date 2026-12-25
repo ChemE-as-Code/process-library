@@ -10,7 +10,8 @@
 # - the heat the oxidiser rejects to cooling water (Q1) is core's conversion-step duty; every other
 #   duty, and the temperatures S2, S4, S5, S11 and S12, come from scripts/balance.py (library ADR
 #   0027).
-# The cobalt catalyst (80 ppm) is not a component; it leaves with the tar (D-007).
+# The cobalt catalyst (80 ppm) is not a component: it leaves with the tar, but S18 is the tar's
+# organics only and lca/lca.yaml counts the spent cobalt acetate as its own waste (D-007).
 schema: cheme/process/v1
 kind: flowsheet
 title: Benzoic acid by liquid-phase air oxidation of toluene (cobalt catalyst), 75 kt/a
@@ -58,7 +59,7 @@ feeds:
     ports: [{id: c201, direction: out, kind: energy}, {id: c202, direction: out, kind: energy}]
 products:
   - {id: BAF, title: "Benzoic acid flakes, technical grade", category: product, ports: [{id: in, direction: in}]}
-  - {id: TAR, title: "Tar with the spent cobalt, to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: TAR, title: "Tar without the spent cobalt, to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
   - {id: WW, title: "Reaction water to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
   - {id: STACK, title: "Vent after the catalytic oxidiser", category: emission, ports: [{id: in, direction: in}]}
   - id: CHW

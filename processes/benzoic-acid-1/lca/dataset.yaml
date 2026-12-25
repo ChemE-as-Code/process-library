@@ -179,28 +179,28 @@ exchanges:
       BB: C14H12O2
     source: stream table (S19)
 - key: product:TAR
-  title: Tar with the spent cobalt, to incineration
+  title: Tar without the spent cobalt, to incineration
   type: output
   amount: 581.53
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S18, 62 g/kg (D-007); the 2.4 kg/h of cobalt it carries is not a component
-      of the balance
+    source: flowsheet stream S18, 62 g/kg (D-007), without the spent cobalt acetate, which is its own
+      waste exchange (disposal:consumable.cobalt-acetate)
     missing: 'linked in the Atlas LCI to incineration at its fossil carbon (lca/mappings.yaml); connect
       to: incineration of hazardous organic waste, per kg'
   streams:
   - S18
-  source: flowsheet stream S18, 62 g/kg (D-007); the 2.4 kg/h of cobalt it carries is not a component
-    of the balance
+  source: flowsheet stream S18, 62 g/kg (D-007), without the spent cobalt acetate, which is its own waste
+    exchange (disposal:consumable.cobalt-acetate)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: incineration of the tar (high boilers with a third of benzoic acid and the spent cobalt); no
-      heat or cobalt recovery counted (D-007)
+    route: incineration of the tar's organics (high boilers with a third of benzoic acid); no heat recovery
+      counted (D-007)
   composition:
     fractions:
       BA: 0.310861596
@@ -584,6 +584,31 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
+- key: disposal:consumable.cobalt-acetate
+  title: 'Disposal: Cobalt(II) acetate tetrahydrate, oxidation catalyst used once (incineration dissolved
+    in the tar, no cobalt recovery)'
+  type: output
+  amount: 10.0
+  unit: kg
+  link:
+    source: 'all 10.0 kg/h leave with the tar, counted as the tetrahydrate fed (ASSUMED: its acetate and
+      water are not followed into other streams); added to the 581.53 kg/h of stream S18, which has no
+      cobalt component (D-007)'
+    missing: 'linked in the Atlas LCI to incineration at its fossil carbon (lca/mappings.yaml); connect
+      to: incineration of hazardous waste, per kg'
+  streams:
+  - consumable:cobalt-acetate
+  source: 'all 10.0 kg/h leave with the tar, counted as the tetrahydrate fed (ASSUMED: its acetate and
+    water are not followed into other streams); added to the 581.53 kg/h of stream S18, which has no cobalt
+    component (D-007)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: incineration dissolved in the tar, no cobalt recovery
+    hazardous: true
 - key: consumable:oxidiser-catalyst
   title: Pt/Pd monolith catalyst of the vent oxidiser R-102
   type: input
@@ -632,8 +657,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:80effc696dd93fc4dcd061705078aa69e3fb2ab5625515a639c494b6c6610979
-    lca/lca.yaml: sha256:d2aa41b15fc1aeadb3880a68c3d0868ac18539860bb9d54bbd549f417549c8df
-    process.yaml: sha256:a11ab7b3d18dd6981510a8d4485910c3b3b1bc7b352e440162cb1438f46f49a6
-    process/flowsheet.yaml: sha256:511247b151e01a813ea9d28d302dff14531c04614fa63e46347e6b513980089d
+    lca/lca.yaml: sha256:6572205723bdd48c210924189c69014491588acd8d3e511457ef3c75c61d4cfe
+    process.yaml: sha256:c6f678b4af52b2b16e7be641ac4a504a8c7a58b0b83c4cf620d454f28edcbd9f
+    process/flowsheet.yaml: sha256:ba978f244fd6ab4d61d01b1099700598f29fead7e95e0d843021bff5ff11b1af
     process/materials.yaml: sha256:d700f77e40f68d44da30f7d6a66b5619aaef7ad4948f3785b8e9c2c9939ba3c8
     process/simulation.yaml: sha256:cf9851138c31aad59bd036564554ed2e53854e243fcf8f3a9a5f5d21f727f4a1

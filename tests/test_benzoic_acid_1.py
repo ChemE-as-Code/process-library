@@ -148,6 +148,39 @@ def test_the_lci_dataset_is_the_flowsheets_and_has_one_product(streams):
     assert [o["chemical"] for o in outputs if o["role"] in ("main-product", "co-product")] == ["benzoic-acid"]
 
 
+def test_the_spent_catalyst_leaves_and_the_mass_closes_with_it(streams):
+    """D-007, D-008: the cobalt acetate is outside the flowsheet, so the LCI must let it out again."""
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
+    fed, spent = exchanges["consumable:cobalt-acetate"], exchanges["disposal:consumable.cobalt-acetate"]
+    # 80 ppm(wt) Co in the oxidiser's liquid feed, as cobalt(II) acetate tetrahydrate
+    assert fed["amount"] == pytest.approx(_flow(streams, "S5") * 80e-6 / (58.933 / 249.08), rel=0.005)
+    assert (fed["type"], spent["type"], fed["unit"], spent["unit"]) == ("input", "output", "kg", "kg")
+    assert spent["amount"] == pytest.approx(fed["amount"], rel=1e-9)
+    assert spent["treatment"]["kind"] == "waste" and "incineration" in spent["treatment"]["route"]
+    # the tar is the organics of S18 only: the catalyst is counted once
+    tar = exchanges["product:TAR"]["amount"]
+    assert tar == pytest.approx(_flow(streams, "S18"), abs=0.01)
+    # every kg exchange of the dataset, the stack by its emissions
+    kg = {k: e for k, e in exchanges.items() if e["unit"] == "kg" and k != "product:STACK"}
+    entering = sum(e["amount"] for e in kg.values() if e["type"] == "input")
+    leaving = sum(e["amount"] for e in kg.values() if e["type"] != "input")
+    assert entering == pytest.approx(leaving, abs=0.5)
+    # the tolerance is tight enough to miss the catalyst if it did not leave
+    assert abs(entering - (leaving - spent["amount"])) > 0.5
+    # DESIGN.md states both closures and what goes to the incinerator
+    flowsheet = sum(_flow(streams, s) for s in FEEDS)
+    design = _text("DESIGN.md")
+    for words, value in {
+        "28 737.5 kg/h in and out": flowsheet,
+        "28 747.5 kg/h in and out": flowsheet + fed["amount"],
+        "591.53 kg/h go to the incinerator": tar + spent["amount"],
+    }.items():
+        assert float(words.split(" kg/h")[0].replace(" ", "")) == pytest.approx(value, abs=0.06), words
+        assert words in design, words
+    links = _load("lca/mappings.yaml")["exchanges"]
+    assert links["disposal:consumable.cobalt-acetate"]["use"] == "incineration-c15"
+
+
 def test_the_lci_links():
     links = _load("lca/mappings.yaml")["exchanges"]
     assert links["feed:TOLF"]["dataset"] == {"path": "processes/btx-1/lca/dataset.yaml", "product": "product:TOLUENE"}

@@ -47,9 +47,9 @@ flows:
     source: "flowsheet energy stream Q5, the vent condenser E-102, 0.043 kWh/kg (D-005)"
   # --- wastes
   - key: product:TAR
-    treatment: {kind: waste, route: "incineration of the tar (high boilers with a third of benzoic acid and the spent cobalt); no heat or cobalt recovery counted (D-007)"}
+    treatment: {kind: waste, route: "incineration of the tar's organics (high boilers with a third of benzoic acid); no heat recovery counted (D-007)"}
     missing: "linked in the Atlas LCI to incineration at its fossil carbon (lca/mappings.yaml); connect to: incineration of hazardous organic waste, per kg"
-    source: "flowsheet stream S18, 62 g/kg (D-007); the 2.4 kg/h of cobalt it carries is not a component of the balance"
+    source: "flowsheet stream S18, 62 g/kg (D-007), without the spent cobalt acetate, which is its own waste exchange (disposal:consumable.cobalt-acetate)"
   - key: product:WW
     missing: "linked in the Atlas LCI to wastewater treatment (shared mapping, by mass); connect to: treatment of wastewater with organics (about 0.2 wt% benzoic acid), per m3"
     source: "flowsheet stream S8, the reaction water, 0.163 kg/kg (D-005)"
@@ -81,6 +81,12 @@ consumables:
     per_year: 80
     missing: "linked in the Atlas LCI to the library's cobalt acetate estimate (lca/mappings.yaml); connect to: cobalt(II) acetate tetrahydrate, per kg"
     source: "80 ppm(wt) of cobalt (US 4,339,599 A, Example I) in the oxidiser's liquid feed S5, 23.66 wt% Co in the tetrahydrate: 10.0 kg/h, 80 t/a in 8000 h (scripts/balance.py, D-007); no recovery ASSUMED"
+    disposal:
+      kind: waste
+      hazardous: true
+      route: incineration dissolved in the tar, no cobalt recovery
+      missing: "linked in the Atlas LCI to incineration at its fossil carbon (lca/mappings.yaml); connect to: incineration of hazardous waste, per kg"
+      source: "all 10.0 kg/h leave with the tar, counted as the tetrahydrate fed (ASSUMED: its acetate and water are not followed into other streams); added to the 581.53 kg/h of stream S18, which has no cobalt component (D-007)"
   - id: oxidiser-catalyst
     title: "Pt/Pd monolith catalyst of the vent oxidiser R-102"
     unit: t

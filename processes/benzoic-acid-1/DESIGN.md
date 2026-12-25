@@ -34,7 +34,8 @@ words; no table, figure or text is copied.
   stages of the columns depend on it (I-02).
 - L-3 The flakes are a liquid in the flowsheet, because a stream has no solid phase in core; the
   heat of solidification is counted in the flaker's duty.
-- L-4 The cobalt (2.4 kg/h) is not a component; it is a consumable of the LCI (D-007).
+- L-4 The cobalt acetate (10.0 kg/h, 2.4 kg/h of it cobalt) is not a component of the flowsheet. The
+  LCI counts it as a consumable and, in the same amount, as a waste (D-007).
 
 ## D-001 Route and boundary (2026-12-24)
 Decision: liquid-phase oxidation of toluene with air over a dissolved cobalt salt, without solvent
@@ -128,6 +129,10 @@ worth a comparison at the next stage (I-06).
 ## D-007 Catalyst and tar (2026-12-24)
 Decision: the cobalt is used once and leaves with the tar, 0.062 kg/kg with 31 wt% acid, which is
 incinerated. 80 ppm of cobalt are 10.0 kg/h of cobalt(II) acetate tetrahydrate, 80 t/a, 1.07 g/kg.
+Stream S18 is the tar's organics only (581.53 kg/h); the spent salt is a waste exchange of its own in
+the LCI (`disposal:consumable.cobalt-acetate`), so 591.53 kg/h go to the incinerator.
+Assumptions: the salt is counted as the tetrahydrate fed; where its acetate and water really leave is
+not followed. Its incineration is linked at level c15 (19 wt% carbon).
 Reason: SRC-8 says such residues are ordinarily incinerated. 1.9 % of the acid stays in the tar, as
 in SRC-2, to keep it liquid.
 Rejected: recovering cobalt from the tar, for which no open balance was read. This makes the cobalt
@@ -150,7 +155,10 @@ under the balance-output contract (library ADR 0027), so CI compares them with t
 script also stops when a recovery typed into the flowsheet is more than 3 % off its phase
 equilibrium. `process/simulation.yaml` only declares R-102 adiabatic.
 
-Closure: 28 737.5 kg/h in and out; carbon, hydrogen and oxygen close within 0.001 %.
+Closure of the flowsheet, without the catalyst: 28 737.5 kg/h in and out; carbon, hydrogen and
+oxygen close within 0.01 %. Closure of the plant with the catalyst, as in the LCI: 28 747.5 kg/h in
+and out, the 10.0 kg/h of cobalt acetate entering as a consumable and leaving as waste (D-007). The
+element balance leaves the salt out on both sides.
 
 | kWh per kg of acid | value | where |
 |---|---|---|
