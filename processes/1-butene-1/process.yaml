@@ -1,0 +1,33 @@
+schema: cheme-as-code/process/v1
+id: 1-butene-1
+title: 1-Butene by selective ethylene dimerisation
+summary: Homogeneous titanium catalysis converts 5 t/h of ethylene to polyethylene comonomer and a technical C6+ cut with ethylene recovery and recycle.
+families: [olefins]
+keywords: [butenes, butylene, dimerisation, comonomer]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression]
+  region: EU
+maturity: concept
+validation: {status: unreviewed, notes: "ASSUMED conversion, selectivity and splits. Product impurities require verification."}
+chemistry:
+  inputs:
+    - {chemical: titanium-alkoxide-catalyst-solution, role: feedstock, inventory_key: "consumable:ti-system", note: "ASSUMED combined catalyst solution make-up, formulation unresolved"}
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETHYLENE"}
+  outputs:
+    - {chemical: 1-butene/polymer, role: main-product, inventory_key: "product:C4", note: "Polyethylene comonomer target, 21 ppm by mass residual ethylene"}
+    - {chemical: hexene-rich-cut, role: co-product, inventory_key: "product:C6", note: "Technical C6+ represented by 1-hexene"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis: {capacity: "38 kt/a comonomer ASSUMED", operating_hours_per_year: 8000, location: Generic EU cracker site}
+references:
+  - {title: "Chauvin, Nobel lecture, slide 9", url: "https://www.nobelprize.org/uploads/2018/06/chauvin-slides.pdf"}
+  - {title: "US4101600A, dimerisation of alpha olefins", url: "https://patents.google.com/patent/US4101600A/en"}
+  - {title: "Taguchi optimisation of AlphaButol per-pass conversion", doi: 10.1155/2022/1699196}
+lca: {source: auto}
+maintainers: [{name: Artur Schweidtmann}]
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/1-butene-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

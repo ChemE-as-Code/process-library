@@ -34,6 +34,14 @@ schema: cheme-as-code/benchmarks/v1
 family: olefins
 
 kpis:
+  dimer-ethylene:
+    title: Fresh ethylene per kg of comonomer
+    unit: kg/kg
+    no_open_reference: No matching plant balance with recycle and heavy cut losses found in the patent examples read for issue 879.
+  dimer-power:
+    title: Recycle power per tonne of comonomer
+    unit: kWh/t
+    no_open_reference: No metered compressor consumption for this recovery pressure and conversion found in the sources read.
   pdh-propylene-yield:
     title: Propylene per mass of propane fed
     unit: kg/kg
@@ -340,3 +348,9 @@ datasets:
     kpis:
       ib-tba-per-isobutene: {expression: feed:TBAF / product:IBP}
       ib-tba-specific-steam: {expression: ( feed:LPS + feed:MPS ) / product:IBP, per: product:IBP}
+  - process: 1-butene-1
+    dataset: 1-butene-by-ethylene-dimerisation
+    conditions: {technology: "Titanium-catalysed ethylene dimerisation with recycle", basis: "Concept, 50% conversion per pass, gross before allocation"}
+    kpis:
+      dimer-ethylene: {expression: feed:ETHYLENE / product:C4}
+      dimer-power: {expression: feed:POWER / product:C4}
