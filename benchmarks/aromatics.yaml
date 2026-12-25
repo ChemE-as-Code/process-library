@@ -27,6 +27,14 @@ kpis:
           locator: Section 2.1.1.5, p. 10
           kind: bref
           accessed: "2026-11-01"
+  tdp-toluene:
+    title: Toluene per kg of combined benzene and mixed xylenes
+    unit: kg/kg
+    no_open_reference: "US3281483A gives reactor results without integrated fresh consumption after recycle (checked 2026-12-23)."
+  tdp-benzene-xylenes:
+    title: Benzene per kg of mixed xylenes
+    unit: kg/kg
+    no_open_reference: "US3281483A gives equilibrium and reactor yields without a range for separated products (checked 2026-12-23)."
   benzoic-acid-toluene-consumption:
     title: Toluene fed per kg of benzoic acid
     unit: kg/kg
@@ -409,6 +417,12 @@ datasets:
     kpis:
       isobutylbenzene-toluene-consumption: {expression: feed:TOLF / product:IBBP, per: product:IBBP}
       isobutylbenzene-propylene-consumption: {expression: feed:PROPF / product:IBBP, per: product:IBBP}
+  - process: toluene-disproportionation-1
+    dataset: toluene-disproportionation-to-benzene-and-mixed-xylenes
+    conditions: {technology: "Mordenite disproportionation without C9 co-feed", basis: conceptual design (scripted balance)}
+    kpis:
+      tdp-toluene: {expression: "feed:TOLF / (product:BEN + product:XYL)"}
+      tdp-benzene-xylenes: {expression: "product:BEN / product:XYL"}
   # processes/benzoic-acid-1 DESIGN.md D-004, D-008, D-009: the flowsheet-derived dataset (balance
   # script, no simulator); no open plant figure, so the three KPIs record no_open_reference.
   - process: benzoic-acid-1
