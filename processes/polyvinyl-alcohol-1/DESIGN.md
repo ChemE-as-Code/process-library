@@ -100,7 +100,7 @@ Check (`scripts/columns_check.py`): with the vapour the balance supplies, S06 at
 equilibrium stages reach 8.0 kg/h of monomer in the paste (design 15.6; seven leave 25.3). That
 vapour is only 1.045 times the least, 367 kmol/h. **A very thin margin**: a detailed design would
 use more vapour, at about 0.03 kWh of steam per kg for every 5 %. The script stops with an error if
-no converged stage count up to 40 meets the target.
+no converged stage count up to 40 meets the target. A rigorous model of the column is open (I-7).
 The sodium acetate that comes back with the recovered methanol leaves with the blowdown of the
 vaporiser E-102, to the methanol recovery. Water in the paste is 0.09 wt%, below the 1000 ppm limit
 of SRC-6 by only a tenth (I-3).
@@ -241,7 +241,7 @@ Concept-stage statement, no HAZOP.
 ## Limitations
 - L-1: no rate law, viscosity or molar mass; the grade is defined by its hydrolysis only.
 - L-2: polymer and salts do not take part in the phase equilibria; the stages of C-101 are optimistic
-  for a viscous paste.
+  for a viscous paste (I-7).
 - L-3: all splits of the centrifuges, dryer and vaporiser are specified, not predicted.
 - L-4: atmospheric pressure throughout the columns, no pressure drop.
 - L-5: no off-grade product, start-up losses or tank emissions.
@@ -255,3 +255,4 @@ Concept-stage statement, no HAZOP.
 | I-4 | open prices of polyvinyl alcohol and methyl acetate | the allocation rule |
 | I-5 | an open plant figure for steam, power and monomer | no benchmark today |
 | I-6 | a partially hydrolysed grade as a second case | what `pvc-1` buys |
+| I-7 | rigorous model of the stripper C-101: column internals and stage efficiency on the viscous paste, non-ideal vapour-liquid equilibrium of vinyl acetate and methanol with the dissolved polymer | 8 ideal stages and a vapour margin of only 1.045 decide the residual monomer and the stripping steam |

@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-25 | DESIGN.md D-005, L-2, open items | I-7 added: rigorous model of the stripper C-101 (internals, stage efficiency, non-ideal equilibrium with the dissolved polymer) | maintainer's decision of 2026-12-24, review of the pull request |
 | 2026-12-24 | scripts/columns_check.py, DESIGN.md D-005, process.yaml, equipment/equipment-list.yaml | C-101 checked with the actual flow of S06 (383 kmol/h) instead of the overhead's 398: 8 equilibrium stages instead of 7, vapour 1.045 instead of 1.08 times the least; the script fails if no converged stage count meets the residual monomer target | review of the pull request |
 | 2026-12-24 | lca/, process.yaml, README.md | preliminary cradle-to-gate LCI per kg of powder (`cheme assess lca --write`), mass allocation with methyl acetate stated as a deviation; Atlas links to vinyl-acetate-1, methanol-1, sodium-methoxide-1, acetic-acid-1 and demineralised-water-1 | D-010 |
 | 2026-12-24 | scripts/columns_check.py, DESIGN.md D-005, D-008 | stage-by-stage check of C-101, C-201, C-301 and C-302 with NRTL and, for C-301, UNIFAC; reflux of C-302 raised to 2.3 and the extraction water to 6 kg per kg of methanol, because lower values missed the specifications or sat at the minimum | D-008 |
