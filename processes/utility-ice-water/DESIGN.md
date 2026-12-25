@@ -158,3 +158,23 @@ concept entries.
 - A vendor rating of a 1 MW water-cooled ammonia screw chiller at 6/1 and 30/35 degC (COP,
   volume ratio, charge).
 - The site's ice-water network head (D-004) and leakage record (D-005).
+
+## Agent check (2026-12-25, issue #1786)
+
+Concept remains unreviewed. Independently evaluated CoolProp saturated states and
+constant-entropy discharge enthalpies, dividing ideal work by D-003 efficiency.
+
+At -2 and 37 degC, saturation pressures are 398.07 and 1429.19 kPa.
+Single stage, no intercooler. Dividing 1020.792 kW by suction vapour minus condenser
+liquid enthalpy gives 3390.35 kg/h and COP 4.414. No cycle correction.
+
+ADR 0049 explains cyanocobalamin-1 product:CHW. The 2 degC duty fits this utility,
+but only the chilled-water factor identifies it. There is no registry slug in process.yaml
+or erroneous local mapping. Keep the 1 degC proxy. An Atlas alternative would require
+registry identification of the duty.
+
+Charge, life, assembly, leakage and recovery fit SRC-3 Table 2 chiller
+ranges (HFC defaults used by analogy, ASSUMED for ammonia). Annual replacement
+100 × (0.05 + (0.005 + 0.10)/20) = 5.525 kg/a gives 0.691 g/MWh over 8000 h/a.
+At 20 kg oil per screw and half replaced annually (ASSUMED, no vendor data),
+one compressor gives 1.25 g/MWh. Both inventories agree.
