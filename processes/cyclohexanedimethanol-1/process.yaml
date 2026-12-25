@@ -1,0 +1,35 @@
+schema: cheme-as-code/process/v1
+id: cyclohexanedimethanol-1
+title: 1,4-Cyclohexanedimethanol via dimethyl terephthalate
+summary: PTA esterification with recovered methanol, sequential ring and ester hydrogenation and vacuum finishing of molten CHDM.
+description: |
+  A generic continuous train makes dimethyl terephthalate from purified terephthalic acid.
+  Hydrogenation first saturates the ring and then converts the ester groups into alcohols.
+  Methanol returns to the esterification section. A vacuum column rejects residual diesters.
+  The balance uses assumed conversions and idealised splits. Isomer control remains unresolved.
+families: [oxygenates]
+keywords: [CHDM, DMT, hydrogenation, polyester]
+maturity: concept
+validation: {status: unreviewed, notes: "Screening material balance with assumed yields, heat loads and product specification. No plant validation."}
+chemistry:
+  inputs:
+    - {chemical: terephthalic-acid, role: feedstock, inventory_key: "feed:PTA"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOH"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:HY"}
+  outputs:
+    - {chemical: cyclohexanedimethanol, role: main-product, inventory_key: "product:PROD"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: steam, role: utility, note: "feed:HP measured as delivered heat"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis:
+  capacity: "11.08 kt/a CHDM (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "EP0353990B1, p. 2, conventional CHDM composition", url: "https://patents.google.com/patent/EP0353990B1/en"}
+  - {title: "WO2005085158A1, background paragraph 0001, DMT route", url: "https://patents.google.com/patent/WO2005085158A1/en"}
+  - {title: "Alcohols, Polyhydric, Ullmann, pub2, section 2.9, pp. 273-274 (discovery only)", url: "https://doi.org/10.1002/14356007.a01_305.pub2"}
+lca: {source: auto}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/cyclohexanedimethanol-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

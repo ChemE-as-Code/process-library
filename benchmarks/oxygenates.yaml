@@ -1351,6 +1351,14 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  chdm-specific-pta:
+    title: Fresh PTA per kg of molten CHDM
+    unit: kg/kg
+    no_open_reference: "Reviewed WO2005085158A1 background and the scope of Esin et al. (2026, DOI 10.1021/acsomega.6c01699) on 2026-12-25. Neither supplied a matching integrated PTA to CHDM plant consumption in the material reviewed. The latter uses PET glycolysis."
+  chdm-specific-hydrogen:
+    title: Fresh HYDROGEN per kg of molten CHDM
+    unit: kg/kg
+    no_open_reference: "Reviewed WO2005085158A1 background and the scope of Esin et al. (2026, DOI 10.1021/acsomega.6c01699) on 2026-12-25. Neither supplied a matching integrated PTA to CHDM plant consumption in the material reviewed. The latter uses PET glycolysis."
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1827,3 +1835,13 @@ datasets:
           node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
           CC BY 4.0) gives 54 kWh/t, inside the range.
 
+  - process: cyclohexanedimethanol-1
+    dataset: chdm-via-dmt
+    conditions: {technology: "PTA esterification and sequential ring and ester reduction", basis: "ASSUMED single-pass yields and recovery per DESIGN.md D-002"}
+    kpis:
+      chdm-specific-pta:
+        expression: feed:PTA / product:PROD
+        per: product:PROD
+      chdm-specific-hydrogen:
+        expression: feed:HY / product:PROD
+        per: product:PROD

@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 182 public process folders: 182 engineering projects (a `plant.yaml` with a process
+The table lists 183 public process folders: 183 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -90,6 +90,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`copper-i-chloride-1`](processes/copper-i-chloride-1/) | Copper(I) chloride by semi-batch chlorination of copper in brine, dilution precipitation and filter-drying (300 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`cumene-1`](processes/cumene-1/) | Cumene by zeolite alkylation of benzene with propylene (272 kt/a, transalkylation, LP steam export) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, DWSIM simulation, LCI dataset) |
 | [`cyanocobalamin-1`](processes/cyanocobalamin-1/) | Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation on molasses (9.8 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`cyclohexanedimethanol-1`](processes/cyclohexanedimethanol-1/) | 1,4-Cyclohexanedimethanol via dimethyl terephthalate | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`cyclohexanone-1`](processes/cyclohexanone-1/) | Cyclohexanone by gas-phase hydrogenation of acetone-1's phenol over Pd/Al2O3 in a steam-raising multitubular reactor, hydrogen loop with purge, vacuum distillation and dehydrogenation of the cyclohexanol cut over CuO/ZnO; the feed of caprolactam-1 (89.8 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`demineralised-water-1`](processes/demineralised-water-1/) | Demineralised water by media filtration, two-stage reverse osmosis and mixed-bed ion exchange regenerated with HCl and NaOH (50 m3/h site utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`di-tert-butyl-dicarbonate-1`](processes/di-tert-butyl-dicarbonate-1/) | Di-tert-butyl dicarbonate (Boc2O) by semi-batch carbonation and phosgenation of potassium tert-butoxide in hexane with a CO2 vent through a vent condenser, hexane strip, wash and vacuum distillation (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
