@@ -163,12 +163,12 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 8011.0
+  amount: 8031.0
   unit: kWh
   link:
-    source: 'Q1-Q4: CO2 compressor, HP ammonia and carbamate pumps, prilling fan (D-010). KNOWN UNDERESTIMATE:
-      96 kWh/t against 110 kWh/t in BREF LVIC-AAF Table 8.6 (about 13 % low); vacuum, condensate, scrubber
-      and cooling-water pumps are not estimated yet (O-4)'
+    source: Q1-Q4 and Q16 include CO2 compression, HP pumps, prilling fan and condensate lift. ASSUMED
+      96.4 kWh/t versus BREF Table 8.6 at 110. Vacuum and scrubber drives unresolved, CW pumping belongs
+      to the cooling service (D-016).
     missing: 'background to link: grid electricity, medium voltage, market mix of the site''s country
       (site not chosen, D-002). Not linked yet'
   streams:
@@ -176,9 +176,10 @@ exchanges:
   - Q2
   - Q3
   - Q4
-  source: 'Q1-Q4: CO2 compressor, HP ammonia and carbamate pumps, prilling fan (D-010). KNOWN UNDERESTIMATE:
-    96 kWh/t against 110 kWh/t in BREF LVIC-AAF Table 8.6 (about 13 % low); vacuum, condensate, scrubber
-    and cooling-water pumps are not estimated yet (O-4)'
+  - Q16
+  source: Q1-Q4 and Q16 include CO2 compression, HP pumps, prilling fan and condensate lift. ASSUMED 96.4
+    kWh/t versus BREF Table 8.6 at 110. Vacuum and scrubber drives unresolved, CW pumping belongs to the
+    cooling service (D-016).
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -336,27 +337,21 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 43694.0
+  amount: 66923.0
   unit: kWh
   link:
-    source: 'Q11-Q13: K-101 intercoolers, LP carbamate condenser, evaporator condensers (D-010). KNOWN
-      UNDERESTIMATE: 45 m3/t at 10 K against 60 m3/t in BREF LVIC-AAF Table 8.4 (about 25 % low); product
-      cooling, HP scrubber tempered water, vacuum condensers and lube oil are not estimated yet. Not in
-      any exchange either: the heat of R-101/E-102 beyond the 35.2 MW LP steam raised (about 10-24 MW,
-      D-010) and the C-401 heating from C-402 (warnings boundary-utility-unassigned R101, C401); it may
-      become an LP steam export or more cooling duty (O-4)'
+    source: Q11-Q15 cover intercooling, LP and evaporator condensers, HP surplus and 12.002 MW unlocated
+      plant cooling. ASSUMED 69.2 m3/t at 10 K versus BREF Table 8.4 at 60. No LP export (D-016).
     missing: 'background to link: heat rejected to an evaporative cooling water system (circulation pumping,
       tower fans, make-up water and treatment chemicals), per kWh rejected. Not linked yet'
   streams:
   - Q11
   - Q12
   - Q13
-  source: 'Q11-Q13: K-101 intercoolers, LP carbamate condenser, evaporator condensers (D-010). KNOWN UNDERESTIMATE:
-    45 m3/t at 10 K against 60 m3/t in BREF LVIC-AAF Table 8.4 (about 25 % low); product cooling, HP scrubber
-    tempered water, vacuum condensers and lube oil are not estimated yet. Not in any exchange either:
-    the heat of R-101/E-102 beyond the 35.2 MW LP steam raised (about 10-24 MW, D-010) and the C-401 heating
-    from C-402 (warnings boundary-utility-unassigned R101, C401); it may become an LP steam export or
-    more cooling duty (O-4)'
+  - Q14
+  - Q15
+  source: Q11-Q15 cover intercooling, LP and evaporator condensers, HP surplus and 12.002 MW unlocated
+    plant cooling. ASSUMED 69.2 m3/t at 10 K versus BREF Table 8.4 at 60. No LP export (D-016).
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -570,8 +565,8 @@ provenance:
   plant: Urea by CO2 stripping, total recycle, prilling (2000 t/d)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:e7a905746a4ce76fdfeae5baf4f40cdf187ff057c99996c1e93fe3660e5b1449
-    lca/lca.yaml: sha256:76b18cff4e4d8566412a8c7942002a0dfb1cbe1cc0bcac846dfb81ff258459a9
-    process.yaml: sha256:dd82adc1bbfdd3a494c402e3be45167e34ba39ba2c701fa7bafce78256e615ef
-    process/flowsheet.yaml: sha256:195eb86bf6f1569e3a5f9e53963b38113aa60ec734cdf4ac5b148887ecab9c3d
+    equipment/equipment-list.yaml: sha256:f5fdea8837b1feee0e7e2909f6a8bade784c8328160b5605cfbc132f7b227ac2
+    lca/lca.yaml: sha256:e9dc7b991ef91c9aae233dbd8239754b807b12776b7687bfd22294b6174fd911
+    process.yaml: sha256:1f2e36bfa205a0a38f1b51c389746ed3669083f6426ff3a9d7decef3f763f41b
+    process/flowsheet.yaml: sha256:91b86e3fd1112dfa68dfebdc36c591f3273143d371d5b5580a13fdeede73e1e3
     process/materials.yaml: sha256:cadf18333fbbf578ec75ecc578af3f4af07e70fb3b26bf290c7bb3f6800d6e27
