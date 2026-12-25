@@ -37,13 +37,16 @@ def test_closure_and_recovery():
             sum(mass(s, component) for s in products), abs=1e-7)
     for tag, share in [("Acid", .70), ("Return", .30)]:
         assert mass(tag, "H3PO4") == pytest.approx(share * mass("Feed", "H3PO4"))
-    assert mass("Recycle", "MIBK") + mass("Makeup", "MIBK") == pytest.approx(mass("Loaded", "MIBK"))
+    assert mass("Recycle", "MIBK") + mass("Makeup", "MIBK") == pytest.approx(
+        mass("Loaded", "MIBK") + mass("Bottom", "MIBK"))
     assert DATA["Acid"]["composition"]["H3PO4"] == pytest.approx(.85)
     assert DATA["Qev"]["duty"] * 3600 >= mass("Condensate", "H2O") * 2300
     assert DATA["Qrec"]["duty"] > 0 and DATA["Qstrip"]["duty"] > 0
     solution = DATA["Acid"]["composition"]
     assert solution["H2SIF6"] * (6 * 18.998 / 144.089) * 1e6 <= 10
-    assert solution["H2SO4"] * (96.056 / 98.072) * 1e6 <= 100
+    assert mass("Loaded", "H2SO4") / mass("Clean", "H2SO4") == pytest.approx(
+        71 * 266e-6 / (13 * .0026))
+    assert solution["H2SO4"] * (96.056 / 98.072) * 1e6 == pytest.approx(1720, abs=1)
 
     # A boundary total alone could hide compensating errors around the recycle.
     sheet = yaml.safe_load((PLANT / "process/flowsheet.yaml").read_text())
@@ -57,3 +60,23 @@ def test_closure_and_recovery():
                     if stream[port].split(".")[0] == step["id"]:
                         residual += sign * mass(stream["id"], component)
             assert residual == pytest.approx(0, abs=1e-7), (step["id"], component)
+
+
+def test_solvent_losses_and_heat():
+    for tag in ("Bottom", "Weak"):
+        assert DATA[tag]["composition"]["MIBK"] == pytest.approx(.015)
+    assert mass("Return", "MIBK") == pytest.approx(62.07, abs=.01)
+    assert mass("Purge", "MIBK") == pytest.approx(9.707)
+    assert mass("Makeup", "MIBK") == pytest.approx(71.78, abs=.01)
+    assert mass("Heads", "MIBK") == pytest.approx(mass("Weak", "MIBK"))
+    assert DATA["Qstrip"]["duty"] == pytest.approx(
+        (100 * 2300 + mass("Weak", "MIBK") * 350) * 1.25 / 3600)
+
+
+def test_flowsheet_matches_balance():
+    sheet = yaml.safe_load((PLANT / "process/flowsheet.yaml").read_text())
+    for stream in sheet["streams"]:
+        state = stream["state"]["design"]
+        for key, value in DATA[stream["id"]].items():
+            field = "values" if key == "composition" else "value"
+            assert state[key][field] == pytest.approx(value)
