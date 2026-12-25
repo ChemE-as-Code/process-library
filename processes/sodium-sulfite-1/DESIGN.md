@@ -47,6 +47,29 @@ The script checks every unit to 1e-8 kg/h total and 1e-8 kmol atoms/h
 for Na, S, C and O. Water leaves as 74 kg/h purge water, 1476 kg/h
 evaporator vapour and 50 kg/h dryer vapour from 1600 kg/h makeup.
 
+## Makeup and gas moisture
+
+Choose 1600 kg/h makeup as a round screening value to keep suspended
+sulfite near 14 mass % in S11 for mixing and transfer while limiting
+evaporation. This ASSUMED target needs slurry handling tests. With 740 kg/h
+recycle water, the 24:74 mother-liquor ratio implies 1246 − 2340 × 24/74
+≈ 487 kg/h undissolved sulfite in 3626 kg/h slurry. At fixed recycle,
+purge and cake moisture, each additional 100 kg/h makeup dissolves about
+32 kg/h more sulfite on this basis and adds 100 kg/h evaporation and
+100 × (2260 + 4.2 × 43)/3600 ≈ 68 kW imported steam. At 1500 and
+1700 kg/h makeup, steam demand is about 616 and 752 kW respectively.
+
+The balance omits water vapour in S7 and S10. At 60 °C, assume water
+partial pressure of 18–20 kPa near saturation. About 48.4 kmol/h dry gas
+carries 48.4 × 18.016 × p/(101.325 − p) ≈ 190–215 kg/h water through
+the train (12–13% of makeup, counted once at the stack). Vaporisation
+takes roughly 120–140 kW from the wet stages. If process heat supplies
+this duty at fixed makeup, C101 evaporates correspondingly less water
+and imported steam falls by about 129–146 kW to 538–555 kW. Any extra
+heating needed to maintain 60 °C offsets that saving. Holding S11
+composition fixed instead requires 1790–1815 kg/h makeup and leaves
+C101 duty unchanged.
+
 ## Heat and inventory
 
 ASSUMED rounded thermal properties for screening. At 2260 kJ/kg the
@@ -62,6 +85,14 @@ below the ASSUMED 1.0 in the library's open Tier 0 activity
 `sodium-sulfite-soda-ash-sulfur-dioxide` because of recovery (1.120
 without it). Retain its ASSUMED 0.1 kWh/kg for all drives at R101.
 Replace with equipment loads when available.
+
+E101 rejects the remaining 130 kW of gas cooling to water. The hot end
+could preheat S11, but solids already present can foul a slurry exchanger.
+Keep gas cooling independent of slurry flow so the absorber inlet stays
+at 80 °C during circulation interruptions and cleaning. A recovery loop
+would still need backup cooling. Defer that investment pending fouling
+and heat-transfer tests. Even full recovery could displace at most
+130 kW of the 684 kW import, before temperature approach and losses.
 
 Report mineral carbonate carbon as non-biogenic CO2 under the fossil
 inventory convention when liberated here. The feed carries upstream
