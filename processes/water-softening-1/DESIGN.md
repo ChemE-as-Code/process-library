@@ -19,6 +19,10 @@ softening for saline feeds, upstream lime decarbonation and condensate polishing
 Evidence checked 2026-12-24, facts only. No third-party artwork or design
 curves used.
 
+- [Nebraska Extension G1491, 2026 edition](https://extensionpubs.unl.edu/publication/g1491/2026/pdf/view/g1491-2026.pdf#page=3),
+  read in part on 2026-12-25, regeneration discussion and Equipment item 3.
+  This residential guide supports alternating beds for continuous delivery
+  during brine regeneration. Industrial loading and dose remain assumptions.
 - [US4722797A](https://patents.google.com/patent/US4722797A/en), description
   discussing Fig. 2 and claim 8, read in part. Residual capacity affects the
   salt needed to regenerate. The fixed dose here simplifies that operation.
@@ -87,6 +91,11 @@ The local assessment leaves backgrounds open. The Atlas can match salt and
 electricity by registry key. Raw water is a river withdrawal including naturally dissolved salts.
 The Atlas wastewater mass proxy covers generic treatment only. Chloride fate
 and site-specific waste handling remain gaps.
+The drain carries 3.5 mol/h chloride from the 500 kg/h wash supply plus
+7,200 / 58.44 mol/h from salt. At 35.45 g/mol this gives 4.492 kg/h Cl⁻,
+or 0.449 g per kg delivered. The 89.8 kg per switch is intermittent.
+Do not size the discharge connection from the cycle average alone.
+
 Send washes to a segregated sump for utility-wwtp acceptance review. Carry
 all drain chloride through any biological treatment to final disposal unless
 a separate removal step is demonstrated. Salinity, shock loads and permits

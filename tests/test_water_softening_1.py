@@ -36,3 +36,19 @@ def test_sodium_cycle():
     assert salt["amount"] * 1000 / removed > 58.44
     assert salt["amount"] * 20 == pytest.approx(1200 * 0.120)
     assert flows["feed:POWER"]["amount"] == pytest.approx(10.5 * 300 / 3600 / 0.70)
+
+    def chloride_moles(stream):
+        return 1000 * (
+            mass(stream, "NaCl") / 58.44
+            + 2 * mass(stream, "CaCl2") / 110.98
+            + 2 * mass(stream, "MgCl2") / 95.21
+        )
+
+    # Only the wash share of raw chloride should follow regenerant to drain.
+    assert chloride_moles(product) == pytest.approx(70, rel=1e-5)
+    assert chloride_moles(drain) == pytest.approx(3.5 + 7200 / 58.44, rel=1e-5)
+    residual_moles = 1000 * (
+        mass(product, "CaCl2") / 110.98 + mass(product, "MgCl2") / 95.21
+    )
+    hardness_mg_per_kg = residual_moles * 100_090 / product["amount"]
+    assert hardness_mg_per_kg < 5
