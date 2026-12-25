@@ -329,7 +329,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 218 | `phosphorus-pentasulfide` | Phosphorus pentasulfide (P4S10) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | phosphorus-pentasulfide-1 (T2) |
 | 219 | `peracetic-acid` | Peracetic acid (15 % equilibrium solution) | oxygenates | n/a, to be sourced | low | - | - | 2 | peracetic-acid-1 (T2) |
 | 220 | `phthalonitrile` | Phthalonitrile (o-xylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | phthalonitrile-1 (T2) |
-| 221 | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
+| 221 | `paraformaldehyde` | Paraformaldehyde flakes | oxygenates | n/a, to be sourced | low | - | - | 2 | paraformaldehyde-1 (T2) |
+| 222 | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
