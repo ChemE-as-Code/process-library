@@ -63,10 +63,11 @@ HF = {"PA": -460.37, "BZ": 49.0, "AQ": -188.5, "ALCL3": -705.63, "PHA": -782.10,
       "H2O": -285.83, "HCL": -92.31, "AL3": -538.4, "CL": -167.08}
 HF_OBB = -333.55 - 131.0  # ESTIMATE: gas by Joback's groups (SRC-7) less an ASSUMED sublimation; no measured value found
 DH_ACYL = -150.0  # ASSUMED, solids and liquid benzene to the complex and HCl gas (reactions.yaml)
-# Heat content of H2SO4 with n mol of water, kcal per mol of acid above infinite dilution, 298 K (SRC-11, table 1)
-L_ACID = ((0.0, 23.54), (0.5, 19.73), (1.0, 16.72), (1.5, 14.87), (2.0, 13.58), (3.0, 11.66), (4.0, 10.41), (5.0, 9.45),
-          (6.0, 8.80), (8.0, 7.88), (10.0, 7.30), (15.0, 6.55), (20.0, 6.23), (30.0, 5.97), (50.0, 5.78), (100.0, 5.62))
-# kJ/(kg K), rounded. acid: 98.5 wt%, acid80: about 80 wt%, both SRC-11 table 2; the organic solids ASSUMED
+# Formation enthalpies of liquid H2SO4 with n mol of water, kJ/mol at 298.15 K, one JANAF table each (SRC-12):
+# H-075 (n = 0), H-092 (1), H-094 (2), H-095 (3), H-096 (4), H-097 (6.5). dilution_constants() fits them.
+HF_ACID = {0.0: -813.989, 1.0: -1127.621, 2.0: -1427.100, 3.0: -1720.402, 4.0: -2011.199, 6.5: -2733.261}
+# kJ/(kg K) at 298 K, rounded. acid: 98.5 wt%, taken as the pure acid of SRC-12, H-075; acid80: about 80 wt%,
+# between the hydrates of H-092 (84.5 wt%) and H-094 (73.1 wt%); the organic solids ASSUMED
 # (AQ: SRC-6 has 1.15 at 298 K, more when hot)
 CP = {"water": 4.19, "OBB": 1.25, "AQ": 1.25, "acid": 1.42, "acid80": 1.88, "salt": 1.0, "BZ": 1.85}
 H_BZ, H_W = 394.0, 2256.0  # kJ/kg, heats of vaporization at the stripping temperature (thermo 0.6.1)
@@ -111,15 +112,24 @@ def carried(t: float) -> float:
     return y / (1 - y)
 
 
-def dilution(n1: float, n2: float) -> float:
-    """kJ given off per mol of H2SO4 that goes from n1 to n2 mol of water (298 K, SRC-11)."""
-    def content(n: float) -> float:
-        for (a, la), (b, lb) in zip(L_ACID, L_ACID[1:]):
-            if a <= n <= b:
-                return la + (lb - la) * (n - a) / (b - a)
-        raise ValueError(f"{n} mol of water per mol of acid is outside the table")
+def dilution_constants() -> tuple[float, float]:
+    """Q, B of the heat of mixing Q n/(n + B), kJ per mol of H2SO4 with n mol of liquid water at 298 K.
 
-    return 4.184 * (content(n1) - content(n2))
+    Our own fit: the heats follow from HF_ACID and the water's formation enthalpy by Hess, and
+    n/heat = (n + B)/Q is a straight line in n, fitted by least squares (D-008).
+    """
+    pts = [(n, n / (HF_ACID[0.0] + n * HF["H2O"] - h)) for n, h in HF_ACID.items() if n]
+    mx, my = (sum(p[i] for p in pts) / len(pts) for i in (0, 1))
+    slope = sum((x - mx) * (y - my) for x, y in pts) / sum((x - mx) ** 2 for x, _ in pts)
+    return 1 / slope, my / slope - mx
+
+
+Q_MIX, B_MIX = dilution_constants()
+
+
+def dilution(n1: float, n2: float) -> float:
+    """kJ given off per mol of H2SO4 that goes from n1 to n2 mol of water (298 K, D-008)."""
+    return Q_MIX * (n2 / (n2 + B_MIX) - n1 / (n1 + B_MIX))
 
 
 def solve(n: float) -> tuple[dict, dict]:
@@ -264,6 +274,7 @@ def main() -> None:
         assert abs(i - o) < 1e-9 * max(i, 1), e
     print(f"yield {st['S36']['AQ'] / n:.4f} mol/mol; phthalic anhydride {kg(st['S2']) / p:.4f}, benzene {kg(st['S1']) / p:.4f}, "
           f"AlCl3 {kg(st['S5']) / p:.4f} kg/kg; AQ {st['S36']['AQ'] * MW['AQ'] / p:.5f} by mass")
+    print(f"heat of mixing of the acid: {Q_MIX:.3f} n/(n + {B_MIX:.4f}) kJ/mol")
     print(f"cakes, kg of water per kg of solid: F-101 {st['S18']['H2O'] * MW['H2O'] / (st['S18']['OBB'] * MW['OBB']):.3f}, "
           f"F-102 {st['S27']['H2O'] * MW['H2O'] / (st['S27']['AQ'] * MW['AQ']):.3f}, F-103 {st['S34']['H2O'] * MW['H2O'] / (st['S34']['AQ'] * MW['AQ']):.3f}")
     for k, v in q.items():

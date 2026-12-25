@@ -7,6 +7,7 @@ are what README.md and DESIGN.md state.
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -132,18 +133,37 @@ def test_thermal_treatment_levels_fit_the_carbon(kmol, components):
 def test_ring_closure_and_drowning_keep_the_heat_of_dilution(kmol):
     """What steam brings and reaction and dilution release leaves in X-201 or in its slurry (D-008).
 
-    The dilution heat is read from SRC-11, table 1, independently of scripts/balance.py's steps:
-    98.5 wt% acid (n 0.083) to the drowned slurry (n about 45), 22.91 - 5.83 kcal/mol.
+    The heat of dilution is D-008's stated correlation, from 98.5 wt% acid (n 0.083) to the drowned
+    slurry (n 44.86), in one step and not in scripts/balance.py's two.
     """
     duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in _load("process/flowsheet.yaml")["streams"] if s.get("kind") == "energy"}
     acid = kmol["S22"]["H2SO4"]
     assert kmol["S22"]["H2O"] / acid == pytest.approx(0.083, abs=1e-3)
     assert kmol["S25"]["H2O"] / kmol["S25"]["H2SO4"] == pytest.approx(45, abs=0.5)
-    dilution = acid * (22.91 - 5.83) * 4184 / 3600
+    dilution = acid * 78.41 * (44.86 / (44.86 + 1.807) - 0.083 / (0.083 + 1.807)) * 1000 / 3600
     reaction = kmol["S23"]["AQ"] * 9.78 * 1000 / 3600
     s23 = {"AQ": 1.25 * 208.216, "OBB": 1.25 * 226.231, "H2SO4": 1.88 * 98.072, "H2O": 1.88 * 18.015}
     slurry = 5 * (sum(kmol["S23"][k] * cp for k, cp in s23.items()) + kmol["S24"]["H2O"] * 18.015 * 4.19) / 3600
     assert 0.9 * duty["Q10"] + reaction + dilution == pytest.approx(duty["Q11"] + slurry, abs=0.1)
+
+
+def test_heat_of_dilution_correlation_meets_its_inputs_and_limits():
+    """D-008's stated correlation against the heats of mixing from the JANAF formation enthalpies
+    (298.15 K, liquid), and its extrapolation against the CODATA limits of complete dilution."""
+    def q(n: float) -> float:
+        return 78.41 * n / (n + 1.807)
+
+    acid, water = -813.989, -285.83
+    for n, solution in ((1, -1127.621), (2, -1427.100), (3, -1720.402), (4, -2011.199), (6.5, -2733.261)):
+        assert q(n) == pytest.approx(acid + n * water - solution, rel=7e-3), n
+    bisulfate, sulfate = acid + 886.9, acid + 909.34
+    for n in (45, 70):  # the drowned slurry, the hydrolysis
+        assert bisulfate < q(n) < bisulfate + 0.25 * (sulfate - bisulfate), n
+    spec = importlib.util.spec_from_file_location("anthraquinone_1_balance", PROCESS / "scripts" / "balance.py")
+    balance = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(balance)
+    assert (balance.Q_MIX, balance.B_MIX) == (pytest.approx(78.41, abs=0.01), pytest.approx(1.807, abs=1e-3))
+    assert balance.dilution(0, 45) == pytest.approx(q(45), rel=1e-3)
 
 
 def test_links_and_the_acidic_liquors_stay_gaps(per_kg):

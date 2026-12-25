@@ -17,9 +17,10 @@ ChemE-as-Code/process-library#1465. Concept stage. The numbers live in `process/
 | SRC-7 | Python packages chemicals 1.5.2 and thermo 0.6.1 | queried, single values | heat capacities, heats of vaporization, formation enthalpy of phthalic acid, Joback estimate for o-benzoylbenzoic acid gas (D-008) |
 | SRC-8 | PubChem CID 6780 and 6813 | PUG REST | identity of anthraquinone and o-benzoylbenzoic acid |
 | SRC-9 | CN 101125808 A | background only | overview of the routes (D-001) |
-| SRC-10 | CODATA key values for thermodynamics (Cox, Wagman, Medvedev 1989), https://www.codata.info/resources/databases/key1.html | the web table | formation enthalpies of water, HCl gas, aqueous Al3+ and Cl- (D-008) |
-| SRC-11 | Craig and Vinal (1940), J. Res. Natl. Bur. Stand. 24, 475 (RP1294), https://nvlpubs.nist.gov/nistpubs/jres/24/jresv24n4p475_A1b.pdf | tables 1 and 2, on the page image | heat content and heat capacity of sulfuric acid against its water (D-008) |
+| SRC-10 | CODATA key values for thermodynamics (Cox, Wagman, Medvedev 1989), https://www.codata.info/resources/databases/key1.html | the web table | formation enthalpies of water, HCl gas, aqueous Al3+ and Cl-; bisulfate and sulfate as limits of the acid's dilution (D-008) |
+| SRC-12 | NIST-JANAF Thermochemical Tables, tables H-075, H-092 and H-094 to H-097, https://janaf.nist.gov/ | the values at 298.15 K | formation enthalpies and heat capacities of liquid sulfuric acid and its hydrates (D-008) |
 
+- SRC-11 is withdrawn: its table of heat contents is no longer used (D-008).
 - He Yan (2002), Chemical Intermediates no. 23, is where SRC-1 takes the industrial procedure and
   consumption from. It was not read: those figures are second-hand.
 - US 2,652,408 A, a lead of the plan, concerns the naphthoquinone route. Only its opening was looked at;
@@ -122,7 +123,7 @@ consumption, 1.54 mol per 0.93 mol of product, is 0.62 kg/kg. The difference is 
   carries more sulfuric acid than the hydrolysis takes, so re-use could replace that fresh acid,
   0.365 kg/kg.
 
-## D-008 Heats, duties and power (2026-12-24, ring closure and sources revised 2026-12-25)
+## D-008 Heats, duties and power (2026-12-24, ring closure, sources and acid dilution revised 2026-12-25)
 `scripts/balance.py` calculates the duties; the acylation and its vent condenser come from core's
 semi-batch model.
 - Heat of acylation -150 kJ/mol, ASSUMED: no calorimetry was found. The hydrolysis follows by
@@ -133,18 +134,28 @@ semi-batch model.
 - Solid o-benzoylbenzoic acid, -464.6 kJ/mol, is an ESTIMATE: Joback's groups for the gas (-333.55, SRC-7)
   less an ASSUMED heat of sublimation of 131. No measured value was found. It moves heat between the
   hydrolysis and the ring closure; an error of 30 kJ/mol is 13 kW in each.
-- Heat of dilution of the acid: SRC-11, by its water content before and after each step.
+- **Heat of dilution of the acid: our own correlation**, q = 78.41 n/(n + 1.807) kJ per mol of H2SO4 mixed
+  with n mol of water at 298 K; a step from n1 to n2 gives q(n2) - q(n1). The script derives it: the
+  heats of mixing at n = 1, 2, 3, 4 and 6.5 follow by Hess from the formation enthalpies of the liquid
+  acid and hydrates (SRC-12, one table each) and of water (SRC-10), and n/q is fitted as a straight line in n.
+  - It meets those five heats within 0.7 %. The ring closure lies among them (n = 0.08 to 1.3); the
+    drowned slurry (n = 45) and the hydrolysis (n = 70) are extrapolated, 75.4 and 76.4 kJ/mol.
+  - Check on the extrapolation: with SRC-10, complete dilution to bisulfate gives 72.9 kJ/mol and to
+    sulfate 95.4. Dilute acid of this strength is mostly bisulfate, so a value slightly above the first
+    is expected. An error of 3 kJ/mol would be 1 kW in X-201 or in H-101.
+- Heat capacity of the acid, SRC-12 at 298 K: 1.42 kJ/(kg K) for the 98.5 wt% acid, taken as pure, and 1.88
+  for the 80 wt% acid of R-201, between the mono- and the dihydrate.
 - **Ring closure and drowning are one enthalpy balance**, which the script asserts. Reaction and
   mixing are taken at 298 K, and R-201 heats and X-201 cools the same mass with the same heat
   capacities. In R-201: heating 298 to 405 K takes 21.0 kW, the reaction (-9.8 kJ/mol) gives 4.1 kW and the
-  acid, which takes up the water of the reaction, 11.2 kW. Steam covers the remaining 5.6 kW and the
-  10 % loss, 6.3 kW. The other 14.6 kW of the dilution heat comes free in X-201.
+  acid, which takes up the water of the reaction, 10.8 kW. Steam covers the remaining 6.1 kW and the
+  10 % loss, 6.8 kW. The other 15.2 kW of the dilution heat comes free in X-201.
   - What was wrong before: 40 % of the dilution heat was left out of X-201 but not credited in R-201, so
     it was lost from the balance; and the melting heat of o-benzoylbenzoic acid, an unlabelled Joback
     estimate, was added to a reaction already written between solids and never returned. (For
     anthraquinone Joback gives 17.5 kJ/mol against 32.6 measured, SRC-6.)
   - Limit: the credit assumes that the acid closes while it is heated. If none of that heat were used,
-    R-201 would need 23.4 kW, 0.054 kWh/kg more steam. The heats of dissolving both solids in the acid
+    R-201 would need 23.4 kW, 0.053 kWh/kg more steam. The heats of dissolving both solids in the acid
     are not known and left out.
 - ASSUMED: 10 % loss of steam heat, 70 % dryer efficiency, 0.30 kg of water distilled per kg of
   benzene, the heat capacities of the organic solids.

@@ -3,7 +3,7 @@
 # ///
 """Decide which process folders the validate workflow checks for a change.
 
-Each plant is validated in a job of its own (``validate.yml``), 241 plants and 255 jobs
+Each plant is validated in a job of its own (``validate.yml``), about 175 plants and 190 jobs
 for the whole library in December 2026 (GitHub allows 256 jobs in one matrix,
 ``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
 the LCA checks read the plant folder alone, and what crosses folders (catalog, LCI database,
@@ -128,8 +128,7 @@ MARKER = re.compile(r"^[ \t]*(?:@|\w+[ \t]*=[ \t]*\[?[ \t]*)pytest\.mark\.engine
 
 #: Minutes of each plant's validate job on the runner, when one takes more than 5 (validate run
 #: 48573425515, core 067587f, 2026-12-10: validate, LCA check, gates): these start first and
-#: run in three parallel parts. Add a plant here when its job grows past 5 minutes, as far as the limit of
-#: 256 jobs in one matrix allows (each entry costs two more jobs).
+#: run in three parallel parts. Add a plant here when its job grows past 5 minutes.
 SLOW = {
     "tert-butyldimethylsilyl-chloride-1": 28,
     "oxalyl-chloride-1": 18,
@@ -138,6 +137,7 @@ SLOW = {
     "lng-terminal-1": 8,
     "salicylic-acid-1": 6,
     "methanesulfonyl-chloride-1": 6,
+    "potassium-tert-butoxide-1": 5,
 }
 #: The parts of a slow plant's check (validate.yml runs each step in the part named here).
 PARTS = ("validate", "lca", "gates")
