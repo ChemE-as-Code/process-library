@@ -1,0 +1,77 @@
+# Process Atlas manifest of chloronitrobenzenes-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: chloronitrobenzenes-1
+title: 4- and 2-Chloronitrobenzene by adiabatic nitration of chlorobenzene (20 kt/a para isomer)
+summary: >-
+  Chlorobenzene is nitrated adiabatically with mixed acid; the sulfuric acid is reconcentrated and
+  recycled, the crude washed and freed of chlorobenzene, and the isomers separated by melt
+  crystallisation and vacuum distillation. Concept stage, sourced isomer shares and separation
+  scheme, assumed splits, preliminary gate-to-gate inventory.
+description: |
+  A continuous plant for 2500 kg/h of 4-chloronitrobenzene (99.0 wt%, main product) with
+  1523 kg/h of 2-chloronitrobenzene (99.2 wt%, co-product). The nitrator is a conversion step
+  with the isomer shares of one open patent example (US 6,586,645 B2, Example 1: para/ortho 1.64,
+  0.96 % meta), not kinetics. The isomer separation follows the scheme and stream compositions of
+  US 3,368,365 A: para crystallisation above the eutectic, distillation of the mother liquor to
+  the ortho side, ortho crystallisation, with three recycles of intermediate cuts. The meta
+  isomer leaves in a cut of its own and the dinitro compound in a dilute residue, both to
+  incineration. cheme solves the material balance (four design specifications, five torn
+  recycles); scripts/balance.py gives every duty. 3-Chloronitrobenzene by chlorination of
+  nitrobenzene and 1-chloro-2,4-dinitrobenzene as a product are not covered.
+families: [chlorinated-organics, nitrogen-organics]
+keywords: [chloronitrobenzene, nitrochlorobenzene, 4-chloronitrobenzene, 2-chloronitrobenzene, PNCB, ONCB, chlorobenzene, nitration, mixed acid, adiabatic nitration, isomer separation, melt crystallisation, eutectic, vacuum distillation, sulfuric acid reconcentration]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, evaporation, washing, distillation, crystallization]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and component balances (cheme validate, cheme process streams).
+    Isomer shares, mixed acid and temperatures from one patent example; conversion from a plant
+    report; wash and column splits ASSUMED; the isomer section set for the stream compositions of
+    a second patent. Duties by scripts/balance.py on acid data from Zeleznik (1991) and ideal
+    isomer volatilities; the isomer columns' steam, about half of the total, is uncertain. Nothing
+    simulated in a process simulator. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: chlorobenzene, role: feedstock, inventory_key: "feed:CBF", note: "0.730 kg per kg of both products; no library process makes it, the LCI links a Tier 0 estimate"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:NAF", note: "0.685 kg of 60 wt% acid per kg of both products, from nitric-acid-1"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:SAF", note: "4.4 g per kg of both products, make-up, from sulfuric-acid-1"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "3.1 g of 50 wt% caustic soda per kg of both products, from chlor-alkali-1"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "demineralised wash water"}
+  outputs:
+    - {chemical: 4-chloronitrobenzene, role: main-product, inventory_key: "product:PCNP", note: "99.0 wt%, molten, 2.5 t/h"}
+    - {chemical: 2-chloronitrobenzene, role: co-product, inventory_key: "product:OCNP", note: "99.2 wt%, molten, 1.52 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWA", note: "acidic effluent"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWB", note: "alkaline wash water with 0.33 wt% nitrophenols"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis:
+  capacity: "2500 kg/h 4-chloronitrobenzene = 20 000 t/a at 8000 h/a (ASSUMED), with 12 200 t/a 2-chloronitrobenzene"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Bayer, Continuous adiabatic process for preparing nitrochlorobenzene. US Patent 6,586,645 B2, Example 1", url: "https://patents.google.com/patent/US6586645B2/en"}
+  - {title: "Bayer, Continuous adiabatic process for nitrating chlorobenzene. US Patent 6,794,549 B2, Example 3", url: "https://patents.google.com/patent/US6794549B2/en"}
+  - {title: "Phillips Petroleum, Separation of chloronitrobenzene isomers by crystallization and fractionation. US Patent 3,368,365", url: "https://patents.google.com/patent/US3368365A/en"}
+  - {title: "Zhejiang Environmental Monitoring Centre, acceptance monitoring report of the chlorobenzene, nitrochlorobenzene and chloroethane projects of Zhejiang Runtu (in Chinese), section 2.3.4.2, Table 2.6", url: "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web1756/site/attach/-1/1707200831273347924.pdf"}
+  - {title: "Zeleznik, F. J. (1991) Thermodynamic properties of the aqueous sulfuric acid system to 350 K. J. Phys. Chem. Ref. Data 20, 1157", doi: 10.1063/1.555899}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/chloronitrobenzenes-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

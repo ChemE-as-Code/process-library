@@ -1,0 +1,54 @@
+# Reactions of chloronitrobenzenes-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Conversion specifications on the nitric acid, not kinetics. R101 converts 99.6 % of the nitric
+# acid (the figure the Runtu plant report states, SRC-4); the rest leaves with the flash vapour.
+# Isomers and dinitro compound: the crude of US 6,586,645 B2, Example 1 (SRC-1), mixed at 40 C:
+# 55.83 % para, 34.14 % ortho, 0.87 % meta, 0.19 % dinitro, 8.97 % chlorobenzene. Of the 90.84 %
+# mononitro compounds: para 0.614597, ortho 0.375826, meta 0.009577 (para/ortho 1.635). Per kmol of
+# mononitro compounds:
+#   DNCB  (0.19 / 202.550) / (90.84 / 157.553) = 1.6269e-3 kmol, 2 HNO3 each   -> 3.2539e-3 kmol HNO3
+#   CDNP  500 ppm(wt), ASSUMED: 5e-4 x 157.553 / 218.549 = 3.6045e-4, 8/3 each -> 9.6120e-4 kmol HNO3
+#   nitric acid in all 1.0042151; of the 0.996 converted, mononitro compounds
+#   0.996 / 1.0042151 = 0.991819: para 0.609569, ortho 0.372752, meta 0.009499; DNCB 0.003227; CDNP 0.000953
+# Heat: R101 is adiabatic; scripts/balance.py takes the heat of nitration from the temperature rise
+# of the same example (D-009). Negative = exothermic, J/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: PARA
+    title: Nitration of chlorobenzene to 4-chloronitrobenzene
+    equation: C6H5Cl + HNO3 -> C6H4ClNO2 + H2O
+    stoichiometry: {CB: -1, HNO3: -1, PCN: 1, H2O: 1}
+    phase: liquid
+    catalyst: sulfuric acid (the nitronium ion forms in it)
+    conversion: {key: HNO3, value: 0.609569, provenance: assumed, source: "D-004: para share 61.46 % of the mononitro compounds, US 6,586,645 B2 Example 1 (header); 99.6 % of the nitric acid converted (SRC-4)"}
+    sources: ["US 6,586,645 B2 (Bayer, 2003), Example 1"]
+  - id: ORTHO
+    title: Nitration of chlorobenzene to 2-chloronitrobenzene
+    equation: C6H5Cl + HNO3 -> C6H4ClNO2 + H2O
+    stoichiometry: {CB: -1, HNO3: -1, OCN: 1, H2O: 1}
+    phase: liquid
+    catalyst: sulfuric acid (the nitronium ion forms in it)
+    conversion: {key: HNO3, value: 0.372752, provenance: assumed, source: "D-004: ortho share 37.58 % of the mononitro compounds, US 6,586,645 B2 Example 1 (header)"}
+    sources: ["US 6,586,645 B2 (Bayer, 2003), Example 1"]
+  - id: META
+    title: Nitration of chlorobenzene to 3-chloronitrobenzene
+    equation: C6H5Cl + HNO3 -> C6H4ClNO2 + H2O
+    stoichiometry: {CB: -1, HNO3: -1, MCN: 1, H2O: 1}
+    phase: liquid
+    catalyst: sulfuric acid (the nitronium ion forms in it)
+    conversion: {key: HNO3, value: 0.009499, provenance: assumed, source: "D-004: meta share 0.96 % of the mononitro compounds, US 6,586,645 B2 Example 1 (header)"}
+    sources: ["US 6,586,645 B2 (Bayer, 2003), Example 1"]
+  - id: DINITRO
+    title: Dinitration to 1-chloro-2,4-dinitrobenzene (by-product)
+    equation: C6H5Cl + 2 HNO3 -> C6H3Cl(NO2)2 + 2 H2O
+    stoichiometry: {CB: -1, HNO3: -2, DNCB: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: HNO3, value: 0.003227, provenance: assumed, source: "D-004: 0.19 % dinitro compounds in the crude, US 6,586,645 B2 Example 1 (header)"}
+    sources: ["US 6,586,645 B2 (Bayer, 2003), Example 1"]
+  - id: PHENOL
+    title: Oxidation and nitration to 4-chloro-2,6-dinitrophenol (by-product), nitrous gases released
+    equation: 3 C6H5Cl + 8 HNO3 -> 3 C6H2Cl(OH)(NO2)2 + 2 NO + 7 H2O
+    stoichiometry: {CB: -3, HNO3: -8, CDNP: 3, NOX: 2, H2O: 7}
+    phase: liquid
+    conversion: {key: HNO3, value: 0.000953, provenance: assumed, source: "D-004: 500 ppm(wt) nitrophenols on the mononitro compounds, ASSUMED: no open figure for chlorobenzene was found"}
+    sources: ["ASSUMED, by analogy with the nitration of benzene (nitrobenzene-1 D-004)"]

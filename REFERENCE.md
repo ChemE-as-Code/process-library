@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 197 public process folders: 197 engineering projects (a `plant.yaml` with a process
+The table lists 198 public process folders: 198 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -87,6 +87,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`chlor-alkali-1`](processes/chlor-alkali-1/) | Chlor-alkali by membrane-cell electrolysis (100 kt/a Cl2, 50 wt-% caustic soda, hydrogen) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`chloroacetic-acid-1`](processes/chloroacetic-acid-1/) | Monochloroacetic acid (75 wt% solution) from acetic acid and chlorine with acetyl chloride recovery, hydrodechlorination of the dichloroacetic acid on palladium, vacuum distillation and 32 wt% hydrochloric acid as co-product (30 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`chloromethane-1`](processes/chloromethane-1/) | Chloromethane from methanol and hydrogen chloride (gas-phase hydrochlorination, 100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`chloronitrobenzenes-1`](processes/chloronitrobenzenes-1/) | 4- and 2-Chloronitrobenzene by adiabatic nitration of chlorobenzene with isomer separation by melt crystallisation and vacuum distillation (20 kt/a para isomer) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`co2-electrolysis-bpm-1`](processes/co2-electrolysis-bpm-1/) | CO2 electrolysis to CO in reverse-bias bipolar-membrane cells (measured bench cell, two 0.1 kg/h pilot skids) | concept (calculation maturity: not recorded; not reviewed) | yes (DEXPI P&IDs (2), BFD/PFD, flowsheet, 3D layout, MTO, HAZOP drafts, LCI datasets) |
 | [`cocarboxylase-1`](processes/cocarboxylase-1/) | Cocarboxylase tetrahydrate by polyphosphoric acid phosphorylation of thiamine, ion exchange and crystallisation (2 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`copper-i-chloride-1`](processes/copper-i-chloride-1/) | Copper(I) chloride by semi-batch chlorination of copper in brine, dilution precipitation and filter-drying (300 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
