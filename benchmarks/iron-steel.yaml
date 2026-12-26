@@ -1,6 +1,13 @@
-# Benchmarks of iron and steel: for now the integrated BF-BOF route. Schema:
+# Benchmarks of iron and steel: the integrated BF-BOF route and the by-product coke oven. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
+#
+# Independence (coke-oven-1 DESIGN.md D-014): the dry coal is a result of the element balance, but of
+# yields that were tuned so that the gas, tar and benzole lie inside the BREF's ranges; the tar and
+# benzole KPIs are therefore transcription checks, and the electricity is the BREF's own example
+# plant. The direct CO2 follows from the heat balance of the ovens and the gas composition. The BREF
+# warns that its Table 5.2 mixes old and new plants and is not meant for benchmarking calculations:
+# a value inside a range is plausible, not validated.
 #
 # Independence (iron-steel-1 DESIGN.md D-014): the reducing agent rate and the scrap charge are
 # design inputs taken from the BREF (transcription checks, not tests). The blast furnace slag rate,
@@ -100,8 +107,102 @@ kpis:
       per plant (coke 0.794, sinter 0.200, BF 1.219, BOS 0.181 t/t). For context only (our
       arithmetic, iron-steel-1 DESIGN.md D-014): the IPCC Tier 1 factors at the entry's coke and
       sinter add about 0.17 and 0.18 t/t, and none of these figures is a range.
+  coke-dry-coal:
+    title: Dry coal charged per t of dry coke, by-product coke oven
+    unit: kg/t
+    references:
+      - id: bref-is-coke-dry-coal-2005
+        range: [1220, 1350]
+        basis: unallocated
+        note: "Coke oven plants of EU member states in 2005, completed by the BREF from other references. The source warns that the table is not meant for benchmarking calculations."
+        conditions: {technology: by-product coke oven, region: EU, year: 2005}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 5.2, p. 224
+          kind: bref
+          accessed: "2026-12-23"
+  coke-tar:
+    title: Crude tar recovered per t of dry coke, by-product coke oven
+    unit: kg/t
+    references:
+      - id: bref-is-coke-tar-2005
+        range: [26, 48]
+        basis: unallocated
+        note: "Same table and plants as coke-dry-coal. Not independent of coke-oven-1, whose tar yield is ASSUMED so that it lies inside this range."
+        conditions: {technology: by-product coke oven with gas treatment, region: EU, year: 2005}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 5.2, p. 224
+          kind: bref
+          accessed: "2026-12-23"
+  coke-benzole:
+    title: Crude benzole (light oil) recovered per t of dry coke, by-product coke oven
+    unit: kg/t
+    references:
+      - id: bref-is-coke-light-oil-2005
+        range: [9.1, 14]
+        basis: unallocated
+        note: "Same table and plants as coke-dry-coal. Not independent of coke-oven-1, whose benzole yield is ASSUMED so that it lies inside this range."
+        conditions: {technology: by-product coke oven with gas treatment, region: EU, year: 2005}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 5.2, p. 224
+          kind: bref
+          accessed: "2026-12-23"
+  coke-electricity:
+    title: Electricity of a coke oven plant per t of dry coke
+    unit: MJ/t
+    references:
+      - id: bref-is-coke-electricity-2005
+        range: [20, 230]
+        basis: unallocated
+        note: "Same table and plants as coke-dry-coal; the high values are plants older than 20 years. Not independent of coke-oven-1, which takes the 63 MJ/t of the BREF's example plant (Figure 5.11)."
+        conditions: {technology: by-product coke oven with gas treatment, region: EU, year: 2005}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 5.2, p. 224
+          kind: bref
+          accessed: "2026-12-23"
+  coke-direct-co2:
+    title: Direct fossil CO2 of a coke oven plant per t of dry coke
+    unit: kg/t
+    references:
+      - id: bref-is-coke-co2-2005
+        range: [160, 860]
+        basis: unallocated
+        note: "Same table and plants as coke-dry-coal; the source says the value depends on the fuel gas (coke oven gas at the low end, blast furnace gas at the high end is our reading)."
+        conditions: {technology: "by-product coke oven, fired with blast furnace gas, coke oven gas or a mix", region: EU, year: 2005}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 5.2, p. 224
+          kind: bref
+          accessed: "2026-12-23"
 
 datasets:
+  - process: coke-oven-1
+    dataset: metallurgical-coke-from-coking-coal-in-a-by-product-coke-oven-battery-with-gas-treatment-160-t-h-concept
+    conditions: {technology: "by-product slot ovens fired with their own clean coke oven gas, wet quenching, gas treatment with Claus plant and benzole wash", basis: concept design (flowsheet), region: EU, year: 2005}
+    constants:
+      coal-dry:
+        value: 0.92
+        unit: kg/kg
+        provenance: assumed
+        source: "coke-oven-1 D-003: the coal is counted as charged with 8 wt% moisture; 0.92 of its mass is dry"
+    kpis:
+      coke-dry-coal: {expression: feed:COAL * const:coal-dry / product:COKE, per: product:COKE, reference: bref-is-coke-dry-coal-2005}
+      coke-tar: {expression: product:TARP / product:COKE, per: product:COKE, reference: bref-is-coke-tar-2005}
+      coke-benzole: {expression: product:BENZ / product:COKE, per: product:COKE, reference: bref-is-coke-light-oil-2005}
+      coke-electricity: {expression: feed:POWER / product:COKE, per: product:COKE, reference: bref-is-coke-electricity-2005}
+      coke-direct-co2:
+        expression: emission:CO2 / product:COKE
+        per: product:COKE
+        reference: bref-is-coke-co2-2005
+        out_of_range_reason: "D-010 in processes/coke-oven-1/DESIGN.md: 159.5 kg/t, 0.3 % below the range's lower end; the ovens burn only their own hydrogen-rich gas (40.4 kg CO2/GJ, IPCC default 44.4), while the range includes plants fired with blast furnace gas"
   - process: iron-steel-1
     dataset: crude-steel-integrated-works-sinter-plant-blast-furnace-basic-oxygen-furnace-process-gas-power-plant-500-t-h-of-liquid-steel
     conditions: {technology: "sinter plant, blast furnace with PCI, BOF with 80 % gas recovery, process-gas power plant; coke and pellets bought", basis: concept design (flowsheet), region: EU, year: 2004}
