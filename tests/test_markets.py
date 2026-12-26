@@ -100,7 +100,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:n-methyldiethanolamine:GLO", "market:nitrogen/gan-8barg-10ppm:RER",
         "market:nitrogen/lin:RER", "market:oleum/free-so3-32:GLO", "market:oxalic-acid/dihydrate:GLO", "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:phosphorus-pentoxide:GLO",
-        "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
+        "market:polyvinyl-alcohol:GLO", "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
         "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW",
         "market:sodium-carbonate:CN", "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
         "market:sodium-methoxide:GLO", "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER",
