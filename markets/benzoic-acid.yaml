@@ -1,0 +1,34 @@
+# Market of benzoic acid (docs/markets.md; schema: schemas/markets.schema.json).
+#
+# The library's only benzoic acid route is benzoic-acid-1 (liquid-phase air oxidation of toluene
+# over cobalt), and its first consumer is benzoyl-chloride-1. The European Commission's merger
+# decisions COMP/M.5153 (2009) and COMP/M.5785 (2010) describe benzoic acid as made by the partial
+# oxidation of toluene and name no other route, but give no production split by route, so the share
+# is ASSUMED, not cited.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: benzoic-acid
+    region: GLO
+    layer: production-mix
+    title: Benzoic acid, world production mix (the library's toluene oxidation route only)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    suppliers:
+      - process: benzoic-acid-1
+        technology: toluene-air-oxidation
+        share:
+          value: 1
+          status: assumed
+          source: >-
+            ASSUMED: benzoic-acid-1 is the only benzoic acid process of the library, so it takes the
+            whole market. The European Commission (COMP/M.5785, 2010, and COMP/M.5153, 2009) names the
+            partial oxidation of toluene as how benzoic acid is made and no other route, without
+            production shares, so a single route is plausible but not a statistic. To be replaced by
+            cited route shares.
+    excluded:
+      - "Transport from the plant to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Other production routes of benzoic acid: no Atlas process and no open share."
