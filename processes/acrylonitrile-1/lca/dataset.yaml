@@ -66,14 +66,14 @@ modelling:
     the library''s rule for exported steam (docs/system-model.md section 2): the nitriles come from one
     reactor whose split the catalyst fixes, and the reaction heat leaves as steam at 252 C, a different
     thermodynamic quality, which energy content would weigh like the nitriles'' chemical energy (it would
-    give the steam 33 %). About 78.0 % to acrylonitrile, 2.0 % to HCN, 2.8 % to acetonitrile and 17.2
+    give the steam 33 %). About 78.8 % to acrylonitrile, 2.1 % to HCN, 2.8 % to acetonitrile and 16.3
     % to the steam. Mass allocation among the nitriles alone (HCN and acetonitrile together are 7.0 %
     of the nitrile mass) is the comparison; economic allocation waits for sourced prices. Each product''s
     standard chemical exergy is computed from its stream composition: the ideal-gas formation enthalpy
     and absolute entropy of each component (the chemicals package 1.5.2, Hfg and S0g) with the element
     exergies of Szargut, Morris and Steward (1988), reference environment model II, 298.15 K; gas-phase
-    basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh is core''s
-    Carnot factor of its carrier.'
+    basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh is the Carnot
+    factor at the mean temperature of raising steam from feed water (D-012).'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #460, unreviewed'
@@ -461,8 +461,8 @@ exchanges:
   properties:
     exergy: 1460.173114
     source: Carnot factor at the mean temperature Tm = Δh/Δs = 501.60 K of raising saturated (251.83 °C)
-      steam at 41 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15
-      K
+      steam at 41 bar(a) from feed water at 105 °C (the utility's return temperature), IAPWS-IF97, T0
+      = 298.15 K
   streams:
   - Q4
   - Q5
@@ -941,21 +941,21 @@ allocation:
     HP steam (product:HPS), the library''s rule for exported steam (docs/system-model.md section 2): the
     nitriles come from one reactor whose split the catalyst fixes, and the reaction heat leaves as steam
     at 252 C, a different thermodynamic quality, which energy content would weigh like the nitriles''
-    chemical energy (it would give the steam 33 %). About 78.0 % to acrylonitrile, 2.0 % to HCN, 2.8 %
-    to acetonitrile and 17.2 % to the steam. Mass allocation among the nitriles alone (HCN and acetonitrile
+    chemical energy (it would give the steam 33 %). About 78.8 % to acrylonitrile, 2.1 % to HCN, 2.8 %
+    to acetonitrile and 16.3 % to the steam. Mass allocation among the nitriles alone (HCN and acetonitrile
     together are 7.0 % of the nitrile mass) is the comparison; economic allocation waits for sourced prices.
     Each product''s standard chemical exergy is computed from its stream composition: the ideal-gas formation
     enthalpy and absolute entropy of each component (the chemicals package 1.5.2, Hfg and S0g) with the
     element exergies of Szargut, Morris and Steward (1988), reference environment model II, 298.15 K;
     gas-phase basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh
-    is core''s Carnot factor of its carrier.'
+    is the Carnot factor at the mean temperature of raising steam from feed water (D-012).'
 provenance:
   generator: cheme assess lca
   plant: Acrylonitrile (SOHIO propylene ammoxidation), 15 t/h
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4eb6ecc9dc2bc80a970a50159910a0a2f8b7beaccfa2349ba45f767254eb8f74
-    lca/lca.yaml: sha256:e92b920f7e9ac2a92cb314a8df2ffe9df4560de629c0c1349d060204ec0c3bde
-    process.yaml: sha256:49b94cbf5d9d28b9d4271b378d00cf555e8b7591176a5c10d63e6de5bd883efc
-    process/flowsheet.yaml: sha256:044f39ee4fbc7d151b20eb8840c5375c585b2522d393ce11b415c3b802669377
+    lca/lca.yaml: sha256:ed88e8715bceed893205573d1ad8f0540f4ba1fc9ff3744e3148535a384966c8
+    process.yaml: sha256:46f89130472a622b6ab85d368f45dccb04e322348545db88661927aeb586dce6
+    process/flowsheet.yaml: sha256:2953b2767e19f4e85df831c8d4779e97a0fa6d5b750c6c1a498e7b03e5463253
     process/materials.yaml: sha256:dc41c31b024ba0f100282068884a20fc020951aa78ba6ba21e5fc6b3c0c5430a

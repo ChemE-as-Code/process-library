@@ -11,9 +11,8 @@
 # mol P; 92 % of the influent's P removed, above the recast's 87.5 % alternative to its 0.7 mg/l). A limit is an upper bound, recorded as a range from zero.
 # The expressions convert the dataset's model substances (CH2O, C5H7NO2, NH3, HNO3, H3PO4, in kg)
 # to COD, N and P with the per-unit factors its flows use: the build reads exchange amounts, not
-# flow amounts. No KPI on electricity per m3 yet: the dataset's
-# 0.236 kWh/m3 follows BSM1's energy conventions (D-007), and no independent open range for
-# activated-sludge plants has been read and checked here (TODO).
+# flow amounts. The electricity KPI covers the aeration only, the part with an independent open
+# range of the same boundary; the ranges found per m3 are for whole plants (D-016).
 schema: cheme-as-code/benchmarks/v1
 family: wastewater-treatment
 
@@ -84,11 +83,37 @@ kpis:
         conditions: {technology: "urban wastewater treatment plants of 150 000 p.e. and above, tertiary treatment", region: EU, year: 2024}
         source:
           <<: *uwwtd2024
+  wwtp-aeration-electricity:
+    title: Electricity of aeration per kg of BOD5 in the influent
+    unit: kWh/kg
+    references:
+      - id: haberkern-2008-aeration-target-guide
+        range: [0.4566, 0.7306]
+        basis: unallocated
+        note: "Table 2: 10 kWh per p.e. and year as the target number (best performance, above 5000 p.e.) and 16 as the guide number (average observed performance, above 10 000 p.e.); at 60 g BOD5 per p.e. and day, 21.9 kg BOD5 per year, 0.4566 and 0.7306 kWh/kg. From best to average, not the spread of plants: ordinary plants lie above it. Stated for at most 250 l per p.e. and day, an influent lift up to 3 m and N/BOD5 below 0.2 (p. 5)."
+        conditions: {technology: "aeration of activated-sludge plants, N/BOD5 below 0.2", capacity: "above 5000 p.e. (target), above 10 000 p.e. (guide)", region: Germany, year: 2008}
+        source:
+          citation: "Krampe, J. (2013) Energy benchmarking of South Australian WWTPs, Water Science and Technology 67(9), 2059-2066, doi:10.2166/wst.2013.090 (accepted version), after Haberkern et al. (2008) for the German environment agency"
+          url: https://repositum.tuwien.at/bitstream/20.500.12708/117/2/Krampe%20Joerg%20-%202013%20-%20Energy%20benchmarking%20of%20South%20Australian%20WWTPs.pdf
+          locator: "accepted version p. 4, Table 2; conditions p. 5"
+          kind: peer-reviewed
+          accessed: "2026-12-25"
 
 datasets:
   - process: utility-wwtp
     dataset: wwtp-activated-sludge-per-m3
     conditions: {technology: "activated sludge with pre-denitrification (MLE) and simultaneous ferric chloride precipitation, the BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3; about 59 500 p.e. by its BOD5)", basis: "concept flowsheet: lumped reactions fitted to BSM1's steady state (DESIGN.md D-002, D-003), effluent P an ASSUMED 1 g/m3 design target reached with ferric chloride at 2.0 mol Fe per mol P (US EPA design manual 2010, D-008), the CO2 it releases from the alkalinity counted (D-012)"}
+    constants:
+      aeration-share:
+        value: 0.75908
+        unit: kWh/kWh
+        provenance: calculated
+        source: "processes/utility-wwtp/process/flowsheet.yaml: energy stream E2 (137.441 kW) over E1 + E2 + E3 (181.062 kW), D-007"
+      influent-bod5:
+        value: 0.00019353
+        unit: kg/kg
+        provenance: calculated
+        source: "processes/utility-wwtp/DESIGN.md D-008: 193.5 g BOD5/m3, 0.65 (S_S + X_S + 0.92 X_BH) on BSM1's constant influent (Alex et al. 2008, Table 5), at 1000 kg/m3"
     kpis:
       wwtp-effluent-cod:
         # dissolved and particulate COD, including the effluent's biomass (L-3), per kg of effluent water:
@@ -109,3 +134,8 @@ datasets:
         expression: emission:PO4 * 30.974 / 97.994 / emission:H2O
         per: product:wastewater
         reference: uwwtd-1991-tp-limit-10k-100k-pe
+      wwtp-aeration-electricity:
+        expression: feed:electricity * const:aeration-share / ( product:wastewater * const:influent-bod5 )
+        per: product:wastewater
+        reference: haberkern-2008-aeration-target-guide
+        out_of_range_reason: "0.924 kWh/kg, 26 % above the upper end, which is an average and not a maximum: BSM1's influent has N/BOD5 0.28 against the range's condition of below 0.2 (about 11 % of the oxygen), and the rest follows from BSM1's own aeration convention (1.386 kg O2/kWh), not tuned; D-016 in processes/utility-wwtp/DESIGN.md"

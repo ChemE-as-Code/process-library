@@ -1,0 +1,41 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Library issue ChemE-as-Code/process-library#1531. Values marked ASSUMED are engineering choices
+# of this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: Dried, sized sodium bicarbonate
+  product: {value: 50000, unit: t/a, provenance: assumed}         # ASSUMED (D-002): two of the EU plants of the LVIC-S BREF have this size
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}           # ASSUMED, not checked
+feeds:
+  - name: Soda ash
+    composition: "light soda ash, 99.5 wt% Na2CO3, 0.5 wt% NaCl; insolubles not stated, not counted"
+    origin: "soda-ash-1 of this library (D-003)"
+    rate: "0.658 kg per kg product, from the balance (D-005)"
+  - name: Carbon dioxide gas
+    composition: "97.9 wt% CO2, 2.1 wt% water vapour, atmospheric pressure, fossil"
+    origin: "by-product of an ammonia plant's CO2 removal, as vented by ammonia-1 (D-003)"
+    rate: "0.281 kg CO2 per kg product, 95 % of it taken up, ASSUMED (D-004)"
+  - name: Process water
+    composition: "treated water at 288 K, counted as pure water"
+    origin: "the site"
+    rate: "0.27 kg per kg product"
+products:
+  - name: Refined sodium bicarbonate
+    purity: "99.7 wt% NaHCO3, 0.20 wt% Na2CO3, 0.02 wt% NaCl, 0.1 wt% water; meets the 99 % assay and 0.25 % loss on drying of E 500(ii), Regulation (EU) 231/2012. Heavy metals, pH, ammonia and particle size are not designed (D-002)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 333.15, unit: K, provenance: assumed, source: "scripts/balance.py (D-006)"}, battery_limit: "screen discharge; silo, cooling and packing outside (D-002)"}
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.05, unit: K, provenance: assumed}, use: "dissolving tank T-101 and air heater H-301", note: ASSUMED (D-007)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "cooler E-201 of the carbonator", note: ASSUMED (D-007)}
+  - {name: Electric power, use: "agitators, pumps, CO2 blower, centrifuge, dryer fan, screening", note: ASSUMED (D-007)}
+site:
+  location: ASSUMED generic site beside an ammonia plant, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}   # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: soda ash dissolved, solution filtered, carbonated with concentrated CO2, crystals centrifuged and dried (D-001)."
+  - "The liquor leaving R-201 is the saturated liquor of EP 0 005 981 A1's example at 75 C, with 2 wt% NaCl in place of water; salting out by the chloride is ignored (D-004, D-005)."
+  - "95 % of the CO2 fed is taken up (D-004)."
+  - "The purge goes to wastewater treatment; beside a soda ash plant it would be reused in the brine purification (D-005)."
+  - "Cake moisture, wash, decomposition in the dryer and all drives are ASSUMED (D-005 to D-007)."

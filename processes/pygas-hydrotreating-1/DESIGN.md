@@ -362,6 +362,20 @@ extraction, takes catalytic reformate and is being changed by another contributo
 later take this heart cut as a second feed, or a pygas extraction variant could. That change
 belongs to btx-1's own review (open item I-04).
 
+## D-012 The pygas feed links ethylene-naphtha-1 (2026-12-24)
+
+**Decision.** `feed:PYG` links the raw pyrolysis gasoline of ethylene-naphtha-1
+(`product:PYGAS`), kg for kg, in `lca/mappings.yaml`. This supersedes the gap of D-010. The feed
+composition of the flowsheet stays the Rotterdam node's (D-003).
+
+**Reason.** D-010 kept the gap only until the library's naphtha cracker existed. It is on main
+now and makes the product this feed names. ethylene-1's ethane-cracker cut is still not used.
+
+**Mismatch.** The cracker models its pygas as five lumps up to C8 (benzene 37 wt%, C5 dienes
+25 wt%). This feed has benzene 25 wt%, C9+, dicyclopentadiene and thiophene. The link therefore
+stands for the burden of a kg of naphtha-cracker pygas, allocated there by exergy, not for this
+exact cut.
+
 ## Limits
 
 - **L-1.** The recycles (first-stage product recycle, second-stage recycle gas) are not streams;
@@ -388,8 +402,8 @@ belongs to btx-1's own review (open item I-04).
 
 ## Open items
 
-- **I-01.** Replace the Rotterdam lumps with ethylene-naphtha-1's pygas once that entry is on
-  main, and link the feed in the LCA.
+- **I-01.** Decide whether ethylene-naphtha-1's pygas composition replaces the Rotterdam lumps in
+  the flowsheet. The LCA link is made (D-012).
 - **I-02.** Heat integration: feed preheat of C-101 from the hot product streams; a fired or HP
   reboiler at C-101 (D-009).
 - **I-03.** R-301's temperature rise of 73 K, against the patent's 42 K with a feed of about the

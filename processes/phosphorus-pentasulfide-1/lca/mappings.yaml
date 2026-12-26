@@ -1,0 +1,18 @@
+# phosphorus-pentasulfide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# Electricity and cooling water link by their registry slugs (process.yaml `chemistry:`). Nitrogen
+# is pinned: by its slug alone the build would take the shared `nitrogen` entry, liquid nitrogen by
+# road, a conservative proxy for the pipeline gas used here (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NIT": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (at most 10 ppm O2, 8 barg): the oxygen content suits inerting and the pressure is above the 300 kPa(a) needed (D-007, D-010)"}
+  "feed:SULF": {dataset: {path: processes/sulfur-recovery-1/lca/dataset.yaml, product: "product:SULF"}, source: "the Atlas producer sulfur-recovery-1, liquid sulfur, kg for kg; its product leaves warmer (160 C) than this feed (140 C), the difference is not credited. No market for sulfur exists in the library (D-010)"}
+  "feed:P4F": {use: phosphorus, source: "molten white phosphorus, counted by mass; no library process makes it, so the shared entry (in the open profile a Tier 0 estimate of the electric-furnace route) (D-010)"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-007)"}
+  "feed:PW": {use: water, source: "process water by mass for the vent scrubber (D-007)"}
+  "product:RES": {use: incineration-c00, source: "hazardous-waste incineration of the reactor residue, no fossil carbon in the stream (counted as P4S10), the level c00 of ADR 0054; sulfur dioxide and phosphorus oxides of the burning are not in that proxy (I-07)"}
+  "product:SCRAP": {use: incineration-c00, source: "hazardous-waste incineration of off-spec phosphorus pentasulfide, no fossil carbon, the level c00 of ADR 0054; sulfur dioxide and phosphorus oxides of the burning are not in that proxy (I-07)"}
+  "product:EFF": {use: wastewater, source: "alkaline scrubber effluent with phosphate and sulfide, by mass; ASSUMED that the average wastewater treatment stands for it (D-007)"}
