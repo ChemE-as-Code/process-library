@@ -1,0 +1,121 @@
+# Process Atlas manifest of chloroacetic-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# New Tier 2 concept entry for process-library#911.
+schema: cheme-as-code/process/v1
+id: chloroacetic-acid-1
+title: Monochloroacetic acid (75 wt% solution) from acetic acid and chlorine with dichloroacetic acid hydrogenation (30 kt/a)
+summary: >-
+  A continuous concept plant: acetic acid is chlorinated in the liquid with acetyl chloride as
+  catalyst, the dichloroacetic acid hydrodechlorinated on palladium, the acid distilled under
+  vacuum and sold as a 75 wt% solution, the HCl absorbed to 32 wt% acid. 30 kt/a, balance solved
+  by core, preliminary LCI.
+description: |
+  Acetic acid and dry chlorine react in the boiling liquid at 392 K and 130 kPa(a),
+  CH3COOH + Cl2 -> ClCH2COOH + HCl, catalysed by about 4 mol% of acid chlorides that a small make-up
+  of acetic anhydride forms with the plant's own HCl. Part of the product is chlorinated further
+  to dichloroacetic acid: the crude holds 68 wt% monochloroacetic and 4.3 wt% dichloroacetic acid
+  (US 10,538,474 B2 Example 1). The boiling liquid carries the heat of reaction (1.0 MW) to a
+  reflux condenser; the HCl gas is washed with the cold fresh acetic acid, which brings its
+  acetyl chloride back, and is absorbed to 32 wt% hydrochloric acid.
+
+  A column at 50 kPa(a) returns the acid chlorides with a part of the acetic acid to the
+  chlorinator, and a little water destroys the rest. The dichloroacetic acid is then converted
+  back to monochloroacetic acid with hydrogen over 1 wt% palladium on carbon in a trickle bed at
+  418 K and 0.35 MPa(a) (US 9,505,693 B2), because the two acids boil too close to be distilled
+  apart. The excess hydrogen is scrubbed and recycled with a 5 % purge. Two vacuum columns take the
+  acetic acid (recycled) and the heavy ends (incinerated) off the product, which is diluted to the
+  75 wt% solution that glycine-1 buys; it holds 0.12 wt% dichloroacetic and 0.04 wt% acetic acid,
+  a technical grade.
+
+  The material balance is solved by cheme-as-code with seven design specifications and two tears;
+  the reactors are conversion steps from patent examples, the separators component splits
+  (`recovery:`, ASSUMED). The column duties, bubble points and adiabatic temperatures come from
+  scripts/balance.py. Per kg of 100 % acid: 0.638 kg acetic acid and 0.014 kg acetic anhydride,
+  0.811 kg chlorine (0.817 kg of gas), 1.6 g hydrogen, 0.263 kWh LP steam and 0.014 kWh
+  electricity (both lower bounds), with 1.386 kg of 32 wt% hydrochloric acid as co-product. Melt
+  crystallisation, the hydrolysis of trichloroethylene and the sale of di- or trichloroacetic
+  acid are not covered. See DESIGN.md for every assumption.
+families: [chlorinated-organics]
+keywords: [chloroacetic acid, monochloroacetic acid, MCA, MCAA, dichloroacetic acid, acetic acid, chlorine, chlorination, acetyl chloride, acetic anhydride, hydrodechlorination, palladium on carbon, trickle bed, vacuum distillation, hydrochloric acid, HCl absorption, design specification, recycle, continuous]
+facets:
+  feedstock_basis: [fossil, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The reactors' conversions are single
+# patent examples; capacity, splits, refluxes and temperatures are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 6 blocks and 22 steps within tolerance). cheme process propagate
+    solves the feeds with seven design specifications (30 kt/a of 100 % acid; 68 wt%
+    monochloroacetic acid and 4 mol% acid chlorides in the crude; 0.10 wt% water after the
+    hydrolysis; 3.72 mol of hydrogen per mol of dichloroacetic acid; 32 wt% hydrochloric acid;
+    75 wt% product) together with two tears (the chlorinator's feed S13 with the catalyst and
+    acetic acid recycles in it, the recycled hydrogen S18). The chlorinator's selectivity is that of
+    one patent example, the hydrodechlorination's conversion that of another; its
+    over-hydrogenation and heavies and all column splits are ASSUMED. The chlorinator's duty is
+    core's conversion-step duty; scripts/balance.py gives the other duties, the bubble points
+    (Raoult's law), the adiabatic temperatures and the columns at 1.3 times Underwood's
+    minimum reflux (at least 0.3), and checks eight component splits. Steam and
+    electricity are lower bounds: 0.45 t of steam per t against about 2 t/t in one engineering
+    contractor's figures (DESIGN.md D-012). No DWSIM run: the aqueous HCl is an electrolyte the
+    route does not support. Preliminary gate-to-gate LCI, acetic acid, acetic anhydride,
+    chlorine and hydrogen linked to their library producers, all burdens on the monochloroacetic
+    acid (the hydrochloric acid takes none, D-011). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HACF", note: "Acetic acid (acetic-acid-1, 99.93 wt%), 0.478 kg per kg of 75 wt% solution, 0.638 per kg of 100 % acid (stoichiometric 0.6355)"}
+    - {chemical: acetic-anhydride, role: reactant, inventory_key: "feed:AANF", note: "Acetic anhydride (acetic-anhydride-1, 99.5 wt%), the catalyst make-up, 0.0102 kg per kg of solution; its acetyl groups end in the product too"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2F", note: "Dry chlorine gas (chlor-alkali-1), 0.613 kg per kg of solution with its 0.81 wt% oxygen; 0.811 kg Cl2 per kg of 100 % acid (stoichiometric 0.7503)"}
+    - {chemical: hydrogen, role: reactant, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1) for the hydrodechlorination, 1.18 g per kg of solution"}
+    - {chemical: water, role: reactant, inventory_key: "feed:DMW1", note: "Demineralised water for the hydrolysis of the acid chlorides, 1.5 g per kg of solution"}
+    - {chemical: water, role: reactant, inventory_key: "feed:DMW2", note: "Demineralised water of the 32 wt% hydrochloric acid, 0.699 kg per kg of solution"}
+    - {chemical: water, role: reactant, inventory_key: "feed:DMW3", note: "Demineralised water of the 75 wt% product solution, 0.248 kg per kg of solution"}
+  outputs:
+    - {chemical: chloroacetic-acid, role: main-product, inventory_key: "product:MCAP", note: "Monochloroacetic acid as a 75 wt% aqueous solution, counted by the solution mass (0.75 kg of 100 % acid per kg); 0.12 wt% dichloroacetic and 0.04 wt% acetic acid; 5 t/h, 323 K"}
+    - {chemical: hydrogen-chloride, role: co-product, inventory_key: "product:HCLAQ", note: "Hydrochloric acid 32 wt% with 0.79 wt% acetic acid, 1.039 kg per kg of solution (0.333 kg HCl), allocated no burden (DESIGN.md D-011)"}
+    # no inventory_key: the slugs would link these wastes to the markets of the pure chemicals
+    - {chemical: chloroacetic-acid, role: waste, note: "Heavy ends (product:HEAVY), 52 wt% monochloroacetic acid and 48 wt% heavy esters, 5.8 g per kg of solution, to incineration (D-009)"}
+    - {chemical: chlorine, role: waste, note: "Absorber tail gas (product:VENT), 87 wt% oxygen, 11 wt% chlorine, 3 wt% HCl, 5.8 g per kg of solution, to the caustic vent scrubber (D-008)"}
+    - {chemical: hydrogen, role: waste, note: "Purge of the hydrogen loop (product:PURGE), 0.09 g per kg of solution, to the thermal oxidiser (D-007)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.197 kWh per kg of solution (0.263 per kg of 100 % acid) of LP steam 450 kPa(a) to the three column reboilers, a lower bound"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0104 kWh per kg of solution: hydrogen compressor, vacuum pumps, liquid pumps; a lower bound"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.587 kWh per kg of solution removed by cooling water: the chlorinator's reflux condenser (0.200), the HCl absorber, the column condensers and the coolers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.0126 kWh per kg of solution removed at 7 degC in the off-gas scrubber"}
+basis:
+  capacity: "30 kt/a of 100 % monochloroacetic acid (3.75 t/h in 8000 h) as 40 kt/a of 75 wt% solution, ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with acetic acid, chlorine and hydrogen supply (not chosen)
+references:
+  - {title: "process-library#911: Chloroacetic acids, the production route and process boundary (the issue of this entry)", url: "https://github.com/ChemE-as-Code/process-library/issues/911"}
+  - {title: "US 10,494,325 B2 (PCC MCAA, 2019) Method of industrially producing monochloroacetic acid: boiling chlorination, off-gas condensation, vacuum recovery of the catalyst", url: "https://patents.google.com/patent/US10494325B2/en"}
+  - {title: "US 10,538,474 B2 (PCC MCAA, 2020): crude composition, hydrolysis of the acid chlorides before the hydrogenation, heavy by-products, two vacuum distillations", url: "https://patents.google.com/patent/US10538474B2/en"}
+  - {title: "US 9,505,693 B2 (Akzo Nobel, 2016): purification of a monochloroacetic acid feed by hydrodechlorination in a trickle bed on palladium, Example 2", url: "https://patents.google.com/patent/US9505693B2/en"}
+  - {title: "US 5,414,116 A (Elf Atochem, 1995): hydrodechlorination of di- and trichloroacetic acid on palladium, over-reduction to acetic acid", url: "https://patents.google.com/patent/US5414116A/en"}
+  - {title: "US 4,281,184 A (1981): acetyl chloride from acetic anhydride and the off-gas HCl, scrubbing with cold acetic acid", url: "https://patents.google.com/patent/US4281184A/en"}
+  - {title: "WO 2013/057125 A1: water addition, light-ends and heavy-ends columns after the hydrodechlorination", url: "https://patents.google.com/patent/WO2013057125A1/en"}
+  - {title: "CN 104058947 A (2014): distillation and hydrogenation of chloroacetic acid with recycle of the light ends and the catalyst", url: "https://patents.google.com/patent/CN104058947A/en"}
+  - {title: "China Chemical Industry News (2018-07-02): consumptions of the anhydride and the sulfur route per tonne of chloroacetic acid (cross-check only)", url: "https://www.chemnews.com.cn/c/2018-07-02/583614.shtml"}
+  - {title: "CHEManager (2012-02-06): AkzoNobel strengthens its global MCA position, capacity of the Delfzijl plant (demonstrated scale)", url: "https://chemanager-online.com/en/news/akzonobel-strengthens-its-global-mca-position"}
+  - {title: "Chemical Processing (2020): Nouryon plans MCA capacity increase in the Netherlands, hydrogenation reportedly used in its plants", url: "https://chemicalprocessing.com/industrynews/2020/nouryon-plans-mca-capacity-increase-in-the-netherlands"}
+  - {title: "CHEManager (2018-09-05): PCC hikes MCAA capacity in Poland", url: "https://chemanager-online.com/en/news/pcc-hikes-mcaa-capacity-in-poland"}
+  - {title: "US 7,135,597 B2: monochloroacetic acid by reactive distillation, laboratory column (variant not covered)", url: "https://patents.google.com/patent/US7135597B2/en"}
+  - {title: "US 4,172,957 A: hydration of trichloroethylene to chloroacetyl chloride and monochloroacetic acid (variant not covered)", url: "https://patents.google.com/patent/US4172957A/en"}
+  - {title: "Wagman, D. D. et al. (1982) The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 Suppl. 2: heats of solution of HCl", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, vapour pressures, heats of vaporization; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/chloroacetic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
