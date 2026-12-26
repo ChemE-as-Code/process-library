@@ -9,8 +9,9 @@ description: 'Per 1 m3 (1000 kg) of wastewater treated in an activated-sludge pl
   (the IWA BSM1 plant at its constant influent: COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3) with simultaneous
   ferric chloride precipitation to 1 g P/m3, from the concept flowsheet: electricity of the influent pumps,
   aeration and recycles, ferric chloride, CO2 (of the organics, and of the alkalinity the ferric chloride
-  consumes), N2O and CH4 (IPCC 2019 defaults), the effluent''s water, COD, ammonium, nitrate and phosphate
-  and chloride, and the waste sludge with its chemical sludge.'
+  and the nitrogen conversion consume), N2O and CH4 (IPCC 2019 defaults, plant and receiving water), the
+  effluent''s water, COD, ammonium, nitrate and phosphate and chloride, and the waste sludge with its
+  chemical sludge.'
 basis: 1 m3 (1000 kg) of wastewater treated
 boundary: 'gate-to-gate: influent pumps, bioreactor (anoxic and aerobic zones), aeration, secondary clarifier;
   waste sludge leaves to treatment and incineration with energy recovery (cut-off)'
@@ -26,9 +27,11 @@ system_boundary:
     US EPA design manual 2010)
   - the CO2 the ferric chloride releases from the influent's bicarbonate alkalinity (5 mol per mol P precipitated,
     US EPA design manual 2010 Eq. 3-2 and 3-6; fossil ASSUMED, D-012)
+  - the CO2 the nitrogen conversion releases from the influent's bicarbonate alkalinity (BSM1, 7.00 to
+    4.13 mol/m3; fossil ASSUMED, D-013)
   - electricity of the influent pumps (5 m lift, ASSUMED), aeration blowers, internal recycle, return
     and waste sludge pumps and anoxic mixers (BSM1's energy conventions)
-  - CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019) of the treatment
+  - CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019, plant and effluent) of the treatment
   - the effluent's water, COD, ammonium, nitrate, phosphate and chloride to surface water
   - waste activated sludge (dry solids with the iron phosphate and hydroxide, water, dissolved nitrogen,
     phosphorus and chloride) to sludge treatment, cut-off
@@ -39,19 +42,14 @@ system_boundary:
   - 'screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant'
   - biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the
     ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution
-  - 'the CO2 that nitrification releases from the influent''s bicarbonate alkalinity (net of what denitrification
-    returns): BSM1''s alkalinity falls from 7.00 to 4.13 mol/m3 without the precipitation (SRC-1 Tables
-    5 and 8), about 126 g CO2 per m3, not carried (L-2; D-012); TODO, in municipal sewage largely urea
-    carbon (biogenic)'
   - the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD
     only, L-3)
-  - CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)
   - infrastructure
   cutoff: none applied; the excluded flows are named above
   infrastructure: excluded
   non_routine: excluded
 uuid: e39e3a9f-0976-5521-9042-69f74cb0ef9b
-version: 0.4.0
+version: 0.5.0
 methodology_version: 1.0.0
 system_model: cutoff
 location: GLO
@@ -135,8 +133,14 @@ parameters:
   description: Mass fraction of ALK in the influent.
   source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
     phosphorus, SRC-1, SRC-5), D-002; the alkalinity the precipitation consumes, as NaHCO3, D-012'
+- name: w_ALKN
+  value: 0.000178009
+  unit: '1'
+  description: Mass fraction of ALKN in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002; the alkalinity the nitrogen conversion consumes, as H2CO3, D-013'
 - name: w_H2O
-  value: 0.999429
+  value: 0.999251
   unit: '1'
   description: Mass fraction of H2O in the influent.
   source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
@@ -285,6 +289,17 @@ parameters:
   description: N2O formed from the effluent's nitrogen in the receiving water.
   source: IPCC 2019 Refinement Vol. 5 ch. 6 Tier 1 default for wastewater discharged to aquatic environments,
     0.005 kg N2O-N/kg N, as quoted by the US EPA GHG Inventory 2024 ch. 7 (Eq. 7-47), SRC-3; D-005
+- name: ef_ch4
+  value: 0.028
+  unit: kg CH4/kg COD
+  description: CH4 formed from the effluent's organics in the receiving water.
+  source: IPCC 2019 Refinement Vol. 5 ch. 6 Tier 1 default for wastewater discharged to aquatic environments,
+    0.028 kg CH4/kg COD, as quoted by the US EPA GHG Inventory 2024 ch. 7 p. 7-37 (Eq. 7-25), SRC-3; D-005
+- name: M_COD
+  value: 32.0
+  unit: g/mol
+  description: Molar mass of O2 as the COD flow counts it.
+  source: the per-unit factor 32/30.026 of the COD exchange
 - name: M_SUB
   value: 30.026
   unit: g/mol
@@ -393,6 +408,12 @@ parameters:
   description: Molar mass of NACL (NaCl).
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
     as process/materials.yaml
+- name: M_ALKN
+  value: 62.024
+  unit: g/mol
+  description: Molar mass of ALKN (H2CO3).
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 exchanges:
 - key: product:wastewater
   title: Wastewater treated
@@ -404,7 +425,7 @@ exchanges:
 - key: feed:water
   title: Water of the wastewater (from the consumer)
   type: input
-  amount: 999.429
+  amount: 999.251
   unit: kg
   formula: ww * w_H2O
   source: 'the consumer''s wastewater: no burden (stream S1)'
@@ -463,6 +484,19 @@ exchanges:
   free: true
   provenance: calculated
   origin: estimate
+- key: feed:alkalinity-nitrogen
+  title: Bicarbonate alkalinity of the wastewater that the nitrogen conversion consumes, as H2CO3 (from
+    the consumer)
+  type: input
+  amount: 0.178009
+  unit: kg
+  formula: ww * w_ALKN
+  source: 'stream S1: BSM1''s alkalinity, 7.00 mol/m3 in the influent less 4.13 in the effluent (SRC-1
+    Tables 5 and 8); as H2CO3, HCO3- with the proton the model''s neutral NH3 and HNO3 stand for; no burden
+    (D-013)'
+  free: true
+  provenance: calculated
+  origin: estimate
 - key: feed:ferric-chloride
   title: Ferric chloride for phosphorus precipitation (FeCl3 without water)
   type: input
@@ -476,8 +510,8 @@ exchanges:
     source: iron(III) chloride, without water, in 40% solution state (lci/mappings.yaml ferric-chloride)
   source: 'stream S10 per m3: simultaneous precipitation in the bioreactor at 2.0 mol Fe per mol P precipitated
     (US EPA, SRC-9 p. 3-6) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for
-    BSM1''s about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), D-008; no library process
-    makes it'
+    BSM1''s about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), D-008; the library''s
+    ferric-chloride-1 makes the 40 wt-% solution (lca/mappings.yaml says how the builds link it)'
   pedigree: &id001
     scores:
     - 3
@@ -522,12 +556,12 @@ exchanges:
 - key: emission:H2O
   title: Treated effluent to surface water
   type: emission
-  amount: 978.7671327005307
+  amount: 978.6434718167089
   unit: kg
   formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
     / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
-    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK)) * M_H2O)
-    * (1 - s_H2O)
+    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK) + (ww *
+    w_ALKN / M_ALKN)) * M_H2O) * (1 - s_H2O)
   cas: 7732-18-5
   provenance: calculated
   origin: estimate
@@ -786,6 +820,31 @@ exchanges:
     elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
   pedigree: *id001
   basic_uncertainty: 1.2
+- key: emission:CO2-nitrogen
+  title: CO2 released from the bicarbonate alkalinity by the nitrogen conversion
+  type: emission
+  amount: 0.12630591514575004
+  unit: kg
+  formula: (ww * w_ALKN / M_ALKN) * M_CO2
+  cas: 124-38-9
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+    name: Carbon dioxide, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'reaction ALKN (off-gas S6): BSM1''s alkalinity falls from 7.00 to 4.13 mol/m3 (SRC-1 Tables
+    5 and 8), the ammonium removed plus the nitrate formed, each HCO3- leaving as CO2 (D-013); fossil
+    ASSUMED, as emission:CO2-alkalinity, the higher reading: in municipal sewage it is largely urea carbon
+    (biogenic); biosphere3 UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml:
+    ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
+  basic_uncertainty: 1.2
 - key: emission:CH4
   title: Methane from the treatment
   type: emission
@@ -817,6 +876,33 @@ exchanges:
     - 3
     reason: IPCC 2019 Refinement Tier 1 default factors (wide ranges), applied to the flowsheet's nitrogen
       and COD
+  basic_uncertainty: 2.0
+- key: emission:CH4-effluent
+  title: Methane formed from the effluent's organics in the receiving water
+  type: emission
+  amount: 0.0013036775233719955
+  unit: kg
+  formula: ef_ch4 * ((ww * w_SUB * (1 - x_GROW - x_DEN - x_NDEN - x_METH - x_OX) * (1 - s_SUB) + ww *
+    w_SI * (1 - s_SI) + ww * w_XI * (1 - s_XI)) * M_COD / M_SUB + (ww * w_BIO + (x_GROW * (ww * w_SUB
+    / M_SUB) / 5) * M_BIO) * (1 - s_BIO) * 5 * M_O2 / M_BIO)
+  cas: 74-82-8
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 0795345f-c7ae-410c-ad25-1845784c75f5
+    name: Methane, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'IPCC 2019 Tier 1, 0.028 kg CH4 per kg COD discharged (SRC-3, D-005) on the effluent''s COD
+    (organics and biomass); BSM1''s soluble inert COD is most of it, so the upper reading; outside the
+    element balance: that COD also stays counted in the emissions to water; fossil ASSUMED as the CO2;
+    biosphere3 UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml:
+    ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id002
   basic_uncertainty: 2.0
 - key: emission:N2O
   title: N2O from the treatment
@@ -923,12 +1009,12 @@ exchanges:
 - key: output:sludge-water
   title: Waste activated sludge, water
   type: output
-  amount: 20.864001136097965
+  amount: 20.86136510477412
   unit: kg
   formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
     / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
-    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK)) * M_H2O)
-    * s_H2O
+    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK) + (ww *
+    w_ALKN / M_ALKN)) * M_H2O) * s_H2O
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
@@ -1072,6 +1158,8 @@ generation:
     emission:CO2-alkalinity: CO2
     emission:chloride-alkalinity: NaCl
     output:sludge-sodium-chloride: NaCl
+    feed:alkalinity-nitrogen: CH2O3
+    emission:CO2-nitrogen: CO2
   formulas:
     feed:water: H2O
     feed:organics: CH2O
@@ -1104,13 +1192,15 @@ generation:
     emission:CO2-alkalinity: CO2
     emission:chloride-alkalinity: NaCl
     output:sludge-sodium-chloride: NaCl
+    feed:alkalinity-nitrogen: CH2O3
+    emission:CO2-nitrogen: CO2
   balance:
     closed: true
     tolerance: 1.0e-06
     elements:
       C:
-      - 0.159879359
-      - 0.159879359
+      - 0.194350952
+      - 0.194350952
       Cl:
       - 0.059479385
       - 0.059479385
@@ -1118,8 +1208,8 @@ generation:
       - 0.031232969
       - 0.031232969
       H:
-      - 111.88017946
-      - 111.88017946
+      - 111.866045983
+      - 111.866045983
       N:
       - 0.054425558
       - 0.054425558
@@ -1127,12 +1217,13 @@ generation:
       - 0.032143472
       - 0.032143472
       O:
-      - 888.109170437
-      - 888.109170437
+      - 888.08884132
+      - 888.08884132
       P:
       - 0.012525609
       - 0.012525609
     outside:
+    - emission:CH4-effluent
     - emission:N2O-effluent
     - feed:electricity
     - product:wastewater
