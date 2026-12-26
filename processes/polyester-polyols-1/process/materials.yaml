@@ -1,0 +1,87 @@
+# Components and templates of polyester-polyols-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (C 12.011, H 1.008, O 15.999); normal boiling and melting points
+# in K at 101.325 kPa.
+#
+# The polyester (EBA) is written per repeat unit of the copolyester with the charge's 2:1 molar
+# ratio of ethylene glycol to 1,4-butanediol: C26H40O12 = 2 ethylene adipate + 1 butylene adipate
+# units, so that 3 AA + 2 EG + BDO -> EBA + 6 H2O closes the element balance. The chain ends are
+# counted as the monomers they belong to: a hydroxyl-ended chain is its repeat units plus one
+# glycol, so the EG and BDO of the polyol streams are bound chain ends (not free glycol), and the
+# AA is carboxyl ends (DESIGN.md D-004).
+#
+# Property sources (DESIGN.md SRC-6; single values of the chemicals 1.5.2 and thermo 0.6.1
+# packages with the method named, library ADR 0037). Liquid heat capacities are one constant per
+# component, taken at 413.15 K, the start of the esterification:
+# - adipic acid: melting point 426.15 K (OPEN_NTBKM), normal boiling point 610.65 K (CRC_ORG),
+#   liquid heat capacity 285.8 kJ/(kmol K) (DADGOSTAR_SHAW, an estimation);
+# - ethylene glycol: 470.31 K (HEOS), 182.2 kJ/(kmol K) (HEOS_FIT), heat of vaporisation 54 585
+#   kJ/kmol at 470 K (HEOS_FIT);
+# - 1,4-butanediol: 502.65 K (CRC_ORG), melting point 293.15 K (OPEN_NTBKM), 207.1 kJ/(kmol K)
+#   (DADGOSTAR_SHAW), heat of vaporisation 58 187 kJ/kmol at 483.15 K (MORGAN_KOBAYASHI);
+# - water: 373.12 K (HEOS: IAPWS-95), 77.15 kJ/(kmol K) (HEOS_FIT), heat of vaporisation 40 650
+#   kJ/kmol at 373.15 K (HEOS_FIT);
+# - EBA: no open heat capacity was read. ASSUMED so that the esterification has no change of heat
+#   capacity: 3 x 285.8 + 2 x 182.2 + 207.1 - 6 x 77.15 = 966 kJ/(kmol K), 1.77 kJ/(kg K).
+# Liquid molar volumes: the glycols, the acid and water from thermo 0.6.1 at 298.15 K; EBA from an
+# ASSUMED 1100 kg/m3 of the hot polyol.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: AA
+    name: Adipic acid
+    formula: C6H10O4
+    cas: 124-04-9
+    molar_mass: 146.142
+    normal_boiling_point: 610.65
+    melting_point: 426.15
+    liquid_molar_volume: 0.13653
+    liquid_heat_capacity: 285.8
+  - id: EG
+    name: Ethylene glycol
+    formula: C2H6O2
+    cas: 107-21-1
+    molar_mass: 62.068
+    normal_boiling_point: 470.31
+    melting_point: 260.15
+    liquid_molar_volume: 0.055924
+    liquid_heat_capacity: 182.2
+    heat_of_vaporization: 54585
+  - id: BDO
+    name: 1,4-Butanediol
+    formula: C4H10O2
+    cas: 110-63-4
+    molar_mass: 90.122
+    normal_boiling_point: 502.65
+    melting_point: 293.15
+    liquid_molar_volume: 0.096532
+    liquid_heat_capacity: 207.1
+    heat_of_vaporization: 58187
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_molar_volume: 0.018069
+    liquid_heat_capacity: 77.15
+    heat_of_vaporization: 40650
+  - id: EBA
+    name: Poly(ethylene-co-butylene adipate), per repeat unit C26H40O12
+    formula: C26H40O12
+    cas: 26570-73-0
+    molar_mass: 544.594
+    liquid_molar_volume: 0.49509
+    liquid_heat_capacity: 966
+templates:
+  - {id: mass, title: "Reaction mass and polyol (adipic acid and glycols, free or as chain ends, polyester, water)", components: [AA, EG, BDO, H2O, EBA]}
+  - {id: vapour, title: "Water and glycol vapour, column return, distillate and condensates", components: [H2O, EG, BDO, AA, EBA]}
+  - {id: acid, title: Adipic acid (crystals), components: [AA]}
+  - {id: meg, title: Ethylene glycol, components: [EG]}
+  - {id: bdo, title: "1,4-Butanediol", components: [BDO]}
+# property_method is a placeholder: no benchmarked package of core covers the acid, the glycols
+# and the polyester, so no stream property is calculated (DESIGN.md L-3).
+property_method:
+  adapter: thermo
+  status: placeholder
