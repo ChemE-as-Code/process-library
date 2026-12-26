@@ -1,4 +1,4 @@
-"""polyvinyl-alcohol-1 (coverage rank 224): the folder's stated numbers against its own flowsheet.
+"""polyvinyl-alcohol-1 (coverage rank 225): the folder's stated numbers against its own flowsheet.
 
 Fast and without core: the flowsheet's streams are read as YAML, and what DESIGN.md, process.yaml,
 the README and lca/ state is checked against them: capacity and degree of hydrolysis, conversion,

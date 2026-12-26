@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 225 instead of 224 (provisional) | main gave 224 to chlorine-from-hcl; merge of main |
 | 2026-12-25 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 224 instead of 223 (provisional) | main gave 223 to 1-butene; merge of main |
 | 2026-12-25 | DESIGN.md D-005, L-2, open items | I-7 added: rigorous model of the stripper C-101 (internals, stage efficiency, non-ideal equilibrium with the dissolved polymer) | maintainer's decision of 2026-12-24, review of the pull request |
 | 2026-12-24 | scripts/columns_check.py, DESIGN.md D-005, process.yaml, equipment/equipment-list.yaml | C-101 checked with the actual flow of S06 (383 kmol/h) instead of the overhead's 398: 8 equilibrium stages instead of 7, vapour 1.045 instead of 1.08 times the least; the script fails if no converged stage count meets the residual monomer target | review of the pull request |
