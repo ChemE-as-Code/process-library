@@ -567,6 +567,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of phthalonitrile found (searched 2026-12-24: Google Patents EP 0 222 249 B1, US 3,637,797 A, US 4,287,162 A, US 5,747,411 A and US 4,062,885 A read; they give the reactor feed ratio, 8 to 28 mol per mol o-xylene, or the recovery scheme, not the make-up; the Ullmann article is licensed and was not read). The stoichiometric floor is 2 x 17.031 / 128.131 = 0.2658 kg/kg, a limit, not a range of plants."
 
+  sulfanilic-aniline:
+    title: Gross aniline per kg of dry sulfanilic acid
+    unit: kg/kg
+    no_open_reference: "Searched Google Patents DE4038285A1 on 2026-12-25 for consumption data. Found no verified plant range for fresh aniline including recovery losses in this train."
+  sulfanilic-acid-solution:
+    title: Combined 98.5 wt% sulfuric acid per kg of dry sulfanilic acid
+    unit: kg/kg
+    no_open_reference: "Searched Google Patents DE4038285A1 on 2026-12-25 for sulfuric acid consumption. No plant range found for baking plus re-acidification at this concentration."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -776,3 +785,10 @@ datasets:
         reference: us3637797-ammoxidation-yields
         out_of_range_reason: "Another, later catalyst: the dataset's 0.979 kg/kg (84.6 mol%) follows EP 0 222 249 B1 Example 1, 79.6 mol% per pass and 84.8 mol% with the o-tolunitrile returned, above the 78.6 to 82.4 mol% of US 3,637,797; a laboratory slate scaled to a plant, so it may be optimistic (processes/phthalonitrile-1/DESIGN.md D-004)."
       phthalonitrile-specific-ammonia: {expression: feed:AMMF / (0.983 * product:PNP), per: product:PNP}
+
+  - process: sulfanilic-acid-1
+    dataset: sulfanilic-acid-by-continuous-dry-baking
+    conditions: {technology: continuous tunnel oven and sodium salt purification, basis: assumed steady state}
+    kpis:
+      sulfanilic-aniline: {expression: feed:ANI / product:ACID, per: product:ACID}
+      sulfanilic-acid-solution: {expression: feed:HSA / product:ACID, per: product:ACID}
