@@ -67,6 +67,10 @@ DOCS_ONLY = (
 #: Data outside processes/ that no plant check reads: cheme (core) and the plant folders read
 #: only the plant folder; the library job checks these on every run.
 NO_PLANT = (
+    # the benchmark records the library job reads (scripts/benchmarks.py, docs/benchmarks.md) and
+    # tests/test_benchmarks.py checks; no plant job opens one, and nearly every new process adds an
+    # entry, which used to check all 92 plants for nothing (#2083)
+    re.compile(r"benchmarks/.+"),
     re.compile(r"deployments/[^/]+\.yaml"),
     re.compile(r"chemicals/.+"),
     re.compile(r"coverage\.yaml"),

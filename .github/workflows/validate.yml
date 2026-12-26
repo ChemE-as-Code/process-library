@@ -117,6 +117,11 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          # core installs from a git URL, so without a cache every plant job clones and builds it
+          # again; the glob is this file, which carries the pin, so bumping core invalidates it
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: validate
       # core b20bbcc (1.17.0 and main to #534), pinned by commit (tests/test_workflows.py), with
       # the props extra: the consistency rules that screen a stream's phase and density
       # (cheme.line-velocity and the line_flow_shares check, ADR 0098/0101) find nothing without
@@ -320,6 +325,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: engineering
       - name: engineering regeneration tests
         # the library job's test dependencies too: pytest collects every module of tests/
         run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m engineering
@@ -344,6 +352,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: balance-scripts
       # core b20bbcc with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
       - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
