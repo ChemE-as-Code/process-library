@@ -1,0 +1,569 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Normal paraffin extraction
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: K
+  title: Kerosene
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: D
+  title: Desorbent makeup
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: POWER
+  title: POWER
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: w
+    direction: out
+    kind: energy
+- id: FUEL
+  title: FUEL
+  category: utility
+  utility:
+    kind: fired_heat
+    level: fuel gas or natural gas firing
+    supply_temperature:
+      value: 1200
+      provenance: assumed
+      source: 'D-002: flue gas leaving the radiant section, a concept value'
+    min_approach:
+      value: 50
+      provenance: assumed
+      source: D-002
+  ports:
+  - id: h
+    direction: out
+    kind: energy
+  - id: eh
+    direction: out
+    kind: energy
+  - id: rh
+    direction: out
+    kind: energy
+products:
+- id: PAR
+  title: Normal paraffins
+  category: product
+  ports:
+  - id: e3
+    direction: in
+- id: RAF
+  title: Refinery raffinate
+  category: by_product
+  ports:
+  - id: r3
+    direction: in
+- id: CW
+  title: CW
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: design basis, D-002
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: design basis, D-002
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: D-002
+  ports:
+  - id: ec
+    direction: in
+    kind: energy
+  - id: rc
+    direction: in
+    kind: energy
+blocks:
+- id: BM
+  title: Desorbent mixing
+  ports:
+  - id: s2
+    direction: in
+  - id: s3
+    direction: out
+  - id: e2
+    direction: in
+  - id: r2
+    direction: in
+  class: Mixing
+- id: BA
+  title: Pump, heat and adsorb
+  ports:
+  - id: s1
+    direction: in
+  - id: s3
+    direction: in
+  - id: e1
+    direction: out
+  - id: r1
+    direction: out
+  - id: w
+    direction: in
+    kind: energy
+  - id: h
+    direction: in
+    kind: energy
+  class: Adsorbing
+- id: BC1
+  title: Extract solvent recovery
+  ports:
+  - id: e1
+    direction: in
+  - id: e2
+    direction: out
+  - id: e3
+    direction: out
+  - id: eh
+    direction: in
+    kind: energy
+  - id: ec
+    direction: out
+    kind: energy
+  class: Distilling
+- id: BC2
+  title: Raffinate solvent recovery
+  ports:
+  - id: r1
+    direction: in
+  - id: r2
+    direction: out
+  - id: r3
+    direction: out
+  - id: rh
+    direction: in
+    kind: energy
+  - id: rc
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: M
+  title: Desorbent mixing
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: e2
+    direction: in
+    delegates: e2
+  - id: r2
+    direction: in
+    delegates: r2
+  class: Mixing
+  block: BM
+- id: A
+  title: Pump, heat and adsorb
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: e1
+    direction: out
+    delegates: e1
+  - id: r1
+    direction: out
+    delegates: r1
+  - id: w
+    direction: in
+    kind: energy
+    delegates: w
+  - id: h
+    direction: in
+    kind: energy
+    delegates: h
+  class: Adsorbing
+  block: BA
+- id: C1
+  title: Extract solvent recovery
+  ports:
+  - id: e1
+    direction: in
+    delegates: e1
+  - id: e2
+    direction: out
+    delegates: e2
+  - id: e3
+    direction: out
+    delegates: e3
+  - id: eh
+    direction: in
+    kind: energy
+    delegates: eh
+  - id: ec
+    direction: out
+    kind: energy
+    delegates: ec
+  class: Distilling
+  block: BC1
+- id: C2
+  title: Raffinate solvent recovery
+  ports:
+  - id: r1
+    direction: in
+    delegates: r1
+  - id: r2
+    direction: out
+    delegates: r2
+  - id: r3
+    direction: out
+    delegates: r3
+  - id: rh
+    direction: in
+    kind: energy
+    delegates: rh
+  - id: rc
+    direction: out
+    kind: energy
+    delegates: rc
+  class: Distilling
+  block: BC2
+streams:
+- id: S1
+  title: Kerosene to Pump, heat and adsorb
+  to: A.s1
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 30000.0
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          NC12: 0.3271662355596896
+          DEC: 0.3759492706834749
+          TET: 0.29459221210639275
+          BT: 0.0022922816504427884
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 318.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 500
+  from: K.s1
+  template: hc
+- id: S2
+  title: Desorbent makeup to Desorbent mixing
+  to: M.s2
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 3.949873625679263
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          HEP: 0.744422986641959
+          TOL: 0.25557701335804106
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: D.s2
+  template: hc
+- id: S3
+  title: Desorbent mixing to Pump, heat and adsorb
+  to: A.s3
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 39498.736256792625
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          HEP: 0.7444229866419589
+          TOL: 0.25557701335804106
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: M.s3
+  template: hc
+- id: E1
+  title: Pump, heat and adsorb to Extract solvent recovery
+  to: C1.e1
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 25041.074746278282
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          NC12: 0.317177420366273
+          DEC: 0.0008971671922628763
+          TET: 0.0007030163067413538
+          HEP: 0.507117610698002
+          TOL: 0.17410478543672073
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 508.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 2500
+  from: A.e1
+  template: hc
+- id: R1
+  title: Pump, heat and adsorb to Raffinate solvent recovery
+  to: C2.r1
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 44457.66151051434
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          NC12: 0.0030067628984413773
+          DEC: 0.19148571353416877
+          TET: 0.15004737164205212
+          BT: 0.001170378078005794
+          HEP: 0.4870683475767228
+          TOL: 0.1672214262706092
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 508.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 2500
+  from: A.r1
+  template: hc
+- id: E2
+  title: Extract solvent recovery to Desorbent mixing
+  to: M.e2
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 13823.17523410843
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          HEP: 0.7444229866419589
+          TOL: 0.255577013358041
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: C1.e2
+  template: hc
+- id: R2
+  title: Raffinate solvent recovery to Desorbent mixing
+  to: M.r2
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 25671.611149058517
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          HEP: 0.7444229866419589
+          TOL: 0.25557701335804106
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: C2.r2
+  template: hc
+- id: E3
+  title: Extract solvent recovery to Normal paraffins
+  to: PAR.e3
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 11217.89951216985
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          NC12: 0.9947676710019037
+          DEC: 0.0028137971401496382
+          TET: 0.0022048791913556413
+          HEP: 0.00015904795616773467
+          TOL: 5.4604710423324126e-05
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: C1.e3
+  template: hc
+- id: R3
+  title: Raffinate solvent recovery to Refinery raffinate
+  to: RAF.r3
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 18786.050361455826
+      composition:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        basis: mole_fraction
+        values:
+          NC12: 0.008695704436769782
+          DEC: 0.5537859901158958
+          TET: 0.43394429138053825
+          BT: 0.003384790284225165
+          HEP: 0.00014086253336531956
+          TOL: 4.8361249205851145e-05
+      temperature:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 313.15
+      pressure:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 150
+  from: C2.r3
+  template: hc
+- id: W
+  title: POWER to Pump, heat and adsorb
+  to: A.w
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 80.1235760322074
+  from: POWER.w
+  kind: energy
+- id: H
+  title: FUEL to Pump, heat and adsorb
+  to: A.h
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 8110.142494568915
+  from: FUEL.h
+  kind: energy
+- id: EH
+  title: FUEL to Extract solvent recovery
+  to: C1.eh
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 3801.3731893798185
+  from: FUEL.eh
+  kind: energy
+- id: RH
+  title: FUEL to Raffinate solvent recovery
+  to: C2.rh
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 7059.693065991092
+  from: FUEL.rh
+  kind: energy
+- id: EC
+  title: Extract solvent recovery to CW
+  to: CW.ec
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 6785.434596644647
+  from: C1.ec
+  kind: energy
+- id: RC
+  title: Raffinate solvent recovery to CW
+  to: CW.rc
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/paraffin_balance.py (DESIGN.md D-002)
+        value: 12357.564395994053
+  from: C2.rc
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

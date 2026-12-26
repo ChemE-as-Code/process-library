@@ -136,6 +136,14 @@ schema: cheme-as-code/benchmarks/v1
 family: refining
 
 kpis:
+  paraffin-feed:
+    title: Kerosene per kg of normal paraffins before allocation
+    unit: kg/kg
+    no_open_reference: No matching open feed assay and recovery range identified for the refinery cut.
+  paraffin-power:
+    title: Pump electricity per tonne of normal paraffins
+    unit: kWh/t
+    no_open_reference: CN119823782A Example 1 gives no specific pump work.
   crude-vacuum-specific-fuel:
     title: Heater fuel (LHV) per t of crude oil, atmospheric and vacuum units together
     unit: kWh/t
@@ -646,3 +654,9 @@ datasets:
         per: product:IC4P
         reference: rotterdam-p11-electricity
         out_of_range_reason: "6.96 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+  - process: linear-paraffins-1
+    dataset: normal-paraffin-extraction
+    conditions: {technology: "Liquid simulated moving bed with two solvent strippers", basis: "Unallocated concept balance at 30 t/h kerosene", region: GLO}
+    kpis:
+      paraffin-feed: {expression: "feed:K / product:PAR"}
+      paraffin-power: {expression: "feed:POWER / product:PAR", per: "product:PAR"}
