@@ -67,9 +67,10 @@ Use ideal liquid bubble points (sum of mole fraction times saturation
 pressure equals column pressure), neglecting pressure drop. Fit log pressure
 linearly against reciprocal temperature. For CHDM use 459.5 K at 5.3 kPa
 (midpoint of the 458–461 K distillation in [EP0353990B1](https://patents.google.com/patent/EP0353990B1/en))
-and 556 K at atmospheric pressure (#1426 review). For DMCD use
+and the [NIST normal boiling point](https://webbook.nist.gov/cgi/cbook.cgi?ID=C105088&Mask=4)
+of 556.2 K (rounded to 556 K in the fit). For DMCD use
 [NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C94600&Mask=4)
-405.2 K at 1.5 kPa and the review's approximate thermo normal point of
+405.2 K at 1.5 kPa and an ASSUMED normal boiling point estimate of
 536 K. For DMT use [OECD SIDS](https://hpvchemicals.oecd.org/ui/handler.axd?id=c5868f71-8727-4b9a-9e0a-17596521e090#page=5)
 100 mmHg at 481.15 K and constant vaporisation heat about 62 kJ/mol
 ([NIST](https://webbook.nist.gov/cgi/cbook.cgi?ID=C120616&Mask=4)).
@@ -87,6 +88,8 @@ C-102 at 5.3 kPa purges both esters and 1% of CHDM overhead (S16,
 deposition. Pump and cool CHDM bottoms from 459.50 K to S15 delivery
 conditions. No heavy byproducts are modelled or removed. Total impurities
 must stay below 1 wt% (about 14 kg/h), otherwise add a heavies separation.
+A realistic pressure drop across 120 stages at 5.3 kPa overhead would raise
+the C-102 base temperature and change the DMT/CHDM split.
 Verify thermal stability and actual vacuum pressure drop before design.
 
 For saturated liquid feed pinch and Fenske checks use distillate/bottom
