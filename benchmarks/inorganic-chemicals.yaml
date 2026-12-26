@@ -674,6 +674,48 @@ kpis:
           accessed: "2026-12-26"
         note: >-
           Divide 0.1–0.2 GJ/t by 3.6 to obtain kWh/kg.
+  stpp-acid:
+    title: Purified acid solution per kg technical STPP
+    unit: kg/kg
+    references:
+      - id: bref-lvic-s-stpp-acid
+        range: [1.0696, 1.0825]
+        basis: unallocated
+        conditions:
+          technology: purified phosphoric acid and caustic soda route
+          product: dry sodium tripolyphosphate
+          region: Europe
+          year: 2007
+        source:
+          citation: European Commission (2007), LVIC-S BREF, via the library's open inventory
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: Table 6.8, as quoted in lci/open/inorganics-gases-fertilisers.yaml (sodium-tripolyphosphate-phosphoric-acid-caustic-soda)
+          kind: bref
+          accessed: "2026-12-25"
+        note: >-
+          Multiply 0.581–0.588 kg P2O5/kg by 2 × 97.994 / 141.945 and divide by 0.75 for 75 wt% acid.
+          Access date refers to the open inventory. The BREF was consulted indirectly.
+  stpp-caustic:
+    title: Caustic solution per kg technical STPP
+    unit: kg/kg
+    references:
+      - id: bref-lvic-s-stpp-caustic
+        range: [1.09, 1.10]
+        basis: unallocated
+        conditions:
+          technology: purified phosphoric acid and caustic soda route
+          product: dry sodium tripolyphosphate
+          region: Europe
+          year: 2007
+        source:
+          citation: European Commission (2007), LVIC-S BREF, via the library's open inventory
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: Table 6.8, as quoted in lci/open/inorganics-gases-fertilisers.yaml (sodium-tripolyphosphate-phosphoric-acid-caustic-soda)
+          kind: bref
+          accessed: "2026-12-25"
+        note: >-
+          Divide 0.545–0.550 kg NaOH/kg by 0.50 for 50 wt% caustic.
+          Access date refers to the open inventory. The BREF was consulted indirectly.
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -883,3 +925,23 @@ datasets:
           above the upper bound. Retain it as a conservative estimate until
           the combustion air blower, slurry circulation and solids handling
           loads are sized. The excess has no measured basis.
+  - process: sodium-tripolyphosphate-1
+    dataset: sodium-tripolyphosphate-from-purified-phosphoric-acid-and-caustic-soda
+    conditions: {technology: "Two-stage spray drying and rotary kiln, 75 wt% purified acid and 50 wt% caustic soda"}
+    kpis:
+      stpp-acid:
+        expression: feed:ACID / product:SALE
+        per: product:SALE
+        reference: bref-lvic-s-stpp-acid
+        out_of_range_reason: >-
+          The model uses 1.064 kg/kg, just below the range because the sold mass includes
+          residual monosodium phosphate and sodium pyrophosphate and assumed losses
+          are limited to 0.18 kg/h of stack dust.
+      stpp-caustic:
+        expression: feed:CAUS / product:SALE
+        per: product:SALE
+        reference: bref-lvic-s-stpp-caustic
+        out_of_range_reason: >-
+          The model uses 1.086 kg/kg, just below the range because the sold mass includes
+          residual monosodium phosphate and sodium pyrophosphate and assumed losses
+          are limited to 0.18 kg/h of stack dust.
