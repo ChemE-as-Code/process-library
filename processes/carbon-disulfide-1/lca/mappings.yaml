@@ -1,0 +1,13 @@
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NG": {use: natural-gas, atlas: false, source: "Treated gas as pure CH4 by mass, S1"}
+  "feed:SULF":
+    dataset: {path: processes/sulfur-recovery-1/lca/dataset.yaml, product: "product:SULF"}
+    content: {component: S8, fraction: 1.0}
+    source: "Molten sulfur at full S8 content, fresh make-up only (S2)"
+  "feed:FUEL": {use: heat-natural-gas, source: "Q1 absorbed fired heat in kWh including combustion in the background"}
+  "feed:STEAM": {use: steam-heat, source: "Q3 LP heat delivered in kWh"}
+  "product:ACID":
+    use: acid-gas-to-sulfur-recovery
+    atlas: false
+    source: "Residue to external Claus, no burden or avoided sulfur credit under cut-off (docs/system-model.md section 3)"
