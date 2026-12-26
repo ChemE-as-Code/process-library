@@ -15,9 +15,9 @@ or customer purity. No children proposed.
 | Route considered from #1542 | Boundary consequence and decision |
 |---|---|
 | Liquid ethylene hydrochlorination | Select a boiling liquid pool with dissolved AlCl3. Product evaporation removes heat and the two dry feeds fit a standalone merchant boundary. Accept refrigeration and catalyst residue handling [A,B]. |
-| Gas-phase ethylene hydrochlorination | Fixed or fluidised catalyst with reactant recycle avoids liquid catalyst withdrawal. Defer pending bed heat removal, life and recycle compression data. |
+| Gas-phase ethylene hydrochlorination | Unsourced screening judgement. Fixed or fluidised catalyst with reactant recycle avoids liquid catalyst withdrawal. Defer pending bed heat removal, life and recycle compression data. |
 | Ethane chlorination coupled to hydrochlorination | C2H6 + Cl2 → C2H5Cl + HCl supplies the addition step. Requires chlorine handling and separation of higher chlorides [B]. Revisit for an integrated site. |
-| Ethanol substitution | C2H5OH + HCl → C2H5Cl + H2O allows renewable ethanol but adds wet acid recovery and drying. Revisit with a specific ethanol supply. |
+| Ethanol substitution | Unsourced screening judgement. C2H5OH + HCl → C2H5Cl + H2O allows renewable ethanol but adds wet acid recovery and drying. Revisit with a specific ethanol supply. |
 
 ## Evidence register
 
@@ -42,10 +42,19 @@ heavy limits with customers before claiming suitability.
 
 1. Receive dry gaseous ethylene and anhydrous HCl, each ≥99.9 mol%,
    water ≤10 ppmv, balance modelled as nitrogen. Verify drying and
-   pressure control at battery limits. Seek a separate dry HCl supplier.
+   pressure control at battery limits.
    hydrogen-chloride-1 exports 33 wt% acid, chloromethane-1 consumes
-   HCl and vcm-1 internally reuses cracker HCl. Credit no surplus.
-2. Feed gases to a stirred boiling pool near atmospheric pressure [A].
+   HCl and vcm-1 internally reuses cracker HCl. Two candidate dry HCl
+   sources export `product:HCLG` at rates above the 0.58 t/h required.
+   [tdi-1](../tdi-1/lca/inventory.csv) exports about 11 t/h (0.882 kg
+   HCl/kg TDI at 12.5 t/h TDI) and [mdi-1](../mdi-1/lca/inventory.csv)
+   about 12 t/h (0.542 kg HCl/kg crude MDI at 22.2 t/h crude MDI).
+   Check trace organics against the feed specification, especially the
+   [roughly 740 ppmv monochlorobenzene](../mdi-1/DESIGN.md) in mdi-1
+   gas. Confirm availability and purification needs before crediting supply.
+2. Feed gases to a boiling pool near atmospheric pressure [A].
+   Reactor stirring is **ASSUMED**. Source A describes agitation in
+   the boil-off kettle only.
    Screen 100–110 kPa absolute and 12–16 °C around the normal boiling
    point (54 °F, NIOSH 0267). Solve the bubble point jointly with
    pressure and dissolved gases. Test 0.1–0.3 wt% AlCl3 relative to
@@ -55,7 +64,10 @@ heavy limits with customers before claiming suitability.
    stripping then heavy-ends distillation. Compress and recycle uncondensed
    reactants and stripper lights, bleeding 1% of combined gas to site
    treatment pending inert and acid balances.
-4. Recover volatile solvent from a continuous liquid bleed for return.
+4. Withdraw a continuous liquid bleed at 1–10 wt% of the combined
+   fresh ethylene and HCl feed [A, claim 1]. Use 5 wt% for screening
+   (**ASSUMED**, 51 kg/h at the loss-adjusted feed rates below).
+   Recover and return volatile solvent from the bleed.
    Isolate spent catalyst and oligomer-rich bottoms for specialist
    hazardous waste treatment. Route acid gases and chlorinated vapours
    to compatible site abatement with acid capture. No coproduct credit.
@@ -112,6 +124,7 @@ oligomerisation (n C2H4 → C2nH4n) and subsequent HCl addition as
 possible sinks before assigning selectivity.
 
 Next step after human review: a Tier 0 sensitivity note for the existing
-activity comparing ideal and loss-adjusted feeds and dry HCl sourcing.
+activity comparing ideal and loss-adjusted feeds. Evaluate dry HCl
+sourcing from tdi-1 and mdi-1, including trace organic removal.
 Leave coverage, market links, benchmark changes and inventory revisions
 pending evidence. No tier claimed or automatic progression to 3D.
