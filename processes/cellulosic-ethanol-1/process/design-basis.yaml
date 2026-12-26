@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Fuel ethanol from corn stover by dilute-acid pretreatment, enzymatic hydrolysis and C5/C6
+# co-fermentation, on the design basis of SRC-1 (NREL/TP-5100-47764, Humbird et al. 2011),
+# issue ChemE-as-Code/process-library#1477. Values marked ASSUMED are engineering choices of
+# this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: anhydrous ethanol (at least 99.5 wt%, undenatured) to storage at the battery limit
+  stover_dry_short_tons_per_day: 2205       # SRC-1 Section 3.1.2 and Table 30 (D-002)
+  ethanol: {value: 185000, unit: t/a}       # the flowsheet's S28, 21 999 kg/h at 99.52 wt%, over 8410 h (184 kt/a of pure ethanol)
+  operating_time: {value: 8410, unit: h/a}  # SRC-1 Table 34: 96 % on-stream time
+  yield_gal_per_dry_short_ton: 79.8         # calculated from the flowsheet (21 893 kg/h of pure ethanol at 0.78924 kg/L, 68 F: OIML R 22, DESIGN.md SRC-6); SRC-1 Table 34 states 79.0, so the model is 1.0 % above it (D-005)
+feeds:
+  - name: Corn stover as received, 20 wt% moisture
+    source_of_values: "SRC-1 Section 3.1.2 and Table 30: 104 167 kg/h (2205 dry US ton/day); composition SRC-1 Table 4, lumped as process/materials.yaml says (D-002, D-004)"
+    composition: "water 20.0, glucan 28.04, xylan with arabinan 17.53, lignin 12.61, extractives with galactan, mannan and sucrose 13.95, ash 3.94, protein 2.48, acetate 1.45 wt%"
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
+  - name: Sulfuric acid, 93 wt%
+    source_of_values: "SRC-1 Table 30: 1981 kg/h, 22.1 mg of H2SO4 per g of dry biomass (SRC-1 Appendix C)"
+  - name: Ammonia
+    source_of_values: "conditioning to pH 5: 1120 kg/h ASSUMED (SRC-1 Table 30 states 1051 kg/h); cellulase production 134 kg/h ASSUMED, the stoichiometric nitrogen of the growth reaction (D-006, D-009)"
+  - name: Glucose syrup for cellulase production
+    source_of_values: "SRC-1 Appendix E stream 401: 2418 kg/h of glucose in 2845 kg/h of 85 wt% syrup (D-008)"
+  - name: Air
+    source_of_values: "cellulase bioreactors 32 583 kg/h and aerobic lagoons 223 602 kg/h (SRC-1 Appendix E streams 450 and 630); combustion air 300 000 kg/h ASSUMED for about 20 % excess oxygen (D-009, D-010, D-012)"
+  - name: Process water
+    source_of_values: "357 439 kg/h, the sum of the users SRC-1 states (D-014). In this model the wastewater plant returns more water than that, so no fresh water enters the battery limit and the surplus (1294 kg/h) goes to the cooling tower; the cooling tower itself, and the make-up its evaporation needs, are outside the balance (L-6)"
+  - name: Corn steep liquor, diammonium phosphate, caustic, lime, boiler and cooling-water chemicals
+    source_of_values: "SRC-1 Table 30 and Section 3.6.2 and 3.8.2; not represented in this model (L-3, L-4, L-5). In the LCI the corn steep liquor (1322 kg/h) and the diammonium phosphate (142 kg/h) are recorded gaps with SRC-1's amounts, and the lime is a declared exclusion; the caustic and the boiler and cooling-water chemicals are not inventoried"
+products:
+  - name: Anhydrous ethanol
+    purity: "at least 99.5 wt% (SRC-1 Section 3.5.2); modelled 99.52 wt%, the rest water, undenatured. NOT CHECKED by a rigorous separation: the columns and the molecular sieve are component separators with ASSUMED recoveries, not VLE calculations (D-007, L-1)"
+    delivery: {temperature: {value: 311.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: storage}
+  - name: Surplus electricity
+    note: "4423 kW to the grid: the turbogenerator makes 32 950 kW on the modelled fuel and the areas use 28 527 kW (scripts/boiler_balance.py, D-012; SRC-1 exports 12 797 kW from a larger fuel, L-7). A co-product of the LCA, allocated by energy (lca/README.md)"
+  - name: Scrubbed fermentation CO2, cellulase and lagoon vents, flue gas
+    note: "all the carbon dioxide of this plant is biogenic: the plant burns no fossil fuel (D-011)"
+  - name: Boiler ash and concentrated brine
+    note: "4047 kg/h of ash to landfill and 6565 kg/h of brine at about 50 wt% solids (SRC-1 Section 3.6.2 and 3.8.2)"
+utilities:
+  - {name: Electric power, use: "28 527 kW in all, by SRC-1's area shares (Appendix C); generated on site by the turbogenerator (D-012)"}
+  - {name: LP steam, pressure: {value: 963, unit: "kPa{a}", provenance: assumed}, use: "beer column reboiler 38 398 kW, rectifier reboiler 6575 kW, molecular-sieve superheater 2983 kW (SRC-1 Appendix E heat streams; D-011)", note: "125 psig read as gauge, ASSUMED"}
+  - {name: HP steam to pretreatment, pressure: {value: 1317, unit: "kPa{a}"}, use: "28 022 kg/h injected directly into the pretreatment reactor at 175 psig and 268 C (SRC-1 Section 3.8.2)"}
+  - {name: Cooling water, supply_temperature: {value: 301.15, unit: K}, return_temperature: {value: 310.15, unit: K}, use: "107.1 MW in all: the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller condenser, the cellulase air compressor, the beer column condenser, the sieve regeneration cooler and the product cooler (SRC-1 Table 38), and the condensing turbine, 52.8 MW on this model's steam flow (scripts/boiler_balance.py; D-012)", note: "the cooling tower and its make-up are outside the material balance (L-6)"}
+site:
+  location: "ASSUMED generic US Midwest corn-belt site, not chosen"
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "One route, SRC-1's: dilute-acid pretreatment at 158 C, whole-slurry ammonia conditioning, enzymatic hydrolysis with cellulase made on site, C5/C6 co-fermentation with recombinant Zymomonas mobilis, beer column with a vapour side draw, rectifier and molecular sieves, lignin and biogas burnt for the plant's steam and power (D-001, D-003)."
+  - "The stover is lumped into eight components (water, glucan, xylan with arabinan, lignin, extractives with galactan, mannan and sucrose, ash, protein, acetate); soluble oligomers, HMF and the sucrose reaction are not represented (D-004, L-2)."
+  - "Conversions are SRC-1's stated ones (Tables 6, 9, 12 and 14 and Appendix C), written as element-balanced reactions in process/reactions.yaml; the small extra ethanol the cell-mass reaction must co-produce is explained in D-005."
+  - "Separators are ASSUMED component recoveries chosen so the model reproduces the streams SRC-1 states there; no rigorous VLE, no adsorption model (D-007, D-013, L-1)."
+  - "All flows are year averages over 8410 h. The power per area, the reboiler duties and the process cooling duties are SRC-1's stated figures, not calculated here; the boiler's heat, the steam it raises, the condenser's duty and the power balance are calculated from the modelled fuel by scripts/boiler_balance.py, which gives the flowsheet Q21, Q20 and Q9 and fails if the fuel stops covering the process steam or the plant's own power (D-012)."
