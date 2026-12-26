@@ -1,0 +1,504 @@
+# Flowsheet of propane-1-3-diol-fermentation-1: aerobic fed-batch fermentation of glucose to
+# 1,3-propanediol (year-average continuous equivalent), off-gas separation, cell separation by
+# washed microfiltration, multi-effect evaporation, a dehydration column and a vacuum product
+# column (DESIGN.md D-001). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+# Where the values come from: the patent family gives the route, the organism, the yield band and
+# the titre band of its fermenter examples; the design point inside those bands, every recovery
+# and every duty is ASSUMED (DESIGN.md). Feeds are sized by design specifications (`specs:`), the
+# fermenter outlet by the selectivity of R1, the separators by `recovery` or the dryer model;
+# `cheme process propagate --fill` writes the rest.
+schema: cheme/process/v1
+kind: flowsheet
+title: "1,3-Propanediol by aerobic fermentation of glucose (20 kt/a product, concept)"
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 2500 kg/h of 99.7 wt% product, design point inside the patent's yield and titre bands (D-003, D-004)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+
+feeds:
+  - {id: SUG, title: "Glucose syrup 70 wt% (boundary feed; starch hydrolysate)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AMM, title: "Aqueous ammonia 25 wt% (nitrogen source and pH control)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Sterile process air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WAT, title: "Process water (medium make-up, to the titre)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SAL, title: "Medium salts (lumped as ammonium sulfate)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WSH, title: "Wash water (diafiltration of the cell cake)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: HEAT
+    title: "Steam heat delivered to the plant (utility boundary)"
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 475, provenance: assumed, source: "D-010: low-pressure steam, 150 degC saturated; the hottest duty is the evaporator's first effect"}
+      supply_temperature: {value: 423.15, provenance: assumed, source: "D-010"}
+    category: utility
+    ports:
+      - {id: q1, direction: out, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+      - {id: q3, direction: out, kind: energy}
+  - id: POW
+    title: "Electric power delivered to the plant (utility boundary)"
+    utility: {kind: electricity}
+    category: utility
+    ports:
+      - {id: w1, direction: out, kind: energy}
+      - {id: w2, direction: out, kind: energy}
+      - {id: w3, direction: out, kind: energy}
+products:
+  - {id: PROD, title: "1,3-Propanediol product, 99.7 wt% (to storage)", category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: "Fermenter off-gas (N2, O2, CO2; dry basis)", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: CAKE, title: "Washed cell cake (25 wt% dry solids, to biogas or land spreading)", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: COND, title: "Evaporator condensate (to treatment)", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: OVHD, title: "Dehydration column overhead water (to treatment)", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: RESID, title: "Still residue (glycerol, medium salts, diol loss; to incineration)", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: COOL
+    title: "Heat rejected to cooling water (utility boundary)"
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-010: the library cooling tower, 25/35 C"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "D-010: the library cooling tower, 25/35 C"}
+    category: utility
+    ports:
+      - {id: qc1, direction: in, kind: energy}
+      - {id: qc2, direction: in, kind: energy}
+
+blocks:
+  - id: FER
+    title: Fermentation (medium make-up, aerobic fed-batch fermenters, off-gas separation)
+    class: ReactingChemicals
+    ports:
+      - {id: sug, direction: in}
+      - {id: amm, direction: in}
+      - {id: air, direction: in}
+      - {id: wat, direction: in}
+      - {id: sal, direction: in}
+      - {id: w1, direction: in, kind: energy}
+      - {id: w2, direction: in, kind: energy}
+      - {id: qc1, direction: out, kind: energy}
+      - {id: offgas, direction: out}
+      - {id: broth, direction: out}
+  - id: CLAR
+    title: Cell separation (wash and microfiltration)
+    class: SeparatingByPhaseSeparation
+    ports:
+      - {id: broth, direction: in}
+      - {id: wsh, direction: in}
+      - {id: w3, direction: in, kind: energy}
+      - {id: cake, direction: out}
+      - {id: liquor, direction: out}
+  - id: REC
+    title: Recovery (multi-effect evaporation, dehydration column, vacuum product column)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: liquor, direction: in}
+      - {id: q1, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+      - {id: q3, direction: in, kind: energy}
+      - {id: qc2, direction: out, kind: energy}
+      - {id: cond, direction: out}
+      - {id: ovhd, direction: out}
+      - {id: product, direction: out}
+      - {id: resid, direction: out}
+
+steps:
+  - id: M1
+    block: FER
+    title: Fermenter feed (syrup, aqueous ammonia, water, salts, compressed air)
+    class: Mixing
+    ports:
+      - {id: sug, direction: in, delegates: sug}
+      - {id: amm, direction: in, delegates: amm}
+      - {id: air, direction: in, delegates: air}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: sal, direction: in, delegates: sal}
+      - {id: w1, direction: in, kind: energy, delegates: w1}
+      - {id: out, direction: out}
+  - id: R1
+    block: FER
+    title: "Fermenters (engineered E. coli, aerobic fed-batch, stirred and sparged)"
+    class: ReactingChemicals
+    reactions: [PDOF, GLYF, BIOF]
+    reactor: conversion
+    selectivity:
+      key: GLC
+      conversion: 1.0
+      products: {PDO: 1.0890570000, GLY: 0.0999840000, BIO: 0.3730537400}
+      provenance: assumed
+      source: "D-003, D-004, D-005: a design point inside the bands of US 2004/0152174 A1 (mass yield of the diol on glucose claimed 'greater than 35 %, and preferably greater than 40 %'; fermenter examples about 130 to 141 g/L). Taken here: 0.460 kg diol per kg glucose (1.089 kmol/kmol, 72.6 % of the redox-neutral ceiling of PDOF), residual glycerol 1/9 of the diol by mass, the rest of the glucose to cell mass and CO2 by BIOF; no residual glucose (ASSUMED)"
+    ports:
+      - {id: in, direction: in}
+      - {id: w2, direction: in, kind: energy, delegates: w2}
+      - {id: qc1, direction: out, kind: energy, delegates: qc1}
+      - {id: out, direction: out}
+  - id: V1
+    block: FER
+    title: Gas-liquid separation (off-gas / broth)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-008: all N2, O2 and CO2 leave with the off-gas, no dissolved CO2; water vapour in the off-gas is not carried (about 2 % of the broth water, an open item of DESIGN.md)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: liq, direction: out, delegates: broth}
+  - id: M2
+    block: CLAR
+    title: Wash water to the broth (diafiltration)
+    class: Mixing
+    ports:
+      - {id: broth, direction: in, delegates: broth}
+      - {id: wsh, direction: in, delegates: wsh}
+      - {id: out, direction: out}
+  - id: F1
+    block: CLAR
+    title: Microfiltration (cell cake / clarified liquor)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        cake: {BIO: 1.0, H2O: 0.047, PDO: 0.01, GLY: 0.01, AMS: 0.01, NH3: 0.01}
+      provenance: assumed
+      source: "D-007: all cell mass retained; the washed cake holds 4.7 % of the water, which makes it 25 wt% dry solids, and 1 % of the dissolved diol, glycerol, salts and ammonia after the diafiltration wash. ASSUMED, no filtration model"
+    ports:
+      - {id: in, direction: in}
+      - {id: w3, direction: in, kind: energy, delegates: w3}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: liq, direction: out, delegates: liquor}
+  - id: E1
+    block: REC
+    title: Multi-effect evaporator (liquor to 25 wt% water)
+    class: SeparatingByThermalProcess
+    dryer:
+      volatiles: [H2O]
+      residual_moisture: {value: 0.25, basis: mass_fraction, provenance: assumed, source: "D-009: concentrate at about 25 wt% water before the dehydration column"}
+      temperature: 353
+      outlets: {product: product, vapour: vapour}
+    ports:
+      - {id: in, direction: in, delegates: liquor}
+      - {id: q1, direction: in, kind: energy, delegates: q1}
+      - {id: qc2, direction: out, kind: energy, delegates: qc2}
+      - {id: vapour, direction: out, delegates: cond}
+      - {id: product, direction: out}
+  - id: C1
+    block: REC
+    title: Dehydration column (remaining water overhead)
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        ovh: {H2O: 0.995}
+      provenance: assumed
+      source: "D-009: 99.5 % of the water to the overhead, no diol or glycerol overhead. ASSUMED; water boils 114 K below the diol, so the split is specified, not computed from a VLE (open item)"
+    ports:
+      - {id: in, direction: in}
+      - {id: q2, direction: in, kind: energy, delegates: q2}
+      - {id: ovh, direction: out, delegates: ovhd}
+      - {id: btm, direction: out}
+  - id: C2
+    block: REC
+    title: Vacuum product column (diol overhead, glycerol and salts in the residue)
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        dist: {PDO: 0.98, H2O: 1.0, GLY: 0.005}
+      provenance: assumed
+      source: "D-009: 98 % of the diol to the distillate, 0.5 % of the glycerol carried over, every salt in the residue. ASSUMED; glycerol boils 76 K above the diol, so the split is specified, not computed from a VLE (open item)"
+    ports:
+      - {id: in, direction: in}
+      - {id: q3, direction: in, kind: energy, delegates: q3}
+      - {id: dist, direction: out, delegates: product}
+      - {id: res, direction: out, delegates: resid}
+
+streams:
+  - id: S1
+    title: Glucose syrup
+    from: SUG.out
+    to: M1.sug
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002: boundary feed"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {GLC: 0.70, H2O: 0.30}, provenance: assumed, source: "D-002: 70 wt% glucose syrup, the concentration band of the glucose feed in US 2004/0152174 A1 (60 to 67 wt%) rounded up for a commercial high-DE syrup. ASSUMED"}
+        flow: {value: 7982.23, provenance: calculated, source: 'cheme process propagate: spec rate (S18 t/a 20000)', fingerprint: e55797a5b0ba102c}
+  - id: S2
+    title: Aqueous ammonia
+    from: AMM.out
+    to: M1.amm
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: assumed, source: "D-002: 25 wt% aqueous ammonia, inside the 20 to 28 wt% band that US 2004/0152174 A1 names for pH control. ASSUMED"}
+        flow: {value: 165.525, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S2 NH3 per S1 GLC (mole) 0.0783413)', fingerprint: e55797a5b0ba102c}
+  - id: S3
+    title: Sterile process air
+    from: AIR.out
+    to: M1.air
+    template: process
+    state:
+      design:
+        pressure: {value: 250, provenance: assumed, source: "D-008: compressor discharge, sparger and liquid head"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-008: after the aftercooler"}
+        composition: {basis: mole_fraction, values: {N2: 0.790524, O2: 0.209476}, provenance: given, source: "dry air, U.S. Standard Atmosphere 1976 (0.209476 O2)"}
+        flow: {value: 16183.7, provenance: calculated, source: 'cheme process propagate: spec air (S8 O2 mole fraction 0.15)', fingerprint: e55797a5b0ba102c}
+  - id: S4
+    title: Process water
+    from: WAT.out
+    to: M1.wat
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-002"}
+        flow: {value: 13457.1, provenance: calculated, source: 'cheme process propagate: spec titre (S9 PDO mass fraction 0.12981)', fingerprint: e55797a5b0ba102c}
+  - id: S5
+    title: Medium salts
+    from: SAL.out
+    to: M1.sal
+    template: process
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {AMS: 1.0}, provenance: assumed, source: "D-006: the medium's salts lumped as ammonium sulfate"}
+        flow: {value: 111.751, provenance: calculated, source: 'cheme process propagate: spec salts (S5 AMS per S1 GLC (mass) 0.02)', fingerprint: e55797a5b0ba102c}
+  - id: S6
+    title: Fermenter feed
+    from: M1.out
+    to: R1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0209266, H2O: 0.598352, NH3: 0.00163941, O2: 0.0792891, N2: 0.299222, CO2: 0.0, PDO: 0.0, GLY: 0.0, BIO: 0.0, AMS: 0.00057064}, provenance: calculated, source: 'cheme process propagate: mixer M1 from S1 S2 S3 S4 S5', fingerprint: c4ff5c247fb89b44}
+        flow: {value: 37900.3, provenance: calculated, source: 'cheme process propagate: mixer M1 from S1 S2 S3 S4 S5', fingerprint: b864becb97580d23}
+  - id: S7
+    title: Fermenter outlet (gas and broth)
+    from: R1.out
+    to: V1.in
+    template: process
+    state:
+      design:
+        pressure: {value: 130, provenance: assumed, source: "D-008: fermenter head space"}
+        temperature: {value: 307.15, provenance: assumed, source: "D-003: 34 C, the fermentation temperature of the general methods of US 2004/0152174 A1"}
+        flow: {value: 37900.3, provenance: calculated, source: 'cheme process propagate: reactor R1 from S6', fingerprint: 99dbdccaab77c8b0}
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.586961, NH3: 7.3937e-05, O2: 0.0572195, N2: 0.283415, CO2: 0.040828, PDO: 0.0215863, GLY: 0.00198179, BIO: 0.00739434, AMS: 0.000540495}, provenance: calculated, source: 'cheme process propagate: reactor R1 from S6', fingerprint: 15be02197ee5cbd8}
+  - id: S8
+    title: Off-gas
+    from: V1.gas
+    to: OFFGAS.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.0, NH3: 0.0, O2: 0.15, N2: 0.74297, CO2: 0.10703, PDO: 0.0, GLY: 0.0, BIO: 0.0, AMS: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: f3f0df616355121d}
+        flow: {value: 18099.9, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: f3f0df616355121d}
+  - id: S9
+    title: Broth
+    from: V1.liq
+    to: M2.broth
+    template: process
+    state:
+      design:
+        temperature: {value: 307.15, provenance: assumed, source: "D-003: the broth leaves at the fermentation temperature"}
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.948949, NH3: 0.000119535, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.0348989, GLY: 0.00320399, BIO: 0.0119545, AMS: 0.000873827}, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: f3f0df616355121d}
+        flow: {value: 19800.4, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: f3f0df616355121d}
+  - id: S10
+    title: Wash water
+    from: WSH.out
+    to: M2.wsh
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 1028.11, provenance: calculated, source: 'cheme process propagate: spec wash (S10 H2O per S9 PDO (mass) 0.4)', fingerprint: e55797a5b0ba102c}
+  - id: S11
+    title: Washed broth to filtration
+    from: M2.out
+    to: F1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.951792, NH3: 0.000112879, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.0329557, GLY: 0.00302559, BIO: 0.0112889, AMS: 0.000825171}, provenance: calculated, source: 'cheme process propagate: mixer M2 from S9 S10', fingerprint: ac535f2231be59c0}
+        flow: {value: 20828.5, provenance: calculated, source: 'cheme process propagate: mixer M2 from S9 S10', fingerprint: 1a7912d960737f92}
+  - id: S12
+    title: Washed cell cake
+    from: F1.cake
+    to: CAKE.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.793268, NH3: 2.00167e-05, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.00584401, GLY: 0.000536525, BIO: 0.200185, AMS: 0.000146327}, provenance: calculated, source: 'cheme process propagate: separator F1 from S11', fingerprint: 10d8e4fb16904848}
+        flow: {value: 1140.6, provenance: calculated, source: 'cheme process propagate: separator F1 from S11', fingerprint: 10d8e4fb16904848}
+  - id: S13
+    title: Clarified liquor
+    from: F1.liq
+    to: E1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.961266, NH3: 0.000118429, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.034576, GLY: 0.00317434, BIO: 0.0, AMS: 0.00086574}, provenance: calculated, source: 'cheme process propagate: separator F1 from S11', fingerprint: 10d8e4fb16904848}
+        flow: {value: 19687.9, provenance: calculated, source: 'cheme process propagate: separator F1 from S11', fingerprint: 10d8e4fb16904848}
+  - id: S14
+    title: Evaporator condensate
+    from: E1.vapour
+    to: COND.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer E1 from S13', fingerprint: 0cb236feb87dc4e5}
+        flow: {value: 15768.0, provenance: calculated, source: 'cheme process propagate: dryer E1 from S13', fingerprint: 0cb236feb87dc4e5}
+  - id: S15
+    title: Concentrate
+    from: E1.product
+    to: C1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.592184, NH3: 0.00124688, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.364033, GLY: 0.033421, BIO: 0.0, AMS: 0.00911493}, provenance: calculated, source: 'cheme process propagate: dryer E1 from S13', fingerprint: 0cb236feb87dc4e5}
+        flow: {value: 3919.86, provenance: calculated, source: 'cheme process propagate: dryer E1 from S13', fingerprint: 0cb236feb87dc4e5}
+  - id: S16
+    title: Dehydration column overhead water
+    from: C1.ovh
+    to: OVHD.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 1.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.0, GLY: 0.0, BIO: 0.0, AMS: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C1 from S15', fingerprint: eea919fe13573ebe}
+        flow: {value: 975.065, provenance: calculated, source: 'cheme process propagate: separator C1 from S15', fingerprint: eea919fe13573ebe}
+  - id: S17
+    title: Dehydrated diol to the product column
+    from: C1.btm
+    to: C2.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.0072081, NH3: 0.00303542, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.886206, GLY: 0.0813605, BIO: 0.0, AMS: 0.0221895}, provenance: calculated, source: 'cheme process propagate: separator C1 from S15', fingerprint: eea919fe13573ebe}
+        flow: {value: 2944.8, provenance: calculated, source: 'cheme process propagate: separator C1 from S15', fingerprint: eea919fe13573ebe}
+  - id: S18
+    title: "1,3-Propanediol product"
+    from: C2.dist
+    to: PROD.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-002: delivery to storage"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-002"}
+        flow: {value: 2500.01, provenance: calculated, source: 'cheme process propagate: separator C2 from S17', fingerprint: 24b69adcee064f94}
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.00822752, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.991308, GLY: 0.000464335, BIO: 0.0, AMS: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C2 from S17', fingerprint: 24b69adcee064f94}
+  - id: S19
+    title: Still residue
+    from: C2.res
+    to: RESID.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.0, NH3: 0.0244984, O2: 0.0, N2: 0.0, CO2: 0.0, PDO: 0.143049, GLY: 0.653365, BIO: 0.0, AMS: 0.179088}, provenance: calculated, source: 'cheme process propagate: separator C2 from S17', fingerprint: 24b69adcee064f94}
+        flow: {value: 444.792, provenance: calculated, source: 'cheme process propagate: separator C2 from S17', fingerprint: 24b69adcee064f94}
+  - id: Q1
+    title: Evaporator heat (first effect)
+    kind: energy
+    from: HEAT.q1
+    to: E1.q1
+    state:
+      design:
+        duty: {value: 3358.0, provenance: assumed, source: "scripts/balance.py (D-010): water evaporated x 2300 kJ/kg over three effects"}
+  - id: Q2
+    title: Dehydration column reboiler heat
+    kind: energy
+    from: HEAT.q2
+    to: C1.q2
+    state:
+      design:
+        duty: {value: 934.4, provenance: assumed, source: "scripts/balance.py (D-010): overhead water x 2300 kJ/kg at a reflux ratio of 0.5"}
+  - id: Q3
+    title: Product column reboiler heat
+    kind: energy
+    from: HEAT.q3
+    to: C2.q3
+    state:
+      design:
+        duty: {value: 750.0, provenance: assumed, source: "scripts/balance.py (D-010): distillate x 600 kJ/kg at a reflux ratio of 0.8"}
+  - id: W1
+    title: Air compressor shaft power
+    kind: energy
+    from: POW.w1
+    to: M1.w1
+    state:
+      design:
+        duty: {value: 568.6, provenance: assumed, source: "scripts/balance.py (D-010): adiabatic compression of the air to 250 kPa(a) at 70 % efficiency"}
+  - id: W2
+    title: Fermenter agitation power
+    kind: energy
+    from: POW.w2
+    to: R1.w2
+    state:
+      design:
+        duty: {value: 1523.1, provenance: assumed, source: "scripts/balance.py (D-010): 2 kW per m3 of working volume (762 m3, a 40 h batch)"}
+  - id: W3
+    title: Filtration, pump and vacuum power
+    kind: energy
+    from: POW.w3
+    to: F1.w3
+    state:
+      design:
+        duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py (D-010): lump, not sized"}
+  - id: QC1
+    title: Fermenter cooling duty
+    kind: energy
+    from: R1.qc1
+    to: COOL.qc1
+    state:
+      design:
+        duty: {value: 3575.1, provenance: assumed, source: "scripts/balance.py (D-010): 460 kJ per mol of oxygen consumed"}
+  - id: QC2
+    title: Condenser duty (evaporator and both columns)
+    kind: energy
+    from: E1.qc2
+    to: COOL.qc2
+    state:
+      design:
+        duty: {value: 5042.4, provenance: assumed, source: "scripts/balance.py (D-010): the three heat inputs rejected at the condensers"}
+
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 8000}
+    target: {stream: S18, quantity: annual, hours: 8000, value: 20000, unit: t}
+    provenance: assumed
+    source: "D-002: 2500 kg/h of 99.7 wt% product = 20 kt/a at 8000 h/a (about 19.9 kt/a of contained 1,3-propanediol). ASSUMED"
+  - id: titre
+    vary: {stream: S4, initial: 14500}
+    target: {stream: S9, component: PDO, quantity: fraction, basis: mass, value: 0.12981}
+    provenance: assumed
+    source: "D-004: 135 g/L at the end of the fermentation, a design point inside the band of the fermenter examples of US 2004/0152174 A1 (about 130 to 141 g/L); at a broth density of 1040 kg/m3 (ASSUMED) 0.12981 kg diol per kg broth"
+  - id: nitrogen
+    vary: {stream: S2, initial: 170}
+    target: {stream: S2, component: NH3, quantity: ratio, per: {stream: S1, component: GLC}, basis: mole, value: 0.0783413}
+    provenance: specified
+    source: "D-005: ammonia consumed by BIOF at the selectivity of R1 (0.346 x 0.215638 = 0.07461075 kmol per kmol glucose) plus 5 % excess for pH control (ASSUMED)"
+  - id: air
+    vary: {stream: S3, initial: 16100}
+    target: {stream: S8, component: O2, quantity: fraction, basis: mole, value: 0.15}
+    provenance: assumed
+    source: "D-008: 15 mol% oxygen in the dry off-gas, inside the range industrial aerobic fermenters are run at. ASSUMED"
+  - id: salts
+    vary: {stream: S5, initial: 112}
+    target: {stream: S5, component: AMS, quantity: ratio, per: {stream: S1, component: GLC}, basis: mass, value: 0.02}
+    provenance: assumed
+    source: "D-006: 0.02 kg of medium salts per kg of glucose. ASSUMED; no medium recipe is published for this strain"
+  - id: wash
+    vary: {stream: S10, initial: 1030}
+    target: {stream: S10, component: H2O, quantity: ratio, per: {stream: S9, component: PDO}, basis: mass, value: 0.4}
+    provenance: assumed
+    source: "D-007: 0.4 kg of wash water per kg of diol in the broth, which gives the diafiltration wash that the 1 % solute loss of F1 assumes. ASSUMED"
+
+layout: {bfd: {}, pfd: {}}
