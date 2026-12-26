@@ -1,0 +1,50 @@
+; epichlorohydrin-1, case design: drafted by cheme process aspen-input from
+; process/flowsheet.yaml and process/simulation.yaml (simulator model aa488222c04c2326).
+; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
+; Hand-edited draft (ADR 0109, 0110). Aliases checked in Aspen's component table and Tb of the databank compounds against materials.yaml:
+;   D23 C3H6CL2O-D2 = 2,3-dichloro-1-propanol (Aspen Tb 457.2 K, plant 449.1 K), D13 C3H6CL2O-D1 = 1,3-dichloro-2-propanol (447.5 K, plant 444.1 K),
+;   TCP = 1,2,3-trichloropropane (430.0 K, 431.1 K), ECH = alpha-epichlorohydrin (391.7 K, 391.1 K), ALC = allyl chloride (318.3 K, 317.9 K), MCH = 3-chloro-1,2-propanediol (486.2 K, 494.1 K)
+;   HCL, CAOH2 ('CA(OH)2'), CAO, CACL2, CL2, H2O are databank compounds with zero flow in S22 (all components of materials.yaml are listed).
+
+TITLE 'epichlorohydrin-1 case design'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC'
+COMPONENTS
+    D23 C3H6CL2O-D2 /
+    D13 C3H6CL2O-D1 /
+    TCP C3H5CL3 /
+    BCE BCE /
+    ECH C3H5CLO /
+    ALC C3H5CL /
+    CL2 CL2 /
+    H2O H2O /
+    HCL HCL /
+    MCH C3H7CLO2 /
+    CAO CAO /
+    CAOH2 'CA(OH)2' /
+    CACL2 CACL2
+PROPERTIES PENG-ROB
+; BCE (C6H10Cl4O, no CAS number, in no databank) is user-defined with the plant's own estimated constants of process/materials.yaml (DESIGN.md D-012, ASSUMED: Joback Tb, Tc, Pc, Cp and formation enthalpy, Lee-Kesler omega and vapour pressure):
+;   PLXANT: ln P/Pa = 24.4353 - 6549.56/T from the plant's log10 P/bar = 5.6121 - 2844.438/T; CPIG: R times the plant's cp_R polynomial; DHFORM -372910 J/mol. ZC and VC are not recorded by the plant and Aspen's liquid-density model needs them: ZC = 0.247 (estimate 0.291 - 0.080 omega) and VC = ZC R Tc / Pc = 0.5492 m3/kmol, ASSUMED, density only (the PR vapour pressure, enthalpy and K-values do not use them).
+PROP-DATA UDC
+    IN-UNITS SI
+    PROP-LIST MW / TB / TC / PC / OMEGA / DHFORM / ZC / VC
+    PVAL BCE 239.945 / 508.14 / 708.32 / 2648830. / 0.5494 / -3.7291E+08 / 0.247 / 0.5492
+    PROP-LIST PLXANT
+    PVAL BCE 24.4353 -6549.56 0. 0. 0. 0. 0. 400. 520.
+    PROP-LIST CPIG
+    PVAL BCE 71134. 549.6 -0.2796004 4.07409E-05 0. 0. 250. 1000.
+FLOWSHEET
+    BLOCK C302 IN=S22 OUT=S26 S24
+STREAM S22
+    SUBSTREAM MIXED TEMP=391.05 PRES=150000. MASS-FLOW=1.742752778
+    MOLE-FRAC D23 0.000297857976 / D13 6.382649485E-06 / TCP 0.0008132739344 / BCE 3.556599713E-05 / ECH 0.9988469194
+BLOCK C302 RADFRAC
+    PARAM NSTAGE=24
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S22 16 ON-STAGE
+    PRODUCTS S26 1 L / S24 24 L
+    P-SPEC 1 40000. / 24 45000.
+    COL-SPECS MOLE-RR=0.63 MOLE-B=5.915611111E-05

@@ -36,8 +36,8 @@ method_selection:
 # source register, DESIGN.md section 4), for DWSIM's PR and its critical constants. They replace
 # DWSIM's CO2-CH3OH 0.022, CO2-H2O -0.12155 and CH4-H2O 0.5; it has none for the other two pairs.
 # The two gas-water values hold for the crude methanol (solvent with at least 50 mol% methanol),
-# not for gases in water. The recorded run and process/flowsheet.yaml are from before them
-# (D-014); the reruns are process-library#1935.
+# not for gases in water. The recorded run and process/flowsheet.yaml are from after them
+# (D-026, process-library#1935); D-014 is the run from before them.
 interaction_parameters:
   - components: [CH4, CH3OH]
     kij: {value: -0.031, provenance: assumed, source: "D-025: fitted to CH4 in methanol, 23 points, 294-323 K, 1.1-10.1 MPa (Nourozieh 2012, Frost 2014 and 2015, Xia S. 2004, Oliveira 2016); mean absolute deviation 8 %"}
@@ -123,7 +123,7 @@ specs:
     heavy_key: CH3OH
     light_key_in_bottoms: 1.0e-6         # ASSUMED (D-013): "no dissolved gas in the bottoms" of D-008
     heavy_key_in_distillate: 0.22571202  # scripts/loop_balance.py, S16 methanol mole fraction (D-008)
-    reflux_ratio: 20.76                  # ASSUMED, D-008: 0.3 kmol reflux per kmol feed, as L/D on the D-014 run (D-014)
+    reflux_ratio: 36.18                  # ASSUMED, D-008: 0.3 kmol reflux per kmol feed, as L/D on the D-025 rerun (F 4070.7, D 33.75 kmol/h, L 1221.2; D-014 had 20.76 on F 4065.2, D 58.75)
     condenser: partial
     condenser_pressure: {value: 150, provenance: assumed, source: D-008}
     reboiler_pressure: {value: 200, provenance: assumed, source: D-008}

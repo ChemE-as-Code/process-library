@@ -81,6 +81,35 @@ kpis:
         conditions: {technology: "sugarcane mills in RenovaBio, the industry as it is", region: BR}
         source: *liu
 
+  cellulosic-specific-stover:
+    title: Corn stover as received (20 wt% moisture) per kg of anhydrous ethanol
+    unit: kg/kg
+    references:
+      - id: humbird-2011-yield
+        range: [3.653, 4.805]
+        basis: unallocated
+        note: "Our arithmetic from the two yields the source states for its design feedstock: its design case, 79.0 gal of ethanol per dry US ton (Table 34 and p. 2), and the theoretical yield of that feedstock, 103.9 gal per US ton (Table 1), which the design reaches to 76 %. 907.185 kg per US ton over (gal x 3.785412 L x 0.78924 kg/L, the density of pure ethanol at 20 C (68 F) from OIML R 22 (1973), p. 5, https://www.oiml.org/en/files/pdf_r/r022-e75.pdf) gives 2.923 (theoretical) to 3.844 (design) kg of DRY stover per kg of pure ethanol; divided by 0.8 for the 20 wt% moisture at which the plant receives it, 3.653 to 4.805 kg as received. The lower end is a thermodynamic limit no plant reaches, so a dataset near the upper end is the realistic case."
+        conditions: {technology: "corn stover, dilute-acid pretreatment, enzymatic hydrolysis and C5/C6 co-fermentation, US, 2011 design targets", region: US, year: 2011}
+        source: &humbird
+          citation: "Humbird, D., Davis, R., Tao, L., Kinchin, C., Hsu, D., Aden, A., Schoen, P., Lukas, J., Olthof, B., Worley, M., Sexton, D., Dudgeon, D. (2011) Process Design and Economics for Biochemical Conversion of Lignocellulosic Biomass to Ethanol: Dilute-Acid Pretreatment and Enzymatic Hydrolysis of Corn Stover. NREL/TP-5100-47764, National Renewable Energy Laboratory, Golden, CO"
+          url: https://docs.nrel.gov/docs/fy11osti/47764.pdf
+          locator: "p. 2 and Table 34 (79.0 gal/dry ton, 61.0 million gal/a, 8410 h/a); Table 1 (theoretical yield 103.9 gal/US ton); Appendix C (41 324 kW generated, 28 527 kW used, 12 797 kW exported); Appendix E stream 515 (21 673 kg/h of ethanol with 108 kg/h of water)"
+          kind: government
+          accessed: "2026-12-24"
+  cellulosic-exported-electricity:
+    title: Electricity exported per kg of anhydrous ethanol
+    unit: kWh/kg
+    description: >-
+      A lignocellulosic plant that burns its lignin residue is a net power exporter; the exported
+      electricity is a co-product of the LCA. The indicator says how much of it the design claims.
+    references:
+      - id: humbird-2011-export
+        range: [0.5876, 0.5876]
+        basis: unallocated
+        note: "One value, recorded as a zero-width range and not widened: the source exports 12 797 kW (Appendix C) while making 21 781 kg/h of product (its stream 515, 21 673 kg/h of ethanol with 108 kg/h of water), 0.5876 kWh per kg of product (our arithmetic)."
+        conditions: {technology: "corn stover, dilute-acid pretreatment, lignin and biogas burnt in a grate combustor with an extracting condensing turbine, US, 2011 design targets", region: US, year: 2011}
+        source: *humbird
+
 datasets:
   - process: bioethanol-1
     dataset: fuel-ethanol-from-corn-by-dry-grind-633-dry-t-d-of-corn-71-300-t-a-anhydrous-ethanol
@@ -105,3 +134,16 @@ datasets:
       sugarcane-surplus-electricity:
         expression: product:EEXP / feed:CANE
         reference: guerra-2018-bagasse-only
+  - process: cellulosic-ethanol-1
+    dataset: fuel-ethanol-from-corn-stover-2-205-dry-us-ton-day-dilute-acid-pretreatment-c5-c6-co-fermentation
+    conditions: {technology: "corn stover on Humbird et al. (2011)'s dilute-acid basis, on-site cellulase, C5/C6 co-fermentation, molecular sieves, lignin-fired CHP", basis: concept flowsheet}
+    kpis:
+      cellulosic-specific-stover:
+        expression: feed:STOVER / product:ETOH
+        per: product:ETOH
+        reference: humbird-2011-yield
+      cellulosic-exported-electricity:
+        expression: product:ELEC / product:ETOH
+        per: product:ETOH
+        reference: humbird-2011-export
+        out_of_range_reason: "0.201 kWh per kg of the dataset's product against the source's 0.5876, 66 % below it. The dataset does not take the source's export: cellulosic-ethanol-1's scripts/boiler_balance.py closes the steam cycle on the fuel the flowsheet actually burns (a flue-gas balance over the boiler, the extractions sized by the pretreatment injection and the reboilers, an ASSUMED isentropic efficiency of 0.80 per stage) and leaves 32 950 kW generated, 4423 kW of it surplus. The fuel is smaller than the source's, which also burns its wastewater sludge, and the source states no turbine efficiency; at 0.85 per stage the surplus would be about half as large again (cellulosic-ethanol-1 DESIGN.md D-012, L-7, I-1)."
