@@ -81,6 +81,7 @@ FUEL_RESIDUE = "a residue or off-gas of no fixed composition sent to fuel; no re
 
 #: Feeds and products without a registry identity, each with the reason.
 NO_REGISTRY_IDENTITY = {
+    "water-softening-1/consumable:softening-resin": SORBENT,
     "cyanocobalamin-1/feed:SALF": "the fermentation medium's mineral salts and trace metals (magnesium, potassium, zinc and others), a lump, not one substance",
     "cyanocobalamin-1/consumable:resin-adsorbent": SORBENT,
     "cyanocobalamin-1/consumable:alumina-adsorbent": SORBENT,

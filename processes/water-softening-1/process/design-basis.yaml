@@ -1,0 +1,27 @@
+schema: cheme/design_basis/v1
+provenance: assumed
+capacity:
+  basis: Nominal softened water at site header
+  water: {value: 10, unit: m3/h, provenance: assumed}
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}
+feeds:
+  - name: Hard water
+    terminal: RAW
+    source_of_values: ASSUMED synthetic chloride water at 10500 kg/h
+    composition: "mg/kg CaCl2 221.96, MgCl2 95.21, NaCl 58.44, H2O 999624.39. All other species zero."
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 100, unit: "kPa{a}", provenance: assumed}}
+  - name: Dry salt
+    terminal: SALT
+    composition: Pure NaCl
+    source_of_values: ASSUMED 7.2 kg/h at ambient conditions
+products:
+  - name: Softened make-up
+    terminal: SOFT
+    purity: Below 5 mg/kg hardness as CaCO3
+    delivery: {temperature: {value: 298.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}, battery_limit: soft water header}
+  - name: Saline drain
+    terminal: WW
+    note: Backwash, spent brine and rinses
+utilities: []
+site: {}
+assumptions: []

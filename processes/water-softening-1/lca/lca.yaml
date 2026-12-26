@@ -1,0 +1,81 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen make-up water softening inputs and saline waste per kg delivered.
+functional_unit:
+  product: SOFT
+  amount: 1
+  unit: kg
+  source: DESIGN.md D1
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Sodium-cycle water softening
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:RAW
+  resource: true
+  source: "D1 raw river water"
+- key: resource:H2O
+  elementary: {compartment: resource, subcompartment: in-water, flow: water-river}
+  source: "D1 river intake"
+- key: resource:CaCl2
+  free: true
+  source: "D1 natural calcium in river intake"
+- key: resource:MgCl2
+  free: true
+  source: "D1 natural magnesium in river intake"
+- key: resource:NaCl
+  free: true
+  source: DESIGN.md D1-D3
+- key: feed:SALT
+  missing: Bulk dry sodium chloride
+  source: DESIGN.md D1-D3
+- key: feed:POWER
+  missing: Site grid mix
+  source: DESIGN.md D1-D3
+- key: product:WW
+  emission: true
+  source: DESIGN.md D3, assumed discharge after collection
+- key: emission:H2O
+  elementary: {compartment: water, subcompartment: fresh-surface, flow: water-to-water}
+  source: DESIGN.md D3, drain water
+- key: emission:NaCl
+  elementary: {compartment: water, subcompartment: fresh-surface}
+  source: DESIGN.md D3, dissolved drain salt
+- key: emission:CaCl2
+  elementary: {compartment: water, subcompartment: fresh-surface}
+  source: DESIGN.md D3, dissolved drain salt
+- key: emission:MgCl2
+  elementary: {compartment: water, subcompartment: fresh-surface}
+  source: DESIGN.md D3, dissolved drain salt
+consumables:
+- id: softening-resin
+  title: Sodium-cycle ion-exchange resin replacement
+  unit: kg
+  per_year: 0
+  missing: Replacement resin production is unquantified pending service life and wet density
+  disposal: {kind: waste, route: spent resin solid waste, missing: Spent resin disposal route and quantity unknown, source: DESIGN.md D3}
+  source: DESIGN.md D3
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: ASSUMED D1
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '3600'
+    cpc: '18000'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic industrial site
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: 'Process library issue #1453, unreviewed'
+emission_exclusions:
+  - {id: drain-traces, method: effluent, exchange: product:WW, reason: "D3 models only water and dissolved salts. Trace contaminants and resin fines require site data."}
+  - {id: brine, method: storage-tank, equipment: [T-201], reason: "Ambient brine with nonvolatile salts. Water evaporation neglected in covered tank."}
