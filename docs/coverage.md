@@ -159,7 +159,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 48 | `sulfur-recovery` | Sulfur recovery (Claus) | sulfuric-acid | 10-100 (usgs-mcs-2024) | low | - | sulfuric-acid | 2 | sulfur-recovery-1 (T2) |
 | 49 | `bio-ethylene` | Bio-ethylene by ethanol dehydration | bio-based-chemicals | n/a, to be sourced | medium | - | polyethylene | 2 | bio-ethylene-1 (T2) |
 | 50 | `waste-incineration` | Waste incineration with energy recovery | waste-treatment | n/a, to be sourced | medium | - | steam-generation | 2 | waste-incineration-1 (T2) |
-| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | - | polyamide-6 | 2 | caprolactam-1 (T2) |
+| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | conventional, pa6-recycling | polyamide-6 | 2 | caprolactam-1 (T2), caprolactam-pa6-recycling-1 (T2) |
 | 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
 | 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium | - | - | 0 | mdi-1 (T2) |
 | 54 | `polystyrene` | Polystyrene | polymers | n/a, to be sourced | low | - | - | 0 | polystyrene-1 (T2) |
