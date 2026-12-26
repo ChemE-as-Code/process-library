@@ -1,14 +1,15 @@
- ASPEN "40.0" DATETIME "12/14/2026  14:59:01:99" MACHINE "WIN-X64" SITEID ""    
+ ASPEN "40.0" DATETIME "12/26/2026  16:03:27:99" MACHINE "WIN-X64" SITEID ""    
  USER ""                                                                        
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
  "; methanol-1, case design: drafted by cheme process aspen-input from"         
- "; process/flowsheet.yaml and process/simulation.yaml (simulator model 758c70" 
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model de5e9b" 
  "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
  "; E102: two-stream exchanger as E102-H (hot, S7) and E102-C (cold, S5) joine" 
  "; R101: liquid outlet R101L added (REQUIL takes two)"                         
  "; C201: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
  "; C202: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
+ "; PRKBV: the kij of process/simulation.yaml for CH3OH/CH4, CH3OH/CO2, CH3OH/" 
  ) \ \ TITLE TITLE = "METHANOL-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ; SI ;  
  \ BLOCK BLKID = K101 IN = (S1 X) OUT = (S2 X) \ \ BLOCK BLKID = E101 IN = (S2  
  X) OUT = (S3 X) \ \ BLOCK BLKID = M101 IN = (S3 X S12 X) OUT = (S4 X) \ \      
@@ -24,19 +25,30 @@
  ANAME = "H2O" / CID = CH4 ANAME = "CH4" / CID = N2 ANAME = "N2" \ ? %M         
  PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = PENG-ROB \ ? %M DATABANKS ? \     
  DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS"    
- "APV140 INORGANIC" NOASPENP ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS =       
- CONVEN \ ? HEATSTREAMS QE102 ? ? STREAM MATERIAL S1 ? ; SI ; \ SUBSTREAM SSID  
- = MIXED TEMP = 313.150 <22> <1> PRES = 2600000.0 <20> <1> FLOWBASE = MASS      
- TOTFLOW = 36.53350 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID 
- = H2 FLOW = .680 <-4> <0> / SSID1 = MIXED CID = CO FLOW = .2150 <-4> <0> /     
- SSID1 = MIXED CID = CO2 FLOW = .0750 <-4> <0> / SSID1 = MIXED CID = CH4 FLOW = 
- .0250 <-4> <0> / SSID1 = MIXED CID = N2 FLOW = .0050 <-4> <0> \ ? STREAM       
- MATERIAL S12 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 313.150 <22> <1> PRES =  
- 7500000.0 <20> <1> FLOWBASE = MASS TOTFLOW = 132.32638890 <-80> <1> BASIS =    
- MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = H2 FLOW = .603437710 <-4> <0> /    
- SSID1 = MIXED CID = CO FLOW = .030607020 <-4> <0> / SSID1 = MIXED CID = CO2    
- FLOW = .052906590 <-4> <0> / SSID1 = MIXED CID = CH4 FLOW = .25242320 <-4> <0> 
- / SSID1 = MIXED CID = N2 FLOW = .053355680 <-4> <0> / SSID1 = MIXED CID =      
+ "APV140 INORGANIC" NOASPENP ) \ ? %M PROPERTIES PROP-DATA BI-CORRS PRKBV-1 ? ; 
+ SI ; \ PROP-LIST PARAMNAME = PRKBV \ \ BPVAL PARAMNAME2 = PRKBV CID1 = CH3OH   
+ CID2 = CH4 UVAL1 = -.0310 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 0.0 <0> <0>      
+ UVAL4 = 0.0 <0> <0> UVAL5 = 1000.0 <0> <0> / PARAMNAME2 = PRKBV CID1 = CH3OH   
+ CID2 = CO2 UVAL1 = .0530 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 0.0 <0> <0>       
+ UVAL4 = 0.0 <0> <0> UVAL5 = 1000.0 <0> <0> / PARAMNAME2 = PRKBV CID1 = CH3OH   
+ CID2 = H2 UVAL1 = -.2680 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 0.0 <0> <0>       
+ UVAL4 = 0.0 <0> <0> UVAL5 = 1000.0 <0> <0> / PARAMNAME2 = PRKBV CID1 = CH4     
+ CID2 = H2O UVAL1 = -.1390 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 0.0 <0> <0>      
+ UVAL4 = 0.0 <0> <0> UVAL5 = 1000.0 <0> <0> / PARAMNAME2 = PRKBV CID1 = CO2     
+ CID2 = H2O UVAL1 = .1260 <0> <0> UVAL2 = 0.0 <0> <0> UVAL3 = 0.0 <0> <0>       
+ UVAL4 = 0.0 <0> <0> UVAL5 = 1000.0 <0> <0> \ ? SETUP GLOBAL ? \ STREAM-CLASS   
+ SCLASS = CONVEN \ ? HEATSTREAMS QE102 ? ? STREAM MATERIAL S1 ? ; SI ; \        
+ SUBSTREAM SSID = MIXED TEMP = 313.150 <22> <1> PRES = 2600000.0 <20> <1>       
+ FLOWBASE = MASS TOTFLOW = 36.53350 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW   
+ SSID1 = MIXED CID = H2 FLOW = .680 <-4> <0> / SSID1 = MIXED CID = CO FLOW =    
+ .2150 <-4> <0> / SSID1 = MIXED CID = CO2 FLOW = .0750 <-4> <0> / SSID1 = MIXED 
+ CID = CH4 FLOW = .0250 <-4> <0> / SSID1 = MIXED CID = N2 FLOW = .0050 <-4> <0> 
+ \ ? STREAM MATERIAL S12 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 313.150 <22>  
+ <1> PRES = 7500000.0 <20> <1> FLOWBASE = MASS TOTFLOW = 132.32638890 <-80> <1> 
+ BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = H2 FLOW = .603437710 <-4>  
+ <0> / SSID1 = MIXED CID = CO FLOW = .030607020 <-4> <0> / SSID1 = MIXED CID =  
+ CO2 FLOW = .052906590 <-4> <0> / SSID1 = MIXED CID = CH4 FLOW = .25242320 <-4> 
+ <0> / SSID1 = MIXED CID = N2 FLOW = .053355680 <-4> <0> / SSID1 = MIXED CID =  
  CH3OH FLOW = .006852970 <-4> <0> / SSID1 = MIXED CID = H2O FLOW = .000416830   
  <-4> <0> \ ? BLOCK COMPR K101 ? ; SI ; \ PARAM TYPE = ISENTROPIC PRES =        
  7550000.0 <20> <1> SEFF = .750 <0> <0> \ ? BLOCK HEATER E101 ? ; SI ; \ PARAM  
@@ -57,11 +69,11 @@
  ; \ PARAM PRES = 0.0 <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK FSPLIT SPL ? ; SI  
  ; \ PARAM SID = S11 FRAC = .0217969210 <0> <0> \ ? BLOCK FLASH2 V102 ? ; SI ;  
  \ PARAM TEMP = 315.10 <22> <1> PRES = 600000.0 <20> <1> \ ? BLOCK DSTWU C201 ? 
- ; SI ; \ PARAM HEAVYKEY = CH3OH RECOVH = .00408163013 <0> <0> LIGHTKEY = CO2   
- RECOVL = .9999053840 <0> <0> PTOP = 150000.0 <20> <1> PBOT = 200000.0 <20> <1> 
- RR = 20.760 <0> <0> RDV = 1.0 <0> <0> \ ? BLOCK DSTWU C202 ? ; SI ; \ PARAM    
- HEAVYKEY = H2O RECOVH = .00373619129 <0> <0> LIGHTKEY = CH3OH RECOVL =         
- .99998665880 <0> <0> PTOP = 110000.0 <20> <1> PBOT = 200000.0 <20> <1> RR =    
+ ; SI ; \ PARAM HEAVYKEY = CH3OH RECOVH = .00233684695 <0> <0> LIGHTKEY = CO2   
+ RECOVL = .99978752920 <0> <0> PTOP = 150000.0 <20> <1> PBOT = 200000.0 <20>    
+ <1> RR = 36.180 <0> <0> RDV = 1.0 <0> <0> \ ? BLOCK DSTWU C202 ? ; SI ; \      
+ PARAM HEAVYKEY = H2O RECOVH = .00369013136 <0> <0> LIGHTKEY = CH3OH RECOVL =   
+ .99998649160 <0> <0> PTOP = 110000.0 <20> <1> PBOT = 200000.0 <20> <1> RR =    
  1.50 <0> <0> \ ? DESIGN-SPEC C201L ? ; SI ; \ DEFINE FVN = X FVN-VARTYPE =     
  MOLE-FRAC FVN-STREAM = S17 FVN-SUBS = MIXED FVN-COMPONEN = CO2 \ \ SPEC EXPR1  
  = "X" EXPR2 = "1E-06" \ \ TOL-SPEC TOL = "1E-08" \ \ VARY 1 VARY-VARTYPE =     

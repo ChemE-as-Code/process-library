@@ -1,0 +1,115 @@
+# Process Atlas manifest of phosphorus-pentasulfide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: phosphorus-pentasulfide-1
+title: Phosphorus pentasulfide from white phosphorus and sulfur, distilled by its reaction heat (18 kt/a, concept)
+summary: >-
+  Molten white phosphorus and molten sulfur react in a boiling pool of phosphorus pentasulfide at
+  520 C; the reaction heat distils the product, which is condensed on a hot nitrogen loop,
+  solidified on a chill roll, cooled, milled and packed under nitrogen. 18 kt/a. Concept from open
+  patents, a US EPA document and open thermochemical data; preliminary LCI.
+description: |
+  White phosphorus (60 C) and sulfur (140 C) are pumped as liquids into a loop reactor filled with
+  boiling phosphorus pentasulfide (P4S10) at 520 C and atmospheric pressure, under nitrogen. The
+  reaction P4 + 10 S -> P4S10 is fast and strongly exothermic; its heat evaporates the product,
+  which leaves through a packed column that holds back the residue of the feeds' impurities. The
+  vapour condenses at 335 C against pressurised nitrogen that never falls below 320 C, so that the
+  melt cannot freeze and no water is near it. Part of the condensate returns to the reactor and
+  takes up the heat that the distillation of the product alone does not need. This is the route
+  and the operating window of US 5,198,202 A (Atochem, 1993), whose 1000 kg/h example the design
+  follows. The melt is solidified on a water-cooled roll, the flakes are cooled to 80 C, milled in
+  a nitrogen loop and packed. The vents pass a caustic scrubber.
+
+  Per kg of product: 0.2798 kg of white phosphorus, 0.7241 kg of sulfur, 0.060 kg of nitrogen,
+  3.3 g of 50 wt% caustic soda and 0.091 kg of water; 0.080 kWh of electricity and 0.321 kWh to
+  cooling water; 0.23 g of residue and 2.9 g of off-spec product to incineration, 0.093 kg of
+  scrubber effluent, 6.6 mg of hydrogen sulfide to air. Flows, duties and powers come from
+  scripts/balance.py: the stoichiometry, losses derived from the US EPA's 1998 waste data for this
+  industry, and a heat balance on the US Bureau of Mines' enthalpies of P4S10.
+
+  Not covered: the product made in a cooled stirred reactor from purified feeds without distillation
+  (the rejected option, DESIGN.md D-001), P4S3 and the other phosphorus sulfides, the
+  dithiophosphates made from the product, the production of white phosphorus, and controlled slow
+  cooling for low-reactivity grades.
+
+  Hazards: white phosphorus ignites in air by itself; phosphorus pentasulfide gives toxic,
+  flammable hydrogen sulfide on contact with water or moist air; its dust forms explosive mixtures
+  with air, and its autoignition temperature (142 C, NOAA CAMEO 7444) is below the 208 C at which
+  the flakes leave the chill roll. No HAZOP at the concept stage.
+families: [inorganic-chemicals]
+keywords: [phosphorus pentasulfide, phosphorus(V) sulfide, tetraphosphorus decasulfide, P4S10, P2S5, white phosphorus, sulfur, thionation, zinc dialkyldithiophosphate, lubricant additives, organophosphate, hydrogen sulfide, chill roll, flakes]
+facets:
+  feedstock_basis: [mineral, fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, absorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, no errors);
+    phosphorus and sulfur close to rounding. Every flow, composition, duty and power is
+    supplied by scripts/balance.py (ADR 0027 output, checked in CI), since no property package of
+    the toolchain covers phosphorus, sulfur and their sulfides. Reactor, condenser and feed
+    conditions are those of US 5,198,202 A's example. The heat balance uses the enthalpy of
+    formation and the solid and liquid enthalpies of P4S10 of US Bureau of Mines Bulletin 689,
+    a computed enthalpy of formation of its vapour, and an ASSUMED vapour heat capacity; it closes
+    with 0.64 kg of condensate returned per kg distilled, a stream the patents describe only in
+    words. The vapour's data move heat between reflux and distillate, not the total heat rejected.
+    Residue, off-spec product and scrubber effluent come from the US EPA's 1998 figures per plant,
+    divided by a production ASSUMED from the sector's utilisation. The electricity (0.080 kWh/kg)
+    rests on ASSUMED efficiencies and specific powers, except the reactor heating taken from the
+    patent's installed power. Nitrogen use, hydrogen sulfide slip and the scrubber are ASSUMED. The
+    feeds are pure in the model: arsenic, organics and moisture are not modelled. Preliminary
+    gate-to-gate LCI. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: phosphorus, role: feedstock, inventory_key: "feed:P4F", note: "White phosphorus, molten, 0.2798 kg/kg (stoichiometry 0.2787, D-005)"}
+    - {chemical: sulfur, role: feedstock, inventory_key: "feed:SULF", note: "Molten sulfur (sulfur-recovery-1), 0.7241 kg/kg (stoichiometry 0.7213, D-005)"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1) to the vent scrubber, 3.3 g/kg, counted by mass of the solution"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water of the vent scrubber, 0.091 kg/kg"}
+  outputs:
+    - {chemical: phosphorus-pentasulfide, role: main-product, inventory_key: "product:P4S10", note: "P4S10 powder, distilled, packed under nitrogen at 323 K; 27.9 wt% P by formula, the model carries no impurities"}
+    - {chemical: phosphorus-pentasulfide, role: waste, inventory_key: "product:RES", note: "Reactor residue, 0.23 g/kg, counted as P4S10, to hazardous-waste incineration"}
+    - {chemical: phosphorus-pentasulfide, role: waste, inventory_key: "product:SCRAP", note: "Off-spec product and dust, 2.9 g/kg, to hazardous-waste incineration"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Scrubber effluent with sodium phosphate, hydrogen sulfide salt and excess caustic, 0.093 kg/kg, to wastewater treatment"}
+    - {chemical: hydrogen-sulfide, role: emission, inventory_key: "emission:H2S", note: "Slip of the vent scrubber, 6.6 mg/kg (ASSUMED, D-007)"}
+  utilities:
+    - {chemical: nitrogen/gan-8barg-10ppm, role: utility, inventory_key: "feed:NIT", note: "Nitrogen (asu-1) for the reactor sweep and the inert gas loop, 0.060 kg/kg (ASSUMED, D-007)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.080 kWh/kg: reactor heating, loop fans, mill and drives (D-008)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.321 kWh/kg removed, 25/35 C (ASSUMED): condenser loop, chill roll, flake cooler, inert gas cooler"}
+basis:
+  capacity: "18 kt/a (2.25 t/h), about the size of two of the three US plants in 1998 (20,000 short t/a each, US EPA 2000); ASSUMED for this generic plant"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1457: phosphorus pentasulfide, a calculated inventory in place of the Tier 0 estimate", url: "https://github.com/ChemE-as-Code/process-library/issues/1457"}
+  - {title: "Atochem (Courant et al.; 1993) US 5,198,202 A (loop reactor at 520 C and about 1 bar; phosphorus at 60 C, sulfur at 140 C; packed column; condenser on nitrogen of 320 C and 4 bar, condensate 335 C; 1000 kg/h)", url: "https://patents.google.com/patent/US5198202A/en"}
+  - {title: "Monsanto (Hudson; 1957) US 2,794,705 A (boiling heel at 505-525 C, excess heat taken up by returned condensate, product cooled to 300-350 C, chill wheel, hammer mill, nitrogen blanket)", url: "https://patents.google.com/patent/US2794705A/en"}
+  - {title: "Hoechst (1983) US 4,419,104 A (example 1: scale off the cooling cylinder at 208 C, cooled to about 80 C, ground; cooling rate sets the reactivity)", url: "https://patents.google.com/patent/US4419104A/en"}
+  - {title: "Hoechst (1981) US 4,248,602 A (solidification on a water-cooled cylinder; blending to a set reactivity)", url: "https://patents.google.com/patent/US4248602A/en"}
+  - {title: "US 4,097,583 A (stirred, cooled reactor at 365-400 C without distillation; the rejected option)", url: "https://patents.google.com/patent/US4097583A/en"}
+  - {title: "Knapsack (1967) US 3,342,552 A (phosphorus washed with sulfuric acid before the reaction; the rejected option)", url: "https://patents.google.com/patent/US3342552A/en"}
+  - {title: "US 4,664,896 A (organic impurities of phosphorus; drawbacks of the acid wash; active carbon)", url: "https://patents.google.com/patent/US4664896A/en"}
+  - {title: "US 4,301,014 A (hydrolysis of phosphorus pentasulfide wastes to hydrogen sulfide and orthophosphate, and in alkali)", url: "https://patents.google.com/patent/US4301014A/en"}
+  - {title: "US EPA (August 2000) Phosphorous Pentasulfide Listing Background Document (process description; capacities table 1.2; residuals tables 3.2, 3.3, 3.5 and appendix A)", url: "https://archive.epa.gov/epawaste/hazard/web/pdf/ph-penta.pdf"}
+  - {title: "Pankratz, L. B., Mah, A. D., Watson, S. W. (1987) Thermodynamic properties of sulfides, US Bureau of Mines Bulletin 689, pp. 237-238 (P4S10 crystal and liquid)", url: "https://digital.library.unt.edu/ark:/67531/metadc38801/"}
+  - {title: "Kroeger, A. A., Karton, A. (2019) Struct. Chem. 30, 1665-1675 (enthalpy of formation of gaseous P4S10, computed)", doi: 10.1007/s11224-019-01352-7}
+  - {title: "NIST-JANAF Thermochemical Tables: S-001 (sulfur), P-004 (phosphorus), P-017 (P4S3 gas), N-023 (nitrogen)", url: "https://janaf.nist.gov/"}
+  - {title: "US Coast Guard (June 1999) CHRIS manual, sheet SXX, sulfur (density of the liquid, table 9.20)", url: "https://cameochemicals.noaa.gov/chris/SXX.pdf"}
+  - {title: "KnowledgeDoor, Elements Handbook, phosphorus (density of the liquid at 317.55 K, the anchor of the ASSUMED value at 60 C)", url: "https://www.knowledgedoor.com/2/elements_handbook/phosphorus.html"}
+  - {title: "NOAA CAMEO Chemicals 7444, phosphorus pentasulfide (boiling point, vapour pressure, autoignition, reaction with water, dust hazard)", url: "https://cameochemicals.noaa.gov/chemical/7444"}
+  - {title: "PubChem CID 14817 (tetraphosphorus decasulfide, identity)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/14817"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/phosphorus-pentasulfide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

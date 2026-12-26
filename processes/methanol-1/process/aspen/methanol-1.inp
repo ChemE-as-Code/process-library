@@ -1,10 +1,11 @@
 ; methanol-1, case design: drafted by cheme process aspen-input from
-; process/flowsheet.yaml and process/simulation.yaml (simulator model 758c7021f74bc684).
+; process/flowsheet.yaml and process/simulation.yaml (simulator model de5e9b9ae74ee9ae).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
 ; E102: two-stream exchanger as E102-H (hot, S7) and E102-C (cold, S5) joined by heat stream QE102; no approach check
 ; R101: liquid outlet R101L added (REQUIL takes two)
 ; C201: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C202: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
+; PRKBV: the kij of process/simulation.yaml for CH3OH/CH4, CH3OH/CO2, CH3OH/H2, CH4/H2O, CO2/H2O; every other pair keeps Aspen's
 
 TITLE 'methanol-1 case design'
 IN-UNITS SI
@@ -21,6 +22,14 @@ COMPONENTS
     CH4 CH4 /
     N2 N2
 PROPERTIES PENG-ROB
+PROP-DATA PRKBV-1
+    IN-UNITS SI
+    PROP-LIST PRKBV
+    BPVAL CH3OH CH4 -0.031 0. 0. 0. 1000.
+    BPVAL CH3OH CO2 0.053 0. 0. 0. 1000.
+    BPVAL CH3OH H2 -0.268 0. 0. 0. 1000.
+    BPVAL CH4 H2O -0.139 0. 0. 0. 1000.
+    BPVAL CO2 H2O 0.126 0. 0. 0. 1000.
 FLOWSHEET
     BLOCK K101 IN=S1 OUT=S2
     BLOCK E101 IN=S2 OUT=S3
@@ -66,9 +75,9 @@ BLOCK SPL FSPLIT
 BLOCK V102 FLASH2
     PARAM TEMP=315.1 PRES=600000.
 BLOCK C201 DSTWU
-    PARAM LIGHTKEY=CO2 RECOVL=0.999905384 HEAVYKEY=CH3OH RECOVH=0.004081630133 PTOP=150000. PBOT=200000. RR=20.76 RDV=1.
+    PARAM LIGHTKEY=CO2 RECOVL=0.9997875292 HEAVYKEY=CH3OH RECOVH=0.002336846957 PTOP=150000. PBOT=200000. RR=36.18 RDV=1.
 BLOCK C202 DSTWU
-    PARAM LIGHTKEY=CH3OH RECOVL=0.9999866588 HEAVYKEY=H2O RECOVH=0.003736191296 PTOP=110000. PBOT=200000. RR=1.5
+    PARAM LIGHTKEY=CH3OH RECOVL=0.9999864916 HEAVYKEY=H2O RECOVH=0.003690131365 PTOP=110000. PBOT=200000. RR=1.5
 DESIGN-SPEC C201L
     DEFINE X MOLE-FRAC STREAM=S17 SUBSTREAM=MIXED COMPONENT=CO2
     SPEC "X" TO "1E-06"

@@ -1,0 +1,123 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Molar masses: from the formulas with the IUPAC 2021 abridged atomic weights (C 12.011, H 1.008,
+# N 14.007, O 15.999, Na 22.990), so that every reaction closes on mass.
+# Normal boiling points: chemicals 1.5.2 (Tb); none is given for the hydroperoxide, which
+# decomposes before it boils, for the lump ADD and for the two sodium compounds.
+# No ideal_gas block: core derives no temperature or duty here. scripts/balance.py takes the
+# enthalpies and vapour pressures from thermo 0.6.1 by CAS number (DESIGN.md D-012).
+# BZA stands for all organic acids of the oxidation (D-003). ADD, C3H6O + C8H10O, stands for the
+# heavies of the epoxidation (glycol ethers and oligomers, D-005); it has no CAS number here and
+# no property data: scripts/balance.py estimates it from ETH (ASSUMED). ETH stands for the
+# heavies of the dehydration (D-008).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: EB
+    name: Ethylbenzene
+    formula: C8H10
+    cas: 100-41-4
+    molar_mass: 106.168
+    normal_boiling_point: 409.31
+  - id: EBHP
+    name: "Ethylbenzene hydroperoxide (1-phenylethyl hydroperoxide)"
+    formula: C8H10O2
+    cas: 3071-32-7
+    molar_mass: 138.166
+  - id: ACP
+    name: Acetophenone
+    formula: C8H8O
+    cas: 98-86-2
+    molar_mass: 120.151
+    normal_boiling_point: 475.25
+  - id: MBA
+    name: "1-Phenylethanol (alpha-methylbenzyl alcohol)"
+    formula: C8H10O
+    cas: 98-85-1
+    molar_mass: 122.167
+    normal_boiling_point: 478.15
+  - id: BZA
+    name: "Benzoic acid (stands for the organic acids)"
+    formula: C7H6O2
+    cas: 65-85-0
+    molar_mass: 122.123
+    normal_boiling_point: 523.35
+  - id: STY
+    name: Styrene
+    formula: C8H8
+    cas: 100-42-5
+    molar_mass: 104.152
+    normal_boiling_point: 418.45
+  - id: PO
+    name: "Propylene oxide (methyloxirane)"
+    formula: C3H6O
+    cas: 75-56-9
+    molar_mass: 58.08
+    normal_boiling_point: 307.27
+  - id: C3
+    name: "Propylene (propene)"
+    formula: C3H6
+    cas: 115-07-1
+    molar_mass: 42.081
+    normal_boiling_point: 225.53
+  - id: ADD
+    name: "Propylene oxide and 1-phenylethanol adduct (stands for the epoxidation heavies)"
+    formula: C11H16O2
+    molar_mass: 180.247
+  - id: ETH
+    name: "Bis(1-phenylethyl) ether (stands for the dehydration heavies)"
+    formula: C16H18O
+    cas: 93-96-9
+    molar_mass: 226.319
+    normal_boiling_point: 554.15
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.355
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+  - id: NAOH
+    name: Sodium hydroxide
+    formula: NaOH
+    cas: 1310-73-2
+    molar_mass: 39.997
+  - id: NABZ
+    name: Sodium benzoate
+    formula: C7H5NaO2
+    cas: 532-32-1
+    molar_mass: 144.105
+templates:
+  - {id: air, title: Air, components: [O2, N2]}
+  - id: mixture
+    title: Process streams
+    components: [EB, EBHP, ACP, MBA, BZA, STY, PO, C3, ADD, ETH, O2, N2, H2, H2O, CO2, NAOH, NABZ]
+# property_method is a placeholder: no property package qualified by core covers these mixtures.
+# The balance is specified splits and conversions; temperatures and duties are Raoult's law with
+# thermo 0.6.1's pure-component correlations, an unqualified estimate (DESIGN.md D-012, L-3).
+property_method:
+  adapter: thermo
+  status: placeholder

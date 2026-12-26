@@ -22,3 +22,11 @@ A generator takes the sheet file as its argument and edits it in place, starting
 frame (for a new sheet: the one `cheme sheet new` wrote).
 
 `agent-run/` holds the runner and prompts of a staged agent design run (see its README).
+
+## Checks (D-011)
+
+`check_reactions.py` and `check_columns.py` test the heats of reaction, the reactors' duties, the
+columns' minimum reflux (Underwood, three vapour-pressure bases) and the column energy balances
+against open data (`thermo`, `chemicals`) and the entry's own flowsheet. They supply no value to the
+flowsheet. They need `thermo` and `chemicals`; no CI job runs them (library issue #1878):
+`uv run --project <core> --extra props cheme run scripts/check_columns.py` (and `check_reactions.py`).

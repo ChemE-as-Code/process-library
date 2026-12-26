@@ -1,0 +1,34 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:CANE,Clean chopped sugarcane,operation,input,material,500000,kg/h,13.2321,kg,assumed,"missing: not mapped (D-013): no library process or shared entry makes sugarcane, and the shared `sucrose` entry (cane sugar) is not cane and must not stand in for it. Connect to: sugarcane at the mill gate, Brazil, per kg of clean chopped cane at 70 wt% moisture, with its biogenic carbon uptake (0.125 kg C per kg), fertiliser and field emissions (N2O), diesel and land use; the dominant burden of the product",S1
+feed:LIME,Lime (as CaO),operation,input,material,1022.2,kg/h,0.0270517,kg,assumed,missing: linked in the Atlas build to processes/lime-1 at its CaO content (lca/mappings.yaml),S7
+feed:ACID,Sulfuric acid (as H2SO4),operation,input,material,271.3,kg/h,0.00717974,kg,assumed,missing: linked in the Atlas build to processes/sulfuric-acid-1 at its H2SO4 content (lca/mappings.yaml),S23
+feed:WATER,"Process water (imbibition make-up, yeast dilution, CO2 scrubber, boiler make-up)",operation,input,material,121031,kg/h,3.203,kg,assumed,"missing: linked in the Atlas build to the shared `water` entry (deionised water, lca/mappings.yaml), a conservative proxy: the mills, the yeast dilution and the scrubber need process water only, the steam cycle's make-up (9 % of the water) demineralised water (D-013)",S3 S19 S24 S40
+feed:AIR,Combustion air of the bagasse boiler,operation,input,material,439749,kg/h,11.6376,kg,assumed,free,S35
+product:ETOH,Anhydrous ethanol to storage (undenatured),operation,output,material,33100.5,kg/h,1,kg,calculated,coproduct,S33
+product:VIN,Vinasse to the cane fields (fertirrigation),operation,output,material,387421,kg/h,10.2528,kg,calculated,"missing: leaves burden-free at the point of recovery (lca/mappings.yaml, D-013); its transport, spreading and field emissions belong to the cane farming that uses it",S34
+product:CAKE,Filter cake to the cane fields,operation,output,material,18492,kg/h,0.489376,kg,calculated,"missing: leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)",S9
+product:BASH,Boiler ash to the cane fields,operation,output,material,2648.77,kg/h,0.0700976,kg,calculated,"missing: leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)",S39
+product:VENT,Scrubbed fermentation CO2 to atmosphere,operation,output,material,33179.2,kg/h,0.878061,kg,calculated,emission,S20
+product:STACK,Bagasse boiler stack,operation,output,material,575997,kg/h,15.2433,kg,calculated,emission,S38
+product:LOSS,Steam lost from the steam cycle to atmosphere,operation,output,material,11234.1,kg/h,0.297301,kg,assumed,emission,S41
+product:EEXP,Surplus electricity to the grid (generation less the plant's own use),operation,output,energy,34744.5,kWh/h,1.04967,kWh,assumed,coproduct,Q12
+product:CW,Cooling water return,operation,output,energy,175123,kWh/h,4.63448,kWh,assumed,"missing: connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q13 Q19 Q14 Q18 Q15 Q16 Q17
+emission:ASH,ASH to the environment,operation,output,emission,97.2218,kg/h,0.0025729,kg,calculated,"missing: dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air', an upper bound: SRC-5's Appendix B.1 found 46 % of the dust after a wet scrubber below 2.5 um (D-011)",S20 S38
+emission:CAO,CAO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20
+emission:CO2B,CO2B to the environment,operation,output,emission,140908,kg/h,3.72902,kg,calculated,"elementary:air/non-urban-high-stack, biogenic",S20 S38
+emission:ETOH,ETOH to the environment,operation,output,emission,7.88307,kg/h,0.000208619,kg,calculated,"elementary:air/non-urban-high-stack, biogenic",S20
+emission:FIB,FIB to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20 S38
+emission:GLY,GLY to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20
+emission:H2O,H2O to the environment,operation,output,emission,118434,kg/h,3.13427,kg,assumed,free,S20 S38 S41
+emission:H2SO4,H2SO4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20
+emission:HAC,HAC to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20
+emission:HEX,HEX to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20 S38
+emission:N2,N2 to the environment,operation,output,emission,337302,kg/h,8.92642,kg,calculated,free,S38
+emission:NO2,NO2 to the environment,operation,output,emission,83.3494,kg/h,0.00220578,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S38
+emission:NSO,NSO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20 S38
+emission:O2,O2 to the environment,operation,output,emission,23577.7,kg/h,0.623965,kg,calculated,free,S38
+emission:SALT,SALT to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20 S38
+emission:SUC,SUC to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20 S38
+emission:YST,YST to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S20
+emission:CH4,CH4 to the environment (estimated),operation,output,emission,39.7626,kg/h,0.00105229,kg,estimated,"elementary:air/non-urban-high-stack, biogenic",emission_estimates.bagasse-boiler-traces
+emission:N2O,N2O to the environment (estimated),operation,output,emission,5.21909,kg/h,0.000138119,kg,estimated,"elementary:air/non-urban-high-stack, biogenic",emission_estimates.bagasse-boiler-traces
