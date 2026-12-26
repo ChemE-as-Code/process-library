@@ -338,8 +338,10 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 225 | `benzoic-acid` | Benzoic acid | aromatics | n/a, to be sourced | n/a | - | benzoyl-chloride | 2 | benzoic-acid-1 (T2) |
 | 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
+| 228 | `anaerobic-wastewater-pretreatment` | High-rate anaerobic pretreatment of industrial wastewater | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | anaerobic-wastewater-pretreatment-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
+| - | `butanone` | Butanone (methyl ethyl ketone) from n-butenes via 2-butanol | oxygenates | n/a, to be sourced | low; VOC emissions | - | hydrazine | 2 | butanone-1 (T2) |
 | - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
 | - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
