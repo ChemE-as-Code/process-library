@@ -537,6 +537,14 @@ kpis:
     title: Hydrochloric acid (as HCl) per kg of iron(III) chloride solution, 40 wt% FeCl3
     unit: kg/kg
     no_open_reference: "No open source with a plant's acid use per t of 40 % FeCl3 by the scrap/HCl route found independent of the dataset (searched 2026-12-17 as for fecl3-specific-chlorine; the US EPA's 2022 supply-chain profile gives no consumption). Only the stoichiometric floor, 0.180 kg HCl/kg of 40 % solution, is known."
+  gac-coal:
+    title: Hard coal per kg of granular activated carbon
+    unit: kg/kg
+    no_open_reference: "Searched EP0002275A1 (2026-12-25) for coal yields. Page 26 reports acid-treated brown coal. Examples 6 and 7 give 34.0% and 35% on dry bituminous coal plus pitch. Two examples from one patent with pitch binder cannot establish an acceptance range for binder-free hard coal."
+  gac-power:
+    title: Drives and blowers per kg of granular activated carbon
+    unit: kWh/kg
+    no_open_reference: "Searched EP0002275A1 full text (2026-12-25) for electricity and kWh and checked Examples 6 and 7. No plant electricity per kg GAC found. The chemicals-feeds-b estimate assumes electricity."
   naome-specific-caustic:
     title: Caustic soda (50 wt%) consumption per kg of sodium methoxide solution (30 wt%)
     unit: kg/kg
@@ -627,6 +635,49 @@ kpis:
     title: Electricity per kg of phosphorus pentoxide powder
     unit: kWh/kg
     no_open_reference: "No open source with a plant's electricity use per kg of phosphorus pentoxide found (searched 2026-12-24: Google Patents US 4,219,533 A, US 4,379,131 A, US 4,525,329 A and US 4,603,039 A read, which give the pressure of the air but no power; US EPA AP-42 section 8.9; web search for consumption per tonne, in English and Chinese). The dataset's value is the calculated power of its air compressor (ASSUMED 600 kPa(a) and efficiencies) and acid pump."
+
+  stpp-acid:
+    title: Purified acid solution per kg technical STPP
+    unit: kg/kg
+    references:
+      - id: bref-lvic-s-stpp-acid
+        range: [1.0696, 1.0825]
+        basis: unallocated
+        conditions:
+          technology: purified phosphoric acid and caustic soda route
+          product: dry sodium tripolyphosphate
+          region: Europe
+          year: 2007
+        source:
+          citation: European Commission (2007), LVIC-S BREF, via the library's open inventory
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: Table 6.8, as quoted in lci/open/inorganics-gases-fertilisers.yaml (sodium-tripolyphosphate-phosphoric-acid-caustic-soda)
+          kind: bref
+          accessed: "2026-12-25"
+        note: >-
+          Multiply 0.581–0.588 kg P2O5/kg by 2 × 97.994 / 141.945 and divide by 0.75 for 75 wt% acid.
+          Access date refers to the open inventory. The BREF was consulted indirectly.
+  stpp-caustic:
+    title: Caustic solution per kg technical STPP
+    unit: kg/kg
+    references:
+      - id: bref-lvic-s-stpp-caustic
+        range: [1.09, 1.10]
+        basis: unallocated
+        conditions:
+          technology: purified phosphoric acid and caustic soda route
+          product: dry sodium tripolyphosphate
+          region: Europe
+          year: 2007
+        source:
+          citation: European Commission (2007), LVIC-S BREF, via the library's open inventory
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: Table 6.8, as quoted in lci/open/inorganics-gases-fertilisers.yaml (sodium-tripolyphosphate-phosphoric-acid-caustic-soda)
+          kind: bref
+          accessed: "2026-12-25"
+        note: >-
+          Divide 0.545–0.550 kg NaOH/kg by 0.50 for 50 wt% caustic.
+          Access date refers to the open inventory. The BREF was consulted indirectly.
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -808,3 +859,29 @@ datasets:
     kpis:
       p2o5-specific-phosphorus: {expression: feed:P4F / product:P2O5P, per: product:P2O5P, reference: us4219533-powder-yield}
       p2o5-specific-electricity: {expression: feed:POWER / product:P2O5P, per: product:P2O5P}
+  - process: activated-carbon-1
+    dataset: coal-to-granular-activated-carbon
+    conditions: {technology: "Steam activation of carbonised hard coal with internal steam generation"}
+    kpis:
+      gac-coal: {expression: feed:COAL / product:GAC, per: product:GAC}
+      gac-power: {expression: feed:POWER / product:GAC, per: product:GAC}
+  - process: sodium-tripolyphosphate-1
+    dataset: sodium-tripolyphosphate-from-purified-phosphoric-acid-and-caustic-soda
+    conditions: {technology: "Two-stage spray drying and rotary kiln, 75 wt% purified acid and 50 wt% caustic soda"}
+    kpis:
+      stpp-acid:
+        expression: feed:ACID / product:SALE
+        per: product:SALE
+        reference: bref-lvic-s-stpp-acid
+        out_of_range_reason: >-
+          The model uses 1.064 kg/kg, just below the range because the sold mass includes
+          residual monosodium phosphate and sodium pyrophosphate and assumed losses
+          are limited to 0.18 kg/h of stack dust.
+      stpp-caustic:
+        expression: feed:CAUS / product:SALE
+        per: product:SALE
+        reference: bref-lvic-s-stpp-caustic
+        out_of_range_reason: >-
+          The model uses 1.086 kg/kg, just below the range because the sold mass includes
+          residual monosodium phosphate and sodium pyrophosphate and assumed losses
+          are limited to 0.18 kg/h of stack dust.
