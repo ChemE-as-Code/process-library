@@ -1,0 +1,30 @@
+# Reactions of chlorine-dioxide-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1. All in the
+# liquor of R-201. The extents are not kinetic: scripts/balance.py sets them from the BREF's
+# chlorate and methanol consumptions and a measured ratio of CO2 to formic acid.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: FORMIC
+    title: Chlorate reduced with methanol oxidised to formic acid
+    equation: "12 NaClO3 + 3 CH3OH + 8 H2SO4 -> 12 ClO2 + 4 Na3H(SO4)2 + 3 HCOOH + 9 H2O"
+    stoichiometry: {NaClO3: -12, CH3OH: -3, H2SO4: -8, ClO2: 12, SESQ: 4, HCOOH: 3, H2O: 9}
+    phase: liquid
+    sources: ["US 4,770,868 A, equation [5]"]
+  - id: CARBONIC
+    title: Chlorate reduced with methanol oxidised to carbon dioxide
+    equation: "6 NaClO3 + CH3OH + 4 H2SO4 -> 6 ClO2 + 2 Na3H(SO4)2 + CO2 + 5 H2O"
+    stoichiometry: {NaClO3: -6, CH3OH: -1, H2SO4: -4, ClO2: 6, SESQ: 2, CO2: 1, H2O: 5}
+    phase: liquid
+    sources: ["US 4,770,868 A, equation [4]"]
+  - id: CHLORINE
+    title: Chlorate reduced through to chlorine (the yield loss)
+    equation: "12 NaClO3 + 15 CH3OH + 8 H2SO4 -> 6 Cl2 + 4 Na3H(SO4)2 + 15 HCOOH + 21 H2O"
+    stoichiometry: {NaClO3: -12, CH3OH: -15, H2SO4: -8, Cl2: 6, SESQ: 4, HCOOH: 15, H2O: 21}
+    phase: liquid
+    sources: ["Overall balance written for this entry (D-004); the mechanism runs over chloride"]
+  - id: CHLORIDE
+    title: Chloride impurity of the chlorate oxidised to chlorine
+    equation: "NaClO3 + 5 NaCl + 4 H2SO4 -> 3 Cl2 + 2 Na3H(SO4)2 + 3 H2O"
+    stoichiometry: {NaClO3: -1, NaCl: -5, H2SO4: -4, Cl2: 3, SESQ: 2, H2O: 3}
+    phase: liquid
+    sources: ["US 4,770,868 A, equation [2], written with the sesquisulfate as the salt"]

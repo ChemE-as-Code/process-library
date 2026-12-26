@@ -1,0 +1,89 @@
+# Goal and scope of the phosphorus-pentasulfide-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-010): every exchange comes from the flowsheet
+# (process/flowsheet.yaml, design case), whose values come from scripts/balance.py. Core's own
+# study links no background: every feed, utility and waste is `missing:` with what it should
+# connect to. The Atlas build links what the library holds through lca/mappings.yaml and the
+# shared lci/mappings.yaml. No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of phosphorus pentasulfide made from white
+  phosphorus and sulfur with distillation by the reaction heat, at the concept stage: the
+  foreground exchanges per kg of packed product with their provenance, to take the place of the
+  library's Tier 0 estimate. Feeds follow the stoichiometry and losses from US EPA data; the
+  electricity is a build-up on mostly ASSUMED specific powers (D-005 to D-008).
+functional_unit: {product: P4S10, amount: 1, unit: kg, source: "1 kg of phosphorus pentasulfide powder, distilled, packed under nitrogen at the plant gate, stream S17 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-010)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "Continuous reaction of molten white phosphorus and sulfur in boiling phosphorus pentasulfide at 520 C and atmospheric pressure, product distilled by the reaction heat and condensed on a pressurised nitrogen loop, chill roll, milling and packing under nitrogen, caustic vent scrubber; electric reactor heating, cooling water, no heat recovery"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # ---- raw materials
+  - {key: feed:P4F, missing: "no background in core's study; the Atlas build links the shared phosphorus entry (lca/mappings.yaml); connect to: white phosphorus, molten, from the electric-furnace reduction of phosphate rock, per kg", source: "stream S1 (D-003, D-005)"}
+  - {key: feed:SULF, missing: "no background in core's study; the Atlas build links sulfur-recovery-1's product:SULF (lca/mappings.yaml); connect to: liquid sulfur from Claus sulfur recovery, per kg", source: "stream S3 (D-003, D-005)"}
+  - {key: feed:NAOH, missing: "no background in core's study; the Atlas build links chlor-alkali-1's product:NAOH (lca/mappings.yaml); connect to: caustic soda 50 wt%, per kg of solution", source: "stream S20 (D-007)"}
+  - {key: feed:PW, missing: "no background in core's study; the Atlas build links the shared water entry (lca/mappings.yaml); connect to: process water, per kg", source: "stream S21, scrubber water (D-007)"}
+  # ---- utilities
+  - {key: feed:NIT, missing: "no background in core's study; the Atlas build links asu-1's product:GANP (lca/mappings.yaml); connect to: gaseous nitrogen by pipeline from cryogenic air separation, per kg", source: "streams S5 and S15 (D-007)"}
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams W1 to W9 (D-008)"}
+  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q1 to Q4 (D-006, D-008)"}
+  # ---- wastes
+  - key: product:RES
+    treatment: {kind: waste, route: "off-site hazardous-waste incineration of the reactor residue (US EPA 2000, table 3.2) with flue-gas scrubbing; not a sold co-product"}
+    missing: "no background in core's study; the Atlas build links the shared incineration proxy (lca/mappings.yaml); connect to: incineration of phosphorus- and sulfur-bearing hazardous waste, per kg"
+    source: "stream S6 (D-005)"
+  - key: product:SCRAP
+    treatment: {kind: waste, route: "hazardous-waste incineration of off-spec phosphorus pentasulfide and dust with flue-gas scrubbing; not a sold co-product"}
+    missing: "no background in core's study; the Atlas build links the shared incineration proxy (lca/mappings.yaml); connect to: incineration of phosphorus- and sulfur-bearing hazardous waste, per kg"
+    source: "stream S18 (D-005)"
+  - key: product:EFF
+    treatment: {kind: waste, route: "wastewater treatment of the alkaline scrubber effluent: oxidation of the sulfide, neutralisation only after it, phosphate removal"}
+    missing: "no background in core's study; the Atlas build links the shared wastewater entry (lca/mappings.yaml); connect to: treatment of alkaline process effluent with phosphate and sulfide, per kg"
+    source: "stream S23 (D-007)"
+  # ---- emissions to air
+  - {key: product:STACK, emission: true, source: "S22: the scrubbed vent to atmosphere (D-007)"}
+  - {key: emission:H2S, elementary: {compartment: air}, source: "S22: slip of the vent scrubber, 1 % of the sulfur in the vent (ASSUMED, D-007)"}
+  - {key: emission:N2, free: true, source: "S22: the inerting nitrogen returned to the air"}
+  - {key: emission:H2O, free: true, source: "S22: water vapour of the scrubber"}
+
+emission_exclusions:
+  - id: dust
+    method: equipment-leaks
+    reason: "phosphorus pentasulfide dust past the bag filter of the inert gas loop: its purge passes the caustic scrubber, where the dust hydrolyses; the slip is not estimated, not claimed negligible"
+    source: "DESIGN.md D-007"
+  - id: combustion-gases
+    method: non-routine
+    reason: "sulfur dioxide and phosphorus oxides from fires, leaks of hot melt and opening of equipment are not estimated"
+    source: "DESIGN.md D-009"
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive hydrogen sulfide where product meets moist air (packing, flanges, tote bins) is not estimated, not claimed negligible: it needs P&ID component counts"
+    source: "DESIGN.md D-009"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "phosphorus storage under water, sulfur storage and its hydrogen sulfide vent are outside the battery limit"
+    source: "DESIGN.md D-010"
+  - id: tote-wash
+    method: effluent
+    reason: "wash water of returned tote bins (reported by US EPA 2000 for one plant) is outside the boundary with the bins"
+    source: "DESIGN.md D-010"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, phosphorus-pentasulfide-1 concept run (agent-generated from open sources, unreviewed)"

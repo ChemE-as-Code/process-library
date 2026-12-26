@@ -1,0 +1,101 @@
+# Components and templates of dmapa-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# molar_mass in kg/kmol from the formulas with the standard atomic weights (C 12.011, H 1.008,
+# N 14.007, O 15.999, Na 22.990).
+#
+# Property sources (DESIGN.md source register SRC-7, SRC-8):
+# - normal boiling points: DMAPN 173 C (446.2 K) and DMAPA 406 K near 1 atm from the NIST WebBook;
+#   the other components as `chemicals` 1.5.2 gives them; BIS has only Joback's estimate (503.5 K).
+# - liquid_heat_capacity, kJ/(kmol K) at 350 K: water 75.6 (IAPWS-95 fit); the organics thermo
+#   0.6.1's estimate DADGOSTAR_SHAW (from the molecular structure, not a measurement), ASSUMED by
+#   that method; sodium hydroxide 59.5 (the solid's at 298 K; 0.05 kg/h).
+# - ideal_gas of DMAPN, DMAPA and BIS: enthalpies of formation from the liquid's (NIST WebBook) and
+#   the heat of vaporization (D-008), S_298 and cp_R Joback's group contributions (an ESTIMATE,
+#   used by the DWSIM model only for the heat capacity, D-011).
+# - dimethylamine is user-defined in DWSIM because the database there gives it no enthalpy of
+#   formation (0 is used), which overstated R-101's heat by 57 kW (D-011).
+# - vapour_pressure: two-constant fits log10 P/bar = a - b/T, each with its origin.
+# Single facts with the package or page named; no table copied (library ADR 0037).
+# Not modelled: 2-(dimethylaminomethyl)glutaronitrile, the addition step's by-product from two
+# molecules of acrylonitrile (200 to 400 ppm in US 8,710,269 B2, SRC-4), D-004.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: DMA, name: Dimethylamine, formula: C2H7N, cas: 124-40-3, molar_mass: 45.085, normal_boiling_point: 280.45, liquid_heat_capacity: 104.5,
+     simulator_compound: user-defined,
+     ideal_gas: {dHf_298: -15890.0, S_298: 273.1, cp_R: [2.469, 0.015462, 2.642e-05, -4.025e-08, 1.564e-11], temperature_range: [273, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: AN, name: Acrylonitrile, formula: C3H3N, cas: 107-13-1, molar_mass: 53.064, normal_boiling_point: 350.35, liquid_heat_capacity: 91.3,
+     ideal_gas: {dHf_298: 180600.0, S_298: 273.83, cp_R: [1.28645, 0.0265732, -1.89024e-05, 5.66062e-09, -7.29886e-14], temperature_range: [298.15, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K"}}
+  - id: DMAPN
+    name: "3-Dimethylaminopropionitrile"
+    formula: C5H10N2
+    cas: 1738-25-6
+    molar_mass: 98.149
+    normal_boiling_point: 446.2
+    liquid_heat_capacity: 201.4
+    simulator_compound: user-defined
+    ideal_gas: {dHf_298: 91700.0, S_298: 373.0, cp_R: [0.559507, 0.0646512, -3.96658e-05, 9.54962e-09], temperature_range: [298.15, 700], provenance: assumed, source: "dHf_298: liquid +43.6 kJ/mol (NIST WebBook, Gutner and Lebedeva 1979) plus 48.1 kJ/mol of vaporization (D-008); S_298 and cp_R Joback's group contributions, an ESTIMATE"}
+    vapour_pressure:
+      a: 4.89763
+      b: 2203.4
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [390, 450]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 2.3 % in P) to the Landolt-Boernstein Antoine set of thermo 0.6.1; 0.91 bar at the WebBook's normal boiling point 446.2 K; ASSUMED fit, not data (D-007)"
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37,
+     ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - id: DMAPA
+    name: "3-Dimethylaminopropylamine (N,N-dimethyl-1,3-propanediamine)"
+    formula: C5H14N2
+    cas: 109-55-7
+    molar_mass: 102.181
+    normal_boiling_point: 406.4
+    liquid_heat_capacity: 229.2
+    simulator_compound: user-defined
+    ideal_gas: {dHf_298: -34800.0, S_298: 418.0, cp_R: [-0.704435, 0.0799378, -4.86141e-05, 1.16303e-08], temperature_range: [298.15, 700], provenance: assumed, source: "dHf_298: liquid -77.05 kJ/mol (NIST WebBook, mean of its two values) plus 42.24 kJ/mol of vaporization at 298 K (NIST WebBook, Lebedeva 1984); S_298 and cp_R Joback's group contributions, an ESTIMATE"}
+    vapour_pressure:
+      a: 5.52513
+      b: 2243.7
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [303, 420]
+      provenance: assumed
+      source: "line through two open points: 1.33 kPa at 303.15 K (PubChem) and 99.7 kPa at 406 K (NIST WebBook); implied heat of vaporization 43 kJ/mol against the WebBook's 42.2 at 298 K; 406 K agrees with US 9,079,823 B2's product draw at 133 C and 95 kPa. The Landolt set of thermo 0.6.1 (115 kPa at 400 K) disagrees and is not used; ASSUMED fit (D-007)"
+  - id: BIS
+    name: "3,3'-Iminobis(N,N-dimethylpropylamine), the secondary amine"
+    formula: C10H25N3
+    cas: 6711-48-4
+    molar_mass: 187.331
+    normal_boiling_point: 503.5
+    liquid_heat_capacity: 417.7
+    simulator_compound: user-defined
+    ideal_gas: {dHf_298: -61200.0, S_298: 618.0, cp_R: [-3.23898, 0.152363, -9.29328e-05, 2.16164e-08], temperature_range: [298.15, 700], provenance: assumed, source: "Joback's group contributions, an ESTIMATE: no open measured value was found"}
+    vapour_pressure:
+      a: 6.1043
+      b: 3042.28
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [390, 480]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 3.8 % in P) to the Ambrose-Walton estimate of thermo 0.6.1 on Joback's critical constants; no measured vapour pressure was found, so this is an ESTIMATE, ASSUMED (D-007)"
+  - {id: NH3, name: "Ammonia (by-product of the secondary amine)", formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83,
+     ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: NPA, name: "n-Propylamine (from residual acrylonitrile)", formula: C3H9N, cas: 107-10-8, molar_mass: 59.112, normal_boiling_point: 320.36, liquid_heat_capacity: 136.5,
+     ideal_gas: {dHf_298: -70100.0, S_298: 325.4, cp_R: [4.142, 0.012606, 5.471e-05, -7.524e-08, 2.918e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.6,
+     ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: NAOH, name: "Sodium hydroxide (promoter of the Raney nickel)", formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 59.5}
+templates:
+  - {id: addition, title: "Addition section streams (dimethylamine, acrylonitrile, aminonitrile)", components: [DMA, AN, DMAPN]}
+  - {id: aqueous, title: "Water and caustic soda feeds", components: [H2O, NAOH]}
+  - {id: gas, title: "Fresh hydrogen", components: [H2]}
+  - {id: process, title: "Hydrogenation and purification streams (every component)", components: [DMA, AN, DMAPN, H2, DMAPA, BIS, NH3, NPA, H2O, NAOH]}
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:14259554a09e6e83a4e21b952b7a08de2c2a9ece4f364bb4cc80c35c503ca4eb
-# cheme-derived-from: process/flowsheet.yaml sha256:33dffce85c1387788c3dcfcda35f7667212d651fd2e7a4c539f223de01a42f12
+# cheme-derived-from: process/simulation.yaml sha256:109a2ed99dc9a7b1b8b91e2b765b7d95d2f3b2a74d0f5de96a56c18a509b5f78
+# cheme-derived-from: process/flowsheet.yaml sha256:30aceb125df0ca3cb835e4cadb6637ebbe225356afe929632c9d4434b8213f4d
 # cheme-derived-from: process/materials.yaml sha256:4ffa73372b3e1f2ffd8417285e785a80a582d4c2df3a5ec6e796b6904e0c3f24
 #
 # The header of process/simulation.yaml:
@@ -10,8 +10,7 @@
 # Decision D-013 in DESIGN.md (simulation scope, specs and property package); first run D-014
 # (process/simulation-run.json). Every spec repeats a design choice of DESIGN.md (D-003 to
 # D-010) or the value of the independent balance scripts/loop_balance.py (D-006), ASSUMED,
-# with its source. The kij of CH4, H2 and CO2 with methanol are fitted to data (D-025); the
-# recorded run predates them.
+# with its source.
 schema: pac/simulation-basis/0.2
 profiles: [pac-process/0.3]
 provenance: assumed
@@ -21,12 +20,16 @@ property_method:
   model: Peng-Robinson (PR)
   package: Peng-Robinson (PR)
   interaction_parameters:
-    - components: [methanol, methane]
-      kij: {value: -0.031, unit: "1", provenance: calculated, source: 'D-025: scripts/fit_gas_solubility.py, fitted to 24 points at 298-338 K, 25-151 bar, mean deviation 8.0 %; data of Yarym-Agaev et al. 1985 (IUPAC SDS 27/28), Frost et al. 2014, Xia et al. 2004 (NIST ThermoML)'}
-    - components: [methanol, hydrogen]
-      kij: {value: -0.289, unit: "1", provenance: calculated, source: 'D-025: scripts/fit_gas_solubility.py, fitted to 28 points at 291-320 K, 3-152 bar, mean deviation 6.1 %; data of Krichevskii et al. 1937, Krichevskii and Efremova 1951, Michels et al. 1953 (IUPAC SDS 5/6), Descamps et al. 2005, Wu et al. 2019 (NIST ThermoML)'}
-    - components: [methanol, carbon_dioxide]
-      kij: {value: 0.050, unit: "1", provenance: calculated, source: 'D-025: scripts/fit_gas_solubility.py, fitted to 31 points at 298-323 K, 2-29 bar, mean deviation 5.0 %; data of Hohler et al. 2018, Kariznovi et al. 2013, Wu et al. 2019, Xia et al. 2004, Xie et al. 2005 (NIST ThermoML)'}
+    - components: [methane, methanol]
+      kij: {value: -0.031, unit: "1", source: 'D-025: fitted to CH4 in methanol, 23 points, 294-323 K, 1.1-10.1 MPa (Nourozieh 2012, Frost 2014 and 2015, Xia S. 2004, Oliveira 2016); mean absolute deviation 8 %'}
+    - components: [methane, water]
+      kij: {value: -0.139, unit: "1", source: 'D-025: fitted to CH4 in methanol-water with 57 mol% methanol, 5 points, 293 K, 4.3-10.3 MPa (Wise 2016), CH4-CH3OH held; mean absolute deviation 3 %'}
+    - components: [hydrogen, methanol]
+      kij: {value: -0.268, unit: "1", source: 'D-025: fitted to H2 in methanol, 21 points, 291-320 K, 0.2-3.4 MPa (Descamps 2005, Wu 2019); mean absolute deviation 7 %'}
+    - components: [carbon_dioxide, methanol]
+      kij: {value: 0.053, unit: "1", source: 'D-025: fitted to CO2 in methanol, 180 points, 293-323 K, 0.1-3.2 MPa (11 papers); mean absolute deviation 7 %'}
+    - components: [carbon_dioxide, water]
+      kij: {value: 0.126, unit: "1", source: 'D-025: fitted to CO2 in methanol-water with 75-95 mol% methanol, 24 points, 298-314 K, 0.07-3.1 MPa (Xia J. 2004, Hohler 2018), CO2-CH3OH held; mean absolute deviation 8 %'}
   selection:
     facts:
       pressure: {value: 81.5, unit: "bar{a}"}
@@ -36,7 +39,7 @@ property_method:
       interaction_parameters_available: false
       liquid_liquid_expected: false
       vapor_association_expected: false
-    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture at 81.5 bar(a) without interaction parameters; the DWSIM route runs none of them. methods.yml names Peng-Robinson as the executable substitute for PR-MHV2 (it loses the polar mixing rule) and RKS for PSRK and RKS-MHV2. One property package serves the whole flowsheet (simulation.yaml takes no package per unit), and the loop with its supercritical H2, CO, CO2, CH4 and N2 sets it. For the columns alone (C-201, C-202 at 110-200 kPa(a)) the same facts at 2 bar(a) recommend NRTL with interaction parameters known (UNIFAC without), so methanol-water VLE under PR with DWSIM''s own kij is the known weak spot of this model, as are the methanol and water condensation in E-103 / V-101 at 75 bar and CO2 solubility in the crude; for the last, the kij of CO2 (and of CH4 and H2) with methanol are fitted to measured solubilities (D-025), those with water are not. Neither package is qualified here: methods.yml benchmarks DWSIM PR for nitrogen, oxygen and argon only and DWSIM NRTL for ethanol-water bubble points at 101.3 kPa only, not methanol-water. PR is used on that basis, as in the balance script (D-006), so that the run checks the script; to be confirmed by the reviewer (D-013).'
+    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture at 81.5 bar(a) without interaction parameters; the DWSIM route runs none of them. methods.yml names Peng-Robinson as the executable substitute for PR-MHV2 (it loses the polar mixing rule) and RKS for PSRK and RKS-MHV2. One property package serves the whole flowsheet (simulation.yaml takes no package per unit), and the loop with its supercritical H2, CO, CO2, CH4 and N2 sets it. For the columns alone (C-201, C-202 at 110-200 kPa(a)) the same facts at 2 bar(a) recommend NRTL with interaction parameters known (UNIFAC without), so methanol-water VLE under PR with DWSIM''s own kij is the known weak spot of this model, as are the methanol and water condensation in E-103 / V-101 at 75 bar and CO2 solubility in the crude. Neither package is qualified here: methods.yml benchmarks DWSIM PR for nitrogen, oxygen and argon only and DWSIM NRTL for ethanol-water bubble points at 101.3 kPa only, not methanol-water. PR is used on that basis, as in the balance script (D-006), so that the run checks the script; to be confirmed by the reviewer (D-013).'
 
 cases:
   - id: design
@@ -94,7 +97,7 @@ specs:
     # (69 K, D-014): S16 keeps D-008's 313.15 K.
     # light_key_in_bottoms (not carried): ASSUMED (D-013): "no dissolved gas in the bottoms" of D-008
     # heavy_key_in_distillate (not carried): scripts/loop_balance.py, S16 methanol mole fraction (D-008)
-    reflux_ratio: {value: 20.76, unit: "1"}  # ASSUMED, D-008: 0.3 kmol reflux per kmol feed, as L/D on the D-014 run (D-014)
+    reflux_ratio: {value: 36.18, unit: "1"}  # ASSUMED, D-008: 0.3 kmol reflux per kmol feed, as L/D on the D-025 rerun (F 4070.7, D 33.75 kmol/h, L 1221.2; D-014 had 20.76 on F 4065.2, D 58.75)
     condenser: partial
     condenser_pressure: {value: 150, unit: "kPa{a}", source: D-008}
     reboiler_pressure: {value: 200, unit: "kPa{a}", source: D-008}

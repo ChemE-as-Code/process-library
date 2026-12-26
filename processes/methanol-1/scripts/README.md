@@ -21,4 +21,9 @@ edit the XML (skill `pid-edit`). To move back, put the hand edits into the scrip
 A generator takes the sheet file as its argument and edits it in place, starting from the
 frame (for a new sheet: the one `cheme sheet new` wrote).
 
+`fit_gas_methanol_kij.py` fits the Peng-Robinson kij of `process/simulation.yaml` to measured gas
+solubilities (DESIGN.md D-025); its docstring says which data files to download first.
+`check_gas_solubility.py` checks the three gas-methanol kij on a partly different set of measured
+solubilities it carries itself (DESIGN.md D-027); a check script, run in CI.
+
 `agent-run/` holds the runner and prompts of a staged agent design run (see its README).
