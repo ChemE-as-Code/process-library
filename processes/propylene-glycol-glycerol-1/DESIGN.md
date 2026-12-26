@@ -24,6 +24,12 @@ acetol formation and copper chromite hydrogenation. Only route facts are used.
 A single bed would avoid intermediate pumping but couple temperature and
 hydrogen exposure. Separate liquid dehydration (R101, 450 K, 3 MPa)
 and gas-liquid trickle bed (R102, 453 K, 5 MPa) allow independent control.
+The patent acetol step operates at or near vacuum at about 220–240 °C
+and reports about 70% acetol in the product at 98% conversion. Our liquid
+450 K, 3 MPa case with 93% of feed glycerol going to acetol is outside
+that window. This optimistic ASSUMED case remains an open item for pilot
+verification. Product composition and feed conversion have different bases.
+
 Assume supported copper catalysts and liquid hourly space velocity 1/h
 in each as screening placeholders. Kinetics, catalyst life, poisoning,
 heat release and pressure drops need pilot measurements.
@@ -64,18 +70,41 @@ and check aqueous phase stability and entrainment.
 
 ## D-004 — Utilities, comparison and limits
 
-Keep C201/C202/C203 bottoms at estimated 420/440/410 K, leaving at
-least 31 K to 1.5 MPa saturated steam (471.44 K, IAPWS as used in
-propylene-glycol-1). Even R101 has 21 K margin. C203 boilup is six times
-distillate at 55 MJ/kmol latent heat. Allow 240 kW for feed heating and
-dehydration, 200 and 190 kW for lights and heavy separation. Reserve
-150 kW for R102 cooling and lump 1300 kW of condensation and sensible
-cooling on the V101 utility header (298 to 308 K). Allow 80 kW combined
-compression, vacuum and pumps. No direct fuel. These allowances require
-enthalpy closure, compressor staging and exchanger checks.
+Estimate C201/C202/C203 bottoms at 420/450/410 K. Pure glycerol
+S10 boils near 450 K at 2 kPa, leaving about 21 K to 1.5 MPa saturated
+steam (471.44 K, IAPWS as used in propylene-glycol-1), as at R101.
+Allow 200 and 190 kW for C201 and C202. C203 boilup is six times
+distillate at 55 MJ/kmol latent heat. Allow 80 kW combined compression,
+vacuum and pumps. No direct fuel.
+
+Use 298 K standard liquid formation enthalpies in kJ/mol from NIST
+Chemistry WebBook (condensed phase thermochemistry):
+[glycerol](https://webbook.nist.gov/cgi/cbook.cgi?ID=C56815&Mask=2) −669.6,
+[water](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2) −285.83,
+[MPG](https://webbook.nist.gov/cgi/cbook.cgi?ID=C57556&Mask=2) −501,
+[EG](https://webbook.nist.gov/cgi/cbook.cgi?ID=C107211&Mask=2) −460,
+[methanol](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=2) −239.5,
+[IPA](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67630&Mask=2) −317.
+Hydrogen gas is zero by convention. For acetol subtract an ASSUMED
+45 kJ/mol vaporization from [ATcT 1.222 gas](https://atct.anl.gov/Thermochemical%20Data/version%201.222/species/?species_number=201)
+−373.74. This estimate cancels overall but shifts both reactor duties
+by 2.58 kW per kJ/mol.
+
+Assume constant heat capacities of 2.7 kJ/kg/K for liquids and 14.4
+for all hydrogen. Neglect mixing, pressure effects, vapor carryover
+and losses. R101 releases 90.34 kW against 105.30 kW sensible heating,
+giving Q1 ≈ 15 kW with internal heat recovery. Check startup and heat
+integration separately. R102 releases 225.14 kW. Heating S4 and fresh
+and recycled hydrogen to 453 K leaves Q6 ≈ 200 kW cooling.
+Solve for remaining condensation and cooling on V101's lumped header
+(298 to 308 K), Q5 ≈ 1405 kW. The scripts/balance.py residual after
+whole-kW rounding of Q1/Q5/Q6 is 1222.67 steam + 80 power + 315.48
+reaction − 1605 cooling − 13.33 sensible exports = −0.18 kW.
+Verify heat capacities, compressor staging and exchanger duties before sizing.
 
 Per kg gate MPG before allocation, this case uses 1.361 kg refined feed,
-0.03268 kg hydrogen, 2.133 kWh steam and 0.118 kWh electricity.
+0.03268 kg hydrogen, 1.802 kWh steam and 0.118 kWh electricity.
+Cooling water removes 2.365 kWh/kg.
 It forms 0.0457 kg EG and 0.0266 kg IPA. The oxide case
 (../propylene-glycol-1/process.yaml, #678) uses 0.854 kg oxide,
 0.270 kg makeup water, no direct hydrogen and 1.241 kWh steam,

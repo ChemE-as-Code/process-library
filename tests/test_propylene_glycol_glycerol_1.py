@@ -51,3 +51,23 @@ def test_finishing_limits():
     case = runpy.run_path(str(ROOT / "scripts/balance.py"))
     assert math.ceil(case["nmin"]) == 33
     assert 3.42 < case["rmin"] < case["reflux"]
+
+
+def test_energy_closure():
+    states = {s["id"]: s["state"]["design"] for s in load("flowsheet")["streams"]}
+    duty = {k: v["duty"]["value"] for k, v in states.items() if "duty" in v}
+    # Net liquid reaction heat from D-004, eliminating intermediate acetol.
+    release = (9 * 501 + 9.6 * 285.83 + 0.5 * (460 + 239.5)
+               + 0.3 * 317 - 9.8 * 669.6) / 3.6
+    exports = 0
+    for tag in ("S6", "S8", "S10", "S12", "S13"):
+        state = states[tag]
+        hydrogen = state["composition"]["values"].get("H", 0)
+        cp = 2.7 * (1 - hydrogen) + 14.4 * hydrogen
+        exports += state["flow"]["value"] * cp * (state["temperature"]["value"] - 298) / 3600
+    steam = sum(duty[k] for k in ("Q1", "Q2", "Q3", "Q4"))
+    assert steam + duty["P1"] + release - exports == pytest.approx(
+        duty["Q5"] + duty["Q6"], abs=0.5
+    )
+    assert 195 <= duty["Q6"] <= 205
+    assert states["S10"]["temperature"]["value"] == 450
