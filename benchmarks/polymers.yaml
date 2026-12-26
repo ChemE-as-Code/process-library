@@ -284,6 +284,28 @@ kpis:
           kind: bref
           accessed: "2026-12-03"
 
+  pvoh-specific-vinyl-acetate:
+    title: Vinyl acetate per t of polyvinyl alcohol
+    unit: t/t
+    no_open_reference: >-
+      No open source with a measured vinyl acetate consumption of a polyvinyl alcohol plant found
+      (searched 2026-12-24: the patents of polyvinyl-alcohol-1's source register, which give
+      laboratory and pilot charges but no plant consumption). The stoichiometry of full hydrolysis is
+      1.954 t/t; the dataset's difference from it is explained in polyvinyl-alcohol-1 DESIGN.md D-003.
+  pvoh-specific-steam:
+    title: Steam heat per t of polyvinyl alcohol
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with the steam consumption of a polyvinyl alcohol plant found (searched
+      2026-12-24, as for pvoh-specific-vinyl-acetate). The dataset's value is the flowsheet's duties
+      without heat integration (polyvinyl-alcohol-1 DESIGN.md D-009).
+  pvoh-specific-electricity:
+    title: Electricity per t of polyvinyl alcohol
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with the electricity consumption of a polyvinyl alcohol plant found (searched
+      2026-12-24, as for pvoh-specific-vinyl-acetate). The dataset's value is ASSUMED allowances for
+      the drives (polyvinyl-alcohol-1 DESIGN.md D-009).
   br-specific-butadiene:
     title: Butadiene per t of polybutadiene rubber
     unit: t/t
@@ -477,3 +499,10 @@ datasets:
         out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
       br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
       br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
+  - process: polyvinyl-alcohol-1
+    dataset: polyvinyl-alcohol-from-vinyl-acetate-by-solution-polymerisation-and-methanolysis-50-kt-a-concept
+    conditions: {technology: "vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled, methanolysis with sodium methoxide to 98.5 mol%, two-stage methanol wash, drying, methanol recovery by azeotrope column, extractive distillation with water and methanol/water column, no heat integration", basis: "concept balance, unallocated, ASSUMED splits, reflux ratios and drive powers (DESIGN.md D-004 to D-009)"}
+    kpis:
+      pvoh-specific-vinyl-acetate: {expression: feed:VAMF / product:PVOHP, per: product:PVOHP}
+      pvoh-specific-steam: {expression: feed:LPS / product:PVOHP, per: product:PVOHP}
+      pvoh-specific-electricity: {expression: feed:POWER / product:PVOHP, per: product:PVOHP}

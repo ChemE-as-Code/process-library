@@ -487,7 +487,14 @@ def test_coverage_roadmap_is_complete_and_consistent() -> None:
     assert list(_validator("coverage.schema.json").iter_errors(data)) == []
     entries = data["entries"]
     assert len(entries) >= 50
-    assert sorted(e["rank"] for e in entries) == list(range(1, len(entries) + 1))
+    # ADR 0073: ranks are unique and ascend in file order, but need not be contiguous, and an
+    # entry without one is not ranked yet and follows every ranked entry, ordered by id
+    ranks = [e["rank"] for e in entries if e.get("rank") is not None]
+    assert ranks == sorted(set(ranks)), "ranks must be unique and ascend in file order"
+    assert all(r >= 1 for r in ranks)
+    unranked = [e["id"] for e in entries if e.get("rank") is None]
+    assert [e["id"] for e in entries[len(ranks):]] == unranked, "unranked entries come last"
+    assert unranked == sorted(unranked), "unranked entries are ordered by id"
     ids = {e["id"] for e in entries}
     assert len(ids) == len(entries)
     families = {f["slug"] for f in _yaml(KIT / "taxonomy" / "families.yaml")["families"]}
@@ -524,9 +531,35 @@ def test_the_library_coverage_counts_asu_1(tmp_path: Path) -> None:
     assert air["covered_by"][0]["process"] == "asu-1"
 
 
-def test_docs_table_follows_coverage_yaml() -> None:
-    import re
+def test_docs_table_is_what_the_generator_writes() -> None:
+    """docs/coverage.md's table is written by scripts/coverage_report.py (ADR 0073), so the doc
+    cannot drift from coverage.yaml and a branch that adds an entry regenerates it instead of
+    merging it."""
+    import importlib.util
 
-    rows = re.findall(r"^\| (\d+) \| `([a-z0-9-]+)`", (KIT / "docs" / "coverage.md").read_text(encoding="utf-8"), re.M)
-    expected = [(str(e["rank"]), e["id"]) for e in sorted(_yaml(KIT / "coverage.yaml")["entries"], key=lambda e: e["rank"])]
-    assert rows == expected, "regenerate the table in docs/coverage.md from coverage.yaml"
+    spec = importlib.util.spec_from_file_location("coverage_report", KIT / "scripts" / "coverage_report.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    doc = (KIT / "docs" / "coverage.md").read_text(encoding="utf-8")
+    entries = _yaml(KIT / "coverage.yaml")["entries"]
+    assert doc == module.rewrite(doc, entries), "run python scripts/coverage_report.py"
+
+
+def test_the_generated_table_keeps_the_rank_and_the_other_burdens() -> None:
+    """The columns the generator writes, on an entry of each kind."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("coverage_report", KIT / "scripts" / "coverage_report.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    ranked = {"rank": 7, "id": "x", "title": "X", "family": "f", "tier": 2,
+              "volume": {"band": "n/a"}, "relevance": {"ghg": "high", "other": ["N2O", "NOx"]},
+              "covered_by": [{"process": "x-1", "tier": 2}]}
+    assert module.row(ranked) == "| 7 | `x` | X | f | n/a, to be sourced | high; N2O, NOx | - | - | 2 | x-1 (T2) |"
+    unranked = {**ranked, "covered_by": []}
+    del unranked["rank"]
+    assert module.row(unranked).startswith("| - | `x` |")
+    assert module.row(unranked).endswith("| 2 | - |")
+    # the unranked entries follow the ranked ones, ordered by id
+    order = module.order([{"id": "b"}, {"rank": 2, "id": "r2"}, {"id": "a"}, {"rank": 1, "id": "r1"}])
+    assert [e["id"] for e in order] == ["r1", "r2", "a", "b"]

@@ -1,0 +1,58 @@
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Screening inventory per kg of the 99.7 wt% product stream (0.997 kg of contained
+  1,3-propanediol), gate to gate, from glucose syrup at the plant boundary. No credit for the
+  cell cake or for the glycerol burnt with the residue.
+functional_unit: {product: PROD, amount: 1, unit: kg}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Aerobic fed-batch fermentation of glucose, microfiltration, three-effect evaporation and two columns
+rights: CC-BY-4.0
+case: design
+system_model: cutoff
+allocation: {method: none}
+flows:
+  - {key: feed:SUG, missing: "Glucose syrup linked in the Atlas through process.yaml's chemistry slug glucose; connect to: glucose syrup 70 wt% from starch milling, per kg of syrup as delivered", source: "DESIGN.md D-002"}
+  - {key: feed:AMM, missing: "Aqueous ammonia linked in the Atlas through the slug ammonia (processes/ammonia-1 makes the anhydrous product); connect to: 25 wt% aqueous ammonia, per kg of solution", source: "DESIGN.md D-005"}
+  - {key: feed:SAL, missing: "Medium salts, lumped as ammonium sulfate (processes/ammonium-sulfate-1); connect to: per kg of salt", source: "DESIGN.md D-006"}
+  - {key: feed:WAT, missing: "Process water, per kg", source: "DESIGN.md D-002"}
+  - {key: feed:WSH, missing: "Wash water, per kg", source: "DESIGN.md D-007"}
+  - {key: feed:HEAT, missing: "Steam heat; connect to: steam of the site, per kWh of condensing heat", source: "flowsheet energy streams Q1 to Q3 (scripts/balance.py, D-010)"}
+  - {key: feed:POW, missing: "Grid electricity, per kWh", source: "flowsheet energy streams W1 to W3 (scripts/balance.py, D-010)"}
+  - {key: feed:AIR, free: true, source: Ambient air}
+  - {key: product:OFFGAS, emission: true, source: "Fermenter off-gas: biogenic CO2 with the unused air (DESIGN.md D-008)"}
+  - {key: product:COOL, missing: "Heat rejected to a recirculating cooling-water system; the Atlas links it through the chemistry slug cooling-water (processes/utility-cooling-tower), per kWh removed", source: "flowsheet energy streams QC1 and QC2 (scripts/balance.py, D-010)"}
+  - key: "emission:CO2"
+    elementary: {compartment: air, origin: biogenic}
+    source: "The fermenter's CO2; its carbon comes from the glucose, so it is biogenic (DESIGN.md D-003). No fossil carbon enters the process streams"
+  - {key: "emission:N2", free: true, source: "Nitrogen of the aeration air, returned unchanged"}
+  - {key: "emission:O2", free: true, source: "Oxygen of the aeration air that the culture did not take up"}
+  - {key: "emission:H2O", free: true, source: "Water vapour; the off-gas carries none in this model (DESIGN.md D-008)"}
+  - {key: "emission:AMS", free: true, source: "Zero in the off-gas: the salts leave with the still residue (DESIGN.md D-006)"}
+  - {key: "emission:BIO", free: true, source: "Zero in the off-gas: all cell mass leaves with the cake (DESIGN.md D-007)"}
+  - {key: "emission:GLC", free: true, source: "Zero: no residual glucose (DESIGN.md D-003)"}
+  - {key: "emission:GLY", free: true, source: "Zero in the off-gas: glycerol leaves with the residue (DESIGN.md D-004)"}
+  - {key: "emission:NH3", free: true, source: "Zero in the off-gas in this model; stripping of the excess ammonia is not estimated (DESIGN.md D-005)"}
+  - {key: "emission:PDO", free: true, source: "Zero in the off-gas: the diol is not volatile at 307 K (DESIGN.md D-009)"}
+  - {key: product:CAKE, missing: "Washed cell cake, 25 wt% dry solids, to biogas or land spreading without credit; no treatment dataset is linked in this folder", source: "DESIGN.md D-007"}
+  - {key: product:RESID, missing: "Still residue to incineration without credit (processes/waste-incineration-1); connect to: per kg of residue", source: "DESIGN.md D-009"}
+  - {key: product:COND, missing: "Evaporator condensate to the site's treatment (processes/utility-wwtp); connect to: per kg of water", source: "DESIGN.md D-009"}
+  - {key: product:OVHD, missing: "Dehydration column overhead water to the site's treatment (processes/utility-wwtp); connect to: per kg of water", source: "DESIGN.md D-009"}
+operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED}
+carbon_accounting:
+  content:
+    "feed:SUG":
+      biogenic_fraction: 1.0
+      source: "D-002: glucose from starch, all of its carbon from the plant"
+  source: "D-003: the carbon of the product, the glycerol, the cell mass and the fermenter CO2 all comes from the glucose; no fossil carbon enters the process streams. The fossil carbon of the steam and the power is in their background datasets, which are not linked here (gaps)" 
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a corn wet mill or sugar refinery, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code, issue #2064; written by the maintainer's assistant, unreviewed"
