@@ -11,6 +11,8 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
 - the cyclohexanone use is above the stoichiometric 1.1532 kg/kg and equals the quoted figure,
   and the net hydrogen is reported against the stoichiometric 0.0474 kg/kg;
 - the product is 99.9 wt% and leaves above the melting point of 2-phenylphenol until the flaker;
+- the dimer is pumped from the vacuum column C-202 to the vaporiser, and the vaporised dimer S13
+  and the reactor feed S15 are entirely vapour at their stated temperature and pressure;
 - the flash drum V-301, its condenser and the crude line stay above the ideal-solution freezing
   point of the 90 mol% 2-phenylphenol crude, so the separator runs on a liquid;
 - the melt crystalliser carries its crystallisation cooling and its remelting heat as two duties
@@ -161,6 +163,79 @@ def test_the_dehydration_loop_has_both_of_its_duties(streams, comps):
     assert streams["S8"]["temperature"]["value"] < streams["S35"]["temperature"]["value"]
 
 
+def _vapour_fraction(n: dict[str, float], t: float, p: float, comps) -> float:
+    """Vapour fraction of an isothermal Raoult flash (Rachford-Rice) at t K and p kPa(a).
+
+    The model of scripts/balance.py without its thermo package: the vapour pressures are
+    chemicals' Ambrose-Walton correlation on the critical constants of process/materials.yaml,
+    the method thermo itself takes for the dimer.
+    """
+    from chemicals.vapor_pressure import Ambrose_Walton
+    tot = sum(n.values())
+    z, k = {}, {}
+    for c, v in n.items():
+        if v <= 0:
+            continue
+        crit = comps[c]["critical"]
+        z[c] = v / tot
+        k[c] = (1.0e9 if t >= crit["Tc"] else
+                Ambrose_Walton(t, crit["Tc"], crit["Pc"] * 1000.0, crit["omega"]) / 1000.0) / p
+    if sum(z[c] * k[c] for c in z) <= 1.0:
+        return 0.0                                             # below the bubble point
+    if sum(z[c] / k[c] for c in z) <= 1.0:
+        return 1.0                                             # above the dew point
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        v = 0.5 * (lo + hi)
+        if sum(z[c] * (k[c] - 1.0) / (1.0 + v * (k[c] - 1.0)) for c in z) > 0:
+            lo = v
+        else:
+            hi = v
+    return 0.5 * (lo + hi)
+
+
+def test_the_vapour_fraction_model_refuses_the_former_conditions(streams, comps):
+    """At the conditions the entry formerly had, S13 was liquid and S15 three quarters vapour."""
+    s13, s15 = _kmol(streams["S13"], comps), _kmol(streams["S15"], comps)
+    assert _vapour_fraction(s13, 513.15, 150.0, comps) == 0.0
+    assert _vapour_fraction(s15, 505.19, 140.0, comps) == pytest.approx(0.766, abs=0.02)
+
+
+@pytest.mark.parametrize("sid", ["S13", "S15"])
+def test_the_dimer_is_all_vapour_on_its_way_to_the_reactor(sid, streams, comps):
+    """scripts/balance.py takes S13 and S15 as gases, so both must be above their dew point."""
+    state = streams[sid]
+    n = _kmol(state, comps)
+    t, p = state["temperature"]["value"], state["pressure"]["value"]
+    assert _vapour_fraction(n, t, p, comps) == 1.0
+    assert _vapour_fraction(n, t - 10.0, p, comps) == 1.0      # with a margin of superheat
+
+
+def test_the_dimer_is_pumped_from_the_vacuum_column_to_the_vaporiser(sheet, streams, comps):
+    """C-202 runs at 2.5 kPa(a), the reactor loop at 140 to 160: P-301 lifts the liquid (D-006)."""
+    by_id = {s["id"]: s for s in sheet["streams"]}
+    assert by_id["S11"]["to"].startswith("P301.") and by_id["S38"]["from"].startswith("P301.")
+    assert by_id["S38"]["to"].startswith("E301.")
+    p = {k: streams[k]["pressure"]["value"] for k in ("S11", "S38", "S13", "S15", "S16")}
+    assert p["S11"] < p["S13"] < p["S38"]
+    assert p["S13"] > p["S15"] > p["S16"]                      # downhill from the pump on
+    # the pump handles a liquid, and its power is on the electricity terminal
+    s38 = streams["S38"]
+    assert _vapour_fraction(_kmol(s38, comps), s38["temperature"]["value"], p["S38"], comps) == 0.0
+    assert by_id["P4"]["from"].startswith("POWER.") and by_id["P4"]["to"].startswith("P301.")
+    assert streams["P4"]["duty"]["value"] > 0
+    tags = {e["TagName"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    assert "P-301" in tags
+
+
+def test_the_vaporiser_and_the_reactor_share_the_heater_s_duty(streams):
+    """Superheating the feed moves duty from the tubes to the coil; their sum stays."""
+    q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
+    assert q["Q7"] == pytest.approx(132.1, abs=1.0)
+    assert q["Q8"] == pytest.approx(334.1, abs=1.0)
+    assert q["Q7"] + q["Q8"] == pytest.approx(466.1, abs=1.0)
+
+
 def test_the_flash_and_the_crude_line_stay_above_the_crude_s_freezing_point(streams, comps):
     """V-301 drops out a crude that is nearly all 2-phenylphenol: it must not freeze there.
 
@@ -265,8 +340,8 @@ def test_quoted_utilities_follow_from_the_duties(streams):
     prod = streams["S32"]["flow"]["value"]
     steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"] + q["Q19"]) / prod
     assert steam == pytest.approx(1.038, abs=5e-3)             # process.yaml, README.md
-    power = (q["P1"] + q["P2"] + q["P3"]) / prod
-    assert power == pytest.approx(0.0033, abs=2e-4)
+    power = (q["P1"] + q["P2"] + q["P3"] + q["P4"]) / prod
+    assert power == pytest.approx(0.0034, abs=5e-5)
     cooling = sum(q[k] for k in ("Q2", "Q18", "Q4", "Q6", "Q9", "Q11",
                                  "Q13", "Q14", "Q15")) / prod
     assert cooling == pytest.approx(1.358, abs=5e-3)

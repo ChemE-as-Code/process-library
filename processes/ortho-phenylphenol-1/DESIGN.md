@@ -150,12 +150,23 @@ minimum reflux are ASSUMED; no open source gives the vacuum levels of a real uni
 
 ## D-006 Dehydrogenation step, by-product split and the gas loop (2026-12-24)
 
-Decision: the dimer is vaporised to 513 K in H-301's convection coil, mixed with 0.99 mol of
-recycle hydrogen per mol of dimer and fully converted at 633 K and 140 kPa(a) in catalyst-filled
+Decision: the dimer is pumped from C-202's 2.5 kPa(a) to 200 kPa(a) by P-301, vaporised and
+superheated to 573 K at 150 kPa(a) in H-301's convection coil, mixed with 0.99 mol of
+recycle hydrogen per mol of dimer (562 K at 140 kPa(a)) and fully converted at 633 K and 140 kPa(a) in catalyst-filled
 radiant tubes: 91.89 % to 2-phenylphenol (DHY), the remaining 8.11 % split between dibenzofuran
 (DBF, 3.445 %), 2-cyclohexylphenol (CHP, 2.326 %) and a biphenyl-lumped light cut (BIP, 2.339 %).
 The effluent is condensed to **353 K** and flashed in V-301; 20 % of the gas returns as carrier
 through K-301, and of the net gas 46.1 % fires H-301 and 53.9 % leaves as co-product.
+
+The pump and the 573 K (corrected; earlier versions sent S11 from the vacuum column to the coil
+with no pressure lift and left the coil at the 240 degC of SRC-4's vaporiser): on the entry's own
+Raoult model the undiluted dimer has a dew point of **558.7 K** at 150 kPa(a), so at 513 K S13 was
+all liquid, and the mixed feed S15 at 505 K was 76.6 % vapour (dew point 521.2 K at 140 kPa(a)),
+while the energy balance took both as gases. At 573 K S13 has 14 K and S15 41 K of superheat, and
+`scripts/balance.py` now stops with an error if S13, S15 or S16 is not all vapour. The liquid is
+pumped, not the vapour compressed: P-301 takes 0.07 kW. The coil's duty rises from 105 to 132 kW
+and the reactor tubes' falls from 361 to 334 kW, because the feed arrives hotter; their sum,
+466 kW, and so the fuel, the flue gas and the exported gas are unchanged.
 
 The 353 K (corrected; the first version of this entry flashed at 313 K): the crude that drops out
 of V-301 is 89.7 mol% 2-phenylphenol, which melts at 331.2 K (SRC-10), and in an ideal solution on
@@ -180,11 +191,15 @@ than as by-products of the dimer. No open source quantifies the split, so it is 
 molar ratio of the three species in the crude of SRC-7, Example 1
 (dibenzofuran 42.5 %, o-cyclohexylphenol 28.7 %, biphenyl and lighter 28.8 % of the three).
 
-Rejected: steam dilution instead of a hydrogen carrier (none of the sources uses it); and raising
-the carrier ratio into SRC-6's 0.5 to 5 range, which would enlarge the loop without changing the
-chemistry in this model.
+Rejected: steam dilution instead of a hydrogen carrier (none of the sources uses it); raising
+the carrier ratio further within SRC-6's 0.5 to 5 range, which would enlarge the loop without
+changing the chemistry in this model; and vaporising into the carrier gas at SRC-4's 240 degC,
+which at 150 kPa(a) needs about 1.6 mol of hydrogen per mol of dimer to be dry (the dimer's vapour
+pressure is 59 kPa there) against the 0.99 of this loop.
 
-Assumptions: the by-product split is ASSUMED, because SRC-7's crude comes from an unnamed route;
+Assumptions: the 573 K of the vaporiser outlet and the 200 kPa(a) of P-301's discharge are ASSUMED;
+573 K is the lower end of SRC-5's 300 to 400 degC reaction window, but no source was found for the
+dimer's thermal stability in a coil at that temperature (open item O-12). The by-product split is ASSUMED, because SRC-7's crude comes from an unnamed route;
 the biphenyl lump stands for biphenyl, phenol and the light ends SRC-7 lists together; the split
 fractions of SP-301 and SP-302 are ASSUMED; V-301's component splits are the gas shares of a
 Raoult flash at 353 K and 110 kPa(a) (thermo 0.6.1 vapour pressures, hydrogen solubility in the
@@ -245,7 +260,7 @@ convection section carries the dimer vaporiser E-301; its burners run on 16 kg/h
 net gas (521 kW LHV), with the combustion air trimmed to 3 mol% O2 in the flue gas and the stack at
 523 K. No natural gas is imported.
 
-Reason: the endothermic duty is 361 kW at 633 K, which is a fired duty; the cited patents heat
+Reason: the endothermic duty is 334 kW at 633 K, which is a fired duty; the cited patents heat
 their reactors electrically or in a bath and say nothing about plant scale, so the choice is the
 library's. Firing the plant's own hydrogen avoids importing fossil fuel and makes the only CO2
 emission the 0.0015 kg/kg that comes from the organics the gas carries (the warmer V-301 of D-006
@@ -290,7 +305,7 @@ steam (D-010), so the heating medium fits.
 
 Closure of the design case: total mass closes to 0.0002 %, and carbon, hydrogen, oxygen and
 nitrogen each to better than 0.001 % -- well inside the 0.1 % the issue asks for. Core's own duty
-for R-301 and the script's are the same 361.1 kW (the script computes exactly what core's
+for R-301 and the script's are the same 334.1 kW (the script computes exactly what core's
 conversion model does, so the flowsheet carries core's value and the script's is a cross-check
 only, library ADR 0027).
 
@@ -306,8 +321,8 @@ stages and the minimum reflux, not a stage count (O-3).
 
 Decision: HP steam at 4000 kPa(a) (523.5 K saturated) for the preheater, the dehydration take-off
 of R-101, all four reboilers and the crystalliser's remelt; cooling water 298/308 K; electric power
-for two pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 1.038 kWh HP steam
-(649 kW), 1.358 kWh to cooling water (849 kW), 0.0033 kWh electricity; 0.031 kg of hydrogen-rich
+for three pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 1.038 kWh HP steam
+(649 kW), 1.358 kWh to cooling water (849 kW), 0.0034 kWh electricity; 0.031 kg of hydrogen-rich
 gas exported and 0.226 kg of residue.
 
 Reason: the 4000 kPa(a) header is the one `cyclohexanone-1` (SRC-11) already uses, so a site that
@@ -374,7 +389,8 @@ Operating time 8000 h; the capacity itself; the reaction pressures and the conde
 temperature; the identity and every property of the lumped condensation heavy; the phase split in
 V-102; the column pressures and every component recovery; the 1.3 factor over the minimum reflux;
 the by-product split of the dehydrogenation; the carrier-gas and fuel-gas split fractions; V-301's
-353 K and the ideal-solution freezing point behind it; the crystalliser's recovery and
+353 K and the ideal-solution freezing point behind it; the vaporiser's 573 K outlet and P-301's
+200 kPa(a) discharge; the crystalliser's recovery and
 temperatures; 3 mol% O2, the 523 K stack and the heater's 1.6 % casing
 loss; the utility levels and the machine efficiencies. Of the 649 kW of HP steam, the four
 reboilers (449 kW, or 69 %) rest on ASSUMED splits and the reflux factor, the dehydration
@@ -416,6 +432,13 @@ duties.
   and the real crystallisation point of a 7-component mixture may differ; a measured liquidus, or
   simply a larger margin, would settle how cold the separator may run (every degree colder leaves
   less cyclohexanone and water in the gas and cuts the plant's CO2).
+- O-12 The dimer's thermal stability in the E-301 coil is unknown: 573 K at the outlet, and more at
+  the tube wall, with a dew point estimated by Raoult's law on an Ambrose-Walton vapour pressure.
+  A lower coil pressure or vaporising into more carrier gas would bring the temperature down.
+- O-13 The small vacuum liquids S12, S26, S28 and S29 (C-202 bottoms, C-401 distillate, C-402
+  distillate and bottoms, 3 to 8 kPa(a)) reach the 110 kPa(a) of V-501 and X-401 with no pump
+  modelled. Lifting them would take well under 0.1 kW in all; whether by pumps or by barometric
+  legs is not decided.
 
 ## Limits
 

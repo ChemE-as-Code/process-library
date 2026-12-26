@@ -88,3 +88,26 @@ Two findings of the pull-request review:
   the crude's freezing point, and the crystalliser's two duties each carry at least the heat of
   fusion and are not netted -- and the quoted utilities follow.
 
+## 2026-12-26 Dimer pumped and fully vaporised ahead of the reactor (third review of #1502)
+
+1. **S11 had no pressure lift.** It went from C-202's 2.5 kPa(a) straight into the vaporiser of a
+   loop at 150 kPa(a). The new pump **P-301** (step P301, stream S38, power P4 = 0.07 kW) lifts the
+   liquid to 200 kPa(a).
+2. **S13 and S15 were not vapour.** At 513 K and 150 kPa(a) the entry's Raoult model leaves the
+   dimer liquid, and at 505 K and 140 kPa(a) the reactor feed 76.6 % vapour, while the balance took
+   both as gases. E-301 now superheats to **573 K** (dew point 558.7 K), which puts the reactor
+   feed at 562 K (dew point 521.2 K).
+
+- Duties: E-301 (Q7) 105 -> 132 kW, reactor tubes (Q8) 361 -> 334 kW; their sum, the fuel, the
+  flue gas and the material balance are unchanged.
+- `scripts/balance.py`: S38, P4, dew points and superheat printed, and an error if S13, S15 or S16
+  is not entirely vapour.
+- Inventory: electricity 0.0033 -> 0.0034 kWh/kg, the only exchange that moves; `lca/` rewritten.
+  BFD and PFD rebuilt; P-301 in the equipment list.
+- `DESIGN.md`: D-006, D-008 to D-010 and the ASSUMED summary follow; new open items O-12 (the
+  dimer's thermal stability at 573 K) and O-13 (the residue and product liquids that still leave
+  the vacuum columns without a modelled pump). `process.yaml` quoted 21 steps; there are 26.
+- `tests/test_ortho_phenylphenol_1.py`: the vapour fractions of S13 and S15 from an independent
+  Raoult flash, the same flash on the former conditions (0 and 76.6 %), the pressure profile from
+  C-202 to the reactor, and the split of the heater's duty.
+

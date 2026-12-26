@@ -52,16 +52,21 @@ equipment:
     type: Column
     EquipmentDescription: 'Dimer column (vacuum): 2-(1-cyclohexenyl)cyclohexanone overhead, condensation heavies at the bottom'
     note: '2.5 kPa(a) top at 404 K, 4 kPa(a) bottom at 444 K; 7.7 minimum stages and a minimum reflux of 0.39 (alpha 3.6), run at 0.51; reboiler 92 kW HP steam (80 K of driving force), condenser 95 kW cooling water; 99 % of the dimer overhead (ASSUMED split). The bottoms temperature rests on the ESTIMATED vapour pressure of the lumped heavies (D-005).'
+  - id: eq_p301
+    TagName: P-301
+    type: CentrifugalPump
+    EquipmentDescription: 'Dimer feed pump (C-202 reflux drum to the vaporiser E-301)'
+    note: '0.76 t/h of liquid dimer at 404 K from 2.5 to 200 kPa(a), 0.07 kW at an ASSUMED 0.65 efficiency (D-006, D-010). The suction is at its bubble point under vacuum, so the drum has to stand high enough for the NPSH; not sized.'
   - id: eq_e301
     TagName: E-301
     type: HeatExchanger
-    EquipmentDescription: 'Dimer vaporiser in the convection section of H-301'
-    note: '105 kW: 0.76 t/h of dimer from 404 K liquid to 513 K vapour at 150 kPa(a), above the 240 degC vaporiser of US 9,669,395 B2 (SRC-4, its Examples 1 to 15) so that the mixed reactor feed stays dry (D-006).'
+    EquipmentDescription: 'Dimer vaporiser and superheater in the convection section of H-301'
+    note: '132 kW: 0.76 t/h of dimer from 404 K liquid to 573 K vapour at 150 kPa(a), 14 K above its 558.7 K dew point (scripts/balance.py). The 240 degC vaporiser of US 9,669,395 B2 (SRC-4, its Examples 1 to 15) would not vaporise the undiluted dimer at this pressure (D-006).'
   - id: eq_r301
     TagName: R-301
     type: Reactor
     EquipmentDescription: 'Dehydrogenation reactor: catalyst-filled tubes in the radiant section of H-301'
-    note: 'Inlet 505 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Example 1, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 361 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 (Example 21, WHSV 0.3 h-1) and SRC-5 (Examples 1 and 14, which state no space velocity) report 2400 and 2000 h of life.'
+    note: 'Inlet 562 K (all vapour, 41 K above the feed''s dew point), outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Example 1, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 334 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 (Example 21, WHSV 0.3 h-1) and SRC-5 (Examples 1 and 14, which state no space velocity) report 2400 and 2000 h of life.'
   - id: eq_h301
     TagName: H-301
     type: Furnace

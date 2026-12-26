@@ -86,6 +86,7 @@ feeds:
     ports:
       - {id: p101, direction: out, kind: energy}
       - {id: p102, direction: out, kind: energy}
+      - {id: p301, direction: out, kind: energy}
       - {id: k301, direction: out, kind: energy}
 products:
   - {id: PROD, title: "2-Phenylphenol flakes (99.9 wt%) to bagging", category: product, ports: [{id: in, direction: in}]}
@@ -146,6 +147,7 @@ blocks:
       - {id: h2, direction: out}
       - {id: flue, direction: out}
       - {id: power3, direction: in, kind: energy}
+      - {id: power4, direction: in, kind: energy}
       - {id: cw5, direction: out, kind: energy}
       - {id: loss, direction: out, kind: energy}
   - id: PUR
@@ -305,13 +307,24 @@ steps:
       - {id: reb, direction: in, kind: energy, delegates: steam3}
       - {id: cond, direction: out, kind: energy, delegates: cw4}
   # ---- DHY (D-006, D-008)
+  # C-202 condenses the dimer at 2.5 kPa(a) and the reactor loop runs at 140 to 160 kPa(a): the
+  # liquid distillate is pumped up to the loop's pressure before it is vaporised (D-006).
+  - id: P301
+    block: DHY
+    title: Dimer feed pump P-301 (C-202 reflux drum to the vaporiser)
+    class: Pumping
+    links: [{target: equipment, ref: P-301}]
+    ports:
+      - {id: in, direction: in, delegates: dimer}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power4}
   - id: E301
     block: DHY
     title: Dimer vaporiser and superheater E-301 (coil of the fired heater H-301)
     class: ExchangingThermalEnergy
     links: [{target: equipment, ref: E-301}]
     ports:
-      - {id: in, direction: in, delegates: dimer}
+      - {id: in, direction: in}
       - {id: out, direction: out}
       - {id: q, direction: in, kind: energy}
   - id: M301
@@ -486,7 +499,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: from storage"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {CHN: 1.0}, provenance: assumed, source: "D-003: cyclohexanone-1 delivers 99.95 wt% with about 500 ppm cyclohexanol; taken here as pure cyclohexanone, the cyclohexanol being inert in the condensation (US 3,980,716 A)"}
-        flow: {value: 889.715, provenance: calculated, source: 'cheme process propagate: spec rate (S32 t/a 5000)', fingerprint: 22de80b59d59aee5}
+        flow: {value: 889.715, provenance: calculated, source: 'cheme process propagate: spec rate (S32 t/a 5000)', fingerprint: 4b65ffbaf9e75e30}
   - id: S24
     title: Combustion air
     from: AIR.out
@@ -497,7 +510,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-008: forced-draught fan at the burner"}
         temperature: {value: 298.15, provenance: assumed, source: "D-008: ambient, no air preheat"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-008: dry air as nitrogen and oxygen only (ASSUMED)"}
-        flow: {value: 641.34, provenance: calculated, source: 'cheme process propagate: spec air (S25 O2 mole fraction 0.03)', fingerprint: 22de80b59d59aee5}
+        flow: {value: 641.34, provenance: calculated, source: 'cheme process propagate: spec air (S25 O2 mole fraction 0.03)', fingerprint: 4b65ffbaf9e75e30}
   - id: S2
     title: Cyclohexanone recycle, pumped
     from: P102.out
@@ -507,8 +520,8 @@ streams:
       design:
         temperature: {value: 374.47, provenance: assumed, source: "scripts/balance.py: P-102 discharge, the C-201 distillate at its bubble point"}
         pressure: {value: 300, provenance: assumed, source: "D-005: P-102 discharge to the feed drum"}
-        flow: {value: 490.619, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: 307038dd60459a70}
-        composition: {basis: mole_fraction, values: {CHN: 0.994577, DIM: 0.000855973, TRI: 0.0, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.00456704}, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: 307038dd60459a70}
+        flow: {value: 490.619, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: abf5f6136127c979}
+        composition: {basis: mole_fraction, values: {CHN: 0.994577, DIM: 0.000855973, TRI: 0.0, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.00456704}, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: abf5f6136127c979}
   - id: S3
     title: Cyclohexanone to the charge pump
     from: M101.out
@@ -644,7 +657,7 @@ streams:
   - id: S11
     title: Dimer to the dehydrogenation
     from: C202.top
-    to: E301.in
+    to: P301.in
     template: process
     state:
       design:
@@ -663,6 +676,17 @@ streams:
         pressure: {value: 4, provenance: assumed, source: "D-005: vacuum column, bottom"}
         flow: {value: 42.275, provenance: calculated, source: 'cheme process propagate: separator C202 from S10', fingerprint: 572b9a30e2d1ca2a}
         composition: {basis: mole_fraction, values: {CHN: 0.0, DIM: 0.242386, TRI: 0.757614, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S10', fingerprint: 572b9a30e2d1ca2a}
+  - id: S38
+    title: Dimer, pumped to the vaporiser
+    from: P301.out
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 404.18, provenance: assumed, source: "scripts/balance.py: P-301 discharge, the C-202 distillate at its bubble point; the pump's temperature rise is neglected"}
+        pressure: {value: 200, provenance: assumed, source: "D-006: P-301 discharge, ASSUMED 50 kPa over the vaporiser outlet for the coil and the feed control valve"}
+        flow: {value: 759.367, provenance: calculated, source: 'cheme process propagate: pass-through P301 from S11', fingerprint: 236d687c1a290915}
+        composition: {basis: mole_fraction, values: {CHN: 0.00586813, DIM: 0.993974, TRI: 0.000157698, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P301 from S11', fingerprint: 236d687c1a290915}
   - id: S13
     title: Dimer vapour to the reactor
     from: E301.out
@@ -670,10 +694,10 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 513.15, provenance: assumed, source: "D-006: vaporised at 240 C, the feed temperature of US 9,669,395 B2"}
+        temperature: {value: 573.15, provenance: assumed, source: "D-006: ASSUMED 300 C, 14 K above the 558.7 K dew point at 150 kPa(a) (scripts/balance.py); the 240 C vaporiser of US 9,669,395 B2 would leave this undiluted stream liquid"}
         pressure: {value: 150, provenance: assumed, source: "D-006"}
-        flow: {value: 759.367, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S11', fingerprint: 236d687c1a290915}
-        composition: {basis: mole_fraction, values: {CHN: 0.00586813, DIM: 0.993974, TRI: 0.000157698, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S11', fingerprint: 236d687c1a290915}
+        flow: {value: 759.367, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S38', fingerprint: 80ca0a3f4a92a434}
+        composition: {basis: mole_fraction, values: {CHN: 0.00586813, DIM: 0.993974, TRI: 0.000157698, OPP: 0.0, DBF: 0.0, CHP: 0.0, BIP: 0.0, H2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S38', fingerprint: 80ca0a3f4a92a434}
   - id: S14
     title: Hydrogen carrier recycle, compressed
     from: K301.out
@@ -683,8 +707,8 @@ streams:
       design:
         temperature: {value: 406.25, provenance: assumed, source: "scripts/balance.py: K-301 discharge, adiabatic at 0.75 isentropic efficiency"}
         pressure: {value: 160, provenance: assumed, source: "D-006: enough to carry the loop through the reactor and the condenser"}
-        flow: {value: 8.91643, provenance: calculated, source: 'cheme process propagate: recycle K301 from S20 (tear, broyden)', fingerprint: 307038dd60459a70}
-        composition: {basis: mole_fraction, values: {H2: 0.995854, CHN: 0.000351563, DIM: 0.0, TRI: 1.16563e-07, OPP: 1.70888e-05, DBF: 2.39771e-05, CHP: 3.87e-06, BIP: 4.13388e-05, H2O: 0.00370851}, provenance: calculated, source: 'cheme process propagate: recycle K301 from S20 (tear, broyden)', fingerprint: 307038dd60459a70}
+        flow: {value: 8.91643, provenance: calculated, source: 'cheme process propagate: recycle K301 from S20 (tear, broyden)', fingerprint: abf5f6136127c979}
+        composition: {basis: mole_fraction, values: {H2: 0.995854, CHN: 0.000351563, DIM: 0.0, TRI: 1.16563e-07, OPP: 1.70888e-05, DBF: 2.39771e-05, CHP: 3.87e-06, BIP: 4.13388e-05, H2O: 0.00370851}, provenance: calculated, source: 'cheme process propagate: recycle K301 from S20 (tear, broyden)', fingerprint: abf5f6136127c979}
   - id: S15
     title: Dehydrogenation reactor feed
     from: M301.out
@@ -692,7 +716,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 505.19, provenance: assumed, source: "scripts/balance.py: adiabatic mix of the dimer vapour and the carrier gas"}
+        temperature: {value: 561.76, provenance: assumed, source: "scripts/balance.py: adiabatic mix of the dimer vapour and the carrier gas, 41 K above its dew point at 140 kPa(a)"}
         pressure: {value: 140, provenance: assumed, source: "D-006"}
         flow: {value: 768.283, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S14', fingerprint: 74c536455a6ff68f}
         composition: {basis: mole_fraction, values: {CHN: 0.00313285, DIM: 0.501131, TRI: 7.95642e-05, OPP: 8.47315e-06, DBF: 1.18886e-05, CHP: 1.91887e-06, BIP: 2.04971e-05, H2: 0.493775, H2O: 0.00183879}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S14', fingerprint: d07d3607d8f20b6b}
@@ -938,7 +962,7 @@ streams:
     kind: energy
     from: H301.vap
     to: E301.q
-    state: {design: {duty: {value: 105.0453, provenance: assumed, source: "scripts/balance.py: S11 heated and vaporised to S13"}}}
+    state: {design: {duty: {value: 132.0597, provenance: assumed, source: "scripts/balance.py: S38 heated, vaporised and superheated to S13"}}}
   - id: Q8
     title: H-301 to the reactor tubes (heat of reaction and the feed's heating to 633 K)
     kind: energy
@@ -946,7 +970,7 @@ streams:
     to: R301.heat
     state:
       design:
-        duty: {value: 361.081, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S15 S16', fingerprint: 14158d82421aad64}
+        duty: {value: 334.071, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S15 S16', fingerprint: 720408184c220738}
   - id: Q9
     title: E-302 effluent condenser duty (cooling water)
     kind: energy
@@ -1019,5 +1043,11 @@ streams:
     from: POWER.k301
     to: K301.power
     state: {design: {duty: {value: 1.9056, provenance: assumed, source: "scripts/balance.py: adiabatic compression, 0.75 isentropic and 0.95 mechanical efficiency, ASSUMED"}}}
+  - id: P4
+    title: P-301 power
+    kind: energy
+    from: POWER.p301
+    to: P301.power
+    state: {design: {duty: {value: 0.0667, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED 0.65"}}}
 layout: {bfd: {}, pfd: {}}
 

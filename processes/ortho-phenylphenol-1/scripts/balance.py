@@ -14,11 +14,15 @@ the propagated streams and gives what core has no model for:
   dimer vaporiser and superheater (Q7), the effluent condenser (Q9), the two sides of the melt
   crystalliser -- the crystallisation cooling Q14 and the remelting heat Q19, which are separate
   duties on separate utilities and are never netted against each other (D-007) -- and the flaker
-  (Q15), and the shaft powers P1 to P3;
+  (Q15), and the shaft powers P1 to P4;
 - the duty Q8 that the heater puts into the reactor tubes: the ideal-gas enthalpy of S16 less
   S15 with the formation enthalpies of process/materials.yaml, which is what core's own
   conversion duty of R301 is. The heater's energy balance needs it as a given number, so the
   flowsheet takes it from here and core's R301 model checks it (core ADR 0059).
+
+It stops with an error when the reactor's gas streams S13, S15 or S16, whose enthalpies are taken
+as those of a gas, are not entirely vapour in the Raoult flash at their own temperature and
+pressure (D-006), and prints their dew points and superheat.
 
 It also prints, as cross-checks that no flowsheet value depends on:
 
@@ -89,7 +93,11 @@ HPS_TSAT = 523.5       # K, saturation of HP steam 4000 kPa(a) (D-010)
 # above that.
 T_FLASH, P_FLASH = 353.15, 110.0
 T_REACT, P_REACT = 453.15, 250.0   # R-101 and its dehydration take-off D-102 (D-004)
-T_DECANT = 313.15      # K, the dehydration condensate decanted in V-102 (D-004)
+# E-301 outlet (D-006): 14 K above the dew point of the undiluted dimer at S13's 150 kPa(a). The
+# reactor's enthalpy (h_gas of S13, S15 and S16) holds only for a dry gas; main() refuses a wet one.
+T_VAP = 573.15
+VAPOUR_STREAMS = ("S13", "S15", "S16")
+T_DECANT = 313.15     # K, the dehydration condensate decanted in V-102 (D-004)
 T_PROD_MELT = 343.15   # K, the crystallizate remelted (D-007)
 T_MOTHER = 318.15      # K, the last stage's mother liquor (D-007)
 T_FLAKE = 313.15       # K, the flakes (D-007)
@@ -220,6 +228,18 @@ def bubble(n: dict[str, float], p: float, lo: float = 250.0, hi: float = 750.0) 
     return 0.5 * (lo + hi)
 
 
+def dew(n: dict[str, float], p: float, lo: float = 250.0, hi: float = 750.0) -> float:
+    """Raoult dew point of the gas mixture n at p, K: sum(y p / psat) = 1."""
+    tot = sum(n.values())
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if sum(v / tot * p / psat(c, mid) for c, v in n.items()) > 1.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def mix_temperature(parts, p, liquid=True):
     """Adiabatic mixing temperature of (kmol dict, T) parts, by enthalpy."""
     h = sum((h_liq if liquid else h_gas)(n, t, formation=True) for n, t in parts)
@@ -288,7 +308,7 @@ def main() -> None:
 
     T = {"S1": 298.15, "S5": 453.15, "S6": 453.15, "S7": 313.15,
          "S34": T_REACT, "S35": T_REACT, "S36": T_DECANT, "S37": T_DECANT,
-         "S13": 513.15, "S16": 633.15, "S17": T_FLASH, "S18": T_FLASH, "S19": T_FLASH,
+         "S13": T_VAP, "S16": 633.15, "S17": T_FLASH, "S18": T_FLASH, "S19": T_FLASH,
          "S20": T_FLASH, "S21": T_FLASH, "S22": T_FLASH, "S23": T_FLASH, "S24": 298.15,
          "S25": T_STACK, "S30": T_PROD_MELT, "S31": T_MOTHER, "S32": T_FLAKE}
     # column product temperatures: bubble points at the column pressures
@@ -297,6 +317,8 @@ def main() -> None:
         T[bot] = bubble(S[bot], P_COL[name][1])
     # the recycle leaves C-201 at its bubble point and is pumped
     T["S2"] = T["S9"]
+    # and so does the dimer leave C-202, pumped by P-301 to the vaporiser (D-006)
+    T["S38"] = T["S11"]
     T["S3"], _ = mix_temperature([(S["S1"], T["S1"]), (S["S2"], T["S2"])], P["S3"])
     T["S4"] = T["S3"]
     # K-301: adiabatic compression of an ideal gas with the mixture's cp at the inlet
@@ -309,6 +331,13 @@ def main() -> None:
     T["S14"] = T_FLASH * (1.0 + (pr ** ((k - 1) / k) - 1.0) / COMP_EFF)
     T["S15"], _ = mix_temperature([(S["S13"], T["S13"]), (S["S14"], T["S14"])], P["S15"],
                                   liquid=False)
+    # the gas enthalpies below are only right for a dry gas: check it on the entry's own flash
+    vapour = {s: flash_tp(S[s], T[s], P[s])["V"] for s in VAPOUR_STREAMS}
+    dew_T = {s: dew(S[s], P[s]) for s in VAPOUR_STREAMS}
+    for s in VAPOUR_STREAMS:
+        if vapour[s] < 1.0 - 1e-9:
+            raise SystemExit(f"{s} is taken as a gas but is {vapour[s]:.1%} vapour at {T[s]:.2f} K "
+                             f"and {P[s]} kPa(a) (dew point {dew_T[s]:.2f} K, D-006)")
     # M-102: the reactor's liquid draw meets the decanted organic phase (D-004)
     T["S8"], _ = mix_temperature([(S["S35"], T["S35"]), (S["S37"], T["S37"])], P["S8"])
     T["S33"], _ = mix_temperature([(S["S12"], T["S12"]), (S["S26"], T["S26"]),
@@ -327,7 +356,7 @@ def main() -> None:
     q["Q5"], q["Q6"] = cols["C202"]["qr"], cols["C202"]["qc"]
     q["Q10"], q["Q11"] = cols["C401"]["qr"], cols["C401"]["qc"]
     q["Q12"], q["Q13"] = cols["C402"]["qr"], cols["C402"]["qc"]
-    q["Q7"] = h_gas(S["S13"], T["S13"], True) - h_liq(S["S11"], T["S11"], True)
+    q["Q7"] = h_gas(S["S13"], T["S13"], True) - h_liq(S["S38"], T["S38"], True)
     q["Q8"] = h_gas(S["S16"], T["S16"], True) - h_gas(S["S15"], T["S15"], True)
     # E-302: the effluent cooled to 40 C; everything but the permanent gases condenses
     liq17 = {c: v for c, v in S["S17"].items() if c not in NONCOND}
@@ -365,10 +394,12 @@ def main() -> None:
     # pumps and the compressor
     def vdot(sid):
         # kmol/h x 1000 mol/kmol x m3/mol = m3/h
+        # (Vml at 298.15 K; the lumped heavies have no data and are left out)
         return sum(1000.0 * S[sid][c] * chem(c).Vml for c in S[sid] if c in CAS)
     q["P1"] = vdot("S3") * (P["S4"] - P["S3"]) / 3600.0 / PUMP_EFF
     q["P2"] = vdot("S9") * (P["S2"] - P["S9"]) / 3600.0 / PUMP_EFF
     q["P3"] = (h_gas(n20, T["S14"], True) - h_gas(n20, T_FLASH, True)) / COMP_MECH
+    q["P4"] = vdot("S11") * (P["S38"] - P["S11"]) / 3600.0 / PUMP_EFF
 
     # ---- cross-checks (printed only)
     flash = raoult_flash(S["S17"], T_FLASH, P_FLASH)
@@ -426,7 +457,7 @@ def main() -> None:
             "carrier_H2_per_dimer_mol": round(S["S14"].get("H2", 0.0) / S["S13"]["DIM"], 3),
             "HP_steam_kWh_per_kg": round((q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"]
                                           + q["Q12"] + q["Q19"]) / prod, 4),
-            "power_kWh_per_kg": round((q["P1"] + q["P2"] + q["P3"]) / prod, 6),
+            "power_kWh_per_kg": round((q["P1"] + q["P2"] + q["P3"] + q["P4"]) / prod, 6),
             "cooling_water_kWh_per_kg": round((st["Q2"]["duty"]["value"] + q["Q18"] + q["Q4"]
                                                + q["Q6"] + q["Q9"] + q["Q11"] + q["Q13"]
                                                + q["Q14"] + q["Q15"]) / prod, 4),
@@ -438,6 +469,9 @@ def main() -> None:
             "heater_casing_share": round((available - absorbed) / fired, 4) if fired else None,
             "coproduct_gas_LHV_kW": round(sum(S["S23"].get(c, 0.0) * lhv[c] for c in lhv) / 3600.0, 2),
             "V301_gas_share_from_Raoult": {c: round(v, 6) for c, v in flash.items()},
+            "reactor_gas_vapour_fraction": {s: round(v, 6) for s, v in vapour.items()},
+            "reactor_gas_dew_point_K": {s: round(v, 2) for s, v in dew_T.items()},
+            "reactor_gas_superheat_K": {s: round(T[s] - v, 2) for s, v in dew_T.items()},
             "V301_T_K": T_FLASH,
             "crude_freezing_T_K": round(freezing_point(S["S19"], "OPP"), 2),
             "crude_freezing_margin_K": round(T_FLASH - freezing_point(S["S19"], "OPP"), 2),
@@ -459,11 +493,11 @@ def main() -> None:
 
     cited = {sid: {"temperature": T[sid]} for sid in
              ("S2", "S3", "S4", "S8", "S9", "S10", "S11", "S12", "S14", "S15", "S26", "S27",
-              "S28", "S29", "S33")}
+              "S28", "S29", "S33", "S38")}
     # Q2 and Q8 are reactor duties that `cheme process propagate` itself writes; the contract
     # refuses a value given twice, so they stay out of the output.
     for k in ("Q1", "Q3", "Q4", "Q5", "Q6", "Q7", "Q9", "Q10", "Q11", "Q12", "Q13",
-              "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "P1", "P2", "P3"):
+              "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "P1", "P2", "P3", "P4"):
         cited[k] = {"duty": q[k]}
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

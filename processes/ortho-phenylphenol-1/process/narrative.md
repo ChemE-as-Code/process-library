@@ -11,7 +11,7 @@ sections:
   - id: DHY
     title: Dimer vaporisation, dehydrogenation, fired heater and the gas loop
     blocks: [DHY]
-    equipment: [E-301, R-301, H-301, E-302, V-301, K-301]
+    equipment: [P-301, E-301, R-301, H-301, E-302, V-301, K-301]
     cases: [design]
     modes: [normal]
   - id: PUR
@@ -64,7 +64,8 @@ the strongly endothermic heat from a fired heater, and close the carrier-gas loo
 **Boundaries.** Dimer (S11) and combustion air (S24) in; crude product (S19), the hydrogen-rich
 co-product gas (S23) and flue gas (S25) out.
 
-**Normal operation.** The dimer is vaporised and superheated in the heater's convection coil, mixed
+**Normal operation.** The liquid dimer is pumped from the vacuum of C-202 to the pressure of the
+reactor loop, vaporised and superheated above its dew point in the heater's convection coil, mixed
 with the recycle hydrogen that acts as carrier gas, and passes through catalyst-filled tubes in the
 radiant section. The effluent is condensed with cooling water to 353 K and flashed there: the crude
 it drops out is nearly all 2-phenylphenol and freezes about 27 K lower, so the separator and the

@@ -39,10 +39,13 @@ Headline numbers and their caveats:
 - **0.029 kg of net hydrogen per kg of product** exported (0.031 kg/kg of gas, 94.6 wt% H2),
   against the stoichiometric 0.0474
   kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
-- Per kg of product: 1.038 kWh HP steam (4000 kPa(a)), 1.358 kWh to cooling water, 0.0033 kWh
+- Per kg of product: 1.038 kWh HP steam (4000 kPa(a)), 1.358 kWh to cooling water, 0.0034 kWh
   electricity, 0.226 kg of residue to off-site incineration and 0.141 kg of reaction water to
   treatment. Raising the dehydration vapour takes 67 kW of that steam and condensing it 99 kW of
   the cooling water, and both move with the ASSUMED take-off vapour (D-004, open item O-9).
+- The dimer is pumped from C-202's 2.5 kPa(a) to 200 kPa(a) and leaves its vaporiser at **573 K**,
+  14 K above its dew point; mixed with the carrier gas it enters the reactor at 562 K, 41 K above
+  the mixture's. The coil takes 132 kW and the reactor tubes 334 kW of the heater (D-006).
 - The crude leaves the flash drum V-301 at **353 K**, not at cooling-water temperature: it is
   89.7 mol% 2-phenylphenol and starts to crystallise at about 327 K, so the separator, its
   condenser and the line to the first column are kept 26 K above that (D-006, open item O-11).
