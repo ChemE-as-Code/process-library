@@ -6,10 +6,11 @@ from pathlib import Path
 waste = 1000
 pa = waste * 0.99
 wet = waste - pa
-steam = 4 * pa
+steam = 5 * waste
 monomer = pa * 0.95
 water = steam + wet
-retained = water * 0.5
+condensate_cl = 0.90
+retained = monomer * (1 - condensate_cl) / condensate_cl
 distillate = monomer * 0.98
 streams = {}
 
@@ -32,9 +33,9 @@ stream("S10", CL=distillate)
 stream("S11", CL=monomer - distillate)
 
 # Electric resistance heating, no heat recovery. kJ/kg or kJ/kg/K.
-steam_heat = 4.2 * (453 - 298) + 2015 + 2.2 * (603 - 453)
+steam_heat = 4.2 * (473 - 298) + 1940 + 2.2 * (603 - 473)
 streams["Q1"] = dict(duty=steam * steam_heat / 3600)
-streams["Q2"] = dict(duty=(pa * (2 * 285 + 80 + 150) + wet * steam_heat
+streams["Q2"] = dict(duty=(pa * (2 * 305 + 80 + 150) + wet * steam_heat
                            + monomer * 500) / 3600)
 streams["Q3"] = dict(duty=retained * 2300 / 3600)
 streams["Q4"] = dict(duty=monomer * (2 * 70 + 500 * 1.2) / 3600 + 25)

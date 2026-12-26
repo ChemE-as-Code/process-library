@@ -23,7 +23,11 @@ def test_recovery_and_evaporation():
     assert product / dry == pytest.approx(0.931)
     assert product / states["S1"]["flow"]["value"] == pytest.approx(0.92169)
     assert dry == pytest.approx(product + rate("S5", "PA6") + rate("S11", "CL"))
-    assert rate("S2", "H2O") == pytest.approx(4 * dry)
+    assert rate("S2", "H2O") == pytest.approx(5 * states["S1"]["flow"]["value"])
+    assert states["S7"]["composition"]["values"]["CL"] == pytest.approx(0.90)
+    assert rate("S6", "H2O") == pytest.approx(4905.5)
+    assert rate("S8", "H2O") == pytest.approx(104.5)
+    assert states["Q1"]["duty"]["value"] == pytest.approx(4112.5)
     assert rate("S8", "H2O") == pytest.approx(rate("S7", "H2O"))
     assert states["Q3"]["duty"]["value"] == pytest.approx(rate("S8", "H2O") * 2300 / 3600)
 

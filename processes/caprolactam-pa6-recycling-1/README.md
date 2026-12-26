@@ -5,7 +5,9 @@ steam strips monomer from the melt. Partial condensation, evaporation and
 vacuum distillation deliver an estimated **921.69 kg/h of molten caprolactam**.
 The assumed recovery is 0.931 kg/kg PA6 or 0.92169 kg/kg wet scrap.
 
-The preliminary inventory requires 4.296 kg of boiler makeup and 5.578 kWh
+The once-through case uses 5 kg steam per kg wet scrap. At 90 wt% lactam
+in the condensate, evaporation requires 66.76 kW. The inventory includes
+5.425 kg of boiler makeup and 5.173 kWh
 of electricity per kg of product. No heat recovery or avoided virgin production
 is credited. Disposal, cooling and trace contaminants remain open. The product
 has no demonstrated polymer-grade qualification.
