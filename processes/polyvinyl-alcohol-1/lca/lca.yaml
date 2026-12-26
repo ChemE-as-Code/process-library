@@ -1,0 +1,106 @@
+# Goal and scope of the polyvinyl-alcohol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary foreground inventory (DESIGN.md D-010): every exchange of the plant per kg of dried
+# polyvinyl alcohol from the balanced flowsheet, plus the initiator as a consumable. The
+# backgrounds are left unmapped here (`missing:` with what each connects to); the library's LCI
+# build links what lca/mappings.yaml and the shared lci/mappings.yaml name. A gap is never zero,
+# and no values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary life cycle inventory of polyvinyl alcohol (98.5 mol% hydrolysed) made by solution
+  polymerisation of vinyl acetate in methanol and base-catalysed methanolysis, with methyl acetate as
+  co-product, at the concept stage: which raw materials, utilities and wastes the plant exchanges
+  per kg of polymer, as the foreground for a cradle-to-gate study with the library's vinyl
+  acetate, methanol, sodium methoxide and acetic acid producers.
+functional_unit: {product: PVOHP, amount: 1, unit: kg, source: "1 kg of dried polyvinyl alcohol powder (98.5 mol% hydrolysed, 1.5 wt% volatiles, 0.3 wt% sodium acetate) at the plant gate to the silos, stream S24 (D-002, D-003)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Vinyl acetate polymerised in methanol (35 parts per 100) at 333 K in two stirred reactors to 50 % conversion, the unreacted monomer stripped with methanol vapour and recycled, methanolysis of the 38 wt% paste with 0.015 mol sodium methoxide per mol at 313 K on a belt, milling, neutralisation with acetic acid, two-stage counter-current washing with methanol, drying in a closed nitrogen loop, methanol recovery by an azeotrope column, extractive distillation of the methyl acetate with water and a methanol/water column; no heat integration; 50 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [PVOHP, MEACP]
+  source: >-
+    D-010: mass allocation between the polyvinyl alcohol (S24) and the water-wet methyl acetate
+    (S34), 37.1 and 62.9 % of the product mass. The methanolysis makes one methyl acetate per
+    vinyl alcohol unit, so the feeds and the reaction cannot be subdivided.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of polyvinyl alcohol and methyl acetate were read in this
+    work (open input, DESIGN.md D-010). The ratio per kg is ASSUMED to be below the threshold of 5
+    (a commodity water-soluble polymer and a commodity ester solvent), in which case the rule
+    gives mass; it is stated as a deviation because no price confirms it. Economic allocation
+    would put a larger share on the polymer. Mass is used until open prices are sourced; the
+    unallocated result is kept in the comparison as the upper bound.
+  compare: [none]
+flows:
+  # --- raw materials
+  - key: feed:VAMF
+    missing: "linked to processes/vinyl-acetate-1 (lca/mappings.yaml): vinyl acetate monomer, kg for kg"
+    source: "flowsheet stream S01, 1.900 kg per kg of polymer before allocation (D-002, D-005)"
+  - key: feed:MEOHF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol, kg for kg"
+    source: "flowsheet stream S42, 0.678 kg per kg before allocation, bound in the methyl acetate (D-008)"
+  - key: feed:CATF
+    missing: "linked to processes/sodium-methoxide-1 (lca/mappings.yaml): 30 wt% sodium methoxide in methanol, kg of solution for kg"
+    source: "flowsheet stream S13, 0.059 kg of solution per kg before allocation (D-006)"
+  - key: feed:HOACF
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): acetic acid, kg for kg"
+    source: "flowsheet stream S15, 0.020 kg per kg before allocation (D-006)"
+  - key: feed:WMU
+    missing: "linked to processes/demineralised-water-1 (lca/mappings.yaml): demineralised water, kg for kg"
+    source: "flowsheet stream S40, 0.327 kg per kg before allocation (D-008)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "background: LP steam 450 kPa(a), per kWh of heat delivered (condensate returned); the shared entry `steam-heat` links it"
+    source: "flowsheet energy streams Q3, Q6, Q9, Q11, Q13 (scripts/balance.py), 3.25 kWh per kg before allocation (D-009)"
+  - key: feed:POWER
+    missing: "background: electricity, medium voltage, market for the site's grid, per kWh; the shared entry `electricity` links it"
+    source: "flowsheet energy streams P1 to P5, ASSUMED, 0.192 kWh per kg before allocation (D-009)"
+  - key: product:CW
+    missing: "background: heat rejected to a recirculating cooling-water system, per kWh removed; the shared entry `cooling-water` links it"
+    source: "flowsheet energy streams Q1, Q2, Q4, Q5, Q7, Q8, Q10, Q12, Q14, 3.80 kWh per kg before allocation (D-009)"
+  # --- wastes
+  - key: product:PURGE
+    treatment: {kind: waste, route: "incineration of the vinyl acetate/methanol recycle purge at the site (D-005)"}
+    missing: "linked to incineration by its fossil carbon (lca/mappings.yaml)"
+    source: "flowsheet stream S10, 9.7 g per kg before allocation (D-005)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "thermal oxidation of the solvent in the dryer's nitrogen purge (D-007)"}
+    missing: "linked to thermal oxidation by its fossil carbon (lca/mappings.yaml); the nitrogen is not counted"
+    source: "flowsheet stream S26, 1.9 g per kg before allocation (D-007)"
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the salt purge (8.6 wt% sodium acetate, D-008)"}
+    missing: "background: wastewater treatment, per kg; the shared entry `wastewater` links it; the sodium acetate's oxygen demand, about 67 g per kg of effluent, is far above an average effluent's (D-008)"
+    source: "flowsheet stream S38, 0.275 kg per kg before allocation (D-008)"
+consumables:
+  - id: azobisisobutyronitrile
+    title: "Radical initiator (azobisisobutyronitrile), dosed with the reactor feed"
+    unit: kg
+    per_year: 45400
+    source: "0.024 parts per 100 of vinyl acetate in the reactor feed (US 3,278,505 A Example 1: 0.245 per 1035 parts; D-004) x 23.6 t/h of vinyl acetate in S03 x 8000 h, ASSUMED for this plant"
+    missing: "linked to the shared proxy specialty-organic-additive (lca/mappings.yaml): a generic organic chemical by mass, ASSUMED"
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+emission_exclusions:
+  - {id: fugitive, method: equipment-leaks, equipment: [R-101, R-102, T-202, T-203, C-101, C-201, C-301, C-302], reason: "No P&ID yet: fugitive vinyl acetate, methanol and methyl acetate from flanges, seals and valves are not estimated (D-010)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [T-101, T-301, T-302, T-303, T-304, R-101, R-102, T-202, T-203], reason: "The breathing of the monomer and solvent tanks, vented to the thermal oxidiser, is not estimated (D-010)."}
+  - {id: centrifuge-and-belt-vents, method: effluent, equipment: [R-201, R-202, CF-201, CF-202], reason: "The inert-gas sweep of the belt, mill and centrifuges with its solvent vapour goes to the thermal oxidiser and is not estimated (D-010)."}
+  - {id: polymer-dust, method: effluent, equipment: [D-201], reason: "Polyvinyl alcohol dust from the dryer, conveying and packing is not in the balance (D-010)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013", cpc: "34790"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms; CPC 2.1 34790 other plastics in primary forms (to verify against UNSD)
+  modelling: {principle: attributional}
+  geography: {description: "Generic site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1153, unreviewed"
