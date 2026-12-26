@@ -386,11 +386,14 @@ not re-checked line by line.
 Numbered D-015 because PR #286 takes D-013 and D-014 here. The exergy values and the dataset
 were regenerated on the simulated streams of D-014 when #286 merged main (the first values,
 on the script's streams: MEOH 94.81 %, MPS 3.72 %, FUELGAS 1.47 %; fuel gas 13481.9 kJ/kg).
+Updated 2026-12-26 (#2077) on the rerun streams of D-026: the fuel gas holds more CH4 and H2 and
+less CO2, so its exergy is 16490.5 kJ/kg (9067.7 on D-014's streams, which gave MEOH 94.95 %, MPS
+3.72 %, FUELGAS 1.33 %); MEOH and MPS keep their values per kg and kWh. Its H2 is uncertain (I-17).
 Decision: `lca/lca.yaml` with functional unit 1 kg of Grade AA methanol (product MEOH, S18) at the
 gate, boundary gate-to-gate as D-001 (no reforming, no storage). Every foreground exchange comes
 from the balanced flowsheet: feeds SYNGAS, POWER, LPS; products MEOH, MPS, PURGE, FUELGAS, WW and
 heat to CW. Backgrounds are `missing:` in the study, so its result is a gap list, not a footprint.
-Allocation: **exergy** among three co-products, MEOH 94.95 %, MPS 3.72 %, FUELGAS 1.33 %
+Allocation: **exergy** among three co-products, MEOH 94.23 %, MPS 3.75 %, FUELGAS 2.01 %
 (`scripts/allocation_exergy.py`, values in `lca/lca.yaml`): standard chemical exergies from
 Szargut, Morris and Steward (1988), steam from IAPWS-95 through CoolProp (section 4).
 Purge (I-09, decided by the owner's delegate, the main session, 2026-11-01): **PURGE is not a
@@ -400,7 +403,7 @@ In `lca/lca.yaml` it is `free: true`: the exchange stays in the dataset with its
 carbon balances keep it) and carries no burden and no credit. Its fuel credit belongs in the future
 feed:SYNGAS link, as less fired fuel in the reformer section.
 Alternatives: `none` (unallocated) is computed in `allocation.compare`; exergy with the purge as a
-co-product (MEOH 81.47 %, PURGE 14.19 %, MPS 3.20 %, FUELGAS 1.14 %) is printed by the script and
+co-product (MEOH 81.86 %, PURGE 13.13 %, MPS 3.26 %, FUELGAS 1.75 %) is printed by the script and
 stated in `allocation.source`, because core's comparison only computes the listed co-products.
 Reason: docs/system-model.md section 2 makes exported steam and fuels co-products, allocated by
 energy or exergy and never credited. FUELGAS goes to fuel (D-001), so it is not waste, and MPS is
