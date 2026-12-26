@@ -152,6 +152,8 @@ NO_REGISTRY_IDENTITY = {
     "benzoic-acid-1/consumable:cobalt-acetate": "cobalt(II) acetate tetrahydrate, the oxidation catalyst, used once: no registry entry yet (as terephthalic-acid-1's)",
     "benzoic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "isobutylbenzene-1/consumable:alkylation-catalyst": CATALYST,
+    "isophorone-diamine-1/consumable:cobalt-catalyst": CATALYST,
+    "isophorone-diamine-1/consumable:titania-catalyst": CATALYST,
     "isophthalic-acid-1/consumable:cobalt-acetate": "cobalt(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #733)",
     "isophthalic-acid-1/consumable:hydrogenation-catalyst": CATALYST,
     "isophthalic-acid-1/consumable:manganese-acetate": "manganese(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #733)",
