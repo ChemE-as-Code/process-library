@@ -28,6 +28,11 @@
 #   modelled: that formaldehyde is hydrogenated to methanol instead (D-005, L-4).
 # - The copper acetylide and the nickel catalysts are retained in their reactors (filters) and
 #   are not stream components; the buffer of the ethynylation (sodium salts) is not modelled.
+# - process/simulation.yaml (D-011): propargyl alcohol, butynediol and the acetal carry simulator_compound:
+#   user-defined (ADR 0106) because DWSIM's database lacks them; their critical constants, ideal-gas cp and
+#   (PA, BYD) vapour pressure come from chemicals/thermo estimates as the run reports, and the acetal's
+#   Antoine is our own fit to thermo's Ambrose-Walton estimate (ASSUMED). This works with a cubic
+#   equation of state only: the DWSIM model is a partial Peng-Robinson one (6 of 17 steps).
 schema: cheme/process/v1
 kind: materials
 components:
@@ -38,12 +43,13 @@ components:
   - {id: HCHO, name: Formaldehyde (dissolved), formula: CH2O, cas: 50-00-0, molar_mass: 30.026, normal_boiling_point: 254.05, liquid_heat_capacity: 52.0}
   - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.6}
   - {id: CH3OH, name: Methanol, formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 94.1}
-  - {id: PA, name: Propargyl alcohol (prop-2-yn-1-ol), formula: C3H4O, cas: 107-19-7, molar_mass: 56.064, normal_boiling_point: 386.15, liquid_heat_capacity: 101.8}
-  - {id: BYD, name: "2-Butyne-1,4-diol", formula: C4H6O2, cas: 110-65-6, molar_mass: 86.090, normal_boiling_point: 511.15, liquid_heat_capacity: 153.8}
+  - {id: PA, name: Propargyl alcohol (prop-2-yn-1-ol), formula: C3H4O, cas: 107-19-7, molar_mass: 56.064, normal_boiling_point: 386.15, liquid_heat_capacity: 101.8, simulator_compound: user-defined}
+  - {id: BYD, name: "2-Butyne-1,4-diol", formula: C4H6O2, cas: 110-65-6, molar_mass: 86.090, normal_boiling_point: 511.15, liquid_heat_capacity: 153.8, simulator_compound: user-defined}
   - {id: BDO, name: "1,4-Butanediol (butane-1,4-diol)", formula: C4H10O2, cas: 110-63-4, molar_mass: 90.122, normal_boiling_point: 502.65, liquid_heat_capacity: 200.1}
   - {id: NPROH, name: 1-Propanol, formula: C3H8O, cas: 71-23-8, molar_mass: 60.096, normal_boiling_point: 370.19, liquid_heat_capacity: 179.5}
   - {id: NBUOH, name: 1-Butanol, formula: C4H10O, cas: 71-36-3, molar_mass: 74.123, normal_boiling_point: 390.75, liquid_heat_capacity: 218.5}
-  - {id: ACETAL, name: 2-(4-Hydroxybutoxy)tetrahydrofuran (stands for the heavies), formula: C8H16O3, cas: 64001-06-5, molar_mass: 160.213, normal_boiling_point: 539.5, liquid_heat_capacity: 323.5}
+  - {id: ACETAL, name: 2-(4-Hydroxybutoxy)tetrahydrofuran (stands for the heavies), formula: C8H16O3, cas: 64001-06-5, molar_mass: 160.213, normal_boiling_point: 539.5, liquid_heat_capacity: 323.5, simulator_compound: user-defined,
+     vapour_pressure: {a: 4.9995, b: 2118.41, c: -112.97, temperature_range: [380, 540], provenance: assumed, source: "our own three-parameter least-squares fit (log10, bar, K) to thermo 0.6.1 Ambrose-Walton estimate of the acetal (Tc 722 K, Pc 3.30 MPa, omega 0.916 as estimated there), within 0.8 % over 380-540 K; an estimate of an estimate, no measured value exists (D-011)"}}
 templates:
   - id: gas
     title: Acetylene and hydrogen gases with their inerts and the vapours they carry
