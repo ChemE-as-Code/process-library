@@ -95,6 +95,20 @@
 #   about 670 to 750 Nm3/t at 8000 to 8760 h; the dataset gives 546 Nm3/t with less coke (its CO2 167
 #   against their 207 and 212 kg/t).
 #
+# Delayed coking (delayed-coking-1, Tier 2, 2026-12-24):
+# - The dataset is generated from the flowsheet: yields of the University of Tulsa correlations (Volk
+#   et al. 2002), fuel, power, steam export and cooling water from scripts/balance.py's energy
+#   balance. The REF BREF's delayed coking figures (section 2.7 and Table 3.44) are independent of
+#   them and bound. Steam consumed (55 kg/t) is chosen as that table's midpoint, so it is not bound.
+# - The BREF's section 2.7 also gives 0.13 t of coke per t of feed, which contradicts its own 25 to
+#   30 %; the range is used, the single figure not.
+# - Waste water, not bound: the BREF gives about 140 l/t for coking processes in general (p. 174), a
+#   single figure; the dataset gives 99 kg/t.
+# - Cross-check by hand, not a reference (per barrel; at the assay's 1033 kg/m3, 0.1642 t/bbl, our
+#   arithmetic): PRELIM v1.0 Table 5 gives 114 to 178 MJ/bbl of fuel (694 to 1084 MJ/t) and 4.32 to
+#   13.0 MJ/bbl of electricity (7 to 22 kWh/t); the dataset's 1163 MJ/t lies 7 % above, its
+#   15.8 kWh/t inside.
+#
 # Hydrocracking (hydrocracking-1, Tier 2 since 2026-12-03):
 # - The dataset is generated from the flowsheet (core's material balance with yields fitted to UOP's
 #   single-stage recycle base case, EP 1326948 A1; scripts/balance.py's energy balance), so the REF
@@ -377,6 +391,66 @@ kpis:
         note: FCC column, cooling water at a 17 K rise. Independent of fcc-1, whose heat to cooling water follows from its coolers and condensers.
         conditions: {technology: "fluid catalytic cracking units; sources 1997 to 2001", region: EU}
         source: *bref-ref-fcc-t333
+  coking-coke-yield:
+    title: Green coke (dry) per t of fresh residue, delayed coking
+    unit: kg/t
+    references:
+      - id: bref-ref-coking-coke-yield
+        range: [250, 300]
+        basis: unallocated
+        note: "Section 2.7 gives 25 to 30 % coke and 65 to 75 % light products for coking of residue; moisture basis not stated, compared with dry coke. Independent of delayed-coking-1, whose yields are the University of Tulsa correlations."
+        conditions: {technology: "delayed coking, feed not specified", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 2.7, p. 59
+          kind: bref
+          accessed: "2026-12-24"
+  coking-specific-fuel:
+    title: Fuel fired per t of fresh residue, delayed coking
+    unit: MJ/t
+    references:
+      - id: bref-ref-coking-fuel
+        range: [800, 1200]
+        basis: unallocated
+        note: "Table 3.44, delayed coking (heating value basis not stated; compared with the dataset's fuel at its LHV). Independent of delayed-coking-1, whose fuel follows from its heater balance (scripts/balance.py)."
+        conditions: {technology: delayed coking, region: EU}
+        source: &bref-ref-coking-t344
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.7, Table 3.44, p. 173
+          kind: bref
+          accessed: "2026-12-24"
+  coking-specific-electricity:
+    title: Electricity per t of fresh residue, delayed coking
+    unit: kWh/t
+    references:
+      - id: bref-ref-coking-electricity
+        range: [20, 30]
+        basis: unallocated
+        note: "Table 3.44, delayed coking, including the hydraulic decoking pump. Independent of delayed-coking-1, whose electricity comes from its own drives (scripts/balance.py)."
+        conditions: {technology: delayed coking, region: EU}
+        source: *bref-ref-coking-t344
+  coking-steam-produced:
+    title: Steam produced per t of fresh residue, delayed coking
+    unit: kg/t
+    references:
+      - id: bref-ref-coking-steam-produced
+        range: [50, 125]
+        basis: unallocated
+        note: "Table 3.44, delayed coking; pressure not stated. Independent of delayed-coking-1, whose steam follows from its pumparound heat."
+        conditions: {technology: delayed coking, region: EU}
+        source: *bref-ref-coking-t344
+  coking-cooling-water:
+    title: Cooling water circulated per t of fresh residue, at a 17 K rise, delayed coking
+    unit: m3/t
+    references:
+      - id: bref-ref-coking-cooling-water
+        range: [6, 10]
+        basis: unallocated
+        note: "Table 3.44, delayed coking, cooling water at a 17 K rise. Independent of delayed-coking-1, whose heat to cooling water follows from its coolers."
+        conditions: {technology: delayed coking, region: EU}
+        source: *bref-ref-coking-t344
   hc-hydrogen-consumption:
     title: Make-up hydrogen per t of fresh feed, vacuum gas oil hydrocracking
     unit: kg/t
@@ -626,6 +700,45 @@ datasets:
       fcc-cooling-water:
         expression: product:CW / const:cw-heat / feed:VGO
         reference: bref-ref-fcc-cooling-water
+  - process: delayed-coking-1
+    dataset: delayed-coking-of-vacuum-residue-one-coke-drum-pair-year-average-1.0-mt-a
+    conditions: {technology: "delayed coking of vacuum residue (19.0 wt-% carbon residue, 1.84 wt-% S), once-through, heater outlet 496 degC, drum 25 psig, 18 h fill, 1.0 Mt/a", basis: "concept balance solved by core on surrogate lumps with the University of Tulsa yield correlations, year average of the drum cycle; energy balance by scripts/balance.py (DESIGN.md D-003 to D-008)", per: t of feed, region: EU, year: 2026}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "chemicals/chemicals.yaml methane lhv (the heater fuel is taken as methane, DESIGN.md D-007)"
+      mps-heat:
+        value: 0.6951
+        unit: kWh/kg
+        provenance: calculated
+        source: "MP steam at 1000 kPa(a) and 250 degC less boiler feed water at 105 degC, IAPWS-IF97 via thermo 0.6.1: converts the dataset's kWh of exported steam to kg (DESIGN.md D-007)"
+      cw-heat:
+        value: 19.739
+        unit: kWh/m3
+        provenance: calculated
+        source: "1000 kg x 4.18 kJ/(kg K) x 17 K / 3600: the heat one m3 of cooling water takes up at the REF BREF's 17 K rise (Table 3.44); water heat capacity ASSUMED"
+    kpis:
+      coking-coke-yield: {expression: product:COKE / feed:VR, reference: bref-ref-coking-coke-yield}
+      coking-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VR, reference: bref-ref-coking-fuel}
+      coking-specific-electricity:
+        expression: feed:POWER / feed:VR
+        reference: bref-ref-coking-electricity
+        out_of_range_reason: >-
+          15.8 kWh/t, 21 % below the range: only the wet gas compressor, charge pump, decoking pump,
+          fans and a lump for small pumps are counted. Coke conveying, water settling and
+          recirculation, lighting and buildings are missing (lca/lca.yaml cut-off coke-handling), and
+          the decoking pump, 3.2 kWh/t from an ASSUMED jet flow, is less than half of PRELIM's 30 kWh
+          per t of coke (DESIGN.md D-006, D-010).
+      coking-steam-produced: {expression: product:STX / const:mps-heat / feed:VR, reference: bref-ref-coking-steam-produced}
+      coking-cooling-water:
+        expression: product:CW / const:cw-heat / feed:VR
+        reference: bref-ref-coking-cooling-water
+        out_of_range_reason: >-
+          4.6 m3/t, 24 % below the range: the fractionator overhead condenser, the top pumparound and
+          the blowdown condenser are taken as air coolers (114 kWh/t to air against 90 to cooling
+          water; DESIGN.md D-007, D-010).
   - process: hydrocracking-1
     dataset: vacuum-gas-oil-hydrocracking-single-stage-with-recycle-of-the-unconverted-oil-1.6-mt-a
     conditions: {technology: "single-stage VGO hydrocracking with recycle of the unconverted oil, NiMo pretreat and zeolite cracking at 17 MPa, cold HP separator, steam stripper and main fractionator, 2.5 % bleed, 1.6 Mt/a; feed 1.00 wt-% S", basis: "concept balance solved by core on surrogate lumps, yields fitted to UOP's single-stage recycle base case; energy balance by scripts/balance.py, start of run, no heat losses, no steam export (DESIGN.md D-003 to D-009)", per: t of feed, region: EU, year: 2026}

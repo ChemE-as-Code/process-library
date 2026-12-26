@@ -1,0 +1,89 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps, with
+# the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py). Duties are
+# YEAR AVERAGES of the drum cycle (DESIGN.md D-006): the quench, blowdown and cutting equipment has
+# to be sized for its batch step, not for these. Design pressures, temperatures, materials and
+# sizes are not set yet (basic engineering). All values ASSUMED unless a source is named.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: Vacuum residue charge pump
+    note: '125 t/h from 500 to 3500 kPa(a) at 453 K, 70 % efficiency, 168 kW electric (P1, D-007).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Feed preheat against the main fractionator's gas oil pumparounds
+    note: 'Residue 455 K to 563 K, 9.6 MW (Q1, D-007).'
+  - id: eq_f101
+    TagName: F-101
+    type: FiredHeater
+    EquipmentDescription: 'Coker heater: process coil with velocity steam, natural gas burners'
+    note: 'Outlet 769 K (925 degF), 36.3 MW absorbed (Q2), 2.9 t/h of fuel, flue gas 473 K (D-004, D-007).'
+  - id: eq_r101
+    TagName: R-101A/B
+    type: Vessel
+    EquipmentDescription: 'Coke drum pair with switch valve: one drum fills while the other is decoked'
+    note: '18 h fill, 36 h full cycle per drum, about 568 t of coke per drum and fill (dry); 274 kPa(a), overhead 714 K (D-004, D-006).'
+  - id: eq_x102
+    TagName: X-102
+    type: Vessel
+    EquipmentDescription: 'Coke pit or pad with water settling and cutting water tank'
+    note: 'Coke drained to 10 wt-% water; cutting water settled and recirculated, 9.0 t/h make-up (D-006).'
+  - id: eq_p301
+    TagName: P-301
+    type: Pump
+    EquipmentDescription: Hydraulic decoking jet pump
+    note: '250 m3/h (ASSUMED) at 27.6 MPa (4000 psig), about 2.9 MW electric while cutting, 2.5 h of each 18 h: 400 kW on average (P3, D-006).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: 'Blowdown condenser (air cooled) with settling drum, for the quench steam'
+    note: '5.5 t/h of steam and 3.8 MW as year averages (Q6); the 5 h quench gives about 20 t/h on average and more at its peak (D-006).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Main fractionator with HCGO, LCGO and top pumparounds and the LCGO side stripper'
+    note: 'Drum vapours at 707 K; top 403 K and 230 kPa(a), LCGO draw 493 K, HCGO draw 623 K (D-008); gas oil pumparounds 16.9 MW (feed preheat Q1, reboiler Q7, steam generator Q8), top pumparound 2.1 MW to air (Q9). Once-through: no recycle to the heater.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Fractionator overhead condenser (air cooled)
+    note: '403 K to 313 K, 8.4 MW (Q10).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Fractionator overhead receiver (wet gas, unstabilised naphtha, sour water)'
+    note: '313 K, 200 kPa(a) (D-008).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: LCGO rundown pump, from the side stripper through E-202
+    note: '23.4 t/h from 240 to 650 kPa(a) at 493 K, 70 % efficiency, 5.3 kW electric (P5, D-008).'
+  - id: eq_p202
+    TagName: P-202
+    type: Pump
+    EquipmentDescription: HCGO rundown pump, from the fractionator draw through E-203
+    note: '38.5 t/h from 250 to 650 kPa(a) at 623 K, 70 % efficiency, 8.6 kW electric (P6, D-008).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: LCGO product cooler (cooling water)
+    note: '493 K to 323 K, 2.5 MW (Q11).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: HCGO product cooler (cooling water)
+    note: '623 K to 353 K, 7.1 MW (Q12); heat recovery from it is not taken (D-010).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Wet gas compressor, two stages with inter- and aftercooler'
+    note: 'From 200 to 1600 kPa(a), 80 % isentropic, 1.1 MW electric (P2); coolers 1.2 MW to cooling water (Q13, D-007).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Gas plant: absorber and debutaniser (coker gas C4 and lighter, stabilised naphtha)'
+    note: 'Sharp split between C4 and C5 (D-008); reboiler 0.6 MW from a pumparound (Q7, a rule), condensers and coolers 0.6 MW to cooling water (Q15).'

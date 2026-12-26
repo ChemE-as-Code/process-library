@@ -1,0 +1,33 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Delayed coking of vacuum residue (one drum pair, year average)"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.17
+description: "Delayed coking of Johan Sverdrup vacuum residue (19.0 wt-% carbon residue, 1.84 wt-% S), once-through: fired heater to 925 degF, one coke drum pair at 25 psig with an 18 h fill as a year-average continuous step, steam-out, water quench and hydraulic decoking, main fractionator, wet gas compressor and gas plant; coker gas, naphtha, light and heavy gas oil and green coke from an open yield correlation on surrogate lumps, heater duty from a stated energy balance; 1.0 Mt/a, concept stage (ChemE-as-Code/process-library, delayed-coking-1)"
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# Where the plant's issues are tracked (optional): actions, engineering holds, technical
+# queries and design changes as GitHub issues with the engineering labels of cheme-as-code's
+# docs/framework/issues.md; `cheme issues` lists them, the gates of kind issues use them.
+# issues: {repository: your-org/your-plant, label: "process:your-plant",
+#          forms: {action: 1-action-item.yml, hold: 2-engineering-hold.yml}}
+# Title-block data for `cheme sheet new` (optional):
+# project: {number: "24-017", client: "", site: "", revision: A}
+# P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
+# `status: planned` (no file needed); `cheme sheet new P-01` starts it.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
+#  - {id: P-01, file: pid/P-01.xml, title: Feed and reaction, status: planned}
+# The block and process flow diagrams are generated from process/flowsheet.yaml by
+# `cheme process build` (skill `process-design`); declare them by kind:
+#  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+#  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
+# A generated sheet names its generator (script and the frame it starts from, a commit or a
+# file); it is then rebuilt with `cheme regen P-02`, never edited by hand:
+#  - {id: P-02, file: pid/P-02.xml, title: Utilities,
+#     generator: {script: scripts/draft_P-02.py, frame: 1a2b3c4}}

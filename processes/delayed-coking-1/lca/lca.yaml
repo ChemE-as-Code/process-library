@@ -1,0 +1,139 @@
+# Goal and scope of the delayed-coking-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-009): every exchange of the coker with
+# its amount per kg of dry green coke from the design case of process/flowsheet.yaml, a year average
+# of the drum cycle. This study links no background, so every purchased input carries `missing:`
+# with the activity it should connect to, never zero, and no values from licensed databases. In the
+# Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the vacuum residue to
+# refinery-distillation-1 and the steam and fuel to the shared entries; electricity, cooling water,
+# water and wastewater are linked by the shared lci/mappings.yaml.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of delayed coking of vacuum residue at the concept
+  stage: which inputs, co-products and emissions the unit exchanges per kg of green petroleum coke,
+  as the foreground of the library's refinery chain (refinery-distillation-1 upstream).
+functional_unit: {product: COKE, amount: 1, unit: kg, source: "1 kg of green petroleum coke, dry mass, to storage, stream S11 (D-009)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as fcc-1.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Delayed coking of Johan Sverdrup vacuum residue (above 565 degC, 19.0 wt-% carbon residue, 1.84 wt-% S), 125 t/h (1.0 Mt/a), once-through: pumparound preheat to 290 degC, natural-gas-fired heater to 496 degC (925 degF), one coke drum pair at 25 psig with an 18 h fill as a year average, steam-out, water quench, hydraulic decoking, main fractionator with steam generation, wet gas compressor, absorber and debutaniser; yields of the University of Tulsa correlations"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# D-009: coke, coker gas, naphtha and gas oils are co-produced fuels and refinery feedstocks, and the
+# exported steam is an exported utility: energy content is the physical relationship (hierarchy
+# step 2; docs/system-model.md section 2 allocates exported steam by energy or exergy, never by
+# credit; ADR 0042). lci/mappings.yaml holds the curated rule (physical-energy).
+allocation:
+  method: energy
+  coproducts: [COKE, GAS, NAPH, LCGO, HCGO, STX]
+  source: "DESIGN.md D-009: energy (LHV) allocation between the co-produced fuels and the exported steam, the library's rule for refinery products and exported steam (docs/system-model.md section 2, step 2; ADR 0042)"
+  properties:
+    COKE: {energy: 32500, source: "IPCC (2006) Guidelines, Vol. 2, chapter 1, Table 1.2: petroleum coke 32.5 TJ/Gg, a category default (SRC-7's dry green coke gives about 34.95 MJ/kg net, D-005)"}
+    GAS: {energy: 49500, source: "IPCC (2006) Table 1.2: refinery gas 49.5 TJ/Gg (S26 with its H2S and C4 gives 46.5 MJ/kg from thermo 0.6.1 formation enthalpies, a check, D-009)"}
+    NAPH: {energy: 44500, source: "IPCC (2006) Table 1.2: naphtha 44.5 TJ/Gg (S27 gives 43.6 MJ/kg, D-009)"}
+    LCGO: {energy: 43000, source: "IPCC (2006) Table 1.2: gas/diesel oil 43.0 TJ/Gg, ASSUMED match (S23 gives 41.9 MJ/kg, D-009)"}
+    HCGO: {energy: 43000, source: "IPCC (2006) Table 1.2: refinery feedstocks 43.0 TJ/Gg, the category the library takes for vacuum gas oil, ASSUMED match (S25 gives 41.4 MJ/kg, D-009)"}
+    STX: {energy: 3600, source: "the heat the exported steam carries, kJ per kWh counted (D-009), as fcc-1"}
+flows:
+  # --- raw materials
+  - key: feed:VR
+    missing: "linked in the Atlas LCI to refinery-distillation-1, vacuum residue of its vacuum unit (lca/mappings.yaml); connect to: vacuum residue, per kg"
+    source: "flowsheet stream S1, 125 t/h of the Johan Sverdrup vacuum residue (D-002, D-003)"
+  - key: feed:STM
+    missing: "linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure, at the refinery, per kg"
+    source: "flowsheet streams S4 (velocity steam), S7 (steam-out) and S15 (LCGO stripping), 55 kg/t of feed (D-006)"
+  - key: feed:WATER
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: industrial or treated water, at the refinery, per kg"
+    source: "flowsheet stream S10: make-up of the quench and cutting water circuit (D-006)"
+  - key: feed:FUEL
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: refinery fuel gas or natural gas, at the heater, per kg"
+    source: "flowsheet stream S28, the heater fuel from scripts/balance.py (D-007)"
+  - {key: feed:AIR, free: true, source: "combustion air, stream S29: taken from nature without burden"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 (charge pump), P2 (wet gas compressor), P3 (decoking pump), P4 (fans and other pumps), P5 and P6 (gas oil rundown pumps), D-007, D-008"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q11, Q12 (gas oil coolers), Q13 (wet gas compressor coolers), Q15 (gas plant), D-007"
+  - {key: product:AMB, free: true, source: "heat rejected to air by the condensers (Q6, Q9, Q10), heat losses (Q3, Q4) and the cutting water pit (Q5); the fan power is in P4 (D-007)"}
+  # product:COKE, product:GAS, product:NAPH, product:LCGO, product:HCGO and product:STX are the
+  # co-products (allocation above, D-009)
+  # --- wastes
+  - key: product:SW
+    treatment: {kind: waste, route: "sour water (condensed process steam and quench steam) to the refinery's sour water stripper and wastewater treatment"}
+    missing: "linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg"
+    source: "flowsheet streams S21 and S14 (D-006, D-008)"
+  # --- emissions to air
+  - {key: product:MOIST, free: true, source: "pure water left in the drained coke, stream S13: evaporates in storage and handling, without burden; the coke is counted dry (D-006). Kept as one flow, not split into components"}
+  - {key: product:STACK, emission: true, source: "heater flue gas S30, to atmosphere (D-007)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the heater fuel burnt completely, stream S30 (D-007)"
+  - {key: emission:H2O, free: true, source: "water vapour of the heater's combustion (S30)"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "CH4 of the heater (emission_estimates ipcc-ch4-n2o, D-009)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O of the heater (emission_estimates ipcc-ch4-n2o, D-009)"}
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "heater NOx as NO2 (emission_estimates heater-factors, D-009)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "heater CO (emission_estimates heater-factors, D-009)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "heater SO2, pipeline gas (emission_estimates heater-factors, D-009)"}
+  - {key: emission:PM, missing: "elementary flow named in the Atlas LCI (lca/mappings.yaml, PM2.5); no CAS-based identity in the packaged crosswalk", source: "heater particulates (emission_estimates heater-factors, D-009)"}
+emission_estimates:
+  - id: heater-factors
+    title: Coker heater F-101 (NOx, CO, SO2, particulates per t of natural gas)
+    method: combustion
+    equipment: [F-101]
+    stream: S28
+    add: true
+    cas: {NOx: "10102-44-0", CO: "630-08-0", SO2: "7446-09-5"}
+    source: "D-009: US EPA AP-42 section 1.4 (natural gas combustion, SRC-10), factors in lb per million scf at 1020 Btu/scf gross, converted to kg/t of methane at 55.51 MJ/kg gross (our arithmetic: one million scf is 1.0762 TJ, 19.39 t of methane); boiler factors taken for a process heater, ASSUMED"
+    factors:
+      NOx: {value: 3.28, unit: kg/t, source: "Table 1.4-1: large wall-fired units above 100 MMBtu/h with low-NOx burners, 140 lb per million scf, as NO2; the heater fires about 150 MMBtu/h gross, low-NOx burners ASSUMED"}
+      CO: {value: 1.97, unit: kg/t, source: "Table 1.4-1: 84 lb per million scf"}
+      SO2: {value: 0.0140, unit: kg/t, source: "Table 1.4-2: 0.6 lb per million scf at 2000 grains of sulfur per million scf; unsweetened refinery gas would emit more"}
+      PM: {value: 0.178, unit: kg/t, source: "Table 1.4-2: total particulates 7.6 lb per million scf"}
+  - id: ipcc-ch4-n2o
+    title: Coker heater F-101 (CH4 and N2O per GJ of natural gas)
+    method: combustion
+    equipment: [F-101]
+    exchange: feed:FUEL
+    add: true
+    cas: {N2O: "10024-97-2"}
+    lhv: {value: 50.01, unit: MJ/kg, source: "methane, chemicals/chemicals.yaml"}
+    source: "D-009: IPCC (2006) Guidelines, Vol. 2, chapter 2, Table 2.2 (SRC-11), energy industries, natural gas defaults"
+    factors:
+      CH4: {value: 1.0, unit: g/GJ, source: "IPCC 2006 Vol. 2 Table 2.2: natural gas, 1 kg/TJ (range 0.3 to 3)"}
+      N2O: {value: 0.1, unit: g/GJ, source: "IPCC 2006 Vol. 2 Table 2.2: natural gas, 0.1 kg/TJ (range 0.03 to 0.3)"}
+emission_exclusions:
+  - {id: drum-vents-and-opening, method: non-routine, equipment: [R-101A/B, X-102], reason: "Steam, hydrocarbons, H2S and particulates released when a drum is vented to atmosphere at the end of the quench, drained, opened and cut. They depend on the drum pressure at opening and the blowdown design, which are not set; no factor applied, so the coker's direct VOC and CH4 are missing, not zero (D-009)."}
+  - {id: coke-dust, method: combustion, reason: "Coke dust from cutting, the pit, conveying and storage: green coke is handled wet (SRC-1 section 4.7), no rate per t used (D-009)."}
+  - {id: fugitive-hydrocarbons-h2s, method: equipment-leaks, reason: "No P&ID yet: fugitive hydrocarbons and H2S from flanges, seals, valves and the gas plant are not estimated (D-009)."}
+  - {id: sour-water-contaminants, method: effluent, equipment: [V-201, E-301], reason: "H2S, NH3, phenols, cyanides, oil and coke fines of the sour water and the blowdown condensate are not quantified; the sour water stripper is outside the boundary (D-009)."}
+  - {id: heater-decoking, method: non-routine, equipment: [F-101], reason: "Spalling or steam-air decoking of the heater coil is not modelled (D-009)."}
+  - {id: relief-and-flare, method: non-routine, reason: "Pressure relief, blowdown non-condensables, flaring at start-up, shutdown and upsets are not modelled at the concept stage (D-009)."}
+cutoff:
+  - {id: antifoam, title: "Antifoam (silicone in a gas oil carrier) to the coke drums and heater anti-foulants", unit: kg, per_year: 0, reason: "no open dose found; not counted, amount not known", source: "D-009"}
+  - {id: amine-treating, title: "Amine treating of the coker gas", unit: kWh, per_year: 0, reason: "the H2S stays in the coker gas to the refinery's amine unit (outside the boundary); its regeneration steam is not counted", source: "D-008"}
+  - {id: coke-handling, title: "Power of coke crushing, conveying, water settling and recirculation pumps, lighting and buildings", unit: kWh, per_year: 0, reason: "not modelled; the model's electricity is below the REF BREF's 20 to 30 kWh/t (SRC-1 Table 3.44), a gap of at least about 4 kWh/t", source: "D-010"}
+  - {id: oily-sludge, title: "Refinery sludge co-fed to the drums and coke fines disposal", unit: kg, per_year: 0, reason: "not modelled", source: "D-009"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 25 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products, as the other refining entries
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU refinery coker, not a site; yields from a US pilot-plant correlation, utilities compared with the REF BREF"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6), new Tier 2 concept entry, unreviewed"

@@ -1,0 +1,224 @@
+# Instrument list, in the format shared with Plant as Code. Schema: `cheme schema instruments`.
+# Concept stage, before any P&ID (DESIGN.md D-011): the control, monitoring and protective functions
+# that the flowsheet's operating point, its splits, the drum cycle and the hazards noted in DESIGN.md
+# ask for, numbered in the series of their equipment. Not a complete list: local gauges, relief
+# devices, machine vendor instruments and the gas plant's inner columns follow with the P&IDs. No
+# sheet is named because none exists.
+# "TRIP candidate" is a proposal for the HAZOP, not an accepted safeguard: no limit, voting or SIL is
+# set, and control/cause-effect.yaml stays empty. Values are the flowsheet's operating points
+# (process/flowsheet.yaml, year averages), not settings. Line numbers: piping/line-list.yaml.
+schema: pac/instrument-list/0.1
+instruments:
+  # ---- Feed and fired heater (P-101, E-101, F-101)
+  - id: in_fic_101
+    tag: FIC-101
+    service: 'Vacuum residue feed flow (VR-102)'
+    note: '125 t/h (S1, D-002); one controller per coil pass once the passes are fixed.'
+  - id: in_ti_102
+    tag: TI-102
+    service: 'Residue temperature behind the preheat E-101 (VR-103)'
+    note: '563 K (S3); shows the preheat from the gas oil pumparounds (Q1).'
+  - id: in_fic_103
+    tag: FIC-103
+    service: 'Velocity steam to the heater coil (MS-104)'
+    note: '10 kg/t of feed (S4, D-006); rises when the feed falls, to keep the coil velocity.'
+  - id: in_tic_104
+    tag: TIC-104
+    service: 'Heater outlet temperature (CE-105)'
+    note: '769 K, 925 degF (S5, D-004): the severity of the coking; sets the fuel through PIC-105.'
+  - id: in_pic_105
+    tag: PIC-105
+    service: 'Fuel gas pressure at the burners (FG-128)'
+    note: 'Inner loop of TIC-104.'
+  - id: in_fi_106
+    tag: FI-106
+    service: 'Fuel gas flow to F-101 (FG-128)'
+    note: '2.9 t/h (S28, D-007).'
+  - id: in_aic_107
+    tag: AIC-107
+    service: 'Oxygen in the flue gas of F-101'
+    note: '2.5 mol% wet (S30); the flowsheet''s spec `air` (D-007).'
+  - id: in_ti_108
+    tag: TI-108
+    service: 'Flue gas temperature to the stack'
+    note: '473 K (S30, D-007).'
+  - id: in_ti_109
+    tag: TI-109
+    service: 'Tube skin temperatures of the coil of F-101'
+    note: 'Rise as coke builds up in the coil; tell when to decoke it.'
+  - id: in_pdi_110
+    tag: PDI-110
+    service: 'Pressure drop over the coil of F-101 (VR-103 to CE-105)'
+    note: '3200 to 450 kPa(a) in the flowsheet (S3, S5); rises with coking of the coil.'
+  - id: in_fz_111
+    tag: FZ-111
+    service: 'Residue flow to the coil low'
+    note: 'TRIP candidate: stops the fuel to F-101; coil coking and tube rupture.'
+  - id: in_pz_112
+    tag: PZ-112
+    service: 'Fuel gas pressure low or high'
+    note: 'TRIP candidate: isolates the fuel to F-101.'
+  - id: in_bz_113
+    tag: BZ-113
+    service: 'Burner flame failure of F-101'
+    note: 'TRIP candidate: isolates the fuel to F-101.'
+  # ---- Coke drums (R-101A/B); every function once per drum, A and B
+  - id: in_ti_121
+    tag: TI-121
+    service: 'Drum overhead temperature, one per drum'
+    note: '714 K in the filling drum (S6, D-006); also shows the end of the warm-up.'
+  - id: in_pi_122
+    tag: PI-122
+    service: 'Drum overhead pressure, one per drum'
+    note: '274 kPa(a), 25 psig (S6, D-004); floats on the fractionator pressure held by PIC-206.'
+  - id: in_li_123
+    tag: LI-123
+    service: 'Coke and foam level, at several heights, one set per drum'
+    note: 'ALARM: end of the fill, and foam that could be carried into C-201 through CV-108.'
+  - id: in_fic_124
+    tag: FIC-124
+    service: 'Steam-out steam to the full drum (MS-107)'
+    note: 'Batch step, about 56 t/h over 1.5 h as D-006 assumes it; 4.7 t/h is the year average (S7).'
+  - id: in_fic_125
+    tag: FIC-125
+    service: 'Quench water to the full drum'
+    note: 'Batch step of 5 h; the ramp limits the steam raised (BD-112) and the stress in the drum shell.'
+  - id: in_ti_126
+    tag: TI-126
+    service: 'Drum shell temperatures, one set per drum'
+    note: 'Thermal cycle of the shell in quench and warm-up; hot spots left before unheading.'
+  - id: in_zi_127
+    tag: ZI-127
+    service: 'Position of the switch valve and of the overhead, steam, quench and drain valves of each drum'
+    note: 'Input of the cycle sequence KS-128 and of ZZ-129.'
+  - id: in_ks_128
+    tag: KS-128
+    service: 'Drum cycle sequence'
+    note: '18 h fill, 36 h per drum: steam-out, quench, vent and drain, unhead, cut, rehead and test, warm-up (D-006). Not written yet (control/sequences.yaml).'
+  - id: in_zz_129
+    tag: ZZ-129
+    service: 'Drum not isolated: unheading or switch valve movement refused'
+    note: 'TRIP candidate (permissive): a drum in service must never be opened, nor the feed sent to an open one; the main hazard of the unit.'
+  - id: in_pz_130
+    tag: PZ-130
+    service: 'Pressure left in the drum before unheading'
+    note: 'TRIP candidate (permissive): refuses the unheading; independent of PI-122.'
+  # ---- Decoking and blowdown (X-102, P-301, E-301); number series 300
+  - id: in_lic_301
+    tag: LIC-301
+    service: 'Water level in the cutting water tank of X-102'
+    note: 'Sets the make-up (PW-110), 9.0 t/h as the year average (S10).'
+  - id: in_fi_302
+    tag: FI-302
+    service: 'Cutting water flow of P-301 (JW-135)'
+    note: '250 m3/h ASSUMED, 2.5 h of each 18 h (D-006).'
+  - id: in_pi_303
+    tag: PI-303
+    service: 'Discharge pressure of P-301 (JW-135)'
+    note: '27.6 MPa (D-006).'
+  - id: in_zz_304
+    tag: ZZ-304
+    service: 'Cutting tool outside the drum'
+    note: 'TRIP candidate: stops P-301 or keeps it from starting; an uncovered jet injures people.'
+  - id: in_tic_305
+    tag: TIC-305
+    service: 'Blowdown condensate temperature behind E-301 (BD-114)'
+    note: '323 K (S14); by the fans of E-301.'
+  - id: in_pi_306
+    tag: PI-306
+    service: 'Pressure of the blowdown system (BD-112)'
+    note: '200 kPa(a) (S12); back pressure on the drum in quench.'
+  - id: in_lic_307
+    tag: LIC-307
+    service: 'Level in the settling drum of E-301'
+    note: 'Sets the blowdown condensate to the sour water stripper (BD-114).'
+  # ---- Main fractionator and rundown (C-201, E-201, V-201, P-201, P-202, E-202, E-203)
+  - id: in_tic_201
+    tag: TIC-201
+    service: 'Fractionator top temperature (OV-116)'
+    note: '403 K (S16, D-008); by the top pumparound (Q9). Sets the cut between naphtha and light gas oil.'
+  - id: in_tic_202
+    tag: TIC-202
+    service: 'LCGO draw temperature (LG-122)'
+    note: '493 K (S22, D-008).'
+  - id: in_tic_203
+    tag: TIC-203
+    service: 'HCGO draw temperature (HG-124)'
+    note: '623 K (S24, D-008); by the gas oil pumparound duty (Q1, Q7, Q8).'
+  - id: in_fic_204
+    tag: FIC-204
+    service: 'Stripping steam to the LCGO side stripper (MS-115)'
+    note: '950 kg/h (S15, D-006).'
+  - id: in_lic_205
+    tag: LIC-205
+    service: 'Fractionator bottom level'
+    note: 'The flowsheet has no bottoms product (once-through, D-004); where the liquid goes in operation is open.'
+  - id: in_pic_206
+    tag: PIC-206
+    service: 'Pressure of the overhead receiver V-201'
+    note: '200 kPa(a) (S18, D-008); by the capacity of K-201. Sets the pressure of fractionator and drums.'
+  - id: in_tic_207
+    tag: TIC-207
+    service: 'Overhead temperature behind E-201 (OV-117)'
+    note: '313 K (S17); by the fans of E-201.'
+  - id: in_lic_208
+    tag: LIC-208
+    service: 'Naphtha level in V-201'
+    note: 'Sets the unstabilised naphtha to the gas plant (NA-120).'
+  - id: in_ldic_209
+    tag: LDIC-209
+    service: 'Interface level of naphtha and sour water in V-201'
+    note: 'Sets the sour water (SW-121); swings with the steam-out.'
+  - id: in_lic_210
+    tag: LIC-210
+    service: 'Level in the LCGO side stripper'
+    note: 'Sets the LCGO rundown behind P-201 (LG-123).'
+  - id: in_fic_211
+    tag: FIC-211
+    service: 'HCGO rundown behind P-202 (HG-125)'
+    note: '38.5 t/h (S25).'
+  - id: in_tic_212
+    tag: TIC-212
+    service: 'LCGO rundown temperature behind E-202 (LG-123)'
+    note: '323 K (S23, D-008).'
+  - id: in_tic_213
+    tag: TIC-213
+    service: 'HCGO rundown temperature behind E-203 (HG-125)'
+    note: '353 K (S25, D-008).'
+  # ---- Wet gas compressor and gas plant (K-201, C-301)
+  - id: in_fic_221
+    tag: FIC-221
+    service: 'Anti-surge flow of K-201 (WG-118)'
+    note: '12.0 t/h in the flowsheet (S18); the gas falls at every drum switch. With the vendor.'
+  - id: in_tic_222
+    tag: TIC-222
+    service: 'Gas temperature behind the aftercooler of K-201 (WG-119)'
+    note: '313 K (S19, D-007).'
+  - id: in_lz_223
+    tag: LZ-223
+    service: 'Liquid level high ahead of K-201 (V-201)'
+    note: 'TRIP candidate: stops K-201; liquid in the suction. Independent of LIC-208.'
+  - id: in_pic_311
+    tag: PIC-311
+    service: 'Gas plant pressure at the coker gas outlet (CG-126)'
+    note: '1300 kPa(a) (S26).'
+  - id: in_tic_312
+    tag: TIC-312
+    service: 'Debutaniser bottom temperature'
+    note: 'By the reboiler heat of the pumparound (Q7); keeps C4 out of the naphtha (D-008).'
+  - id: in_lic_313
+    tag: LIC-313
+    service: 'Debutaniser bottom level'
+    note: 'Sets the stabilised naphtha (NA-127).'
+  - id: in_ai_314
+    tag: AI-314
+    service: 'C5 and heavier, and H2S, in the coker gas (CG-126)'
+    note: 'Sharp split and 4.4 mol% H2S in the flowsheet (S26, D-008).'
+  - id: in_fi_315
+    tag: FI-315
+    service: 'Coker gas flow to amine treating (CG-126)'
+    note: '11.2 t/h (S26).'
+  - id: in_az_316
+    tag: AZ-316
+    service: 'H2S and flammable gas around the compressor, gas plant, receiver and drums'
+    note: 'Gas detection, ALARM; numbers and places with the layout.'

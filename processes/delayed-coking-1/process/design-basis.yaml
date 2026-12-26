@@ -1,0 +1,67 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Delayed coking of vacuum residue, a Tier 2 concept entry. Values marked ASSUMED are engineering
+# choices of this concept study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+provenance: specified  # the study's requirements; a value marked otherwise says so
+capacity:
+  basis: fresh vacuum residue fed to the unit (the LCI's functional unit is 1 kg of dry green coke)
+  product: {value: 757, unit: t/d}                 # green coke, dry, 31.5 t/h from the balance (S11)
+  product_kg_per_h: 31532
+  feed: {value: 125.0, unit: t/h, provenance: assumed}                   # 1.0 Mt/a in 8000 h, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Vacuum residue
+    terminal: VR
+    source_of_values: "Johan Sverdrup crude, residue above 565 degC: 1.84 wt-% S, 0.58 wt-% N, Conradson carbon 19.0 wt-%, C7 asphaltenes 9.8 wt-%, 1033 kg/m3, Ni 19 and V 59 mg/kg (TotalEnergies assay, SRC-6); the four surrogate lumps of refinery-distillation-1's vacuum residue (D-003); metals not carried"
+    composition_wt: {"paraffin and naphthene lump (n-tetratetracontane)": {value: 59.44, unit: "%", provenance: assumed}, "polyaromatic lump (benzo[ghi]perylene)": {value: 12.68, unit: "%", provenance: assumed}, "sulfur lump (dinaphthothiophene)": {value: 16.32, unit: "%", provenance: assumed}, "nitrogen lump (dibenz[a,h]acridine)": {value: 11.57, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 453.15, unit: K, provenance: assumed}}   # ASSUMED
+  - name: Steam (coil velocity steam, drum steam-out, LCGO stripping)
+    terminal: STM
+    source_of_values: "10 + 37.4 + 7.6 kg/t of feed, 55 kg/t in all, the midpoint of the REF BREF's 50 to 60 kg/t (SRC-1 Table 3.44); the split ASSUMED (D-006)"
+  - name: Quench and cutting water make-up
+    terminal: WATER
+    source_of_values: "water evaporated by the hot coke plus water left in the drained coke, scripts/balance.py (D-006)"
+  - name: Heater fuel
+    terminal: FUEL
+    source_of_values: "natural gas taken as methane, flow from the heater's energy balance (D-007)"
+  - name: Combustion air
+    terminal: AIR
+    source_of_values: "ambient, flow solved for 2.5 mol-% O2 in the wet flue gas (D-007)"
+products:
+  - name: Green petroleum coke
+    terminal: COKE
+    purity: "dry mass, 252.3 kg/t of feed; 3.9 wt-% H, 2.2 wt-% S, 1.7 wt-% N by the balance (D-004, D-005); sold or burnt with about 10 wt-% water; grade (sponge, shot) and metals not modelled"
+  - name: Coker gas
+    terminal: GAS
+    use: "H2, C1 to C4 and the H2S, 89.5 kg/t of feed, to the refinery's amine unit and fuel gas header"
+  - name: Coker naphtha
+    terminal: NAPH
+    use: "162.9 kg/t of feed, 0.56 wt-% S, olefinic, to hydrotreating"
+  - name: Light coker gas oil
+    terminal: LCGO
+    use: "187.0 kg/t of feed, 1.3 wt-% S, to hydrotreating"
+  - name: Heavy coker gas oil
+    terminal: HCGO
+    use: "308.3 kg/t of feed, 1.3 wt-% S, to hydrotreating, hydrocracking or catalytic cracking"
+  - name: Exported steam
+    terminal: STX
+    use: "MP steam at 1000 kPa(a) and 250 degC from the gas oil pumparounds, 53 kWh (77 kg) per t of feed (D-007)"
+  - name: Sour water
+    terminal: SW
+    use: "condensed process and quench steam to the sour water stripper, 99 kg/t of feed (D-006, D-008)"
+utilities:
+  - {name: Electric power, use: "wet gas compressor K-201, decoking pump P-301 (year average), charge pump, fans and pumps (electric drives ASSUMED, D-007)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K}, return_temperature: {value: 315.15, unit: K}, use: "gas oil coolers, wet gas compressor coolers, gas plant", note: "17 K rise, the REF BREF's basis"}
+  - {name: Air cooling, use: "fractionator overhead condenser, top pumparound, blowdown condenser"}
+  - {name: Boiler feed water, use: "to the pumparound steam generator (counted in the exported steam's enthalpy, not as an input)"}
+site:
+  location: ASSUMED generic EU refinery, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 298.15, unit: K}
+assumptions:
+  - "Every flow and duty is the year average of the coke drum cycle: 18 h fill, two drums; peak loads of quench, blowdown and cutting are not shown (D-006)."
+  - "The residue and each product cut are defined surrogate lumps, because core takes no pseudocomponents in a flowsheet (D-003, D-004, L-1)."
+  - "Coking is one lumped conversion step at the yields of an open pilot-plant correlation with its own scale-up factors, once-through (D-004, L-2)."
+  - "Heater duty from measured enthalpies of pyrolysis and vaporisation of two other vacuum residues, not of this feed (D-007)."
+  - "Separations as sharp component splits; the receiver from an ideal flash (D-008)."

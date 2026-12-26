@@ -1,0 +1,93 @@
+# Process Atlas manifest of delayed-coking-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the ChemE-as-Code
+# files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: delayed-coking-1
+title: Delayed coking of vacuum residue
+summary: >-
+  Delayed coking of vacuum residue (19.0 wt-% carbon residue, 1.84 wt-% S), 1.0 Mt/a, once-through:
+  fired heater, coke drum pair as a year average, steam-out, quench and hydraulic decoking, main
+  fractionator and gas plant; green coke, coker gas, naphtha and gas oils. Concept stage: balance
+  solved by core on surrogate lumps with an open yield correlation, preliminary LCI.
+description: |
+  Vacuum residue is cracked thermally, without catalyst or hydrogen, into gas, distillates and solid
+  carbon: the delayed coking of the REF BREF (2015, section 2.7). The residue is preheated against
+  the main fractionator's pumparounds and heated with a little steam to 496 degC in a fired heater;
+  the cracking is "delayed" into a coke drum, where the vapours leave overhead and the coke fills the
+  drum. Drums work in pairs: while one fills for 18 h, the other is steamed out, quenched with water,
+  opened, cut out with high-pressure water jets, closed, tested and warmed. The vapours go to the
+  main fractionator (light and heavy coker gas oil side draws) and its overhead through the wet gas
+  compressor to an absorber and debutaniser, which make coker gas and stabilised naphtha.
+
+  Every stream is a year average of that cycle; DESIGN.md D-006 states the cycle and how it is
+  averaged. The residue is refinery-distillation-1's, on its four defined surrogate lumps, and each
+  product cut is a few surrogates, because core cannot carry pseudocomponents in a flowsheet. The
+  drums are one conversion step with one lumped reaction that reproduces the yields of the
+  University of Tulsa pilot-plant correlations with their commercial scale-up factors (Volk et al.
+  2002), balanced in C, H, S and N. The heater duty follows from a stated energy balance with
+  measured enthalpies of residue pyrolysis (a balance script, since core has no coke drum model).
+  Per tonne of residue: 252 kg of dry green coke, 90 kg of coker gas with the H2S, 163 kg of naphtha,
+  187 kg of light and 308 kg of heavy gas oil; 1163 MJ of fuel (64 kg of CO2), 16 kWh of
+  electricity, 55 kg of steam used and 77 kg of steam exported, 72 kg of make-up water. Fluid coking,
+  flexicoking, needle coke and calcining are not covered. See DESIGN.md for every assumption.
+families: [refining]
+keywords: [delayed coking, coker, vacuum residue, green petroleum coke, coker gas, coker naphtha, coker gas oil, coke drum, fired heater, hydraulic decoking, residue upgrading, thermal cracking]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fuels, materials]
+  unit_operations: [reaction, combustion, distillation, compression, absorption, heat-exchange]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The yields come from a pilot-plant
+# correlation, not from this feed (D-004).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD of a cyclic process as year averages, with closed mass, component and element
+    balances (cheme validate, cheme process streams). cheme process propagate solves the lumped
+    coking step, the heater's combustion with its air specification and the component separators.
+    scripts/balance.py gives the heater duty, the quench water and the other duties. Preliminary
+    gate-to-gate LCI with energy allocation between the five products and the exported steam. The
+    yields, the enthalpies of coking and the surrogate splits are transferred from other feeds. Not
+    reviewed. Needs cheme-as-code 1.17.
+chemistry:
+  inputs:
+    - {chemical: vacuum-residue, role: feedstock, inventory_key: "feed:VR", note: "Johan Sverdrup vacuum residue, 1.84 wt-% S, four surrogate lumps (DESIGN.md D-003); linked to refinery-distillation-1 in lca/mappings.yaml"}
+    - {chemical: steam, role: feedstock, inventory_key: "feed:STM", note: "steam by mass: coil velocity steam, drum steam-out, LCGO stripping, 55 kg/t of feed; it leaves in the sour water"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER", note: "make-up of the quench and cutting water circuit, 72 kg/t of feed"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:FUEL", note: "heater fuel, natural gas taken as methane, 23.3 kg/t of feed; linked to the shared natural-gas entry"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, 461 kg/t of feed, free"}
+  outputs:
+    - {chemical: petroleum-coke, role: main-product, note: "product:COKE: green petroleum coke, dry mass, 252.3 kg/t of feed; the functional unit. No inventory_key on purpose: with one, the build would offer this unit as the Atlas producer of petroleum coke and re-point titanium-dioxide-1 and silicon-carbide-1 from the shared petroleum-coke entry without a review of their coke grade (DESIGN.md D-009)"}
+    - {chemical: refinery-fuel-gas, role: co-product, note: "product:GAS: coker gas (H2, C1 to C4) with the H2S, 89.5 kg/t of feed, to the refinery's amine unit and fuel gas. No inventory_key on purpose: it leaves fcc-1 and catalytic-reforming-1 as the library's producers of this slug (DESIGN.md D-009)"}
+    - {chemical: coker-naphtha, role: co-product, inventory_key: "product:NAPH", note: "stabilised, untreated, 162.9 kg/t of feed"}
+    - {chemical: coker-light-gas-oil, role: co-product, inventory_key: "product:LCGO", note: "untreated, 187.0 kg/t of feed"}
+    - {chemical: coker-heavy-gas-oil, role: co-product, inventory_key: "product:HCGO", note: "untreated, 308.3 kg/t of feed"}
+    - {chemical: steam, role: co-product, note: "product:STX: MP steam raised by the gas oil pumparounds and exported, 53 kWh (77 kg) per t of feed, allocated by energy (D-009). No inventory_key on purpose: with one, the build would offer this unit as an Atlas producer of steam"}
+    - {chemical: water, role: emission, inventory_key: "product:MOIST", note: "water left in the drained coke, 28 kg/t of feed, evaporating in storage"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "heater fuel burnt, 63.8 kg/t of feed"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:SW", note: "sour water, 99 kg/t of feed"}
+  # emission:NOx, CO, SO2, PM, CH4 and N2O are estimates per t or GJ of fuel (lca/lca.yaml, D-009).
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "15.8 kWh/t of feed: wet gas compressor, decoking pump, charge pump, fans and pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "heat rejected, 90 kWh/t of feed"}
+basis:
+  capacity: "125 t/h of vacuum residue (1.0 Mt/a in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, sections 2.7, 3.7 (Table 3.44) and 4.7", doi: 10.2791/010758}
+  - {title: "Volk, M., Wisecarver, K. et al. (2002) Fundamentals of Delayed Coking, Joint Industry Project, final report to the US Department of Energy, University of Tulsa (OSTI 807578), Table 30 and pp. 116 to 123", url: "https://www.osti.gov/biblio/807578"}
+  - {title: "Jechura, J. (2019) Delayed Coking, CBEN 409 Petroleum Refining Processes course notes, Colorado School of Mines, slides 14, 15, 21, 24, 28 and 30; © Jechura, no open licence; facts only", url: "https://people.mines.edu/jjechura/wp-content/uploads/sites/120/2019/02/CBEN409_06_Coking.pdf"}
+  - {title: "Chen, K., Wang, Z., Liu, H., Guo, A. (2012) Study on thermal performance of heavy oils by using differential scanning calorimetry. Fuel Processing Technology 99, 82-89 (abstract only read)", doi: 10.1016/j.fuproc.2012.02.004}
+  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary: Tables 4, 5 and 8", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
+  - {title: "TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021, sheet July 2021): properties of the residue above 565 degC; manufacturer literature", url: "https://trading.totalenergies.com/wp-content/uploads/2025/11/JOHAN-SVERDRUP.pdf"}
+  - {title: "US EPA, AP-42 Compilation of Air Pollutant Emission Factors, section 1.4 Natural Gas Combustion, Tables 1.4-1 and 1.4-2", url: "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 1 (Table 1.2) and ch. 2 (Table 2.2)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): critical constants, vapour pressures, heats of vaporisation, heat capacities and formation enthalpies of the surrogate components, IAPWS-IF97 steam; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/delayed-coking-1, access: public}

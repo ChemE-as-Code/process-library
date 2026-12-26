@@ -183,7 +183,8 @@ as lumps by class and carbon number), and fcc-1 the liquefied petroleum gas and 
 entries (its flowsheet carries them as surrogate components, the C3/C4 cut with its sourced split). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
 `fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `unconverted-oil`) carry the IPCC category NCV their dataset allocates by, in the
-same form; `hydrocracked-products`, the unsplit products of hydrocracking-1's Tier 1 dataset, keeps its
+same form, as do the coker liquids of delayed-coking-1 (`coker-naphtha`, `coker-light-gas-oil`,
+`coker-heavy-gas-oil`); `hydrocracked-products`, the unsplit products of hydrocracking-1's Tier 1 dataset, keeps its
 entry, though the Tier 2 flowsheet splits them into `diesel`, `kerosene`, `naphtha` and
 `liquefied-petroleum-gas`. A typical composition is added, with its source, with the
 first process that needs one. A mixture entry may go in
