@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 250 public process folders: 250 engineering projects (a `plant.yaml` with a process
+The table lists 254 public process folders: 254 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -55,6 +55,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`acrylic-acid-1`](processes/acrylic-acid-1/) | Acrylic acid by two-stage propylene oxidation with air and steam, water quench absorption, azeotropic dehydration with toluene and vacuum distillation with inhibitors, HP steam export (100 kt/a, continuous) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`acrylonitrile-1`](processes/acrylonitrile-1/) | Acrylonitrile by SOHIO propylene ammoxidation in a fluidised bed (120 kt/a, HCN and acetonitrile co-products) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`activated-alumina-1`](processes/activated-alumina-1/) | Activated alumina balls by flash dehydration of Bayer hydroxide (20 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet) |
+| [`activated-carbon-1`](processes/activated-carbon-1/) | Granular activated carbon by steam activation of coal char | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`adipic-acid-1`](processes/adipic-acid-1/) | Adipic acid by nitric acid oxidation of cyclohexanone-1's cyclohexanone over Cu/V with NOx absorption, catalytic N2O decomposition, crystallisation and recrystallisation; the feed of polyamide-66-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`adiponitrile-1`](processes/adiponitrile-1/) | Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte), nitrogen-diluted anode gas, decantation and distillation; the feed of hexamethylenediamine-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`allyl-chloride-1`](processes/allyl-chloride-1/) | Allyl chloride by high-temperature chlorination of propylene with HCl recovery (one reactor train, 18 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
