@@ -329,7 +329,12 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 218 | `phosphorus-pentasulfide` | Phosphorus pentasulfide (P4S10) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | phosphorus-pentasulfide-1 (T2) |
 | 219 | `peracetic-acid` | Peracetic acid (15 % equilibrium solution) | oxygenates | n/a, to be sourced | low | - | - | 2 | peracetic-acid-1 (T2) |
 | 220 | `phthalonitrile` | Phthalonitrile (o-xylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | phthalonitrile-1 (T2) |
-| 221 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
+| 221 | `paraformaldehyde` | Paraformaldehyde flakes | oxygenates | n/a, to be sourced | low | - | - | 2 | paraformaldehyde-1 (T2) |
+| 222 | `toluene-disproportionation` | Toluene disproportionation to benzene and mixed xylenes | aromatics | n/a, to be sourced | low | - | p-xylene | 2 | toluene-disproportionation-1 (T2) |
+| 223 | `1-butene` | 1-Butene for polyethylene | olefins | n/a, to be sourced | low | - | polyethylene | 2 | 1-butene-1 (T2) |
+| 224 | `chlorine-from-hcl` | Chlorine from by-product hydrogen chloride (catalytic oxidation) | chlor-alkali | n/a, to be sourced | low | catalytic-oxidation, hydrochloric-acid-electrolysis | mdi-tdi | 2 | chlorine-from-hcl-1 (T2) |
+| 225 | `benzoic-acid` | Benzoic acid | aromatics | n/a, to be sourced | n/a | - | benzoyl-chloride | 2 | benzoic-acid-1 (T2) |
+| 226 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

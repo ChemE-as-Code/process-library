@@ -1,0 +1,46 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen the foreground material and utility requirements of benzene and mixed xylene production by disproportionation.
+functional_unit: {product: BEN, amount: 1, unit: kg, source: "Liquid benzene at battery limit, S8"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: Fixed-bed toluene disproportionation over mordenite with hydrogen recycle and four columns
+rights: CC-BY-4.0 (LICENSE-DATA)
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [BEN, XYL]
+  source: "DESIGN.md D-004, joint production of liquid chemicals"
+  deviation: "Comparable regional prices unavailable for the WBCSD test. Assume a price ratio below five provisionally (D-004)."
+flows:
+  - {key: "feed:TOLF", missing: "Connect to reformate toluene, btx-1", source: "S1, D-002"}
+  - {key: "feed:H2F", missing: "Connect to PSA gas, hydrogen-1", source: "S2, D-002"}
+  - {key: "feed:MPS", missing: "Connect to MP steam heat", source: "Q1-Q4, D-008"}
+  - {key: "feed:FUEL", missing: "Connect to heat delivered by gas firing", source: "Q5, D-008"}
+  - {key: "feed:POWER", missing: "Connect to grid electricity", source: "P1, D-008"}
+  - {key: "product:CW", missing: "Connect to cooling water service", source: "Q6-Q10, D-008"}
+  - key: product:C9
+    treatment: {kind: waste, route: Site fuel system with energy recovery, hazardous: true}
+    missing: "Site combustion with heat recovery"
+    source: "S12, D-004"
+  - key: product:PUR
+    treatment: {kind: waste, route: Site fuel system with energy recovery, hazardous: true}
+    missing: "Site combustion with heat recovery"
+    source: "S6, D-004"
+emission_exclusions:
+  - {id: fugitive-voc, method: equipment-leaks, reason: "Equipment counts for benzene and other VOC losses unavailable at concept."}
+  - {id: flare, method: flare, reason: "No relief or startup scenario quantified yet."}
+cutoff:
+  - {id: catalyst, title: Mordenite replacement, unit: kg, per_year: 0, reason: "Charge and lifetime unknown, zero denotes missing estimate", source: DESIGN.md D-004}
+operation: {hours_per_year: 8000, life_years: 25, source: "ASSUMED design basis D-002"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic EU aromatics site}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: ChemE-as-Code concept study for issue 1906
