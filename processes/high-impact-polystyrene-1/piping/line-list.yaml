@@ -1,0 +1,165 @@
+# Line list. Schema: `cheme schema lines`.
+# Concept stage: one line per material stream of the PFD that runs in a pipe between two items or to
+# the battery limit, before any P&ID (DESIGN.md D-013). The line number is <fluid code>-<100 +
+# stream number>; the stream id opens the note. No line: S3 (bales), S6 (antioxidant, dosed as a
+# solid), S10 (inside E-101 and V-101) and S19 (scrap, in containers). DN: first-pass size from an
+# ASSUMED velocity, calculated and compared with this list by scripts/line_sizes.py; the DN of the
+# polymer lines is indicative only, because no viscosity is known (L-2). A line without a DN carries
+# air that the flowsheet does not model. Not listed: hot oil, heat-transfer oil, cooling water,
+# nitrogen, the pelletiser's water loop, relief, vent and drain lines, and the pumps the equipment
+# list does not hold; pressure classes, materials, insulation and tracing (basic engineering).
+# Fluid codes: SM styrene, RM recovered monomer, RC rubber chips, MO mineral oil, PS polymer
+# solution, PM polymer melt, MV monomer vapour, VG vent gas, PW process water, WW waste water,
+# PP pellets.
+schema: pac/line-list/0.2
+lines:
+  - id: ln_sm_101
+    LineNumber: SM-101
+    NominalDiameterRepresentation: DN50
+    from: eq_t101
+    to: eq_d101
+    service: Styrene
+    note: 'S1 fresh styrene, continuous average; the batch charge to one dissolver at a time is faster'
+  - id: ln_rm_102
+    LineNumber: RM-102
+    NominalDiameterRepresentation: DN40
+    from: eq_t201
+    to: eq_d101
+    service: Recovered styrene and ethylbenzene
+    note: 'S2 recycle to the dissolvers, continuous average'
+  - id: ln_rc_104
+    LineNumber: RC-104
+    from: eq_x101
+    to: eq_d101
+    service: Rubber chips in air
+    note: 'S4 pneumatic conveying, 527 kg/h of chips; the conveying air is not modelled, so no DN'
+  - id: ln_mo_105
+    LineNumber: MO-105
+    NominalDiameterRepresentation: DN25
+    from: battery_limit
+    to: eq_d101
+    service: White mineral oil
+    note: 'S5 mineral oil, continuous average; charged per batch'
+    x-cheme: {from: B/L}
+  - id: ln_ps_107
+    LineNumber: PS-107
+    NominalDiameterRepresentation: DN125
+    from: eq_d101
+    to: eq_r101
+    service: Rubber solution in styrene
+    note: 'S7 reactor feed from the feed tank, 308 K'
+  - id: ln_ps_108
+    LineNumber: PS-108
+    NominalDiameterRepresentation: DN150
+    from: eq_r101
+    to: eq_r102
+    service: Prepolymer solution
+    note: 'S8 to the first tower, 400 K, 34 wt% polymer and rubber; the lines between the towers are inside R-102'
+  - id: ln_ps_109
+    LineNumber: PS-109
+    NominalDiameterRepresentation: DN200
+    from: eq_r102
+    to: eq_e101
+    service: Polymer solution
+    note: 'S9 to the devolatiliser preheater, 433 K, 71 wt% polymer and rubber'
+  - id: ln_mv_111
+    LineNumber: MV-111
+    NominalDiameterRepresentation: DN500
+    from: eq_v101
+    to: ln_mv_121
+    service: Styrene and ethylbenzene vapour
+    note: 'S11 first-stage vapour to the condenser inlet, 503 K and 4 kPa(a)'
+  - id: ln_pm_112
+    LineNumber: PM-112
+    NominalDiameterRepresentation: DN250
+    from: eq_v101
+    to: eq_v102
+    service: Polymer melt
+    note: 'S12 melt to the second stage, 503 K; whether it needs a transfer pump is open'
+  - id: ln_mv_113
+    LineNumber: MV-113
+    NominalDiameterRepresentation: DN200
+    from: eq_v102
+    to: eq_k101
+    service: Styrene and ethylbenzene vapour
+    note: 'S13 second-stage vapour, 503 K and 1 kPa(a)'
+  - id: ln_mv_114
+    LineNumber: MV-114
+    NominalDiameterRepresentation: DN100
+    from: eq_k101
+    to: ln_mv_121
+    service: Styrene and ethylbenzene vapour
+    note: 'S14 boosted second-stage vapour, 4 kPa(a), into the condenser inlet'
+  - id: ln_pm_115
+    LineNumber: PM-115
+    NominalDiameterRepresentation: DN250
+    from: eq_v102
+    to: eq_p201
+    service: High-impact polystyrene melt
+    note: 'S15 gear pump suction from 1 kPa(a), 503 K: short and vertical'
+  - id: ln_pm_116
+    LineNumber: PM-116
+    NominalDiameterRepresentation: DN200
+    from: eq_p201
+    to: eq_x301
+    service: High-impact polystyrene melt
+    note: 'S16 to the die plate, 503 K and about 15 MPa'
+  - id: ln_pw_117
+    LineNumber: PW-117
+    NominalDiameterRepresentation: DN40
+    from: battery_limit
+    to: eq_x301
+    service: Process water
+    note: 'S17 make-up to the water loop'
+    x-cheme: {from: B/L}
+  - id: ln_pp_118
+    LineNumber: PP-118
+    from: eq_x301
+    to: battery_limit
+    service: High-impact polystyrene pellets in air
+    note: 'S18 pneumatic conveying to the silos, 7.5 t/h of pellets; the conveying air is not modelled, so no DN'
+    x-cheme: {to: B/L}
+  - id: ln_ww_120
+    LineNumber: WW-120
+    NominalDiameterRepresentation: DN50
+    from: eq_x301
+    to: battery_limit
+    service: Pelletiser water purge
+    note: 'S20 to wastewater treatment, by gravity'
+    x-cheme: {to: B/L}
+  - id: ln_mv_121
+    LineNumber: MV-121
+    NominalDiameterRepresentation: DN600
+    from: ln_mv_111
+    to: eq_e103
+    service: Styrene and ethylbenzene vapour
+    note: 'S21 condenser inlet, both stages, 503 K and 4 kPa(a)'
+  - id: ln_rm_122
+    LineNumber: RM-122
+    NominalDiameterRepresentation: DN50
+    from: eq_e103
+    to: eq_v103
+    service: Condensed styrene and ethylbenzene
+    note: 'S22 by gravity, sized on the condensate; the leak air beside it is not modelled'
+  - id: ln_vg_123
+    LineNumber: VG-123
+    from: eq_v103
+    to: battery_limit
+    service: Vacuum vent
+    note: 'S23 through the vacuum pumps (K-101) to the thermal oxidiser, 0.6 kg/h of volatiles; the leak air sets the size and is not modelled, so no DN'
+    x-cheme: {to: B/L}
+  - id: ln_rm_124
+    LineNumber: RM-124
+    NominalDiameterRepresentation: DN40
+    from: eq_v103
+    to: eq_t201
+    service: Recovered styrene and ethylbenzene
+    note: 'S24 condensate to the recycle tank, 313 K; its pump is not in the equipment list yet'
+  - id: ln_rm_125
+    LineNumber: RM-125
+    NominalDiameterRepresentation: DN25
+    from: eq_t201
+    to: battery_limit
+    service: Recycle purge
+    note: 'S25 36 kg/h of styrene and ethylbenzene to the thermal oxidiser or fuel'
+    x-cheme: {to: B/L}

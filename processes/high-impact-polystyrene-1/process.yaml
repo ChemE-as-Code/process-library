@@ -1,0 +1,91 @@
+# Process Atlas manifest of high-impact-polystyrene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: high-impact-polystyrene-1
+title: High-impact polystyrene by continuous bulk polymerisation of styrene with dissolved polybutadiene (60 kt/a)
+summary: >-
+  Polybutadiene rubber ground, dissolved in styrene and polymerised by heat in a stirred
+  prepolymeriser and three plug-flow towers to 76 % conversion, devolatilised at 503 K in two
+  vacuum stages with monomer recycle, pelletised under water. Concept stage, 0.915 kg of styrene
+  and 0.070 kg of rubber per kg of pellets, preliminary gate-to-gate LCI.
+description: |
+  Bales of polybutadiene (from polybutadiene-1) are ground to chips and dissolved at about 308 K
+  in fresh styrene (styrene-1) and recovered monomer with white mineral oil and an antioxidant.
+  The solution, 5.1 wt% rubber and 7 wt% ethylbenzene, is polymerised by heat in a high-shear
+  stirred prepolymeriser at 400 K to 34 % conversion, where phase inversion sets the rubber
+  particles, and in three plug-flow towers up to 433 K to 76 % overall. The solution (71 wt%
+  polymer and rubber) is heated to 503 K on hot oil and devolatilised at 4 and then 1 kPa(a); the
+  vapours are condensed and recycled, 1.25 % purged to the thermal oxidiser; the melt, with about
+  570 ppm of volatiles, is pelletised under water, dried and conveyed to the silos.
+
+  cheme-as-code's propagation solves the flowsheet with five design specifications (60 kt/a of
+  pellets; 7 wt% rubber, 2 wt% oil and 0.3 wt% antioxidant in them; 7 wt% ethylbenzene in the
+  reactor feed) and the recycle tear; scripts/hips_balance.py re-solves the balance and gives the
+  duties core's separators and coolers do not. Grafting, gel content, particle size and phase
+  inversion are not modelled, and no product property is claimed. The bulk-suspension variant and
+  styrene-butadiene block copolymers are not covered. See DESIGN.md for every assumption.
+families: [polymers]
+keywords: [high-impact polystyrene, HIPS, impact polystyrene, rubber-modified polystyrene, polystyrene, polybutadiene, styrene, bulk polymerisation, mass polymerisation, prepolymerisation, phase inversion, rubber dissolving, devolatilisation, monomer recycle, underwater pelletising, plastics]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [grinding, dissolution, reaction, polymerisation, devolatilisation, condensation, pelletising]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The balance is closed, but the
+# conversions, the recoveries and the powers are assumed.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate; C, H, O and the
+    mass close within 0.001 %). cheme process propagate solves the feeds and the purge fraction
+    (0.0125) from five design specifications, the recycle at the tear S2 and the reactors' duties
+    (R-101 225 kW, R-102 638 kW to cooling); scripts/hips_balance.py re-solves the mass balance
+    independently and gives the rubber solution's temperature and the duties of the devolatiliser
+    heater (589 kW, hot oil), the vapour condenser (567 kW) and the pelletiser's water loop
+    (664 kW). The conversions per pass (0.34 and 0.64), the recoveries, some heat capacities and
+    all electric powers are ASSUMED; no rate law, no grafting, gel, particle size or phase
+    inversion, no polymer-solvent phase equilibrium (core limits L-1 to L-3). Styrene 0.915 kg per
+    kg, at the POL BREF's 0.915 t/t; energy 0.54 GJ/t, below the BREF's 1.48 to 1.80 GJ/t for the
+    stated reason (D-012). Runaway screened by hand: adiabatic rises of 230 K (R-101's content)
+    and 83 K (R-102's outlet) (D-010). Preliminary gate-to-gate LCI, one product. Not reviewed.
+    Needs cheme-as-code 1.17.
+chemistry:
+  inputs:
+    - {chemical: styrene, role: feedstock, inventory_key: "feed:SM", note: "Styrene monomer from styrene-1 (99.85 wt%), 0.915 kg/kg pellets"}
+    - {chemical: polybutadiene, role: feedstock, inventory_key: "feed:RUB", note: "Polybutadiene rubber from polybutadiene-1, 0.0702 kg/kg pellets, counted as pure polybutadiene"}
+    - {chemical: white-mineral-oil, role: feedstock, inventory_key: "feed:OIL", note: "White mineral oil, the internal lubricant, 0.0201 kg/kg (the POL BREF's 0.02 t/t)"}
+    - {chemical: 2-6-di-tert-butyl-4-methylphenol, role: feedstock, inventory_key: "feed:AOX", note: "Phenolic antioxidant for the rubber, 3.0 g/kg, BHT as the stand-in (ASSUMED grade)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water make-up of the pelletiser's water loop, 0.519 kg/kg (the POL BREF's figure)"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for blanketing the dissolvers, tanks and silos, 0.010 kg/kg (the POL BREF's figure, ASSUMED for this plant)"}
+  outputs:
+    - {chemical: high-impact-polystyrene, role: main-product, inventory_key: "product:PELLETS", note: "High-impact polystyrene pellets with 7 wt% polybutadiene, 2 wt% mineral oil, 0.3 wt% antioxidant and about 570 ppm residual styrene and ethylbenzene, 7.5 t/h"}
+    - {chemical: high-impact-polystyrene, role: waste, inventory_key: "product:OFFSPEC", note: "Off-spec polymer, scrap and sweepings, 3.0 g/kg, to material recovery (cut-off)"}
+    - {chemical: styrene, role: waste, inventory_key: "product:PURGE", note: "Recycle purge, 4.7 g/kg (75 wt% styrene, 25 wt% ethylbenzene), to the site's thermal oxidiser or fuel"}
+    - {chemical: styrene, role: waste, inventory_key: "product:VENT", note: "Vacuum vent, 76 mg/kg of styrene and ethylbenzene with the leak air, to the thermal oxidiser"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Pelletiser water purge, 0.519 kg/kg, to wastewater treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.070 kWh/kg: rubber grinder, dissolver and reactor agitators, vacuum system, melt gear pump, pelletiser, dryer, conveying and packing (ASSUMED powers)"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOTOIL", note: "0.079 kWh/kg of heat from a natural-gas-fired hot-oil heater to the devolatiliser preheater and jackets, counted as heat absorbed"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.279 kWh/kg removed by cooling water: the reactors, the vapour condenser and the pelletiser's water loop"}
+basis:
+  capacity: "60 kt/a high-impact polystyrene pellets in 8000 h (7.5 t/h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU petrochemical site with a styrene supply, a thermal oxidiser and wastewater treatment (not chosen)
+references:
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), sections 4.1.2, 4.2.1 and 4.2.3 (HIPS process and technical parameters, Tables 4.6 and 4.7), 4.3.2 (Table 4.12) and 13.3 (BAT for polystyrene, Table 13.7)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
+  - {title: "Wang, J. C.; Stepanian, M. R. (Mobil Oil, priority 1980) US 4 451 612 A: Continuous process for the preparation of rubber modified polymers (Example 1: 8 parts of rubber per 100 with mineral oil, antioxidants and ethylbenzene; prepolymeriser at 260 F to 34 wt% solids; a tower second stage; devolatilisation under vacuum)", url: "https://patents.google.com/patent/US4451612A/en"}
+  - {title: "McCurdy, J. L.; Stein, N. (Standard Oil, priority 1968) US 3 945 976 A: Process for producing impact resistant polymer (feeds of 6.5 wt% polybutadiene, 3 to 4 wt% mineral oil and 0.4 wt% antioxidant dissolved at 95 F; three stirred plug-flow reactors; devolatilisation at 25 mm Hg)", url: "https://patents.google.com/patent/US3945976A/en"}
+  - {title: "ChemE-as-Code process library, processes/polystyrene-1 (general-purpose polystyrene by the same plant type; its DESIGN.md D-004 to D-009 for the diluent, purge, devolatilisation, heat supply and pelletising)", url: "https://github.com/ChemE-as-Code/process-library/tree/main/processes/polystyrene-1"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/high-impact-polystyrene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
