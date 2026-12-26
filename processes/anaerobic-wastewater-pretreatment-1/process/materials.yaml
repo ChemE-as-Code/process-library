@@ -1,0 +1,100 @@
+# Components and templates of anaerobic-wastewater-pretreatment-1. Schema cheme/process/v1
+# (`cheme schema process-materials`). molar_mass in kg/kmol from the IUPAC 2021 abridged standard
+# atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573), normal_boiling_point in K.
+#
+# The influent's COD is carried by LUMPED model components with a formula, so that mass, elements
+# and COD balance (DESIGN.md D-002). They are not molecular identities and carry no CAS number.
+# COD equivalents, kg O2 per kg (oxidation to CO2, H2O and NH3):
+#   SUB   1.0657
+#   XS    1.1841
+#   PROT  1.4144
+#   HAC   1.0657
+#   NAAC  0.7801
+#   BIO   1.4144
+#   CH4   3.9890
+#   H2S   1.8780
+# Bicarbonate is carried as NaHCO3 (the cation ASSUMED sodium); the bicarbonate paired with
+# ammonium is carried as NH3 and CO2; no ions and no pH are components (the pH is in
+# scripts/balance.py, D-005). Ideal-gas data as `cheme chemistry thermo` prints them (chemicals
+# 1.5.2, single values, library ADR 0037); they serve the boiler's duty only.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: H2O
+    name: "Water"
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - {id: SUB, name: "Soluble organics other than protein (as glucose; lumped model component)", formula: C6H12O6, molar_mass: 180.156}
+  - {id: XS, name: "Particulate organics (as anhydroglucose; lumped model component)", formula: C6H10O5, molar_mass: 162.141}
+  - {id: PROT, name: "Protein (as C5H7NO2; lumped model component)", formula: C5H7NO2, molar_mass: 113.116}
+  - {id: HAC, name: "Volatile fatty acids (as acetic acid)", formula: C2H4O2, cas: 64-19-7, molar_mass: 60.052}
+  - {id: NAAC, name: "Sodium acetate (volatile fatty acids neutralised by the caustic soda)", formula: NaC2H3O2, cas: 127-09-3, molar_mass: 82.034}
+  - {id: BIO, name: "Anaerobic biomass (as C5H7NO2)", formula: C5H7NO2, molar_mass: 113.116}
+  - {id: NH3, name: "Ammonia nitrogen (as NH3)", formula: H3N, cas: 7664-41-7, molar_mass: 17.031}
+  - {id: UREA, name: "Urea", formula: CH4N2O, cas: 57-13-6, molar_mass: 60.056}
+  - {id: H3PO4, name: "Phosphorus (as H3PO4)", formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994}
+  - {id: ALK, name: "Bicarbonate alkalinity (as NaHCO3)", formula: NaCHO3, cas: 144-55-8, molar_mass: 84.006}
+  - {id: NA2SO4, name: "Sulfate (as Na2SO4)", formula: Na2SO4, cas: 7757-82-6, molar_mass: 142.036}
+  - {id: NAOH, name: "Sodium hydroxide", formula: NaHO, cas: 1310-73-2, molar_mass: 39.997}
+  - id: CO2
+    name: "Carbon dioxide (free and paired with ammonium; biogenic, the urea's fossil)"
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    normal_boiling_point: 194.67
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: CH4
+    name: "Methane (biogenic)"
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: H2S
+    name: "Hydrogen sulfide (dissolved: with HS-)"
+    formula: H2S
+    cas: 7783-06-4
+    molar_mass: 34.076
+    normal_boiling_point: 212.85
+    ideal_gas: {dHf_298: -20600.0, S_298: 205.8, cp_R: [4.266, -0.003438, 1.319e-05, -1.331e-08, 4.88e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: O2
+    name: "Oxygen"
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: N2
+    name: "Nitrogen"
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: AR
+    name: "Argon"
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.95
+    normal_boiling_point: 87.3
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5, 0.0, 0.0, 0.0, 0.0], temperature_range: [50, 1000], provenance: given, source: "monatomic ideal gas: cp = 5/2 R; dHf_298 0 (element), S_298 CRC (chemicals 1.5.2)"}
+  - id: SO2
+    name: "Sulfur dioxide"
+    formula: SO2
+    cas: 7446-09-5
+    molar_mass: 64.058
+    normal_boiling_point: 263.13
+    ideal_gas: {dHf_298: -296800.0, S_298: 248.2, cp_R: [4.417, -0.002234, 2.344e-05, -3.271e-08, 1.393e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.)"}
+  - {id: FEOOH, name: "Iron(III) hydroxide of the desulfurisation bed (as FeOOH)", formula: FeHO2, molar_mass: 88.851}
+  - {id: FE2S3, name: "Iron(III) sulfide (spent bed)", formula: Fe2S3, molar_mass: 207.87}
+templates:
+  - {id: water, title: "Wastewater, reactor contents, effluent, sludge, reagents and spent bed", components: [H2O, SUB, XS, PROT, HAC, NAAC, BIO, NH3, UREA, H3PO4, ALK, NA2SO4, NAOH, CO2, CH4, H2S, O2, N2, AR, SO2, FEOOH, FE2S3]}
+  - {id: gas, title: "Biogas, air and flue gas", components: [H2O, SUB, XS, PROT, HAC, NAAC, BIO, NH3, UREA, H3PO4, ALK, NA2SO4, NAOH, CO2, CH4, H2S, O2, N2, AR, SO2, FEOOH, FE2S3]}
+# property_method is a placeholder: dilute water and an ideal gas near 1 bar; core has no anaerobic
+# digestion model and no carbonate speciation in the flowsheet (DESIGN.md L-1).
+property_method:
+  adapter: thermo
+  status: placeholder

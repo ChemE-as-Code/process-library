@@ -1,0 +1,20 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps, with
+# the volumes, duties and powers of scripts/balance.py (design case). Design conditions, materials
+# and spares are not set. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Influent pumps", note: "125 m3/h over 8 m, 4.5 kW (W1)."}
+  - {id: t_101, TagName: T-101, type: Tank, EquipmentDescription: "Equalisation and preacidification tank, covered and mixed", note: "750 m3, 6 h, 6 m liquid depth (D-003); mixers 3.75 kW (W2). Vented to odour control (outside the balance): hydrogen sulfide and volatile fatty acids."}
+  - {id: p_103, TagName: P-103, type: Pump, EquipmentDescription: "Caustic soda dosing pump on the pH control", note: "178 kg/h of 50 wt% caustic soda at the design alkalinity; none when the influent brings enough (D-005)."}
+  - {id: p_104, TagName: P-104, type: Pump, EquipmentDescription: "Nutrient dosing pump (urea solution)", note: "2.3 kg/h of urea, counted dry (D-005)."}
+  - {id: p_102, TagName: P-102, type: Pump, EquipmentDescription: "Reactor feed pumps", note: "125 m3/h over 14 m through the heater and the feed distributors, 7.9 kW (W3)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Feed heater, hot water to wastewater, 27.9 to 35 C", note: "1053 kW (Q1), with the wall losses and the evaporation (D-009). No recovery from the effluent (D-009)."}
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "UASB reactors, two in parallel, with feed distributors and three-phase separators", note: "2 x 750 m3, 7 m liquid depth, 107 m2 each; 10.7 kg COD/(m3 d), 12 h, 0.58 m/h (D-004). Closed, gas space at about 2 kPa(g), with relief and flame arresters."}
+  - {id: a_301, TagName: A-301, type: Vessel, EquipmentDescription: "Iron hydroxide desulfurisation bed", note: "0.8 kg/h of H2S, about 68 kg of iron hydroxide a day; size not set (D-008). Spent bed can self-heat in air."}
+  - {id: k_301, TagName: K-301, type: Compressor, EquipmentDescription: "Biogas blower", note: "About 300 m3/h over 8 kPa, 1.3 kW (W4)."}
+  - {id: f_301, TagName: F-301, type: Vessel, EquipmentDescription: "Enclosed biogas flare", note: "28 % of the biogas at the design point; to be sized for all of it when the boiler is down (D-008)."}
+  - {id: b_401, TagName: B-401, type: Vessel, EquipmentDescription: "Biogas hot-water boiler", note: "1074 kW (Q2), flue gas at 150 C; a start-up fuel is not designed (D-009)."}
+  - {id: p_401, TagName: P-401, type: Pump, EquipmentDescription: "Hot-water circulation pump", note: "Part of W5."}
