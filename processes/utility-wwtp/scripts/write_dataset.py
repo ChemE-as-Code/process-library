@@ -61,8 +61,8 @@ def build() -> dict:
         param("f_FECL3", st["S10"]["state"]["design"]["flow"]["value"], "kg/h", "Ferric chloride dosed (FeCl3 without water).", f"{FS}: stream S10 (scripts/balance.py: 2.0 mol Fe per mol P precipitated, US EPA SRC-9 p. 3-6, for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction)), D-008"),
         param("r_FEP", 2.0, "mol/mol", "Iron dosed per mol of phosphorus precipitated (reaction PREC).", "process/reactions.yaml PREC: US EPA Nutrient Control Design Manual (2010) p. 3-6, a metal salt dose in the range of 2.0 for secondary dosing to 0.5 to 1.0 mg P/l; p. 3-4, 1.5 to 2.0 mol per mol initial soluble P for 80 to 98 % removal (SRC-9), D-008"),
     ]
-    for c in ("SUB", "SI", "XI", "BIO", "NH3", "H3PO4", "ALK", "H2O"):
-        p.append(param(f"w_{c}", w[c], "1", f"Mass fraction of {c} in the influent.", f"{FS}: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan's phosphorus, SRC-1, SRC-5), D-002" + ("; the alkalinity the precipitation consumes, as NaHCO3, D-012" if c == "ALK" else "")))
+    for c in ("SUB", "SI", "XI", "BIO", "NH3", "H3PO4", "ALK", "ALKN", "H2O"):
+        p.append(param(f"w_{c}", w[c], "1", f"Mass fraction of {c} in the influent.", f"{FS}: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan's phosphorus, SRC-1, SRC-5), D-002" + ("; the alkalinity the precipitation consumes, as NaHCO3, D-012" if c == "ALK" else "; the alkalinity the nitrogen conversion consumes, as H2CO3, D-013" if c == "ALKN" else "")))
     for k in ("GROW", "DEN", "NDEN", "NIT", "METH", "OX"):
         p.append(param(f"x_{k}", x[k], "1", f"Conversion of reaction {k} (share of its key's inlet).", f"process/reactions.yaml {k}, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005"))
     for c in ("SUB", "SI", "XI", "BIO", "NH3", "HNO3", "H3PO4", "H2O", "FEPO4", "FEOH3", "HCL", "NACL"):
@@ -72,12 +72,14 @@ def build() -> dict:
         param("e_aer", duty["E2"], "kW", "Aeration blower power.", f"{FS}: energy stream E2: BSM1's aeration energy convention, 1.386 kg O2/kWh (SRC-1 section 6), D-007"),
         param("e_aux", duty["E3"], "kW", "Mixers, internal recycle, return and waste sludge pumps.", f"{FS}: energy stream E3: BSM1's pumping and mixing energy (SRC-1 section 6), D-007"),
         param("ef_eff", 0.005, "kg N2O-N/kg N", "N2O formed from the effluent's nitrogen in the receiving water.", "IPCC 2019 Refinement Vol. 5 ch. 6 Tier 1 default for wastewater discharged to aquatic environments, 0.005 kg N2O-N/kg N, as quoted by the US EPA GHG Inventory 2024 ch. 7 (Eq. 7-47), SRC-3; D-005"),
+        param("ef_ch4", 0.028, "kg CH4/kg COD", "CH4 formed from the effluent's organics in the receiving water.", "IPCC 2019 Refinement Vol. 5 ch. 6 Tier 1 default for wastewater discharged to aquatic environments, 0.028 kg CH4/kg COD, as quoted by the US EPA GHG Inventory 2024 ch. 7 p. 7-37 (Eq. 7-25), SRC-3; D-005"),
+        param("M_COD", 32.0, "g/mol", "Molar mass of O2 as the COD flow counts it.", "the per-unit factor 32/30.026 of the COD exchange"),
     ]
     for c, m in (("SUB", 30.026), ("BIO", 113.116), ("NH3", 17.031), ("HNO3", 63.012), ("H2O", 18.015), ("O2", 31.998),
                  ("CO2", 44.009), ("CH4", 16.043), ("N2", 28.014), ("N2O", 44.013), ("N", 14.007),
                  ("H3PO4", 97.994), ("FECL3", 162.195), ("FEPO4", 150.815), ("FEOH3", 106.866), ("HCL", 36.458),
-                 ("ALK", 84.006), ("NACL", 58.44)):
-        p.append(param(f"M_{c}", m, "g/mol", f"Molar mass of {c}{' (CH2O)' if c == 'SUB' else ' (C5H7NO2)' if c == 'BIO' else ' (NaHCO3)' if c == 'ALK' else ' (NaCl)' if c == 'NACL' else ''}.", IUPAC))
+                 ("ALK", 84.006), ("NACL", 58.44), ("ALKN", 62.024)):
+        p.append(param(f"M_{c}", m, "g/mol", f"Molar mass of {c}{' (CH2O)' if c == 'SUB' else ' (C5H7NO2)' if c == 'BIO' else ' (NaHCO3)' if c == 'ALK' else ' (NaCl)' if c == 'NACL' else ' (H2CO3)' if c == 'ALKN' else ''}.", IUPAC))
     pv = {q["name"]: q["value"] for q in p}
 
     # reaction extents (kmol per basis) and the reactor outlet (kg per basis), as R101 computes them
@@ -86,6 +88,7 @@ def build() -> dict:
                             f"(x_NIT * {nnh3})", f"(x_METH * {nsub} / 2)", f"(x_OX * {nsub})")
     PR = "(ww * f_FECL3 / q / M_FECL3 / r_FEP)"  # reaction PREC: 2 FeCl3 + H3PO4 + 3 H2O -> FePO4 + Fe(OH)3 + 6 HCl
     AK = "(ww * w_ALK / M_ALK)"  # reaction ALK: NaHCO3 + HCl -> NaCl + CO2 + H2O, all the alkalinity carried (D-012)
+    AN = "(ww * w_ALKN / M_ALKN)"  # reaction ALKN: H2CO3 -> CO2 + H2O, all of it (D-013)
     out = {
         "SUB": "ww * w_SUB * (1 - x_GROW - x_DEN - x_NDEN - x_METH - x_OX)",
         "SI": "ww * w_SI", "XI": "ww * w_XI",
@@ -93,7 +96,7 @@ def build() -> dict:
         "NH3": f"(ww * w_NH3 - ({NI} + {G}) * M_NH3)",
         "HNO3": f"(({NI} - 4 * {D} - 4 * {ND}) * M_HNO3)",
         "H3PO4": f"(ww * w_H3PO4 - {PR} * M_H3PO4)",
-        "H2O": f"(ww * w_H2O + (3 * {G} + 7 * {D} + 6 * {ND} + {NI} + {OX} - 3 * (r_FEP - 1) * {PR} + {AK}) * M_H2O)",
+        "H2O": f"(ww * w_H2O + (3 * {G} + 7 * {D} + 6 * {ND} + {NI} + {OX} - 3 * (r_FEP - 1) * {PR} + {AK} + {AN}) * M_H2O)",
         "FEPO4": f"({PR} * M_FEPO4)",
         "FEOH3": f"((r_FEP - 1) * {PR} * M_FEOH3)",
         "HCL": f"((3 * r_FEP * {PR} - {AK}) * M_HCL)",
@@ -102,6 +105,8 @@ def build() -> dict:
     eff = {c: f"{e} * (1 - s_{c})" for c, e in out.items()}
     was = {c: f"{e} * s_{c}" for c, e in out.items()}
     n_eff = f"({eff['NH3']} * M_N / M_NH3 + {eff['HNO3']} * M_N / M_HNO3 + {eff['BIO']} * M_N / M_BIO)"
+
+    cod_eff = f"(({eff['SUB']} + {eff['SI']} + {eff['XI']}) * M_COD / M_SUB + {eff['BIO']} * 5 * M_O2 / M_BIO)"
 
     def ex(key, title, typ, formula, unit="kg", **kw):
         amount = eval(formula, {}, dict(pv))  # noqa: S307 (our own formulas)
@@ -125,9 +130,10 @@ def build() -> dict:
         ex("feed:nitrogen", "Ammonium and organic nitrogen of the wastewater, as NH3 (from the consumer)", "input", "ww * w_NH3", source="BSM1 influent TKN less the biomass's nitrogen (stream S1): no burden", **free),
         ex("feed:phosphorus", "Phosphorus of the wastewater, as H3PO4 (from the consumer)", "input", "ww * w_H3PO4", source="EXPOsan's ASM2d influent TP (stream S1, SRC-5): no burden", **free),
         ex("feed:alkalinity", "Bicarbonate alkalinity of the wastewater that the precipitation consumes, as NaHCO3 (from the consumer)", "input", "ww * w_ALK", source="stream S1: 5 mol HCO3- per mol P precipitated (SRC-9 Eq. 3-2 and 3-6), of BSM1's 7.00 mol/m3 (SRC-1 Table 5); the cation ASSUMED sodium; no burden (D-012)", **free),
+        ex("feed:alkalinity-nitrogen", "Bicarbonate alkalinity of the wastewater that the nitrogen conversion consumes, as H2CO3 (from the consumer)", "input", "ww * w_ALKN", source="stream S1: BSM1's alkalinity, 7.00 mol/m3 in the influent less 4.13 in the effluent (SRC-1 Tables 5 and 8); as H2CO3, HCO3- with the proton the model's neutral NH3 and HNO3 stand for; no burden (D-013)", **free),
         ex("feed:ferric-chloride", "Ferric chloride for phosphorus precipitation (FeCl3 without water)", "input", "ww * f_FECL3 / q", **calc,
            link={"factor": "ferric-chloride", "source": "iron(III) chloride, without water, in 40% solution state (lci/mappings.yaml ferric-chloride)"},
-           source="stream S10 per m3: simultaneous precipitation in the bioreactor at 2.0 mol Fe per mol P precipitated (US EPA, SRC-9 p. 3-6) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), D-008; no library process makes it", pedigree=PEDIGREE, basic_uncertainty=1.5),
+           source="stream S10 per m3: simultaneous precipitation in the bioreactor at 2.0 mol Fe per mol P precipitated (US EPA, SRC-9 p. 3-6) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), D-008; the library's ferric-chloride-1 makes the 40 wt-% solution (lca/mappings.yaml says how the builds link it)", pedigree=PEDIGREE, basic_uncertainty=1.5),
         ex("feed:O2", "Oxygen from aeration air", "input", f"({OX} + 2 * {NI}) * M_O2", source="oxygen taken by the reactions OX and NIT in R101 (the rest of the air leaves unchanged); ambient air is free", **free),
         ex("feed:electricity", "Influent pumps, aeration blowers, recycle pumps and mixers", "input", "(e_lift + e_aer + e_aux) * ww / q", unit="kWh", **calc,
            link={"factor": "electricity", "source": "grid electricity, medium voltage"}, carrier={"kind": "electricity"},
@@ -162,9 +168,15 @@ def build() -> dict:
         ex("emission:CO2-alkalinity", "CO2 released from the bicarbonate alkalinity by the ferric chloride", "emission", f"{AK} * M_CO2", cas="124-38-9", **calc,
            flow=bio("Carbon dioxide, fossil", "349b29d1-3e58-4c66-98b9-9d1a076efd2e", ["air"]),
            source=f"reaction ALK (off-gas S6): 5 mol CO2 per mol P precipitated at 2.0 mol Fe per mol P, 2 per mol FePO4 (US EPA SRC-9 Eq. 3-2) and 3 per mol Fe(OH)3 (Eq. 3-6), D-012; fossil ASSUMED: the bicarbonate of a water is in part carbonate rock (half its carbon when CaCO3 dissolves with CO2) and in part soil, sewer or urea CO2 (biogenic), counted fossil as the dataset's other CO2 (D-005); biosphere3 UUID, name and categories from {CROSSWALK}", pedigree=PEDIGREE, basic_uncertainty=1.2),
+        ex("emission:CO2-nitrogen", "CO2 released from the bicarbonate alkalinity by the nitrogen conversion", "emission", f"{AN} * M_CO2", cas="124-38-9", **calc,
+           flow=bio("Carbon dioxide, fossil", "349b29d1-3e58-4c66-98b9-9d1a076efd2e", ["air"]),
+           source=f"reaction ALKN (off-gas S6): BSM1's alkalinity falls from 7.00 to 4.13 mol/m3 (SRC-1 Tables 5 and 8), the ammonium removed plus the nitrate formed, each HCO3- leaving as CO2 (D-013); fossil ASSUMED, as emission:CO2-alkalinity, the higher reading: in municipal sewage it is largely urea carbon (biogenic); biosphere3 UUID, name and categories from {CROSSWALK}", pedigree=PEDIGREE, basic_uncertainty=1.2),
         ex("emission:CH4", "Methane from the treatment", "emission", f"{ME} * M_CH4", cas="74-82-8", **calc,
            flow=bio("Methane, fossil", "0795345f-c7ae-410c-ad25-1845784c75f5", ["air"]),
            source=f"reaction METH (off-gas S6): IPCC Bo 0.25 kg CH4/kg COD x MCF 0.03 of a centralised aerobic plant on the influent COD less the sludge's (SRC-4, D-005); fossil ASSUMED as the CO2; biosphere3 UUID, name and categories from {CROSSWALK}", pedigree=IPCC, basic_uncertainty=2.0),
+        ex("emission:CH4-effluent", "Methane formed from the effluent's organics in the receiving water", "emission", f"ef_ch4 * {cod_eff}", cas="74-82-8", **calc,
+           flow=bio("Methane, fossil", "0795345f-c7ae-410c-ad25-1845784c75f5", ["air"]),
+           source=f"IPCC 2019 Tier 1, 0.028 kg CH4 per kg COD discharged (SRC-3, D-005) on the effluent's COD (organics and biomass); BSM1's soluble inert COD is most of it, so the upper reading; outside the element balance: that COD also stays counted in the emissions to water; fossil ASSUMED as the CO2; biosphere3 UUID, name and categories from {CROSSWALK}", pedigree=IPCC, basic_uncertainty=2.0),
         ex("emission:N2O", "N2O from the treatment", "emission", f"2 * {ND} * M_N2O", cas="10024-97-2", **calc,
            flow=bio("Dinitrogen monoxide", "20185046-64bb-4c09-a8e7-e8a9e144ca98", ["air"]),
            source=f"reaction NDEN (off-gas S6): IPCC 2019 default 0.016 kg N2O-N per kg influent nitrogen, centralised aerobic plant (SRC-3, D-005); biosphere3 UUID, name and categories from {CROSSWALK}", pedigree=IPCC, basic_uncertainty=2.0),
@@ -193,13 +205,14 @@ def build() -> dict:
             "feed:ferric-chloride": "FeCl3", "emission:chloride": "HCl", "output:sludge-iron-phosphate": "FePO4",
             "output:sludge-iron-hydroxide": "FeH3O3", "output:sludge-chloride": "HCl",
             "feed:alkalinity": "NaHCO3", "emission:CO2-alkalinity": "CO2", "emission:chloride-alkalinity": "NaCl",
-            "output:sludge-sodium-chloride": "NaCl"}
+            "output:sludge-sodium-chloride": "NaCl",
+            "feed:alkalinity-nitrogen": "CH2O3", "emission:CO2-nitrogen": "CO2"}
     data = {
         "schema": "cheme/lci_dataset/v2",
         "kind": "lci_dataset",
         "id": "wwtp-activated-sludge-per-m3",
         "title": "Industrial wastewater treatment, activated sludge, per m3",
-        "description": "Per 1 m3 (1000 kg) of wastewater treated in an activated-sludge plant with pre-denitrification (the IWA BSM1 plant at its constant influent: COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3) with simultaneous ferric chloride precipitation to 1 g P/m3, from the concept flowsheet: electricity of the influent pumps, aeration and recycles, ferric chloride, CO2 (of the organics, and of the alkalinity the ferric chloride consumes), N2O and CH4 (IPCC 2019 defaults), the effluent's water, COD, ammonium, nitrate and phosphate and chloride, and the waste sludge with its chemical sludge.",
+        "description": "Per 1 m3 (1000 kg) of wastewater treated in an activated-sludge plant with pre-denitrification (the IWA BSM1 plant at its constant influent: COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3) with simultaneous ferric chloride precipitation to 1 g P/m3, from the concept flowsheet: electricity of the influent pumps, aeration and recycles, ferric chloride, CO2 (of the organics, and of the alkalinity the ferric chloride and the nitrogen conversion consume), N2O and CH4 (IPCC 2019 defaults, plant and receiving water), the effluent's water, COD, ammonium, nitrate and phosphate and chloride, and the waste sludge with its chemical sludge.",
         "basis": "1 m3 (1000 kg) of wastewater treated",
         "boundary": "gate-to-gate: influent pumps, bioreactor (anoxic and aerobic zones), aeration, secondary clarifier; waste sludge leaves to treatment and incineration with energy recovery (cut-off)",
         "technology": "activated sludge with pre-denitrification (MLE), fine-pore diffused aeration, simultaneous chemical phosphorus precipitation with ferric chloride",
@@ -209,8 +222,9 @@ def build() -> dict:
             "included": [
                 "ferric chloride dosed into the bioreactor for phosphorus precipitation (2.0 mol Fe per mol P precipitated, US EPA design manual 2010)",
                 "the CO2 the ferric chloride releases from the influent's bicarbonate alkalinity (5 mol per mol P precipitated, US EPA design manual 2010 Eq. 3-2 and 3-6; fossil ASSUMED, D-012)",
+                "the CO2 the nitrogen conversion releases from the influent's bicarbonate alkalinity (BSM1, 7.00 to 4.13 mol/m3; fossil ASSUMED, D-013)",
                 "electricity of the influent pumps (5 m lift, ASSUMED), aeration blowers, internal recycle, return and waste sludge pumps and anoxic mixers (BSM1's energy conventions)",
-                "CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019) of the treatment",
+                "CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019, plant and effluent) of the treatment",
                 "the effluent's water, COD, ammonium, nitrate, phosphate and chloride to surface water",
                 "waste activated sludge (dry solids with the iron phosphate and hydroxide, water, dissolved nitrogen, phosphorus and chloride) to sludge treatment, cut-off",
             ],
@@ -218,9 +232,7 @@ def build() -> dict:
                 "sludge thickening and dewatering (electricity, polymer) and the sludge's transport: outside the boundary with the sludge's route (ASSUMED incineration with energy recovery, cut-off); TODO an Atlas sludge treatment entry",
                 "screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant",
                 "biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution",
-                "the CO2 that nitrification releases from the influent's bicarbonate alkalinity (net of what denitrification returns): BSM1's alkalinity falls from 7.00 to 4.13 mol/m3 without the precipitation (SRC-1 Tables 5 and 8), about 126 g CO2 per m3, not carried (L-2; D-012); TODO, in municipal sewage largely urea carbon (biogenic)",
                 "the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD only, L-3)",
-                "CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)",
                 "infrastructure",
             ],
             "cutoff": "none applied; the excluded flows are named above",
@@ -228,7 +240,7 @@ def build() -> dict:
             "non_routine": "excluded",
         },
         "uuid": "e39e3a9f-0976-5521-9042-69f74cb0ef9b",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "methodology_version": "1.0.0",
         "system_model": "cutoff",
         "location": "GLO",
