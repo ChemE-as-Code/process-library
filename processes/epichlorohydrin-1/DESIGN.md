@@ -349,6 +349,84 @@ which 0.633 mol fraction epichlorohydrin and 0.259 trichloropropane. Compared wi
 The product cooler E301 duty (Q9, 191 kW) takes the heat capacity of 2.0 kJ/(kg K) of the script
 (ASSUMED, high for epichlorohydrin liquid), so it is an upper estimate.
 
+## D-013 Aspen Plus cross-check of the finishing column C-302 (2026-12-26)
+
+Decided: the scope of D-012 (C-302 only, on the dry crude S22) is also solved in Aspen Plus V14 as
+a cross-check (core ADR 0110, 0113). It fills no plant value; DWSIM stays the primary simulator.
+`process/aspen/epichlorohydrin-1.inp` and `.bkp` (input only, no user or machine name) hold the
+model, `process/simulation.aspen-plus.yaml` the mapping, `process/simulation-run.aspen-plus.json`
+and `.md` the comparison (34 values, converged, no block warning but the chloroether not being in
+a databank). The model is a RADFRAC with DWSIM's specs (24 stages, feed on 16, total condenser,
+reflux ratio 0.63, bottoms 0.212962 kmol/h, 40 and 45 kPa(a)) and PENG-ROB. Not reviewed by an
+engineer: a cross-check.
+
+**Components.** Aspen databank (PURE40/SOLIDS/INORGANIC): epichlorohydrin (alpha-isomer, Tb 391.7 K
+against 391.1 K in `materials.yaml`), 1,2,3-trichloropropane (430.0 against 431.1 K),
+1,3-dichloro-2-propanol (`C3H6CL2O-D1`, 447.5 against 444.1 K), 2,3-dichloro-1-propanol
+(`C3H6CL2O-D2`, 457.2 against 449.1 K), 3-chloro-1,2-propanediol (486.2 against 494.1 K), allyl
+chloride, water, hydrogen chloride, chlorine, calcium oxide, hydroxide and chloride (the last six
+and MCH at zero flow, so the component list equals `materials.yaml`). The chloroether BCE
+(C6H10Cl4O, no CAS number) is user-defined in the input with the plant's own estimated constants
+of `process/materials.yaml` (D-012, ASSUMED): molar mass, normal boiling point 508.14 K, Tc 708.32 K,
+Pc 2648.83 kPa, acentric factor 0.5494, formation enthalpy, the heat-capacity polynomial and the
+two-constant vapour-pressure fit, converted to Aspen's forms (`PLXANT`, `CPIG`); Aspen's own
+estimation (PCES) was not used. Aspen's liquid-density model also needs Zc and Vc, which the plant
+does not record: ZC = 0.247 (0.291 - 0.080 omega) and VC = Zc R Tc / Pc, ASSUMED, density only
+(the PR vapour pressure, enthalpy and K-values do not use them). The plant's epichlorohydrin and
+dichloropropanol constants are DWSIM user-defined compounds (refitted two-constant vapour
+pressures, Joback heat capacities); Aspen uses its databank correlations for them.
+
+**Results** (PR, kij 0 in both; script = `scripts/balance.py`, corrected in D-012):
+
+| | Aspen | DWSIM | script |
+|---|---:|---:|---:|
+| reboiler duty, kW | 1019.5 | 1014.2 | 965 |
+| condenser duty, kW | 1100.7 | 1089.95 | 1072 |
+| top temperature, K | 361.0 | 363.2 | 360.3 |
+| bottom temperature, K | 374.7 | 372.6 | 373.8 |
+| epichlorohydrin in S26, mol fraction | 0.999997 | 0.999999 | not given |
+| 1,2,3-trichloropropane in S26, mol/mol | 3.0e-6 | 0.55e-6 | 8.2e-6 |
+| epichlorohydrin in S24, mol fraction | 0.6340 | 0.6341 | (spec) |
+| epichlorohydrin lost to S24, kmol/h | 0.1350 | 0.1350 | (spec: 0.2 %) |
+
+**Classification** (core ADR 0113):
+- *Duties* (+0.5 % reboiler, +1.0 % condenser, Aspen higher): property data. Aspen uses databank
+  heat capacities and vapour pressures where DWSIM's are Joback estimates and two-constant fits
+  (D-012); the same specs and PR in both. Both are within a few percent of each other and of the
+  corrected script.
+- *Temperatures* (top 2.2 K lower, bottom 2.2 K higher in Aspen): property data, the vapour
+  pressures of epichlorohydrin, trichloropropane and the chloroether (fitted, partly estimated,
+  in DWSIM); the spread between top and bottom is 13.8 K in Aspen against 9.4 K in DWSIM.
+- *Product purity*: the same within 2e-6 in epichlorohydrin; the trichloropropane in S26 is 3.0 ppm
+  in Aspen, 0.55 ppm in DWSIM (the flowsheet's recovery 0.00068 is DWSIM's): property data, the
+  trichloropropane to epichlorohydrin vapour-pressure ratio, the one thing the separation rests
+  on (D-012). Both are far below the 1 % first assumed. Aspen's 3.0 ppm is the working reference
+  for the product's trichloropropane until measured vapour pressures exist (ADR 0113); no
+  product value is sized from it, so `process/flowsheet.yaml` is not changed (its calculated
+  cells are DWSIM's). Open question, issue filed.
+- *Epichlorohydrin in the bottoms*: convention, not a result: the bottoms flow is a spec (0.2 % of
+  the epichlorohydrin) in both models, so the loss is the same; only its composition differs by
+  0.0001.
+- 2,3-dichloropropanol's normal boiling point is 449.1 K in `materials.yaml` and 457.2 K in
+  Aspen's databank: property data of the plant's own record (a trace component here, 0.03 mol%).
+
+**Sizing.** The more demanding duties are Aspen's (reboiler 1019.5, condenser 1100.7 kW), 0.5 % and
+1.0 % above DWSIM's. No equipment record holds a duty or area sized from C-302's duties
+(`equipment/` lists none) and the utilities in D-008 are the concept estimate; no sizing value
+changes and nothing in `process/flowsheet.yaml` or `scripts/balance.py` is touched. Whoever sizes
+the column's condenser and reboiler takes 1.1 MW and 1.02 MW at least. The utilities are unchanged
+within 1 %.
+
+**Activity-coefficient case** (informative, `process/aspen/epichlorohydrin-1-nrtl.inp`, batch
+engine only, no record): NRTL with the databank pairs of Aspen (bank VLE-IG), as D-012 recommends. The
+databank holds no pair among D23, D13, TCP, BCE and ECH (its pairs are with allyl chloride and
+water, absent from S22), so all pairs are left at zero and the liquid is ideal. BCE needs a heat of
+vaporization for NRTL's liquid enthalpy: 5.4455e7 J/kmol at 508.14 K from the plant's vapour-pressure
+fit (Clausius-Clapeyron), ASSUMED. Result: condenser 1142 kW, reboiler 1047 kW (+3.8 % and +2.7 %
+against Aspen PR), top 362.1 K, bottom 375.4 K. The conclusions do not change; the model choice
+cannot be tested without measured binary data (not recorded). The design is not changed on this
+basis.
+
 ## Limits
 
 - **L-1** Only the vacuum finishing column C-302 is simulated (D-012). The hypochlorination and
