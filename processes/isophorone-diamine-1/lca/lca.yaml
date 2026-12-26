@@ -1,0 +1,152 @@
+# Goal and scope of the isophorone-diamine-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of isophorone diamine from the design case of process/flowsheet.yaml. This study links no
+# background, so every feed, utility and waste carries `missing:` with the activity it should
+# connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links them to library producers and shared entries; the
+# two catalysts stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of isophorone diamine made from isophorone,
+  hydrogen cyanide, ammonia and hydrogen by way of isophorone nitrile, at the concept stage: which
+  raw materials, utilities, wastes and emissions the plant exchanges per kg of diamine, as the
+  foreground for a cradle-to-gate study with the library's producers and for a later isophorone
+  diisocyanate entry.
+functional_unit: {product: IPDAP, amount: 1, unit: kg, source: "1 kg of isophorone diamine (modelled 99.85 wt%, cis/trans mixture) at the plant gate, stream S54 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Isophorone nitrile by sodium methoxide catalysed addition of hydrogen cyanide to excess isophorone at 423 K (US 5 254 711 A), neutralisation with phosphoric acid and vacuum distillation with isophorone recycle; imination with excess liquid ammonia over titanium dioxide and hydrogenation over cobalt trickle beds at 23 MPa (US 8 884 063 B2); hydrogen loop with purge; ammonia recovered in a pressure column and a stripper; low-boiler and water column with decanter and diamine column under vacuum (US 10 343 975 B2, US 12 829 525 B2)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:IPPF
+    missing: "linked to processes/isophorone-1 (lca/mappings.yaml): isophorone by self-condensation of acetone"
+    source: "flowsheet stream S1, 0.839 kg/kg (D-003)"
+  - key: feed:HCNF
+    missing: "linked to processes/hydrogen-cyanide-1 (lca/mappings.yaml): liquid hydrogen cyanide 99.5 wt%, per kg of the product with its water"
+    source: "flowsheet stream S3, 0.169 kg/kg (D-003)"
+  - key: feed:CATF
+    missing: "linked to processes/sodium-methoxide-1 (lca/mappings.yaml): sodium methoxide 30 wt% in methanol, per kg of solution"
+    source: "flowsheet stream S4, 7.0 g/kg (D-003)"
+  - key: feed:ACIDF
+    missing: "linked in the Atlas LCI to phosphoric acid 85 wt% per kg of solution (lca/mappings.yaml), a proxy"
+    source: "flowsheet stream S6, 4.7 g/kg (D-003)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia"
+    source: "flowsheet stream S14, 0.108 kg/kg (D-005, D-006)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% at 2850 kPa(a)"
+    source: "flowsheet stream S36, 0.0381 kg/kg (D-005, D-006)"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
+    source: "flowsheet stream S21, 0.4 g/kg (D-005)"
+  - key: feed:DWF
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml)"
+    source: "flowsheet stream S22, 0.020 kg/kg (D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage)"
+    source: "flowsheet energy streams P1 to P9, 0.163 kWh/kg of shaft power, of which 0.0022 kWh/kg (P9) for the oil pump and the burner fan of the thermal-oil heater H-101 (D-004); motor and gear losses not counted (D-009)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2, Q4, Q13, Q16, Q18 and Q20: the six steam reboilers, 1.71 kWh/kg (D-009); C-103's is on thermal oil (feed:HOIL)"
+  - key: feed:HOIL
+    missing: "linked as heat from natural gas (lca/mappings.yaml), which holds the heater's fuel and combustion emissions; connect to: heat, natural gas, industrial furnace, per kWh of heat absorbed"
+    source: "flowsheet energy stream Q6, C-103's reboiler on thermal oil from the natural-gas-fired heater H-101: 0.114 kWh/kg of heat absorbed, for which the heater burns 0.131 kWh/kg of natural gas (LHV; 9.4 g/kg) at an ASSUMED efficiency of 0.87 (D-004); the fuel is not a second exchange, which would count it twice"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy)"
+    source: "flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.39 kWh/kg (D-009)"
+  - key: product:BRINE
+    missing: "linked in the Atlas LCI to the brine at -30 C (lca/mappings.yaml), per kWh of cold"
+    source: "flowsheet energy stream Q15, the ammonia column's vent condenser, 0.013 kWh/kg (D-006)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "oxidation of the residual cyanide (about 300 ppm(wt)) with alkaline hydrogen peroxide, then biological treatment of the reaction water with 4.0 wt% ammonia, 0.7 wt% methylamine and 1.2 wt% higher amines (D-011)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water with nitrification, per kg, with its cyanide, ammonia and amine load"
+    source: "flowsheet stream S51, 0.134 kg/kg (D-007)"
+  - key: product:OFFG
+    treatment: {kind: waste, route: "thermal oxidation of the loop purge and the ammonia column's vent (43 wt% hydrogen, 40 wt% ammonia, 17 wt% nitrogen); the ammonia's NOx not estimated"}
+    missing: "linked in the Atlas LCI to thermal oxidation without fossil carbon (lca/mappings.yaml); its heating value is not credited"
+    source: "flowsheet stream S56, 3.1 g/kg (D-006)"
+  - key: product:LIGHT1
+    treatment: {kind: waste, route: "incineration of the nitrile section's light ends (methanol, isophorone, water, 0.9 wt% hydrogen cyanide), which destroys the cyanide", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
+    source: "flowsheet stream S8, 9.5 g/kg (D-004)"
+  - key: product:RES1
+    treatment: {kind: waste, route: "incineration of the nitrile residue (diisophorone, cyanide polymer, nitrile, 27 wt% sodium dihydrogen phosphate and phosphoric acid)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
+    source: "flowsheet stream S12, 18 g/kg (D-004)"
+  - key: product:LIGHT2
+    treatment: {kind: waste, route: "incineration of the organic low boilers (trimethylcyclohexylamine, bicyclic amine, diamine, water)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
+    source: "flowsheet stream S50, 6.8 g/kg (D-007)"
+  - key: product:RES2
+    treatment: {kind: waste, route: "incineration of the diamine residue (amino alcohol, aminonitrile, amidine, diamine, 1.3 wt% sodium hydroxide)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
+    source: "flowsheet stream S55, 15 g/kg (D-007)"
+emission_exclusions:
+  - {id: heater-combustion, method: combustion, equipment: [H-101], reason: "The thermal-oil heater's combustion emissions are in the background heat of feed:HOIL (heat from natural gas, per kWh absorbed); counting them here too would count them twice (D-004).", source: "D-004"}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of hydrogen cyanide, ammonia, hydrogen and the amines are not estimated at the concept stage (D-011)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Tank breathing and the vacuum systems' vents go to the caustic scrubber or the thermal oxidiser (ASSUMED) and are not estimated (D-011)."}
+  - {id: oxidiser-nox, method: non-routine, reason: "The NOx and N2O that incineration and thermal oxidation form from the ammonia, the amines and the nitriles belong to the treatment activities; not estimated here (D-011)."}
+consumables:
+  - id: hydrogen-peroxide
+    title: Hydrogen peroxide 50 wt% for the oxidation of the residual cyanide
+    unit: t
+    per_year: 4.1
+    missing: "linked to processes/hydrogen-peroxide-1 (lca/mappings.yaml), per kg of 50 wt% solution"
+    uncertainty: {gsd2: 3.0, source: "ASSUMED: the amines consume peroxide too"}
+    source: "D-011: 0.102 kg/h of hydrogen cyanide (stream S51), 2 mol of peroxide per mol, ASSUMED twice the stoichiometric one, as 50 wt% solution over 8000 h; not a flowsheet stream"
+    disposal:
+      kind: waste
+      route: reacts to water and oxygen and leaves with the treated waste water
+      missing: "no burden of its own: its water leaves with product:WW"
+      source: "D-011"
+  - id: cobalt-catalyst
+    title: Supported cobalt hydrogenation catalyst (R-202)
+    unit: t
+    per_year: 2.5
+    catalyst: true
+    missing: "no background: neither the composition nor the life of the catalyst is in an open source read; connect to: a cobalt oxide catalyst dataset by its cobalt content"
+    uncertainty: {gsd2: 3.0, source: "ASSUMED charge and life"}
+    source: "D-005: 5 t charge at an ASSUMED 0.5 kg of nitrile per kg and hour (US 8 884 063 B2: 0.1 to 5) replaced every 2 years, ASSUMED"
+    disposal:
+      kind: recyclable
+      route: cobalt recovery from the spent catalyst
+      missing: "no background: cobalt recovery not mapped"
+      source: "ASSUMED"
+  - id: titania-catalyst
+    title: Titanium dioxide imination catalyst (R-201)
+    unit: t
+    per_year: 2.5
+    catalyst: true
+    missing: "no background: the grade and the life of the shaped titanium dioxide are in no open source read; connect to: titanium dioxide, shaped catalyst support"
+    uncertainty: {gsd2: 3.0, source: "ASSUMED charge and life"}
+    source: "D-005: 5 t charge, as the cobalt catalyst's, replaced every 2 years, both ASSUMED"
+    disposal:
+      kind: waste
+      route: landfill or reuse of the spent titanium dioxide
+      missing: "no background: not mapped"
+      source: "ASSUMED"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a hydrogen cyanide plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1440, unreviewed"
