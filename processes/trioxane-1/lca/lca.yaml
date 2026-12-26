@@ -1,0 +1,29 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening foreground inventory for trioxane production, with assumed splits and incomplete utilities.
+functional_unit: {product: TXP, amount: 1, unit: kg, source: "S9, dry melt basis D-001"}
+boundary: gate-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Acid trimerisation of formalin with extraction and solvent recovery
+rights: CC-BY-4.0
+flows:
+  - {key: feed:FORM, missing: "Connect to formaldehyde-1 per kg solution", source: stream S1}
+  - {key: feed:LPS, missing: "Connect to steam heat supply", source: Q1 through Q4}
+  - {key: product:CW, missing: "Connect to cooling tower", source: duty Q5}
+  - {key: product:WW, treatment: {kind: waste, route: Industrial water treatment}, missing: "Connect to wastewater treatment", source: S11}
+  - {key: product:RES, treatment: {kind: waste, route: Organic vapour abatement}, missing: "Treatment technology unresolved", source: S10}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: ASSUMED screening horizon
+dataset:
+  version: 0.1.0
+  geography: {description: Generic site}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011", cpc: "34160"}
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: ChemE-as-Code process library trioxane-1

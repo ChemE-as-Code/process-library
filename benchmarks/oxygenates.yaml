@@ -1439,6 +1439,15 @@ kpis:
     title: Fresh HYDROGEN per kg of molten CHDM
     unit: kg/kg
     no_open_reference: "Reviewed WO2005085158A1 background and the scope of Esin et al. (2026, DOI 10.1021/acsomega.6c01699) on 2026-12-25. Neither supplied a matching integrated PTA to CHDM plant consumption in the material reviewed. The latter uses PET glycolysis."
+
+  trioxane-formalin:
+    title: Formalin solution per kg of trioxane
+    unit: kg/kg
+    no_open_reference: "Google Patents JP3096202B2 Comparative Example 6 searched for formalin use. No comparable industrial consumption on a 50 wt% basis verified. Stoichiometric minimum 2 kg/kg."
+  trioxane-steam:
+    title: Delivered steam heat per kg of trioxane
+    unit: kWh/kg
+    no_open_reference: "Google Patents JP3096202B2 Comparative Example 6 reports steam mass at laboratory scale without a verified enthalpy basis. No comparable plant heat figure found. See DESIGN.md D-003 for the mass comparison."
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1951,3 +1960,10 @@ datasets:
       pfa-heat:
         expression: feed:HEAT / product:PFA
         per: product:PFA
+
+  - process: trioxane-1
+    dataset: trioxane-from-aqueous-formaldehyde
+    conditions: {technology: "Sulfuric acid still and benzene extraction with two recycle loops", basis: "ASSUMED 1 t/h concept balance, trioxane-1 DESIGN.md D-002 and D-003", region: generic, year: 2026}
+    kpis:
+      trioxane-formalin: {expression: feed:FORM / product:TXP, per: product:TXP}
+      trioxane-steam: {expression: feed:LPS / product:TXP, per: product:TXP}
