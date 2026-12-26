@@ -403,7 +403,7 @@ pressures, Joback heat capacities); Aspen uses its databank correlations for the
   on (D-012). Both are far below the 1 % first assumed. Aspen's 3.0 ppm is the working reference
   for the product's trichloropropane until measured vapour pressures exist (ADR 0113); no
   product value is sized from it, so `process/flowsheet.yaml` is not changed (its calculated
-  cells are DWSIM's). Open question, issue filed.
+  cells are DWSIM's). Open question: library #2068.
 - *Epichlorohydrin in the bottoms*: convention, not a result: the bottoms flow is a spec (0.2 % of
   the epichlorohydrin) in both models, so the loss is the same; only its composition differs by
   0.0001.
@@ -414,8 +414,9 @@ pressures, Joback heat capacities); Aspen uses its databank correlations for the
 1.0 % above DWSIM's. No equipment record holds a duty or area sized from C-302's duties
 (`equipment/` lists none) and the utilities in D-008 are the concept estimate; no sizing value
 changes and nothing in `process/flowsheet.yaml` or `scripts/balance.py` is touched. Whoever sizes
-the column's condenser and reboiler takes 1.1 MW and 1.02 MW at least. The utilities are unchanged
-within 1 %.
+the column's condenser and reboiler takes the most demanding of the three results, the
+ideal-liquid case below: 1.14 MW and 1.05 MW at least. The utilities of D-008, a concept
+estimate, are not changed.
 
 **Activity-coefficient case** (informative, `process/aspen/epichlorohydrin-1-nrtl.inp`, batch
 engine only, no record): NRTL with the databank pairs of Aspen (bank VLE-IG), as D-012 recommends. The
