@@ -139,6 +139,7 @@ SLOW = {
     "lng-terminal-1": 8,
     "salicylic-acid-1": 6,
     "methanesulfonyl-chloride-1": 6,
+    "potassium-tert-butoxide-1": 5,
 }
 #: The parts of a slow plant's check (validate.yml runs each step in the part named here).
 PARTS = ("validate", "lca", "gates")
