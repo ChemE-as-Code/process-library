@@ -65,6 +65,10 @@ On converted DEB the molar destinations are 52.80% DVB, 40.44% EVB,
 slip, overall conversion is 105.446/107.446 or 98.14%. These yields follow
 from the chosen assay. Catalyst ageing and polymer formation are unresolved.
 
+For comparison, [JPH06184011A, paragraph 0002](https://patents.google.com/patent/JPH06184011A/en)
+reports a conventional process at about 78% DEB conversion with molar
+selectivities of about 45% DVB and 44% EVB.
+
 The pure DVB floor is 134.222/130.190 = 1.031 kg/kg. For the grade,
 0.54 × 1.031 + 0.42 × 134.222/132.206 + 0.02 gives 1.00313 kg/kg
 before heavy formation. Naphthalene in product and purge adds 0.03037
@@ -79,13 +83,20 @@ within the patent window (600–700 °C, 3–15 by mass). ASSUMED heated
 fixed bed of promoted iron oxide, isothermal vapour. No credible bed
 sizing, activity curve, catalyst life or replacement rate yet.
 
-The script uses gas formation enthalpies at 298 K in kJ/mol from
-chemicals.Hfg by CAS. Use para-DEB (105-05-5, −20.37), DVB (1321-74-0,
-226.19), ethylbenzene (100-41-4, 29.9), ethylene (74-85-1, 52.56),
-naphthalene (91-20-3, 150.6) and elemental hydrogen (zero). ASSUMED EVB
-equals DEB plus the styrene (100-42-5, 147.9) minus ethylbenzene increment.
-Sum extent times products less reactants for 40.767 kW. Temperature
-correction, isomer differences and losses are omitted.
+Gas formation enthalpies at 298 K (kJ/mol) use the following methods
+from `chemicals.Hfg` 1.5.2.
+
+- API_TDB_G: para-DEB (105-05-5, −20.37).
+- CRC: ethylbenzene (100-41-4, 29.9), styrene (100-42-5, 147.9) and
+  naphthalene (91-20-3, 150.6).
+- ATCT_G: ethylene (74-85-1, 52.56) and hydrogen (1333-74-0, zero).
+- JOBACK: DVB (1321-74-0, 226.19) is a Joback group-contribution
+  estimate, the only method available for this CAS in version 1.5.2.
+
+ASSUMED EVB equals DEB plus the styrene minus ethylbenzene increment.
+The 40.767 kW reaction duty depends on the Joback estimate for DVB.
+The script sums each reaction extent times its enthalpy change.
+Temperature correction, isomer differences and losses are omitted.
 
 ASSUMED electric preheat and reaction at unit efficiency, no fired fuel.
 Steam enters at 457 K and 11 bar absolute. Constant heat capacities

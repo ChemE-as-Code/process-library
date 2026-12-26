@@ -34,7 +34,10 @@ rich = dict(cut, DEB=charge - converted)
 oil = dict(rich, **light)
 del oil["TBC"]
 effluent = dict(oil, **gas, WATER=steam)
-# Gas Hf, kJ/mol (chemicals 1.5.2, D-004). EVB by styrene analogue.
+# chemicals.Hfg 1.5.2, kJ/mol (D-004): API_TDB_G for para-DEB, CRC for
+# styrene, ethylbenzene and naphthalene, ATCT_G for ethylene and H2.
+# EVB by styrene analogue. The 40.767 kW duty depends on the Joback
+# group-contribution estimate for DVB (226.19 kJ/mol).
 deb, evb, dvb = -20.37, -20.37 + 147.9 - 29.9, 226.19
 reaction = (
     (evb - deb) * first
