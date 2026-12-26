@@ -79,7 +79,7 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:acetone:GLO", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
+        "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
         "market:aluminium:RAF", "market:aluminium:RAS", "market:aluminium:RER", "market:aluminium:RLA", "market:aluminium:RME",
         "market:aluminium:RNA", "market:ammonia:CN", "market:ammonia:GLO", "market:ammonia:IN", "market:ammonia:RER",
         "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:benzoic-acid:GLO", "market:bromomethane:GLO", "market:calcium-hydroxide:RER",
@@ -100,10 +100,10 @@ def test_library_markets_load_without_problems() -> None:
         "market:n-methyldiethanolamine:GLO", "market:nitrogen/gan-8barg-10ppm:RER",
         "market:nitrogen/lin:RER", "market:oleum/free-so3-32:GLO", "market:oxalic-acid/dihydrate:GLO", "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:phosphorus-pentoxide:GLO",
-        "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
+        "market:polyvinyl-alcohol:GLO", "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
         "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW",
         "market:sodium-carbonate:CN", "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
-        "market:sodium-methoxide:GLO", "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER",
+        "market:sodium-methoxide:GLO", "market:sulfanilic-acid:GLO", "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER",
         "market:sulfuric-acid:US", "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",
         "market:titanium-dioxide:US", "market:toluene:US", "market:water/demineralised:GLO", "market:wood-pulp:BR", "market:wood-pulp:CA",
         "market:wood-pulp:CL", "market:wood-pulp:CN", "market:wood-pulp:DE", "market:wood-pulp:FI", "market:wood-pulp:GLO",

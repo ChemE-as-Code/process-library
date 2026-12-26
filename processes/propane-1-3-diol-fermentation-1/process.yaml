@@ -1,0 +1,75 @@
+# Process Atlas manifest of propane-1-3-diol-fermentation-1. Concept entry built on one public
+# patent family (cited by number and publication date) and our own balances; every other number is
+# ASSUMED (DESIGN.md). Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+schema: cheme-as-code/process/v1
+id: propane-1-3-diol-fermentation-1
+title: "1,3-Propanediol by aerobic fermentation of glucose (20 kt/a product, concept)"
+summary: >-
+  Glucose syrup, aqueous ammonia and air are fermented by an engineered Escherichia coli to a
+  broth holding 135 g/L of 1,3-propanediol; the cells are washed off by microfiltration, the
+  water is taken out by a three-effect evaporator and a dehydration column, and a vacuum column
+  distils 2500 kg/h of 99.7 wt% product from the glycerol and the medium salts. Concept stage on
+  an assumed basis.
+description: |
+  The route, the organism and the bands the design point sits in are from the patent family of
+  US 2004/0152174 A1: the mass yield of the diol on glucose claimed there is "greater than 35 %,
+  and preferably greater than 40 %" and its fermenter examples reach about 130 to 141 g/L. The
+  design point taken here (0.460 kg diol per kg glucose, 135 g/L, 34 degC, pH held with 25 wt%
+  aqueous ammonia) is inside those bands but is an engineering choice, not a reported run. The
+  ceiling of the route, 1.5 kmol of the diol per kmol of glucose or 0.634 kg/kg, is our own
+  redox balance (DESIGN.md D-003). Every recovery, every duty, the medium, the batch time and
+  the capacity are ASSUMED. Mass, component and element balances close on every block and step;
+  the energy side is a set of heuristics, not an energy balance. See DESIGN.md for every
+  decision and assumption.
+families: [bio-based-chemicals]
+keywords: ["1,3-propanediol", PDO, fermentation, glucose, Escherichia coli, bio-based, polytrimethylene terephthalate, microfiltration, evaporation, vacuum distillation]
+facets:
+  feedstock_basis: [biogenic]
+  product_classes: [chemicals]
+  unit_operations: [reaction, filtration, evaporation, distillation]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept stage from one patent family and our own balances, no review. The design point
+    (0.460 kg/kg, 135 g/L) is an engineering choice inside the patent's bands, not a reported
+    run, and no productivity or batch time is published for it, so the 40 h batch and the
+    762 m3 of working volume behind the agitation power are ASSUMED (D-003, D-010). Material,
+    component and element balances close (cheme process streams, cheme validate). The water,
+    diol and glycerol splits of both columns are specified recoveries, not computed from a
+    vapour-liquid equilibrium (D-009, an open item), and fermentation and the broth are outside
+    what DWSIM can model, so the flowsheet stays on cheme process propagate (D-011). The
+    off-gas carries no water vapour (about 2 % of the broth water, D-008). Energy is a set of
+    heuristics in scripts/balance.py, not an energy balance (D-010). Product colour and
+    conductivity, which the fibre and film grades are bought on, are not demonstrated.
+chemistry:
+  inputs:
+    - {chemical: glucose, role: feedstock, inventory_key: "feed:SUG", note: "feed:SUG: glucose syrup 70 wt% by delivered mass (the registry has no syrup grade)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:AMM", note: "feed:AMM: 25 wt% aqueous ammonia by delivered mass; nitrogen source and pH control"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Fermenter aeration"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WAT", note: "Medium make-up"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WSH", note: "Diafiltration wash of the cell cake"}
+    - {chemical: ammonium-sulfate, role: feedstock, inventory_key: "feed:SAL", note: "Lumped medium salts"}
+  outputs:
+    - {chemical: propanediol-1-3, role: main-product, inventory_key: "product:PROD", note: "product:PROD: 99.7 wt% 1,3-propanediol, 2493.7 kg/h contained (19.95 kt/a)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:OFFGAS", note: "Fermenter off-gas with nitrogen and unused oxygen; biogenic carbon"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:COND", note: "Evaporator condensate"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:OVHD", note: "Dehydration column overhead water"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:HEAT"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POW"}
+basis:
+  capacity: "20 kt/a of 99.7 wt% product (19.95 kt/a of contained 1,3-propanediol), 2500 kg/h (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "US 2004/0152174 A1 (Cervin, Soucaille, Valle; DuPont and Genencor), Process for the biological production of 1,3-propanediol with high yield, published 2004-08-05: the route from D-glucose with a recombinant E. coli, the claimed yield band (greater than 35 %, preferably greater than 40 % by mass) and fermenter examples of about 130 to 141 g/L; 34 degC, pH 6.8, a 60 to 67 wt% glucose feed and 20 to 28 wt% aqueous ammonia for pH control", url: "https://patents.google.com/patent/US20040152174A1/en"}
+  - {title: "US 6,514,733 B1 (Emptage, Haynie, Laffend, Pucci, Whited; DuPont), Process for the biological production of 1,3-propanediol with high titer, published 2003-02-04: the earlier member of the same family, fermenter examples to about 129 g/L", url: "https://patents.google.com/patent/US6514733B1/en"}
+  - {title: "Roels, J. A. (1983) Energetics and Kinetics in Biotechnology, Elsevier: the average biomass composition CH1.8O0.5N0.2 used for the cell-mass lump"}
+  - {title: "Candidate issue ChemE-as-Code/process-library#2064 (split from #1424, which keeps the acrolein route)", url: "https://github.com/ChemE-as-Code/process-library/issues/2064"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+publication: {status: public, license: CC-BY-4.0}
