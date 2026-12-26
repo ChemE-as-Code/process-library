@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Synthesis gas by partial oxidation of vacuum residue, issue ChemE-as-Code/process-library#1481.
+# Values marked ASSUMED are engineering choices of this concept study, not plant data; every
+# decision is in DESIGN.md.
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: one gasifier train on vacuum residue (with its ash)
+  residue_feed: {value: 25.0, unit: t/h, provenance: given}      # 600 t/d, the train size of the Sannazzaro plant (Shell 2010) (D-002)
+  product: {value: 438.5, unit: kt/a, provenance: calculated}    # 54 812 kg/h x 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}  # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}          # ASSUMED, not checked
+feeds:
+  - name: Vacuum residue
+    source_of_values: "Analysis C 87.1, H 10.5, S 1.84, N 0.6 wt% calculated from the vacuum-residue lumps of processes/refinery-distillation-1 (S33; Johan Sverdrup assay); ash 0.05 wt% from REF BREF 2015 Table 3.69 (p. 197); LHV 40.65 MJ/kg by the Channiwala-Parikh correlation (D-003)"
+    composition: "pseudo-component C505H726N3S4 (an elemental formula, not a molecule) with 0.05 wt% V2O5 as ash (D-003)"
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 453.15, unit: K, provenance: assumed}}
+    flow: "25 000 kg/h (stream S1)"
+  - name: Oxygen
+    source_of_values: "Composition and state of asu-1's gaseous oxygen (99.7 mol% O2, rest argon, 31 bar(a)); flow 1.035 kg per kg residue calculated by scripts/balance.py from the gasifier's energy balance (D-005)"
+    flow: "25 867 kg/h (stream S3)"
+  - name: Moderator steam, raised in the plant from demineralised water
+    source_of_values: "0.40 kg per kg residue, ASSUMED near the 0.39 to 0.40 of US 4,483,690 A (its two gas generators) (D-005)"
+    flow: "10 000 kg/h (stream S5)"
+products:
+  - name: Synthesis gas, CO-rich
+    purity: "CO 50.0, H2 46.4, CO2 2.9, CH4 0.39, N2 and Ar 0.23, H2O 0.08 mol%, H2S about 4 mol ppm, COS below 1 mol ppm by the model; H2/CO 0.93 (D-005, D-009)"
+    delivery: {pressure: {value: 5850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "downstream of the acid gas removal; shift, hydrogen purification and a sulfur guard bed are the user's"}
+  - name: HP steam export
+    use: "saturated at 10 000 kPa(a), 27.7 MW above feed water at 378 K (43.8 t/h), to the site header (D-007)"
+  - name: Acid gas
+    use: "1269 kg/h, 43.6 mol% H2S, rest CO2 and water, to a Claus unit (processes/sulfur-recovery-1), outside the boundary (D-009)"
+  - name: Filter cake
+    use: "625 kg/h with 80 wt% water (125 kg/h soot and ash) to a metals reclaimer (D-008)"
+  - name: Filtered soot water
+    use: "4161 kg/h to grey water and waste water treatment (D-008)"
+utilities:
+  - {name: Electric power, use: "oxygen compressor, residue pump, feed water, amine and soot water pumps, filters, fans", note: "1.50 MW (D-010)"}
+  - {name: Cooling water, use: "gas cooler, soot water cooler, amine unit", note: "9.9 MW rejected (D-008, D-009)"}
+  - {name: HP steam raised, pressure: {value: 10000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 584.15, unit: K, provenance: assumed}, use: "moderator steam, residue preheat, gas superheat, amine reboiler, the rest exported"}
+site:
+  location: "generic EU refinery, not chosen; the LCI is labelled RER"
+  design_ambient_temperature: {value: 288.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: non-catalytic partial oxidation with oxygen and steam in an empty refractory-lined reactor, boiler configuration, soot scrubbing, COS hydrolysis, selective amine wash (D-001)."
+  - "Gasifier outlet about 1300 C (1573 K) and about 65 bar, the conditions REF BREF 2015 section 2.10 (p. 70) gives for refinery residue gasification (D-005)."
+  - "ASSUMED residue heat capacity 2.4 kJ/(kg K), preheat to 250 C (D-003, D-005)."
+  - "ASSUMED soot 0.45 wt% of the residue, so that soot and ash together lie in the 0.28 to 0.69 wt% dry cake of an IGCC plant (REF BREF 2015 section 3.10, p. 180) (D-005)."
+  - "ASSUMED CH4 slip 0.72 % of the residue carbon and a shift equilibrium temperature of 1478 K, both read from the gas analyses of US 4,483,690 A (D-006)."
+  - "ASSUMED heat loss of the gasifier 1 % of the residue's LHV (D-005)."
+  - "ASSUMED gas to 623 K after the boiler, 473 K after the economiser, 313 K after cooling (D-007, D-008)."
+  - "ASSUMED acid gas removal: 99.9 % of the H2S, 15 % of the CO2, no H2, CO or CH4 lost (D-009)."
+  - "ASSUMED efficiencies: compressor 0.75, pumps 0.70, motors 0.95; other drives 10 kWh per t of residue (D-010)."

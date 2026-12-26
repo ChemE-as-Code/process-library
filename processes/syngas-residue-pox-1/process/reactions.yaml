@@ -1,0 +1,57 @@
+# Reactions of syngas-residue-pox-1. Schema: `cheme schema process-reactions`. Heats of reaction
+# from the ideal-gas formation enthalpies of materials.yaml at 298.15 K; soot as graphite; the
+# liquid residue's formation enthalpy (-4443187 kJ/kmol of the pseudo-component) from its lower
+# heating value 40.65 MJ/kg (D-003).
+#
+# The gasifier R-101 (DESIGN.md D-005) is an equilibrium model, not kinetics. core solves it in
+# three steps of one vessel:
+# 1. R101A: the residue is converted completely: a set share to soot and to CH4 (D-005, D-006),
+#    the rest to CO, H2, H2S and N2 with oxygen (POX, 80 %) or steam (STGAS). The split between
+#    POX and STGAS is a calculation path only: step 3 brings the gas to equilibrium, so it does
+#    not change the outlet.
+# 2. R101B: the oxygen left burns hydrogen completely.
+# 3. R101C: water-gas shift and COS equilibrium at the outlet temperature plus the approach.
+# R-201 (D-008) hydrolyses COS over a catalyst to equilibrium.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: POX
+    equation: C505H726N3S4 + 252.5 O2 -> 505 CO + 359 H2 + 4 H2S + 1.5 N2
+    stoichiometry: {RES: -1.0, O2: -252.5, CO: 505.0, H2: 359.0, H2S: 4.0, N2: 1.5}
+    reversible: false
+    conversion: {key: RES, value: 0.8, provenance: assumed, source: "calculation path, no effect on the outlet (D-005)"}
+    heat_of_reaction: {value: -51454338.4, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K; the residue from its LHV, D-003"}
+  - id: STGAS
+    equation: C505H726N3S4 + 505 H2O -> 505 CO + 864 H2 + 4 H2S + 1.5 N2
+    stoichiometry: {RES: -1.0, H2O: -505.0, CO: 505.0, H2: 864.0, H2S: 4.0, N2: 1.5}
+    reversible: false
+    conversion: {key: RES, value: 0.18762817, provenance: assumed, source: "the rest of the residue; calculation path, no effect on the outlet (D-005)"}
+    heat_of_reaction: {value: 70665771.6, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K; the residue from its LHV, D-003"}
+  - id: SOOT
+    equation: C505H726N3S4 -> 505 C + 359 H2 + 4 H2S + 1.5 N2
+    stoichiometry: {RES: -1.0, C: 505.0, H2: 359.0, H2S: 4.0, N2: 1.5}
+    reversible: false
+    conversion: {key: RES, value: 0.00517183, provenance: assumed, source: "scripts/balance.py: 0.45 wt% of the residue leaves as soot (D-005)"}
+    heat_of_reaction: {value: 4360786.6, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K; the residue from its LHV, D-003"}
+  - id: METH
+    equation: C505H726N3S4 + 651 H2 -> 505 CH4 + 4 H2S + 1.5 N2
+    stoichiometry: {RES: -1.0, H2: -651.0, CH4: 505.0, H2S: 4.0, N2: 1.5}
+    reversible: false
+    conversion: {key: RES, value: 0.0072, provenance: assumed, source: "0.72 % of the residue carbon leaves as CH4, the share in the gas of US 4,483,690 A (D-006)"}
+    heat_of_reaction: {value: -33278883.4, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K; the residue from its LHV, D-003"}
+  - id: H2_COMB
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2.0, O2: -1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: O2, value: 1.0, provenance: assumed, source: "no oxygen leaves the gasifier (D-005)"}
+    heat_of_reaction: {value: -483644.0, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K"}
+  - id: WGS
+    equation: CO + H2O <=> CO2 + H2
+    stoichiometry: {CO: -1.0, H2O: -1.0, CO2: 1.0, H2: 1.0}
+    reversible: true
+    heat_of_reaction: {value: -41127.0, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K"}
+  - id: COSH
+    equation: COS + H2O <=> CO2 + H2S
+    stoichiometry: {COS: -1.0, H2O: -1.0, CO2: 1.0, H2S: 1.0}
+    reversible: true
+    heat_of_reaction: {value: -30252.0, provenance: calculated, source: "formation enthalpies of materials.yaml, 298.15 K"}

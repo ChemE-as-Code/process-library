@@ -1,0 +1,19 @@
+# syngas-residue-pox-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of the generated dataset
+# (lca/dataset.yaml, DESIGN.md D-011). Electricity, cooling water and demineralised water are linked by
+# the shared lci/mappings.yaml. The exergy allocation between the gas and the exported steam is the
+# curated rule `syngas-residue-pox-1` there.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:RES": {dataset: {path: processes/refinery-distillation-1/lca/dataset.yaml, product: "product:vacuum-residue"}, source: "the Atlas producer refinery-distillation-1, vacuum residue above 560 C at 180 C and 5 bar(a), whose elemental analysis this flowsheet's feed takes (D-003), kg for kg; the 0.05 wt% ash is not in that dataset's lumps"}
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, gaseous oxygen of 99.7 mol% at 31 bar(a), the state and composition this flowsheet takes (D-003); its compression to 75 bar(a) is in this plant (K-101). One asu-1 train makes 20.9 t/h, less than the 25.9 t/h needed: the link is per kg"}
+  "feed:BFW": {use: water, source: "feed water of the moderator steam by mass: the shared demineralised water entry (D-005)"}
+  "product:ACID":
+    use: material-recovery
+    atlas: false
+    source: "Acid gas to a Claus unit: a residue sent to material recovery, which leaves this plant burden-free under cut-off (docs/system-model.md section 3); sulfur-recovery-1 takes acid gas as a free input and carries the recovery. Not the entry acid-gas-to-sulfur-recovery, whose substitution credit is per kg of H2S while this flow is counted by the mass of the whole acid gas (38 wt% H2S); no credit is given in that variant (D-011)"
+  "product:CAKE":
+    use: material-recovery
+    atlas: false
+    source: "Soot and ash filter cake to external metals recovery (REF BREF 2015 section 3.10), burden-free under cut-off (ADR 0054); the reclaimer carries the burning of the soot (D-011)"
+  "product:EFF": {use: wastewater, source: "filtered soot water to treatment by mass, the shared wastewater entry; a unit proxy for a water with NH3, HCN and trace metals (D-008)"}
