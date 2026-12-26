@@ -1,0 +1,23 @@
+schema: cheme-as-code/process/v1
+id: caprolactam-pa6-recycling-1
+title: Caprolactam by steam recycling of PA6 scrap
+summary: Continuous pressurised depolymerisation of one tonne per hour of sorted production scrap with electric steam generation and vacuum purification.
+families: [chemical-recycling, nitrogen-organics]
+facets: {feedstock_basis: [recycled], product_classes: [chemicals], region: generic}
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: polyamide-6-waste, role: feedstock, inventory_key: "feed:SCRAP"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW"}
+  outputs:
+    - {chemical: caprolactam, role: main-product, inventory_key: "product:PROD"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:TOP"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis: {capacity: "7373.52 t/a", operating_hours_per_year: 8000}
+lca: {source: auto}
+references:
+  - {title: "US5869654A, processing waste steam depolymerisation", url: "https://patents.google.com/patent/US5869654A/en"}
+publication: {status: public, license: CC-BY-4.0}

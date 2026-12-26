@@ -1,0 +1,161 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PROD",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:fcaf2ad90cd1ddc63702e900d9900ca20cf8a53d44d0b56a5fe67dfc6ba7d16f",
+    "process/materials.yaml": "sha256:236df99ef51943cf1cc7ca846f9783f90370eeb15911594924f6c2d78e9a5f48",
+    "process/flowsheet.yaml": "sha256:a064dab0000738834cabe28b966b75871f30eb8186eaaa9aea29409c10f65b29",
+    "lca/lca.yaml": "sha256:5790178d9e3393b17f2239020b93452d5a042565ad85e61b037281723985860f",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:b17e40df5bc66eb76810db7f57554c71898d11eb543e71e5c9472a86c3c783a9"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:2ba4d018934ba85f3ea46cb4a343df6509bff68edc17a4331eb0ac9d7407daf8",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:SCRAP": "none",
+      "feed:DMW": "gap",
+      "feed:POWER": "gap",
+      "product:PROD": "none",
+      "product:HEEL": "gap",
+      "product:TOP": "gap",
+      "product:WW": "gap",
+      "product:PURGE": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "steam-recovery-of-caprolactam",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 6000.0,
+      "out": 6000.0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 630.4819724,
+        "out": 630.4819724,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 657.6580916,
+        "out": 657.6580916,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 122.5426829,
+        "out": 122.5426829,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "O": {
+        "in": 4589.317253,
+        "out": 4589.317253,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 630.4819724,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 586.9787163,
+        "outputs": 43.5032561
+      },
+      "declared_outputs": {},
+      "in": 630.4819724,
+      "out": 630.4819724,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 4767.438889
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure"
+    },
+    "cutoff": {}
+  }
+}
