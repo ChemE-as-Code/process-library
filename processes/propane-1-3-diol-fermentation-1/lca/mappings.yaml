@@ -1,0 +1,10 @@
+# propane-1-3-diol-fermentation-1's own exchange overrides for the Atlas LCI build (build_lci.py,
+# ADR 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  # The evaporator, the dehydration column and the product column take LP steam, counted as the
+  # heat it delivers (kWh, scripts/balance.py). The shared slug `steam` is per kg; `steam-heat`
+  # is the per-kWh entry.
+  "feed:HEAT": {use: steam-heat, source: "LP steam 475 kPa(a), counted as heat delivered (kWh); DESIGN.md D-010"}
