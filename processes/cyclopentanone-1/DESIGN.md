@@ -45,6 +45,14 @@ rises to about 439 ppm. At 30–70 wt% water overhead the base water cut costs
 3.40–0.63 kg/h ketone, using water cut times (1-w)/w. Route these heads and the heavy purge to incineration (30% and 45% carbon proxies) for
 solvent treatment. Generic wastewater proxies may understate the burden.
 
+The [separation check](scripts/check_reflux.py) also combines the ASSUMED splits.
+At 90% water removal in V101, 5% ketone loss and 30 wt% water in the heads,
+S12 contains 712.40 kg/h ketone and 455 ppm water by mass. At 95%, 1% and
+70 wt% respectively it contains 748.87 kg/h ketone and 216 ppm water.
+The base case gives 740.46 kg/h and 219 ppm. All three meet the binary target
+if the dryer and column maintain their fractional water cuts. These cases test
+material accounting only. They do not establish equilibrium or dryer capacity.
+
 DWSIM was absent from PATH. The shortcut in scripts/check_reflux.py uses a saturated
 liquid feed pinch after preheating, constant molar overflow and a total condenser.
 For feed water mole fraction x and equilibrium vapour y, Rmin = (xD-y)/(y-x).
@@ -77,7 +85,8 @@ cooling 0.621 kWh/kg at 298.15 K supply. No direct fuel or steam is imported.
    edition unconfirmed. The laboratory procedure supports 285–295 °C, the promoter
    and phase separation. It asks for yield measurement and supplies no continuous yield.
 2. [US4895985A](https://patents.google.com/patent/US4895985A/en), p. 2, fluid-bed
-   discussion and example excerpt reviewed 2026-12-24. Different phase and catalyst
+   discussion and example excerpt reviewed 2026-12-24. Gas-phase operation
+   confirmed in the online Description and fluidised-bed example on 2026-12-26. Different phase and catalyst
    contact preclude transplanting the yield. Neither source benchmarks industrial
    power or acid use for this train.
 3. [Ketones, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a15_077.pub2),
