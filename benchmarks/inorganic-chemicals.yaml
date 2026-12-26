@@ -537,6 +537,14 @@ kpis:
     title: Hydrochloric acid (as HCl) per kg of iron(III) chloride solution, 40 wt% FeCl3
     unit: kg/kg
     no_open_reference: "No open source with a plant's acid use per t of 40 % FeCl3 by the scrap/HCl route found independent of the dataset (searched 2026-12-17 as for fecl3-specific-chlorine; the US EPA's 2022 supply-chain profile gives no consumption). Only the stoichiometric floor, 0.180 kg HCl/kg of 40 % solution, is known."
+  nac-weak-feed:
+    title: Weak acid solution per kg of concentrated solution
+    unit: kg/kg
+    no_open_reference: "US3106515A gives the strengths but no independent net feed rate including bleach losses for this vacuum loop (patent search 2026-12-26)."
+  nac-specific-heat:
+    title: Delivered steam heat per kg of concentrated solution
+    unit: kWh/kg
+    no_open_reference: "Patent search 2026-12-26. US3106515A uses high pressure steam with a different regeneration scheme. No comparable metered consumption verified."
   naome-specific-caustic:
     title: Caustic soda (50 wt%) consumption per kg of sodium methoxide solution (30 wt%)
     unit: kg/kg
@@ -684,3 +692,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: nitric-acid-concentrated-1
+    dataset: concentrated-nitric-acid-by-magnesium-nitrate-extractive-rectification
+    conditions: {technology: "60 wt% feed, magnesium nitrate rectification and vacuum regeneration"}
+    kpis:
+      nac-weak-feed: {expression: feed:ACID / product:PRODUCT, per: product:PRODUCT}
+      nac-specific-heat: {expression: feed:MPS / product:PRODUCT, per: product:PRODUCT}
