@@ -1,0 +1,28 @@
+# isophthalic-acid-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-011).
+# Linked here: the acetic acid, the hydrobromic acid, the hydrogen and the caustic soda to their
+# Atlas producers; the demineralised water, the hot-oil heat, the residue's incineration and the
+# catalysts to shared entries. Electricity, cooling water and the wastewaters link through the
+# shared lci/mappings.yaml by their chemical slugs in process.yaml. The m-xylene stays a reported
+# gap: no library process isolates it.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MX":
+    atlas: false
+    source: "No Atlas producer of isolated m-xylene and no shared vocabulary entry; a reported gap (D-011). btx-1 sells mixed xylenes and p-xylene-1 isomerises the m-xylene, so neither stands for it. Link one explicitly once it exists."
+  "feed:HAC": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid by methanol carbonylation, the solvent make-up, by mass (D-011)"}
+  "feed:HBRA": {dataset: {path: processes/hydrogen-bromide-1/lca/dataset.yaml, product: "product:HBRACID"}, source: "the Atlas producer hydrogen-bromide-1, hydrobromic acid 48 wt%, kg of acid for kg of acid as this exchange counts it (D-011)"}
+  "feed:H2": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), boosted to R-401's pressure by a machine not modelled (D-006, D-011)"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-007, D-011)"}
+  "feed:SCW": {use: water, source: "demineralised scrub water by mass: the shared entry is water, deionised (D-005)"}
+  "feed:DMW": {use: water, source: "demineralised purification water by mass: the shared entry is water, deionised (D-006)"}
+  "feed:HOT": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as terephthalic-acid-1 counts its hot oil; the background heat activity includes the combustion (D-009)"}
+  "product:RES": {use: incineration-c60, source: "incineration of the oxidation residue; the catalyst recovery not counted; 55.1 wt% fossil carbon by the stream's composition, the nearest level c60 (ADR 0054)"}
+  "consumable:cobalt-acetate": {use: cobalt-acetate, source: "cobalt acetate tetrahydrate as cobalt and the acetic acid of the acetate"}
+  "consumable:manganese-acetate": {use: manganese-acetate, source: "manganese acetate tetrahydrate as manganese and the acetic acid of the acetate"}
+  "consumable:hydrogenation-catalyst": {use: pd-on-carbon-catalyst, source: "0.5 wt% Pd on carbon as palladium and activated carbon; the palladium's refining from the spent catalyst is not credited (cut-off)"}
+  "consumable:oxidiser-catalyst": {use: pt-pd-monolith-catalyst, source: "Pt/Pd monolith as 0.1 wt% of each metal on a clay body (ASSUMED)"}
+  # The shared biosphere vocabulary has no m-xylene entry: its entry PX is the isomer-group flow
+  # "Xylene" (CAS 1330-20-7), of which m-xylene is a member.
+  "emission:MX": {biosphere: "PX", source: "m-xylene (CAS 108-38-3) left after the catalytic oxidiser: counted as the isomer-group flow Xylene (CAS 1330-20-7) to air, the shared entry PX; biosphere3's own m-Xylene flow would need a new shared entry (D-011)"}

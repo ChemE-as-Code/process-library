@@ -1,0 +1,93 @@
+# The Aspen Plus cross-check of epichlorohydrin-1 (ADR 0110): cheme process crosscheck aspen-plus.
+# It solves the design case in Aspen Plus in a copy of the plant and compares each value with
+# the plant's (process/simulation-run.aspen-plus.json and .md). It fills no plant value: those
+# come from dwsim (process/simulation.yaml). Scope as DWSIM's: the vacuum finishing column C302
+# only (RADFRAC, Peng-Robinson), DESIGN.md D-012 and D-013.
+#
+# The model process/aspen/epichlorohydrin-1.bkp is the input file process/aspen/epichlorohydrin-1.inp,
+# drafted by cheme process aspen-input and edited by hand (databank aliases of the chlorinated
+# isomers, the chloroether BCE user-defined with the plant's own estimated constants), turned into a
+# backup file by Aspen Plus V14's batch engine (aspen epichlorohydrin-1.inp /mmbackup), with the
+# user name removed from its header. It is not reviewed by an engineer: a cross-check, not the
+# plant's simulator (ADR 0110). The feed S22 is written (temperature, pressure); its flow and
+# composition are calculated by propagate and stay in the input file.
+# not written (calculated in case design, the input file's value): S22.flow, S22.composition
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen-plus
+exclude: [M101, R101, S101, E201, M102, R102, M201, N201, R201, R202, C201, E202, E203, C301, E301, M202]
+aspen: section of process/simulation.yaml (cheme process aspen-input).
+# Review it with the model in Aspen Plus before you use it (ADR 0097, ADR 0109).
+# not written (calculated in case design, the input file's value): S22.flow, S22.composition
+aspen:
+  release: V14
+  timeout_s: 1800
+  model: epichlorohydrin-1 Aspen Plus V14 PENG-ROB (hand-edited draft of cheme process aspen-input, ADR 0109)
+  input: process/aspen/epichlorohydrin-1.bkp
+  files:
+  - process/aspen/epichlorohydrin-1.bkp
+  components:
+    D23: D23
+    D13: D13
+    TCP: TCP
+    BCE: BCE
+    ECH: ECH
+    ALC: ALC
+    CL2: CL2
+    H2O: H2O
+    HCL: HCL
+    MCH: MCH
+    CAO: CAO
+    CAOH2: CAOH2
+    CACL2: CACL2
+  writes:
+  - path: \Data\Streams\S22\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S22
+      quantity: temperature
+  - path: \Data\Streams\S22\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S22
+      quantity: pressure
+  outputs:
+  - path: \Data\Streams\{stream}\Output\RES_TEMP
+    unit: K
+    to:
+      streams:
+      - S26
+      - S24
+      quantity: temperature
+  - path: \Data\Streams\{stream}\Output\RES_PRES
+    unit: N/sqm
+    to:
+      streams:
+      - S26
+      - S24
+      quantity: pressure
+  - path: \Data\Streams\{stream}\Output\RES_MASSFLOW
+    unit: kg/sec
+    to:
+      streams:
+      - S26
+      - S24
+      quantity: flow
+  - path: \Data\Streams\{stream}\Output\MOLEFRAC\MIXED\{component}
+    basis: mole_fraction
+    to:
+      streams:
+      - S26
+      - S24
+      quantity: composition
+  - path: \Data\Blocks\C302\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q7
+      quantity: duty
+  - path: \Data\Blocks\C302\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q6
+      quantity: duty

@@ -1,0 +1,503 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Aqueous sodium polyacrylate
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Dedicated train annual averages
+tolerance:
+  abs: 0.01
+  rel: 0.0001
+feeds:
+- id: DI
+  title: DI water
+  category: raw_material
+  ports:
+  - id: a
+    direction: out
+- id: ACID
+  title: Glacial acrylic acid
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: INIT
+  title: Sodium persulfate
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: CTA
+  title: Sodium hypophosphite monohydrate
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: BASE
+  title: 50 wt% NaOH
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: LP
+  title: LP steam
+  category: utility
+  ports:
+  - id: out
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: LP
+    supply_temperature: {value: 412, provenance: assumed, source: D-003}
+    pressure:
+      value: 350
+      provenance: assumed
+      source: ASSUMED D-002
+products:
+- id: SOL
+  title: Sodium polyacrylate solution
+  category: product
+  ports:
+  - id: in
+    direction: in
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - id: q2
+    direction: in
+    kind: energy
+  - id: q3
+    direction: in
+    kind: energy
+  - id: q4
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 288.15
+      provenance: assumed
+      source: ASSUMED D-002
+    return_temperature:
+      value: 298.15
+      provenance: assumed
+      source: ASSUMED D-002
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: ASSUMED D-002
+blocks:
+- id: MAKE
+  title: Dispersant synthesis
+  ports:
+  - id: S1
+    direction: in
+  - id: S3
+    direction: in
+  - id: S4
+    direction: in
+  - id: S5
+    direction: in
+  - id: S7
+    direction: in
+  - id: S9
+    direction: out
+  - id: Q1
+    direction: in
+    kind: energy
+  - id: Q2
+    direction: out
+    kind: energy
+  - id: Q3
+    direction: out
+    kind: energy
+  - id: Q4
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+steps:
+- id: E101
+  title: Heat heel
+  block: MAKE
+  ports:
+  - id: in
+    direction: in
+    delegates: S1
+  - id: out
+    direction: out
+  - id: q
+    direction: in
+    kind: energy
+    delegates: Q1
+  class: ExchangingThermalEnergy
+- id: R101
+  title: Polymerise
+  block: MAKE
+  ports:
+  - id: heel
+    direction: in
+  - id: acid
+    direction: in
+    delegates: S3
+  - id: init
+    direction: in
+    delegates: S4
+  - id: cta
+    direction: in
+    delegates: S5
+  - id: out
+    direction: out
+  - id: q
+    direction: out
+    kind: energy
+    delegates: Q2
+  class: ReactingChemicals
+  reactor: semibatch
+  reactions:
+  - POL
+  energy_port: q
+  batch:
+    dosing:
+    - stream: S3
+      time: 10800
+    - stream: S4
+      time: 10800
+    - stream: S5
+      time: 10800
+    target:
+      key: AA
+      conversion: 0.9998
+    heat: isothermal
+    provenance: assumed
+    source: US5216099A examples 1 and 3, scaled per D-001
+  hazard:
+    mtt: 373.15
+    provenance: assumed
+    source: Water boiling screen D-004
+- id: R102
+  title: Neutralise
+  block: MAKE
+  ports:
+  - id: poly
+    direction: in
+  - id: base
+    direction: in
+    delegates: S7
+  - id: out
+    direction: out
+  - id: q
+    direction: out
+    kind: energy
+    delegates: Q3
+  class: ReactingChemicals
+  reactor: conversion
+  reactions:
+  - NEUT
+- id: E102
+  title: Cool solution
+  block: MAKE
+  ports:
+  - id: in
+    direction: in
+  - id: out
+    direction: out
+    delegates: S9
+  - id: q
+    direction: out
+    kind: energy
+    delegates: Q4
+  class: ExchangingThermalEnergy
+streams:
+- id: S1
+  title: Water
+  to: E101.in
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 566
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          W: 1.0
+        provenance: assumed
+        source: D-001 mass balance
+  from: DI.a
+  template: mix
+- id: S2
+  title: Heel
+  to: R101.heel
+  state:
+    design:
+      temperature:
+        value: 363.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 566
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          W: 1.0
+        provenance: assumed
+        source: D-001 mass balance
+  from: E101.out
+  template: mix
+- id: S3
+  title: Monomer
+  to: R101.acid
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 500
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          AA: 1.0
+        provenance: assumed
+        source: D-001 mass balance
+  from: ACID.out
+  template: mix
+- id: S4
+  title: Initiator
+  to: R101.init
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 63
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          PS: 0.07936507936507936
+          W: 0.9206349206349206
+        provenance: assumed
+        source: D-001 mass balance
+  from: INIT.out
+  template: mix
+- id: S5
+  title: Regulator
+  to: R101.cta
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 76.8
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          HP: 0.47916666666666663
+          W: 0.5208333333333334
+        provenance: assumed
+        source: D-001 mass balance
+  from: CTA.out
+  template: mix
+- id: S6
+  title: Polyacid
+  to: R102.poly
+  state:
+    design:
+      temperature:
+        value: 363.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 1205.8
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          W: 0.550671753192901
+          AA: 8.29324929507381e-05
+          PA: 0.41457953226073974
+          PS: 0.004146624647536905
+          HP: 0.03051915740587162
+        provenance: assumed
+        source: D-001 mass balance
+  from: R101.out
+  template: mix
+- id: S7
+  title: Caustic soda
+  to: R102.base
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 528
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          CA: 0.5
+          W: 0.5
+        provenance: assumed
+        source: D-001 mass balance
+  from: BASE.out
+  template: mix
+- id: S8
+  title: Hot solution
+  to: E102.in
+  state:
+    design:
+      temperature:
+        value: 363.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 1733.8
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          W: 0.603822769693077
+          AA: 5.767677932864229e-05
+          PA: 0.013985768911904766
+          NA: 0.3580248908563171
+          PS: 0.0028838389664321146
+          HP: 0.021225054792940363
+        provenance: assumed
+        source: D-001 mass balance
+  from: R102.out
+  template: mix
+- id: S9
+  title: Dispersant
+  to: SOL.in
+  state:
+    design:
+      temperature:
+        value: 303.15
+        provenance: assumed
+        source: ASSUMED D-002
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-002
+      flow:
+        value: 1733.8
+        provenance: assumed
+        source: US5216099A examples 1 and 3, scaled per D-001
+      composition:
+        basis: mass_fraction
+        values:
+          W: 0.603822769693077
+          AA: 5.767677932864229e-05
+          PA: 0.013985768911904766
+          NA: 0.3580248908563171
+          PS: 0.0028838389664321146
+          HP: 0.021225054792940363
+        provenance: assumed
+        source: D-001 mass balance
+  from: E102.out
+  template: mix
+- id: Q1
+  title: Warm water
+  to: E101.q
+  state:
+    design:
+      duty:
+        value: 42.717277777777774
+        provenance: assumed
+        source: Heat balance D-003
+  from: LP.out
+  kind: energy
+- id: Q2
+  title: Cooling R101
+  to: CW.q2
+  state:
+    design:
+      duty:
+        value: 122.37660867034558
+        provenance: assumed
+        source: Heat balance D-003
+  from: R101.q
+  kind: energy
+- id: Q3
+  title: Cooling R102
+  to: CW.q3
+  state:
+    design:
+      duty:
+        value: 77.25000310023252
+        provenance: assumed
+        source: Heat balance D-003
+  from: R102.q
+  kind: energy
+- id: Q4
+  title: Cooling E102
+  to: CW.q4
+  state:
+    design:
+      duty:
+        value: 91.51066666666665
+        provenance: assumed
+        source: Heat balance D-003
+  from: E102.q
+  kind: energy

@@ -1,0 +1,25 @@
+# ldpe-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
+# Linked here: the ethylene, the nitrogen and the pellet water to their Atlas producers, the
+# modifier, the peroxide with its carrier and the additives to screening entries, the wax and the
+# polymer waste to incineration. Electricity, cooling water and the wastewater link through the
+# shared lci/mappings.yaml by their chemical slugs in process.yaml. The exported LP steam
+# (product:LPS) has no entry on purpose: it is a co-product of the exergy allocation (ADR 0056).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (99.95 mol%) by ethane steam cracking, kg for kg, the feed this flowsheet's S1 takes (its composition and pressure, D-003), as polyethylene-1 and lldpe-1 link it"}
+  "feed:PAF": {use: specialty-organic-additive, source: "propionaldehyde, the chain-transfer agent (2.7 g/kg): no Atlas producer and no entry of its own in the shared vocabulary, ASSUMED the generic organic chemical; replace it when a hydroformylation producer exists (D-010)"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, the pellet water make-up (D-006)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), kg for kg, for purges and seals (D-010)"}
+  "consumable:peroxide": {use: specialty-organic-additive, source: "organic peroxides (0.35 g/kg): ASSUMED the generic organic chemical, as pmma-1 counts its di-tert-butyl peroxide"}
+  "consumable:peroxide-carrier": {use: specialty-organic-additive, source: "isoparaffinic carrier of the peroxides (1 g/kg, ASSUMED): ASSUMED the generic organic chemical"}
+  "consumable:additives": {use: specialty-organic-additive, source: "stabilisers: ASSUMED the generic organic chemical"}
+  # wastes by the first route the dataset states (ADR 0054)
+  "product:WAX": {use: incineration-c90, source: "incineration of the oligomer wax; 85.6 wt% carbon by the stream's stated composition, the nearest level c90 (ADR 0054)"}
+  "product:PWASTE": {use: incineration-c90, source: "incineration of polyethylene lumps, purges and fines; 85.6 wt% carbon by the stream's stated composition, the nearest level c90 (ADR 0054)"}
+  # the polymer dust is estimated (lca.yaml emission_estimates polymer-dust, D-010); the dataset states no
+  # particle size, so the dust entry of lci/mappings.yaml biosphere splits it by size.
+  "emission:PEU":
+    biosphere: "dust.polymer-fines-fabric-filter"
+    source: "LDPE dust of the pellet dryer, conveying and silos to air after dust filters (estimate polymer-dust, 17 g/t, D-010); the dataset states no compartment or particle size."

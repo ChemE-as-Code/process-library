@@ -88,14 +88,14 @@ def test_the_train_is_equilibrium_limited(sheet, streams, comps):
 
 
 def test_the_stated_consumptions_follow_from_the_streams(streams, comps):
-    assert _per_t(streams, "S1") == pytest.approx(1187.6, abs=0.5)
-    assert _per_t(streams, "S19") == pytest.approx(39.7, abs=0.1)
+    assert _per_t(streams, "S1") == pytest.approx(1187.8, abs=0.5)
+    assert _per_t(streams, "S19") == pytest.approx(39.8, abs=0.1)
     power = sum(streams[p]["duty"]["value"] for p in ("P1", "P2", "P3", "P4"))
-    assert power / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(808.7, abs=0.5)
+    assert power / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(862.0, abs=0.5)
     steam = streams["Q6"]["duty"]["value"] / streams["S23"]["flow"]["value"] * 1000
-    assert steam == pytest.approx(300.1, abs=0.5)
+    assert steam == pytest.approx(208.9, abs=0.5)
     co2 = (_kmol(streams["S33"], comps)["CO2"] + _kmol(streams["S36"], comps)["CO2"]) * 44.009
-    assert co2 / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(419.0, abs=0.5)
+    assert co2 / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(419.5, abs=0.5)
     n23 = _kmol(streams["S23"], comps)
     assert n23["C3H6"] / sum(n23.values()) == pytest.approx(0.996, abs=0.0005)
     # the duty core writes for R101 matches the script's Q2 (core compares them)
@@ -117,6 +117,26 @@ def test_the_splitter_reflux_is_the_stage_by_stage_design():
     assert reflux == const("c402_column.py", "R_DESIGN") == 20.5
     assert reflux >= 1.05 * 18.7
     assert const("c402_column.py", "N_DESIGN") == 175
+
+
+def test_the_deethaniser_is_the_stage_by_stage_design(sheet, streams):
+    """D-015: C-401's reboiler and condenser (scripts/balance.py) are scripts/c401_column.py's
+    Peng-Robinson column at its design; the former boil-up (13.4 MW) could not strip the ethane
+    to the split's 0.1 % at any stage count."""
+    import re
+
+    text = (PROCESS / "scripts" / "c401_column.py").read_text(encoding="utf-8")
+
+    def const(name: str) -> float:
+        return float(re.search(rf"^{name} = ([0-9.]+)", text, re.M).group(1))
+
+    assert (const("N_DESIGN"), const("FEED_DESIGN"), const("R_DESIGN")) == (100, 11, 19.0)
+    assert "c401_column.solve(c401_column.N_DESIGN" in (PROCESS / "scripts" / "balance.py").read_text(encoding="utf-8")
+    c401 = next(s for s in sheet["steps"] if s["id"] == "C401")
+    top = c401["recovery"]["outlets"]["top"]
+    assert top["C2H6"] == 0.999 and top["C3H6"] == 0.0054 and top["C3H8"] == 0.0014
+    assert streams["Q4"]["duty"]["value"] == pytest.approx(18826.8, abs=1.0)  # above the stripping limit, about 16 MW
+    assert streams["Q11"]["duty"]["value"] > 10000.0  # the refrigerated condenser at reflux 19 and its compressor
 
 
 def test_the_product_key_stays_and_the_consumers_link_the_generated_dataset():

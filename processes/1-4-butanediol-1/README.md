@@ -48,6 +48,18 @@ Headline numbers and their caveats:
   propargyl alcohol (L-2); the columns are component splits (L-3).
 - The LCI links acetylene-1, formaldehyde-1 and hydrogen-1; the purges and the residue are
   gaps, and the catalysts' make-up is an open input (D-010).
+- Checks and a partial simulation (D-011). `scripts/check_reactions.py` and `scripts/check_columns.py` test
+  the heats of reaction, the reactor duties, the columns' minimum reflux and energy balances against
+  open data: the heats of reaction are on a consistent liquid basis, but C-101's split is not
+  reachable (reflux 0.5 below its minimum), R-201's balance leaves out 0.41 MW of water latent heat,
+  and the butynediol hydrogenation enthalpy rests on an estimated heat of vaporization. They need
+  `thermo` and `chemicals`: **no CI job runs them** (issue #1878); run `uv run --project <core>
+  --extra props cheme run scripts/check_columns.py` (and `check_reactions.py`). `process/simulation.yaml`
+  is a PARTIAL DWSIM model (Peng-Robinson, a substitution): **6 of 17 steps and 4.08 of 39.08 MW of duty
+  and power (10.4 %)**, namely the mixers M101, M102, M201, M301, the compressor K-201 and the
+  dewatering column C-301 (shortcut). The reactors, EV-301, C-101, C-302 (more than one reboiler energy
+  stream), E-302 and the separators are not simulated. It fills no value, has no run record, must
+  never be run with `--fill`, and is the primary simulation slot, not ADR 0110's cross-check.
 
 | path | what |
 |---|---|
@@ -60,6 +72,8 @@ Headline numbers and their caveats:
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `scripts/balance.py` | the duties and powers core does not calculate, the mixers' and K-201's outlet temperatures (D-008) |
+| `scripts/check_reactions.py`, `scripts/check_columns.py` | open-data checks of the heats of reaction, reactor duties, minimum reflux and column energy balances (D-011); need thermo and chemicals, no CI job runs them (issue #1878); supply no value |
+| `process/simulation.yaml` | PARTIAL DWSIM model: 6 of 17 steps, 4.08 of 39.08 MW (10.4 %), Peng-Robinson substitution, fills nothing, no run record (D-011); not ADR 0110's cross-check |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -85,4 +99,7 @@ cheme run scripts/balance.py    # the duties, powers and mixer temperatures (cop
 cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
 cheme assess lca --write        # the preliminary LCI
+cheme run scripts/check_reactions.py   # open-data checks (thermo, chemicals; no CI job, issue #1878):
+cheme run scripts/check_columns.py     #   uv run --project <core> --extra props cheme run scripts/check_columns.py
+cheme process simulate --check  # PARTIAL DWSIM model (6 of 17 steps, 10.4 % of the duty); never --fill
 ```

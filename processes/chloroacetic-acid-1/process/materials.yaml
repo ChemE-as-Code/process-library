@@ -1,0 +1,138 @@
+# Components and templates of chloroacetic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 abridged atomic weights applied to the
+# formula, as chemicals/chemicals.yaml), normal_boiling_point and melting_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md SRC-9), single facts with the package named (library ADR 0037), no
+# table copied: `cheme chemistry thermo <cas> --fit 298.15,500` (cheme-as-code 1.17.0 with
+# chemicals 1.5.2 and thermo 0.6.1) for the ideal-gas data; Tb and Tm of chemicals 1.5.2.
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 390 K, near the
+# chlorinator's 392 K (VDI_TABULAR for acetic acid, HEOS_FIT for water, DADGOSTAR_SHAW estimates
+# for the others); core uses it for the sensible heat of the conversion steps (DESIGN.md D-010).
+#
+# heat_of_vaporization, kJ/kmol at saturation: thermo 0.6.1 at the temperature named; acetic acid's
+# is the apparent value of its associating vapour.
+#
+# ACCL stands for every acid chloride in the liquid (acetyl and chloroacetyl chloride) and, after
+# the scrubber, for the anhydrides in equilibrium with them (DESIGN.md D-004).
+# GAMA (glycolic acid monochloroacetate) stands for every heavy by-product (D-007): no open
+# property data was found; its liquid heat capacity is ASSUMED at 2.0 kJ/(kg K) and it is taken as
+# non-volatile.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: HAC
+    name: Acetic acid
+    formula: C2H4O2
+    cas: 64-19-7
+    inchikey: QTBSBXVTEAMEQO-UHFFFAOYSA-N
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    melting_point: 289.85
+    liquid_heat_capacity: 145.2
+    heat_of_vaporization: 23570   # thermo 0.6.1 at 335 K, near the tops of C-102 and C-301
+    ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [3.68939, -0.00134238, 8.32503e-05, -1.37659e-07, 7.47623e-11], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: AAN
+    name: Acetic anhydride
+    formula: C4H6O3
+    cas: 108-24-7
+    inchikey: WFDIJRYMOXRFFG-UHFFFAOYSA-N
+    molar_mass: 102.089
+    normal_boiling_point: 412.65
+    melting_point: 200.15
+    liquid_heat_capacity: 183.6
+    ideal_gas: {dHf_298: -572500.0, S_298: 389.95, cp_R: [-9.95835, 0.135447, -0.000323492, 4.70912e-07, -2.76148e-10], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: ACCL
+    name: Acetyl chloride (for every acid chloride)
+    formula: C2H3ClO
+    cas: 75-36-5
+    inchikey: WETWJCDKMRHUPV-UHFFFAOYSA-N
+    molar_mass: 78.495
+    normal_boiling_point: 324.15
+    melting_point: 161.15
+    liquid_heat_capacity: 107.4
+    heat_of_vaporization: 31000   # thermo 0.6.1 near 315 K, the reflux condenser and the scrubber
+    ideal_gas: {dHf_298: -241460.0, S_298: 295.1, cp_R: [6.01903, -0.00699698, 8.10492e-05, -1.34754e-07, 7.57215e-11], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: CL2
+    name: Chlorine
+    formula: Cl2
+    cas: 7782-50-5
+    inchikey: KZBUYRJDOAKODT-UHFFFAOYSA-N
+    molar_mass: 70.90
+    normal_boiling_point: 239.20
+    ideal_gas: {dHf_298: 0.0, S_298: 223.1, cp_R: [2.42647, 0.0110247, -2.62998e-05, 3.10903e-08, -1.46361e-11], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: HCL
+    name: Hydrogen chloride
+    formula: HCl
+    cas: 7647-01-0
+    inchikey: VEXZGXHMUGYJMC-UHFFFAOYSA-N
+    molar_mass: 36.458
+    normal_boiling_point: 188.17
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.43925, 0.000681106, -2.58675e-06, 3.88632e-09, -1.52724e-12], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-500 K"}
+  - id: MCA
+    name: Monochloroacetic acid
+    formula: C2H3ClO2
+    cas: 79-11-8
+    inchikey: FOCAUTSVDIKZOP-UHFFFAOYSA-N
+    molar_mass: 94.494
+    normal_boiling_point: 462.26
+    melting_point: 335.65
+    liquid_heat_capacity: 123.9
+    heat_of_vaporization: 47900   # thermo 0.6.1 at 385 K, C-302's top
+    ideal_gas: {dHf_298: -427600.0, S_298: 325.9, cp_R: [-0.51585, 0.127655, -0.000378417, 5.68886e-07, -3.30238e-10], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: DCA
+    name: Dichloroacetic acid
+    formula: C2H2Cl2O2
+    cas: 79-43-6
+    inchikey: JXTHNDFMNIQAHM-UHFFFAOYSA-N
+    molar_mass: 128.936
+    normal_boiling_point: 466.15
+    melting_point: 283.15
+    liquid_heat_capacity: 129.6
+    heat_of_vaporization: 52100   # thermo 0.6.1 at 385 K
+    ideal_gas: {dHf_298: -436000.0, S_298: 342.32, cp_R: [-3.26107, 0.157175, -0.000444326, 6.15016e-07, -3.28726e-10], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 YAWS, S_298 YAWS, cp_R fitted to thermo 0.6.1 TRCIG 298.15-500 K"}
+  - id: GAMA
+    name: Glycolic acid monochloroacetate (for every heavy by-product)
+    formula: C4H5ClO4
+    cas: 30450-82-9
+    inchikey: MAVJUNGOXMOQON-UHFFFAOYSA-N
+    molar_mass: 152.530
+    liquid_heat_capacity: 305.1
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    inchikey: UFHFLCQGNIYNRP-UHFFFAOYSA-N
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [1.5916, 0.0161741, -5.16692e-05, 7.4087e-08, -4.00613e-11], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-500 K"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_heat_capacity: 76.4
+    heat_of_vaporization: 42390   # thermo 0.6.1 at 335 K
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.28436, -0.00261102, 7.5666e-06, -5.48629e-09, 8.32031e-13], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-500 K"}
+  - id: O2
+    name: Oxygen (the impurity of the chlorine)
+    formula: O2
+    cas: 7782-44-7
+    inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.83396, -0.00316335, 9.17777e-06, -6.67686e-09, 4.39199e-13], temperature_range: [298.15, 500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-500 K"}
+# Each template lists every component, because propagate writes the zeros of those absent too.
+templates:
+  - {id: org, title: "Acetic acid, chloroacetic acids and the acid chloride catalyst", components: [HAC, AAN, ACCL, MCA, DCA, GAMA, HCL, H2O, CL2, O2, H2]}
+  - {id: chlorine, title: "Dry chlorine gas with its oxygen", components: [CL2, O2]}
+  - {id: hydrogen, title: "Hydrogen loop gas", components: [H2, HCL, HAC, AAN, ACCL, MCA, DCA, GAMA, H2O, CL2, O2]}
+  - {id: aq, title: "Aqueous streams (demineralised water, hydrochloric acid, product solution)", components: [H2O, HCL, HAC, AAN, ACCL, MCA, DCA, GAMA, CL2, O2, H2]}
+# property_method is a placeholder: no property package of core covers these mixtures (carboxylic
+# acids that associate in the vapour, acid chlorides, HCl, aqueous acids), so `props --fill` and
+# `simulate --fill` are not used (DESIGN.md D-009, D-010).
+property_method:
+  adapter: thermo
+  status: placeholder

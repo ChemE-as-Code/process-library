@@ -1,0 +1,86 @@
+# Reactions of phthalonitrile-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+# R101: every conversion is a fraction of the key component's INLET flow, all at once (core's
+# conversion reactor), so the o-xylene slate is EP 0 222 249 B1 Example 1's single pass and the
+# returned o-tolunitrile follows its second pass (DESIGN.md D-004). Not kinetics. No
+# heat_of_reaction is typed: cheme takes it from the components' formation data.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # Fluid-bed ammoxidation R101 (D-004)
+  - id: AMMOX
+    equation: C8H10 + 2 NH3 + 3 O2 -> C8H4N2 + 6 H2O
+    stoichiometry: {OX: -1.0, NH3: -2.0, O2: -3.0, PN: 1.0, H2O: 6.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.79588, provenance: assumed, source: "D-004: EP 0 222 249 B1, Example 1: 2581 parts phthalonitrile from 2687 parts o-xylene, 79.59 mol%"}
+    sources: ["EP 0 222 249 B1, Example 1"]
+  - id: OTN_F
+    equation: C8H10 + NH3 + 3/2 O2 -> C8H7N + 3 H2O
+    stoichiometry: {OX: -1.0, NH3: -1.0, O2: -1.5, OTN: 1.0, H2O: 3.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.06577, provenance: assumed, source: "D-004: EP 0 222 249 B1, Example 1: 195 parts o-tolunitrile from 2687 parts o-xylene, 6.58 mol%"}
+    sources: ["EP 0 222 249 B1, Example 1"]
+  - id: PI_F
+    equation: C8H10 + NH3 + 3 O2 -> C8H5NO2 + 4 H2O
+    stoichiometry: {OX: -1.0, NH3: -1.0, O2: -3.0, PI: 1.0, H2O: 4.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.01133, provenance: assumed, source: "D-004: ASSUMED so that the dry product carries 1.5 wt% phthalimide (US 3 637 797 Example 8: 98.3 % phthalonitrile, the impurity not named)"}
+  - id: OX_CO2
+    equation: C8H10 + 21/2 O2 -> 8 CO2 + 5 H2O
+    stoichiometry: {OX: -1.0, O2: -10.5, CO2: 8.0, H2O: 5.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.118129, provenance: assumed, source: "D-004: o-xylene not found as product in EP 0 222 249 B1, Example 1 (12.70 mol%) taken as burnt; 93 % of its carbon to CO2, ASSUMED"}
+  - id: OX_CO
+    equation: C8H10 + 13/2 O2 -> 8 CO + 5 H2O
+    stoichiometry: {OX: -1.0, O2: -6.5, CO: 8.0, H2O: 5.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.006351, provenance: assumed, source: "D-004: 5 % of the burnt carbon to CO, ASSUMED (no open figure)"}
+  - id: OX_HCN
+    equation: C8H10 + 8 NH3 + 13/2 O2 -> 8 HCN + 13 H2O
+    stoichiometry: {OX: -1.0, NH3: -8.0, O2: -6.5, HCN: 8.0, H2O: 13.0}
+    catalyst: VSBA
+    conversion: {key: OX, value: 0.00254, provenance: assumed, source: "D-004: 2 % of the burnt carbon to HCN, ASSUMED (US 4 985 581 names HCN and CO2 as the overoxidation products, no amount)"}
+  - id: OTN_PN
+    equation: C8H7N + NH3 + 3/2 O2 -> C8H4N2 + 3 H2O
+    stoichiometry: {OTN: -1.0, NH3: -1.0, O2: -1.5, PN: 1.0, H2O: 3.0}
+    catalyst: VSBA
+    conversion: {key: OTN, value: 0.79707, provenance: assumed, source: "D-004: EP 0 222 249 B1, Example 1: 170 parts phthalonitrile from 195 parts returned o-tolunitrile, 79.7 mol%"}
+    sources: ["EP 0 222 249 B1, Example 1"]
+  - id: OTN_CO2
+    equation: C8H7N + 39/4 O2 -> 8 CO2 + 7/2 H2O + 1/2 N2
+    stoichiometry: {OTN: -1.0, O2: -9.75, CO2: 8.0, H2O: 3.5, N2: 0.5}
+    catalyst: VSBA
+    conversion: {key: OTN, value: 0.20293, provenance: assumed, source: "D-004: the rest of the returned o-tolunitrile taken as burnt (full conversion ASSUMED)"}
+  - id: NH3_OX
+    equation: 2 NH3 + 3/2 O2 -> N2 + 3 H2O
+    stoichiometry: {NH3: -2.0, O2: -1.5, N2: 1.0, H2O: 3.0}
+    catalyst: VSBA
+    conversion: {key: NH3, value: 0.02, provenance: assumed, source: "D-004: ASSUMED 2 % of the ammonia fed burns to nitrogen (US 3 637 797 and EP 0 222 249 B1 name ammonia combustion, no amount)"}
+  # Thermal oxidiser R401 of the tail gas (D-008): conversions ASSUMED
+  - id: TO_CO
+    equation: CO + 1/2 O2 -> CO2
+    stoichiometry: {CO: -1.0, O2: -0.5, CO2: 1.0}
+    conversion: {key: CO, value: 0.99, provenance: assumed, source: "D-008: 99 % destruction ASSUMED"}
+  - id: TO_HCN
+    equation: 4 HCN + 5 O2 -> 4 CO2 + 2 H2O + 2 N2
+    stoichiometry: {HCN: -4.0, O2: -5.0, CO2: 4.0, H2O: 2.0, N2: 2.0}
+    conversion: {key: HCN, value: 0.89, provenance: assumed, source: "D-008: 99 % destruction, a tenth of the nitrogen to NO, ASSUMED"}
+  - id: TO_HCN_NO
+    equation: 4 HCN + 7 O2 -> 4 CO2 + 2 H2O + 4 NO
+    stoichiometry: {HCN: -4.0, O2: -7.0, CO2: 4.0, H2O: 2.0, "NO": 4.0}
+    conversion: {key: HCN, value: 0.1, provenance: assumed, source: "D-008: 10 % of the fuel nitrogen to NO, ASSUMED"}
+  - id: TO_NH3
+    equation: 2 NH3 + 3/2 O2 -> N2 + 3 H2O
+    stoichiometry: {NH3: -2.0, O2: -1.5, N2: 1.0, H2O: 3.0}
+    conversion: {key: NH3, value: 0.89, provenance: assumed, source: "D-008, as TO_HCN"}
+  - id: TO_NH3_NO
+    equation: 4 NH3 + 5 O2 -> 4 NO + 6 H2O
+    stoichiometry: {NH3: -4.0, O2: -5.0, "NO": 4.0, H2O: 6.0}
+    conversion: {key: NH3, value: 0.1, provenance: assumed, source: "D-008, as TO_HCN_NO"}
+  - id: TO_OTN
+    equation: C8H7N + 39/4 O2 -> 8 CO2 + 7/2 H2O + 1/2 N2
+    stoichiometry: {OTN: -1.0, O2: -9.75, CO2: 8.0, H2O: 3.5, N2: 0.5}
+    conversion: {key: OTN, value: 0.99, provenance: assumed, source: "D-008: 99 % destruction ASSUMED"}
+  - id: TO_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    conversion: {key: CH4, value: 0.999, provenance: assumed, source: "D-008: support fuel burnt out, ASSUMED"}

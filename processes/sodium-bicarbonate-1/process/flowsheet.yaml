@@ -1,0 +1,488 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Refined sodium bicarbonate: soda ash dissolved in recycled mother liquor, the solution filtered
+# and carbonated with concentrated carbon dioxide in a stirred, cooled crystalliser, the crystals
+# centrifuged, washed and dried with warm air (DESIGN.md D-001). Every stream value and duty is from
+# scripts/balance.py (D-004 to D-007): the liquor is an electrolyte core cannot calculate. Core
+# checks the mass, component and element balance of each block and step.
+schema: cheme/process/v1
+kind: flowsheet
+title: Refined sodium bicarbonate from soda ash and carbon dioxide (50 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 50 kt/a of dried product, 8000 h/a (D-002)"
+    default: true
+    capacity: 50 kt/a sodium bicarbonate
+    provenance: assumed
+    source: "D-002: the size of two of the EU plants listed in the LVIC-S BREF"
+tolerance: {abs: 0.05, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: ASH, title: "Soda ash (soda-ash-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CO2F, title: "Carbon dioxide gas, by-product of an ammonia plant", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: PW
+    title: Process water
+    category: raw_material
+    ports:
+      - {id: mu, direction: out}
+      - {id: wash, direction: out}
+  - {id: AIR, title: "Ambient air to the dryer", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a), D-007"}
+      min_approach: {value: 10, provenance: assumed, source: "D-007"}
+    ports:
+      - {id: t101, direction: out, kind: energy}
+      - {id: h301, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: t101, direction: out, kind: energy}
+      - {id: f101, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: r201, direction: out, kind: energy}
+      - {id: s201, direction: out, kind: energy}
+      - {id: h301, direction: out, kind: energy}
+      - {id: sc301, direction: out, kind: energy}
+products:
+  - {id: BICARB, title: "Refined sodium bicarbonate, dried and sized", category: product, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Mother-liquor purge to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Carbonator vent to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: EXH, title: "Dryer exhaust behind the bag filter to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
+      min_approach: {value: 5, provenance: assumed, source: "D-007"}
+    ports: [{id: r201, direction: in, kind: energy}]
+
+blocks:
+  - id: DISS
+    title: Soda ash dissolution and solution filtration
+    class: Mixing
+    ports:
+      - {id: ash, direction: in}
+      - {id: w, direction: in}
+      - {id: ml, direction: in}
+      - {id: sol, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: CARB
+    title: Carbonation, crystallisation and crystal separation
+    class: ReactingChemicals
+    ports:
+      - {id: sol, direction: in}
+      - {id: co2, direction: in}
+      - {id: wash, direction: in}
+      - {id: vent, direction: out}
+      - {id: purge, direction: out}
+      - {id: ml, direction: out}
+      - {id: cake, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+  - id: DRY
+    title: Low-temperature drying, dedusting and sizing
+    class: Drying
+    ports:
+      - {id: cake, direction: in}
+      - {id: air, direction: in}
+      - {id: exh, direction: out}
+      - {id: prod, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+
+steps:
+  - id: T101
+    block: DISS
+    title: Soda ash dissolving tank T-101 (steam-heated, 85 C)
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: ash, direction: in, delegates: ash}
+      - {id: w, direction: in, delegates: w}
+      - {id: ml, direction: in, delegates: ml}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: F101
+    block: DISS
+    title: Solution pump P-101 and polishing filter F-101
+    class: Filtering
+    links: [{target: equipment, ref: F-101}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: sol}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: K101
+    block: CARB
+    title: Carbon dioxide blower K-101
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: co2}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: R201
+    block: CARB
+    title: Carbonator-crystalliser R-201 (75 C, 157 kPa(a)) with cooling loop P-201 and E-201
+    class: ReactingChemicals
+    reactions: [CARBONATION]
+    links: [{target: equipment, ref: R-201}, {target: equipment, ref: E-201}, {target: equipment, ref: P-201}]
+    ports:
+      - {id: sol, direction: in, delegates: sol}
+      - {id: co2, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: slurry, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: S201
+    block: CARB
+    title: Pusher centrifuge S-201 (washed cake)
+    class: SeparatingByCentrifugalForce
+    links: [{target: equipment, ref: S-201}]
+    ports:
+      - {id: slurry, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: ml, direction: out}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+  - id: SP201
+    block: CARB
+    title: Mother-liquor purge
+    class: SplittingMaterial
+    split: {purge: 0.01124841}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out, delegates: ml}
+      - {id: purge, direction: out, delegates: purge}
+  - id: H301
+    block: DRY
+    title: Dryer fan K-301 and steam air heater H-301
+    class: SupplyingThermalEnergy
+    links: [{target: equipment, ref: H-301}, {target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: D301
+    block: DRY
+    title: Cocurrent dryer D-301 with bag filter F-301 (crystals at most 60 C)
+    class: Drying
+    reactions: [DECOMPOSITION]
+    links: [{target: equipment, ref: D-301}, {target: equipment, ref: F-301}]
+    ports:
+      - {id: cake, direction: in, delegates: cake}
+      - {id: air, direction: in}
+      - {id: prod, direction: out}
+      - {id: exh, direction: out, delegates: exh}
+  - id: SC301
+    block: DRY
+    title: Screening and milling of oversize SC-301
+    class: Sieving
+    links: [{target: equipment, ref: SC-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+
+streams:
+  - id: S1
+    title: "Soda ash"
+    from: ASH.out
+    to: T101.ash
+    template: ash
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 4114.8766, basis: mass, provenance: assumed, source: "scripts/balance.py: soda ash that closes the sodium and chloride of the loop (D-005)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.995, NaCl: 0.005}, provenance: assumed, source: "scripts/balance.py: soda-ash-1's product (D-003)"}
+  - id: S2
+    title: "Make-up water"
+    from: PW.mu
+    to: T101.w
+    template: water
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 1057.0258, basis: mass, provenance: assumed, source: "scripts/balance.py: closes the water of the loop (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S3
+    title: "Carbonate solution"
+    from: T101.out
+    to: F101.in
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 358.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 91211.332, basis: mass, provenance: assumed, source: "scripts/balance.py: S1, S2 and S13"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.12, NaCl: 0.01900355, NaHCO3: 0.11266787, H2O: 0.74832858}, provenance: assumed, source: "scripts/balance.py: 12 wt% Na2CO3, EP 0 005 981 A1, Example (D-004)"}
+  - id: S4
+    title: "Carbonate solution, filtered"
+    from: F101.out
+    to: R201.sol
+    template: liquor
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 358.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 91211.332, basis: mass, provenance: assumed, source: "scripts/balance.py: as S3; the ash carries no insolubles here (D-003)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.12, NaCl: 0.01900355, NaHCO3: 0.11266787, H2O: 0.74832858}, provenance: assumed, source: "scripts/balance.py: as S3"}
+  - id: S5
+    title: "Carbon dioxide gas"
+    from: CO2F.out
+    to: K101.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 110, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 1791.4116, basis: mass, provenance: assumed, source: "scripts/balance.py: 95 % of the CO2 reacts, ASSUMED (D-004)"}
+        composition: {basis: mass_fraction, values: {CO2: 0.978875, H2O: 0.021125}, provenance: assumed, source: "scripts/balance.py: ammonia-1's regenerator gas (D-003)"}
+  - id: S6
+    title: "Carbon dioxide gas, compressed"
+    from: K101.out
+    to: R201.co2
+    template: gas
+    state:
+      design:
+        pressure: {value: 180, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 364.03515, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 1791.4116, basis: mass, provenance: assumed, source: "scripts/balance.py: as S5"}
+        composition: {basis: mass_fraction, values: {CO2: 0.978875, H2O: 0.021125}, provenance: assumed, source: "scripts/balance.py: as S5"}
+  - id: S7
+    title: "Bicarbonate slurry"
+    from: R201.slurry
+    to: S201.slurry
+    template: liquor
+    state:
+      design:
+        pressure: {value: 156.5, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 92903.317, basis: mass, provenance: assumed, source: "scripts/balance.py: the crystals of the product and the liquor that closes the loop (D-004)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.07462979, NaHCO3: 0.17907229, NaCl: 0.01865745, H2O: 0.72764047}, provenance: assumed, source: "scripts/balance.py: crystals in the saturated liquor of EP 0 005 981 A1, Example (D-004)"}
+  - id: S8
+    title: "Carbonator vent"
+    from: R201.vent
+    to: VENT.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 156.5, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 99.426821, basis: mass, provenance: assumed, source: "scripts/balance.py: unreacted CO2, saturated with water at 348 K (D-004)"}
+        composition: {basis: mass_fraction, values: {CO2: 0.88183855, H2O: 0.11816145}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S9
+    title: "Cake wash water"
+    from: PW.wash
+    to: S201.wash
+    template: water
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 623.63768, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.10 kg per kg of crystals, ASSUMED (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S10
+    title: "Wet cake"
+    from: S201.cake
+    to: D301.cake
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 338.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 6508.7076, basis: mass, provenance: assumed, source: "scripts/balance.py: crystals with 4 wt% water, ASSUMED (D-005)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.00066946, NaHCO3: 0.95916318, NaCl: 0.00016736, H2O: 0.04}, provenance: assumed, source: "scripts/balance.py: cake liquid 80 % washed, ASSUMED (D-005)"}
+  - id: S11
+    title: "Mother liquor and wash filtrate"
+    from: S201.ml
+    to: SP201.in
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 87018.247, basis: mass, provenance: assumed, source: "scripts/balance.py: S7 and S9 less S10"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.07962695, NaHCO3: 0.11944043, NaCl: 0.01990674, H2O: 0.78102588}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S12
+    title: "Mother-liquor purge"
+    from: SP201.purge
+    to: PURGE.in
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 978.81727, basis: mass, provenance: assumed, source: "scripts/balance.py: holds 2 wt% NaCl in the liquor of R-201, ASSUMED (D-005)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.07962695, NaHCO3: 0.11944043, NaCl: 0.01990674, H2O: 0.78102588}, provenance: assumed, source: "scripts/balance.py: as S11"}
+  - id: S13
+    title: "Mother-liquor recycle"
+    from: SP201.rec
+    to: T101.ml
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 86039.43, basis: mass, provenance: assumed, source: "scripts/balance.py: the tear, solved by Newton's method (D-005)"}
+        composition: {basis: mass_fraction, values: {Na2CO3: 0.07962695, NaHCO3: 0.11944043, NaCl: 0.01990674, H2O: 0.78102588}, provenance: assumed, source: "scripts/balance.py: as S11"}
+  - id: S14
+    title: "Ambient air"
+    from: AIR.out
+    to: H301.in
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 9097.7475, basis: mass, provenance: assumed, source: "scripts/balance.py: dryer heat balance (D-006)"}
+        composition: {basis: mass_fraction, values: {O2: 0.23017186, N2: 0.75807525, H2O: 0.01175289}, provenance: assumed, source: "scripts/balance.py: 21 mol% oxygen, 60 % relative humidity, ASSUMED"}
+  - id: S15
+    title: "Hot air"
+    from: H301.out
+    to: D301.air
+    template: air
+    state:
+      design:
+        pressure: {value: 104, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 403.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 9097.7475, basis: mass, provenance: assumed, source: "scripts/balance.py: as S14"}
+        composition: {basis: mass_fraction, values: {O2: 0.23017186, N2: 0.75807525, H2O: 0.01175289}, provenance: assumed, source: "scripts/balance.py: as S14"}
+  - id: S16
+    title: "Dry bicarbonate"
+    from: D301.prod
+    to: SC301.in
+    template: product
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 6250, basis: mass, provenance: assumed, source: "scripts/balance.py: 50 kt/a in 8000 h (D-002)"}
+        composition: {basis: mass_fraction, values: {NaHCO3: 0.9968683, Na2CO3: 0.00195741, NaCl: 0.00017429, H2O: 0.001}, provenance: assumed, source: "scripts/balance.py: 0.2 % of the bicarbonate decomposed and 0.1 wt% water, ASSUMED (D-006)"}
+  - id: S17
+    title: "Dryer exhaust"
+    from: D301.exh
+    to: EXH.in
+    template: exhaust
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 338.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 9356.4551, basis: mass, provenance: assumed, source: "scripts/balance.py: S10 and S15 less S16 (D-006)"}
+        composition: {basis: mass_fraction, values: {O2: 0.22380757, N2: 0.73711433, H2O: 0.03872855, CO2: 0.00034955}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S18
+    title: "Refined sodium bicarbonate"
+    from: SC301.out
+    to: BICARB.in
+    template: product
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-007"}
+        flow: {value: 6250, basis: mass, provenance: assumed, source: "scripts/balance.py: as S16"}
+        composition: {basis: mass_fraction, values: {NaHCO3: 0.9968683, Na2CO3: 0.00195741, NaCl: 0.00017429, H2O: 0.001}, provenance: assumed, source: "scripts/balance.py: as S16"}
+  - id: Q1
+    title: T-101 steam
+    kind: energy
+    from: LPS.t101
+    to: T101.stm
+    state:
+      design:
+        duty: {value: 760.096, provenance: assumed, source: "scripts/balance.py: heating the recycle to 358 K less the heat of dissolution, 5 % loss (D-007)"}
+  - id: Q2
+    title: H-301 steam
+    kind: energy
+    from: LPS.h301
+    to: H301.stm
+    state:
+      design:
+        duty: {value: 250.901, provenance: assumed, source: "scripts/balance.py: dryer air from 298 to 403 K (D-006)"}
+  - id: Q3
+    title: E-201 heat to cooling water
+    kind: energy
+    from: R201.cw
+    to: CW.r201
+    state:
+      design:
+        duty: {value: 1686.94, provenance: assumed, source: "scripts/balance.py: heat of carbonation and crystallisation, feed cooling and drives (D-007)"}
+  - id: P1
+    title: T-101 agitator
+    kind: energy
+    from: POWER.t101
+    to: T101.pw
+    state:
+      design:
+        duty: {value: 15, provenance: assumed, source: "scripts/balance.py: 15 kW, ASSUMED (D-007)"}
+  - id: P2
+    title: P-101 solution pump
+    kind: energy
+    from: POWER.f101
+    to: F101.pw
+    state:
+      design:
+        duty: {value: 12.2695, provenance: assumed, source: "scripts/balance.py: 400 kPa at 70 % efficiency, ASSUMED (D-007)"}
+  - id: P3
+    title: K-101 power
+    kind: energy
+    from: POWER.k101
+    to: K101.pw
+    state:
+      design:
+        duty: {value: 22.5356, provenance: assumed, source: "scripts/balance.py: 110 to 180 kPa(a) at 70 % efficiency, ASSUMED (D-007)"}
+  - id: P4
+    title: R-201 agitator and cooling loop pump P-201
+    kind: energy
+    from: POWER.r201
+    to: R201.pw
+    state:
+      design:
+        duty: {value: 93.6404, provenance: assumed, source: "scripts/balance.py: 2 kW per m3 of slurry and 10 m head, ASSUMED (D-007)"}
+  - id: P5
+    title: S-201 centrifuge
+    kind: energy
+    from: POWER.s201
+    to: S201.pw
+    state:
+      design:
+        duty: {value: 62.3638, provenance: assumed, source: "scripts/balance.py: 10 kWh per t of crystals, ASSUMED (D-007)"}
+  - id: P6
+    title: K-301 dryer fan
+    kind: energy
+    from: POWER.h301
+    to: H301.pw
+    state:
+      design:
+        duty: {value: 19.8166, provenance: assumed, source: "scripts/balance.py: 6 kPa at 65 % efficiency, ASSUMED (D-007)"}
+  - id: P7
+    title: Screening, milling and conveying
+    kind: energy
+    from: POWER.sc301
+    to: SC301.pw
+    state:
+      design:
+        duty: {value: 62.5, provenance: assumed, source: "scripts/balance.py: 10 kWh per t of product, ASSUMED (D-007)"}
