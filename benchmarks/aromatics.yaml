@@ -315,6 +315,32 @@ kpis:
           kind: bref
           accessed: "2026-12-17"
 
+  biphenyl-benzene:
+    title: Fresh benzene per kg molten biphenyl
+    unit: kg/kg
+    references:
+      - id: us2702307a-benzene
+        range: [1.1011, 1.5233]
+        basis: unallocated
+        conditions: {technology: "Thermal benzene coupling, 6.6–23.8% reactor conversion per pass to biphenyl"}
+        note: >-
+          Divide 1.013 kg stoichiometric benzene/kg BP by overall pure yield
+          (92% in IV, 66.5% in III), assuming complete benzene recovery.
+          These endpoints exclude the design run (VI). This is a yield-derived
+          comparison across severities, without plant losses.
+        source:
+          citation: "US2702307A, Method of producing biphenyl (1955)"
+          url: https://patents.google.com/patent/US2702307A/en
+          locator: Examples IV and III, final reactor results in each
+          kind: other
+          accessed: "2026-12-26"
+  biphenyl-terphenyls:
+    title: Terphenyl cut per kg molten biphenyl
+    unit: kg/kg
+    no_open_reference: >-
+      US2702307A (examples and higher-boiler ratio discussion, checked 2026-12-26)
+      reports total higher boilers in crude biphenyl. Their terphenyl fraction
+      and recovery as a separate cut are unknown.
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
   # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
@@ -417,6 +443,12 @@ datasets:
     kpis:
       isobutylbenzene-toluene-consumption: {expression: feed:TOLF / product:IBBP, per: product:IBBP}
       isobutylbenzene-propylene-consumption: {expression: feed:PROPF / product:IBBP, per: product:IBBP}
+  - process: biphenyl-1
+    dataset: biphenyl-from-benzene
+    conditions: {technology: thermal benzene coupling, basis: conceptual design}
+    kpis:
+      biphenyl-benzene: {expression: feed:BZ / product:BP, per: product:BP, reference: us2702307a-benzene}
+      biphenyl-terphenyls: {expression: product:TP / product:BP, per: product:BP}
   - process: toluene-disproportionation-1
     dataset: toluene-disproportionation-to-benzene-and-mixed-xylenes
     conditions: {technology: "Mordenite disproportionation without C9 co-feed", basis: conceptual design (scripted balance)}
