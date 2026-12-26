@@ -1,0 +1,62 @@
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+- id: RX1
+  title: Esterification
+  equation: PTA + 2 MeOH -> DMT + 2 H2O
+  stoichiometry:
+    PTA: -1
+    MeOH: -2
+    DMT: 1
+    H2O: 2
+  reversible: false
+  conversion:
+    key: PTA
+    value: 1
+    provenance: assumed
+    source: D-002
+  heat_of_reaction:
+    value: 0
+    provenance: assumed
+    source: D-003
+  sources:
+  - DESIGN.md D-002
+- id: RX2
+  title: Ring hydrogenation
+  equation: DMT + 3 H2 -> DMCD
+  stoichiometry:
+    DMT: -1
+    H2: -3
+    DMCD: 1
+  reversible: false
+  conversion:
+    key: DMT
+    value: 0.99
+    provenance: assumed
+    source: D-002
+  heat_of_reaction:
+    value: -205000
+    provenance: assumed
+    source: D-003
+  sources:
+  - DESIGN.md D-002
+- id: RX3
+  title: Ester hydrogenation
+  equation: DMCD + 4 H2 -> CHDM + 2 MeOH
+  stoichiometry:
+    DMCD: -1
+    H2: -4
+    CHDM: 1
+    MeOH: 2
+  reversible: false
+  conversion:
+    key: DMCD
+    value: 0.98
+    provenance: assumed
+    source: D-002
+  heat_of_reaction:
+    value: -130000
+    provenance: assumed
+    source: D-003
+  sources:
+  - DESIGN.md D-002
