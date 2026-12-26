@@ -1,0 +1,18 @@
+# Site plan (schema: cheme schema site_plan). DESIGN.md D-009; every dimension ASSUMED.
+# x east, y north, metres from the south-west corner of the plot.
+site: {name: sodium-bicarbonate-1 plot, width: 64, depth: 44}
+areas:
+  - {id: A-100, title: Soda ash dissolution, box: [8, 26, 24, 36], kind: process}
+  - {id: A-200, title: Carbonation and centrifuge, box: [28, 26, 56, 36], kind: process}
+  - {id: A-300, title: Drying and sizing, box: [20, 8, 56, 18], kind: process}
+roads:
+  - {id: R-1, title: South road, points: [[0, 3], [64, 3]], width: 6}
+  - {id: R-2, title: North road, points: [[0, 41], [64, 41]], width: 6}
+  - {id: R-3, title: West road, points: [[3, 0], [3, 44]], width: 6}
+  - {id: R-4, title: East road, points: [[61, 0], [61, 44]], width: 6}
+racks:
+  - {id: PR-1, title: Main pipe rack, points: [[8, 22], [56, 22]], width: 4, levels: [5, 7]}
+separations:
+  - {from: R-201, to: site-boundary, min_m: 8, reason: "carbon dioxide released from the vessel or its vent stays away from the plot limit", basis: D-009}
+  - {from: A-200, to: A-300, min_m: 5, reason: "wet and dry (dusty) areas kept apart", basis: D-009}
+notes: ASSUMED - notional plot and spacing chosen for this concept (D-009); no site, no spacing standard, no gas dispersion study.
