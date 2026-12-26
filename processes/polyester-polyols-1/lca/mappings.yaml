@@ -1,0 +1,13 @@
+# polyester-polyols-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys. Power,
+# cooling water and wastewater are linked by the shared lci/mappings.yaml; the catalyst is the
+# Atlas build's gap (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:AAF": {dataset: {path: processes/adipic-acid-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer adipic-acid-1, adipic acid 99.87 wt% by nitric acid oxidation of cyclohexanone, dried crystals; kg for kg (D-004, D-011)"}
+  "feed:EGF": {dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:MEG"}, source: "the Atlas producer ethylene-glycol-1, MEG of 99.90 wt% from EO hydration, kg for kg, as pet-1 links it (D-004, D-011)"}
+  "feed:BDOF": {dataset: {path: processes/1-4-butanediol-1/lca/dataset.yaml, product: "product:BDOP"}, source: "the Atlas producer 1-4-butanediol-1, 1,4-butanediol 99.95 wt% by the Reppe route, kg for kg (D-004, D-011)"}
+  "feed:HOTOIL": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polyamide-66-1 and polystyrene-1 count theirs; the background heat activity includes the combustion (D-008)"}
+  "consumable:catalyst": {chemical: tin-ii-2-ethylhexanoate, source: "stannous octoate; the substance is in the registry, but the library makes none and no background activity is curated for it, so the exchange stays a gap (D-011)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), as polyamide-66-1 links its blanket nitrogen (D-008)"}
+  "disposal:consumable.nitrogen": {pass_through: N2, source: "the inerting nitrogen leaves with the vents to air unchanged (D-009): atmospheric nitrogen returned, not exported (ADR 0056)"}
