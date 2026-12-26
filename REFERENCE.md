@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 258 public process folders: 258 engineering projects (a `plant.yaml` with a process
+The table lists 259 public process folders: 259 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -150,6 +150,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`glycine-1`](processes/glycine-1/) | Glycine by ammonolysis of monochloroacetic acid with hexamethylenetetramine, methanol precipitation and ammonium chloride recovery (10 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hda-1`](processes/hda-1/) | Toluene hydrodealkylation to benzene (100 kt/a, thermal HDA) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hexamethylenediamine-1`](processes/hexamethylenediamine-1/) | Hexamethylenediamine by low-pressure hydrogenation of adiponitrile over Raney nickel in an HMDA-water-caustic medium, recycle hydrogen with purge, caustic separation and vacuum distillation from the imine, the diaminocyclohexane and the triamine (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`high-impact-polystyrene-1`](processes/high-impact-polystyrene-1/) | High-impact polystyrene by continuous bulk polymerisation of styrene with dissolved polybutadiene (5.08 wt% in the reactor feed, 7 wt% in the pellets): rubber grinding and dissolving, stirred prepolymeriser, plug-flow towers, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising (60 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrated-lime-1`](processes/hydrated-lime-1/) | Hydrated lime by atmospheric hydration of quicklime (dry powder, 10 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrazine-1`](processes/hydrazine-1/) | Hydrazine hydrate by the peroxide process (PCUK, methyl ethyl ketazine route, 16 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrocracking-1`](processes/hydrocracking-1/) | Hydrocracking of vacuum gas oil, single stage with recycle of the unconverted oil, to LPG, naphtha, kerosene and diesel (NiMo pretreat and zeolite cracking reactors, 1.6 Mt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
