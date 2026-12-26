@@ -211,10 +211,11 @@ def test_single_filter_dryer_case_and_p3_agree_with_the_cycle(fs):
 
 def test_coverage_ranks_are_unique():
     entries = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))["entries"]
-    ranks = [e["rank"] for e in entries]
+    # rank is optional since ADR 0073: an entry without one is not ranked yet
+    ranks = [e["rank"] for e in entries if e.get("rank") is not None]
     dupes = sorted({r for r in ranks if ranks.count(r) > 1})
     assert not dupes, f"coverage ranks used twice: {dupes}"
-    rank = {e["id"]: e["rank"] for e in entries}
+    rank = {e["id"]: e.get("rank") for e in entries}
     assert rank["carbon-tetrabromide"] > rank["benzyl-chloroformate"]
 
 

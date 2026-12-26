@@ -1,0 +1,43 @@
+# The reactions of polyvinyl-alcohol-1. Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`). Per kmol of repeat units; heats in kJ/kmol at about 298 K, liquid phase,
+# negative = exothermic. scripts/balance.py calculates with the same figures.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: POLY
+    title: Radical polymerisation of vinyl acetate in methanol
+    equation: n CH2=CHOOCCH3 -> [CH2CH(OOCCH3)]n
+    stoichiometry: {VAM: -1, PVAC: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: VAM, value: 0.5, provenance: assumed, source: "D-004: 0.50 over two reactors (0.30, then 0.2857 of the rest); US 3,278,505 A Example 1 states 50 % total in two zones"}
+    heat_of_reaction: {value: -89100, temperature: 349.95, provenance: given, source: "SRC-7: 21.3 kcal/mol at 76.8 C (Tong and Kenyon 1947, as listed in NIST J. Res. 44 (1950) 221); SRC-8 gives 1036 J/g, 89.2 kJ/mol"}
+    sources: ["US 3,278,505 A, Example 1 (SRC-1)"]
+  - id: METH
+    title: Base-catalysed methanolysis of the acetate units
+    equation: "[CH2CH(OOCCH3)] + CH3OH -> [CH2CH(OH)] + CH3COOCH3"
+    stoichiometry: {PVAC: -1, MEOH: -1, PVOH: 1, MEOAC: 1}
+    reversible: true
+    phase: liquid
+    catalyst: sodium methoxide, 0.015 mol per mol of acetate units (D-006)
+    conversion: {key: PVAC, value: 0.985, provenance: assumed, source: "D-003: the degree of hydrolysis of the grade, 98.5 mol%, reached by US 3,487,061 A Example 1 (SRC-4)"}
+    heat_of_reaction: {value: -6700, temperature: 298.15, provenance: assumed, source: "D-006: from the formation enthalpies of the low-molecular analogue isopropyl acetate + methanol -> isopropanol + methyl acetate (chemicals 1.5.2); ASSUMED to hold for the polymer"}
+    sources: ["US 3,487,061 A (SRC-4)", "US 12,065,517 B2, Example 1 (SRC-5)"]
+  - id: VAMM
+    title: Methanolysis of the residual vinyl acetate
+    equation: CH2=CHOOCCH3 + CH3OH -> CH3COOCH3 + CH3CHO
+    stoichiometry: {VAM: -1, MEOH: -1, MEOAC: 1, ACH: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: VAM, value: 1.0, provenance: assumed, source: "D-006: taken as complete over the catalyst"}
+    heat_of_reaction: {value: -50500, temperature: 298.15, provenance: assumed, source: "D-006: from the liquid formation enthalpies of the four species (chemicals 1.5.2)"}
+    sources: ["DESIGN.md D-006"]
+  - id: NEUT
+    title: Neutralisation of the catalyst with acetic acid
+    equation: CH3ONa + CH3COOH -> CH3COONa + CH3OH
+    stoichiometry: {NAOME: -1, HOAC: -1, NAOAC: 1, MEOH: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: NAOME, value: 1.0, provenance: assumed, source: "D-006: equimolar acetic acid"}
+    heat_of_reaction: {value: -55800, temperature: 298.15, provenance: assumed, source: "D-006: ASSUMED equal to a strong acid and strong base in water; 0.03 MW, decides nothing"}
+    sources: ["US 3,487,061 A (acetic acid neutralisation, SRC-4)"]
