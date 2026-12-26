@@ -186,8 +186,8 @@ build stopped on the kWh/kg unit mismatch, hence the new name (2026-11-19, audit
 
 ### LCI result (per kg formalin 50 wt%, design case, unallocated)
 
-Since D-012 `lca/inventory.csv` gives the formalin 92.5 % of these inputs and emissions (methanol
-0.531 kg, fossil CO2 0.0473 kg); the table keeps the unallocated amounts of the flowsheet.
+Since D-012 `lca/inventory.csv` gives the formalin 92.7 % of these inputs and emissions (methanol
+0.532 kg, fossil CO2 0.0474 kg); the table keeps the unallocated amounts of the flowsheet.
 
 
 | exchange | amount | provenance |
@@ -215,8 +215,8 @@ element balance is reported "not assessable" only because the consumables carry 
 composition, which this cheme version (0.8.0) cannot take on a consumable. The "energy closure
 75.9 %" of `--balance` counts only utilities and excludes the chemical energy of the methanol
 and the formalin: it is not an energy balance of the plant.
-Coverage (`cheme assess lca --coverage`): partial screening, 14 gaps (9 exchanges without a
-background, 5 emissions outside the climate method). The 0.051 kg CO2-eq it prints is only the
+Before D-012 (2026-12-13), the partial screening had 14 gaps (9 exchanges without a
+background, 5 emissions outside the climate method). The unallocated 0.051 kg CO2-eq covered only the
 direct fossil CO2 of the stack: no footprint is claimed. The library LCI build
 (`scripts/build_lci.py` into a scratch folder, library at the 2026-11-19 audit fix) lists 6 gaps
 for this process and no error: methanol (feed:MEOH), the exported steam (product:MPS), the two
@@ -260,7 +260,8 @@ chemical exergy, 9166 kJ/kg, is computed from its composition: formaldehyde and 
 ideal-gas basis (formation enthalpy and absolute entropy from the chemicals package 1.5.2, element
 exergies of Szargut, Morris and Steward 1988, model II, 298.15 K), the water as liquid (50 kJ/kg);
 the Gibbs energy of solution of the formaldehyde is not counted. The steam's exergy per kWh is
-core's Carnot factor of its carrier (198 C). Shares: formalin 92.5 %, MP steam 7.5 %; fossil CO2
+the Carnot factor at the mean temperature of raising steam from feed water (D-014). Shares:
+formalin 92.7 %, MP steam 7.3 %; fossil CO2
 0.047 kg per kg formalin (lca/results.md). The library build uses the same method (rule
 physical-exergy); the steam row in process.yaml keeps no `inventory_key`, so it does not become an
 Atlas supplier of `steam` to other plants.
@@ -289,3 +290,18 @@ D-001 and the open-inputs list no longer call the methanol link missing.
 Rejected: leaving the mole basis and dropping the state's purity (core derives it from the stream,
 with no per-product override); stating the purity in the design basis only (not what the dataset
 reads).
+
+## D-014 Feed water for steam exergy (2026-12-23)
+
+D-007 uses 378 K boiler feed water to convert the steam duty to mass. We retain that design
+assumption. Set the steam utility's `return_temperature` explicitly so the allocation basis
+survives changes to defaults. The supply-temperature Carnot factor overstates the value of the
+heat absorbed below saturation. Keep exergy allocation and the existing steam duty.
+
+At 1500 kPa(a), core gives Tm = Δh/Δs = 462.43 K and 1278.94 kJ/kWh (`lca/dataset.yaml`).
+Independent check with CoolProp (Water, liquid feed to saturated vapour at that pressure) gives
+Δh = 2350.295 kJ/kg and Δs = 5.082430 kJ/(kg K), hence Tm = 462.44 K and 3600 × (1 − 298.15
+K/Tm) = 1278.94 kJ/kWh. Both agree within 0.5 %.
+
+The previous prose gave 92.5 % to formalin and 7.5 % to steam. The generated shares remain 92.7
+% and 7.3 % before and after the explicit feed temperature (one decimal place).
