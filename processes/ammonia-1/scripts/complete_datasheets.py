@@ -27,6 +27,7 @@ refresh - (D-052) bring sheets written on an earlier balance back to the current
 
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -131,6 +132,21 @@ def q(sid):
 
 def sim(unit, key="duty_kW"):
     return abs(UNITS[unit][key])
+
+
+# D-061 (ADR 0113): an item sized from a cross-check difference above the listing threshold takes the
+# more demanding of the DWSIM run and the Aspen Plus cross-check (process/simulation-run.aspen-plus.json)
+_ASPEN = json.loads((ROOT / "process" / "simulation-run.aspen-plus.json").read_text())["cases"]["design"]
+_ASPEN_Q = {v["stream"]: abs(v["crosscheck"]) for v in _ASPEN["values"] if v["quantity"] == "duty"}
+
+
+def settled(sid):
+    """(value kW, text) of the energy stream sid: the larger of the DWSIM and the Aspen Plus value."""
+    p, a = abs(q(sid)), _ASPEN_Q[sid]
+    who = "Aspen Plus" if a > p else "DWSIM"
+    return max(p, a), (f"{sid}: DWSIM {p:.1f} kW ({SIM}), Aspen Plus {a:.1f} kW "
+                       f"(process/simulation-run.aspen-plus.json); the more demanding, {who}, sizes the item "
+                       "(ADR 0113, DESIGN.md D-061)")
 
 
 def t_k(sid):
@@ -275,11 +291,11 @@ ITEMS = {
               "markers": {k: ("supplier", CAT_VENDOR) for k in ("catalyst_mass_kg", "catalyst_volume_m3", "pressure_drop_kpa", "volume_m3")}},
     "E-502": {"mat": (*LA, H2_HOT + " at 150 bar"),
               "sides": {"process": ["S43", "S44"], "steam": ("const",) + MP_SIDE},
-              "ts": {"duty_kw": (sim("E502"), "kW", f"{SIM} unit E502 (= Q23)", False)},
+              "ts": {"duty_kw": (settled("Q23")[0], "kW", settled("Q23")[1], False)},
               "u": "heater/flue-gases-steam", "arr": "counter-current", "util": MP_BOIL},
     "E-503": {"mat": (*CS, "loop gas at 40-70 degC"),
               "sides": {"process": ["S45", "S46"], "cooling_water": ("marker",) + CW_SIDE},
-              "ts": {"duty_kw": (sim("E503"), "kW", f"{SIM} unit E503 (= Q24)", False)},
+              "ts": {"duty_kw": (settled("Q24")[0], "kW", settled("Q24")[1], False)},
               "u": "cooler/gases-water", "arr": "counter-current", "util": CW},
     "E-505": {"mat": (*LT, COLD + " (recycle gas from -10 degC)"),
               "sides": {"hot_chiller_feed": ["S46", "S47"], "cold_recycle_gas": ["S51", "S39"]},
@@ -287,7 +303,7 @@ ITEMS = {
               "u": "exchanger/gases-gases", "arr": "counter-current"},
     "E-504": {"mat": (*LT, COLD),
               "sides": {"process": ["S47", "S48"], "refrigerant": ("const",) + NH3_SIDE},
-              "ts": {"duty_kw": (sim("E504"), "kW", f"{SIM} unit E504 (= Q25)", False)},
+              "ts": {"duty_kw": (settled("Q25")[0], "kW", settled("Q25")[1], False)},
               "u": "cooler/gases-brine", "arr": "counter-current", "util": REFRIG},
     "V-501": {"mat": (*LT, COLD)},
     "V-502": {"mat": (*LT, COLD)},
@@ -296,7 +312,7 @@ ITEMS = {
               "t_points": [(313.15, "condensing 313.15 K (D-017)"), (238.7, "flash gas S88 238.7 K (calculated)")],
               "stages": [("S88", 238.7, (1700 / 110) ** 0.5), ("S88", 313.15, (1700 / 110) ** 0.5)],
               "design_note": "the design temperature covers the flash-gas stages (K702); the refrigeration circuit's own staging and discharge temperatures are the package vendor's",
-              "ts": {"fluid_power_kw": (q("Q27") + q("Q32"), "kW", "Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py, D-017, D-026) + Q32 flash-gas stages (calculated, " + SIM + " unit K702)", True)},
+              "ts": {"fluid_power_kw": (q("Q27") + settled("Q32")[0], "kW", "Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py, D-017, D-026) + flash-gas stages (unit K702), " + settled("Q32")[1], True)},
               "markers": {"number_of_stages": ("supplier", "refrigeration package vendor: the refrigeration circuit is an energy-only package (D-026); the flash-gas stages are 2 (process/simulation.yaml K702)")}},
     # D-053: impact-tested LTCS to the MDMT below, welds PWHT (anhydrous ammonia SCC)
     "E-701": {"mat": (E701_MAT, "low_temperature_carbon_steel",
@@ -309,7 +325,7 @@ ITEMS = {
               # plant it reaches the condenser compressed and hot, so it is no metal temperature here
               "t_points": [(313.15, "condensing 313.15 K (D-017)")],
               "mdmt": E701_MDMT,
-              "ts": {"duty_kw": (q("Q28") + q("Q33"), "kW", "Q28 refrigerant condenser (assumed, scripts/packages_on_simulated_duties.py, D-026) + Q33 flash-gas intercooler and condenser (calculated, " + SIM + " unit K702 cooling_kW)", True)},
+              "ts": {"duty_kw": (q("Q28") + settled("Q33")[0], "kW", "Q28 refrigerant condenser (assumed, scripts/packages_on_simulated_duties.py, D-026) + flash-gas intercooler and condenser (unit K702 cooling_kW), " + settled("Q33")[1], True)},
               "manual_area": {"u_row": "condenser/organic-vapours-water", "why": "wrong-node",
                               "hot": (313.15, 313.15, "ammonia condensing, D-017"),
                               "cold": (298.15, 308.15, "cooling water, D-012")}},
@@ -545,9 +561,16 @@ def shared_list_update(text, rows):
     return text
 
 
+def sheets():
+    """The datasheets to work on: all, or only those of the tags in the environment variable TAGS
+    (comma-separated; D-061 brought E-502, E-503, E-504, E-701 and K-701 to the settled sizing)."""
+    tags = [t for t in os.environ.get("TAGS", "").split(",") if t]
+    return [p for p in sorted(DS.glob("*.yaml")) if not tags or p.stem in tags]
+
+
 def inputs():
     rows = {}
-    for path in sorted(DS.glob("*.yaml")):
+    for path in sheets():
         _, header, d = load(path.stem)
         tag = d["tag"]
         c = cfg(tag)
@@ -755,7 +778,7 @@ FINAL_HEADER = ("# Datasheet drafted by `cheme datasheets draft`, sized by `chem
 
 def final():
     left = {}
-    for path in sorted(DS.glob("*.yaml")):
+    for path in sheets():
         _, header, d = load(path.stem)
         tag = d["tag"]
         c = cfg(tag)
@@ -810,7 +833,7 @@ def refresh_operating(d):
 
 
 def refresh():
-    for path in sorted(DS.glob("*.yaml")):
+    for path in sheets():
         _, header, d = load(path.stem)
         changed = refresh_operating(d)
         ts = d.get("type_specific") or {}

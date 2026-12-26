@@ -17,7 +17,7 @@ operating:
     source: 'process/flowsheet.yaml stream S88 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S88_in_flow:
-    value: 7340.51
+    value: 1571.95
     unit: kg/h
     source: 'process/flowsheet.yaml stream S88 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -47,7 +47,7 @@ operating:
     source: 'process/flowsheet.yaml stream S93 (case design), assumed: D-017'
     assumed: true
   S93_liq_flow:
-    value: 6054.99
+    value: 1320.76
     unit: kg/h
     source: 'process/flowsheet.yaml stream S93 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -62,7 +62,7 @@ operating:
     source: 'process/flowsheet.yaml stream S55 (case design), assumed: D-017'
     assumed: true
   S55_vap_flow:
-    value: 1285.52
+    value: 251.208
     unit: kg/h
     source: 'process/flowsheet.yaml stream S55 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -78,13 +78,13 @@ design:
       bar taken), D-032; maximum operating 1700 kPa(a): flash-gas stages discharge 1700 kPa(a) (D-017)'
     assumed: true
   temperature_degc:
-    value: 225.0
+    value: 220.0
     unit: degC
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 466.12 K: stage discharge 466.1 K = T1 (1 + (r^((k-1)/k) - 1) /
-      eta), T1 313.15 K, r 3.9312, eta 0.78 (D-016), ideal gas k 1.309 from cp/R of process/materials.yaml
+      5 degC, D-032; maximum operating 464.16 K: stage discharge 464.2 K = T1 (1 + (r^((k-1)/k) - 1) /
+      eta), T1 313.15 K, r 3.9312, eta 0.78 (D-016), ideal gas k 1.304 from cp/R of process/materials.yaml
       at T1 for the composition of S88; DESIGN.md D-032'
     assumed: true
   minimum_design_metal_temperature_degc:
@@ -200,11 +200,12 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   fluid_power_kw:
-    value: 11133.0
+    value: 11061.3
     unit: kW
-    source: Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py,
-      D-017, D-026) + Q32 flash-gas stages (calculated, process/simulation-run.json (case design, cheme
-      process simulate, DWSIM 9.0.5, Peng-Robinson, D-026) unit K702)
+    source: 'Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py,
+      D-017, D-026) + flash-gas stages (unit K702), Q32: DWSIM 237.0 kW (process/simulation-run.json (case
+      design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026)), Aspen Plus 245.4 kW (process/simulation-run.aspen-plus.json);
+      the more demanding, Aspen Plus, sizes the item (ADR 0113, DESIGN.md D-061)'
     assumed: true
   shaft_power_kw:
     value: supplier
@@ -291,10 +292,10 @@ type_specific:
     title: Recovered NH3 chilling duty
     source: process/flowsheet.yaml (case design)
   stage_discharge_temperature_k:
-    value: 466.1
+    value: 464.2
     unit: K
-    source: stage discharge 466.1 K = T1 (1 + (r^((k-1)/k) - 1) / eta), T1 313.15 K, r 3.9312, eta 0.78
-      (D-016), ideal gas k 1.309 from cp/R of process/materials.yaml at T1 for the composition of S88;
+    source: stage discharge 464.2 K = T1 (1 + (r^((k-1)/k) - 1) / eta), T1 313.15 K, r 3.9312, eta 0.78
+      (D-016), ideal gas k 1.304 from cp/R of process/materials.yaml at T1 for the composition of S88;
       DESIGN.md D-032
     assumed: true
   rating:
