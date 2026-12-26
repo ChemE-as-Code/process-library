@@ -1,4 +1,4 @@
-# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6 and interfacial polycarbonate. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6, interfacial polycarbonate and batch polyester polyol. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
@@ -31,6 +31,9 @@
 #   recovered concentrate returned; nothing is fitted to the BREF's range, and it falls 0.3 %
 #   below the range's lower end (out_of_range_reason). The PA6 energy is the flowsheet's process
 #   duties with an ASSUMED evaporator economy and ASSUMED powers, independent of the range.
+# - The polyester polyol's adipic acid (polyester-polyols-1) follows from the charge and end groups of
+#   one patent example (US 4 845 266 A); the range is the weighed product of another company's patent
+#   (US 4 018 815 A), so nothing is fitted to it. It falls 2.4 % below (out_of_range_reason).
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
 # 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
 # for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
@@ -349,6 +352,25 @@ kpis:
       (2026-12-13). 40 CFR 63 subpart U sets control requirements for the elastomer group but no
       figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
       (polybutadiene-1 DESIGN.md D-011).
+  polyester-polyol-specific-adipic-acid:
+    title: Adipic acid per t of adipate polyester polyol
+    unit: t/t
+    references:
+      - id: us-4018815-example-ii
+        range: [0.7947, 0.7954]
+        basis: unallocated
+        note: "Computed by us from the two runs of Example II: 1018 parts of adipic acid for 1281 parts of polyol, and 1143 for 1437. Laboratory batches, so the range is the spread of two runs, not of industrial practice; the weighed products are about 5 % below what the same charges give by stoichiometry and end groups."
+        conditions: {technology: "batch melt polycondensation without catalyst, 180 to 225 C, 10 mm Hg", product: "ethylene glycol/1,4-butanediol adipate diol, hydroxyl number 56, acid number 0.5", year: 1975}
+        source:
+          citation: "Vogt, H. C.; Patton, J. T. (BASF Wyandotte Corp.) US 4 018 815 A, Process for the preparation of polyester polyols (1977)"
+          url: https://patents.google.com/patent/US4018815A/en
+          locator: Example II
+          kind: other
+          accessed: "2026-12-24"
+  polyester-polyol-specific-energy:
+    title: Heat and electricity per t of polyester polyol
+    unit: GJ/t
+    no_open_reference: "No open gate-to-gate energy figure of adipate polyester polyols was found (web searches of 2026-12-24 for eco-profiles, life cycle inventories and patents; the PU Europe eco-profile of 2021 covers aromatic polyester polyols and publishes cradle-to-gate results without a gate-to-gate steam or power figure)."
 
   paa-acid:
     title: Glacial acid per tonne of dispersant solution
@@ -393,6 +415,16 @@ datasets:
         expression: (feed:POWER + feed:HOTOIL + feed:LPS) / product:PA66
         per: product:PA66
         reference: bref-pol-pa66-batch-energy
+  - process: polyester-polyols-1
+    dataset: adipate-polyester-polyol-by-batch-melt-polycondensation-5000-t-a
+    conditions: {technology: "one-pot batch melt polycondensation at 483 K with 10 ppm of tin(II) 2-ethylhexanoate, glycol return column, then 6 kPa(a)", product: "ethylene glycol/1,4-butanediol (2:1) adipate diol, hydroxyl number 55.2, acid number 0.8", basis: "concept flowsheet: a patent example's charge and end groups, duties of core and a balance script, ASSUMED drives (DESIGN.md D-004 to D-008)"}
+    kpis:
+      polyester-polyol-specific-adipic-acid:
+        expression: feed:AAF / product:POLYOL
+        per: product:POLYOL
+        reference: us-4018815-example-ii
+        out_of_range_reason: "D-012 in processes/polyester-polyols-1/DESIGN.md: 0.776 t/t is the balance's yield, with 5.26 g/kg of glycol as the only loss; the patent weighed about 5 % less product than its own charge and end groups give, which we read as hold-up and handling of laboratory batches. Its charge also holds more butanediol (1:1 molar with ethylene glycol), which lowers its acid per t by about 2.5 % at the same yield."
+      polyester-polyol-specific-energy: {expression: (feed:POWER + feed:HOTOIL) / product:POLYOL, per: product:POLYOL}
   - process: polyamide-6-1
     dataset: polyamide-6-by-hydrolytic-polymerisation-of-caprolactam-in-a-vk-tube-hot-water-extraction-drying-and-caprolactam-recovery-50-kt-a
     conditions: {technology: "continuous VK tube at atmospheric pressure with acetic acid as chain regulator, the melt at 10 wt% extractables, counter-current hot-water extraction, nitrogen drying, three-effect evaporation of the extract water with direct recycle to the tube; no additives", basis: "concept flowsheet (core propagate with a balance script for the heats and drives), conversions hand-calculated from the melt's sourced equilibrium extractables, ASSUMED Mn, residuals, economy and powers (DESIGN.md D-004 to D-008)"}

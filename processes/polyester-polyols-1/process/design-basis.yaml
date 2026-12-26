@@ -1,0 +1,47 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# An adipate polyester polyol by batch melt polycondensation, issue
+# ChemE-as-Code/process-library#1511. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: polyester polyol to storage at the battery limit
+  polyester_polyol: {value: 5000, unit: t/a, provenance: assumed}       # ASSUMED (D-002)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}         # ASSUMED (D-002): 330 days of 24 h
+  batches: "264 a year of 18 939 kg from one 30 h cycle of the reactor R-101 (process/recipe.yaml, D-003)"
+feeds:
+  - name: Adipic acid (adipic-acid-1, crystals)
+    source_of_values: "US 4 845 266 A, Comparative Example A: 92.28 parts (D-004)"
+    composition: "adipic acid 100 % (impurities not modelled)"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+  - name: Ethylene glycol (ethylene-glycol-1)
+    source_of_values: "US 4 845 266 A, Comparative Example A: 28.94 parts (D-004)"
+    composition: "ethylene glycol 100 % (impurities not modelled)"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+  - name: 1,4-Butanediol (1-4-butanediol-1)
+    source_of_values: "US 4 845 266 A, Comparative Example A: 20.99 parts (D-004)"
+    composition: "1,4-butanediol 100 % (impurities not modelled)"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+products:
+  - name: Polyester polyol, poly(ethylene-co-butylene adipate) diol
+    purity: "hydroxyl number 55.2 and acid number 0.8 mg KOH/g (US 4 845 266 A, Comparative Example A), number-average molar mass 2004 g/mol at a functionality of 2, 0.04 wt% water (US 3 907 863 A) (D-004, D-005)"
+    delivery: {temperature: {value: 358.15, unit: K, provenance: given}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: polyol storage tank (not in the boundary)}
+  - name: Reaction water to wastewater treatment
+    note: "the water of the esterification with 2.7 wt% ethylene glycol, the glycol lost (D-004, D-009)"
+utilities:
+  - {name: Electric power, use: "reactor agitator, vacuum pump, product, condensate and feed pumps (D-008)"}
+  - {name: Hot oil, supply_temperature: {value: 553.15, unit: K, provenance: assumed}, return_temperature: {value: 533.15, unit: K, provenance: assumed}, use: "R-101's jacket and coils; the heater fired on natural gas (D-008)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the reflux and distillate condensers and the polyol cooling (D-008)", note: ASSUMED}
+  - {name: Cooling water to the vacuum condenser, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 303.15, unit: K, provenance: assumed}, use: "E-103 and the seal circuit of P-101: 5 K rise, to condense at 6 kPa(a) (D-008)", note: ASSUMED}
+  - {name: Nitrogen, use: "inerting of the charge, blanket, breaking the vacuum, discharge (consumable per batch, D-008)", note: ASSUMED}
+site:
+  location: ASSUMED generic chemical site with adipic acid and glycol supply, hot oil and nitrogen, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: one-pot batch melt polycondensation at 210 C, first at normal pressure with a glycol return column, then at 60 mbar, with 10 ppm of tin(II) 2-ethylhexanoate (US 4 845 266 A, Comparative Example A) (D-001)."
+  - "The laboratory recipe holds at plant scale; its polycondensation time of 24 h is kept and divided into 8 h at atmospheric pressure and 16 h under vacuum (ASSUMED, D-003)."
+  - "The glycol lost, 5.26 g per kg of polyol, is the difference between the patent's charge and the end groups of its product, taken as ethylene glycol (ASSUMED) (D-004)."
+  - "ASSUMED column reflux 1.5 times the minimum; the mean vapour over the mass from Raoult's law and a random esterification (D-006)."
+  - "ASSUMED heat of esterification -4.5 kJ per mol of ester links, from acetic acid and ethanol (D-005)."
+  - "All flows are year averages of the recipe (D-003); duties from core (R101) and scripts/balance.py, the drives' power concept estimates (D-008); accuracy not demonstrated."
