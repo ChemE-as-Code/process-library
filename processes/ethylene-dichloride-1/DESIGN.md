@@ -18,7 +18,7 @@ ASSUMED are engineering choices of this concept study, not data. Issue ChemE-as-
 | SRC-9 | Antoine constants of the NIST WebBook for water (1 to 100 C) | the saturation pressure at the stack's 343 K, 31.2 kPa, to check that the scrubbed gas is saturated | single values, facts only | D-010 |
 | SRC-10 | US 7,182,840 B1 (Uhde GmbH, priority DE 199 53 762, 1999, granted 2007): method and device for exploiting heat resulting from the production of 1,2-dichloroethane, https://patents.google.com/patent/US7182840 | a boiling direct-chlorination loop reactor at about 110 C and 2.1 bar(a) with natural circulation, supported by an EDC part stream pumped into the downpipe; the reactor's EDC vapour condensed in a falling-film evaporator that heats a column whose bottom is about 10 K colder (110 C against 100 C); the patent states no pump pressures or powers | read 2026-12-17 (Google Patents full text); a patent, public; facts only, our own words | D-016, D-017 |
 | SRC-11 | `thermo` 0.6.1 and `chemicals` 1.5.2 (Caleb Bell, MIT) | EDC's heat of vaporisation (306.9 kJ/kg) and liquid density (1108 kg/m3) at 386.15 K, 1202 kg/m3 at 328 K, 1148 kg/m3 at 362 K; water's saturation temperature at 110 kPa(a) (375.4 K, IAPWS-97) and at 150 kPa(a) (384.5 K) | queried 2026-12-17 | D-016, D-017 |
-| SRC-12 | processes/utility-brine-minus-30 (this library) | the electricity of the library's two-stage ammonia brine plant, 0.532 kWh per kWh of cold at -30 C (its lca/inventory.csv) | library | D-016 |
+| SRC-12 | processes/utility-brine-minus-30 (this library) | the electricity of the library's two-stage ammonia brine plant, 0.554 kWh per kWh of cold at -30 C (its lca/inventory.csv) | library | D-016 |
 
 The EU LVOC BREF is the source of the route and of the operating window, not of any plant figure for a
 stand-alone EDC plant: it reports consumptions for the balanced EDC/VCM complex only. No open
@@ -265,12 +265,12 @@ vapour, as in SRC-10 where the reactor vapour heats an evaporator. If the heat w
 (1.41 kJ/(kg K), 10 K range, 1 945 kg/s, 150 kPa, efficiency 0.75, all ASSUMED), the loop pump would need about 350 kW more, about 7 kWh/t: an upper bound of the choice, recorded and not used.
 
 Not in feed:POWER, and why:
-- The brine chiller's compressor (brine supplied at 253 K and returned at 258 K, served by the -30 degC brine plant, ADR 0049): E-102's 142 kW of cold is bought as product:BRINE and linked to the library's brine plant, whose own electricity (0.532 kWh per kWh of cold,
-  SRC-12) is counted there, about 75 kW or 1.5 kWh/t. Counting it here as well would count it twice.
+- The brine chiller's compressor (brine supplied at 253 K and returned at 258 K, served by the -30 degC brine plant, ADR 0049): E-102's 142 kW of cold is bought as product:BRINE and linked to the library's brine plant, whose own electricity (0.554 kWh per kWh of cold,
+  SRC-12) is counted there, about 79 kW or 1.6 kWh/t. Counting it here as well would count it twice.
 - The cooling-water pumps and tower fans, and the boiler-feed-water pumps of the raised steam: in the site's utility systems (D-001), the cooling water through its linked utility.
 - Lighting, instruments, control room, trace heating: not estimated (no open source for a merchant EDC plant); declared here.
 
-The issue's comparison estimated about 5 to 20 kWh/t. The calculated 1.48 kWh/t on site plus about 1.5 kWh/t in the brine utility is below that range; the difference is
+The issue's comparison estimated about 5 to 20 kWh/t. The calculated 1.48 kWh/t on site plus about 1.6 kWh/t in the brine utility is below that range; the difference is
 mostly a forced-circulation loop (the bound above) and general site loads. No open source gives a merchant EDC plant's electricity (the LVOC BREF reports the balanced
 EDC/VCM complex only, D-011), so the calculated value stands, with its assumptions named.
 
