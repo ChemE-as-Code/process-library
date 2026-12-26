@@ -156,6 +156,14 @@ schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
 kpis:
+  pfa-formalin:
+    title: Formalin solution per kg of flakes
+    unit: kg/kg
+    no_open_reference: "US2568017A Example uses 37 wt% feed and recycles the second condensate. No comparable 50 wt% gross consumption found."
+  pfa-heat:
+    title: Steam heat per kg of flakes
+    unit: kWh/kg
+    no_open_reference: "US2568017A Example gives conditions without steam consumption. No open duty for these two stages and dryer found."
   pta-px-yield:
     title: Terephthalic acid per p-xylene fed, as a share of the stoichiometric maximum
     unit: "%"
@@ -1914,3 +1922,13 @@ datasets:
     kpis:
       paa-specific-acetic-acid: {expression: feed:HACF / product:PAAP, per: product:PAAP, reference: supplier-15-composition-acetic-acid}
       paa-specific-hydrogen-peroxide: {expression: feed:HP * 0.5 / product:PAAP, per: product:PAAP, reference: supplier-15-composition-hydrogen-peroxide}
+  - process: paraformaldehyde-1
+    dataset: paraformaldehyde-flakes
+    conditions: {technology: "Two vacuum stages, flaking and rotary air drying", basis: "95 wt% flakes from 50 wt% formalin, both condensates returned externally, latent heat only", region: generic, year: 2026}
+    kpis:
+      pfa-formalin:
+        expression: feed:FORMALIN / product:PFA
+        per: product:PFA
+      pfa-heat:
+        expression: feed:HEAT / product:PFA
+        per: product:PFA
