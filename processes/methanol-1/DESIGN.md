@@ -762,6 +762,7 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
   them, fit those parameters to solubility data (open input I-16).
 
 ## D-024 Classification of the Aspen cross-check differences (2026-12-16)
+Superseded in part by D-026 (2026-12-26): the reruns with the fitted kij, the revised sizing of C-201 and the fuel-gas lines, and I-16 closed. The numbers below are those of the runs before the fit.
 Decision: each difference of the cross-check (D-023) is classified by its source (core ADR 0113), with the value that sizes the equipment until it is settled. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists 6 more values here. methanol-1 is not called final while the first stays open.
 - Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
 - Light gases dissolved in the crude methanol: CH4 in the HP flash liquid S13 +64 % and in the crude S15 +131 %, H2 -49 % and -71 % (S13, S16), the LP flash gas S14 +18 % flow with 0.13 more CH4, C-201's off-gas S16 -24 % flow, and C-201's reboiler -5.3 % and condenser -10.7 %. **Property data**, critical (C-201, the fuel-gas system): the CH4-methanol and H2-methanol parameters (I-16). Settle: fit them to measured solubilities of CH4 and H2 in methanol, as I-16 says (process-library#1923; fitted in D-025, the reruns are #1935). Until then Aspen's result is the working reference, and each unit is sized on the more demanding value: C-201 on DWSIM's (reboiler 18008 kW, condenser 12879 kW), the LP flash gas line on Aspen's S14 (1476 kg/h), the off-gas line on DWSIM's S16 (2337 kg/h).
@@ -786,6 +787,53 @@ Decision: five Peng-Robinson kij, fitted to measured solubilities by `scripts/fi
 - Weak points: CH4-H2O rests on one isotherm of one paper, 20 K below V-101, and the checks above say the CH4 at 313 K comes out too high rather than too low. No measured H2 solubility in methanol-water was found (NIST ThermoML archive to 2020, IUPAC volume 5/6), so H2-H2O stays at DWSIM's 0; a kij of -0.6 there would give 22 % more H2 in the crude. The best H2-CH3OH kij rises with temperature (-0.29 at 291 K, -0.20 at 320 K) and so does CO2-CH3OH (about 0.05 at 298 K, 0.05-0.08 at 323 K). The largest CO2 deviation (52 %) is one point of Hamada et al. (2012).
 - Expected effect: one DWSIM flash of the recorded S9 at V-101 (313.15 K, 7500 kPa(a)), not a rerun of the loop, gives in S13 CH4 0.0103 (recorded 0.0048, Aspen 0.0078), H2 0.0053 (0.0033, Aspen 0.0016) and CO2 0.0084 (0.0144). For H2 the measurements lie above both simulators, so Aspen's result is no longer the better reference for it that D-024 took it for.
 - For #1935: until the rerun, `cheme validate` reports the simulated values and the run record as stale; that is meant. `cheme process simulate --check` (writes nothing) converges with the five kij, but C-201's reboiler falls to 12280 kW and its condenser to 6939 kW (18008 and 12879 kW recorded). Much of that is no saving: less CO2 goes overhead, and C-201's reflux is given as L/D 20.76, translated from D-008's L/F at the recorded distillate. Translate it again before the duties are used.
+
+## D-026 DWSIM and Aspen reruns with the fitted kij; sizing of C-201 and the fuel-gas lines (2026-12-26)
+Decision: both models were rerun with the kij of D-025 (process-library#1935); the stream values of `process/flowsheet.yaml` and `process/simulation-run.json` are DWSIM's rerun, the cross-check `process/simulation-run.aspen-plus.json` and `.md` is Aspen Plus V14's. The sizing of D-024 is revised on the more demanding of the two results (ADR 0113). I-16 is closed; the H2 residual is open input I-17.
+- Reruns: `cheme process simulate --fill` (DWSIM 9.0.5), then `cheme process aspen-input` redrafted `process/aspen/methanol-1.inp`, which now carries the five kij as `PROP-DATA PRKBV-1` (ADR 0113); the batch engine converged it (`aspen methanol-1.inp /mmbackup`, component aliases CO, H2, CH4O, CO2, H2O, CH4, N2 as before) and wrote `methanol-1.bkp` (input only, `USER ""`). The record has 150 values.
+- C-201's reflux is re-translated (as D-025 said it must be): D-008 gives L = 0.3 kmol per kmol feed, F = 4070.7 kmol/h (S15) so L = 1221.2 kmol/h, and the rerun's off-gas is D = 33.75 kmol/h (S16; D-014 had 58.75 with DWSIM's own kij, and the script's 33.80 of D-013), so L/D = 36.18 (was 20.76). The first rerun at L/D 20.76 gave reboiler 12.6 MW and condenser 6.9 MW, which was an artefact of the old D, not a saving. Both simulators run L/D 36.18; D is the key-fixed split of the shortcut and does not depend on the reflux.
+- Loop (the stop rule of #1935: the purge split is a given value, so the loop's circulation and inert levels must not move by about 10 % or more; it did not fire). Rerun against main:
+
+| quantity | main DWSIM | rerun DWSIM | rerun Aspen (main Aspen) |
+|---|---|---|---|
+| circulation S5, kg/h | 596729 | 586939 (-1.6 %) | 586243 (591127, -0.8 %) |
+| recycle S12, kg/h | 465212 | 455418 (-2.1 %) | 454722 (459606, -1.1 %) |
+| CH4 in S12, mole fraction | 0.2553 | 0.2500 (-2.1 %) | 0.2462 (0.2498, -1.5 %) |
+| N2 in S12 | 0.05198 | 0.05521 (+6.2 %) | 0.05455 (0.05328, +2.4 %) |
+| CO2 in S12 (not an inert, it reacts) | 0.04415 | 0.05198 (+17.7 %) | 0.05052 (0.04763, +6.1 %) |
+
+The inerts CH4 + N2 in S12 are 0.3073 (main) and 0.3052 (rerun DWSIM). Less CO2 dissolves in the crude with the fitted kij, so more CO2 circulates; the converter takes it up. The purge, the loop pressure and the sizing of the loop equipment stay as they are.
+- Results, rerun DWSIM against Aspen (Aspen − DWSIM) and, for context, main:
+
+| value | DWSIM | Aspen | main DWSIM | main Aspen |
+|---|---|---|---|---|
+| S13 CH4 | 0.01006 | 0.01031 (+2 %) | 0.00476 | 0.00780 |
+| S13 H2 | 0.00518 | 0.00201 (-61 %) | 0.00325 | 0.00165 |
+| S13 CO2 | 0.00979 | 0.01010 (+3 %) | 0.01443 | 0.01192 |
+| S15 CH4 | 0.00151 | 0.00187 (+24 %) | 0.00056 | 0.00129 |
+| S15 H2 | 0.000167 | 0.000030 (-82 %) | 0.000106 | 0.000025 |
+| S15 CO2 | 0.00467 | 0.00533 (+14 %) | 0.01042 | 0.00749 |
+| S16 CH4 | 0.1818 | 0.1984 (+9 %) | 0.0387 | 0.1127 |
+| S16 H2 | 0.0202 | 0.0032 (-84 %) | 0.0073 | 0.0022 |
+| S16 CO2 | 0.5628 | 0.5670 (+1 %) | 0.7206 | 0.6534 |
+| S14 flow, kg/h | 1837 | 1699 (-7.5 %) | 1250 | 1476 |
+| S16 flow, kg/h | 1188 | 1361 (+14.6 %) | 2337 | 1771 |
+| Q6 C-201 reboiler, kW | 17478 | 20891 (+19.5 %) | 18008 | 17056 |
+| Q7 C-201 condenser, kW | 11856 | 15367 (+29.6 %) | 12879 | 11501 |
+
+  The listing thresholds are 5 % relative, 0.01 in a fraction, and 25 % for a fraction of at least 0.001 (ADR 0113). Beyond them: S14 CH4, CO2 and H2, S13 H2, S16 CH4 and H2 and S16 H2O (Aspen has none), the flows of S16 (+14.6 %) and the duties Q6 and Q7. The other differences of D-023 (the shaft powers and the duties of E-101, R-101, E-103 and C-202, all within 3.4 %) stay within them. CH4 and CO2 in S13, S15 and S16 now agree between the two within 1 to 24 % (only S16 CH4, +0.017 absolute, is still listed); before, CH4 differed by 64 to 131 % and CO2 by 28 %.
+- Classification (ADR 0113):
+  - CH4 and CO2 in the crude (S13, S15, S16): **property data, settled** by the fit of D-025. The remaining 2 to 24 % lie inside the 7 to 8 % mean absolute deviation of the fit plus the two simulators' pure-component constants.
+  - H2 in the crude (S13 -61 %, S15, S16 -84 %, and with them H2 in S14, 0.239 against 0.115): **property data, not settled**. Both runs carry the fitted H2-CH3OH kij -0.268 (the Aspen draft writes it in `PROP-DATA`), yet Aspen dissolves 40 % of what DWSIM does. The measurements lie above both (D-025). Not found in the files: which of Aspen's own parameters still act (H2-H2O is not fitted and is DWSIM's 0 against Aspen's databank value; the PR constants and alpha function of H2 differ between the two programs). The absolute amounts are small (0.003 and 0.0002 mole fraction in S13 and S15), but S14 and S16 carry the H2 as fuel gas. Open input I-17 and a `needs:human` issue.
+  - C-201's duties (+19.5 % reboiler, +29.6 % condenser): **model choice and convention**. Both runs apply the same shortcut reflux ratio L/D 36.18, which fixes L only at DWSIM's D; Aspen's off-gas S16 is 14.6 % larger by mass (more CH4, less H2), so its L, and with it the duties, are larger at the same L/D, and its DSTWU also resets a negative minimum reflux to 0.1 (warning in the record). D-008 fixes L, not L/D, so the DWSIM duties are the nearer to D-008; a rigorous column (ADR 0118; stages are not calculated, D-008) settles it. Until then the larger value sizes the equipment.
+  - S16 water (0.0038 in DWSIM, none in Aspen): **model choice** (how the two shortcut methods distribute a non-key component), as D-024. Not critical.
+- Sizing (the more demanding of DWSIM and Aspen; D-024 listed C-201 on DWSIM 18008 / 12879 kW, S14 on Aspen 1476 kg/h, S16 on DWSIM 2337 kg/h):
+  - E-202, C-201 reboiler: **20.9 MW** (Aspen; DWSIM 17.5 MW), +16 % on D-024's 18.0 MW. LP steam 9.9 kg/s: LS-438 DN500 gives about 21 m/s (20 m/s was the basis), kept; thermosyphon circulation 232 t/h in CM-436 DN250, 1.8 m/s, kept. Condensate DN100 kept.
+  - E-201, C-201 condenser: **15.4 MW** (Aspen; DWSIM 11.9 MW), +19 % on 12.9 MW. Cooling water 368 kg/s: CWS-440/CWR-441 DN500 give about 1.9 m/s (1.5 m/s was the basis), kept.
+  - S14 LP flash gas line FG-114: **1837 kg/h** (DWSIM; Aspen 1699), +24 % on 1476. DN80 gives about 22 m/s ahead of PV-309 (ASSUMED limit about 25 m/s for clean fuel gas, no source in the files), kept; the pressure downstream of PV-309 is not known (battery limit), so the velocity there is open.
+  - S16 off-gas line FG-116: **1361 kg/h** (Aspen; DWSIM 1188), -42 % on 2337: DN150 gives about 10 m/s, kept (a smaller line is a P&ID change not made here).
+  - No line was resized, so no P&ID changed. The vessel sizes of V-201 and C-201 are not calculated (stages not known). The equipment-list and line-list notes carry the new duties and flows.
+- Not done: no rigorous C-201 (ADR 0118/0119), no change to the purge, the loop or any given value, no change to the H2-H2O or CO-methanol parameters (no data, D-025).
 
 ## 3. Reaction and model evidence
 
@@ -890,10 +938,15 @@ ASSUMED (I-01, I-02). After the DWSIM run (D-014) the predictive checks pass exc
   reads at or below it (rounds 6 and 7). Also PSV-115's blowdown (not recorded, ASSUMED open with
   the valve data): a lift leaves the suction side below the about 25.0 barg front end only if the
   blowdown exceeds about 10.7 % of the 28 barg set (D-022 item 1, final review).
-- I-16 Solubility of CH4 and H2 in crude methanol: the PR interaction parameters of CH4 and H2
+- I-17 H2 dissolved in the crude methanol: with the same fitted H2-CH3OH kij Aspen dissolves
+  about 40 % of DWSIM's H2 (S13 0.0020 against 0.0052; S14's H2 0.115 against 0.239), and the
+  measurements lie above both (D-026, D-025). Find which parameter acts in Aspen (H2-H2O, pure-H2
+  constants, alpha function) and, if the fuel-gas heating value of S14 and S16 needs it, fit
+  H2 in methanol-water. Not blocking the sizing of D-026, which takes the more demanding flows.
+- I-16 Closed 2026-12-26: Solubility of CH4 and H2 in crude methanol: the PR interaction parameters of CH4 and H2
   with methanol (and water), fitted to solubility data at the V-101 and V-102 conditions. DWSIM's
   and Aspen's PR parameters give S13 0.0048 and 0.0078 CH4, and the LP flash gas S14 0.32 and
   0.45 CH4 (D-023); C-201's duties and the fuel-gas streams S14 and S16 follow from it. The
-  parameters are fitted (D-025). Still open until the DWSIM and Aspen runs are repeated with them
-  and the sizing of D-024 is revised (process-library#1935). No measured H2 solubility in
-  methanol-water was found.
+  parameters are fitted (D-025), both runs repeated with them and the sizing of D-024 revised
+  (D-026, process-library#1935). The H2 difference that remains is I-17. No measured H2
+  solubility in methanol-water was found.
