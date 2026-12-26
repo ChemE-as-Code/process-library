@@ -29,6 +29,14 @@ schema: cheme-as-code/benchmarks/v1
 family: bio-based-chemicals
 
 kpis:
+  mpg-specific-glycerol:
+    title: Refined glycerol per tonne of industrial MPG
+    unit: t/t
+    no_open_reference: No independent open consumption figure verified for refined feed including vacuum recovery losses in the issue 1519 discovery references.
+  mpg-specific-hydrogen:
+    title: Fresh hydrogen per tonne of industrial MPG
+    unit: t/t
+    no_open_reference: No independent open hydrogen makeup including purge and dissolved losses verified for the acetol route in the issue 1519 discovery references.
   bioethylene-specific-ethanol:
     title: Ethanol (counted as ethanol) per t of bio-ethylene
     unit: t/t
@@ -217,3 +225,9 @@ datasets:
         per: product:LAP
         reference: biosteam-lactic-lime
         out_of_range_reason: "0.423 against the model's 0.591 kg/kg: the dataset's glucose broth makes less acetic acid per kg of lactic acid and no succinic acid (D-004), and the model's lime stream may also serve other parts of its lignocellulosic plant; the same 10 % excess on the acids (D-006). Both are ratios on the acids neutralised, not measured plant data."
+  - process: propylene-glycol-glycerol-1
+    dataset: propylene-glycol-from-refined-glycerol
+    conditions: {technology: "Glycerol dehydration and copper hydrogenation via acetol", basis: "ASSUMED concept, industrial MPG at plant gate including separation losses"}
+    kpis:
+      mpg-specific-glycerol: {expression: feed:GLY / product:MPGP, per: product:MPGP}
+      mpg-specific-hydrogen: {expression: feed:HYD / product:MPGP, per: product:MPGP}
