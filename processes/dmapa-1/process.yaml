@@ -1,0 +1,100 @@
+# Process Atlas manifest of dmapa-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: dmapa-1
+title: 3-Dimethylaminopropylamine (DMAPA) from dimethylamine and acrylonitrile (10 kt/a)
+summary: >-
+  Dimethylamine and acrylonitrile add without a catalyst at 338 K; the aminonitrile is hydrogenated
+  over Raney nickel at 353 K and 2.5 MPa to 3-dimethylaminopropylamine (DMAPA). The dimethylamine
+  excess is recycled; an evaporator and a side-draw column give 99.9 wt% product. Concept stage,
+  1.3 t/h, preliminary LCI; open sources only.
+description: |
+  The plant follows the examples of US 9,079,823 B2. Acrylonitrile (680 kg/h), fresh
+  dimethylamine and a recycled solution of dimethylamine in the aminonitrile pass a static mixer
+  and a water-cooled tubular reactor at 65 C. The dimethylamine excess is stripped at 0.05 MPa,
+  taken up at 30 C in half of the cooled aminonitrile and returned. The other half is hydrogenated
+  in a stirred slurry of Raney nickel at 80 C and 2.5 MPa with 4 wt% of water and a trace of
+  caustic soda; a tangential filter keeps the catalyst back. The
+  crude is let down, and a condenser on the vent returns the amines the hydrogen carries. It is evaporated at
+  atmospheric pressure, which leaves the caustic soda in a small liquid stream that is washed and
+  decanted. One column takes water and light amines overhead, DMAPA as a liquid side draw and the
+  secondary amine at the bottom.
+
+  Core solves the material balance with one tear and two design specifications (the 1.199 mol/mol
+  dimethylamine ratio at the reactor and 2.06 mol of hydrogen per mol of aminonitrile) and writes
+  the two reaction heats (0.17 and 0.41 MW removed). The conversions and separator splits are
+  ASSUMED so that the streams repeat the patent's examples, which they do within about 6 %, most
+  within 1 %. The other duties come from scripts/balance.py. Per kg of DMAPA: 0.522 kg
+  acrylonitrile, 0.445 kg dimethylamine, 0.0409 kg hydrogen; 0.27 kWh MP and 0.16 kWh LP steam,
+  0.92 kWh to cooling water, 0.018 kWh to chilled water, 0.021 kWh electricity. The Raney nickel consumption was not found in
+  an open source and is a gap. See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [DMAPA, 3-dimethylaminopropylamine, 3-dimethylaminopropionitrile, DMAPN, cyanoethylation, aza-Michael addition, dimethylamine, acrylonitrile, nitrile hydrogenation, Raney nickel, side-draw column, dimethylamine recycle, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, absorption, evaporation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Conversions, splits, the hydrogen
+# excess, reflux ratios and the duties' basis are assumed; rates, temperatures and pressures of
+# the main steps from US 9,079,823 B2 (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme
+    process streams: 3 blocks and 15 steps within tolerance; tests/test_dmapa_1.py: mass, C, H and
+    N). cheme process propagate solves the dimethylamine recycle, two design specifications, two
+    conversion steps and six component separators (ASSUMED splits, those of the let-down, the vent condenser and the evaporator by Raoult equilibrium), and writes the reaction
+    heats on the liquid basis (NIST WebBook and chemicals 1.5.2 formation enthalpies).
+    scripts/balance.py gives the other duties with constant liquid heat capacities, heats of
+    vaporization and Raoult's law, and closes the plant's energy balance within 0.4 kW; it finds
+    both design refluxes above their Underwood minimum. DWSIM (Peng-Robinson, user-defined
+    aminonitrile) cross-checks the addition reactor, the dimethylamine column, the cooler and the
+    splitter: flows and compositions agree, its duties are 16 to 27 % higher (reactor, column
+    reboiler, cooler). The DMAPA column did not converge there and the caustic-bearing steps are
+    refused; they rest on hand checks (DESIGN.md D-011). The reactor hazard screen flags the addition: without
+    cooling it would pass its 383 K limit. Preliminary gate-to-gate LCI; the Raney nickel make-up
+    is a gap. Built from open sources only (patents, NIST WebBook, open property packages). Not
+    reviewed.
+chemistry:
+  inputs:
+    - {chemical: acrylonitrile, role: feedstock, inventory_key: "feed:ANF", note: "Acrylonitrile (acrylonitrile-1), 0.522 kg per kg of DMAPA"}
+    - {chemical: dimethylamine, role: feedstock, inventory_key: "feed:DMAF", note: "Anhydrous dimethylamine (methylamines-1), 0.445 kg per kg"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 0.0409 kg per kg, 3 % above stoichiometric"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH50", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.083 g of solution per kg, promoter of the Raney nickel"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the hydrogenation and the caustic decanter, 0.042 kg per kg"}
+  outputs:
+    - {chemical: 3-dimethylaminopropylamine, role: main-product, inventory_key: "product:DMAPAP", note: "DMAPA 99.9 wt%, 1.30 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Column water with about 3 wt% of amines and ammonia, 0.042 kg per kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:CAUS", note: "Spent aqueous caustic, 0.3 g per kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.27 kWh per kg: the reboilers of C-101 and C-301"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 0.16 kWh per kg: the evaporator"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.021 kWh per kg: vacuum pump, agitator and filter loop, pumps (mostly ASSUMED)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.92 kWh per kg removed by cooling water: both reactors, condensers and coolers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.018 kWh of cold per kg: the absorber at 303 K and the vent condenser at 288 K"}
+basis:
+  capacity: "10.4 kt/a of DMAPA (1.30 t/h in 8000 h, ASSUMED hours), at the 680 kg/h of acrylonitrile of US 9,079,823 B2's Example 1 (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with acrylonitrile, dimethylamine and hydrogen supply (not chosen)
+references:
+  - {title: "US 9,079,823 B2 (Rhodia Operations): Preparation of diamine via the preparation of aminonitrile (3-dimethylaminopropylamine; Examples 1 to 3: addition at 65 C with dimethylamine recycle, hydrogenation over Raney nickel at 80 C and 2.5 MPa, evaporation and side-draw column, with flow rates)", url: "https://patents.google.com/patent/US9079823B2/en"}
+  - {title: "US 4,172,091 A (Ruhrchemie): Process for the manufacture of beta-(dimethylamino)-propionitrile (addition of dimethylamine to acrylonitrile in a bubble column at 50 C, total conversion, above 99.9 % selectivity)", url: "https://patents.google.com/patent/US4172091A/en"}
+  - {title: "US 9,126,901 B2 (Rhodia Operations, Solvay): Process for the preparation of aminonitrile and diamine (3-dimethylaminopropionitrile in a tubular reactor at 65 C and 5 bar, about 10 min, column at 0.5 bar)", url: "https://patents.google.com/patent/US9126901B2/en"}
+  - {title: "US 8,710,269 B2 (BASF): DMAPA with a low 2-(dimethylaminomethyl)glutaronitrile content in the aminonitrile (addition at 50 to 80 C, 1.02 to 1.10 mol/mol; cobalt fixed bed with ammonia)", url: "https://patents.google.com/patent/US8710269B2/en"}
+  - {title: "US 6,660,887 B1 (Solutia): DMAPA over sponge nickel with caustic at 90 C and about 8 bar; by-products n-propylamine and secondary amine", url: "https://patents.google.com/patent/US6660887B1/en"}
+  - {title: "EP 0 913 388 A1 (Air Products, 1999): hydrogenation of nitriles over sponge cobalt with lithium hydroxide (Examples 7 to 21 with 3-dimethylaminopropionitrile)", url: "https://patents.google.com/patent/EP0913388A1/en"}
+  - {title: "NIST Chemistry WebBook: 3-(dimethylamino)propanenitrile and N,N-dimethyl-1,3-propanediamine (liquid formation enthalpies, heats of vaporization, boiling points)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=109-55-7"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: acrylonitrile and dimethylamine (exposure limits, incompatibilities)", url: "https://www.cdc.gov/niosh/npg/npgd0014.html"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, vapour pressures, heat capacities; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/dmapa-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

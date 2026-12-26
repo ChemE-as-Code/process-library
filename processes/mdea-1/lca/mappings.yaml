@@ -1,0 +1,14 @@
+# mdea-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Electricity, cooling water and chilled water are linked by the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:EOF": {dataset: {path: processes/ethylene-oxide-1/lca/dataset.yaml, product: "product:EOP"}, source: "the Atlas producer ethylene-oxide-1, high-purity ethylene oxide, kg for kg (D-003)"}
+  "feed:MMAF": {dataset: {path: processes/methylamines-1/lca/dataset.yaml, product: "product:MMAP"}, source: "the Atlas producer methylamines-1, anhydrous methylamine, kg for kg (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the desorber and C-102, counted as heat delivered (kWh), D-007"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to C-101 and C-103, counted as heat delivered (kWh), D-007"}
+  "product:RES": {use: incineration-c45, source: "hazardous-waste incineration of the MDEA column residue; 51 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "product:VENT": {use: wastewater, source: "methylamine vent absorbed in the site's scrubber, its liquor to wastewater treatment (ADR 0054)"}

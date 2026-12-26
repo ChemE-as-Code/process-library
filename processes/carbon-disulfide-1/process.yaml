@@ -1,0 +1,35 @@
+schema: cheme-as-code/process/v1
+id: carbon-disulfide-1
+title: Carbon disulfide from methane and sulfur
+summary: Catalytic sulfurisation of methane with molten sulfur recycle, oil absorption and purification to industrial liquid carbon disulfide.
+description: |
+  A fired coil and catalytic bed convert methane and sulfur vapour to carbon disulfide
+  and hydrogen sulfide. A condenser returns excess sulfur to the furnace. Condensation,
+  oil absorption, stripping and distillation recover liquid product. Acid gas goes to
+  external Claus recovery under cut-off. Conversion, recovery and utility loads are
+  screening assumptions. The charcoal route is outside this concept.
+families: [sulfur-organics]
+keywords: [carbon disulphide, CS2, sulfurisation, viscose, thiamine]
+maturity: concept
+validation: {status: unreviewed, notes: ASSUMED conversion and separation splits with scripted mass and heat balances.}
+chemistry:
+  inputs:
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: Treated natural gas represented by methane}
+    - {chemical: sulfur, role: feedstock, inventory_key: "feed:SULF", note: Molten sulfur from Claus recovery}
+  outputs:
+    - {chemical: carbon-disulfide, role: main-product, inventory_key: "product:CS2P", note: Industrial liquid for synthesis}
+    - {chemical: hydrogen-sulfide, role: waste, inventory_key: "product:ACID", note: Acid gas to external Claus recovery}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:STEAM", note: LP heat for solvent and product recovery}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: Pumps and auxiliaries}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: Condensation and cooling}
+basis:
+  capacity: 7.53 t/h liquid CS2 (ASSUMED)
+  operating_hours_per_year: 8000
+  location: Generic site with external sulfur recovery
+references:
+  - {title: Catalytic sulfurisation and recovery US2536680A, url: "https://patents.google.com/patent/US2536680A/en"}
+  - {title: Indo Baijin industrial product specification, url: "https://www.indobaijinchemicals.com/product/"}
+lca: {source: auto}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/carbon-disulfide-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

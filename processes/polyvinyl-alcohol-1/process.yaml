@@ -1,0 +1,112 @@
+# Process Atlas manifest of polyvinyl-alcohol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: polyvinyl-alcohol-1
+title: Polyvinyl alcohol from vinyl acetate by solution polymerisation and methanolysis (50 kt/a, concept)
+summary: >-
+  Vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled,
+  methanolysis with sodium methoxide to 98.5 mol% hydrolysis, washing, drying, methanol recovery with
+  methyl acetate as co-product; 50 kt/a. Concept from open patents, balance script with
+  stage-by-stage column checks, preliminary LCI.
+description: |
+  Vinyl acetate polymerises at 333 K in two boiling stirred reactors with 35 parts of methanol per
+  100 of monomer, to 50 % conversion. Methanol vapour strips the unreacted monomer from the paste
+  to 0.05 wt%; the condensed overhead returns to the reactors. The 38 wt% paste is mixed with
+  0.015 mol of sodium methoxide per mol of acetate units and gels on a belt at 313 K, where 98.5 %
+  of the units turn into vinyl alcohol and methyl acetate. The gel is milled, neutralised with
+  acetic acid, washed with methanol in two centrifuge stages and dried under nitrogen.
+
+  Methyl acetate and methanol form an azeotrope, so the methanol recovery has three columns: one
+  takes a methyl acetate/methanol overhead, an extractive distillation with water gives the methyl
+  acetate (94.4 wt%, water-wet, sold as co-product), and a methanol/water column returns
+  the methanol and the water. The sodium acetate leaves with a purge of that water.
+
+  Per kg of powder, before allocation: 1.900 kg of vinyl acetate, 0.678 kg of methanol, 1.697 kg of
+  wet methyl acetate out, 3.25 kWh of LP steam, 0.19 kWh of electricity (ASSUMED) and 3.80 kWh of
+  cooling, without heat integration. All conversions and splits are inputs of a balance script;
+  the columns are checked stage by stage against their minimum reflux with an NRTL model fitted to
+  cited azeotropes. No process simulator was run.
+
+  The grade is fully hydrolysed. The partially hydrolysed suspending agents of pvc-1 are a
+  different product, for which this entry is a proxy. Polyvinyl butyral is not covered.
+
+  Hazards: runaway polymerisation (about 1 MJ/kg), above all in the reactors after loss of cooling
+  and in stores of recycled monomer without inhibitor; flammable vinyl acetate, methanol and
+  methyl acetate; a solvent-wet combustible powder in the dryer (DESIGN.md D-012); no HAZOP at the
+  concept stage.
+families: [polymers]
+keywords: [polyvinyl alcohol, PVOH, PVA, polyvinyl acetate, vinyl acetate, methanolysis, alcoholysis, solution polymerisation, sodium methoxide, methyl acetate, extractive distillation, azeotrope, methanol recovery]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, stripping, distillation, centrifugation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD. scripts/balance.py closes the mass, element and energy balances of the plant with its
+    recycles; core computes the two polymerisation duties independently. The conversions, the
+    methanol ratio, the catalyst dose and the temperatures are inside the ranges of open patents;
+    the capacity, splits, purges, reflux ratios, polymer and salt heat capacities, pressures and
+    all electric powers are ASSUMED. scripts/columns_check.py makes the splits of the stripper and
+    the three columns stage by stage with NRTL parameters fitted to cited azeotropes (methyl
+    acetate/water only by least squares) and repeats the extractive column with UNIFAC; polymer and
+    salts are outside the equilibrium, and the stripper's vapour is only 1.045 times the least. No
+    rate law and no molar mass. DWSIM not run. No open plant figure for monomer, steam or power was
+    found to compare with. Preliminary LCI with mass allocation, a stated deviation since no open
+    prices were found; the allocation decides the result. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: vinyl-acetate, role: feedstock, inventory_key: "feed:VAMF", note: "1.900 kg per kg of powder before allocation (vinyl-acetate-1)"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "0.678 kg per kg before allocation, leaves mostly bound in the methyl acetate (methanol-1)"}
+    - {chemical: sodium-methoxide, role: feedstock, inventory_key: "feed:CATF", note: "Catalyst, 30 wt% in methanol, 0.059 kg of solution per kg before allocation (sodium-methoxide-1)"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HOACF", note: "Neutralisation, 0.020 kg per kg before allocation (acetic-acid-1)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WMU", note: "Demineralised make-up of the extraction water, 0.327 kg per kg before allocation (demineralised-water-1)"}
+    - {chemical: azobisisobutyronitrile, role: feedstock, inventory_key: "consumable:azobisisobutyronitrile", note: "Radical initiator, 0.9 g per kg before allocation, a consumable of the LCI"}
+  outputs:
+    - {chemical: polyvinyl-alcohol, role: main-product, inventory_key: "product:PVOHP", note: "Powder, 98.5 mol% hydrolysed, 1.5 wt% volatiles, 0.33 wt% sodium acetate"}
+    - {chemical: methyl-acetate, role: co-product, inventory_key: "product:MEACP", note: "Water-wet, 94.4 wt% methyl acetate, 1.697 kg per kg of powder; mass allocation 62.9 %"}
+    - {chemical: vinyl-acetate, role: waste, inventory_key: "product:PURGE", note: "Purge of the monomer recycle (58 wt% vinyl acetate, 41 wt% methanol) to incineration, 9.7 g/kg"}
+    - {chemical: methanol, role: waste, inventory_key: "product:VENT", note: "Solvent in the dryer's nitrogen purge to the thermal oxidiser, 1.9 g/kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Purge of the extraction water with 8.6 wt% sodium acetate, 0.275 kg/kg, to biological treatment"}
+  utilities:
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 3.25 kWh/kg before allocation: vaporiser, dryer, three reboilers (feed:LPS); heat delivered"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.19 kWh/kg before allocation, ASSUMED allowances for the drives"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.80 kWh/kg removed before allocation, 25/35 C (ASSUMED)"}
+basis:
+  capacity: "50 kt/a of polyvinyl alcohol powder (6.25 t/h), ASSUMED: no open plant capacity read"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1153: Polyvinyl alcohol and polyvinyl butyral", url: "https://github.com/ChemE-as-Code/process-library/issues/1153"}
+  - {title: "US 3,278,505 A: continuous polymerisation of vinyl acetate in methanol to 50 % conversion, stripping, alcoholysis and drying", url: "https://patents.google.com/patent/US3278505A/en"}
+  - {title: "US 6,054,530 A: polyvinyl acetate paste and its alcoholysis feed", url: "https://patents.google.com/patent/US6054530A/en"}
+  - {title: "US 4,948,857 A: residual vinyl acetate, belt alcoholysis and its stop with acetic acid", url: "https://patents.google.com/patent/US4948857A/en"}
+  - {title: "US 3,487,061 A: methanolysis with sodium methoxide to 98.5 mol%", url: "https://patents.google.com/patent/US3487061A/en"}
+  - {title: "US 12,065,517 B2: methanolysis example, drying and residual solvents", url: "https://patents.google.com/patent/US12065517B2/en"}
+  - {title: "CA 1,211,893 A: water limit, catalyst dose and casting temperature", url: "https://patents.google.com/patent/CA1211893A/en"}
+  - {title: "US 3,541,069 A: cake and slurry compositions", url: "https://patents.google.com/patent/US3541069A/en"}
+  - {title: "US 4,529,775 A: alcoholysis time, mother liquor, rotary dryer", url: "https://patents.google.com/patent/US4529775A/en"}
+  - {title: "US 5,292,804 A: extractive distillation of methyl acetate with water in the recovery section", url: "https://patents.google.com/patent/US5292804A/en"}
+  - {title: "US 2,671,052 A: methyl acetate purified by distillation with water", url: "https://patents.google.com/patent/US2671052A/en"}
+  - {title: "US 5,770,770 A: hydrolysis of the methyl acetate of polyvinyl alcohol plants", url: "https://patents.google.com/patent/US5770770A/en"}
+  - {title: "US 4,543,164 A: azeotropes of methyl acetate with methanol and water", url: "https://patents.google.com/patent/US4543164A/en"}
+  - {title: "National Bureau of Standards, J. Res. 44 (1950) 221: heats of polymerisation", url: "https://nvlpubs.nist.gov/nistpubs/jres/44/jresv44n3p221_A1b.pdf"}
+  - {title: "Gustin and Laganier, Understanding vinyl acetate polymerization accidents, IChemE Symposium Series 144", url: "https://www.icheme.org/media/10280/xiv-paper-30.pdf"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1 (MIT licence)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polyvinyl-alcohol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

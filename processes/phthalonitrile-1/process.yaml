@@ -1,0 +1,76 @@
+# Process Atlas manifest of phthalonitrile-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: phthalonitrile-1
+title: Phthalonitrile by fluid-bed ammoxidation of o-xylene with ammonia recovery (10 kt/a)
+summary: >-
+  o-Xylene, ammonia and air react over vanadium-antimony oxide in a fluidised bed; the effluent
+  raises steam and is quenched with ammonia water, the crystals are filtered and dried, ammonia is
+  recovered in a phosphate absorber and stripper, o-tolunitrile returned and the tail gas burnt.
+  Concept stage, sourced reactor slate, assumed separations, preliminary gate-to-gate inventory.
+description: |
+  A continuous plant for 1250 kg/h of dried phthalonitrile. The reactor is a conversion step with
+  the product slate of one open patent example (EP 0 222 249 B1, Example 1: 79.6 mol%
+  phthalonitrile and 6.6 mol% o-tolunitrile on o-xylene, the o-tolunitrile returned), not
+  kinetics; air replaces the example's oxygen (ASSUMED). Design specifications solved by cheme set
+  the o-xylene for the product rate, the ammonia make-up for the reactor's ammonia/o-xylene ratio
+  of 25.8 mol/mol and the water returned to the quench, with four recycles (filtrate, ammonia,
+  organics, water) converged. The quench, filter, dryer and ammonia recovery are component
+  separators with splits from patents, vapour pressures or ASSUMED. All steam the plant raises is
+  used to strip the ammonia; the rest is bought and none is exported. o-Xylene and ammonia come
+  from p-xylene-1 and ammonia-1. The route from phthalic anhydride and ammonia is not covered.
+families: [nitrogen-organics]
+keywords: [phthalonitrile, 1.2-dicyanobenzene, ammoxidation, o-xylene, ammonia, o-tolunitrile, fluidised bed, vanadium antimony oxide, ammonia recovery, ammonium phosphate, phthalocyanine]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [compression, reaction, absorption, filtration, drying, heat-exchange]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and component balances (cheme validate, cheme process streams);
+    reactor and oxidiser outlets calculated by cheme from the sourced slate and assumed side
+    reactions, separators from sourced or ASSUMED splits, feeds and recycles by cheme's design
+    specifications. Reactor and oxidiser duties are ideal-gas; the other duties come from
+    scripts/balance.py, of which the ammonia stripper's, the largest, rests on ASSUMED boil-up and
+    solution data. No property package covers phthalonitrile with ammonia water. Emissions of NO,
+    HCN and ammonia are estimates. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: o-xylene, role: feedstock, inventory_key: "feed:OXF", note: "0.962 kg/kg, the o-xylene co-product of p-xylene-1"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:AMMF", note: "0.366 kg/kg make-up, from ammonia-1"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "process air, 5.0 mol O2 per mol o-xylene"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:CAIR", note: "combustion air of the thermal oxidiser"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "natural gas support fuel of the thermal oxidiser, taken as methane"}
+  outputs:
+    - {chemical: phthalonitrile, role: main-product, inventory_key: "product:PNP", note: "dried crystals, 98.3 wt%, 1.25 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "fossil CO2 of the burnt o-xylene, the tail gas and the support fuel, 0.54 kg/kg"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam bought beyond the plant's own; none exported"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis:
+  capacity: "1250 kg/h dried phthalonitrile = 10 000 t/a at 8000 h/a (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "BASF, Process for the preparation of o-phthalonitrile by ammoxidation. European Patent EP 0 222 249 B1, Example 1", url: "https://patents.google.com/patent/EP0222249B1/en"}
+  - {title: "BASF, Production of aromatic nitriles by ammoxidation in a fluidised bed. US Patent 3,637,797, Examples 1 and 8", url: "https://patents.google.com/patent/US3637797A/en"}
+  - {title: "Suntech, Recovery of ammonia from ammoxidation off-gas. US Patent 4,287,162, Examples 1 and 2", url: "https://patents.google.com/patent/US4287162A/en"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: o-xylene and ammonia", url: "https://www.cdc.gov/niosh/npg/"}
+  - {title: "Sander, R. (2023) Compilation of Henry's law constants (version 5.0.0) for water as solvent. Atmos. Chem. Phys. 23, 10901-12440", doi: 10.5194/acp-23-10901-2023}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/phthalonitrile-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

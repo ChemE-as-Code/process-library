@@ -1,0 +1,16 @@
+# Unrun sensitivity case for the ideal C-101 split. ASSUMED trace leakage
+# in each direction keeps the shortcut finite. Only reflux enters the duty.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  C101:
+    unit: shortcut_column
+    light_key: C4
+    heavy_key: C6
+    light_key_in_bottoms: 0.00001
+    heavy_key_in_distillate: 0.00001
+    reflux_ratio: 2.0
+    condenser: total
+    condenser_pressure: {value: 700, provenance: assumed, source: ASSUMED S7 delivery pressure}
+    reboiler_pressure: {value: 720, provenance: assumed, source: ASSUMED S8 pressure}
+    outlets: {s7: distillate, s8: bottoms}

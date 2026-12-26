@@ -16,6 +16,10 @@
 # (all membrane cells since 1999, AGC's entry in the MoE-backed JPRSI technology list), India
 # (Toxics Link 2012, data of July 2011) and the United States (planned: about half diaphragm
 # cells, Olin's petition to the EPA).
+#
+# Catalytic oxidation of by-product hydrogen chloride (chlorine-from-hcl-1) has a technology market
+# at the end of this file. It is chosen explicitly, never the default link, and it covers no share of
+# a production mix: Euro Chlor's Others lists other routes, and no source read gives this route's share.
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -407,3 +411,27 @@ markets:
     excluded:
       - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most chlorine is used on or next to the site that makes it (by pipeline), and a leg is added with a cited distance."
       - "The co-products of the routes (caustic soda, hydrogen): allocated in each supplier's dataset, not in the market."
+
+  - product: chlorine
+    region: GLO
+    layer: technology
+    technology: hydrogen-chloride-oxidation
+    title: Chlorine from catalytic oxidation of by-product hydrogen chloride (world, technology market)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world technology market: its consumption is the route's production, so no trade data is
+        needed.
+    suppliers:
+      - process: chlorine-from-hcl-1
+        technology: hydrogen-chloride-oxidation
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            Calculated: a technology market has one route, and chlorine-from-hcl-1 is the library's
+            only process of it, so it takes the whole market. It says nothing about the route's
+            share of world chlorine production, which no open source read gives.
+    excluded:
+      - "Transport from the plant to the consumer: not counted; the chlorine is returned to the isocyanate plant on the same site."
+      - "Hydrochloric acid electrolysis, the other route from hydrogen chloride: no Atlas process yet, so a gap of its own."

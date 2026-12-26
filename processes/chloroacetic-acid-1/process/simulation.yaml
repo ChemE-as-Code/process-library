@@ -1,0 +1,15 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core is qualified for these mixtures (associating carboxylic
+# acids with acid chlorides and HCl, aqueous hydrochloric acid, DESIGN.md D-010, L-2). This file
+# only records the energy mode of the reacting steps without a utility:
+# - V102, R102 and R201 are adiabatic; the temperatures of S13, S15 and S20 are the adiabatic
+#   ones of scripts/balance.py, and the heat of R201 leaves in E-201 and E-202;
+# - C101 is the reacting half of the scrubber C-101, whose other half C101S carries the duty of the
+#   pumparound cooler E-102 (Q3) with the heat of this reaction in it (D-005).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  C101: {mode: adiabatic}
+  V102: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  R201: {mode: adiabatic}
