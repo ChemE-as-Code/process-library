@@ -1,0 +1,79 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the concept can give. No rate law is used (DESIGN.md D-005, L-2): the reactor
+# volumes are residence times on about 11 m3/h of solution (10.4 t/h at about 930 kg/m3), taken
+# from US 4 451 612 A and checked against the POL BREF's 3 to 50 m3 for HIPS (Table 4.6). Design
+# pressures, temperatures and materials are not set yet. All values ASSUMED.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_x101
+    TagName: X-101
+    type: CustomEquipment
+    EquipmentDescription: 'Rubber bale cutter and granulator with chip conveying: 35 kg bales to chips of 1 to 2 cm'
+    note: '0.53 t/h of rubber, 45 kW with the blower (P1, ASSUMED, D-009); bale and chip sizes from the POL BREF, Table 4.7; chips dusted and kept cool against re-agglomeration; a cyclone separates the conveying air (POL BREF section 13.3, BAT 5).'
+  - id: eq_d101
+    TagName: D-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Rubber dissolvers: two agitated batch tanks in turn, with an agitated feed tank for the continuous flow to R-101'
+    note: 'Two dissolvers of about 55 m3 (4 h of feed each at 11 m3/h, 80 % full; US 4 451 612 A: 3 to 4 h to dissolve, US 3 945 976 A: about 8 h, so a grade that needs 8 h fills both) and a feed tank of the same size, at about 308 K; the POL BREF gives up to 120 t (Table 4.7). Nitrogen-blanketed, vents to the thermal oxidiser. The flowsheet carries their continuous average (D-004).'
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Prepolymeriser: styrene polymerised by heat to 34 % conversion at 400 K under high shear, through phase inversion'
+    note: 'About 48 m3 with 38 m3 of liquid (3.5 h at 11 m3/h; US 4 451 612 A: 3 to 3.5 h, its Example 1 4.9 h), cooling coils and jacket, turbine or helical agitator (P3, 90 kW with the transfer pump); the cold feed takes most of the heat of polymerisation, the coils the rest (Q1). Agitation and conversion here set the rubber particle size, which is not modelled (L-1). Liquid-full towers follow, so its relief is a design finding (D-010).'
+  - id: eq_r102
+    TagName: R-102
+    type: Reactor
+    EquipmentDescription: 'Postpolymerisation: three plug-flow towers in series with internal oil tubes, up to 433 K'
+    note: 'Three towers of about 18 m3 (4.9 h in all, US 4 451 612 A Example 1: 119 gal at 24 gal/h), up to 400 kPa(a), slow agitators (P4), heat-transfer-oil tubes cooled on cooling water (Q2); low shear, so that the particles formed in R-101 are kept.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Devolatiliser preheater on hot oil, vertical tube bundle on top of V-101, the volatiles flash in its tubes'
+    note: 'Polymer solution from 433 to 503 K with the evaporation, V-102''s jacket lumped in (Q3, scripts/hips_balance.py, D-008); hot oil at 553/533 K from a natural-gas-fired heater outside the drawing.'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'First-stage devolatiliser: falling strands at 503 K and 4 kPa(a)'
+    note: 'Removes 97 % of the styrene and ethylbenzene, 1.1 wt% left in the melt (D-007); jacketed on hot oil.'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: Second-stage devolatiliser at 503 K and 1 kPa(a)
+    note: 'Removes 95 % of what is left, about 570 ppm in the pellets (D-007). The rubber crosslinks here with time and temperature; its hold-up is a product-quality parameter this concept does not set (L-1).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Vacuum booster and vacuum pumps: the second stage''s vapour raised to 4 kPa(a), the non-condensables to the thermal oxidiser'
+    note: '75 kW with the vacuum pumps (P5, ASSUMED, D-009).'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: Devolatiliser vapour condenser on cooling water at 4 kPa(a)
+    note: 'Q4 (scripts/hips_balance.py, D-008), condensate to 313 K.'
+  - id: eq_v103
+    TagName: V-103
+    type: Vessel
+    EquipmentDescription: Condensate receiver under vacuum
+    note: The vacuum pumps draw its non-condensables (D-007).
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: 'Recycle tank: recovered styrene and ethylbenzene, the purge drawn from it'
+    note: 'About 25 m3 (some 8 h of recycle), nitrogen-blanketed, inhibited and kept cool; the purge (36 kg/h) to the site''s thermal oxidiser or fuel (D-004).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: Melt gear pump to the die plate
+    note: '7.5 t/h of melt at 503 K to about 15 MPa, 66 kW (P6, ASSUMED, D-009).'
+  - id: eq_x301
+    TagName: X-301
+    type: CustomEquipment
+    EquipmentDescription: 'Underwater pelletiser with water loop and cooler, centrifugal pellet dryer, classifier, pneumatic conveying to the silos and packing'
+    note: 'Water loop at 323 K cooled on cooling water (Q5), make-up 0.519 kg per kg of pellets and the same purged to wastewater; 155 kW in all (P7, ASSUMED, D-009); 0.3 % of the melt leaves as off-spec and scrap.'
+  - id: eq_t101
+    TagName: T-101
+    type: Tank
+    EquipmentDescription: Styrene feed tank (from styrene-1's storage)
+    note: 'Inhibited, nitrogen-blanketed, kept below about 298 K; not a flowsheet step.'
