@@ -3,7 +3,7 @@
 ## Evidence and route selection
 
 Reviewed excerpts of the European Commission's August 2007
-[Production of Polymers BREF](https://prtr-es.es/Data/images/BREF%20Fabricaci%C3%B3n%20de%20Pol%C3%ADmeros-BAA4FE70745C3D96.pdf)
+[Production of Polymers BREF](https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf)
 on 2026-12-26. Section 4.2.1 (pp. 72–74) gives the heat of styrene addition.
 Section 4.2.4 (pp. 81–82, Tables 4.8–9) supports batch aqueous suspension,
 a pressure range of 1–2 MPa, temperatures within 65–140 °C and conversion
@@ -28,6 +28,10 @@ VOC oxidation and water treatment with other trains.
 
 ## Batch balance
 
+Under ADR 0035 we assume one dedicated train because the single EPS grade
+occupies all 8,000 operating hours at the planned cycle time. Product
+changeovers and shared production equipment are out of scope.
+
 All following design choices and splits are ASSUMED. One 8 h cycle repeated
 1,000 times in 8,000 operating hours gives 8 t saleable per batch, 1 t/h
 average. Multiply every hourly rate by eight for one batch. Finishing is
@@ -43,8 +47,9 @@ weights C 12.011, H 1.008 and O 15.999 with polymer repeat formulas.
 
 Per tonne shipped, disperse 944 kg styrene in 1,000 kg water (1.059 kg/kg)
 with 2 kg PVA and 1 kg di-tert-butyl peroxide equivalent. The peroxide is a
-mass proxy for initiator fragments retained in the resin. Its suitability,
-low-temperature initiation and decomposition products are unresolved.
+mass proxy for initiator fragments retained in the resin. Di-tert-butyl
+peroxide alone decomposes too slowly at 95 °C to carry the first stage.
+The initiator system and decomposition products remain unresolved.
 All reactive feed is initially charged. Allow one hour to charge, three at
 95 °C, three for physical impregnation with 66 kg isopentane and completion
 at 125 °C, then one to cool and discharge. Nominal reacting pressure 1.5 MPa
@@ -66,6 +71,16 @@ conversion, unit selectivity. No molecular weight prediction.
   1 kg initiator residue and 2 kg PVA. The 0.944 t/t styrene and 0.066 t/t
   pentane lie between European average and maximum in Table 4.14. These
   figures informed the scenario and cannot independently validate it.
+
+## Water balance limitation
+
+The flowsheet and LCI include only suspension water (1.0 t per tonne of
+EPS) and about 1.0 t of raw wastewater. Both omit the bead wash after
+centrifugation described in POL BREF §4.2.4.1. Table 4.14 reports European
+averages of 2.1 t process water and 6 t wastewater per tonne of EPS, with
+5 t wastewater for the best 50 %. The model therefore understates water
+use and effluent relative to those benchmarks. The table does not isolate
+the wash contribution.
 
 ## Thermal and inventory limitations
 
