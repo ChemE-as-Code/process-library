@@ -1,0 +1,62 @@
+# Components and templates of anthraquinone-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 standard atomic weights on the formula).
+#
+# CPX is the aluminium chloride complex of o-benzoylbenzoic acid as the acylation leaves it, written
+# with two Al and five Cl (DESIGN.md D-005): one HCl has left, and one AlCl3 is bound by the acid
+# group, the other by the carbonyl group. It is a formal species for the balance.
+# ALCL3 and ALS after the hydrolysis are dissolved salts, written undissociated.
+#
+# Liquid data for the semi-batch R101 at 333 K (D-005): benzene and phthalic anhydride from thermo
+# 0.6.1 (densities 835.7 and 1284 kg/m3; heat capacities 1.839 kJ/(kg K) and, for the anhydride,
+# the solid's 1.080); aluminium chloride from the solid's density of about 2.48 g/cm3 and 0.70
+# kJ/(kg K); the complex ASSUMED additive in its parts. Benzene vapour pressure: NIST WebBook.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: PA, name: Phthalic anhydride, formula: C8H4O3, cas: 85-44-9, molar_mass: 148.117, liquid_molar_volume: 0.1154, liquid_heat_capacity: 160.0}
+  - id: BZ
+    name: Benzene
+    formula: C6H6
+    cas: 71-43-2
+    molar_mass: 78.114
+    normal_boiling_point: 353.2
+    melting_point: 278.65
+    liquid_molar_volume: 0.0935
+    liquid_heat_capacity: 143.6
+    heat_of_vaporization: 32700
+    vapour_pressure: {a: 4.01814, b: 1203.835, c: -53.226, temperature_range: [287.7, 354.07], provenance: given, source: "NIST WebBook (C71432), Willingham, Taylor et al. (1945); log10(P/bar) = A - B/(T/K + C)"}
+  - {id: ALCL3, name: Aluminium chloride, formula: AlCl3, cas: 7446-70-0, molar_mass: 133.332, liquid_molar_volume: 0.0538, liquid_heat_capacity: 94.0}
+  - {id: CPX, name: "Aluminium chloride complex of o-benzoylbenzoic acid (formal)", formula: C14H9Al2Cl5O3, molar_mass: 456.437, liquid_molar_volume: 0.3165, liquid_heat_capacity: 460.0}
+  - id: HCL
+    name: Hydrogen chloride
+    formula: HCl
+    cas: 7647-01-0
+    molar_mass: 36.458
+    normal_boiling_point: 188.1
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.827, -0.002936, 8.79e-06, -1.031e-08, 4.39e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2 (`cheme chemistry thermo`): dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - {id: OBB, name: o-Benzoylbenzoic acid, formula: C14H10O3, cas: 85-52-9, molar_mass: 226.231}
+  - {id: PHA, name: Phthalic acid, formula: C8H6O4, cas: 88-99-3, molar_mass: 166.132}
+  - {id: ALS, name: "Aluminium sulfate (dissolved)", formula: Al2O12S3, cas: 10043-01-3, molar_mass: 342.132}
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, cas: 7664-93-9, molar_mass: 98.072}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_molar_volume: 0.01802, liquid_heat_capacity: 75.3}
+  - {id: AQ, name: Anthraquinone, formula: C14H8O2, cas: 84-65-1, molar_mass: 208.216, melting_point: 558.15}
+  - {id: NAOH, name: Sodium hydroxide, formula: NaOH, cas: 1310-73-2, molar_mass: 39.997}
+  - {id: NAOBB, name: Sodium o-benzoylbenzoate, formula: C14H9NaO3, molar_mass: 248.213}
+  - {id: NA2SO4, name: Sodium sulfate, formula: Na2SO4, cas: 7757-82-6, molar_mass: 142.036}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2 (`cheme chemistry thermo`): dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+# A template also lists what a stream carries at zero: `cheme process propagate` writes every upstream component.
+templates:
+  - {id: organic, title: Acylation charge and mass, components: [PA, BZ, ALCL3, CPX, HCL, N2]}
+  - {id: gas, title: "Off-gas and hydrochloric acid", components: [HCL, BZ, N2, H2O, OBB, PHA, ALCL3, ALS, H2SO4, PA, CPX]}
+  - {id: hydro, title: Hydrolysis slurry and liquors, components: [OBB, PHA, ALCL3, ALS, H2SO4, H2O, BZ, PA, CPX, HCL, N2]}
+  - {id: closure, title: Ring closure mass and slurries, components: [AQ, OBB, H2SO4, H2O, ALCL3, ALS, PHA, BZ, PA, CPX, HCL, N2]}
+  - {id: finish, title: "Alkaline wash, product and wastewater", components: [AQ, H2O, NAOH, NAOBB, NA2SO4, OBB, H2SO4, ALCL3, ALS, PHA, BZ, PA, CPX, HCL, N2]}
+property_method:
+  adapter: thermo
+  status: placeholder
