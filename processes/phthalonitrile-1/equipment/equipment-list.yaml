@@ -1,0 +1,167 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet).
+# Design pressures and temperatures are ASSUMED concept values (D-010): the highest operating
+# pressure plus about 2 bar, the highest operating temperature plus about 25 K (steam sides: the
+# steam level). No sizes: they come with a bed design and the datasheets.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- feed preparation (block FEED)
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: o-Xylene and returned organics vaporiser (steam)
+    UpperLimitDesignPressure: {value: 11, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 205, unit: Cel}
+    MaterialOfConstructionCode: CS ASSUMED
+    note: 'o-Xylene with the returned o-tolunitrile vaporised and superheated to 438 K at 175 kPa(a) by 1000 kPa(a) steam (453 K). The small phthalonitrile share of the return keeps the pure organic mixture from vaporising fully at this pressure, so part of the recycled ammonia sweeps the vaporiser; the flowsheet mixes it at M101, with the same enthalpy (D-003).'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: Ammonia make-up vaporiser (steam)
+    UpperLimitDesignPressure: {value: 20, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 190, unit: Cel}
+    MaterialOfConstructionCode: CS ASSUMED
+    note: 'Liquid ammonia at 298 K, 1100 kPa(a), to vapour at 175 kPa(a) (D-003). The cold could serve the tail-gas chiller E-302 (D-007, open input).'
+  - id: eq_k101
+    TagName: K-101
+    type: CentrifugalCompressor
+    EquipmentDescription: Process air blower
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 130, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '101.3 -> 200 kPa(a), 7.8 t/h dry air; isentropic efficiency 0.80 and motor 0.95, ASSUMED (scripts/balance.py, D-009).'
+  # ---- ammoxidation and heat recovery (block RXN)
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Fluid-bed ammoxidation reactor (air grid, o-xylene/ammonia sparger, steam coils, internal cyclones)'
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 505, unit: Cel}
+    MaterialOfConstructionCode: 'low-alloy or stainless steel ASSUMED (hot ammonia nitrides carbon steel)'
+    note: 'V-Sb oxide on alumina (VSBA) at 743 K and 160 kPa(a) outlet; conversions of EP 0 222 249 B1 Example 1 (D-004). Bed coils raise MP steam. Air enters apart from the fuel gas. The mixed feed is above the upper flammability limit of an ambient-temperature Le Chatelier screening, which does not establish whether the feed is outside the flammable range at reactor conditions; the grid zone passes through that range (D-004). Catalyst inventory not sized.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Reactor effluent cooler (steam generator)
+    UpperLimitDesignPressure: {value: 11, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 505, unit: Cel}
+    MaterialOfConstructionCode: 'low-alloy tubes ASSUMED'
+    note: 'Effluent 743 -> 523 K, MP steam (scripts/balance.py, D-005). The metal stays at the steam temperature: phthalonitrile (melting point 413 K) must not desublime on it, to be checked against the phthalonitrile dew point (open input).'
+  # ---- quench, filtration, drying (block QCH)
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: Quench tower with mash circulation (two stages in the source)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 275, unit: Cel}
+    MaterialOfConstructionCode: SS 304L ASSUMED (ammonia water with traces of HCN)
+    note: 'Mash filtrate (ammonia water) sprayed into the gas; phthalonitrile crystallises at 343 K, mash about 15 wt% solids (EP 0 222 249 B1 Example 1; solids content ASSUMED, D-005).'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: Mash circulation and draw-off pumps
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED, wetted parts for a slurry
+    note: One tag for the pump group of the PFD; power in the lump Q3 (D-009).
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: Quench circulation cooler (cooling water)
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: 'Takes the heat of C-201 that evaporating water does not carry (scripts/balance.py, D-005). Crystals foul cold walls: high velocity or a spare (open input).'
+  - id: eq_f201
+    TagName: F-201
+    type: Filter
+    EquipmentDescription: Vacuum drum filter, enclosed, vapours to C-301
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: 'Cake with about 20 wt% liquor, ASSUMED (D-005). Vacuum pump in the lump Q3; its off-gas is not modelled (L-6).'
+  - id: eq_d201
+    TagName: D-201
+    type: Dryer
+    EquipmentDescription: Indirect contact dryer with product cooler
+    UpperLimitDesignPressure: {value: 11, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: 'Cake dried at 378 K, below the melting point of 413 K, to 0.2 wt% water ASSUMED; vapour back to the ammonia recovery (D-005). Phthalonitrile is a toxic, combustible dust: enclosed handling, inerting to be assessed (open input).'
+  # ---- ammonia recovery (block AMR)
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: Ammonia absorber (ammonium phosphate solution)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: 'Ammonia absorbed at 333 K, inside the 50 to 115 C window of US 4 287 162; intercooled (the heat of absorption goes to cooling water in the lump Q12, D-006).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: Phosphate solution stripper with reboiler
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: 'The largest heat user of the plant: 141 MJ per kmol of ammonia (desorption, boil-up, solution heating; scripts/balance.py, D-006), from the steam of R-101, E-101 and H-401 and bought MP steam.'
+  - id: eq_e303
+    TagName: E-303
+    type: PlateHeatExchanger
+    EquipmentDescription: Lean/rich phosphate solution exchanger
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: '10 K approach ASSUMED, its shortfall is in the stripper duty (D-006).'
+  - id: eq_c303
+    TagName: C-303
+    type: Column
+    EquipmentDescription: Ammonia column with overhead condenser and water cooler
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: 'Separates the stripped vapour into ammonia gas for R-101 (about 0.55 mol% water, US 4 287 162 Example 2) and water. Stages not designed (L-1).'
+  # ---- tail gas (block ORG)
+  - id: eq_e301
+    TagName: E-301
+    type: TubularHeatExchanger
+    EquipmentDescription: Tail-gas water cooler
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 85, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: '333 -> 308 K on cooling water (scripts/balance.py, D-007).'
+  - id: eq_e302
+    TagName: E-302
+    type: TubularHeatExchanger
+    EquipmentDescription: Tail-gas chiller (electric refrigeration unit)
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: '308 -> 278 K, condenses o-tolunitrile and water; COP 3.5 ASSUMED (D-007). Above 273 K so that the condensate does not freeze.'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: Gas, organic and water separator
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: 'o-Tolunitrile back to E-102, water with dissolved HCN back to the quench, gas to H-401 (D-007).'
+  - id: eq_e304
+    TagName: E-304
+    type: TubularHeatExchanger
+    EquipmentDescription: Cold recovery exchanger (dry tail gas against the gas to E-302)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS ASSUMED
+    note: '278 -> 303 K (scripts/balance.py, D-007).'
+  # ---- thermal oxidiser (block INC)
+  - id: eq_h401
+    TagName: H-401
+    type: Furnace
+    EquipmentDescription: Thermal oxidiser with recuperator and waste-heat boiler
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1100, unit: Cel}
+    MaterialOfConstructionCode: refractory-lined CS ASSUMED
+    note: 'Tail gas preheated to 823 K by the recuperator, firebox about 1115 K, 99 % destruction, all ASSUMED (D-008); heat less a 3 % casing loss to MP steam with the stack at 453 K (a feedwater economiser brings the gas down to the steam temperature).'
