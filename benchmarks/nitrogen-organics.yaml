@@ -114,6 +114,11 @@
 # both KPIs record no_open_reference. The stoichiometric floors (1.218 kg glycol and 0.195 kg ammonia
 # per kg of morpholine) are limits, not ranges.
 #
+# Isophorone diamine (isophorone-diamine-1, #1440): the dataset takes its yields from
+# US 5 254 711 A (nitrile) and US 8 884 063 B2 (diamine), so these are not bound. US 5 235 089 A
+# and US 8 877 976 B2 give the yields of one stage each, not a plant's use per kg of diamine. The
+# stoichiometric floors (0.812 kg isophorone and 0.159 kg HCN per kg) are limits, not ranges.
+#
 # Phthalonitrile (phthalonitrile-1, #1506): the dataset takes its reactor slate from
 # EP 0 222 249 B1, Example 1, so that patent is not bound. The o-xylene KPI is bound to the yields
 # of US 3,637,797 (same company, an earlier catalyst; the dataset takes only its oxygen ratio and
@@ -511,6 +516,14 @@ kpis:
     title: Hydrogen consumption (fresh, with the vent) per kg of 3-dimethylaminopropylamine
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 3-dimethylaminopropylamine found (searched 2026-12-24: Google Patents US 9,079,823 B2, US 8,710,269 B2, US 6,660,887 B1, US 4,172,091 A, US 9,126,901 B2 and EP 0 913 388 A1 read; they give pressures and yields, not the hydrogen fed or vented). The stoichiometric floor is 2 x 2.016 / 102.181 = 0.0395 kg/kg."
+  ipda-specific-isophorone:
+    title: Isophorone consumption per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's isophorone use per kg of isophorone diamine found (searched 2026-12-24: Google Patents US 5,254,711 A, US 5,235,089 A, US 8,884,063 B2, US 8,877,976 B2, US 10,343,975 B2 and US 12,829,525 B2 read). They give the yields of single stages, two of which the dataset takes. Stoichiometric floor 0.812 kg/kg."
+  ipda-specific-hydrogen-cyanide:
+    title: Hydrogen cyanide consumption (99.5 wt%) per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen cyanide use per kg of isophorone diamine found (searched 2026-12-24, the patents named under ipda-specific-isophorone read). Stoichiometric floor 0.159 kg/kg."
   mdea-specific-ethylene-oxide:
     title: Ethylene oxide consumption per kg of N-methyldiethanolamine
     unit: kg/kg
@@ -734,6 +747,12 @@ datasets:
         reference: ep0913388-crude-purity
         out_of_range_reason: "Another catalyst: the dataset's 0.522 kg/kg (0.6 % above the stoichiometric 0.519) follows US 9,079,823 B2's Raney nickel with caustic soda, whose column tails of 6 kg per 1300 kg of product leave about 0.25 % of the aminonitrile for the secondary amine, against 1.1 to 1.9 wt% over the reference's sponge cobalt (DESIGN.md D-006)."
       dmapa-specific-hydrogen: {expression: feed:H2F / product:DMAPAP, per: product:DMAPAP}
+  - process: isophorone-diamine-1
+    dataset: isophorone-diamine-from-isophorone-hydrogen-cyanide-ammonia-and-hydrogen-20-kt-a
+    conditions: {technology: "hydrogen cyanide added to excess isophorone over sodium methoxide at 423 K, isophorone recycled, distilled nitrile; imination in 30.5 mol/mol of liquid ammonia over titanium dioxide and hydrogenation over cobalt at 23 MPa(a), hydrogen and ammonia recycled, two vacuum columns", basis: "concept balance on the yields of US 5 254 711 A Example 1 and US 8 884 063 B2 Example 4, ASSUMED by-product shares and separator splits (DESIGN.md D-003 to D-007)"}
+    kpis:
+      ipda-specific-isophorone: {expression: feed:IPPF / product:IPDAP, per: product:IPDAP}
+      ipda-specific-hydrogen-cyanide: {expression: feed:HCNF / product:IPDAP, per: product:IPDAP}
   - process: mdea-1
     dataset: n-methyldiethanolamine-mdea-from-methylamine-and-ethylene-oxide-10-kt-a
     conditions: {technology: "water-free ethoxylation of methylamine at 1.7 mol/mol in a stirred reactor at 358 K and a desorber at 413 K, methylamine and N-methylethanolamine recycled, vacuum distillation", basis: "concept balance on Example 8 of RU 2 380 354 C1, ASSUMED column splits (DESIGN.md D-004 to D-007)"}
