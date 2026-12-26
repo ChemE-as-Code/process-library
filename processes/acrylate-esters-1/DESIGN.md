@@ -227,6 +227,48 @@ data** (the liquid heat capacities of the real compounds against the surrogates'
 Aspen than DWSIM. Critical (changes the heater's sizing by 7.7 %): sizing takes Aspen's 97.9 kW,
 the more demanding of the two simulators (the script's 101.2 kW is higher still). S4's flow and
 composition agree to 1e-8. Open: issue #1949 (`needs:human`); the tracker is #1942.
+Amendment (2026-12-26): the other three cases were run in Aspen with inputs that carry each case's S3 by hand
+(D-014); the sizing value is the highest of the three values, which for the butyl case is the script's 101.2 kW.
+
+## D-014 E-101 duty in the four cases: Aspen, DWSIM and the script (2026-12-26)
+Decision (issue #1949, ADR 0113): the preheater E-101 is sized on the highest of the three
+values of each case: Aspen Plus V14, DWSIM (flowsheet Q2) and the balance script (D-010).
+The Aspen inputs of the methyl, ethyl and ethylhexyl cases
+(`process/aspen/acrylate-esters-1-<case>.inp`, `.bkp`) are hand-made from the butyl input,
+because S3 is a calculated tear that the mapping cannot write (core#582): one HEATER E101 on
+S3 as the flowsheet gives it for the case (flow, 6-digit mole fractions, 345.15 K, 400 kPa),
+outlet 353.15 K with 50 kPa pressure drop, Peng-Robinson, the real compounds of Aspen's
+databank with the aliases of D-013 (methyl acrylate, ethyl acrylate, 2-ethylhexyl acrylate,
+methanol, ethanol, 2-ethylhexanol, the dimer as in D-013). RATIO_* are ratio specifications of
+the alcohol feeds, not operating cases, so they have no run. Each run ended without error or
+warning. The `process/simulation.aspen-plus.yaml` mapping still covers the butyl case only; the
+three cases are not part of `cheme process crosscheck aspen-plus`.
+
+| case | Aspen (kW) | DWSIM, Q2 (kW) | script (kW) | Aspen vs DWSIM | sizing value (kW) |
+|---|---:|---:|---:|---:|---|
+| butyl | 97.85 | 90.85 | 101.2 | +7.7 % | 101.2 (script) |
+| methyl | 68.76 | 61.80 | 62.8 | +11.3 % | 68.8 (Aspen) |
+| ethyl | 79.18 | 71.74 | 74.5 | +10.4 % | 79.2 (Aspen) |
+| ethylhexyl | 143.75 | 137.86 | 163.7 | +4.3 % | 163.7 (script) |
+
+Classification (ADR 0113): **property data**. The three values differ by the liquid heat
+capacities of their compounds (DWSIM's surrogates, D-010, against the real compounds in Aspen
+and thermo's own data and Joback estimates in the script); the model (one liquid HEATER, same
+outlet temperature and pressure drop) is the same. Hand check by Aspen's own result: the
+heat capacity implied by each duty (duty over mass flow over the 8 K rise) is 2.46 (methyl),
+2.44 (ethyl), 2.30 (butyl) and 2.16 kJ/kg/K (ethylhexyl), in the range of liquid organic
+acids, alcohols and esters (2 to 2.6 kJ/kg/K, general knowledge, no coefficient set used); the
+script's 163.7 kW implies 2.45 kJ/kg/K for the ethylhexyl mixture, 14 % above Aspen's, which
+probably comes from its Joback estimate for the dimer and the ester, so the script is the most
+conservative value in the butyl and ethylhexyl cases, Aspen in the two light cases.
+Critical? No change of sizing: the plant's E-101 is sized on its largest case, ethylhexyl,
+and its largest value, the script's 163.7 kW, is the 164 kW of the equipment list; the butyl
+note (101 kW) is the script's too. Aspen's values are below it in both. No design record changes.
+Flowsheet: the calculated Q2 cells stay DWSIM's (origin simulated); Aspen values are not written
+into them.
+Rejected: replacing DWSIM's surrogates by user-defined compounds (Joback data). It would
+improve the model, but it is not needed to settle the sizing and is not done here.
+Assumptions: the feed S3 of each case is the flowsheet's (propagated) one, rounded to six digits.
 
 ## Method and dependency table
 
@@ -267,5 +309,6 @@ composition agree to 1e-8. Open: issue #1949 (`needs:human`); the tracker is #19
 - Commercial ester specifications (water, acid, inhibitor) to compare with the model's purities.
 - An equilibrium or kinetic model of the resin bed, and the by-product selectivities per alcohol.
 - A sized vacuum system and the oxygen sparge; the fate of the vents.
-- The E-101 duty of the four cases (D-013, issue #1949): Aspen gives 97.9 kW against DWSIM's 90.8 kW
-  in the butyl case; the three other cases are not cross-checked (core#582).
+- The E-101 duty of the four cases is settled by D-014 (issue #1949); open only: DWSIM's surrogates
+  are not replaced by user-defined compounds, and the three hand-made Aspen cases are outside the
+  mapping until core#582.

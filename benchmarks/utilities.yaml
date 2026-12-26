@@ -70,10 +70,10 @@ kpis:
       plants at stated evaporating and condensing temperatures found (searched 2026-12-12: US DOE
       FEMP's chiller guidance and minimum tables and ASHRAE 90.1 as FEMP tabulates it rate
       chillers at AHRI 550/590's 44 degF chilled water only; a web search found no open
-      efficiency table of ammonia screw compressors or plants at brine levels). The datasets carry the ASHRAE 90.1 Path A
-      minimum's compressor efficiency onto their own ammonia cycles (DESIGN.md D-003 of
-      utility-ice-water, utility-brine-minus-15 and utility-brine-minus-30), so the value is a
-      calculation, not a check.
+      efficiency table of ammonia screw compressors or plants at brine levels). The datasets
+      use the ASHRAE 90.1 Path A rating as a starting point. Only utility-brine-minus-30
+      applies an ASSUMED undercompression correction (D-003). These calculations provide
+      no independent efficiency benchmark.
   ammonia-refrigeration-specific-refrigerant-emission:
     title: Ammonia emitted per MWh of cold of an ammonia refrigeration plant
     unit: kg/MWh
@@ -199,7 +199,7 @@ datasets:
         per: product:cold
   - process: utility-brine-minus-30
     dataset: ammonia-brine-chiller-brine-at-minus-30c
-    conditions: {technology: "water-cooled two-stage ammonia plant, open flash intercooler, two screws, 1000 kW, 55 wt% ethylene glycol brine -25/-30 degC, cooling water 25/35 degC", basis: "concept balance: ASHRAE 90.1 Path A full-load minimum's efficiency for each stage at -35/-4.3/37 degC; brine pump 300 kPa (DESIGN.md D-003, D-004)"}
+    conditions: {technology: "water-cooled two-stage ammonia plant, open flash intercooler, two screws, 1000 kW, 55 wt% ethylene glycol brine -25/-30 degC, cooling water 25/35 degC", basis: "concept balance: ASHRAE 90.1 Path A full-load efficiency corrected for undercompression (ASSUMED) for each stage at -35/-4.3/37 degC; brine pump 300 kPa (DESIGN.md D-003, D-004)"}
     kpis:
       ammonia-refrigeration-specific-electricity:
         expression: feed:electricity / product:cold

@@ -1,0 +1,16 @@
+# ethylene-odh-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml or names an
+# Atlas producer (`dataset`).
+#
+# Linked here: the oxygen to asu-1, the caustic to its 10 wt% proxy and the spent caustic to
+# wastewater treatment. The ethane, the demineralised water, the ethyl acetate make-up, the
+# electricity, the cooling water and the process water are linked by the shared lci/mappings.yaml
+# through their chemicals. Reported gaps on purpose: the MoVNbTe catalyst and its disposal
+# (DESIGN.md D-013). The exported HP steam (product:HPS) has no override: it is a co-product of the
+# exergy allocation, never a credit (library ADR 0042, ADR 0056).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.7 mol% O2); its 31 bar(a) is let down to 4.5 bar(a) (D-003)"}
+  "feed:CAUSTIC": {use: sodium-hydroxide-10, source: "fresh caustic soda solution 10 wt% counted by mass of the solution (proxy sodium-hydroxide-10)"}
+  "product:SPENT": {use: wastewater, source: "spent caustic to treatment; ASSUMED biological wastewater treatment after neutralisation (ADR 0054)"}
