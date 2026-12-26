@@ -231,6 +231,51 @@ def _entries(node, name):
             yield from _entries(v, name)
 
 
+#: material streams that are no pipe (D-011): inside an item, solids, air and flue gas of the heater
+NO_LINE = {"S6", "S31", "S9", "S11", "S13", "S29", "S30"}
+
+
+def test_line_list_follows_the_flowsheet(flowsheet):
+    """D-011: one line per piped stream, between the equipment of the steps the stream connects."""
+    items = {e["TagName"]: e["id"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    ends = {s["id"]: items[s["links"][0]["ref"]] for s in flowsheet["steps"] if s.get("links")}
+    ends["M101"] = items["F-101"]  # velocity steam injection into the coil
+    material = {s["id"]: s for s in flowsheet["streams"] if s.get("kind") != "energy"}
+    lines = _load("piping/line-list.yaml")["lines"]
+    assert len({ln["id"] for ln in lines}) == len({ln["LineNumber"] for ln in lines}) == len(lines) == 28
+    by_stream = {ln["note"].split()[0]: ln for ln in lines if ln["note"].startswith("S")}
+    assert set(by_stream) == set(material) - NO_LINE
+    for sid, line in by_stream.items():
+        assert line["LineNumber"].endswith(f"-{100 + int(sid[1:])}"), sid
+        start, end = (ends.get(material[sid][k].split(".")[0], "battery_limit") for k in ("from", "to"))
+        if sid == "S12":  # the quench steam leaves the drum; the flowsheet has the quench in step X102
+            start = items["R-101A/B"]
+        assert (line["from"], line["to"]) == (start, end), sid
+    # the decoking pump, which the flowsheet shows by its power only
+    assert [(ln["from"], ln["to"]) for ln in lines if ln["note"].startswith("P3")] == [
+        (items["X-102"], items["P-301"]), (items["P-301"], items["R-101A/B"])]
+    # every listed item is on a line
+    assert {ln[k] for ln in lines for k in ("from", "to")} - {"battery_limit"} == set(items.values())
+
+
+def test_instrument_list_refers_to_listed_lines_streams_and_equipment(flowsheet):
+    instruments = _load("control/instrument-list.yaml")["instruments"]
+    tags = {i["tag"] for i in instruments}
+    assert len({i["id"] for i in instruments}) == len(tags) == len(instruments) == 52
+    assert all(i["id"] == "in_" + i["tag"].lower().replace("-", "_") and i["service"] for i in instruments)
+    lines = {ln["LineNumber"] for ln in _load("piping/line-list.yaml")["lines"]}
+    equipment = {e["TagName"].removesuffix("A/B") for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    streams = {s["id"] for s in flowsheet["streams"]}
+    for i in instruments:
+        text = f"{i['service']} {i['note']}"
+        assert set(re.findall(r"\b[A-Z]{2}-\d{3}\b", text)) <= lines | tags, i["tag"]
+        assert set(re.findall(r"\b[A-Z]-\d{3}\b", text)) - {f"D-{n:03}" for n in range(1, 12)} <= equipment, i["tag"]
+        assert set(re.findall(r"\b[SQP]\d{1,2}\b", text)) <= streams, i["tag"]
+    # trips are proposals for the HAZOP: none is entered as an interlock
+    assert sum(i["note"].startswith("TRIP candidate") for i in instruments) == 7
+    assert _load("control/cause-effect.yaml")["interlocks"] == []
+
+
 def test_requires_core_1_17_and_is_public():
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.17"
     manifest = _load("process.yaml")

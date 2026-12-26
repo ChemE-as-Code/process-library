@@ -3,8 +3,8 @@
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 Delayed coking of vacuum residue to coker gas, naphtha, gas oils and green petroleum coke, a Tier 2
 entry of the library. Concept stage: design basis, balanced BFD/PFD solved by core as a year average
-of the coke drum cycle, a heater and process energy balance, an equipment list and a preliminary
-gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
+of the coke drum cycle, a heater and process energy balance, equipment, line and instrument lists and a
+preliminary gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
 
 Issue: process-library#1501. Templates: `fcc-1` (surrogate lumps, lumped yield reaction, energy
 allocation of refinery products, exported steam) and `refinery-distillation-1` (the feed, the fired
@@ -285,6 +285,35 @@ electricity the 30 kWh per t of coke plus 0.5 kWh per bbl of liquids.
 - **Waste water is below the BREF's figure**, which covers coking processes in general; pad drainage and
   coil or drum flushing are not modelled.
 
+## D-011 Line and instrument lists at concept (2026-12-26)
+
+Both lists are filled as far as a flowsheet without P&IDs carries them, so that the first P&ID starts
+from numbered lines and named functions.
+
+**Lines** (`piping/line-list.yaml`): 28 lines, one for each of the 26 material streams that run in a pipe
+and two for the decoking pump P-301, which the flowsheet shows only by its power (P3). Seven streams have
+no line: S6 and S31 are inside the drums and the coil, S9, S11 and S13 are coke and the water in it, S29
+and S30 belong to the heater. The quench steam (S12) leaves the flowsheet's step X102 but in the plant the
+overhead of the drum, so its line starts at R-101A/B.
+
+**Diameters** are first-pass sizes from ASSUMED velocities: liquid 1.5 m/s, pump suction 0.6, gas 20 below
+1000 kPa(a) and 15 above, two-phase 10, transfer line 30, cutting water 5 m/s; ideal-gas density, the
+liquid densities of `scripts/line_sizes.py`. The script calculates them and fails when the list differs or
+misses a stream. Lines of a batch step are sized for the step, not for the year average: 1.5 h of
+steam-out, 5 h of quench (D-006). As D-006 sends all the steam-out steam (about 56 t/h while it runs) to the
+fractionator, it sets the vapour and overhead lines: CV-108 is DN1400 and OV-116 DN1200, against DN800
+and DN600 without it. A longer steam-out, or its last part to the blowdown, makes them smaller; this has
+to be settled before anything is sized from them. The transfer line takes 80 % of the drum vapours as formed
+at the heater outlet (from D-007, ASSUMED).
+
+**Instruments** (`control/instrument-list.yaml`): 52 functions that the operating point, the splits, the
+drum cycle and the hazards below ask for. Seven of them are marked TRIP candidate: proposals for the HAZOP,
+without limit, voting or SIL, so `control/cause-effect.yaml` stays empty.
+
+Left to the P&IDs, because nothing here fixes them yet: pumparound, reflux, quench water, warm-up, utility,
+relief, vent and drain lines; valves, insulation, pressure classes and materials; local and vendor
+instruments, control loops and settings.
+
 ## Hazards noted for later stages
 
 - Opening a drum: hot spots, hot water and steam eruptions and falling coke at unheading; interlocks on the
@@ -301,8 +330,10 @@ electricity the 30 kWh per t of coke plus 0.5 kWh per bbl of liquids.
 | every flow and composition but the feeds' | `cheme process propagate --fill` | the stoichiometry, the splits, the air specification |
 | S10 and S28 flows, S2, S8, S32 and S33 temperatures, Q1 to Q15, P1 to P6 | scripts/balance.py | the propagated streams and the assumed temperatures |
 | the steam share of X102, the splits of V201 | printed by scripts/balance.py, rounded, copied by hand | coke heat and moisture; the ideal flash |
+| nominal diameters of the line list | scripts/line_sizes.py (printed, copied by hand; CI re-runs it and compares) | the streams, the velocities and the batch hours of D-006 |
 
-After a change: yields.py, propagate, balance.py, write its values, propagate, balance.py again.
+After a change: yields.py, propagate, balance.py, write its values, propagate, balance.py again,
+line_sizes.py.
 
 ## Core limits hit
 

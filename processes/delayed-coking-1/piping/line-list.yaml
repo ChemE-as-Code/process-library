@@ -1,4 +1,228 @@
-# Line list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
-# Schema: `cheme schema lines`; the fields: skill lists-sync.
+# Line list, in the format shared with Plant as Code. Schema: `cheme schema lines`.
+# Concept stage, before any P&ID (DESIGN.md D-011): one line per material stream of the PFD that runs
+# in a pipe, and the two lines of the decoking pump P-301. LineNumber is <fluid code>-<100 + stream
+# number>; the note starts with the stream. DN: first-pass size from ASSUMED velocities, calculated
+# and compared with this list by scripts/line_sizes.py; a line of one step of the drum cycle is sized
+# for that step, not for the year average (D-006). Conditions are in process/flowsheet.yaml.
+# No line: S6 and S31 (inside the drums and the coil), S9, S11 and S13 (coke and the water in it),
+# S29 and S30 (air and flue gas of F-101). Not listed, as the PFD does not show them: pumparounds,
+# reflux, quench water to the drums, drum warm-up, cooling water, exported steam, relief, vent and
+# drain lines; also open: isolation valves, insulation, pressure classes and materials.
+# Fluid codes: VR vacuum residue, CE coil effluent, CV coker vapours, OV fractionator overhead,
+# WG wet gas, CG coker gas, NA naphtha, LG light gas oil, HG heavy gas oil, MS steam, BD blowdown,
+# SW sour water, PW process water, JW jet (cutting) water, FG heater fuel gas.
 schema: pac/line-list/0.2
-lines: []
+lines:
+  # ---- Feed preheat and fired heater
+  - id: ln_vr_101
+    LineNumber: VR-101
+    NominalDiameterRepresentation: DN300
+    from: battery_limit
+    to: eq_p101
+    service: Vacuum residue
+    note: 'S1 from the vacuum unit, pump suction (0.6 m/s); solidifies when cold, heat tracing and flushing expected'
+    x-cheme: {from: B/L}
+  - id: ln_vr_102
+    LineNumber: VR-102
+    NominalDiameterRepresentation: DN200
+    from: eq_p101
+    to: eq_e101
+    service: Vacuum residue
+    note: 'S2 charge pump discharge'
+  - id: ln_vr_103
+    LineNumber: VR-103
+    NominalDiameterRepresentation: DN200
+    from: eq_e101
+    to: eq_f101
+    service: Vacuum residue
+    note: 'S3 preheated residue to the heater coil; split over the coil passes not fixed'
+  - id: ln_ms_104
+    LineNumber: MS-104
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_f101
+    service: Velocity steam
+    note: 'S4 injected into the coil inlet (step M101)'
+    x-cheme: {from: B/L}
+  - id: ln_fg_128
+    LineNumber: FG-128
+    NominalDiameterRepresentation: DN200
+    from: battery_limit
+    to: eq_f101
+    service: Heater fuel gas
+    note: 'S28 to the burners'
+    x-cheme: {from: B/L}
+  # ---- Coke drums
+  - id: ln_ce_105
+    LineNumber: CE-105
+    NominalDiameterRepresentation: DN400
+    from: eq_f101
+    to: eq_r101
+    service: Coil effluent
+    note: 'S5 transfer line through the switch valve to the filling drum, two-phase, cokes in place; 30 m/s with 80 % of the drum vapours formed at the heater outlet, both ASSUMED'
+  - id: ln_ms_107
+    LineNumber: MS-107
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_r101
+    service: Steam-out steam
+    note: 'S7 to the full drum; BATCH, sized for all of the steam in 1.5 h of the 18 h (about 56 t/h, D-006), on the large side'
+    x-cheme: {from: B/L}
+  - id: ln_cv_108
+    LineNumber: CV-108
+    NominalDiameterRepresentation: DN1400
+    from: eq_r101
+    to: eq_c201
+    service: Coker vapours
+    note: 'S8 drum overheads to the main fractionator; sized with the steam-out steam at its batch rate; cokes, foam-over possible'
+  # ---- Quench, blowdown and decoking
+  - id: ln_pw_110
+    LineNumber: PW-110
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_x102
+    service: Quench and cutting water make-up
+    note: 'S10 to the water tank of X-102, which evens out the cycle (year average)'
+    x-cheme: {from: B/L}
+  - id: ln_jw_134
+    LineNumber: JW-134
+    NominalDiameterRepresentation: DN400
+    from: eq_x102
+    to: eq_p301
+    service: Cutting water
+    note: 'P3 suction of the decoking pump, 250 m3/h ASSUMED (D-006); recirculated water, no stream of the flowsheet; BATCH'
+  - id: ln_jw_135
+    LineNumber: JW-135
+    NominalDiameterRepresentation: DN150
+    from: eq_p301
+    to: eq_r101
+    service: High-pressure cutting water
+    note: 'P3 discharge to the cutting tool of the open drum, 27.6 MPa, 5 m/s ASSUMED; the water falls back to X-102 with the coke; BATCH'
+  - id: ln_bd_112
+    LineNumber: BD-112
+    NominalDiameterRepresentation: DN600
+    from: eq_r101
+    to: eq_e301
+    service: Quench steam
+    note: 'S12 leaves the overhead of the drum being quenched (the flowsheet has the quench in step X102); BATCH, sized for the mean of the 5 h quench, 20 t/h, whose peak is higher (D-006)'
+  - id: ln_bd_114
+    LineNumber: BD-114
+    NominalDiameterRepresentation: DN80
+    from: eq_e301
+    to: battery_limit
+    service: Blowdown condensate
+    note: 'S14 to the sour water stripper; BATCH, sized as BD-112'
+    x-cheme: {to: B/L}
+  # ---- Main fractionator
+  - id: ln_ms_115
+    LineNumber: MS-115
+    NominalDiameterRepresentation: DN80
+    from: battery_limit
+    to: eq_c201
+    service: Stripping steam
+    note: 'S15 to the LCGO side stripper'
+    x-cheme: {from: B/L}
+  - id: ln_ov_116
+    LineNumber: OV-116
+    NominalDiameterRepresentation: DN1200
+    from: eq_c201
+    to: eq_e201
+    service: Fractionator overhead vapour
+    note: 'S16 sized with the steam-out steam at its batch rate; wet H2S'
+  - id: ln_ov_117
+    LineNumber: OV-117
+    NominalDiameterRepresentation: DN500
+    from: eq_e201
+    to: eq_v201
+    service: Condensed fractionator overhead
+    note: 'S17 two-phase, 10 m/s ASSUMED, with the steam-out condensate at its batch rate; wet H2S'
+  - id: ln_sw_121
+    LineNumber: SW-121
+    NominalDiameterRepresentation: DN150
+    from: eq_v201
+    to: battery_limit
+    service: Sour water
+    note: 'S21 to the sour water stripper; sized for the steam-out'
+    x-cheme: {to: B/L}
+  - id: ln_lg_122
+    LineNumber: LG-122
+    NominalDiameterRepresentation: DN150
+    from: eq_c201
+    to: eq_p201
+    service: Light coker gas oil
+    note: 'S22 from the side stripper, pump suction (0.6 m/s)'
+  - id: ln_lg_132
+    LineNumber: LG-132
+    NominalDiameterRepresentation: DN100
+    from: eq_p201
+    to: eq_e202
+    service: Light coker gas oil
+    note: 'S32 pump discharge'
+  - id: ln_lg_123
+    LineNumber: LG-123
+    NominalDiameterRepresentation: DN80
+    from: eq_e202
+    to: battery_limit
+    service: Light coker gas oil
+    note: 'S23 to hydrotreating'
+    x-cheme: {to: B/L}
+  - id: ln_hg_124
+    LineNumber: HG-124
+    NominalDiameterRepresentation: DN200
+    from: eq_c201
+    to: eq_p202
+    service: Heavy coker gas oil
+    note: 'S24 draw, pump suction (0.6 m/s); coke fines'
+  - id: ln_hg_133
+    LineNumber: HG-133
+    NominalDiameterRepresentation: DN150
+    from: eq_p202
+    to: eq_e203
+    service: Heavy coker gas oil
+    note: 'S33 pump discharge'
+  - id: ln_hg_125
+    LineNumber: HG-125
+    NominalDiameterRepresentation: DN150
+    from: eq_e203
+    to: battery_limit
+    service: Heavy coker gas oil
+    note: 'S25 to hydrotreating or cracking'
+    x-cheme: {to: B/L}
+  # ---- Wet gas compressor and gas plant
+  - id: ln_wg_118
+    LineNumber: WG-118
+    NominalDiameterRepresentation: DN350
+    from: eq_v201
+    to: eq_k201
+    service: Wet gas
+    note: 'S18 compressor suction; H2S'
+  - id: ln_wg_119
+    LineNumber: WG-119
+    NominalDiameterRepresentation: DN150
+    from: eq_k201
+    to: eq_c301
+    service: Compressed wet gas
+    note: 'S19 behind the aftercooler; carries some condensate, sized as gas; H2S'
+  - id: ln_na_120
+    LineNumber: NA-120
+    NominalDiameterRepresentation: DN80
+    from: eq_v201
+    to: eq_c301
+    service: Unstabilised naphtha
+    note: 'S20 to the gas plant; its pump is inside the lumped step C-301 (D-008), the suction size comes with it'
+  - id: ln_cg_126
+    LineNumber: CG-126
+    NominalDiameterRepresentation: DN200
+    from: eq_c301
+    to: battery_limit
+    service: Coker gas
+    note: 'S26 to amine treating; H2S'
+    x-cheme: {to: B/L}
+  - id: ln_na_127
+    LineNumber: NA-127
+    NominalDiameterRepresentation: DN100
+    from: eq_c301
+    to: battery_limit
+    service: Stabilised coker naphtha
+    note: 'S27 to hydrotreating'
+    x-cheme: {to: B/L}
