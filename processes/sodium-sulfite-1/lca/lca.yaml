@@ -1,0 +1,83 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary foreground inventory of anhydrous sodium sulfite for Atlas supply links
+functional_unit:
+  product: SALT
+  amount: 1
+  unit: kg
+  source: S17 dry product at gate
+boundary: gate-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Sulfur combustion and soda ash neutralisation with evaporative crystallisation
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+flows:
+- key: feed:SULF
+  source: scripts/balance.py, SULF design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for SULF
+- key: feed:ASH
+  source: scripts/balance.py, ASH design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for ASH
+- key: feed:WATER
+  source: scripts/balance.py, WATER design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for WATER
+- key: feed:AIR
+  source: scripts/balance.py, AIR design balance (ASSUMED)
+  free: true
+- key: feed:POWER
+  source: scripts/balance.py, POWER design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for POWER
+- key: feed:LPS
+  source: scripts/balance.py, LPS design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for LPS
+- key: product:CW
+  source: scripts/balance.py, CW design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for CW
+- key: product:WW
+  source: scripts/balance.py, WW design balance (ASSUMED)
+  missing: Connect to Atlas supply or treatment for WW
+  treatment:
+    kind: waste
+    route: Industrial wastewater treatment after oxidation
+- key: product:STACK
+  source: scripts/balance.py, STACK design balance (ASSUMED)
+  emission: true
+- key: product:VAP
+  source: scripts/balance.py, VAP design balance (ASSUMED)
+  emission: true
+- key: emission:N2
+  source: scripts/balance.py, N2 design balance (ASSUMED)
+  free: true
+- key: emission:O2
+  source: scripts/balance.py, O2 design balance (ASSUMED)
+  free: true
+- key: emission:H2O
+  source: scripts/balance.py, H2O design balance (ASSUMED)
+  free: true
+- key: emission:CO2
+  source: scripts/balance.py, CO2 design balance (ASSUMED)
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+    origin: fossil
+- key: emission:SO2
+  source: scripts/balance.py, SO2 design balance (ASSUMED)
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory
+    at this stage
+dataset:
+  version: 0.1.0
+  geography:
+    description: One concept design for a generic, not chosen site; no regional background
+  system_model: cutoff
+  technology_level: current
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: ChemE-as-Code sodium-sulfite-1 concept

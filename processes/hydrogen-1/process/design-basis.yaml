@@ -12,14 +12,14 @@ capacity:
   turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Natural gas (feedstock and trim fuel, one pipeline supply)
-    source_of_values: ASSUMED (D-004); a generic lean pipeline gas, not a specific grid or field
+    source_of_values: ASSUMED (D-004), the design specification of this study; a generic lean pipeline gas, not a specific grid or field; within 0.4 mol% per component of the natural gas of DOE/NETL-2022/3241, Exhibit 2-6 (D-020)
     composition: {basis: mole, unit: "%", values: {methane: 93.0, ethane: 3.5, propane: 0.7, carbon_dioxide: 1.3, nitrogen: 1.5}}   # ASSUMED (D-004), dry
     sulfur: "odorant and natural sulfur species at ppm level: not specified, not modelled in the balance (open input, D-004)"
     conditions: {pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 288.15, unit: K, provenance: assumed}}   # ASSUMED battery limit, no feed compressor (D-004)
   - name: Demineralised water (boiler feed make-up)
     conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED (D-010); its treatment is outside the boundary
   - name: Combustion air
-    composition: {basis: mole, unit: "%", values: {nitrogen: 78.12, oxygen: 20.95, argon: 0.93}}   # dry air, ASSUMED (D-009)
+    composition: {basis: mole, unit: "%", values: {nitrogen: 78.12, oxygen: 20.95, argon: 0.93}}   # taken dry (ASSUMED, D-009); composition from DOE/NETL-2022/3241, Exhibit 3-4 (D-020)
     conditions: {pressure: {value: 101.325, unit: "kPa{a}"}, temperature: {value: 288.15, unit: K}}
 products:
   - name: Hydrogen

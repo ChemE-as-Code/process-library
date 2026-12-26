@@ -1,0 +1,945 @@
+schema: cheme/process/v1
+kind: flowsheet
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+tolerance:
+  abs: 1.0
+  rel: 0.005
+layout:
+  bfd: {}
+  pfd: {}
+title: Toluene disproportionation to benzene and mixed xylenes
+cases:
+- id: design
+  description: 100 kmol/h fresh toluene
+  default: true
+feeds:
+- id: TOLF
+  title: Fresh toluene
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: H2F
+  title: Make-up hydrogen
+  ports:
+  - id: s2
+    direction: out
+  category: raw_material
+- id: MPS
+  title: MP steam
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure:
+      value: 1500
+      provenance: assumed
+      source: design basis, D-008
+    supply_temperature:
+      value: 471.4
+      provenance: assumed
+      source: saturation at 1500 kPa(a) (IAPWS-IF97), D-008
+- id: FUEL
+  title: Fired heat
+  ports:
+  - id: q5
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: fired_heat
+    level: natural gas firing
+    supply_temperature:
+      value: 1100
+      provenance: assumed
+      source: 'D-008: flue gas leaving the radiant section, a concept value'
+- id: POWER
+  title: Electric power
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: BEN
+  title: Benzene
+  ports:
+  - id: s8
+    direction: in
+  category: product
+- id: XYL
+  title: Mixed xylenes
+  ports:
+  - id: s11
+    direction: in
+  category: product
+- id: PUR
+  title: Hydrogen purge to fuel
+  ports:
+  - id: s6
+    direction: in
+  category: by_product
+- id: C9
+  title: Heavy bottoms to fuel
+  ports:
+  - id: s12
+    direction: in
+  category: by_product
+- id: CW
+  title: Cooling water
+  ports:
+  - id: q7
+    direction: in
+    kind: energy
+  - id: q8
+    direction: in
+    kind: energy
+  - id: q9
+    direction: in
+    kind: energy
+  - id: q10
+    direction: in
+    kind: energy
+  - id: q6
+    direction: in
+    kind: energy
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: design basis, D-008
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: design basis, D-008
+blocks:
+- id: RX
+  title: Disproportionation
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s14
+    direction: out
+  - id: q5
+    direction: in
+    kind: energy
+  - id: q6
+    direction: out
+    kind: energy
+  - id: p1
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: SEP
+  title: Product fractionation
+  ports:
+  - id: s3
+    direction: out
+  - id: s6
+    direction: out
+  - id: s8
+    direction: out
+  - id: s11
+    direction: out
+  - id: s12
+    direction: out
+  - id: s14
+    direction: in
+  - id: q1
+    direction: in
+    kind: energy
+  - id: q7
+    direction: out
+    kind: energy
+  - id: q2
+    direction: in
+    kind: energy
+  - id: q8
+    direction: out
+    kind: energy
+  - id: q3
+    direction: in
+    kind: energy
+  - id: q9
+    direction: out
+    kind: energy
+  - id: q4
+    direction: in
+    kind: energy
+  - id: q10
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: M101
+  title: Charge pump and mixer
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+  class: Mixing
+  block: RX
+- id: H101
+  title: Recuperator and fired heater
+  ports:
+  - id: s4
+    direction: in
+  - id: s13
+    direction: out
+  - id: q5
+    direction: in
+    kind: energy
+    delegates: q5
+  class: ExchangingThermalEnergy
+  block: RX
+- id: R101
+  title: Mordenite bed with gas recycle
+  ports:
+  - id: s5
+    direction: out
+  - id: s13
+    direction: in
+  class: ReactingChemicals
+  block: RX
+  reactor: conversion
+  reactions:
+  - TDP
+  conversion:
+    TDP: 0.4
+- id: V101
+  title: Cold separator and recycle compressor
+  ports:
+  - id: s5
+    direction: in
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: q6
+    direction: out
+    kind: energy
+    delegates: q6
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  class: SeparatingByGravity
+  block: RX
+- id: C101
+  title: Stabiliser
+  ports:
+  - id: top
+    direction: out
+    delegates: s6
+  - id: bot
+    direction: out
+  - id: s14
+    direction: in
+    delegates: s14
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  - id: q7
+    direction: out
+    kind: energy
+    delegates: q7
+  class: Distilling
+  block: SEP
+  recovery:
+    outlets:
+      top:
+        H2: 1.0
+        N2: 1.0
+    provenance: assumed
+    source: Sharp splits, DESIGN.md D-003
+- id: C102
+  title: Benzene column
+  ports:
+  - id: s7
+    direction: in
+  - id: top
+    direction: out
+    delegates: s8
+  - id: bot
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  - id: q8
+    direction: out
+    kind: energy
+    delegates: q8
+  class: Distilling
+  block: SEP
+  recovery:
+    outlets:
+      top:
+        BZ: 1.0
+    provenance: assumed
+    source: Sharp splits, DESIGN.md D-003
+- id: C103
+  title: Toluene column
+  ports:
+  - id: top
+    direction: out
+    delegates: s3
+  - id: s9
+    direction: in
+  - id: bot
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  - id: q9
+    direction: out
+    kind: energy
+    delegates: q9
+  class: Distilling
+  block: SEP
+  recovery:
+    outlets:
+      top:
+        TOL: 1.0
+    provenance: assumed
+    source: Sharp splits, DESIGN.md D-003
+- id: C104
+  title: Xylene column
+  ports:
+  - id: s10
+    direction: in
+  - id: top
+    direction: out
+    delegates: s11
+  - id: bot
+    direction: out
+    delegates: s12
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  - id: q10
+    direction: out
+    kind: energy
+    delegates: q10
+  class: Distilling
+  block: SEP
+  recovery:
+    outlets:
+      top:
+        PX: 1.0
+        MX: 1.0
+        OX: 1.0
+    provenance: assumed
+    source: Sharp splits, DESIGN.md D-003
+streams:
+- id: S1
+  title: Toluene
+  from: TOLF.s1
+  to: M101.s1
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 9213.800000000001
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          TOL: 1.0
+- id: S2
+  title: PSA hydrogen
+  from: H2F.s2
+  to: M101.s2
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 2850
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 10.220205205205206
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          H2: 0.9862815665253181
+          N2: 0.013718433474681895
+- id: S3
+  title: Recycle toluene
+  from: C103.top
+  to: M101.s3
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 13820.7
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          TOL: 1.0
+- id: S4
+  title: Charge
+  from: M101.s4
+  to: H101.s4
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 2650
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: two-phase
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 23044.720205205205
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          TOL: 0.9995565055633482
+          H2: 0.0004374103877261738
+          N2: 6.0840489255988676e-06
+- id: S5
+  title: Reactor effluent
+  from: R101.s5
+  to: V101.s5
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 673.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 2300
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 23044.770455205206
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.05445358210181512
+          MX: 0.11798276122059943
+          OX: 0.05445358210181512
+          TMB: 0.002607793387086045
+          TOL: 0.5997325955953824
+          BZ: 0.17032619212370662
+          H2: 0.0004374094339361577
+          N2: 6.084035659098378e-06
+- id: S6
+  title: Purge
+  from: C101.top
+  to: PUR.s6
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 10.220205205205206
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          H2: 0.9862815665253181
+          N2: 0.013718433474681895
+- id: S7
+  title: Stabilised liquid
+  from: C101.bot
+  to: C102.s7
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 23034.55025
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.05447774262490756
+          MX: 0.11803510902063305
+          OX: 0.05447774262490756
+          TMB: 0.002608950439568491
+          TOL: 0.5999986910966495
+          BZ: 0.17040176419333386
+- id: S8
+  title: Benzene
+  from: C102.top
+  to: BEN.s8
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 3925.1279999999997
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+- id: S9
+  title: C7 plus
+  from: C102.bot
+  to: C103.s9
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 19109.42225
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.0656676211129303
+          MX: 0.14227984574468233
+          OX: 0.0656676211129303
+          TMB: 0.003144836050707917
+          TOL: 0.7232400759787492
+- id: S10
+  title: C8 plus
+  from: C103.bot
+  to: C104.s10
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 5288.72225
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.23727286869716027
+          MX: 0.514091215510514
+          OX: 0.23727286869716027
+          TMB: 0.011363047095165566
+- id: S11
+  title: Xylenes
+  from: C104.top
+  to: XYL.s11
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 5228.62625
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.24
+          MX: 0.52
+          OX: 0.24
+- id: S12
+  title: C9 bottoms
+  from: C104.bot
+  to: C9.s12
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 60.096
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          TMB: 1.0
+- id: S13
+  title: Hot feed
+  from: H101.s13
+  to: R101.s13
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 673.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 2500
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 23044.720205205205
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          TOL: 0.9995565055633482
+          H2: 0.0004374103877261738
+          N2: 6.0840489255988676e-06
+- id: S14
+  title: Liquid and net gas
+  from: V101.s14
+  to: C101.s14
+  template: mixture
+  state:
+    design:
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 2200
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: two-phase
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 23044.770455205206
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+        basis: mass_fraction
+        values:
+          PX: 0.05445358210181512
+          MX: 0.11798276122059943
+          OX: 0.05445358210181512
+          TMB: 0.002607793387086045
+          TOL: 0.5997325955953824
+          BZ: 0.17032619212370662
+          H2: 0.0004374094339361577
+          N2: 6.084035659098378e-06
+- id: Q1
+  title: C101 reboiler
+  from: MPS.q1
+  to: C101.q1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 250
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q7
+  title: C101 condenser and trim cooling
+  from: C101.q7
+  to: CW.q7
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 250
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q2
+  title: C102 reboiler
+  from: MPS.q2
+  to: C102.q2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 4759.791666666667
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q8
+  title: C102 condenser and trim cooling
+  from: C102.q8
+  to: CW.q8
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 4759.791666666667
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q3
+  title: C103 reboiler
+  from: MPS.q3
+  to: C103.q3
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 5500.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q9
+  title: C103 condenser and trim cooling
+  from: C103.q9
+  to: CW.q9
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 5500.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q4
+  title: C104 reboiler
+  from: MPS.q4
+  to: C104.q4
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1970.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q10
+  title: C104 condenser and trim cooling
+  from: C104.q10
+  to: CW.q10
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1970.0
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q5
+  title: Fired duty
+  from: FUEL.q5
+  to: H101.q5
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 2029.5295295295296
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: Q6
+  title: Trim cooler
+  from: V101.q6
+  to: CW.q6
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 2144.938568898798
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
+- id: P1
+  title: Recycle compressor and pumps
+  from: POWER.p1
+  to: V101.p1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 115.40903936926841
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case (DESIGN.md D-002 to D-008)'
