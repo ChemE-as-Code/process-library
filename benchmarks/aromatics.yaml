@@ -35,6 +35,30 @@ kpis:
     title: Benzene per kg of mixed xylenes
     unit: kg/kg
     no_open_reference: "US3281483A gives equilibrium and reactor yields without a range for separated products (checked 2026-12-23)."
+  benzoic-acid-toluene-consumption:
+    title: Toluene fed per kg of benzoic acid
+    unit: kg/kg
+    no_open_reference: >-
+      No open plant or licensor consumption figure for the liquid-phase air oxidation of toluene to
+      benzoic acid found (2026-12-24). Read: US 4,339,599 A (909 to 913 mol of acid recovered per
+      1000 mol of toluene in its examples, about 0.83 kg/kg; benzoic-acid-1's conversions are set to
+      it, so it is no independent check), US 4,578,511 A (compositions), the European Commission's
+      decisions COMP/M.5785 and COMP/M.5153 (cost share of toluene only). The stoichiometric
+      requirement is 0.754 kg/kg and is a floor, not a benchmark.
+  benzoic-acid-specific-electricity:
+    title: Electricity per kg of benzoic acid
+    unit: kWh/kg
+    no_open_reference: >-
+      No open electricity figure for a benzoic acid plant found (2026-12-24); the sources read for the
+      toluene consumption give none. benzoic-acid-1's value is its calculated air compressor and
+      pumps with an assumed allowance for the vacuum system and the flaker.
+  benzoic-acid-steam-consumption:
+    title: Steam heat bought per kg of benzoic acid
+    unit: kWh/kg
+    no_open_reference: >-
+      No open steam figure for a benzoic acid plant found (2026-12-24); the sources read for the
+      toluene consumption give none. benzoic-acid-1's value is the calculated duty of its two column
+      reboilers; the toluene flash runs on the reaction heat.
   isobutylbenzene-toluene-consumption:
     title: Toluene fed per kg of isobutylbenzene
     unit: kg/kg
@@ -399,3 +423,12 @@ datasets:
     kpis:
       tdp-toluene: {expression: "feed:TOLF / (product:BEN + product:XYL)"}
       tdp-benzene-xylenes: {expression: "product:BEN / product:XYL"}
+  # processes/benzoic-acid-1 DESIGN.md D-004, D-008, D-009: the flowsheet-derived dataset (balance
+  # script, no simulator); no open plant figure, so the three KPIs record no_open_reference.
+  - process: benzoic-acid-1
+    dataset: benzoic-acid-by-liquid-phase-air-oxidation-of-toluene-cobalt-catalyst-75-kt-a
+    conditions: {technology: "liquid-phase air oxidation of toluene over dissolved cobalt at 433 K and 500 kPa, toluene flash on reaction heat, vacuum rectification, flaker", basis: conceptual design (scripted energy balance)}
+    kpis:
+      benzoic-acid-toluene-consumption: {expression: feed:TOLF / product:BAF, per: product:BAF}
+      benzoic-acid-specific-electricity: {expression: feed:POWER / product:BAF, per: product:BAF}
+      benzoic-acid-steam-consumption: {expression: feed:HPS / product:BAF, per: product:BAF}
