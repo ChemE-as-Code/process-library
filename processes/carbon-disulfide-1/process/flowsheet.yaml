@@ -1,0 +1,276 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Carbon disulfide from methane and sulfur
+units: {pressure: kPa(a), temperature: K, flow: kg/h, duty: kW, enthalpy: kJ/kmol}
+cases:
+- {id: design, description: Design case, default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+feeds:
+- id: NG
+  title: Methane
+  category: raw_material
+  ports:
+  - {id: s1, direction: out}
+- id: SULF
+  title: Molten sulfur
+  category: raw_material
+  ports:
+  - {id: s2, direction: out}
+- id: FUEL
+  title: Furnace heat
+  category: utility
+  ports:
+  - {id: q1, direction: out, kind: energy}
+  utility:
+    kind: fired_heat
+    supply_temperature: {value: 1100, provenance: assumed, source: DESIGN.md}
+- id: STEAM
+  title: LP steam
+  category: utility
+  ports:
+  - {id: q3, direction: out, kind: energy}
+  utility:
+    kind: steam
+    supply_temperature: {value: 421, provenance: assumed, source: DESIGN.md}
+    level: LP
+    pressure: {value: 450, provenance: assumed, source: DESIGN.md}
+- id: POWER
+  title: Power
+  category: utility
+  ports:
+  - {id: q4, direction: out, kind: energy}
+  utility: {kind: electricity}
+products:
+- id: CS2P
+  title: Liquid CS2
+  category: product
+  ports:
+  - {id: s6, direction: in}
+- id: ACID
+  title: To external Claus
+  category: off_gas
+  ports:
+  - {id: s7, direction: in}
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - {id: q2, direction: in, kind: energy}
+  - {id: q5, direction: in, kind: energy}
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: DESIGN.md}
+    return_temperature: {value: 308.15, provenance: assumed, source: DESIGN.md}
+blocks:
+- id: SYN
+  title: Furnace and catalytic reactor
+  ports:
+  - {id: s1, direction: in}
+  - {id: s2, direction: in}
+  - {id: s3, direction: out}
+  - {id: s4, direction: in}
+  - {id: q1, direction: in, kind: energy}
+  class: ReactingChemicals
+- id: REC
+  title: Sulfur condenser and return pump
+  ports:
+  - {id: s3, direction: in}
+  - {id: s4, direction: out}
+  - {id: s5, direction: out}
+  - {id: q2, direction: out, kind: energy}
+  class: SeparatingByThermalProcess
+- id: PUR
+  title: Condensation, oil wash, stripping and distillation
+  ports:
+  - {id: s5, direction: in}
+  - {id: s6, direction: out}
+  - {id: s7, direction: out}
+  - {id: q3, direction: in, kind: energy}
+  - {id: q4, direction: in, kind: energy}
+  - {id: q5, direction: out, kind: energy}
+  class: SeparatingByThermalProcess
+steps:
+- id: R101
+  links: [{target: equipment, ref: R-101}]
+  title: Furnace and catalytic reactor
+  block: SYN
+  ports:
+  - {id: s1, direction: in, delegates: s1}
+  - {id: s2, direction: in, delegates: s2}
+  - {id: s3, direction: out, delegates: s3}
+  - {id: s4, direction: in, delegates: s4}
+  - {id: q1, direction: in, kind: energy, delegates: q1}
+  class: ReactingChemicals
+  reactions: [SYNTH]
+  reactor: conversion
+- id: E201
+  links: [{target: equipment, ref: E-201}]
+  title: Sulfur condenser and return pump
+  block: REC
+  ports:
+  - {id: s3, direction: in, delegates: s3}
+  - {id: s4, direction: out, delegates: s4}
+  - {id: s5, direction: out, delegates: s5}
+  - {id: q2, direction: out, kind: energy, delegates: q2}
+  class: SeparatingByThermalProcess
+- id: C301
+  links: [{target: equipment, ref: C-301}]
+  title: Condensation, oil wash, stripping and distillation
+  block: PUR
+  ports:
+  - {id: s5, direction: in, delegates: s5}
+  - {id: s6, direction: out, delegates: s6}
+  - {id: s7, direction: out, delegates: s7}
+  - {id: q3, direction: in, kind: energy, delegates: q3}
+  - {id: q4, direction: in, kind: energy, delegates: q4}
+  - {id: q5, direction: out, kind: energy, delegates: q5}
+  class: SeparatingByThermalProcess
+streams:
+- id: S1
+  title: Methane
+  state:
+    design:
+      temperature: {value: 298.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 400, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 1604.3, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {CH4: 1.0}
+  from: NG.s1
+  to: R101.s1
+  template: mix
+- id: S2
+  title: Fresh sulfur
+  state:
+    design:
+      temperature: {value: 413.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 400, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 12697.74, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {S8: 1.0}
+  from: SULF.s2
+  to: R101.s2
+  template: mix
+- id: S3
+  title: Hot gas
+  state:
+    design:
+      temperature: {value: 873.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 300, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 15712.9, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {S8: 0.08978991783820948, CH4: 0.001021008216179063, CS2: 0.47973060351685554, H2S: 0.42945847042875596}
+  from: R101.s3
+  to: E201.s3
+  template: mix
+- id: S4
+  title: Sulfur recycle
+  state:
+    design:
+      temperature: {value: 413.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 400, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 1410.8600000000017, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {S8: 1.0}
+  from: E201.s4
+  to: R101.s4
+  template: mix
+- id: S5
+  title: Desulfurised gas
+  state:
+    design:
+      temperature: {value: 413.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 270, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 14302.039999999999, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {CH4: 0.0011217280891397312, CS2: 0.5270548117611193, H2S: 0.47182346014974086}
+  from: E201.s5
+  to: C301.s5
+  template: mix
+- id: S6
+  title: Purified liquid
+  state:
+    design:
+      temperature: {value: 303.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 150, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 7530.421040999999, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {CS2: 1.0}
+  from: C301.s6
+  to: CS2P.s6
+  template: mix
+- id: S7
+  title: Residual acid gas
+  state:
+    design:
+      temperature: {value: 308.15, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      pressure: {value: 140, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+      flow: {value: 6771.618958999999, provenance: assumed, source: scripts/balance.py (DESIGN.md), basis: mass}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+        basis: mass_fraction
+        values: {CH4: 0.002369152797452908, H2S: 0.9965176778045582, CS2: 0.0011131693979888628}
+  from: C301.s7
+  to: ACID.s7
+  template: mix
+- id: Q1
+  title: Fired duty
+  state:
+    design:
+      duty: {value: 6593.472222222224, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+  from: FUEL.q1
+  to: R101.q1
+  kind: energy
+- id: Q2
+  title: Sulfur condensation
+  state:
+    design:
+      duty: {value: 2485.575000000001, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+  from: E201.q2
+  to: CW.q2
+  kind: energy
+- id: Q3
+  title: Stripping and purification
+  state:
+    design:
+      duty: {value: 1673.426898, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+  from: STEAM.q3
+  to: C301.q3
+  kind: energy
+- id: Q4
+  title: Auxiliaries
+  state:
+    design:
+      duty: {value: 376.52105205, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+  from: POWER.q4
+  to: C301.q4
+  kind: energy
+- id: Q5
+  title: Product cooling
+  state:
+    design:
+      duty: {value: 3162.7637833833332, provenance: assumed, source: scripts/balance.py (DESIGN.md)}
+  from: C301.q5
+  to: CW.q5
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}
