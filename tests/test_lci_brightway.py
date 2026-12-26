@@ -465,8 +465,9 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
         return {e["key"]: e["amount"] for e in yaml.safe_load(path.read_text())["exchanges"]}
 
     t, w = amounts("utility-cooling-tower"), amounts("utility-wwtp")
-    # both of the WWTP's fossil CO2 flows: the organics' and the alkalinity's the ferric chloride consumes (#696)
-    wwtp_per_kg = (w["feed:electricity"] * 0.4 + w["feed:ferric-chloride"] * 0.5 + w["emission:CO2"] + w["emission:CO2-alkalinity"]) / w["product:wastewater"]
+    # the WWTP's three fossil CO2 flows: the organics' and those of the alkalinity the ferric chloride (#696) and
+    # the nitrogen conversion (#124) consume
+    wwtp_per_kg = (w["feed:electricity"] * 0.4 + w["feed:ferric-chloride"] * 0.5 + w["emission:CO2"] + w["emission:CO2-alkalinity"] + w["emission:CO2-nitrogen"]) / w["product:wastewater"]
     expected = (t["feed:POWER"] * 0.4 + t["product:BD"] * wwtp_per_kg) / t["product:heat-rejected"]
     assert _score(tower_code, db) == pytest.approx(expected, rel=1e-6)
 

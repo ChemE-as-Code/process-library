@@ -1,0 +1,11 @@
+# sodium-bicarbonate-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>). Reasons: DESIGN.md D-003 and D-008. Electricity and cooling water
+# link through the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ASH": {dataset: {path: processes/soda-ash-1/lca/dataset.yaml, product: "product:SODA"}, source: "the Atlas producer soda-ash-1, light soda ash 99.5 wt% Na2CO3, the composition this feed takes, so kg for kg (D-003)"}
+  "feed:CO2F": {use: carbon-dioxide, atlas: false, source: "by-product CO2 gas of an ammonia plant's CO2 removal near atmospheric pressure, burden-free in the cut-off model but for its transfer; compressed inside this boundary (K-101). Its 2.1 wt% water is counted with the CO2. Not the dense-phase captured CO2 of carbon-capture-1 or direct-air-capture-1 (D-003)"}
+  "feed:PW": {use: water, source: "process water for the make-up and the cake wash, linked to the shared entry `water` (deionised water) as a conservative proxy (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to T-101 and H-301 (Q1, Q2), counted as heat delivered (kWh) (D-007)"}
+  "product:PURGE": {use: wastewater, source: "mother-liquor purge to treatment by mass; a screening link, since the shared entry is an activated-sludge service and this is an alkaline brine without organics (D-008)"}

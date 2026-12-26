@@ -1,0 +1,21 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services with the duties of
+# process/flowsheet.yaml. Only the slurry volume of R-201 is estimated (DESIGN.md D-004);
+# `dimensions` are ASSUMED outlines for the plot plan (D-009). No materials are chosen.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: t_101, TagName: T-101, type: Vessel, EquipmentDescription: "Soda ash dissolving tank, steam-heated, agitated, 85 C", note: "760 kW LP steam (Q1); 15 kW agitator (P1), ASSUMED.", dimensions: {provenance: assumed, outside diameter: {value: 3.5, unit: m}, height: {value: 4.5, unit: m}}}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Carbonate solution pump, about 77 m3/h", note: "12 kW at 400 kPa (P2), ASSUMED.", dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 0.8, unit: m}, height: {value: 1.0, unit: m}}}
+  - {id: f_101, TagName: F-101, type: Filter, EquipmentDescription: "Polishing filter of the carbonate solution", note: "Holds back insolubles of the soda ash; none are counted (D-003).", dimensions: {provenance: assumed, outside diameter: {value: 1.5, unit: m}, height: {value: 3.0, unit: m}}}
+  - {id: k_101, TagName: K-101, type: Compressor, EquipmentDescription: "Carbon dioxide blower, 110 to 180 kPa(a)", note: "23 kW (P3), ASSUMED (D-007).", dimensions: {provenance: assumed, length: {value: 2.5, unit: m}, width: {value: 1.5, unit: m}, height: {value: 1.8, unit: m}}}
+  - {id: r_201, TagName: R-201, type: Vessel, EquipmentDescription: "Stirred carbonator-crystalliser, 75 C, 157 kPa(a)", note: "36 m3 of slurry at the CO2 uptake rate of EP 0 005 981 A1 (D-004); 71 kW gas-dispersing agitator, ASSUMED.", dimensions: {provenance: assumed, outside diameter: {value: 3.6, unit: m}, height: {value: 6.0, unit: m}}}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Slurry circulation pump of the cooling loop, about 480 m3/h", note: "22 kW at 10 m head (part of P4), ASSUMED.", dimensions: {provenance: assumed, length: {value: 2.5, unit: m}, width: {value: 1.0, unit: m}, height: {value: 1.2, unit: m}}}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Slurry cooler of R-201", note: "1690 kW to cooling water (Q3); 3 K drop against scaling, ASSUMED.", dimensions: {provenance: assumed, outside diameter: {value: 1.0, unit: m}, length: {value: 5.0, unit: m}}}
+  - {id: s_201, TagName: S-201, type: Centrifuge, EquipmentDescription: "Pusher centrifuge with cake wash", note: "6.2 t/h of crystals to 4 wt% moisture; 62 kW (P5), ASSUMED.", dimensions: {provenance: assumed, length: {value: 3.5, unit: m}, width: {value: 2.0, unit: m}, height: {value: 2.0, unit: m}}}
+  - {id: k_301, TagName: K-301, type: Compressor, EquipmentDescription: "Dryer fan, 9.1 t/h of air", note: "20 kW at 6 kPa (P6), ASSUMED.", dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 1.5, unit: m}, height: {value: 1.8, unit: m}}}
+  - {id: h_301, TagName: H-301, type: HeatExchanger, EquipmentDescription: "Steam air heater, 25 to 130 C", note: "251 kW LP steam (Q2).", dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 1.5, unit: m}, height: {value: 2.0, unit: m}}}
+  - {id: d_301, TagName: D-301, type: Vessel, EquipmentDescription: "Cocurrent dryer, crystals at most 60 C at the discharge", note: "255 kg/h of water; the type (rotary, flash) is open (D-006).", dimensions: {provenance: assumed, outside diameter: {value: 1.8, unit: m}, length: {value: 8.0, unit: m}}}
+  - {id: f_301, TagName: F-301, type: Filter, EquipmentDescription: "Bag filter on the dryer exhaust, dust back to the product", note: "Residual dust not counted (L-4).", dimensions: {provenance: assumed, length: {value: 2.5, unit: m}, width: {value: 2.5, unit: m}, height: {value: 6.0, unit: m}}}
+  - {id: sc_301, TagName: SC-301, type: Screen, EquipmentDescription: "Product screen with mill for the oversize", note: "63 kW lump with the conveying (P7), ASSUMED.", dimensions: {provenance: assumed, length: {value: 3.0, unit: m}, width: {value: 2.0, unit: m}, height: {value: 3.0, unit: m}}}
