@@ -1,0 +1,537 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: 1-Butene by ethylene dimerisation
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: 5 t/h ethylene
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: ETHYLENE
+  title: Fresh ethylene (polymer grade, from ethylene-1)
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: POWER
+  title: Electric power
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+- id: LPS
+  title: LP steam 500 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 500
+      provenance: assumed
+      source: ASSUMED site utility
+    supply_temperature:
+      value: 425.0
+      provenance: assumed
+      source: ASSUMED site utility
+    min_approach:
+      value: 10
+      provenance: assumed
+      source: ASSUMED site utility
+  ports:
+  - id: q3
+    direction: out
+    kind: energy
+products:
+- id: C4
+  title: 1-Butene comonomer
+  category: product
+  ports:
+  - id: s7
+    direction: in
+- id: C6
+  title: C6+ as hexene
+  category: by_product
+  ports:
+  - id: s8
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: ASSUMED site utility
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: ASSUMED site utility
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: ASSUMED site utility
+  ports:
+  - id: q1
+    direction: in
+    kind: energy
+  - id: q2
+    direction: in
+    kind: energy
+  - id: q4
+    direction: in
+    kind: energy
+blocks:
+- id: BM101
+  title: Ethylene mixing
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: out
+  - id: s5
+    direction: in
+  class: Mixing
+- id: BR101
+  title: Dimerisation
+  ports:
+  - id: s2
+    direction: in
+  - id: s3
+    direction: out
+  - id: q1
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: BV101
+  title: Catalyst kill and residue removal
+  ports:
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  class: SeparatingByFlash
+- id: BV102
+  title: Ethylene recovery and recompression
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  class: SeparatingByFlash
+- id: BC101
+  title: Butene finishing
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: M101
+  title: Ethylene mixing
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: out
+    delegates: s2
+  - id: s5
+    direction: in
+    delegates: s5
+  class: Mixing
+  block: BM101
+  links:
+  - target: equipment
+    ref: M-101
+- id: R101
+  title: Dimerisation
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: q1
+    direction: out
+    kind: energy
+    delegates: q1
+  class: ReactingChemicals
+  block: BR101
+  reactions:
+  - O4
+  - O6
+  reactor: conversion
+  links:
+  - target: equipment
+    ref: R-101
+- id: V101
+  title: Catalyst kill and residue removal
+  ports:
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  class: SeparatingByFlash
+  block: BV101
+  links:
+  - target: equipment
+    ref: V-101
+- id: V102
+  title: Ethylene recovery and recompression
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  - id: q2
+    direction: out
+    kind: energy
+    delegates: q2
+  class: SeparatingByFlash
+  block: BV102
+  links:
+  - target: equipment
+    ref: V-102
+- id: C101
+  title: Butene finishing
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  - id: q4
+    direction: out
+    kind: energy
+    delegates: q4
+  class: Distilling
+  block: BC101
+  links:
+  - target: equipment
+    ref: C-101
+streams:
+- id: S1
+  title: Fresh ethylene
+  state:
+    design:
+      flow:
+        value: 5000
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 1.0
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 2500
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: ETHYLENE.s1
+  to: M101.s1
+  template: mixture
+- id: S2
+  title: Combined feed
+  state:
+    design:
+      flow:
+        value: 6249.875
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 1.0
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 325.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 2500
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: M101.s2
+  to: R101.s2
+  template: mixture
+- id: S3
+  title: Reactor outlet
+  state:
+    design:
+      flow:
+        value: 6249.875
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 0.2
+          C4: 0.744
+          C6: 0.056
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 325.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 2400
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: R101.s3
+  to: V101.s3
+  template: mixture
+- id: S4
+  title: Deactivated effluent
+  state:
+    design:
+      flow:
+        value: 6249.875
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 0.2
+          C4: 0.744
+          C6: 0.056
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 325.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 2400
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: V101.s4
+  to: V102.s4
+  template: mixture
+- id: S5
+  title: Recycle
+  state:
+    design:
+      flow:
+        value: 1249.875
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 1.0
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 318.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 2500
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: V102.s5
+  to: M101.s5
+  template: mixture
+- id: S6
+  title: Stripped liquid
+  state:
+    design:
+      flow:
+        value: 5000
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 2.0e-05
+          C4: 0.9299814
+          C6: 0.0699986
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 320
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 700
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: V102.s6
+  to: C101.s6
+  template: mixture
+- id: S7
+  title: Comonomer
+  state:
+    design:
+      flow:
+        value: 4650.007
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          ETY: 2.1505343970449937e-05
+          C4: 0.9999784946560295
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 700
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: C101.s7
+  to: C4.s7
+  template: mixture
+- id: S8
+  title: Heavy cut
+  state:
+    design:
+      flow:
+        value: 349.993
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          C6: 1.0
+        provenance: assumed
+        source: scripts/balance.py, ASSUMED splits
+      temperature:
+        value: 400
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+      pressure:
+        value: 720
+        provenance: assumed
+        source: ASSUMED design case, DESIGN.md
+  from: C101.s8
+  to: C6.s8
+  template: mixture
+- id: Q1
+  title: Reaction cooling
+  state:
+    design:
+      duty:
+        value: 2653.0124
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+  from: R101.q1
+  to: CW.q1
+  kind: energy
+- id: P1
+  title: Compressor drive
+  state:
+    design:
+      duty:
+        value: 49.995
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+  from: POWER.p1
+  to: V102.p1
+  kind: energy
+- id: Q2
+  title: Aftercooling
+  state:
+    design:
+      duty:
+        value: 49.995
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+  from: V102.q2
+  to: CW.q2
+  kind: energy
+- id: Q3
+  title: Reboiler
+  state:
+    design:
+      duty:
+        value: 1278.7519
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+  from: LPS.q3
+  to: C101.q3
+  kind: energy
+- id: Q4
+  title: Condenser
+  state:
+    design:
+      duty:
+        value: 1278.7519
+        provenance: assumed
+        source: scripts/balance.py from ASSUMED design inputs
+  from: C101.q4
+  to: CW.q4
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

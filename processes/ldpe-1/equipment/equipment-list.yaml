@@ -1,0 +1,93 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties of scripts/balance.py (300 kt/a design case, 37.5 t/h of pellets). Vessel volumes,
+# design pressures, temperatures and materials are not set yet (basic engineering). All values
+# ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Primary compressor, reciprocating, 1900 to 27 000 kPa(a), two stages with intercooler and aftercooler'
+    note: '3.7 MW, isentropic efficiency 0.82 ASSUMED (D-003, D-008).'
+  - id: eq_k102
+    TagName: K-102
+    type: Compressor
+    EquipmentDescription: 'Hyper compressor (secondary compressor), reciprocating, 27 to 110 to 250 MPa, two stages with intercooler'
+    note: '19.0 MW, 127 t/h, isentropic efficiency 0.85 ASSUMED; piston ring leakage recycled internally and not modelled (D-003, D-008).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Jacketed high-pressure tubular reactor with preheater, four peroxide injections, thermocouples and pressure relief devices'
+    note: 'About 2280 m of 80 mm inner diameter, 573 m2, 11.5 m3, from an ASSUMED 4.5 m2 per t/h (US 9,908,954 B2: 2 to 5.5); a concept figure, not a rating (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: ReciprocatingPump
+    EquipmentDescription: 'Peroxide solution injection pumps to 250 MPa'
+    note: 'Peroxide 0.35 kg per t in a hydrocarbon carrier, outside the material balance (D-005).'
+  - id: eq_vv101
+    TagName: VV-101
+    type: Valve
+    EquipmentDescription: 'Reactor let-down valve, 215 to 28 MPa, holds the reactor pressure'
+    note: 'The mixture heats from 513 to 560 K (D-004).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Product cooler behind the let-down valve, cooling water loop'
+    note: '3.6 MW (D-006).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'High-pressure separator, 28 MPa, 523 K'
+    note: 'D-006.'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Recycle gas waste-heat boiler, LP steam 400 kPa(a)'
+    note: '6.0 MW (D-008).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Recycle gas coolers on cooling water, in series with the wax separators'
+    note: '6.6 MW (D-006).'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: 'Wax separators of the high-pressure recycle'
+    note: 'About 1 kg of wax per t (D-006).'
+  - id: eq_vv102
+    TagName: VV-102
+    type: Valve
+    EquipmentDescription: 'Melt let-down valve, 28 MPa to 150 kPa(a)'
+    note: 'D-006.'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Low-pressure separator (extrusion hopper), 150 kPa(a), mounted on the extruder'
+    note: 'POL BREF section 3.2.2 (D-006).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Low-pressure recycle gas cooler on cooling water'
+    note: '1.5 MW (D-006).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Booster compressor, 140 to 1900 kPa(a), three stages with coolers'
+    note: '1.3 MW, isentropic efficiency 0.80 ASSUMED (D-008).'
+  - id: eq_x301
+    TagName: X-301
+    type: Package
+    EquipmentDescription: 'Hot-melt extruder with underwater pelletiser, pellet water loop and centrifugal dryer'
+    note: '2.6 MW, 8.5 MW pellet water cooling (D-008).'
+  - id: eq_t401
+    TagName: T-401
+    type: Silo
+    EquipmentDescription: 'Blending and degassing silos with air sweep and pneumatic conveying'
+    note: '0.75 MW (D-008).'
+  - id: eq_x401
+    TagName: X-401
+    type: Flare
+    EquipmentDescription: 'Elevated flare for the purge of the low-pressure recycle'
+    note: '98 % combustion efficiency ASSUMED (D-007). The emergency vent of R-101 goes to atmosphere, not to this flare (D-009).'

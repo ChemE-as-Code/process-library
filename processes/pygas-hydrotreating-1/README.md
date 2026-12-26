@@ -44,7 +44,8 @@ Limits to read first:
 - The second-stage bed temperature rise (73 K) is higher than the patent's, for a reason not yet
   found (D-008).
 - DCPD cracking in the hot predistillation bottoms is not modelled (L-5).
-- The pygas feed has no library producer yet, so it is a gap in the LCA (D-010).
+- The pygas feed links ethylene-naphtha-1 in the Atlas LCI, whose pygas composition differs from
+  the one modelled here (D-012).
 
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
 standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by

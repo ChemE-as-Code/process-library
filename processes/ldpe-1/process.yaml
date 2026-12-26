@@ -1,0 +1,107 @@
+# Process Atlas manifest of ldpe-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# A Tier 2 concept flowsheet of the high-pressure variant of coverage entry polyethylene
+# (ldpe-high-pressure), issue #1513; DESIGN.md D-001 lists the route choice.
+schema: cheme-as-code/process/v1
+id: ldpe-1
+title: Low-density polyethylene by high-pressure radical polymerisation in a tubular reactor (300 kt/a)
+summary: >-
+  Ethylene polymerised by peroxides at 250 MPa in a jacketed tubular reactor, with hyper
+  compression, high- and low-pressure separators, ethylene recycle, LP steam, a purge to the flare
+  and extrusion to pellets. Concept stage after the POL BREF; preliminary LCI.
+description: |
+  Polymer-grade ethylene from ethylene-1 joins the low-pressure recycle and propionaldehyde, the
+  chain-transfer agent, and is compressed to 27 MPa in a two-stage primary compressor; with the
+  high-pressure recycle it goes through a two-stage hyper compressor to 250 MPa. In the tubular
+  reactor it is preheated to 423 K and polymerised over four peroxide injections with temperature
+  peaks near 290 degC and jacket cooling between them; 31 % of the ethylene is converted per pass
+  (POL BREF: up to 36 %). The mixture is let down to 28 MPa, which heats it, cooled and separated:
+  the gas raises LP steam, is cooled, freed of wax and returns to the hyper compressor; the melt
+  goes to a low-pressure separator at 150 kPa(a), whose gas returns through a booster compressor. A
+  purge of that gas holds the ethane at 4 mol% and burns in a flare. The melt is extruded, cut under
+  water and degassed with air in silos.
+
+  The polymer is carried per ethylene unit with one propionaldehyde unit per chain, so the molar
+  mass follows from the balance (DESIGN.md D-005). The material balance is solved by cheme-as-code
+  (core ADRs 0060, 0070) with four design specifications and one tear. Compressor powers, let-down
+  temperatures and the reactor heat balance are calculated by a balance script on the reference
+  equation of state of ethylene (Smukala et al. 2000); no process simulator was run (D-008). Per kg
+  of pellets, before allocation: 1.009 kg ethylene, 2.7 g propionaldehyde, 0.742 kWh electricity
+  (0.641 kWh compression, 0.068 kWh extrusion), 1.54 kWh to cooling water, 0.159 kWh of LP steam
+  exported; 25 g fossil CO2 from the flare, 1.0 g hydrocarbons to air, 3 g of wax and polymer waste
+  and 0.10 kg of wastewater. A hand screen of ethylene decomposition and the emergency release is in
+  DESIGN.md D-009; it is not a relief design.
+families: [polyolefins]
+keywords: [polyethylene, LDPE, low-density polyethylene, polyolefin, high pressure, tubular reactor, radical polymerisation, organic peroxide, propionaldehyde, chain transfer, molar mass, ethylene, hyper compressor, secondary compressor, primary compressor, booster compressor, high-pressure separator, low-pressure separator, recycle, wax, reverse Joule-Thomson effect, LP steam, purge, flare, decomposition, emergency relief, extrusion, underwater pelletising, equation of state, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, polymerisation, compression, flash, heat-recovery, extrusion, pelletizing]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Pressures, temperature window and
+# consumption ranges are the sources'; the conversion, splits and efficiencies are assumed.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the feeds and the recycles with four
+    design specifications (300 kt/a of pellets; Mn 21 900 g/mol; 4 mol% ethane at the hyper
+    compressor's suction, ASSUMED; 8 mol% O2 in the flare's flue gas, ASSUMED) and the conversion
+    steps R101 (31 % of the ethylene per pass, ASSUMED near a patent example) and R401 (flare, 98 %,
+    ASSUMED). scripts/balance.py gives the compressors, coolers, let-downs and the reactor's heat
+    balance on the reference equation of state of ethylene, extrapolated above 450 K; the monomer
+    loop's energy closes within 0.1 % of the heat of polymerisation, and the adiabatic rise per
+    conversion agrees with the POL BREF's rule within 5 %. No simulator run, no kinetics, no
+    molecular weight distribution or branching. Preliminary gate-to-gate LCI with the ethylene,
+    nitrogen and pellet water linked to their library producers; propionaldehyde, peroxides, their
+    carrier and additives are screening proxies. cheme maturity reaches no level (assumed conversions
+    and splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced
+    level. Not reviewed. Needs cheme-as-code 1.17.
+chemistry:
+  inputs:
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "1.009 kg/kg, polymer grade (99.95 mol%); linked to ethylene-1 (lca/mappings.yaml)"}
+    - {chemical: propionaldehyde, role: feedstock, inventory_key: "feed:PAF", note: "Chain-transfer agent, 2.7 g/kg for Mn 21 900 g/mol; no library producer, counted as the generic organic chemical"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised pellet water make-up, 0.10 kg/kg (ASSUMED); linked to demineralised-water-1"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Silo degassing air and the air the flare flame draws, 0.39 kg/kg, free"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Purges and seals, 10.1 g/kg, outside the material balance; linked to asu-1"}
+  outputs:
+    - {chemical: polyethylene, role: main-product, inventory_key: "product:PE", note: "LDPE pellets, homopolymer, Mn 21 900 g/mol, 37.5 t/h"}
+    - {chemical: steam, role: co-product, note: "LP steam 400 kPa(a) exported, 0.159 kWh/kg, lca key product:LPS; a co-product of the exergy allocation, about 0.35 % of the burdens (DESIGN.md D-010); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "0.10 kg/kg pellet water blowdown"}
+    - {chemical: polyethylene, role: waste, inventory_key: "product:PWASTE", note: "2.0 g/kg polymer lumps, purges and fines to incineration (ASSUMED)"}
+    - {chemical: polyethylene, role: waste, inventory_key: "product:WAX", note: "1.0 g/kg oligomer wax to incineration (ASSUMED)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "25 g/kg fossil CO2 from the flare (the purge of the low-pressure recycle)"}
+    - {chemical: ethylene, role: emission, inventory_key: "emission:C2H4", note: "0.95 g/kg, mostly from the silo air"}
+    - {chemical: ethane, role: emission, inventory_key: "emission:C2H6", note: "0.06 g/kg from the silo air and the flare"}
+    - {chemical: propionaldehyde, role: emission, inventory_key: "emission:PA", note: "0.01 g/kg from the silo air and the flare"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.742 kWh/kg: hyper compressor 0.507, primary compressor 0.100, booster 0.034, extrusion 0.068, silos 0.020, jacket water pumps 0.014"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.54 kWh/kg removed: reactor jackets 0.64, pellet water 0.23, recycle gas coolers 0.18, compressor coolers 0.37, the rest 0.13"}
+basis:
+  capacity: "300 kt/a of LDPE pellets (37.5 t/h in 8000 h, ASSUMED hours; DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site next to an ethylene cracker, with cooling water, a flare system and a user for LP steam, not chosen
+references:
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007: section 3.2.1.1 and 3.2.2 (LDPE process, Table 3.4), section 3.3.1 (Table 3.9, LDPE plant data), section 12.2.3.5 (Table 12.8, extruder and silo power), section 13.2 (Table 13.2, BAT-AELs for LDPE)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
+  - {title: "US 9,908,954 B2: High-pressure polymerization process of ethylenically unsaturated monomers in a tubular reactor (compression train, separator pressures, gas dissolved in the melt, specific reactor surface, 31.3 % conversion in Example 1)", url: "https://patents.google.com/patent/US9908954B2/en"}
+  - {title: "US 10,835,882 B2: Apparatus and process for high pressure polymerization of ethylene (compressor stage pressures, peak temperatures, conversion)", url: "https://patents.google.com/patent/US10835882B2/en"}
+  - {title: "US 10,494,457 B2: High pressure, free radical polymerizations to produce ethylene-based polymers (chain-transfer constant of propionaldehyde, after Mortimer)", url: "https://patents.google.com/patent/US10494457B2/en"}
+  - {title: "US 4,996,026 A: Separation system for pressure relief processes in high pressure polymerization reactors (decomposition reactions, their split and temperatures)", url: "https://patents.google.com/patent/US4996026A/en"}
+  - {title: "Azmi, A., Aziz, N. (2017) Comparison study of model based industrial low-density polyethylene production in tubular reactor. Chemical Engineering Transactions 56, 751-756", doi: 10.3303/CET1756126}
+  - {title: "Smukala, J., Span, R., Wagner, W. (2000) New equation of state for ethylene covering the fluid region for temperatures from the melting line to 450 K at pressures up to 300 MPa. J. Phys. Chem. Ref. Data 29, 1053-1121 (as implemented in CoolProp)", doi: 10.1063/1.1329318}
+  - {title: "Franklin Associates for the American Chemistry Council (2020) Cradle-to-Gate Life Cycle Analysis of Low-Density Polyethylene (LDPE) Resin: Table 12 (average of six North American units)", url: "https://www.americanchemistry.com/content/download/8060/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Low-Density-Polyethylene-LDPE-Resin.pdf"}
+  - {title: "Wikipedia: Polyethylene (heat of polymerisation after Ostrovskii et al. 1969), as cited by polyethylene-1", url: "https://en.wikipedia.org/wiki/Polyethylene"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas and liquid heat capacities; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ldpe-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

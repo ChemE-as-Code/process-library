@@ -1,12 +1,17 @@
 # Markets of ethanol: production mixes with route shares by feedstock (ADR 0047). Schema:
 # schemas/markets.schema.json; rules: docs/markets.md.
 #
-# Fermentation ethanol by feedstock: corn is bioethanol-1 (a corn dry-grind plant); wheat, other
-# cereals, sugarcane, sugar beet, molasses, cassava and lignocellulosic ethanol have no Atlas
-# process and are gaps. Sources: ePURE (Europe 2024), Conab (Brazil 2025/26), Secretaría de
-# Agricultura (Argentina 2025), US EIA (2024), Government of India via the trade press (2024-25)
-# and DEDE via Krungsri Research (Thailand 2025). Synthetic ethanol (ethanol-1) is not in these
-# statistics.
+# Fermentation ethanol by feedstock: corn is bioethanol-1 (a corn dry-grind plant), sugarcane juice
+# is bioethanol-sugarcane-1 (an autonomous distillery on juice alone, anhydrous). A share that
+# counts more than juice does not fit that process fully: it stands in as a marked estimate
+# (`proxy:`) in Brazil (juice and molasses) and in India (juice, sugar and syrup), and in Argentina
+# (juice and molasses) the route stays a gap. Only Thailand's cane-juice share links to it directly.
+# Wheat, other cereals, sugar beet, molasses and cassava have no Atlas process and are gaps. So is
+# Europe's share "lignocellulosic and other feedstocks": it is not split, and cellulosic-ethanol-1
+# (corn stover only) covers an unknown part of it. Sources: ePURE (Europe 2024), Conab (Brazil
+# 2025/26), Secretaría de Agricultura (Argentina 2025), US EIA (2024), Government of India via the
+# trade press (2024-25) and DEDE via Krungsri Research (Thailand 2025). Synthetic ethanol
+# (ethanol-1) is not in these statistics.
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -71,7 +76,8 @@ markets:
           accessed: "2026-12-12"
       - technology: lignocellulosic-and-other
         gap: >-
-          Ethanol from lignocellulosic and other feedstocks (residues and wastes): no Atlas process.
+          Ethanol from lignocellulosic and other feedstocks (residues and wastes): the statistic does
+          not split them, and cellulosic-ethanol-1 (corn stover) covers only the lignocellulosic part.
         share:
           value: 0.1
           status: cited
@@ -133,9 +139,14 @@ markets:
             row BRASIL, 2025/26)
           accessed: "2026-12-12"
       - technology: sugarcane-fermentation
-        gap: >-
-          Ethanol from sugarcane juice and molasses by fermentation: no Atlas process. Add one to
-          cover this route.
+        proxy:
+          process: bioethanol-sugarcane-1
+          reason: >-
+            The share counts all ethanol from sugarcane, hydrous and anhydrous, from juice and from
+            molasses; bioethanol-sugarcane-1 makes anhydrous ethanol from juice alone and is a modern
+            plant with a high power export. Most Brazilian mills ferment juice and molasses mixed
+            (Basso, Basso and Rocha 2011, InTech, ch. 5), and the statistic does not split them, so
+            the process stands in for the route.
         share:
           value: 0.728738
           status: calculated
@@ -184,8 +195,9 @@ markets:
           accessed: "2026-12-12"
       - technology: sugarcane-fermentation
         gap: >-
-          Ethanol from sugarcane juice and molasses by fermentation: no Atlas process. Add one to
-          cover this route.
+          Ethanol from sugarcane juice and molasses by fermentation: the source does not split the
+          two. The Atlas process bioethanol-sugarcane-1 covers juice only, and no source read says
+          how much of Argentina's cane ethanol is made from juice.
         share:
           value: 0.408727
           status: calculated
@@ -300,7 +312,13 @@ markets:
             the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
           accessed: "2026-12-12"
       - technology: sugarcane-juice-fermentation
-        gap: "Ethanol from sugarcane juice, sugar and syrup by fermentation: no Atlas process."
+        proxy:
+          process: bioethanol-sugarcane-1
+          reason: >-
+            The share counts ethanol from sugarcane juice, sugar and syrup together, and the source
+            does not split them; bioethanol-sugarcane-1 ferments juice alone, in a Brazilian-type
+            autonomous distillery. Ethanol from sugar or from a mill's syrup has other upstream steps
+            and another energy balance, so the process stands in for the route.
         share:
           value: 0.15894
           status: calculated
@@ -372,8 +390,8 @@ markets:
           url: https://www.krungsri.com/en/research/industry/industry-outlook/energy-utilities/ethanol/io/io-ethanol-2027
           locator: "Overview, Figure 3: 2025 ethanol production by feedstock (DEDE data)"
           accessed: "2026-12-12"
-      - technology: sugarcane-juice-fermentation
-        gap: "Ethanol from sugarcane juice, sugar and syrup by fermentation: no Atlas process."
+      - process: bioethanol-sugarcane-1
+        technology: sugarcane-juice-fermentation
         share:
           value: 0.049
           status: cited
@@ -384,9 +402,6 @@ markets:
           url: https://www.krungsri.com/en/research/industry/industry-outlook/energy-utilities/ethanol/io/io-ethanol-2027
           locator: "Overview, Figure 3: 2025 ethanol production by feedstock (DEDE data)"
           accessed: "2026-12-12"
-    planned: >-
-      No route of Thailand's ethanol has an Atlas process. The sourced shares are kept; the market
-      is exported once a process of one of its routes exists.
     excluded:
       - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
       - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
