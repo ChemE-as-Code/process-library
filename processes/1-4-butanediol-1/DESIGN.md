@@ -319,6 +319,130 @@ thf-1 takes butanediol as a pure feed (D-003 there); this product is 99.95 wt% b
 0.05 wt% heavies and 50 ppm water count as butanediol, a 0.05 % overstatement accepted at the
 concept stage.
 
+## D-011 Open-data checks and a partial DWSIM model (2026-12-16)
+
+**What was added.** `scripts/check_reactions.py` and `scripts/check_columns.py` (run under
+`cheme run`, they supply no value and read only the flowsheet's own streams and the packages'
+pure-component data, SRC-7), and `process/simulation.yaml`, a DWSIM model of part of the plant.
+`process/flowsheet.yaml` is unchanged except for fingerprints; **no plant value was filled and
+`cheme process simulate --fill` must never be run against this file**. Where a check and the
+design disagree both numbers are recorded here (ADR 0113) and the design is left alone.
+The checks need `thermo` and `chemicals`: no CI job runs them (library issue #1878). Run them
+with `uv run --project <core> --extra props cheme run scripts/check_columns.py` (and
+`check_reactions.py`).
+
+**The route.** This entry models the Reppe route: acetylene and formaldehyde to 2-butyne-1,4-diol
+(R-101, EB, EP, EPB), then liquid-phase hydrogenation over suspended Raney nickel in the aqueous
+liquor (R-201, HA to HE). The hydrogenation is where a gas-phase enthalpy applied to a liquid
+feed would double-count latent heat; the check below shows the entry does not do that.
+
+**Checks that the published figures survive** (bases named; kJ/mol at 298.15 K, negative =
+exothermic):
+- *Phase basis of every heat of reaction.* `reactions.yaml` equals the liquid-phase set rebuilt
+  from `chemicals` (measured liquid formation enthalpies where packaged, else gas less thermo's
+  estimated heat of vaporization) to 0.01 kJ/mol. The all-gas values would be EB -165.0 (file
+  -141.3), EP -77.0 (-64.7), EPB -88.0 (-76.6), HA -273.7 (-250.0), HB -361.7 (-357.8), HC -496.2
+  (-432.1), HD -297.3 (-295.0), HE -91.5 (-67.2). The gas HA agrees with the same hydrogenation of
+  the hydrocarbons, 2-butyne to butane, -271.6 (chemicals' ideal-gas values); HD -297.3 against
+  propyne to propane -290.2.
+- *Which basis the published duties are on.* `scripts/balance.py`'s R-101 and R-201 bookkeeping
+  reproduced from the streams gives 4314.4 and 9698.8 kW, the published Q1 and the R-201 heat, to
+  0.0 kW. With the organics' gas-phase enthalpies on the liquid streams the same bookkeeping would
+  give R-201 10671.7 kW (+972.9 kW, +10.0 %) and R-101 5261.7 kW (+947.3 kW): the published
+  figures are not on a wrong-phase basis. R-101's reaction heat is 5655 kW at 298.15 K (D-009: 5.6
+  MW).
+- *Energy balance round each column, independent basis* (thermo's temperature-dependent liquid heat
+  capacities and heats of vaporization; formation enthalpies cancel in a non-reacting unit), the
+  published duty against the one the stream temperatures require: C-101 condenser -2.2 % and
+  reboiler -2.3 %; EV-301 condenser +0.3 % and steam +0.8 %; C-301 condenser +0.1 % and reboiler
+  -1.1 %; C-302 condenser +7.6 % and reboiler +8.7 % (published above independent). C-302's gap is
+  the heat of vaporization of butanediol at 421 K: the published condenser implies 69.4 kJ/mol,
+  thermo's Morgan-Kobayashi gives 64.5 and Watson scaling of the measured 298 K value 67.4; thermo's
+  own liquid heat capacity of butanediol is 169 J/(mol K) (estimate) against the 200.1 (CRC) used
+  here. That is inside the spread of the estimators, so it is not a finding. The water removed by
+  EV-301 and C-301, 485.7 kmol/h (8750 kg/h), needs 5598 kW of latent heat at 355 K alone, against
+  6175 kW of steam to EV-301 and C-301's reboiler (ratio 1.10).
+- *Minimum reflux (Underwood, root between the keys) on three vapour-pressure bases:* A thermo's
+  default method per component (what the design used), B Lee-Kesler, C thermo's cubic-equation
+  vapour pressure (what a Peng-Robinson package sees). C-302 (butanediol/acetal, feed q 0.87-0.89
+  after the flash from 25 to about 6.5 kPa): Rmin 0.261 / 0.218 / 0.250 (alpha 3.57 / 3.93 / 3.66),
+  design R = 1: margin +283 / +358 / +300 %, Fenske Nmin 5.3 / 5.0 / 5.2. D-007's "about 0.4 at
+  alpha 3.4" is therefore conservative. C-301 (n-butanol/butanediol): Rmin 0.005-0.007 on all three
+  bases, design R = 1; DWSIM's shortcut column gives 0.0111, Nmin 2.22 and 3.28 stages at R = 1
+  (Fenske 2.2-2.3): the reflux is a generous assumption, not a requirement. EV-301: BDO in the
+  vapour of a single-stage flash at the 383.6 K pot is 0.98 / 1.11 / 1.27 mol% of butanediol plus
+  water against the specified 0.033 %, 29 to 38 times too much, so the "short rectifying section"
+  must supply about 1.5 theoretical stages (Fenske) at a minimum reflux of about 0.003: negligible
+  duty. The product S26 holds 99.95 wt% butanediol, 0.046 wt% acetal, 50 ppm water and 16 ppm
+  n-butanol as the splits give it.
+- *Acetylene partial pressure* at K-101's discharge: 0.9270 x 150 = 139.04 kPa against the 140 kPa
+  limit cited in D-009 (margin 0.96 kPa); in R-101's gas space 66.2 kPa (D-004's "about 66").
+
+**Published figures that do not survive, or only as estimates** (design left alone):
+1. **C-101's split is not reachable, and its reflux is below the minimum.** The specified top
+   recoveries are 95 % of the propargyl alcohol with only 15 % of the water. Propargyl alcohol is
+   the less volatile of the two on every Raoult basis (alpha to water 0.59 / 0.49 / 0.48 at 377 K),
+   and thermo's UNIFAC puts K(propargyl alcohol)/K(water) at 0.50-0.60 in the feed liquor. With
+   alpha below 1 Fenske allows a distillate-to-bottoms ratio of the propargyl alcohol of at most
+   that of the water, 0.15/0.85, so at most about 15 % of the propargyl alcohol can go overhead at
+   any reflux and number of stages, against 95 % specified. Only a positive deviation (UNIFAC finds
+   alpha 1.20 at infinite dilution, still needing about 26 stages at total reflux for 95 %; no
+   measured vapour-liquid data for propargyl alcohol and water were read) would make it possible.
+   With the formaldehyde left out (monomer volatility is not that of the methylene glycol it is in
+   the liquor, L-2) the methanol/water Underwood minimum is 0.774 / 0.547 / 0.620 against the design
+   0.5 (-35 / -9 / -19 %); DWSIM's shortcut column refuses the entry's reflux: "Defined Reflux Ratio
+   (0.5) lower than calculated minimum (1.1150941718611704)". The recycle of propargyl alcohol to the
+   ethynylation (ASSUMED conversion 0.5) therefore rests on a split that is probably far smaller.
+2. **R-201 omits the latent heat of the water its gas carries.** At 421 K the liquid (x water
+   0.766) holds the water at 451 kPa, so the 296 kmol/h of hydrogen leaves with y(water) 0.115: 38.6
+   kmol/h, 695 kg/h, 409 kW of latent heat (38.2 kJ/mol), taken from R-201's liquid and returned in
+   E-201. The balance keeps the effluent water liquid, so on this basis Q6 (3331.3 kW) would be about
+   2922 kW and Q7 (258.8 kW) about 668 kW. The plant total is unchanged; the steam raised (Q3, Q5)
+   is unaffected because the trim cooler absorbs it. Not changed (both numbers recorded).
+3. **The liquid-phase heat of hydrogenation of butynediol rests on an estimated heat of
+   vaporization.** HA = -250.0 kJ/mol needs the heat of vaporization of butynediol at 298 K, 100.3
+   kJ/mol (thermo, Morgan-Kobayashi; the Riedel/Watson route gives 100.0), against 76.6 kJ/mol
+   measured for butanediol, which has the same two hydroxyl groups and carbon number. The difference
+   comes from butynediol's estimated critical temperature, 691.7 K (Tb/Tc 0.739 against 0.691 for
+   butanediol): the same estimator reproduces butanediol itself (76.3 against 76.6). With Tc from
+   butanediol's ratio (739 K) the heat of vaporization is 76.5 and HA -273.8, which is the gas-phase
+   value, and R-201's duty rises by 930 kW (+9.6 % of 9698.8 kW). Butynediol is a solid at 298 K
+   (melting point 329.7 K), so its "liquid" is also a supercooled one. The design value is an
+   estimate with a spread of at least +-10 % in R-201's duty, not a basis error.
+
+**Binary parameters (core#566).** The model is Peng-Robinson, so DWSIM's silent NRTL/UNIQUAC pair estimation does not apply, and `--check` surfaces no estimation line; the pairs with the three user-defined compounds have kij 0 (the run reports it) and the database pairs' kij were not inspected. No pair is a fitted aqueous-diol pair: treat the C-301 comparison as a screening figure, not validation (known weak spot).
+
+**DWSIM model.** Peng-Robinson, a substitution (D-011's `method_selection`): propargyl alcohol,
+butynediol and the acetal are not in DWSIM's database and are registered as user-defined compounds
+from their constants (ADR 0106, `simulator_compound: user-defined`, `process/materials.yaml`; the
+acetal's Antoine fit is our own to thermo's estimate, ASSUMED), which works only with a cubic
+equation of state, and a cubic with kij 0 represents aqueous diols badly. Coverage: **6 of 17
+steps (M101, M102, M201, K201, C301, M301) and 4.08 of 39.08 MW of duty and power (10.4 %)**:
+C-301's reboiler 2267 kW and condenser 1760 kW and K-201's 51 kW. It fills no value, no run record
+exists, and `process/simulation.yaml` is the plant's **primary** simulation slot, not ADR 0110's
+labelled cross-check (`cheme process crosscheck` does not exist in the pinned core); no ADR 0110
+compliance is claimed. Results against the entry (warnings of `--check`, which therefore exits 1):
+K-201 48.9 kW shaft against 51.0 kW / 0.95 = 48.5 (two tools, one equation); C-301 reboiler 1955
+against 2267 kW (-13.8 %), condenser 1788 against 1760 kW (+1.6 %), bottoms 453.8 against 460.6 K,
+the distillate 333.2 K (the entry cools it to 323 K and pumps it, neither simulated); M102's
+outlet 328.4 against 331.6 K. Left out, each tried on its own: R-101 and R-201, "2 material
+stream(s) in, 1 out; the unit takes 1 in and 1 to 2 out"; EV-301, "has more than one energy energy
+stream (Q5, Q8) -- keep one energy stream per duty"; C-302, "has more than one reboiler energy
+stream (Q11, P5) -- keep one energy stream per duty"; C-101, a rigorous column did not converge
+("Error calculating bubble point temperature for stage 7 with P = 127777.77777777778 Pa ...") and
+the shortcut column returned "Invalid value for Distillate Rate: NaN (Parameter 'D')" for the
+split's own keys and the refusal above for methanol/water; C-301 as a rigorous column did not
+converge ("Failed to fulfill mass balance for Water: Relative Error = 0.006777129634807254
+[Tolerance = 0.001]", then "Solver reached the maximum number of iterations without converging.",
+then "PR EOS: Unable to calculate compressility factor at given conditions."), so the shortcut
+column is simulated; E-302 runs but gives 3970.5 against 834.2 kW because DWSIM puts S25 (421.3 K
+at 5 kPa, the entry's Raoult bubble point) in the two-phase region (bubble point 416.8 K on the
+cubic-EOS basis), an artefact of a saturated feed, not a check. K-101 (isothermal liquid ring),
+V-101, V-201 and the purge splitters X-101, X-201 are left out by choice: DWSIM has no
+isothermal liquid-ring model, and the separators and splitters would only reproduce the fractions
+the flowsheet specifies. The flash has no liquid-liquid split, there is no solid phase, and the
+methylene-glycol equilibrium of formaldehyde is not represented.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -327,6 +451,8 @@ concept stage.
 | Q1 to Q13, P1 to P5, the temperatures of S3, S5, S14, S15, S28 | scripts/balance.py | any stream (rerun the script after propagate) |
 | bubble points of S12, S22, S24, S25, S27 | Raoult's law with thermo's vapour pressures (D-004, D-006, D-007) | the compositions or the pressures |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
+| open-data checks (D-011) | scripts/check_reactions.py, scripts/check_columns.py (`cheme run`, needs thermo and chemicals; no CI job, issue #1878) | any stream, reactions.yaml, materials.yaml |
+| DWSIM results, partial (6 of 17 steps, 10.4 % of the duty), no value filled | process/simulation.yaml (`cheme process simulate --check`; never `--fill`) | the flowsheet, materials.yaml, the property package |
 
 ## Core features used (core 1.13.0)
 
@@ -343,7 +469,9 @@ concept stage.
   oligomers), butynediol and butanediol: the duties come from scripts/balance.py, the
   separators' volatilities are not checked by core, and formaldehyde's volatility in water is
   not represented (D-004, D-008).
-- **L-3** No model of a continuous column or evaporator: C-101, EV-301, C-301 and C-302 are
+- **L-3** Core's propagate has no continuous column or evaporator model (DWSIM has shortcut and
+  rigorous columns: D-011 simulates C-301 as a shortcut column; C-101, EV-301 and C-302 are refused
+  or do not converge there, with the messages quoted in D-011): C-101, EV-301, C-301 and C-302 are
   component splits, their duties hand-estimated from ASSUMED refluxes in the script (as
   vinyl-acetate-1 L-1 and 2-ethylhexanol-1 L-5). Core issue ChemE-as-Code/core#400 (opened
   for this entry).
