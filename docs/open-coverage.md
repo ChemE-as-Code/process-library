@@ -51,7 +51,7 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **186 are Atlas products**, **536 have an open activity**,
+951 candidates: **187 are Atlas products**, **535 have an open activity**,
 **229 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -59,7 +59,7 @@ crude steel and its two routes) is not additive.
 | building-materials | 53 | 0 | 28 | 25 |
 | cement-lime | 27 | 2 | 24 | 1 |
 | chemicals-inorganic | 108 | 35 | 67 | 6 |
-| chemicals-organic | 189 | 93 | 90 | 6 |
+| chemicals-organic | 189 | 94 | 89 | 6 |
 | crops-food | 102 | 0 | 4 | 98 |
 | electricity | 23 | 1 | 17 | 5 |
 | fertilisers | 23 | 2 | 14 | 7 |
