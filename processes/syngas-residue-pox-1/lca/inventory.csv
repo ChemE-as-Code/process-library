@@ -1,0 +1,12 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:RES,Vacuum residue,operation,input,material,25000,kg/h,0.433318,kg,assumed,"missing: vacuum residue: linked in the Atlas build (lca/mappings.yaml) to refinery-distillation-1's vacuum residue, kg for kg",S1
+feed:OXY,"Oxygen 99.7 mol%, 30 barg, from the air separation unit",operation,input,material,25867.3,kg/h,0.44835,kg,assumed,"missing: gaseous oxygen at 30 barg: linked in the Atlas build (lca/mappings.yaml) to asu-1's gaseous oxygen, kg for kg",S3
+feed:BFW,Demineralised boiler feed water for the moderator steam,operation,input,material,10000,kg/h,0.173327,kg,assumed,missing: demineralised water for the moderator steam: linked in the Atlas build by the shared water entry,S5
+feed:POWER,Electric power,operation,input,energy,1503.3,kWh/h,0.0260563,kWh,assumed,missing: grid electricity at medium voltage: linked in the Atlas build by the shared electricity entry,E1 E2 E3
+product:SYN,"Synthesis gas, CO-rich, desulfurised",operation,output,material,54812.4,kg/h,1,kg,calculated,coproduct,S22
+product:ACID,H2S-rich acid gas to sulfur recovery,operation,output,material,1268.67,kg/h,0.0219895,kg,calculated,free,S23
+product:CAKE,Soot and ash filter cake (80 wt% water) to metals recovery,operation,output,material,625.001,kg/h,0.010833,kg,calculated,free,S20
+product:EFF,Filtered soot water to grey water and waste water treatment,operation,output,material,4161.23,kg/h,0.0721254,kg,calculated,"missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); its dissolved NH3, HCN, H2S and metals are not quantified (D-008, O-4)",S21
+product:HPS,"HP steam export 10 000 kPa(a), saturated",operation,output,energy,27739.1,kWh/h,0.506073,kWh,assumed,coproduct,Q5 Q6
+product:CW,Cooling water,operation,output,energy,9896.6,kWh/h,0.171535,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy)",Q7 Q8 Q9
+emission:CO2,CO2 to the environment (estimated),operation,output,emission,756.127,kg/h,0.0131057,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.acid-gas-co2 S23

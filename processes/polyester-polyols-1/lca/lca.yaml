@@ -1,0 +1,91 @@
+# Goal and scope of the polyester-polyols-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the batch
+# plant per kg of polyester polyol, from the flowsheet's year averages of the recipe (D-003). The
+# monomers link to their library producers, the hot oil counts as heat from natural gas and the
+# nitrogen links to asu-1 (lca/mappings.yaml); power, cooling water and wastewater are linked by the
+# shared lci/mappings.yaml. The catalyst stays a gap. No values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of an aliphatic polyester polyol for
+  polyurethanes, a poly(ethylene-co-butylene adipate) diol of hydroxyl number 55, made by batch
+  melt polycondensation at the concept stage: which raw materials, utilities and wastes the plant
+  exchanges per kg of polyol, as the foreground of a cradle-to-gate study and of the library's
+  polyurethane entries.
+functional_unit: {product: POLYOL, amount: 1, unit: kg, source: "1 kg of polyester polyol, hydroxyl number 55.2 and acid number 0.8 mg KOH/g, Mn about 2000 g/mol, 0.04 wt% water, at 358 K to storage, stream S17 (D-002, D-004, D-011)"}
+# cradle-to-gate, so that purchased inputs stay open gaps where nothing links them (the schema's
+# gate-to-gate maps every feed free), as polyamide-66-1 does
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Batch plant: adipic acid, ethylene glycol and 1,4-butanediol (2:1 molar) with 10 ppm of tin(II) 2-ethylhexanoate esterified in the melt up to 483 K at atmospheric pressure with a glycol return column, polycondensed at 6 kPa(a), cooled to 358 K and filtered; 18 939 kg per batch, 264 batches a year on a dedicated train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # raw materials
+  - key: feed:AAF
+    missing: "linked to processes/adipic-acid-1 (lca/mappings.yaml): adipic acid by nitric acid oxidation of cyclohexanone"
+    source: "flowsheet stream S1 (D-004)"
+  - key: feed:EGF
+    missing: "linked to processes/ethylene-glycol-1 (lca/mappings.yaml): monoethylene glycol by ethylene oxide hydration"
+    source: "flowsheet stream S2 (D-004)"
+  - key: feed:BDOF
+    missing: "linked to processes/1-4-butanediol-1 (lca/mappings.yaml): 1,4-butanediol by the Reppe route"
+    source: "flowsheet stream S3 (D-004)"
+  # utilities
+  - key: feed:POWER
+    missing: "background: electricity, medium voltage, market for the site's grid (site not chosen), per kWh; the shared entry `electricity` links it (D-011)"
+    source: "flowsheet energy streams P1 to P3 (agitator, vacuum pump, small drives), ASSUMED (D-008)"
+  - key: feed:HOTOIL
+    missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired hot-oil heater, per kWh absorbed by the oil (its efficiency and combustion emissions in the background)"
+    source: "flowsheet energy streams Q1, Q3 and Q6 (scripts/balance.py) and Q2 (core's conversion duty) (D-008)"
+  - key: product:CW
+    missing: "background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed; the shared entry `cooling-water` links it (D-011)"
+    source: "flowsheet energy streams Q4, Q5 and Q8 (scripts/balance.py, D-008)"
+  - key: product:CWV
+    missing: "background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed; the shared entry `cooling-water` links it (D-011)"
+    source: "flowsheet energy stream Q7, the vacuum condenser E-103 on the same cooling water with a 5 K rise (scripts/balance.py, D-008)"
+  # waste
+  - key: product:WW
+    treatment: {kind: waste, route: "site biological wastewater treatment of the reaction water with 2.7 wt% ethylene glycol (D-009)"}
+    missing: "background: treatment of a process condensate with dissolved glycol in an industrial wastewater treatment plant, per kg (1 m3 = 1000 kg); the shared entry `wastewater` links it (processes/utility-wwtp in the Atlas) (D-011)"
+    source: "flowsheet stream S19 (D-009)"
+# What the plant uses per batch and the flowsheet does not carry (library ADR 0035, core ADR 0053)
+consumables:
+  - id: catalyst
+    title: "Tin(II) 2-ethylhexanoate (stannous octoate), esterification catalyst"
+    unit: kg
+    per_batch: 0.2265
+    source: "10 ppm by mass of the 22 650 kg charge (US 4 845 266 A, Comparative Example A: 10 ppm of tin dioctoate; the basis, taken as the charge, is ASSUMED); it stays in the polyol, about 12 mg per kg (D-005)"
+    missing: "no library producer and no open background chosen (D-011); connect to: tin(II) 2-ethylhexanoate, per kg"
+  - id: nitrogen
+    title: "Nitrogen for inerting the charge, the blanket, breaking the vacuum and the discharge"
+    unit: kg
+    per_batch: 80
+    source: "ASSUMED 80 kg a batch at 1.15 kg/m3 (101.325 kPa, 298 K): the 10.5 m3 above the charge of R-101 (31.5 m3) purged three times, 36 kg; the vacuum broken over 14 m3, 16 kg; the 17 m3 of discharged polyol replaced, 20 kg; blankets 8 kg (D-008)"
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit"
+    disposal:
+      kind: waste
+      route: "with the vents of R-101 and the vacuum pump to air, unchanged (D-009)"
+      source: "the inerting nitrogen leaves with the vents (D-009)"
+      missing: "nitrogen returned to the atmosphere; no treatment"
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_time 7920 h/a (ASSUMED, the recipe's hours); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: vacuum-vent, method: storage-tank, equipment: [R-101, P-101, T-101], reason: "No P&ID yet: the vents of the reactor, the vacuum pump and the condensate tank carry traces of glycols, tetrahydrofuran and dioxane; no open amounts were read (D-009)."}
+  - {id: hot-oil-heater, method: equipment-leaks, reason: "The hot-oil heater's combustion emissions are in the background heat activity (feed:HOTOIL as heat from natural gas, D-008)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemical site with adipic acid and glycol supply, hot oil and nitrogen, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1511, unreviewed"
