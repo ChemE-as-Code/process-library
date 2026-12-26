@@ -227,11 +227,12 @@ losses and the pumps' work leave as heat (the streams do not carry them).
 
 | stream | duty, kW | what |
 |---|---|---|
-| Q1 + Q17 | 5170.8 + 34.9 | R-101's heat (reactions, the feed warmed to 393 K) to C-102's whole reboiler through its cooling register (SRC-2) |
-| Q18 | 3491.8 | the rest of R-101's heat to its trim cooler on cooling water |
+| Q1 + Q17 | 8662.6 + 34.9 | R-101's heat (reactions, the feed warmed to 393 K), all of it, to C-102's reboiler through its cooling register (SRC-2); until 2026-12-24 5170.8 + 34.9, the whole reboiler at reflux 50 (D-015) |
+| Q18 | 0.0 | the rest of R-101's heat to its trim cooler on cooling water: none at C-102's design reflux (3491.8 until 2026-12-24, D-015) |
+| Q19 | 1558.7 | the part of C-102's reboiler (10 256 kW) that R-101's heat does not cover, on MP steam (D-015) |
 | Q3 | 1171.9 | LP steam 300 kPa(a) raised in R-301 to R-302's feed heater (313 to 395 K, less the stage's small reaction heat) |
 | Q4 | 3734.6 | R-301's surplus LP steam, exported (0.249 kWh/kg) |
-| Q5 | 5310.2 | C-102's condenser at reflux 50 (D-004): the organic overhead boiled up at R + 1, the decanted water condensed once, the overhead and vent cooled to 313 K |
+| Q5 | 10360.7 | C-102's condenser at reflux 100 (D-015; 5310.2 at reflux 50 until 2026-12-24): the organic overhead boiled up at R + 1, the decanted water condensed once, the overhead and vent cooled to 313 K |
 | Q6, Q7 | 52.1, 2524.9 | R-201's surplus heat and the aldol product cooled to 333 K |
 | Q8 | 3252.4 | E-301 on MP steam: the organic phase vaporised into the cycle gas |
 | Q9 | 4449.0 | E-302: the first stage's product condensed to 313 K |
@@ -242,18 +243,19 @@ losses and the pumps' work leave as heat (the streams do not carry them).
 | P6 | 2.7 | the crude pump P-101, 4950 to 5100 kPa(a) (efficiency 0.60, ASSUMED; the crude's density as n-butanal's, SRC-6) |
 | P4, P5 | 0.4, 45.0 | C-102's vent compressor K-102: the vent from its head (100 kPa(a), D-004 amendment) to 150 kPa(a) at isentropic efficiency 0.75; the liquid-ring vacuum pumps of C-401 to C-403, 15 kW per column for the air leaking in and the vapour it carries (ASSUMED). Until 2026-12-12 P4 was a vacuum pump from 50 kPa(a), 17.1 kW |
 
-(C-102's 5.2 MW reboiler and 5.3 MW condenser rest on a reflux of 50 that is below the minimum at
-the column's bottom volatility, D-013: not a feasible point; E-302, E-401 and the columns' liquid
+(C-102's reboiler and condenser, 10.3 MW each, rest on the Aspen RADFRAC design at reflux 100, D-015, which
+replaced the reflux of 50 of D-004 that D-013 found to have no margin; E-302, E-401 and the columns' liquid
 heat capacity are open or settled differently from the balance's, D-012.)
 
-R-101's heat, 8.7 MW at 393 K, exceeds C-102's reboiler (5.2 MW, bottoms 368 K): the reboiler
-takes no steam, and the surplus goes to cooling water. Raising steam from it, as SRC-2 names,
+R-101's heat, 8.7 MW at 393 K, is below C-102's reboiler at its design reflux (10.3 MW, bottoms 366 K, D-015): the
+reboiler takes all of it and 1.6 MW of MP steam (Q19), and R-101's trim cooler has no duty. (At the
+reflux of 50 of D-004 the reboiler was 5.2 MW and the surplus went to cooling water.) Raising steam from it, as SRC-2 names,
 would give steam below about 150 kPa(a) at a reactor of 393 K, of little use on a generic
 site; it is an option of the next stage, and cooling water is the conservative choice for the
 inventory. Steam levels: MP 1500 kPa(a) (471 K) for E-301 and the reboilers of C-401 to C-403
 (bottoms up to 453 K); R-301's shell raises LP steam at 300 kPa(a) (407 K), which serves
 R-302's feed heater (to 395 K, a 12 K approach); the rest is exported. Per kg of
-2-ethylhexanol: 0.479 kWh of MP steam imported, 0.249 kWh of LP steam exported, 1.39 kWh to
+2-ethylhexanol: 0.583 kWh of MP steam imported, 0.249 kWh of LP steam exported, 1.49 kWh to
 cooling water and 0.031 kWh of electricity (0.032 before the D-004 amendment).
 
 ## D-010 LCI and allocation (2026-11-19)
@@ -585,6 +587,8 @@ compound the row names: DWSIM holds no 2-ethylhexanol (D-011).**
 
 ## D-013 C-102's reflux has no margin on the plant's own data and is below DWSIM's minimum (2026-12-16, ADR 0113)
 
+**Settled 2026-12-24 by D-015** (an Aspen RADFRAC design of C-102: reflux 100, duties 10.3 / 10.4 MW; the flowsheet, `scripts/balance.py` and the equipment list now carry them). The text below is the finding as it stood on 2026-12-16; its "keep reflux 50" and "to be sized for 70" sentences are superseded.
+
 **The design assumes a reflux of 50 for C-102 as 1.1 times Underwood's minimum. On the plant's own
 thermo vapour pressures, with no DWSIM at all, the minimum is 48 to 52 over the column's temperature span,
 so 50 is 1.03 times the minimum over the mean volatility and BELOW the minimum at the column's bottom
@@ -652,6 +656,17 @@ Result: 105 values compared (7 stream flows, 98 fractions), largest differences 
 Classification (ADR 0113): the NaOH warning and the gas pairs are **convention** (a dissolved salt treated as a molecular component and an NRTL limit for permanent gases; neither changes a value). There is **no property-data or model-choice difference** to settle, and none is critical: nothing here changes sizing or a product specification, and the more demanding value for sizing stays the plant's. The open question of this plant, C-102's reflux (D-013), is not answered by this cross-check, because the columns are outside the model; it stays open as D-013 records it.
 
 Update 2026-12-20, Aspen run with an ideal liquid: the Aspen results recorded on 2026-12-18 came from a COM run of the `.bkp`, and a COM run does not retrieve the NRTL binary parameters that the batch engine takes from `APV140 VLE-IG`; every binary parameter was zero, an ideal liquid, in all of them (the sentence above that the comparison "uses Aspen's own retrieved binary parameters" held for the batch engine only). The input now carries the 14 retrieved pairs (28 directed `BPVAL` rows, copied from `PROPERTY-REP PARAMS`) as `PROP-DATA NRTL-1`, and the `.bkp` was rebuilt and the cross-check recorded again. The batch engine gives exactly the same stream results with and without the written-out rows, and the COM run now matches the engine (stream temperatures, vapour fractions and enthalpies within 4e-5 relative). The deviations against DWSIM did not change at the precision recorded (105 values, largest 0.0 % in flow and 1.2e-05 in a mole fraction, S36 H2): the modelled steps are mixers, heaters and one compressor with authored outlet conditions, and the only phase split among them (E-302's outlet S29, vapour fraction 0.9028 with an ideal liquid, 0.9041 with the retrieved parameters) is a gas-rich flash that moves no listed value. Classification (ADR 0113) unchanged: convention only, no property-data difference, no sizing consequence.
+
+## D-015 C-102 as an Aspen RADFRAC design: reflux 100, 94 stages, a steam top-up for the reboiler (2026-12-24, ADR 0113, 0118, 0119, issue #1945)
+
+**Decision: C-102 is designed as a rigorous column in Aspen Plus RADFRAC with 94 stages, feed stage 78 and a reflux ratio of 100 on the distillate (total condenser, 100 / 170 kPa(a)); the flowsheet, `scripts/balance.py` and the equipment list take its duties (reboiler 10.26 MW, condenser 10.36 MW) in place of the reflux of 50 of D-004. R-101's heat (8.70 MW) covers 8.70 MW of the reboiler and MP steam the other 1.56 MW (new energy stream Q19); R-101's trim cooler (Q18) has no duty at this reflux. This settles D-013.**
+
+- **Why a separate model.** C-102 is outside this plant's DWSIM and Aspen cross-check models (D-011, D-014): it has a decanter, a vent and 3.9 mol% water and 0.33 mol% propylene and propane in its feed, which neither simulator's model of this plant carries. The design column is therefore the one of n-butyraldehyde-1 (D-012, D-013 there; the same crude to four significant figures, S13 without the water and the dissolved gases: n-butanal 0.944074, isobutanal 0.050748, butyl butyrate 0.005178 by mole) at this plant's flow: feed S15 + S17 of the flowsheet, 249.69 kmol/h, 18 097 kg/h, bottoms 237.489 kmol/h (the flowsheet's S17), at S13's state, **373.4 K and 5080 kPa(a), a liquid**, let down to the feed stage by the column (the study input `process/aspen/2-ethylhexanol-1-c102.inp`, `.bkp` made by the batch engine with the user name removed; the same with an ideal liquid in `2-ethylhexanol-1-c102-ideal.inp`). It is not part of the cross-check mapping and not run through COM. The water and the gases leave ahead of it, as in n-butyraldehyde-1's C102V (L-5 there); their share of the duty is taken from `scripts/balance.py` (below).
+- **Seed.** 94 stages and feed stage 78 are n-butyraldehyde-1's (`cheme process rigorous-spec` there: 1.1 x Gilliland's 83.9 stages plus the condenser, Kirkbride's feed stage); the keys and the feed composition are the same, so this plant's seed is not recomputed (`rigorous-spec` needs a shortcut column in a simulation model, which this plant has none for C-102).
+- **Volatility basis** (n-butyraldehyde-1 D-013): Aspen's vapour pressures and NRTL pair are trusted; the ideal liquid is the less favourable basis and is the sizing check. With this plant's liquid feed the reflux the keys need (n-butanal in the distillate at most 0.001, isobutanal in the bottoms at most 0.002; the flowsheet's S15 and S17 are 0.000989 and 0.0020275) is: NRTL 70 misses (0.022 n-butanal in the distillate), 80 misses (2.2e-3), **85 holds** (1.3e-8); ideal liquid 80 misses (1.1e-2), 85 misses (3.5e-3), **90 holds** (2.9e-9). **Reflux 100 = 1.11 x the worst case (90)** and holds on both: n-butanal in the distillate 2.7e-9 (NRTL) and 4.9e-10 (ideal), isobutanal in the bottoms 0.00199, isobutanal recovery to the distillate 0.9626 (the flowsheet's 0.962); top and bottom temperatures 336.76 / 365.24 K, as the flowsheet's 338 K head. Reflux 110 (n-butyraldehyde-1's) was not needed: that column's feed is a vapour in its model (n-butyraldehyde-1 D-013), which asks for more reflux than a liquid feed.
+- **Duties.** Aspen's column on the dry feed: reboiler 10 208 kW and condenser 10 327 kW at reflux 100 (NRTL; 10 207 / 10 327 on the ideal liquid). `scripts/balance.py` now boils up at the design reflux (`C102_REFLUX = 100`), with the water and the vent: **reboiler 10 256 kW, condenser 10 361 kW** (+0.5 % and +0.3 % on Aspen's; the difference is the water's boil-up and the vent's cooling, which Aspen's dry column does not have, and the balance's enthalpy basis). The balance's values are the flowsheet's (closure 0 kW, `scripts/check_balance_scripts.py` passes). R-101's heat is 8 697.5 kW (Q1 8 662.6 + Q17 34.9), so Q19 = 1 558.7 kW of MP steam, a new energy stream (MPS.c102 to C102.mp, the block port OXO.mp), and Q18 = 0.0. The effect on the plant per kg of 2-ethylhexanol: MP steam 0.479 to 0.583 kWh, cooling water 1.39 to 1.49 kWh (LCA regenerated; the steam is the one added burden).
+- **Classification (ADR 0113).** The earlier values this replaces were not DWSIM runs of this plant's C-102 but the sister's: reflux 70 = 1.1 x DWSIM's minimum of 63.6 (reboiler about 7.3 MW, condenser about 7.4 MW by hand scaling, D-013) and the balance's reflux 50 (5.2 / 5.3 MW). Against the RADFRAC design: **model choice** (a shortcut column at 1.1 x its minimum against a stage-by-stage column that needs 1.1 to 1.2 x the minimum of the less favourable basis, the reflux 100 against Aspen's DSTWU minimum of 70.55 being 1.4 x) and **property data** (DWSIM's flat volatility, n-butyraldehyde-1 D-013, puts its minimum 10 % below Aspen's). The more demanding result is taken for sizing and balance, as ADR 0113 requires, and it is Aspen's (+40 % reboiler, +40 % condenser on the 7.3 / 7.4 MW of D-013; +97 % / +95 % on the balance's 5.2 / 5.3 MW).
+- **Limits (ASSUMED or open).** The feed state follows the flowsheet (373.4 K liquid at 5080 kPa(a), let down to the feed stage, where the column flashes it); the decanter, the water's azeotrope with the aldehydes (no water-isobutanal pair in the databank) and the 3.9 mol% water are not in the rigorous column; the water's and the vent's duties are the balance's. The stage count (94, within SRC-1's 100 theoretical plates) is the sister's seed, not optimised for this feed. A COM run and a DWSIM column are not available for it. The column was not re-sized for the larger duties (C-102's dimensions are not set at this stage).
 
 ## Core features used and limits
 

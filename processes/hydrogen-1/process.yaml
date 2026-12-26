@@ -36,7 +36,7 @@ facets:
   unit_operations: [reaction, adsorption, heat-exchange, flash, compression]
   region: generic
 # Honest claim: concept is the lowest level of the manifest; see validation.notes and
-# DESIGN.md D-011 for what cheme maturity reports.
+# DESIGN.md D-020 for what cheme maturity reports.
 maturity: concept
 validation:
   status: unreviewed
@@ -53,9 +53,11 @@ validation:
     excluded from the simulation and keep the concept balance's values, so they are not
     re-closed: the trim fuel closes the radiant balance at 102.0 MW, 270 kW short of the
     simulated reformer duty, and the export steam is not re-derived from the simulated waste
-    heat boiler duty. The natural gas composition, capacity, PSA recovery and all conditions are
-    ASSUMED, not sourced, so cheme maturity reaches no level yet (sourced boundary and
-    sourced model basis fail; the concept claim is the manifest's lowest level). Not reviewed. A preliminary gate-to-gate LCI (lca/) is written with
+    heat boiler duty. cheme maturity reports balanced since 2026-12-24 (DESIGN.md D-020): the
+    boundary feeds are given as the design specification of this study, the furnace conversions
+    and the blowdown rest on US government sources. The natural gas composition, capacity and all
+    conditions are still ASSUMED choices of this study, and the PSA recovery (0.88) has no source
+    (a NETL reference plant designs for 0.85). Not reviewed. A preliminary gate-to-gate LCI (lca/) is written with
     its backgrounds unmapped (gaps). The chemicals registry entries used here are listed in
     DESIGN.md D-014 where they are missing.
 chemistry:
@@ -81,6 +83,10 @@ lca: {source: auto}
 references:
   - {title: "Ullmann's Encyclopedia of Industrial Chemistry: Hydrogen, 2. Production (route survey)", doi: 10.1002/14356007.o13_o03}
   - {title: "Twigg, M. V. (ed.) (1989) Catalyst Handbook, 2nd ed., Manson (reforming and shift catalyst windows, via the cheme reaction library)"}
+  - {title: "NETL (2022) Comparison of Commercial, State-of-the-Art, Fossil-Based Hydrogen Production Technologies, DOE/NETL-2022/3241 (natural gas, air, furnace burnout, comparison; DESIGN.md D-020)", url: "https://www.netl.doe.gov/projects/files/ComparisonofCommercialStateofArtFossilBasedHydrogenProductionTechnologies_041222.pdf"}
+  - {title: "US EPA, AP-42, section 1.4 Natural Gas Combustion (furnace conversions; DESIGN.md D-020)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf"}
+  - {title: "US DOE, Steam Tip Sheet 23, Install an Automatic Blowdown-Control System (boiler blowdown; DESIGN.md D-020)", url: "https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/steam23_control_system.pdf"}
+  - {title: "NETL (2019) Quality Guidelines for Energy System Studies: Process Modeling Design Parameters, NETL-PUB-22478 (boiler blowdown; DESIGN.md D-020)", url: "https://netl.doe.gov/projects/files/QualityGuidelinesforEnergySystemStudiesProcessModelingDesignParameters_062819.pdf"}
 maintainers:
   - {name: Artur Schweidtmann}
 repository:

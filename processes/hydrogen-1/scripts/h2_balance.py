@@ -375,6 +375,17 @@ def main():
     print(f"NG LHV in {lhv_ng / 3.6e6:.2f} MW ({lhv_ng / m_h2 / 1000:.1f} MJ/kg product); H2 LHV out {lhv(export) / 3.6e6:.2f} MW;"
           f" tail gas LHV {lhv(s['tail']) / 3.6e6:.2f} MW; trim LHV {lhv(s['trim']) / 3.6e6:.2f} MW; export steam {w['m_ex'] / m_h2:.2f} kg/kg")
     print(f"ln(Q/K) check reformer approach {APPROACH_REF}, HTS approach {APPROACH_HTS}; steam/dry-gas, CH4 slip dry {s['ref']['CH4'] / (sum(s['ref'].values()) - s['ref']['H2O']):.4f}")
+    # D-020: the complete combustion of H-301 against the equilibrium of the flue gas: the fraction
+    # of each fuel still unburnt at the bridgewall if its combustion went only to equilibrium
+    flue, tot = s["flue"], sum(s["flue"].values())
+    p_o2 = flue["O2"] / tot * 101.0 / P_STD
+    left = {}
+    for c, st in {"H2": {"H2": -1, "O2": -0.5, "H2O": 1}, "CO": {"CO": -1, "O2": -0.5, "CO2": 1}}.items():
+        left[c] = math.exp(-lnK(st, T_BW)) / math.sqrt(p_o2)  # p(fuel) / p(its product)
+    p_h2o, p_co2 = (flue[c] / tot * 101.0 / P_STD for c in ("H2O", "CO2"))
+    left["CH4"] = math.exp(-lnK({"CH4": -1, "O2": -2, "CO2": 1, "H2O": 2}, T_BW)) * p_h2o**2 / p_o2**2
+    print(f"H-301 flue gas at {T_BW:.0f} K, O2 {flue['O2'] / tot:.4f}: equilibrium ratios H2/H2O {left['H2']:.1e},"
+          f" CO/CO2 {left['CO']:.1e}, CH4/CO2 {left['CH4']:.1e} (complete combustion, D-020)")
 
     # the values process/flowsheet.yaml cites from this script (balance-output contract)
     out = {}

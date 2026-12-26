@@ -1,0 +1,75 @@
+# Process Atlas manifest. Schema: schemas/process.schema.json. An engineering project at the
+# concept stage: process/flowsheet.yaml (solved by cheme process propagate) and the Atlas LCI dataset
+# lca/datasets/anaerobic-pretreatment-uasb-per-m3.yaml, written from it by scripts/write_dataset.py
+# (DESIGN.md L-2: a treatment service's reference flow is a feed, as utility-wwtp). The product
+# is `high-cod-wastewater`, not utility-wwtp's `wastewater`, so no consumer's link changes (D-010).
+schema: cheme-as-code/process/v1
+id: anaerobic-wastewater-pretreatment-1
+title: High-rate anaerobic pretreatment of concentrated industrial wastewater in UASB reactors with a biogas boiler (3000 m3/d)
+summary: >-
+  Brewery-type wastewater (COD 5.34 kg/m3) is equalised, neutralised, heated to 35 C and treated in
+  UASB reactors to 79 % COD removal. The biogas is desulfurised and heats the plant, the surplus
+  is flared; the effluent needs aerobic polishing. Concept stage, one measured influent, an upper
+  methane yield from a closed COD balance, methane leakage and dissolved methane counted.
+description: |
+  A treatment service for 125 m3/h of concentrated, mainly soluble organic wastewater, on the mean
+  influent measured at one brewery and the COD removal of its full-scale UASB reactor. Core has no
+  anaerobic digestion model: lumped model components with a stated COD, conversions fitted to the
+  removal, and Henry's law with the carbonate equilibrium for the biogas (scripts/balance.py). COD,
+  carbon, nitrogen, sulfur and water close. Two reactors of 750 m3 run at 10.7 kg COD/(m3 d) and
+  12 h. The biogas boiler covers the plant's heat, nothing is exported and no credit is taken.
+  Caustic soda is an upper estimate for a poorly buffered influent. Contact process, anaerobic
+  filter, fluidised bed, EGSB, IC and membrane reactors are variants that are not designed.
+families: [wastewater-treatment]
+keywords: [anaerobic, UASB, granular sludge, industrial wastewater, brewery, COD, biogas, methane, dissolved methane, desulfurisation, flare, pretreatment]
+facets:
+  feedstock_basis: [biogenic, water]
+  unit_operations: [reaction, sedimentation, heat-exchange, adsorption, combustion]
+  region: generic
+# concept: the reactions are fitted to one plant's COD removal, not kinetics (DESIGN.md L-1)
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept flowsheet with closed mass, element and COD balances (cheme validate, cheme process
+    propagate --check, scripts/balance.py). Influent means and COD removal are measured at one
+    brewery; the pH set point, sulfate, preacidification, dissolved methane, reagent use and power
+    are ASSUMED. The methane yield is what the COD balance leaves, about twice the one full-scale
+    brewery measurement read (DESIGN.md D-004). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: high-cod-wastewater, role: feedstock, note: "the producing plant's wastewater, free (feed:water, feed:organics, feed:particulates, feed:protein, feed:ammonia, feed:phosphorus, feed:alkalinity, feed:sulfate: its constituents)"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:sodium-hydroxide", note: "0.71 kg/m3 as pure NaOH at the lowest measured alkalinity, dosed at 50 wt% (feed:caustic-water: its water)"}
+    - {chemical: urea, role: reactant, inventory_key: "feed:urea", note: "nitrogen for the biomass, 18 g/m3"}
+    - {chemical: air, role: feedstock, note: "combustion air of the boiler and the flare, free (feed:O2: the oxygen taken)"}
+  outputs:
+    - {chemical: high-cod-wastewater, role: main-product, inventory_key: "product:high-cod-wastewater", note: "the pretreatment service, per kg (1 m3 = 1000 kg)"}
+    - {chemical: wastewater, role: waste, inventory_key: "output:effluent", note: "pretreated effluent, COD 1.12 kg/m3, to aerobic polishing"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4-leakage", note: "biogenic; 5 % of the biogas (IPCC 2006 default)"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4-dissolved", note: "biogenic; 1.5 times the Henry equilibrium, ASSUMED, all counted as released"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4-flare", note: "biogenic; 2 % slip"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4-boiler", note: "biogenic; 1 % slip, ASSUMED"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "biogenic"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2-urea", note: "fossil, the urea's carbon"}
+    - {chemical: hydrogen-sulfide, role: emission, inventory_key: "emission:H2S", note: "in the leaked raw biogas"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2"}
+    - {chemical: nitrous-oxide, role: emission, inventory_key: "emission:N2O"}
+    - {chemical: carbon-monoxide, role: emission, inventory_key: "emission:CO"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "0.17 kWh per m3, ASSUMED heads and efficiencies"}
+basis:
+  capacity: "3000 m3/d of wastewater, 16 t COD/d (ASSUMED flow); the LCI is per m3 (1000 kg)"
+  operating_hours_per_year: 8760
+  location: generic (not chosen)
+references:
+  - {title: "Enitan, A. M. et al. (2015) Characterization of Brewery Wastewater Composition. Int. J. Environ. Ecol. Eng. 9(9)", url: "https://zenodo.org/records/1108358"}
+  - {title: "Brinkmann, T. et al. (2016) Best Available Techniques (BAT) Reference Document for Common Waste Water and Waste Gas Treatment/Management Systems in the Chemical Sector, EUR 28112 EN", doi: 10.2791/37535}
+  - {title: "van Lier, J. B. (2012) Anaerobic treatment: introduction and UASB design basis, lecture CT4485, TU Delft OpenCourseWare", url: "https://ocw.tudelft.nl/wp-content/uploads/8._Anaerobic_Treatment_Intro_UASB_design_base.pdf"}
+  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 5 ch. 4 Biological Treatment of Solid Waste and Vol. 2 ch. 2 Stationary Combustion", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/"}
+  - {title: "Joshi, A. (2019) Performance Evaluation of Up-flow Anaerobic Sludge Blanket Reactor and Aerobic Digestor of Raj Brewery, Bhairahawa, Nepal. Thesis, Pulchowk Campus (abstract)", url: "https://elibrary.tucl.edu.np/items/c82525e8-4439-4a22-8340-3461efb0fdf3"}
+  - {title: "Sander, R. (2015) Compilation of Henry's law constants (version 4.0) for water as solvent. Atmos. Chem. Phys. 15, 4399-4981", doi: 10.5194/acp-15-4399-2015}
+  - {title: "US EPA, AP-42 sections 1.4 Natural Gas Combustion and 13.5 Industrial Flares", url: "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors-stationary-sources"}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/anaerobic-wastewater-pretreatment-1, access: public}
+publication: {status: public, license: CC-BY-4.0}
