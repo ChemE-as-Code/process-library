@@ -1,0 +1,39 @@
+# Components and templates of polyvinyl-alcohol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol (IUPAC 2021 abridged atomic weights applied to the
+# formula), normal boiling points in K at 101.325 kPa, heat capacities in kJ/(kmol K).
+#
+# Property sources (DESIGN.md SRC-10):
+# - normal boiling points and heats of vaporization at them: `chemicals` 1.5.2 and `thermo` 0.6.1
+#   (methods DIPPR_PERRY_8E, HEOS_FIT for methanol and water); liquid heat capacities near 330 K:
+#   thermo 0.6.1 (ZABRANSKY splines, HEOS_FIT, CRCSTD for acetaldehyde): single package values
+#   (library ADR 0037), rounded.
+# - the polymer is two lumps, one per kind of repeat unit (docs/registry.md, Polymers): PVAC the
+#   vinyl acetate units C4H6O2, PVOH the vinyl alcohol units C2H4O. A chain of 98.5 mol% hydrolysis
+#   is 98.5 mol PVOH and 1.5 mol PVAC per 100 units, so the degree of hydrolysis is carried by the
+#   composition and the element balance closes (DESIGN.md D-003). End groups and the initiator's
+#   fragments are not in the balance.
+# - heat capacities of the polymers (1.5 kJ/(kg K)) and of the sodium salts and acetic acid are
+#   ASSUMED (D-009); none decides a duty.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: VAM, name: Vinyl acetate, formula: C4H6O2, cas: 108-05-4, molar_mass: 86.090, normal_boiling_point: 345.75, liquid_heat_capacity: 172.8, heat_of_vaporization: 31565}
+  - {id: MEOH, name: Methanol, formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 88.5, heat_of_vaporization: 35281}
+  - {id: PVAC, name: Poly(vinyl acetate) units (per repeat unit C4H6O2), formula: C4H6O2, cas: 9003-20-7, molar_mass: 86.090, liquid_heat_capacity: 129.1}
+  - {id: PVOH, name: Poly(vinyl alcohol) units (per repeat unit C2H4O), formula: C2H4O, cas: 9002-89-5, molar_mass: 44.053, liquid_heat_capacity: 66.1}
+  - {id: MEOAC, name: Methyl acetate, formula: C3H6O2, cas: 79-20-9, molar_mass: 74.079, normal_boiling_point: 329.85, liquid_heat_capacity: 148.7, heat_of_vaporization: 30471}
+  - {id: NAOME, name: Sodium methoxide, formula: CH3NaO, cas: 124-41-4, molar_mass: 54.024, liquid_heat_capacity: 70.0}
+  - {id: NAOAC, name: Sodium acetate, formula: C2H3NaO2, cas: 127-09-3, molar_mass: 82.034, liquid_heat_capacity: 100.0}
+  - {id: HOAC, name: Acetic acid, formula: C2H4O2, cas: 64-19-7, molar_mass: 60.052, normal_boiling_point: 391.05, liquid_heat_capacity: 125.0}
+  - {id: ACH, name: Acetaldehyde, formula: C2H4O, cas: 75-07-0, molar_mass: 44.053, normal_boiling_point: 293.95, liquid_heat_capacity: 89.0, heat_of_vaporization: 25734}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.4, heat_of_vaporization: 40651}
+templates:
+  - {id: monomer, title: "Monomer and solvent (feeds, recycle, polymer paste)", components: [VAM, MEOH, PVAC, PVOH, MEOAC, NAOME, NAOAC, HOAC, ACH, H2O]}
+  - {id: gel, title: "Methanolysis gel, slurry, cake and dried polymer", components: [PVOH, PVAC, MEOH, MEOAC, NAOME, NAOAC, HOAC, ACH, H2O, VAM]}
+  - {id: solvent, title: "Methanol, methyl acetate and water (recovery)", components: [MEOH, MEOAC, H2O, NAOAC, ACH, VAM, PVAC, PVOH, NAOME, HOAC]}
+# property_method is a placeholder: no property package of core covers this system
+# (`cheme process props --coverage`). scripts/balance.py and scripts/columns_check.py carry their
+# own NRTL model, fitted to cited azeotropes (DESIGN.md D-008).
+property_method:
+  adapter: thermo
+  status: placeholder

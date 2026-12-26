@@ -1,0 +1,137 @@
+# Goal and scope of the butanone-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the plant
+# with its amount per kg of butanone from the design case of process/flowsheet.yaml. This study
+# links no background, so every feed, utility and waste carries `missing:` with the activity it
+# should connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the raffinate's converted n-butenes to
+# butadiene-1's raffinate, the steam as heat, the water to deionised water and the natural gas to
+# the shared entry; the shared lci/mappings.yaml links electricity, cooling water, chilled water
+# and the wastewater through its proxies.
+#
+# Subdivision of the C4 raffinate (D-012), as mtbe-1 and tert-butanol-1 do: the hydration takes
+# only part of the n-butenes; the rest and the butanes go back to the supplier as raffinate-3. The
+# flowsheet books the one raffinate-2 stream as three terminals: the n-butenes converted
+# (feed:BUC), which carry the raffinate's burden per kg, the n-butenes passing (feed:BUU) and the
+# butanes (feed:C4I), which are outside the system like the raffinate-3 (product:RAF3).
+#
+# Two co-products: butanone and the hydrogen-rich gas. They are allocated by energy content
+# (D-012): the library's hierarchy names energy (LHV) for co-produced hydrogen
+# (docs/system-model.md section 2, step 2); lci/mappings.yaml carries the curated rule
+# (physical-energy). Outputs never link to a supply (ADR 0042).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of butanone (99.8 wt%) made from the n-butenes of a
+  C4 raffinate-2 by direct hydration to 2-butanol and gas-phase dehydrogenation with a hydrogen
+  co-product, at the concept stage: which raw materials, utilities, emissions, wastes and
+  co-products the plant exchanges per kg of butanone, as the foreground for a cradle-to-gate study
+  with the library's C4 raffinate and as the producer the library's butanone consumer
+  (hydrazine-1) links.
+functional_unit: {product: MEKP, amount: 1, unit: kg, source: "1 kg of butanone (99.78 wt%, 0.19 wt% 2-butanol, 0.03 wt% water) at the plant gate to storage, stream S44 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Direct hydration of the n-butenes of a C4 raffinate-2 (87 wt% n-butenes) on strongly acidic ion-exchange resin at 150 degC and 70 bar with 52.8 % of the n-butenes converted over the plant, water separation at 100 degC and 30 bar, C4 column at 8 bar and recycle compressor (US 4 476 333); gas-phase dehydrogenation of the crude 2-butanol on copper / silica in tubes of a natural-gas heater, 543 K in, 573 K out, 200 kPa(a) at the outlet, 85 % per pass and 97 % to butanone (ASSUMED); effluent condensed and chilled to 283 K, hydrogen washed with cold 2-butanol and not compressed; dewatering at 400 kPa(a) by the pressure azeotrope, butanone column, 2-butanol recycle column at 500 kPa(a); 90 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [MEKP, H2P]
+  properties:
+    MEKP: {energy: 31447, source: "LHV of stream S44 as a liquid (99.78 wt% butanone, 0.19 wt% 2-butanol, 0.03 wt% water) from the ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2) less the heat of vaporization at 298.15 K (thermo 0.6.1), kJ/kg, printed by scripts/balance.py (D-012)"}
+    H2P: {energy: 93122, source: "LHV of stream S38 (66.5 wt% hydrogen, 18.9 wt% n-butenes, 12.8 wt% 2-butanol, 1.8 wt% butanone, a trace of water) from the ideal-gas formation enthalpies of process/materials.yaml, kJ/kg of the gas, printed by scripts/balance.py (D-012)"}
+  compare: [none, mass]
+  source: >-
+    D-012: energy (LHV) allocation between butanone and the hydrogen-rich gas. The library's
+    hierarchy (docs/system-model.md section 2) names energy content for co-produced hydrogen;
+    lci/mappings.yaml holds the curated rule (physical-energy) for the Atlas build. Butanone
+    carries about 88.8 % of the burdens and the hydrogen-rich gas about 11.2 %; by mass the gas
+    would carry about 4.1 %. The unallocated and the mass-allocated results are kept in the
+    comparison. The gas (stream S38, 0.0424 kg/kg, 150 kPa(a), not compressed) goes to a hydrogen
+    user or fuel header outside the boundary; no credit is given.
+flows:
+  # --- raw materials
+  - key: feed:BUC
+    missing: "linked to processes/butadiene-1 (lca/mappings.yaml): the n-butenes of the raffinate the hydration converts, by mass, per kg of raffinate-1 (that dataset allocates by mass, so every kg of its raffinate carries the same burden); connect to: raffinate-2 from a steam cracker's C4 cut after butadiene and isobutene removal"
+    source: "flowsheet stream S1, the n-butenes converted, 0.816 kg/kg (D-003, D-004, D-012)"
+  - key: feed:BUU
+    free: true
+    source: "flowsheet stream S2: the raffinate's n-butenes that pass the hydration, 0.730 kg/kg; they leave in the raffinate-3 (S18) back to the supplier, outside the system by subdivision (D-012)"
+  - key: feed:C4I
+    free: true
+    source: "flowsheet stream S3: the raffinate's butanes, 0.231 kg/kg; all leave in the raffinate-3 (S18), outside the system by subdivision (D-012)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S5, the water of the hydration, 0.265 kg/kg (D-004)"
+  - key: feed:NG
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass, taken as methane (lca/mappings.yaml); connect to: natural gas, high pressure, at the consumer, market mix of the site region, including extraction, processing, transport and methane leakage"
+    source: "flowsheet stream S60, fuel of the heater H-201, 0.0222 kg/kg (scripts/balance.py, D-007)"
+  - key: feed:AIR
+    free: true
+    source: "combustion air of H-201, flowsheet stream S61 (D-007): ambient air carries no burden"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q9 (feed vaporiser E-201), Q17 (C-201's reboiler), Q19 (C-202's reboiler) and Q24 (C-204's reboiler), 0.881 kWh/kg (D-011)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 (C-101's reboiler) and Q22 (C-203's reboiler), 0.387 kWh/kg (D-011)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P9, 0.123 kWh/kg, 92 % of it the C4 recycle compressor (D-011)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q3, Q5, Q6, Q7, Q14, Q18, Q20, Q21, Q23 and Q25, 1.405 kWh/kg (D-011)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI by the shared chilled-water entry (6 degC level, library ADR 0049); connect to: refrigeration at 279 K (chilled water) from an electric vapour-compression unit (processes/utility-chiller), per kWh of heat removed"
+    source: "flowsheet energy streams Q8 (wash alcohol chiller E-208) and Q15 (effluent chiller E-205), 0.050 kWh/kg (D-011)"
+  - key: product:AMBIENT
+    free: true
+    source: "the heater's casing loss Q13, 1.5 % of the fired heat (D-007): warm air leaves without a burden and is no emission of any category used here"
+  # --- outputs outside the system, wastes and emissions
+  - key: product:RAF3
+    free: true
+    source: "flowsheet stream S18: the raffinate-3 (75.6 wt% n-butenes, 23.9 wt% butanes, 0.45 wt% water, 0.02 wt% 2-butanol) back to the C4 supplier; outside the system as the butanes and passing n-butenes it comes from (D-012). The 2-butanol and water in it are charged to the products through feed:BUC and feed:DMW (conservative)"
+  - key: product:HVY
+    treatment: {kind: waste, route: "burnt as liquid fuel in the site boiler with heat recovery (di-sec-butyl ether, C8 ketones, 2-butanol), D-009"}
+    missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml; cut-off, no credit); connect to: combustion of the heavy ends in a site boiler, per kg, with the CO2 of their carbon"
+    source: "flowsheet stream S51, 0.0291 kg/kg, 36.5 MJ/kg LHV (D-009)"
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the stripped water (0.12 wt% butanone), D-009"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S40, 0.0052 kg/kg (D-013)"
+  - key: product:FLUE
+    emission: true
+    source: "flue gas S62 of the heater H-201 to the stack at 553 K (D-007)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "fossil CO2 of the natural gas burnt in H-201 (S62, 0.0609 kg/kg), D-007"}
+  - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air returned"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned"}
+  - {key: emission:H2O, free: true, source: "water vapour from combustion"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero after complete combustion (template component); an unburnt-fuel emission, not burden-free"}
+emission_exclusions:
+  - {id: combustion-nox-co, method: combustion, reason: "NOx, CO and unburnt hydrocarbons of the heater are not quantified; no emission factor is applied at the concept stage (D-012). A gap, not zero."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of C4, 2-butanol, butanone and hydrogen from flanges, seals and valves are not estimated at the concept stage (D-012)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the butanone tank (blanketed, ASSUMED) and the raffinate spheres' losses are not estimated (D-012)."}
+  - {id: column-vents, method: flare, reason: "The condenser vents of C-202 and C-203 and the reactors' relief go to the site flare header (ASSUMED); no continuous vent to the flare is in the balance (the decanter's vent joins the hydrogen) and the flare is not estimated (D-012)."}
+cutoff:
+  - {id: hydration-resin, title: "Acidic ion-exchange resin of R-101", unit: kg, per_year: 0, reason: "About 100 m3 of resin at the space-time yield of US 4 476 333's example (D-004); its life was not found in an open source, so its replacement, manufacture and disposal are not counted. A gap with no amount, not zero burden", source: "D-004, D-012"}
+  - {id: dehydrogenation-catalyst, title: "Copper / silica catalyst of R-201", unit: kg, per_year: 0, reason: "The catalyst's volume and life are not chosen at the concept stage (O-1); its manufacture, replacement and disposal are not counted. A gap with no amount, not zero burden", source: "D-006, D-012"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a C4 supplier with a hydrogen user, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #736, unreviewed"

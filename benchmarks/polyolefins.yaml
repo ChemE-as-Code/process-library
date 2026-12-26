@@ -1,4 +1,4 @@
-# Benchmarks of polyolefins: high-density polyethylene (KPI ids hdpe-) and polypropylene (pp-).
+# Benchmarks of polyolefins: polyethylene (KPI ids hdpe-, lldpe-, ldpe-) and polypropylene (pp-).
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
@@ -171,6 +171,83 @@ kpis:
         note: "Converted from 180 to 1580 g/t as printed in Table 3.13. The source's VOC includes all hydrocarbons and other organics, fugitives included; the BAT-associated level for new installations is 200 to 500 g/t (Table 13.5)."
         conditions: {technology: "LLDPE plants (8 reporting)", region: EU, year: 1999}
         source: *bref-pol-lldpe
+  ldpe-specific-monomer:
+    title: Monomer (ethylene) consumption per t of LDPE
+    unit: kg/t
+    references:
+      - id: bref-pol-ldpe-monomer
+        range: [1005, 1044]
+        basis: unallocated
+        note: From the average of the top 50 % of plants to the average of the 4th quartile, not single-plant extremes; the European average is 1018 kg/t.
+        conditions: {technology: "LDPE plants, tubular and autoclave reactors (27 reporting, average age 25 years, average capacity 166 kt/a)", region: EU, year: 1999}
+        source: &bref-pol-ldpe
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 3.3.1, Table 3.9, p. 62
+          kind: bref
+          accessed: "2026-12-24"
+      - id: bref-pol-ldpe-monomer-bat
+        range: [1006, 1006]
+        basis: unallocated
+        note: The BAT-associated level, one value recorded as a zero-width range and not widened.
+        conditions: {technology: LDPE, region: EU}
+        source: &bref-pol-ldpe-bat
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 13.2, Table 13.2, p. 259
+          kind: bref
+          accessed: "2026-12-24"
+  ldpe-specific-electricity:
+    title: Electricity per t of LDPE
+    unit: kWh/t
+    references:
+      - id: bref-pol-ldpe-electricity-tube-bat
+        range: [800, 900]
+        basis: unallocated
+        note: >-
+          The BAT-associated direct energy of tubular plants, 2.88 to 3.24 GJ/t of imported energy,
+          converted. That it is all electricity is our reading: the same table's primary energy, 7.2 to
+          8.1 GJ/t, is 2.5 times it, the source's factor for electricity alone (40 %; steam has 90 %).
+          It excludes a possible credit of 0 to 0.72 GJ/t for exported LP steam.
+        conditions: {technology: "LDPE, tubular reactor, BAT-associated level", region: EU}
+        source: *bref-pol-ldpe-bat
+      - id: acc-2020-ldpe-electricity
+        range: [947, 947]
+        basis: unallocated
+        note: One value, 679 kWh from the grid and 268 kWh from cogeneration per 1000 kg, recorded as a zero-width range and not widened.
+        conditions: {technology: "LDPE units, about half tubular and half autoclave (6 units of four producers)", region: "United States and Canada", year: 2015}
+        source:
+          citation: "Franklin Associates for the American Chemistry Council (2020) Cradle-to-Gate Life Cycle Analysis of Low-Density Polyethylene (LDPE) Resin, April 2020"
+          url: https://www.americanchemistry.com/content/download/8060/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Low-Density-Polyethylene-LDPE-Resin.pdf
+          locator: Table 12, p. 37
+          kind: other
+          accessed: "2026-12-24"
+  ldpe-direct-energy:
+    title: Direct energy (electricity and purchased heat) per t of LDPE
+    unit: kWh/t
+    references:
+      - id: bref-pol-ldpe-direct-energy
+        range: [720, 1650]
+        basis: unallocated
+        note: From the average of the top 50 % of plants to the average of the 4th quartile; the European average is 1075 kWh/t. Energy as delivered.
+        conditions: {technology: "LDPE plants, tubular and autoclave reactors (27 reporting, average age 25 years, average capacity 166 kt/a)", region: EU, year: 1999}
+        source: *bref-pol-ldpe
+  ldpe-voc-air:
+    title: Hydrocarbons to air (VOC, point sources and fugitives) per t of LDPE
+    unit: kg/t
+    references:
+      - id: bref-pol-ldpe-voc-bat-new
+        range: [0.7, 1.1]
+        basis: unallocated
+        note: "BAT-associated level for new installations, converted from 700 to 1100 g/t; 1100 to 2100 g/t for existing ones. The source's VOC includes fugitive emissions."
+        conditions: {technology: "LDPE, new installations", region: EU}
+        source: *bref-pol-ldpe-bat
+      - id: bref-pol-ldpe-voc
+        range: [1.27, 4.53]
+        basis: unallocated
+        note: Converted from 1270 to 4530 g/t, the top-half average to the average of the 4th quartile; the European average is 2400 g/t.
+        conditions: {technology: "LDPE plants, tubular and autoclave reactors (27 reporting, average age 25 years, average capacity 166 kt/a)", region: EU, year: 1999}
+        source: *bref-pol-ldpe
   pp-specific-propylene:
     title: Propylene consumption per t of polypropylene
     unit: kg/t
@@ -365,6 +442,18 @@ datasets:
         expression: (emission:C2H4 + emission:C2H6 + emission:C6H12 + emission:IC5) / product:PE
         per: product:PE
         reference: bref-pol-lldpe-voc
+  - process: ldpe-1
+    dataset: low-density-polyethylene-by-high-pressure-radical-polymerisation-in-a-tubular-reactor-300-kt-a
+    conditions: {technology: "tubular reactor at 250 MPa with four peroxide injections, 31 % of the ethylene per pass, propionaldehyde as the chain-transfer agent, primary, hyper and booster compressors, high- and low-pressure separators, LP steam from the recycle gas, purge to the flare, hot-melt extruder; 300 kt/a", basis: "concept flowsheet (core propagate; a balance script on the reference equation of state of ethylene for the compressors and the reactor heat balance), ASSUMED conversions, splits and efficiencies (ldpe-1 DESIGN.md D-003 to D-008)", region: generic, year: 2026}
+    kpis:
+      ldpe-specific-monomer: {expression: feed:ETH / product:PE, per: product:PE, reference: bref-pol-ldpe-monomer}
+      ldpe-specific-electricity:
+        expression: feed:POWER / product:PE
+        per: product:PE
+        reference: bref-pol-ldpe-electricity-tube-bat
+        out_of_range_reason: "742 kWh/t, 7 % below the lower end: the flowsheet counts the process drives (compression 641 kWh/t from the equation of state with ASSUMED efficiencies, extrusion 68, silos 20, jacket water pumps 14); the site utilities' own power, chilled water, the hyper compressor's ring leakage, start-ups and grade changes are left out (ldpe-1 DESIGN.md D-008)."
+      ldpe-direct-energy: {expression: feed:POWER / product:PE, per: product:PE, reference: bref-pol-ldpe-direct-energy}
+      ldpe-voc-air: {expression: (emission:C2H4 + emission:C2H6 + emission:PA) / product:PE, per: product:PE, reference: bref-pol-ldpe-voc-bat-new}
   - process: polypropylene-1
     dataset: polypropylene-homopolymer-by-bulk-polymerisation-of-propylene-in-loop-reactors-400-kt-a
     conditions: {technology: "bulk polymerisation in liquid propylene in two loop reactors (Spheripol type), homopolymer only, flash degassing with recycle and propane purge, steamer, nitrogen dryer, extruder; 400 kt/a", basis: "concept balance solved by core; ASSUMED conversions, recoveries and drives inside open ranges (processes/polypropylene-1/DESIGN.md D-005 to D-009)", region: generic, year: 2026}

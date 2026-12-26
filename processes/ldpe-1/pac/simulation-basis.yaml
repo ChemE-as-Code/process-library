@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:2e55755854219422a980f2a82bdd323b17ca723837f0f43776a3753b9f3b8b4b
+# cheme-derived-from: process/flowsheet.yaml sha256:3cf2699b595ba0dff9800b2f33a18f23d48ee6b934b79d96da08c2d7517e820c
+# cheme-derived-from: process/materials.yaml sha256:73e67c3ab3c036fa53a5721d8ad698d80bfc1bd7096c0c556dac729d8b4a92c0
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run (DESIGN.md D-008): DWSIM's cubic equations are not suited to ethylene at 27 to 250 MPa,
+# where this plant's compression power and reactor heat balance lie, and no package of that route
+# carries the polymer. scripts/balance.py calculates those duties on the reference equation of
+# state of ethylene (Smukala et al. 2000). This file only records the energy mode of one step
+# (D-007): the flare R401 burns the purge in the open, so it has no energy stream; its flue gas
+# temperature is the adiabatic flame temperature of scripts/balance.py.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 300 kt/a of LDPE pellets in 8000 h (D-002)'
+    default: true
+
+specs:
+  R401: {}

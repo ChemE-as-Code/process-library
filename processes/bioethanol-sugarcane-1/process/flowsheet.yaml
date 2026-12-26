@@ -1,0 +1,1011 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Anhydrous fuel ethanol from sugarcane juice in an autonomous distillery (DESIGN.md D-001). Where
+# the values come from:
+# - the cane S1 is given (500 t/h, SRC-2), its composition ASSUMED inside sourced ranges (D-004);
+# - the reactor outlets are calculated by cheme from the conversions of process/reactions.yaml, the
+#   separators' outlets from their `recovery:` (ASSUMED shares, each chosen for a sourced composition);
+# - the imbibition's make-up water and the yeast's dilution water are solved by design specifications;
+# - three recycles (evaporator condensate to the mills, yeast cream, sieve regenerate) are converged
+#   by cheme at their tears;
+# - the lime, the acid, the air and the duties are supplied by scripts/balance.py (balance-output
+#   contract), which also solves the same balance on its own as a check (D-012).
+# Steam and power are made and used inside the plant: no utility is bought but the cooling. All flows
+# are averages over the harvest's 4000 h/a.
+schema: cheme/process/v1
+kind: flowsheet
+title: Anhydrous ethanol from sugarcane juice, autonomous distillery (500 t/h of cane, 132 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 500 t/h of clean cane during the harvest, all bagasse burnt, the surplus as electricity (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+tears:
+  - stream: S2
+    initial: {flow: 135900, unit: kg/h, basis: mass_fraction, composition: {H2O: 1.0}}
+  - stream: S22
+    initial: {flow: 75000, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.742, HEX: 0.0033, NSO: 0.0121, SALT: 0.0048, YST: 0.161, ETOH: 0.0683, GLY: 0.0062, HAC: 0.0022, H2SO4: 0.0001}}
+  - stream: S32
+    initial: {flow: 10200, unit: kg/h, basis: mass_fraction, composition: {ETOH: 0.727, H2O: 0.273}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-6}}
+
+specs:
+  - id: imbibition
+    vary: {stream: S3, initial: 14000}
+    target: {stream: S4, quantity: ratio, per: {stream: S1}, basis: mass, value: 0.30}
+    provenance: given
+    source: "SRC-7 Table 9: imbibition water 30 % on cane (D-005)"
+  - id: yeast-dilution
+    vary: {stream: S24, initial: 75000}
+    target: {stream: S24, quantity: ratio, per: {stream: S22}, basis: mass, value: 1.0}
+    provenance: given
+    source: "SRC-4: the yeast cream diluted 1:1 with water; taken by mass (ASSUMED) (D-008)"
+
+feeds:
+  - {id: CANE, title: Clean chopped sugarcane, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LIME, title: Lime (as CaO), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACID, title: Sulfuric acid (as H2SO4), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WATER, title: "Process water (imbibition make-up, yeast dilution, CO2 scrubber, boiler make-up)", category: raw_material, ports: [{id: mill, direction: out}, {id: boiler, direction: out}, {id: yeast, direction: out}, {id: scrub, direction: out}]}
+  - {id: AIR, title: Combustion air of the bagasse boiler, category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: ETOH, title: Anhydrous ethanol to storage (undenatured), category: product, ports: [{id: in, direction: in}]}
+  - {id: VIN, title: Vinasse to the cane fields (fertirrigation), category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: CAKE, title: Filter cake to the cane fields, category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: BASH, title: Boiler ash to the cane fields, category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Scrubbed fermentation CO2 to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Bagasse boiler stack, category: emission, ports: [{id: in, direction: in}]}
+  - {id: LOSS, title: Steam lost from the steam cycle to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - id: EEXP
+    title: Surplus electricity to the grid (generation less the plant's own use)
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: in, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-011"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-011"}
+      min_approach: {value: 5, provenance: assumed, source: D-011}
+    ports: [{id: must, direction: in, kind: energy}, {id: vap, direction: in, kind: energy}, {id: ferm, direction: in, kind: energy}, {id: inv, direction: in, kind: energy}, {id: cols, direction: in, kind: energy}, {id: prod, direction: in, kind: energy}, {id: turb, direction: in, kind: energy}]
+
+blocks:
+  - id: MIL
+    title: "Cane preparation and milling"
+    class: SeparatingMechanically
+    ports:
+      - {id: cane, direction: in}
+      - {id: cond, direction: in}
+      - {id: water, direction: in}
+      - {id: bagasse, direction: out}
+      - {id: juice, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: JUI
+    title: "Juice treatment, concentration and sterilisation"
+    class: ProcessStep
+    ports:
+      - {id: juice, direction: in}
+      - {id: lime, direction: in}
+      - {id: cake, direction: out}
+      - {id: cond, direction: out}
+      - {id: must, direction: out}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: power1, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: FER
+    title: "Fermentation with yeast recycle, CO2 scrubbing"
+    class: ReactingChemicals
+    ports:
+      - {id: must, direction: in}
+      - {id: acid, direction: in}
+      - {id: water, direction: in}
+      - {id: water2, direction: in}
+      - {id: vent, direction: out}
+      - {id: scrub, direction: out}
+      - {id: wine, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: DIS
+    title: "Distillation and molecular-sieve dehydration"
+    class: Distilling
+    ports:
+      - {id: wine, direction: in}
+      - {id: scrub, direction: in}
+      - {id: product, direction: out}
+      - {id: vinasse, direction: out}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: steam3, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: CHP
+    title: "Bagasse boiler, steam turbine and generator"
+    class: ProcessStep
+    ports:
+      - {id: bagasse, direction: in}
+      - {id: air, direction: in}
+      - {id: makeup, direction: in}
+      - {id: gas, direction: out}
+      - {id: loss, direction: out}
+      - {id: ash, direction: out}
+      - {id: evap, direction: out, kind: energy}
+      - {id: ster, direction: out, kind: energy}
+      - {id: cola, direction: out, kind: energy}
+      - {id: colb, direction: out, kind: energy}
+      - {id: dehy, direction: out, kind: energy}
+      - {id: pmill, direction: out, kind: energy}
+      - {id: pjuice, direction: out, kind: energy}
+      - {id: pferm, direction: out, kind: energy}
+      - {id: pdist, direction: out, kind: energy}
+      - {id: export, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  - id: M101
+    block: MIL
+    title: "Imbibition water tank"
+    class: Mixing
+    ports:
+      - {id: cond, direction: in, delegates: cond}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: Z101
+    block: MIL
+    title: "Cane preparation and mill tandem (six mills, imbibition 30 % on cane)"
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        bagasse: {SUC: 0.04, HEX: 0.04, NSO: 0.04, SALT: 0.04, FIB: 0.98, ASH: 0.98, H2O: 0.138894}
+      provenance: assumed
+      source: "96 % of the sugars to the juice (SRC-4: 95 to 97 %; SRC-7: 96 %), the other solutes alike (ASSUMED), 2 % of the fibre as fines in the juice (ASSUMED), the water's share for bagasse of 50 wt% moisture (SRC-3, SRC-7) (D-005)"
+    links: [{target: equipment, ref: Z-101}]
+    ports:
+      - {id: cane, direction: in, delegates: cane}
+      - {id: water, direction: in}
+      - {id: bagasse, direction: out, delegates: bagasse}
+      - {id: juice, direction: out, delegates: juice}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M201
+    block: JUI
+    title: "Liming tank"
+    class: Mixing
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: juice, direction: in, delegates: juice}
+      - {id: lime, direction: in, delegates: lime}
+      - {id: out, direction: out}
+  - id: T201
+    block: JUI
+    title: "Juice heater, clarifier and mud filter"
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        cake: {FIB: 1.0, ASH: 1.0, CAO: 1.0, NSO: 0.2, SALT: 0.05, SUC: 0.01, HEX: 0.01, H2O: 0.0322}
+      provenance: assumed
+      source: "all insolubles and the lime to the cake, a fifth of the organic non-sugars precipitated and 1 % of the sugars lost (ASSUMED), the water's share for 75 wt% moisture (SRC-7: 70 %); the cake is then inside SRC-2's 30 to 40 kg/t of cane (D-006)"
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: clear, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: E201
+    block: JUI
+    title: "Juice evaporator with vapour condenser"
+    class: Evaporating
+    recovery:
+      outlets:
+        cond: {H2O: 0.324}
+      provenance: assumed
+      source: "the water's share for a must of 19 wt% sugars (SRC-1: 19 wt%; SRC-4: 18 to 22 %) (D-007)"
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: must, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam1}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: E202
+    block: JUI
+    title: "Must steriliser and cooler (130 C, then 32 C)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: must}
+      - {id: steam, direction: in, kind: energy, delegates: steam2}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: T301
+    block: FER
+    title: "Yeast treatment (dilution 1:1, sulfuric acid to pH 2 to 2.5, 1 to 2 h)"
+    class: Mixing
+    links: [{target: equipment, ref: T-301}]
+    ports:
+      - {id: cream, direction: in}
+      - {id: water, direction: in, delegates: water}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: out, direction: out}
+  - id: M301
+    block: FER
+    title: "Fermentor filling (fed-batch)"
+    class: Mixing
+    ports:
+      - {id: must, direction: in, delegates: must}
+      - {id: yeast, direction: in}
+      - {id: out, direction: out}
+  - id: R301
+    block: FER
+    title: "Fed-batch fermentors: sucrose inversion"
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [INV]
+    energy_port: cw
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: R302
+    block: FER
+    title: "Fed-batch fermentors: fermentation (32 to 35 C, 6 to 10 h)"
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [FERM, GLYC, GROW]
+    energy_port: cw
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V301
+    block: FER
+    title: "Off-gas collection of the closed fermentors"
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {CO2B: 1.0, ETOH: 0.0205, H2O: 0.00185}
+      provenance: assumed
+      source: "all the CO2; the gas saturated with the wine's ethanol and water vapour at 306 K (scripts/balance.py, NRTL), ASSUMED (D-009)"
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: wine, direction: out}
+  - id: A301
+    block: FER
+    title: "CO2 scrubber (ethanol recovered to the wine)"
+    class: Absorbing
+    recovery:
+      outlets:
+        vent: {CO2B: 1.0, ETOH: 0.01, H2O: 0.030}
+      provenance: assumed
+      source: "99 % of the ethanol recovered, as bioethanol-1 (its SRC-2); the vent saturated with water at 305 K (scripts/balance.py), ASSUMED (D-009)"
+    links: [{target: equipment, ref: A-301}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in, delegates: water2}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: scrub}
+  - id: S301
+    block: FER
+    title: "Yeast centrifuges"
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        cream: {YST: 0.925, H2O: 0.136, SUC: 0.136, HEX: 0.136, NSO: 0.136, SALT: 0.136, ETOH: 0.136, GLY: 0.136, HAC: 0.136, H2SO4: 0.136}
+      provenance: assumed
+      source: "92.5 % of the yeast returned (SRC-4: 90 to 95 %); the liquid's share for a cream of 16 wt% dry yeast, 64 % as wet cells (SRC-4: 60 to 70 %; cells of 25 wt% dry matter ASSUMED) (D-008)"
+    links: [{target: equipment, ref: S-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cream, direction: out}
+      - {id: wine, direction: out, delegates: wine}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M401
+    block: DIS
+    title: "Wine and scrubber liquor"
+    class: Mixing
+    ports:
+      - {id: wine, direction: in, delegates: wine}
+      - {id: scrub, direction: in, delegates: scrub}
+      - {id: out, direction: out}
+  - id: C401
+    block: DIS
+    title: "Beer column (stripper)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ETOH: 0.995, H2O: 0.1305}
+      provenance: assumed
+      source: "99.5 % of the ethanol recovered (SRC-1: 99.5 % in each column); the water's share for a vapour of 40 wt% ethanol, below the equilibrium of the feed (scripts/balance.py) (D-010)"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: btm, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam1}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: C402
+    block: DIS
+    title: "Rectifier (hydrous ethanol of 93 wt%)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ETOH: 0.995, H2O: 0.057}
+      provenance: assumed
+      source: "99.5 % of the ethanol recovered (SRC-1); the water's share for hydrous ethanol of 93 wt% (SRC-2: 92.6 to 93.8 %) (D-010)"
+    links: [{target: equipment, ref: C-402}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: regen, direction: in}
+      - {id: top, direction: out}
+      - {id: btm, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam2}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: D401
+    block: DIS
+    title: "Molecular sieves (vapour phase, two beds)"
+    class: Adsorbing
+    recovery:
+      outlets:
+        prod: {ETOH: 0.816, H2O: 0.05}
+      provenance: assumed
+      source: "95 % of the water adsorbed and a regenerate of about 72 wt% ethanol, as bioethanol-1 (its SRC-2) (D-010)"
+    links: [{target: equipment, ref: D-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out}
+      - {id: regen, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam3}
+  - id: E402
+    block: DIS
+    title: "Product condenser and cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: product}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M402
+    block: DIS
+    title: "Vinasse tank (beer column bottoms and phlegmasse)"
+    class: Mixing
+    links: [{target: equipment, ref: T-402}]
+    ports:
+      - {id: vin, direction: in}
+      - {id: phl, direction: in}
+      - {id: out, direction: out, delegates: vinasse}
+  - id: R601
+    block: CHP
+    title: "Bagasse furnace"
+    class: ReactingChemicals
+    reactor: conversion
+    reactions: [CFIB, CNSO, CSUC, CHEX, NOX]
+    energy_port: heat
+    links: [{target: equipment, ref: B-601}]
+    ports:
+      - {id: bagasse, direction: in, delegates: bagasse}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E601
+    block: CHP
+    title: "Steam generator (65 bar(a), 500 C)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: B-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: steam, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+  - id: S601
+    block: CHP
+    title: "Wet flue gas scrubber and ash collection"
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        ash: {ASH: 0.963257, SALT: 1.0}
+      provenance: assumed
+      source: "the dust left in the gas is AP-42's 0.7 kg per t of wet bagasse after a wet scrubber (SRC-5), counted as ash; the salts all in the ash (ASSUMED) (D-011)"
+    links: [{target: equipment, ref: S-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: ash, direction: out, delegates: ash}
+  - id: U601
+    block: CHP
+    title: "Extraction-condensing steam turbine, generator and steam headers"
+    class: ProcessStep
+    links: [{target: equipment, ref: TG-601}]
+    ports:
+      - {id: makeup, direction: in, delegates: makeup}
+      - {id: loss, direction: out, delegates: loss}
+      - {id: live, direction: in, kind: energy}
+      - {id: evap, direction: out, kind: energy, delegates: evap}
+      - {id: ster, direction: out, kind: energy, delegates: ster}
+      - {id: cola, direction: out, kind: energy, delegates: cola}
+      - {id: colb, direction: out, kind: energy, delegates: colb}
+      - {id: dehy, direction: out, kind: energy, delegates: dehy}
+      - {id: pmill, direction: out, kind: energy, delegates: pmill}
+      - {id: pjuice, direction: out, kind: energy, delegates: pjuice}
+      - {id: pferm, direction: out, kind: energy, delegates: pferm}
+      - {id: pdist, direction: out, kind: energy, delegates: pdist}
+      - {id: pboil, direction: out, kind: energy}
+      - {id: export, direction: out, kind: energy, delegates: export}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+  - id: S1
+    title: "Clean cane (chopped stalks)"
+    from: CANE.out
+    to: Z101.cane
+    template: cane
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "ambient, D-002"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 500000.0, basis: mass, provenance: given, source: "SRC-2 section 5.2.1: 500 t of cane an hour, 4000 h per harvest (D-002)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.70, SUC: 0.1305, HEX: 0.0145, FIB: 0.1296, ASH: 0.0054, NSO: 0.015, SALT: 0.005}, provenance: assumed, source: "D-004: total sugars 14.5 % and moisture 70 %, the middles of the ranges of SRC-4 (12 to 17 %, 68 to 72 %), 90 % of the sugars sucrose (SRC-4); fibre 13.5 % (SRC-2: 135 kg/t), of which 4 % mineral ASSUMED; the remaining 2 % soluble non-sugars, a quarter of them salts ASSUMED"}
+  - id: S2
+    title: "Evaporator condensate to the imbibition"
+    from: E201.cond
+    to: M101.cond
+    template: water
+    state:
+      design:
+        temperature: {value: 378.15, provenance: assumed, source: "the clarified juice's 105 C, at which the evaporator's latent balance leaves the condensate; it returns hot, under pressure, D-007"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 135007.0, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 72faefe090778343}
+  - id: S3
+    title: "Make-up water to the imbibition"
+    from: WATER.mill
+    to: M101.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-005"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+        flow: {value: 14992.7, provenance: calculated, source: 'cheme process propagate: spec imbibition (S4 per S1 (mass) 0.3)', fingerprint: 71d5c65c86d0079c}
+  - id: S4
+    title: "Imbibition water"
+    from: M101.out
+    to: Z101.water
+    template: water
+    state:
+      design:
+        temperature: {value: 370.15, provenance: assumed, source: "scripts/balance.py: make-up water and the hot condensate mixed, D-005"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 087eebe38830d2c6}
+        flow: {value: 150000.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: ab306b49664d59f5}
+  - id: S5
+    title: "Bagasse (50 wt% moisture)"
+    from: Z101.bagasse
+    to: R601.bagasse
+    template: cane
+    state:
+      design:
+        temperature: {value: 318.61, provenance: assumed, source: "scripts/balance.py: cane, make-up water and the hot condensate mixed, D-005"}
+        composition: {basis: mole_fraction, values: {H2O: 0.89586, SUC: 0.00177198, HEX: 0.000374085, FIB: 0.0910183, ASH: 0.0102343, NSO: 0.000429981, SALT: 0.000311734}, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
+        flow: {value: 138897.0, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
+  - id: S6
+    title: "Mixed juice"
+    from: Z101.juice
+    to: M201.juice
+    template: cane
+    state:
+      design:
+        temperature: {value: 318.61, provenance: assumed, source: "scripts/balance.py: cane, make-up water and the hot condensate mixed, D-005"}
+        flow: {value: 511103.0, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
+        composition: {basis: mole_fraction, values: {H2O: 0.987313, SUC: 0.00755981, HEX: 0.00159596, FIB: 0.000330198, ASH: 3.71282e-05, NSO: 0.00183443, SALT: 0.00132996}, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
+  - id: S7
+    title: "Lime (as CaO, dosed as milk of lime)"
+    from: LIME.out
+    to: M201.lime
+    template: lime
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 1022.2, basis: mass, provenance: assumed, source: "scripts/balance.py: 2 kg of CaO per t of mixed juice (SRC-7 Table 9), D-006"}
+        composition: {basis: mass_fraction, values: {CAO: 1.0}, provenance: given, source: "pure CaO counted; the slaking water is not (D-006)"}
+  - id: S8
+    title: "Limed juice"
+    from: M201.out
+    to: T201.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.98657, SUC: 0.00755412, HEX: 0.00159476, FIB: 0.000329949, ASH: 3.71002e-05, NSO: 0.00183305, SALT: 0.00132896, CAO: 0.000752465}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S6 S7', fingerprint: de7f676aad9a7966}
+        flow: {value: 512125.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S6 S7', fingerprint: 98c8c06221a21262}
+  - id: S9
+    title: "Filter cake (75 wt% moisture)"
+    from: T201.cake
+    to: CAKE.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.950794, SUC: 0.00226093, HEX: 0.000477307, FIB: 0.00987528, ASH: 0.0011104, NSO: 0.0109725, SALT: 0.00198877, CAO: 0.0225211, YST: 0.0, ETOH: 0.0, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8', fingerprint: d4945207f1c81617}
+        flow: {value: 18492.0, provenance: calculated, source: 'cheme process propagate: separator T201 from S8', fingerprint: d4945207f1c81617}
+  - id: S10
+    title: "Clarified juice"
+    from: T201.clear
+    to: E201.in
+    template: juice
+    state:
+      design:
+        temperature: {value: 378.15, provenance: given, source: "SRC-7 Table 9: heated to 105 C before the clarifier (D-006)"}
+        flow: {value: 493633.0, provenance: calculated, source: 'cheme process propagate: separator T201 from S8', fingerprint: d4945207f1c81617}
+        composition: {basis: mole_fraction, values: {H2O: 0.987806, SUC: 0.00773708, HEX: 0.00163339, FIB: 0.0, ASH: 0.0, NSO: 0.00151713, SALT: 0.00130615, CAO: 0.0, YST: 0.0, ETOH: 0.0, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8', fingerprint: d4945207f1c81617}
+  - id: S11
+    title: "Must (19 wt% sugars)"
+    from: E201.must
+    to: E202.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.982067, SUC: 0.0113789, HEX: 0.00240222, FIB: 0.0, ASH: 0.0, NSO: 0.00223124, SALT: 0.00192095, CAO: 0.0, YST: 0.0, ETOH: 0.0, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: 6b8e135e1304d953}
+        flow: {value: 358626.0, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: 6b8e135e1304d953}
+  - id: S12
+    title: "Sterilised and cooled must"
+    from: E202.out
+    to: M301.must
+    template: juice
+    state:
+      design:
+        temperature: {value: 305.15, provenance: given, source: "SRC-2 section 5.2: heated to 130 C and cooled to 32 C (D-007)"}
+        flow: {value: 358626.0, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S11', fingerprint: cce080d0e64bcbb3}
+        composition: {basis: mole_fraction, values: {H2O: 0.982067, SUC: 0.0113789, HEX: 0.00240222, FIB: 0.0, ASH: 0.0, NSO: 0.00223124, SALT: 0.00192095, CAO: 0.0, YST: 0.0, ETOH: 0.0, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S11', fingerprint: cce080d0e64bcbb3}
+  - id: S13
+    title: "Treated yeast"
+    from: T301.out
+    to: M301.yeast
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.972022, SUC: 0.0, HEX: 0.000183723, FIB: 0.0, ASH: 0.0, NSO: 0.000751733, SALT: 0.000647193, CAO: 0.0, YST: 0.00999665, ETOH: 0.0149481, GLY: 0.000680454, HAC: 0.000340227, H2SO4: 0.000430428, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer T301 from S22 S23 S24', fingerprint: c606f9fb3c1c3cfc}
+        flow: {value: 149880.0, provenance: calculated, source: 'cheme process propagate: mixer T301 from S22 S23 S24', fingerprint: eba15f501dd077ef}
+  - id: S14
+    title: "Fermentor filling (must and yeast)"
+    from: M301.out
+    to: R301.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.978868, SUC: 0.0077555, HEX: 0.00169578, FIB: 0.0, ASH: 0.0, NSO: 0.00176012, SALT: 0.00151535, CAO: 0.0, YST: 0.00318324, ETOH: 0.00475994, GLY: 0.000216678, HAC: 0.000108339, H2SO4: 0.000137062, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S13', fingerprint: eed166f22bc0edf0}
+        flow: {value: 508506.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S13', fingerprint: 7e869271c2054642}
+  - id: S15
+    title: "Inverted must"
+    from: R301.out
+    to: R302.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.971112, SUC: 0.0, HEX: 0.0172068, FIB: 0.0, ASH: 0.0, NSO: 0.00176012, SALT: 0.00151535, CAO: 0.0, YST: 0.00318324, ETOH: 0.00475994, GLY: 0.000216678, HAC: 0.000108339, H2SO4: 0.000137062, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 8b00ee507765b9b0}
+        flow: {value: 508506.0, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 7956d8f547ae7820}
+  - id: S16
+    title: "Fermented wine with its CO2"
+    from: R302.out
+    to: V301.in
+    template: juice
+    state:
+      design:
+        temperature: {value: 306.15, provenance: assumed, source: "SRC-4: 32 to 35 C (D-008)"}
+        flow: {value: 508506.0, provenance: calculated, source: 'cheme process propagate: reactor R302 from S15', fingerprint: c14c5f85aa6d242d}
+        composition: {basis: mole_fraction, values: {H2O: 0.926446, SUC: 0.0, HEX: 0.000410566, FIB: 0.0, ASH: 0.0, NSO: 0.00167991, SALT: 0.00144629, CAO: 0.0, YST: 0.00328451, ETOH: 0.0341038, GLY: 0.00152062, HAC: 0.000760308, H2SO4: 0.000130816, CO2B: 0.0302177}, provenance: calculated, source: 'cheme process propagate: reactor R302 from S15', fingerprint: 20e462890fdea93f}
+  - id: S17
+    title: "Fermentation off-gas"
+    from: V301.gas
+    to: A301.gas
+    template: offgas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0525248, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.0214254, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.92605}, provenance: calculated, source: 'cheme process propagate: separator V301 from S16', fingerprint: b70059ff19793800}
+        flow: {value: 34092.7, provenance: calculated, source: 'cheme process propagate: separator V301 from S16', fingerprint: b70059ff19793800}
+  - id: S18
+    title: "Fermented wine"
+    from: V301.wine
+    to: S301.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.955924, SUC: 0.0, HEX: 0.000424415, FIB: 0.0, ASH: 0.0, NSO: 0.00173657, SALT: 0.00149507, CAO: 0.0, YST: 0.0033953, ETOH: 0.0345314, GLY: 0.00157191, HAC: 0.000785954, H2SO4: 0.000135229, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S16', fingerprint: b70059ff19793800}
+        flow: {value: 474413.0, provenance: calculated, source: 'cheme process propagate: separator V301 from S16', fingerprint: b70059ff19793800}
+  - id: S19
+    title: "Water to the CO2 scrubber"
+    from: WATER.scrub
+    to: A301.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 20000.0, basis: mass, provenance: assumed, source: "ASSUMED 20 t/h, giving a liquor of about 4 wt% ethanol (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+  - id: S20
+    title: "Scrubbed fermentation CO2"
+    from: A301.vent
+    to: VENT.in
+    template: offgas
+    state:
+      design:
+        temperature: {value: 305.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 33179.2, provenance: calculated, source: 'cheme process propagate: separator A301 from S17 S19', fingerprint: b2a1daf224486a70}
+        composition: {basis: mole_fraction, values: {H2O: 0.0446376, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.000220985, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.955141}, provenance: calculated, source: 'cheme process propagate: separator A301 from S17 S19', fingerprint: b2a1daf224486a70}
+  - id: S21
+    title: "Scrubber liquor"
+    from: A301.liq
+    to: M401.scrub
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.985068, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.0149318, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S17 S19', fingerprint: b2a1daf224486a70}
+        flow: {value: 20913.5, provenance: calculated, source: 'cheme process propagate: separator A301 from S17 S19', fingerprint: b2a1daf224486a70}
+  - id: S22
+    title: "Yeast cream"
+    from: S301.cream
+    to: T301.cream
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.937458, SUC: 0.0, HEX: 0.000416216, FIB: 0.0, ASH: 0.0, NSO: 0.00170302, SALT: 0.00146619, CAO: 0.0, YST: 0.022647, ETOH: 0.0338643, GLY: 0.00154154, HAC: 0.00077077, H2SO4: 0.000132616, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 72faefe090778343}
+  - id: S23
+    title: "Sulfuric acid to the yeast treatment (as H2SO4)"
+    from: ACID.out
+    to: T301.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 271.3, basis: mass, provenance: assumed, source: "scripts/balance.py: 6.5 g per litre of ethanol (SRC-6 Table 2: 6 to 7 g/L, fed-batch), D-008"}
+        composition: {basis: mass_fraction, values: {H2SO4: 1.0}, provenance: given, source: "pure H2SO4 counted; delivered at about 98 wt%"}
+  - id: S24
+    title: "Dilution water of the yeast cream"
+    from: WATER.yeast
+    to: T301.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: spec yeast-dilution (S24 per S22 (mass) 1)', fingerprint: 71d5c65c86d0079c}
+  - id: S25
+    title: "Centrifuged wine"
+    from: S301.wine
+    to: M401.wine
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.958897, SUC: 0.0, HEX: 0.000425735, FIB: 0.0, ASH: 0.0, NSO: 0.00174197, SALT: 0.00149972, CAO: 0.0, YST: 0.000295648, ETOH: 0.0346388, GLY: 0.0015768, HAC: 0.000788399, H2SO4: 0.00013565, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S301 from S18', fingerprint: 23ae468961645b06}
+        flow: {value: 399609.0, provenance: calculated, source: 'cheme process propagate: separator S301 from S18', fingerprint: 23ae468961645b06}
+  - id: S26
+    title: "Wine to the beer column"
+    from: M401.out
+    to: C401.in
+    template: juice
+    state:
+      design:
+        temperature: {value: 366.15, provenance: assumed, source: "ASSUMED: at its bubble point of 366.1 K (printed by scripts/balance.py), preheated by the vinasse (D-010)"}
+        flow: {value: 420522.0, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S25', fingerprint: 4a0649c9bfb4663e}
+        composition: {basis: mole_fraction, values: {H2O: 0.960276, SUC: 0.0, HEX: 0.000403299, FIB: 0.0, ASH: 0.0, NSO: 0.00165017, SALT: 0.00142069, CAO: 0.0, YST: 0.000280068, ETOH: 0.0336003, GLY: 0.0014937, HAC: 0.000746851, H2SO4: 0.000128501, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S25', fingerprint: e6809811e7423356}
+  - id: S27
+    title: "Phlegm vapour (40 wt% ethanol)"
+    from: C401.top
+    to: C402.feed
+    template: spirit
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.789401, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.210599, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S26', fingerprint: 15942405610e290e}
+        flow: {value: 81757.6, provenance: calculated, source: 'cheme process propagate: separator C401 from S26', fingerprint: 15942405610e290e}
+  - id: S28
+    title: "Beer column bottoms"
+    from: C401.btm
+    to: M402.vin
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.992522, SUC: 0.0, HEX: 0.000479404, FIB: 0.0, ASH: 0.0, NSO: 0.00196157, SALT: 0.00168878, CAO: 0.0, YST: 0.000332918, ETOH: 0.000199704, GLY: 0.00177557, HAC: 0.000887786, H2SO4: 0.00015275, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S26', fingerprint: 15942405610e290e}
+        flow: {value: 338764.0, provenance: calculated, source: 'cheme process propagate: separator C401 from S26', fingerprint: 15942405610e290e}
+  - id: S29
+    title: "Hydrous ethanol vapour (93 wt%)"
+    from: C402.top
+    to: D401.in
+    template: spirit
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.156446, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.843554, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S27 S32', fingerprint: b0b4be8d2fee22d7}
+        flow: {value: 43313.7, provenance: calculated, source: 'cheme process propagate: separator C402 from S27 S32', fingerprint: b0b4be8d2fee22d7}
+  - id: S30
+    title: "Phlegmasse (rectifier bottoms)"
+    from: C402.btm
+    to: M402.phl
+    template: spirit
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.998365, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.00163512, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S27 S32', fingerprint: b0b4be8d2fee22d7}
+        flow: {value: 48657.1, provenance: calculated, source: 'cheme process propagate: separator C402 from S27 S32', fingerprint: b0b4be8d2fee22d7}
+  - id: S31
+    title: "Anhydrous ethanol vapour"
+    from: D401.prod
+    to: E402.in
+    template: spirit
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.0112363, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.988764, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S29', fingerprint: cd3c33422b0a2b74}
+        flow: {value: 33100.5, provenance: calculated, source: 'cheme process propagate: separator D401 from S29', fingerprint: cd3c33422b0a2b74}
+  - id: S32
+    title: "Sieve regenerate (72 wt% ethanol)"
+    from: D401.regen
+    to: C402.regen
+    template: spirit
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.489154, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.510846, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 10213.2, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 72faefe090778343}
+  - id: S33
+    title: "Anhydrous ethanol"
+    from: E402.out
+    to: ETOH.in
+    template: spirit
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "product cooler outlet, D-010"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 33100.5, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S31', fingerprint: 5efc86f484b598eb}
+        composition: {basis: mole_fraction, values: {H2O: 0.0112363, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.988764, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S31', fingerprint: 5efc86f484b598eb}
+  - id: S34
+    title: "Vinasse"
+    from: M402.out
+    to: VIN.in
+    template: juice
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.993278, SUC: 0.0, HEX: 0.000417323, FIB: 0.0, ASH: 0.0, NSO: 0.00170756, SALT: 0.00147009, CAO: 0.0, YST: 0.000289807, ETOH: 0.000385583, GLY: 0.00154564, HAC: 0.000772822, H2SO4: 0.00013297, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M402 from S28 S30', fingerprint: a23c4f8f6f926a57}
+        flow: {value: 387421.0, provenance: calculated, source: 'cheme process propagate: mixer M402 from S28 S30', fingerprint: a62f0db86d198cdd}
+  - id: S35
+    title: "Combustion air"
+    from: AIR.out
+    to: R601.air
+    template: flue
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-011"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 439749.4, basis: mass, provenance: assumed, source: "scripts/balance.py: 30 % excess oxygen, ASSUMED, D-011"}
+        composition: {basis: mass_fraction, values: {O2: 0.232909, N2: 0.767091}, provenance: assumed, source: "scripts/balance.py: dry air of 21 mol% oxygen, the argon as nitrogen, D-011"}
+  - id: S36
+    title: "Furnace gas"
+    from: R601.out
+    to: E601.in
+    template: flue
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.279022, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.00207704, NSO: 0.0, SALT: 6.3266e-05, CO2B: 0.116127, O2: 0.0347525, N2: 0.567873, NO2: 8.54486e-05}, provenance: calculated, source: 'cheme process propagate: reactor R601 from S5 S35', fingerprint: 60f56d9df5319879}
+        flow: {value: 578646.0, provenance: calculated, source: 'cheme process propagate: reactor R601 from S5 S35', fingerprint: 32ff6caba496e972}
+  - id: S37
+    title: "Flue gas to the wet scrubber"
+    from: E601.out
+    to: S601.in
+    template: flue
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 0.279022, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.00207704, NSO: 0.0, SALT: 6.3266e-05, CO2B: 0.116127, O2: 0.0347525, N2: 0.567873, NO2: 8.54486e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E601 from S36', fingerprint: ac7d652adf682dd8}
+        flow: {value: 578646.0, provenance: calculated, source: 'cheme process propagate: pass-through E601 from S36', fingerprint: ac7d652adf682dd8}
+  - id: S38
+    title: "Stack gas"
+    from: S601.gas
+    to: STACK.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "after the wet scrubber, D-011"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 575997.0, provenance: calculated, source: 'cheme process propagate: separator S601 from S37', fingerprint: 847d84e9f7d4206c}
+        composition: {basis: mole_fraction, values: {CO2B: 0.116367, H2O: 0.279599, O2: 0.0348244, N2: 0.569047, NO2: 8.56253e-05, ASH: 7.64745e-05, SALT: 0.0, SUC: 0.0, HEX: 0.0, FIB: 0.0, NSO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S601 from S37', fingerprint: 847d84e9f7d4206c}
+  - id: S39
+    title: "Boiler ash (dry)"
+    from: S601.ash
+    to: BASH.in
+    template: flue
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CO2B: 0.0, H2O: 0.0, O2: 0.0, N2: 0.0, NO2: 0.0, ASH: 0.969348, SALT: 0.0306523, SUC: 0.0, HEX: 0.0, FIB: 0.0, NSO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S601 from S37', fingerprint: 847d84e9f7d4206c}
+        flow: {value: 2648.77, provenance: calculated, source: 'cheme process propagate: separator S601 from S37', fingerprint: 847d84e9f7d4206c}
+  - id: S40
+    title: "Demineralised make-up water of the steam cycle"
+    from: WATER.boiler
+    to: U601.makeup
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-011"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 11234.1, basis: mass, provenance: assumed, source: "scripts/balance.py: the steam lost, 5 % of the process steam (SRC-2 section 5.2.1), D-011"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "demineralised water"}
+  - id: S41
+    title: "Steam lost from the cycle"
+    from: U601.loss
+    to: LOSS.in
+    template: water
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
+        flow: {value: 11234.1, basis: mass, provenance: assumed, source: "scripts/balance.py: equal to the make-up S40, D-011"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water vapour"}
+  - id: Q0
+    title: "Heat released by the wet bagasse (LHV)"
+    kind: energy
+    from: R601.heat
+    to: E601.heat
+    state:
+      design:
+        duty: {value: 291876.6, provenance: assumed, source: "scripts/balance.py: 7565 kJ/kg of wet bagasse (SRC-3); the evaporation of its moisture is already deducted, the reaction heats of process/reactions.yaml are not (D-011)"}
+  - id: Q1
+    title: "Live steam 65 bar(a), 500 C (heat above the feed water)"
+    kind: energy
+    from: E601.steam
+    to: U601.live
+    state:
+      design:
+        duty: {value: 233501.3, provenance: assumed, source: "scripts/balance.py: 80 % (SRC-1) of the bagasse's 7565 kJ/kg LHV (SRC-3), D-011"}
+  - id: Q2
+    title: "LP steam to the evaporator"
+    kind: energy
+    from: U601.evap
+    to: E201.steam
+    state:
+      design:
+        duty: {value: 49716.1, provenance: assumed, source: "scripts/balance.py: 164.2 kg/t at 2.18 MJ/kg (SRC-2 Table 6), D-011"}
+  - id: Q3
+    title: "MP steam to the must steriliser"
+    kind: energy
+    from: U601.ster
+    to: E202.steam
+    state:
+      design:
+        duty: {value: 14862.2, provenance: assumed, source: "scripts/balance.py: 51.2 kg/t at 2.09 MJ/kg (SRC-2 Table 6), D-011"}
+  - id: Q4
+    title: "LP steam to the beer column"
+    kind: energy
+    from: U601.cola
+    to: C401.steam
+    state:
+      design:
+        duty: {value: 44508.3, provenance: assumed, source: "scripts/balance.py: 147.0 kg/t at 2.18 MJ/kg (SRC-2 Table 6), D-011"}
+  - id: Q5
+    title: "LP steam to the rectifier"
+    kind: energy
+    from: U601.colb
+    to: C402.steam
+    state:
+      design:
+        duty: {value: 21769.7, provenance: assumed, source: "scripts/balance.py: 71.9 kg/t at 2.18 MJ/kg (SRC-2 Table 6), D-011"}
+  - id: Q6
+    title: "MP steam to the dehydration"
+    kind: energy
+    from: U601.dehy
+    to: D401.steam
+    state:
+      design:
+        duty: {value: 9695.3, provenance: assumed, source: "scripts/balance.py: 33.4 kg/t at 2.09 MJ/kg, the glycol process of SRC-2 Table 6 taken for the sieve's superheating and regeneration (ASSUMED, D-010)"}
+  - id: Q7
+    title: "Power to the cane preparation and the mills"
+    kind: energy
+    from: U601.pmill
+    to: Z101.power
+    state:
+      design:
+        duty: {value: 8000.0, provenance: assumed, source: "scripts/balance.py: 16 kWh/t (SRC-2), D-011"}
+  - id: Q8
+    title: "Power to the juice treatment"
+    kind: energy
+    from: U601.pjuice
+    to: T201.power
+    state:
+      design:
+        duty: {value: 2000.0, provenance: assumed, source: "scripts/balance.py: 4 of the 12 kWh/t of the ethanol process (SRC-2; split ASSUMED), D-011"}
+  - id: Q9
+    title: "Power to the yeast centrifuges and fermentation"
+    kind: energy
+    from: U601.pferm
+    to: S301.power
+    state:
+      design:
+        duty: {value: 2000.0, provenance: assumed, source: "scripts/balance.py: 4 of the 12 kWh/t (split ASSUMED), D-011"}
+  - id: Q10
+    title: "Power to the distillation"
+    kind: energy
+    from: U601.pdist
+    to: C401.power
+    state:
+      design:
+        duty: {value: 500.0, provenance: assumed, source: "scripts/balance.py: 1 of the 12 kWh/t (split ASSUMED), D-011"}
+  - id: Q11
+    title: "Power to the boiler fans and feed pumps"
+    kind: energy
+    from: U601.pboil
+    to: E601.power
+    state:
+      design:
+        duty: {value: 1500.0, provenance: assumed, source: "scripts/balance.py: 3 of the 12 kWh/t (split ASSUMED), D-011"}
+  - id: Q12
+    title: "Surplus electricity to the grid"
+    kind: energy
+    from: U601.export
+    to: EEXP.in
+    state:
+      design:
+        duty: {value: 34744.5, provenance: assumed, source: "scripts/balance.py: generation less the plant's own 28 kWh/t, D-011"}
+  - id: Q13
+    title: "Cooling of the sterilised must"
+    kind: energy
+    from: E202.cw
+    to: CW.must
+    state:
+      design:
+        duty: {value: 36121.6, provenance: assumed, source: "scripts/balance.py: 130 to 32 C, D-007"}
+  - id: Q19
+    title: "Surplus vapour of the evaporator condensed"
+    kind: energy
+    from: E201.cw
+    to: CW.vap
+    state:
+      design:
+        duty: {value: 24088.5, provenance: assumed, source: "scripts/balance.py: the effects' vapour that neither drives the second effect nor heats the juice, D-007"}
+  - id: Q14
+    title: "Heat of fermentation"
+    kind: energy
+    from: R302.cw
+    to: CW.ferm
+    state:
+      design:
+        duty: {value: 7720.6, provenance: assumed, source: "scripts/balance.py: the heats of reaction of FERM and GLYC in process/reactions.yaml, D-008"}
+  - id: Q18
+    title: "Heat of the sucrose inversion"
+    kind: energy
+    from: R301.cw
+    to: CW.inv
+    state:
+      design:
+        duty: {value: 970.0, provenance: assumed, source: "scripts/balance.py: the heat of reaction of INV in process/reactions.yaml, D-008"}
+  - id: Q15
+    title: "Condensers of the columns"
+    kind: energy
+    from: C402.cw
+    to: CW.cols
+    state:
+      design:
+        duty: {value: 67013.8, provenance: assumed, source: "scripts/balance.py: the heat into the columns and the sieve less the product condenser, D-010"}
+  - id: Q16
+    title: "Product condenser and cooler"
+    kind: energy
+    from: E402.cw
+    to: CW.prod
+    state:
+      design:
+        duty: {value: 8959.6, provenance: assumed, source: "scripts/balance.py: ethanol vapour condensed and cooled to 308 K, D-010"}
+  - id: Q17
+    title: "Turbine condenser"
+    kind: energy
+    from: U601.cw
+    to: CW.turb
+    state:
+      design:
+        duty: {value: 30248.7, provenance: assumed, source: "scripts/balance.py: exhaust steam at 0.11 bar(a), D-011"}
+
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,54 @@
+# Market of butanone (methyl ethyl ketone). Schema: schemas/markets.schema.json; rules:
+# docs/markets.md.
+#
+# The library's one butanone route is butanone-1 (hydration of n-butenes to 2-butanol, then
+# gas-phase dehydrogenation). The share is the one route statistic read: about 92 % of the world's
+# capacity in 2006 dehydrogenated 2-butanol. It does not split the 2-butanol by how it was hydrated:
+# butanone-1 hydrates directly on a resin, while the Pernis plant of the cited report uses
+# sulfuric acid, which needs more steam. The other routes are a gap.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: butanone
+    region: GLO
+    layer: production-mix
+    title: Butanone, world production mix (by route)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: capacity
+      year: 2006
+      note: >-
+        A share of the world's production capacity, not of its output. The report takes it from an
+        encyclopedia chapter it cites (Hoell et al. 2012), which was not read.
+    suppliers:
+      - process: butanone-1
+        technology: 2-butanol-dehydrogenation
+        share:
+          value: 0.92
+          status: cited
+          source: >-
+            Block, Gamboa Palacios and Van Dril (2020), Decarbonisation options for Large Volume
+            Organic Chemical Production, Shell Pernis, PBL and TNO (MIDDEN): by 2006 about 92 % of
+            the world's butanone capacity used the dehydrogenation of 2-butanol.
+          url: https://pbl.nl/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis-4274pdf
+          locator: "Section on SBA dehydrogenation for the synthesis of MEK, p. 18"
+          accessed: "2026-12-24"
+      - technology: other-routes
+        gap: >-
+          The routes that do not dehydrogenate 2-butanol: no Atlas process, and the report does not
+          name them with shares.
+        share:
+          value: 0.08
+          status: calculated
+          source: >-
+            Calculated: the remainder of the 92 % that Block, Gamboa Palacios and Van Dril (2020)
+            give for the dehydrogenation of 2-butanol, 1 - 0.92.
+          url: https://pbl.nl/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis-4274pdf
+          locator: "Section on SBA dehydrogenation for the synthesis of MEK, p. 18"
+          accessed: "2026-12-24"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

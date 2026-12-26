@@ -161,3 +161,22 @@ concept gate fails as for other concept entries.
 - A vendor rating of a two-stage ammonia brine plant of about 1 MW at -15/-10 and 30/35 degC
   (power per stage, volume ratios, charge).
 - The brine network's head and inventory (D-004), the glycol make-up, the leakage record.
+
+## Agent check (2026-12-25, issue #1786)
+
+Concept remains unreviewed. Independently evaluated CoolProp saturated states and
+constant-entropy discharge enthalpies, dividing ideal work by D-003 efficiency.
+
+For the open flash balance, divide evaporator duty by suction vapour minus intermediate
+liquid enthalpy for low flow. Divide evaporator duty plus booster power by intermediate
+vapour minus condenser liquid enthalpy for high flow (eliminating the internal liquid stream).
+
+At -20 and 37 degC the pressures are 190.03 and 1429.19 kPa with
+521.14 kPa intermediate. Flows are 3040.70 and 3881.95 kg/h, COP 2.863.
+No correction at the near-rating stage ratio of 2.74.
+
+Charge, life, assembly, leakage and recovery fit SRC-3 Table 2 industrial refrigeration
+ranges (HFC defaults used by analogy, ASSUMED for ammonia). Annual replacement
+200 × (0.07 + (0.01 + 0.15)/20) = 15.6 kg/a gives 1.95 g/MWh over 8000 h/a.
+At 20 kg oil per screw and half replaced annually (ASSUMED, no vendor data),
+two compressors give 2.5 g/MWh. Both inventories agree.
