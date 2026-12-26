@@ -546,6 +546,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
 
+  sand-power:
+    title: Plant electricity per kg of industrial sand
+    unit: kWh/kg
+    no_open_reference: "EPA AP-42 11.19.1 pp. 3-6 describes equipment and emissions without drive loads. The open quarry proxy covers a different boundary."
+  sand-gas:
+    title: Methane fuel per kg of industrial sand
+    unit: kg/kg
+    no_open_reference: "EPA AP-42 11.19.1 p. 3 gives dryer moisture conditions but no matched fuel consumption range for this discharge moisture."
+
 datasets:
   - process: phosphorus-tribromide-1
     dataset: phosphorus-tribromide-by-semi-batch-bromination-of-white-phosphorus-in-a-pbr3-heel-1000-t-a
@@ -684,3 +693,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: quartz-sand-1
+    dataset: industrial-silica-sand-beneficiation
+    conditions: {technology: "Wet attrition, classification and gas drying to 1 wt% moisture"}
+    kpis:
+      sand-power: {expression: feed:POWER / product:SAND, per: product:SAND}
+      sand-gas: {expression: feed:NG / product:SAND, per: product:SAND}

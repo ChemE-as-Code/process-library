@@ -1,0 +1,96 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Estimate foreground inputs and stack emissions per kg of washed and dried sand. Quarry and background burdens remain
+  gaps.
+functional_unit:
+  product: SAND
+  amount: 1
+  unit: kg
+boundary: cradle-to-gate
+year: 2026
+location: GLO
+technology: Wet scrubbing, classification and gas drying
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+flows:
+- key: emission:CO2
+  elementary:
+    compartment: air
+    origin: fossil
+  source: Dryer stack after fabric filter, DESIGN.md
+- key: emission:SiO2
+  elementary:
+    compartment: air
+  source: Dryer stack after fabric filter, DESIGN.md
+- key: emission:N2
+  free: true
+  source: Dryer stack after fabric filter, DESIGN.md
+- key: emission:O2
+  free: true
+  source: Dryer stack after fabric filter, DESIGN.md
+- key: emission:H2O
+  free: true
+  source: Dryer stack after fabric filter, DESIGN.md
+- key: feed:PIT
+  missing: Quarry extraction and delivery, wet sand
+  source: Plant balance, DESIGN.md
+- key: feed:WATER
+  missing: Fresh water supply
+  source: Plant balance, DESIGN.md
+- key: feed:NG
+  missing: Natural gas supply by mass
+  source: Plant balance, DESIGN.md
+- key: feed:POWER
+  missing: Grid electricity
+  source: Plant balance, DESIGN.md
+- key: feed:ATM
+  free: true
+  source: Ambient combustion air
+- key: product:STACK
+  emission: true
+  source: Dryer and filter balance
+- key: product:SL
+  treatment:
+    kind: waste
+    route: Mineral waste disposal
+  missing: Site disposal route unknown
+  source: Unsold mineral rejects, DESIGN.md
+- key: product:FN
+  treatment:
+    kind: waste
+    route: Mineral waste disposal
+  missing: Site disposal route unknown
+  source: Unsold mineral rejects, DESIGN.md
+- key: product:OV
+  treatment:
+    kind: waste
+    route: Mineral waste disposal
+  missing: Site disposal route unknown
+  source: Unsold mineral rejects, DESIGN.md
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this
+    stage (no take-off)
+uncertainty:
+  iterations: 1000
+  seed: 1
+  defaults:
+    assumed:
+      gsd2: 1.5
+      source: ASSUMED screening uncertainty on splits and energy
+    calculated:
+      gsd2: 1.2
+      source: calculated from assumed inputs
+    given:
+      gsd2: 1.1
+      source: design basis
+dataset:
+  version: 0.1.0
+  geography:
+    description: Generic industrial site
+  system_model: cutoff
+  technology_level: current
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: ChemE-as-Code quartz-sand-1
