@@ -7,11 +7,13 @@ technology variants. It turns "all industrial processes" into a plan that can be
 The source is [`coverage.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml) (schema `schemas/coverage.schema.json`). The
 catalog build reads it and writes `coverage.json`: each entry with the library processes that
 cover it, plus a summary the Atlas can show ("N of the top 50 are covered, at these tiers").
-The top 50 are the first 50 by `rank`, a judgement on the four criteria below, not by
+The top 50 are the first 50 **ranked** entries, a judgement on the four criteria below, not
 production volume alone: most volumes are not sourced yet. `coverage.json` says so in
-`summary.basis`.
-The table below is generated from `coverage.yaml`. `tests/test_registry.py` checks that the two
-agree.
+`summary.basis`. An entry added with a covering process gets no rank until someone ranks it on
+those criteria (ADR 0073), and unranked entries show `-` in the rank column.
+The table below is generated from `coverage.yaml` by `scripts/coverage_report.py`;
+`tests/test_registry.py` fails if it is not current. Run the script after changing the roadmap;
+never edit the table by hand.
 
 ## Ranking criteria
 
@@ -107,68 +109,68 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 
 ## The ranked list
 
-| rank | id | product or process | family | volume (Mt/a) | GHG | variants | feeds | tier | covered |
+| rank | id | product or process | family | volume (Mt/a) | GHG and other burdens | variants | feeds | tier | covered |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `ammonia` **next** | Ammonia | ammonia | 100-1000 (iea-ammonia-2021) | high | smr, smr-ccs, coal-gasification, electrolytic | nitric-acid, urea, ammonium-nitrate, ammonium-sulfate, npk-fertilizers, acrylonitrile, caprolactam | 2 | ammonia-1 (T2) |
-| 2 | `hydrogen` **next** | Hydrogen | hydrogen | 10-100 (iea-ghr-2023) | high | smr, smr-ccs, atr-ccs, coal-gasification, pem, alkaline, soec, by-product | ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda | 2 | hydrogen-1 (T2) |
+| 1 | `ammonia` **next** | Ammonia | ammonia | 100-1000 (iea-ammonia-2021) | high; NOx, natural gas use | smr, smr-ccs, coal-gasification, electrolytic | nitric-acid, urea, ammonium-nitrate, ammonium-sulfate, npk-fertilizers, acrylonitrile, caprolactam | 2 | ammonia-1 (T2) |
+| 2 | `hydrogen` **next** | Hydrogen | hydrogen | 10-100 (iea-ghr-2023) | high | smr, smr-ccs, atr-ccs, coal-gasification, pem, alkaline, soec, by-product | ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda | 2 | hydrogen-1 (T2), hydrogen-pem-electrolysis-1 (T2) |
 | 3 | `air-separation` | Oxygen, nitrogen and argon by air separation | air-separation | n/a, to be sourced | medium | cryogenic, psa-vsa, membrane | ammonia, ethylene-oxide, iron-steel, e-fuels, methanol | 2 | asu-1 (T2) |
 | 4 | `ethylene` | Ethylene and propylene by steam cracking | olefins | 100-1000 (iea-petchem-2018) | high | naphtha, ethane, lpg, mto, bio-ethanol, ethane-odh | ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx | 1 | ethylene-1 (T2), ethylene-naphtha-1 (T2), bio-ethylene-1 (T2), ethylene-odh-1 (T2) |
 | 5 | `methanol` **next** | Methanol | methanol | n/a, to be sourced | high | natural-gas, coal, e-methanol, biomass | formaldehyde, acetic-acid, mto-olefins, e-fuels | 2 | methanol-1 (T2) |
-| 6 | `nitric-acid` **next** | Nitric acid | nitric-acid | n/a, to be sourced | high | dual-pressure, mono-pressure, n2o-abatement | ammonium-nitrate, npk-fertilizers, adipic-acid | 2 | nitric-acid-1 (T2) |
+| 6 | `nitric-acid` **next** | Nitric acid | nitric-acid | n/a, to be sourced | high; N2O, NOx | dual-pressure, mono-pressure, n2o-abatement | ammonium-nitrate, npk-fertilizers, adipic-acid | 2 | nitric-acid-1 (T2) |
 | 7 | `urea` **next** | Urea | fertilizers | n/a, to be sourced | medium | co2-stripping, nh3-stripping | - | 1 | urea-1 (T2) |
-| 8 | `chlor-alkali` **next** | Chlorine, caustic soda and hydrogen (chlor-alkali) | chlor-alkali | n/a, to be sourced | medium | membrane, diaphragm, mercury | vcm, propylene-oxide, mdi-tdi, hydrogen, polycarbonate | 2 | chlor-alkali-1 (T2) |
-| 9 | `sulfuric-acid` | Sulfuric acid | sulfuric-acid | n/a, to be sourced | low | sulfur-burning, metallurgical | phosphoric-acid, ammonium-sulfate, titanium-dioxide, caprolactam, aluminium-sulfate | 1 | sulfuric-acid-1 (T2) |
+| 8 | `chlor-alkali` **next** | Chlorine, caustic soda and hydrogen (chlor-alkali) | chlor-alkali | n/a, to be sourced | medium; electricity, mercury (legacy cells) | membrane, diaphragm, mercury | vcm, propylene-oxide, mdi-tdi, hydrogen, polycarbonate | 2 | chlor-alkali-1 (T2) |
+| 9 | `sulfuric-acid` | Sulfuric acid | sulfuric-acid | n/a, to be sourced | low; SO2 | sulfur-burning, metallurgical | phosphoric-acid, ammonium-sulfate, titanium-dioxide, caprolactam, aluminium-sulfate | 1 | sulfuric-acid-1 (T2) |
 | 10 | `cement-clinker` | Cement clinker | cement-lime | 1000-10000 (usgs-mcs-2024) | high | dry-kiln, dry-kiln-ccs | carbon-capture | 2 | cement-clinker-1 (T2) |
 | 11 | `iron-steel` | Iron and steel | iron-steel | 1000-10000 (usgs-mcs-2024) | high | bf-bof, dri-gas-eaf, dri-h2-eaf, scrap-eaf | - | 2 | iron-steel-1 (T2) |
 | 12 | `refinery-distillation` | Crude oil distillation (atmospheric and vacuum) | refining | n/a, to be sourced | high | - | catalytic-reforming, hydrotreating, fcc, hydrocracking, ethylene | 2 | refinery-distillation-1 (T2) |
 | 13 | `steam-generation` **next** | Steam generation (boiler, CHP) | steam-and-heat | n/a, to be sourced | high | gas-boiler, chp, electric-boiler, heat-pump | ammonia, methanol, ethylene-oxide, styrene, bioethanol | 2 | utility-steam-ng-boiler (T2) |
 | 14 | `ethylene-oxide` | Ethylene oxide and ethylene glycols | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based, omega | pet, ethanolamines | 1 | ethylene-glycol-1 (T2), ethylene-oxide-1 (T2) |
-| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | ldpe-1 (T2), lldpe-1 (T2), polyethylene-1 (T2) |
-| 16 | `polypropylene` | Polypropylene | polyolefins | n/a, to be sourced | medium | bulk-loop, gas-phase | plastic-pyrolysis | 2 | polypropylene-1 (T2) |
-| 17 | `propylene-pdh` | Propylene by propane dehydrogenation | olefins | n/a, to be sourced | medium | pdh, fcc, metathesis | polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol | 2 | propylene-pdh-1 (T2) |
+| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium; end of life | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | polyethylene-1 (T2), lldpe-1 (T2), ldpe-1 (T2) |
+| 16 | `polypropylene` | Polypropylene | polyolefins | n/a, to be sourced | medium; end of life | bulk-loop, gas-phase | plastic-pyrolysis | 2 | polypropylene-1 (T2) |
+| 17 | `propylene-pdh` | Propylene by propane dehydrogenation | olefins | n/a, to be sourced | medium | pdh, fcc, metathesis | polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol, acrolein | 2 | propylene-pdh-1 (T2) |
 | 18 | `btx` | Benzene, toluene and xylenes | aromatics | n/a, to be sourced | medium | reformate, pygas, hda | styrene, cumene-phenol, terephthalic-acid, caprolactam, mdi-tdi, linear-alkylbenzene | 2 | btx-1 (T2) |
-| 19 | `soda-ash` | Soda ash | soda-ash | 10-100 (usgs-mcs-2024) | medium | solvay, trona, hou | - | 1 | soda-ash-1 (T2) |
+| 19 | `soda-ash` | Soda ash | soda-ash | 10-100 (usgs-mcs-2024) | medium; calcium chloride effluent (Solvay) | solvay, trona, hou | - | 1 | soda-ash-1 (T2) |
 | 20 | `terephthalic-acid` | Purified terephthalic acid | oxygenates | n/a, to be sourced | medium | - | pet | 2 | terephthalic-acid-1 (T2) |
 | 21 | `ammonium-nitrate` | Ammonium nitrate and calcium ammonium nitrate | fertilizers | n/a, to be sourced | medium | an-prilled, an-granulated, can | npk-fertilizers | 2 | ammonium-nitrate-1 (T2), ammonium-nitrate-1 (T1) |
-| 22 | `wastewater-treatment` **next** | Wastewater treatment (activated sludge) | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | utility-wwtp (T2) |
-| 23 | `cooling-water` **next** | Cooling water system | utilities | n/a, to be sourced | low | - | air-separation, ammonia, methanol | 2 | utility-cooling-tower (T2) |
-| 24 | `phosphoric-acid` | Phosphoric acid (wet process) | phosphoric-acid | n/a, to be sourced | low | dihydrate, hemihydrate | npk-fertilizers | 2 | phosphoric-acid-1 (T2) |
-| 25 | `vcm` | Vinyl chloride monomer (balanced EDC process) | chlorinated-organics | n/a, to be sourced | medium | - | pvc | 2 | vcm-1 (T2) |
+| 22 | `wastewater-treatment` **next** | Wastewater treatment (activated sludge) | wastewater-treatment | n/a, to be sourced | medium; CH4, N2O, eutrophication | - | - | 2 | utility-wwtp (T2), wwtp-a2o (T2), wwtp-mle (T2) |
+| 23 | `cooling-water` **next** | Cooling water system | utilities | n/a, to be sourced | low; water use | - | air-separation, ammonia, methanol | 2 | utility-cooling-tower (T2) |
+| 24 | `phosphoric-acid` | Phosphoric acid (wet process) | phosphoric-acid | n/a, to be sourced | low; phosphogypsum | dihydrate, hemihydrate | npk-fertilizers | 2 | phosphoric-acid-1 (T2) |
+| 25 | `vcm` | Vinyl chloride monomer (balanced EDC process) | chlorinated-organics | n/a, to be sourced | medium; chlorinated emissions | - | pvc | 2 | vcm-1 (T2) |
 | 26 | `pvc` | Polyvinyl chloride | polymers | n/a, to be sourced | medium | suspension, emulsion | - | 1 | pvc-1 (T2) |
-| 27 | `styrene` | Styrene (via ethylbenzene) | styrenics | n/a, to be sourced | medium | eb-dehydrogenation, po-sm | polystyrene | 1 | propylene-oxide-sm-1 (T2), styrene-1 (T2) |
+| 27 | `styrene` | Styrene (via ethylbenzene) | styrenics | n/a, to be sourced | medium | eb-dehydrogenation, po-sm | polystyrene | 1 | styrene-1 (T2), propylene-oxide-sm-1 (T2) |
 | 28 | `pet` | Polyethylene terephthalate | polymers | n/a, to be sourced | medium | - | plastic-pyrolysis | 2 | pet-1 (T2) |
 | 29 | `catalytic-reforming` | Catalytic reforming | refining | n/a, to be sourced | medium | - | btx, hydrotreating | 2 | catalytic-reforming-1 (T2) |
 | 30 | `hydrotreating` | Hydrotreating and hydrodesulfurisation | refining | n/a, to be sourced | medium | - | sulfur-recovery | 2 | hydrotreating-1 (T2) |
 | 31 | `fcc` | Fluid catalytic cracking | refining | n/a, to be sourced | high | - | propylene-pdh | 2 | fcc-1 (T2) |
-| 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2), bioethanol-sugarcane-1 (T2) |
-| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
-| 34 | `acetic-acid` | Acetic acid | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2), acetic-acid-oxidation-1 (T2) |
+| 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium; land use | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2), bioethanol-sugarcane-1 (T2), cellulosic-ethanol-1 (T2) |
+| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high; N2O | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
+| 34 | `acetic-acid` | Acetic acid | oxygenates | n/a, to be sourced | low | methanol-carbonylation, acetaldehyde-oxidation | terephthalic-acid | 1 | acetic-acid-1 (T2), acetic-acid-oxidation-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2), formaldehyde-silver-1 (T2) |
 | 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | propylene-glycol | 2 | propylene-oxide-1 (T2), propylene-oxide-sm-1 (T2) |
 | 37 | `butadiene` | Butadiene (C4 extraction) | olefins | n/a, to be sourced | low | - | methyl-tert-butyl-ether, tert-butanol | 2 | butadiene-1 (T2) |
 | 38 | `cumene-phenol` | Cumene, phenol and acetone | oxygenates | n/a, to be sourced | low | - | bisphenol-a, polycarbonate, isophorone | 0 | acetone-1 (T2) |
 | 39 | `carbon-capture` | CO2 capture and conditioning | carbon-capture | n/a, to be sourced | high | high-purity, amine-post-combustion, dac | e-fuels, methanol, urea | 2 | carbon-capture-1 (T2) |
 | 40 | `lime` | Lime | cement-lime | 100-1000 (usgs-mcs-2024) | high | - | soda-ash, iron-steel | 2 | lime-1 (T2) |
-| 41 | `aluminium` | Primary aluminium | aluminium | 10-100 (usgs-mcs-2024) | high | - | - | 2 | aluminium-1 (T2) |
+| 41 | `aluminium` | Primary aluminium | aluminium | 10-100 (usgs-mcs-2024) | high; PFC | - | - | 2 | aluminium-1 (T2) |
 | 42 | `npk-fertilizers` | NPK fertilisers | fertilizers | n/a, to be sourced | medium | nitrophosphate, mixed-acid | - | 2 | npk-fertilizers-1 (T2) |
 | 43 | `ammonium-sulfate` | Ammonium sulfate | fertilizers | n/a, to be sourced | low | as-synthetic, as-caprolactam, as-coke-oven | - | 2 | ammonium-sulfate-1 (T2), caprolactam-1 (T2) |
 | 44 | `toluene-hda` **next** | Benzene by toluene hydrodealkylation | aromatics | n/a, to be sourced | low | - | - | 2 | hda-1 (T2) |
 | 45 | `e-fuels` | Synthetic fuels from H2 and CO2 (Fischer-Tropsch, methanol-to-fuels) | synthetic-fuels | n/a, to be sourced | high | rwgs-ft, mtj | - | 2 | e-fuels-1 (T2) |
 | 46 | `plastic-pyrolysis` | Plastic waste pyrolysis | chemical-recycling | n/a, to be sourced | medium | - | ethylene | 2 | plastic-pyrolysis-1 (T2) |
 | 47 | `hydrocracking` | Hydrocracking | refining | n/a, to be sourced | medium | - | - | 2 | hydrocracking-1 (T2) |
-| 48 | `sulfur-recovery` | Sulfur recovery (Claus) | sulfuric-acid | 10-100 (usgs-mcs-2024) | low | - | sulfuric-acid | 2 | sulfur-recovery-1 (T2) |
+| 48 | `sulfur-recovery` | Sulfur recovery (Claus) | sulfuric-acid | 10-100 (usgs-mcs-2024) | low; SO2 | - | sulfuric-acid | 2 | sulfur-recovery-1 (T2) |
 | 49 | `bio-ethylene` | Bio-ethylene by ethanol dehydration | bio-based-chemicals | n/a, to be sourced | medium | - | polyethylene | 2 | bio-ethylene-1 (T2) |
 | 50 | `waste-incineration` | Waste incineration with energy recovery | waste-treatment | n/a, to be sourced | medium | - | steam-generation | 2 | waste-incineration-1 (T2) |
-| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | - | polyamide-6 | 2 | caprolactam-1 (T2) |
-| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
-| 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium | - | - | 0 | mdi-1 (T2) |
+| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium; N2O | - | polyamide-6 | 2 | caprolactam-1 (T2) |
+| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low; HCN by-product | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
+| 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium; phosgene | - | - | 0 | mdi-1 (T2), tdi-1 (T2) |
 | 54 | `polystyrene` | Polystyrene | polymers | n/a, to be sourced | low | - | - | 0 | polystyrene-1 (T2) |
-| 55 | `biogas` | Biogas and biomethane | biogas | n/a, to be sourced | medium | anaerobic-digestion, upgrading | steam-generation, hydrogen | 2 | biogas-1 (T2) |
+| 55 | `biogas` | Biogas and biomethane | biogas | n/a, to be sourced | medium; CH4 slip | anaerobic-digestion, upgrading | steam-generation, hydrogen | 2 | biogas-1 (T2) |
 | 56 | `hydrogen-peroxide` | Hydrogen peroxide (anthraquinone process) | inorganic-chemicals | n/a, to be sourced | low | - | propylene-oxide | 0 | hydrogen-peroxide-1 (T2) |
-| 57 | `titanium-dioxide` | Titanium dioxide | inorganic-chemicals | n/a, to be sourced | medium | sulfate, chloride | - | 0 | titanium-dioxide-1 (T2) |
+| 57 | `titanium-dioxide` | Titanium dioxide | inorganic-chemicals | n/a, to be sourced | medium; acid waste (sulfate route) | sulfate, chloride | - | 0 | titanium-dioxide-1 (T2) |
 | 58 | `power-generation` | Electricity generation (on-site and grid technologies) | power-generation | n/a, to be sourced | high | - | air-separation, chlor-alkali, hydrogen, aluminium | 2 | power-generation-1 (T2) |
 | 59 | `demineralised-water` | Demineralised water | utilities | n/a, to be sourced | low | - | steam-generation, hydrogen | 1 | demineralised-water-1 (T2) |
-| 60 | `refrigeration` | Refrigeration and compressed air | utilities | n/a, to be sourced | low | - | - | 2 | utility-chiller (T2), utility-instrument-air (T2) |
+| 60 | `refrigeration` | Refrigeration and compressed air | utilities | n/a, to be sourced | low; refrigerant leaks (HFCs) | - | - | 2 | utility-chiller (T2), utility-instrument-air (T2) |
 | 61 | `mto-olefins` | Methanol to olefins | olefins | n/a, to be sourced | high | - | polyethylene, polypropylene | 0 | mto-olefins-1 (T2) |
 | 62 | `acetaldehyde` | Acetaldehyde (Wacker oxidation of ethylene) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acetaldehyde-1 (T2) |
 | 63 | `acetic-anhydride` | Acetic anhydride | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acetic-anhydride-1 (T2) |
@@ -252,7 +254,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 141 | `cyclohexanone` | Cyclohexanone (phenol hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | caprolactam, adipic-acid | 2 | cyclohexanone-1 (T2) |
 | 142 | `nitrobenzene` | Nitrobenzene (mixed-acid nitration of benzene) | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, 4-aminophenol | 2 | nitrobenzene-1 (T2) |
 | 143 | `1-4-butanediol` | 1,4-Butanediol (Reppe route via butynediol) | oxygenates | 1-10 (wikipedia-1-4-butanediol) | n/a | - | tetrahydrofuran | 2 | 1-4-butanediol-1 (T2) |
-| 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |
+| 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a, to be sourced | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |
 | 145 | `ethanolamines` | Ethanolamines (MEA, DEA, TEA from ethylene oxide and ammonia) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethanolamines-1 (T2) |
 | 146 | `benzyl-chloride` | Benzyl chloride (side-chain chlorination of toluene) | chlorinated-organics | n/a, to be sourced | n/a | - | benzyl-alcohol | 2 | benzyl-chloride-1 (T2) |
 | 147 | `adiponitrile` | Adiponitrile (electrohydrodimerisation of acrylonitrile) | nitrogen-organics | n/a, to be sourced | n/a | - | hexamethylenediamine | 2 | adiponitrile-1 (T2) |
@@ -260,32 +262,32 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 149 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 | 150 | `polycarbonate` | Bisphenol A polycarbonate | polymers | 1-10 (wikipedia-polycarbonate) | n/a | interfacial, melt-transesterification | - | 2 | polycarbonate-1 (T2) |
 | 151 | `propylene-glycol` | Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | - | - | 2 | propylene-glycol-1 (T2) |
-| 152 | `thiamine` | Thiamine chloride hydrochloride (vitamin B1) | nitrogen-organics | n/a | n/a | - | - | 2 | thiamine-1 (T2) |
+| 152 | `thiamine` | Thiamine chloride hydrochloride (vitamin B1) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | thiamine-1 (T2) |
 | 153 | `aluminium-sulfate` | Aluminium sulfate (solid and liquid alum, from aluminium hydroxide) | inorganic-chemicals | n/a, to be sourced | low | hydroxide, bauxite-clay | - | 2 | aluminium-sulfate-1 (T2) |
 | 154 | `isophorone` | Isophorone (self-condensation of acetone) | oxygenates | n/a, to be sourced | n/a | liquid-phase-alkali, vapour-phase-solid-base | isophorone-diamine | 2 | isophorone-1 (T2) |
 | 155 | `1-6-hexanediol` | 1,6-Hexanediol (adipic acid esterification and dimethyl adipate hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | 1-6-hexanediol-1 (T2) |
 | 156 | `linear-alkylbenzene` | Linear alkylbenzene (detergent alkylate, from n-paraffins and benzene) | aromatics | 1-10 (shokri-2022-lab) | n/a | dehydrogenation-solid-acid, dehydrogenation-hf, chlorination-alcl3 | - | 2 | linear-alkylbenzene-1 (T2) |
 | 157 | `glycine` | Glycine (ammonolysis of monochloroacetic acid; Strecker and hydantoin routes) | nitrogen-organics | <1 (wikipedia-glycine) | n/a | mca-hmt, strecker, hydantoin | - | 2 | glycine-1 (T2) |
-| 158 | `pentaerythritol` | Pentaerythritol (from acetaldehyde and formaldehyde, sodium formate co-product) | oxygenates | n/a | n/a | sodium-hydroxide, calcium-hydroxide | - | 2 | pentaerythritol-1 (T2) |
+| 158 | `pentaerythritol` | Pentaerythritol (from acetaldehyde and formaldehyde, sodium formate co-product) | oxygenates | n/a, to be sourced | n/a | sodium-hydroxide, calcium-hydroxide | - | 2 | pentaerythritol-1 (T2) |
 | 159 | `trimethylolpropane` | Trimethylolpropane (TMP) | oxygenates | <1 (wikipedia-trimethylolpropane) | n/a | cannizzaro, hydrogenation | - | 2 | trimethylolpropane-1 (T2) |
 | 160 | `neopentyl-glycol` | Neopentyl glycol (aldol addition of isobutyraldehyde and formaldehyde, hydrogenation) | oxygenates | <1 (molecules-2021-npg) | n/a | hydrogenation, cannizzaro | - | 2 | neopentyl-glycol-1 (T2) |
 | 161 | `allyl-chloride` | Allyl chloride (high-temperature chlorination of propylene) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | allyl-chloride-1 (T2) |
 | 162 | `ethylamines` | Ethylamines (mono-, di- and triethylamine) | nitrogen-organics | n/a, to be sourced | n/a | - | polycarbonate | 2 | ethylamines-1 (T2) |
 | 163 | `ethyleneamines` | Ethyleneamines (EDA, piperazine, DETA, AEEA, TETA by reductive amination of monoethanolamine) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethyleneamines-1 (T2) |
-| 164 | `tromethamine` | Tromethamine (Tris base) by Henry condensation and Raney-nickel hydrogenation in methanol | nitrogen-organics | n/a | n/a | - | - | 2 | tris-1 (T2) |
-| 165 | `tromethamine-hydrochloride` | Tromethamine hydrochloride (Tris hydrochloride) from tris base and hydrochloric acid | nitrogen-organics | n/a | n/a | - | - | 2 | tris-hydrochloride-1 (T2) |
-| 166 | `vitamin-b12` | Vitamin B12 (cyanocobalamin by aerobic fermentation) | bio-based-chemicals | n/a | n/a | - | - | 2 | cyanocobalamin-1 (T2) |
+| 164 | `tromethamine` | Tromethamine (Tris base) by Henry condensation and Raney-nickel hydrogenation in methanol | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | tris-1 (T2) |
+| 165 | `tromethamine-hydrochloride` | Tromethamine hydrochloride (Tris hydrochloride) from tris base and hydrochloric acid | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | tris-hydrochloride-1 (T2) |
+| 166 | `vitamin-b12` | Vitamin B12 (cyanocobalamin by aerobic fermentation) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | cyanocobalamin-1 (T2) |
 | 167 | `methionine` | DL-Methionine (feed-grade, hydantoin route; MHA a variant) | nitrogen-organics | n/a, to be sourced | n/a | hydantoin, mha | - | 2 | dl-methionine-1 (T2) |
 | 168 | `methanethiol` | Methyl mercaptan (methanethiol) from methanol and hydrogen sulfide | sulfur-organics | n/a, to be sourced | n/a | - | methionine | 2 | methanethiol-1 (T2) |
 | 169 | `acrolein` | Acrolein (propylene partial oxidation) | oxygenates | n/a, to be sourced | n/a | - | methionine | 2 | acrolein-1 (T2) |
 | 170 | `p-xylene` | p-Xylene and o-xylene from mixed xylenes (xylene loop) | aromatics | n/a, to be sourced | n/a | adsorption, crystallisation | terephthalic-acid, phthalic-anhydride | 2 | p-xylene-1 (T2) |
 | 171 | `n-butyraldehyde` | n-Butyraldehyde (propylene hydroformylation, isobutyraldehyde co-product) | oxygenates | n/a, to be sourced | n/a | aqueous-rh, lp-oxo | trimethylolpropane, 2-ethylhexanol | 2 | n-butyraldehyde-1 (T2) |
 | 172 | `hydrogen-cyanide` | Hydrogen cyanide (Andrussow process) | inorganic-chemicals | n/a, to be sourced | n/a | andrussow, bma, by-product | methionine, methyl-methacrylate, sodium-cyanide | 2 | hydrogen-cyanide-1 (T2) |
-| 173 | `low-temperature-refrigeration` | Low-temperature refrigeration (ice water and brine, ammonia) | utilities | n/a, to be sourced | low | ice-water-1c, brine-minus-15c, brine-minus-30c | - | 2 | utility-ice-water (T2), utility-brine-minus-15 (T2), utility-brine-minus-30 (T2) |
+| 173 | `low-temperature-refrigeration` | Low-temperature refrigeration (ice water and brine, ammonia) | utilities | n/a, to be sourced | low; refrigerant (ammonia) leaks | ice-water-1c, brine-minus-15c, brine-minus-30c | - | 2 | utility-ice-water (T2), utility-brine-minus-15 (T2), utility-brine-minus-30 (T2) |
 | 174 | `epichlorohydrin` | Epichlorohydrin (allyl chloride route) | chlorinated-organics | n/a, to be sourced | n/a | allyl-chloride, glycerol | - | 2 | epichlorohydrin-1 (T2) |
 | 175 | `isopropanol` | Isopropanol (2-propanol) | oxygenates | n/a, to be sourced | n/a | direct-hydration, indirect-hydration, acetone-hydrogenation | - | 2 | isopropanol-1 (T2) |
-| 176 | `n-butanol` | n-Butanol (propylene hydroformylation, isobutanol co-product) | oxygenates | n/a | n/a | - | - | 2 | oxo-butanols-1 (T2) |
-| 177 | `isobutanol` | Isobutanol (co-product of n-butanol by propylene hydroformylation) | oxygenates | n/a | n/a | - | - | 2 | oxo-butanols-1 (T2) |
+| 176 | `n-butanol` | n-Butanol (propylene hydroformylation, isobutanol co-product) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | oxo-butanols-1 (T2) |
+| 177 | `isobutanol` | Isobutanol (co-product of n-butanol by propylene hydroformylation) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | oxo-butanols-1 (T2) |
 | 178 | `linear-alpha-olefins` | Linear alpha-olefins (1-hexene, 1-octene, 1-decene) by ethylene oligomerisation | olefins | n/a, to be sourced | n/a | shop, cr-on-purpose, ziegler | polyethylene | 2 | linear-alpha-olefins-1 (T2) |
 | 179 | `n-butyl-acrylate` | n-Butyl acrylate (esterification of acrylic acid with n-butanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 | 180 | `methyl-acrylate` | Methyl acrylate (esterification of acrylic acid with methanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
@@ -293,27 +295,27 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 182 | `2-ethylhexyl-acrylate` | 2-Ethylhexyl acrylate (esterification of acrylic acid with 2-ethylhexanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 | 183 | `polymethyl-methacrylate` | Poly(methyl methacrylate) moulding compound | polymers | n/a, to be sourced | low | - | - | 2 | pmma-1 (T2) |
 | 184 | `polybutadiene` | High-cis polybutadiene rubber (BR) | polymers | n/a, to be sourced | n/a | neodymium-solution, lithium-solution | - | 2 | polybutadiene-1 (T2) |
-| 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low | - | vcm | 2 | ethylene-dichloride-1 (T2) |
+| 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low; chlorinated emissions | - | vcm | 2 | ethylene-dichloride-1 (T2) |
 | 186 | `lubricant-base-oils` | Lubricant base oils (API Group II) | refining | n/a, to be sourced | medium | - | - | 2 | lube-base-oils-1 (T2) |
 | 187 | `penicillin-g` | Penicillin G (benzylpenicillin potassium by submerged fed-batch fermentation) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | penicillin-g-1 (T2) |
 | 188 | `triethylaluminium` | Triethylaluminium (two-step hydroalumination) | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | triethylaluminium-1 (T2) |
 | 189 | `l-lysine` | L-Lysine (fermentation, feed-grade granulate) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | l-lysine-1 (T2) |
 | 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
-| 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium | VOC emissions | - | 2 | ethyl-acetate-1 (T2) |
-| 192 | `cyclohexane` | Cyclohexane by catalytic hydrogenation of benzene | aromatics | n/a, to be sourced | low | benzene handling | - | 2 | cyclohexane-1 (T2) |
-| 193 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium | ammonia, fluoride and dust to air | - | 2 | diammonium-phosphate-1 (T2) |
+| 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium; VOC emissions | - | - | 2 | ethyl-acetate-1 (T2) |
+| 192 | `cyclohexane` | Cyclohexane by catalytic hydrogenation of benzene | aromatics | n/a, to be sourced | low; benzene handling | - | - | 2 | cyclohexane-1 (T2) |
+| 193 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium; ammonia, fluoride and dust to air | - | - | 2 | diammonium-phosphate-1 (T2) |
 | 194 | `ferric-chloride` | Iron(III) chloride, 40 wt% solution (steel scrap, hydrochloric acid and chlorine) | inorganic-chemicals | n/a, to be sourced | low | - | wastewater-treatment, vcm | 2 | ferric-chloride-1 (T2) |
 | 195 | `fumaric-acid` | Fumaric acid (hydrolysis of maleic anhydride and catalytic isomerisation) | oxygenates | <1 (roa-engel-2008-fumaric) | n/a | - | - | 2 | fumaric-acid-1 (T2) |
-| 196 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low | SO3 and acid mist | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
-| 197 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
+| 196 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low; SO3 and acid mist | oleum-tower | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
+| 197 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a; reproductive toxicity (REACH Annex XVII entry 71) | - | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
 | 198 | `hydrated-lime` | Hydrated lime (dry calcium hydroxide) | cement-lime | n/a, to be sourced | low | - | - | 2 | hydrated-lime-1 (T2) |
-| 199 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium | N2O, NOx | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
-| 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
+| 199 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium; N2O, NOx | - | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
+| 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a; VOC emissions | - | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
 | 201 | `isobutane` | Isobutane by n-butane isomerisation | refining | n/a, to be sourced | n/a | - | - | 2 | butane-isomerisation-1 (T2) |
-| 202 | `carbon-black` | Carbon black by the oil-furnace process (with tail-gas boiler) | inorganic-chemicals | n/a, to be sourced | medium | SO2 emissions, particulate matter | - | 2 | carbon-black-1 (T2) |
-| 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
+| 202 | `carbon-black` | Carbon black by the oil-furnace process (with tail-gas boiler) | inorganic-chemicals | n/a, to be sourced | medium; SO2 emissions, particulate matter | - | - | 2 | carbon-black-1 (T2) |
+| 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low; PCDD/F, chlorine recovery | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
 | 204 | `dimethyl-ether` | Dimethyl ether by dehydration of methanol | oxygenates | n/a, to be sourced | n/a | - | - | 2 | dimethyl-ether-1 (T2) |
-| 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low | VOC emissions | - | 2 | acetone-ipa-1 (T2) |
+| 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low; VOC emissions | - | - | 2 | acetone-ipa-1 (T2) |
 | 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
 | 207 | `hydrotreated-pyrolysis-gasoline` | Hydrotreated pyrolysis gasoline (C6-C8 heart cut for aromatics extraction) | aromatics | n/a, to be sourced | low | - | btx | 2 | pygas-hydrotreating-1 (T2) |
 | 208 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
@@ -332,12 +334,12 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 221 | `paraformaldehyde` | Paraformaldehyde flakes | oxygenates | n/a, to be sourced | low | - | - | 2 | paraformaldehyde-1 (T2) |
 | 222 | `toluene-disproportionation` | Toluene disproportionation to benzene and mixed xylenes | aromatics | n/a, to be sourced | low | - | p-xylene | 2 | toluene-disproportionation-1 (T2) |
 | 223 | `1-butene` | 1-Butene for polyethylene | olefins | n/a, to be sourced | low | - | polyethylene | 2 | 1-butene-1 (T2) |
-| 224 | `chlorine-from-hcl` | Chlorine from by-product hydrogen chloride (catalytic oxidation) | chlor-alkali | n/a, to be sourced | low | catalytic-oxidation, hydrochloric-acid-electrolysis | mdi-tdi | 2 | chlorine-from-hcl-1 (T2) |
+| 224 | `chlorine-from-hcl` | Chlorine from by-product hydrogen chloride (catalytic oxidation) | chlor-alkali | n/a, to be sourced | low; chlorine recycling | catalytic-oxidation, hydrochloric-acid-electrolysis | mdi-tdi | 2 | chlorine-from-hcl-1 (T2) |
 | 225 | `benzoic-acid` | Benzoic acid | aromatics | n/a, to be sourced | n/a | - | benzoyl-chloride | 2 | benzoic-acid-1 (T2) |
 | 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
-| 228 | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2) |
-| 229 | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
+| - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
+| - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
@@ -388,8 +390,14 @@ production route or process stays open, since a Tier-0 estimate does not replace
   on an unknown process and warns when the process does not make the entry's product.
 - Sourcing a volume: replace `band: "n/a"` with a band and a `source` id, and add the source to
   `sources:`.
-- New entry or re-ranking: keep ranks contiguous, then regenerate the table above (the test
-  says which rows differ).
-- Products that a folder makes but the ranked list did not name are appended after it (ranks
-  62 to 90, alphabetical, added 2026-10-30) with `volume` and `relevance` `n/a`. Their rank is
-  provisional, not a judgement on the criteria above; re-ranking them is a reviewed change.
+- New entry: **do not give it a rank** (ADR 0073). An entry without one is not ranked yet; it
+  goes in the unranked block at the end, in `id` order. Then run
+  `python scripts/coverage_report.py` to regenerate the table above. There is no number to pick,
+  so two branches adding a process no longer conflict over one.
+- Ranking an entry, or re-ranking one: a deliberate change to this file, made on the criteria
+  above and reviewed. Ranks are unique and ascend in file order; they need not be contiguous,
+  and **no entry is ever renumbered** - a gap stays a gap.
+- Ranks 1 to 61 are the list ranked on the criteria, and `summary_top` (50) counts those. Ranks
+  62 and up were appended with their covering folders and say "Rank provisional" in their own
+  notes: they are a queue, not a judgement. ADR 0073 stopped the list growing that way; it did
+  not renumber them.
