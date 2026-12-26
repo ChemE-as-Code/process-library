@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 197 public process folders: 197 engineering projects (a `plant.yaml` with a process
+The table lists 199 public process folders: 199 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -61,6 +61,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`ammonium-hydroxide-1`](processes/ammonium-hydroxide-1/) | Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonium-nitrate-1`](processes/ammonium-nitrate-1/) | Ammonium nitrate, fertiliser-grade prills, by pressure neutralisation of 60 wt% nitric acid with ammonia, evaporation and an abated prill tower (500 kt/a), and calcium ammonium nitrate (a hand-written Tier 1 dataset, LVIC-AAF BREF values) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI datasets) |
 | [`ammonium-sulfate-1`](processes/ammonium-sulfate-1/) | Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid in a vacuum saturator-crystallizer (150 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`anaerobic-wastewater-pretreatment-1`](processes/anaerobic-wastewater-pretreatment-1/) | High-rate anaerobic pretreatment of concentrated industrial wastewater in UASB reactors with a biogas boiler (3000 m3/d) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`aniline-1`](processes/aniline-1/) | Aniline by adiabatic gas-phase hydrogenation of nitrobenzene (25 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`asu-1`](processes/asu-1/) | Cryogenic air separation unit, 500 t/d GOX | screening (calculation maturity: balanced; not independently reviewed) | yes (DEXPI P&IDs, BFD/PFD, 3D layout, MTO, LCA, DWSIM checks) |
 | [`benzoic-acid-1`](processes/benzoic-acid-1/) | Benzoic acid by liquid-phase air oxidation of toluene over dissolved cobalt, with a toluene flash on reaction heat, vacuum rectification, a flaker and a catalytic vent oxidiser (75 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

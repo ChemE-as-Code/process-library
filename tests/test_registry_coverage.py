@@ -92,6 +92,7 @@ NO_REGISTRY_IDENTITY = {
     "adiponitrile-1/consumable:potassium-phosphate": "the electrolyte's potassium phosphate, which the source names without saying which orthophosphate (mono-, di- or tripotassium), not one substance",
     "adiponitrile-1/consumable:potassium-borate": "the electrolyte's potassium borate, of no stated boron-oxygen composition, not one substance",
     "adiponitrile-1/consumable:quaternary-ammonium-salt": "ethyltributylammonium phosphate, a speciality electrolyte salt of no stated phosphate form; no registry entry",
+    "anaerobic-wastewater-pretreatment-1/feed:iron-hydroxide": "an iron hydroxide desulfurisation medium (hydrated oxides with a binder), counted as FeOOH, not one substance",
     "aniline-1/consumable:hydrogenation-catalyst": CATALYST,
     "asu-1/consumable:lube-oil": ARTICLE,
     "asu-1/consumable:molecular-sieve": SORBENT,
