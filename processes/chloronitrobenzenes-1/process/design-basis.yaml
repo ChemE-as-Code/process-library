@@ -1,0 +1,72 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# 4- and 2-chloronitrobenzene by adiabatic mixed-acid nitration of chlorobenzene, issue
+# ChemE-as-Code/process-library#1525. Values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: 4-chloronitrobenzene, 99 wt%, molten; the 2-chloronitrobenzene follows from the isomer ratio (1523 kg/h)
+  product: {value: 60, unit: t/d, provenance: assumed}   # ASSUMED (D-002)
+  product_kg_per_h: 2500                                 # 20 kt/a in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+  turndown_percent: null
+feeds:
+  - name: Chlorobenzene
+    terminal: CBF
+    source_of_values: "taken as pure (D-003); no library process makes it"
+    composition_wt: {chlorobenzene: {value: 100, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Nitric acid 60 wt%
+    terminal: NAF
+    source_of_values: "library process nitric-acid-1 (product ACID, 60 wt%), D-003"
+    composition_wt: {nitric_acid: {value: 60, unit: "%"}, water: {value: 40, unit: "%"}}
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Sulfuric acid 98.5 wt% (make-up)
+    terminal: SAF
+    source_of_values: "library process sulfuric-acid-1 (product ACID, 98.5 wt%), D-003"
+    composition_wt: {sulfuric_acid: {value: 98.5, unit: "%"}, water: {value: 1.5, unit: "%"}}
+  - name: Caustic soda 50 wt%
+    terminal: NAOHF
+    source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), D-003"
+    composition_wt: {sodium_hydroxide: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "600 kg/h to the neutral and then the alkaline wash (ASSUMED, D-006)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+products:
+  - name: 4-Chloronitrobenzene (main product)
+    terminal: PCNP
+    purity: "99.0 wt% para, 0.9 % ortho, 0.1 % meta, the product of US 3,368,365 A's example; molten at 363 K (D-008)"
+  - name: 2-Chloronitrobenzene (co-product)
+    terminal: OCNP
+    purity: "99.2 wt% ortho, 0.7 % para, 0.1 % dinitro compound, the product of US 3,368,365 A's example; molten at 318 K (D-008)"
+  - name: Meta-rich cut
+    terminal: MCUT
+    use: "the outlet of the meta isomer, 52 wt% meta and 47 % para, to incineration with acid-gas scrubbing (ASSUMED, D-008)"
+  - name: Dinitro residue
+    terminal: RES
+    use: "50 wt% dinitrochlorobenzene in ortho isomer, to incineration (D-008, D-010)"
+  - name: Separator off-gas
+    terminal: OFFG
+    use: "nitrous gases with chlorobenzene, to the site's waste-gas treatment (not chosen), D-005"
+  - name: Acidic effluent
+    terminal: WWA
+    use: "acid wash water and column water, to neutralisation and biological treatment (D-006)"
+  - name: Alkaline wash water
+    terminal: WWB
+    use: "nitrophenolates, to a treatment that destroys them ahead of the biological plant (outside the boundary, D-006)"
+utilities:
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "acid evaporator and the column reboilers (D-009)", note: ASSUMED level}
+  - {name: LP steam, pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 432.0, unit: K, provenance: assumed}, use: "wash water and crystal melting (D-009)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, use: "both melt crystallisers", note: ASSUMED (D-009)}
+  - {name: Electric power, use: "acid circulation, vacuum, wash, column and melt pumps (D-009)"}
+site:
+  location: ASSUMED generic site, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Mixed acid 4.7 wt% HNO3 and 75.6 wt% H2SO4 at 313 K, 1.09 mol chlorobenzene per mol nitric acid (US 6,586,645 B2 Example 1), D-005."
+  - "Isomer shares and dinitro compound of the same example; 99.6 % of the nitric acid converted (Runtu plant report); 500 ppm nitrophenols ASSUMED, D-004."
+  - "Wash and column splits ASSUMED, D-006 and D-007; the isomer separation set for the stream compositions of US 3,368,365 A, D-008."
+  - "Isomer volatilities are ideal, from open-package vapour pressures (para/ortho 1.21); at 1.10 the MP steam is 1.44 times as large, D-009."

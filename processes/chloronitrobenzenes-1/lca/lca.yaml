@@ -1,0 +1,111 @@
+# Goal and scope of the chloronitrobenzenes-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011). This study links no background,
+# so every feed, utility and waste carries `missing:` with the activity it should connect to, never
+# zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml and the shared lci/mappings.yaml make the links.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of 4-chloronitrobenzene and its co-product
+  2-chloronitrobenzene made by adiabatic mixed-acid nitration of chlorobenzene with the isomers
+  separated by melt crystallisation and vacuum distillation, at the concept stage: which raw
+  materials, utilities and wastes the plant exchanges, as the foreground for a cradle-to-gate
+  study.
+functional_unit: {product: PCNP, amount: 1, unit: kg, source: "1 kg of molten 4-chloronitrobenzene, 99.0 wt%, at the plant gate, stream S36 (D-002, D-008)"}
+# cradle-to-gate, so that the purchased inputs remain gaps or links instead of being mapped free
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous adiabatic nitration of chlorobenzene (1.09 mol per mol nitric acid) with mixed acid (4.7 wt% HNO3, 75.6 wt% H2SO4) in a tube nitrator from 40 to 92 C; spent acid reconcentrated to 82 wt% at 10 kPa(a) and recycled; acid, alkaline and neutral washing; chlorobenzene recovered by vacuum distillation; para isomer crystallised from the melt, mother liquor distilled under vacuum, ortho isomer crystallised, intermediate cuts recycled; meta-rich cut and dinitro residue to incineration; 20 kt/a para and 12.2 kt/a ortho isomer in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  # method: mass is the default and is left unset on purpose, as btx-1: core does not write a
+  # default method into lca/dataset.yaml, and scripts/build_lci.py would flag an explicit 'mass'.
+  coproducts: [PCNP, OCNP]
+  source: >-
+    D-011: mass allocation between the two isomers, 62.1 % to the para and 37.9 % to the ortho
+    product. No subdivision: one reaction makes both in a fixed ratio and the crystallisers and
+    columns serve both through their recycles. No physical relationship of the hierarchy's step 2
+    applies: both leave as melts near ambient conditions, neither is a fuel. As isomers they have
+    the same composition and nearly the same heating value, so energy content gives the same shares.
+  deviation: >-
+    D-011: step 3 of docs/system-model.md compares the prices per kg; no open, dated prices of the
+    two isomers were sourced (the registry has none), so the ratio is not computed. Both are bulk
+    intermediates of one plant and are ASSUMED within a price ratio of 5, for which the rule gives
+    mass. To be tested once prices are sourced.
+flows:
+  # --- raw materials
+  - key: feed:CBF
+    missing: "linked in the Atlas LCI to the shared chlorobenzene entry (lca/mappings.yaml), whose open variant is a Tier 0 estimate from benzene and chlorine; connect to: chlorobenzene by chlorination of benzene, per kg"
+    source: "flowsheet stream S1 (D-003, D-005)"
+  - key: feed:NAF
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): nitric acid 60 wt%, per kg of solution"
+    source: "flowsheet stream S2, counted by mass of 60 wt% solution (D-003)"
+  - key: feed:SAF
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt%"
+    source: "flowsheet stream S3, the make-up for the acid the crude entrains (D-005)"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
+    source: "flowsheet stream S23 (D-006)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water, per kg"
+    source: "flowsheet stream S21, the wash water (ASSUMED, D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P3 (D-009); P2 and P3 are ASSUMED lumps"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q3, Q8, Q13, Q15 and Q17: the acid evaporator and the reboilers (D-009)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 600 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q7, Q12 and Q21: wash water and crystal melting (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q4 to Q6, Q9, Q10, Q14, Q16, Q18 and Q19 (D-009)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI to the shared chilled-water entry, processes/utility-chiller (lca/mappings.yaml); connect to: chilled water at 280 K from a compression chiller, per kWh removed"
+    source: "flowsheet energy streams Q11 and Q20: both crystallisers (D-009)"
+  # --- wastes to treatment
+  - key: product:MCUT
+    treatment: {kind: waste, route: "the meta-rich cut (52 wt% meta, 47 % para; 46 wt% carbon) to hazardous-waste incineration with acid-gas scrubbing (D-008)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration at 45 wt% fossil carbon (lca/mappings.yaml); connect to: incineration of a chlorinated nitroaromatic residue, per kg, with its HCl scrubbing and NOx"
+    source: "flowsheet stream S40 (D-008)"
+  - key: product:RES
+    treatment: {kind: waste, route: "the dinitro residue (50 wt% dinitrochlorobenzene in ortho isomer; 41 wt% carbon) to hazardous-waste incineration, kept molten and diluted (D-008, D-010)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration at 45 wt% fossil carbon (lca/mappings.yaml); connect to: incineration of a dinitroaromatic residue, per kg"
+    source: "flowsheet stream S46 (D-008)"
+  - key: product:WWA
+    treatment: {kind: waste, route: "neutralisation and biological treatment of the acid wash water and the column water (1.1 wt% H2SO4, 0.4 % HNO3, about 0.1 % chloronitrobenzenes) (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater per kg); connect to: treatment of an acidic nitroaromatic wastewater, per kg, with its neutralisation"
+    source: "flowsheet stream S33 (D-006)"
+  - key: product:WWB
+    treatment: {kind: waste, route: "the alkaline wash water (0.33 wt% nitrophenols, 1.0 wt% NaOH) to a treatment that destroys the nitrophenolates, then biological treatment (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater per kg), which leaves out the destruction of the nitrophenolates; connect to: treatment of alkaline nitroaromatic wastewater, per kg"
+    source: "flowsheet stream S27 (D-006)"
+  - key: product:OFFG
+    treatment: {kind: waste, route: "the separator's off-gas (nitric oxide with chlorobenzene) to the site's waste-gas treatment, not chosen (D-005)"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: treatment of a NOx-bearing waste gas with chlorobenzene, per kg"
+    source: "flowsheet stream S9 (D-004, D-005)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of chlorobenzene and the chloronitrobenzenes are not estimated (D-011)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the chlorobenzene, nitric acid and molten product tanks is not estimated (D-011)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [E-104, C-101, C-201, C-202, C-203], reason: "The vacuum pumps' exhaust (leakage air with traces of organics and nitrous gases) is not estimated (D-011)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1525, unreviewed"
