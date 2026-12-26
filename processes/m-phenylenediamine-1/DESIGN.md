@@ -30,7 +30,7 @@ isomer limits need customer data. No polymer-grade claim.
 * R101 represents sequential nitrations through nitrobenzene as
   C6H6 + 2 HNO3 → C6H4N2O4 + 2 H2O. Assume full conversion, with
   90/6/4 mol% meta/ortho/para as a rounded trial split consistent
-  with meta predominance in [1]. No oxidation or acid loss as NOx.
+  with meta predominance in [2]. No oxidation or acid loss as NOx.
   Concentration and circulation of sulfuric acid are internal to
   R101/V101. Only makeup crosses the net model. S4 excludes circulating
   acid and cannot be used to size a separator. S5 takes all makeup
@@ -56,6 +56,23 @@ isomer limits need customer data. No polymer-grade claim.
   Pure HNO3 is 60% of the 2.725 kg/kg feed. Hydrogen (0.113 kg/kg)
   sees only the finishing loss. btx-1 and hydrogen-1 are mass proxies
   ignoring trace impurities and pressure conditioning.
+
+### Crystallization sensitivity
+
+The first two methanol trials in [2] give paired feed and recovery
+observations. The DNB isomers have equal molar masses, so the mass
+fractions also apply on a mole basis. Replacing 0.90 × 0.80 in the
+benzene calculation with the single crystallization case (0.85 × 0.641)
+raises consumption to 1.339 kg/kg. The two-stage case (0.88 × 0.759)
+gives 1.092 kg/kg. Both retain our ideal reduction and 1% finishing
+loss. Feed composition also changed between trials, so the difference
+cannot be attributed solely to the second crystallization.
+
+The design case is optimistic on both counts. Neither example
+demonstrates complete rejection of non-meta isomers. Assay the crystals
+and mother liquor separately before assigning a product grade. The
+patent reduces the mother liquor, whereas S8 leaves this boundary.
+These calculations therefore cannot benchmark whole-plant consumption.
 
 ## D-3. Duty and safety limits
 
@@ -102,7 +119,8 @@ properties or encyclopedia data reused.
    Co-production with aniline differs from this boundary.
 2. [CN102942485A](https://patents.google.com/patent/CN102942485A/en),
    English machine translation, abstract and process steps 1–3 read.
-   Crystallization and filtration supported. Its mother liquor conversion
+   Background and embodiments 1 and 2 read on 2026-12-26 for the
+   feed split and recovery sensitivity. Crystallization and filtration supported. Its mother liquor conversion
    is omitted here.
 3. [US2619503A](https://patents.google.com/patent/US2619503A/en),
    Example 2 search excerpt read only, aqueous palladium precedent.

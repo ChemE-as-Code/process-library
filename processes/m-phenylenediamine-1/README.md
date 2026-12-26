@@ -3,7 +3,9 @@
 This unreviewed concept tracks 770.85 kg/h of ideal meta product. The largest
 modelled loss is in crystallization. At 80% assumed meta recovery, each kg
 of product sends 0.611 kg of mixed dinitrobenzenes (DNB) to treatment,
-including more meta than ortho and para combined.
+including more meta than ortho and para combined. Using the feed splits
+and recoveries from two [crystallization trials](DESIGN.md#crystallization-sensitivity)
+raises estimated benzene use from 1.013 to 1.092–1.339 kg/kg product.
 
 The [design record](DESIGN.md) explains the assumed split and the open
 evidence. Follow the [stream narrative](process/narrative.md) alongside

@@ -1,5 +1,6 @@
 """Audit the net streams independently of the reactor conversion model."""
 
+import csv
 import re
 from collections import Counter
 from pathlib import Path
@@ -50,3 +51,20 @@ def test_net_requirements_and_reject():
     assert {k: v * mass["S8"] / 168.108 for k, v in reject.items()} == pytest.approx(
         {"M": 1.8, "O": 0.6, "P": 0.4}
     )
+
+
+def test_acid_inventory_counts_solution_mass():
+    streams = yaml.safe_load((PROCESS / "flowsheet.yaml").read_text())["streams"]
+    states = {s["id"]: s["state"]["design"] for s in streams}
+    with (PROCESS.parent / "lca/inventory.csv").open(newline="") as inventory:
+        rows = {row["key"]: row for row in csv.DictReader(inventory)}
+    for stream, component, strength, key in [
+        ("S2", "NA", 0.60, "feed:NAF"),
+        ("S3", "SA", 0.985, "feed:SAF"),
+    ]:
+        feed = states[stream]
+        assert feed["composition"]["values"][component] == pytest.approx(strength)
+        assert rows[key]["unit"] == "kg"
+        assert float(rows[key]["quantity"]) == pytest.approx(
+            feed["flow"]["value"] / states["S15"]["flow"]["value"], rel=5e-6
+        )
