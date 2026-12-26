@@ -32,33 +32,40 @@ selecting materials or specifying equipment.
 
 ## D-02 — Water removal and product
 
-E101 cools to 303 K. V101 sends 95% of water and 2% of ketone to wastewater.
-Regenerable adsorption in D101 removes 80% of remaining water as condensate.
-C101 rejects 90% of feed water in wet heads with equal mass ketone. This represents
-an ASSUMED 50 wt% water azeotrope limit at 101.325 kPa. The cooled bottoms contain
-740.46 kg/h ketone and 0.162 kg/h water, above the 99.9 wt% binary target.
-Annual liquid output is about 5.93 kt. Trace organic and metal specifications are open.
+[US2623072A, separator 63](https://patents.google.com/patent/US2623072A/en)
+reports 13.8 vol% water in the organic layer and 29.6 vol% ketone in the aqueous
+layer. Assuming additive volumes and densities of 1.00 and 0.954 kg/L for water
+and ketone gives approximately 14.4 and 28.6 wt% respectively. The temperature
+is unclear. Applying this tie line at the E101 outlet temperature of 303 K is provisional.
 
-At 1–5% decanter ketone loss the product ketone changes from 748.0 to 717.7 kg/h.
-If only 90% of water decants, dryer and column water loads double and final moisture
-rises to about 439 ppm. At 30–70 wt% water overhead the base water cut costs
-3.40–0.63 kg/h ketone, using water cut times (1-w)/w. Route these heads and the heavy purge to incineration (30% and 45% carbon proxies) for
-solvent treatment. Generic wastewater proxies may understate the burden.
+The lever rule gives S7 = (162.135 − 0.144 × 919.197)/(0.714 − 0.144)
+= 52.23 kg/h, including 14.94 kg/h ketone and 23.0% of the incoming water.
+S8 carries 124.84 kg/h water. D101 adsorbs 80% with no ketone loss and
+returns 99.87 kg/h as wastewater condensate. Verify bed capacity and cycling.
+Segregate solvent-rich S7 for treatment. Generic wastewater proxies may understate
+its burden. Route wet heads and heavy purge to incineration (30% and 45% carbon proxies).
 
-The [separation check](scripts/check_reflux.py) also combines the ASSUMED splits.
-At 90% water removal in V101, 5% ketone loss and 30 wt% water in the heads,
-S12 contains 712.40 kg/h ketone and 455 ppm water by mass. At 95%, 1% and
-70 wt% respectively it contains 748.87 kg/h ketone and 216 ppm water.
-The base case gives 740.46 kg/h and 219 ppm. All three meet the binary target
-if the dryer and column maintain their fractional water cuts. These cases test
-material accounting only. They do not establish equilibrium or dryer capacity.
+At 101.325 kPa the azeotrope is ASSUMED to contain 50 wt% water.
+Rejecting 90% of S10 water overhead leaves 3,458 ppm in S12, above the
+1,000 ppm binary limit. C101 must remove roughly 97.2% or more, so specify
+98% as a design target pending VLE validation. S11 then takes 24.47 kg/h
+each of water and ketone. S12 delivers 717.66 kg/h ketone and 0.499 kg/h
+water (695 ppm), or 718.15 kg/h liquid and 5.75 kt/y. Trace specifications remain open.
+
+The [separation check](scripts/check_reflux.py) pairs S8 water and S7 ketone
+mass percentages of (12, 25), (14.4, 28.6) and (17, 32) with 30, 50 and
+70 wt% water in the heads at both column cuts. Ketone loss equals overhead
+water times (1−w)/w for heads water fraction w. At the patent tie line and
+98% removal, product ketone ranges from 685.03 to 731.64 kg/h. The 90%
+cases fail. Fractional cuts are imposed without checking off-design capacity.
 
 DWSIM was absent from PATH. The shortcut in scripts/check_reflux.py uses a saturated
 liquid feed pinch after preheating, constant molar overflow and a total condenser.
 For feed water mole fraction x and equilibrium vapour y, Rmin = (xD-y)/(y-x).
-At local water volatility ratios 100, 150 and 200 it gives Rmin 0.644, 0.368 and
-0.231 respectively, below R = 2.0. These intentionally broad trial values describe
-only the dilute feed pinch. A separate azeotropic pinch could invalidate the split.
+Trial local relative volatilities of 10, 20 and 30 give minimum reflux ratios
+of 0.447, 0.104 and 0 (negative bounds clipped), below R = 2. These span
+the transition where feed vapour reaches the assumed heads composition.
+They test only the feed pinch. A separate azeotropic pinch could invalidate the split.
 Next obtain measured tie lines and isobaric VLE, fit NRTL and rerun a rigorous
 heterogeneous column and decanter before fixing stage count or recovery.
 
@@ -71,12 +78,14 @@ and 9 kmol/h times 205 MJ/kmol (100 reaction, 35 ketone and 41 water vaporisatio
 29 vapour sensible allowance, 512.5 kW rounded). These are trial enthalpies.
 A ±50 MJ/kmol change in reaction heat changes input by ±125 kW.
 E101 rejects about 340 kW from 190 kW latent plus cooling the vapour mixture
-by 260 K at about 1.58 kJ/kg/K. D101 budgets 10 kW for regeneration and auxiliaries.
-C101 allows 110 kW including roughly 41 kW feed heating (2 kJ/kg/K over 100 K),
-about 4 kW vaporisation (three times heads at 1.4 MJ/kg) and contingency for
-boilup, losses and drives. Cooling provision matches both downstream inputs.
-These allowances lack a rigorous enthalpy closure. Grid input is 1.226 kWh/kg,
-cooling 0.621 kWh/kg at 298.15 K supply. No direct fuel or steam is imported.
+by 260 K at about 1.58 kJ/kg/K. D101 allows 160 kW for
+99.87 kg/h desorbed water at an assumed 5.76 MJ/kg including 2.3 MJ/kg
+vaporisation and 3.46 MJ/kg for binding, bed heating and losses.
+C101 allows 130 kW including 43 kW feed heating (2 kJ/kg/K over 100 K),
+57 kW vaporisation (three times heads at 1.4 MJ/kg) and 30 kW margin
+for losses and drives. Cooling provision matches both downstream inputs.
+Without rigorous enthalpy closure, budget 1,078 kW electricity (1.501 kWh/kg)
+and 630 kW cooling (0.877 kWh/kg) at 298.15 K supply. No direct fuel or steam is imported.
 
 ## Evidence and limits
 
@@ -86,7 +95,8 @@ cooling 0.621 kWh/kg at 298.15 K supply. No direct fuel or steam is imported.
    and phase separation. It asks for yield measurement and supplies no continuous yield.
 2. [US4895985A](https://patents.google.com/patent/US4895985A/en), p. 2, fluid-bed
    discussion and example excerpt reviewed 2026-12-24. Gas-phase operation
-   confirmed in the online Description and fluidised-bed example on 2026-12-26. Different phase and catalyst
+   confirmed in the online Description and fluidised-bed example on 2026-12-26. Examples 1–3 give gas-phase
+   yields of 87.3%, 88.4% and 88.1%. Different phase and catalyst
    contact preclude transplanting the yield. Neither source benchmarks industrial
    power or acid use for this train.
 3. [Ketones, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a15_077.pub2),

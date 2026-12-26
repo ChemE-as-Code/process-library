@@ -16,14 +16,16 @@ def test_yield_recovery_and_purge():
         return state["flow"]["value"] * state["composition"]["values"].get(component, 0)
 
     # Check each separation independently so compensating losses cannot pass.
-    assert mass(7, "H2O") == pytest.approx(0.95 * mass(6, "H2O"))
-    assert mass(7, "KETONE") == pytest.approx(0.02 * mass(6, "KETONE"))
+    assert mass(7, "H2O") == pytest.approx(0.714 * streams["S7"]["flow"]["value"])
+    assert mass(7, "KETONE") == pytest.approx(0.286 * streams["S7"]["flow"]["value"])
+    assert mass(8, "H2O") == pytest.approx(0.144 * streams["S8"]["flow"]["value"])
     assert mass(9, "H2O") == pytest.approx(0.80 * mass(8, "H2O"))
-    assert mass(11, "H2O") == pytest.approx(0.90 * mass(10, "H2O"))
+    assert mass(11, "H2O") == pytest.approx(0.98 * mass(10, "H2O"))
     assert mass(11, "KETONE") == pytest.approx(mass(11, "H2O"))
 
     yield_fraction = 0.90
-    recovery = 0.98 - 0.009 * 18.015 / 84.118
+    organic = (0.714 * (84.118 + 18.015) - 18.015) / (0.714 - 0.144)
+    recovery = organic * (0.856 - 0.144 * 0.20 * 0.98) / 84.118
     product = mass(12, "KETONE")
     assert product == pytest.approx(10 * yield_fraction * recovery * 84.118)
     assert mass(1, "AA") / product == pytest.approx(146.142 / 84.118 / yield_fraction / recovery)
