@@ -357,7 +357,7 @@ def test_registry_coverage_benchmarks_and_docs_name_the_entry():
     entry = next(e for e in coverage if e["id"] == "2-phenylphenol")
     assert entry["family"] == "oxygenates"
     assert [c["process"] for c in entry["covered_by"]] == ["ortho-phenylphenol-1"]
-    assert entry["rank"] == max(e["rank"] for e in coverage)
+    assert "rank" not in entry  # a new entry is not ranked yet (ADR 0073)
 
     bench = _load("benchmarks/oxygenates.yaml", KIT)
     kpis = next(d for d in bench["datasets"] if d["process"] == "ortho-phenylphenol-1")["kpis"]
