@@ -2,7 +2,8 @@
 # Decision D-013 in DESIGN.md (simulation scope, specs and property package); first run D-014
 # (process/simulation-run.json). Every spec repeats a design choice of DESIGN.md (D-003 to
 # D-010) or the value of the independent balance scripts/loop_balance.py (D-006), ASSUMED,
-# with its source.
+# with its source. The kij of CH4, H2 and CO2 with methanol are fitted to data (D-025); the
+# recorded run predates them.
 schema: cheme/simulation/v1
 kind: simulation
 simulator: dwsim
@@ -14,7 +15,7 @@ method_selection:
     is_polar: true                    # methanol and water (converter effluent, crude, both columns)
     is_electrolyte: false             # no salts, acids or ions in the model (D-005: no by-products, no formic acid)
     has_pseudocomponents: false       # seven pure compounds with CAS numbers (process/materials.yaml)
-    interaction_parameters_available: false  # uncertain: no sourced PR kij for the syngas/methanol/water pairs is recorded in this project (the balance script uses thermo's ChemSep set, DWSIM its own database); the conservative answer
+    interaction_parameters_available: false  # only CH4, H2 and CO2 with methanol have a sourced PR kij (interaction_parameters below, D-025); the CO, N2, gas-gas and water pairs keep DWSIM's own, unsourced ones; the conservative answer
     liquid_liquid_expected: false     # methanol and water are fully miscible; the dissolved gases do not form a second liquid
     vapor_association_expected: false # no carboxylic acids or HF (methanol's weak vapour-phase association is not this fact)
   substitution: >-
@@ -28,10 +29,42 @@ method_selection:
     110-200 kPa(a)) the same facts at 2 bar(a) recommend NRTL with interaction parameters known
     (UNIFAC without), so methanol-water VLE under PR with DWSIM's own kij is the known weak spot
     of this model, as are the methanol and water condensation in E-103 / V-101 at 75 bar and
-    CO2 solubility in the crude. Neither package is qualified here: methods.yml benchmarks DWSIM
+    CO2 solubility in the crude; for the last, the kij of CO2 (and of CH4 and H2) with methanol
+    are fitted to measured solubilities (D-025), those with water are not. Neither package is qualified here: methods.yml benchmarks DWSIM
     PR for nitrogen, oxygen and argon only and DWSIM NRTL for ethanol-water bubble points at
     101.3 kPa only, not methanol-water. PR is used on that basis, as in the balance script
     (D-006), so that the run checks the script; to be confirmed by the reviewer (D-013).
+# Fitted by scripts/fit_gas_solubility.py to measured solubilities at 291-338 K (D-025); they
+# replace DWSIM's own (which has none, so 0, for CH4 and H2, and a lower one for CO2).
+# The recorded DWSIM run (process/simulation-run.json), the stream values and the duties predate
+# them: they are still those of DWSIM's own kij until the rerun (DESIGN.md open input I-17).
+interaction_parameters:
+  - components: [CH3OH, CH4]
+    kij:
+      value: -0.031
+      unit: "1"
+      provenance: calculated
+      source: >-
+        D-025: scripts/fit_gas_solubility.py, fitted to 24 points at 298-338 K, 25-151 bar, mean deviation 8.0 %;
+        data of Yarym-Agaev et al. 1985 (IUPAC SDS 27/28), Frost et al. 2014, Xia et al. 2004 (NIST ThermoML)
+  - components: [CH3OH, H2]
+    kij:
+      value: -0.289
+      unit: "1"
+      provenance: calculated
+      source: >-
+        D-025: scripts/fit_gas_solubility.py, fitted to 28 points at 291-320 K, 3-152 bar, mean deviation 6.1 %;
+        data of Krichevskii et al. 1937, Krichevskii and Efremova 1951, Michels et al. 1953 (IUPAC SDS 5/6),
+        Descamps et al. 2005, Wu et al. 2019 (NIST ThermoML)
+  - components: [CH3OH, CO2]
+    kij:
+      value: 0.050
+      unit: "1"
+      provenance: calculated
+      source: >-
+        D-025: scripts/fit_gas_solubility.py, fitted to 31 points at 298-323 K, 2-29 bar, mean deviation 5.0 %;
+        data of Hohler et al. 2018, Kariznovi et al. 2013, Wu et al. 2019, Xia et al. 2004, Xie et al. 2005
+        (NIST ThermoML)
 # Tears: the recycle loop (S12, recycle gas to the junction M-101) and the converter
 # feed/effluent exchanger (S6, E-102 cold outlet = converter feed, whose hot side is the
 # converter effluent). First guesses are the flowsheet's values (scripts/loop_balance.py,

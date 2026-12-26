@@ -764,9 +764,50 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 ## D-024 Classification of the Aspen cross-check differences (2026-12-16)
 Decision: each difference of the cross-check (D-023) is classified by its source (core ADR 0113), with the value that sizes the equipment until it is settled. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists 6 more values here. methanol-1 is not called final while the first stays open.
 - Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
-- Light gases dissolved in the crude methanol: CH4 in the HP flash liquid S13 +64 % and in the crude S15 +131 %, H2 -49 % and -71 % (S13, S16), the LP flash gas S14 +18 % flow with 0.13 more CH4, C-201's off-gas S16 -24 % flow, and C-201's reboiler -5.3 % and condenser -10.7 %. **Property data**, critical (C-201, the fuel-gas system): the CH4-methanol and H2-methanol parameters (I-16). Settle: fit them to measured solubilities of CH4 and H2 in methanol, as I-16 says (process-library#1923). Until then Aspen's result is the working reference, and each unit is sized on the more demanding value: C-201 on DWSIM's (reboiler 18008 kW, condenser 12879 kW), the LP flash gas line on Aspen's S14 (1476 kg/h), the off-gas line on DWSIM's S16 (2337 kg/h).
-- CO2 in the crude to C-201, S15 (0.0075 in Aspen against 0.0104, -28 %). **Property data** (the CO2-methanol parameter); it belongs to the first item and is settled with it, from measured CO2 solubility in methanol.
+- Light gases dissolved in the crude methanol: CH4 in the HP flash liquid S13 +64 % and in the crude S15 +131 %, H2 -49 % and -71 % (S13, S16), the LP flash gas S14 +18 % flow with 0.13 more CH4, C-201's off-gas S16 -24 % flow, and C-201's reboiler -5.3 % and condenser -10.7 %. **Property data**, critical (C-201, the fuel-gas system): the CH4-methanol and H2-methanol parameters (I-16). Settle: fit them to measured solubilities of CH4 and H2 in methanol, as I-16 says (process-library#1923); fitted in D-025, the rerun is open (I-17). Until then Aspen's result is the working reference, and each unit is sized on the more demanding value: C-201 on DWSIM's (reboiler 18008 kW, condenser 12879 kW), the LP flash gas line on Aspen's S14 (1476 kg/h), the off-gas line on DWSIM's S16 (2337 kg/h).
+- CO2 in the crude to C-201, S15 (0.0075 in Aspen against 0.0104, -28 %). **Property data** (the CO2-methanol parameter); it belongs to the first item and is settled with it, from measured CO2 solubility in methanol (kij fitted in D-025, rerun open, I-17).
 - Water in C-201's off-gas S16 (0.0028 in DWSIM, none in Aspen). **Model choice**: how the two shortcut methods distribute a non-key component. Not critical.
+
+## D-025 kij of CH4, H2 and CO2 with CH3OH fitted to measured solubilities (2026-12-26)
+Decision: the Peng-Robinson kij of the three gas-methanol pairs are fitted to measured solubilities in liquid methanol and set in `process/simulation.yaml` `interaction_parameters` (process-library#1923, #118): **CH4 -0.031, H2 -0.289, CO2 0.050**. This is the data fit of I-16 and of D-024's first two property-data items only. The recorded DWSIM run, the stream values, the duties, the Aspen cross-check and D-024's sizing values are still those of the old kij; they stay until the rerun (I-17), and methanol-1 is not final before that.
+- Method: `scripts/fit_gas_solubility.py` (a check script, run in CI; it fails when simulation.yaml and the fit disagree), as ammonia-1 D-060. Peng-Robinson 1976 with classical mixing, one constant kij per pair, least squares of ln(x_calc/x_measured), every isotherm of every source with the same weight. Critical constants from the package chemicals (its HEOS set), read when the script runs.
+- Range: 290-340 K around the 313-315 K of V-101 and V-102, because the kij that fits an isotherm rises with temperature; up to 155 bar for CH4 and H2 (V-101 is at 75 bar), up to 30 bar for CO2, whose partial pressure in V-101 is about 3 bar. V-102's 6 bar lies inside the range for H2 and CO2; for CH4 the fitted data start at 25 bar, and the solubilities at 1 atm (not fitted) are met within -2 to +14 %.
+- Data: section 4; single values as the IUPAC Solubility Data Series compiles them or as the NIST ThermoML Archive records them, the original papers not read. No compiled value was corrected. Left out of the fit: Frolich et al. 1931 (H2), which the series' evaluator classifies as doubtful, and values at a partial pressure of 1 atm, which the compilers calculated with Henry's law; both are printed as checks.
+
+| pair | kij | points | T, K | P, bar | mean deviation of x | largest | with thermo's ChemSep kij |
+|---|---|---|---|---|---|---|---|
+| CH3OH-CH4 | -0.031 | 24 | 298-338 | 25-151 | 8.0 % | -13 / +27 % | none held (0): 17.5 % |
+| CH3OH-H2 | -0.289 | 28 | 291-320 | 3-152 | 6.1 % | -9 / +17 % | none held (0): 45.5 %, all too low |
+| CH3OH-CO2 | 0.050 | 31 | 298-323 | 2-29 | 5.0 % | -12 / +12 % | 6.4 % |
+
+| pair | isotherms, K | points | mean deviation (bias) with the fitted kij | kij they alone would give |
+|---|---|---|---|---|
+| CH3OH-CH4 | 298.1-298.9 | 14 | 5.9 % (-4.4 %) | -0.038 |
+| | 313.2 | 5 | 3.7 % (+2.3 %) | -0.027 |
+| | 338.2 | 5 | 17.9 % (+17.9 %) | 0.000 |
+| CH3OH-H2 | 291.2 | 4 | 3.5 % (-3.5 %) | -0.305 |
+| | 294.0-296.9 | 8 | 4.6 % (-4.2 %) | -0.296 |
+| | 297.6-298.2 | 6 | 4.0 % (+1.3 %) | -0.301 |
+| | 308.2 | 4 | 1.5 % (+0.3 %) | -0.287 |
+| | 320.3 | 6 | 14.7 % (+14.7 %) | -0.219 |
+| CH3OH-CO2 | 298.2-300.8 | 15 | 2.7 % (+1.4 %) | 0.051 |
+| | 303.2 | 2 | 11.2 % (-11.2 %) | 0.036 |
+| | 313.2-313.8 | 5 | 3.2 % (+2.2 %) | 0.050 |
+| | 322.9-323.2 | 9 | 8.6 % (+7.3 %) | 0.054 |
+
+- DWSIM's own set is not thermo's ChemSep set here (D-014 noted the effect on CO2). DWSIM 9.0.5 holds none for CH4 and H2 with methanol either, but a lower kij for CO2-CH3OH and others for CO2 and CH4 with water. Solved in DWSIM itself at all fitted points, its own set gives a mean deviation of 14.9 % (CH4), 42.8 % (H2, all too low) and 33.1 % (CO2, all too high); the fitted kij give 8.9 %, 6.9 % and 7.0 % (DWSIM's x is 3 to 9 % above the script's, from its own critical constants). DWSIM's values are not copied into this repository.
+- Effect to expect in the rerun: one flash of the recorded V-101 feed S9 at 313.15 K and 7500 kPa(a), not a plant result (the loop is not solved again). The DWSIM rows are one-off solves with core's DWSIM worker, the first of which returns the recorded S13; the script prints the others.
+
+| liquid S13, mole fraction | CH4 | H2 | CO2 |
+|---|---|---|---|
+| DWSIM, own kij (= recorded run, D-014) | 0.0048 | 0.0033 | 0.0144 |
+| DWSIM, fitted kij | 0.0056 | 0.0054 | 0.0119 |
+| script, thermo's ChemSep kij | 0.0072 | 0.0031 | 0.0081 |
+| script, fitted kij, other pairs ChemSep | 0.0085 | 0.0052 | 0.0086 |
+| Aspen Plus, recorded (D-023; its own loop) | 0.0078 | 0.0016 | 0.0119 |
+
+- Reading: H2 in the crude rises by about two thirds and is about three times Aspen's, so the data support neither simulator's H2: Aspen's, D-024's working reference, is the further off. CO2 falls by 18 % to Aspen's value. CH4 rises by 17 %, still below Aspen's; the rest of that difference is not in the CH4-methanol pair but in CH4-water (next item).
+- Limits. (1) The crude holds 0.19 water, and the gas-water and methanol-water pairs stay DWSIM's own, unsourced: between DWSIM and the script, which differ mostly in them, CH4 (0.0056 against 0.0085) and CO2 (0.0119 against 0.0086) move more than by this fit. (2) The gas-gas pairs and CO and N2 with methanol also stay DWSIM's own. Measured H2 with CO2 over methanol at 298 K (Bezanehtak et al. 2004, not fitted; seven points with at most 0.2 CO2 in the liquid) is 47 to 83 % above the fitted model, but those H2 values are also about 1.6 times the binary data where only 0.04 CO2 is dissolved, so they are not used to correct it. (3) A constant kij does not follow the temperature: too much dissolved gas above the separators' temperature (H2 +15 % at 320 K, +37 % at 348 K; CH4 +18 % at 338 K), so in C-201 the fit must not be read as data. (4) CO2 above 30 bar is not covered.
 
 ## 3. Reaction and model evidence
 
@@ -802,6 +843,13 @@ up to 8 MPa, and methanol-water VLE at 100-200 kPa for the columns.
 | Graaf, G.H. et al. (1986) Chemical equilibria in methanol synthesis, Chem. Eng. Sci. 41 (bibliographic details to be verified) | equilibrium constants | not read | cite only | candidate check of the formation-data K (I-05) |
 | Szargut, J.; Morris, D.R.; Steward, F.R. (1988) Exergy Analysis of Thermal, Chemical, and Metallurgical Processes, Hemisphere | standard chemical exergies (model II): H2, CO, CO2, CH4, N2, H2O through core's exergy table; the element exergies C 410.26, H2 236.09, O2 3.97 kJ/mol in scripts/allocation_exergy.py, as aniline-1 uses them | book not read here; values from core's table and aniline-1 | single values, facts only | exergy allocation: MEOH and FUELGAS exergy (D-015, lca/lca.yaml) |
 | CoolProp (open-source package of core's environment, MIT licence for the code) with its IAPWS-95 formulation of water (Wagner and Pruss (2002), J. Phys. Chem. Ref. Data 31, 387-535) | `PropsSI` for water: saturated steam at 2800 kPa(a), feed water at 378.15 K, the dead state; saturation temperatures at 450 and 2800 kPa(a) | package queried; the paper and the IAPWS release not read here | open-source package queried; single values, facts only | MPS exergy 1394.0 kJ/kWh (D-015, lca/lca.yaml); LP and MP steam saturation temperatures (process/design-basis.yaml, process/flowsheet.yaml, D-003, D-009) |
+| IUPAC Solubility Data Series vol. 5/6, Hydrogen and Deuterium (Young, ed., 1981), and vol. 27/28, Methane (Clever and Young, eds., 1987), Pergamon; srdata.nist.gov/solubility | vol. 5/6 pp. 192, 435-439; vol. 27/28 pp. 584-585, 598-599, 629, 631 | read (2026-12-26) | copyright IUPAC, free to read; single values used, facts only | D-025: compiled solubilities and their evaluation |
+| in vol. 27/28 (CH4): Yarym-Agaev, N.L. et al. (1985) Zh. Prikl. Khim. 58(1), 165-168; checks only: Lannung, A.; Gjaldbaek, J.C. (1960) Acta Chem. Scand. 14, 1124-1128; Ben-Naim, A.; Yaacobi, M. (1974) J. Phys. Chem. 78, 175-178 | pp. 631; 598; 599 | papers not read, compiled values only | single values, facts only | D-025 |
+| in vol. 5/6 (H2): Krichevskii, I.R.; Zhavoronkov, N.M.; Tsiklis, D.S. (1937) Zh. Fiz. Khim. 9, 317-328; Krichevskii, I.R.; Efremova, G.D. (1951) Zh. Fiz. Khim. 25, 577-583; Michels, A.; de Graaff, W.; van der Somme, J. (1953) Appl. Sci. Res. A4, 105-108; checks only: Frolich, P.K. et al. (1931) Ind. Eng. Chem. 23, 548-550; Katayama, T.; Nitta, T. (1976) J. Chem. Eng. Data 21, 194-196 | pp. 437; 438; 439; 436; 192 | papers not read, compiled values only (the first two compiled from Stephan and Stephan 1963) | single values, facts only | D-025 |
+| NIST ThermoML Archive (Thermodynamics Research Center), trc.nist.gov/ThermoML/<doi>.xml | records of the papers in the next three rows | read (2026-12-26) | free to read, licence nist.gov/open/license; single values used, facts only | D-025 |
+| CH4: Frost, M. et al. (2014) J. Chem. Eng. Data 59, 961-967, doi:10.1021/je400684k; Xia, S. et al. (2004) J. Chem. Eng. Data 49, 479-482, doi:10.1021/je034138j | ThermoML records, methane + methanol | papers not read, record only | single values, facts only | D-025 |
+| H2: Descamps, C. et al. (2005) Thermochim. Acta 430, 1-7, doi:10.1016/j.tca.2004.12.001; Wu, F. et al. (2019) J. Chem. Eng. Data 64, 5609-5621, doi:10.1021/acs.jced.9b00676 (also CO2); check only: Bezanehtak, K. et al. (2004) J. Chem. Eng. Data 49, 430-434, doi:10.1021/je0301491 | ThermoML records, hydrogen + methanol, carbon dioxide + methanol, the ternary | papers not read, record only | single values, facts only | D-025 |
+| CO2: Hohler, F. et al. (2018) Fluid Phase Equilib. 459, 186-195, doi:10.1016/j.fluid.2017.12.004; Kariznovi, M. et al. (2013) J. Chem. Thermodyn. 57, 408-415, doi:10.1016/j.jct.2012.10.002; Xia, J. et al. (2004) J. Chem. Eng. Data 49, 1756-1759, doi:10.1021/je049803i; Xie, X. et al. (2005) J. Chem. Eng. Data 50, 780-783, doi:10.1021/je0498614 | ThermoML records, carbon dioxide + methanol | papers not read, record only | single values, facts only | D-025 |
 
 No table, figure or text of these sources is reproduced here.
 
@@ -866,6 +914,13 @@ ASSUMED (I-01, I-02). After the DWSIM run (D-014) the predictive checks pass exc
   the valve data): a lift leaves the suction side below the about 25.0 barg front end only if the
   blowdown exceeds about 10.7 % of the 28 barg set (D-022 item 1, final review).
 - I-16 Solubility of CH4 and H2 in crude methanol: the PR interaction parameters of CH4 and H2
-  with methanol (and water), fitted to solubility data at the V-101 and V-102 conditions. DWSIM's
+  with methanol (and water), fitted to solubility data at the V-101 and V-102 conditions. The
+  methanol pairs (CH4, H2, CO2) are fitted and set (D-025, 2026-12-26); still open are the pairs
+  with water, which weigh as much for CH4 and CO2 (D-025, limit 1). DWSIM's
   and Aspen's PR parameters give S13 0.0048 and 0.0078 CH4, and the LP flash gas S14 0.32 and
   0.45 CH4 (D-023); C-201's duties and the fuel-gas streams S14 and S16 follow from it.
+- I-17 Rerun with the kij of D-025: `cheme process simulate` (DWSIM), then C-201's shortcut inputs
+  (its reflux ratio is D-008's reflux over the off-gas S16) and duties, the fuel-gas lines S14 and
+  S16, the Aspen cross-check (D-023) with the same kij and its classification (D-024), the LCA
+  inventory. Until then `process/simulation-run.json`, all stream values and the sizing values of
+  D-024 stay those of DWSIM's own kij.
