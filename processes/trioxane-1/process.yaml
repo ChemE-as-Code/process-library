@@ -1,0 +1,39 @@
+schema: cheme-as-code/process/v1
+id: trioxane-1
+title: Trioxane from 50 wt% formalin by reactive distillation
+summary: Acid trimerisation followed by benzene extraction and distillation with solvent and weak liquor recycle. Polymer grade is a target.
+description: |
+  At an assumed 1 t/h of molten trioxane, the plant takes 2.04 t/h of formalin.
+  A concentrator removes the feed water before a sulfuric acid still converts
+  part of the formaldehyde. Extraction returns the aqueous raffinate to
+  concentration. Two stills recover benzene and reject light ends.
+  Only condensate cooling has a simulator result. The inventory excludes
+  solvent losses, acid replacement, abatement and most heat rejection.
+families: [oxygenates]
+keywords: [trioxane, formaldehyde, polyoxymethylene]
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Assumed apparent component splits and effective duties. No purity or phase equilibrium validation.
+chemistry:
+  inputs:
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "50 wt% solution from formaldehyde-1"}
+  outputs:
+    - {chemical: trioxane, role: main-product, inventory_key: "product:TXP", note: "Melt at 348 K, polymer grade target"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Condensate to treatment"}
+  utilities:
+    - {chemical: steam, role: utility, note: "feed:LPS counted as delivered heat"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Condensate cooler only"}
+basis:
+  capacity: 8 kt/a ASSUMED
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "JP3096202B2, Comparative Example 6", url: "https://patents.google.com/patent/JP3096202B2/en"}
+  - {title: "PubChem CID 8081, identity", url: "https://pubchem.ncbi.nlm.nih.gov/compound/8081"}
+lca: {source: auto}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/trioxane-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
