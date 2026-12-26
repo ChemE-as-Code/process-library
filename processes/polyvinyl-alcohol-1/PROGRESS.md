@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-26 | coverage.yaml, docs/coverage.md (library) | polyvinyl alcohol is unranked: its provisional rank 229 dropped, table regenerated with scripts/coverage_report.py | library ADR 0073; merge of main |
 | 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 229 instead of 228 (provisional) | main gave 228 to propanediol-1-3; merge of main |
 | 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 228 instead of 227 (provisional) | main gave 227 to purified-phosphoric-acid; merge of main |
 | 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 227 instead of 226 (provisional) | main gave 226 to isophorone-diamine; merge of main |
