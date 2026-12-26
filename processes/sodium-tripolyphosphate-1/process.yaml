@@ -1,0 +1,49 @@
+schema: cheme-as-code/process/v1
+id: sodium-tripolyphosphate-1
+title: Sodium tripolyphosphate from purified phosphoric acid and caustic soda
+summary: Two-stage STPP production by spray drying and rotary calcination with dry dust recovery. Merchant acid proxy
+  excludes purification.
+families:
+- inorganic-chemicals
+maturity: concept
+validation:
+  status: unreviewed
+chemistry:
+  inputs:
+  - chemical: phosphoric-acid
+    role: feedstock
+    inventory_key: feed:ACID
+  - chemical: sodium-hydroxide
+    role: feedstock
+    inventory_key: feed:CAUS
+  - {chemical: methane, role: feedstock, inventory_key: "feed:NG"}
+  - {chemical: air, role: feedstock, inventory_key: "feed:AIR"}
+  - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+  outputs:
+  - chemical: sodium-tripolyphosphate
+    role: main-product
+    inventory_key: product:SALE
+  - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+  - {chemical: air, role: emission, inventory_key: "product:STACK"}
+basis:
+  capacity: ASSUMED 29.47 kt/a
+  operating_hours_per_year: 8000
+  location: GLO
+references:
+- title: US3438725A, description of polymorphs and two-stage operation
+  url: https://patents.google.com/patent/US3438725A/en
+- title: PubChem CID 24455, identity
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/24455
+- title: EC LVIC-S BREF 2007 chapter 6 via library Tier 0 estimate
+  url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+lca:
+  source: auto
+maintainers:
+- name: Artur Schweidtmann
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sodium-tripolyphosphate-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
