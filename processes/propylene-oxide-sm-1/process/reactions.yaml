@@ -1,0 +1,114 @@
+# Reactions of propylene-oxide-sm-1 (DESIGN.md D-003 to D-009). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications from patent examples and the LVOC
+# BREF 2017, not kinetics. Reactions of one reactor that share a key are parallel: each
+# conversion is a fraction of the key entering the reactor.
+# - R101 (OXP, OXK, OXA, OXB): the four add up to 10.8 % of the ethylbenzene.
+# - R301 (EPO, EPK, EPD, EPH): the four add up to all of the hydroperoxide, so none reaches the
+#   distillations; the 0.8 % a real bed leaves is inside EPK (D-005).
+# - R501 (DHY, DHE) and R601 (HYA, HYE, HYS).
+# No heat_of_reaction: the reactors' streams change phase and leave at stated temperatures, so
+# the duties come from scripts/balance.py on formation enthalpies (D-012), not from core's
+# conversion-step duty.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: OXP
+    title: "Oxidation of ethylbenzene to the hydroperoxide"
+    equation: C8H10 + O2 -> C8H10O2
+    stoichiometry: {EB: -1, O2: -1, EBHP: 1}
+    phase: liquid
+    conversion: {key: EB, value: 0.09504, provenance: given, source: "10.8 % EB conversion per pass (ASSUMED inside the 7 to 12 % US 4,066,706 A prefers) x 88 mol hydroperoxide per 100 mol of ethylbenzene oxidised (its example 1) (D-003)"}
+  - id: OXK
+    title: "Oxidation of ethylbenzene to acetophenone"
+    equation: C8H10 + O2 -> C8H8O + H2O
+    stoichiometry: {EB: -1, O2: -1, ACP: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: EB, value: 0.006372, provenance: given, source: "0.108 x 0.059: 6.7 mol acetophenone per 100 mol of hydroperoxide, US 4,066,706 A example 1 (D-003)"}
+  - id: OXA
+    title: "Oxidation of ethylbenzene to 1-phenylethanol"
+    equation: 2 C8H10 + O2 -> 2 C8H10O
+    stoichiometry: {EB: -2, O2: -1, MBA: 2}
+    phase: liquid
+    conversion: {key: EB, value: 0.005508, provenance: assumed, source: "0.108 x 0.051: the ethylbenzene US 4,066,706 A example 1 leaves unassigned less 1 % acids, ASSUMED; the LVOC BREF 2017 (5.2.4) gives 5 to 10 % (D-003)"}
+  - id: OXB
+    title: "Oxidation of ethylbenzene to benzoic acid (all organic acids)"
+    equation: C8H10 + 3 O2 -> C7H6O2 + CO2 + 2 H2O
+    stoichiometry: {EB: -1, O2: -3, BZA: 1, CO2: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: EB, value: 0.00108, provenance: given, source: "0.108 x 0.01: about 1 % organic acids, LVOC BREF 2017 section 5.2.4, all taken as benzoic acid (ASSUMED) (D-003)"}
+  - id: VOX
+    title: "Catalytic oxidation of ethylbenzene in the off-gas"
+    equation: 2 C8H10 + 21 O2 -> 16 CO2 + 10 H2O
+    stoichiometry: {EB: -2, O2: -21, CO2: 16, H2O: 10}
+    phase: vapor
+    catalyst: "platinum or palladium oxidation catalyst (ASSUMED)"
+    conversion: {key: EB, value: 0.98, provenance: assumed, source: "D-003: 98 % destruction, ASSUMED"}
+  - id: NEU
+    title: "Neutralisation of benzoic acid"
+    equation: C7H6O2 + NaOH -> C7H5NaO2 + H2O
+    stoichiometry: {BZA: -1, NAOH: -1, NABZ: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: BZA, value: 1.0, provenance: assumed, source: "D-004: complete with 10 % excess caustic, ASSUMED"}
+  - id: EPO
+    title: "Epoxidation of propylene"
+    equation: C3H6 + C8H10O2 -> C3H6O + C8H10O
+    stoichiometry: {C3: -1, EBHP: -1, PO: 1, MBA: 1}
+    phase: liquid
+    catalyst: "titanium on silica"
+    conversion: {key: EBHP, value: 0.885, provenance: given, source: "99.2 % hydroperoxide conversion (US 5,723,637 A example 1, Ti on silica in a fixed bed, and US 6,211,388 B1 example 1) x 89.2 % selectivity to propylene oxide (US 6,211,388 B1 example 1, Ti-MCM-41, batch) (D-005)"}
+  - id: EPK
+    title: "Dehydration of the hydroperoxide to acetophenone"
+    equation: C8H10O2 -> C8H8O + H2O
+    stoichiometry: {EBHP: -1, ACP: 1, H2O: 1}
+    phase: liquid
+    catalyst: "titanium on silica"
+    conversion: {key: EBHP, value: 0.068, provenance: assumed, source: "about 6 % acetophenone made in the epoxidation of US 5,210,354 A's plant-like stream data, plus the 0.8 % of hydroperoxide the bed leaves, ASSUMED to end as acetophenone in the hot columns (D-005)"}
+  - id: EPD
+    title: "Decomposition of the hydroperoxide to 1-phenylethanol and oxygen"
+    equation: 2 C8H10O2 -> 2 C8H10O + O2
+    stoichiometry: {EBHP: -2, MBA: 2, O2: 1}
+    phase: liquid
+    catalyst: "titanium on silica"
+    conversion: {key: EBHP, value: 0.02, provenance: assumed, source: "D-005: ASSUMED; the oxygen leaves with the propylene vent"}
+  - id: EPH
+    title: "Heavies: propylene oxide and 1-phenylethanol adduct"
+    equation: C3H6 + C8H10O2 -> C11H16O2
+    stoichiometry: {C3: -1, EBHP: -1, ADD: 1}
+    phase: liquid
+    catalyst: "titanium on silica"
+    conversion: {key: EBHP, value: 0.027, provenance: assumed, source: "D-005: the rest of the hydroperoxide, 1 - 0.885 - 0.068 - 0.020, ASSUMED to end as this adduct"}
+  - id: DHY
+    title: "Dehydration of 1-phenylethanol to styrene"
+    equation: C8H10O -> C8H8 + H2O
+    stoichiometry: {MBA: -1, STY: 1, H2O: 1}
+    phase: vapor
+    catalyst: "alumina"
+    conversion: {key: MBA, value: 0.96205, provenance: given, source: "97.82 % conversion x 98.35 % selectivity, US 6,437,207 B1 example 1 (alumina, 300 degC, 1.0 bara, a commercial PO/SM feed) (D-008)"}
+  - id: DHE
+    title: "Etherification of 1-phenylethanol (heavies)"
+    equation: 2 C8H10O -> C16H18O + H2O
+    stoichiometry: {MBA: -2, ETH: 1, H2O: 1}
+    phase: vapor
+    catalyst: "alumina"
+    conversion: {key: MBA, value: 0.01615, provenance: assumed, source: "97.82 % x (1 - 98.35 %), US 6,437,207 B1 example 1: the converted alcohol that does not form styrene, ASSUMED to end as the ether (D-008)"}
+  - id: HYA
+    title: "Hydrogenation of acetophenone to 1-phenylethanol"
+    equation: C8H8O + H2 -> C8H10O
+    stoichiometry: {ACP: -1, H2: -1, MBA: 1}
+    phase: liquid
+    catalyst: "copper-based (US 5,663,458 A)"
+    conversion: {key: ACP, value: 0.7437, provenance: given, source: "77.05 % conversion x 96.52 % selectivity, US 5,663,458 A example 1 (D-009)"}
+  - id: HYE
+    title: "Hydrogenation of acetophenone to ethylbenzene"
+    equation: C8H8O + 2 H2 -> C8H10 + H2O
+    stoichiometry: {ACP: -1, H2: -2, EB: 1, H2O: 1}
+    phase: liquid
+    catalyst: "copper-based (US 5,663,458 A)"
+    conversion: {key: ACP, value: 0.0268, provenance: assumed, source: "77.05 % x (1 - 96.52 %): the patent reports 1.70 % to ethylbenzene, the unassigned 1.78 % ASSUMED to follow it (D-009)"}
+  - id: HYS
+    title: "Hydrogenation of the styrene left in the acetophenone cut"
+    equation: C8H8 + H2 -> C8H10
+    stoichiometry: {STY: -1, H2: -1, EB: 1}
+    phase: liquid
+    catalyst: "copper-based (US 5,663,458 A)"
+    conversion: {key: STY, value: 1.0, provenance: assumed, source: "D-009: complete, ASSUMED"}

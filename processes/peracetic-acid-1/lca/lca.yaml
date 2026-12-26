@@ -1,0 +1,77 @@
+# Goal and scope of the peracetic-acid-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-010): every exchange comes from the flowsheet,
+# whose values come from scripts/balance.py. Core's own study links no background: every feed and
+# utility is `missing:` with what it should connect to. The Atlas build links what the library
+# holds through lca/mappings.yaml and the shared lci/mappings.yaml; the two stabilisers have no
+# producer and no background entry and stay gaps. No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of peracetic acid, 15 % equilibrium grade, from acetic
+  acid and hydrogen peroxide with a sulfuric acid catalyst, at the concept stage: the foreground
+  exchanges per kg of solution at the plant gate with their provenance, ready to be linked to the
+  library's acetic acid, hydrogen peroxide and sulfuric acid datasets and the site utilities. One kg
+  of solution contains 0.1436 kg of peracetic acid: divide by 0.1436 for the result per kg of peracetic
+  acid contained. The unreacted acetic acid and hydrogen peroxide are part of the product, not losses
+  (D-002).
+functional_unit: {product: PAAP, amount: 1, unit: kg, source: "1 kg of the 15 % equilibrium grade (14.4 wt% peracetic acid as dispatched) at the plant gate, stream S14 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-010)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "Acetic acid, 50 wt% hydrogen peroxide, stabilised demineralised water and about 1 wt% sulfuric acid dosed through a static mixer, aged at 20 C in four chilled, vented tanks in series to 97 % of the equilibrium, filtered and held one day in a chilled product tank; no distillation"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # ---- raw materials
+  - {key: feed:HP, missing: "no background in core's study; the Atlas build links hydrogen-peroxide-1's product:PROD (lca/mappings.yaml); connect to: hydrogen peroxide, 50 wt% solution, per kg of solution", source: "stream S1, hydrogen peroxide 50 wt%, by mass of the solution (D-003)"}
+  - {key: feed:HACF, missing: "no background in core's study; the Atlas build links acetic-acid-1's product:HAC (lca/mappings.yaml); connect to: glacial acetic acid, per kg", source: "stream S2, acetic acid (D-003)"}
+  - {key: feed:ACIDF, missing: "no background in core's study; the Atlas build links sulfuric-acid-1's product:ACID (lca/mappings.yaml); connect to: sulfuric acid 98.5 wt%, per kg of acid", source: "stream S3, sulfuric acid 98.5 wt%, by mass of the acid (D-003)"}
+  - {key: feed:DW, missing: "no background in core's study; the Atlas build links the shared water entry (lca/mappings.yaml); connect to: demineralised water, per kg", source: "stream S4 (D-003)"}
+  - {key: feed:HEDPF, missing: "no library producer and no background entry: a gap in the Atlas build too (D-010); connect to: 1-hydroxyethane-1,1-diphosphonic acid (etidronic acid), counted as the pure acid, per kg", source: "stream S5 (D-003)"}
+  - {key: feed:DPAF, missing: "no library producer and no background entry: a gap in the Atlas build too (D-010); connect to: pyridine-2,6-dicarboxylic acid (dipicolinic acid), per kg", source: "stream S6 (D-003)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams W1 to W4 (D-008)"}
+  - {key: product:CHW, missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (processes/utility-chiller, 6 C supply); connect to: refrigeration at 280/285 K from an electric vapour-compression unit, per kWh of heat removed", source: "energy streams Q1 (ageing tanks) and Q2 (product tank), D-007"}
+  # ---- emissions
+  - {key: product:VENT, emission: true, source: "S10 and S16: oxygen of the slow decomposition, vented to air (D-006)"}
+  - {key: emission:O2, free: true, source: "S10 and S16: oxygen to the atmosphere, no burden"}
+
+emission_exclusions:
+  - id: tank-vent-vapour
+    method: storage-tank
+    reason: "the vapour of acetic acid, peracetic acid and hydrogen peroxide in the vents of the ageing tanks and the product tank (breathing and the oxygen vent) is not estimated at the concept stage, not claimed negligible (DESIGN.md I-05)"
+    source: "DESIGN.md I-05"
+  - id: feed-storage
+    method: storage-tank
+    reason: "the acetic acid, hydrogen peroxide and sulfuric acid storages are outside the battery limit (design basis)"
+    source: "design basis"
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive emissions of flanges, seals and valves need P&ID component counts, which do not exist at the concept stage"
+    source: "design basis"
+  - id: non-routine
+    method: non-routine
+    reason: "an emergency decomposition with its venting and dumping, off-specification product and its dilution are not estimated at the concept stage (DESIGN.md D-009, I-01)"
+    source: "DESIGN.md D-009"
+  - id: rinses
+    method: effluent
+    reason: "rinse and passivation liquors of vessels, filter changes and spill dilution water are not estimated at the concept stage (DESIGN.md I-06)"
+    source: "DESIGN.md I-06"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC to be added
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, peracetic-acid-1 concept run (agent-generated from open sources, unreviewed)"
