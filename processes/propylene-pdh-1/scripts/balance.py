@@ -19,7 +19,8 @@ propagated streams and gives what core has no model for:
 - the cold box's net refrigeration with the recycle-gas expander, its refrigeration power (P2)
   and heat rejected (Q10);
 - the deethaniser C-401 (bubble point S22, reboiler Q4 from the convection-section steam,
-  refrigerated partial condenser in P3 and Q11) and the heat-pumped C3 splitter C-402 (bubble
+  refrigerated partial condenser in P3 and Q11; the two duties from the stage-by-stage column of
+  scripts/c401_column.py, Peng-Robinson, D-015) and the heat-pumped C3 splitter C-402 (bubble
   point S24, heat pump compressor P4, trim condenser Q12);
 - the heaters' casing loss Q5 and the small drives (pumps, the regeneration air blower, the
   combustion air fans) in P3.
@@ -60,7 +61,7 @@ COLD_BOX_EVAP_K = 238.15  # propylene refrigerant evaporating at -35 degC
 DEC_EVAP_K = 263.15  # deethaniser condenser's refrigerant at -10 degC
 REJECT_K = 318.15  # refrigerant condensing on cooling water at 45 degC
 C401_KPA = 2700.0
-C401_REFLUX = 1.5  # molar reflux on the overhead's condensables
+# C-401's stages and reflux (per mol of the vapour distillate) are scripts/c401_column.py's (D-015)
 C402_TOP_KPA, C402_BOT_KPA = 1000.0, 1100.0
 C402_REFLUX = 20.5  # D-014: 1.1 x the stage-by-stage minimum 18.7 on 175 stages, ASSUMED (scripts/c402_column.py)
 HP_DT = 8.0  # heat-pump condensing temperature above the splitter bottoms, K
@@ -269,14 +270,20 @@ def main() -> None:
     out["P1"] = {"duty": round(p1, 1)}
     out["Q9"] = {"duty": round(q9, 1)}
 
-    # --- deethaniser C-401: bottoms at their bubble point, a refrigerated partial condenser with
-    # the overhead vapour at its dew point, reboiler from the column's balance
+    # --- deethaniser C-401 stage by stage (scripts/c401_column.py, D-015): its refrigerated partial
+    # condenser and its reboiler are the Peng-Robinson column's at the design's stages and reflux;
+    # the overhead leaves at the condenser's temperature, the bottoms at their bubble point
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import c401_column
+
+    col401 = c401_column.solve(c401_column.N_DESIGN, c401_column.FEED_DESIGN, c401_column.R_DESIGN)
     t_bot401 = bubble(n["S22"], C401_KPA)
-    t_top401 = dew(n["S21"], C401_KPA)
+    t_top401 = float(col401["t"][0])
     out["S22"] = {"temperature": round(t_bot401, 2)}
-    cond21 = {c: v for c, v in n["S21"].items() if c in CONDENSABLE}
-    q_c401 = C401_REFLUX * sum(v * hvap(c, t_top401) for c, v in cond21.items()) / 3600.0
-    q4 = q_c401 + h_vap(n["S21"], t_top401) + h_liq(n["S22"], t_bot401) - h_liq(n["S16"], temp["S16"])
+    q_c401 = float(col401["qc"]) * 1000.0
+    q4 = float(col401["qr"]) * 1000.0
     p_c401 = q_c401 / cop(DEC_EVAP_K)
     out["Q4"] = {"duty": round(q4, 1)}
 

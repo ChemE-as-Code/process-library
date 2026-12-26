@@ -1,0 +1,49 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# 1,3-Propanediol by aerobic fermentation of glucose, issue ChemE-as-Code/process-library#2064
+# (split from #1424, which keeps the acrolein route). Values marked ASSUMED are engineering
+# choices of this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: "1,3-propanediol product to storage (stream S18 of process/flowsheet.yaml, 99.7 wt% diol)"
+  product: {value: 2500.0, unit: kg/h, provenance: assumed}        # ASSUMED (D-002)
+  product_t_per_a: 20000
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}    # ASSUMED (D-002)
+feeds:
+  - name: Glucose syrup 70 wt% (starch hydrolysate, boundary feed)
+    source_of_values: "ASSUMED (D-002): 70 wt% glucose, above the 60 to 67 wt% glucose feed of US 2004/0152174 A1; the rest taken as water"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 323.15, unit: K, provenance: assumed}}
+    flow: set by the product rate (spec rate)
+  - name: Aqueous ammonia 25 wt% (nitrogen source and pH control)
+    source_of_values: "ASSUMED (D-005): inside the 20 to 28 wt% band US 2004/0152174 A1 names; the rate closes BIOF's nitrogen plus 5 % excess (spec nitrogen)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Sterile process air
+    source_of_values: "dry air, U.S. Standard Atmosphere 1976; the rate leaves 15 mol% oxygen in the dry off-gas (ASSUMED, D-008, spec air)"
+    conditions: {pressure: {value: 250, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
+  - name: Process water (medium make-up) and wash water (diafiltration)
+    source_of_values: "ASSUMED (D-004, D-007): the make-up sets the titre, the wash is 0.4 kg per kg of diol in the broth"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Medium salts (lumped as ammonium sulfate)
+    source_of_values: "ASSUMED (D-006): 0.02 kg per kg of glucose; no medium recipe is published for this strain"
+products:
+  - name: "1,3-Propanediol"
+    purity: "one grade: 99.7 wt% diol, the rest water and carried-over glycerol (ASSUMED, D-009). Fibre and film grades ask for colour and conductivity limits this entry does not demonstrate (open item)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "product tank (outside the boundary)"}
+  - name: Washed cell cake
+    purity: "25 wt% dry solids (ASSUMED, D-007); leaves the boundary to biogas or land spreading, without credit"
+  - name: Still residue
+    purity: "glycerol, medium salts and the diol loss of the product column (D-009); leaves the boundary to incineration, without credit. Recovering its glycerol is an open item"
+  - name: Process condensate and column overhead water
+    purity: "water with traces of ammonia (D-009); to the site's treatment"
+utilities:
+  - name: Steam heat (evaporator and the two reboilers)
+    source_of_values: "ASSUMED (D-010): scripts/balance.py, 2.02 kWh per kg of product"
+  - name: Electric power (air compressor, agitation, pumps and vacuum)
+    source_of_values: "ASSUMED (D-010): scripts/balance.py, 0.90 kWh per kg of product"
+  - name: Cooling water (fermenter and condensers)
+    source_of_values: "ASSUMED (D-010): scripts/balance.py, 8.6 MW in all"
+site: {}
+assumptions:
+  - "Year-average continuous equivalent of a fed-batch fermentation; no batch schedule, no vessel count (D-003)."
+  - "No sterilisation, inoculum train, antifoam or clean-in-place stream is carried (D-012)."
+  - "Water vapour leaving with the off-gas, about 2 % of the broth water, is not carried (D-008)."

@@ -1,0 +1,30 @@
+; acrylate-esters-1, case methyl : the preheater E-101 on the flowsheet's feed S3 of this case (process/flowsheet.yaml),
+; hand-made from the butyl input (D-014): same compounds, property method and outlet spec.
+; Aspen's databank compounds, so the ester, alcohol and dimer are the real ones (D-013).
+
+TITLE 'acrylate-esters-1 case methyl'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC'
+COMPONENTS
+    AA C3H4O2-1 /
+    H2O H2O /
+    BUOH C4H10O-1 /
+    BA N-BUTYL-ACRYLATE /
+    DAA C6H8O4 /
+    MEHQ C7H8O2 /
+    MEOH CH4O /
+    ETOH C2H6O-2 /
+    EHOH C8H18O-3 /
+    MA C4H6O2-2 /
+    EA C5H8O2 /
+    EHA C11H20O2
+PROPERTIES PENG-ROB
+FLOWSHEET
+    BLOCK E101 IN=S3 OUT=S4
+STREAM S3
+    SUBSTREAM MIXED TEMP=345.15 PRES=400000. MASS-FLOW=3.488833333
+    MOLE-FRAC AA 0.476761 / H2O 0.0370745 / MEOH 0.429085 / MA 0.0232497 / DAA 0.0329132 / MEHQ 0.000916474
+BLOCK E101 HEATER
+    PARAM TEMP=353.15 PRES=-50000.

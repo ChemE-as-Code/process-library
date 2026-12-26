@@ -1,0 +1,123 @@
+# Components and templates of ethylene-odh-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 conventional atomic weights applied to
+# the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md SRC-13), single facts with the package named, no table copied:
+# dHf_298, S_298, cp_R and the boiling points as the `chemicals` 1.5.2 package gives them
+# (formation enthalpies: Active Thermochemical Tables, CRC Handbook for acetic acid and ethyl
+# acetate; heat capacities: the Poling et al. (5th ed.) polynomials packaged there; the standard
+# entropy of ethyl acetate is the package's own default and is used nowhere). R101's and F401's
+# duties, which `cheme process propagate` writes on the elements basis, rest on these data; the
+# heat of ethane to ethylene, -105.5 kJ/mol, agrees with the -105 kJ/mol of SRC-1.
+# Acetic acid is taken as the monomer in the gas (its dimerisation is neglected, D-005). Argon
+# stands for the inerts of the oxygen, nitrogen for those of the combustion air. NaOH and Na2CO3
+# are dissolved species of the caustic tower, without energy data (D-008). Not modelled: methane
+# formed in the reactor, C3 to C6 by-products, maleic acid and propionic acid (D-004). The
+# templates list every component that `cheme process propagate` can carry into a stream, also
+# where the model keeps it at zero.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: C2H6
+    name: Ethane
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.07
+    normal_boiling_point: 184.57
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [4.178, -0.004427, 5.66e-05, -6.651e-08, 2.487e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C2H4
+    name: Ethylene
+    formula: C2H4
+    cas: 74-85-1
+    molar_mass: 28.054
+    normal_boiling_point: 169.38
+    ideal_gas: {dHf_298: 52560.0, S_298: 219.3, cp_R: [4.221, -0.008782, 5.795e-05, -6.729e-08, 2.511e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C2H2
+    name: Acetylene
+    formula: C2H2
+    cas: 74-86-2
+    molar_mass: 26.038
+    normal_boiling_point: 189.0
+    ideal_gas: {dHf_298: 228320.0, S_298: 200.9, cp_R: [2.41, 0.010926, -2.55e-06, -7.9e-09, 5.24e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: ACOH
+    name: Acetic acid
+    formula: C2H4O2
+    cas: 64-19-7
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [4.375, -0.002397, 6.757e-05, -8.764e-08, 3.478e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC (monomer), S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CH4
+    name: Methane (impurity of the ethane)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CO
+    name: Carbon monoxide
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.01
+    normal_boiling_point: 81.64
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.912, -0.003913, 1.182e-05, -1.3e-08, 5.15e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6.0e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: AR
+    name: Argon (with the other inerts of the oxygen)
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.95
+    normal_boiling_point: 87.3
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5], provenance: given, source: "chemicals 1.5.2: S_298 CRC; monatomic ideal gas cp = 2.5 R"}
+  - id: N2
+    name: Nitrogen (combustion air, with its argon)
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.36
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: ETAC
+    name: Ethyl acetate (extraction solvent)
+    formula: C4H8O2
+    cas: 141-78-6
+    molar_mass: 88.106
+    normal_boiling_point: 350.26
+    ideal_gas: {dHf_298: -443600.0, S_298: 362.75, cp_R: [10.228, -0.014948, 0.00013033, -1.5736e-07, 5.999e-11], temperature_range: [298, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 the package default, cp_R Poling et al. (5th ed.)"}
+  - {id: NAOH, name: Sodium hydroxide (dissolved), formula: NaOH, cas: 1310-73-2, molar_mass: 39.997}
+  - {id: NA2CO3, name: Sodium carbonate (dissolved), formula: Na2CO3, cas: 497-19-8, molar_mass: 105.988}
+templates:
+  - id: gas
+    title: Reactor feed, reactor gas and cold section (hydrocarbons, oxygen, carbon oxides, water, acetic acid)
+    components: [C2H6, C2H4, C2H2, ACOH, CH4, CO, CO2, O2, AR, H2O, ETAC, NAOH, NA2CO3]
+  - id: washed
+    title: Gas and liquor of the caustic tower
+    components: [C2H6, C2H4, C2H2, ACOH, CH4, CO, CO2, O2, AR, H2O, NAOH, NA2CO3, ETAC]
+  - id: aqueous
+    title: Aqueous acid, extract, solvent and process water
+    components: [H2O, ACOH, ETAC, C2H6, C2H4, C2H2, CH4, CO, CO2, O2, AR, NAOH, NA2CO3]
+  - id: combustion
+    title: Combustion air and flue gas
+    components: [N2, O2, AR, CO2, H2O, C2H6, C2H4, C2H2, ACOH, CH4, CO, ETAC, NAOH, NA2CO3]
+# property_method is a placeholder: no benchmarked package of core covers this mixture (DESIGN.md
+# L-1); scripts/balance.py uses thermo's Peng-Robinson and UNIFAC-LLE models (D-010).
+property_method:
+  adapter: thermo
+  status: placeholder

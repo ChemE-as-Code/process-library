@@ -1,0 +1,39 @@
+# What the plant must do. Schema: `cheme schema design_basis`. ASSUMED values are choices of this
+# concept study, not owner or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: finished ISO VG 46 hydraulic oil to bulk storage
+  product: {value: 25, unit: kt/a, provenance: assumed}      # ASSUMED (D-002)
+  product_kg_per_h: 3125
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+  turndown_percent: null
+feeds:
+  - name: Medium neutral base oil
+    terminal: BO150
+    source_of_values: "71.24 wt% of the blend (SRC-1: 72 % of the base oil); API Group II, about 6 cSt at 100 C, the grade of lube-base-oils-1 (D-003)"
+    conditions: {pressure: {value: 120, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: assumed}}
+  - name: Heavy neutral base oil
+    terminal: BO500
+    source_of_values: "27.70 wt% of the blend (SRC-1: 28 % of the base oil); API Group II, about 10 cSt at 100 C, the grade of lube-base-oils-1 (D-003)"
+    conditions: {pressure: {value: 120, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: assumed}}
+  - {name: Zinc dialkyldithiophosphate, terminal: ZDDP, source_of_values: "0.45 wt% (SRC-1, D-003)"}
+  - {name: Antioxidants, terminal: AOX, source_of_values: "0.25 wt% alkylated diphenylamine and 0.15 wt% hindered phenolic ester (SRC-1, D-003)"}
+  - {name: Minor organic additives, terminal: MINOR, source_of_values: "0.205 wt%: rust inhibitor 0.06, metal deactivator 0.03, demulsifier 0.015, pour point depressant 0.10, as supplied (SRC-1, D-003)"}
+  - {name: Siloxane defoamer, terminal: DEFOAM, source_of_values: "0.005 wt% as supplied (SRC-1, D-003)"}
+products:
+  - name: Hydraulic oil ISO VG 46
+    terminal: HYD46
+    purity: "anti-wear mineral hydraulic oil, viscosity 41.4 to 50.6 mm2/s at 40 C (ISO VG 46); viscosity screened, not predicted (D-003)"
+    use: "bulk, to storage or road tanker; packaging outside the boundary (D-001)"
+  - {name: Waste oil, terminal: WASTE, use: "0.2 % of the blend, ASSUMED (D-005); to re-refining"}
+utilities:
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: base oil heater E-101}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K}, return_temperature: {value: 308.15, unit: K}, use: product cooler E-102}
+  - {name: Electric power, use: "pumps P-101 and P-102, agitator of V-101"}
+site:
+  location: ASSUMED generic European site, not chosen
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "One dedicated train for one grade: no flushing between products (D-005)."
+  - "Capacity, batch size, durations except the 45 min of agitation, oil loss, storage and product temperatures, pressure rises and agitator power are ASSUMED (D-002 to D-006)."

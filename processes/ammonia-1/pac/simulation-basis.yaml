@@ -1,13 +1,14 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:7d4394e154e91f690ff08bca65ce3d98c0121c8bb8279876103cb5518d1092c2
+# cheme-derived-from: process/simulation.yaml sha256:1c0451267621c844953cee754f778e6c0221fee51ca85d5f602b17afb3031ae5
 # cheme-derived-from: process/flowsheet.yaml sha256:9a24445b2fb5034071e28ffba7da05a7091f0cac1bca406f0f21f8ad7432f7bc
 # cheme-derived-from: process/materials.yaml sha256:33b016063379c48850ce29dcf67e2caff8530e4a01564773a1543bf53ce5142e
 #
 # The header of process/simulation.yaml:
 # The DWSIM model of ammonia-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
-# Decisions D-024 (simulation scope and model) and D-025 (property package) in DESIGN.md.
+# Decisions D-024 (simulation scope and model), D-025 (property package) and D-060 (kij of the
+# gases with NH3) in DESIGN.md.
 # Every spec repeats a design choice of DESIGN.md (source given) or is ASSUMED with its reason.
 schema: pac/simulation-basis/0.2
 profiles: [pac-process/0.3]
@@ -17,6 +18,15 @@ simulator: dwsim
 property_method:
   model: Peng-Robinson (PR)
   package: Peng-Robinson (PR)
+  interaction_parameters:
+    - components: [ammonia, hydrogen]
+      kij: {value: 0.249, unit: "1", provenance: calculated, source: 'D-060: scripts/fit_gas_solubility.py, fitted to 29 points at 248-298 K, 8-203 bar, mean deviation 9.8 %; data of Wiebe and Gaddy 1937, Wiebe and Tremearne 1934, Heise 1972, Moore and Otto 1972 (IUPAC SDS 5/6)'}
+    - components: [ammonia, nitrogen]
+      kij: {value: 0.218, unit: "1", provenance: calculated, source: 'D-060: scripts/fit_gas_solubility.py, fitted to 18 points at 255-298 K, 23-205 bar, mean deviation 3.9 %; data of Wiebe and Gaddy 1937, Wiebe and Tremearne 1933, Heise 1972, Cannon et al. 1968 (IUPAC SDS 10)'}
+    - components: [ammonia, methane]
+      kij: {value: 0.180, unit: "1", provenance: calculated, source: 'D-060: scripts/fit_gas_solubility.py, fitted to 8 points at 273-298 K, 51-200 bar, mean deviation 3.6 %, extrapolated below 273 K; data of Kaminishi 1965 (IUPAC SDS 27/28)'}
+    - components: [ammonia, argon]
+      kij: {value: 0.323, unit: "1", provenance: calculated, source: 'D-060: scripts/fit_gas_solubility.py, fitted to 26 points at 253-303 K, 25-202 bar, mean deviation 4.0 %; data of Kaminishi 1965, Michels et al. 1961, Matous et al. 1970, Heise 1972 (IUPAC SDS 4)'}
   selection:
     facts:
       pressure: {value: 155, unit: "bar{a}"}
@@ -26,7 +36,7 @@ property_method:
       interaction_parameters_available: false
       liquid_liquid_expected: false
       vapor_association_expected: false
-    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for a polar mixture at 155 bar without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as their executable substitute (it loses the polar mixing rule). The section brief (runs/plan.md S2, process-library#304) prescribes a cubic equation of state for the syngas and the synthesis loop; Peng-Robinson is used on that basis, to be confirmed by the reviewer (D-025). Known weak spots: NH3 condensation with dissolved H2/N2/CH4/Ar at 263 K and 147 bar (separator, let-down, flash) and CO2 solubility in the process condensate, both with DWSIM''s own kij.'
+    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for a polar mixture at 155 bar without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as their executable substitute (it loses the polar mixing rule). The section brief (runs/plan.md S2, process-library#304) prescribes a cubic equation of state for the syngas and the synthesis loop; Peng-Robinson is used on that basis, to be confirmed by the reviewer (D-025). Known weak spots: gas dissolved in liquid NH3 (separator, let-down, flash), with one constant kij per pair fitted to measured solubilities (D-060), and CO2 solubility in the process condensate, with DWSIM''s own kij.'
 
 cases:
   - id: design

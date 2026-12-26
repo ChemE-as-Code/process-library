@@ -1,0 +1,1027 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Polyvinyl alcohol, 98.5 mol% hydrolysed, from vinyl acetate: polymerisation in methanol to 50 %
+# conversion, stripping of the unreacted monomer with methanol vapour and its recycle, methanolysis
+# with sodium methoxide on a belt, milling, neutralisation, two-stage counter-current washing,
+# drying, and recovery of the methanol with the methyl acetate as co-product (DESIGN.md D-001).
+#
+# Every flow, composition, temperature and duty comes from scripts/balance.py (library ADR 0027;
+# CI re-runs it and compares): the plant has four coupled recycles and strongly non-ideal
+# methyl acetate/methanol/water equilibria that no property package of core covers. The design
+# inputs are ASSUMED on the sourced conditions of DESIGN.md. The two polymerisation duties Q1 and
+# Q2 are core's (`cheme process propagate --fill`, conversion steps). Pressures and electric powers
+# are ASSUMED here. S32 is not used.
+schema: cheme/process/v1
+kind: flowsheet
+title: Polyvinyl alcohol from vinyl acetate by solution polymerisation and methanolysis (50 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 6.25 t/h of polyvinyl alcohol (50 kt/a in 8000 h), 98.5 mol% hydrolysed, monomer conversion 0.50, methyl acetate sold water-wet (D-002 to D-008)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - id: VAMF
+    title: "Vinyl acetate (vinyl-acetate-1)"
+    category: raw_material
+    ports:
+      - {id: s01, direction: out}
+  - id: CATF
+    title: "Sodium methoxide, 30 wt% in methanol (sodium-methoxide-1)"
+    category: raw_material
+    ports:
+      - {id: s13, direction: out}
+  - id: HOACF
+    title: "Acetic acid (acetic-acid-1)"
+    category: raw_material
+    ports:
+      - {id: s15, direction: out}
+  - id: WMU
+    title: "Demineralised make-up water (demineralised-water-1)"
+    category: raw_material
+    ports:
+      - {id: s40, direction: out}
+  - id: MEOHF
+    title: "Methanol (methanol-1)"
+    category: raw_material
+    ports:
+      - {id: s42, direction: out}
+  - id: LPS
+    title: LP steam import 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports:
+      - {id: q3, direction: out, kind: energy}
+      - {id: q6, direction: out, kind: energy}
+      - {id: q9, direction: out, kind: energy}
+      - {id: q11, direction: out, kind: energy}
+      - {id: q13, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p1, direction: out, kind: energy}
+      - {id: p2, direction: out, kind: energy}
+      - {id: p3, direction: out, kind: energy}
+      - {id: p4, direction: out, kind: energy}
+      - {id: p5, direction: out, kind: energy}
+products:
+  - id: PVOHP
+    title: "Polyvinyl alcohol, 98.5 mol% hydrolysed, to the silos"
+    category: product
+    ports:
+      - {id: s24, direction: in}
+  - id: MEACP
+    title: "Methyl acetate, water-wet, to storage"
+    category: product
+    ports:
+      - {id: s34, direction: in}
+  - id: PURGE
+    title: "Vinyl acetate/methanol purge to incineration"
+    category: by_product
+    ports:
+      - {id: s10, direction: in}
+  - id: VENT
+    title: "Nitrogen purge of the dryer to the thermal oxidiser"
+    category: off_gas
+    ports:
+      - {id: s26, direction: in}
+  - id: WW
+    title: "Waste water to biological treatment"
+    category: wastewater
+    ports:
+      - {id: s38, direction: in}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: q1, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+      - {id: q4, direction: in, kind: energy}
+      - {id: q5, direction: in, kind: energy}
+      - {id: q7, direction: in, kind: energy}
+      - {id: q8, direction: in, kind: energy}
+      - {id: q10, direction: in, kind: energy}
+      - {id: q12, direction: in, kind: energy}
+      - {id: q14, direction: in, kind: energy}
+
+blocks:
+  - id: POL
+    title: Polymerisation and vinyl acetate recovery
+    class: ReactingChemicals
+    ports:
+      - {id: s01, direction: in}
+      - {id: s07, direction: in}
+      - {id: s10, direction: out}
+      - {id: s11, direction: out}
+      - {id: s30, direction: in}
+      - {id: s31, direction: out}
+      - {id: q1, direction: out, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+      - {id: q3, direction: in, kind: energy}
+      - {id: q4, direction: out, kind: energy}
+      - {id: p1, direction: in, kind: energy}
+  - id: SAP
+    title: Methanolysis, neutralisation and washing
+    class: ReactingChemicals
+    ports:
+      - {id: s11, direction: in}
+      - {id: s13, direction: in}
+      - {id: s15, direction: in}
+      - {id: s19, direction: out}
+      - {id: s21, direction: in}
+      - {id: s23, direction: out}
+      - {id: q5, direction: out, kind: energy}
+      - {id: p2, direction: in, kind: energy}
+      - {id: p3, direction: in, kind: energy}
+  - id: DRY
+    title: Drying
+    class: Drying
+    ports:
+      - {id: s23, direction: in}
+      - {id: s24, direction: out}
+      - {id: s25, direction: out}
+      - {id: s26, direction: out}
+      - {id: q6, direction: in, kind: energy}
+      - {id: q7, direction: out, kind: energy}
+      - {id: p4, direction: in, kind: energy}
+  - id: REC
+    title: Methanol and methyl acetate recovery
+    class: Distilling
+    ports:
+      - {id: s07, direction: out}
+      - {id: s19, direction: in}
+      - {id: s21, direction: out}
+      - {id: s25, direction: in}
+      - {id: s30, direction: out}
+      - {id: s31, direction: in}
+      - {id: s34, direction: out}
+      - {id: s38, direction: out}
+      - {id: s40, direction: in}
+      - {id: s42, direction: in}
+      - {id: q8, direction: out, kind: energy}
+      - {id: q9, direction: in, kind: energy}
+      - {id: q10, direction: out, kind: energy}
+      - {id: q11, direction: in, kind: energy}
+      - {id: q12, direction: out, kind: energy}
+      - {id: q13, direction: in, kind: energy}
+      - {id: q14, direction: out, kind: energy}
+      - {id: p5, direction: in, kind: energy}
+
+steps:
+  # ---- POL
+  - id: M101
+    block: POL
+    title: "Reactor feed (fresh vinyl acetate and the vinyl acetate/methanol recycle)"
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: s01, direction: in, delegates: s01}
+      - {id: s02, direction: in}
+      - {id: s03, direction: out}
+  - id: R101
+    block: POL
+    title: "First polymerisation reactor, 333 K at reflux, 30 % conversion"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-101}]
+    reactions: [POLY]
+    reactor: conversion
+    conversion: {POLY: 0.30}
+    ports:
+      - {id: s03, direction: in}
+      - {id: s04, direction: out}
+      - {id: q1, direction: out, kind: energy, delegates: q1}
+      - {id: p1, direction: in, kind: energy, delegates: p1}
+  - id: R102
+    block: POL
+    title: "Second polymerisation reactor, 333 K at reflux, 50 % conversion"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-102}]
+    reactions: [POLY]
+    reactor: conversion
+    conversion: {POLY: 0.2857142857}
+    ports:
+      - {id: s04, direction: in}
+      - {id: s05, direction: out}
+      - {id: q2, direction: out, kind: energy, delegates: q2}
+  - id: C101
+    block: POL
+    title: "Paste stripper: unreacted vinyl acetate driven off by methanol vapour"
+    class: StrippingDistilling
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: s05, direction: in}
+      - {id: s06, direction: in}
+      - {id: s07, direction: in, delegates: s07}
+      - {id: s08, direction: out}
+      - {id: s11, direction: out, delegates: s11}
+  - id: E103
+    block: POL
+    title: "Stripper overhead condenser"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: s08, direction: in}
+      - {id: s09, direction: out}
+      - {id: q4, direction: out, kind: energy, delegates: q4}
+  - id: X101
+    block: POL
+    title: "Recycle purge split"
+    class: SplittingMaterial
+    links: [{target: equipment, ref: V-103}]
+    ports:
+      - {id: s02, direction: out}
+      - {id: s09, direction: in}
+      - {id: s10, direction: out, delegates: s10}
+  - id: E102
+    block: POL
+    title: "Methanol vaporiser with salt blowdown"
+    class: Evaporating
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: s06, direction: out}
+      - {id: s30, direction: in, delegates: s30}
+      - {id: s31, direction: out, delegates: s31}
+      - {id: q3, direction: in, kind: energy, delegates: q3}
+  # ---- SAP
+  - id: E201
+    block: SAP
+    title: "Paste cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: s11, direction: in, delegates: s11}
+      - {id: s12, direction: out}
+      - {id: q5, direction: out, kind: energy, delegates: q5}
+  - id: R201
+    block: SAP
+    title: "Methanolysis on a belt (static mixer, belt reactor), 313 K inlet"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-201}]
+    reactions: [METH, VAMM]
+    ports:
+      - {id: s12, direction: in}
+      - {id: s13, direction: in, delegates: s13}
+      - {id: s14, direction: out}
+  - id: R202
+    block: SAP
+    title: "Gel mill and neutralisation with acetic acid"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-202}]
+    reactions: [NEUT]
+    ports:
+      - {id: s14, direction: in}
+      - {id: s15, direction: in, delegates: s15}
+      - {id: s16, direction: out}
+      - {id: p2, direction: in, kind: energy, delegates: p2}
+  - id: M202
+    block: SAP
+    title: "First reslurry with the second centrifuge liquor"
+    class: Mixing
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: s16, direction: in}
+      - {id: s17, direction: in}
+      - {id: s18, direction: out}
+  - id: CF201
+    block: SAP
+    title: "First centrifuge, cake 50 wt% polymer"
+    class: SeparatingByCentrifugalForce
+    links: [{target: equipment, ref: CF-201}]
+    ports:
+      - {id: s18, direction: in}
+      - {id: s19, direction: out, delegates: s19}
+      - {id: s20, direction: out}
+      - {id: p3, direction: in, kind: energy, delegates: p3}
+  - id: M203
+    block: SAP
+    title: "Second reslurry with clean methanol"
+    class: Mixing
+    links: [{target: equipment, ref: T-203}]
+    ports:
+      - {id: s20, direction: in}
+      - {id: s21, direction: in, delegates: s21}
+      - {id: s22, direction: out}
+  - id: CF202
+    block: SAP
+    title: "Second centrifuge, cake 50 wt% polymer"
+    class: SeparatingByCentrifugalForce
+    links: [{target: equipment, ref: CF-202}]
+    ports:
+      - {id: s17, direction: out}
+      - {id: s22, direction: in}
+      - {id: s23, direction: out, delegates: s23}
+  # ---- DRY
+  - id: D201
+    block: DRY
+    title: "Dryer with closed nitrogen loop and solvent condenser"
+    class: Drying
+    links: [{target: equipment, ref: D-201}]
+    ports:
+      - {id: s23, direction: in, delegates: s23}
+      - {id: s24, direction: out, delegates: s24}
+      - {id: s25, direction: out, delegates: s25}
+      - {id: s26, direction: out, delegates: s26}
+      - {id: q6, direction: in, kind: energy, delegates: q6}
+      - {id: q7, direction: out, kind: energy, delegates: q7}
+      - {id: p4, direction: in, kind: energy, delegates: p4}
+  # ---- REC
+  - id: M301
+    block: REC
+    title: "Mother liquor and dryer condensate tank"
+    class: Mixing
+    links: [{target: equipment, ref: T-301}]
+    ports:
+      - {id: s19, direction: in, delegates: s19}
+      - {id: s25, direction: in, delegates: s25}
+      - {id: s27, direction: out}
+  - id: C201
+    block: REC
+    title: "Azeotrope column: methyl acetate/methanol overhead, methanol bottoms"
+    class: Distilling
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: s27, direction: in}
+      - {id: s28, direction: out}
+      - {id: s29, direction: out}
+      - {id: q8, direction: out, kind: energy, delegates: q8}
+      - {id: q9, direction: in, kind: energy, delegates: q9}
+      - {id: p5, direction: in, kind: energy, delegates: p5}
+  - id: X301
+    block: REC
+    title: "Recovered methanol split (vaporiser, paste dilution)"
+    class: SplittingMaterial
+    links: [{target: equipment, ref: T-302}]
+    ports:
+      - {id: s07, direction: out, delegates: s07}
+      - {id: s29, direction: in}
+      - {id: s30, direction: out, delegates: s30}
+  - id: C301
+    block: REC
+    title: "Extractive distillation of methyl acetate with water"
+    class: Distilling
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: s28, direction: in}
+      - {id: s33, direction: in}
+      - {id: s34, direction: out, delegates: s34}
+      - {id: s35, direction: out}
+      - {id: q10, direction: out, kind: energy, delegates: q10}
+      - {id: q11, direction: in, kind: energy, delegates: q11}
+  - id: C302
+    block: REC
+    title: "Methanol/water column"
+    class: Distilling
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: s31, direction: in, delegates: s31}
+      - {id: s35, direction: in}
+      - {id: s36, direction: out}
+      - {id: s37, direction: out}
+      - {id: q12, direction: out, kind: energy, delegates: q12}
+      - {id: q13, direction: in, kind: energy, delegates: q13}
+  - id: X302
+    block: REC
+    title: "Water split (recycle, salt purge)"
+    class: SplittingMaterial
+    links: [{target: equipment, ref: T-303}]
+    ports:
+      - {id: s37, direction: in}
+      - {id: s38, direction: out, delegates: s38}
+      - {id: s39, direction: out}
+  - id: M303
+    block: REC
+    title: "Make-up water mixing"
+    class: Mixing
+    links: [{target: equipment, ref: T-303}]
+    ports:
+      - {id: s39, direction: in}
+      - {id: s40, direction: in, delegates: s40}
+      - {id: s41, direction: out}
+  - id: E302
+    block: REC
+    title: "Extraction water cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: s33, direction: out}
+      - {id: s41, direction: in}
+      - {id: q14, direction: out, kind: energy, delegates: q14}
+  - id: M304
+    block: REC
+    title: "Clean methanol tank (fresh and distilled)"
+    class: Mixing
+    links: [{target: equipment, ref: T-304}]
+    ports:
+      - {id: s21, direction: out, delegates: s21}
+      - {id: s36, direction: in}
+      - {id: s42, direction: in, delegates: s42}
+
+streams:
+  - id: S01
+    title: "Fresh vinyl acetate"
+    from: VAMF.s01
+    to: M101.s01
+    template: monomer
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: the vinyl acetate polymerised plus the losses in S10 and S14 (D-002, D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 11872.0855, provenance: assumed, source: "scripts/balance.py: the vinyl acetate polymerised plus the losses in S10 and S14 (D-002, D-004)"}
+        composition: {basis: mass_fraction, values: {VAM: 1, MEOH: 0.0, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: the vinyl acetate polymerised plus the losses in S10 and S14 (D-002, D-004)"}
+  - id: S02
+    title: "Recycled vinyl acetate and methanol"
+    from: X101.s02
+    to: M101.s02
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S09 less the purge (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 20177.0343, provenance: assumed, source: "scripts/balance.py: S09 less the purge (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.5833436, MEOH: 0.41010885, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00654755, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: S09 less the purge (D-005)"}
+  - id: S03
+    title: "Reactor feed, 35 parts of methanol per 100 of vinyl acetate"
+    from: M101.s03
+    to: R101.s03
+    template: monomer
+    state:
+      design:
+        temperature: {value: 308.09, provenance: assumed, source: "scripts/balance.py: S01 and S02 mixed adiabatically (D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 32049.1198, provenance: assumed, source: "scripts/balance.py: S01 and S02 mixed adiabatically (D-004)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.73768733, MEOH: 0.25819056, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00412211, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: S01 and S02 mixed adiabatically (D-004)"}
+  - id: S04
+    title: "Polymer solution, 30 % conversion"
+    from: R101.s04
+    to: R102.s04
+    template: monomer
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: conversion 0.30 (D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 32049.1198, provenance: assumed, source: "scripts/balance.py: conversion 0.30 (D-004)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.51638113, MEOH: 0.25819056, PVAC: 0.2213062, PVOH: 0.0, MEOAC: 0.00412211, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: conversion 0.30 (D-004)"}
+  - id: S05
+    title: "Polymer solution, 50 % conversion"
+    from: R102.s05
+    to: C101.s05
+    template: monomer
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: conversion 0.2857 of S04 (D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 32049.1198, provenance: assumed, source: "scripts/balance.py: conversion 0.2857 of S04 (D-004)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.36884367, MEOH: 0.25819056, PVAC: 0.36884366, PVOH: 0.0, MEOAC: 0.00412211, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: conversion 0.2857 of S04 (D-004)"}
+  - id: S06
+    title: "Methanol vapour to the stripper"
+    from: E102.s06
+    to: C101.s06
+    template: solvent
+    state:
+      design:
+        temperature: {value: 339.0, provenance: assumed, source: "scripts/balance.py: flow from the stripper's energy balance (D-005)"}
+        pressure: {value: 110.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 12269.0025, provenance: assumed, source: "scripts/balance.py: flow from the stripper's energy balance (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.99858089, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0000324, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.00138671}, provenance: assumed, source: "scripts/balance.py: flow from the stripper's energy balance (D-005)"}
+  - id: S07
+    title: "Methanol for paste dilution in the stripper sump"
+    from: X301.s07
+    to: C101.s07
+    template: solvent
+    state:
+      design:
+        temperature: {value: 337.67, provenance: assumed, source: "scripts/balance.py: dilutes the paste to 38 wt% (D-005)"}
+        pressure: {value: 110.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 7027.8219, provenance: assumed, source: "scripts/balance.py: dilutes the paste to 38 wt% (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.98740046, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00002962, NAOME: 0.0, NAOAC: 0.01099305, HOAC: 0.0, ACH: 0.0, H2O: 0.00157687}, provenance: assumed, source: "scripts/balance.py: dilutes the paste to 38 wt% (D-005)"}
+  - id: S08
+    title: "Stripper overhead vapour"
+    from: C101.s08
+    to: E103.s08
+    template: monomer
+    state:
+      design:
+        temperature: {value: 331.83, provenance: assumed, source: "scripts/balance.py: the unreacted vinyl acetate with the methanol of the reactor feed, at its dew point (NRTL, D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 20237.7475, provenance: assumed, source: "scripts/balance.py: the unreacted vinyl acetate with the methanol of the reactor feed, at its dew point (NRTL, D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.5833436, MEOH: 0.41010885, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00654755, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: the unreacted vinyl acetate with the methanol of the reactor feed, at its dew point (NRTL, D-005)"}
+  - id: S09
+    title: "Condensed overhead"
+    from: E103.s09
+    to: X101.s09
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S08 condensed (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 20237.7475, provenance: assumed, source: "scripts/balance.py: S08 condensed (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.5833436, MEOH: 0.41010885, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00654755, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: S08 condensed (D-005)"}
+  - id: S10
+    title: "Recycle purge"
+    from: X101.s10
+    to: PURGE.s10
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 0.3 % of S09 (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 60.7132, provenance: assumed, source: "scripts/balance.py: 0.3 % of S09 (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.5833436, MEOH: 0.41010885, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00654755, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: 0.3 % of S09 (D-005)"}
+  - id: S11
+    title: "Stripped paste, 38 wt% poly(vinyl acetate)"
+    from: C101.s11
+    to: E201.s11
+    template: monomer
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "scripts/balance.py: 0.05 wt% residual vinyl acetate (D-005)"}
+        pressure: {value: 110.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 31108.1966, provenance: assumed, source: "scripts/balance.py: 0.05 wt% residual vinyl acetate (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0005, MEOH: 0.61610665, PVAC: 0.38, PVOH: 0.0, MEOAC: 0.00000669, NAOME: 0.0, NAOAC: 0.0024835, HOAC: 0.0, ACH: 0.0, H2O: 0.00090316}, provenance: assumed, source: "scripts/balance.py: 0.05 wt% residual vinyl acetate (D-005)"}
+  - id: S12
+    title: "Cooled paste"
+    from: E201.s12
+    to: R201.s12
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S11 cooled (D-006)"}
+        pressure: {value: 300.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 31108.1966, provenance: assumed, source: "scripts/balance.py: S11 cooled (D-006)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0005, MEOH: 0.61610665, PVAC: 0.38, PVOH: 0.0, MEOAC: 0.00000669, NAOME: 0.0, NAOAC: 0.0024835, HOAC: 0.0, ACH: 0.0, H2O: 0.00090316}, provenance: assumed, source: "scripts/balance.py: S11 cooled (D-006)"}
+  - id: S13
+    title: "Sodium methoxide, 30 wt% in methanol"
+    from: CATF.s13
+    to: R201.s13
+    template: gel
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: 0.015 mol per mol of acetate units (D-006)"}
+        pressure: {value: 300.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 370.9048, provenance: assumed, source: "scripts/balance.py: 0.015 mol per mol of acetate units (D-006)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.7, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.3, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: 0.015 mol per mol of acetate units (D-006)"}
+  - id: S14
+    title: "Gel after methanolysis"
+    from: R201.s14
+    to: R202.s14
+    template: gel
+    state:
+      design:
+        temperature: {value: 325.87, provenance: assumed, source: "scripts/balance.py: 98.5 mol% of the acetate units converted; adiabatic (D-003, D-006)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 31479.1014, provenance: assumed, source: "scripts/balance.py: 98.5 mol% of the acetate units converted; adiabatic (D-003, D-006)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.47924125, PVAC: 0.00563284, PVOH: 0.18927581, MEOAC: 0.31871574, NAOME: 0.00353477, NAOAC: 0.00245424, HOAC: 0.0, ACH: 0.00025284, H2O: 0.00089251}, provenance: assumed, source: "scripts/balance.py: 98.5 mol% of the acetate units converted; adiabatic (D-003, D-006)"}
+  - id: S15
+    title: "Acetic acid"
+    from: HOACF.s15
+    to: R202.s15
+    template: gel
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: equimolar to the sodium methoxide (D-006)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 123.6871, provenance: assumed, source: "scripts/balance.py: equimolar to the sodium methoxide (D-006)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.0, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.0, HOAC: 1, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: equimolar to the sodium methoxide (D-006)"}
+  - id: S16
+    title: "Milled, neutralised gel"
+    from: R202.s16
+    to: M202.s16
+    template: gel
+    state:
+      design:
+        temperature: {value: 327.38, provenance: assumed, source: "scripts/balance.py: adiabatic (D-006)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 31602.7885, provenance: assumed, source: "scripts/balance.py: adiabatic (D-006)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.4794539, PVAC: 0.00561079, PVOH: 0.18853502, MEOAC: 0.31746834, NAOME: 0.0, NAOAC: 0.00779108, HOAC: 0.0, ACH: 0.00025185, H2O: 0.00088902}, provenance: assumed, source: "scripts/balance.py: adiabatic (D-006)"}
+  - id: S17
+    title: "Liquor of the second centrifuge"
+    from: CF202.s17
+    to: M202.s17
+    template: gel
+    state:
+      design:
+        temperature: {value: 315.27, provenance: assumed, source: "scripts/balance.py: the liquid the second cake does not hold (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 8565.364, provenance: assumed, source: "scripts/balance.py: the liquid the second cake does not hold (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.85679786, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.13900513, NAOME: 0.0, NAOAC: 0.00337391, HOAC: 0.0, ACH: 0.00010906, H2O: 0.00071404}, provenance: assumed, source: "scripts/balance.py: the liquid the second cake does not hold (D-007)"}
+  - id: S18
+    title: "First slurry"
+    from: M202.s18
+    to: CF201.s18
+    template: gel
+    state:
+      design:
+        temperature: {value: 324.47, provenance: assumed, source: "scripts/balance.py: S16 and S17 (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 40168.1525, provenance: assumed, source: "scripts/balance.py: S16 and S17 (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.55991784, PVAC: 0.00441436, PVOH: 0.14833225, MEOAC: 0.27941326, NAOME: 0.0, NAOAC: 0.00684918, HOAC: 0.0, ACH: 0.0002214, H2O: 0.00085171}, provenance: assumed, source: "scripts/balance.py: S16 and S17 (D-007)"}
+  - id: S19
+    title: "Mother liquor"
+    from: CF201.s19
+    to: M301.s19
+    template: solvent
+    state:
+      design:
+        temperature: {value: 324.47, provenance: assumed, source: "scripts/balance.py: the liquid the first cake does not hold (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 27897.0542, provenance: assumed, source: "scripts/balance.py: the liquid the first cake does not hold (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.66086232, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.32978713, NAOME: 0.0, NAOAC: 0.00808397, HOAC: 0.0, ACH: 0.00026132, H2O: 0.00100526}, provenance: assumed, source: "scripts/balance.py: the liquid the first cake does not hold (D-007)"}
+  - id: S20
+    title: "First cake"
+    from: CF201.s20
+    to: M203.s20
+    template: gel
+    state:
+      design:
+        temperature: {value: 324.47, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 12271.0984, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.33043116, PVAC: 0.01444995, PVOH: 0.48555005, MEOAC: 0.16489356, NAOME: 0.0, NAOAC: 0.00404199, HOAC: 0.0, ACH: 0.00013066, H2O: 0.00050263}, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+  - id: S21
+    title: "Clean methanol for the cake wash"
+    from: M304.s21
+    to: M203.s21
+    template: solvent
+    state:
+      design:
+        temperature: {value: 305.73, provenance: assumed, source: "scripts/balance.py: S36 and S42 (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 8565.364, provenance: assumed, source: "scripts/balance.py: S36 and S42 (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.99715057, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.002344, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.00050543}, provenance: assumed, source: "scripts/balance.py: S36 and S42 (D-007)"}
+  - id: S22
+    title: "Second slurry"
+    from: M203.s22
+    to: CF202.s22
+    template: gel
+    state:
+      design:
+        temperature: {value: 315.27, provenance: assumed, source: "scripts/balance.py: S20 and S21 (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 20836.4624, provenance: assumed, source: "scripts/balance.py: S20 and S21 (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.60450334, PVAC: 0.00850992, PVOH: 0.28595221, MEOAC: 0.09807338, NAOME: 0.0, NAOAC: 0.00238042, HOAC: 0.0, ACH: 0.00007695, H2O: 0.00050378}, provenance: assumed, source: "scripts/balance.py: S20 and S21 (D-007)"}
+  - id: S23
+    title: "Washed cake"
+    from: CF202.s23
+    to: D201.s23
+    template: gel
+    state:
+      design:
+        temperature: {value: 315.27, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 12271.0984, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.42839893, PVAC: 0.01444995, PVOH: 0.48555005, MEOAC: 0.06950256, NAOME: 0.0, NAOAC: 0.00168696, HOAC: 0.0, ACH: 0.00005453, H2O: 0.00035702}, provenance: assumed, source: "scripts/balance.py: 50 wt% polymer (D-007)"}
+  - id: S24
+    title: "Polyvinyl alcohol, dried"
+    from: D201.s24
+    to: PVOHP.s24
+    template: gel
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: 6250 kg/h with 1.5 wt% volatiles (D-002, D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 6250.0, provenance: assumed, source: "scripts/balance.py: 6250 kg/h with 1.5 wt% volatiles (D-002, D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.01289548, PVAC: 0.02837068, PVOH: 0.95331718, MEOAC: 0.00209214, NAOME: 0.0, NAOAC: 0.00331213, HOAC: 0.0, ACH: 0.00000164, H2O: 0.00001075}, provenance: assumed, source: "scripts/balance.py: 6250 kg/h with 1.5 wt% volatiles (D-002, D-007)"}
+  - id: S25
+    title: "Dryer condensate"
+    from: D201.s25
+    to: M301.s25
+    template: solvent
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 99.8 % of the liquid evaporated (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 6009.0562, provenance: assumed, source: "scripts/balance.py: 99.8 % of the liquid evaporated (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.85969841, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.13947571, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.00010943, H2O: 0.00071645}, provenance: assumed, source: "scripts/balance.py: 99.8 % of the liquid evaporated (D-007)"}
+  - id: S26
+    title: "Solvent in the nitrogen purge (the nitrogen not modelled)"
+    from: D201.s26
+    to: VENT.s26
+    template: solvent
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 0.2 % of the liquid evaporated (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 12.0422, provenance: assumed, source: "scripts/balance.py: 0.2 % of the liquid evaporated (D-007)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.85969841, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.13947571, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.00010943, H2O: 0.00071645}, provenance: assumed, source: "scripts/balance.py: 0.2 % of the liquid evaporated (D-007)"}
+  - id: S27
+    title: "Feed of the azeotrope column"
+    from: M301.s27
+    to: C201.s27
+    template: solvent
+    state:
+      design:
+        temperature: {value: 322.36, provenance: assumed, source: "scripts/balance.py: S19 and S25 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 33906.1103, provenance: assumed, source: "scripts/balance.py: S19 and S25 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.69610132, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.29605893, NAOME: 0.0, NAOAC: 0.00665128, HOAC: 0.0, ACH: 0.0002344, H2O: 0.00095407}, provenance: assumed, source: "scripts/balance.py: S19 and S25 (D-008)"}
+  - id: S28
+    title: "Methyl acetate/methanol distillate"
+    from: C201.s28
+    to: C301.s28
+    template: solvent
+    state:
+      design:
+        temperature: {value: 327.22, provenance: assumed, source: "scripts/balance.py: 75 wt% methyl acetate, below the azeotrope at 81.3 wt% (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 13391.4129, provenance: assumed, source: "scripts/balance.py: 75 wt% methyl acetate, below the azeotrope at 81.3 wt% (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.24985163, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.74955489, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.00059348, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: 75 wt% methyl acetate, below the azeotrope at 81.3 wt% (D-008)"}
+  - id: S29
+    title: "Recovered methanol"
+    from: C201.s29
+    to: X301.s29
+    template: solvent
+    state:
+      design:
+        temperature: {value: 337.67, provenance: assumed, source: "scripts/balance.py: bottoms with 30 ppm methyl acetate and the sodium acetate (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 20514.6974, provenance: assumed, source: "scripts/balance.py: bottoms with 30 ppm methyl acetate and the sodium acetate (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.98740046, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00002962, NAOME: 0.0, NAOAC: 0.01099305, HOAC: 0.0, ACH: 0.0, H2O: 0.00157687}, provenance: assumed, source: "scripts/balance.py: bottoms with 30 ppm methyl acetate and the sodium acetate (D-008)"}
+  - id: S30
+    title: "Methanol to the vaporiser"
+    from: X301.s30
+    to: E102.s30
+    template: solvent
+    state:
+      design:
+        temperature: {value: 337.67, provenance: assumed, source: "scripts/balance.py: S06 and S31 (D-005)"}
+        pressure: {value: 110.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 13486.8755, provenance: assumed, source: "scripts/balance.py: S06 and S31 (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.98740046, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00002962, NAOME: 0.0, NAOAC: 0.01099305, HOAC: 0.0, ACH: 0.0, H2O: 0.00157687}, provenance: assumed, source: "scripts/balance.py: S06 and S31 (D-005)"}
+  - id: S31
+    title: "Vaporiser blowdown with the sodium acetate"
+    from: E102.s31
+    to: C302.s31
+    template: solvent
+    state:
+      design:
+        temperature: {value: 339.0, provenance: assumed, source: "scripts/balance.py: 8 % of the methanol fed (D-005)"}
+        pressure: {value: 110.0, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 1217.8731, provenance: assumed, source: "scripts/balance.py: 8 % of the methanol fed (D-005)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.8747675, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00000164, NAOME: 0.0, NAOAC: 0.12173838, HOAC: 0.0, ACH: 0.0, H2O: 0.00349248}, provenance: assumed, source: "scripts/balance.py: 8 % of the methanol fed (D-005)"}
+  - id: S33
+    title: "Extraction water"
+    from: E302.s33
+    to: C301.s33
+    template: solvent
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "scripts/balance.py: 6.0 kg per kg of methanol in S28 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 21784.1741, provenance: assumed, source: "scripts/balance.py: 6.0 kg per kg of methanol in S28 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.00018198, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.07826837, HOAC: 0.0, ACH: 0.0, H2O: 0.92154965}, provenance: assumed, source: "scripts/balance.py: 6.0 kg per kg of methanol in S28 (D-008)"}
+  - id: S34
+    title: "Methyl acetate, water-wet"
+    from: C301.s34
+    to: MEACP.s34
+    template: solvent
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 1.0 wt% methanol and 4.5 wt% water (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 10608.9644, provenance: assumed, source: "scripts/balance.py: 1.0 wt% methanol and 4.5 wt% water (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.01, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.94425086, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.00074914, H2O: 0.045}, provenance: assumed, source: "scripts/balance.py: 1.0 wt% methanol and 4.5 wt% water (D-008)"}
+  - id: S35
+    title: "Aqueous methanol"
+    from: C301.s35
+    to: C302.s35
+    template: solvent
+    state:
+      design:
+        temperature: {value: 361.77, provenance: assumed, source: "scripts/balance.py: with 0.2 % of the methyl acetate (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 24566.6226, provenance: assumed, source: "scripts/balance.py: with 0.2 % of the methyl acetate (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.13203854, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00081717, NAOME: 0.0, NAOAC: 0.06940359, HOAC: 0.0, ACH: 0.0, H2O: 0.7977407}, provenance: assumed, source: "scripts/balance.py: with 0.2 % of the methyl acetate (D-008)"}
+  - id: S36
+    title: "Distilled methanol"
+    from: C302.s36
+    to: M304.s36
+    template: solvent
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 0.1 wt% water (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 4329.1941, provenance: assumed, source: "scripts/balance.py: 0.1 wt% water (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.99436237, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.00463763, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.001}, provenance: assumed, source: "scripts/balance.py: 0.1 wt% water (D-008)"}
+  - id: S37
+    title: "Bottoms water with the sodium acetate"
+    from: C302.s37
+    to: X302.s37
+    template: solvent
+    state:
+      design:
+        temperature: {value: 373.1, provenance: assumed, source: "scripts/balance.py: 0.1 % of the methanol (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 21455.3016, provenance: assumed, source: "scripts/balance.py: 0.1 % of the methanol (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.00020084, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.08637836, HOAC: 0.0, ACH: 0.0, H2O: 0.9134208}, provenance: assumed, source: "scripts/balance.py: 0.1 % of the methanol (D-008)"}
+  - id: S38
+    title: "Waste water with the sodium acetate"
+    from: X302.s38
+    to: WW.s38
+    template: solvent
+    state:
+      design:
+        temperature: {value: 373.1, provenance: assumed, source: "scripts/balance.py: 8 % of S37 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 1716.4241, provenance: assumed, source: "scripts/balance.py: 8 % of S37 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.00020084, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.08637836, HOAC: 0.0, ACH: 0.0, H2O: 0.9134208}, provenance: assumed, source: "scripts/balance.py: 8 % of S37 (D-008)"}
+  - id: S39
+    title: "Recycled water"
+    from: X302.s39
+    to: M303.s39
+    template: solvent
+    state:
+      design:
+        temperature: {value: 373.1, provenance: assumed, source: "scripts/balance.py: 92 % of S37 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 19738.8774, provenance: assumed, source: "scripts/balance.py: 92 % of S37 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.00020084, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.08637836, HOAC: 0.0, ACH: 0.0, H2O: 0.9134208}, provenance: assumed, source: "scripts/balance.py: 92 % of S37 (D-008)"}
+  - id: S40
+    title: "Make-up water"
+    from: WMU.s40
+    to: M303.s40
+    template: solvent
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: replaces the water in S34, S36 and S38 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 2045.2967, provenance: assumed, source: "scripts/balance.py: replaces the water in S34, S36 and S38 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.0, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 1}, provenance: assumed, source: "scripts/balance.py: replaces the water in S34, S36 and S38 (D-008)"}
+  - id: S41
+    title: "Extraction water before cooling"
+    from: M303.s41
+    to: E302.s41
+    template: solvent
+    state:
+      design:
+        temperature: {value: 365.65, provenance: assumed, source: "scripts/balance.py: S39 and S40 (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 21784.1741, provenance: assumed, source: "scripts/balance.py: S39 and S40 (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 0.00018198, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.07826837, HOAC: 0.0, ACH: 0.0, H2O: 0.92154965}, provenance: assumed, source: "scripts/balance.py: S39 and S40 (D-008)"}
+  - id: S42
+    title: "Fresh methanol"
+    from: MEOHF.s42
+    to: M304.s42
+    template: solvent
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: closes the methanol balance (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric section or the hydraulic head stated in the design basis, ASSUMED (D-009)"}
+        flow: {value: 4236.1699, provenance: assumed, source: "scripts/balance.py: closes the methanol balance (D-008)"}
+        composition: {basis: mass_fraction, values: {VAM: 0.0, MEOH: 1, PVAC: 0.0, PVOH: 0.0, MEOAC: 0.0, NAOME: 0.0, NAOAC: 0.0, HOAC: 0.0, ACH: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: closes the methanol balance (D-008)"}
+  # ---- energy
+  - {id: Q1, title: "First reactor cooling (reflux condenser)", kind: energy, from: R101.q1, to: CW.q1, state: {design: {duty: {value: 1680.99, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S03 S04', fingerprint: 16f456eb4c2bd127}}}}
+  - {id: Q2, title: "Second reactor cooling (reflux condenser)", kind: energy, from: R102.q2, to: CW.q2, state: {design: {duty: {value: 1348.18, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S04 S05', fingerprint: 73337ad95d9e002d}}}}
+  - id: Q3
+    title: "LP steam to the methanol vaporiser"
+    kind: energy
+    from: LPS.q3
+    to: E102.q3
+    state:
+      design:
+        duty: {value: 3771.6, provenance: assumed, source: "scripts/balance.py: evaporation of S06 (D-005)"}
+  - id: Q4
+    title: "Stripper overhead condenser"
+    kind: energy
+    from: E103.q4
+    to: CW.q4
+    state:
+      design:
+        duty: {value: 3999.31, provenance: assumed, source: "scripts/balance.py: S08 condensed and cooled to 313 K (D-005)"}
+  - id: Q5
+    title: "Paste cooler"
+    kind: energy
+    from: E201.q5
+    to: CW.q5
+    state:
+      design:
+        duty: {value: 492.41, provenance: assumed, source: "scripts/balance.py: S11 cooled to 313 K (D-006)"}
+  - id: Q6
+    title: "LP steam to the dryer"
+    kind: energy
+    from: LPS.q6
+    to: D201.q6
+    state:
+      design:
+        duty: {value: 2419.11, provenance: assumed, source: "scripts/balance.py: evaporation of the cake liquid, heating of the polymer to 378 K, 20 % loop allowance (D-007)"}
+  - id: Q7
+    title: "Dryer solvent condenser and product cooler"
+    kind: energy
+    from: D201.q7
+    to: CW.q7
+    state:
+      design:
+        duty: {value: 2407.81, provenance: assumed, source: "scripts/balance.py: condensation at 313 K (D-007)"}
+  - id: Q8
+    title: "C-201 condenser"
+    kind: energy
+    from: C201.q8
+    to: CW.q8
+    state:
+      design:
+        duty: {value: 5863.13, provenance: assumed, source: "scripts/balance.py: reflux ratio 1.7 (D-008)"}
+  - id: Q9
+    title: "LP steam to the C-201 reboiler"
+    kind: energy
+    from: LPS.q9
+    to: C201.q9
+    state:
+      design:
+        duty: {value: 6142.64, provenance: assumed, source: "scripts/balance.py: energy balance of C-201 (D-008)"}
+  - id: Q10
+    title: "C-301 condenser and product cooler"
+    kind: energy
+    from: C301.q10
+    to: CW.q10
+    state:
+      design:
+        duty: {value: 2601.9, provenance: assumed, source: "scripts/balance.py: reflux ratio 0.7 (D-008)"}
+  - id: Q11
+    title: "LP steam to the C-301 reboiler"
+    kind: energy
+    from: LPS.q11
+    to: C301.q11
+    state:
+      design:
+        duty: {value: 3385.59, provenance: assumed, source: "scripts/balance.py: energy balance of C-301 (D-008)"}
+  - id: Q12
+    title: "C-302 condenser and distillate cooler"
+    kind: energy
+    from: C302.q12
+    to: CW.q12
+    state:
+      design:
+        duty: {value: 4442.37, provenance: assumed, source: "scripts/balance.py: reflux ratio 2.3 (D-008)"}
+  - id: Q13
+    title: "LP steam to the C-302 reboiler"
+    kind: energy
+    from: LPS.q13
+    to: C302.q13
+    state:
+      design:
+        duty: {value: 4566.15, provenance: assumed, source: "scripts/balance.py: energy balance of C-302 (D-008)"}
+  - id: Q14
+    title: "Extraction water cooler"
+    kind: energy
+    from: E302.q14
+    to: CW.q14
+    state:
+      design:
+        duty: {value: 897.01, provenance: assumed, source: "scripts/balance.py: S41 cooled to 328 K (D-008)"}
+  - id: P1
+    title: "Agitators of the reactors and paste pumps"
+    kind: energy
+    from: POWER.p1
+    to: R101.p1
+    state:
+      design:
+        duty: {value: 150.0, provenance: assumed, source: "ASSUMED (D-009), no open source read: two stirred 60 m3 and 40 m3 vessels and the viscous-paste pumps"}
+  - id: P2
+    title: "Belt drive, static mixer, gel mill"
+    kind: energy
+    from: POWER.p2
+    to: R202.p2
+    state:
+      design:
+        duty: {value: 150.0, provenance: assumed, source: "ASSUMED (D-009), no open source read: belt, chopper and mill of a 31 t/h gel"}
+  - id: P3
+    title: "Centrifuges and slurry pumps"
+    kind: energy
+    from: POWER.p3
+    to: CF201.p3
+    state:
+      design:
+        duty: {value: 300.0, provenance: assumed, source: "ASSUMED (D-009), no open source read: two centrifuge stages of about 41 and 21 t/h of slurry"}
+  - id: P4
+    title: "Dryer blowers, conveying, milling and packing"
+    kind: energy
+    from: POWER.p4
+    to: D201.p4
+    state:
+      design:
+        duty: {value: 500.0, provenance: assumed, source: "ASSUMED (D-009), no open source read: nitrogen circulation, rotary drive, pneumatic conveying"}
+  - id: P5
+    title: "Recovery pumps"
+    kind: energy
+    from: POWER.p5
+    to: C201.p5
+    state:
+      design:
+        duty: {value: 100.0, provenance: assumed, source: "ASSUMED (D-009), no open source read: reflux, bottoms and solvent pumps of the three columns"}
+layout: {bfd: {}, pfd: {}}

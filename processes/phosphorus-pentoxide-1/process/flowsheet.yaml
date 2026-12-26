@@ -1,0 +1,400 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Phosphorus pentoxide powder by burning liquid white phosphorus in dried air and condensing the
+# vapour on cooled walls, with a phosphoric acid scrubber on the tail gas (DESIGN.md D-001). Every
+# stream value and duty comes from scripts/balance.py (mass, elements and energy closed there;
+# checked against this file in CI, ADR 0027 of the library). All of the reaction heat goes to
+# cooling water; no steam is raised (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Phosphorus pentoxide by combustion of white phosphorus in dried air (5 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+- {id: design, description: "Design case: 625 kg/h of phosphorus pentoxide powder (5 kt/a in 8000 h, D-002)", default: true}
+tolerance: {abs: 0.01, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+- {id: P4F, title: "White phosphorus, liquid (boundary feed; the furnace is outside)", category: raw_material, ports: [{id: out, direction: out}]}
+- {id: AIRF, title: "Ambient air", category: raw_material, ports: [{id: out, direction: out}]}
+- {id: WATER, title: "Demineralised water to the scrubber", category: raw_material, ports: [{id: out, direction: out}]}
+- id: POWER
+  title: Electric power
+  category: utility
+  utility: {kind: electricity}
+  ports: [{id: c101, direction: out, kind: energy}, {id: p201, direction: out, kind: energy}]
+products:
+- {id: P2O5P, title: "Phosphorus pentoxide powder to packing", category: product, ports: [{id: in, direction: in}]}
+- {id: ACID, title: "Phosphoric acid 85 wt% from the scrubber", category: by_product, ports: [{id: in, direction: in}]}
+- {id: VENT, title: "Vent gas to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+- {id: PURGE, title: "Dryer purge air to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+- {id: COND, title: "Compressor condensate to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+    return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+    min_approach: {value: 5, provenance: assumed, source: "D-009"}
+  ports:
+  - {id: c101, direction: in, kind: energy}
+  - {id: r101, direction: in, kind: energy}
+  - {id: e102, direction: in, kind: energy}
+  - {id: v102, direction: in, kind: energy}
+  - {id: e103, direction: in, kind: energy}
+
+blocks:
+- id: AIR
+  title: Air compression and drying
+  class: Compressing
+  ports:
+  - {id: air, direction: in}
+  - {id: cond, direction: out}
+  - {id: purge, direction: out}
+  - {id: dry, direction: out}
+  - {id: pw, direction: in, kind: energy}
+  - {id: cw, direction: out, kind: energy}
+- id: COM
+  title: Phosphorus combustion and gas precooling
+  class: ReactingChemicals
+  ports:
+  - {id: p4, direction: in}
+  - {id: air, direction: in}
+  - {id: gas, direction: out}
+  - {id: cw1, direction: out, kind: energy}
+  - {id: cw2, direction: out, kind: energy}
+- id: CON
+  title: Condensation of the powder and powder cooling
+  class: SeparatingByPhaseSeparation
+  ports:
+  - {id: gas, direction: in}
+  - {id: powder, direction: out}
+  - {id: tail, direction: out}
+  - {id: cw1, direction: out, kind: energy}
+  - {id: cw2, direction: out, kind: energy}
+- id: SCR
+  title: Tail-gas scrubbing with phosphoric acid
+  class: Absorbing
+  ports:
+  - {id: tail, direction: in}
+  - {id: water, direction: in}
+  - {id: acid, direction: out}
+  - {id: vent, direction: out}
+  - {id: pw, direction: in, kind: energy}
+
+steps:
+- id: C101
+  block: AIR
+  title: Air compressor, two stages, with intercooler and aftercooler E-101
+  class: Compressing
+  links: [{target: equipment, ref: C-101}]
+  ports:
+  - {id: in, direction: in, delegates: air}
+  - {id: out, direction: out}
+  - {id: power, direction: in, kind: energy, delegates: pw}
+  - {id: cw, direction: out, kind: energy, delegates: cw}
+- id: V101
+  block: AIR
+  title: Condensate knock-out drum
+  class: SeparatingByPhaseSeparation
+  links: [{target: equipment, ref: V-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: liq, direction: out, delegates: cond}
+  - {id: gas, direction: out}
+- id: A101
+  block: AIR
+  title: Heatless adsorption air dryer
+  class: Adsorbing
+  links: [{target: equipment, ref: A-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: purge, direction: out, delegates: purge}
+  - {id: dry, direction: out, delegates: dry}
+- id: R101
+  block: COM
+  title: Phosphorus combustion chamber, water-cooled walls
+  class: ReactingChemicals
+  reactions: [COMB]
+  reactor: conversion
+  links: [{target: equipment, ref: R-101}]
+  ports:
+  - {id: p4, direction: in, delegates: p4}
+  - {id: air, direction: in, delegates: air}
+  - {id: out, direction: out}
+  - {id: cw, direction: out, kind: energy, delegates: cw1}
+- id: E102
+  block: COM
+  title: Gas cooler (oxide stays vapour)
+  class: Cooling
+  links: [{target: equipment, ref: E-102}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: gas}
+  - {id: cw, direction: out, kind: energy, delegates: cw2}
+- id: V102
+  block: CON
+  title: Condensation chamber, cooled walls, powder knocked off
+  class: SeparatingByPhaseSeparation
+  links: [{target: equipment, ref: V-102}]
+  ports:
+  - {id: in, direction: in, delegates: gas}
+  - {id: powder, direction: out}
+  - {id: gas, direction: out, delegates: tail}
+  - {id: cw, direction: out, kind: energy, delegates: cw1}
+- id: E103
+  block: CON
+  title: Powder cooling screw to packing
+  class: Cooling
+  links: [{target: equipment, ref: E-103}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: powder}
+  - {id: cw, direction: out, kind: energy, delegates: cw2}
+- id: T201
+  block: SCR
+  title: Tail-gas scrubber with circulating phosphoric acid (pump P-201)
+  class: ReactingChemicals
+  reactions: [HYDR]
+  reactor: conversion
+  links: [{target: equipment, ref: T-201}]
+  ports:
+  - {id: gas, direction: in, delegates: tail}
+  - {id: water, direction: in, delegates: water}
+  - {id: out, direction: out}
+  - {id: power, direction: in, kind: energy, delegates: pw}
+- id: F201
+  block: SCR
+  title: Fibre mist eliminator and acid sump
+  class: SeparatingByPhaseSeparation
+  links: [{target: equipment, ref: F-201}]
+  ports:
+  - {id: in, direction: in}
+  - {id: acid, direction: out, delegates: acid}
+  - {id: vent, direction: out, delegates: vent}
+
+streams:
+- id: S1
+  title: Ambient air
+  from: AIRF.out
+  to: C101.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: ambient air at 60 % relative humidity (ASSUMED); the rate follows from the burner's need and the dryer purge (D-003)"}
+      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient air at 60 % relative humidity (ASSUMED); the rate follows from the burner's need and the dryer purge (D-003)"}
+      flow: {value: 2274.9675, basis: mass, provenance: assumed, source: "scripts/balance.py: ambient air at 60 % relative humidity (ASSUMED); the rate follows from the burner's need and the dryer purge (D-003)"}
+      composition: {basis: mass_fraction, values: {N2: 0.74682659, O2: 0.22876484, AR: 0.012678917, H2O: 0.011729649}, provenance: assumed, source: "scripts/balance.py: ambient air at 60 % relative humidity (ASSUMED); the rate follows from the burner's need and the dryer purge (D-003)"}
+- id: S2
+  title: Compressed air with condensed water
+  from: C101.out
+  to: V101.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: two intercooled stages and aftercooler to 35 C (ASSUMED, D-003); the water below its dew point is liquid"}
+      temperature: {value: 308.15, provenance: assumed, source: "scripts/balance.py: two intercooled stages and aftercooler to 35 C (ASSUMED, D-003); the water below its dew point is liquid"}
+      flow: {value: 2274.9675, basis: mass, provenance: assumed, source: "scripts/balance.py: two intercooled stages and aftercooler to 35 C (ASSUMED, D-003); the water below its dew point is liquid"}
+      composition: {basis: mass_fraction, values: {N2: 0.74682659, O2: 0.22876484, AR: 0.012678917, H2O: 0.011729649}, provenance: assumed, source: "scripts/balance.py: two intercooled stages and aftercooler to 35 C (ASSUMED, D-003); the water below its dew point is liquid"}
+- id: S3
+  title: Compressor condensate
+  from: V101.liq
+  to: COND.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: water above saturation at 35 C and 600 kPa(a) (D-003)"}
+      temperature: {value: 308.15, provenance: assumed, source: "scripts/balance.py: water above saturation at 35 C and 600 kPa(a) (D-003)"}
+      flow: {value: 13.4663, basis: mass, provenance: assumed, source: "scripts/balance.py: water above saturation at 35 C and 600 kPa(a) (D-003)"}
+      composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/balance.py: water above saturation at 35 C and 600 kPa(a) (D-003)"}
+- id: S4
+  title: Saturated compressed air
+  from: V101.gas
+  to: A101.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: saturated at 35 C and 600 kPa(a) (D-003)"}
+      temperature: {value: 308.15, provenance: assumed, source: "scripts/balance.py: saturated at 35 C and 600 kPa(a) (D-003)"}
+      flow: {value: 2261.5012, basis: mass, provenance: assumed, source: "scripts/balance.py: saturated at 35 C and 600 kPa(a) (D-003)"}
+      composition: {basis: mass_fraction, values: {N2: 0.75127364, O2: 0.23012704, AR: 0.012754414, H2O: 0.005844906}, provenance: assumed, source: "scripts/balance.py: saturated at 35 C and 600 kPa(a) (D-003)"}
+- id: S5
+  title: Dryer purge air to atmosphere
+  from: A101.purge
+  to: PURGE.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: heatless dryer: 1.15 times the ideal pressure ratio of the dried air, with the water taken up (ASSUMED, D-003)"}
+      temperature: {value: 308.15, provenance: assumed, source: "scripts/balance.py: heatless dryer: 1.15 times the ideal pressure ratio of the dried air, with the water taken up (ASSUMED, D-003)"}
+      flow: {value: 449.706, basis: mass, provenance: assumed, source: "scripts/balance.py: heatless dryer: 1.15 times the ideal pressure ratio of the dried air, with the water taken up (ASSUMED, D-003)"}
+      composition: {basis: mass_fraction, values: {N2: 0.73371849, O2: 0.22474962, AR: 0.01245638, H2O: 0.02907551}, provenance: assumed, source: "scripts/balance.py: heatless dryer: 1.15 times the ideal pressure ratio of the dried air, with the water taken up (ASSUMED, D-003)"}
+- id: S6
+  title: Dry combustion air
+  from: A101.dry
+  to: R101.air
+  template: gas
+  state:
+    design:
+      pressure: {value: 500.0, provenance: assumed, source: "scripts/balance.py: 2.0 % O2 in the burnt gas (US 4,219,533 A, Example); -40 C dew point ASSUMED, inside the 0.01 to 5 g/m3 of US 4,379,131 A (D-003, D-004)"}
+      temperature: {value: 308.15, provenance: assumed, source: "scripts/balance.py: 2.0 % O2 in the burnt gas (US 4,219,533 A, Example); -40 C dew point ASSUMED, inside the 0.01 to 5 g/m3 of US 4,379,131 A (D-003, D-004)"}
+      flow: {value: 1811.7952, basis: mass, provenance: assumed, source: "scripts/balance.py: 2.0 % O2 in the burnt gas (US 4,219,533 A, Example); -40 C dew point ASSUMED, inside the 0.01 to 5 g/m3 of US 4,379,131 A (D-003, D-004)"}
+      composition: {basis: mass_fraction, values: {N2: 0.75563101, O2: 0.23146177, AR: 0.01282839, H2O: 7.8833376e-05}, provenance: assumed, source: "scripts/balance.py: 2.0 % O2 in the burnt gas (US 4,219,533 A, Example); -40 C dew point ASSUMED, inside the 0.01 to 5 g/m3 of US 4,379,131 A (D-003, D-004)"}
+- id: S7
+  title: Liquid white phosphorus, 75 C
+  from: P4F.out
+  to: R101.p4
+  template: phosphorus
+  state:
+    design:
+      pressure: {value: 500.0, provenance: assumed, source: "scripts/balance.py: product rate over the 91 % collected as powder; 75 C and the 5 bar nozzle of US 4,219,533 A, Example (D-002, D-004, D-006)"}
+      temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: product rate over the 91 % collected as powder; 75 C and the 5 bar nozzle of US 4,219,533 A, Example (D-002, D-004, D-006)"}
+      flow: {value: 299.745, basis: mass, provenance: assumed, source: "scripts/balance.py: product rate over the 91 % collected as powder; 75 C and the 5 bar nozzle of US 4,219,533 A, Example (D-002, D-004, D-006)"}
+      composition: {basis: mass_fraction, values: {P4: 1.0}, provenance: assumed, source: "scripts/balance.py: product rate over the 91 % collected as powder; 75 C and the 5 bar nozzle of US 4,219,533 A, Example (D-002, D-004, D-006)"}
+- id: S8
+  title: Burnt gas with phosphorus pentoxide vapour
+  from: R101.out
+  to: E102.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 150.0, provenance: assumed, source: "scripts/balance.py: complete combustion (US 4,525,329 A: quantitative); 900 C at the outlet (US 4,219,533 A, Example), 1.5 bar (US 4,525,329 A, Example) (D-004, D-005)"}
+      temperature: {value: 1173.15, provenance: assumed, source: "scripts/balance.py: complete combustion (US 4,525,329 A: quantitative); 900 C at the outlet (US 4,219,533 A, Example), 1.5 bar (US 4,525,329 A, Example) (D-004, D-005)"}
+      flow: {value: 2111.5402, basis: mass, provenance: assumed, source: "scripts/balance.py: complete combustion (US 4,525,329 A: quantitative); 900 C at the outlet (US 4,219,533 A, Example), 1.5 bar (US 4,525,329 A, Example) (D-004, D-005)"}
+      composition: {basis: mass_fraction, values: {P4O10: 0.32526645, O2: 0.015293637, N2: 0.64836494, AR: 0.011007328, H2O: 6.7642536e-05}, provenance: assumed, source: "scripts/balance.py: complete combustion (US 4,525,329 A: quantitative); 900 C at the outlet (US 4,219,533 A, Example), 1.5 bar (US 4,525,329 A, Example) (D-004, D-005)"}
+- id: S9
+  title: Precooled gas, pentoxide still vapour
+  from: E102.out
+  to: V102.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 140.0, provenance: assumed, source: "scripts/balance.py: precooled to 400 C, the lower end of 650 to 400 C (US 4,219,533 A), pressure ASSUMED (D-005)"}
+      temperature: {value: 673.15, provenance: assumed, source: "scripts/balance.py: precooled to 400 C, the lower end of 650 to 400 C (US 4,219,533 A), pressure ASSUMED (D-005)"}
+      flow: {value: 2111.5402, basis: mass, provenance: assumed, source: "scripts/balance.py: precooled to 400 C, the lower end of 650 to 400 C (US 4,219,533 A), pressure ASSUMED (D-005)"}
+      composition: {basis: mass_fraction, values: {P4O10: 0.32526645, O2: 0.015293637, N2: 0.64836494, AR: 0.011007328, H2O: 6.7642536e-05}, provenance: assumed, source: "scripts/balance.py: precooled to 400 C, the lower end of 650 to 400 C (US 4,219,533 A), pressure ASSUMED (D-005)"}
+- id: S10
+  title: Phosphorus pentoxide powder from the chamber
+  from: V102.powder
+  to: E103.in
+  template: oxide
+  state:
+    design:
+      pressure: {value: 110.0, provenance: assumed, source: "scripts/balance.py: 91 % of the phosphorus falls as powder (US 4,219,533 A, Example); 110 C ASSUMED as the off-gas (D-006)"}
+      temperature: {value: 383.15, provenance: assumed, source: "scripts/balance.py: 91 % of the phosphorus falls as powder (US 4,219,533 A, Example); 110 C ASSUMED as the off-gas (D-006)"}
+      flow: {value: 625.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 91 % of the phosphorus falls as powder (US 4,219,533 A, Example); 110 C ASSUMED as the off-gas (D-006)"}
+      composition: {basis: mass_fraction, values: {P4O10: 1.0}, provenance: assumed, source: "scripts/balance.py: 91 % of the phosphorus falls as powder (US 4,219,533 A, Example); 110 C ASSUMED as the off-gas (D-006)"}
+- id: S11
+  title: Phosphorus pentoxide powder to packing
+  from: E103.out
+  to: P2O5P.in
+  template: oxide
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 5000 t/a in 8000 h (ASSUMED, D-002), cooled to 40 C for packing (ASSUMED, D-006)"}
+      temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 5000 t/a in 8000 h (ASSUMED, D-002), cooled to 40 C for packing (ASSUMED, D-006)"}
+      flow: {value: 625.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 5000 t/a in 8000 h (ASSUMED, D-002), cooled to 40 C for packing (ASSUMED, D-006)"}
+      composition: {basis: mass_fraction, values: {P4O10: 1.0}, provenance: assumed, source: "scripts/balance.py: 5000 t/a in 8000 h (ASSUMED, D-002), cooled to 40 C for packing (ASSUMED, D-006)"}
+- id: S12
+  title: Tail gas with phosphorus pentoxide fume
+  from: V102.gas
+  to: T201.gas
+  template: gas
+  state:
+    design:
+      pressure: {value: 110.0, provenance: assumed, source: "scripts/balance.py: the 9 % of the oxide not collected; 110 C, inside 100 to 120 C (US 4,219,533 A) (D-006)"}
+      temperature: {value: 383.15, provenance: assumed, source: "scripts/balance.py: the 9 % of the oxide not collected; 110 C, inside 100 to 120 C (US 4,219,533 A) (D-006)"}
+      flow: {value: 1486.5402, basis: mass, provenance: assumed, source: "scripts/balance.py: the 9 % of the oxide not collected; 110 C, inside 100 to 120 C (US 4,219,533 A) (D-006)"}
+      composition: {basis: mass_fraction, values: {P4O10: 0.041581914, O2: 0.021723685, N2: 0.92096308, AR: 0.015635241, H2O: 9.608212e-05}, provenance: assumed, source: "scripts/balance.py: the 9 % of the oxide not collected; 110 C, inside 100 to 120 C (US 4,219,533 A) (D-006)"}
+- id: S13
+  title: Demineralised water
+  from: WATER.out
+  to: T201.water
+  template: gas
+  state:
+    design:
+      pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: water of hydration, of the 85 wt% acid and of the vent's saturation (D-007)"}
+      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: water of hydration, of the 85 wt% acid and of the vent's saturation (D-007)"}
+      flow: {value: 114.7308, basis: mass, provenance: assumed, source: "scripts/balance.py: water of hydration, of the 85 wt% acid and of the vent's saturation (D-007)"}
+      composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/balance.py: water of hydration, of the 85 wt% acid and of the vent's saturation (D-007)"}
+- id: S14
+  title: Scrubber effluent (gas with acid)
+  from: T201.out
+  to: F201.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 106.0, provenance: assumed, source: "scripts/balance.py: all fume hydrated (US 4,603,039 A: quantitative absorption); adiabatic temperature (D-007)"}
+      temperature: {value: 314.32, provenance: assumed, source: "scripts/balance.py: all fume hydrated (US 4,603,039 A: quantitative absorption); adiabatic temperature (D-007)"}
+      flow: {value: 1601.271, basis: mass, provenance: assumed, source: "scripts/balance.py: all fume hydrated (US 4,603,039 A: quantitative absorption); adiabatic temperature (D-007)"}
+      composition: {basis: mass_fraction, values: {O2: 0.020167187, N2: 0.85497625, AR: 0.014514979, H2O: 0.057041023, H3PO4: 0.053300565}, provenance: assumed, source: "scripts/balance.py: all fume hydrated (US 4,603,039 A: quantitative absorption); adiabatic temperature (D-007)"}
+- id: S15
+  title: Phosphoric acid 85 wt%
+  from: F201.acid
+  to: ACID.in
+  template: acid
+  state:
+    design:
+      pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: all P2O5 that is not powder or mist, as 85 wt% H3PO4 (strength ASSUMED, D-007)"}
+      temperature: {value: 314.32, provenance: assumed, source: "scripts/balance.py: all P2O5 that is not powder or mist, as 85 wt% H3PO4 (strength ASSUMED, D-007)"}
+      flow: {value: 100.1274, basis: mass, provenance: assumed, source: "scripts/balance.py: all P2O5 that is not powder or mist, as 85 wt% H3PO4 (strength ASSUMED, D-007)"}
+      composition: {basis: mass_fraction, values: {H3PO4: 0.85, H2O: 0.15}, provenance: assumed, source: "scripts/balance.py: all P2O5 that is not powder or mist, as 85 wt% H3PO4 (strength ASSUMED, D-007)"}
+- id: S16
+  title: Vent gas to atmosphere
+  from: F201.vent
+  to: VENT.in
+  template: gas
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: water-saturated; acid mist 0.35 kg per t P2O5 (US EPA AP-42 Table 8.9-3, glass fibre mist eliminator) (D-008)"}
+      temperature: {value: 314.32, provenance: assumed, source: "scripts/balance.py: water-saturated; acid mist 0.35 kg per t P2O5 (US EPA AP-42 Table 8.9-3, glass fibre mist eliminator) (D-008)"}
+      flow: {value: 1501.1436, basis: mass, provenance: assumed, source: "scripts/balance.py: water-saturated; acid mist 0.35 kg per t P2O5 (US EPA AP-42 Table 8.9-3, glass fibre mist eliminator) (D-008)"}
+      composition: {basis: mass_fraction, values: {O2: 0.021512353, N2: 0.91200378, AR: 0.015483139, H2O: 0.050840592, H3PO4: 0.00016013433}, provenance: assumed, source: "scripts/balance.py: water-saturated; acid mist 0.35 kg per t P2O5 (US EPA AP-42 Table 8.9-3, glass fibre mist eliminator) (D-008)"}
+- id: P1
+  title: C-101 air compressor power
+  kind: energy
+  from: POWER.c101
+  to: C101.power
+  state: {design: {duty: {value: 157.4, provenance: assumed, source: "scripts/balance.py: two stages, isentropic 0.75, motor and gear 0.95 (ASSUMED, D-003); the motor loss goes to ambient"}}}
+- id: P2
+  title: P-201 acid circulation pump power
+  kind: energy
+  from: POWER.p201
+  to: T201.power
+  state: {design: {duty: {value: 2.2, provenance: assumed, source: "scripts/balance.py: 15 t/h over 30 m, pump 0.60, motor 0.95 (ASSUMED, D-007)"}}}
+- id: Q1
+  title: C-101 intercooler and E-101 aftercooler
+  kind: energy
+  from: C101.cw
+  to: CW.c101
+  state: {design: {duty: {value: 152.2, provenance: assumed, source: "scripts/balance.py: work of compression and condensation of water (D-003)"}}}
+- id: Q2
+  title: R-101 chamber walls to cooling water
+  kind: energy
+  from: R101.cw
+  to: CW.r101
+  state: {design: {duty: {value: 1418.3, provenance: assumed, source: "scripts/balance.py: NIST-JANAF enthalpies of the feeds and of the burnt gas at 900 C (D-005, D-009)"}}}
+- id: Q3
+  title: E-102 gas cooler to cooling water
+  kind: energy
+  from: E102.cw
+  to: CW.e102
+  state: {design: {duty: {value: 326.3, provenance: assumed, source: "scripts/balance.py: sensible heat of the gas, 900 to 400 C (D-005)"}}}
+- id: Q4
+  title: V-102 condensation chamber walls to cooling water
+  kind: energy
+  from: V102.cw
+  to: CW.v102
+  state: {design: {duty: {value: 240.5, provenance: assumed, source: "scripts/balance.py: heat of condensation of the oxide vapour and cooling to 110 C (D-006)"}}}
+- id: Q5
+  title: E-103 powder cooler to cooling water
+  kind: energy
+  from: E103.cw
+  to: CW.e103
+  state: {design: {duty: {value: 10.1, provenance: assumed, source: "scripts/balance.py: powder 110 to 40 C (D-006)"}}}
+layout: {bfd: {}, pfd: {}}

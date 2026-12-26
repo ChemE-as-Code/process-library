@@ -27,7 +27,7 @@ PROCESSES = KIT / "processes"
 LEVELS = {
     "utility-ice-water": (1.0, "ICW", "chilled-water-1c", ("E1", "E2"), 100, 0.05, 0.005, 0.90, 4.414),
     "utility-brine-minus-15": (-15.0, "BR-15", "brine-minus-15c", ("E1", "E5", "E2"), 200, 0.07, 0.01, 0.85, 2.863),
-    "utility-brine-minus-30": (-30.0, "BR-30", "brine-minus-30c", ("E1", "E5", "E2"), 200, 0.07, 0.01, 0.85, 2.038),
+    "utility-brine-minus-30": (-30.0, "BR-30", "brine-minus-30c", ("E1", "E5", "E2"), 200, 0.07, 0.01, 0.85, 1.954),
 }
 HOURS = 8000.0  # h/a, each D-002
 
@@ -94,3 +94,14 @@ def test_the_dataset_loads_in_core(pid: str) -> None:
     schemas = pytest.importorskip("chemeascode.domains.assessment.lca.schemas")
     dataset = schemas.LciDataset.model_validate(_load(PROCESSES / pid / "lca" / "dataset.yaml"))
     assert dataset.basis == "1 h of operation"
+
+
+@pytest.mark.parametrize("pid", LEVELS)
+def test_oil_and_proxy_electricity(pid: str) -> None:
+    a = _amounts(pid)
+    compressors = len(LEVELS[pid][3]) - 1  # exclude the circulation pump
+    assert a["consumable:lube-oil"] == pytest.approx(compressors * 20 * 0.5 / HOURS)
+    proxy = _load(KIT / "lci" / "mappings.yaml")["proxies"][LEVELS[pid][2]]
+    electricity = next(i["amount"] for i in proxy["inputs"] if i["use"] == "electricity")
+    expected = (a["feed:electricity"] + 0.01 * a["product:heat-rejected"]) / a["product:cold"]
+    assert electricity == pytest.approx(expected, abs=5e-6)

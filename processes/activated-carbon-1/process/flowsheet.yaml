@@ -1,0 +1,236 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Coal to granular activated carbon
+units: {pressure: kPa(a), temperature: K, flow: kg/h, duty: kW, enthalpy: kJ/kmol}
+cases:
+- {id: design, description: ASSUMED 1 t/h coal, default: true}
+feeds:
+- id: COAL
+  title: Sized hard coal
+  ports:
+  - {id: pS1, direction: out}
+  category: raw_material
+- id: WATER
+  title: Boiler makeup
+  ports:
+  - {id: pS4, direction: out}
+  category: raw_material
+- id: AIR
+  title: Combustion air
+  ports:
+  - {id: pS7, direction: out}
+  category: raw_material
+- id: POWER
+  title: Plant drives
+  ports:
+  - {id: pP1, direction: out, kind: energy}
+  - {id: pP2, direction: out, kind: energy}
+  - {id: pP3, direction: out, kind: energy}
+  category: utility
+  utility: {kind: electricity}
+products:
+- id: GAC
+  title: Dry granules
+  ports:
+  - {id: pS6, direction: in}
+  category: product
+- id: STACK
+  title: Filtered exhaust
+  ports:
+  - {id: pS8, direction: in}
+  category: off_gas
+blocks:
+- id: B101
+  title: Rotary carboniser
+  ports:
+  - {id: pS1, direction: in}
+  - {id: pS2, direction: out}
+  - {id: pS3, direction: out}
+  - {id: pP1, direction: in, kind: energy}
+  class: SeparatingMechanically
+- id: B102
+  title: Steam kiln with steam generator and dry screening
+  ports:
+  - {id: pS2, direction: in}
+  - {id: pS4, direction: in}
+  - {id: pS5, direction: out}
+  - {id: pS6, direction: out}
+  - {id: pP2, direction: in, kind: energy}
+  class: ReactingChemicals
+- id: B103
+  title: Afterburner with heat recovery and fabric filter
+  ports:
+  - {id: pS3, direction: in}
+  - {id: pS5, direction: in}
+  - {id: pS7, direction: in}
+  - {id: pS8, direction: out}
+  - {id: pP3, direction: in, kind: energy}
+  class: ReactingChemicals
+steps:
+- id: R101
+  title: Rotary carboniser
+  ports:
+  - {id: pS1, direction: in, delegates: pS1}
+  - {id: pS2, direction: out, delegates: pS2}
+  - {id: pS3, direction: out, delegates: pS3}
+  - {id: pP1, direction: in, kind: energy, delegates: pP1}
+  block: B101
+  class: SeparatingMechanically
+  links:
+  - {target: equipment, ref: R-101}
+- id: R102
+  title: Steam kiln with steam generator and dry screening
+  ports:
+  - {id: pS2, direction: in, delegates: pS2}
+  - {id: pS4, direction: in, delegates: pS4}
+  - {id: pS5, direction: out, delegates: pS5}
+  - {id: pS6, direction: out, delegates: pS6}
+  - {id: pP2, direction: in, kind: energy, delegates: pP2}
+  block: B102
+  class: ReactingChemicals
+  links:
+  - {target: equipment, ref: R-102}
+  reactions: [RX0]
+- id: R103
+  title: Afterburner with heat recovery and fabric filter
+  ports:
+  - {id: pS3, direction: in, delegates: pS3}
+  - {id: pS5, direction: in, delegates: pS5}
+  - {id: pS7, direction: in, delegates: pS7}
+  - {id: pS8, direction: out, delegates: pS8}
+  - {id: pP3, direction: in, kind: energy, delegates: pP3}
+  block: B103
+  class: ReactingChemicals
+  links:
+  - {target: equipment, ref: R-103}
+  reactions: [RX1, RX2, RX3, RX4, RX5]
+streams:
+- id: S1
+  title: Coal
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 1000}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {C: 0.65, CH4: 0.15, CO: 0.11, S: 0.005, H2O: 0.045, ASH: 0.04}
+  template: all
+  from: COAL.pS1
+  to: R101.pS1
+- id: S2
+  title: Char
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 690}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {C: 0.9420289855072463, ASH: 0.057971014492753624}
+  template: all
+  from: R101.pS2
+  to: R102.pS2
+- id: S3
+  title: Volatiles
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 310}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {CH4: 0.4838709677419355, CO: 0.3548387096774194, S: 0.016129032258064516, H2O: 0.14516129032258066}
+  template: all
+  from: R101.pS3
+  to: R103.pS3
+- id: S4
+  title: Makeup water
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 600}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {H2O: 1.0}
+  template: all
+  from: WATER.pS4
+  to: R102.pS4
+- id: S5
+  title: Wet syngas
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 860.0100000000001}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {CO: 0.7054181540524722, H2: 0.05038701100374802, H2O: 0.2441832071720096, ASH: 1.1627771770095696e-05}
+  template: all
+  from: R102.pS5
+  to: R103.pS5
+- id: S6
+  title: Granules
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 429.99}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {C: 0.9069978371590037, ASH: 0.0930021628409963}
+  template: all
+  from: R102.pS6
+  to: GAC.pS6
+- id: S7
+  title: Air
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 7010.989788819876}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {O2: 0.2331002331002331, N2: 0.7668997668997669}
+  template: all
+  from: AIR.pS7
+  to: R103.pS7
+- id: S8
+  title: Stack gas
+  state:
+    design:
+      flow: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 8180.999788819876}
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md'
+        basis: mass_fraction
+        values: {CO2: 0.18808098226493605, SO2: 0.0012223444882208606, NO2: 0.00012223444882208606, H2O: 0.12009534596769957,
+          N2: 0.6571839904340201, O2: 0.03329388005181316, ASH: 1.2223444882208606e-06}
+  template: exhaust
+  from: R103.pS8
+  to: STACK.pS8
+- id: P1
+  title: Preparation power
+  state:
+    design:
+      duty: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 55}
+  kind: energy
+  from: POWER.pP1
+  to: R101.pP1
+- id: P2
+  title: Activation power
+  state:
+    design:
+      duty: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 80}
+  kind: energy
+  from: POWER.pP2
+  to: R102.pP2
+- id: P3
+  title: Blower power
+  state:
+    design:
+      duty: {provenance: assumed, source: 'scripts/balance.py: ASSUMED coal assay and extents in DESIGN.md', value: 80}
+  kind: energy
+  from: POWER.pP3
+  to: R103.pP3
