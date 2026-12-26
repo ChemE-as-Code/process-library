@@ -1,0 +1,308 @@
+# Reactions of the corn-stover ethanol plant (DESIGN.md D-005 to D-010). Schema: `cheme schema
+# process-reactions`.
+#
+# Conversion models, not kinetics: every extent follows from the conversion given here (a
+# fraction of the key component's inlet flow of the step). The conversions are the ones SRC-1
+# states for its design case (NREL/TP-5100-47764: Table 6 pretreatment, Table 9 enzymatic
+# hydrolysis, Tables 12 and 14 co-fermentation, Section 3.4.2 and Appendix C enzyme production,
+# Section 3.6.2 wastewater treatment), restated here for our lumped components; where our
+# lumping merges two of its reactions, the conversion is the sum, and the decision says so.
+# The anaerobic digestion reactions are the Buswell stoichiometry (the complete conversion of an
+# organic compound to methane and CO2 with water), not SRC-1's component-by-component model.
+# No heat of reaction is given: the formation enthalpies of the lumped biomass components are
+# not available to us as published single values, so the duties of the reacting steps are given
+# or ASSUMED on the flowsheet's energy streams instead (D-011), and the fuel value of the
+# combustor feed is computed in scripts/boiler_balance.py from the heating-value correlation it
+# applies there.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---- Area 200: dilute-acid pretreatment (158 C, 22.1 mg H2SO4/g dry biomass, 5 min)
+  - id: PT-GLC
+    title: Hydrolysis of a small part of the cellulose to glucose in pretreatment
+    equation: "CELL + H2O -> GLC"
+    stoichiometry: {CELL: -1, H2O: -1, GLC: 1}
+    phase: liquid
+    conversion: {key: CELL, value: 0.099, provenance: given, source: "SRC-1 Table 6: 9.9 % of the glucan to glucose (D-005)"}
+    catalyst: "dilute sulfuric acid, 22.1 mg per g of dry biomass in two stages (SRC-1 Section 3.2.2)"
+    sources: ["SRC-1 Table 6 and Appendix C"]
+  - id: PT-XYL
+    title: Hydrolysis of the pentosan (xylan and arabinan) to xylose
+    equation: "XYLN + H2O -> XYL"
+    stoichiometry: {XYLN: -1, H2O: -1, XYL: 1}
+    phase: liquid
+    conversion: {key: XYLN, value: 0.90, provenance: given, source: "SRC-1 Table 6: 90 % of the xylan to xylose, the same conversion for arabinan (D-005)"}
+    sources: ["SRC-1 Table 6"]
+  - id: PT-FURF
+    title: Degradation of pentosan to furfural
+    equation: "XYLN -> FURF + 2 H2O"
+    stoichiometry: {XYLN: -1, FURF: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: XYLN, value: 0.05, provenance: given, source: "SRC-1 Table 6: 5 % of the xylan to furfural; HMF from the hexosan is lumped into FURF and its 0.3 % of the glucan is left out (D-005, L-2)"}
+    sources: ["SRC-1 Table 6"]
+  - id: PT-ACET
+    title: Liberation of the bound acetyl groups as acetic acid
+    equation: "ACET -> HAC"
+    stoichiometry: {ACET: -1, HAC: 1}
+    phase: liquid
+    conversion: {key: ACET, value: 1.0, provenance: given, source: "SRC-1 Table 6: acetate to acetic acid, 100 %"}
+    sources: ["SRC-1 Table 6"]
+  - id: PT-LIGS
+    title: Solubilisation of part of the lignin
+    equation: "LIG -> LIGS"
+    stoichiometry: {LIG: -1, LIGS: 1}
+    phase: liquid
+    conversion: {key: LIG, value: 0.05, provenance: given, source: "SRC-1 Table 6: 5 % of the lignin to soluble lignin"}
+    sources: ["SRC-1 Table 6"]
+  # ---- Area 200: whole-slurry conditioning with ammonia to pH 5
+  - id: CD-AMS
+    title: Neutralisation of the pretreatment acid with ammonia
+    equation: "2 NH3 + H2SO4 -> AMS"
+    stoichiometry: {NH3: -2, H2SO4: -1, AMS: 1}
+    phase: liquid
+    conversion: {key: H2SO4, value: 1.0, provenance: assumed, source: "the acid is fully neutralised at pH 5 (ASSUMED); SRC-1 Section 3.2.1 conditions the whole slurry with ammonia and its stream 301 carries the sulfate as ammonium sulfate (D-006)"}
+    sources: ["SRC-1 Section 3.2.1, Appendix E stream 301"]
+  - id: CD-AMAC
+    title: Neutralisation of the acetic acid with ammonia
+    equation: "NH3 + HAC -> AMAC"
+    stoichiometry: {NH3: -1, HAC: -1, AMAC: 1}
+    phase: liquid
+    conversion: {key: HAC, value: 0.97, provenance: assumed, source: "ASSUMED 97 % of the acetic acid as ammonium acetate at pH 5, the rest free acid: SRC-1's ammonia rate (1051 kg/h, Table 30) is close to the sum of the sulfate and acetate stoichiometry, and its stream 301 carries ammonium acetate (D-006)"}
+    sources: ["SRC-1 Section 3.2.1, Table 30"]
+  # ---- Area 300: enzymatic hydrolysis (48 C, 20 wt% total solids, 3.5 days, 20 mg protein/g cellulose)
+  - id: EH-GLC
+    title: Enzymatic hydrolysis of the cellulose to glucose
+    equation: "CELL + H2O -> GLC"
+    stoichiometry: {CELL: -1, H2O: -1, GLC: 1}
+    phase: liquid
+    conversion: {key: CELL, value: 0.912, provenance: given, source: "SRC-1 Table 9: 90.0 % of the glucan to glucose and 1.2 % by way of cellobiose, which is hydrolysed completely, summed here to 91.2 %; its 4.0 % to glucose oligomers is not modelled, that glucan stays unconverted (D-007, L-2)"}
+    catalyst: "cellulase from the on-site enzyme area, 20 mg protein per g of cellulose (SRC-1 Table 8)"
+    sources: ["SRC-1 Tables 8 and 9"]
+  # ---- Area 300: C5/C6 co-fermentation with recombinant Zymomonas mobilis (32 C, 36 h)
+  # The conversions include the 3 % contamination loss SRC-1 models upstream of the fermentor
+  # (Table 12): the ethanol and cell-mass conversions are its Table 14 values times 0.97.
+  - id: FM-ETOH-G
+    title: Fermentation of glucose to ethanol
+    equation: "GLC -> 2 ETOH + 2 CO2B"
+    stoichiometry: {GLC: -1, ETOH: 2, CO2B: 2}
+    phase: liquid
+    conversion: {key: GLC, value: 0.9215, provenance: given, source: "SRC-1 Table 14: 95.0 % of the glucose to ethanol, on the 97 % left after the contamination loss of its Table 12 (D-008)"}
+    catalyst: "recombinant Zymomonas mobilis (SRC-1 Table 13)"
+    sources: ["SRC-1 Tables 12 to 14"]
+  - id: FM-CELL-G
+    title: Growth of the ethanologen on glucose (cell mass with ethanol and CO2)
+    equation: "6 GLC + 4 NH3 -> 2 ZYMO + 5 ETOH + 6 CO2B + 9 H2O"
+    stoichiometry: {GLC: -6, NH3: -4, ZYMO: 2, ETOH: 5, CO2B: 6, H2O: 9}
+    phase: liquid
+    conversion: {key: GLC, value: 0.0194, provenance: assumed, source: "SRC-1 Table 14: 2.0 % of the glucose to cell mass, on the 97 % left after the contamination loss. Its stoichiometry takes the nitrogen from corn steep liquor and diammonium phosphate, which are not components here; ours takes it from the conditioning ammonia and, so that the redox balances for a cell mass more reduced than glucose, co-produces ethanol (ASSUMED, D-008, L-3)"}
+    sources: ["SRC-1 Table 14"]
+  - id: FM-BYP-G
+    title: By-products and contamination loss from glucose
+    equation: "GLC -> 2 BYP"
+    stoichiometry: {GLC: -1, BYP: 2}
+    phase: liquid
+    conversion: {key: GLC, value: 0.0397, provenance: given, source: "SRC-1 Table 12 (3.0 % to lactic acid by contamination) and Table 14 (0.4 % to glycerol and 0.6 % to succinic acid, on the 97 % left), summed on the lumped by-product BYP (D-008)"}
+    sources: ["SRC-1 Tables 12 and 14"]
+  - id: FM-ETOH-X
+    title: Fermentation of xylose and arabinose to ethanol
+    equation: "3 XYL -> 5 ETOH + 5 CO2B"
+    stoichiometry: {XYL: -3, ETOH: 5, CO2B: 5}
+    phase: liquid
+    conversion: {key: XYL, value: 0.8245, provenance: given, source: "SRC-1 Table 14: 85.0 % of the xylose, and of the arabinose, to ethanol, on the 97 % left after the contamination loss (D-008)"}
+    catalyst: "recombinant Zymomonas mobilis"
+    sources: ["SRC-1 Tables 12 to 14"]
+  - id: FM-CELL-X
+    title: Growth of the ethanologen on xylose
+    equation: "24 XYL + 12 NH3 -> 6 ZYMO + 19 ETOH + 22 CO2B + 27 H2O"
+    stoichiometry: {XYL: -24, NH3: -12, ZYMO: 6, ETOH: 19, CO2B: 22, H2O: 27}
+    phase: liquid
+    conversion: {key: XYL, value: 0.0184, provenance: assumed, source: "SRC-1 Table 14: 1.9 % of the xylose to cell mass, on the 97 % left; the nitrogen source and the redox closure as in FM-CELL-G (ASSUMED, D-008, L-3)"}
+    sources: ["SRC-1 Table 14"]
+  - id: FM-BYP-X
+    title: By-products and contamination loss from xylose
+    equation: "3 XYL -> 5 BYP"
+    stoichiometry: {XYL: -3, BYP: 5}
+    phase: liquid
+    conversion: {key: XYL, value: 0.0863, provenance: given, source: "SRC-1 Table 12 (3.0 % to lactic acid) and Table 14 (0.3 % to glycerol, 4.6 % to xylitol, 0.9 % to succinic acid, on the 97 % left), summed on the lumped by-product BYP (D-008)"}
+    sources: ["SRC-1 Tables 12 and 14"]
+  # ---- Area 400: on-site cellulase production on purchased glucose (aerobic, 28 C)
+  - id: EZ-PROT
+    title: Aerobic cellulase production from glucose (protein, cell mass and CO2)
+    equation: "GLC + 0.586 NH3 + 3.7945 O2 -> 0.268 PROT + 0.025 ZYMO + 3.874 CO2B + 5.18 H2O"
+    stoichiometry: {GLC: -1, NH3: -0.586, O2: -3.7945, PROT: 0.268, ZYMO: 0.025, CO2B: 3.874, H2O: 5.18}
+    phase: liquid
+    conversion: {key: GLC, value: 1.0, provenance: assumed, source: "the carbon selectivity of SRC-1 Appendix C (31.3 % of the glucose carbon to protein, 4.1 % to cell mass, the rest to CO2; its 67.6 % is lowered to 64.6 % so the carbon closes) written on our lumped protein and cell mass; it gives 0.231 kg of protein per kg of glucose against SRC-1's 0.24 (Table 18). The glucose is taken as fully consumed, the nitrogen as ammonia alone (SRC-1 also feeds corn steep liquor and SO2) (ASSUMED, D-009, L-3)"}
+    catalyst: "Trichoderma reesei in nine fed-batch bioreactors (SRC-1 Table 19)"
+    sources: ["SRC-1 Section 3.4.2, Tables 18 to 21, Appendix C"]
+  # ---- Area 600: anaerobic digestion of the wastewater (Buswell stoichiometry)
+  - id: AD-GLC
+    title: Anaerobic digestion of residual glucose
+    equation: "GLC -> 3 CH4 + 3 CO2B"
+    stoichiometry: {GLC: -1, CH4: 3, CO2B: 3}
+    phase: liquid
+    conversion: {key: GLC, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2: 86 % of each organic component is converted to biogas in anaerobic digestion (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-XYL
+    title: Anaerobic digestion of residual xylose and arabinose
+    equation: "2 XYL -> 5 CH4 + 5 CO2B"
+    stoichiometry: {XYL: -2, CH4: 5, CO2B: 5}
+    phase: liquid
+    conversion: {key: XYL, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-EXTR
+    title: Anaerobic digestion of the soluble extractives and non-fermented sugars
+    equation: "2 EXTR -> CH4 + CO2B"
+    stoichiometry: {EXTR: -2, CH4: 1, CO2B: 1}
+    phase: liquid
+    conversion: {key: EXTR, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-HAC
+    title: Anaerobic digestion of the free acetic acid
+    equation: "HAC -> CH4 + CO2B"
+    stoichiometry: {HAC: -1, CH4: 1, CO2B: 1}
+    phase: liquid
+    conversion: {key: HAC, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-AMAC
+    title: Anaerobic digestion of the ammonium acetate, releasing its ammonia
+    equation: "AMAC -> CH4 + CO2B + NH3"
+    stoichiometry: {AMAC: -1, CH4: 1, CO2B: 1, NH3: 1}
+    phase: liquid
+    conversion: {key: AMAC, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 for the organic conversion; its ammonium is nitrified to nitrate with caustic in the aerobic stage, which is not modelled here, so the nitrogen leaves as ammonia with the brine (ASSUMED, D-010, L-4)"}
+    sources: ["SRC-1 Sections 3.6.2 and 3.6.4; Buswell stoichiometry"]
+  - id: AD-BYP
+    title: Anaerobic digestion of the fermentation by-products
+    equation: "2 BYP -> 3 CH4 + 3 CO2B"
+    stoichiometry: {BYP: -2, CH4: 3, CO2B: 3}
+    phase: liquid
+    conversion: {key: BYP, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-FURF
+    title: Anaerobic digestion of the furfural and HMF
+    equation: "2 FURF + 6 H2O -> 5 CH4 + 5 CO2B"
+    stoichiometry: {FURF: -2, H2O: -6, CH4: 5, CO2B: 5}
+    phase: liquid
+    conversion: {key: FURF, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2; furans inhibit digestion above a threshold, which this conversion model does not represent (D-010, L-4)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-LIGS
+    title: Anaerobic digestion of the solubilised lignin
+    equation: "4 LIGS + 18 H2O -> 17 CH4 + 15 CO2B"
+    stoichiometry: {LIGS: -4, H2O: -18, CH4: 17, CO2B: 15}
+    phase: liquid
+    conversion: {key: LIGS, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 destroys 91 % of EVERY organic component, 86 % to biogas; lignin is in fact largely recalcitrant to anaerobic digestion, so this overstates the biogas and understates the organic load that leaves with the treated water (D-010, L-4)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  - id: AD-ETOH
+    title: Anaerobic digestion of the ethanol lost to the stillage
+    equation: "2 ETOH -> 3 CH4 + CO2B"
+    stoichiometry: {ETOH: -2, CH4: 3, CO2B: 1}
+    phase: liquid
+    conversion: {key: ETOH, value: 0.86, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2; Buswell stoichiometry"]
+  # ---- Area 600: aerobic polishing of what the digester leaves
+  - id: AO-GLC
+    title: Aerobic oxidation of residual glucose
+    equation: "GLC + 6 O2 -> 6 CO2B + 6 H2O"
+    stoichiometry: {GLC: -1, O2: -6, CO2B: 6, H2O: 6}
+    phase: liquid
+    conversion: {key: GLC, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2: 96 % of the organic matter the digester leaves is removed in the aerobic lagoons; all of it is counted as oxidised here, its 22 % to cell mass is not modelled (D-010, L-4)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-XYL
+    title: Aerobic oxidation of residual xylose and arabinose
+    equation: "XYL + 5 O2 -> 5 CO2B + 5 H2O"
+    stoichiometry: {XYL: -1, O2: -5, CO2B: 5, H2O: 5}
+    phase: liquid
+    conversion: {key: XYL, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-EXTR
+    title: Aerobic oxidation of the residual extractives
+    equation: "EXTR + O2 -> CO2B + H2O"
+    stoichiometry: {EXTR: -1, O2: -1, CO2B: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: EXTR, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-HAC
+    title: Aerobic oxidation of the residual acetic acid
+    equation: "HAC + 2 O2 -> 2 CO2B + 2 H2O"
+    stoichiometry: {HAC: -1, O2: -2, CO2B: 2, H2O: 2}
+    phase: liquid
+    conversion: {key: HAC, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-AMAC
+    title: Aerobic oxidation of the residual ammonium acetate
+    equation: "AMAC + 2 O2 -> 2 CO2B + 2 H2O + NH3"
+    stoichiometry: {AMAC: -1, O2: -2, CO2B: 2, H2O: 2, NH3: 1}
+    phase: liquid
+    conversion: {key: AMAC, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2; the nitrogen is not nitrified here (D-010, L-4)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-BYP
+    title: Aerobic oxidation of the residual by-products
+    equation: "BYP + 3 O2 -> 3 CO2B + 3 H2O"
+    stoichiometry: {BYP: -1, O2: -3, CO2B: 3, H2O: 3}
+    phase: liquid
+    conversion: {key: BYP, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-FURF
+    title: Aerobic oxidation of the residual furfural and HMF
+    equation: "FURF + 5 O2 -> 5 CO2B + 2 H2O"
+    stoichiometry: {FURF: -1, O2: -5, CO2B: 5, H2O: 2}
+    phase: liquid
+    conversion: {key: FURF, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-LIGS
+    title: Aerobic oxidation of the residual soluble lignin
+    equation: "2 LIGS + 17 O2 -> 16 CO2B + 8 H2O"
+    stoichiometry: {LIGS: -2, O2: -17, CO2B: 16, H2O: 8}
+    phase: liquid
+    conversion: {key: LIGS, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010, L-4)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  - id: AO-ETOH
+    title: Aerobic oxidation of the residual ethanol
+    equation: "ETOH + 3 O2 -> 2 CO2B + 3 H2O"
+    stoichiometry: {ETOH: -1, O2: -3, CO2B: 2, H2O: 3}
+    phase: liquid
+    conversion: {key: ETOH, value: 0.96, provenance: given, source: "SRC-1 Section 3.6.2 (D-010)"}
+    sources: ["SRC-1 Section 3.6.2"]
+  # ---- Area 800: combustion of the lignin cake and the biogas
+  - id: CB-CELL
+    title: Combustion of the unconverted cellulose
+    equation: "CELL + 6 O2 -> 6 CO2B + 5 H2O"
+    stoichiometry: {CELL: -1, O2: -6, CO2B: 6, H2O: 5}
+    phase: vapor
+    conversion: {key: CELL, value: 1.0, provenance: assumed, source: "complete combustion on the grate (ASSUMED; SRC-1 Section 3.8.2 reports a carbon monoxide generation rate, which is not modelled here) (D-012)"}
+    sources: ["SRC-1 Section 3.8.2"]
+  - id: CB-XYLN
+    title: Combustion of the unconverted pentosan
+    equation: "XYLN + 5 O2 -> 5 CO2B + 4 H2O"
+    stoichiometry: {XYLN: -1, O2: -5, CO2B: 5, H2O: 4}
+    phase: vapor
+    conversion: {key: XYLN, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-012)"}
+    sources: ["SRC-1 Section 3.8.2"]
+  - id: CB-LIG
+    title: Combustion of the lignin
+    equation: "2 LIG + 17 O2 -> 16 CO2B + 8 H2O"
+    stoichiometry: {LIG: -2, O2: -17, CO2B: 16, H2O: 8}
+    phase: vapor
+    conversion: {key: LIG, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-012)"}
+    sources: ["SRC-1 Section 3.8.2"]
+  - id: CB-PROT
+    title: Combustion of the protein and spent cellulase
+    equation: "4 PROT + 35 O2 -> 28 CO2B + 22 H2O + 4 N2"
+    stoichiometry: {PROT: -4, O2: -35, CO2B: 28, H2O: 22, N2: 4}
+    phase: vapor
+    conversion: {key: PROT, value: 1.0, provenance: assumed, source: "complete combustion with the fuel nitrogen to N2 (ASSUMED; SRC-1 Section 3.8.2 computes an NOx rate from the feed's heating value, which is not modelled here) (D-012)"}
+    sources: ["SRC-1 Section 3.8.2"]
+  - id: CB-ZYMO
+    title: Combustion of the cell mass
+    equation: "ZYMO + 12 O2 -> 10 CO2B + 9 H2O + N2"
+    stoichiometry: {ZYMO: -1, O2: -12, CO2B: 10, H2O: 9, N2: 1}
+    phase: vapor
+    conversion: {key: ZYMO, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-012)"}
+    sources: ["SRC-1 Section 3.8.2"]
+  - id: CB-CH4
+    title: Combustion of the digester biogas
+    equation: "CH4 + 2 O2 -> CO2B + 2 H2O"
+    stoichiometry: {CH4: -1, O2: -2, CO2B: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED); SRC-1 Section 3.6.2: the biogas is about 36 % of the combustor's fuel energy (D-012)"}
+    heat_of_reaction: {value: -802584, provenance: assumed, source: "formation enthalpies at 298.15 K, ideal gas: CO2 -393.474, 2 x H2O -241.822, CH4 -74.534 kJ/mol (the `chemicals` 1.5.2 package by its ATCT_G method, SRC-3); lower heating value"}
+    sources: ["SRC-1 Section 3.6.2"]

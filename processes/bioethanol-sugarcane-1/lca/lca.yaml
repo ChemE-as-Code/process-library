@@ -1,0 +1,154 @@
+# Goal and scope of the bioethanol-sugarcane-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-013): every exchange of the distillery
+# with its amount per kg of anhydrous ethanol, from the flowsheet's harvest averages. The cane stays
+# a gap: the library has no cane farming, and its cane-sugar entry is not cane. All carbon of the
+# plant is the cane's, so its CO2 is biogenic. Cane farming, field emissions, land-use change and
+# the spreading of vinasse, filter cake and ash are outside the gate.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of anhydrous fuel ethanol from sugarcane juice in
+  an autonomous distillery that burns its own bagasse and exports the surplus electricity, at the
+  concept stage: which raw materials, water, emissions and residues the plant exchanges per kg of
+  ethanol, as the foreground for a later cradle-to-gate study. The cane, with its farming, field
+  emissions and land use, is not linked: it carries most of the impact of the product, so a total
+  of this study is not a carbon footprint of sugarcane ethanol (D-013).
+functional_unit: {product: ETOH, amount: 1, unit: kg, source: "1 kg of anhydrous ethanol (modelled 99.6 wt%, undenatured) at the plant gate to storage, stream S33 (D-003, D-013)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as bioethanol-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: BR
+technology: "Autonomous sugarcane distillery, 500 t/h of clean chopped cane during a harvest of 4000 h/a: shredding and mill tandem with 30 % imbibition (96 % sugar extraction), liming and clarification at 105 C, juice evaporator to a must of 19 wt% sugars, sterilisation, fed-batch fermentation with yeast recycle and acid treatment (Melle-Boinot), CO2 scrubber, beer column and rectifier to 93 wt%, vapour-phase molecular sieves to 99.6 wt%; all bagasse burnt in a 65 bar(a), 500 C boiler with wet scrubber, extraction-condensing turbine, surplus electricity to the grid; vinasse, filter cake and ash to the cane fields"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [ETOH, EEXP]
+  properties:
+    ETOH:
+      energy: 26.69
+      source: >-
+        Lower heating value, MJ per kg of S33: 1235.4 kJ/mol from the formation enthalpies of
+        liquid ethanol, CO2 and water vapour (SRC-8), 26.82 MJ/kg of pure ethanol, at 99.56 wt%
+        less the evaporation of its 0.44 wt% water.
+    EEXP:
+      energy: 3.6
+      source: "electricity: 3.6 MJ per kWh (definition)"
+  compare: [none]
+  source: >-
+    D-013: the ethanol is a fuel and the surplus electricity an exported utility, which the
+    library's cut-off model allocates by energy or exergy and never credits (docs/system-model.md
+    section 2, step 2, `physical-energy`). Exergy gives nearly the same split, since electricity's
+    exergy is its energy and ethanol's chemical exergy is close to its heating value.
+flows:
+  # raw materials
+  - key: feed:CANE
+    missing: "not mapped (D-013): no library process or shared entry makes sugarcane, and the shared `sucrose` entry (cane sugar) is not cane and must not stand in for it. Connect to: sugarcane at the mill gate, Brazil, per kg of clean chopped cane at 70 wt% moisture, with its biogenic carbon uptake (0.125 kg C per kg), fertiliser and field emissions (N2O), diesel and land use; the dominant burden of the product"
+    source: "flowsheet stream S1 (SRC-2, D-002, D-004)"
+  - key: feed:LIME
+    missing: "linked in the Atlas build to processes/lime-1 at its CaO content (lca/mappings.yaml)"
+    source: "flowsheet stream S7: 2 kg of CaO per t of juice (SRC-7, D-006)"
+  - key: feed:ACID
+    missing: "linked in the Atlas build to processes/sulfuric-acid-1 at its H2SO4 content (lca/mappings.yaml)"
+    source: "flowsheet stream S23: 6.5 g of H2SO4 per litre of ethanol (SRC-6, D-008)"
+  - key: feed:WATER
+    missing: "linked in the Atlas build to the shared `water` entry (deionised water, lca/mappings.yaml), a conservative proxy: the mills, the yeast dilution and the scrubber need process water only, the steam cycle's make-up (9 % of the water) demineralised water (D-013)"
+    source: "flowsheet streams S3, S19, S24 and S40: imbibition make-up, CO2 scrubber, yeast dilution, demineralised make-up of the steam cycle (D-005, D-008, D-009, D-011)"
+  - key: feed:AIR
+    free: true
+    source: "combustion air of the bagasse boiler: ambient air, a resource taken without burden"
+  # utilities: steam and power are raised from the plant's bagasse
+  - key: product:CW
+    missing: "connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q13 to Q19 (D-008, D-010, D-011)"
+  # residues spread on the cane fields
+  - key: product:VIN
+    treatment: {kind: waste, route: "recovery as irrigation water and potassium fertiliser on the cane fields (fertirrigation, SRC-4, SRC-6)"}
+    missing: "leaves burden-free at the point of recovery (lca/mappings.yaml, D-013); its transport, spreading and field emissions belong to the cane farming that uses it"
+    source: "flowsheet stream S34 (D-010)"
+  - key: product:CAKE
+    treatment: {kind: waste, route: "recovery as fertiliser on the cane fields (SRC-2)"}
+    missing: "leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)"
+    source: "flowsheet stream S9 (D-006)"
+  - key: product:BASH
+    treatment: {kind: waste, route: "recovery as mineral fertiliser on the cane fields (ASSUMED, D-011)"}
+    missing: "leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)"
+    source: "flowsheet stream S39, dry (D-011)"
+  # emissions
+  - {key: product:VENT, emission: true, source: "stream S20: scrubbed fermentation CO2 to atmosphere (D-009)"}
+  - {key: product:LOSS, emission: true, source: "stream S41: steam lost from the steam cycle, water vapour only (D-011)"}
+  - {key: product:STACK, emission: true, source: "stream S38: the bagasse boiler's flue gas after the wet scrubber (D-011)"}
+  - key: emission:CO2B
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "biogenic CO2 of the fermentation (S20) and of the bagasse burnt (S38), all from the cane's carbon (D-013)"
+  - key: emission:ETOH
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "ethanol slipping the CO2 scrubber, 1 % of the off-gas's (S20, D-009)"
+  - key: emission:NO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "NOx of the bagasse boiler as NO2, 0.6 kg per t of wet bagasse (SRC-5, S38, D-011)"
+  - key: emission:ASH
+    missing: "dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air', an upper bound: SRC-5's Appendix B.1 found 46 % of the dust after a wet scrubber below 2.5 um (D-011)"
+    source: "filterable dust after the wet scrubber, 0.7 kg per t of wet bagasse (SRC-5, S38, D-011)"
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour of the scrubbed CO2, the flue gas and the steam losses"}
+  - {key: emission:SUC, free: true, source: "a component of the vent's and the flue gas's templates, zero in both (S20, S38)"}
+  - {key: emission:HEX, free: true, source: "a component of the vent's and the flue gas's templates, zero in both (S20, S38)"}
+  - {key: emission:FIB, free: true, source: "a component of the vent's and the flue gas's templates, zero in both (S20, S38)"}
+  - {key: emission:NSO, free: true, source: "a component of the vent's and the flue gas's templates, zero in both (S20, S38)"}
+  - {key: emission:SALT, free: true, source: "a component of the vent's and the flue gas's templates, zero in both (S20, S38)"}
+  - {key: emission:CAO, free: true, source: "a component of the vent's template, zero in it (S20)"}
+  - {key: emission:YST, free: true, source: "a component of the vent's template, zero in it (S20)"}
+  - {key: emission:GLY, free: true, source: "a component of the vent's template, zero in it (S20)"}
+  - {key: emission:HAC, free: true, source: "a component of the vent's template, zero in it (S20)"}
+  - {key: emission:H2SO4, free: true, source: "a component of the vent's template, zero in it (S20)"}
+# Trace gases of the bagasse boiler the flowsheet does not carry (D-011).
+emission_estimates:
+  - id: bagasse-boiler-traces
+    title: Methane and nitrous oxide of the bagasse boiler (B-601)
+    method: combustion
+    equipment: [B-601]
+    add: true
+    activity: {value: 1311.0, unit: GJ, source: "fuel input on the HHV per hour: scripts/balance.py, 138 897 kg/h of wet bagasse x 9.439 MJ/kg (SRC-3's lower heating value plus the latent heat of the flue gas's water)"}
+    factors:
+      CH4: {value: 30.33, unit: g/GJ, source: "US 40 CFR Part 98, Table C-2 (as of 2024-01-01), solid biomass fuels except wood: 3.2e-2 kg CH4 per million Btu HHV (SRC-9), over 1.055056 GJ per million Btu"}
+      N2O: {value: 3.981, unit: g/GJ, source: "US 40 CFR Part 98, Table C-2 (as of 2024-01-01), solid biomass fuels except wood: 4.2e-3 kg N2O per million Btu HHV (SRC-9), over 1.055056 GJ per million Btu"}
+    cas: {CH4: 74-82-8, N2O: 10024-97-2}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "D-011: default factors for solid biomass, not measured on a bagasse boiler"
+# Emissions not estimated at this stage: declared, never silently 0 (D-011, D-014).
+emission_exclusions:
+  - {id: boiler-co-sox-voc, method: combustion, equipment: [B-601, S-601], exchange: product:STACK, reason: "Carbon monoxide, SO2, VOC and polycyclic organic matter of the bagasse boiler are not estimated: SRC-5 gives no CO factor and says SO2 is low because of the fuel's low sulfur (D-011)", source: "DESIGN.md D-011"}
+  - {id: fermentation-trace-voc, method: storage-tank, equipment: [R-301, V-301, A-301, T-301], exchange: product:VENT, reason: "Acetaldehyde, higher alcohols and other trace volatiles of the fermentation off-gas are not components of the flowsheet; only the ethanol slip is counted (D-009)", source: "DESIGN.md D-009"}
+  - {id: juice-tanks, method: storage-tank, equipment: [T-201, T-202], reason: "The juice tanks hold no volatile organic compounds; their water vapour is not estimated (D-006)", source: "DESIGN.md D-006"}
+  - {id: vinasse-tank, method: storage-tank, equipment: [T-402], exchange: product:VIN, reason: "The vinasse holds 0.1 wt% ethanol; the breathing of its tank is not estimated (D-010)", source: "DESIGN.md D-010"}
+  - {id: vinasse-field, method: effluent, equipment: [T-402], exchange: product:VIN, reason: "Methane and nitrous oxide of the vinasse in its tank, in the channels and on the field are not estimated; the spreading is outside the gate (D-013)", source: "DESIGN.md D-013"}
+cutoff:
+  - {id: process-aids, title: "Clarifier flocculant, antibiotics, antifoam, yeast nutrients, cleaning caustic and lubricants", direction: input, unit: kg, reason: "in use (SRC-2, SRC-6, SRC-7) but without a full set of amounts in kg in the sources read; those SRC-6 and SRC-7 quantify (antibiotics, antifoam, flocculant) are together about 2 kg/h, 0.0004 % of the cane (D-013, L-4)", source: "DESIGN.md D-013"}
+carbon_accounting:
+  trace_emissions: false
+  source: "D-013: the cane is the plant's only carbon source, so every carbon flow is biogenic"
+  content:
+    feed:CANE: {biogenic_fraction: 1.0, source: "cane carbon, taken up from the atmosphere by the crop (D-013)"}
+    product:ETOH: {biogenic_fraction: 1.0, source: "the ethanol's carbon is the cane's sugar carbon (D-013)"}
+    product:VIN: {biogenic_fraction: 1.0, source: "cane and yeast carbon (D-013)"}
+    product:CAKE: {biogenic_fraction: 1.0, source: "cane carbon; the lime is counted as CaO, without carbon (D-013)"}
+operation:
+  hours_per_year: 4000
+  life_years: 25
+  source: "SRC-2: 4000 h per harvest and a 25 a service life of its heavy equipment (section 5.2.5); no construction inventory at this stage"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34131"}   # ISIC Rev.4 2011 Manufacture of basic chemicals (the bioethanol family's code); CPC 2.1 undenatured ethyl alcohol >= 80 % vol, as ethanol-1 (to verify against UNSD)
+  modelling: {principle: attributional}
+  geography: {description: "Brazilian-type autonomous distillery on a generic, not chosen site in the centre-south cane region; one design case at the harvest average"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1478, unreviewed"

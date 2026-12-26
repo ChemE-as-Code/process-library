@@ -29,9 +29,8 @@ facets:
   product_classes: [chemicals, industrial-gases]
   unit_operations: [electrolysis, precipitation, filtration, ion-exchange, stripping, absorption, compression, evaporation, heat-exchange]
   region: generic
-# Honest claim: concept is the lowest level of the manifest; cheme maturity reports level none
-# (see validation.notes). The cell is balanced from a sourced voltage and an efficiency inside a
-# sourced range; the rest of the plant rests on assumed splits and design rules (DESIGN.md).
+# Calculation maturity is unset because calculated S38 fails sourced.boundary (D-014).
+# Five ASSUMED unit bases block balanced maturity (R101, S101, X201, EL301 and C502).
 maturity: concept
 validation:
   status: unreviewed
@@ -43,11 +42,11 @@ validation:
     3.10 bipolar range 2 279-2 865. The other units are specified values of scripts/balance.py;
     energy balances outside the cell are not evaluable in core (no property package for
     NaCl/NaOH electrolytes). Consumptions per t Cl2 (salt 1.71 t, steam 0.98 t, HCl 10.9 kg,
-    Na2CO3 7.7 kg, H2SO4 18.7 kg, purge 0.33 m3) fall inside the BREF 2014 Chapter 3 ranges,
+    Na2CO3 7.7 kg, H2SO4 18.3 kg, purge 0.33 m3) fall inside the BREF 2014 Chapter 3 ranges,
     which is a plausibility check, not a validation. Main products and feeds are listed under
-    chemistry with their chemicals registry entries (issue #251). cheme maturity reaches no
-    level yet: the feed flows are design choices (ASSUMED, not sourced or owner-given) and the
-    treatment steps are specified values. Not reviewed.
+    chemistry with their chemicals registry entries (issue #251). cheme maturity reaches
+    no level because calculated S38 fails sourced.boundary (DESIGN.md D-014). The five ASSUMED
+    unit bases for R101, S101, X201, EL301 and C502 block balanced maturity. Not reviewed.
 chemistry:
   inputs:
     - {chemical: sodium-chloride, role: feedstock, note: "feed:SALT: rock salt, about 98.8 wt-% NaCl, 1.70 kg/kg chlorine gas"}

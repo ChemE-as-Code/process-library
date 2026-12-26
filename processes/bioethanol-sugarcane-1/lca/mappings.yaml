@@ -1,0 +1,19 @@
+# bioethanol-sugarcane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, names a
+# `dataset` (an Atlas producer), gives the exchange's `chemical` slug, `atlas: false`, or a
+# `properties_reason`.
+#
+# Preliminary LCI (DESIGN.md D-013). Linked here: the lime and the sulfuric acid to their Atlas
+# producers at their contents, the process water with the boiler make-up to the shared deionised
+# water. The vinasse, the filter cake and the ash leave burden-free at the point of recovery. The
+# sugarcane stays a recorded gap: no library process or shared entry makes cane, and the shared
+# `sucrose` entry (cane sugar) must not stand in for it (CONTRIBUTING, "Gaps").
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:LIME": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, content: {component: CAO, fraction: 0.936117}, source: "the Atlas producer lime-1 (Tier 2, EU natural-gas PFRK), at its CaO content: this exchange counts pure CaO, lime-1's product is commercial quicklime with 93.6 wt% CaO (CAO 0.936117 in its dataset's composition), so the build links 1.068 kg per kg (ADR 0043)"}
+  "feed:ACID": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, content: {component: H2SO4, fraction: 0.985}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, at its H2SO4 content: this exchange counts pure H2SO4 (ADR 0043)"}
+  "feed:WATER": {use: water, source: "process water for the imbibition make-up, the yeast dilution and the CO2 scrubber and the demineralised make-up of the steam cycle, linked to the shared entry `water` (deionised water) as a conservative proxy until a process-water entry exists (D-013)"}
+  "product:VIN": {use: material-recovery, source: "vinasse spread on the cane fields as irrigation water and potassium fertiliser: burden-free at the point of recovery, no fertiliser credit; its field emissions belong to the cane farming (D-013)"}
+  "product:CAKE": {use: material-recovery, source: "filter cake spread on the cane fields as fertiliser: burden-free at the point of recovery, no fertiliser credit (D-013)"}
+  "product:BASH": {use: material-recovery, source: "boiler ash spread on the cane fields: burden-free at the point of recovery, no fertiliser credit (ASSUMED route, D-011, D-013)"}
