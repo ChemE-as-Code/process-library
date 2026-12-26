@@ -18,7 +18,7 @@ Quarry diesel, electricity and transport are unsourced gaps upstream of receptio
 ## D-002 — Physical balance
 
 ASSUMED continuous generic plant, 8000 h/y, 80 kt/y saleable sand. All numerical
-design inputs below and in scripts/balance.py are ASSUMED except the two EPA facts
+design inputs below and in scripts/balance.py are ASSUMED except the EPA data
 identified in D-004. The case is constructed backwards from the consumer assay and
 plausible reject streams to expose the required separation performance. Wet feed at
 25 °C and atmospheric pressure contains about 11.1 t/h dry solids (96.85% quartz
@@ -57,7 +57,16 @@ Ignore trace dust enthalpy. These constant-property estimates avoid applying flu
 equilibrium methods to solids. No kinetic, VLE or LLE calculation. At 4, 6 and 8%
 inlet water (wet basis) the resulting methane rates are 30.17, 43.71 and 57.84 kg/h.
 At design, about 538 kg/h evaporates and fuel carbon gives 119.91 kg/h fossil CO2
-by the CO2/CH4 molecular mass ratio.
+by the CO2/CH4 molecular mass ratio. On the 10.1 t/h dried basis before screening,
+119.91 / 10.1 = 11.9 kg CO2/t dried, about 15% below the AP-42 Table 11.19.1-1
+value of 14 kg CO2/t dried. Use this single factor as a cross-check only.
+
+The model sends nominal 1800 °C burner gas at 20% excess air directly to the
+dryer. Omitting tempering and leakage air biases fuel low. For example, an
+assumed extra 1000 kg/h of ambient air heated from 25 to 120 °C adds 104.5 MJ/h
+at the same gas heat capacity. Including casing loss and the additional combustion
+gas load raises methane by 2.45 kg/h to 46.16 kg/h (+5.6%). Measure dilution
+and leakage flows and confirm the mixed inlet temperature in the dryer trial.
 
 Average electrical loads in kW are 12 for reception and conveying, 40 for attrition,
 32 for slurry pumping and classification, 20 for dryer drives and extraction and
@@ -82,7 +91,10 @@ budget against a deposit assay, pilot dewatering test and metered dryer run.
   assumption is wetter than EPA's example to match SiC. Table 11.19.1-1, p. 6,
   SCC 3-05-027-20 gives 0.0053 kg filterable PM per tonne dried with a fabric
   filter (rating D). Apply to 10.1 t/h before final screening and conservatively
-  represent as SiO2. Particle size, fugitive PM, NOx, CO and methane slip are gaps.
+  represent as SiO2. The same table gives 0.016 kg NOx/Mg dried (rating D),
+  unchanged by the fabric filter. Apply 0.016 × 10.1 = 0.1616 kg/h as a stack
+  emission estimate in the LCA, outside the bulk combustion balance.
+  Particle size, fugitive PM, CO and methane slip remain gaps.
 - [OSHA, crystalline silica overview](https://www.osha.gov/silica-crystalline),
   public hazard context only. No exposure limits used.
 - Ullmann leads from the issue only, without independent full-text access here.

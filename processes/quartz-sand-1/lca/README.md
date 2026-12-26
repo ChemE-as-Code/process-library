@@ -3,8 +3,9 @@
 One kg of screened sand as delivered at the dryer line gate, GLO, 2026.
 The local climate result covers fossil burner CO2 alone. Quarrying and delivery,
 electricity and gas supply, make-up water and reject disposal lack local backgrounds.
-Atlas resolves available backgrounds separately. Filterable dust has no climate
-factor here. See [D-003 and D-004](../DESIGN.md) for missing emissions and moisture
+Atlas resolves available backgrounds separately. The inventory includes filterable dust and
+dryer NOx (0.1616 kg/h from AP-42 on 10.1 t/h dried). Neither has a local
+climate factor. See [D-003 and D-004](../DESIGN.md) for missing emissions and moisture
 sensitivity. The generic uncertainty factors exclude structural gaps.
 
 Regenerate from the flowsheet with `cheme assess lca --write`. Only SAND earns

@@ -94,3 +94,15 @@ dataset:
     principle: attributional
   review: unreviewed
   data_generator: ChemE-as-Code quartz-sand-1
+emission_estimates:
+- id: dryer-nox
+  title: Sand dryer stack NOx
+  method: combustion
+  exchange: product:STACK
+  activity: {value: 10.1, unit: t, source: "DRY stream per hour before screening, DESIGN.md D-004"}
+  factors:
+    NOx: {value: 0.016, unit: kg/t, source: "US EPA AP-42 section 11.19.1, Table 11.19.1-1 p. 6, sand dryer (rating D)"}
+  cas: {NOx: 10102-44-0}
+  elementary: {compartment: air}
+  uncertainty: {gsd2: 2, source: "ASSUMED screening spread for a rating D factor without site measurements"}
+  source: "Trace combustion NOx as NO2 outside the complete combustion balance, DESIGN.md D-004"

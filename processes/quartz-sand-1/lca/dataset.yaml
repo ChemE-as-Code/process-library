@@ -388,6 +388,39 @@ exchanges:
     formulas:
       SiO2: SiO2
     source: stream table (VENT)
+- key: emission:NOx
+  title: NOx to the environment (estimated)
+  type: emission
+  amount: 0.1616
+  unit: kg
+  provenance: estimated
+  link:
+    elementary: {}
+    source: emission_estimates dryer-nox
+  cas: 10102-44-0
+  flow:
+  - list: ef-3.1
+  - list: biosphere3
+    uuid: c1b91234-6f24-417b-8309-46111d09c457
+    name: Nitrogen oxides
+    categories:
+    - air
+    unit: kg
+  uncertainty:
+    gsd2: 2.0
+    source: ASSUMED screening spread for a rating D factor without site measurements
+  streams:
+  - emission_estimates.dryer-nox
+  - product:STACK
+  source: 'estimated (combustion, emission_estimates dryer-nox): Trace combustion NOx as NO2 outside the
+    complete combustion balance, DESIGN.md D-004; NOx 0.016 kg/t (US EPA AP-42 section 11.19.1, Table
+    11.19.1-1 p. 6, sand dryer (rating D))'
+  pedigree:
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
+  basic_uncertainty: 1.5
+  balance_exclusion: 'estimated (emission_estimates dryer-nox): an emission-factor estimate, outside the
+    flowsheet''s mass balance'
 allocation: {}
 provenance:
   generator: cheme assess lca
@@ -395,7 +428,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:1626249c522540dcdef411a43e1bff19f4ee8ce287c85d522250513b6b72d6f6
+    lca/lca.yaml: sha256:2c969890701d5cda2bb25519d5eea219a30888c55d43070a1b818e8d2b0298cf
     process.yaml: sha256:88ddcd488637a7e153eef092cb27c36089ffd36a62969ff39b49040a4ea54789
     process/flowsheet.yaml: sha256:d5a67708389dd8ac457c2cb36095e33122b7ce170c53f0e126a738d3e8881535
     process/materials.yaml: sha256:85b63f06d4ef3451e473f05cd0e26755c004d5ec9bbe12a0ab7028adb8483550
