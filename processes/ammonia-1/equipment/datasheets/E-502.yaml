@@ -22,7 +22,7 @@ operating:
     source: 'process/flowsheet.yaml stream S43 (case design), assumed: D-011'
     assumed: true
   inlet_flow:
-    value: 294703.0
+    value: 527588.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S43 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -114,24 +114,24 @@ dimensions:
       source: triangular, 1.25 x OD (ASSUMED); DESIGN.md D-043
       assumed: true
     count:
-      value: 9841
+      value: 10529
       unit: ''
-      source: 59042 tubes = area / (pi x OD x length), area 21540 m2 from the datasheet (cheme datasheets
-        fill, D-032); 6 identical shells in parallel (each above 2.5 m otherwise, ASSUMED limit); per
+      source: 94757 tubes = area / (pi x OD x length), area 34570 m2 from the datasheet (cheme datasheets
+        fill, D-032); 9 identical shells in parallel (each above 2.5 m otherwise, ASSUMED limit); per
         shell; DESIGN.md D-043
   inside_diameter:
-    value: 2.33
+    value: 2.4
     unit: m
-    source: 'bundle diameter 2.31 m for 9841 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
+    source: 'bundle diameter 2.38 m for 10529 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
       Engineering Vol. 6, 4th ed. (2005), section 12.5.4, eq. 12.3b, Table 12.4 (triangular pitch 1.25
-      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 21540 m2
-      from the datasheet (cheme datasheets fill, D-032); 6 identical shells in parallel (each above 2.5
+      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 34570 m2
+      from the datasheet (cheme datasheets fill, D-032); 9 identical shells in parallel (each above 2.5
       m otherwise, ASSUMED limit); DESIGN.md D-043'
     assumed: true
   shell_passes:
     value: 1
     unit: ''
-    source: one shell pass per shell; 6 shells in parallel; DESIGN.md D-043
+    source: one shell pass per shell; 9 shells in parallel; DESIGN.md D-043
     assumed: true
 weights:
   empty:
@@ -171,20 +171,23 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 43071.1
+    value: 69140.3
     unit: kW
-    source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
-      D-026) unit E502 (= Q23)
+    source: 'Q23: DWSIM 69140.3 kW (process/simulation-run.json (case design, cheme process simulate,
+      DWSIM 9.0.5, Peng-Robinson, D-026)), Aspen Plus 66229.4 kW (process/simulation-run.aspen-plus.json);
+      the more demanding, DWSIM, sizes the item (ADR 0113, DESIGN.md D-061)'
   area_m2:
-    value: 21540.0
+    value: 34570.0
     unit: m2
-    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 4.307e+04 kW / (65 x 1 x 30.77 K)
+    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 6.914e+04 kW / (65 x 1 x 30.77 K)
       x 1; U 65 W/(m2 K) ASSUMED as design typical (middle of 30-100), Sinnott, Coulson & Richardson''s
       Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: heater, flue gases / steam; no
-      margin (none declared); Q given type_specific.duty_kw 43071.1 (process/simulation-run.json (case
-      design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026) unit E502 (= Q23))'
+      margin (none declared); Q given type_specific.duty_kw 69140.3 (Q23: DWSIM 69140.3 kW (process/simulation-run.json
+      (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026)), Aspen Plus 66229.4 kW
+      (process/simulation-run.aspen-plus.json); the more demanding, DWSIM, sizes the item (ADR 0113, DESIGN.md
+      D-061))'
     assumed: true
-    fingerprint: d64a098e475dcf0f
+    fingerprint: 285ec74ac889a202
     inputs:
     - table:overall-coefficients/heater/flue-gases-steam
     - datasheet:type_specific.duty_kw
@@ -228,7 +231,7 @@ type_specific:
       of MP steam at 4600 kPa(a), 531.93 K (stream S69, IAPWS, D-015)) -> 258.78 (ASSUMED: saturation
       of MP steam at 4600 kPa(a), 531.93 K (stream S69, IAPWS, D-015)) degC)'
     assumed: true
-    fingerprint: 68c4f9263974e20e
+    fingerprint: 237cd61f3b54c623
     inputs:
     - param:utility_inlet_temperature_degc
     - param:utility_outlet_temperature_degc
@@ -241,7 +244,7 @@ type_specific:
       Coulson & Richardson''s Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: heater,
       flue gases / steam'
     assumed: true
-    fingerprint: e2e279237b204250
+    fingerprint: 6a5963a86af253d5
     inputs:
     - table:overall-coefficients/heater/flue-gases-steam
     - param:overall_u_w_m2k
@@ -276,17 +279,17 @@ type_specific:
     reason: 'relief study, section S8 (skill relief-scenarios): governing case, device and set pressure;
       the devices drawn are listed in piping/special-items.yaml'
 sizing_basis:
-- parameter: sizing_scope
-  value: preliminary
-  reference: 'cheme datasheets fill: the values it writes are preliminary process sizing (short-cut methods,
-    declared or typical parameters), not a rating or a design to a code; not calculated: rating, mechanical
-    code, materials corrosion, relief, dynamics controls (docs/framework/sizing.md)'
 - parameter: design conditions
   value: rule of D-032 on the item's operating streams
   reference: DESIGN.md D-032
 - parameter: typical overall coefficient
   value: heater/flue-gases-steam
   reference: DESIGN.md D-032 (Sinnott, C&R Vol. 6, 4th ed., Table 12.1)
+- parameter: sizing_scope
+  value: preliminary
+  reference: 'cheme datasheets fill: the values it writes are preliminary process sizing (short-cut methods,
+    declared or typical parameters), not a rating or a design to a code; not calculated: rating, mechanical
+    code, materials corrosion, relief, dynamics controls (docs/framework/sizing.md)'
 notes: '703 -> 547 K, 39.8 MW to MP steam (D-011, D-015). Dimensions ASSUMED (D-022). Area: the typical-U
   row for gases (Sinnott Table 12.1) is for gases near atmospheric pressure; at this design pressure the
   gas film coefficients are higher, so the area is an upper bound until the vendor''s rating (D-032).'
