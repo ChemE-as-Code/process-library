@@ -17,12 +17,12 @@ Cold 2-butanol washes the butanone out of the hydrogen; a pressure column with a
 the water, a second column takes the butanone overhead and a third returns the 2-butanol.
 
 Headline numbers and their caveats:
-- 11 250 kg/h of 99.8 wt% butanone, with 481 kg/h of a hydrogen-rich co-product gas (98.4 mol%).
+- 11 250 kg/h of 99.8 wt% butanone, with 477 kg/h of a hydrogen-rich co-product gas (98.4 mol%).
 - The hydration is the mass balance of a laboratory example (US 4,476,333 A), 52.8 % of the
   n-butenes converted; the rest returns to the C4 supplier as raffinate-3.
 - 85 % of the 2-butanol converted per pass (equilibrium allows 91 %), 97 % of it to butanone: both
   ASSUMED (DESIGN.md D-006).
-- Per kg of butanone: 0.816 kg n-butenes, 0.266 kg water, 0.387 kWh MP and 0.881 kWh LP steam,
+- Per kg of butanone: 0.816 kg n-butenes, 0.265 kg water, 0.387 kWh MP and 0.881 kWh LP steam,
   0.308 kWh natural gas (LHV), 0.123 kWh electricity, 1.405 kWh to cooling water.
 - All column splits but C-101's reflux are ASSUMED; the reflux of every column is about 1.3 times
   its calculated minimum, and so is the boil-up of the water stripper C-204, whose condensed

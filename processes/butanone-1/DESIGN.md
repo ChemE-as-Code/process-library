@@ -33,7 +33,7 @@ Direct oxidation of n-butenes (the route of the library's open estimate SRC-6): 
 Assumptions: the route share says nothing about how the 2-butanol is hydrated; no open source with
 the split between direct and sulfuric acid hydration was found.
 
-Consumption check: 2-butanol in the crude alcohol S20 is 1.069 kg per kg of product, above the
+Consumption check: 2-butanol in the crude alcohol S20 is 1.068 kg per kg of product, above the
 stoichiometric 1.028 kg/kg (74.12 / 72.11). Hydrogen made and exported is 0.0282 kg/kg, against
 0.0280 kg/kg by stoichiometry (2.016 / 72.11); the condensation to C8 ketones adds a little.
 
@@ -67,7 +67,7 @@ Equilibrium check (`scripts/balance.py`): with K = 0.0123 1/bar over the equilib
 saturation, the effluent's reaction quotient is 0.81 of K: feasible, and close to the limit. At the
 ends of the 78 to 81 % range the ratio is 0.47 and 1.16, so the calculation, whose error is of
 that size (zero interaction parameters), confirms the source's order but cannot prove the margin.
-Resin: 162.6 kmol/h of 2-butanol at the example's 1.6 mol per litre and hour needs about 100 m3.
+Resin: 162.5 kmol/h of 2-butanol at the example's 1.6 mol per litre and hour needs about 100 m3.
 Assumptions: laboratory results hold at plant scale (ASSUMED); adiabatic bed: the inlet of 417 K
 follows from the energy balance. Its heat leaves with S9, so `cheme assess lca` warns
 (`boundary-utility-unassigned`, R101) without a missing utility behind it. Resin life not found.
@@ -113,13 +113,13 @@ The radiant section supplies R-201's 2.81 MW, the convection coil E-203 the supe
 The fuel, 250 kg/h or 3.47 MW LHV, follows from the energy balance; efficiency 86.3 %.
 Reason: a closed fuel balance on open data. The flue gas leaves the radiant section at about 660 K,
 above the tubes' 573 K.
-Rejected: burning the hydrogen in this heater. It carries 12.4 MW (LHV), 3.6 times the fuel
+Rejected: burning the hydrogen in this heater. It carries 12.3 MW (LHV), 3.6 times the fuel
 needed, so most of it would leave the plant anyway. A site without a hydrogen user can still do it.
 
 ## D-008 Hydrogen recovery (2026-12-24)
 Decision: the effluent is cooled to 313 K with cooling water and to 283 K with chilled water and
 flashed at 160 kPa(a); the gas is washed in T-201 with 25 % of the crude 2-butanol, chilled to 283 K.
-The hydrogen-rich gas (480.7 kg/h, 98.4 mol% H2) leaves as a **co-product** at 150 kPa(a), not
+The hydrogen-rich gas (477.4 kg/h, 98.4 mol% H2) leaves as a **co-product** at 150 kPa(a), not
 compressed. The decanter's vent of C-201 joins it.
 Reason: washing with the plant's own feed adds no water, so the butanone taken up needs no
 separation from water. V-201's split is a flash (modified UNIFAC); T-201's is a Kremser estimate
@@ -154,12 +154,22 @@ hardly splits; at 400 kPa(a) it is well inside the two-liquid region. This is SR
 pressure. The 2-butanol recycle column works at 500 kPa(a) for the same kind of reason: at low
 pressure the ether would come overhead with the alcohol and build up.
 
+Vent of V-202 (S37): the n-butenes of the crude ketone leave saturated with what the two layers
+give at 313.15 K, 19.23 kPa of butanone and 7.04 kPa of water (x gamma Psat, the same over either
+layer). At 380 kPa(a) that is 5.06 mol% butanone and 1.85 mol% water, 37.4 kg/h of vent.
+Found and changed (2026-12-26): the vent's butanone and water were ASSUMED recoveries that stood for
+42.0 and 5.5 kPa, 2.2 and 0.8 times the equilibrium. The recoveries now come from
+`scripts/balance.py`; the dry ketone's water split is unchanged. The vent loses 3.2 kg/h less
+butanone, so the feeds fall by 0.03 % and the hydrogen co-product from 480.7 to 477.4 kg/h.
+Neglected: n-butenes dissolved in the two layers and their effect on the activities; the vapour is
+ideal.
+
 Reflux against the minimum (`scripts/check_columns.py`, which works the reflux back from the duties):
 
 | column | reflux | minimum | ratio | theoretical stages |
 |---|---|---|---|---|
 | C-101 | 0.300 | 0.233 | 1.29 | 33 |
-| C-201 (kmol overhead vapour per kmol of net distillate: stripped water and vent) | 53.1 | 40.8 | 1.30 | 17 |
+| C-201 (kmol overhead vapour per kmol of net distillate: stripped water and vent) | 53.7 | 41.3 | 1.30 | 17 |
 | C-202 | 2.812 | 2.163 | 1.30 | 54 |
 | C-203 | 4.523 | 3.479 | 1.30 | 53 |
 | C-204 (kmol boil-up per kmol of stripped water; no external reflux, least 0) | 0.335 | 0.258 | 1.30 | 3 (8 specified) |
@@ -193,7 +203,7 @@ chilled water 279/285 K (levels ASSUMED). C-203's bottoms boil at 474 K, too hot
 | LP steam (Q9, Q17, Q19, Q24) | 0.881 kWh |
 | natural gas (S60) | 0.308 kWh LHV |
 | electricity (P1 to P9) | 0.123 kWh |
-| demineralised water (S5) | 0.266 kg |
+| demineralised water (S5) | 0.265 kg |
 | cooling water | 1.405 kWh |
 | chilled water | 0.050 kWh |
 
@@ -206,7 +216,7 @@ Decision: cradle-to-gate, 1 kg of butanone.
   burden per kg of `butadiene-1`'s raffinate-1; the passing n-butenes and the butanes leave with
   the raffinate-3 outside the system.
 - **Hydrogen**: co-product, allocated by energy content (`docs/system-model.md` section 2, step 2):
-  31.45 MJ/kg for butanone and 92.72 MJ/kg for the gas give butanone 88.8 % and hydrogen 11.2 %
+  31.45 MJ/kg for butanone and 93.12 MJ/kg for the gas give butanone 88.8 % and hydrogen 11.2 %
   (by mass the gas would carry 4.1 %).
 - **Heavy ends**: burnt with heat recovery, cut-off without credit (ADR 0054).
 - **Market**: `market:butanone:GLO` takes the 92 % of SRC-4 as the share of this route, the rest is a

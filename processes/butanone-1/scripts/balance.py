@@ -311,6 +311,23 @@ def lle(t: float) -> tuple[float, float]:
     return float(a), float(b)
 
 
+@lru_cache(maxsize=None)
+def decanter_pressures(t: float = DECANTER_K) -> dict[str, float]:
+    """Partial pressures, kPa, of butanone and water over the two layers of V-202: x gamma Psat of
+    the ketone-rich layer (the water-rich one gives the same, lle)."""
+    x = lle(t)[0]
+    layer = {"MEK": x, "H2O": 1 - x}
+    return {c: layer[c] * k for c, k in k_values(layer, t, 1.0).items()}
+
+
+def decanter_vent(n_but: float, p_kpa: float) -> dict[str, float]:
+    """The vent S37, kmol/h: the n-butenes of the crude ketone saturated with butanone and water at
+    the decanter's temperature and pressure (D-009). n-Butenes dissolved in the layers are neglected."""
+    p = decanter_pressures()
+    total = n_but / (1.0 - sum(p.values()) / p_kpa)
+    return {"BUT": n_but, **{c: total * v / p_kpa for c, v in p.items()}}
+
+
 def y_water(x_w: float, organics: dict | None = None) -> float:
     """Water in the vapour over a liquid of x_w water in butanone, or in the given organics."""
     org = organics or {"MEK": 1.0}
@@ -626,10 +643,14 @@ def main() -> None:
     in_mek, in_w = n["S39"]["MEK"] + c204["d"] * c204["y_d"], n["S39"]["H2O"] + c204["d"] * (1 - c204["y_d"])
     print(f"C-204: least reboiler duty {c204['q_min']:.2f} kW (overhead at most {c204['y_max']:.3f} mol butanone per mol; pinch {c204['pinch']:.2f} kW), design {c204['reb']:.2f} kW; feed {c204['f']:.4f} kmol/h, "
           f"overhead {c204['d']:.4f} kmol/h of {c204['y_d']:.4f} mol butanone per mol at {c204['t_d']:.1f} K, top tray x {c204['x_1']:.4f}")
+    p37, eq37 = decanter_pressures(), decanter_vent(n["S39"]["BUT"], pres["S37"])
+    y37 = {c: v / sum(n["S37"].values()) for c, v in n["S37"].items()}
+    print(f"V-202 vent at {DECANTER_K} K and {pres['S37']:.0f} kPa(a): equilibrium partial pressures MEK {p37['MEK']:.3f}, H2O {p37['H2O']:.3f} kPa; "
+          f"flowsheet {y37['MEK'] * pres['S37']:.3f}, {y37['H2O'] * pres['S37']:.3f} kPa")
     print("C-204 and the decanter as recoveries for flowsheet.yaml: "
           f"C204 ovh MEK {c204['d'] * c204['y_d'] / (c204['f'] * c204['x_f']):.6f}, H2O {c204['d'] * (1 - c204['y_d']) / (c204['f'] * (1 - c204['x_f'])):.6f}; "
           f"C201 aq MEK {c204['f'] * c204['x_f'] / in_mek:.7f}, H2O {c204['f'] * (1 - c204['x_f']) / in_w:.6f}; "
-          f"vent MEK {n['S37']['MEK'] / in_mek:.7f}, H2O {n['S37']['H2O'] / in_w:.6f}")
+          f"vent MEK {eq37['MEK'] / in_mek:.8f}, H2O {eq37['H2O'] / in_w:.7f}")
     print(f"C-201: net distillate {c201['net']:.2f} kmol/h (S40 and the vent), water-rich layer {sum(n['S46'].values()):.2f} kmol/h, least overhead vapour {c201['v_min']:.1f}, used {c201['v']:.1f} kmol/h "
           f"({c201['boilup']:.3f} of the bottoms), {c201['y_w']:.3f} mol water per mol (ketone-rich layer {1 - c201['x_org']:.3f}), pinch x {c201['x_pinch']:.4f}, feed x {c201['x_f']:.4f}, top {c201['t_top']:.1f} K; "
           f"decanter layers x(butanone) {c201['x_org']:.3f} / {c201['x_aq']:.3f}")

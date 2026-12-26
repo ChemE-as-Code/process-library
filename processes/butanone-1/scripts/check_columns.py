@@ -15,6 +15,7 @@ overflow at one pressure, stepped stage by stage (McCabe-Thiele):
   liquid is the cold water-rich layer on the top tray. The least external reflux is therefore
   computed, to show that it is zero, and the boil-up is what has to exceed a minimum.
 
+The decanter's vent S37 is checked against the partial pressures over its two layers.
 For C-204 the recycle is checked too: the streams S46, S47 and S40 against the equilibrium of the
 decanter and the script's stripper, and the pump from the atmospheric drum to the decanter.
 
@@ -212,6 +213,12 @@ def main() -> int:
     print(f"C-201: overhead {1 - c['y_w']:.3f} mol butanone per mol against {c['x_org']:.3f} in the ketone-rich layer: "
           + ("two liquids in the decanter" if c["y_w"] > x_r else "NO phase split"))
     ok.append(c["y_w"] > x_r)
+    vent, p_eq = n["S37"], b.decanter_pressures(temp["S37"])
+    for k, want in p_eq.items():
+        got = pres["S37"] * vent[k] / sum(vent.values())
+        good = abs(got / want - 1) < 2e-3
+        print(f"V-202 vent: {k} {got:.3f} kPa against {want:.3f} over the two layers -> {'ok' if good else 'FAILS'}")
+        ok.append(good)
     ok.append(report("C-201 (kmol overhead vapour per kmol of net distillate)", v / net, c["v_min"] / net, stages, feed_stage))
     ok += check_stripper(n, temp, pres, duty)
 

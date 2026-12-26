@@ -33,8 +33,8 @@ description: |
   rest); scripts/check_columns.py shows the reflux of all four columns above its minimum, 1.29 to
   1.30 times, with 17 to 54 theoretical stages, and the boil-up of the water stripper 1.30 times
   its minimum; the stripper's overhead is condensed and pumped back to the decanter. No DWSIM run. Per kg of butanone: 0.816 kg
-  n-butenes converted, 0.266 kg water, 0.0222 kg natural gas (0.308 kWh LHV), 0.387 kWh MP and
-  0.881 kWh LP steam, 0.123 kWh electricity; 0.0427 kg hydrogen-rich gas as co-product.
+  n-butenes converted, 0.265 kg water, 0.0222 kg natural gas (0.308 kWh LHV), 0.387 kWh MP and
+  0.881 kWh LP steam, 0.123 kWh electricity; 0.0424 kg hydrogen-rich gas as co-product.
 families: [oxygenates]
 keywords: [butanone, methyl ethyl ketone, MEK, 2-butanone, 2-butanol, sec-butyl alcohol, SBA, n-butenes, raffinate-2, hydration, ion-exchange resin, dehydrogenation, copper catalyst, hydrogen co-product, fired heater, pressure azeotrope, decanter, energy allocation]
 facets:
@@ -63,19 +63,19 @@ validation:
 chemistry:
   inputs:
     - {chemical: c4-raffinate-2, role: feedstock, inventory_key: "feed:BUC", note: "The n-butenes of raffinate-2 (87 wt% n-butenes) the hydration converts, 0.816 kg/kg. The n-butenes that pass (feed:BUU, 0.730 kg/kg) and the butanes (feed:C4I, 0.231 kg/kg) return as raffinate-3, outside the system (DESIGN.md D-012)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the hydration, 0.266 kg/kg (D-004)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the hydration, 0.265 kg/kg (D-004)"}
     - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas (as methane) to the heater H-201, 0.0222 kg/kg, 0.308 kWh/kg LHV (D-007)"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of H-201, free (D-007)"}
   outputs:
     - {chemical: butanone, role: main-product, inventory_key: "product:MEKP", note: "Butanone, 99.78 wt% with 0.19 wt% 2-butanol and 0.03 wt% water, 11.25 t/h; allocated about 88.8 % of the burdens by energy content (D-012)"}
-    - {chemical: hydrogen/2-butanol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 98.4 mol% H2 (66.0 wt%) with n-butenes, 2-butanol and butanone vapour, 150 kPa(a), 0.0427 kg/kg, of which 0.0282 kg hydrogen; allocated about 11.2 % by energy content (D-008, D-012)"}
+    - {chemical: hydrogen/2-butanol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 98.4 mol% H2 (66.5 wt%) with n-butenes, 2-butanol and butanone vapour, 150 kPa(a), 0.0424 kg/kg, of which 0.0282 kg hydrogen; allocated about 11.2 % by energy content (D-008, D-012)"}
     - {chemical: c4-raffinate-3, role: by-product, inventory_key: "product:RAF3", note: "Raffinate-3: the unconverted n-butenes (75.6 wt%) and the butanes with 0.45 wt% water, back to the C4 supplier; outside the system with the feeds it comes from (D-012)"}
     - {chemical: butanone-heavy-ends, role: by-product, inventory_key: "product:HVY", note: "Di-sec-butyl ether, C8 ketones and 2-butanol, 0.0291 kg/kg, to the site boiler as fuel (D-009)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped water of C-204 with 0.12 wt% butanone, 0.0052 kg/kg, to biological treatment (D-013)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Fossil CO2 from the heater's natural gas, 0.061 kg/kg before allocation (D-007)"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Combustion water vapour"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.881 kWh/kg of LP steam 450 kPa(a): feed vaporiser E-201 (1.83 MW), reboilers of C-201 (2.87 MW), C-204 (0.012 MW) and C-202 (5.20 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.881 kWh/kg of LP steam 450 kPa(a): feed vaporiser E-201 (1.82 MW), reboilers of C-201 (2.87 MW), C-204 (0.012 MW) and C-202 (5.20 MW)"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.387 kWh/kg of MP steam 2500 kPa(a): reboilers of C-101 (2.78 MW) and C-203 (1.58 MW)"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.123 kWh/kg, 92 % of it the C4 recycle compressor K-101 (1.27 MW)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.405 kWh/kg removed: condensers and coolers"}

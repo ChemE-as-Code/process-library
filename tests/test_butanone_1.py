@@ -111,7 +111,7 @@ def test_product_alcohol_and_hydrogen(streams, comps):
     assert _w(streams["S44"], comps, "MEK") == pytest.approx(0.9978, abs=1e-4)
     alcohol = _kg(streams["S20"], comps)["SBA"] / p
     assert alcohol > 74.122 / 72.106
-    assert alcohol == pytest.approx(1.069, abs=5e-4)
+    assert alcohol == pytest.approx(1.068, abs=5e-4)
     assert _kg(streams["S38"], comps)["H2"] / p == pytest.approx(0.0282, abs=5e-5)
 
 
@@ -136,6 +136,73 @@ def test_the_dehydrogenation_is_below_equilibrium(streams, comps):
     assert converted / fed["SBA"] == pytest.approx(0.85, abs=1e-4)
     assert converted / fed["SBA"] < math.sqrt(k / (k + p))
     assert (out["MEK"] - fed["MEK"]) / converted == pytest.approx(0.97, abs=1e-4)
+
+
+# Modified UNIFAC (Dortmund) for butanone / water, written out here so that the check shares no code
+# with scripts/balance.py: groups CH3, CH2, CH3CO, H2O with (R, Q, main group) and the interaction
+# coefficients a + b T + c T2 of main groups 1 (CH2), 7 (H2O) and 9 (CH2CO), as thermo 0.6.1 gives them.
+_GROUP = {"CH3": (0.6325, 1.0608, 1), "CH2": (0.6325, 0.7081, 1), "CH3CO": (1.7048, 1.67, 9), "H2O": (1.7334, 2.4561, 7)}
+_MOLECULE = {"MEK": ("CH3", "CH2", "CH3CO"), "H2O": ("H2O",)}
+_A = {(1, 7): (1391.3, -3.6156, 0.001144), (7, 1): (-17.253, 0.8389, 0.0009021),
+      (1, 9): (433.6, 0.1473, 0.0), (9, 1): (199.0, -0.8709, 0.0),
+      (7, 9): (190.5, -3.669, 0.008838), (9, 7): (770.6, -0.5873, -0.003252)}
+
+
+def _gammas(x: dict[str, float], t: float) -> dict[str, float]:
+    r = {i: sum(_GROUP[g][0] for g in gs) for i, gs in _MOLECULE.items()}
+    q = {i: sum(_GROUP[g][1] for g in gs) for i, gs in _MOLECULE.items()}
+
+    def psi(m, n):
+        a, b, c = _A.get((_GROUP[m][2], _GROUP[n][2]), (0.0, 0.0, 0.0))
+        return math.exp(-(a + b * t + c * t * t) / t)
+
+    def residual(mix):
+        """ln Gamma of each group in a mixture of molecules."""
+        amount = {g: sum(v * _MOLECULE[i].count(g) for i, v in mix.items()) for g in _GROUP}
+        area = sum(n * _GROUP[g][1] for g, n in amount.items())
+        theta = {g: n * _GROUP[g][1] / area for g, n in amount.items()}
+        s = {m: sum(theta[k] * psi(k, m) for k in _GROUP) for m in _GROUP}
+        return {k: _GROUP[k][1] * (1 - math.log(s[k]) - sum(theta[m] * psi(k, m) / s[m] for m in _GROUP)) for k in _GROUP}
+
+    out, mixed = {}, residual(x)
+    for i in x:
+        v = r[i] / sum(x[j] * r[j] for j in x)
+        v34 = r[i] ** 0.75 / sum(x[j] * r[j] ** 0.75 for j in x)
+        f = q[i] / sum(x[j] * q[j] for j in x)
+        pure = residual({i: 1.0})
+        out[i] = math.exp(1 - v34 + math.log(v34) - 5 * q[i] * (1 - v / f + math.log(v / f))
+                          + sum(mixed[g] - pure[g] for g in _MOLECULE[i]))
+    return out
+
+
+@pytest.mark.parametrize(("component", "expected"), [("MEK", 19.23), ("H2O", 7.04)])
+def test_the_decanter_vent_is_at_equilibrium(streams, comps, component, expected):
+    """D-009: S37 at 313.15 K and 380 kPa(a) holds the partial pressures over V-202's two layers."""
+    vent = streams["S37"]
+    t, p = vent["temperature"]["value"], vent["pressure"]["value"]
+    assert (t, p) == (313.15, 380)
+    n = _kmol(vent, comps)
+    partial = p * n[component] / sum(n.values())
+    assert partial == pytest.approx(expected, abs=0.01)
+    # the same from the water-rich layer S46 by x gamma Psat; vapour pressures at 313.15 K, kPa
+    psat = {"MEK": 23.65, "H2O": 7.385}
+    aq = _kmol(streams["S46"], comps)
+    x = {c: aq[c] / sum(aq.values()) for c in psat}
+    assert x[component] * _gammas(x, t)[component] * psat[component] == pytest.approx(partial, rel=2e-3)
+
+
+def test_the_vent_reaches_the_hydrogen_and_its_heating_value(streams, comps):
+    """D-008, D-012: S38 is S36 plus S37, and the allocation uses the LHV of that gas."""
+    gas, vent, total = (_kg(streams[s], comps) for s in ("S36", "S37", "S38"))
+    for c in total:
+        assert total[c] == pytest.approx(gas.get(c, 0.0) + vent.get(c, 0.0), rel=1e-3), c
+    # formation enthalpies of the combustion products CO2 and water vapour, kJ/kmol
+    heat = 0.0
+    for c, n in _kmol(streams["S38"], comps).items():
+        atoms = {el: int(k or 1) for el, k in re.findall(r"([A-Z])(\d*)", comps[c]["formula"])}
+        heat += n * (comps[c]["ideal_gas"]["dHf_298"] + 393510 * atoms.get("C", 0) + 241820 * atoms.get("H", 0) / 2)
+    stated = _load("lca/lca.yaml")["allocation"]["properties"]["H2P"]["energy"]
+    assert stated == pytest.approx(heat / streams["S38"]["flow"]["value"], rel=5e-4)
 
 
 def test_the_water_stripper_and_its_recycle(sheet, streams, comps):
@@ -164,7 +231,7 @@ def test_specific_consumptions_as_stated(streams):
     p = streams["S44"]["flow"]["value"]
     stated = {
         "0.816 kg": streams["S1"]["flow"]["value"] / p,
-        "0.266 kg": streams["S5"]["flow"]["value"] / p,
+        "0.265 kg": streams["S5"]["flow"]["value"] / p,
         "0.387 kWh": _duty(streams, "Q4", "Q22") / p,
         "0.881 kWh": _duty(streams, "Q9", "Q17", "Q19", "Q24") / p,
         "0.123 kWh": _duty(streams, "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9") / p,
