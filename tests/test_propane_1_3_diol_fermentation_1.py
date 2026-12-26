@@ -278,7 +278,9 @@ def test_registry_coverage_docs_and_issue_forms_name_the_process() -> None:
     coverage = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))
     covered = next(e for e in coverage["entries"] if e["id"] == "propanediol-1-3")
     assert covered["covered_by"][0]["process"] == "propane-1-3-diol-fermentation-1"
-    assert f"| {covered['rank']} | `propanediol-1-3`" in (KIT / "docs" / "coverage.md").read_text(encoding="utf-8")
+    # not ranked yet, so the table shows "-" in the rank column (ADR 0073)
+    assert covered.get("rank") is None
+    assert "| - | `propanediol-1-3`" in (KIT / "docs" / "coverage.md").read_text(encoding="utf-8")
     forms = list((KIT / ".github" / "ISSUE_TEMPLATE").glob("*.yml"))
     naming = [f for f in forms if "propane-1-3-diol-fermentation-1" in f.read_text(encoding="utf-8")]
     assert len(naming) == 4, [f.name for f in naming]
