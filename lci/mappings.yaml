@@ -4167,7 +4167,7 @@ proxies:
     unit: kilowatt hour
     location: GLO
     inputs:
-      - {use: electricity, amount: 0.54727, source: "processes/utility-brine-minus-30 lca/dataset.yaml per kWh of cold: 0.53195 kWh compressors and brine pump (feed:electricity, COP 2.04 at -30 degC) plus 0.01 kWh per kWh of its 1.53195 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: electricity, amount: 0.56920, source: "processes/utility-brine-minus-30 lca/dataset.yaml per kWh of cold: 0.55367 kWh compressors and brine pump (feed:electricity, COP 1.95 at -30 degC) plus 0.01 kWh per kWh of its 1.55367 kWh condenser heat, the cooling-water proxy's pumps and fans"}
       - {use: ammonia, amount: 0.00000195, source: "processes/utility-brine-minus-30 lca/dataset.yaml feed:NH3, 1.95 g of ammonia make-up per 1000 kWh of cold"}
       - {use: lube-oil, amount: 0.0000025, source: "processes/utility-brine-minus-30 lca/dataset.yaml consumable:lube-oil, 2.5 g per 1000 kWh of cold"}
     source: >-
@@ -6137,6 +6137,13 @@ biosphere:
       Acrolein (CAS 107-02-8) to air in the vent, stack or flue gas of acrolein-1, acrylic-acid-1 and
       dl-methionine-1 (ACR); the flow of the ACRO entry (name and UUID from biosphere3 as shipped with bw2io
       0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
+  "air:100-52-7":
+    flow: {name: Benzaldehyde, categories: [air], uuid: 10d26189-a688-4859-8aa9-525e058a07f0}
+    subcompartments: {urban-close-to-ground: fe65f7e4-ee5b-4a6f-9d60-6c2f829dca3f, non-urban-high-stack: 2813518d-c4a8-4a8d-9542-f1882ec27c1c, lower-stratosphere: 4c08620f-1001-43b2-a42c-e02163ac41a3}
+    source: >-
+      Benzaldehyde (CAS 100-52-7) left after benzoic-acid-1's catalytic vent oxidiser (BAL, S12); air, the
+      sub-compartment the dataset states (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17,
+      ecoinvent elementary flows 3.9).
   "air:107-13-1":
     flow: {name: Acrylonitrile, categories: [air], uuid: 981ea86a-b527-4e29-b092-f16d2cd57e45}
     source: >-
@@ -6892,6 +6899,14 @@ pass_through:
     decision: "Declared zero (bioethanol-1: glucose, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
   GLY:
     decision: "Declared zero (bioethanol-1: glycerol, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  # propane-1-3-diol-fermentation-1: components of its fermenter off-gas template, at 0 in S8. The
+  # off-gas is the unused aeration air with the biogenic CO2; it carries no solute and no cell.
+  AMS:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: the medium's ammonium sulfate, a dissolved salt, at 0 in the off-gas S8; it leaves with the still residue, DESIGN.md D-006); not exported. A release is an emission with its flow, not free."
+  BIO:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: the lumped cell mass CH1.8O0.5N0.2, a solid, at 0 in the off-gas S8; all of it leaves with the filter cake, DESIGN.md D-007); not exported. A release is an emission with its flow, not free."
+  PDO:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: 1,3-propanediol, which boils at 487 K and is not volatile at the fermenter's 307 K, at 0 in the off-gas S8); not exported. A release is an emission with its flow, not free."
   # bioethanol-sugarcane-1: components of its stream templates, at 0 in the scrubbed CO2 S20 and, where
   # listed there, in the flue gas S38.
   FIB:
