@@ -340,12 +340,16 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
+| - | `butanone` | Butanone (methyl ethyl ketone) from n-butenes via 2-butanol | oxygenates | n/a, to be sourced | low; VOC emissions | - | hydrazine | 2 | butanone-1 (T2) |
 | - | `carbon-disulfide` | Carbon disulfide | sulfur-organics | n/a, to be sourced | low | - | thiamine | 2 | carbon-disulfide-1 (T2) |
 | - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
+| - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
 | - | `polyester-polyol` | Polyester polyol (aliphatic adipate diol for polyurethanes) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyester-polyols-1 (T2) |
 | - | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2) |
+| - | `sodium-bicarbonate` | Sodium bicarbonate (refined) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-bicarbonate-1 (T2) |
+| - | `sodium-sulfite` | Anhydrous sodium sulfite | inorganic-chemicals | n/a, to be sourced | low | - | chlor-alkali, paracetamol | 2 | sodium-sulfite-1 (T2) |
 | - | `sodium-tripolyphosphate` | Sodium tripolyphosphate (STPP) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-tripolyphosphate-1 (T2) |
 | - | `sulfanilic-acid` | Sulfanilic acid | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | sulfanilic-acid-1 (T2) |
 | - | `synthesis-gas-residue` | Synthesis gas (CO-rich, from heavy residue) | syngas | n/a, to be sourced | n/a | - | - | 2 | syngas-residue-pox-1 (T2) |
