@@ -24,7 +24,8 @@ from pathlib import Path
 # --- molar masses, g/mol (IUPAC 2021 standard atomic weights; as process/materials.yaml) ----
 M = {"H2O": 18.015, "CH2O": 30.026, "C5H7NO2": 113.116, "NH3": 17.031, "HNO3": 63.012, "H3PO4": 97.994,
      "O2": 31.998, "N2": 28.014, "AR": 39.948, "CO2": 44.009, "CH4": 16.043, "N2O": 44.013, "N": 14.007, "P": 30.974,
-     "FeCl3": 162.195, "FePO4": 150.815, "FeH3O3": 106.866, "HCl": 36.458, "NaHCO3": 84.006, "NaCl": 58.44}
+     "FeCl3": 162.195, "FePO4": 150.815, "FeH3O3": 106.866, "HCl": 36.458, "NaHCO3": 84.006, "NaCl": 58.44,
+     "H2CO3": 62.024}
 COD_ORG = M["O2"] / M["CH2O"]          # g COD per g CH2O (CH2O + O2 -> CO2 + H2O)
 COD_BIO = 5 * M["O2"] / M["C5H7NO2"]   # g COD per g C5H7NO2 (C5H7NO2 + 5 O2 -> 5 CO2 + NH3 + 2 H2O)
 N_BIO = M["N"] / M["C5H7NO2"]          # g N per g C5H7NO2
@@ -62,6 +63,11 @@ S_PREC = 1.0             # share of the precipitates (FePO4, Fe(OH)3) settling t
 # as CO2. Carried as NaHCO3 (the cation ASSUMED, it changes no CO2): only the part consumed, of BSM1's 7.00 mol/m3
 # (SRC-1 Table 5); reaction ALK, NaHCO3 + HCl -> NaCl + CO2 + H2O
 ALK_P = 2.0 + 3.0 * (FE_P - 1.0)   # mol HCO3- (and CO2) per mol P precipitated
+# alkalinity the nitrogen conversion consumes (D-013): BSM1's own, 7.00 mol/m3 in the influent (SRC-1 Table 5) less
+# 4.13 in the discharge and the underflow (Table 8); it equals the ammonium removed plus the nitrate formed, 1/14 mol
+# per g N each (cross-checked in design()). Each HCO3- leaves as CO2. Carried as H2CO3, the bicarbonate with the proton
+# that the model's neutral NH3 and HNO3 stand for; reaction ALKN, H2CO3 -> CO2 + H2O
+S_ALK_IN, S_ALK_OUT = 7.00, 4.13
 
 # --- IPCC defaults (SRC-3, SRC-4) ------------------------------------------------------------
 EF_N2O_PLANT = 0.016     # kg N2O-N per kg N in the influent, centralised aerobic plant (IPCC 2019, SRC-3)
@@ -92,6 +98,7 @@ def design() -> dict:
     inf["NH3"] = (tkn - inf["BIO"] * N_BIO) * M["NH3"] / M["N"]
     inf["H3PO4"] = TP_IN * M["H3PO4"] / M["P"]
     inf["ALK"] = 0.0                                  # set below with the precipitation (D-012)
+    inf["ALKN"] = (S_ALK_IN - S_ALK_OUT) * M["H2CO3"]  # the bicarbonate the nitrogen conversion consumes (D-013)
     inf["H2O"] = RHO * 1000 - sum(inf.values())      # g: the rest of 1000 kg
     r["inf"], r["tkn"], r["cod_in"] = inf, tkn, sum(INF[k] for k in ("SI", "SS", "XI", "XS", "XBH"))
     # out per m3 influent, g: BSM1 effluent and underflow
@@ -144,9 +151,12 @@ def design() -> dict:
     r["co2_alk"] = r["alk_mol"] * M["CO2"]            # g CO2 per m3
     r["hcl"] = (3 * FE_P - ALK_P) * p_prec / M["P"] * M["HCl"]   # g HCl left: the phosphate's own proton (H3PO4 vs H2PO4-)
     r["nacl"] = r["alk_mol"] * M["NaCl"]
+    r["co2_nitrogen"] = (S_ALK_IN - S_ALK_OUT) * M["CO2"]   # g CO2 per m3 (D-013)
+    # cross-check: ammonium removed plus nitrate formed, mol/m3 of influent (BSM1's S_NH and S_NO)
+    r["alk_from_n"] = (INF["SNH"] - EFF["SNH"] + EFF["SNO"]) / M["N"]
     r["split_was"]["H3PO4"] = p_was / (TP_IN - p_prec)
     r["split_was"]["FEPO4"] = r["split_was"]["FEOH3"] = S_PREC
-    r["split_was"]["HCL"] = r["split_was"]["NACL"] = r["split_was"]["ALK"] = fw
+    r["split_was"]["HCL"] = r["split_was"]["NACL"] = r["split_was"]["ALK"] = r["split_was"]["ALKN"] = fw
     inf["ALK"] = r["alk"]
     inf["H2O"] = RHO * 1000 - sum(v for k, v in inf.items() if k != "H2O")
     # aeration: BSM1's aeration energy (SRC-1 section 6: valid for Degremont DP230 porous disks at

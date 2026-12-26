@@ -1,0 +1,944 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Anhydrous sodium sulfite
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: ASSUMED 1 t/h
+  default: true
+tolerance:
+  abs: 1.0e-05
+  rel: 1.0e-08
+feeds:
+- id: ASH
+  title: Soda ash
+  category: raw_material
+  ports:
+  - id: pS5
+    direction: out
+- id: AIR
+  title: Air
+  category: raw_material
+  ports:
+  - id: pS2
+    direction: out
+- id: SULF
+  title: Sulfur
+  category: raw_material
+  ports:
+  - id: pS1
+    direction: out
+- id: WATER
+  title: Water
+  category: raw_material
+  ports:
+  - id: pS6
+    direction: out
+- id: LPS
+  title: Steam
+  category: utility
+  ports:
+  - id: pQ2
+    direction: out
+    kind: energy
+  - id: pQ3
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 450
+      provenance: assumed
+      source: ASSUMED utility header
+    supply_temperature:
+      value: 420.8
+      provenance: assumed
+      source: ASSUMED utility header
+    min_approach:
+      value: 10
+      provenance: assumed
+      source: ASSUMED utility header
+- id: POWER
+  title: Electricity
+  category: utility
+  ports:
+  - id: pP1
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: SALT
+  title: Sodium sulfite
+  category: product
+  ports:
+  - id: pS17
+    direction: in
+- id: STACK
+  title: Stack
+  category: off_gas
+  ports:
+  - id: pS10
+    direction: in
+- id: VAP
+  title: Water vapour
+  category: off_gas
+  ports:
+  - id: pS13
+    direction: in
+  - id: pS18
+    direction: in
+- id: WW
+  title: Purge
+  category: wastewater
+  ports:
+  - id: pS15
+    direction: in
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - id: pQ4
+    direction: in
+    kind: energy
+  - id: pQ5
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: ASSUMED utility header
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: ASSUMED utility header
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: ASSUMED utility header
+blocks:
+- id: B01
+  title: Sulfur burner and boiler
+  ports:
+  - id: pS1
+    direction: in
+  - id: pS2
+    direction: in
+  - id: pS3
+    direction: out
+  - id: pQ1
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: E01
+  title: Gas cooler
+  ports:
+  - id: pS3
+    direction: in
+  - id: pS4
+    direction: out
+  - id: pQ4
+    direction: out
+    kind: energy
+  class: Cooling
+- id: R01
+  title: Absorption and neutralisation
+  ports:
+  - id: pS4
+    direction: in
+  - id: pS5
+    direction: in
+  - id: pS6
+    direction: in
+  - id: pS7
+    direction: out
+  - id: pS8
+    direction: out
+  - id: pS9
+    direction: in
+  - id: pS11
+    direction: out
+  - id: pS14
+    direction: in
+  - id: pP1
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: T01
+  title: Tail scrubber
+  ports:
+  - id: pS7
+    direction: in
+  - id: pS8
+    direction: in
+  - id: pS9
+    direction: out
+  - id: pS10
+    direction: out
+  - id: pQ5
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: C01
+  title: Evaporative crystalliser
+  ports:
+  - id: pS11
+    direction: in
+  - id: pS12
+    direction: out
+  - id: pS13
+    direction: out
+  - id: pQ1
+    direction: in
+    kind: energy
+  - id: pQ2
+    direction: in
+    kind: energy
+  class: Crystallizing
+- id: F01
+  title: Centrifuge and purge
+  ports:
+  - id: pS12
+    direction: in
+  - id: pS14
+    direction: out
+  - id: pS15
+    direction: out
+  - id: pS16
+    direction: out
+  class: Separating
+- id: D01
+  title: Cake dryer
+  ports:
+  - id: pS16
+    direction: in
+  - id: pS17
+    direction: out
+  - id: pS18
+    direction: out
+  - id: pQ3
+    direction: in
+    kind: energy
+  class: Drying
+steps:
+- id: B101
+  title: Sulfur burner and boiler
+  ports:
+  - id: pS1
+    direction: in
+    delegates: pS1
+  - id: pS2
+    direction: in
+    delegates: pS2
+  - id: pS3
+    direction: out
+    delegates: pS3
+  - id: pQ1
+    direction: out
+    kind: energy
+    delegates: pQ1
+  class: ReactingChemicals
+  block: B01
+  reactions:
+  - BURN
+- id: E101
+  title: Gas cooler
+  ports:
+  - id: pS3
+    direction: in
+    delegates: pS3
+  - id: pS4
+    direction: out
+    delegates: pS4
+  - id: pQ4
+    direction: out
+    kind: energy
+    delegates: pQ4
+  class: Cooling
+  block: E01
+- id: R101
+  title: Absorption and neutralisation
+  ports:
+  - id: pS4
+    direction: in
+    delegates: pS4
+  - id: pS5
+    direction: in
+    delegates: pS5
+  - id: pS6
+    direction: in
+    delegates: pS6
+  - id: pS7
+    direction: out
+    delegates: pS7
+  - id: pS8
+    direction: out
+    delegates: pS8
+  - id: pS9
+    direction: in
+    delegates: pS9
+  - id: pS11
+    direction: out
+    delegates: pS11
+  - id: pS14
+    direction: in
+    delegates: pS14
+  - id: pP1
+    direction: in
+    kind: energy
+    delegates: pP1
+  class: ReactingChemicals
+  block: R01
+  reactions:
+  - ABS
+  - OX
+- id: T101
+  title: Tail scrubber
+  ports:
+  - id: pS7
+    direction: in
+    delegates: pS7
+  - id: pS8
+    direction: in
+    delegates: pS8
+  - id: pS9
+    direction: out
+    delegates: pS9
+  - id: pS10
+    direction: out
+    delegates: pS10
+  - id: pQ5
+    direction: out
+    kind: energy
+    delegates: pQ5
+  class: ReactingChemicals
+  block: T01
+  reactions:
+  - ABS
+- id: C101
+  title: Evaporative crystalliser
+  ports:
+  - id: pS11
+    direction: in
+    delegates: pS11
+  - id: pS12
+    direction: out
+    delegates: pS12
+  - id: pS13
+    direction: out
+    delegates: pS13
+  - id: pQ1
+    direction: in
+    kind: energy
+    delegates: pQ1
+  - id: pQ2
+    direction: in
+    kind: energy
+    delegates: pQ2
+  class: Crystallizing
+  block: C01
+- id: F101
+  title: Centrifuge and purge
+  ports:
+  - id: pS12
+    direction: in
+    delegates: pS12
+  - id: pS14
+    direction: out
+    delegates: pS14
+  - id: pS15
+    direction: out
+    delegates: pS15
+  - id: pS16
+    direction: out
+    delegates: pS16
+  class: Separating
+  block: F01
+- id: D101
+  title: Cake dryer
+  ports:
+  - id: pS16
+    direction: in
+    delegates: pS16
+  - id: pS17
+    direction: out
+    delegates: pS17
+  - id: pS18
+    direction: out
+    delegates: pS18
+  - id: pQ3
+    direction: in
+    kind: energy
+    delegates: pQ3
+  class: Drying
+  block: D01
+streams:
+- id: S1
+  title: Liquid sulfur
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Liquid sulfur (DESIGN.md)'
+        value: 260.66476233820623
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Liquid sulfur (DESIGN.md)'
+        value: 423.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Liquid sulfur (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Liquid sulfur (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          S: 1.0
+  from: SULF.pS1
+  to: B101.pS1
+  template: mixS1
+- id: S2
+  title: Dry air
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Dry air (DESIGN.md)'
+        value: 1396.5054824805447
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Dry air (DESIGN.md)'
+        value: 298.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Dry air (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Dry air (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          O2: 0.23288212421766158
+          N2: 0.7671178757823384
+  from: AIR.pS2
+  to: B101.pS2
+  template: mixS2
+- id: S3
+  title: Boiler exit
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Boiler exit (DESIGN.md)'
+        value: 1657.170244818751
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Boiler exit (DESIGN.md)'
+        value: 623.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Boiler exit (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Boiler exit (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          O2: 0.039250181356864755
+          N2: 0.6464539914280407
+          SO2: 0.31429582721509447
+  from: B101.pS3
+  to: E101.pS3
+  template: mixS3
+- id: S4
+  title: Cooled gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Cooled gas (DESIGN.md)'
+        value: 1657.170244818751
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Cooled gas (DESIGN.md)'
+        value: 353.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Cooled gas (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Cooled gas (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          O2: 0.039250181356864755
+          N2: 0.6464539914280407
+          SO2: 0.31429582721509447
+  from: E101.pS4
+  to: R101.pS4
+  template: mixS4
+- id: S5
+  title: Soda ash
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Soda ash (DESIGN.md)'
+        value: 860.8930225223409
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Soda ash (DESIGN.md)'
+        value: 298.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Soda ash (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Soda ash (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          ASH: 1.0
+  from: ASH.pS5
+  to: R101.pS5
+  template: mixS5
+- id: S6
+  title: Makeup
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Makeup (DESIGN.md)'
+        value: 1600
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Makeup (DESIGN.md)'
+        value: 298.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Makeup (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Makeup (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: WATER.pS6
+  to: R101.pS6
+  template: mixS6
+- id: S7
+  title: Tail gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Tail gas (DESIGN.md)'
+        value: 1493.5304213137658
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Tail gas (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Tail gas (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Tail gas (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          O2: 0.04204222775874915
+          N2: 0.7172832263413308
+          SO2: 0.003487318942411617
+          CO2: 0.23718722695750846
+  from: R101.pS7
+  to: T101.pS7
+  template: mixS7
+- id: S8
+  title: Alkaline slipstream
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Alkaline slipstream (DESIGN.md)'
+        value: 57.75579299569678
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Alkaline slipstream (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Alkaline slipstream (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Alkaline slipstream (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          ASH: 0.13428597537003165
+          H2O: 0.8657140246299684
+  from: R101.pS8
+  to: T101.pS8
+  template: mixS8
+- id: S9
+  title: Scrubber return
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubber return (DESIGN.md)'
+        value: 59.22294696837081
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubber return (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubber return (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubber return (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.1557326583781201
+          H2O: 0.8442673416218799
+  from: T101.pS9
+  to: R101.pS9
+  template: mixS9
+- id: S10
+  title: Scrubbed gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubbed gas (DESIGN.md)'
+        value: 1492.0632673410917
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubbed gas (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubbed gas (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubbed gas (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          O2: 0.042083568111284095
+          N2: 0.7179885348614813
+          SO2: 0.0003490748042203893
+          CO2: 0.23957882222301435
+  from: T101.pS10
+  to: STACK.pS10
+  template: mixS10
+- id: S11
+  title: Neutralised liquor
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Neutralised liquor (DESIGN.md)'
+        value: 3626
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Neutralised liquor (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Neutralised liquor (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Neutralised liquor (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.3436293436293436
+          SULFATE: 0.011031439602868174
+          H2O: 0.6453392167677882
+  from: R101.pS11
+  to: C101.pS11
+  template: mixS11
+- id: S12
+  title: Crystal slurry
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Crystal slurry (DESIGN.md)'
+        value: 2150
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Crystal slurry (DESIGN.md)'
+        value: 376.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Crystal slurry (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Crystal slurry (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.5795348837209302
+          SULFATE: 0.018604651162790697
+          H2O: 0.4018604651162791
+  from: C101.pS12
+  to: F101.pS12
+  template: mixS12
+- id: S13
+  title: Evaporated water
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Evaporated water (DESIGN.md)'
+        value: 1476
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Evaporated water (DESIGN.md)'
+        value: 376.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Evaporated water (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Evaporated water (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: C101.pS13
+  to: VAP.pS13
+  template: mixS13
+- id: S14
+  title: Mother liquor
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Mother liquor (DESIGN.md)'
+        value: 1000
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Mother liquor (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Mother liquor (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Mother liquor (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.24
+          SULFATE: 0.02
+          H2O: 0.74
+  from: F101.pS14
+  to: R101.pS14
+  template: mixS14
+- id: S15
+  title: Purge
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Purge (DESIGN.md)'
+        value: 100
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Purge (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Purge (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Purge (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.24
+          SULFATE: 0.02
+          H2O: 0.74
+  from: F101.pS15
+  to: WW.pS15
+  template: mixS15
+- id: S16
+  title: Wet cake
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Wet cake (DESIGN.md)'
+        value: 1050
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Wet cake (DESIGN.md)'
+        value: 333.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Wet cake (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Wet cake (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.9352380952380952
+          SULFATE: 0.017142857142857144
+          H2O: 0.047619047619047616
+  from: F101.pS16
+  to: D101.pS16
+  template: mixS16
+- id: S17
+  title: Anhydrous salt
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Anhydrous salt (DESIGN.md)'
+        value: 1000
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Anhydrous salt (DESIGN.md)'
+        value: 353.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Anhydrous salt (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Anhydrous salt (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          SULFITE: 0.982
+          SULFATE: 0.018
+  from: D101.pS17
+  to: SALT.pS17
+  template: mixS17
+- id: S18
+  title: Cake moisture
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: Cake moisture (DESIGN.md)'
+        value: 50
+        basis: mass
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: Cake moisture (DESIGN.md)'
+        value: 373.15
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: Cake moisture (DESIGN.md)'
+        value: 101.325
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: Cake moisture (DESIGN.md)'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: D101.pS18
+  to: VAP.pS18
+  template: mixS18
+- id: Q1
+  title: Recovered heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Recovered heat (DESIGN.md)'
+        value: 435.9996219708767
+  from: B101.pQ1
+  to: C101.pQ1
+  kind: energy
+- id: Q2
+  title: Trim steam
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Trim steam (DESIGN.md)'
+        value: 641.68804469579
+  from: LPS.pQ2
+  to: C101.pQ2
+  kind: energy
+- id: Q3
+  title: Drying heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Drying heat (DESIGN.md)'
+        value: 41.851851851851855
+  from: LPS.pQ3
+  to: D101.pQ3
+  kind: energy
+- id: P1
+  title: Site drives
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Site drives (DESIGN.md)'
+        value: 100
+  from: POWER.pP1
+  to: R101.pP1
+  kind: energy
+- id: Q4
+  title: Gas cooling
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Gas cooling (DESIGN.md)'
+        value: 130.50215677947665
+  from: E101.pQ4
+  to: CW.pQ4
+  kind: energy
+- id: Q5
+  title: Scrubber heat removal
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: Scrubber heat removal (DESIGN.md)'
+        value: 2.0326322702605024
+  from: T101.pQ5
+  to: CW.pQ5
+  kind: energy

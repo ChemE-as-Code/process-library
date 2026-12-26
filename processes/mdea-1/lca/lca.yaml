@@ -1,0 +1,76 @@
+# Goal and scope of the mdea-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010). Core's own study links no
+# background: every feed, utility and waste carries `missing:` with the activity it should connect
+# to, never zero, and no values from licensed databases. The Atlas build (scripts/build_lci.py)
+# links them through lca/mappings.yaml and the shared lci/mappings.yaml.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of N-methyldiethanolamine made from methylamine and
+  ethylene oxide without water, with recycle of the excess methylamine and of
+  N-methylethanolamine and vacuum distillation, at the concept stage: the raw materials,
+  utilities and wastes per kg of product, as the library's own producer of the MDEA that gas
+  sweetening takes.
+functional_unit: {product: MDEAP, amount: 1, unit: kg, source: "1 kg of N-methyldiethanolamine (modelled 99.7 wt%) at the plant gate to storage, stream S13 (D-002, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Methylamine and ethylene oxide at 1.7 mol/mol with recycled N-methylethanolamine, water-free and uncatalysed, in a cooled stirred reactor at 358 K and 1013 kPa(a) and a desorber at 413 K (Example 8 of RU 2 380 354 C1); methylamine column at 400 kPa(a), vacuum columns for N-methylethanolamine and MDEA; 10 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:EOF
+    missing: "linked to processes/ethylene-oxide-1 (lca/mappings.yaml): high-purity ethylene oxide, per kg (D-003)"
+    source: "flowsheet stream S2 (D-002, D-003)"
+  - key: feed:MMAF
+    missing: "linked to processes/methylamines-1 (lca/mappings.yaml): anhydrous methylamine, per kg (D-003)"
+    source: "flowsheet stream S1, solved for 1.7 mol/mol at the reactor (D-004)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "energy streams P1 to P3: feed pumps, cooling loop, vacuum system (D-007)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "energy streams Q2 (desorber) and Q6 (C-102 reboiler), D-007"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "energy streams Q4 (C-101 reboiler) and Q8 (C-103 reboiler), D-007"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh removed"
+    source: "energy streams Q1, Q3, Q7 and Q9 (D-007)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: cold from a chilled-water system (processes/utility-chiller), per kWh removed"
+    source: "energy stream Q5, C-101's condenser at 302 K (D-007, D-008)"
+  # --- wastes to treatment
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the MDEA column residue (ethoxylated MDEA with MDEA) in a hazardous-waste incinerator with flue-gas treatment (its nitrogen to NOx control)"}
+    missing: "linked in the Atlas LCI to incineration at 45 wt% fossil carbon (lca/mappings.yaml); connect to: treatment of an organic distillation residue containing nitrogen, hazardous-waste incineration, per kg"
+    source: "flowsheet stream S14 (D-006)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "the methylamine drum's vent (methylamine with the inerts) absorbed in the site's acid scrubber, its liquor to wastewater treatment"}
+    missing: "linked in the Atlas LCI to wastewater treatment (lca/mappings.yaml); the scrubber's acid is not counted; connect to: scrubbing of a methylamine vent gas with dilute acid, per kg of methylamine"
+    source: "flowsheet stream S15 (ASSUMED 0.1 % of the desorbed vapour, D-005)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene oxide and methylamine from flanges, seals and valves are not estimated, not claimed negligible (D-010)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [V-101, V-103], reason: "The storages of ethylene oxide, methylamine and product lie outside the battery limit, and the drums vent to the scrubber (D-005, D-010)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [C-102, C-103, K-101], reason: "The vacuum pumps' exhaust (air leaked in, traces of methylamine and MMEA) is not modelled; ASSUMED to the scrubber (D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with ethylene oxide and methylamine supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1449, unreviewed"

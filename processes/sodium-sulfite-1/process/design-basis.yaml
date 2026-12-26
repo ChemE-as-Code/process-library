@@ -1,0 +1,22 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+schema: cheme/design_basis/v1
+provenance: assumed
+capacity:
+  basis: Anhydrous sodium sulfite
+  product: {value: 8000, unit: t/a, provenance: assumed}
+  product_kg_per_h: 1000
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}
+feeds:
+  - {name: Soda ash, composition: "ASSUMED pure Na2CO3", origin: soda-ash-1}
+  - {name: Liquid sulfur, composition: "ASSUMED pure S", origin: sulfur-recovery-1}
+  - {name: Air, composition: "ASSUMED dry, 21 mol % oxygen"}
+  - {name: Makeup water, composition: "ASSUMED pure water"}
+products:
+  - {name: Anhydrous sodium sulfite, purity: "98.2 wt% Na2SO3 (US4003985 Example I), remainder ASSUMED sulfate"}
+utilities:
+  - {name: LP steam, use: Evaporation and drying}
+  - {name: Electricity, use: Site drives}
+  - {name: Cooling water, use: Gas cooler and scrubber}
+site: {location: ASSUMED generic site}
+assumptions:
+  - "ASSUMED capacity and operating hours. See DESIGN.md for losses and heat recovery."

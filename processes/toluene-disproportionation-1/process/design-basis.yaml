@@ -1,0 +1,20 @@
+schema: cheme/design_basis/v1
+provenance: assumed
+capacity:
+  basis: Combined benzene and mixed xylenes
+  product: {value: 73230, unit: t/a, provenance: assumed}
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}
+feeds:
+  - {name: Toluene, composition: "Pure surrogate for 99.88 wt% reformate toluene", origin: btx-1, rate: "100 kmol/h"}
+  - {name: Hydrogen, composition: "99.9 mol% H2, balance nitrogen", origin: hydrogen-1, rate: "10.22 kg/h"}
+products:
+  - {name: Benzene, purity: "100 wt% in sharp-split model"}
+  - {name: Mixed xylenes, purity: "100 wt% total xylenes in sharp-split model"}
+utilities:
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, use: Column reboilers}
+  - {name: Fired heat, use: Charge heater}
+  - {name: Electric power, use: Recycle compressor and pumps}
+  - {name: Cooling water, use: Condensers and trim coolers}
+site: {location: Generic EU aromatics site}
+assumptions:
+  - "ASSUMED 40% conversion over mordenite at 400 °C. See DESIGN.md for equilibrium and gas recycle."

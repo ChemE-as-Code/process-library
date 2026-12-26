@@ -1,0 +1,397 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Peracetic acid, 15 % equilibrium grade: acetic acid, 50 wt% hydrogen peroxide, stabilised water and
+# a sulfuric acid catalyst dosed through a static mixer and aged at 20 C in four cooled, vented
+# tanks in series to 97 % of the equilibrium, then filtered and held one day in a cooled, stirred
+# product tank, where the reaction goes on to 99 % (DESIGN.md D-001, D-005). The plant is
+# continuous. Every flow, composition, temperature and duty is ASSUMED from scripts/balance.py
+# (checked in CI, library ADR 0027): no simulator route covers this mixture (D-007).
+schema: cheme/process/v1
+kind: flowsheet
+title: Peracetic acid, 15 % equilibrium grade, from acetic acid and hydrogen peroxide (5 kt/a of solution)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 625 kg/h of solution with 14.4 wt% peracetic acid as dispatched (5 kt/a in 8000 h), aged and stored at 293.15 K (D-002, D-005)", default: true}
+tolerance: {abs: 0.01, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: HP, title: "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HACF, title: "Glacial acetic acid (acetic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACIDF, title: "Sulfuric acid 98.5 wt%, catalyst (sulfuric-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DW, title: "Demineralised water", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HEDPF, title: "HEDP, stabiliser", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DPAF, title: "Dipicolinic acid, stabiliser", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: x101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: t201, direction: out, kind: energy}
+products:
+  - {id: PAAP, title: "Peracetic acid, 15 % equilibrium grade, to filling", category: product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Oxygen vents of the ageing and product tanks to atmosphere", category: emission, ports: [{id: v101, direction: in}, {id: v201, direction: in}]}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 280.15, provenance: assumed, source: "design basis (D-007)"}
+      return_temperature: {value: 285.15, provenance: assumed, source: "design basis (D-007)"}
+      min_approach: {value: 5, provenance: assumed, source: "D-007"}
+    ports: [{id: r101, direction: in, kind: energy}, {id: t201, direction: in, kind: energy}]
+
+blocks:
+  - id: DOS
+    title: Stabiliser solution, dosing and mixing
+    class: Mixing
+    ports:
+      - {id: hp, direction: in}
+      - {id: hac, direction: in}
+      - {id: acid, direction: in}
+      - {id: water, direction: in}
+      - {id: hedp, direction: in}
+      - {id: dpa, direction: in}
+      - {id: charge, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: AGE
+    title: Ageing in cooled, vented tanks
+    class: ReactingChemicals
+    ports:
+      - {id: charge, direction: in}
+      - {id: vent, direction: out}
+      - {id: sol, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+  - id: FIN
+    title: Filtration and storage
+    class: ReactingChemicals
+    ports:
+      - {id: sol, direction: in}
+      - {id: prod, direction: out}
+      - {id: vent, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: pwt, direction: in, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+
+steps:
+  - id: T101
+    block: DOS
+    title: Stabiliser solution tank
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: water, direction: in, delegates: water}
+      - {id: hedp, direction: in, delegates: hedp}
+      - {id: dpa, direction: in, delegates: dpa}
+      - {id: out, direction: out}
+  - id: X101
+    block: DOS
+    title: Static mixer with its four dosing pumps
+    class: Mixing
+    links: [{target: equipment, ref: X-101}, {target: equipment, ref: P-101}, {target: equipment, ref: P-102}, {target: equipment, ref: P-103}, {target: equipment, ref: P-104}]
+    ports:
+      - {id: hp, direction: in, delegates: hp}
+      - {id: hac, direction: in, delegates: hac}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: water, direction: in}
+      - {id: out, direction: out, delegates: charge}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  - id: R101
+    block: AGE
+    title: Ageing tanks, four in series (20 C, chilled water)
+    class: ReactingChemicals
+    reactions: [PER, DEC]
+    reactor: conversion
+    conversion: {PER: 0.391363, DEC: 3.271475e-4}   # scripts/balance.py: 97 % of the equilibrium (D-005, D-006)
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: R-102}, {target: equipment, ref: R-103}, {target: equipment, ref: R-104}]
+    ports:
+      - {id: in, direction: in, delegates: charge}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
+  # The head space of the four tanks: the oxygen leaves through their open vents.
+  - id: V101
+    block: AGE
+    title: Head space of the ageing tanks (oxygen vented)
+    class: SeparatingByPhaseSeparation
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: sol}
+  - id: P201
+    block: FIN
+    title: Transfer pump
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: sol}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  - id: F201
+    block: FIN
+    title: Cartridge filter
+    class: Filtering
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: T201
+    block: FIN
+    title: Product tank (stirred, chilled, one day; the reaction goes on)
+    class: ReactingChemicals
+    reactions: [PER, DEC]
+    reactor: conversion
+    conversion: {PER: 0.0136227, DEC: 1.632889e-4}   # scripts/balance.py: from 97 to 99.1 % of the equilibrium (D-005, D-006)
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pwt}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
+  # The head space of the product tank, as V101.
+  - id: V201
+    block: FIN
+    title: Head space of the product tank (oxygen vented)
+    class: SeparatingByPhaseSeparation
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: prod}
+
+streams:
+  - id: S1
+    title: "Hydrogen peroxide 50 wt%"
+    from: HP.out
+    to: X101.hp
+    template: peroxide
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 352.2803, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's hydrogen peroxide as hydrogen-peroxide-1's 50 wt% solution (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.5, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: the recipe's hydrogen peroxide as hydrogen-peroxide-1's 50 wt% solution (D-003)"}
+  - id: S2
+    title: "Glacial acetic acid"
+    from: HACF.out
+    to: X101.hac
+    template: acetic
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 177.3733, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's acetic acid, taken as pure (D-003)"}
+        composition: {basis: mass_fraction, values: {HAC: 1}, provenance: assumed, source: "scripts/balance.py: the recipe's acetic acid, taken as pure (D-003)"}
+  - id: S3
+    title: "Sulfuric acid 98.5 wt%"
+    from: ACIDF.out
+    to: X101.acid
+    template: acid
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 6.156031, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's sulfuric acid as sulfuric-acid-1's 98.5 wt% acid (D-003)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "scripts/balance.py: the recipe's sulfuric acid as sulfuric-acid-1's 98.5 wt% acid (D-003)"}
+  - id: S4
+    title: "Demineralised dilution water"
+    from: DW.out
+    to: T101.water
+    template: water
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 88.65304, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's water less the water of the 50 wt% peroxide and of the acid (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: the recipe's water less the water of the 50 wt% peroxide and of the acid (D-003)"}
+  - id: S5
+    title: "HEDP stabiliser"
+    from: HEDPF.out
+    to: T101.hedp
+    template: hedp
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 0.4999951, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's HEDP (D-003)"}
+        composition: {basis: mass_fraction, values: {HEDP: 1}, provenance: assumed, source: "scripts/balance.py: the recipe's HEDP (D-003)"}
+  - id: S6
+    title: "Dipicolinic acid stabiliser"
+    from: DPAF.out
+    to: T101.dpa
+    template: dpa
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 0.07499926, basis: mass, provenance: assumed, source: "scripts/balance.py: the recipe's dipicolinic acid (D-003)"}
+        composition: {basis: mass_fraction, values: {DPA: 1}, provenance: assumed, source: "scripts/balance.py: the recipe's dipicolinic acid (D-003)"}
+  - id: S7
+    title: "Stabilised dilution water"
+    from: T101.out
+    to: X101.water
+    template: stabwater
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+        flow: {value: 89.22803, basis: mass, provenance: assumed, source: "scripts/balance.py: water and stabilisers mixed (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.9935559, HEDP: 0.0056035651, DPA: 0.00084053477}, provenance: assumed, source: "scripts/balance.py: water and stabilisers mixed (D-003)"}
+  - id: S8
+    title: "Mixed charge to ageing"
+    from: X101.out
+    to: R101.in
+    template: charge
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 300.85, provenance: assumed, source: "scripts/balance.py: the feeds warmed by the dilution heat of the sulfuric acid (D-007)"}
+        flow: {value: 625.0376, basis: mass, provenance: assumed, source: "scripts/balance.py: the four dosed liquids (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.28180727, H2O: 0.42379133, HAC: 0.28378014, H2SO4: 0.0097013209, HEDP: 0.000799944, DPA: 0.0001199916}, provenance: assumed, source: "scripts/balance.py: the four dosed liquids (D-003)"}
+  - id: S9
+    title: "Aged solution with the oxygen evolved"
+    from: R101.out
+    to: V101.in
+    template: aged
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: ageing temperature (D-005)"}
+        flow: {value: 625.0376, basis: mass, provenance: assumed, source: "scripts/balance.py: the charge reacted to 97 % of the equilibrium peracetic acid, with the oxygen of the decomposition (D-004 to D-006)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21880902, HAC: 0.17271896, H2O: 0.45715741, H2SO4: 0.0097013209, HEDP: 0.000799944, DPA: 0.0001199916, PAA: 0.14065, O2: 4.3364162e-05}, provenance: assumed, source: "scripts/balance.py: the charge reacted to 97 % of the equilibrium peracetic acid, with the oxygen of the decomposition (D-004 to D-006)"}
+  - id: S10
+    title: "Oxygen vent of the ageing tanks"
+    from: V101.vent
+    to: VENT.v101
+    template: oxygen
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: ageing temperature (D-005)"}
+        flow: {value: 0.02710423, basis: mass, provenance: assumed, source: "scripts/balance.py: oxygen of the decomposition during ageing (D-006)"}
+        composition: {basis: mass_fraction, values: {O2: 1}, provenance: assumed, source: "scripts/balance.py: oxygen of the decomposition during ageing (D-006)"}
+  - id: S11
+    title: "Aged solution"
+    from: V101.liq
+    to: P201.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: ageing temperature (D-005)"}
+        flow: {value: 625.0105, basis: mass, provenance: assumed, source: "scripts/balance.py: S9 less its oxygen: 97 % of the equilibrium peracetic acid (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21881851, HAC: 0.17272645, H2O: 0.45717723, H2SO4: 0.0097017416, HEDP: 0.00079997869, DPA: 0.0001199968, PAA: 0.1406561}, provenance: assumed, source: "scripts/balance.py: S9 less its oxygen: 97 % of the equilibrium peracetic acid (D-005)"}
+  - id: S12
+    title: "Aged solution, pumped"
+    from: P201.out
+    to: F201.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 293.43, provenance: assumed, source: "scripts/balance.py: warmed by the transfer pump (D-007)"}
+        flow: {value: 625.0105, basis: mass, provenance: assumed, source: "scripts/balance.py: as S11"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21881851, HAC: 0.17272645, H2O: 0.45717723, H2SO4: 0.0097017416, HEDP: 0.00079997869, DPA: 0.0001199968, PAA: 0.1406561}, provenance: assumed, source: "scripts/balance.py: as S11"}
+  - id: S13
+    title: "Filtered solution"
+    from: F201.out
+    to: T201.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "ASSUMED: pressure level of a dosing or transfer pump (D-008)"}
+        temperature: {value: 293.43, provenance: assumed, source: "scripts/balance.py: warmed by the transfer pump (D-007)"}
+        flow: {value: 625.0105, basis: mass, provenance: assumed, source: "scripts/balance.py: as S11; the fines held back are not modelled (D-008)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21881851, HAC: 0.17272645, H2O: 0.45717723, H2SO4: 0.0097017416, HEDP: 0.00079997869, DPA: 0.0001199968, PAA: 0.1406561}, provenance: assumed, source: "scripts/balance.py: as S11; the fines held back are not modelled (D-008)"}
+  - id: S14
+    title: "Peracetic acid, 15 % equilibrium grade, to filling"
+    from: V201.liq
+    to: PAAP.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: storage temperature (D-005)"}
+        flow: {value: 625, basis: mass, provenance: assumed, source: "scripts/balance.py: 5 kt/a of solution in 8000 h at 99.1 % of the equilibrium peracetic acid (D-002, D-005)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21745367, HAC: 0.1703763, H2O: 0.45790973, H2SO4: 0.0097019047, HEDP: 0.00079999214, DPA: 0.00011999882, PAA: 0.1436384}, provenance: assumed, source: "scripts/balance.py: 5 kt/a of solution in 8000 h at 99.1 % of the equilibrium peracetic acid (D-002, D-005)"}
+  - id: S15
+    title: "Stored solution with the oxygen evolved"
+    from: T201.out
+    to: V201.in
+    template: aged
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: storage temperature (D-005)"}
+        flow: {value: 625.0105, basis: mass, provenance: assumed, source: "scripts/balance.py: S13 reacted on during one day in the stirred tank (D-005, D-006)"}
+        composition: {basis: mass_fraction, values: {H2O2: 0.21745001, HAC: 0.17037344, H2O: 0.45790203, H2SO4: 0.0097017416, HEDP: 0.00079997869, DPA: 0.0001199968, PAA: 0.14363599, O2: 1.680644e-05}, provenance: assumed, source: "scripts/balance.py: S13 reacted on during one day in the stirred tank (D-005, D-006)"}
+  - id: S16
+    title: "Oxygen vent of the product tank"
+    from: V201.vent
+    to: VENT.v201
+    template: oxygen
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ASSUMED: atmospheric, vented vessel (D-005)"}
+        temperature: {value: 293.15, provenance: assumed, source: "scripts/balance.py: storage temperature (D-005)"}
+        flow: {value: 0.0105042, basis: mass, provenance: assumed, source: "scripts/balance.py: oxygen of the decomposition in the product tank (D-006)"}
+        composition: {basis: mass_fraction, values: {O2: 1}, provenance: assumed, source: "scripts/balance.py: oxygen of the decomposition in the product tank (D-006)"}
+  - id: Q1
+    title: "Ageing tanks, heat to chilled water"
+    kind: energy
+    from: R101.chw
+    to: CHW.r101
+    state:
+      design:
+        duty: {value: 10.3019, provenance: assumed, source: "scripts/balance.py: mixing heat, reaction to 97 % of the equilibrium, decomposition, cooling of the feeds to 20 C, agitators and dosing pumps (D-007)"}
+  - id: Q2
+    title: "Product tank, heat to chilled water"
+    kind: energy
+    from: T201.chw
+    to: CHW.t201
+    state:
+      design:
+        duty: {value: 0.915617, provenance: assumed, source: "scripts/balance.py: residual reaction, decomposition, transfer pump and agitator (D-007)"}
+  - id: W1
+    title: "Dosing pumps P-101 to P-104, power"
+    kind: energy
+    from: POWER.x101
+    to: X101.power
+    state:
+      design:
+        duty: {value: 0.201651, provenance: assumed, source: "scripts/balance.py: 400 kPa at 30 % efficiency (D-008)"}
+  - id: W2
+    title: "Ageing tank agitators, power"
+    kind: energy
+    from: POWER.r101
+    to: R101.power
+    state:
+      design:
+        duty: {value: 1.68575, provenance: assumed, source: "scripts/balance.py: 0.05 kW per m3 of liquid (D-008)"}
+  - id: W3
+    title: "Transfer pump P-201, power"
+    kind: energy
+    from: POWER.p201
+    to: P201.power
+    state:
+      design:
+        duty: {value: 0.151232, provenance: assumed, source: "scripts/balance.py: 300 kPa at 30 % efficiency (D-008)"}
+  - id: W4
+    title: "Product tank agitator, power"
+    kind: energy
+    from: POWER.t201
+    to: T201.power
+    state:
+      design:
+        duty: {value: 0.65331, provenance: assumed, source: "scripts/balance.py: 0.05 kW per m3 of liquid (D-008)"}
+layout: {bfd: {}, pfd: {}}

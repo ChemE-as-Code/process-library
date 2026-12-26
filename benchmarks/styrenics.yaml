@@ -1,4 +1,4 @@
-# Benchmarks of ethylbenzene and styrene. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of ethylbenzene and styrene, alone or with propylene oxide. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent the checks are:
@@ -112,6 +112,49 @@ kpis:
           locator: Section 5.3.6.2, p. 285
           kind: bref
           accessed: "2026-11-01"
+  posm-specific-ethylbenzene:
+    title: Ethylbenzene consumption per t of styrene, co-produced with propylene oxide
+    unit: kg/t
+    references:
+      - id: bref-lvoc-posm-eb
+        range: [1100, 1200]
+        basis: unallocated
+        conditions: {technology: styrene co-production with propylene oxide, region: EU}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 5.3.4.1, p. 281
+          kind: bref
+          accessed: "2026-12-23"
+  posm-electricity:
+    title: Electricity per t of styrene, co-produced with propylene oxide
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-posm-electricity
+        range: [160, 200]
+        basis: unallocated
+        conditions: {technology: styrene co-production with propylene oxide, region: EU}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 5.3.5, p. 283
+          kind: bref
+          accessed: "2026-12-23"
+  posm-steam:
+    title: Steam used per t of styrene, co-produced with propylene oxide
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-posm-steam
+        range: [3100, 3900]
+        basis: unallocated
+        note: Gross steam used; the source gives about 300 kWh/t of recovery apart from it.
+        conditions: {technology: styrene co-production with propylene oxide, region: EU}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 5.3.5, p. 283
+          kind: bref
+          accessed: "2026-12-23"
 
 datasets:
   - process: ethylbenzene-1
@@ -156,3 +199,31 @@ datasets:
     kpis:
       sm-specific-ethylbenzene: {expression: feed:EB / product:STYRENE, per: product:STYRENE, reference: bref-lvoc-sm-eb}
       sm-specific-toluene: {expression: product:TOLUENE / product:STYRENE, per: product:STYRENE, reference: bref-lvoc-sm-toluene}
+  - process: propylene-oxide-sm-1
+    dataset: propylene-oxide-and-styrene-by-the-ethylbenzene-hydroperoxide-po-sm-route-300-kt-a-propylene-oxide
+    conditions: {technology: ethylbenzene hydroperoxide route with a titanium on silica epoxidation catalyst, basis: concept flowsheet (balance script)}
+    kpis:
+      posm-specific-ethylbenzene:
+        expression: feed:EBF / product:STP
+        per: product:STP
+        reference: bref-lvoc-posm-eb
+        out_of_range_reason: >-
+          1089 kg/t, 1 % below the range: selectivities of single patent examples, no styrene polymer
+          and no losses with the waste waters (D-011 in processes/propylene-oxide-sm-1/DESIGN.md).
+      posm-electricity:
+        expression: feed:POWER / product:STP
+        per: product:STP
+        reference: bref-lvoc-posm-electricity
+        out_of_range_reason: >-
+          About 125 kWh/t, a lower estimate: the air and propylene compressors, the process pumps and
+          the vacuum systems only; the extractive propylene oxide train, cooling water pumps, tracing
+          and buildings are not counted (D-011 in processes/propylene-oxide-sm-1/DESIGN.md).
+      posm-steam:
+        expression: (feed:MPS + feed:LPS) / product:STP
+        per: product:STP
+        reference: bref-lvoc-posm-steam
+        out_of_range_reason: >-
+          About 2265 kWh/t, a lower estimate: one column stands for the six extractive propylene oxide
+          columns, stripping, losses, tracing and ejector steam are not counted, and the 380 kWh/t of
+          the dehydration's heat and the off-gas oxidiser are fired, not steam (D-011 in
+          processes/propylene-oxide-sm-1/DESIGN.md).

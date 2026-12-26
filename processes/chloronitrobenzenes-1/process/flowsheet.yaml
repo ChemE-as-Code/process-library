@@ -1,0 +1,1232 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# 4- and 2-chloronitrobenzene by adiabatic mixed-acid nitration of chlorobenzene, 2500 kg/h of the
+# para isomer. Where the values come from (DESIGN.md):
+# - feeds: four design specifications that `cheme process propagate --fill` solves, with five torn
+#   recycles (acid, chlorobenzene, neutral wash water, para-rich cut, ortho mother liquor);
+# - R101: isomer shares of US 6,586,645 B2 Example 1 (D-004);
+# - separators: component splits, ASSUMED or set for the stream compositions of US 3,368,365 A
+#   (D-005 to D-008);
+# - every duty and power and the temperatures marked so: scripts/balance.py (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: 4- and 2-Chloronitrobenzene by adiabatic nitration of chlorobenzene
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 2500 kg/h of 4-chloronitrobenzene (20 kt/a at 8000 h/a) with the 2-chloronitrobenzene made beside it (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S16
+    initial: {flow: 32400, unit: kg/h, basis: mass_fraction, composition: {H2SO4: 0.82, H2O: 0.18}}
+  - stream: S31
+    initial: {flow: 285, unit: kg/h, basis: mass_fraction, composition: {CB: 0.993, PCN: 0.004, OCN: 0.003}}
+  - stream: S24
+    initial: {flow: 600, unit: kg/h, basis: mass_fraction, composition: {H2O: 1.0}}
+  - stream: S41
+    initial: {flow: 1461, unit: kg/h, basis: mass_fraction, composition: {PCN: 0.746, OCN: 0.126, MCN: 0.128}}
+  - stream: S50
+    initial: {flow: 2183, unit: kg/h, basis: mass_fraction, composition: {OCN: 0.705, PCN: 0.248, DNCB: 0.047}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S2, initial: 2755}
+    target: {stream: S36, quantity: flow, value: 2500}
+    provenance: assumed
+    source: "D-002: 2500 kg/h of 4-chloronitrobenzene (20 kt/a in 8000 h), ASSUMED"
+  - id: excess
+    vary: {stream: S1, initial: 2937}
+    target: {stream: S6, component: CB, quantity: ratio, per: {stream: S5, component: HNO3}, basis: mole, value: 1.09}
+    provenance: assumed
+    source: "D-005: 1.09 mol chlorobenzene per mol nitric acid, from the feeds of US 6,586,645 B2 Example 1 (its claim 4: 1 to 1.3)"
+  - id: acid
+    vary: {stream: S3, initial: 17}
+    target: {stream: S5, component: HNO3, quantity: fraction, basis: mass, value: 0.0471}
+    provenance: assumed
+    source: "D-005: 4.7 wt% nitric acid in the mixed acid, from the feeds of US 6,586,645 B2 Example 1 (4 to 6 wt% particularly preferred); the make-up replaces the entrained acid, so it fixes the circulation"
+  - id: caustic
+    vary: {stream: S23, initial: 12}
+    target: {stream: S27, component: NAOH, quantity: fraction, basis: mass, value: 0.01}
+    provenance: assumed
+    source: "D-006: 1.0 wt% NaOH in the alkaline wash water, ASSUMED (0.2 wt% of it bound by the nitrophenols)"
+
+feeds:
+  - id: CBF
+    title: "Chlorobenzene"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: NAF
+    title: "Nitric acid 60 wt% (nitric-acid-1)"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: SAF
+    title: "Sulfuric acid 98.5 wt% make-up (sulfuric-acid-1)"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: NAOHF
+    title: "Caustic soda 50 wt% (chlor-alkali-1)"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: DMW
+    title: "Demineralised water for the washes"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: LPS
+    title: "LP steam 600 kPa(a)"
+    category: utility
+    utility: {kind: steam, level: LP, pressure: {value: 600, provenance: assumed, source: "D-009: ASSUMED site level"}, supply_temperature: {value: 432.0, provenance: assumed, source: "D-009: ASSUMED site level"}}
+    ports:
+      - {id: e107, direction: out, kind: energy}
+      - {id: x201, direction: out, kind: energy}
+      - {id: x202, direction: out, kind: energy}
+  - id: MPS
+    title: "MP steam 1500 kPa(a)"
+    category: utility
+    utility: {kind: steam, level: MP, pressure: {value: 1500, provenance: assumed, source: "D-009: ASSUMED site level"}, supply_temperature: {value: 471.4, provenance: assumed, source: "D-009: ASSUMED site level"}}
+    ports:
+      - {id: v102, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+  - id: POWER
+    title: "Electric power"
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: vac, direction: out, kind: energy}
+      - {id: iso, direction: out, kind: energy}
+products:
+  - id: PCNP
+    title: "4-Chloronitrobenzene, 99 wt%, molten (main product)"
+    category: product
+    ports:
+      - {id: in, direction: in}
+  - id: OCNP
+    title: "2-Chloronitrobenzene, 99.2 wt%, molten (co-product)"
+    category: product
+    ports:
+      - {id: in, direction: in}
+  - id: MCUT
+    title: "Meta-rich cut to incineration (outlet of the meta isomer)"
+    category: solid_waste
+    ports:
+      - {id: in, direction: in}
+  - id: RES
+    title: "Dinitro residue to incineration"
+    category: solid_waste
+    ports:
+      - {id: in, direction: in}
+  - id: OFFG
+    title: "Separator off-gas (nitrous gases) to the waste-gas treatment"
+    category: off_gas
+    ports:
+      - {id: in, direction: in}
+  - id: WWA
+    title: "Acidic wash water and column water to treatment"
+    category: wastewater
+    ports:
+      - {id: in, direction: in}
+  - id: WWB
+    title: "Alkaline wash water (nitrophenolates) to treatment"
+    category: wastewater
+    ports:
+      - {id: in, direction: in}
+  - id: CW
+    title: "Cooling water return"
+    category: utility
+    utility: {kind: cooling_water, supply_temperature: {value: 298.15, provenance: assumed, source: "D-009: ASSUMED site level"}, return_temperature: {value: 308.15, provenance: assumed, source: "D-009: ASSUMED site level"}}
+    ports:
+      - {id: e103, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+      - {id: e104, direction: in, kind: energy}
+      - {id: e106, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+  - id: CHW
+    title: "Chilled water return (supply 280 K)"
+    category: utility
+    utility: {kind: refrigerant, level: chilled water 7 C, supply_temperature: {value: 280.15, provenance: assumed, source: "D-009: ASSUMED site level"}, return_temperature: {value: 285.15, provenance: assumed, source: "D-009: ASSUMED site level"}}
+    ports:
+      - {id: x201, direction: in, kind: energy}
+      - {id: x202, direction: in, kind: energy}
+
+blocks:
+  - id: NIT
+    title: "Adiabatic nitration, phase separation, sulfuric acid reconcentration"
+    class: ReactingChemicals
+    ports:
+      - {id: s1, direction: in}
+      - {id: s2, direction: in}
+      - {id: s3, direction: in}
+      - {id: s9, direction: out}
+      - {id: s10, direction: out}
+      - {id: s17, direction: out}
+      - {id: s31, direction: in}
+      - {id: q1, direction: out, kind: energy}
+      - {id: q3, direction: in, kind: energy}
+      - {id: q4, direction: out, kind: energy}
+      - {id: q5, direction: out, kind: energy}
+      - {id: p1, direction: in, kind: energy}
+      - {id: p2, direction: in, kind: energy}
+  - id: WASH
+    title: "Washing of the crude (acid, alkaline, neutral)"
+    class: SeparatingByContact
+    ports:
+      - {id: s10, direction: in}
+      - {id: s17, direction: in}
+      - {id: s21, direction: in}
+      - {id: s23, direction: in}
+      - {id: s27, direction: out}
+      - {id: s28, direction: out}
+      - {id: s32, direction: in}
+      - {id: s33, direction: out}
+      - {id: q6, direction: out, kind: energy}
+      - {id: q7, direction: in, kind: energy}
+  - id: CBR
+    title: "Chlorobenzene recovery"
+    class: Distilling
+    ports:
+      - {id: s28, direction: in}
+      - {id: s30, direction: out}
+      - {id: s31, direction: out}
+      - {id: s32, direction: out}
+      - {id: q8, direction: in, kind: energy}
+      - {id: q9, direction: out, kind: energy}
+  - id: PAR
+    title: "Para crystallisation"
+    class: Separating
+    ports:
+      - {id: s30, direction: in}
+      - {id: s36, direction: out}
+      - {id: s37, direction: out}
+      - {id: s41, direction: in}
+      - {id: q10, direction: out, kind: energy}
+      - {id: q11, direction: out, kind: energy}
+      - {id: q12, direction: in, kind: energy}
+      - {id: p3, direction: in, kind: energy}
+  - id: DIS
+    title: "Isomer distillation"
+    class: Distilling
+    ports:
+      - {id: s37, direction: in}
+      - {id: s40, direction: out}
+      - {id: s41, direction: out}
+      - {id: s42, direction: out}
+      - {id: s50, direction: in}
+      - {id: q13, direction: in, kind: energy}
+      - {id: q14, direction: out, kind: energy}
+      - {id: q15, direction: in, kind: energy}
+      - {id: q16, direction: out, kind: energy}
+  - id: ORT
+    title: "Dinitro removal and ortho crystallisation"
+    class: Separating
+    ports:
+      - {id: s42, direction: in}
+      - {id: s46, direction: out}
+      - {id: s49, direction: out}
+      - {id: s50, direction: out}
+      - {id: q17, direction: in, kind: energy}
+      - {id: q18, direction: out, kind: energy}
+      - {id: q19, direction: out, kind: energy}
+      - {id: q20, direction: out, kind: energy}
+      - {id: q21, direction: in, kind: energy}
+
+steps:
+  - id: M101
+    block: NIT
+    title: "Mixed-acid tee"
+    class: Mixing
+    ports:
+      - {id: na, direction: in, delegates: s2}
+      - {id: sa, direction: in, delegates: s3}
+      - {id: out, direction: out}
+      - {id: circ, direction: in}
+  - id: E103
+    block: NIT
+    title: "Mixed-acid cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q1}
+  - id: M102
+    block: NIT
+    title: "Fresh and recycle chlorobenzene"
+    class: Mixing
+    ports:
+      - {id: cb, direction: in, delegates: s1}
+      - {id: out, direction: out}
+      - {id: rec, direction: in, delegates: s31}
+  - id: R101
+    block: NIT
+    title: "Adiabatic tube nitrator with dispersing elements"
+    class: ReactingChemicals
+    reactions: [PARA, ORTHO, META, DINITRO, PHENOL]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: acid, direction: in}
+      - {id: cb, direction: in}
+      - {id: out, direction: out}
+  - id: E101C
+    block: NIT
+    title: "Effluent heater ahead of the separator (E-101, cold side)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: V101
+    block: NIT
+    title: "Phase separator"
+    class: Separating
+    recovery:
+      outlets:
+        gas: {NOX: 1.0, CB: 0.0003}
+        org: {CB: 0.9997, PCN: 1.0, OCN: 1.0, MCN: 1.0, DNCB: 1.0, CDNP: 1.0, H2SO4: 0.00066, HNO3: 0.00066, H2O: 0.0018}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the organics to the crude (their solution in the spent acid not modelled), the crude entrains about 0.5 wt% spent acid"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: s9}
+      - {id: org, direction: out, delegates: s10}
+      - {id: aq, direction: out}
+  - id: V102
+    block: NIT
+    title: "Vacuum evaporator for the sulfuric acid"
+    class: Separating
+    recovery:
+      outlets:
+        vap: {H2O: 0.2112, HNO3: 1.0}
+      provenance: assumed
+      source: "D-005: the water share sets the circulating acid at 82 wt% H2SO4, so that the mixed acid holds what US 6,586,645 B2 Example 1 states; the unconverted nitric acid leaves with the vapour, ASSUMED"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: q3}
+  - id: P101
+    block: NIT
+    title: "Acid circulation pump"
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: p1}
+  - id: E101H
+    block: NIT
+    title: "Circulating acid heats the effluent (E-101, hot side)"
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E102
+    block: NIT
+    title: "Circulating-acid cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q4}
+  - id: E104
+    block: NIT
+    title: "Evaporator condenser and vacuum pump"
+    class: Cooling
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: s17}
+      - {id: cw, direction: out, kind: energy, delegates: q5}
+      - {id: pw, direction: in, kind: energy, delegates: p2}
+  - id: E106
+    block: WASH
+    title: "Crude cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-106}]
+    ports:
+      - {id: in, direction: in, delegates: s10}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q6}
+  - id: W101
+    block: WASH
+    title: "Acid wash with the evaporator condensate"
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        org: {CB: 0.99725, PCN: 0.99962, OCN: 0.99962, MCN: 0.99962, DNCB: 1.0, CDNP: 1.0, H2O: 0.0083}
+      provenance: assumed
+      source: "D-006: ASSUMED split; all entrained acid to the water, which leaves with about 1000 ppm chloronitrobenzenes and 500 ppm chlorobenzene; crude with 0.3 wt% water"
+    links: [{target: equipment, ref: W-101}]
+    ports:
+      - {id: aqin, direction: in, delegates: s17}
+      - {id: orgin, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out}
+  - id: E107
+    block: WASH
+    title: "Wash water heater"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-107}]
+    ports:
+      - {id: in, direction: in, delegates: s21}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: q7}
+  - id: M103
+    block: WASH
+    title: "Caustic dilution with the neutral wash water"
+    class: Mixing
+    ports:
+      - {id: naoh, direction: in, delegates: s23}
+      - {id: wat, direction: in}
+      - {id: out, direction: out}
+  - id: W102
+    block: WASH
+    title: "Alkaline wash"
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        org: {CB: 0.9989, PCN: 0.99985, OCN: 0.99985, MCN: 0.99985, DNCB: 1.0, H2O: 0.0205}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the nitrophenols to the water as sodium salts; water with about 1000 ppm chloronitrobenzenes and 500 ppm chlorobenzene"
+    links: [{target: equipment, ref: W-102}]
+    ports:
+      - {id: orgin, direction: in}
+      - {id: aqin, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out, delegates: s27}
+  - id: W103
+    block: WASH
+    title: "Neutral wash"
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        org: {CB: 0.9989, PCN: 0.99985, OCN: 0.99985, MCN: 0.99985, DNCB: 1.0, H2O: 0.0212}
+      provenance: assumed
+      source: "D-006: ASSUMED split, as W-102"
+    links: [{target: equipment, ref: W-103}]
+    ports:
+      - {id: aqin, direction: in}
+      - {id: aq, direction: out}
+      - {id: orgin, direction: in}
+      - {id: org, direction: out, delegates: s28}
+  - id: M301
+    block: WASH
+    title: "Acidic wash water and column water to the effluent"
+    class: Mixing
+    ports:
+      - {id: acid, direction: in}
+      - {id: col, direction: in, delegates: s32}
+      - {id: out, direction: out, delegates: s33}
+  - id: C101
+    block: CBR
+    title: "Chlorobenzene column under vacuum"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {CB: 0.998, H2O: 1.0, PCN: 0.0005, OCN: 0.0005, MCN: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; about 0.01 wt% chlorobenzene left in the bottoms"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: s28}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s30}
+      - {id: stm, direction: in, kind: energy, delegates: q8}
+      - {id: cw, direction: out, kind: energy, delegates: q9}
+  - id: V103
+    block: CBR
+    title: "Overhead decanter"
+    class: Separating
+    recovery:
+      outlets:
+        org: {CB: 1.0, PCN: 1.0, OCN: 1.0, MCN: 1.0}
+      provenance: assumed
+      source: "D-007: ASSUMED split; mutual solubility not modelled"
+    links: [{target: equipment, ref: V-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out, delegates: s31}
+      - {id: aq, direction: out, delegates: s32}
+  - id: M201
+    block: PAR
+    title: "Mixed isomers with the para-rich cut"
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: s30}
+      - {id: out, direction: out}
+      - {id: rec, direction: in, delegates: s41}
+  - id: E201
+    block: PAR
+    title: "Crystalliser feed cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q10}
+  - id: X201
+    block: PAR
+    title: "Para melt crystalliser and purifier"
+    class: Separating
+    recovery:
+      outlets:
+        prod: {PCN: 0.68568, OCN: 0.013048, MCN: 0.011059}
+      provenance: assumed
+      source: "D-008: set for the para product of US 3,368,365 A (SRC-3), 99.0 % para, 0.9 % ortho, 0.1 % meta, and a mother liquor with 40 % para in para + ortho, above the eutectic's 33.5 %; recovery per pass below the eutectic limit (scripts/balance.py)"
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: s36}
+      - {id: ml, direction: out, delegates: s37}
+      - {id: chw, direction: out, kind: energy, delegates: q11}
+      - {id: stm, direction: in, kind: energy, delegates: q12}
+      - {id: pw, direction: in, kind: energy, delegates: p3}
+  - id: M202
+    block: DIS
+    title: "Both mother liquors"
+    class: Mixing
+    ports:
+      - {id: par, direction: in, delegates: s37}
+      - {id: out, direction: out}
+      - {id: ort, direction: in, delegates: s50}
+  - id: C201
+    block: DIS
+    title: "Isomer column: para and meta over ortho"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PCN: 0.67042, OCN: 0.056884, MCN: 1.0, CB: 1.0}
+      provenance: assumed
+      source: "D-008: set for the ends of the first fractionator of US 3,368,365 A (SRC-3): para in para + ortho 85.9 % in the overhead, 15.3 % in the bottoms; all meta overhead, ASSUMED"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s42}
+      - {id: stm, direction: in, kind: energy, delegates: q13}
+      - {id: cw, direction: out, kind: energy, delegates: q14}
+  - id: C202
+    block: DIS
+    title: "Meta purge column"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PCN: 0.029583, OCN: 0.003834, MCN: 0.16443, CB: 1.0}
+      provenance: assumed
+      source: "D-008: set for the overhead of the second fractionator of US 3,368,365 A (SRC-3), 52 % meta, 47 % para, 1 % ortho, and all fresh meta out in it"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: s40}
+      - {id: bot, direction: out, delegates: s41}
+      - {id: stm, direction: in, kind: energy, delegates: q15}
+      - {id: cw, direction: out, kind: energy, delegates: q16}
+  - id: SP201
+    block: ORT
+    title: "Bleed to the dinitro still"
+    class: SplittingMaterial
+    split: {bleed: 0.0651}
+    ports:
+      - {id: in, direction: in, delegates: s42}
+      - {id: bleed, direction: out}
+      - {id: main, direction: out}
+  - id: C203
+    block: ORT
+    title: "Dinitro still (batch in a plant, year average here)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PCN: 0.98219, OCN: 0.96782, DNCB: 0.03}
+      provenance: assumed
+      source: "D-008: ASSUMED split; the residue keeps 50 wt% dinitro compound diluted in ortho isomer, never dry (D-010); the bleed holds the ortho-side cut near 3 % dinitro (US 3,368,365 A (SRC-3): 3.7 %)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s46}
+      - {id: stm, direction: in, kind: energy, delegates: q17}
+      - {id: cw, direction: out, kind: energy, delegates: q18}
+  - id: M203
+    block: ORT
+    title: "Ortho-rich cut"
+    class: Mixing
+    ports:
+      - {id: main, direction: in}
+      - {id: dist, direction: in}
+      - {id: out, direction: out}
+  - id: E202
+    block: ORT
+    title: "Crystalliser feed cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q19}
+  - id: X202
+    block: ORT
+    title: "Ortho melt crystalliser and purifier"
+    class: Separating
+    recovery:
+      outlets:
+        prod: {OCN: 0.49534, PCN: 0.019332, DNCB: 0.01457}
+      provenance: assumed
+      source: "D-008: set for the ortho product of US 3,368,365 A (SRC-3), 99.2 % ortho, 0.7 % para, 0.1 % dinitro, and a mother liquor with 26 % para in para + ortho, below the eutectic's 33.5 %"
+    links: [{target: equipment, ref: X-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: s49}
+      - {id: ml, direction: out, delegates: s50}
+      - {id: chw, direction: out, kind: energy, delegates: q20}
+      - {id: stm, direction: in, kind: energy, delegates: q21}
+
+streams:
+  - id: S1
+    title: "Fresh chlorobenzene"
+    from: CBF.out
+    to: M102.cb
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 500, provenance: assumed, source: "D-003: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {CB: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 2937.8, provenance: calculated, source: 'cheme process propagate: spec excess (S6 CB per S5 HNO3 (mole) 1.09)', fingerprint: fbe49c48a63d7313}
+  - id: S2
+    title: "Nitric acid 60 wt%"
+    from: NAF.out
+    to: M101.na
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 500, provenance: assumed, source: "D-003: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: assumed, source: "D-003"}
+        flow: {value: 2756.59, provenance: calculated, source: 'cheme process propagate: spec rate (S36 flow kg/h 2500)', fingerprint: fbe49c48a63d7313}
+  - id: S3
+    title: "Sulfuric acid make-up 98.5 wt%"
+    from: SAF.out
+    to: M101.sa
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 500, provenance: assumed, source: "D-003: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "D-003"}
+        flow: {value: 17.777, provenance: calculated, source: 'cheme process propagate: spec acid (S5 HNO3 mass fraction 0.0471)', fingerprint: fbe49c48a63d7313}
+  - id: S4
+    title: "Mixed acid"
+    from: M101.out
+    to: E103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 327.39, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 480, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 35115.9, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S16', fingerprint: aa0bdbbdec223505}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0385146, H2SO4: 0.396946, H2O: 0.56454, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S16', fingerprint: 529edd5cd6898207}
+  - id: S5
+    title: "Cooled mixed acid to the nitrator"
+    from: E103.out
+    to: R101.acid
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: 40 C on mixing, US 6,586,645 B2 Example 1"}
+        pressure: {value: 450, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 35115.9, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S4', fingerprint: 8d01e428042770f9}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0385146, H2SO4: 0.396946, H2O: 0.56454, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S4', fingerprint: 8d01e428042770f9}
+  - id: S6
+    title: "Chlorobenzene to the nitrator"
+    from: M102.out
+    to: R101.cb
+    template: process
+    state:
+      design:
+        temperature: {value: 299.47, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 450, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3222.35, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1 S31', fingerprint: c7c7ef5a78563547}
+        composition: {basis: mole_fraction, values: {CB: 0.999545, PCN: 0.000279483, OCN: 0.000170904, MCN: 4.35523e-06, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1 S31', fingerprint: 29e365a13736f226}
+  - id: S7
+    title: "Nitrator effluent (two liquid phases)"
+    from: R101.out
+    to: E101C.in
+    template: process
+    state:
+      design:
+        temperature: {value: 365.4, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 150, provenance: assumed, source: "D-005: after the dispersing elements"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 38338.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: c2ac20f75896aea3}
+        composition: {basis: mole_fraction, values: {CB: 0.00355621, PCN: 0.0225422, OCN: 0.0137845, MCN: 0.000351278, DNCB: 5.96382e-05, CDNP: 1.32093e-05, HNO3: 0.000147848, H2SO4: 0.380944, H2O: 0.578592, NOX: 8.8062e-06, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: bb38f6bb39c3b49f}
+  - id: S8
+    title: "Heated effluent to the separator"
+    from: E101C.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005: about 120 C, US 6,586,645 B2 Example 1"}
+        pressure: {value: 130, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 38338.2, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S7', fingerprint: e1d5a3b2c3675061}
+        composition: {basis: mole_fraction, values: {CB: 0.00355621, PCN: 0.0225422, OCN: 0.0137845, MCN: 0.000351278, DNCB: 5.96382e-05, CDNP: 1.32093e-05, HNO3: 0.000147848, H2SO4: 0.380944, H2O: 0.578592, NOX: 8.8062e-06, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S7', fingerprint: e1d5a3b2c3675061}
+  - id: S9
+    title: "Separator off-gas"
+    from: V101.gas
+    to: OFFG.in
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 105, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 0.272921, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+        composition: {basis: mole_fraction, values: {CB: 0.108058, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.891942, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+  - id: S10
+    title: "Crude chloronitrobenzenes"
+    from: V101.org
+    to: E106.in
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 110, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 4429.34, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+        composition: {basis: mole_fraction, values: {CB: 0.0854623, PCN: 0.541893, OCN: 0.331366, MCN: 0.00844439, DNCB: 0.00143365, CDNP: 0.000317539, HNO3: 2.34572e-06, H2SO4: 0.00604397, H2O: 0.0250359, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+  - id: S11
+    title: "Spent acid"
+    from: V101.aq
+    to: V102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 110, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 33908.6, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.000154165, H2SO4: 0.397221, H2O: 0.602625, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 456dbbe173f99555}
+  - id: S12
+    title: "Evaporator vapour"
+    from: V102.vap
+    to: E104.in
+    template: process
+    state:
+      design:
+        temperature: {value: 421.0, provenance: assumed, source: "D-005: 82 wt% acid boils at 421 K and 10 kPa(a) (Zeleznik 1991, extrapolated); US 6,586,645 B2: 80-150 mbar, 145-165 C"}
+        pressure: {value: 10, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 1567.1, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 28c7ff8ac6d48fd4}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.00120982, H2SO4: 0.0, H2O: 0.99879, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 28c7ff8ac6d48fd4}
+  - id: S13
+    title: "Reconcentrated acid"
+    from: V102.liq
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 421.0, provenance: assumed, source: "D-005: as S12"}
+        pressure: {value: 10, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 32341.5, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 28c7ff8ac6d48fd4}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.45523, H2O: 0.54477, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S11', fingerprint: 28c7ff8ac6d48fd4}
+  - id: S14
+    title: "Acid from the circulation pump"
+    from: P101.out
+    to: E101H.in
+    template: process
+    state:
+      design:
+        temperature: {value: 421.0, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 550, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 32341.5, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S13', fingerprint: 9cd211386297088e}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.45523, H2O: 0.54477, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S13', fingerprint: 9cd211386297088e}
+  - id: S15
+    title: "Acid after heating the effluent"
+    from: E101H.out
+    to: E102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 388.81, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 520, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 32341.5, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S14', fingerprint: 32311f37d48a4969}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.45523, H2O: 0.54477, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S14', fingerprint: 32311f37d48a4969}
+  - id: S16
+    title: "Circulating acid to the mixed-acid tee"
+    from: E102.out
+    to: M101.circ
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: on cooling water"}
+        pressure: {value: 500, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 32341.5, provenance: calculated, source: 'cheme process propagate: recycle E102 from S15 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.45523, H2O: 0.54477, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E102 from S15 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+  - id: S17
+    title: "Evaporator condensate to the acid wash"
+    from: E104.out
+    to: W101.aqin
+    template: process
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-005: water boils at 319 K at 10 kPa(a)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 1567.1, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S12', fingerprint: dd295545946a5dcc}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.00120982, H2SO4: 0.0, H2O: 0.99879, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S12', fingerprint: dd295545946a5dcc}
+  - id: S18
+    title: "Cooled crude to the acid wash"
+    from: E106.out
+    to: W101.orgin
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-006: kept warm, the mixture starts to freeze at about 318 K (scripts/balance.py)"}
+        pressure: {value: 250, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4429.34, provenance: calculated, source: 'cheme process propagate: pass-through E106 from S10', fingerprint: 6132c139a0e7dc53}
+        composition: {basis: mole_fraction, values: {CB: 0.0854623, PCN: 0.541893, OCN: 0.331366, MCN: 0.00844439, DNCB: 0.00143365, CDNP: 0.000317539, HNO3: 2.34572e-06, H2SO4: 0.00604397, H2O: 0.0250359, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E106 from S10', fingerprint: 6132c139a0e7dc53}
+  - id: S19
+    title: "Acid-washed crude"
+    from: W101.org
+    to: W102.orgin
+    template: process
+    state:
+      design:
+        temperature: {value: 340.46, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 220, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4409.22, provenance: calculated, source: 'cheme process propagate: separator W101 from S17 S18', fingerprint: cfefe011c512baa0}
+        composition: {basis: mole_fraction, values: {CB: 0.0858374, PCN: 0.545565, OCN: 0.333611, MCN: 0.00850161, DNCB: 0.00144391, CDNP: 0.000319812, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0247211, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W101 from S17 S18', fingerprint: cfefe011c512baa0}
+  - id: S20
+    title: "Acid wash water"
+    from: W101.aq
+    to: M301.acid
+    template: process
+    state:
+      design:
+        temperature: {value: 340.46, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 220, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1587.22, provenance: calculated, source: 'cheme process propagate: separator W101 from S17 S18', fingerprint: cfefe011c512baa0}
+        composition: {basis: mole_fraction, values: {CB: 7.98606e-05, PCN: 6.99717e-05, OCN: 4.27875e-05, MCN: 1.09038e-06, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0012077, H2SO4: 0.00205375, H2O: 0.996545, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W101 from S17 S18', fingerprint: cfefe011c512baa0}
+  - id: S21
+    title: "Demineralised water"
+    from: DMW.out
+    to: E107.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 350, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 600, provenance: assumed, source: "D-006: ASSUMED, about 0.14 kg per kg of crude"}
+  - id: S22
+    title: "Hot wash water"
+    from: E107.out
+    to: W103.aqin
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-006: above the crude's freezing range"}
+        pressure: {value: 320, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 600.0, provenance: calculated, source: 'cheme process propagate: pass-through E107 from S21', fingerprint: 2dbbfae285898bc1}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E107 from S21', fingerprint: 2dbbfae285898bc1}
+  - id: S23
+    title: "Caustic soda 50 wt%"
+    from: NAOHF.out
+    to: M103.naoh
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003"}
+        flow: {value: 12.3072, provenance: calculated, source: 'cheme process propagate: spec caustic (S27 NAOH mass fraction 0.01)', fingerprint: fbe49c48a63d7313}
+  - id: S24
+    title: "Neutral wash water"
+    from: W103.aq
+    to: M103.wat
+    template: process
+    state:
+      design:
+        temperature: {value: 341.24, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 600.626, provenance: calculated, source: 'cheme process propagate: recycle W103 from S22 S26 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+        composition: {basis: mole_fraction, values: {CB: 8.31758e-05, PCN: 7.2091e-05, OCN: 4.40837e-05, MCN: 1.1234e-06, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.9998, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle W103 from S22 S26 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+  - id: S25
+    title: "Dilute caustic to the alkaline wash"
+    from: M103.out
+    to: W102.aqin
+    template: process
+    state:
+      design:
+        temperature: {value: 340.61, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 612.933, provenance: calculated, source: 'cheme process propagate: mixer M103 from S23 S24', fingerprint: 29ee84ce615be234}
+        composition: {basis: mole_fraction, values: {CB: 8.19563e-05, PCN: 7.1034e-05, OCN: 4.34373e-05, MCN: 1.10693e-06, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.995249, NOX: 0.0, NAOH: 0.00455304}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S23 S24', fingerprint: 16f2300652d0aedd}
+  - id: S26
+    title: "Alkaline-washed crude"
+    from: W102.org
+    to: W103.orgin
+    template: process
+    state:
+      design:
+        temperature: {value: 340.5, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4406.79, provenance: calculated, source: 'cheme process propagate: separator W102 from S19 S25', fingerprint: 5da2c26b1cd7b1f3}
+        composition: {basis: mole_fraction, values: {CB: 0.0859258, PCN: 0.546127, OCN: 0.333955, MCN: 0.00851037, DNCB: 0.0014454, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0240364, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W102 from S19 S25', fingerprint: 5da2c26b1cd7b1f3}
+  - id: S27
+    title: "Alkaline wash water (nitrophenolates)"
+    from: W102.aq
+    to: WWB.in
+    template: process
+    state:
+      design:
+        temperature: {value: 340.5, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 615.358, provenance: calculated, source: 'cheme process propagate: separator W102 from S19 S25', fingerprint: 5da2c26b1cd7b1f3}
+        composition: {basis: mole_fraction, values: {CB: 8.19761e-05, PCN: 7.09812e-05, OCN: 4.34048e-05, MCN: 1.10611e-06, DNCB: 0.0, CDNP: 0.000277355, HNO3: 0.0, H2SO4: 0.0, H2O: 0.994976, NOX: 0.0, NAOH: 0.00454898}, provenance: calculated, source: 'cheme process propagate: separator W102 from S19 S25', fingerprint: 5da2c26b1cd7b1f3}
+  - id: S28
+    title: "Washed crude to the chlorobenzene column"
+    from: W103.org
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 341.24, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 180, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4406.16, provenance: calculated, source: 'cheme process propagate: separator W103 from S22 S26', fingerprint: 63d320694b42a46d}
+        composition: {basis: mole_fraction, values: {CB: 0.0858019, PCN: 0.545858, OCN: 0.33379, MCN: 0.00850618, DNCB: 0.0014449, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0245986, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W103 from S22 S26', fingerprint: 63d320694b42a46d}
+  - id: S29
+    title: "Overhead condensate (two liquids)"
+    from: C101.top
+    to: V103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed on cooling water, the vapour at 315 K"}
+        pressure: {value: 12, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 297.545, provenance: calculated, source: 'cheme process propagate: separator C101 from S28', fingerprint: c04a526dfd530248}
+        composition: {basis: mole_fraction, values: {CB: 0.773724, PCN: 0.00246609, OCN: 0.001508, MCN: 3.84293e-05, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.222264, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S28', fingerprint: c04a526dfd530248}
+  - id: S30
+    title: "Mixed isomers, free of chlorobenzene"
+    from: C101.bot
+    to: M201.fresh
+    template: process
+    state:
+      design:
+        temperature: {value: 443.22, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped; boiling at 15 kPa(a) in the column"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4108.62, provenance: calculated, source: 'cheme process propagate: separator C101 from S28', fingerprint: c04a526dfd530248}
+        composition: {basis: mole_fraction, values: {CB: 0.000192959, PCN: 0.613481, OCN: 0.375141, MCN: 0.00955996, DNCB: 0.00162471, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S28', fingerprint: c04a526dfd530248}
+  - id: S31
+    title: "Recycle chlorobenzene"
+    from: V103.org
+    to: M102.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 500, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 284.546, provenance: calculated, source: 'cheme process propagate: recycle V103 from S29 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+        composition: {basis: mole_fraction, values: {CB: 0.994841, PCN: 0.00317096, OCN: 0.00193905, MCN: 4.94136e-05, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V103 from S29 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+  - id: S32
+    title: "Column water"
+    from: V103.aq
+    to: M301.col
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 250, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12.989, provenance: calculated, source: 'cheme process propagate: separator V103 from S29', fingerprint: 7e830568ee67e018}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0, OCN: 0.0, MCN: 0.0, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 1.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S29', fingerprint: 7e830568ee67e018}
+  - id: S33
+    title: "Acidic effluent"
+    from: M301.out
+    to: WWA.in
+    template: process
+    state:
+      design:
+        temperature: {value: 340.23, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1600.21, provenance: calculated, source: 'cheme process propagate: mixer M301 from S20 S32', fingerprint: 50a2283b9023c070}
+        composition: {basis: mole_fraction, values: {CB: 7.92037e-05, PCN: 6.93962e-05, OCN: 4.24356e-05, MCN: 1.08141e-06, DNCB: 0.0, CDNP: 0.0, HNO3: 0.00119777, H2SO4: 0.00203686, H2O: 0.996573, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S20 S32', fingerprint: 1039c7e10d180969}
+  - id: S34
+    title: "Para crystalliser feed, hot"
+    from: M201.out
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 441.01, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 280, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 5569.13, provenance: calculated, source: 'cheme process propagate: mixer M201 from S30 S41', fingerprint: 844a0f3bc8dc51f6}
+        composition: {basis: mole_fraction, values: {CB: 0.00014234, PCN: 0.648331, OCN: 0.309721, MCN: 0.0406062, DNCB: 0.0011985, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S30 S41', fingerprint: c7cd89616148050f}
+  - id: S35
+    title: "Para crystalliser feed"
+    from: E201.out
+    to: X201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-008: above its saturation temperature of about 327 K"}
+        pressure: {value: 250, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 5569.13, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S34', fingerprint: 48c0b29d95cfa764}
+        composition: {basis: mole_fraction, values: {CB: 0.00014234, PCN: 0.648331, OCN: 0.309721, MCN: 0.0406062, DNCB: 0.0011985, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S34', fingerprint: 48c0b29d95cfa764}
+  - id: S36
+    title: "4-Chloronitrobenzene, molten"
+    from: X201.prod
+    to: PCNP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-008: melt, 6 K above its melting point"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 2500.0, provenance: calculated, source: 'cheme process propagate: separator X201 from S35', fingerprint: 29898c222e8560a4}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.99, OCN: 0.00899977, MCN: 0.00100006, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S35', fingerprint: 29898c222e8560a4}
+  - id: S37
+    title: "Para mother liquor"
+    from: X201.ml
+    to: M202.par
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-008: about its ideal saturation temperature (scripts/balance.py), above the 287 K of the eutectic"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 3069.13, provenance: calculated, source: 'cheme process propagate: separator X201 from S35', fingerprint: 29898c222e8560a4}
+        composition: {basis: mole_fraction, values: {CB: 0.000258349, PCN: 0.369869, OCN: 0.554812, MCN: 0.0728856, DNCB: 0.00217529, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S35', fingerprint: 29898c222e8560a4}
+  - id: S38
+    title: "Isomer column feed"
+    from: M202.out
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 292.32, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 250, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 5252.66, provenance: calculated, source: 'cheme process propagate: mixer M202 from S37 S50', fingerprint: 90665276b6bbef17}
+        composition: {basis: mole_fraction, values: {CB: 0.00015158, PCN: 0.320471, OCN: 0.619994, MCN: 0.0427639, DNCB: 0.0166192, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S37 S50', fingerprint: 9d6082dd0e216531}
+  - id: S39
+    title: "Para- and meta-rich overhead"
+    from: C201.top
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 410.26, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 5, provenance: assumed, source: "D-008: ASSUMED top pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 1531.77, provenance: calculated, source: 'cheme process propagate: separator C201 from S38', fingerprint: 90e70eadfe65e340}
+        composition: {basis: mole_fraction, values: {CB: 0.000517279, PCN: 0.733193, OCN: 0.120354, MCN: 0.145935, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S38', fingerprint: 90e70eadfe65e340}
+  - id: S40
+    title: "Meta-rich cut"
+    from: C202.top
+    to: MCUT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 408.85, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 5, provenance: assumed, source: "D-008: ASSUMED top pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 71.2641, provenance: calculated, source: 'cheme process propagate: separator C202 from S39', fingerprint: f6ed37030124a6ae}
+        composition: {basis: mole_fraction, values: {CB: 0.011085, PCN: 0.464805, OCN: 0.00988832, MCN: 0.514222, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S39', fingerprint: f6ed37030124a6ae}
+  - id: S41
+    title: "Para-rich cut returned to the para crystalliser"
+    from: C202.bot
+    to: M201.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 434.81, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: pumped; boiling at 12 kPa(a) in the column"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 1460.51, provenance: calculated, source: 'cheme process propagate: recycle C202 from S39 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.74633, OCN: 0.125762, MCN: 0.127908, DNCB: 0.0, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S39 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+  - id: S42
+    title: "Ortho-rich bottoms"
+    from: C201.bot
+    to: SP201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 446.92, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: pumped; boiling at 15 kPa(a) in the column"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 3720.89, provenance: calculated, source: 'cheme process propagate: separator C201 from S38', fingerprint: 90e70eadfe65e340}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.1494, OCN: 0.827092, MCN: 0.0, DNCB: 0.0235078, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S38', fingerprint: 90e70eadfe65e340}
+  - id: S43
+    title: "Bleed to the dinitro still"
+    from: SP201.bleed
+    to: C203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 446.92, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 242.23, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S42', fingerprint: 67580b6a8e83b2db}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.1494, OCN: 0.827092, MCN: 0.0, DNCB: 0.0235078, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S42', fingerprint: a4a5eb1fffaf25d2}
+  - id: S44
+    title: "Ortho-rich bottoms past the still"
+    from: SP201.main
+    to: M203.main
+    template: process
+    state:
+      design:
+        temperature: {value: 446.92, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 3478.66, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S42 S43', fingerprint: 7b991f65a1bdfa6d}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.1494, OCN: 0.827092, MCN: 0.0, DNCB: 0.0235078, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S42', fingerprint: a4a5eb1fffaf25d2}
+  - id: S45
+    title: "Still distillate"
+    from: C203.top
+    to: M203.dist
+    template: process
+    state:
+      design:
+        temperature: {value: 414.14, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 5, provenance: assumed, source: "D-008: ASSUMED still pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 228.132, provenance: calculated, source: 'cheme process propagate: separator C203 from S43', fingerprint: d9de8ec5197a1584}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.154801, OCN: 0.844455, MCN: 0.0, DNCB: 0.00074398, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S43', fingerprint: d9de8ec5197a1584}
+  - id: S46
+    title: "Dinitro residue"
+    from: C203.bot
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-008, D-010: ASSUMED, kept below 150 C"}
+        pressure: {value: 110, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 14.098, provenance: calculated, source: 'cheme process propagate: separator C203 from S43', fingerprint: d9de8ec5197a1584}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.0510917, OCN: 0.511064, MCN: 0.0, DNCB: 0.437844, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S43', fingerprint: d9de8ec5197a1584}
+  - id: S47
+    title: "Ortho-rich cut, hot"
+    from: M203.out
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 444.9, provenance: assumed, source: "scripts/balance.py: calculated (D-009)"}
+        pressure: {value: 280, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 3706.79, provenance: calculated, source: 'cheme process propagate: mixer M203 from S44 S45', fingerprint: 33c6764444670b08}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.149734, OCN: 0.828167, MCN: 0.0, DNCB: 0.0220983, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M203 from S44 S45', fingerprint: 62d3cbc5cbf7581b}
+  - id: S48
+    title: "Ortho crystalliser feed"
+    from: E202.out
+    to: X202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: on cooling water, above its saturation temperature of about 298 K"}
+        pressure: {value: 250, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 3706.79, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S47', fingerprint: f65f47ac816a7cab}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.149734, OCN: 0.828167, MCN: 0.0, DNCB: 0.0220983, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S47', fingerprint: f65f47ac816a7cab}
+  - id: S49
+    title: "2-Chloronitrobenzene, molten"
+    from: X202.prod
+    to: OCNP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-008: melt, 12 K above its melting point"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 1523.27, provenance: calculated, source: 'cheme process propagate: separator X202 from S48', fingerprint: 917ed6adc1031cff}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.00700138, OCN: 0.99222, MCN: 0.0, DNCB: 0.000778762, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X202 from S48', fingerprint: 917ed6adc1031cff}
+  - id: S50
+    title: "Ortho mother liquor"
+    from: X202.ml
+    to: M202.ort
+    template: process
+    state:
+      design:
+        temperature: {value: 291.15, provenance: assumed, source: "D-008: about its ideal saturation temperature (scripts/balance.py), above the 287 K of the eutectic"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 2183.53, provenance: calculated, source: 'cheme process propagate: recycle X202 from S48 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+        composition: {basis: mole_fraction, values: {CB: 0.0, PCN: 0.25034, OCN: 0.712534, MCN: 0.0, DNCB: 0.0371254, CDNP: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X202 from S48 (tear, broyden)', fingerprint: e5f1d2ea7fb8e2a7}
+  - {id: Q1, title: "Mixed-acid cooler E-103", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 276.49, provenance: assumed, source: "scripts/balance.py: S4 cooled to S5"}}}}
+  - {id: Q2, title: "E-101: circulating acid to the effluent", kind: energy, from: E101H.heat, to: E101C.heat, state: {design: {duty: {value: 610.57, provenance: assumed, source: "scripts/balance.py: S7 heated to S8"}}}}
+  - {id: Q3, title: "MP steam to the acid evaporator V-102", kind: energy, from: MPS.v102, to: V102.stm, state: {design: {duty: {value: 1981.67, provenance: assumed, source: "scripts/balance.py: water and nitric acid evaporated from the acid, with the water's heat of desorption"}}}}
+  - {id: Q4, title: "Circulating-acid cooler E-102", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 1407.72, provenance: assumed, source: "scripts/balance.py: S15 cooled to S16"}}}}
+  - {id: Q5, title: "Evaporator condenser E-104", kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 1106.96, provenance: assumed, source: "scripts/balance.py: S12 condensed to S17"}}}}
+  - {id: Q6, title: "Crude cooler E-106", kind: energy, from: E106.cw, to: CW.e106, state: {design: {duty: {value: 53.79, provenance: assumed, source: "scripts/balance.py: S10 cooled to S18"}}}}
+  - {id: Q7, title: "LP steam to the wash water heater E-107", kind: energy, from: LPS.e107, to: E107.stm, state: {design: {duty: {value: 31.35, provenance: assumed, source: "scripts/balance.py: S21 heated to S22"}}}}
+  - {id: Q8, title: "MP steam to C-101's reboiler", kind: energy, from: MPS.c101, to: C101.stm, state: {design: {duty: {value: 238.93, provenance: assumed, source: "scripts/balance.py: the column's balance"}}}}
+  - {id: Q9, title: "C-101's condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 73.55, provenance: assumed, source: "scripts/balance.py: the top vapour at reflux 1, ASSUMED"}}}}
+  - {id: Q10, title: "Crystalliser feed cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 219.94, provenance: assumed, source: "scripts/balance.py: S34 cooled to S35"}}}}
+  - {id: Q11, title: "Chilled water of the para crystalliser", kind: energy, from: X201.chw, to: CHW.x201, state: {design: {duty: {value: 235.43, provenance: assumed, source: "scripts/balance.py: cooling and the fusion heat of twice the product, D-009"}}}}
+  - {id: Q12, title: "LP steam to melt the para crystals", kind: energy, from: LPS.x201, to: X201.stm, state: {design: {duty: {value: 193.44, provenance: assumed, source: "scripts/balance.py: the fusion heat of twice the product, D-009"}}}}
+  - {id: Q13, title: "MP steam to C-201's reboiler", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 2241.51, provenance: assumed, source: "scripts/balance.py: the column's balance"}}}}
+  - {id: Q14, title: "C-201's condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 1936.37, provenance: assumed, source: "scripts/balance.py: 1.3 times the minimum reflux (Underwood)"}}}}
+  - {id: Q15, title: "MP steam to C-202's reboiler", kind: energy, from: MPS.c202, to: C202.stm, state: {design: {duty: {value: 364.62, provenance: assumed, source: "scripts/balance.py: the column's balance"}}}}
+  - {id: Q16, title: "C-202's condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 350.17, provenance: assumed, source: "scripts/balance.py: 1.3 times the minimum reflux (Underwood)"}}}}
+  - {id: Q17, title: "MP steam to the dinitro still", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 31.53, provenance: assumed, source: "scripts/balance.py: the still's balance"}}}}
+  - {id: Q18, title: "Condenser of the dinitro still", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 34.68, provenance: assumed, source: "scripts/balance.py: reflux 0.5, ASSUMED"}}}}
+  - {id: Q19, title: "Crystalliser feed cooler E-202", kind: energy, from: E202.cw, to: CW.e202, state: {design: {duty: {value: 197.07, provenance: assumed, source: "scripts/balance.py: S47 cooled to S48"}}}}
+  - {id: Q20, title: "Chilled water of the ortho crystalliser", kind: energy, from: X202.chw, to: CHW.x202, state: {design: {duty: {value: 128.29, provenance: assumed, source: "scripts/balance.py: cooling and the fusion heat of twice the product, D-009"}}}}
+  - {id: Q21, title: "LP steam to melt the ortho crystals", kind: energy, from: LPS.x202, to: X202.stm, state: {design: {duty: {value: 112.04, provenance: assumed, source: "scripts/balance.py: the fusion heat of twice the product, D-009"}}}}
+  - {id: P1, title: "Acid circulation pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 4.01, provenance: assumed, source: "scripts/balance.py: S13 to 550 kPa(a) at an efficiency of 0.70, ASSUMED"}}}}
+  - {id: P2, title: "Vacuum pump of the acid evaporator", kind: energy, from: POWER.vac, to: E104.pw, state: {design: {duty: {value: 30.0, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+  - {id: P3, title: "Wash, column and melt pumps, column vacuum", kind: energy, from: POWER.iso, to: X201.pw, state: {design: {duty: {value: 60.0, provenance: assumed, source: "scripts/balance.py: ASSUMED lump"}}}}
+layout: {bfd: {}, pfd: {}}
