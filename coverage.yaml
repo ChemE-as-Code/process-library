@@ -9,6 +9,13 @@
 # planned entry tier: 0 stoichiometric, 1 sourced conceptual data, 2 flowsheet.
 # `next: true` marks the next batch: the working plan accepted on 2026-10-25 (process-library#47).
 # It is a plan, not a commitment; a change to it is a change to this file.
+#
+# `rank` is OPTIONAL (ADR 0073). A new entry does not get one: it is not ranked yet, and it goes
+# in the unranked block at the end, in `id` order. Ranks are unique and ascend in file order, need
+# not be contiguous, and no entry is ever renumbered. Ranking one is a deliberate, reviewed change
+# on the criteria of docs/coverage.md. Two branches that each add an entry are merged by keeping
+# both entries verbatim: there is no number to choose. After any change here run
+# `python scripts/coverage_report.py` to regenerate the table in docs/coverage.md.
 schema: cheme-as-code/coverage/v1
 summary_top: 50
 
@@ -538,7 +545,7 @@ entries:
     feeds: [bio-ethylene, carbon-capture]
     open_sources: []
     tier: 1
-    covered_by: [{process: bioethanol-1, tier: 2, note: "corn dry grind on the USDA-ARS/NREL dry-mill basis (NREL/TP-580-28893): enzymatic liquefaction and saccharification, continuous cascade yeast fermentation, beer column and rectifier to 91 wt%, molecular sieves to 99.5 wt%, stillage to DDGS by decanter, evaporator and natural-gas dryer; four recycles at tears, zero liquid discharge, 633 dry t/d of corn, 71 300 t/a; DDGS co-product (mass allocation), biogenic and fossil CO2 apart; variant corn-dry-mill; concept, unreviewed"}, {process: bioethanol-sugarcane-1, tier: 2, note: "autonomous sugarcane distillery on open Brazilian plant data: milling with imbibition, liming and clarification, juice evaporation, fed-batch yeast fermentation with cell recycle and acid treatment, beer column and rectifier to 93 wt%, molecular sieves to 99.6 wt%; all bagasse burnt for steam and power, surplus electricity a co-product (energy allocation); 500 t/h of cane, 132 400 t/a; the cane itself is a gap; molasses, annexed mills and lignocellulosic ethanol not covered; variant sugarcane; concept, unreviewed"}]
+    covered_by: [{process: bioethanol-1, tier: 2, note: "corn dry grind on the USDA-ARS/NREL dry-mill basis (NREL/TP-580-28893): enzymatic liquefaction and saccharification, continuous cascade yeast fermentation, beer column and rectifier to 91 wt%, molecular sieves to 99.5 wt%, stillage to DDGS by decanter, evaporator and natural-gas dryer; four recycles at tears, zero liquid discharge, 633 dry t/d of corn, 71 300 t/a; DDGS co-product (mass allocation), biogenic and fossil CO2 apart; variant corn-dry-mill; concept, unreviewed"}, {process: bioethanol-sugarcane-1, tier: 2, note: "autonomous sugarcane distillery on open Brazilian plant data: milling with imbibition, liming and clarification, juice evaporation, fed-batch yeast fermentation with cell recycle and acid treatment, beer column and rectifier to 93 wt%, molecular sieves to 99.6 wt%; all bagasse burnt for steam and power, surplus electricity a co-product (energy allocation); 500 t/h of cane, 132 400 t/a; the cane itself is a gap; molasses, annexed mills and lignocellulosic ethanol not covered; variant sugarcane; concept, unreviewed"}, {process: cellulosic-ethanol-1, tier: 2, note: "corn stover on the NREL dilute-acid basis (NREL/TP-5100-47764): pretreatment at 158 C, ammonia conditioning, enzymatic hydrolysis with cellulase made on site, C5/C6 co-fermentation with recombinant Zymomonas mobilis, beer column, rectifier and molecular sieves to 99.5 wt%, lignin residue and digester biogas burnt for the plant's steam and power with a surplus exported; three recycles at tears, 2205 dry US ton/d of stover, 185 000 t/a, 79.8 gal per dry US ton; electricity co-product (energy allocation), all CO2 biogenic; variant lignocellulosic; concept, unreviewed, open difference on the boiler's power balance"}]
     note: "Separation of ethanol and water is named in #13."
   - rank: 33
     id: adipic-acid
@@ -2684,7 +2691,7 @@ entries:
     covered_by:
       - {process: triethylaluminium-1, tier: 2, note: "about 1.8 kt/a TEA in a paraffin carrier: aluminium powder slurry hydrided with hydrogen at 132 C and 10 MPa, flash, ethylation with ethylene at about 85 C, flash, recycle of 71 percent of the solution to the hydrider; the article's example slurry sized, two tears and five design specifications on core's balance; not simulated in DWSIM (no vetted alkyl property data); aluminium and alkyl chloride, aluminoxane and other alkyls not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (188,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). These three were written at 187 to 189 and moved to 188
       to 190 when penicillin-g took 187 on main while this branch was open; they renumber again
       if another branch merges first. Candidate issue #1432. No open world production
@@ -2701,7 +2708,7 @@ entries:
     covered_by:
       - {process: l-lysine-1, tier: 2, note: "50 kt/a lysine as a 55 wt% feed-grade sulfate granulate: fed-batch Corynebacterium glutamicum on glucose syrup at 120 g/L (a laboratory strain result, taken as the design basis), acidification, evaporation and spray granulation; two reactions on stated yields, six design specifications; not simulated in DWSIM (fermentation); lysine hydrochloride route not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (189,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Candidate issue #1442. No open world production
       figure was read, so the band stays n/a.
   - rank: 190
@@ -2716,7 +2723,7 @@ entries:
     covered_by:
       - {process: activated-alumina-1, tier: 2, note: "20 kt/a activated alumina balls: flash dehydration of Bayer hydroxide, grinding, pan agglomeration, cure, drying and reactivation at 725 K to 6 wt% loss on ignition; conversions and duties assumed; not simulated in DWSIM (solids route); gel, Ziegler boehmite and crust granule routes not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (190,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Candidate issue #1433. No open world production
       figure was read, so the band stays n/a.
   - rank: 191
@@ -2732,7 +2739,7 @@ entries:
     covered_by:
       - {process: ethyl-acetate-1, tier: 2, note: "Fischer esterification of acetic acid with ethanol in a Type II reactive-distillation column with a decanter, a finishing column and a water stripper; 100 kt/a. The finishing column, the conversion reactor, the product cooler and the stripper are simulated in DWSIM (NRTL with an ideal vapour as the NRTL-HOC substitute, so acetic acid vapour-phase dimerisation is NOT captured and the column duties and stage counts are affected by an unquantified amount); the reactive column and decanter are EXCLUDED from the simulation (DWSIM has no reactive column and no LLE flash) and are a specified split from the published net recoveries, computed by scripts/balance.py. The reactive column's duties are ASSUMED, scaled from the published design, and are 90.5 % of the plant's steam, so the 1.35 kWh/kg steam intensity is mostly an assumption. The modelled product is 99.93 wt% ester but carries about 340 ppm acetic acid against the below 100 ppm of the cited source: an open gap (D-012), not a design that meets the specification. Tishchenko and ethanol dehydrogenation are not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (191,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). The rank moved twice while this branch was open: it was
       188, then 191 once the eight concept entries of #1869 took 188 to 190 on main. A branch cannot
       reserve a rank and leave a gap, so whichever process branch merges next renumbers again.
@@ -2749,7 +2756,7 @@ entries:
     covered_by:
       - {process: cyclohexane-1, tier: 2, note: "gas-phase hydrogenation of benzene (hda-1, 99.9 mol%) with PSA hydrogen (hydrogen-1) over supported nickel in a multitubular reactor cooled by boiling water (443-503 K, 2800 kPa(a); LVOC BREF, US EPA EPA-454/R-98-011, US 4,108,912 A), 600 kPa(a) steam exported, hydrogen recycle with a 4 % purge, flash stabilisation standing for the stabiliser column; two tears, solved in DWSIM; 100 kt/a; per-pass conversion, hydrogen ratio, purge and catalyst use ASSUMED; feeds isopropanol-1's entrainer make-up; the liquid-phase (IFP) variant and recovery from petroleum fractions not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (192,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). If another process branch merges first and takes 192,
       this entry renumbers to the next free rank. Candidate issue #1739. No open world production
       figure was read, so the band stays n/a.
@@ -2766,7 +2773,7 @@ entries:
     covered_by:
       - {process: diammonium-phosphate-1, tier: 2, note: "tank pre-neutraliser (NH4/P 1.45, 20 wt% water) and rotary ammoniator-granulator (1.92) with a 5:1 recycle, gas-fired rotary dryer, screens, crusher, rotary cooler, acid and water scrubbers returning all liquor (no effluent); balance script with closed mass, component and element balances; the wet acid's sulfate and fluorosilicate stay in the product (20.3 % N, 50.3 % P2O5 with phosphoric-acid-1's Fe- and Al-free acid, above the 18-46-0 minimum); stack at AP-42 8.5.3 controlled factors; liquid ammonia feed; dryer fuel 0.39 GJ/t (LHV) with DAP's solidification heat credited, inside a TVA patent's 0.35 to 0.47; consumes phosphoric-acid-1 and ammonia-1; 400 kt/a; MAP and the pipe reactor are variants not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (193,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); renumber when another branch takes the rank first.
       Issue #1641. US EPA AP-42 8.5.3 gives US ammonium phosphate production of 7.7 Mt in 1992,
       but no open world DAP figure was read, so the band stays n/a.
@@ -2783,7 +2790,7 @@ entries:
     covered_by:
       - {process: ferric-chloride-1, tier: 2, note: "Steel scrap digested in about 20 wt% hydrochloric acid, the iron(II) chloride liquor chlorinated in an adiabatic packed column with product recycle and a 20 kPa(a) flash (US 5,547,637 A, Atochem); 50 kt/a of 40 wt% solution. Flows calculated by core's propagate (two recycles, two design specifications); duties from scripts/balance.py on infinite-dilution heats of reaction and an ASSUMED heat-capacity rule, so the steam and cooling duties rest on assumptions (the water removed by the flash and the digester vent within 5 % of the patent example). Scrap counted as iron. The pickle-liquor route, the oxygen route and by-product FeCl3 of the chloride TiO2 process are not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (194,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); the next process branch to merge renumbers. Candidate
       issue #1762. Feeds the phosphorus precipitation of utility-wwtp and the direct-chlorination
       catalyst of vcm-1. The US EPA's 2022 supply-chain profile gives 322 million kg made in the
@@ -2801,7 +2808,7 @@ entries:
     covered_by:
       - {process: fumaric-acid-1, tier: 2, note: "10 kt/a technical (resin) grade fumaric acid from molten maleic anhydride (maleic-anhydride-1, outside the boundary): hydrolysis to 40 wt% maleic acid, thiourea-catalysed isomerisation (97 % ASSUMED), cooling crystallisation at 308 K on the pure-water solubility, centrifuge with a water wash, steam-heated dryer; mother liquor with the catalyst once through to biological wastewater treatment. Flows, the reactor and crystallizer duties calculated by core's propagate; the dryer duties (80 % of the steam) and the power ASSUMED. Fermentation and the wash-water variant are DESIGN.md variants only; food grade not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (195,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); renumbers at merge if another branch takes 195 first.
       Candidate issue #1627.
   - rank: 196
@@ -2819,7 +2826,7 @@ entries:
     covered_by:
       - {process: oleum-1, tier: 2, note: "oleum-tower variant: an oleum tower upstream of sulfuric-acid-1's intermediate absorber takes 21.7 % of the SO3 of its contact gas (S13, taken as stated) into 32 wt% oleum at 323 K, trimmed with 98.5 wt% acid; an MP-steam evaporator strips 32 to 20 wt% oleum to liquid SO3, condensed against a tempered loop; mass, element and energy balances by scripts/balance.py on NBS thermochemistry and an SO3 desorption enthalpy from a producer's oleum data; 100 kt/a oleum and 20 kt/a SO3; allocation by SO3 content with a stated deviation; supplies caprolactam-1 (oleum) and hydrogen-fluoride-1 (SO3); electronic-grade acid not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (196,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); if another process branch merges first, this rank is
       renumbered. A new entry rather than a variant of sulfuric-acid (rank 9), because oleum is its
       own registry chemical. Candidate issue #1686. No open world production figure was read, so
@@ -2837,7 +2844,7 @@ entries:
     covered_by:
       - {process: n-methyl-2-pyrrolidone-1, tier: 2, note: "gamma-Butyrolactone and anhydrous monomethylamine (1:1.2) in three adiabatic liquid-phase stages without catalyst at about 50 bar (US 6,248,902 B1), MMA recycled from a 6 bar column, vacuum dewatering and NMP distillation; 30 kt/a. Balanced by scripts/balance.py on an ideal-solution model (no open interaction parameters for these pairs, so not simulated in DWSIM); selectivity an ASSUMED reading of the patent's effluent analysis, by-products lumped as the hydroxyamide; the C-202 and C-203 refluxes are ASSUMED and carry all of the 0.38 kWh/kg steam. Open formation enthalpies make the reaction exothermic (about -83 kJ/mol); with an ASSUMED stage II conversion of 0.55 the stages stay inside the patent's temperature ranges and below the bubble point, and the split of the heat between the two steps is the open item. GBL has no library producer (stoichiometric estimate from 1,4-butanediol in the LCA). Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (197,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Candidate issue #1674. Feeds the solvent make-up of acetylene-1 and butadiene-1. No open
       world production figure was read, so the band stays n/a.
@@ -2854,7 +2861,7 @@ entries:
     covered_by:
       - {process: hydrated-lime-1, tier: 2, note: "dry hydrated lime by atmospheric hydration of lime-1's quicklime (93.6 wt% CaO), 10 t/h: mill, premixer, paddle hydrator and finishing chamber at about 100 C, the water (2.08 times stoichiometric per t of CaO, BREF about twice) from the hydrator's energy balance with the NASA Glenn data, a fabric filter on the vent returning the dust (5 mg/Nm3, BAT-AEL below 10), an air classifier rejecting 3.9 % of carbonate-rich grit to landfill; 96.9 wt% Ca(OH)2; electricity 19.5 kWh/t from BREF midpoints (ASSUMED); milk of lime, lime putty and dolomitic pressure hydrate not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (198,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). A separate entry and not a second covered_by of lime,
       because lime's chemical is calcium-oxide and the catalog build checks that a covering process
       makes the entry's chemical. If another process branch merges first and takes 198, whichever
@@ -2873,7 +2880,7 @@ entries:
     covered_by:
       - {process: oxalic-acid-1, tier: 2, note: "Mitsubishi Edogawa route: ethylene glycol oxidised by nitric acid (4 mol per mol) in a circulating sulfuric / nitric acid liquor at 353 K and 4.9 bar(a) under oxygen (US 3,678,107 A Example 4, 91.1 % yield; US 3,691,232 A), NO re-oxidised in the reactor and an off-gas absorber (ASSUMED 95 and 96 %), cooling crystallisation of the dihydrate at the mother liquor of Example 7, centrifuge and cake wash, warm-air dryer, vacuum concentrator for the surplus water (ASSUMED: the patents describe no water removal), 1 % purge; four design specifications and one tear solved by core; N2O 6.7 kg per t of anhydrous acid, bounded by Example 4's nitric acid closure (all the nitric acid recovered), unabated, 1.37 kg CO2-eq per kg gate to gate (15.9 to 19.3 at the analogue N2O of Japan's glyoxylic acid factor); glycol from ethylene-glycol-1, nitric acid from nitric-acid-1, sulfuric acid from sulfuric-acid-1, oxygen from asu-1; 10 kt/a; feeds oxalyl-chloride-1 and tris-1; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (199,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next renumbers if it
       collides. Issue #1618. No open world production figure was read, so the band stays n/a.
   - rank: 200
@@ -2889,7 +2896,7 @@ entries:
     covered_by:
       - {process: propylene-glycol-methyl-ether-1, tier: 2, note: "Propylene oxide and methanol (6.1 mol/mol) over dissolved sodium methoxide in a feed-cooled reactor, methanol column with recycle, vacuum columns for PGME, an isomer cut and DPGME (co-product); 90 kt/a PGME. Capacity and product split from the Port of Rotterdam node P3 (Tan et al. 2024, 4TU.ResearchData, CC BY 4.0), reactor and column conditions from the TU Delft pre-design FVO 3206 (1998); the columns are component splits and the duties come from scripts/balance.py (modified UNIFAC bubble points), not simulated in DWSIM; the vacuum pressures are ASSUMED. Steam 5.01 GJ/t against the node's 6.11. Heterogeneous and acid catalysts not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (200,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next renumbers. Issue
       #1888 (tracker #1887). No open world production figure was read, so the band stays n/a.
   - rank: 201
@@ -2905,7 +2912,7 @@ entries:
     covered_by:
       - {process: butane-isomerisation-1, tier: 2, note: "n-butane isomerisation over chlorided platinum-alumina at 150 to 160 C and about 31 bar(a) with once-through hydrogen and tetrachloroethylene as chloride promoter, a deisobutaniser ahead of the reactors (isobutane overhead, n-butane side draw, C5 drag), stabiliser and caustic scrubber on the net gas, unconverted n-butane recycled; 60 % per pass (ASSUMED, 84 % of the way to equilibrium), 549 kt/a of 99.91 wt% isobutane on node P11 of the TU Delft Port of Rotterdam dataset (feed, hydrogen, product); one tear, two design specifications; duties from a Peng-Robinson shortcut script, the deisobutaniser's steam within 0.5 % of the node's; field butane from the shared background (no Atlas producer of n-butane), hydrogen not linked; plain fractionation of field butanes and zeolitic isomerisation not covered; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (201,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges first takes the next
       free rank and the others renumber. Issue #1889, Port of Rotterdam tracker #1887. No open
       world production figure was read, so the band stays n/a.
@@ -2922,7 +2929,7 @@ entries:
     covered_by:
       - {process: carbon-black-1, tier: 2, note: "83.8 kt/a rubber-grade furnace black on the feeds and yield of Rotterdam node CB1 (Tan et al. 2024): 2.29 wt% S aromatic oil from fcc-1 bottoms and natural gas, air preheated to 650 C, water quench, bag filter, wet pelletising, tail-gas fired dryer and a tail-gas boiler exporting MP steam (allocated by exergy). Reactor products by element balances on the BREF LVIC-S tail-gas ranges with ASSUMED ratios; SO2 51.7 kg/t, above the BAT level for the oil's sulfur; NOx and dust estimated from BREF Table 4.9. Thermal, lamp and acetylene blacks not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (202,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Candidate issue #1111. No open world production figure
       was read, so the band stays n/a.
   - rank: 203
@@ -2938,7 +2945,7 @@ entries:
     covered_by:
       - {process: chlorinated-residue-incineration-1, tier: 2, note: "3.2 t/h of EDC/VCM light and heavy ends (node CL8 of the Port of Rotterdam dataset, Tan et al. 2024) burnt on air at 1473 K, a waste-heat boiler raising MP steam, a quench, a cooled HCl absorber to 30 wt% acid (96.3 % of the chlorine) and a caustic scrubber; balance solved by core, furnace, equilibrium, boiler and absorber from a script; emissions at the LVOC BREF medians, PCDD/F by the UNEP toolkit factor; acid and steam allocated by exergy; the node's external tar and dilute-acid import left out; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (203,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1486, Port of Rotterdam tracker #1887. No open
       figure of the residues incinerated was read, so the band stays n/a. The residues come from
       EDC/VCM plants (vcm); the entry supplies none of them, so feeds is empty.
@@ -2955,7 +2962,7 @@ entries:
     covered_by:
       - {process: dimethyl-ether-1, tier: 2, note: "Gas-phase dehydration of methanol (from methanol-1) over gamma-alumina in an adiabatic fixed bed at about 10 bar(a), 80 % conversion per pass (ASSUMED, below the equilibrium checked by scripts/equilibrium.py), DME column at about 9 bar(a) and methanol column near atmospheric pressure, methanol recycled; 50 kt/a. Simulated in DWSIM (NRTL, DWSIM's own parameters). No side reactions, no vent; heat recovery limited to one feed / effluent exchanger, so the steam use sits between the Rotterdam permit's figure and the TU Delft Port of Rotterdam model's node M4 (DESIGN.md D-010). Direct synthesis from synthesis gas not covered. Concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (204,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Candidate issue #951; cross-checked against the Port of
       Rotterdam dataset (#1887). No open world production figure was read, so the band stays n/a.
   - rank: 205
@@ -2971,7 +2978,7 @@ entries:
     covered_by:
       - {process: acetone-ipa-1, tier: 2, note: "gas-phase dehydrogenation of dry isopropanol (isopropanol-1) in catalyst tubes of a natural-gas fired heater (the library's choice; stack 603 K), 598 to 623 K (Tohaneanu et al. 2014) and 260 to 235 kPa(a), 90 % per pass (Tohaneanu et al. 2014) and 99.4 % to acetone (US 4 472 593 at 70 wt% conversion, ASSUMED at 90 %); effluent condensed and chilled, flash drum and chilled-water scrubber, hydrogen co-product (98.5 mol%) not compressed; acetone column and azeotrope recycle column; 50 kt/a, cross-checked against node P8 of the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0); three design specifications and two tears solved by core, duties from scripts/balance.py (modified UNIFAC, pinch-based reflux), column splits ASSUMED; energy allocation to the hydrogen; the cumene route is cumene-phenol (acetone-1); concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (205,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next renumbers. Issue
       #1908. The acetone of the cumene route is covered under cumene-phenol (rank 38). No open
       world production figure was read, so the band stays n/a.
@@ -2988,7 +2995,7 @@ entries:
     covered_by:
       - {process: isobutene-tba-1, tier: 2, note: "liquid-phase dehydration of dry tert-butanol (tert-butanol-1's product) over an acidic ion-exchange resin at 120 C and 19.5 bar(a), 26.8 % conversion per pass from one patent example (US 7,235,704 B2), isobutene column, decanter, water stripper, C8 purge column and tert-butanol recovery column with the wet tert-butanol recycled; 100 kt/a of 99.997 wt% isobutene; core balance with design specification and two tears, column duties from scripts/balance.py on UNIFAC Dortmund with ASSUMED refluxes, no heat integration; cross-checked against the Rotterdam dataset of Tan et al. 2024 (node M6, MTBE and isobutene together); concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (206,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). The second isobutene route after rank 79 (MTBE
       cracking, isobutene-1). Candidate issue #1909, tracker #1887. No open world production
       figure was read, so the band stays n/a.
@@ -3005,7 +3012,7 @@ entries:
     covered_by:
       - {process: pygas-hydrotreating-1, tier: 2, note: "two-stage hydrotreating of 100 t/h raw steam-cracker pygas (LVOC BREF 4.2.2.1; US 4,098,683 A): two-column C9+ predistillation, Pd first stage for dienes and styrene, NiMo/CoMo vapour-phase second stage for olefins and thiophene, depentaniser; feed composition (218 ppm S, lumped as thiophene) and hydrogen ratio from the Rotterdam cluster dataset (Tan et al. 2024, the aromatics complex node A1, CC BY 4.0), lump identities ASSUMED; splits and conversions specified, energy from a scripted balance (ideal thermodynamics, recycles inside the duties); 62.3 t/h heart cut at 79 wt% aromatics, 474 kWh/t against the BREF's 418 to 462 (no heat integration); the pygas feed is an LCA gap until a naphtha cracker is in the library; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (207,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Library issue #1906 (first half; toluene
       disproportionation is the second); Rotterdam tracker #1887. An intermediate between the
       naphtha cracker and the btx entry's pygas variant, which it does not cover. No open world
@@ -3023,7 +3030,7 @@ entries:
     covered_by:
       - {process: isobutylbenzene-1, tier: 2, note: "side-chain alkylation of toluene with propylene over sodium on potassium carbonate (US 4,952,546 A, US 3,291,847 A): liquid-phase slurry reactor at 150 C and 50 bar, light-ends, toluene and isomer columns, 5 kt/a; toluene (btx-1) and propylene feeds; DWSIM Peng-Robinson with one tear stream; catalyst a gap; concept, unreviewed"}
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (208,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). The rank moved three times while this branch was open:
       188, then 191 once the eight concept entries of #1869 took 188 to 190 on main, then 192 once
       ethyl-acetate-1 took 191, then 208 once entries 192 to 207 merged on main. A branch cannot reserve a rank and leave a gap.
@@ -3041,7 +3048,7 @@ entries:
     tier: 2
     covered_by: [{process: bromomethane-1, tier: 2, note: "methanol and 48 wt-% hydrobromic acid in a continuous reactive still (about 45 wt-% HBr, 121 C, water reflux; EP 0 446 537 A1), partial condensation, steam stripping of the dissolved bromomethane, sulfuric acid drying and dimethyl ether absorption, compression and condensation to a liquid; 0.5 t/h (4 kt/a) ASSUMED; balance script (scripts/balance.py) with only the compressor and product condenser simulated in DWSIM (aqueous acids are electrolytes the route refuses); methanol from methanol-1, acid from hydrogen-bromide-1; the vent, storage and fugitive emissions of the ozone-depleting product are not estimated; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (209,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). The rank moved three times while this branch was open:
       188, then 191 once the eight concept entries of #1869 took 188 to 190 on main, then 193
       behind ethyl-acetate-1 (191) and isobutylbenzene-1 (192), then 209 behind entries 192 to 207
@@ -3062,7 +3069,7 @@ entries:
     tier: 2
     covered_by: [{process: sodium-methoxide-1, tier: 2, note: "30 wt% solution in methanol from 50 wt% caustic soda and methanol by reactive distillation (reaction column without reflux, water stripped overhead by methanol vapour) with a methanol/water rectifier recycling the dry methanol (US 6,759,560 B2 Example 1); 50 kt/a of solution; the methanol loop and the rectifier simulated in DWSIM (NRTL, rigorous 30-stage column), the salt-bearing reaction column a specified split in a balance script; steam 6.2 kWh/kg without heat integration; preliminary LCI linking chlor-alkali-1 and methanol-1; the metallic-sodium route and the powder are not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (210,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). The rank moved while this branch was open: 188, then
       194 behind the eight concept entries of #1869 (188 to 190), ethyl-acetate-1 (191),
       isobutylbenzene-1 (192) and bromomethane-1 (193), then 210 behind entries 192 to 207 merged
@@ -3080,7 +3087,7 @@ entries:
     tier: 2
     covered_by: [{process: lubricants-1, tier: 2, note: "ISO VG 46 anti-wear hydraulic oil by batch blending of API Group II medium and heavy neutral base oils (lube-base-oils-1) with 1.06 wt% of additives at 60 C, 2 um filtration, bulk product; 25 kt/a ASSUMED; the zinc dithiophosphate and the defoamer (0.46 % of the product mass) are LCI gaps; engine oils, synthetic oils, greases, solid lubricants and packaging not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (211,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1071. No open production figure was sourced, so the
       band stays n/a.
   - rank: 212
@@ -3095,7 +3102,7 @@ entries:
     tier: 2
     covered_by: [{process: phosphorus-pentoxide-1, tier: 2, note: "liquid white phosphorus burnt in air dried to a dew point of -40 C (2 % O2 in the burnt gas, US 4,219,533 A Example), water-cooled chamber and gas cooler, 91 % of the phosphorus condensed as powder, the rest scrubbed to 85 wt% phosphoric acid as a co-product; 5 kt/a ASSUMED; balance script (scripts/balance.py), not simulated; reaction heat to cooling water, steam raising only as a variant; allocation by P2O5 content; the phosphorus furnace, thermal phosphoric acid and polyphosphoric acid are outside; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (212,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1454. No open world production figure was read,
       so the band stays n/a; the greenhouse gas relevance is not judged, because it rests on the
       white phosphorus, whose furnace has no detailed model in the library.
@@ -3111,7 +3118,7 @@ entries:
     tier: 2
     covered_by: [{process: chlorine-dioxide-1, tier: 2, note: "sodium chlorate reduced with methanol in about 9 N sulfuric acid in a vacuum generator-evaporator-crystalliser (BREF pulp and paper 2015 Table 3.2, US 4,081,520 A, US 4,473,540 A, US 4,770,868 A), sodium sesquisulfate filtered off, absorption in chilled water to 10 g/kg, 10 t/d ClO2 for kraft-pulp-1; balance script, no simulator run; chlorate, methanol and acid from library producers; salt metathesis, hydrogen peroxide and sulfur dioxide routes, chlorite-based units and sodium chlorite not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (213,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1567. Made at the point of use and not traded, so no
       open production figure was looked for beyond the sources of the entry; the band stays n/a.
   - rank: 214
@@ -3130,7 +3137,7 @@ entries:
     tier: 2
     covered_by: [{process: chloroacetic-acid-1, tier: 2, note: "chlorination-hydrogenation variant: acetic acid chlorinated at 392 K and 130 kPa(a) to 68 wt% monochloroacetic acid with about 4 mol% acid chlorides made from acetic anhydride (US 10,494,325 B2, US 10,538,474 B2), catalyst column and hydrolysis, hydrodechlorination of the dichloroacetic acid on 1 wt% Pd on carbon at 418 K (US 9,505,693 B2), two vacuum columns, dilution to the 75 wt% solution, 32 wt% hydrochloric acid as co-product; seven design specifications, two tears; 30 kt/a of 100 % acid; acetic acid, acetic anhydride, chlorine and hydrogen linked to library producers; column splits, over-hydrogenation and heavies ASSUMED, steam a lower bound; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (214,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). A branch cannot reserve a rank and leave a gap. Issue
       #911. The market mix of the two chlorination variants and the end of the trichloroethylene
       route are not sourced; the flags say which variants a mix would need. No open world
@@ -3147,7 +3154,7 @@ entries:
     tier: 2
     covered_by: [{process: dmapa-1, tier: 2, note: "dimethylamine and acrylonitrile without a catalyst at 338 K to 3-dimethylaminopropionitrile (1.2 mol/mol, the excess stripped at 50 kPa(a), absorbed in the aminonitrile and recycled), hydrogenation over Raney nickel with aqueous caustic soda at 353 K and 2.5 MPa, evaporator, caustic decanter and side-draw column (US 9,079,823 B2); 1.3 t/h (10.4 kt/a); balance script, the addition reactor and the dimethylamine column cross-checked in DWSIM; preliminary LCI linking acrylonitrile-1, methylamines-1, hydrogen-1 and chlor-alkali-1, the Raney nickel make-up a gap; 1,3-diaminopropane and other analogues not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (215,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1439. No open world production figure was read:
       the US production band of the EPA's chemical data reporting (70 to 85 million lb in 2022 and
       2023, by PubChem) is one country's figure, so the band stays n/a.
@@ -3163,7 +3170,7 @@ entries:
     tier: 2
     covered_by: [{process: isophthalic-acid-1, tier: 2, note: "m-xylene air oxidation in acetic acid with Co/Mn/Br at 473 K and 2000 kPa(a), vacuum crystallisation with a saturated mother liquor (80 % recycled), residue still, azeotropic dehydration, catalytic off-gas oxidation with an expander, hydropurification over Pd/C in water at 495 K; 50 kt/a, conversions tuned to CN 109251139 A's figures for an existing plant (690 kg m-xylene and 55 kg acetic acid per t); preliminary LCI linking acetic-acid-1, hydrogen-bromide-1, hydrogen-1 and chlor-alkali-1, m-xylene a reported gap; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (216,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #733. Closes the isophthalic acid feed of pet-1.
       No open world production figure was read, so the band stays n/a. Its largest input, m-xylene,
       has no library producer: btx-1 sells mixed xylenes and p-xylene-1 isomerises its m-xylene.
@@ -3179,7 +3186,7 @@ entries:
     tier: 2
     covered_by: [{process: mdea-1, tier: 2, note: "methylamine and ethylene oxide at 1.7 mol/mol without water or catalyst in a cooled stirred reactor (358 K, 1013 kPa(a)) and a desorber (RU 2 380 354 C1 Example 8), methylamine and N-methylethanolamine recycled, vacuum distillation; 10 kt/a; rate constants fitted to that one run, balance solved by core, duties by script, no process simulator; 0.72 kWh steam per kg; preliminary LCI linking methylamines-1 and ethylene-oxide-1; the other alkanolamines are not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (217,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1449. Replaces the Tier 0 activity
       n-methyldiethanolamine-from-methylamine-ethylene-oxide as the supplier of
       natural-gas-processing-1's solvent make-up. No open production figure was read, so the band
@@ -3196,7 +3203,7 @@ entries:
     tier: 2
     covered_by: [{process: phosphorus-pentasulfide-1, tier: 2, note: "molten white phosphorus and sulfur in a boiling product heel at 520 C and atmospheric pressure, the product distilled by the reaction heat and condensed on hot nitrogen (US 5,198,202 A), chill roll, flake cooler, milling and packing under nitrogen, caustic vent scrubber; 18 kt/a ASSUMED; balance script on US Bureau of Mines enthalpies, losses from US EPA (2000) data; preliminary LCI linking sulfur-recovery-1, chlor-alkali-1 and asu-1; the route from purified feeds without distillation is not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (218,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1457. The library also holds a Tier 0 estimate
       (phosphorus-pentasulfide-phosphorus-sulfur). Only the US demand of 1998 (about 55,000 short
       t, US EPA 2000) was read, no world production figure, so the band stays n/a.
@@ -3212,7 +3219,7 @@ entries:
     tier: 2
     covered_by: [{process: peracetic-acid-1, tier: 2, note: "acetic acid, 50 wt% hydrogen peroxide, stabilised water and about 1 wt% sulfuric acid mixed in line and aged at 20 C in four chilled, vented tanks and a product tank (recipe of US 9,573,893 B2 Example 8); 5 kt/a of solution with 14.4 wt% peracetic acid; balance script, nothing simulated; preliminary LCI linking acetic-acid-1, hydrogen-peroxide-1 and sulfuric-acid-1, both stabilisers a gap; distilled and high-strength grades not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (219,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1448. No open world production figure was read,
       so the band stays n/a.
   - rank: 220
@@ -3227,7 +3234,7 @@ entries:
     tier: 2
     covered_by: [{process: phthalonitrile-1, tier: 2, note: "o-xylene (p-xylene-1's co-product), ammonia (ammonia-1) and air over V-Sb oxide on alumina in a fluidised bed at 743 K, the slate of EP 0 222 249 B1 Example 1 (79.6 mol% per pass, o-tolunitrile returned) as a conversion step; ammonia-water quench, drum filter, dryer; ammonia recovered in a phosphate absorber and stripper (after US 4,287,162), tail gas chilled and burnt; 10 kt/a ASSUMED; no steam exported, 5.2 kWh/kg bought for an ASSUMED stripper duty; preliminary LCI, one product; the route from phthalic anhydride and ammonia is not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (220,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Issue #1506. No open world production figure was read, so the band stays n/a.
   - rank: 221
@@ -3281,7 +3288,7 @@ entries:
     tier: 2
     covered_by: [{process: chlorine-from-hcl-1, tier: 2, note: "catalytic-oxidation variant: the 11.0 t/h by-product HCl of tdi-1 oxidised with oxygen over supported RuO2 in a salt-cooled fixed bed (85 % per pass, below the 93 % equilibrium at the outlet), HCl absorption, desorption and full recycle, sulfuric acid drying, liquefaction to 99.9 mol% Cl2, oxygen recycle; 85.6 kt/a; preliminary LCI linking tdi-1 and asu-1, the catalyst's ruthenium a stated gap; hydrochloric acid electrolysis not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (224,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1487. No open world production figure of chlorine
       made from hydrogen chloride was read, so the band stays n/a.
   - rank: 225
@@ -3296,7 +3303,7 @@ entries:
     tier: 2
     covered_by: [{process: benzoic-acid-1, tier: 2, note: "liquid-phase air oxidation of toluene over dissolved cobalt at 433 K and 500 kPa (US 4,339,599 A), vent condensed and catalytically oxidised, toluene flash on reaction heat, vacuum light-ends and acid columns, flaker, tar incinerated; benzaldehyde and benzyl alcohol recycled; 75 kt/a; toluene from btx-1; balance by core's propagation and scripts/balance.py, no simulator; conversions ASSUMED; the benzoates and other derivatives are not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (225,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #870. No open world production figure was read, so
       the band stays n/a.
   - rank: 226
@@ -3311,12 +3318,80 @@ entries:
     tier: 2
     covered_by: [{process: isophorone-diamine-1, tier: 2, note: "hydrogen cyanide added to excess isophorone (2 mol/mol) over sodium methoxide at 423 K, 96.5 % on hydrogen cyanide (US 5 254 711 A Example 1), neutralisation, isophorone recycle and distilled nitrile; imination in liquid ammonia over titanium dioxide and hydrogenation over cobalt at 23 MPa, 98.0 % (US 8 884 063 B2 Example 4), hydrogen loop with purge (DWSIM), ammonia recovery and two vacuum columns to 99.85 wt%; 20 kt/a; by-product shares, separator splits and heats of reaction ASSUMED; preliminary LCI linking isophorone-1, hydrogen-cyanide-1, ammonia-1 and hydrogen-1; catalysts are gaps; isophorone diisocyanate not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (226,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py). Issue #1440. The feed of isophorone diisocyanate, which
       has no entry. No open world production figure was read, so the band stays n/a.
-
   - rank: 227
-    id: sulfanilic-acid
+    id: purified-phosphoric-acid
+    title: Purified phosphoric acid (technical)
+    chemical: phosphoric-acid
+    family: phosphoric-acid
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: phosphoric-acid-purified-1, tier: 2, note: "Partial extraction of merchant acid with MIBK, 85 wt% technical target. Concept, unreviewed."}]
+    note: "Provisional rank and ASSUMED relevance, issue #1455."
+  - id: polyacrylic-acid
+    title: Sodium polyacrylate dispersant solution
+    chemical: sodium-polyacrylate-solution
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: polyacrylic-acid-1, tier: 2, note: "Aqueous semibatch homopolymerisation and caustic neutralisation, 13.73 kt/a of solution, concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1507. Relevance ASSUMED pending market data. Excludes cross-linked
+      and dried polymers.
+  - id: polyvinyl-alcohol
+    title: Polyvinyl alcohol (98.5 mol% hydrolysed)
+    chemical: polyvinyl-alcohol
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [pvc]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: polyvinyl-alcohol-1, tier: 2, note: "solution polymerisation of vinyl acetate in methanol to 50 % conversion (US 3,278,505 A), monomer stripping and recycle, methanolysis with sodium methoxide, washing, drying, methanol recovery with water as the extraction agent and methyl acetate as co-product, 50 kt/a, balance script with stage-by-stage column checks"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1153 (the polyvinyl alcohol part; polyvinyl
+      butyral is not covered). The plant makes the fully hydrolysed grade; the partially hydrolysed
+      suspending agents of pvc-1 are a proxy use (polyvinyl-alcohol-1 DESIGN.md D-003). No open
+      world production figure was read, so the band stays n/a.
+  - id: propanediol-1-3
+    title: "1,3-Propanediol (PDO)"
+    chemical: propanediol-1-3
+    family: bio-based-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: propane-1-3-diol-fermentation-1, tier: 2, note: "aerobic fed-batch fermentation of glucose by an engineered E. coli to 135 g/L, washed microfiltration, three-effect evaporation, a dehydration column and a vacuum product column to 99.7 wt%; route, organism and the yield and titre bands from US 2004/0152174 A1, the design point inside them (0.460 kg/kg) and every recovery, duty and medium value ASSUMED; 20 kt/a product (19.95 kt/a contained); preliminary LCI, one product, the fermenter CO2 biogenic; the acrolein and ethylene-oxide routes (issue #1424) and the fermentation of glycerol are not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #2064. No open world production figure was read, so the band stays
+      n/a.
+  - id: sodium-tripolyphosphate
+    title: Sodium tripolyphosphate (STPP)
+    chemical: sodium-tripolyphosphate
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: [bref-lvic-s]
+    tier: 2
+    covered_by: [{process: sodium-tripolyphosphate-1, tier: 2, note: "Technical STPP by spray drying and rotary calcination with caustic soda, merchant acid proxy excludes purification, concept unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1456. No open world production figure was read, so the band stays
+      n/a.
+  - id: sulfanilic-acid
     title: Sulfanilic acid
     chemical: sulfanilic-acid
     family: nitrogen-organics
@@ -3326,4 +3401,18 @@ entries:
     open_sources: []
     tier: 2
     covered_by: [{process: sulfanilic-acid-1, tier: 2, note: "Continuous dry baking and precipitation from sodium sulfanilate, concept, unreviewed"}]
-    note: "Provisional rank and relevance for #1466. No production estimate verified."
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1466. Relevance ASSUMED; no production estimate verified, so the
+      band stays n/a.
+  - id: trioxane
+    title: 1,3,5-Trioxane
+    chemical: trioxane
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: trioxane-1, tier: 2, note: "Acid reactive still, benzene extraction and distillation with weak liquor and solvent recycle. Concept splits, DWSIM condensate cooling only."}]
+    note: "Provisional rank for #1450. Volume unknown. Consumer polyoxymethylene (#808) has no coverage ID yet."

@@ -893,6 +893,20 @@ chemicals:
     properties:
       lhv: {value: 40.4, unit: MJ/kg, range: [39.8, 41.7], source: "IPCC (2006) Guidelines, Vol. 2 Energy, ch. 1, Table 1.2, p. 1.18: default net calorific value of the fuel category 'Residual Fuel Oil' (95 % interval as range); a category default, not a measured value of the stream"}
 
+  - slug: azobisisobutyronitrile
+    name: Azobisisobutyronitrile
+    kind: substance
+    formula: C8H12N4
+    cas: 78-67-1
+    inchikey: OZAIFHULBGXAKX-UHFFFAOYSA-N
+    pubchem_cid: 6547
+    synonyms: [AIBN, "2,2'-azobis(2-methylpropionitrile)"]
+    note: "An azo initiator of radical polymerisation (polyvinyl-alcohol-1). Identity from the chemicals package (1.5.2: CAS -> InChIKey, formula) and PubChem (InChIKey -> CID 6547, 2026-12-24)."
+    properties:
+      molar_mass: {value: 164.212, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
+      elemental_composition: {value: {C: 0.5851, H: 0.0737, N: 0.3412}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+      carbon_content: {value: 0.5851, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
   - slug: bagasse-ash
     name: Sugarcane bagasse ash
     kind: mixture
@@ -1709,6 +1723,12 @@ chemicals:
     kind: mixture
     synonyms: [CSL, steep water concentrate]
     note: "The concentrated steep water of corn wet milling, a nitrogen and vitamin source for fermentations (lactic-acid-1). The BioSTEAM lactic biorefinery models it as 50 % water, 25 % protein and 25 % lactic acid (Bioindustrial-Park, biorefineries/lactic/_chemicals.py, MIT); no composition recorded here."
+
+  - slug: corn-stover
+    name: Corn stover
+    kind: mixture
+    synonyms: [maize stover, corn residue, maize residue, stover]
+    note: "The stalks, leaves, cobs and husks left on the field after the maize harvest, baled as a lignocellulosic feedstock. Composition by variety, harvest and storage; the design feedstock of Humbird et al. (2011), NREL/TP-5100-47764, Table 4, is (dry wt%) glucan 35.05, xylan 19.53, lignin 15.76, extractives 14.65, ash 4.93, protein 3.10, arabinan 2.38, acetate 1.81, galactan 1.43, sucrose 0.77 and mannan 0.60, delivered at 20 wt% moisture; processes/cellulosic-ethanol-1 uses that composition lumped into eight components."
 
   - slug: crude-c4
     name: Crude C4 cut
@@ -3467,7 +3487,7 @@ chemicals:
     inchikey: KXKVLQRXCPHEJC-UHFFFAOYSA-N
     pubchem_cid: 6584
     synonyms: [methyl ethanoate, acetic acid methyl ester, MeOAc]
-    note: "By-product of the acetaldehyde oxidation in processes/acetic-acid-oxidation-1 (the low-boiler cut). Identifiers from PubChem (CID 6584), matched by InChIKey."
+    note: "By-product of the acetaldehyde oxidation in processes/acetic-acid-oxidation-1 (the low-boiler cut) and co-product of the methanolysis of polyvinyl acetate in processes/polyvinyl-alcohol-1 (water-wet, 94.4 wt%). Identifiers from PubChem (CID 6584), matched by InChIKey."
     properties:
       molar_mass: {value: 74.079, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {C: 0.4864, H: 0.0816, O: 0.4319}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
@@ -3511,6 +3531,20 @@ chemicals:
       molar_mass: {value: 102.177, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {C: 0.7053, H: 0.1381, O: 0.1566}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0.7053, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
+  - slug: methyl-isobutyl-ketone
+    name: Methyl isobutyl ketone
+    kind: substance
+    formula: C6H12O
+    cas: 108-10-1
+    chebi: "CHEBI:82344"
+    inchikey: NTIZESTWPVYFNL-UHFFFAOYSA-N
+    pubchem_cid: 7909
+    properties:
+      molar_mass: {value: 100.161, unit: g/mol, source: "Formula and IUPAC abridged atomic weights"}
+      elemental_composition: {value: {C: 0.7195, H: 0.1208, O: 0.1597}, unit: kg/kg, source: "Derived from formula"}
+      carbon_content: {value: 0.7195, unit: kg/kg, source: "Derived from formula"}
+    note: "4-Methyl-2-pentanone, NIST Chemistry WebBook SRD 69, CAS 108-10-1."
 
   - slug: methyl-methacrylate
     name: Methyl methacrylate
@@ -4246,6 +4280,11 @@ chemicals:
       elemental_composition: {value: {H: 0.0309, P: 0.3161, O: 0.6531}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0, unit: kg/kg, source: derived from the formula (no carbon)}
     grades:
+      - slug: purified-85
+        name: Purified technical phosphoric acid solution
+        phase: liquid
+        concentration: {value: 85, unit: wt%, bound: min}
+        source: "ASSUMED technical target, phosphoric-acid-purified-1 DESIGN.md"
       - slug: thermal-85
         name: Phosphoric acid, 85 wt% H3PO4 solution made from burnt white phosphorus, by mass of the solution
         phase: solution
@@ -4692,6 +4731,20 @@ chemicals:
       elemental_composition: {value: {C: 0.8171, H: 0.1829}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0.8171, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
 
+  - slug: propanediol-1-3
+    name: "1,3-Propanediol (PDO, trimethylene glycol)"
+    kind: substance
+    formula: C3H8O2
+    cas: 504-63-2
+    inchikey: YPFDHNVEDLHUCE-UHFFFAOYSA-N
+    pubchem_cid: 10442
+    synonyms: [PDO, "1,3-PDO", trimethylene glycol, propane-1,3-diol, "1,3-dihydroxypropane"]
+    note: "Isomer of propylene glycol (1,2-propanediol). Made here by fermentation of glucose (propane-1-3-diol-fermentation-1); the acrolein and ethylene-oxide routes are issue #1424. Chiefly a monomer for polytrimethylene terephthalate. InChIKey and PubChem CID from PubChem CID 10442."
+    properties:
+      molar_mass: {value: 76.095, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
+      elemental_composition: {value: {C: 0.4735, H: 0.1060, O: 0.4205}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+      carbon_content: {value: 0.4735, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
   - slug: propionaldehyde
     name: Propionaldehyde (propanal)
     kind: substance
@@ -5008,6 +5061,11 @@ chemicals:
       elemental_composition: {value: {Na: 0.5748, O: 0.4000, H: 0.0252}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0, unit: kg/kg, source: derived from the formula (no carbon)}
 
+  - slug: sodium-hypophosphite-solution
+    name: Sodium hypophosphite solution
+    kind: mixture
+    note: "By solution mass, 36.8 parts monohydrate in 40 parts water (US5216099A Example 1)."
+
   - slug: sodium-methoxide
     name: Sodium methoxide
     kind: substance
@@ -5045,6 +5103,16 @@ chemicals:
       molar_mass: {value: 68.995, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {Na: 0.3332, N: 0.2030, O: 0.4638}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0, unit: kg/kg, source: derived from the formula (no carbon)}
+
+  - slug: sodium-persulfate-solution
+    name: Sodium persulfate solution
+    kind: mixture
+    note: "By solution mass, 5 parts salt in 58 parts water (US5216099A Example 1)."
+
+  - slug: sodium-polyacrylate-solution
+    name: Sodium polyacrylate dispersant solution
+    kind: mixture
+    note: "Partially neutralised aqueous polymer by solution mass, including end groups and salts (polyacrylic-acid-1 DESIGN.md D-001)."
 
   - slug: sodium-sesquisulfate
     name: Sodium sesquisulfate
@@ -5110,6 +5178,18 @@ chemicals:
       molar_mass: {value: 158.097, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {Na: 0.2908, S: 0.4056, O: 0.3036}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0, unit: kg/kg, source: derived from the formula (no carbon)}
+
+  - slug: sodium-tripolyphosphate
+    name: Pentasodium triphosphate
+    kind: substance
+    formula: Na5P3O10
+    cas: 7758-29-4
+    pubchem_cid: 24455
+    synonyms: [STPP, sodium tripolyphosphate]
+    properties:
+      molar_mass: {value: 367.864, unit: g/mol, source: "Formula mass, PubChem CID 24455 identity"}
+      elemental_composition: {value: {Na: 0.3125, P: 0.2526, O: 0.4349}, unit: kg/kg, source: derived from formula}
+      carbon_content: {value: 0, unit: kg/kg, source: derived from formula}
 
   - slug: soybean-oil
     name: Soybean oil (refined)
@@ -5648,6 +5728,18 @@ chemicals:
       molar_mass: {value: 353.679, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {C: 0.815, H: 0.1454, N: 0.0396}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0.815, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
+  - slug: trioxane
+    name: 1,3,5-Trioxane
+    kind: substance
+    formula: C3H6O3
+    cas: 110-88-3
+    inchikey: BGJSXRVXTHVRSN-UHFFFAOYSA-N
+    pubchem_cid: 8081
+    properties:
+      molar_mass: {value: 90.078, unit: g/mol, source: "C3H6O3 using IUPAC 2021 abridged atomic weights"}
+      elemental_composition: {value: {C: 0.40002, H: 0.06714, O: 0.53284}, unit: kg/kg, source: "C3H6O3 using IUPAC 2021 abridged atomic weights"}
+      carbon_content: {value: 0.40002, unit: kg/kg, source: "C3H6O3 using IUPAC 2021 abridged atomic weights"}
 
   - slug: triphenylphosphine
     name: Triphenylphosphine
