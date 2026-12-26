@@ -61,12 +61,16 @@ both bottoms per lump to 1e-8 kg/h. Flowsheet values are marked assumed
 because they come from this external model.
 
 For each column lump the two solvents as light key and everything else
-as heavy key. Screen a saturated liquid feed, pure distillate limit,
-constant molar overflow and effective relative volatility 4. At light mole
-fraction x, pinch y = 4x/(1+3x), giving Rmin = (1-y)/(y-x) = 1/(3x).
-scripts/check_reflux.py checks the published feeds. Minima are 0.489 and
-0.509 for extract and raffinate. Use reflux 2 in both. The screen omits
-flash credit. Estimate gross reboil as (1+R) times overhead mass times
+as heavy key. Assume pure distillate, constant molar overflow and
+effective relative volatility 4. At the pinch, the liquid and vapour light
+mole fractions satisfy y = 4x/(1+3x), giving Rmin = (1-y)/(y-x) = 1/(3x).
+For feed light mole fraction z, scripts/check_reflux.py checks both limits.
+A saturated liquid feed (x = z) gives minima of 0.489 for extract and 0.509
+for raffinate. This screen is not conservative because the 235 °C feeds
+largely flash at column pressure. For saturated vapour (y = z), x = z/(4-3z)
+and the minima rise to 0.957 and 1.038, respectively. Use reflux 2 in both.
+
+Estimate gross reboil as (1+R) times overhead mass times
 330 kJ/kg. Count all feed sensible heat and reboil in the combined column
 cooling loads down to 40 °C. No heat recovery. Pump work uses volume times
 pressure rise to bed pressure at 70% efficiency, credited as liquid heating.
