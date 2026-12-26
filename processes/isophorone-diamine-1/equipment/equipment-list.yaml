@@ -1,0 +1,142 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Cyanide addition reactors in series: a cooled stirred tank and a tubular reactor for the last of the hydrogen cyanide'
+    note: '423 K, 200 kPa(a); residence time 1-4 h in the tank and 0.2-1.5 h in the tube (US 5 254 711 A); 102 kW to cooling water (Q1). Toxic service: closed vents to a caustic scrubber (D-003, D-011).'
+  - id: eq_n101
+    TagName: N-101
+    type: Mixer
+    EquipmentDescription: 'In-line mixer for the phosphoric acid'
+    note: 'D-003.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Light-ends column: methanol, water and residual hydrogen cyanide overhead'
+    note: '20 kPa(a) top; reflux 3 against a calculated minimum of 1.89; bottoms 448 K at 24 kPa(a); reboiler 104 kW, condenser 36 kW (D-004).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Isophorone recycle column, vacuum'
+    note: '3 kPa(a) top; reflux 0.3 against a calculated minimum of 0.07; bottoms 467 K at 4 kPa(a); reboiler 221 kW (D-004).'
+  - id: eq_c103
+    TagName: C-103
+    type: Column
+    EquipmentDescription: 'Isophorone nitrile column, vacuum, short residence time'
+    note: '1 kPa(a) top, 3 kPa(a) and 529 K at the bottom; reflux 0.3; reboiler 285 kW on thermal oil from H-101, film type; condenser on tempered water above the nitrile''s melting point, 340 K (D-004).'
+  - id: eq_h101
+    TagName: H-101
+    type: Furnace
+    EquipmentDescription: 'Natural-gas-fired thermal-oil heater of C-103''s reboiler, with circulation pump and burner fan'
+    note: 'ASSUMED: oil 573 K out, 553 K back; efficiency 0.87 on the lower heating value. 285 kW absorbed (Q6), 328 kW of natural gas, 5.5 kW for pump and fan (P9) (D-004).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'High-pressure ammonia pump'
+    note: '7.8 t/h from 1800 to 23200 kPa(a); 123 kW shaft power (P1).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia preheater against the hydrogenation effluent'
+    note: '252 kW (Q8).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Imination reactor, titanium dioxide fixed bed, adiabatic'
+    note: '346 to 354 K, 23.2 MPa (D-005).'
+  - id: eq_r202
+    TagName: R-202
+    type: Reactor
+    EquipmentDescription: 'Hydrogenation reactors: cobalt trickle beds in series, adiabatic'
+    note: '342 to 380 K, 23.1 MPa inlet, 801 kW released into the ammonia; about 5 t of catalyst at an ASSUMED 0.5 kg nitrile per kg and hour (US 8 884 063 B2: 0.1-5), D-005.'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia column feed preheater and partial evaporator against the effluent'
+    note: '894 kW (Q9).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: 'Effluent cooler'
+    note: '276 kW to cooling water (Q10).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'High-pressure separator'
+    note: '313 K, 22.7 MPa (D-006).'
+  - id: eq_k204
+    TagName: K-204
+    type: Compressor
+    EquipmentDescription: 'Hydrogen circulator'
+    note: '1.07 t/h from 22.7 to 23.2 MPa, 5.3 kW shaft power by ideal gas, 5.7 kW by DWSIM (P5, D-010).'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Let-down drum: dissolved hydrogen back to the make-up compressor'
+    note: '2850 kPa(a) (D-006).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Hydrogen make-up compressor, three stages'
+    note: '2850 to 23200 kPa(a), 170 kW shaft power by ideal gas, 171 kW by DWSIM (P2 to P4, D-010); stage discharge 399-415 K.'
+  - id: eq_e204
+    TagName: E-204
+    type: HeatExchanger
+    EquipmentDescription: 'First intercooler of the make-up compressor'
+    note: '48 kW (Q11).'
+  - id: eq_e205
+    TagName: E-205
+    type: HeatExchanger
+    EquipmentDescription: 'Second intercooler of the make-up compressor'
+    note: '58 kW by ideal gas, 61 kW by DWSIM (Q12, D-010).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Ammonia column with a brine-cooled vent condenser'
+    note: '1800 kPa(a), bottoms 453 K; reflux 0.2 ASSUMED; reboiler 2.22 MW, condenser 2.72 MW: the largest heat duty of the plant (D-006).'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Ammonia stripper with a partial condenser'
+    note: '700 kPa(a), bottoms 453 K; reboiler 219 kW, partial condenser 204 kW (D-006).'
+  - id: eq_k205
+    TagName: K-205
+    type: Compressor
+    EquipmentDescription: 'Stripper vapour compressor'
+    note: '107 kg/h from 700 to 1850 kPa(a), 7 kW (P6).'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: 'Low-boiler and water column, vacuum, organic reflux from the decanter'
+    note: '11 kPa(a), bottoms 451 K at 15 kPa(a), reflux 1.1 kg per kg of feed (US 10 343 975 B2: 36 stages), 0.95 kmol of organics per kmol of net overhead against a calculated minimum of 0.33; gross overhead 3.53 t/h, reboiler 925 kW, condenser 967 kW (D-007).'
+  - id: eq_v204
+    TagName: V-204
+    type: Vessel
+    EquipmentDescription: 'Overhead receiver of the low-boiler column'
+    note: '313 K, 11 kPa(a); 43 kg/h of vapour to K-206 (D-007).'
+  - id: eq_k206
+    TagName: K-206
+    type: Compressor
+    EquipmentDescription: 'Liquid-ring vacuum pump of the low-boiler column, seal liquid from V-203 through a cooler'
+    note: '43 kg/h from 11 to 110 kPa(a), 10.2 kW (P8); seal cooler 29 kW (Q23) (D-007).'
+  - id: eq_v203
+    TagName: V-203
+    type: Vessel
+    EquipmentDescription: 'Decanter of the low-boiler column''s overhead'
+    note: '313 K, 110 kPa(a); 3.20 t/h of organic phase, of which 3.18 t/h return to C-203 as reflux (D-007).'
+  - id: eq_c204
+    TagName: C-204
+    type: Column
+    EquipmentDescription: 'Isophorone diamine column, vacuum'
+    note: '8 kPa(a) top, bottoms 460 K, reflux 1.8 (US 12 829 525 B2: 28 stages) against a calculated minimum of 1.6, reboiler 586 kW (D-007).'
+  - id: eq_e206
+    TagName: E-206
+    type: HeatExchanger
+    EquipmentDescription: 'Product cooler'
+    note: '196 kW, 432 to 313 K (Q22).'
