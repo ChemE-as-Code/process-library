@@ -1,0 +1,32 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses from the IUPAC 2021 abridged atomic weights, as in
+# scripts/monohydrate_balance.py. The solids are separate components from the dissolved soda, so
+# that dissolution, crystallisation and dehydration are reactions (process/reactions.yaml).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: TRONA, name: "Trona (sodium sesquicarbonate dihydrate, Na2CO3.NaHCO3.2H2O)", formula: C2H5Na3O8, cas: 15243-87-5, molar_mass: 226.024, phase: solid}
+  - {id: NA2CO3, name: "Sodium carbonate, anhydrous, solid", formula: CNa2O3, cas: 497-19-8, molar_mass: 105.988, phase: solid}
+  - {id: NA2CO3_L, name: "Sodium carbonate, dissolved", formula: CNa2O3, cas: 497-19-8, molar_mass: 105.988}
+  - {id: MONO, name: "Sodium carbonate monohydrate (thermonatrite), crystal", formula: CH2Na2O4, cas: 5968-11-6, molar_mass: 124.003, phase: solid}
+  - {id: NACL, name: Sodium chloride, formula: ClNa, cas: 7647-14-5, molar_mass: 58.44}
+  - {id: NA2SO4, name: Sodium sulfate, formula: Na2O4S, cas: 7757-82-6, molar_mass: 142.036}
+  # insolubles: shale, dolomite and quartz with the ore's iron oxide and organics; written as SiO2
+  # (ASSUMED, D-003) only so that core evaluates the element balances
+  - {id: INSOL, name: "Insolubles of the ore (written as SiO2)", formula: O2Si, cas: 14808-60-7, molar_mass: 60.083, phase: solid}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: CH4, name: "Methane (the natural gas)", formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.67}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: N2, name: "Nitrogen (with the air's argon)", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  # one substance, two components: the CO2 of the trona and the CO2 of the fuel stay apart (D-004)
+  - {id: CO2P, name: "Carbon dioxide released from the trona (process CO2)", formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: CO2F, name: "Carbon dioxide of the fuel (combustion CO2)", formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+templates:
+  - {id: plant, title: "Trona plant streams (ore, gases, liquors, crystals)", components: [TRONA, NA2CO3, NA2CO3_L, MONO, NACL, NA2SO4, INSOL, H2O, CH4, O2, N2, CO2P, CO2F]}
+  # the two stacks: only what reaches them, so that the inventory lists no zero emissions
+  - {id: stack, title: "Stack gases with soda ash dust", components: [NA2CO3, H2O, O2, N2, CO2P, CO2F]}
+# No benchmarked property package covers Na2CO3-H2O, trona or the solids (D-009); the values of the
+# flowsheet come from scripts/monohydrate_balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder

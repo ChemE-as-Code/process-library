@@ -1,0 +1,491 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Dense soda ash from crushed trona ore by the monohydrate process (D-001), 100 t/h. Every stream
+# value and duty below `streams:` is written by `cheme run scripts/monohydrate_balance.py --write`
+# and ASSUMED: the script is an independent heat and material balance on sourced and assumed
+# parameters (D-002 to D-008), because core has no model of the Na2CO3-H2O liquor and its furnace
+# route refuses trona (D-009). Do not edit the streams by hand; change the script.
+schema: cheme/process/v1
+kind: flowsheet
+title: Dense soda ash from trona by the monohydrate process (100 t/h)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 t/h of dense soda ash, 8000 h/a, ore with 92.5 wt% trona (D-002, D-003)"
+    default: true
+    capacity: 100 t/h dense soda ash
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a plant's data"
+tolerance: {abs: 1.0, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: ORE, title: "Crushed trona ore at the plant gate", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: Natural gas (calciner fuel), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Calciner combustion air, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: Process water make-up, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 300 kPa(a) to the first evaporator effect (condensate returned)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 300, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 406.7, provenance: assumed, source: "saturation at 300 kPa(a), D-007"}
+      min_approach: {value: 10, provenance: assumed, source: D-007}
+    ports: [{id: x301, direction: out, kind: energy}]
+  - id: HPS
+    title: HP steam 2000 kPa(a) to the steam-tube dryer (condensate returned)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 2000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 485.5, provenance: assumed, source: "saturation at 2000 kPa(a), D-008"}
+      min_approach: {value: 20, provenance: assumed, source: D-008}
+    ports: [{id: dr401, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: aux, direction: out, kind: energy}]
+products:
+  - {id: SODA, title: Dense soda ash to screening and storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: TAIL, title: Washed insolubles (tailings slurry) to the tailings pond or the mine, category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: Purge liquor to the evaporation pond, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Calciner and dryer stacks to atmosphere, category: off_gas, ports: [{id: kiln, direction: in}, {id: dryer, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
+      min_approach: {value: 5, provenance: assumed, source: D-007}
+    ports:
+      - {id: x301, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+
+blocks:
+  - id: CALC
+    title: Ore calcination and gas cleaning
+    class: ReactingChemicals
+    ports:
+      - {id: ore, direction: in}
+      - {id: fuel, direction: in}
+      - {id: air, direction: in}
+      - {id: ash, direction: out}
+      - {id: gas, direction: out}
+  - id: LEACH
+    title: Dissolution, insolubles removal and liquor treatment
+    class: ReactingChemicals
+    ports:
+      - {id: ash, direction: in}
+      - {id: cond, direction: in}
+      - {id: pw, direction: in}
+      - {id: liq, direction: out}
+      - {id: tail, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: CRYST
+    title: Monohydrate crystallisation and dewatering
+    class: Crystallizing
+    ports:
+      - {id: liq, direction: in}
+      - {id: cond, direction: out}
+      - {id: cake, direction: out}
+      - {id: purge, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: DRYING
+    title: Dehydration and drying to dense soda ash
+    class: ReactingChemicals
+    ports:
+      - {id: cake, direction: in}
+      - {id: prod, direction: out}
+      - {id: vent, direction: out}
+      - {id: heat, direction: in, kind: energy}
+
+steps:
+  # CALC (D-004)
+  - id: R101
+    block: CALC
+    title: Rotary ore calciner (direct gas-fired)
+    class: ReactingChemicals
+    reactions: [CAL, COMB]
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: ore, direction: in, delegates: ore}
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: air, direction: in, delegates: air}
+      - {id: dust, direction: in}
+      - {id: ash, direction: out, delegates: ash}
+      - {id: gas, direction: out}
+  - id: F101
+    block: CALC
+    title: Cyclones and electrostatic precipitator
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: dust, direction: out}
+      - {id: gas, direction: out, delegates: gas}
+  # LEACH (D-005, D-006)
+  - id: R201
+    block: LEACH
+    title: Dissolver
+    class: ReactingChemicals
+    reactions: [DIS]
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: ash, direction: in, delegates: ash}
+      - {id: liq, direction: in}
+      - {id: out, direction: out}
+  - id: T201
+    block: LEACH
+    title: Clarifier
+    class: SeparatingByGravity
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ovf, direction: out}
+      - {id: uf, direction: out}
+  - id: T202
+    block: LEACH
+    title: Tailings wash thickener
+    class: SeparatingByGravity
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: uf, direction: in}
+      - {id: cond, direction: in}
+      - {id: pw, direction: in, delegates: pw}
+      - {id: ovf, direction: out}
+      - {id: tail, direction: out, delegates: tail}
+  - id: A201
+    block: LEACH
+    title: Activated carbon treatment and polishing filter
+    class: Adsorbing
+    links: [{target: equipment, ref: A-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: liq}
+  - id: E202
+    block: LEACH
+    title: Condensate trim cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in, delegates: cond}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # CRYST (D-006, D-007)
+  - id: X301
+    block: CRYST
+    title: Triple-effect evaporative crystallizers with surface condenser
+    class: Crystallizing
+    reactions: [CRY]
+    links: [{target: equipment, ref: X-301}]
+    ports:
+      - {id: feed, direction: in, delegates: liq}
+      - {id: ml, direction: in}
+      - {id: out, direction: out}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: S301
+    block: CRYST
+    title: Monohydrate centrifuges
+    class: SeparatingByCentrifugalForce
+    links: [{target: equipment, ref: S-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: ml, direction: out}
+  - id: V301
+    block: CRYST
+    title: Mother liquor tank with purge
+    class: SplittingMaterial
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out, delegates: purge}
+  # DRYING (D-008)
+  - id: DR401
+    block: DRYING
+    title: Rotary steam-tube dryer with dust collection
+    class: ReactingChemicals
+    reactions: [DEH, DRY]
+    links: [{target: equipment, ref: DR-401}]
+    ports:
+      - {id: in, direction: in, delegates: cake}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+
+streams:
+  - id: S1
+    title: "Crushed trona ore"
+    from: ORE.out
+    to: R101.ore
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/monohydrate_balance.py: ore rate for 100 t/h of dense soda ash, D-003"}
+        flow: {value: 159594.307, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: ore rate for 100 t/h of dense soda ash, D-003"}
+        composition: {basis: mass_fraction, values: {TRONA: 0.925000000, NACL: 0.000900000, NA2SO4: 0.000200000, INSOL: 0.073900000}, provenance: assumed, source: "scripts/monohydrate_balance.py: ore rate for 100 t/h of dense soda ash, D-003"}
+  - id: S2
+    title: "Natural gas (as methane)"
+    from: NG.out
+    to: R101.fuel
+    template: plant
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the calciner's enthalpy balance, D-004"}
+        flow: {value: 3577.491, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the calciner's enthalpy balance, D-004"}
+        composition: {basis: mass_fraction, values: {CH4: 1.000000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the calciner's enthalpy balance, D-004"}
+  - id: S3
+    title: "Combustion air"
+    from: AIR.out
+    to: R101.air
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/monohydrate_balance.py: air ratio 1.30, D-004"}
+        flow: {value: 80172.562, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: air ratio 1.30, D-004"}
+        composition: {basis: mass_fraction, values: {O2: 0.231400000, N2: 0.768600000}, provenance: assumed, source: "scripts/monohydrate_balance.py: air ratio 1.30, D-004"}
+  - id: S4
+    title: "Calcined ore (crude soda ash)"
+    from: R101.ash
+    to: R201.ash
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 448.15, provenance: assumed, source: "scripts/monohydrate_balance.py: complete decomposition, D-004"}
+        flow: {value: 115794.668, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: complete decomposition, D-004"}
+        composition: {basis: mass_fraction, values: {NA2CO3: 0.896631052, NACL: 0.001240427, NA2SO4: 0.000275651, INSOL: 0.101852871}, provenance: assumed, source: "scripts/monohydrate_balance.py: complete decomposition, D-004"}
+  - id: S5
+    title: "Calciner gas with dust"
+    from: R101.gas
+    to: F101.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 473.15, provenance: assumed, source: "scripts/monohydrate_balance.py: 90 kg dust/t (AP-42 Table 8.12-3), D-004"}
+        flow: {value: 136537.692, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 90 kg dust/t (AP-42 Table 8.12-3), D-004"}
+        composition: {basis: mass_fraction, values: {CO2P: 0.105260037, H2O: 0.274284307, CO2F: 0.071875665, O2: 0.031355553, N2: 0.451308574, NA2CO3: 0.065915864}, provenance: assumed, source: "scripts/monohydrate_balance.py: 90 kg dust/t (AP-42 Table 8.12-3), D-004"}
+  - id: S6
+    title: "Collected dust, returned"
+    from: F101.dust
+    to: R101.dust
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 473.15, provenance: assumed, source: "scripts/monohydrate_balance.py: D-004"}
+        flow: {value: 8988.000, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-004"}
+        composition: {basis: mass_fraction, values: {NA2CO3: 1.000000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-004"}
+  - id: S7
+    title: "Calciner stack gas"
+    from: F101.gas
+    to: STACK.kiln
+    template: stack
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 473.15, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.12 kg dust/t (AP-42 Table 8.12-1), D-004"}
+        flow: {value: 127549.692, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.12 kg dust/t (AP-42 Table 8.12-1), D-004"}
+        composition: {basis: mass_fraction, values: {CO2P: 0.112677360, H2O: 0.293612204, CO2F: 0.076940503, O2: 0.033565074, N2: 0.483110779, NA2CO3: 0.000094081}, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.12 kg dust/t (AP-42 Table 8.12-1), D-004"}
+  - id: S8
+    title: "Weak liquor (thickener overflow)"
+    from: T202.ovf
+    to: R201.liq
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 332.36, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+        flow: {value: 262603.742, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.023443012, NACL: 0.000032432, NA2SO4: 0.000007207, H2O: 0.976517349}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+  - id: S9
+    title: "Dissolver slurry"
+    from: R201.out
+    to: T201.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 wt% Na2CO3 in the liquor, D-005"}
+        flow: {value: 378398.410, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 wt% Na2CO3 in the liquor, D-005"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.290649523, NACL: 0.000402094, NA2SO4: 0.000089354, H2O: 0.677690772, INSOL: 0.031168258}, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 wt% Na2CO3 in the liquor, D-005"}
+  - id: S10
+    title: "Clarifier underflow (insolubles)"
+    from: T201.uf
+    to: T202.uf
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/monohydrate_balance.py: 35 wt% solids, D-005"}
+        flow: {value: 33697.198, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 35 wt% solids, D-005"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.195000000, NACL: 0.000269769, NA2SO4: 0.000059949, H2O: 0.454670282, INSOL: 0.350000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: 35 wt% solids, D-005"}
+  - id: S11
+    title: "Clarified liquor"
+    from: T201.ovf
+    to: A201.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+        flow: {value: 344701.212, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.300000000, NACL: 0.000415029, NA2SO4: 0.000092229, H2O: 0.699492742}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-005"}
+  - id: S12
+    title: "Treated liquor to the crystallizers"
+    from: A201.out
+    to: X301.feed
+    template: plant
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/monohydrate_balance.py: carbon-treated and filtered, D-006"}
+        flow: {value: 344701.212, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: carbon-treated and filtered, D-006"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.300000000, NACL: 0.000415029, NA2SO4: 0.000092229, H2O: 0.699492742}, provenance: assumed, source: "scripts/monohydrate_balance.py: carbon-treated and filtered, D-006"}
+  - id: S13
+    title: "Washed tailings slurry"
+    from: T202.tail
+    to: TAIL.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 332.36, provenance: assumed, source: "scripts/monohydrate_balance.py: 40 wt% solids, D-005"}
+        flow: {value: 29485.048, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 40 wt% solids, D-005"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.014065807, NACL: 0.000019459, NA2SO4: 0.000004324, H2O: 0.585910410, INSOL: 0.400000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: 40 wt% solids, D-005"}
+  - id: S14
+    title: "Process water make-up"
+    from: PW.out
+    to: T202.pw
+    template: plant
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the water balance, D-005"}
+        flow: {value: 45579.322, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the water balance, D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.000000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: closes the water balance, D-005"}
+  - id: S15
+    title: "Evaporator condensate"
+    from: X301.cond
+    to: E202.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 343.95, provenance: assumed, source: "scripts/monohydrate_balance.py: D-007"}
+        flow: {value: 212812.271, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.000000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-007"}
+  - id: S16
+    title: "Cooled condensate to the thickener"
+    from: E202.out
+    to: T202.cond
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 336.71, provenance: assumed, source: "scripts/monohydrate_balance.py: holds the dissolver at 363 K, D-005"}
+        flow: {value: 212812.271, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: holds the dissolver at 363 K, D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.000000000}, provenance: assumed, source: "scripts/monohydrate_balance.py: holds the dissolver at 363 K, D-005"}
+  - id: S17
+    title: "Monohydrate slurry"
+    from: X301.out
+    to: S301.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 347.95, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+        flow: {value: 220616.538, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+        composition: {basis: mass_fraction, values: {MONO: 0.520169944, NA2CO3_L: 0.149128802, NACL: 0.004007100, NA2SO4: 0.000890467, H2O: 0.325803688}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+  - id: S18
+    title: "Monohydrate cake"
+    from: S301.cake
+    to: DR401.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 347.95, provenance: assumed, source: "scripts/monohydrate_balance.py: 5 wt% liquor, D-006"}
+        flow: {value: 120797.992, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 5 wt% liquor, D-006"}
+        composition: {basis: mass_fraction, values: {MONO: 0.950000000, NA2CO3_L: 0.015539752, NACL: 0.000417554, NA2SO4: 0.000092790, H2O: 0.033949904}, provenance: assumed, source: "scripts/monohydrate_balance.py: 5 wt% liquor, D-006"}
+  - id: S19
+    title: "Mother liquor"
+    from: S301.ml
+    to: V301.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 347.95, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 % of the fresh liquor's soda, D-006"}
+        flow: {value: 99818.546, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 % of the fresh liquor's soda, D-006"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.310795040, NACL: 0.008351082, NA2SO4: 0.001855796, H2O: 0.678998082}, provenance: assumed, source: "scripts/monohydrate_balance.py: 30 % of the fresh liquor's soda, D-006"}
+  - id: S20
+    title: "Recycled mother liquor"
+    from: V301.rec
+    to: X301.ml
+    template: plant
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 347.95, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+        flow: {value: 88727.597, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.310795040, NACL: 0.008351082, NA2SO4: 0.001855796, H2O: 0.678998082}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-006"}
+  - id: S21
+    title: "Purge liquor"
+    from: V301.purge
+    to: PURGE.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 347.95, provenance: assumed, source: "scripts/monohydrate_balance.py: 3.33 % of the soda, organic carbon limit, D-006"}
+        flow: {value: 11090.950, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 3.33 % of the soda, organic carbon limit, D-006"}
+        composition: {basis: mass_fraction, values: {NA2CO3_L: 0.310795040, NACL: 0.008351082, NA2SO4: 0.001855796, H2O: 0.678998082}, provenance: assumed, source: "scripts/monohydrate_balance.py: 3.33 % of the soda, organic carbon limit, D-006"}
+  - id: S22
+    title: "Dense soda ash"
+    from: DR401.prod
+    to: SODA.in
+    template: plant
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 423.15, provenance: assumed, source: "scripts/monohydrate_balance.py: D-002, D-008"}
+        flow: {value: 100000.000, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: D-002, D-008"}
+        composition: {basis: mass_fraction, values: {NA2CO3: 0.999383515, NACL: 0.000504397, NA2SO4: 0.000112088}, provenance: assumed, source: "scripts/monohydrate_balance.py: D-002, D-008"}
+  - id: S23
+    title: "Dryer vent after dust collection"
+    from: DR401.vent
+    to: STACK.dryer
+    template: stack
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/monohydrate_balance.py: nominal, D-009"}
+        temperature: {value: 393.15, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.25 kg dust/t (AP-42 Table 8.12-1), D-008"}
+        flow: {value: 20797.992, basis: mass, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.25 kg dust/t (AP-42 Table 8.12-1), D-008"}
+        composition: {basis: mass_fraction, values: {H2O: 0.998797961, NA2CO3: 0.001202039}, provenance: assumed, source: "scripts/monohydrate_balance.py: 0.25 kg dust/t (AP-42 Table 8.12-1), D-008"}
+  - {id: Q1, title: "LP steam to the first effect", kind: energy, from: LPS.x301, to: X301.heat, state: {design: {duty: {value: 48317.93, provenance: assumed, source: "scripts/monohydrate_balance.py: triple effect at 100/75/50 C, D-007"}}}}
+  - {id: Q2, title: "Surface condenser of the third effect", kind: energy, from: X301.cw, to: CW.x301, state: {design: {duty: {value: 48472.52, provenance: assumed, source: "scripts/monohydrate_balance.py: D-007"}}}}
+  - {id: Q3, title: "Condensate cooler", kind: energy, from: E202.cw, to: CW.e202, state: {design: {duty: {value: 1792.09, provenance: assumed, source: "scripts/monohydrate_balance.py: surplus heat of the dissolving section, D-005"}}}}
+  - {id: Q4, title: "HP steam to the steam-tube dryer", kind: energy, from: HPS.dr401, to: DR401.heat, state: {design: {duty: {value: 21947.84, provenance: assumed, source: "scripts/monohydrate_balance.py: dehydration and drying, 5 % loss, D-008"}}}}
+  - {id: P1, title: "Electric power (all drives, lumped)", kind: energy, from: POWER.aux, to: X301.power, state: {design: {duty: {value: 11110.00, provenance: assumed, source: "scripts/monohydrate_balance.py: 111.1 kWh/t, DOE mining profile Table 3-1, D-008"}}}}
+layout: {bfd: {}, pfd: {}}
