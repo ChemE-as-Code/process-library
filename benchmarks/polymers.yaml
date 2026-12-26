@@ -381,6 +381,36 @@ kpis:
     unit: t/t
     no_open_reference: "US5216099A Examples 1 and 3 use a fixed neutralisation target and give no plant range (reviewed 2026-12-24)."
 
+  eps-specific-styrene:
+    title: Styrene per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-styrene
+        range: [0.939, 0.96]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
+  eps-specific-pentane:
+    title: Pentane per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-pentane
+        range: [0.065, 0.07]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -521,3 +551,10 @@ datasets:
       pvoh-specific-vinyl-acetate: {expression: feed:VAMF / product:PVOHP, per: product:PVOHP}
       pvoh-specific-steam: {expression: feed:LPS / product:PVOHP, per: product:PVOHP}
       pvoh-specific-electricity: {expression: feed:POWER / product:PVOHP, per: product:PVOHP}
+
+  - process: expandable-polystyrene-1
+    dataset: expandable-polystyrene-beads-by-batch-suspension-polymerisation
+    conditions: {technology: "Batch suspension with in-reactor isopentane impregnation", basis: "ASSUMED concept balance"}
+    kpis:
+      eps-specific-styrene: {expression: feed:SM / product:EPS, per: product:EPS, reference: bref-pol-eps-styrene}
+      eps-specific-pentane: {expression: feed:PEN / product:EPS, per: product:EPS, reference: bref-pol-eps-pentane}
