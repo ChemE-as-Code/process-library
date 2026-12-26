@@ -328,6 +328,36 @@ kpis:
       figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
       (polybutadiene-1 DESIGN.md D-011).
 
+  eps-specific-styrene:
+    title: Styrene per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-styrene
+        range: [0.939, 0.96]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
+  eps-specific-pentane:
+    title: Pentane per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-pentane
+        range: [0.065, 0.07]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -445,3 +475,10 @@ datasets:
         out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
       br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
       br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
+
+  - process: expandable-polystyrene-1
+    dataset: expandable-polystyrene-beads-by-batch-suspension-polymerisation
+    conditions: {technology: "Batch suspension with in-reactor isopentane impregnation", basis: "ASSUMED concept balance"}
+    kpis:
+      eps-specific-styrene: {expression: feed:SM / product:EPS, per: product:EPS, reference: bref-pol-eps-styrene}
+      eps-specific-pentane: {expression: feed:PEN / product:EPS, per: product:EPS, reference: bref-pol-eps-pentane}
