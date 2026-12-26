@@ -372,6 +372,15 @@ kpis:
     unit: GJ/t
     no_open_reference: "No open gate-to-gate energy figure of adipate polyester polyols was found (web searches of 2026-12-24 for eco-profiles, life cycle inventories and patents; the PU Europe eco-profile of 2021 covers aromatic polyester polyols and publishes cradle-to-gate results without a gate-to-gate steam or power figure)."
 
+  paa-acid:
+    title: Glacial acid per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Example 3 gives flask charges but no commercial consumption range including losses (reviewed 2026-12-24)."
+  paa-caustic:
+    title: Caustic soda solution (50 wt%) per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Examples 1 and 3 use a fixed neutralisation target and give no plant range (reviewed 2026-12-24)."
+
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -499,6 +508,12 @@ datasets:
         out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
       br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
       br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
+  - process: polyacrylic-acid-1
+    dataset: aqueous-sodium-polyacrylate
+    conditions: {technology: "Semibatch with post-neutralisation", basis: "Solution as discharged, 37.2 wt% polymer repeats (D-001)"}
+    kpis:
+      paa-acid: {expression: feed:ACID / product:SOL, per: product:SOL}
+      paa-caustic: {expression: feed:BASE / product:SOL, per: product:SOL}
   - process: polyvinyl-alcohol-1
     dataset: polyvinyl-alcohol-from-vinyl-acetate-by-solution-polymerisation-and-methanolysis-50-kt-a-concept
     conditions: {technology: "vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled, methanolysis with sodium methoxide to 98.5 mol%, two-stage methanol wash, drying, methanol recovery by azeotrope column, extractive distillation with water and methanol/water column, no heat integration", basis: "concept balance, unallocated, ASSUMED splits, reflux ratios and drive powers (DESIGN.md D-004 to D-009)"}
