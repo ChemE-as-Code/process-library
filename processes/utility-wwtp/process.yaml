@@ -17,9 +17,10 @@ description: |
   internal recycle of nitrate to the anoxic zone, fine-pore diffused aeration and a secondary
   clarifier with return and waste sludge: BSM1's plant (Alex et al. 2008). Core has no
   activated-sludge model, so the flowsheet carries lumped components (organics as CH2O,
-  biomass as C5H7NO2) and six lumped reactions whose conversions reproduce BSM1's steady-state
+  biomass as C5H7NO2) and nine lumped reactions whose conversions reproduce BSM1's steady-state
   effluent and waste sludge (which the library's wwtp-mle reproduces with EXPOsan/QSDsan), with
-  the IPCC 2019 default N2O (0.016 kg N2O-N/kg N) and CH4 (MCF 0.03). Electricity follows BSM1's
+  the IPCC 2019 default N2O (0.016 kg N2O-N/kg N) and CH4 (MCF 0.03, and 0.028 kg/kg COD
+  discharged). Electricity follows BSM1's
   aeration, pumping and mixing conventions. Simultaneous ferric chloride precipitation brings
   the effluent to 1 g P/m3 (D-008); sludge treatment outside the boundary. See DESIGN.md for every assumption.
 families: [wastewater-treatment]
@@ -36,18 +37,21 @@ validation:
     Concept flowsheet with closed mass and element balances (cheme validate, cheme process
     propagate --check). The influent, the reaction conversions and the clarifier's splits come
     from scripts/balance.py on the BSM1 steady state (open benchmark) and IPCC defaults; the
-    Atlas dataset is the flowsheet per m3 (scripts/write_dataset.py --check). Not reviewed.
+    Atlas dataset is the flowsheet per m3 (scripts/write_dataset.py --check). Calculation maturity balanced
+    (checks/maturity.json, DESIGN.md D-014). Not reviewed.
 chemistry:
   inputs:
-    - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus, feed:alkalinity: its constituents at the BSM1 influent)"}
+    - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus, feed:alkalinity, feed:alkalinity-nitrogen: its constituents at the BSM1 influent)"}
     - {chemical: air, role: feedstock, note: "aeration air, free (feed:O2: the oxygen the reactions take)"}
     - {chemical: ferric-chloride, role: feedstock, inventory_key: "feed:ferric-chloride", note: "the phosphorus precipitant, 90.7 g FeCl3 (without water) per m3 at 2.0 mol Fe per mol P (US EPA design manual, D-008)"}
   outputs:
     - {chemical: wastewater, role: main-product, inventory_key: "product:wastewater", note: "the treatment service, per kg (1 m3 = 1000 kg), as the Tier 1 dataset"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil carbon ASSUMED (a chemical site)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2-alkalinity", note: "from the bicarbonate the ferric chloride consumes, 5 mol per mol P (D-012); fossil ASSUMED"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2-nitrogen", note: "from the bicarbonate the nitrogen conversion consumes, 2.87 mol/m3 in BSM1 (D-013); fossil ASSUMED"}
     - {chemical: nitrous-oxide, role: emission, inventory_key: "emission:N2O", note: "IPCC 2019 default, centralised aerobic plant"}
     - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "IPCC Bo 0.25 x MCF 0.03"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4-effluent", note: "from the effluent's COD in the receiving water, IPCC 2019 Tier 1 (D-017)"}
     - {chemical: nitrogen, role: emission, inventory_key: "emission:N2", note: "from denitrification"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "treated effluent to surface water"}
   utilities:
