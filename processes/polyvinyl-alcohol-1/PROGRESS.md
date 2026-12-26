@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 226 instead of 225 (provisional) | main gave 225 to benzoic-acid; merge of main |
 | 2026-12-26 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 225 instead of 224 (provisional) | main gave 224 to chlorine-from-hcl; merge of main |
 | 2026-12-25 | coverage.yaml, docs/coverage.md (library) | rank of polyvinyl alcohol 224 instead of 223 (provisional) | main gave 223 to 1-butene; merge of main |
 | 2026-12-25 | DESIGN.md D-005, L-2, open items | I-7 added: rigorous model of the stripper C-101 (internals, stage efficiency, non-ideal equilibrium with the dissolved polymer) | maintainer's decision of 2026-12-24, review of the pull request |
