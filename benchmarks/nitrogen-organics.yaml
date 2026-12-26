@@ -59,6 +59,9 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# N-Methyldiethanolamine (mdea-1, #1449): the dataset takes its reaction from RU 2 380 354 C1, so that
+# patent is not bound; the ethylene oxide KPI is bound to the distilled yields of RU 1 783 771 C,
+# another developer's earlier work. No open figure for a plant's methylamine or steam use.
 # Ethylamines (ethylamines-1, #1434): the dataset takes its yields from US 4,314,084 A, so that
 # patent is not bound; the ethanol KPI is bound to the slates and carbon efficiency of
 # US 4,255,357 A's examples, another laboratory study; no open plant figure for the ammonia.
@@ -98,6 +101,22 @@
 # variant; the GBL KPI is bound to it (0.8684 to 0.8953 kg/kg for 97 to 100 % yield), and the
 # dataset sits above it with a reason. No open figure for a plant's MMA use per kg of NMP was
 # read; the stoichiometric floor (0.3133 kg/kg) is a limit, not a range.
+#
+# 3-Dimethylaminopropylamine (dmapa-1, #1439): the dataset takes its rates and conditions from
+# US 9,079,823 B2, so that patent is not bound. The acrylonitrile KPI is bound to the crude
+# compositions of EP 0 913 388 A1, another catalyst (sponge cobalt with lithium hydroxide) with
+# more secondary amine, so the dataset sits below the range with a reason. The stoichiometric
+# floors (acrylonitrile 0.519, dimethylamine 0.441, hydrogen 0.0395 kg/kg) are limits, not ranges.
+#
+# Isophorone diamine (isophorone-diamine-1, #1440): the dataset takes its yields from
+# US 5 254 711 A (nitrile) and US 8 884 063 B2 (diamine), so these are not bound. US 5 235 089 A
+# and US 8 877 976 B2 give the yields of one stage each, not a plant's use per kg of diamine. The
+# stoichiometric floors (0.812 kg isophorone and 0.159 kg HCN per kg) are limits, not ranges.
+#
+# Phthalonitrile (phthalonitrile-1, #1506): the dataset takes its reactor slate from
+# EP 0 222 249 B1, Example 1, so that patent is not bound. The o-xylene KPI is bound to the yields
+# of US 3,637,797 (same company, an earlier catalyst; the dataset takes only its oxygen ratio and
+# product grade from it). No open plant figure for the ammonia make-up.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -464,6 +483,75 @@ kpis:
     title: Monomethylamine consumption per kg of N-methyl-2-pyrrolidone
     unit: kg/kg
     no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
+  dmapa-specific-acrylonitrile:
+    title: Acrylonitrile consumption per kg of 3-dimethylaminopropylamine
+    unit: kg/kg
+    references:
+      - id: ep0913388-crude-purity
+        range: [0.529, 0.540]
+        basis: unallocated
+        note: "Derived from EP 0 913 388 A1: 96.15 to 98.15 wt% of 3-dimethylaminopropylamine in the water-free product of 15 successive batches, the rest mostly secondary amine (1.1 to 1.9 wt%). Taken as the yield of the hydrogenation on the aminonitrile, the addition as complete: 53.064 / 102.181 / yield kg/kg. A laboratory reactor's product, not a plant's net use with its recovery losses."
+        conditions: {technology: "batch hydrogenation of 3-dimethylaminopropionitrile over sponge cobalt with lithium hydroxide, laboratory autoclave, 15 batches on one catalyst charge", year: 1999}
+        source:
+          citation: "EP 0 913 388 A1, Hydrogenation of nitriles to produce amines (Air Products and Chemicals, 1999)"
+          url: https://patents.google.com/patent/EP0913388A1/en
+          locator: "Examples 7 to 21 (15 successive uses of one catalyst charge)"
+          kind: other
+          accessed: "2026-12-24"
+  dmapa-specific-hydrogen:
+    title: Hydrogen consumption (fresh, with the vent) per kg of 3-dimethylaminopropylamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 3-dimethylaminopropylamine found (searched 2026-12-24: Google Patents US 9,079,823 B2, US 8,710,269 B2, US 6,660,887 B1, US 4,172,091 A, US 9,126,901 B2 and EP 0 913 388 A1 read; they give pressures and yields, not the hydrogen fed or vented). The stoichiometric floor is 2 x 2.016 / 102.181 = 0.0395 kg/kg."
+  ipda-specific-isophorone:
+    title: Isophorone consumption per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's isophorone use per kg of isophorone diamine found (searched 2026-12-24: Google Patents US 5,254,711 A, US 5,235,089 A, US 8,884,063 B2, US 8,877,976 B2, US 10,343,975 B2 and US 12,829,525 B2 read). They give the yields of single stages, two of which the dataset takes. Stoichiometric floor 0.812 kg/kg."
+  ipda-specific-hydrogen-cyanide:
+    title: Hydrogen cyanide consumption (99.5 wt%) per kg of isophorone diamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen cyanide use per kg of isophorone diamine found (searched 2026-12-24, the patents named under ipda-specific-isophorone read). Stoichiometric floor 0.159 kg/kg."
+  mdea-specific-ethylene-oxide:
+    title: Ethylene oxide consumption per kg of N-methyldiethanolamine
+    unit: kg/kg
+    references:
+      - id: ru1783771-distilled-yield
+        range: [0.773, 0.860]
+        basis: unallocated
+        note: "Converted from the patent's yields of distilled MDEA on ethylene oxide, 95.6 to 86 %: 2 x 44.053 / 119.164 / yield kg/kg. The seven runs with a desorber that leave no ethylene oxide and at most 12.5 % methylamine in the mixture; its runs with unconverted ethylene oxide or more methylamine (68 to 84 %) and the older tubular process (82 %) are left out. Pilot-type runs, not a plant's yearly use. The stoichiometric floor is 0.739 kg/kg."
+        conditions: {technology: "methylamine and ethylene oxide in a mixing reactor and a desorber, methylamine and N-methylethanolamine recycled, vacuum distillation, patent examples", year: 1990}
+        source:
+          citation: "RU 1 783 771 C, GIPKh, method of producing methyldiethanolamine, filed 1990-09-17, published 1994-05-15"
+          url: https://patents.google.com/patent/RU1783771C/en
+          locator: "table of Examples 1 to 12, last column (yield after distillation on ethylene oxide)"
+          kind: other
+          accessed: "2026-12-24"
+  mdea-specific-methylamine:
+    title: Methylamine consumption per kg of N-methyldiethanolamine
+    unit: kg/kg
+    no_open_reference: "No open source with a methylamine use per kg of MDEA found (searched 2026-12-24: Google Patents RU 2 380 354 C1, RU 1 783 771 C and US 8 674 140 B2 read). They give feed ratios of 1.5 to 2.5 mol methylamine per mol ethylene oxide with the excess recycled, not a consumption, and yields on ethylene oxide only. The stoichiometric floor is 31.058 / 119.164 = 0.2606 kg/kg, a limit, not a range of plants."
+  mdea-specific-steam:
+    title: Steam (heat delivered) per kg of N-methyldiethanolamine
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of MDEA found (searched 2026-12-24: the patents above). They give column temperatures and pressures, not duties."
+  phthalonitrile-specific-o-xylene:
+    title: o-Xylene consumption per kg of phthalonitrile (pure)
+    unit: kg/kg
+    references:
+      - id: us3637797-ammoxidation-yields
+        range: [1.006, 1.054]
+        basis: unallocated
+        note: "Converted from the patent's molar yields of phthalonitrile on o-xylene, 78.6 to 82.4 %: 106.165 / 128.131 / yield kg/kg. Bench runs once through, and a pilot reactor (Example 8, 82.4 %) with the o-tolunitrile returned; oxygen and an ammonia gas loop, not the dataset's air. A reactor and work-up yield, not a plant's yearly net use."
+        conditions: {technology: "fluid-bed ammoxidation of o-xylene over vanadium-antimony oxide on alumina, 460 to 475 C, 60 mm bench and 700 mm pilot reactors", year: 1972}
+        source:
+          citation: "US 3,637,797 A, Production of aromatic nitriles by ammoxidation in a fluidised bed (BASF AG, 1972)"
+          url: https://patents.google.com/patent/US3637797A/en
+          locator: "Example 1, the o-xylene runs of the table of examples, Example 8"
+          kind: other
+          accessed: "2026-12-24"
+  phthalonitrile-specific-ammonia:
+    title: Ammonia consumption (make-up) per kg of phthalonitrile (pure)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of phthalonitrile found (searched 2026-12-24: Google Patents EP 0 222 249 B1, US 3,637,797 A, US 4,287,162 A, US 5,747,411 A and US 4,062,885 A read; they give the reactor feed ratio, 8 to 28 mol per mol o-xylene, or the recovery scheme, not the make-up; the Ullmann article is licensed and was not read). The stoichiometric floor is 2 x 17.031 / 128.131 = 0.2658 kg/kg, a limit, not a range of plants."
 
 datasets:
   - process: caprolactam-1
@@ -635,3 +723,36 @@ datasets:
         reference: us7227029-yield-after-distillation
         out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
       nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}
+  - process: dmapa-1
+    dataset: 3-dimethylaminopropylamine-dmapa-from-dimethylamine-and-acrylonitrile-10-kt-a
+    conditions: {technology: "addition of dimethylamine to acrylonitrile without a catalyst at 338 K, dimethylamine recycle in aminonitrile, hydrogenation over Raney nickel with aqueous caustic soda at 353 K and 2500 kPa(a), evaporation and side-draw column", basis: "concept balance on the rates and conditions of US 9,079,823 B2, ASSUMED conversions, splits and hydrogen excess (DESIGN.md D-004 to D-008)"}
+    kpis:
+      dmapa-specific-acrylonitrile:
+        expression: feed:ANF / product:DMAPAP
+        per: product:DMAPAP
+        reference: ep0913388-crude-purity
+        out_of_range_reason: "Another catalyst: the dataset's 0.522 kg/kg (0.6 % above the stoichiometric 0.519) follows US 9,079,823 B2's Raney nickel with caustic soda, whose column tails of 6 kg per 1300 kg of product leave about 0.25 % of the aminonitrile for the secondary amine, against 1.1 to 1.9 wt% over the reference's sponge cobalt (DESIGN.md D-006)."
+      dmapa-specific-hydrogen: {expression: feed:H2F / product:DMAPAP, per: product:DMAPAP}
+  - process: isophorone-diamine-1
+    dataset: isophorone-diamine-from-isophorone-hydrogen-cyanide-ammonia-and-hydrogen-20-kt-a
+    conditions: {technology: "hydrogen cyanide added to excess isophorone over sodium methoxide at 423 K, isophorone recycled, distilled nitrile; imination in 30.5 mol/mol of liquid ammonia over titanium dioxide and hydrogenation over cobalt at 23 MPa(a), hydrogen and ammonia recycled, two vacuum columns", basis: "concept balance on the yields of US 5 254 711 A Example 1 and US 8 884 063 B2 Example 4, ASSUMED by-product shares and separator splits (DESIGN.md D-003 to D-007)"}
+    kpis:
+      ipda-specific-isophorone: {expression: feed:IPPF / product:IPDAP, per: product:IPDAP}
+      ipda-specific-hydrogen-cyanide: {expression: feed:HCNF / product:IPDAP, per: product:IPDAP}
+  - process: mdea-1
+    dataset: n-methyldiethanolamine-mdea-from-methylamine-and-ethylene-oxide-10-kt-a
+    conditions: {technology: "water-free ethoxylation of methylamine at 1.7 mol/mol in a stirred reactor at 358 K and a desorber at 413 K, methylamine and N-methylethanolamine recycled, vacuum distillation", basis: "concept balance on Example 8 of RU 2 380 354 C1, ASSUMED column splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      mdea-specific-ethylene-oxide: {expression: feed:EOF / product:MDEAP, per: product:MDEAP, reference: ru1783771-distilled-yield}
+      mdea-specific-methylamine: {expression: feed:MMAF / product:MDEAP, per: product:MDEAP}
+      mdea-specific-steam: {expression: (feed:MPS + feed:HPS) / product:MDEAP, per: product:MDEAP}
+  - process: phthalonitrile-1
+    dataset: phthalonitrile-o-xylene-ammoxidation-1250-kg-h
+    conditions: {technology: "fluid-bed ammoxidation of o-xylene with ammonia and air (1/25.8/5.0 mol O2) over V-Sb oxide on alumina at 743 K, aqueous quench, drum filter, dryer, phosphate ammonia recovery, o-tolunitrile returned", basis: "concept balance, the reactor slate of EP 0 222 249 B1 Example 1, side reactions and separator splits ASSUMED (DESIGN.md D-004 to D-008); 98.3 wt% phthalonitrile in the product"}
+    kpis:
+      phthalonitrile-specific-o-xylene:
+        expression: feed:OXF / (0.983 * product:PNP)
+        per: product:PNP
+        reference: us3637797-ammoxidation-yields
+        out_of_range_reason: "Another, later catalyst: the dataset's 0.979 kg/kg (84.6 mol%) follows EP 0 222 249 B1 Example 1, 79.6 mol% per pass and 84.8 mol% with the o-tolunitrile returned, above the 78.6 to 82.4 mol% of US 3,637,797; a laboratory slate scaled to a plant, so it may be optimistic (processes/phthalonitrile-1/DESIGN.md D-004)."
+      phthalonitrile-specific-ammonia: {expression: feed:AMMF / (0.983 * product:PNP), per: product:PNP}
