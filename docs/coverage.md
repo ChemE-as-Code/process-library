@@ -123,7 +123,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 12 | `refinery-distillation` | Crude oil distillation (atmospheric and vacuum) | refining | n/a, to be sourced | high | - | catalytic-reforming, hydrotreating, fcc, hydrocracking, ethylene | 2 | refinery-distillation-1 (T2) |
 | 13 | `steam-generation` **next** | Steam generation (boiler, CHP) | steam-and-heat | n/a, to be sourced | high | gas-boiler, chp, electric-boiler, heat-pump | ammonia, methanol, ethylene-oxide, styrene, bioethanol | 2 | utility-steam-ng-boiler (T2) |
 | 14 | `ethylene-oxide` | Ethylene oxide and ethylene glycols | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based, omega | pet, ethanolamines | 1 | ethylene-glycol-1 (T2), ethylene-oxide-1 (T2) |
-| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | lldpe-1 (T2), polyethylene-1 (T2) |
+| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | ldpe-1 (T2), lldpe-1 (T2), polyethylene-1 (T2) |
 | 16 | `polypropylene` | Polypropylene | polyolefins | n/a, to be sourced | medium | bulk-loop, gas-phase | plastic-pyrolysis | 2 | polypropylene-1 (T2) |
 | 17 | `propylene-pdh` | Propylene by propane dehydrogenation | olefins | n/a, to be sourced | medium | pdh, fcc, metathesis | polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol | 2 | propylene-pdh-1 (T2) |
 | 18 | `btx` | Benzene, toluene and xylenes | aromatics | n/a, to be sourced | medium | reformate, pygas, hda | styrene, cumene-phenol, terephthalic-acid, caprolactam, mdi-tdi, linear-alkylbenzene | 2 | btx-1 (T2) |
@@ -262,7 +262,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 151 | `propylene-glycol` | Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | - | - | 2 | propylene-glycol-1 (T2) |
 | 152 | `thiamine` | Thiamine chloride hydrochloride (vitamin B1) | nitrogen-organics | n/a | n/a | - | - | 2 | thiamine-1 (T2) |
 | 153 | `aluminium-sulfate` | Aluminium sulfate (solid and liquid alum, from aluminium hydroxide) | inorganic-chemicals | n/a, to be sourced | low | hydroxide, bauxite-clay | - | 2 | aluminium-sulfate-1 (T2) |
-| 154 | `isophorone` | Isophorone (self-condensation of acetone) | oxygenates | n/a, to be sourced | n/a | liquid-phase-alkali, vapour-phase-solid-base | - | 2 | isophorone-1 (T2) |
+| 154 | `isophorone` | Isophorone (self-condensation of acetone) | oxygenates | n/a, to be sourced | n/a | liquid-phase-alkali, vapour-phase-solid-base | isophorone-diamine | 2 | isophorone-1 (T2) |
 | 155 | `1-6-hexanediol` | 1,6-Hexanediol (adipic acid esterification and dimethyl adipate hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | 1-6-hexanediol-1 (T2) |
 | 156 | `linear-alkylbenzene` | Linear alkylbenzene (detergent alkylate, from n-paraffins and benzene) | aromatics | 1-10 (shokri-2022-lab) | n/a | dehydrogenation-solid-acid, dehydrogenation-hf, chlorination-alcl3 | - | 2 | linear-alkylbenzene-1 (T2) |
 | 157 | `glycine` | Glycine (ammonolysis of monochloroacetic acid; Strecker and hydantoin routes) | nitrogen-organics | <1 (wikipedia-glycine) | n/a | mca-hmt, strecker, hydantoin | - | 2 | glycine-1 (T2) |
@@ -328,7 +328,15 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 217 | `n-methyldiethanolamine` | N-Methyldiethanolamine (MDEA, from methylamine and ethylene oxide) | nitrogen-organics | n/a, to be sourced | n/a | - | natural-gas-processing | 2 | mdea-1 (T2) |
 | 218 | `phosphorus-pentasulfide` | Phosphorus pentasulfide (P4S10) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | phosphorus-pentasulfide-1 (T2) |
 | 219 | `peracetic-acid` | Peracetic acid (15 % equilibrium solution) | oxygenates | n/a, to be sourced | low | - | - | 2 | peracetic-acid-1 (T2) |
-| 220 | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
+| 220 | `phthalonitrile` | Phthalonitrile (o-xylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | phthalonitrile-1 (T2) |
+| 221 | `paraformaldehyde` | Paraformaldehyde flakes | oxygenates | n/a, to be sourced | low | - | - | 2 | paraformaldehyde-1 (T2) |
+| 222 | `toluene-disproportionation` | Toluene disproportionation to benzene and mixed xylenes | aromatics | n/a, to be sourced | low | - | p-xylene | 2 | toluene-disproportionation-1 (T2) |
+| 223 | `1-butene` | 1-Butene for polyethylene | olefins | n/a, to be sourced | low | - | polyethylene | 2 | 1-butene-1 (T2) |
+| 224 | `chlorine-from-hcl` | Chlorine from by-product hydrogen chloride (catalytic oxidation) | chlor-alkali | n/a, to be sourced | low | catalytic-oxidation, hydrochloric-acid-electrolysis | mdi-tdi | 2 | chlorine-from-hcl-1 (T2) |
+| 225 | `benzoic-acid` | Benzoic acid | aromatics | n/a, to be sourced | n/a | - | benzoyl-chloride | 2 | benzoic-acid-1 (T2) |
+| 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
+| 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
+| 228 | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

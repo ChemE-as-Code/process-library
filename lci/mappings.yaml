@@ -3228,6 +3228,11 @@ technosphere:
     source: >-
       Bismuth molybdate on silica oxidation or ammoxidation catalyst (acrolein-1, acrylonitrile-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
       stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+  vanadium-antimony-alumina-catalyst:
+    proxy: vanadium-antimony-alumina-catalyst
+    source: >-
+      Vanadium-antimony oxide on alumina ammoxidation catalyst (phthalonitrile-1 consumable:ammox-catalyst). No background activity is curated for it, so the screening proxy of the `proxies:` block
+      stands for it (ADR 0039: a proxy without a basis, its shares stated in its inputs).
   iron-molybdate-catalyst:
     proxy: iron-molybdate-catalyst
     source: >-
@@ -4162,7 +4167,7 @@ proxies:
     unit: kilowatt hour
     location: GLO
     inputs:
-      - {use: electricity, amount: 0.54727, source: "processes/utility-brine-minus-30 lca/dataset.yaml per kWh of cold: 0.53195 kWh compressors and brine pump (feed:electricity, COP 2.04 at -30 degC) plus 0.01 kWh per kWh of its 1.53195 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: electricity, amount: 0.56920, source: "processes/utility-brine-minus-30 lca/dataset.yaml per kWh of cold: 0.55367 kWh compressors and brine pump (feed:electricity, COP 1.95 at -30 degC) plus 0.01 kWh per kWh of its 1.55367 kWh condenser heat, the cooling-water proxy's pumps and fans"}
       - {use: ammonia, amount: 0.00000195, source: "processes/utility-brine-minus-30 lca/dataset.yaml feed:NH3, 1.95 g of ammonia make-up per 1000 kWh of cold"}
       - {use: lube-oil, amount: 0.0000025, source: "processes/utility-brine-minus-30 lca/dataset.yaml consumable:lube-oil, 2.5 g per 1000 kWh of cold"}
     source: >-
@@ -4707,6 +4712,17 @@ proxies:
       - {use: silicon-dioxide, amount: 0.5, source: "the silica support, the other 50 wt%, as silica sand"}
     source: >-
       Bi-Mo mixed-oxide catalyst of an oxidation or ammoxidation (acrylonitrile-1 fluid bed, acrolein-1 coated tubes) as bismuth, MoO3 and silica; the iron, cobalt, nickel and potassium promoters are not counted, and the coated catalyst of acrolein-1 is taken as the same composition (ASSUMED). Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+  vanadium-antimony-alumina-catalyst:
+    name: "vanadium-antimony oxide catalyst on alumina, by its components (Atlas screening proxy)"
+    reference_product: "vanadium-antimony-alumina catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: vanadium, amount: 0.028, source: "5.0 wt% V2O5 (EP 0 222 249 B1, Example 1; phthalonitrile-1 D-004), V 56.0 wt% of V2O5"}
+      - {use: antimony, amount: 0.0493, source: "5.9 wt% Sb2O3 (the same example), Sb 83.5 wt% of Sb2O3"}
+      - {use: alumina-support, amount: 0.883, source: "the gamma-alumina support, the rest of the catalyst's mass less 0.8 wt% K2O and BaO, counted as the library's alumina-1 by its Al2O3 (smelter-grade, ASSUMED to stand for the calcined support)"}
+    source: >-
+      V-Sb mixed-oxide catalyst of an o-xylene ammoxidation (phthalonitrile-1 fluid bed) as vanadium, antimony and alumina; the potassium and barium promoters are not counted. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   iron-molybdate-catalyst:
     name: "iron molybdate catalyst, 50 wt% Mo and 10 wt% Fe, by its components (Atlas screening proxy)"
     reference_product: "iron molybdate catalyst, estimated"
@@ -5595,6 +5611,14 @@ allocation:
       give the steam 33 % instead of 16 %. No sourced prices, so the WBCSD ratio among the nitriles
       is unknown, and the steam is in kWh, so the ratio would not apply. Same method as the study
       (acrylonitrile-1 DESIGN.md D-012): about 78.8 % to acrylonitrile and 16.3 % to the steam.
+  ldpe-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      LDPE pellets with the LP steam (144 C) the recycle gas raises: exported steam is a co-product
+      allocated by exergy (step 2a, ADR 0056), and the steam is in kWh, so the WBCSD price ratio
+      would not apply. Same method as the study (ldpe-1 DESIGN.md D-010): about 99.7 % to the
+      pellets.
   formaldehyde-1:
     method: exergy
     rule: physical-exergy
@@ -6091,12 +6115,25 @@ biosphere:
       Acetaldehyde (CAS 75-07-0) to air in the vent, stack or flue gas of acrolein-1 (ACH) and pet-1 (AA, the
       vacuum vent and the SSP purge); air, unspecified (name and UUID from biosphere3 as shipped with bw2io
       0.9.17, ecoinvent elementary flows 3.9).
+  "air:123-38-6":
+    flow: {name: Propanal, categories: [air], uuid: 555aed47-6c62-4cbe-b9b8-d01229284c8a}
+    source: >-
+      Propionaldehyde (CAS 123-38-6) to air from ldpe-1's silo air and unburnt from the flare (PA,
+      S31, S34); air, unspecified (name and UUID from biosphere3 as shipped with bw2io 0.9.17,
+      ecoinvent elementary flows 3.9).
   "air:107-02-8":
     flow: {name: Acrolein, categories: [air], uuid: d896ced7-a107-4017-b284-d95a8ef3e735}
     source: >-
       Acrolein (CAS 107-02-8) to air in the vent, stack or flue gas of acrolein-1, acrylic-acid-1 and
       dl-methionine-1 (ACR); the flow of the ACRO entry (name and UUID from biosphere3 as shipped with bw2io
       0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
+  "air:100-52-7":
+    flow: {name: Benzaldehyde, categories: [air], uuid: 10d26189-a688-4859-8aa9-525e058a07f0}
+    subcompartments: {urban-close-to-ground: fe65f7e4-ee5b-4a6f-9d60-6c2f829dca3f, non-urban-high-stack: 2813518d-c4a8-4a8d-9542-f1882ec27c1c, lower-stratosphere: 4c08620f-1001-43b2-a42c-e02163ac41a3}
+    source: >-
+      Benzaldehyde (CAS 100-52-7) left after benzoic-acid-1's catalytic vent oxidiser (BAL, S12); air, the
+      sub-compartment the dataset states (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17,
+      ecoinvent elementary flows 3.9).
   "air:107-13-1":
     flow: {name: Acrylonitrile, categories: [air], uuid: 981ea86a-b527-4e29-b092-f16d2cd57e45}
     source: >-
@@ -6172,6 +6209,15 @@ biosphere:
       the dataset itself calls it NMVOC). An organic compound without a biosphere3 air flow of its own,
       counted by its own mass as NMVOC, non-methane volatile organic compounds (ADR 0055); air, the sub-
       compartment the dataset states (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17
+      (ecoinvent elementary flows 3.9)).
+  "air:529-19-1":
+    flow: {name: "NMVOC, non-methane volatile organic compounds", categories: [air], uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108}
+    subcompartments: {urban-close-to-ground: 175baa64-d985-4c5e-84ef-67cc3a1cf952, non-urban-high-stack: 33b38ccb-593b-4b11-b965-10d747ba3556, lower-stratosphere: 36c96aed-9335-4564-8cdd-46f01a13700c}
+    source: >-
+      o-Tolunitrile (CAS 529-19-1; vapour pressure above 0.01 kPa at 293.15 K), the slip of
+      phthalonitrile-1's thermal oxidiser (OTN, S32). An organic compound without a biosphere3 air
+      flow of its own, counted by its own mass as NMVOC, non-methane volatile organic compounds
+      (ADR 0055); air, unspecified (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17
       (ecoinvent elementary flows 3.9)).
   "air:1120-21-4":
     flow: {name: "NMVOC, non-methane volatile organic compounds", categories: [air], uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108}

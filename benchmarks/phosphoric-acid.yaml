@@ -21,6 +21,14 @@ schema: cheme-as-code/benchmarks/v1
 family: phosphoric-acid
 
 kpis:
+  ppa-feed:
+    title: Merchant solution per tonne of technical acid solution
+    unit: t/t
+    no_open_reference: December 2026 patent search, CN114653095A provides an extraction example without a matched finished technical solution balance.
+  ppa-heat:
+    title: Steam heat per kg technical solution
+    unit: kWh/kg
+    no_open_reference: December 2026 search of MIBK patents including CN114653095A. No integrated solvent recovery and concentration heat benchmark found for this split.
   pa-specific-rock:
     title: Phosphate rock consumption per t of P2O5 produced
     unit: t/t
@@ -222,3 +230,9 @@ datasets:
         out_of_range_reason: "The off-gas scrubber is set to EFMA's achievable stack level for new plants, 40 g F/t P2O5 at 5 mg/Nm3 (booklet 4, 8.1.1), an upper bound rather than a measurement; the US source-test factors are about 17 times lower. Both are far below the BREF's reported 90 to 135 g/t at one EU DH plant (Table 5.6), processes/phosphoric-acid-1 DESIGN.md D-007."
       pa-specific-electricity: {expression: feed:POWER / (product:MGA * const:p2o5-content), per: product:MGA, reference: bref-lvic-aaf-pa-electricity-nilefos}
       pa-specific-steam: {expression: feed:LPS / const:lp-steam-latent / (product:MGA * const:p2o5-content), per: product:MGA, reference: efma-pa-steam}
+  - process: phosphoric-acid-purified-1
+    dataset: purified-phosphoric-acid-by-mibk-extraction
+    conditions: {technology: "MIBK partial extraction, 85 wt% technical solution"}
+    kpis:
+      ppa-feed: {expression: feed:MGA / product:PPA, per: product:PPA}
+      ppa-heat: {expression: feed:LPS / product:PPA, per: product:PPA}
