@@ -1,0 +1,100 @@
+# Process Atlas manifest of epoxidized-soybean-oil-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: epoxidized-soybean-oil-1
+title: Epoxidized soybean oil by semi-batch epoxidation with performic acid formed in situ (5000 t/a, batch)
+summary: >-
+  A batch plant: 50 wt% hydrogen peroxide is dosed over 6 h into refined soybean oil and formic
+  acid at 333 K, without solvent or mineral acid; the oil is settled, washed with dilute caustic
+  soda and vacuum dried. Concept stage, 7.8 t per batch every 12.3 h, preliminary gate-to-gate LCI.
+description: |
+  Refined soybean oil (a surrogate of triolein and trilinolein, iodine value 129.4) and 85 wt%
+  formic acid are charged to a 16 m3 stirred reactor and heated to 333 K. Hydrogen peroxide
+  (50 wt%, 1.388 mol per mol of double bonds) is dosed over 6 h; it forms performic acid in the
+  aqueous phase, which epoxidizes the oil and gives the formic acid back. After 3 h of post-reaction
+  the batch is cooled and settled in the same vessel. The oil is washed once with dilute caustic
+  soda, settled, heated and dried at 383 K and 10 kPa(a). The calculated product holds 6.60 wt%
+  oxirane oxygen at an iodine value of 2.4: 97.9 % of the double bonds react and 8.9 % of the rings
+  formed are opened. The specification is at least 6.5 wt% and at most 2.5; the product is not
+  claimed for food contact, where 21 CFR 172.723 asks for 7.0 wt%.
+
+  A quarter of the hydrogen peroxide is left over. It leaves with the acid water (14.8 wt% H2O2,
+  5 wt% formic acid), and 99 % of it (assumed) is destroyed in the effluent tank with caustic soda; the
+  oxygen it gives, 0.028 kg per kg of product, goes to air. The effluent still holds 0.09 wt% H2O2: it
+  must be polished downstream of the battery limit before any biological treatment, a step this
+  design requires but does not model. No peroxide or acid is recovered.
+
+  The rates are lumped constants fitted to published calorimeter runs, on one liquid phase without
+  mass transfer; the two-phase reaction is not simulated. Thermal screening (cheme process
+  reactor-hazards): adiabatic rise 397 K, accumulation 32 % of the peroxide dosed, MTSR 439 K against
+  an MTT of 373 K, and a gas release at that temperature 48 times the assumed vent. A cooling
+  failure during dosing would therefore boil the batch: a dosing interlock, an emergency relief and
+  reaction calorimetry are required before any use of this design. See DESIGN.md for every
+  assumption.
+families: [bio-based-chemicals]
+keywords: [epoxidized soybean oil, ESBO, ESO, epoxidation, performic acid, peroxyformic acid, hydrogen peroxide, formic acid, plasticizer, PVC stabilizer, vegetable oil, oxirane oxygen, iodine value, semi-batch, batch, thermal runaway]
+facets:
+  feedstock_basis: [biogenic, fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, settling, washing, vacuum-drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, rates, splits and duties are
+# assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept batch PFD with closed mass, component and element balances (cheme validate, cheme
+    process streams: 4 blocks and 15 steps within tolerance). Every stream is calculated by cheme
+    process propagate from the feeds: the semi-batch R101 from lumped rate laws fitted by
+    scripts/kinetics.py to published tests (one phase, no mass transfer), the settlers, dryer and
+    effluent tank from ASSUMED splits and conversions. No process simulator was run and none is
+    claimed. Thermal screening leaves two findings open on purpose: cheme.reactor-hazard-mtsr
+    (MTSR 439.4 K above the MTT of 373.15 K) and cheme.reactor-hazard-vent (gas release 47.6 times
+    the assumed vent); no TD24 of the mixture was found and none is estimated (DESIGN.md D-011).
+    The heat of epoxidation rests on abstracts (D-006). Preliminary gate-to-gate LCI: oil, peroxide,
+    acid, caustic soda, nitrogen, steam and wastewater linked, the other backgrounds gaps or library
+    defaults; the peroxide polishing of the effluent is cut off; the oil's burden excludes land-use
+    change. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: soybean-oil, role: feedstock, inventory_key: "feed:OIL", note: "Refined soybean oil, 0.912 kg/kg, carried as a surrogate of iodine value 129.4"}
+    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "feed:HPF", note: "50 wt% solution (hydrogen-peroxide-1), 0.439 kg/kg: 1.388 mol per mol of C=C, 1.56 mol per mol of oxirane in the product"}
+    - {chemical: formic-acid, role: feedstock, inventory_key: "feed:FAC", note: "85 wt% solution (formic-acid-1), 0.055 kg/kg, not recovered"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.036 kg/kg, to the wash and the effluent, counted by mass of the solution"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water of the wash, 0.23 kg/kg"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for inerting and sweeping R-101, 185 kg per batch, 0.024 kg/kg (ASSUMED)"}
+  outputs:
+    - {chemical: epoxidized-soybean-oil, role: main-product, inventory_key: "product:ESBO", note: "Dried product, oxirane oxygen 6.60 wt%, iodine value 2.4 (calculated)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent, 0.635 kg/kg: 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% hydrogen peroxide; peroxide polishing required before biological treatment, outside the boundary (D-008)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Decomposition of performic acid, 6.9 g/kg, to air"}
+    - {chemical: oxygen, role: emission, inventory_key: "emission:O2", note: "Decomposition of the hydrogen peroxide left over, 27.6 g/kg, to air"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.038 kWh/kg: agitators, pumps, vacuum pump (ASSUMED)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.070 kWh/kg of LP steam: charge heating, heating and drying of the washed oil"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.42 kWh/kg, 70 % of it the heat of epoxidation"}
+basis:
+  capacity: "5000 t/a epoxidized soybean oil: 642 batches/a of 7782.6 kg in 7920 h on a dedicated train (631.3 kg/h year average), ASSUMED (DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 7920
+  location: generic chemical site (not chosen)
+references:
+  - {title: "Olivieri, G. V.; de Quadros Jr., J. V.; Giudici, R., Epoxidation Reaction of Soybean Oil: Experimental Study and Comprehensive Kinetic Modeling (repository copy of the University of Sao Paulo; tests, rate parameters, heat transfer, industrial target)", url: "https://repositorio.usp.br/bitstreams/de4b3a78-271f-4f74-b690-63c5c33f7fde"}
+  - {title: "US 4 584 390 A, Continuous process for the catalytic epoxidation of olefinic double bonds with hydrogen peroxide and formic acid (continuous cascade, consumptions, quality classes)", url: "https://patents.google.com/patent/US4584390A/en"}
+  - {title: "US 9 034 965 B2 (batch epoxidation of a soybean oil and methyl ester blend, washing and vacuum stripping)", url: "https://patents.google.com/patent/US9034965B2/en"}
+  - {title: "US 6 734 315 B1 (background: the in-situ process, work-up, safety against preformed peracid)", url: "https://patents.google.com/patent/US6734315B1/en"}
+  - {title: "US 2 801 253 A (acetic acid route; why formic acid is hard to recover)", url: "https://patents.google.com/patent/US2801253A/en"}
+  - {title: "21 CFR 172.723, Epoxidized soybean oil (oxirane oxygen 7.0 to 8.0 percent, iodine value at most 3.0)", url: "https://www.ecfr.gov/current/title-21/section-172.723"}
+  - {title: "Santacesaria, E.; Turco, R.; Russo, V.; Tesser, R.; Di Serio, M. (2021) CAMURE-11 and ISMR-10 conference abstract (heat of epoxidation, dosing)", url: "https://aidic.it/camure11-ismr10/programma/129Turco.pdf"}
+  - {title: "Leveneur, S.; Estel, L.; Crua, C. (2015) Thermal risk assessment of vegetable oil epoxidation, J. Therm. Anal. Calorim.", doi: 10.1007/s10973-015-4793-8, note: "abstract only; another system (oleic acid, acetic acid)"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/epoxidized-soybean-oil-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

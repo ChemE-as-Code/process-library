@@ -1,0 +1,103 @@
+# Reactions of epoxidized-soybean-oil-1. Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`). DESIGN.md D-005 (rates), D-006 (heats), D-008 (effluent).
+#
+# R101: performic acid forms in the aqueous phase and epoxidizes the oil in the oil phase. The
+# rate laws are LUMPED on concentrations in the whole liquid (one phase, no mass transfer, L-2).
+# The constants of PFAF, EPOX and ROPN are fitted by scripts/kinetics.py to the soybean oil tests
+# of SRC-1; the activation energies, the equilibrium constant and PDEC are SRC-1's.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: PFAF
+    title: Performic acid from formic acid and hydrogen peroxide
+    equation: CH2O2 + H2O2 <=> CH2O3 + H2O
+    stoichiometry: {FA: -1, HP: -1, PFA: 1, H2O: 1}
+    phase: liquid
+    reversible: true
+    equilibrium_constant: {basis: concentration, a: -3.83011, b: 1296.7, provenance: given, source: "SRC-1 Table 3: K 0.95 at 343.15 K, enthalpy -10.781 kJ/mol: ln K = ln 0.95 + (10781 / 8.3145)(1/T - 1/343.15)"}
+    heat_of_reaction: {value: -10781, provenance: given, source: "SRC-1 Table 3 (enthalpy of the performic acid synthesis)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 2.042e+5, Ea: 50900}
+      orders: {FA: 1, HP: 1}
+      reverse: equilibrium
+      temperature_range: [303.15, 368.15]
+      provenance: assumed
+      source: "D-005: lumped constant fitted by scripts/kinetics.py to SRC-1's tests 01 to 08 and 17; Ea of SRC-1 Table 4"
+    sources: ["SRC-1 (Olivieri, de Quadros, Giudici)"]
+  - id: EPOX
+    title: Epoxidation of a double bond by performic acid
+    equation: "C=C (UOIL) + CH2O3 -> oxirane (EOIL) + CH2O2"
+    stoichiometry: {UOIL: -1, PFA: -1, EOIL: 1, FA: 1}
+    phase: liquid
+    heat_of_reaction: {value: -219200, provenance: assumed, source: "D-006: -230 kJ per mol of C=C over PFAF and EPOX together (55 kcal/mol, SRC-2), less PFAF's -10.8; SRC-1 uses -174.7 for this step"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 3054, Ea: 38000}
+      orders: {UOIL: 1, PFA: 1}
+      temperature_range: [303.15, 368.15]
+      provenance: assumed
+      source: "D-005: lumped constant fitted by scripts/kinetics.py; Ea of SRC-1 Table 4"
+    sources: ["SRC-1 (Olivieri, de Quadros, Giudici)"]
+  - id: ROPN
+    title: Ring opening by formic acid to a hydroxy formate
+    equation: "oxirane (EOIL) + CH2O2 -> hydroxy formate (HYFO)"
+    stoichiometry: {EOIL: -1, FA: -1, HYFO: 1}
+    phase: liquid
+    heat_of_reaction: {value: -90000, provenance: assumed, source: "D-006: the ring-opening enthalpy reported for cottonseed oil, -90 kJ/mol (SRC-4, abstract only); SRC-1 uses an endothermic +37.7, the less conservative"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 247.6, Ea: 47500}
+      orders: {EOIL: 1, FA: 1}
+      temperature_range: [303.15, 368.15]
+      provenance: assumed
+      source: "D-005: one lump for every ring opening (acid, peracid, water, peroxide), fitted by scripts/kinetics.py; Ea of SRC-1 Table 4 for formic acid, the main opener there"
+    sources: ["SRC-1 (Olivieri, de Quadros, Giudici)"]
+  - id: PDEC
+    title: Decomposition of performic acid
+    equation: CH2O3 -> CO2 + H2O
+    stoichiometry: {PFA: -1, CO2: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: PFA, value: 1.0, provenance: assumed, source: "D-008: the traces of performic acid in the effluent decompose in T-401"}
+    heat_of_reaction: {value: -235478, provenance: given, source: "SRC-1 Table 3 (enthalpy of the performic acid degradation)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 1.388e+11, Ea: 97500}
+      orders: {PFA: 1}
+      temperature_range: [303.15, 368.15]
+      provenance: given
+      source: "SRC-1 Table 4: 2.00e-4 1/s at 343.15 K, 97.5 kJ/mol, applied to all the performic acid"
+    sources: ["SRC-1 (Olivieri, de Quadros, Giudici)"]
+  - id: HPDE
+    title: Decomposition of hydrogen peroxide to oxygen
+    equation: H2O2 -> H2O + 0.5 O2
+    stoichiometry: {HP: -1, H2O: 1, O2: 0.5}
+    phase: liquid
+    conversion: {key: HP, value: 0.99, provenance: assumed, source: "D-008: bulk destruction in T-401 at alkaline pH, ASSUMED; the 1 % left leaves in S26 and is polished downstream, outside the boundary"}
+    heat_of_reaction: {value: -98025, provenance: calculated, source: "formation enthalpies of liquid water (-285.825) and liquid hydrogen peroxide (-187.8 kJ/mol), chemicals 1.5.2"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      # 5e-7 1/s at 333.15 K
+      k: {A: 1.745e+6, Ea: 80000}
+      orders: {HP: 1}
+      temperature_range: [303.15, 368.15]
+      provenance: assumed
+      source: "ASSUMED (D-005): about 1 % of the peroxide over a batch. SRC-1 takes the decomposition as negligible below 363 K in acid; iron, copper or alkali make it orders of magnitude faster (D-011)"
+    sources: ["SRC-1 (Olivieri, de Quadros, Giudici)"]
+  - id: NEUT
+    title: Formic acid neutralised with caustic soda
+    equation: CH2O2 + NaOH -> CHNaO2 + H2O
+    stoichiometry: {FA: -1, NAOH: -1, NAFO: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: FA, value: 0.999, provenance: assumed, source: "D-007, D-008: neutralisation with excess caustic, ASSUMED"}
+    heat_of_reaction: {value: -56000, provenance: assumed, source: "ASSUMED: about the heat of neutralisation of a strong acid by a strong base (-55.8 kJ/mol); formic acid's own ionisation enthalpy is close to zero"}
