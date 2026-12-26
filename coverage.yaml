@@ -2126,14 +2126,14 @@ entries:
     variants:
       - {id: liquid-phase-alkali, title: "Liquid-phase condensation with dissolved KOH or NaOH, hydrolysis of the higher condensates"}
       - {id: vapour-phase-solid-base, title: "Vapour-phase condensation over solid bases (Mg/Al oxides, hydrotalcites)"}
-    feeds: []
+    feeds: [isophorone-diamine]
     tier: 2
     covered_by: [{process: isophorone-1, tier: 2, note: "liquid-phase-alkali variant: acetone with 0.06 wt% KOH and about 20 wt% water, adiabatic reactor to 493 K at 5.0 MPa(a), 28 % per pass with the 78/9/13 % isophorone, mesityl oxide and higher-condensate yields of DE 1 095 818, acetone and mesityl oxide recycled, hydrolysis of the condensates heated by a 3.7 MPa(a) wastewater column (the stages of US 8,889,914 B2), decanter, light-ends and vacuum columns; two design specifications and two tears solved by core; 1.418 kg acetone per kg, residue 0.12 kg/kg (US 9,035,102 B2), 40 kt/a; acetone from acetone-1, the KOH solution a gap; vapour-phase variant not covered; concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria (main
       ended at 151), so the ranks stay contiguous (tests/test_registry.py). Issue #1415. The feed
-      of isophorone nitrile, isophorone diamine and isophorone diisocyanate; no library entry
-      consumes it yet. MIBK (#1350) and hexylene glycol, the other products of the acetone aldol
+      of isophorone nitrile, isophorone diamine (isophorone-diamine-1, #1440) and isophorone
+      diisocyanate. MIBK (#1350) and hexylene glycol, the other products of the acetone aldol
       chain, are separate entries.
   - rank: 155
     id: 1-6-hexanediol
@@ -2448,7 +2448,7 @@ entries:
     covered_by:
       - {process: utility-ice-water, tier: 2, note: "ice-water-1c variant: water-cooled single-stage ammonia screw chiller, ice water 6/1 degC, cooling water 25/35 degC, 1000 kW; COP 4.41 from the ASHRAE 90.1 Path A minimum's compressor efficiency on the ammonia cycle; ammonia losses from the IPCC GPG chiller ranges; concept, unreviewed"}
       - {process: utility-brine-minus-15, tier: 2, note: "brine-minus-15c variant: two-stage ammonia plant with an open flash intercooler, 40 wt% glycol brine -10/-15 degC, 1000 kW; COP 2.86; ammonia losses from the IPCC GPG industrial-refrigeration ranges; concept, unreviewed"}
-      - {process: utility-brine-minus-30, tier: 2, note: "brine-minus-30c variant: as brine-minus-15c at 55 wt% glycol, -25/-30 degC; COP 2.04, optimistic at the stages' pressure ratio of 3.92; concept, unreviewed"}
+      - {process: utility-brine-minus-30, tier: 2, note: "brine-minus-30c variant: as brine-minus-15c at 55 wt% glycol, -25/-30 degC; COP 1.95, corrected at the stages' pressure ratio of 3.92; concept, unreviewed"}
     note: >-
       Rank provisional: appended with its covering folders, not yet ranked on the criteria (main
       ended at 172 when this branch started; renumber on merge if another entry takes 173, so the
@@ -3230,8 +3230,104 @@ entries:
       Rank provisional: appended with its covering folder, not yet ranked on the criteria (220,
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Issue #1506. No open world production figure was read, so the band stays n/a.
-
   - rank: 221
+    id: paraformaldehyde
+    title: Paraformaldehyde flakes
+    chemical: paraformaldehyde
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: paraformaldehyde-1, tier: 2, note: "50 wt% formalin by two vacuum stages, flaking and drying to 95 wt% flakes, specified splits, 8 kt/a, concept, unreviewed"}]
+    note: "Provisional rank and relevance pending market data, issue #1451."
+  - rank: 222
+    id: toluene-disproportionation
+    title: Toluene disproportionation to benzene and mixed xylenes
+    chemical: benzene
+    family: aromatics
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [p-xylene]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: toluene-disproportionation-1, tier: 2, note: "Mordenite, hydrogen recycle and four columns. No external C9 feed. Concept, unreviewed."}]
+    note: "Provisional rank for issue 1906. No open route volume used."
+  - rank: 223
+    id: 1-butene
+    title: 1-Butene for polyethylene
+    chemical: 1-butene
+    family: olefins
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [polyethylene]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: 1-butene-1, tier: 2, note: "Selective ethylene dimerisation with recycle, 37.2 kt/a comonomer target. Concept, unreviewed."}]
+    note: "Provisional rank for #879. World output unsourced. Other butene isomers and C4 recovery remain open."
+  - rank: 224
+    id: chlorine-from-hcl
+    title: Chlorine from by-product hydrogen chloride (catalytic oxidation)
+    chemical: chlorine
+    family: chlor-alkali
+    volume: {band: "n/a"}
+    relevance: {ghg: low, other: [chlorine recycling]}
+    variants:
+      - {id: catalytic-oxidation, title: Catalytic gas-phase oxidation with oxygen}
+      - {id: hydrochloric-acid-electrolysis, title: Hydrochloric acid electrolysis}
+    feeds: [mdi-tdi]
+    open_sources: [bref-cak]
+    tier: 2
+    covered_by: [{process: chlorine-from-hcl-1, tier: 2, note: "catalytic-oxidation variant: the 11.0 t/h by-product HCl of tdi-1 oxidised with oxygen over supported RuO2 in a salt-cooled fixed bed (85 % per pass, below the 93 % equilibrium at the outlet), HCl absorption, desorption and full recycle, sulfuric acid drying, liquefaction to 99.9 mol% Cl2, oxygen recycle; 85.6 kt/a; preliminary LCI linking tdi-1 and asu-1, the catalyst's ruthenium a stated gap; hydrochloric acid electrolysis not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (224,
+      contiguous, tests/test_registry.py). Issue #1487. No open world production figure of chlorine
+      made from hydrogen chloride was read, so the band stays n/a.
+  - rank: 225
+    id: benzoic-acid
+    title: Benzoic acid
+    chemical: benzoic-acid
+    family: aromatics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [benzoyl-chloride]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: benzoic-acid-1, tier: 2, note: "liquid-phase air oxidation of toluene over dissolved cobalt at 433 K and 500 kPa (US 4,339,599 A), vent condensed and catalytically oxidised, toluene flash on reaction heat, vacuum light-ends and acid columns, flaker, tar incinerated; benzaldehyde and benzyl alcohol recycled; 75 kt/a; toluene from btx-1; balance by core's propagation and scripts/balance.py, no simulator; conversions ASSUMED; the benzoates and other derivatives are not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (225,
+      contiguous, tests/test_registry.py). Issue #870. No open world production figure was read, so
+      the band stays n/a.
+  - rank: 226
+    id: isophorone-diamine
+    title: Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen)
+    chemical: isophorone-diamine
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: isophorone-diamine-1, tier: 2, note: "hydrogen cyanide added to excess isophorone (2 mol/mol) over sodium methoxide at 423 K, 96.5 % on hydrogen cyanide (US 5 254 711 A Example 1), neutralisation, isophorone recycle and distilled nitrile; imination in liquid ammonia over titanium dioxide and hydrogenation over cobalt at 23 MPa, 98.0 % (US 8 884 063 B2 Example 4), hydrogen loop with purge (DWSIM), ammonia recovery and two vacuum columns to 99.85 wt%; 20 kt/a; by-product shares, separator splits and heats of reaction ASSUMED; preliminary LCI linking isophorone-1, hydrogen-cyanide-1, ammonia-1 and hydrogen-1; catalysts are gaps; isophorone diisocyanate not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (226,
+      contiguous, tests/test_registry.py). Issue #1440. The feed of isophorone diisocyanate, which
+      has no entry. No open world production figure was read, so the band stays n/a.
+  - rank: 227
+    id: purified-phosphoric-acid
+    title: Purified phosphoric acid (technical)
+    chemical: phosphoric-acid
+    family: phosphoric-acid
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: phosphoric-acid-purified-1, tier: 2, note: "Partial extraction of merchant acid with MIBK, 85 wt% technical target. Concept, unreviewed."}]
+    note: "Provisional rank and ASSUMED relevance, issue #1455."
+
+  - rank: 228
     id: chloronitrobenzenes
     title: Chloronitrobenzenes (nitration of chlorobenzene)
     chemical: 4-chloronitrobenzene
@@ -3243,6 +3339,6 @@ entries:
     tier: 2
     covered_by: [{process: chloronitrobenzenes-1, tier: 2, note: "4-chloronitrobenzene with 2-chloronitrobenzene as co-product: adiabatic mixed-acid nitration of chlorobenzene (a Tier 0 estimate in the LCI) with the isomer shares of US 6,586,645 B2 Example 1 (para/ortho 1.64, 0.96 % meta) as a conversion step, sulfuric acid reconcentrated and recycled; isomers separated by two melt crystallisers and vacuum columns after US 3,368,365 A, intermediate cuts recycled, meta-rich cut and dinitro residue incinerated; 20 kt/a para and 12 kt/a ortho isomer ASSUMED; preliminary LCI, mass allocation. NOT covered: 3-chloronitrobenzene as a product (chlorination of nitrobenzene) and 1-chloro-2,4-dinitrobenzene"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (221,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Issue #1525. No open world production figure was read, so the band stays n/a.

@@ -1,0 +1,61 @@
+# Components and templates of isophorone-diamine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 abridged weights applied to the formula),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md SRC-9, SRC-10); single facts, no table copied (library ADR 0037):
+# - boiling and melting points: `chemicals` 1.5.2 (CRC, CAS Common Chemistry, the reference
+#   equations). Isophorone nitrile has no atmospheric boiling point in an open source read here:
+#   584 K is EXTRAPOLATED from two points of the patents, 93.5 C at 0.5 mbar (US 5 254 711 A,
+#   Example 1) and a 200 C sump at 50 mbar (US 7 652 165 B2), DESIGN.md D-009. The imine, the
+#   aminonitrile, the bicyclic amine and the amidine have none and are given none.
+# - vapour_pressure of the nitrile and the diamine: two-point fits, DESIGN.md D-009.
+# - liquid_heat_capacity, kJ/(kmol K): organics by the Dadgostar-Shaw estimate from the formula
+#   (`chemicals` 1.5.2) at 393 K, ASSUMED by that method; water at 393 K, ammonia at 330 K and
+#   23 MPa from the reference equations of state (IAPWS-95, CoolProp); sodium hydroxide the solid's;
+#   liquid hydrogen cyanide 73, ASSUMED (no value in the open packages; 1.2 % of the reaction duty).
+# - liquid_molar_volume, m3/kmol, of what passes the ammonia pump: ammonia at 318 K (reference
+#   equation), water and methylamine rounded, ASSUMED (traces).
+# - ideal_gas: `chemicals` 1.5.2 (ATcT, CRC, the Poling et al. 5th ed. polynomials).
+# The diamine is one component: the cis/trans mixture of the source, 72:28 (D-005).
+# The hydrogen cyanide polymer is counted as its tetramer C4H4N4 (diaminomaleonitrile), ASSUMED.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: IPH, name: "Isophorone (3,5,5-trimethylcyclohex-2-en-1-one)", formula: C9H14O, cas: 78-59-1, molar_mass: 138.210, normal_boiling_point: 487.95, melting_point: 265.15, liquid_heat_capacity: 304.8}
+  - {id: HCN, name: Hydrogen cyanide, formula: CHN, cas: 74-90-8, molar_mass: 27.026, normal_boiling_point: 298.78, melting_point: 259.75, liquid_heat_capacity: 73.0}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15, liquid_heat_capacity: 76.5, liquid_molar_volume: 0.019,
+     ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: MEOH, name: "Methanol (solvent of the methoxide)", formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, melting_point: 175.15, liquid_heat_capacity: 109.0}
+  - {id: NAOME, name: "Sodium methoxide (cyanide addition catalyst)", formula: CH3NaO, cas: 124-41-4, molar_mass: 54.024, liquid_heat_capacity: 88.3}
+  - {id: H3PO4, name: "Phosphoric acid (neutralisation)", formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994, melting_point: 315.55, liquid_heat_capacity: 173.7}
+  - {id: NAH2PO4, name: "Sodium dihydrogen phosphate (dissolved or suspended salt)", formula: NaH2PO4, cas: 7558-80-7, molar_mass: 119.976, liquid_heat_capacity: 129.1}
+  - {id: IPN, name: "Isophorone nitrile (3-cyano-3,5,5-trimethylcyclohexan-1-one)", formula: C10H15NO, cas: 7027-11-4, molar_mass: 165.236, normal_boiling_point: 583.6, melting_point: 339.65, liquid_heat_capacity: 351.8,
+     vapour_pressure: {a: 7.5941, b: 3261.4, c: 0.0, form: log10, pressure_unit: kPa, temperature_unit: K, temperature_range: [360, 590], provenance: assumed, source: "D-009: log10 P/kPa = a - b/T through 366.65 K at 0.05 kPa (US 5 254 711 A, Example 1) and 473 K at 5 kPa (US 7 652 165 B2, sump); extrapolated above 473 K, ASSUMED"}}
+  - {id: DIP, name: "Diisophorone (dimer of isophorone)", formula: C18H28O2, cas: 6244-16-2, molar_mass: 276.420, liquid_heat_capacity: 609.6}
+  - {id: HCNP, name: "Hydrogen cyanide polymer, counted as its tetramer", formula: C4H4N4, molar_mass: 108.104, liquid_heat_capacity: 176.6}
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37, liquid_molar_volume: 0.026,
+     ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: N2, name: "Nitrogen (impurity of the hydrogen)", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36, liquid_molar_volume: 0.035,
+     ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83, melting_point: 195.45, liquid_heat_capacity: 81.0, liquid_molar_volume: 0.0292,
+     ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: NAOH, name: "Sodium hydroxide (hydrogenation promoter)", formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 59.5}
+  - {id: IPNI, name: "Isophorone nitrile imine (3-cyano-3,5,5-trimethylcyclohexan-1-imine)", formula: C10H16N2, molar_mass: 164.252, liquid_heat_capacity: 358.5}
+  - {id: IPDA, name: "Isophorone diamine (3-aminomethyl-3,5,5-trimethylcyclohexan-1-amine), cis/trans mixture", formula: C10H22N2, cas: 2855-13-2, molar_mass: 170.300, normal_boiling_point: 520.15, melting_point: 283.15, liquid_heat_capacity: 403.4,
+     vapour_pressure: {a: 7.4205, b: 2816.5, c: 0.0, form: log10, pressure_unit: kPa, temperature_unit: K, temperature_range: [360, 525], provenance: assumed, source: "D-009: log10 P/kPa = a - b/T through 520.15 K at 101.325 kPa (CAS Common Chemistry value in chemicals 1.5.2) and 432.15 K at 8 kPa (US 10 343 975 B2, top of the diamine column), ASSUMED"}}
+  - {id: IPAN, name: "Isophorone aminonitrile (3-cyano-3,5,5-trimethylcyclohexan-1-amine)", formula: C10H18N2, molar_mass: 166.268, liquid_heat_capacity: 374.5}
+  - {id: IPAA, name: "Isophorone amino alcohol (3-aminomethyl-3,5,5-trimethylcyclohexan-1-ol)", formula: C10H21NO, cas: 15647-11-7, molar_mass: 171.284, normal_boiling_point: 538.15, melting_point: 318.65, liquid_heat_capacity: 399.0}
+  - {id: BIC, name: "Trimethyl-6-azabicyclo[3.2.1]octane (bicyclic amine)", formula: C10H19N, molar_mass: 153.269, liquid_heat_capacity: 359.7}
+  - {id: AMD, name: "Bicyclic amidine of the aminonitrile", formula: C10H18N2, molar_mass: 166.268, liquid_heat_capacity: 374.5}
+  - {id: TMCA, name: "3,3,5-Trimethylcyclohexylamine", formula: C9H19N, cas: 15901-42-5, molar_mass: 141.258, normal_boiling_point: 452.75, liquid_heat_capacity: 338.8}
+  - {id: MMA, name: "Methylamine (from hydrogen cyanide)", formula: CH5N, cas: 74-89-5, molar_mass: 31.058, normal_boiling_point: 266.75, liquid_heat_capacity: 105.0, liquid_molar_volume: 0.048,
+     ideal_gas: {dHf_298: -20910.0, S_298: 242.9, cp_R: [4.193, -0.002122, 4.039e-05, -4.738e-08, 1.751e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+templates:
+  - {id: nitrile, title: "Isophorone nitrile section", components: [IPH, HCN, H2O, MEOH, NAOME, H3PO4, NAH2PO4, IPN, DIP, HCNP]}
+  - {id: gas, title: "Hydrogen make-up", components: [H2, N2]}
+  - {id: amine, title: "Amination, ammonia recovery and distillation (the nitrile section's other components at zero)", components: [H2, N2, NH3, H2O, NAOH, HCN, MMA, IPN, IPNI, IPDA, IPAN, IPAA, BIC, AMD, TMCA, IPH, MEOH, NAOME, H3PO4, NAH2PO4, DIP, HCNP]}
+# property_method is a placeholder: no benchmarked package of core covers these amines, ammonia,
+# hydrogen and water together (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder
