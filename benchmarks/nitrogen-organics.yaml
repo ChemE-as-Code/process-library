@@ -465,6 +465,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
 
+  hdi-specific-hmda:
+    title: Hexamethylenediamine per kg of monomeric HDI
+    unit: kg/kg
+    no_open_reference: "US20050070734A1 Example 1 sets the yield in this model. No independent plant consumption series identified in the issue sources (2026-12-26)."
+  hdi-specific-phosgene:
+    title: Fresh phosgene per kg of monomeric HDI
+    unit: kg/kg
+    no_open_reference: "US20050070734A1 Example 1 reports gross feed without recycle losses. No net plant reference found in the issue sources (2026-12-26)."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -635,3 +644,9 @@ datasets:
         reference: us7227029-yield-after-distillation
         out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
       nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}
+  - process: hexamethylene-diisocyanate-1
+    dataset: monomeric-hdi-from-hmda
+    conditions: {technology: "Gas-phase phosgenation with chlorobenzene wash and HDI vacuum distillation", basis: "Unallocated balance using US20050070734A1 Example 1 yield and ASSUMED purge"}
+    kpis:
+      hdi-specific-hmda: {expression: feed:HMDAF / product:HDIP, per: product:HDIP}
+      hdi-specific-phosgene: {expression: feed:PHF / product:HDIP, per: product:HDIP}
