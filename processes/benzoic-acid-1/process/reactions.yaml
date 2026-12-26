@@ -1,0 +1,99 @@
+# Reactions of benzoic-acid-1 (DESIGN.md D-004, D-006). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics.
+#
+# Oxidiser R101 (D-004): toluene oxidised by air in the liquid phase over dissolved cobalt at 433 K
+# and 500 kPa(a) (US 4,339,599 A). Each conversion is the fraction of its key component's INLET
+# flow, all applied at once (core's conversion step). OX1 to OX6 are keyed on toluene and add up to
+# the conversion per pass, 27.0 %; OX7 and OX8 act on the benzaldehyde and the benzyl alcohol that
+# the recycle returns. The values are ASSUMED, set so that the plant reproduces three sourced
+# figures: 909 mol of benzoic acid recovered per 1000 mol of toluene fed (US 4,339,599 A, cobalt
+# without manganese), a reactor liquid of 25 to 35 wt% benzoic acid with about 2 % benzaldehyde,
+# and about 4.7 kg of high boilers leaving per 100 kg of acid (US 4,578,511 A, both).
+#
+# Heats of reaction on the liquid basis the step works on (core ADR 0059), 298.15 K, from chemicals
+# 1.5.2 formation enthalpies, kJ/mol: toluene(l) 12.36, benzaldehyde(l) -87.0, benzyl alcohol(l)
+# -160.7, water(l) -285.825, CO2 -393.474, CO -110.525. Two are ESTIMATED: benzoic acid(l) -367.18
+# (the solid's -385.2 plus its heat of fusion 18.02, both at their own temperatures) and benzyl
+# benzoate(l) -273.07 (the gas's -191.0 less its heat of vaporization at 298 K, 82.07, thermo
+# 0.6.1). Negative = exothermic, kJ/kmol of extent.
+#
+# Catalytic oxidiser R102 (D-006): gas-phase total oxidation, ideal-gas basis (materials.yaml).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: OX1
+    title: Toluene to benzoic acid
+    equation: C7H8 + 1.5 O2 -> C7H6O2 + H2O
+    stoichiometry: {TOL: -1, O2: -1.5, BA: 1, H2O: 1}
+    phase: liquid
+    catalyst: "cobalt acetate dissolved at 80 ppm(wt) cobalt (US 4,339,599 A)"
+    conversion: {key: TOL, value: 0.2424, provenance: assumed, source: "D-004: ASSUMED; with OX2 to OX6 the pass converts 27.0 % of the toluene, and the plant recovers about 909 mol of benzoic acid per 1000 mol of toluene (US 4,339,599 A)"}
+    heat_of_reaction: {value: -665365, temperature: 298.15, provenance: calculated, source: "liquid basis: benzoic acid(l) -367.18 (estimated, header), water(l) -285.825, toluene(l) 12.36 kJ/mol (chemicals 1.5.2)"}
+  - id: OX2
+    title: Toluene to benzaldehyde
+    equation: C7H8 + O2 -> C7H6O + H2O
+    stoichiometry: {TOL: -1, O2: -1, BAL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: TOL, value: 0.0095, provenance: assumed, source: "D-004: ASSUMED so that the reactor liquid holds about 2 % benzaldehyde (US 4,578,511 A) with OX7 and OX8"}
+    heat_of_reaction: {value: -385185, temperature: 298.15, provenance: calculated, source: "liquid basis, chemicals 1.5.2 (header)"}
+  - id: OX3
+    title: Toluene to benzyl alcohol
+    equation: C7H8 + 0.5 O2 -> C7H8O
+    stoichiometry: {TOL: -1, O2: -0.5, BZOH: 1}
+    phase: liquid
+    conversion: {key: TOL, value: 0.0017, provenance: assumed, source: "D-004: ASSUMED so that the reactor liquid holds about 0.3 wt% benzyl alcohol, as the crude stream of US 4,578,511 A"}
+    heat_of_reaction: {value: -173060, temperature: 298.15, provenance: calculated, source: "liquid basis, chemicals 1.5.2 (header)"}
+  - id: OX4
+    title: Toluene to high boilers (lumped as benzyl benzoate)
+    equation: 2 C7H8 + 2 O2 -> C14H12O2 + 2 H2O
+    stoichiometry: {TOL: -2, O2: -2, BB: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: TOL, value: 0.0135, provenance: assumed, source: "D-004: ASSUMED so that about 4.7 kg of high boilers leave per 100 kg of benzoic acid, with the product and the tar (US 4,578,511 A, streams 13 and 15 of its part A)"}
+    heat_of_reaction: {value: -869440, temperature: 298.15, provenance: assumed, source: "liquid basis with benzyl benzoate(l) -273.07 kJ/mol ESTIMATED (header)"}
+  - id: OX5
+    title: Combustion of toluene to carbon dioxide
+    equation: C7H8 + 9 O2 -> 7 CO2 + 4 H2O
+    stoichiometry: {TOL: -1, O2: -9, CO2: 7, H2O: 4}
+    phase: liquid
+    conversion: {key: TOL, value: 0.0020, provenance: assumed, source: "D-004: ASSUMED; the remainder of the toluene balance at the 909 mol per 1000 mol of US 4,339,599 A once the high boilers, the acid in the tar and the vent are taken off; no open figure for the carbon oxides was read"}
+    heat_of_reaction: {value: -3909978, temperature: 298.15, provenance: calculated, source: "CO2(g), water(l), toluene(l); chemicals 1.5.2 (header)"}
+  - id: OX6
+    title: Partial combustion of toluene to carbon monoxide
+    equation: C7H8 + 5.5 O2 -> 7 CO + 4 H2O
+    stoichiometry: {TOL: -1, O2: -5.5, CO: 7, H2O: 4}
+    phase: liquid
+    conversion: {key: TOL, value: 0.0009, provenance: assumed, source: "D-004: ASSUMED, about 30 % of the burnt carbon as CO; no open figure read"}
+    heat_of_reaction: {value: -1929335, temperature: 298.15, provenance: calculated, source: "CO(g), water(l), toluene(l); chemicals 1.5.2 (header)"}
+  - id: OX7
+    title: Recycled benzaldehyde to benzoic acid
+    equation: C7H6O + 0.5 O2 -> C7H6O2
+    stoichiometry: {BAL: -1, O2: -0.5, BA: 1}
+    phase: liquid
+    conversion: {key: BAL, value: 0.60, provenance: assumed, source: "D-004: ASSUMED; the intermediates are returned to be oxidised to benzoic acid (US 4,578,511 A cycles its overhead stream back to the reactor)"}
+    heat_of_reaction: {value: -280180, temperature: 298.15, provenance: calculated, source: "liquid basis, chemicals 1.5.2; benzoic acid(l) estimated (header)"}
+  - id: OX8
+    title: Recycled benzyl alcohol to benzaldehyde
+    equation: C7H8O + 0.5 O2 -> C7H6O + H2O
+    stoichiometry: {BZOH: -1, O2: -0.5, BAL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: BZOH, value: 0.60, provenance: assumed, source: "D-004: ASSUMED, as OX7"}
+    heat_of_reaction: {value: -212125, temperature: 298.15, provenance: calculated, source: "liquid basis, chemicals 1.5.2 (header)"}
+  - id: CT1
+    title: Total oxidation of toluene (catalytic oxidiser)
+    equation: C7H8 + 9 O2 -> 7 CO2 + 4 H2O
+    stoichiometry: {TOL: -1, O2: -9, CO2: 7, H2O: 4}
+    phase: vapor
+    catalyst: "platinum/palladium on a support, ASSUMED"
+    conversion: {key: TOL, value: 0.998, provenance: assumed, source: "D-006: ASSUMED design target of the oxidiser, to leave a few mg of organic carbon per Nm3; a supplier's guarantee is needed"}
+  - id: CT2
+    title: Oxidation of carbon monoxide (catalytic oxidiser)
+    equation: CO + 0.5 O2 -> CO2
+    stoichiometry: {CO: -1, O2: -0.5, CO2: 1}
+    phase: vapor
+    conversion: {key: CO, value: 0.99, provenance: assumed, source: "D-006: ASSUMED, as terephthalic-acid-1's oxidiser"}
+  - id: CT3
+    title: Total oxidation of benzaldehyde traces (catalytic oxidiser)
+    equation: C7H6O + 8 O2 -> 7 CO2 + 3 H2O
+    stoichiometry: {BAL: -1, O2: -8, CO2: 7, H2O: 3}
+    phase: vapor
+    conversion: {key: BAL, value: 0.998, provenance: assumed, source: "D-006: as CT1"}

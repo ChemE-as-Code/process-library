@@ -1,0 +1,126 @@
+# Reactions of isophorone-diamine-1 (DESIGN.md D-003 to D-005). Schema: `cheme schema
+# process-reactions`. Conversions, not kinetics; each reaction's conversion is of its key
+# component's flow into the step.
+#
+# Heats of reaction: liquid basis at 298.15 K, ammonia liquid, hydrogen gas, kJ/kmol of extent,
+# negative = exothermic. None was found for these compounds in an open source; all are ESTIMATES
+# by analogy (D-008) from the formation enthalpies `chemicals` 1.5.2 gives:
+# - ketone to amine: cyclohexanone + NH3(g) + H2 -> cyclohexylamine + H2O: -147.6 - 285.8 + 271.2
+#   + 45.9 = -116.3 kJ/mol (CRC); -96.4 kJ/mol with liquid ammonia (19.9 kJ/mol, 298 K);
+# - nitrile to amine: propionitrile + 2 H2 -> propylamine -117.0, butyronitrile + 2 H2 ->
+#   butylamine -121.8 kJ/mol (CRC); mean -119.4;
+# - ketone to alcohol: cyclohexanone + H2 -> cyclohexanol -77.0 kJ/mol (CRC);
+# - so the overall amination is -216 kJ/mol (-236 kJ/mol with gaseous ammonia).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---- stage 1: isophorone nitrile (US 5 254 711 A, Example 1)
+  - id: ADD
+    title: Base-catalysed addition of hydrogen cyanide to isophorone
+    equation: C9H14O + HCN -> C10H15NO
+    stoichiometry: {IPH: -1, HCN: -1, IPN: 1}
+    conversion: {key: HCN, value: 0.965, provenance: given, source: "D-003: 96.5 % yield of distilled nitrile on hydrogen cyanide (US 5 254 711 A, Example 1)"}
+    phase: liquid
+    catalyst: "sodium methoxide, 0.62 mol% of the hydrogen cyanide"
+    heat_of_reaction: {value: -85000, provenance: assumed, source: "D-008: ASSUMED between isobutene + HCN -> pivalonitrile, -111 kJ/mol (liquid, CRC in chemicals 1.5.2), less about 25 kJ/mol for the enone's conjugation, and Joback's -42 kJ/mol"}
+    sources: ["US 5 254 711 A (BASF, priority 1992-02-07), Example 1"]
+  - id: POL
+    title: Oligomerisation of hydrogen cyanide (side reaction, counted as the tetramer)
+    equation: 4 HCN -> C4H4N4
+    stoichiometry: {HCN: -4, HCNP: 1}
+    conversion: {key: HCN, value: 0.0345, provenance: assumed, source: "D-003: the rest of the hydrogen cyanide (yield 96.5 %, over 99.9 % converted, under 50 ppm left in the effluent, US 5 254 711 A, Example 1) taken as polymer, ASSUMED"}
+    phase: liquid
+    heat_of_reaction: {value: -170000, provenance: assumed, source: "D-008: ASSUMED about -42 kJ per mol of HCN; no open value for the liquid"}
+    sources: ["US 5 235 089 A: hydrogen cyanide polymer among the by-products"]
+  - id: DIM
+    title: Dimerisation of isophorone to diisophorone (side reaction)
+    equation: 2 C9H14O -> C18H28O2
+    stoichiometry: {IPH: -2, DIP: 1}
+    conversion: {key: IPH, value: 0.0029, provenance: assumed, source: "D-003: 0.6 % of the isophorone reacted (99.4 % yield on it, US 5 254 711 A, Example 1) taken as the dimer, ASSUMED"}
+    phase: liquid
+    heat_of_reaction: {value: -60000, provenance: assumed, source: "D-008: ASSUMED for the Michael addition and ring closure of two enones"}
+    sources: ["US 5 235 089 A: diisophorone among the by-products"]
+  - id: NEU
+    title: Neutralisation of the methoxide with phosphoric acid
+    equation: CH3ONa + H3PO4 -> NaH2PO4 + CH3OH
+    stoichiometry: {NAOME: -1, H3PO4: -1, NAH2PO4: 1, MEOH: 1}
+    conversion: {key: NAOME, value: 1.0, provenance: assumed, source: "D-003: complete, 5 % excess of acid"}
+    phase: liquid
+    heat_of_reaction: {value: -60000, provenance: assumed, source: "D-008: ASSUMED, a strong base with an acid"}
+    sources: ["US 5 254 711 A, Example 1 (85 % phosphoric acid before distillation)"]
+  # ---- stage 2: isophorone diamine (US 8 884 063 B2, Example 4; US 8 877 976 B2)
+  - id: IMI
+    title: Imination of isophorone nitrile with ammonia
+    equation: C10H15NO + NH3 -> C10H16N2 + H2O
+    stoichiometry: {IPN: -1, NH3: -1, IPNI: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.95, provenance: assumed, source: "D-005: ASSUMED at the upper preferred limit of US 8 877 976 B2 (over 80, 90 or 95 %)"}
+    phase: liquid
+    catalyst: titanium dioxide
+    heat_of_reaction: {value: -25000, provenance: assumed, source: "D-008: ASSUMED share of the overall -216 kJ/mol; only the sum enters the adiabatic balance"}
+    sources: ["US 8 884 063 B2 (BASF, priority 2006-12-22), Example 4"]
+  - id: HYD
+    title: Hydrogenation of the imine nitrile to isophorone diamine
+    equation: C10H16N2 + 3 H2 -> C10H22N2
+    stoichiometry: {IPNI: -1, H2: -3, IPDA: 1}
+    conversion: {key: IPNI, value: 1.0, provenance: assumed, source: "D-005: ASSUMED complete; the by-products are counted on the nitrile not iminated"}
+    phase: mixed
+    catalyst: supported cobalt
+    heat_of_reaction: {value: -191000, provenance: assumed, source: "D-008: the overall -216 kJ/mol (header) less the imination's -25"}
+    sources: ["US 8 884 063 B2, Example 4"]
+  - id: AMN
+    title: Overall reductive amination and hydrogenation of the nitrile not iminated in R-201
+    equation: C10H15NO + NH3 + 3 H2 -> C10H22N2 + H2O
+    stoichiometry: {IPN: -1, NH3: -1, H2: -3, IPDA: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.6, provenance: assumed, source: "D-005: with HYD 98.0 % diamine on the nitrile (US 8 884 063 B2, Example 4, its GC composition taken as the molar yield, ASSUMED)"}
+    phase: mixed
+    catalyst: supported cobalt
+    heat_of_reaction: {value: -216000, provenance: assumed, source: "D-008: header, ketone to amine -96.4 and nitrile to amine -119.4 kJ/mol"}
+    sources: ["US 8 884 063 B2, Example 4"]
+  - id: ALC
+    title: Hydrogenation to the amino alcohol (side reaction)
+    equation: C10H15NO + 3 H2 -> C10H21NO
+    stoichiometry: {IPN: -1, H2: -3, IPAA: 1}
+    conversion: {key: IPN, value: 0.16, provenance: assumed, source: "D-005: 0.8 % of the nitrile, ASSUMED share of the 2 % by-products; the crude of US 12 829 525 B2 holds about 0.7 wt%"}
+    phase: mixed
+    heat_of_reaction: {value: -196000, provenance: assumed, source: "D-008: header, ketone to alcohol -77.0 and nitrile to amine -119.4 kJ/mol"}
+    sources: ["US 8 877 976 B2 (Evonik): the amino alcohol as by-product of an incomplete imination"]
+  - id: HALF
+    title: Reductive amination to the aminonitrile (nitrile group left)
+    equation: C10H15NO + NH3 + H2 -> C10H18N2 + H2O
+    stoichiometry: {IPN: -1, NH3: -1, H2: -1, IPAN: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.08, provenance: assumed, source: "D-005: 0.4 % of the nitrile (US 8 884 063 B2, Example 4: 0.4 % aminonitrile)"}
+    phase: mixed
+    heat_of_reaction: {value: -96000, provenance: assumed, source: "D-008: header, ketone to amine"}
+    sources: ["US 8 884 063 B2, Example 4 (0.4 % aminonitrile)"]
+  - id: CYC
+    title: Cyclising hydrogenation to the bicyclic amine (side reaction)
+    equation: C10H15NO + 3 H2 -> C10H19N + H2O
+    stoichiometry: {IPN: -1, H2: -3, BIC: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.02, provenance: assumed, source: "D-005: 0.1 % of the nitrile (US 8 884 063 B2, Example 4: 0.1 % bicyclic compound)"}
+    phase: mixed
+    heat_of_reaction: {value: -216000, provenance: assumed, source: "D-008: ASSUMED as the overall amination"}
+    sources: ["US 8 884 063 B2, Example 4 (0.1 % bicyclic compound)"]
+  - id: AMI
+    title: Formation of the bicyclic amidine (side reaction)
+    equation: C10H15NO + NH3 + H2 -> C10H18N2 + H2O
+    stoichiometry: {IPN: -1, NH3: -1, H2: -1, AMD: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.04, provenance: assumed, source: "D-005: 0.2 % of the nitrile, ASSUMED share"}
+    phase: mixed
+    heat_of_reaction: {value: -130000, provenance: assumed, source: "D-008: ASSUMED, the ketone's amination and the addition of the amine to the nitrile"}
+    sources: ["US 8 877 976 B2: the amidine among the by-products"]
+  - id: SPL
+    title: Loss of the nitrile group and hydrogenation to trimethylcyclohexylamine and methylamine
+    equation: C10H15NO + NH3 + 4 H2 -> C9H19N + CH3NH2 + H2O
+    stoichiometry: {IPN: -1, NH3: -1, H2: -4, TMCA: 1, MMA: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.095, provenance: assumed, source: "D-005: 0.475 % of the nitrile, ASSUMED; the hydrogen cyanide split off is about 820 ppm(wt) of the nitrile, inside the 200-5000 ppm of US 8 877 976 B2"}
+    phase: mixed
+    heat_of_reaction: {value: -284000, provenance: assumed, source: "D-008: ASSUMED, reversal of ADD (+85), hydrogenation of the double bond (-117), amination (-96) and HCN + 2 H2 -> methylamine (-156 kJ/mol, liquids, CRC)"}
+    sources: ["US 8 877 976 B2: retro-reaction to hydrogen cyanide; trimethylcyclohexylamine among the by-products"]
+  - id: RET
+    title: Loss of the nitrile group as hydrogen cyanide (residual cyanide)
+    equation: C10H15NO + NH3 + 2 H2 -> C9H19N + HCN + H2O
+    stoichiometry: {IPN: -1, NH3: -1, H2: -2, TMCA: 1, HCN: 1, H2O: 1}
+    conversion: {key: IPN, value: 0.005, provenance: assumed, source: "D-005: 5 % of the hydrogen cyanide split off left unhydrogenated, ASSUMED: the residual cyanide of the effluent"}
+    phase: mixed
+    heat_of_reaction: {value: -128000, provenance: assumed, source: "D-008: SPL without the hydrogenation of the hydrogen cyanide"}
+    sources: ["US 8 877 976 B2: retro-reaction to hydrogen cyanide"]
