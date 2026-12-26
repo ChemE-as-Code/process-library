@@ -6,16 +6,26 @@
 reports concurrent soda ash addition and SO2 absorption at pH 7.2–7.5
 and 50–75 °C. Select 60 °C and target pH 7.35. Approximate the sampled
 liquor by 24 mass % Na2SO3 and adopt the reported 98.2 mass % dry
-product assay. The description of centrifuge 9, return line 11 and dryer
+product assay. Example I also reports 1.5 wt% NaHSO4. The balance
+lumps this bisulfate with the remaining impurities as Na2SO4. The description of centrifuge 9, return line 11 and dryer
 12 supports liquor recycle and thermal drying. The discussion of evaporative
 purification before Example II gives 102–104 °C at boiling.
 
 The patent crystallises directly during absorption. Applying the boiling
 range to a separate concentrator at 103 °C is an ASSUMED adaptation.
 The absorber discharge can already contain solids. The integrated train's
-deployment is unverified. No industrial balance or numerical dryer setpoint
-was established. All remaining operating values and splits below and in
+deployment is unverified. The dryer setpoint is ASSUMED.
+All remaining operating values and splits below and in
 scripts/balance.py are ASSUMED. No encyclopedia design data are used.
+
+The European Commission [LVIC-S BREF](https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf)
+(August 2007), section 7.16, lists European plants in Table 7.87.
+Table 7.88 gives an industrial balance for anhydrous sodium sulphite
+on a purchased SO2 basis. Our burner supplies 521 kg SO2 per tonne
+of saleable salt before absorption, about 15% below the reported
+616 kg/t. The reference gives 542 kg/t of alkali solution without
+enough composition data to compare with our 861 kg/t dry soda ash.
+Tables 7.89 and 7.90 provide the utility and vent comparisons below.
 
 ## Boundary and closure
 
@@ -27,7 +37,12 @@ in dry 21 mol % oxygen air with 25% excess, giving 16.8 mol % SO2.
 Cool boiler exhaust from 350 to 80 °C. Capture 99% in R101. T101 captures
 90% of the remainder using a diverted portion of the incoming ash and water
 before mixing in R101. Return the resulting sulfite and vent 0.521 kg/h SO2.
-Verify actual stack limits and the need for additional polishing before scale-up.
+At 0 °C and 101.325 kPa the dry vent occupies about 48.3 × 22.414
+= 1083 Nm³/h, giving 481 mg SO2/Nm³. Assuming comparable gas conditions,
+this approaches the top of the BREF Table 7.90 typical range for inert
+carrier gas (100–500 mg/m³) and exceeds the best level (<150 mg/m³).
+Before scale-up, confirm the reporting basis and stack limits and test
+T101 capture of at least 97% to reach that level at fixed gas flow.
 
 Electrolyte steps use specified splits. No equilibrium calculation establishes
 pH, supersaturation, crystal size or bisulfite speciation. Represent all
@@ -84,7 +99,11 @@ sensible heating and losses. Total imported steam is 0.684 kWh/kg,
 below the ASSUMED 1.0 in the library's open Tier 0 activity
 `sodium-sulfite-soda-ash-sulfur-dioxide` because of recovery (1.120
 without it). Retain its ASSUMED 0.1 kWh/kg for all drives at R101.
-Replace with equipment loads when available.
+Table 7.89 gives 2–4 t steam used per tonne of anhydrous sulphites.
+At an ASSUMED 2.1 GJ/t of steam, gross use is 1.120 × 3.6 / 2.1
+= 1.92 t/t, slightly low and sensitive to makeup and distribution losses.
+Power at 0.36 GJ/t exceeds the reported 0.1–0.2 GJ/t. Keep this
+conservative allowance pending blower, pump and solids handling sizing.
 
 E101 rejects the remaining 130 kW of gas cooling to water. The hot end
 could preheat S11, but solids already present can foul a slurry exchanger.

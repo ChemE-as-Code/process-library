@@ -631,11 +631,49 @@ kpis:
   sulfite-ash:
     title: Soda ash per kg of dry sodium sulfite product
     unit: kg/kg
-    no_open_reference: "US4003985 Example I gives reactor feeds but no independent integrated consumption including purge and scrubber."
+    no_open_reference: >-
+      Searched US4003985 Example I and LVIC-S BREF section 7.16 on 2026-12-26
+      for dry soda ash consumption including purge and scrubber. The patent
+      gives reactor feeds and Table 7.88 gives alkali solution without
+      the composition needed to convert it to dry Na2CO3.
   sulfite-steam:
-    title: Imported steam heat per kg of dry sodium sulfite product
+    title: Total steam heat per kg of dry sodium sulfite product
     unit: kWh/kg
-    no_open_reference: "US4003985 gives no integrated steam demand with burner recovery. The open Tier 0 estimate is assumed."
+    references:
+      - id: lvic-s-2007-steam
+        range: [1.16667, 2.33333]
+        basis: unallocated
+        conditions:
+          technology: Dry sulphite production
+          product: Anhydrous sulphites
+        source:
+          citation: European Commission, LVIC-S BREF (August 2007)
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: Section 7.16, Table 7.89
+          kind: bref
+          accessed: "2026-12-26"
+        note: >-
+          Convert 2–4 t steam used/t at an ASSUMED 2.1 GJ/t condensing
+          enthalpy by multiplying by 2.1/3.6 to obtain kWh/kg. Include
+          burner steam with imports because the reference measures use.
+  sulfite-electricity:
+    title: Electricity per kg of dry sodium sulfite product
+    unit: kWh/kg
+    references:
+      - id: lvic-s-2007-electricity
+        range: [0.02778, 0.05556]
+        basis: unallocated
+        conditions:
+          technology: Dry sulphite production
+          product: Anhydrous sulphites
+        source:
+          citation: European Commission, LVIC-S BREF (August 2007)
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: Section 7.16, Table 7.89
+          kind: bref
+          accessed: "2026-12-26"
+        note: >-
+          Divide 0.1–0.2 GJ/t by 3.6 to obtain kWh/kg.
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -820,6 +858,28 @@ datasets:
   - process: sodium-sulfite-1
     dataset: anhydrous-sodium-sulfite
     conditions: {technology: "Soda ash and sulfur combustion with heat recovery and evaporative crystallisation"}
+    constants:
+      recovered-heat:
+        value: 0.436
+        unit: kWh/kg
+        provenance: calculated
+        source: "sodium-sulfite-1/DESIGN.md, Heat and inventory and scripts/balance.py, 65% of 297 MJ/kmol at 8.13 kmol S/h over 1000 kg/h salt."
     kpis:
       sulfite-ash: {expression: feed:ASH / product:SALT, per: product:SALT}
-      sulfite-steam: {expression: feed:LPS / product:SALT, per: product:SALT}
+      sulfite-steam:
+        expression: feed:LPS / product:SALT + const:recovered-heat
+        per: product:SALT
+        reference: lvic-s-2007-steam
+        out_of_range_reason: >-
+          Gross heat corresponds to 1.92 t/t. The screening balance omits
+          steam distribution losses and assumes 1600 kg/h makeup. Another
+          100 kg/h evaporated would raise demand by 0.068 kWh/kg into range.
+      sulfite-electricity:
+        expression: feed:POWER / product:SALT
+        per: product:SALT
+        reference: lvic-s-2007-electricity
+        out_of_range_reason: >-
+          The ASSUMED Tier 0 allowance for all drives (0.36 GJ/t) is 80%
+          above the upper bound. Retain it as a conservative estimate until
+          the combustion air blower, slurry circulation and solids handling
+          loads are sized. The excess has no measured basis.
