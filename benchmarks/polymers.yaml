@@ -380,6 +380,15 @@ kpis:
         conditions: {technology: "HIPS plants in Europe, the variety of technologies used (APME data, 2002)", region: EU, year: 2002}
         source: *bref-pol-hips
 
+  paa-acid:
+    title: Glacial acid per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Example 3 gives flask charges but no commercial consumption range including losses (reviewed 2026-12-24)."
+  paa-caustic:
+    title: Caustic soda solution (50 wt%) per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Examples 1 and 3 use a fixed neutralisation target and give no plant range (reviewed 2026-12-24)."
+
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -511,6 +520,12 @@ datasets:
         per: product:PELLETS
         reference: bref-pol-hips-energy
         out_of_range_reason: "D-012 in processes/high-impact-polystyrene-1/DESIGN.md: the dataset counts the process line's electricity (526 kW) and the heat the hot oil delivers to E-101 (589 kW), 0.54 GJ/t, below the BREF's lowest total of 1.48 GJ/t. Not counted: the hot-oil heater's losses and the cooling-water system's power (in their backgrounds), start-ups, tracing, HVAC, nitrogen and buildings, and the BREF does not say how it adds fuel and power; the concept's powers are ASSUMED (D-009)."
+  - process: polyacrylic-acid-1
+    dataset: aqueous-sodium-polyacrylate
+    conditions: {technology: "Semibatch with post-neutralisation", basis: "Solution as discharged, 37.2 wt% polymer repeats (D-001)"}
+    kpis:
+      paa-acid: {expression: feed:ACID / product:SOL, per: product:SOL}
+      paa-caustic: {expression: feed:BASE / product:SOL, per: product:SOL}
   - process: polyvinyl-alcohol-1
     dataset: polyvinyl-alcohol-from-vinyl-acetate-by-solution-polymerisation-and-methanolysis-50-kt-a-concept
     conditions: {technology: "vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled, methanolysis with sodium methoxide to 98.5 mol%, two-stage methanol wash, drying, methanol recovery by azeotrope column, extractive distillation with water and methanol/water column, no heat integration", basis: "concept balance, unallocated, ASSUMED splits, reflux ratios and drive powers (DESIGN.md D-004 to D-009)"}
