@@ -7,7 +7,7 @@ scripts/balance.py) are read as YAML and checked against what the folder states:
   solvent 3.0 kg per kg of extractor feed;
 - the product purities and the per-t figures of process.yaml, README.md and DESIGN.md;
 - the energy per t of benzene, toluene and xylenes (steam, fired heat, pumps);
-- the Tier 1 dataset is gone, the seven consumers link the Tier 2 dataset by its keys and the
+- the Tier 1 dataset is gone, the listed consumers link the Tier 2 dataset by its keys and the
   benchmark binds it.
 """
 
@@ -22,6 +22,7 @@ KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "btx-1"
 CONSUMERS = {
     "acrylic-acid-1": ("feed:TOL", "product:TOLUENE"),
+    "toluene-disproportionation-1": ("feed:TOLF", "product:TOLUENE"),
     "benzyl-alcohol-1": ("feed:TOLF", "product:TOLUENE"),
     "benzyl-bromide-1": ("feed:TOL", "product:TOLUENE"),
     "benzyl-chloride-1": ("feed:TOL", "product:TOLUENE"),

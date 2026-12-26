@@ -3,9 +3,10 @@
 # ///
 """Decide which process folders the validate workflow checks for a change.
 
-Each plant is validated in a job of its own (``validate.yml``), about 175 plants and 190 jobs
-for the whole library in December 2026 (GitHub allows 256 jobs in one matrix,
-``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
+Each plant is validated in a job of its own (``validate.yml``), about 240 plants and 257 jobs
+for the whole library at the end of December 2026. GitHub expands at most 256 jobs from one
+matrix, so the jobs are split over two matrix jobs, ``validate`` and ``validate-2`` (``matrix``
+and ``matrix2``, ``MATRIX_MAX`` jobs each, ADR 0072; ``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
 the LCA checks read the plant folder alone, and what crosses folders (catalog, LCI database,
 the tooling tests) is checked by the library job on every run. So:
 
@@ -33,14 +34,15 @@ The engineering tests (pytest marker ``engineering``) regenerate whole processes
 full check, when a process they name changed, or when a module carrying the marker, or any
 other file under ``tests/`` that is not a test module (``conftest.py``, fixtures), changed.
 
-The plants come slowest first, and each plant of ``SLOW`` is checked in three parallel parts
+The plants come slowest first, and as many plants of ``SLOW`` as the 256-job limit allows run in three parallel parts
 (``validate``, ``lca``, ``gates``) instead of one job: on a full check the matrix waits for
 free runners, and the slowest plant, started last in alphabetical order, set the run's length
 (ADR 0046).
 
 Reads the changed paths, one per line, from ``--changed`` (``-`` for stdin) and writes
 ``full``, ``plants`` (JSON list of plant folders), ``matrix`` (JSON list of the validate jobs,
-``{"plant", "part"}`` each, part ``all`` for a plant in one job), ``processes`` (space-separated
+``{"plant", "part"}`` each, part ``all`` for a plant in one job; its first ``MATRIX_MAX`` jobs, with
+``matrix2`` the rest, empty when there is none), ``processes`` (space-separated
 ids for ``check_balance_scripts.py --process``) and ``engineering`` as ``key=value`` lines, the
 format of ``$GITHUB_OUTPUT``.
 """
@@ -107,6 +109,7 @@ TOOLING_SCRIPTS = (
     "release_metadata",
     "render_previews",
     "routes",
+    "select_tests",
 )
 TOOLING = (
     re.compile(rf"scripts/(?:{'|'.join(TOOLING_SCRIPTS)})\.py"),
@@ -127,7 +130,7 @@ MARKER = re.compile(r"^[ \t]*(?:@|\w+[ \t]*=[ \t]*\[?[ \t]*)pytest\.mark\.engine
 
 #: Minutes of each plant's validate job on the runner, when one takes more than 5 (validate run
 #: 48573425515, core 067587f, 2026-12-10: validate, LCA check, gates): these start first and
-#: run in three parallel parts. Add a plant here when its job grows past 5 minutes.
+#: run in three parallel parts when space permits. Add a plant here when its job grows past 5 minutes.
 SLOW = {
     "tert-butyldimethylsilyl-chloride-1": 28,
     "oxalyl-chloride-1": 18,
@@ -197,12 +200,30 @@ def _engineering_test_input(library: Path, path: str) -> bool:
     return module.is_file() and bool(MARKER.search(module.read_text(encoding="utf-8")))
 
 
+#: GitHub expands at most 256 jobs from one matrix (ADR 0072)
+MATRIX_MAX = 256
+#: the matrix jobs of validate.yml: validate and validate-2
+MATRIX_JOBS = 2
+
+
+def matrix_halves(jobs: list[dict[str, str]]) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """The validate jobs for ``validate`` and ``validate-2``: the first ``MATRIX_MAX`` jobs
+    (slowest first, so they start first) and the rest."""
+    if len(jobs) > MATRIX_MAX * MATRIX_JOBS:
+        raise SystemExit(f"{len(jobs)} validate jobs exceed {MATRIX_JOBS} matrices of {MATRIX_MAX}: "
+                         "add a matrix job to validate.yml (ADR 0072)")
+    return jobs[:MATRIX_MAX], jobs[MATRIX_MAX:]
+
+
 def validate_matrix(plants: list[str]) -> list[dict[str, str]]:
-    """The validate jobs: a plant of SLOW in its three parts, every other plant in one job, in
-    the order of ``plants`` (slowest first)."""
+    """Reserve one job per plant, then parallelise the slowest checks first."""
+    spare = 256 - len(plants)
     jobs = []
     for plant in plants:
-        parts = PARTS if plant.removeprefix("processes/") in SLOW else ("all",)
+        parts = ("all",)
+        if plant.removeprefix("processes/") in SLOW and spare >= len(PARTS) - 1:
+            parts = PARTS
+            spare -= len(PARTS) - 1
         jobs += [{"plant": plant, "part": part} for part in parts]
     return jobs
 
@@ -222,7 +243,9 @@ def main(argv: list[str] | None = None) -> int:
     result = scope(args.library, changed)
     print(f"full={str(result['full']).lower()}")
     print(f"plants={json.dumps(result['plants'])}")
-    print(f"matrix={json.dumps(validate_matrix(result['plants']))}")
+    first, rest = matrix_halves(validate_matrix(result["plants"]))
+    print(f"matrix={json.dumps(first)}")
+    print(f"matrix2={json.dumps(rest)}")
     print(f"processes={' '.join(result['processes'])}")
     print(f"engineering={str(result['engineering']).lower()}")
     return 0

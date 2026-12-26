@@ -28,7 +28,7 @@ description: |
   recycles are tear streams; the separators are component splits (`recovery:`, ASSUMED inside
   the patents' purities). The plant yields 97.73 % of theory on n-butanal, the 97.74 % of
   US 4 684 750 A. Per kg of 2-ethylhexanol: 0.713 kg propylene, 0.530 kg synthesis gas,
-  0.034 kg hydrogen, 0.059 kg isobutanal co-produced; 0.48 kWh of MP steam, 1.39 kWh to
+  0.034 kg hydrogen, 0.059 kg isobutanal co-produced; 0.58 kWh of MP steam, 1.49 kWh to
   cooling water. See DESIGN.md for every assumption.
 
   A DWSIM cross-check of the balance (D-011 to D-013, core ADR 0110 and 0113) simulates the hydrogenation
@@ -37,9 +37,9 @@ description: |
   against thermo's evaluated data: E-401 is sized for 1.24 MW and E-302 for 4.52 MW, above the balance's
   (DWSIM's liquid-Cp correlation for 1-octanol, the surrogate, against thermo's measured fit for
   2-ethylhexanol); the columns C-401 to C-403 stay open on the same heat capacity. C-102's assumed
-  reflux of 50 has no margin on the plant's own volatilities (the minimum is 48 to 52; 50 is 1.03 x it)
-  and a DWSIM minimum of 63.6 corroborates it, so the published C-102 duties are questioned and the
-  plant is not final.
+  reflux of 50 had no margin (D-013); an Aspen Plus RADFRAC design (D-015: 94 stages, feed stage 78)
+  settles it at a reflux of 100, a 10.3 MW reboiler (8.7 MW from R-101 and 1.6 MW on MP steam) and
+  a 10.4 MW condenser.
 families: [oxygenates]
 keywords: [2-ethylhexanol, 2-EH, oxo alcohol, oxo process, hydroformylation, propylene, synthesis gas, rhodium, TPPTS, aqueous biphasic catalysis, Ruhrchemie/Rhone-Poulenc, n-butanal, butyraldehyde, isobutyraldehyde, aldol condensation, 2-ethylhexenal, sodium hydroxide, hydrogenation, copper catalyst, nickel catalyst, distillation, plasticiser alcohol, design specification, recycle]
 facets:
@@ -98,9 +98,9 @@ chemistry:
   # The heavy ends (product:HVY, 0.018 kg/kg of heavies with 7 wt% 2-ethylhexanol, to the site's
   # liquid fuel, a gap) carry no chemical: the registry has no slug for an oxo heavies mixture.
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.479 kWh/kg of MP steam 1500 kPa(a): E-301 and the reboilers of C-401 to C-403; R-101's heat covers C-102's reboiler and R-301's LP steam R-302's feed heater"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.583 kWh/kg of MP steam 1500 kPa(a): E-301, the reboilers of C-401 to C-403 and the 1.56 MW of C-102's reboiler that R-101's heat does not cover (D-015); R-301's LP steam covers R-302's feed heater"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.031 kWh/kg: the two cycle-gas compressors, C-102's vent compressor, the pumps and the vacuum pumps of the three vacuum columns"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.39 kWh/kg removed by cooling water: the condensers and coolers and R-101's trim cooler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.49 kWh/kg removed by cooling water: the condensers and coolers (R-101's trim cooler has no duty at C-102's design reflux, D-015)"}
 basis:
   capacity: "120 kt/a 2-ethylhexanol (15 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
   operating_hours_per_year: 8000
