@@ -1,0 +1,544 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# High-rate anaerobic pretreatment of a brewery-type wastewater in UASB reactors: equalisation and
+# preacidification with caustic soda and urea dosing, heating, UASB reactors, biogas
+# desulfurisation, hot-water boiler for the plant's own heat, flare for the surplus
+# (DESIGN.md D-001 to D-009). Where the values come from:
+# - cheme process propagate: every flow and composition downstream of the feeds, and the boiler's
+#   duty (Q2) from its conversion step;
+# - scripts/balance.py (run with `cheme run scripts/balance.py`, library ADR 0027): the influent in
+#   model components, the reagent doses, the reaction conversions, the split of the reactor outlet
+#   (Henry's law, carbonate equilibrium), the boiler's share of the biogas, the combustion air,
+#   the heat demand and the power;
+# - temperatures and pressures are design choices with their source.
+schema: cheme/process/v1
+kind: flowsheet
+title: High-rate anaerobic pretreatment of industrial wastewater, UASB (brewery type, 3000 m3/d)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 125 m3/h (3000 m3/d) of brewery wastewater at 5.34 kg COD/m3 (668 kg COD/h), UASB at 308.15 K, 79 % COD removal (D-002, D-004)", default: true}
+tolerance: {abs: 0.5, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: WW, title: "High-COD wastewater from the producing plant", category: wastewater, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt%", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: UREA, title: "Urea (nitrogen dosing)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: IRON, title: "Iron hydroxide bed material (year average)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: boiler, direction: out}, {id: flare, direction: out}]}
+  - id: POWER
+    title: Electric power (AC, grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: w1, direction: out, kind: energy}
+      - {id: w2, direction: out, kind: energy}
+      - {id: w3, direction: out, kind: energy}
+      - {id: w4, direction: out, kind: energy}
+      - {id: w5, direction: out, kind: energy}
+products:
+  - {id: EFF, title: "Pretreated effluent to aerobic polishing", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: SLUDGE, title: "Excess granular sludge to digestion or incineration with energy recovery, or to seeding", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: LEAK, title: "Biogas leakage to the atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: SPENT, title: "Spent desulfurisation bed to landfill", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Boiler flue gas to the atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: FLAREGAS, title: "Flare gas to the atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Heat lost to the ambient air
+    category: utility
+    utility: {kind: air_cooling}
+    ports:
+      - {id: q3, direction: in, kind: energy}
+
+blocks:
+  - id: EQ
+    title: Equalisation and preacidification, dosing and heating
+    class: ReactingChemicals
+    ports:
+      - {id: ww, direction: in}
+      - {id: naoh, direction: in}
+      - {id: urea, direction: in}
+      - {id: out, direction: out}
+      - {id: w1, direction: in, kind: energy}
+      - {id: w2, direction: in, kind: energy}
+      - {id: w3, direction: in, kind: energy}
+      - {id: heat, direction: in, kind: energy}
+  - id: MET
+    title: UASB reactors with gas, liquid and sludge separation
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: eff, direction: out}
+      - {id: sludge, direction: out}
+      - {id: leak, direction: out}
+  - id: GAS
+    title: Biogas desulfurisation, blower and flare
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: iron, direction: in}
+      - {id: air, direction: in}
+      - {id: spent, direction: out}
+      - {id: fuel, direction: out}
+      - {id: flue, direction: out}
+      - {id: w4, direction: in, kind: energy}
+  - id: HEAT
+    title: Biogas hot-water boiler
+    class: ReactingChemicals
+    ports:
+      - {id: fuel, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+      - {id: heat, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+      - {id: w5, direction: in, kind: energy}
+
+steps:
+  - id: P101
+    block: EQ
+    title: "Influent pumps"
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: ww}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w1}
+  - id: T101
+    block: EQ
+    title: "Equalisation and preacidification tank (750 m3), pH control and urea dosing"
+    class: ReactingChemicals
+    reactions: [ACID, NEUT, HYDR]
+    reactor: conversion
+    links: [{target: equipment, ref: T-101}, {target: equipment, ref: P-103}, {target: equipment, ref: P-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: urea, direction: in, delegates: urea}
+      - {id: out, direction: out}
+  - id: U101
+    block: EQ
+    title: "Mixers of the equalisation tank"
+    class: ProcessStep
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: w, direction: in, kind: energy, delegates: w2}
+  - id: P102
+    block: EQ
+    title: "Reactor feed pumps"
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w3}
+  - id: E101
+    block: EQ
+    title: "Feed heater on the hot-water circuit"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+  - id: R101
+    block: MET
+    title: "UASB reactors, 2 x 750 m3"
+    class: ReactingChemicals
+    reactions: [METS, GROW, METX, METP, METH, METN, SRED]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+  - id: V101
+    block: MET
+    title: "Three-phase separators at the top of the reactors, sludge draw-off"
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        gas: {CH4: 0.9830677, CO2: 0.7898404, H2S: 0.3892664, H2O: 0.0001010544}
+        sludge: {BIO: 0.6255362, H2O: 0.004029681, PROT: 0.004030088, SUB: 0.004030088, XS: 0.004030088, NH3: 0.004030088, H3PO4: 0.004030088, ALK: 0.004030088, HAC: 0.004030088, NAAC: 0.004030088, CH4: 6.823874e-05, CO2: 0.0008469615, H2S: 0.00246131}
+      provenance: assumed
+      source: "scripts/balance.py: biogas at 103 kPa(a) saturated with water, CO2 and H2S in equilibrium with the effluent at 308.15 K and pH 6.8 (Henry constants of Sander 2015, dissociation constants of phreeqc.dat), dissolved methane 1.5 times its equilibrium (ASSUMED); 100 g/m3 of biomass in the effluent (ASSUMED), the rest in excess sludge at 40 g VSS per kg; D-004 to D-007"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: sludge, direction: out, delegates: sludge}
+      - {id: eff, direction: out, delegates: eff}
+  - id: X101
+    block: MET
+    title: "Biogas leakage (year average of the gas collectors, gas line and relief)"
+    class: SplittingMaterial
+    split: {leak: 0.05}   # IPCC 2006 Guidelines Vol. 5 ch. 4: 5 % default for unintentional leakage, D-007
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: leak, direction: out, delegates: leak}
+      - {id: gas, direction: out, delegates: gas}
+  - id: A301
+    block: GAS
+    title: "Iron hydroxide desulfurisation bed (reaction)"
+    class: ReactingChemicals
+    reactions: [DSUL]
+    reactor: conversion
+    links: [{target: equipment, ref: A-301}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: iron, direction: in, delegates: iron}
+      - {id: out, direction: out}
+  - id: X301
+    block: GAS
+    title: "Desulfurisation bed (gas leaving the solids)"
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        spent: {FEOOH: 1.0, FE2S3: 1.0}
+      provenance: assumed
+      source: "D-008: the solids stay in the bed until it is changed; year average"
+    links: [{target: equipment, ref: A-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: spent, direction: out, delegates: spent}
+      - {id: gas, direction: out}
+  - id: K301
+    block: GAS
+    title: "Biogas blower"
+    class: GeneratingFlow
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w4}
+  - id: X302
+    block: GAS
+    title: "Biogas to the boiler and to the flare"
+    class: SplittingMaterial
+    split: {boiler: 0.7229505}   # scripts/balance.py: the share whose heat covers the plant's demand (D-009)
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: boiler, direction: out, delegates: fuel}
+      - {id: flare, direction: out}
+  - id: F301
+    block: GAS
+    title: "Enclosed flare for the surplus biogas"
+    class: ReactingChemicals
+    reactions: [COMF, OXSF]
+    reactor: conversion
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: flue, direction: out, delegates: flue}
+  - id: B401
+    block: HEAT
+    title: "Biogas hot-water boiler"
+    class: ReactingChemicals
+    reactions: [COMB, OXSB]
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: B-401}]
+    ports:
+      - {id: gas, direction: in, delegates: fuel}
+      - {id: air, direction: in, delegates: air}
+      - {id: flue, direction: out, delegates: flue}
+      - {id: heat, direction: out, kind: energy}
+  - id: U401
+    block: HEAT
+    title: "Hot-water circuit"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: P-401}]
+    ports:
+      - {id: heat, direction: in, kind: energy}
+      - {id: out, direction: out, kind: energy, delegates: heat}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: U402
+    block: HEAT
+    title: "Boiler fan, hot-water and dosing pumps, instruments"
+    class: ProcessStep
+    links: [{target: equipment, ref: B-401}]
+    ports:
+      - {id: w, direction: in, kind: energy, delegates: w5}
+
+streams:
+  - id: S1
+    title: "Wastewater from the producing plant"
+    from: WW.out
+    to: P101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 301.05, provenance: assumed, source: "mean of 27.9 degC (Enitan et al. 2015, Table I), D-002"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 125000.0, provenance: assumed, source: "scripts/balance.py: 125 m3/h, ASSUMED inside the range of a brewery (van Lier 2012, slide 14), at 1000 kg/m3 (the LCI convention), D-002"}
+        composition: {basis: mass_fraction, values: {PROT: 0.00027347, SUB: 0.003298832, XS: 0.001215027, NH3: 1.048099e-05, H3PO4: 2.446497e-05, ALK: 0.0008393382, NA2SO4: 7.393396e-05, H2O: 0.9942645}, provenance: assumed, source: "scripts/balance.py: total COD 5341, soluble COD 3902, protein 273 g/m3, ammonia nitrogen 8.6 g N/m3 and orthophosphate 23.7 g/m3 (Enitan et al. 2015, Table I, means), alkalinity 500 g CaCO3/m3 (the lowest value measured there), sulfate 50 g/m3 (ASSUMED), as model components; D-002, D-005, D-006"}
+  - id: S2
+    title: "Caustic soda 50 wt%"
+    from: NAOH.out
+    to: T101.naoh
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-009"}
+        flow: {value: 177.5503, provenance: assumed, source: "scripts/balance.py: the dose that holds the reactor at pH 6.8 against the CO2 of its own biogas, on the influent's alkalinity of 500 g CaCO3/m3; D-005"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-005: commercial 50 wt% solution"}
+  - id: S3
+    title: "Urea (counted dry)"
+    from: UREA.out
+    to: T101.urea
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 2.255053, provenance: assumed, source: "scripts/balance.py: the dose that leaves 10 g N/m3 of ammonium in the effluent (ASSUMED); D-005"}
+        composition: {basis: mass_fraction, values: {UREA: 1.0}, provenance: assumed, source: "D-005: dissolved in process water at the plant, whose amount is not counted"}
+  - id: S4
+    title: "Wastewater to the equalisation tank"
+    from: P101.out
+    to: T101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 301.05, provenance: assumed, source: "D-003"}
+        pressure: {value: 180.0, provenance: assumed, source: "D-009"}
+        flow: {value: 125000.0, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 67b1152743ac7de5}
+        composition: {basis: mass_fraction, values: {PROT: 0.00027347, SUB: 0.003298832, XS: 0.001215027, NH3: 1.048099e-05, H3PO4: 2.446497e-05, ALK: 0.0008393382, NA2SO4: 7.393396e-05, H2O: 0.9942645}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 67b1152743ac7de5}
+  - id: S5
+    title: "Preacidified wastewater"
+    from: T101.out
+    to: P102.in
+    template: water
+    state:
+      design:
+        temperature: {value: 301.05, provenance: assumed, source: "D-003"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 125180.0, provenance: calculated, source: 'cheme process propagate: reactor T101 from S2 S3 S4', fingerprint: 9e2fe8568cb7fa3a}
+        composition: {basis: mole_fraction, values: {H2O: 0.999003, SUB: 0.000198662, XS: 0.000135502, PROT: 4.37157e-05, HAC: 7.62492e-05, NAAC: 0.000321074, BIO: 0.0, NH3: 2.19915e-05, UREA: 0.0, H3PO4: 4.51437e-06, ALK: 0.000180667, NA2SO4: 9.41233e-06, NAOH: 0.0, CO2: 5.43178e-06, CH4: 0.0, H2S: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor T101 from S2 S3 S4', fingerprint: f7b93bf64d1a958e}
+  - id: S6
+    title: "Preacidified wastewater to the heater"
+    from: P102.out
+    to: E101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 301.05, provenance: assumed, source: "D-003"}
+        pressure: {value: 240.0, provenance: assumed, source: "D-009"}
+        flow: {value: 125180.0, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S5', fingerprint: f37f5197b7ee8ee7}
+        composition: {basis: mole_fraction, values: {H2O: 0.999003, SUB: 0.000198662, XS: 0.000135502, PROT: 4.37157e-05, HAC: 7.62492e-05, NAAC: 0.000321074, BIO: 0.0, NH3: 2.19915e-05, UREA: 0.0, H3PO4: 4.51437e-06, ALK: 0.000180667, NA2SO4: 9.41233e-06, NAOH: 0.0, CO2: 5.43178e-06, CH4: 0.0, H2S: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S5', fingerprint: f37f5197b7ee8ee7}
+  - id: S7
+    title: "Heated feed to the UASB reactors"
+    from: E101.out
+    to: R101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003: 35 degC, inside the 20 to 40 degC of the CWW BREF (Table 3.109)"}
+        pressure: {value: 180.0, provenance: assumed, source: "D-009"}
+        flow: {value: 125180.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: 431d3c712891c59a}
+        composition: {basis: mole_fraction, values: {H2O: 0.999003, SUB: 0.000198662, XS: 0.000135502, PROT: 4.37157e-05, HAC: 7.62492e-05, NAAC: 0.000321074, BIO: 0.0, NH3: 2.19915e-05, UREA: 0.0, H3PO4: 4.51437e-06, ALK: 0.000180667, NA2SO4: 9.41233e-06, NAOH: 0.0, CO2: 5.43178e-06, CH4: 0.0, H2S: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: 431d3c712891c59a}
+  - id: S8
+    title: "Reactor contents at the top of the reactors (year average)"
+    from: R101.out
+    to: V101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-009"}
+        flow: {value: 125180.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 0ecba94728d4f507}
+        composition: {basis: mole_fraction, values: {H2O: 0.997389, SUB: 4.58808e-05, XS: 3.12941e-05, PROT: 1.00961e-05, HAC: 3.80775e-06, NAAC: 1.60339e-05, BIO: 4.26366e-05, NH3: 1.28935e-05, UREA: 0.0, H3PO4: 4.5088e-06, ALK: 0.00050389, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.000815426, CH4: 0.00111464, H2S: 9.40072e-06, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 541b72c9ae5f9b8d}
+  - id: S9
+    title: "Biogas from the gas collectors"
+    from: V101.gas
+    to: X101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-009"}
+        flow: {value: 331.287, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+        composition: {basis: mole_fraction, values: {H2O: 0.0546506, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.34922, CH4: 0.594146, H2S: 0.00198419, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+  - id: S10
+    title: "Pretreated effluent to aerobic polishing"
+    from: V101.eff
+    to: EFF.in
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 124325.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+        composition: {basis: mole_fraction, values: {H2O: 0.999158, SUB: 4.59668e-05, XS: 3.13528e-05, PROT: 1.0115e-05, HAC: 3.81489e-06, NAAC: 1.6064e-05, BIO: 1.60605e-05, NH3: 1.29177e-05, UREA: 0.0, H3PO4: 4.51725e-06, ALK: 0.000504835, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.000171691, CH4: 1.89088e-05, H2S: 5.7521e-06, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+  - id: S11
+    title: "Excess granular sludge"
+    from: V101.sludge
+    to: SLUDGE.in
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 523.898, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+        composition: {basis: mole_fraction, values: {H2O: 0.992593, SUB: 4.56648e-05, XS: 3.11468e-05, PROT: 1.00486e-05, HAC: 3.78982e-06, NAAC: 1.59584e-05, BIO: 0.00658675, NH3: 1.28328e-05, UREA: 0.0, H3PO4: 4.48757e-06, ALK: 0.000501518, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.000170563, CH4: 1.87846e-05, H2S: 5.7143e-06, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S8', fingerprint: 09810e3355cd3d29}
+  - id: S12
+    title: "Biogas leakage"
+    from: X101.leak
+    to: LEAK.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 16.5644, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9', fingerprint: 350cdfa896b9cd62}
+        composition: {basis: mole_fraction, values: {H2O: 0.0546506, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.34922, CH4: 0.594146, H2S: 0.00198419, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9', fingerprint: b8819eb5708b282e}
+  - id: S13
+    title: "Iron hydroxide bed material (year average)"
+    from: IRON.out
+    to: A301.iron
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 2.822034, provenance: assumed, source: "scripts/balance.py: 99 % of the H2S at a use of 50 % of the iron hydroxide (both ASSUMED); D-008"}
+        composition: {basis: mass_fraction, values: {FEOOH: 1.0}, provenance: assumed, source: "D-008: counted as FeOOH, without binder and water"}
+  - id: S14
+    title: "Biogas to desulfurisation"
+    from: X101.gas
+    to: A301.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-009"}
+        flow: {value: 314.723, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9 S12', fingerprint: 237168ea54d5a57b}
+        composition: {basis: mole_fraction, values: {H2O: 0.0546506, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.34922, CH4: 0.594146, H2S: 0.00198419, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9', fingerprint: b8819eb5708b282e}
+  - id: S15
+    title: "Desulfurised gas with the bed solids (year average)"
+    from: A301.out
+    to: X301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 102.0, provenance: assumed, source: "D-009"}
+        flow: {value: 317.545, provenance: calculated, source: 'cheme process propagate: reactor A301 from S13 S14', fingerprint: 3710ab0a6663d71b}
+        composition: {basis: mole_fraction, values: {H2O: 0.0571201, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.348307, CH4: 0.592593, H2S: 1.97901e-05, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.00130614, FE2S3: 0.000653072}, provenance: calculated, source: 'cheme process propagate: reactor A301 from S13 S14', fingerprint: 5deb6fb64b1292f9}
+  - id: S16
+    title: "Spent desulfurisation bed (year average)"
+    from: X301.spent
+    to: SPENT.in
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 3.06158, provenance: calculated, source: 'cheme process propagate: separator X301 from S15', fingerprint: cdf6fd482f4639a1}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.0, CH4: 0.0, H2S: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.666666, FE2S3: 0.333334}, provenance: calculated, source: 'cheme process propagate: separator X301 from S15', fingerprint: cdf6fd482f4639a1}
+  - id: S17
+    title: "Desulfurised biogas"
+    from: X301.gas
+    to: K301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 102.0, provenance: assumed, source: "D-009"}
+        flow: {value: 314.483, provenance: calculated, source: 'cheme process propagate: separator X301 from S15', fingerprint: cdf6fd482f4639a1}
+        composition: {basis: mole_fraction, values: {H2O: 0.0572323, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.348991, CH4: 0.593757, H2S: 1.9829e-05, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S15', fingerprint: cdf6fd482f4639a1}
+  - id: S18
+    title: "Biogas after the blower"
+    from: K301.out
+    to: X302.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-009: the blower's heating is not followed"}
+        pressure: {value: 110.0, provenance: assumed, source: "D-009"}
+        flow: {value: 314.483, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S17', fingerprint: c7f2292b7699c871}
+        composition: {basis: mole_fraction, values: {H2O: 0.0572323, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.348991, CH4: 0.593757, H2S: 1.9829e-05, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S17', fingerprint: c7f2292b7699c871}
+  - id: S19
+    title: "Combustion air to the boiler"
+    from: AIR.boiler
+    to: B401.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "annual mean, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 1655.886, provenance: assumed, source: "scripts/balance.py: 15 % excess air, ASSUMED; D-008"}
+        composition: {basis: mass_fraction, values: {O2: 0.2315139, N2: 0.7555972, AR: 0.01288893}, provenance: assumed, source: "scripts/balance.py: dry air (O2 20.946, N2 78.084, Ar 0.934 mol%)"}
+  - id: S20
+    title: "Biogas to the boiler"
+    from: X302.boiler
+    to: B401.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 110.0, provenance: assumed, source: "D-009"}
+        flow: {value: 227.356, provenance: calculated, source: 'cheme process propagate: splitter X302 from S18', fingerprint: 489520bac905e73d}
+        composition: {basis: mole_fraction, values: {H2O: 0.0572323, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.348991, CH4: 0.593757, H2S: 1.9829e-05, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X302 from S18', fingerprint: 05707de4e55d628f}
+  - id: S21
+    title: "Air drawn in by the flare"
+    from: AIR.flare
+    to: F301.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "annual mean, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 827.6995, provenance: assumed, source: "scripts/balance.py: 50 % excess air, ASSUMED; D-008"}
+        composition: {basis: mass_fraction, values: {O2: 0.2315139, N2: 0.7555972, AR: 0.01288893}, provenance: assumed, source: "scripts/balance.py: dry air (O2 20.946, N2 78.084, Ar 0.934 mol%)"}
+  - id: S22
+    title: "Surplus biogas to the flare"
+    from: X302.flare
+    to: F301.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 110.0, provenance: assumed, source: "D-009"}
+        flow: {value: 87.127, provenance: calculated, source: 'cheme process propagate: splitter X302 from S18 S20', fingerprint: 28e097dfe67f686e}
+        composition: {basis: mole_fraction, values: {H2O: 0.0572323, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.348991, CH4: 0.593757, H2S: 1.9829e-05, O2: 0.0, N2: 0.0, AR: 0.0, SO2: 0.0, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X302 from S18', fingerprint: 05707de4e55d628f}
+  - id: S23
+    title: "Boiler flue gas"
+    from: B401.flue
+    to: STACK.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "150 degC, ASSUMED (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 1883.24, provenance: calculated, source: 'cheme process propagate: reactor B401 from S19 S20', fingerprint: 9ab8329a4f8c8a6f}
+        composition: {basis: mole_fraction, values: {H2O: 0.164, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.124615, CH4: 0.000789819, H2S: 0.0, O2: 0.025275, N2: 0.677217, AR: 0.00810052, SO2: 2.63767e-06, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor B401 from S19 S20', fingerprint: c7d69c3ff9bb56e3}
+  - id: S24
+    title: "Flare gas"
+    from: F301.flue
+    to: FLAREGAS.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 1273.15, provenance: assumed, source: "1000 degC, ASSUMED: enters no balance (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 914.826, provenance: calculated, source: 'cheme process propagate: reactor F301 from S21 S22', fingerprint: b9ac69c2f6611827}
+        composition: {basis: mole_fraction, values: {H2O: 0.12851, SUB: 0.0, XS: 0.0, PROT: 0.0, HAC: 0.0, NAAC: 0.0, BIO: 0.0, NH3: 0.0, UREA: 0.0, H3PO4: 0.0, ALK: 0.0, NA2SO4: 0.0, NAOH: 0.0, CO2: 0.0979731, CH4: 0.00124984, H2S: 0.0, O2: 0.0649947, N2: 0.69891, AR: 0.00836, SO2: 2.08698e-06, FEOOH: 0.0, FE2S3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor F301 from S21 S22', fingerprint: 66eafac0a144d9f6}
+  # energy streams (D-009)
+  - {id: Q1, title: "Hot water to the feed heater", kind: energy, from: U401.out, to: E101.heat, state: {design: {duty: {value: 1052.923, provenance: assumed, source: "scripts/balance.py: the feed warmed from 301.05 to 308.15 K (4.18 kJ/(kg K)), the tank walls' losses (0.35 W/(m2 K), ASSUMED) and the water evaporated into the biogas; D-009"}}}}
+  - {id: Q2, title: Boiler duty, kind: energy, from: B401.heat, to: U401.heat, state: {design: {duty: {value: 1074.41, provenance: calculated, source: 'cheme process propagate: conversion duty B401 from S19 S20 S23', fingerprint: f8a216edd4ded98b}}}}
+  - {id: Q3, title: "Heat loss of the boiler house and hot-water circuit", kind: energy, from: U401.loss, to: AMBIENT.q3, state: {design: {duty: {value: 21.48822, provenance: assumed, source: "scripts/balance.py: 2 % of the boiler duty, ASSUMED; D-009"}}}}
+  - {id: W1, title: "Influent pumps", kind: energy, from: POWER.w1, to: P101.w, state: {design: {duty: {value: 4.540116, provenance: assumed, source: "scripts/balance.py: 125 m3/h over 8 m at 0.60 pump and motor efficiency, ASSUMED; D-009"}}}}
+  - {id: W2, title: "Mixers of the equalisation tank", kind: energy, from: POWER.w2, to: U101.w, state: {design: {duty: {value: 3.75, provenance: assumed, source: "scripts/balance.py: 5 W/m3 in 750 m3, ASSUMED; D-009"}}}}
+  - {id: W3, title: "Reactor feed pumps", kind: energy, from: POWER.w3, to: P102.w, state: {design: {duty: {value: 7.945203, provenance: assumed, source: "scripts/balance.py: 125 m3/h over 14 m at 0.60, ASSUMED; D-009"}}}}
+  - {id: W4, title: "Biogas blower", kind: energy, from: POWER.w4, to: K301.w, state: {design: {duty: {value: 1.340665, provenance: assumed, source: "scripts/balance.py: 8 kPa at 0.50, ASSUMED; D-009"}}}}
+  - {id: W5, title: "Boiler fan, hot-water and dosing pumps, instruments", kind: energy, from: POWER.w5, to: U402.w, state: {design: {duty: {value: 4.0, provenance: assumed, source: "scripts/balance.py: 4 kW, ASSUMED; D-009"}}}}
+layout: {bfd: {}, pfd: {}}
