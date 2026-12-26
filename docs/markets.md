@@ -274,6 +274,7 @@ not to the plant gate.
 | `market:titanium-dioxide:<region>` (US, CN, JP, IN, GLO) | chloride process (titanium-dioxide-1) 17 to 100 %, the sulfate process as a gap (USGS 2022, China TiO2 alliance 2023, Japan 2022, Indian Minerals Yearbook 2022, a producer's 10-K for the world 2024) | none counted | none counted | exported |
 | `market:cement-clinker:<region>` (US, RER, CN, IN, AT) | dry kilns (cement-clinker-1) 90 to 99 %, wet, semi-dry and other kilns as gaps (USGS 2023, CLM BREF 2007, a 2022 paper for China, WBCSD for India, TU Wien for Austria) | none counted | none counted | exported |
 | `market:wood-pulp:<region>` (GLO, RER, 13 countries) | FAOSTAT 2024 production by pulp grade (CC BY 4.0): bleached kraft (kraft-pulp-1, the grade `wood-pulp/bleached-kraft`) 21 to 100 %, unbleached kraft, sulphite, mechanical and semi-chemical and dissolving pulp as gaps | none counted | none counted | exported |
+| `market:butanone:GLO` | world capacity 2006 (PBL/TNO MIDDEN report 2020, citing a source not read): dehydrogenation of 2-butanol (butanone-1) 92 %, other routes 8 % as a gap; the split between direct and sulfuric acid hydration of the n-butenes is not in the source | none counted | none counted | exported |
 
 What is behind the numbers:
 
