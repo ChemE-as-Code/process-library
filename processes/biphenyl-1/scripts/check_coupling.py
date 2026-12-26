@@ -27,7 +27,46 @@ assert isclose(rate("S1"), sum(rate(i) for i in ("S6", "S9", "S10")))
 assert isclose(rate("S3"), rate("S1") + rate("S2"))
 assert isclose(rate("S2"), 0.89 * rate("S3"))
 assert rate("S1") / rate("S9") >= 1.013
-absorbed = states["Q11"]["duty"]["value"] * 3600 + rate("S6") * 120000 * 0.8
-assert isclose(absorbed, rate("S3") * (2 * 615 + 400) + (bp + 2 * tp) * 15000)
-for duty, distillate, reflux, latent in [("Q13", "S2", 1, 400), ("Q15", "S9", 2, 300)]:
-    assert isclose(states[duty]["duty"]["value"] * 3600, rate(distillate) * (1 + reflux) * latent)
+
+# Check the actual reactor outlet against both declared reactions. Net BP
+# production excludes the intermediate consumed in the second reaction.
+reactions = yaml.safe_load((root / "reactions.yaml").read_text())["reactions"]
+extents = {"FIRST": bp + tp, "SECOND": tp}
+assert {r["id"] for r in reactions} == extents.keys()
+for species in mw:
+    change = sum(extents[r["id"]] * r["stoichiometry"].get(species, 0) for r in reactions)
+    inlet = moles("S3", "BZ") if species == "BZ" else 0
+    assert isclose(moles("S4", species), inlet + change), species
+
+# Fixed point for complete recovery of unreacted benzene.
+charge = fresh
+for iteration in range(250):
+    updated = fresh + 0.89 * charge
+    if isclose(updated, charge, rel_tol=1e-12):
+        break
+    charge = updated
+assert isclose(charge, moles("S3", "BZ"))
+assert isclose(3 * tp / charge, 0.03)
+
+
+def duty(stream):
+    return states[stream]["duty"]["value"] * 3600  # kJ/h
+
+
+efficiency = 0.8
+rise = states["S4"]["temperature"]["value"] - states["S3"]["temperature"]["value"]
+absorbed = duty("Q11") + rate("S6") * 120000 * efficiency
+assert isclose(absorbed, rate("S3") * (2 * rise + 400) + sum(extents.values()) * 15000)
+for heater, cooler, distillate, reflux, latent in [
+    ("Q13", "Q14", "S2", 1, 400),
+    ("Q15", "Q16", "S9", 2, 300),
+]:
+    assert isclose(duty(heater), rate(distillate) * (1 + reflux) * latent)
+    assert isclose(duty(heater), duty(cooler))
+
+external = sum(duty(q) for q in ("Q11", "Q13", "Q15"))
+cooling = sum(duty(q) for q in ("Q12", "Q14", "Q16"))
+methane = external / (efficiency * 50000)
+print(f"Unallocated heat and cooling (GJ/t BP): {external / rate('S9') / 1000:.3f}, "
+      f"{cooling / rate('S9') / 1000:.3f}")
+print(f"Fuel (kg/h): {methane:.2f} CH4, emitting {methane * 44 / 16:.2f} CO2")

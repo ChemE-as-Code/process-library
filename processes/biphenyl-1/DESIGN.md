@@ -30,6 +30,14 @@ Open sources consulted 2026-12-24, facts only, no reproduced content.
   indexed heading and identity lines read for CAS and formula only.
   No encyclopedia or licensed data used.
 
+On 2026-12-26 we also read the US2702307A description immediately after
+Example X and the preferred conditions before the claims. The authors
+describe reuse of recovered benzene in a separate run. They report a
+preferred 5% conversion to biphenyl per pass at 948 K and 5 s. On a
+benzene-equivalent basis our corresponding figure is 2 × 4 / 100 = 8%.
+The 11% below includes rings ending in higher aromatics. The patent
+value cannot establish that split or validate continuous recycle.
+
 ## D-002 Material basis
 
 All case inputs below are ASSUMED. Generic European site, 8000 h/a, 25-year
@@ -74,7 +82,11 @@ Follow [system model](../../docs/system-model.md). Shared reaction and recycle
 cannot be subdivided with these data. Both outputs are materials. Use provisional
 mass allocation (616.848 / 847.158 to BP) pending comparable prices and the
 fivefold price test. No matching independent plant KPI pair was identified.
-Run scripts/check_coupling.py to check atoms, mass, recycle and duties.
+Before allocation the external heating and cooling loads are 28.821 and
+30.343 GJ/t BP respectively. The two fired services together consume
+444.46 kg/h methane equivalent. Reproduce these diagnostics and check
+the stream and reaction balances with `cheme run scripts/check_coupling.py`.
+The check reads the design and supplies no flowsheet values.
 
 ## D-004 Review hold
 
@@ -85,3 +97,9 @@ isomer. No qualified parameters, LLE or kinetics available here. Check hot
 alloy suitability, coking and tube rupture, benzene containment, hydrogen
 ignition, vacuum air ingress and solid blockage before sizing or safety review.
 No metallurgy, relief design, layout or 3D release.
+
+## D-005 Inventory classification
+
+Both aromatic cuts are hydrocarbons. Assign CPC 34110 using the
+[UN Statistics Division CPC 2.1 subclass entry](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/1074/34110)
+(classification heading read 2026-12-26, identifier only).
