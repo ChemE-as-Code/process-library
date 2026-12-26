@@ -143,14 +143,14 @@ def test_design_duty_table_matches_the_flowsheet(streams):
 
 
 def test_the_lci_links_its_producers():
-    """D-010: PTA, glycol, demineralised water and nitrogen linked; isophthalic acid a gap; the
+    """D-010: PTA, isophthalic acid (#733), glycol, demineralised water and nitrogen linked; the
     Tier 1 dataset gone; one product."""
     ex = _load("lca/mappings.yaml")["exchanges"]
     assert ex["feed:PTA"]["dataset"] == {"path": "processes/terephthalic-acid-1/lca/dataset.yaml", "product": "product:PTA"}
     assert ex["feed:MEG"]["dataset"] == {"path": "processes/ethylene-glycol-1/lca/dataset.yaml", "product": "product:MEG"}
     assert ex["feed:DMW"]["dataset"]["path"] == "processes/demineralised-water-1/lca/dataset.yaml"
     assert ex["feed:N2"]["dataset"]["path"] == "processes/asu-1/lca/dataset.yaml"
-    assert ex["feed:IPA"]["atlas"] is False
+    assert ex["feed:IPA"]["dataset"] == {"path": "processes/isophthalic-acid-1/lca/dataset.yaml", "product": "product:PIA"}
     assert not (PROCESS / "lca" / "datasets").exists()
     dataset = _load("lca/dataset.yaml")
     products = [e["key"] for e in dataset["exchanges"] if e.get("type") == "product"]

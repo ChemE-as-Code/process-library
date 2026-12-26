@@ -1,0 +1,24 @@
+# Components and templates of phosphorus-pentoxide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol as chemicals/chemicals.yaml of the library (IUPAC
+# 2021 abridged atomic weights; P4 = 4 x 30.974). The oxide is carried as the molecule P4O10
+# (trade name phosphorus pentoxide, P2O5): 1 kg of P4O10 is 1 kg of P2O5. The enthalpies
+# (NIST-JANAF) are in scripts/balance.py with their source (DESIGN.md D-005).
+schema: cheme/process/v1
+kind: materials
+components:
+- {id: P4, name: White phosphorus, formula: P4, cas: 12185-10-3, molar_mass: 123.896}
+- {id: P4O10, name: Phosphorus pentoxide, formula: P4O10, cas: 16752-60-6, molar_mass: 283.886}
+- {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+- {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+- {id: AR, name: Argon, formula: Ar, cas: 7440-37-1, molar_mass: 39.95, normal_boiling_point: 87.30}
+- {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+- {id: H3PO4, name: Phosphoric acid, formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994}
+templates:
+- {id: gas, title: "Air, burnt gas, tail gas and vent", components: [P4O10, O2, N2, AR, H2O, H3PO4]}
+- {id: phosphorus, title: Liquid white phosphorus, components: [P4]}
+- {id: oxide, title: Phosphorus pentoxide powder, components: [P4O10]}
+- {id: acid, title: Phosphoric acid with water, components: [H3PO4, H2O]}
+# No benchmarked property package covers phosphorus pentoxide vapour and solid or phosphoric acid.
+property_method:
+  adapter: thermo
+  status: placeholder

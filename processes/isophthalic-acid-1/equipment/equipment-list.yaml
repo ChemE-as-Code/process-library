@@ -1,0 +1,138 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); hot acetic acid with bromide usually needs titanium, to be
+# confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Process air compressor, three intercooled stages, on one shaft with the expander X-101 and a motor'
+    note: '24.4 t/h of air from 101.3 to 2200 kPa(a); 2.66 MW shaft (isentropic efficiency 0.80 per stage, ASSUMED), of which X-101 gives 1.78 MW and the motor 0.88 MW (P1); the intercoolers E-104 and E-105 take 1.58 MW of it as heat (D-009).'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'Air compressor intercooler after the first stage, on cooling water'
+    note: '0.67 MW (Q16): the air to 313 K, dry air; no condensate drain sized (D-009).'
+  - id: eq_e105
+    TagName: E-105
+    type: HeatExchanger
+    EquipmentDescription: 'Air compressor intercooler after the second stage, on cooling water'
+    note: '0.91 MW (Q17): the air to 313 K, dry air; no condensate drain sized (D-009).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Oxidation reactor: m-xylene in acetic acid with Co/Mn acetates and bromide, air below the liquid'
+    note: '473 K, 2000 kPa(a) (US 5 132 450 A and US 5 110 984 A ranges); liquid feed 23.0 t/h (4 kg acetic acid per kg m-xylene); residence time not sized; the reaction heat, 16.1 MW, leaves by boiling the solvent (D-004, D-009).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor overhead condensers raising LP steam 500 kPa(a), then trim condensers on cooling water'
+    note: 'The LP condensers take the reactor''s heat (Q1 and the plant''s own LP users together, 16.1 MW); the trim condensers 1.0 MW (Q2) (D-009).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: Overhead gas/liquid separator and condensate drum (reflux and water-rich draw to C-301)
+    note: D-005
+  - id: eq_cr201
+    TagName: CR-201
+    type: Vessel
+    EquipmentDescription: 'Crude acid crystallisers CR-201 to CR-203 (flash cooled in series to 363 K, the last under vacuum, the vapour condensed and returned)'
+    note: '23.6 t/h of slurry (27 wt% isophthalic acid); flash condensers 1.7 MW on cooling water (Q3) (D-005).'
+  - id: eq_f201
+    TagName: F-201
+    type: Filter
+    EquipmentDescription: Rotary vacuum filter for the crude acid cake, with its vacuum system
+    note: 'CN 109251139 A: vacuum filtration, 20 kWh per t of product for the vacuum (D-005).'
+  - id: eq_d201
+    TagName: D-201
+    type: Dryer
+    EquipmentDescription: 'Crude acid dryer, steam tubes on the reactor''s LP steam, inert gas sweep'
+    note: 0.44 MW (Q7); the dried crude acid 6.29 t/h with about 600 ppm 3-carboxybenzaldehyde (D-005).
+  - id: eq_e202
+    TagName: E-202
+    type: Evaporator
+    EquipmentDescription: 'Residue still, evaporator on LP steam: nearly all of the mother-liquor purge''s solvent recovered'
+    note: '0.57 MW on LP steam (Q6), the liquor at 415 K, 10 K below the steam''s saturation; purge 3.1 t/h (D-005).'
+  - id: eq_e203
+    TagName: E-203
+    type: Evaporator
+    EquipmentDescription: 'Residue still, wiped-film finisher on hot oil: the last acetic acid boiled off, the residue to incineration and catalyst recovery'
+    note: '2.7 kW on hot oil (Q18) from 415 to 453 K, above what LP steam reaches; residue 54 kg/h; an ideal duty without heat losses or the heat of crystallisation (D-005).'
+  - id: eq_a101
+    TagName: A-101
+    type: Column
+    EquipmentDescription: 'High-pressure absorber: off-gas scrubbed with water at about 1900 kPa(a)'
+    note: 0.78 t/h scrub water (ASSUMED 0.18 kg per kg m-xylene); 97 % of the off-gas's acetic acid (20 kg/h) back to C-301; the gas leaves saturated with water at 311 K (D-005).
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Dehydration column: azeotropic distillation with n-propyl acetate, water decanted overhead, recovered acetic acid at the bottom'
+    note: 'Feed 8.6 t/h (31 wt% water), water overhead 2.5 t/h with 0.3 wt% acetic acid, bottoms 6.1 t/h with 3 wt% water; reboiler 3.5 MW on LP steam (Q4), condenser 4.6 MW (Q5); stages not counted (L-1).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Off-gas preheater: LP steam to 413 K, hot oil to about 613 K'
+    note: '0.61 MW LP steam (Q8), 1.23 MW hot oil (Q9) (D-007).'
+  - id: eq_r102
+    TagName: R-102
+    type: Reactor
+    EquipmentDescription: 'Catalytic oxidiser: Pt/Pd on a monolith, adiabatic, under pressure (US 5 961 942 A)'
+    note: '21.0 t/h of off-gas from about 613 to 673 K; CO and the organics 99 % oxidised (ASSUMED); about 0.8 to 3.3 m3 of catalyst at the patent''s 5000 to 20 000 1/h (D-007).'
+  - id: eq_x101
+    TagName: X-101
+    type: Turbine
+    EquipmentDescription: Off-gas expander on the air compressor's shaft
+    note: '673 K and 1800 kPa(a) to 120 kPa(a) and 385 K, isentropic efficiency 0.82 (ASSUMED); 1.78 MW (W1) (D-007).'
+  - id: eq_e106
+    TagName: E-106
+    type: HeatExchanger
+    EquipmentDescription: 'Expanded off-gas cooler ahead of the caustic scrubber, on cooling water'
+    note: '0.37 MW (Q19): the gas from 385 to 323 K; an indirect gas cooler, no condensate (the gas is far above its dew point) (D-007).'
+  - id: eq_s101
+    TagName: S-101
+    type: Column
+    EquipmentDescription: 'Caustic scrubber: HBr (and Br2, not modelled) removed from the expanded off-gas before the stack'
+    note: 3.5 kg/h of 50 wt% caustic soda make-up (D-007).
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: Purification mother liquor to treatment against the demineralised water
+    note: '0.75 MW (Q15): the water to 354 K, the mother liquor to 313 K; isophthalic acid crystallises on the hot side, a fouling question not treated (D-006).'
+  - id: eq_v401
+    TagName: V-401
+    type: Vessel
+    EquipmentDescription: 'Slurry drum: crude acid in water and recycled mother liquor (30 wt% solids)'
+    note: D-006
+  - id: eq_e401
+    TagName: E-401
+    type: HeatExchanger
+    EquipmentDescription: Slurry preheaters on the flash vapour of CR-401 to CR-403
+    note: '1.76 MW (Q11): the slurry from 363 to 444 K (D-006, D-009).'
+  - id: eq_e403
+    TagName: E-403
+    type: HeatExchanger
+    EquipmentDescription: Final slurry heater on hot oil, where the last of the acid dissolves
+    note: '1.55 MW (Q12): the slurry from 444 to 495 K with the heat of solution (D-006).'
+  - id: eq_r401
+    TagName: R-401
+    type: Reactor
+    EquipmentDescription: 'Hydrogenation reactor: trickle bed of palladium on carbon, 495 K, 3135 kPa(a)'
+    note: 'US 5 110 984 A: about 0.5 wt% metal, 440 psig, 220.5 to 222.2 degC; about 1.1 t of catalyst at the 5.7 kg/(kg h) of CEPSA''s plant (SRC-7) (D-006).'
+  - id: eq_cr401
+    TagName: CR-401
+    type: Vessel
+    EquipmentDescription: Purification flash crystallisers CR-401 to CR-403 (495 to 373 K in three stages)
+    note: 'Flash vapour 1.76 MW to E-401, 1.34 MW to cooling water (Q13) (D-006).'
+  - id: eq_f401
+    TagName: F-401
+    type: Filter
+    EquipmentDescription: Filter (or centrifuge) for the product cake at 373 K
+    note: 'about 10 wt% moisture (ASSUMED, D-006).'
+  - id: eq_d401
+    TagName: D-401
+    type: Dryer
+    EquipmentDescription: 'Product dryer, steam tubes on the reactor''s LP steam'
+    note: 0.40 MW (Q14); 6.25 t/h of product (D-006).

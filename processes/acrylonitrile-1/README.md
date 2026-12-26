@@ -39,8 +39,8 @@ Headline numbers and their caveats:
   3.67 kWh per kg are lumps scaled from it (D-009); power 0.44 kWh per kg, with the absorber
   water chiller sized on this design's water rate.
 - Co-products per kg: HCN 0.036 kg, acetonitrile 0.039 kg, quench liquor 0.24 kg (about 28 wt%
-  ammonium sulfate). Fossil CO2 0.46 kg/kg (reactor and oxidiser). The preliminary LCI allocates
-  by exergy over the nitriles and the exported HP steam (78.0 % to acrylonitrile, 17.2 % to the
+  ammonium sulfate). Fossil CO2 0.46 kg/kg (reactor and oxidiser, before allocation). The LCI allocates
+  by exergy over the nitriles and the exported HP steam (78.8 % to acrylonitrile, 16.3 % to the
   steam, D-011).
 - Hazards: acrylonitrile and HCN are toxic and flammable; liquid HCN self-polymerises unless
   acid-stabilised and acrylonitrile polymerises explosively with strong alkali, and neither

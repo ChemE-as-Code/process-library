@@ -239,6 +239,16 @@ supplier at a share of 1.0, ASSUMED (no open route statistic). No library proces
 acid yet. The maleic anhydride input links to its producer by an explicit dataset pin (D-010), so
 no maleic anhydride market is needed.
 
+## D-014 Thiourea by an estimate proxy (2026-12-24)
+Decision: `feed:TUF` links by its registry slug to the shared estimate proxy `thiourea`: commercial
+calcium carbide, nitrogen, sulfur, hydrogen, carbon dioxide and water at the stoichiometry of the
+calcium cyanamide route (US 6,657,082 B2). This supersedes the gap of D-010.
+Reason: all reactants are library entries, and at 0.0183 kg per kg of product a screening estimate
+says more than a gap. It is marked an estimate in the export.
+Assumptions: the route, 80 wt% CaC2 in the carbide, hydrogen sulfide made from the elements.
+A lower bound: the patent's 65 to 75 % yield, all process energy and the disposal of the calcium
+carbonate cake are not counted. A real producer (I-07) replaces it.
+
 ## Variant: fermentation (not modelled)
 Rhizopus species (R. oryzae, R. arrhizus) make fumaric acid from glucose aerobically; SRC-11
 reports yields up to 0.85 g/g of glucose and titres of about 90 g/L, with the acid neutralised
@@ -285,7 +295,7 @@ variant only, and the open data cover laboratory and pilot fermenters, not a pla
   crystal size: both set the losses and the cake liquid.
 - I-05 Heat integration of R-102 and CR-201 with the hydrolysis water.
 - I-06 Dust explosion data of fumaric acid and the bag filter design; dust emission factor.
-- I-07 A producer of thiourea for the LCA (gap).
+- I-07 A producer of thiourea for the LCA (today an estimate proxy, D-014).
 - I-08 The wash-water variant if a water-scrubbing maleic anhydride plant enters the library.
 - I-09 R-102 modelled with the crystallisation at 363 K (a crystallizer step after the conversion
   step), so that core puts the about 90 kW of crystallisation in R-102 and S5 carries the crystals

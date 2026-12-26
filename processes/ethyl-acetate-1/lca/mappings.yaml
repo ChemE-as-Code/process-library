@@ -6,7 +6,10 @@
 # The two feeds link their Atlas producers explicitly (DESIGN.md D-003, D-011): the glacial acid
 # acetic-acid-1 and the anhydrous ethanol bioethanol-1. The LP steam links as heat from steam;
 # the power, cooling water and wastewater link the shared entries by their registry slugs
-# (process.yaml `chemistry:`). Reported gap: the ion-exchange resin (lca/lca.yaml `consumables:`).
+# (process.yaml `chemistry:`). Reported gap, kept on purpose: the ion-exchange resin
+# (consumable:esterification-resin). Its amount is a placeholder 0 because no open charge or life
+# was found (D-011); a link at 0 kg would hide the missing number, not close the gap (ADR 0056).
+# Once an amount is sourced, link the shared `ion-exchange-resin`.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:HACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, acetic acid, the fresh acid this plant takes (D-003); its transport is not counted"}

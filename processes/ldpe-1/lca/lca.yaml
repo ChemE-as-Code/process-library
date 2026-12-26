@@ -1,0 +1,156 @@
+# Goal and scope of the ldpe-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of LDPE pellets, from the balanced flowsheet. In core's screening the
+# backgrounds are left unmapped (`missing:` with the activity each should connect to): a gap,
+# never zero, and no values from licensed databases. The library's Atlas build links them through
+# lca/mappings.yaml and the shared vocabulary.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of low-density polyethylene homopolymer made by
+  high-pressure radical polymerisation of ethylene in a tubular reactor, with recycle of the
+  unreacted ethylene, LP steam from the recycle gas, a purge to the flare and extrusion to pellets,
+  at the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges
+  per kg of pellets, as the foreground for a cradle-to-gate study and as the library's LDPE
+  producer.
+functional_unit: {product: PE, amount: 1, unit: kg, source: "1 kg of LDPE pellets (homopolymer, Mn 21 900 g/mol) at the gate to the product silos, stream S30 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Tubular reactor at 250 MPa with four peroxide injections, peaks near 290 degC and 31 % of the ethylene polymerised per pass, propionaldehyde as the chain-transfer agent; two-stage primary compressor and two-stage hyper compressor; high-pressure separator at 28 MPa with a waste-heat boiler (LP steam exported) and wax removal in the recycle, low-pressure separator at 150 kPa(a) with a booster compressor, purge of the low-pressure recycle to an elevated flare; hot-melt extruder with underwater pelletiser and air-swept degassing silos; 300 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: exergy
+  coproducts: [PE, LPS]
+  properties:
+    PE: {exergy: 46500, source: "standard chemical exergy of polyethylene, kJ/kg (D-010): that of ethylene (1361 kJ/mol, Szargut's reference environment) less 57 kJ/mol, the Gibbs energy of polymerisation from -107.6 kJ/mol and an entropy of the solid of about 50 J/(mol K) per C2H4 unit (ASSUMED; 20 J/(mol K) more or less moves it by 0.5 %)"}
+  source: >-
+    D-010 (library ADR 0056): exergy allocation between the pellets and the exported LP steam
+    (product:LPS), the library's rule for exported steam (docs/system-model.md section 2): the
+    reaction heat leaves as saturated steam at 144 C, a different thermodynamic quality from the
+    polymer's chemical energy. The steam's exergy per kWh is core's Carnot factor of its carrier.
+flows:
+  # --- raw materials
+  - key: feed:ETH
+    missing: "linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, kg for kg"
+    source: "flowsheet stream S1, 1.009 kg/kg (D-003)"
+  - key: feed:PAF
+    missing: "linked in the Atlas LCI to the shared generic organic chemical (lca/mappings.yaml, D-010); connect to: propionaldehyde by hydroformylation of ethylene, per kg"
+    source: "flowsheet stream S2, 2.7 g/kg (D-005)"
+  - key: feed:DMW
+    missing: "linked to processes/demineralised-water-1 (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S25, the pellet water make-up, 0.099 kg/kg (ASSUMED, D-006)"
+  - {key: feed:AIR, free: true, source: "ambient air for the silo degassing and the flare flame, a resource taken from nature without burden, streams S29 and S32"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P6, 0.742 kWh/kg (D-008)"
+    notes: "Compression 0.641 kWh/kg (hyper compressor 0.507, primary 0.100, booster 0.034), extrusion and pelletising 0.068, silos 0.020, jacket water pumps 0.014; below the 0.80 to 0.90 kWh/kg the POL BREF associates with BAT for tubular plants (Table 13.2); site utilities' own power is not in it (D-008)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 to Q4 and Q6 to Q9, 1.54 kWh/kg removed: the reactor jackets 0.64 kWh/kg (D-008)"
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the pellet water blowdown (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S28, 0.099 kg/kg (D-006)"
+  - key: product:WAX
+    treatment: {kind: waste, route: "incineration of the oligomer wax (D-006)"}
+    missing: "linked in the Atlas LCI to the shared incineration entry (lca/mappings.yaml); connect to: treatment of waste polyethylene wax by incineration, per kg"
+    source: "flowsheet stream S16, 1.0 g/kg (ASSUMED, D-006)"
+  - key: product:PWASTE
+    treatment: {kind: waste, route: "incineration of polyethylene lumps, purges and fines (D-006)"}
+    missing: "linked in the Atlas LCI to the shared incineration entry (lca/mappings.yaml); connect to: treatment of waste polyethylene by incineration, per kg"
+    source: "flowsheet stream S27, 2.0 g/kg (ASSUMED, D-006)"
+  # --- vents
+  - {key: product:FLUE, emission: true, source: "the flare's flue gas to atmosphere, stream S34 (D-007)"}
+  - {key: product:SVENT, emission: true, source: "the silo and pellet dryer air to atmosphere, stream S31 (D-006)"}
+  - {key: emission:N2, free: true, source: "nitrogen returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 returned (the unreacted excess)"}
+  - {key: emission:H2O, free: true, source: "water vapour to the atmosphere"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the hydrocarbons burnt in the flare, fossil (the ethylene from ethane), stream S34 (D-007)"
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "ethylene from the silo air (the pellets' dissolved gas, S31) and unburnt from the flare (2 % slip, ASSUMED, S34), D-006, D-007"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "ethane from the silo air (S31) and unburnt from the flare (S34), D-006, D-007"}
+  - {key: emission:PA, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "propionaldehyde from the silo air (S31) and unburnt from the flare (S34), D-006, D-007"}
+  # the vents' templates list the polymer components; these are 0 kg in S31 and S34
+  - {key: emission:PEU, missing: "polymer dust of the silos, conveying and dryer: 0 kg in the vents (S31, S34), estimated (emission_estimates polymer-dust, D-010); linked to particulate matter by size in lca/mappings.yaml", source: "estimate polymer-dust (D-010)"}
+  - {key: emission:PAEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S31, S34"}
+consumables:
+  - id: peroxide
+    title: "Organic peroxide initiators (mixture, as pure peroxide)"
+    unit: t
+    per_year: 105
+    missing: "no background chosen (D-010): organic peroxides, per kg; they are consumed in the reactor, their fragments end the chains or leave with the wax and the gas"
+    source: "0.35 kg per t of polymer, the middle of the POL BREF's 0.2 to 0.5 g/kg for tubular reactors (Table 3.4), x 300 000 t/a (D-005)"
+  - id: peroxide-carrier
+    title: "Isoparaffinic carrier of the peroxides"
+    unit: t
+    per_year: 300
+    missing: "no background chosen (D-010): isododecane or a similar isoparaffin, per kg; it leaves with the wax, the purge and the silo air, outside the material balance"
+    source: "1 kg per t of polymer, a peroxide solution of about 25 wt%, ASSUMED (no open figure read; the POL BREF section 3.2.1.1 states only that a hydrocarbon solvent is needed), x 300 000 t/a (D-005)"
+  - id: nitrogen
+    title: "Nitrogen for purges, seals and blankets"
+    unit: t
+    per_year: 3030
+    missing: "linked to processes/asu-1 (lca/mappings.yaml); connect to: nitrogen from an air separation unit, per kg"
+    source: "10.1 kg per t of resin, the average of six North American LDPE units (American Chemistry Council 2020, Table 12), x 300 000 t/a; outside the material balance (D-010)"
+  - id: additives
+    title: "Stabilisers (antioxidants) dosed at the extruder"
+    unit: t
+    per_year: 150
+    missing: "no background chosen (D-010): antioxidants, per kg; they stay in the pellets"
+    source: "0.5 kg per t of pellets, ASSUMED (no open figure read), x 300 000 t/a; outside the material balance (D-006)"
+cutoff:
+  - {id: cylinder-oil, title: "Cylinder and packing oil of the hyper compressor", unit: kg, per_year: 0, reason: "Amount not estimated: no open figure read. The oil ends in the polymer and the wax (D-010)", source: "D-010"}
+  - {id: flare-pilot-gas, title: "Flare pilot and purge gas (natural gas, nitrogen)", unit: kg, per_year: 0, reason: "Not estimated at the concept stage (D-007)", source: "D-007"}
+emission_estimates:
+  - id: polymer-dust
+    title: LDPE dust of the pellet dryer, conveying and silos (after the dust filters)
+    method: combustion
+    exchange: product:PE
+    source: "D-010: dust per t of LDPE (POL BREF 2007 Table 13.2), times the pellet product PE; polymer dust is not in the flowsheet's vents"
+    add: true
+    cas: {PEU: 9002-88-4}
+    factors:
+      PEU: {value: 17, unit: g/t, source: "ASSUMED: POL BREF 2007 Table 13.2 (BAT-associated level for LDPE, the average of the best 50 % of 27 plants in its Table 3.9); the European average is 31 g/t (D-010)"}
+emission_exclusions:
+  - {id: flare-nox-co-soot, method: flare, equipment: [X-401], reason: "The flowsheet carries the flare's CO2, water and the 2 % unburnt hydrocarbons (S34); its NOx, CO and soot are not estimated at the concept stage (D-007)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene from flanges, valves, compressor packings and the extruder's rear seal are not estimated at the concept stage; the POL BREF's VOC for LDPE plants (Table 3.9: 1270 to 4530 g/t) includes them (D-010)."}
+  - {id: silo-vent, method: storage-tank, equipment: [T-401], reason: "The silo sweep air and its hydrocarbons are in the flowsheet (S31); the silo's dust is the polymer-dust estimate; no further storage losses are estimated at the concept stage (D-006, D-010)."}
+  - {id: emergency-vent, method: flare, equipment: [R-101], reason: "Decompositions and the emergency release of the reactor's content to atmosphere (D-009) are non-routine: no open frequency was read, so none is counted. One release of the whole inventory would be about 5 t of ethylene or its decomposition products."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic site next to an ethylene cracker, with cooling water, a flare system and a user for LP steam, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "primary and hyper compression, the tubular reactor with its jackets, the high- and low-pressure separators, the recycle gas cooling with LP steam and wax removal, the booster compressor, the purge and the flare"
+      - "extrusion with underwater pelletising, the pellet water loop and the air-swept silos"
+      - "the process duties of the cooling water and the process drives (compressors on the reference equation of state of ethylene, the extruder and silo venting from the POL BREF, the rest ASSUMED allowances)"
+    excluded:
+      - "Site utilities' own power: chilled water, compressed air, buildings and lighting, peroxide and modifier pumps, start-ups and grade changes (the cooling water's pumps and fans are in the linked cooling-water service). The 742 kWh/t counted lies below the POL BREF's 800 to 900 kWh/t for BAT tubular plants (D-008)."
+      - "Boiler feed water and blowdown of the waste-heat boiler, and steam for tracing and start-up preheating (D-008)."
+      - "Fugitive hydrocarbons, the flare's NOx, CO and soot, the peroxide carrier's emission, emergency releases (D-009, D-010)."
+      - "Comonomers: a homopolymer plant only (D-001)."
+    cutoff: "the hyper compressor's cylinder oil and the flare's pilot gas, not estimated"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1513, unreviewed"

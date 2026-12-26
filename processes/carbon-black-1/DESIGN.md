@@ -175,7 +175,7 @@ combustion): the flowsheet carries the oil's nitrogen as N2, so NOx is not balan
 0.3 kg/t (BREF Table 4.9, 0.2 to 0.4 kg/t), counted as PM2.5 (ASSUMED size: the black's
 aggregates are 10 to 500 nm, AP-42 6.1). Excluded and stated: tail-gas trace species, PAH,
 storage, fugitives, wastewater. Links: oil to fcc-1 product:HCO, natural gas, water and
-electricity to the shared entries; potassium acetate is a reported gap. Downstream, the shared
+electricity to the shared entries; potassium acetate by an estimate proxy (D-015). Downstream, the shared
 `carbon-black` entry of lci/mappings.yaml (the open tyre rubber compound's carbon black) now
 links in the open build to this plant through markets/carbon-black.yaml (GLO, share 1.0
 ASSUMED) instead of the Tier-0 open profile. The template components KAC and OIL, at 0 kg in the
@@ -207,6 +207,13 @@ dataset does not close a balance or conflicts with an open source:
 The steam difference matters most for the LCI: the dataset's CB1 is a steam consumer, this
 design a steam exporter that hands 20.9 % of its burdens to the steam (D-013).
 
+## D-015 Potassium acetate by an estimate proxy (2026-12-24)
+Decision: `feed:KAC` links the shared estimate proxy `potassium-acetate-5`: potassium hydroxide and
+acetic acid at stoichiometry (CH3COOH + KOH -> CH3COOK + H2O) plus water, per kg of the 5 wt%
+solution, the basis on which this exchange counts it. This closes O-5 and supersedes the gap of D-013.
+Reason: both reactants are library entries, and 0.11 g of the salt per kg of black changes little.
+Assumptions: the route, demineralised water. Not counted: yield loss, energy, packaging, transport.
+
 ## ASSUMED items
 Operating time 8000 h/a; one reactor line; oil analysis, heat capacity and heating value (from
 a correlation); 35 % of the sulfur kept (the low end of the BREF's 35 to 50 %); residual O2 0.1 vol%; air and oil preheat, quench and
@@ -232,7 +239,6 @@ core's conversion duties (dryer furnace, boiler), which rest on the script's rea
   (BREF Table 4.15). The LCI states the emission as modelled.
 - O-4 fcc-1's slurry is not clarified (catalyst fines); a clarifier or a decant-oil grade of the
   registry would make the link exact.
-- O-5 Potassium acetate has no background (a gap of about 0.11 g KAc per kg of black, 2.2 g of
-  5 wt% solution).
+- O-5 Closed by D-015: potassium acetate (about 0.11 g per kg of black) links an estimate proxy.
 - O-6 Kinetics, product grades (surface area), reactor size and refractory: not covered.
 - O-7 No P&IDs (concept stage).

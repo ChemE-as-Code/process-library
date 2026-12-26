@@ -1,0 +1,11 @@
+# lubricants-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of lca/dataset.yaml. Not mapped,
+# so listed as gaps (D-008): feed:ZDDP, feed:DEFOAM, the filter elements and their disposal.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BO150": {dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO2"}, source: "the Atlas producer lube-base-oils-1, medium neutral API Group II base oil (about 6 cSt), kg for kg (D-003)"}
+  "feed:BO500": {dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO3"}, source: "the Atlas producer lube-base-oils-1, heavy neutral API Group II base oil (about 10 cSt), kg for kg (D-003)"}
+  "feed:AOX": {use: specialty-organic-additive, source: "aminic and phenolic antioxidants: ASSUMED the generic organic chemical, whose entry names antioxidants (D-008)"}
+  "feed:MINOR": {use: specialty-organic-additive, source: "rust inhibitor, metal deactivator, demulsifier and pour point depressant: ASSUMED the generic organic chemical (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to E-101, counted as heat delivered (kWh), D-006"}
+  "product:WASTE": {use: material-recovery, source: "waste oil to re-refining: cut-off at the point of recovery, no credit (ADR 0054, D-005)"}
