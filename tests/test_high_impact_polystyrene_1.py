@@ -217,6 +217,20 @@ def test_links_and_waste_treatment(streams):
         "product:VENT": "thermal-oxidation-c75"}
 
 
+def test_library_descriptions_tell_the_feed_rubber_from_the_pellet_rubber(kg):
+    feed, pellets = (100 * kg[s]["PBD"] / sum(kg[s].values()) for s in ("S7", "S18"))
+    assert (f"{feed:.2f}", f"{pellets:.0f}") == ("5.08", "7")  # D-004, D-002
+    coverage = next(e for e in _load("coverage.yaml", KIT)["entries"] if e["id"] == "high-impact-polystyrene")
+    bench = next(d for d in _load("benchmarks/polymers.yaml", KIT)["datasets"] if d["process"] == PROCESS.name)
+    reference = next(line for line in (KIT / "REFERENCE.md").read_text(encoding="utf-8").splitlines()
+                     if line.startswith(f"| [`{PROCESS.name}`]"))
+    for text, product in ((coverage["covered_by"][0]["note"], "7 wt% in the finished pellets"),
+                          (bench["conditions"]["technology"], "7 wt% polybutadiene, 2 wt% mineral oil"),
+                          (reference, "7 wt% in the pellets")):
+        assert "5.08 wt% in the reactor feed" in text and product in text
+        assert "7 wt% dissolved" not in text
+
+
 def test_registry_identity_coverage_benchmarks_and_status():
     chemicals = {c["slug"]: c for c in _load("chemicals/chemicals.yaml", KIT)["chemicals"]}
     assert chemicals["high-impact-polystyrene"]["kind"] == "mixture"
