@@ -14,7 +14,11 @@ cleavage, alcohol recycle and ammonia export (#885). None is included.
 [US 2005/0070734 A1, Example 1](https://patents.google.com/patent/US20050070734A1/en)
 was read online on 2026-12-26. The example gives four mol phosgene and one mol
 chlorobenzene carrier per mol HMDA, inlet preheat to 593.15 K, reactor and
-wash pressure 35 kPa absolute and 98.5% isolated yield. The reactor outlet at
+wash pressure 35 kPa absolute and 98.5% isolated yield. Example 1 washes HDI out
+with chlorobenzene at 165 °C (438.15 K), above the decomposition temperature
+of the associated carbamoyl chloride. The constraint is carbamoyl chloride
+formation by recombination of HDI and HCl. S15 uses this wash temperature.
+S5 and S6 are ASSUMED isothermal at 438.15 K. The reactor outlet at
 inlet temperature is ASSUMED. No residence time, temperature limit for
 chlorinated side products or scale-up performance is inferred.
 
@@ -43,9 +47,17 @@ Divide the ideal ratios by 0.985 and add the S9 purge to fresh phosgene.
 Actual oligomers and side chemistry require residue analyses and kinetics.
 
 T101 uses an ASSUMED 2 kg additional circulating wash per kg crude HDI.
+S15 is ASSUMED pressurised to 350 kPa before flashing into T101.
+At 438.15 K take chlorobenzene vapour pressure as roughly 230 kPa
+(ASSUMED). With all HDI liquid and all HCl and phosgene gaseous, solve
+35 y = 230 x for chlorobenzene mole fractions in gas and liquid by
+bisecting the vaporised molar flow. Of 2709.84 kg/h, S5 carries 2666.34
+kg/h to V101 and S6 carries 43.50 kg/h with HDI to C201 (1058.73 kg/h total).
+V101 returns all vapour-phase solvent as condensate S16 to M201 (ASSUMED).
 V101 groups gas compression, condensation and polishing, returning 99.5%
 of excess phosgene. S9 represents the combined dry purge as phosgene
-equivalent. C201 returns 99.9% of total chlorobenzene via M201. The rest
+equivalent. C201 returns 40.79 kg/h via S10. Combined S10 and S16
+recover 99.9% of total chlorobenzene. The rest
 leaves with 15.23 kg/h HDI equivalent in S13 for hazardous incineration.
 C202 represents vacuum finishing including product cooling and transfer.
 These ideal splits need measured acid gas solubilities and HDI/solvent VLE.
@@ -66,13 +78,18 @@ electric heating at unit efficiency. It bounds no equipment rating.
 - Evaporation and preheat of HMDA, total phosgene and carrier require
   (701 × 800 + 2388 × 450 + 679 × 650) / 3600 ≈ 577 kW using kJ/kg.
 - At an ASSUMED reflux ratio of 0.5 for each column, C201 needs
-  2707 × 1.5 × 320 / 3600 ≈ 361 kW and C202 needs
+  40.79 × 1.5 × 320 / 3600 ≈ 5.44 kW and C202 needs
   1000 × 1.5 × 300 / 3600 = 125 kW. Feed sensible corrections are omitted.
-- Allow 100 kWh/t for compression, vacuum and drives. Total electricity
-  is 1163 kWh/t with no steam, fuel or heat recovery in this scenario.
-  Assuming 150 MJ/kmol reaction heat release and negligible net sensible
-  export gives 1163 + 6.04 × 150 / 3.6 ≈ 1415 kW rejected. Q5 aggregates
-  site cooling at T101. Local duties and refrigeration remain unresolved.
+- Scale the 100 kW compression and drives allowance by wet to dry gas
+  molar flow, 59.92 / 36.22, giving about 165 kW before condensation.
+  Q6 heats S15 from the nominal 310 K pool at 1.5 kJ/(kg K), requiring
+  2030.46 × 128.15 × 1.5 / 3600 ≈ 108 kW.
+- Total electricity is 981.32 kWh/t. Assuming 150 MJ/kmol reaction heat
+  release and negligible net sensible export gives 981.32 + 6.04 × 150 / 3.6
+  ≈ 1233 kW rejected. Q5 aggregates site cooling at T101. This includes
+  V101 solvent condensation (roughly 2666 × 320 / 3600 ≈ 237 kW), which
+  offsets internal vaporisation and is counted only once. Check local
+  flash heat supply, HDI volatility and refrigeration with rigorous VLE.
 
 ## Safety and next review
 

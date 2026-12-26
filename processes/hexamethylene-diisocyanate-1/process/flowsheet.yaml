@@ -39,6 +39,9 @@ feeds:
   utility:
     kind: electricity
   ports:
+  - id: q6
+    direction: out
+    kind: energy
   - id: q1
     direction: out
     kind: energy
@@ -121,9 +124,11 @@ blocks:
     direction: out
     kind: energy
 - id: BV101
-  title: Gas compression and phosgene recovery
+  title: Gas compression and solvent and phosgene recovery
   class: SeparatingByFlash
   ports:
+  - id: s16
+    direction: out
   - id: s5
     direction: in
   - id: s7
@@ -162,9 +167,14 @@ blocks:
     direction: in
     kind: energy
 - id: BM201
-  title: Solvent pool and distribution
+  title: Solvent distribution and wash heating
   class: Mixing
   ports:
+  - id: q6
+    direction: in
+    kind: energy
+  - id: s16
+    direction: in
   - id: s3
     direction: in
   - id: s10
@@ -222,10 +232,13 @@ steps:
     kind: energy
     delegates: q5
 - id: V101
-  title: Gas compression and phosgene recovery
+  title: Gas compression and solvent and phosgene recovery
   block: BV101
   class: SeparatingByFlash
   ports:
+  - id: s16
+    direction: out
+    delegates: s16
   - id: s5
     direction: in
     delegates: s5
@@ -279,10 +292,17 @@ steps:
     kind: energy
     delegates: q4
 - id: M201
-  title: Solvent pool and distribution
+  title: Solvent distribution and wash heating
   block: BM201
   class: Mixing
   ports:
+  - id: q6
+    direction: in
+    kind: energy
+    delegates: q6
+  - id: s16
+    direction: in
+    delegates: s16
   - id: s3
     direction: in
     delegates: s3
@@ -413,7 +433,7 @@ streams:
       flow:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 2074.278099288
+        value: 4740.620612339
         basis: mass
       pressure:
         provenance: assumed
@@ -422,14 +442,15 @@ streams:
       temperature:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 350
+        value: 438.15
       composition:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
         basis: mass_fraction
         values:
-          PH: 0.575640473502
-          HCL: 0.424359526498
+          PH: 0.251873863127
+          HCL: 0.185680260881
+          CB: 0.562445875992
 - id: S6
   title: Quenched HDI
   template: mix
@@ -440,7 +461,7 @@ streams:
       flow:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 3725.071535469
+        value: 1058.729022417
         basis: mass
       pressure:
         provenance: assumed
@@ -449,14 +470,14 @@ streams:
       temperature:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 350
+        value: 438.15
       composition:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
         basis: mass_fraction
         values:
-          HDI: 0.272539310112
-          CB: 0.727460689888
+          HDI: 0.958912436421
+          CB: 0.041087563579
 - id: S7
   title: Recovered phosgene
   template: mix
@@ -545,7 +566,7 @@ streams:
       flow:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 2707.133265964
+        value: 40.790752912
         basis: mass
       pressure:
         provenance: assumed
@@ -682,6 +703,32 @@ streams:
       pressure:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
+        value: 350
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 438.15
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: S16
+  title: Condensed chlorobenzene
+  template: mix
+  from: V101.s16
+  to: M201.s16
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 2666.342513051
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
         value: 150
       temperature:
         provenance: assumed
@@ -714,7 +761,7 @@ streams:
       duty:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 100.0
+        value: 165.410569427
 - id: Q3
   title: Solvent boilup
   kind: energy
@@ -725,7 +772,7 @@ streams:
       duty:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 360.951102128
+        value: 5.438767055
 - id: Q4
   title: HDI boilup
   kind: energy
@@ -747,7 +794,18 @@ streams:
       duty:
         provenance: assumed
         source: scripts/balance.py and DESIGN.md
-        value: 1414.50028072
+        value: 1232.816450776
+- id: Q6
+  title: Wash heating
+  kind: energy
+  from: POWER.q6
+  to: M201.q6
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 108.417935702
 layout:
   bfd: {}
   pfd: {}

@@ -10,6 +10,11 @@ Per tonne of HDI, the plant takes 701.43 kg molten hexamethylenediamine,
 dry hydrogen chloride. The [inventory](lca/README.md) shares burdens between
 these two products.
 
+The 165 °C wash sends an estimated 2666 kg/h of chlorobenzene vapour to
+V101 for condensation and return to M201. C201 recovers another 40.79 kg/h.
+Before allocation, electricity use is 981.32 kWh/t HDI and site cooling
+is 1232.82 kWh/t HDI.
+
 **Phosgene inventory is a major toxic release hazard.** Fresh supply and the
 recycle both contribute. The 5.97 kg/h purge goes to dedicated destruction
 outside the balance. Destruction efficiency and residual emissions are unknown.

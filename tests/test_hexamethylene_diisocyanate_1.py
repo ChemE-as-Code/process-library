@@ -40,3 +40,26 @@ def test_inventory_boundary_and_shares():
     results = (PROCESS / "lca/results.md").read_text(encoding="utf-8")
     for key in ("HDIP", "HCLG"):
         assert f"{key} {amounts['product:' + key] / total:.1%}" in results
+
+
+def test_hot_wash_and_condensate_return():
+    streams = {s["id"]: s for s in load("process/flowsheet.yaml")["streams"]}
+    state = {k: s["state"]["design"] for k, s in streams.items()}
+    for tag in ("S5", "S6", "S15"):
+        assert state[tag]["temperature"]["value"] == pytest.approx(438.15)
+    assert streams["S16"]["from"] == "V101.s16"
+    assert streams["S16"]["to"] == "M201.s16"
+    assert state["S16"]["composition"]["values"] == {"CB": 1.0}
+
+    def solvent(tag):
+        return state[tag]["flow"]["value"] * state[tag]["composition"]["values"]["CB"]
+
+    assert solvent("S5") == pytest.approx(2666.34, abs=0.01)
+    assert solvent("S16") == pytest.approx(solvent("S5"))
+    assert solvent("S6") == pytest.approx(solvent("S10") + solvent("S3"))
+    assert solvent("S16") + solvent("S6") == pytest.approx(solvent("S14") + solvent("S15"))
+    duties = {k: v["duty"]["value"] for k, v in state.items() if "duty" in v}
+    assert duties["Q3"] == pytest.approx(solvent("S10") * 1.5 * 320 / 3600)
+    amounts = {e["key"]: e["amount"] for e in load("lca/dataset.yaml")["exchanges"]}
+    assert amounts["feed:POWER"] == pytest.approx(sum(duties.values()) - duties["Q5"])
+    assert amounts["product:CW"] == pytest.approx(duties["Q5"])
