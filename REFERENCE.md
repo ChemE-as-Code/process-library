@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 199 public process folders: 199 engineering projects (a `plant.yaml` with a process
+The table lists 200 public process folders: 200 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -169,6 +169,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`nitrobenzene-1`](processes/nitrobenzene-1/) | Nitrobenzene by adiabatic mixed-acid nitration of benzene, flash acid reconcentration and washing (283.5 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`nitromethane-1`](processes/nitromethane-1/) | Nitromethane with nitroethane and the two nitropropanes by vapour-phase propane nitration (5 kt/a nitromethane, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`npk-fertilizers-1`](processes/npk-fertilizers-1/) | NPK 15-15-15 by the nitrophosphate (ODDA) route: rock digested in nitric acid, CNTH crystallised on the ammonia feed and converted to AN solution and lime (co-products), spherodiser (50 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`ortho-phenylphenol-1`](processes/ortho-phenylphenol-1/) | 2-Phenylphenol (ortho-phenylphenol) from cyclohexanone: acid-catalysed self-condensation to 2-(1-cyclohexenyl)cyclohexanone with the reaction water decanted and the ketone recycled, vapour-phase dehydrogenation over supported platinum in the radiant tubes of a fired heater on the plant's own gas, two vacuum columns, three-stage melt crystallisation and flaking to 99.9 wt%, hydrogen-rich co-product gas (5 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`oxalyl-chloride-1`](processes/oxalyl-chloride-1/) | Oxalyl chloride from oxalic acid and PCl5 made in situ in a recycled heel, semi-batches with an HCl/CO/CO2 vent and vent condenser, vacuum strip and batch rectification, POCl3 and hydrochloric acid co-products (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`oxo-butanols-1`](processes/oxo-butanols-1/) | n-Butanol and isobutanol by low-pressure Rh/PPh3 hydroformylation of propylene, aldehyde hydrogenation and distillation (100 kt/a n-butanol) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`p-toluenesulfonyl-chloride-1`](processes/p-toluenesulfonyl-chloride-1/) | p-Toluenesulfonyl chloride by semi-batch chlorosulfonation of toluene with an HCl vent, a drown-out quench and precipitation (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |

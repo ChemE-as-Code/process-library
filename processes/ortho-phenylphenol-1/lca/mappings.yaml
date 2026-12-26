@@ -1,0 +1,22 @@
+# ortho-phenylphenol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the cyclohexanone to cyclohexanone-1 (the library's cyclohexanone producer, the feed
+# the design takes, D-003) and the HP steam as heat delivered (kWh). Electricity, cooling water,
+# the reaction water and the residue are linked by the shared lci/mappings.yaml. The hydrogen-rich
+# gas is a co-product (energy allocation, lca/lca.yaml) and links to nothing (ADR 0042).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:CHNF": {dataset: {path: processes/cyclohexanone-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer cyclohexanone-1, 99.95 wt% cyclohexanone by hydrogenation of phenol, kg for kg (D-003, D-012)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the preheater E-101 and the four reboilers (Q1, Q3, Q5, Q10, Q12), counted as the heat it delivers (kWh), D-010"}
+  "product:RESI": {use: incineration-c90, source: "the combined distillation and crystallisation residue to a hazardous-waste incinerator, by mass; its carbon is 0.844 kg/kg (chemicals/chemicals.yaml, phenylphenol-plant-residue), nearest the shared 90 wt% carbon level (ADR 0054). No credit is taken for energy recovery (D-007, D-012)"}
+  "product:H2P":
+    properties_reason: >-
+      The co-product gas is 99.59 mol% H2 with water vapour and traces of cyclohexanone and
+      aromatics (94.6 wt% H2, D-006), undried and at 110 kPa(a) and 353 K, not the pure dry
+      hydrogen of hydrogen-1: its LHV is the study's 114 154 kJ/kg (lca/lca.yaml, computed from its
+      composition), not hydrogen's 119 950 kJ/kg, and its mass is the gas, not its hydrogen
+      content. It takes the registry grade hydrogen/phenylphenol-dehydrogenation-gas.
