@@ -25,7 +25,13 @@ assert isclose(6 * fresh, 12 * bp + 18 * tp)
 assert isclose(6 * fresh, 10 * bp + 14 * tp + 2 * gas)
 assert isclose(rate("S1"), sum(rate(i) for i in ("S6", "S9", "S10")))
 assert isclose(rate("S3"), rate("S1") + rate("S2"))
-assert isclose(rate("S2"), 0.89 * rate("S3"))
+# US2702307A Example VI, reactor only.
+per_pass = 0.0745
+yield_bp = 0.90
+recycle = 1 - per_pass / yield_bp
+assert states["S4"]["temperature"]["value"] == 898
+assert isclose(2 * bp / fresh, yield_bp)
+assert isclose(rate("S2"), recycle * rate("S3"))
 assert rate("S1") / rate("S9") >= 1.013
 
 # Check the actual reactor outlet against both declared reactions. Net BP
@@ -40,13 +46,14 @@ for species in mw:
 
 # Fixed point for complete recovery of unreacted benzene.
 charge = fresh
-for iteration in range(250):
-    updated = fresh + 0.89 * charge
+for iteration in range(400):
+    updated = fresh + recycle * charge
     if isclose(updated, charge, rel_tol=1e-12):
         break
     charge = updated
 assert isclose(charge, moles("S3", "BZ"))
-assert isclose(3 * tp / charge, 0.03)
+assert isclose(2 * bp / charge, per_pass)
+assert isclose(3 * tp / fresh, 1 - yield_bp)
 
 
 def duty(stream):
@@ -57,6 +64,7 @@ efficiency = 0.8
 rise = states["S4"]["temperature"]["value"] - states["S3"]["temperature"]["value"]
 absorbed = duty("Q11") + rate("S6") * 120000 * efficiency
 assert isclose(absorbed, rate("S3") * (2 * rise + 400) + sum(extents.values()) * 15000)
+assert 0.95 < duty("Q12") / (rate("S3") * (2 * rise + 400)) < 1
 for heater, cooler, distillate, reflux, latent in [
     ("Q13", "Q14", "S2", 1, 400),
     ("Q15", "Q16", "S9", 2, 300),
