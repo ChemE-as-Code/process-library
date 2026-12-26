@@ -349,6 +349,36 @@ kpis:
       (2026-12-13). 40 CFR 63 subpart U sets control requirements for the elastomer group but no
       figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
       (polybutadiene-1 DESIGN.md D-011).
+  # HIPS (high-impact-polystyrene-1), how independent these are: the styrene is not, because the
+  # product's rubber, oil and additives are set from the BREF's own table (Table 13.7) and the
+  # styrene left to supply follows from it; only the losses are the flowsheet's. The rubber, oil,
+  # process water and nitrogen are the BREF's figures by construction and so are not bound. The
+  # energy is independent.
+  hips-specific-styrene:
+    title: Styrene per t of high-impact polystyrene
+    unit: t/t
+    references:
+      - id: bref-pol-hips-styrene
+        range: [0.915, 1.02]
+        basis: unallocated
+        note: "Table 4.12's two values for styrene, 0.915 and 1.020 t/t, read as the top-50 % average (Table 13.7 gives 0.915 t/t as the BAT-associated level) and the maximum. The upper value is that of the source's GPPS table and leaves little room for rubber, so it is a weak bound."
+        conditions: {technology: "HIPS plants in Europe, the variety of technologies used (APME data, 2002)", region: EU, year: 2002}
+        source: &bref-pol-hips
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: "Table 4.12, p. 86 (section 4.3.2), and Table 13.7, p. 264"
+          kind: bref
+          accessed: "2026-12-24"
+  hips-specific-energy:
+    title: Total energy (fuel and power) per t of high-impact polystyrene
+    unit: GJ/t
+    references:
+      - id: bref-pol-hips-energy
+        range: [1.48, 1.8]
+        basis: unallocated
+        note: "Table 4.12's two values for total energy, read like its styrene row; Table 13.7 gives 1.48 GJ/t as the BAT-associated level. The source does not say how it adds fuel and electricity (final or primary energy)."
+        conditions: {technology: "HIPS plants in Europe, the variety of technologies used (APME data, 2002)", region: EU, year: 2002}
+        source: *bref-pol-hips
 
   paa-acid:
     title: Glacial acid per tonne of dispersant solution
@@ -476,6 +506,20 @@ datasets:
         out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
       br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
       br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
+  - process: high-impact-polystyrene-1
+    dataset: high-impact-polystyrene-by-continuous-bulk-polymerisation-60-kt-a-concept
+    conditions: {technology: "continuous bulk polymerisation of styrene with dissolved polybutadiene (5.08 wt% in the reactor feed), initiated by heat (stirred prepolymeriser and plug-flow towers), two-stage vacuum devolatilisation, underwater pelletising; 7 wt% polybutadiene, 2 wt% mineral oil and 0.3 wt% antioxidant in the product", basis: concept flowsheet (core propagate with an independent balance script)}
+    kpis:
+      hips-specific-styrene:
+        expression: feed:SM / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hips-styrene
+        out_of_range_reason: "D-012 in processes/high-impact-polystyrene-1/DESIGN.md: 0.9145 t/t is the BREF's lower value, 0.915, at the three decimals it is given with (0.05 % below it). The rubber, oil and additive contents of the product are set from the same table, so the styrene is close to it by construction; what the check tests is the losses (purge, vent, off-spec, 7 kg/t together)."
+      hips-specific-energy:
+        expression: (feed:POWER + feed:HOTOIL) / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hips-energy
+        out_of_range_reason: "D-012 in processes/high-impact-polystyrene-1/DESIGN.md: the dataset counts the process line's electricity (526 kW) and the heat the hot oil delivers to E-101 (589 kW), 0.54 GJ/t, below the BREF's lowest total of 1.48 GJ/t. Not counted: the hot-oil heater's losses and the cooling-water system's power (in their backgrounds), start-ups, tracing, HVAC, nitrogen and buildings, and the BREF does not say how it adds fuel and power; the concept's powers are ASSUMED (D-009)."
   - process: polyacrylic-acid-1
     dataset: aqueous-sodium-polyacrylate
     conditions: {technology: "Semibatch with post-neutralisation", basis: "Solution as discharged, 37.2 wt% polymer repeats (D-001)"}

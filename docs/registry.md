@@ -234,7 +234,9 @@ whose CAS is then checked against PubChem Substance records and the note says so
 package cannot confirm a polymer's CAS (it maps some to the monomer and lacks others), so each
 polymer is listed in `CHEMICALS_PACKAGE_EXCEPTIONS` in `tests/test_registry.py`, with the reason,
 instead of being checked against it. Grades (HDPE, LDPE, LLDPE; homopolymer and copolymer) are
-not split yet.
+not split yet. High-impact polystyrene is not a grade of `polystyrene` but the mixture
+`high-impact-polystyrene`: it holds rubber and oil beside the homopolymer, so the repeat unit C8H8
+does not describe it.
 
 ## Identities and how they are verified
 

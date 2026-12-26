@@ -1,0 +1,616 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# High-impact polystyrene (HIPS) by continuous bulk polymerisation of styrene with dissolved
+# polybutadiene, 60 kt/a (DESIGN.md D-001, D-002). The devolatilisation, the recycle with its
+# purge and the finishing follow processes/polystyrene-1; the rubber grinding and dissolving and
+# the cooled prepolymeriser are this entry's own. Where the values come from:
+# - feeds, temperatures, pressures, conversions, recoveries and powers are design choices
+#   (D-002 to D-009), ASSUMED, inside the ranges of the EU POL BREF (2007), section 4.2.3, or
+#   set from the examples of US 4 451 612 A and US 3 945 976 A;
+# - five design specifications solve the fresh styrene, the rubber, the oil, the antioxidant and
+#   the purge fraction, with the recycle torn at S2 (`cheme process propagate --fill`);
+# - every other flow and composition and the reactors' duties Q1 and Q2 are calculated by
+#   propagate; S7's temperature and Q3 to Q5 come from scripts/hips_balance.py.
+# Grafting, gel content, particle size and phase inversion are not modelled (L-1).
+schema: cheme/process/v1
+kind: flowsheet
+title: High-impact polystyrene by continuous bulk polymerisation (60 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 7.5 t/h of pellets with 7 wt% polybutadiene, 2 wt% mineral oil and 0.3 wt% antioxidant; 7 wt% ethylbenzene in the reactor feed; styrene conversion 0.34 in R-101 and 0.64 in R-102 (0.76 over the train); devolatilisation at 503 K and 4 / 1 kPa(a) (D-002 to D-008)", default: true}
+tolerance: {abs: 0.5, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+# The recycle of unreacted styrene and ethylbenzene, torn at S2 (D-007).
+tears:
+  - stream: S2
+    initial: {flow: 2800.0, unit: kg/h, basis: mass_fraction, composition: {STY: 0.75, EB: 0.25, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 1.0e-5, rel: 1.0e-8}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 6880, with: {S17: 0.5675}}
+    target: {stream: S18, quantity: annual, value: 60000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 60 kt/a of pellets in 8000 h, ASSUMED; the process water S17 follows the fresh styrene at 0.5675 kg/kg, which gives the POL BREF's 0.519 t per t of HIPS (D-009)"
+  - id: rubber
+    vary: {stream: S3, initial: 526}
+    target: {stream: S18, component: PBD, quantity: fraction, basis: mass, value: 0.07}
+    provenance: assumed
+    source: "D-002: 7 wt% polybutadiene in the pellets, the POL BREF's 0.07 t of rubber per t of HIPS (Table 13.7)"
+  - id: oil
+    vary: {stream: S5, initial: 150}
+    target: {stream: S18, component: MO, quantity: fraction, basis: mass, value: 0.02}
+    provenance: assumed
+    source: "D-003: 2 wt% mineral oil, the POL BREF's 0.02 t per t of HIPS (Table 13.7)"
+  - id: antioxidant
+    vary: {stream: S6, initial: 22.6}
+    target: {stream: S18, component: AO, quantity: fraction, basis: mass, value: 0.003}
+    provenance: assumed
+    source: "D-003: 0.3 wt% antioxidant (US 4 451 612 A Example 1: 0.30 parts of two antioxidants per 100; US 3 945 976 A: 0.4 wt%)"
+  - id: purge
+    vary: {node: X201, port: purge, initial: 0.0137}
+    target: {stream: S7, component: EB, quantity: fraction, basis: mass, value: 0.07}
+    provenance: assumed
+    source: "D-004: 7 wt% ethylbenzene in the reactor feed, ASSUMED as in polystyrene-1 (POL BREF section 4.2.3.1: up to 10 %)"
+
+feeds:
+  - {id: SM, title: "Styrene monomer from styrene-1", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: RUB, title: "Polybutadiene rubber from polybutadiene-1, 35 kg bales", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OIL, title: White mineral oil, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AOX, title: Phenolic antioxidant, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: Process water to the pelletiser's water loop, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: x101, direction: out, kind: energy}
+      - {id: d101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: r102, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: x301, direction: out, kind: energy}
+  - id: HOTOIL
+    title: Hot oil from a natural-gas-fired heater
+    category: utility
+    utility:
+      kind: hot_oil
+      level: hot-oil circuit 553/533 K
+      supply_temperature: {value: 553.15, provenance: assumed, source: "D-008: hot oil 280 C supply, 50 K above the melt's 503.15 K"}
+      return_temperature: {value: 533.15, provenance: assumed, source: D-008}
+      min_approach: {value: 20, provenance: assumed, source: D-008}
+    ports: [{id: e101, direction: out, kind: energy}]
+products:
+  - {id: PELLETS, title: High-impact polystyrene pellets to the silos, category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFSPEC, title: "Off-spec polymer, scrap and sweepings", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Recycle purge (styrene, ethylbenzene) to the site's thermal oxidiser or fuel", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Vacuum system vent to the thermal oxidiser, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Pelletiser water purge to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: e103, direction: in, kind: energy}
+      - {id: x301, direction: in, kind: energy}
+
+blocks:
+  - id: DIS
+    title: Rubber grinding and dissolving
+    class: Mixing
+    ports:
+      - {id: sm, direction: in}
+      - {id: rec, direction: in}
+      - {id: rubber, direction: in}
+      - {id: oil, direction: in}
+      - {id: aox, direction: in}
+      - {id: solution, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+  - id: RXN
+    title: Prepolymerisation (phase inversion) and plug-flow postpolymerisation
+    class: ReactingChemicals
+    ports:
+      - {id: feed, direction: in}
+      - {id: solution, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: DEV
+    title: Devolatilisation and monomer recovery
+    class: SeparatingByPhaseSeparation
+    ports:
+      - {id: solution, direction: in}
+      - {id: melt, direction: out}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+      - {id: vent, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: FIN
+    title: Melt pumping, underwater pelletising and drying
+    class: Pelletizing
+    ports:
+      - {id: melt, direction: in}
+      - {id: water, direction: in}
+      - {id: pellets, direction: out}
+      - {id: offspec, direction: out}
+      - {id: ww, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---- DIS
+  - id: X101
+    block: DIS
+    title: Rubber bale grinder and chip conveying
+    class: Grinding
+    links: [{target: equipment, ref: X-101}]
+    recovery:
+      outlets: {out: {PBD: 1.0}}
+      provenance: assumed
+      source: "D-009: the grinder passes the rubber on as chips; its dust is caught in the conveying cyclone and returned (ASSUMED no loss)"
+    ports:
+      - {id: in, direction: in, delegates: rubber}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: D101
+    block: DIS
+    title: "Rubber dissolvers: agitated tanks with the feed tank, about 308 K"
+    class: Mixing
+    symbol: VESSEL_DISHED_ENDS_SHAPE
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: fresh, direction: in, delegates: sm}
+      - {id: recycle, direction: in, delegates: rec}
+      - {id: chips, direction: in}
+      - {id: oil, direction: in, delegates: oil}
+      - {id: aox, direction: in, delegates: aox}
+      - {id: out, direction: out, delegates: solution}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  # ---- RXN
+  - id: R101
+    block: RXN
+    title: "Prepolymeriser: high-shear stirred tank with cooling coils, 400 K, through phase inversion"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-101}]
+    reactions: [POLY]
+    reactor: conversion
+    conversion: {POLY: 0.34}
+    ports:
+      - {id: in, direction: in, delegates: feed}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+      - {id: q, direction: out, kind: energy, delegates: cw1}
+  - id: R102
+    block: RXN
+    title: "Postpolymerisation: three plug-flow towers in series, up to 433 K"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-102}]
+    reactions: [POLY]
+    reactor: conversion
+    conversion: {POLY: 0.64}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: solution}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+  # ---- DEV
+  - id: E101
+    block: DEV
+    title: Devolatiliser preheater on hot oil (the volatiles flash in its tubes)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in, delegates: solution}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: heat}
+  - id: V101
+    block: DEV
+    title: "First-stage devolatiliser, 503 K, 4 kPa(a)"
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-101}]
+    recovery:
+      outlets: {vapour: {STY: 0.97, EB: 0.97}}
+      provenance: assumed
+      source: "D-007: 97 % of the styrene and ethylbenzene flash off at 503 K and 4 kPa(a), as in polystyrene-1; no polymer, rubber, oil or antioxidant to the vapour"
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out}
+      - {id: melt, direction: out}
+  - id: V102
+    block: DEV
+    title: "Second-stage devolatiliser, 503 K, 1 kPa(a)"
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-102}]
+    recovery:
+      outlets: {vapour: {STY: 0.95, EB: 0.95}}
+      provenance: assumed
+      source: "D-007: 95 % of the remaining volatiles flash off at 1 kPa(a) (POL BREF section 4.2.3.1: two devolatilisers below 40 mbar); what is left stays above the Flory-Huggins equilibrium"
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out}
+      - {id: melt, direction: out, delegates: melt}
+  - id: K101
+    block: DEV
+    title: Vacuum booster (second-stage vapour to the condenser's 4 kPa(a))
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M201
+    block: DEV
+    title: Devolatiliser vapours combined
+    class: Mixing
+    ports:
+      - {id: v1, direction: in}
+      - {id: v2, direction: in}
+      - {id: out, direction: out}
+  - id: E103
+    block: DEV
+    title: Devolatiliser vapour condenser on cooling water
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  - id: V103
+    block: DEV
+    title: Condensate receiver; vacuum pump vent to the thermal oxidiser
+    class: Separating
+    links: [{target: equipment, ref: V-103}]
+    recovery:
+      outlets: {vent: {STY: 0.0002, EB: 0.0002}}
+      provenance: assumed
+      source: "D-007: the vacuum pumps' vent carries 0.02 % of the condensed volatiles, the order of the POL BREF's VOC level for HIPS (Table 13.7: 85 g/t), to the thermal oxidiser"
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: liquid, direction: out}
+  - id: X201
+    block: DEV
+    title: Recycle purge split
+    class: SplittingMaterial
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: recycle, direction: out, delegates: rec}
+  # ---- FIN
+  - id: P201
+    block: FIN
+    title: Melt gear pump to the die plate
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: melt}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: X301
+    block: FIN
+    title: Underwater pelletiser, water loop with cooler, pellet dryer, classifier and conveying
+    class: Pelletizing
+    links: [{target: equipment, ref: X-301}]
+    recovery:
+      outlets:
+        pellets: {PS: 0.997, PBD: 0.997, MO: 0.997, AO: 0.997, STY: 0.997, EB: 0.997}
+        offspec: {PS: 0.003, PBD: 0.003, MO: 0.003, AO: 0.003, STY: 0.003, EB: 0.003}
+      provenance: assumed
+      source: "D-009: 0.3 % of the polymer leaves as scrap, sweepings and off-spec, the POL BREF's 3 kg of non-hazardous waste per t of HIPS (Table 13.7), ASSUMED to be all polymer; the water loop's make-up leaves as its purge"
+    ports:
+      - {id: melt, direction: in}
+      - {id: water, direction: in, delegates: water}
+      - {id: pellets, direction: out, delegates: pellets}
+      - {id: offspec, direction: out, delegates: offspec}
+      - {id: ww, direction: out, delegates: ww}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+
+streams:
+  - id: S1
+    title: Fresh styrene
+    from: SM.out
+    to: D101.fresh
+    template: monomer
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage at ambient temperature"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-003: the feed pump's discharge"}
+        composition: {basis: mass_fraction, values: {STY: 0.9985, EB: 0.0015, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: assumed, source: "D-003: styrene-1's product as polystyrene-1 takes it, 99.85 wt% styrene with ethylbenzene"}
+        flow: {value: 6859.1, provenance: calculated, source: 'cheme process propagate: spec rate (S18 t/a 60000)', fingerprint: ea7b9471800d297b}
+  - id: S2
+    title: Recycled styrene and ethylbenzene
+    from: X201.recycle
+    to: D101.recycle
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: E-103's condensate outlet"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007: the recycle pump's discharge"}
+        flow: {value: 2810.46, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: 3d3267d121e4b89a}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: 3d3267d121e4b89a}
+  - id: S3
+    title: Polybutadiene rubber bales
+    from: RUB.out
+    to: X101.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient pressure"}
+        composition: {basis: mass_fraction, values: {PBD: 1.0}, provenance: assumed, source: "D-003: counted as pure polybutadiene; the bale's 0.6 wt% of water, hexane and antioxidant is in the LCI link, not in this balance"}
+        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: spec rubber (S18 PBD mass fraction 0.07)', fingerprint: ea7b9471800d297b}
+  - id: S4
+    title: Rubber chips
+    from: X101.out
+    to: D101.chips
+    template: rubber
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-009: the grinder's heat leaves with the conveying air"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient pressure"}
+        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: separator X101 from S3', fingerprint: bb0a59baba5e8e61}
+        composition: {basis: mole_fraction, values: {PBD: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S3', fingerprint: bb0a59baba5e8e61}
+  - id: S5
+    title: White mineral oil
+    from: OIL.out
+    to: D101.oil
+    template: oil
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
+        pressure: {value: 300.0, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {MO: 1.0}, provenance: assumed, source: "D-003: lumped as C28H58"}
+        flow: {value: 150.451, provenance: calculated, source: 'cheme process propagate: spec oil (S18 MO mass fraction 0.02)', fingerprint: ea7b9471800d297b}
+  - id: S6
+    title: Antioxidant
+    from: AOX.out
+    to: D101.aox
+    template: antioxidant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
+        pressure: {value: 101.325, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {AO: 1.0}, provenance: assumed, source: "D-003: BHT as the stand-in"}
+        flow: {value: 22.5677, provenance: calculated, source: 'cheme process propagate: spec antioxidant (S18 AO mass fraction 0.003)', fingerprint: ea7b9471800d297b}
+  - id: S7
+    title: Rubber solution, the reactor feed
+    from: D101.out
+    to: R101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 308.4, provenance: assumed, source: "scripts/hips_balance.py: the feeds and the recycle mixed with constant liquid heat capacities, plus 90 % of the dissolvers' power P2 (D-004)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-004: the feed pump's discharge"}
+        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: 9847d4d4a5ff2955}
+        composition: {basis: mole_fraction, values: {STY: 0.834299, EB: 0.066423, PS: 0.0, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: d0dc0d5cf4eb4a6e}
+  - id: S8
+    title: Prepolymer solution after phase inversion
+    from: R101.out
+    to: R102.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 400.15, provenance: assumed, source: "D-005: R-101 at 127 C (US 4 451 612 A Example 1: 260 F; POL BREF Table 4.6: 110 to 180 C)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005: atmospheric, above the solution's bubble pressure, so that it does not boil (POL BREF section 4.2.3.1: stirred tanks atmospheric or sub-atmospheric)"}
+        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: db36d7c7ba25457d}
+        composition: {basis: mole_fraction, values: {STY: 0.550637, EB: 0.066423, PS: 0.283662, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 65ead76a50224466}
+  - id: S9
+    title: Polymer solution to devolatilisation
+    from: R102.out
+    to: E101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-005: the last tower's outlet at 160 C (US 4 451 612 A: second stage up to about 160 C)"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-005: the towers liquid-full (POL BREF section 4.2.3.1: up to 1 MPa in a plug-flow reactor)"}
+        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: 36f94964d4ac3feb}
+        composition: {basis: mole_fraction, values: {STY: 0.198229, EB: 0.066423, PS: 0.636069, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: df3ed78095622a9d}
+  - id: S10
+    title: Heated polymer solution with flashing volatiles
+    from: E101.out
+    to: V101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: "D-007: 230 C (US 4 451 612 A: 220 to 230 C; POL BREF section 4.2.3.1: 220 to 260 C)"}
+        pressure: {value: 4.0, provenance: assumed, source: "D-007: the first devolatiliser's 4 kPa(a) (POL BREF: below 40 mbar)"}
+        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S9', fingerprint: 5791fb3cb7d29578}
+        composition: {basis: mole_fraction, values: {STY: 0.198229, EB: 0.066423, PS: 0.636069, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S9', fingerprint: 5791fb3cb7d29578}
+  - id: S11
+    title: First-stage vapour
+    from: V101.vapour
+    to: M201.v1
+    template: monomer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: D-007}
+        pressure: {value: 4.0, provenance: assumed, source: D-007}
+        flow: {value: 2765.35, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: ef6b75489d77d9b4}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: ef6b75489d77d9b4}
+  - id: S12
+    title: Melt after the first stage
+    from: V101.melt
+    to: V102.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: D-007}
+        pressure: {value: 4.0, provenance: assumed, source: D-007}
+        flow: {value: 7603.85, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: ef6b75489d77d9b4}
+        composition: {basis: mole_fraction, values: {STY: 0.00800077, EB: 0.00268092, PS: 0.855752, PBD: 0.127246, MO: 0.00498154, AO: 0.00133868}, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: ef6b75489d77d9b4}
+  - id: S13
+    title: Second-stage vapour
+    from: V102.vapour
+    to: K101.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: D-007}
+        pressure: {value: 1.0, provenance: assumed, source: "D-007: the second devolatiliser's 1 kPa(a)"}
+        flow: {value: 81.25, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: d665b291552e948a}
+        composition: {basis: mole_fraction, values: {STY: 0.749017, EB: 0.250983, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: d665b291552e948a}
+  - id: S14
+    title: Second-stage vapour boosted
+    from: K101.out
+    to: M201.v2
+    template: monomer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: "D-008: the booster's heat of compression neglected"}
+        pressure: {value: 4.0, provenance: assumed, source: D-007}
+        flow: {value: 81.25, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S13', fingerprint: ad01cbdcf2f1169e}
+        composition: {basis: mole_fraction, values: {STY: 0.749017, EB: 0.250983, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S13', fingerprint: ad01cbdcf2f1169e}
+  - id: S15
+    title: Devolatilised high-impact polystyrene melt
+    from: V102.melt
+    to: P201.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: D-007}
+        pressure: {value: 1.0, provenance: assumed, source: D-007}
+        flow: {value: 7522.6, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: d665b291552e948a}
+        composition: {basis: mole_fraction, values: {STY: 0.00040414, EB: 0.00013542, PS: 0.864525, PBD: 0.12855, MO: 0.00503261, AO: 0.0013524}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: d665b291552e948a}
+  - id: S16
+    title: Melt to the die plate
+    from: P201.out
+    to: X301.melt
+    template: polymer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: "D-009: the gear pump's heat is counted in the water-loop cooler Q5"}
+        pressure: {value: 15000.0, provenance: assumed, source: "D-009: the gear pump's discharge"}
+        flow: {value: 7522.6, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S15', fingerprint: c4dc7c8d9084bc54}
+        composition: {basis: mole_fraction, values: {STY: 0.00040414, EB: 0.00013542, PS: 0.864525, PBD: 0.12855, MO: 0.00503261, AO: 0.0013524}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S15', fingerprint: c4dc7c8d9084bc54}
+  - id: S17
+    title: Process water make-up to the pelletiser's water loop
+    from: PW.out
+    to: X301.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-009}
+        pressure: {value: 400.0, provenance: assumed, source: D-009}
+        composition: {basis: mass_fraction, values: {H2O: 1.0, STY: 0.0, EB: 0.0, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: assumed, source: "D-009: process water"}
+        flow: {value: 3892.54, provenance: calculated, source: 'cheme process propagate: spec rate (0.5675 x S1)', fingerprint: ea7b9471800d297b}
+  - id: S18
+    title: High-impact polystyrene pellets
+    from: X301.pellets
+    to: PELLETS.in
+    template: pellets
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-009: dried pellets at 50 C to the silos"}
+        pressure: {value: 101.325, provenance: assumed, source: D-009}
+        flow: {value: 7500.03, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+        composition: {basis: mole_fraction, values: {STY: 0.00040414, EB: 0.00013542, PS: 0.864525, PBD: 0.12855, MO: 0.00503261, AO: 0.0013524, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+  - id: S19
+    title: Off-spec polymer and scrap
+    from: X301.offspec
+    to: OFFSPEC.in
+    template: pellets
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-009}
+        pressure: {value: 101.325, provenance: assumed, source: D-009}
+        flow: {value: 22.5678, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+        composition: {basis: mole_fraction, values: {STY: 0.00040414, EB: 0.00013542, PS: 0.864525, PBD: 0.12855, MO: 0.00503261, AO: 0.0013524, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+  - id: S20
+    title: Pelletiser water purge
+    from: X301.ww
+    to: WW.in
+    template: water
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-009: the water loop at 50 C"}
+        pressure: {value: 101.325, provenance: assumed, source: D-009}
+        flow: {value: 3892.54, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+        composition: {basis: mole_fraction, values: {STY: 0.0, EB: 0.0, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S16 S17', fingerprint: 1f9bebfa2d44186d}
+  - id: S21
+    title: Combined devolatiliser vapours
+    from: M201.out
+    to: E103.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: D-007}
+        pressure: {value: 4.0, provenance: assumed, source: D-007}
+        flow: {value: 2846.6, provenance: calculated, source: 'cheme process propagate: mixer M201 from S11 S14', fingerprint: ab0de3272562e29f}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S11 S14', fingerprint: e154c9d7943e20bf}
+  - id: S22
+    title: Condensate and non-condensables
+    from: E103.out
+    to: V103.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensed and cooled to 40 C on cooling water"}
+        pressure: {value: 4.0, provenance: assumed, source: D-007}
+        flow: {value: 2846.6, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S21', fingerprint: 3c430966e6d873de}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S21', fingerprint: 3c430966e6d873de}
+  - id: S23
+    title: Vacuum vent (styrene and ethylbenzene with leak air, the air not modelled)
+    from: V103.vent
+    to: VENT.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007: the vacuum pumps' discharge"}
+        flow: {value: 0.56932, provenance: calculated, source: 'cheme process propagate: separator V103 from S22', fingerprint: cee2b3cb1ddd6be3}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S22', fingerprint: cee2b3cb1ddd6be3}
+  - id: S24
+    title: Recovered monomer
+    from: V103.liquid
+    to: X201.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        pressure: {value: 300.0, provenance: assumed, source: D-007}
+        flow: {value: 2846.03, provenance: calculated, source: 'cheme process propagate: separator V103 from S22', fingerprint: cee2b3cb1ddd6be3}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S22', fingerprint: cee2b3cb1ddd6be3}
+  - id: S25
+    title: Recycle purge
+    from: X201.purge
+    to: PURGE.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        pressure: {value: 300.0, provenance: assumed, source: D-007}
+        flow: {value: 35.5648, provenance: calculated, source: 'cheme process propagate: splitter X201 from S24', fingerprint: 22353e8de5cefa64}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S24', fingerprint: 053ee8acd86df22c}
+  # ---- energy
+  - {id: Q1, title: "R-101's cooling coils to cooling water", kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 225.166, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S7 S8', fingerprint: 109f662e6b659d00}}}}
+  - {id: Q2, title: "R-102's heat-transfer-oil tubes to cooling water", kind: energy, from: R102.q, to: CW.r102, state: {design: {duty: {value: 637.984, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S8 S9', fingerprint: 750192304ca6aef1}}}}
+  - {id: Q3, title: "Hot oil to E-101 and the devolatilisers' jackets", kind: energy, from: HOTOIL.e101, to: E101.q, state: {design: {duty: {value: 589.4, provenance: assumed, source: "scripts/hips_balance.py: S9 heated from 433.15 to 503.15 K and the volatiles of S11 and S13 evaporated at 503.15 K (Watson), V-102's jacket lumped in (D-008)"}}}}
+  - {id: Q4, title: Vapour condenser E-103 to cooling water, kind: energy, from: E103.q, to: CW.e103, state: {design: {duty: {value: 566.8, provenance: assumed, source: "scripts/hips_balance.py: S21 cooled as ideal gas from 503.15 to 313.15 K and condensed at 313.15 K (Watson), D-008"}}}}
+  - {id: Q5, title: Pelletiser water-loop cooler to cooling water, kind: energy, from: X301.q, to: CW.x301, state: {design: {duty: {value: 663.9, provenance: assumed, source: "scripts/hips_balance.py: S16 cooled from 503.15 to 323.15 K less the make-up water S17 warmed from 298.15 to 323.15 K, plus 90 % of the gear pump's, the cutter's and the water pump's power (D-009)"}}}}
+  - {id: P1, title: Rubber grinder and chip conveying, kind: energy, from: POWER.x101, to: X101.power, state: {design: {duty: {value: 45.0, provenance: assumed, source: "ASSUMED (D-009): 0.53 t/h of rubber at about 85 kWh/t, bale cutter, granulator and conveying blower; no open figure read"}}}}
+  - {id: P2, title: Dissolver agitators and feed pump, kind: energy, from: POWER.d101, to: D101.power, state: {design: {duty: {value: 35.0, provenance: assumed, source: "ASSUMED (D-009): agitators of the dissolvers and the feed tank (25 kW, about 0.2 kW/m3) and the feed pump (10 kW)"}}}}
+  - {id: P3, title: R-101 agitator and transfer pump, kind: energy, from: POWER.r101, to: R101.power, state: {design: {duty: {value: 90.0, provenance: assumed, source: "ASSUMED (D-009): the high-shear prepolymeriser agitator, about 2 kW/m3 of 38 m3 (75 kW), and the gear pump to the towers (15 kW)"}}}}
+  - {id: P4, title: R-102 tower agitators and transfer pumps, kind: energy, from: POWER.r102, to: R102.power, state: {design: {duty: {value: 60.0, provenance: assumed, source: "ASSUMED (D-009): three slow tower agitators of about 15 kW and the transfer gear pump (15 kW)"}}}}
+  - {id: P5, title: Vacuum booster and vacuum pumps, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 75.0, provenance: assumed, source: "ASSUMED (D-009): polystyrene-1's 120 kW scaled with the melt rate"}}}}
+  - {id: P6, title: Melt gear pump, kind: energy, from: POWER.p201, to: P201.power, state: {design: {duty: {value: 66.0, provenance: assumed, source: "ASSUMED (D-009): 7.5 t/h of melt (about 2.1e-3 m3/s) raised by 15 MPa, 31 kW hydraulic, at just under 50 % with the drive, as in polystyrene-1"}}}}
+  - {id: P7, title: "Pelletiser, water pump, dryer, pellet conveying and packing", kind: energy, from: POWER.x301, to: X301.power, state: {design: {duty: {value: 155.0, provenance: assumed, source: "ASSUMED (D-009): the cutter (40 kW), the water-loop pump (20 kW), the centrifugal dryer (25 kW), pneumatic conveying (57 kW) and packing (13 kW)"}}}}
+layout: {bfd: {}, pfd: {}}
