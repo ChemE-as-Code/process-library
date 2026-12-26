@@ -1,0 +1,23 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
+# Duties are in process/flowsheet.yaml (scripts/balance.py). Design pressures, temperatures, sizes
+# and materials are not set (basic engineering). All values ASSUMED unless a source is named
+# (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: k_101, TagName: K-101, type: Compressor, EquipmentDescription: "Process air compressor, two stages with intercooler, 101 to 600 kPa(a)", note: "Isentropic efficiency 0.80 per stage, drive 0.95, ASSUMED (D-005)."}
+  - {id: r_101, TagName: R-101, type: Reactor, EquipmentDescription: "Oxidiser: air bubbled through toluene with dissolved cobalt, 433 K, 500 kPa(a) (US 4,339,599 A)",
+     note: "Cooled by evaporating toluene, by coils that raise the LP steam of E-201's flash and by coils on tempered water (D-004, D-005). Volume not sized: no rate equation is used (I-01)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Overhead condenser, 433 to 313 K (cooling water)", note: "The largest duty of the plant (Q4). Tempered water where benzoic acid can freeze (D-005)."}
+  - {id: e_102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Vent condenser, 313 to 278 K (ice water)", note: "Sets the toluene left in the vent (D-005)."}
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Overhead separator and decanter: vent, toluene reflux to R-101, reaction water", note: "D-005."}
+  - {id: e_103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "Vent feed/effluent exchanger, vent heated to 523 K", note: "One exchanger; its two sides are the steps E103C and E103H of the flowsheet (D-006)."}
+  - {id: r_102, TagName: R-102, type: Reactor, EquipmentDescription: "Catalytic vent oxidiser (Pt/Pd, adiabatic)", note: "Conversions ASSUMED, no supplier's guarantee; outlet 883 K at the design case (D-006, I-03)."}
+  - {id: d_201, TagName: D-201, type: Vessel, EquipmentDescription: "Toluene flash evaporator, 400 K, 40 kPa(a)", note: "Heated by the oxidiser's LP steam (D-008)."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Toluene condenser of D-201 (cooling water)", note: "D-008."}
+  - {id: c_201, TagName: C-201, type: Column, EquipmentDescription: "Light-ends column (vacuum): toluene, benzaldehyde and benzyl alcohol overhead", note: "Structured packing; about 10 theoretical stages at reflux ratio 0.30, shortcut method on ideal liquids (D-008)."}
+  - {id: c_202, TagName: C-202, type: Column, EquipmentDescription: "Benzoic acid column (vacuum): acid overhead, tar with the cobalt at the bottom", note: "Structured packing; about 10 theoretical stages at reflux ratio 0.30, shortcut method on ideal liquids (D-008)."}
+  - {id: x_201, TagName: X-201, type: Other, EquipmentDescription: "Benzoic acid flaker, cooled drum, melt to flakes at 313 K", note: "Dust not estimated (D-008, I-05)."}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Recycle pump, toluene and intermediates to R-101", note: "Efficiency 0.65 ASSUMED (D-008)."}
