@@ -1431,6 +1431,15 @@ kpis:
           kind: manufacturer
           accessed: "2026-12-24"
 
+  chdm-specific-pta:
+    title: Fresh PTA per kg of molten CHDM
+    unit: kg/kg
+    no_open_reference: "Reviewed WO2005085158A1 background and the scope of Esin et al. (2026, DOI 10.1021/acsomega.6c01699) on 2026-12-25. Neither supplied a matching integrated PTA to CHDM plant consumption in the material reviewed. The latter uses PET glycolysis."
+  chdm-specific-hydrogen:
+    title: Fresh HYDROGEN per kg of molten CHDM
+    unit: kg/kg
+    no_open_reference: "Reviewed WO2005085158A1 background and the scope of Esin et al. (2026, DOI 10.1021/acsomega.6c01699) on 2026-12-25. Neither supplied a matching integrated PTA to CHDM plant consumption in the material reviewed. The latter uses PET glycolysis."
+
   trioxane-formalin:
     title: Formalin solution per kg of trioxane
     unit: kg/kg
@@ -1930,6 +1939,17 @@ datasets:
     kpis:
       paa-specific-acetic-acid: {expression: feed:HACF / product:PAAP, per: product:PAAP, reference: supplier-15-composition-acetic-acid}
       paa-specific-hydrogen-peroxide: {expression: feed:HP * 0.5 / product:PAAP, per: product:PAAP, reference: supplier-15-composition-hydrogen-peroxide}
+
+  - process: cyclohexanedimethanol-1
+    dataset: chdm-via-dmt
+    conditions: {technology: "PTA esterification and sequential ring and ester reduction", basis: "ASSUMED single-pass yields and recovery per DESIGN.md D-002"}
+    kpis:
+      chdm-specific-pta:
+        expression: feed:PTA / product:PROD
+        per: product:PROD
+      chdm-specific-hydrogen:
+        expression: feed:HY / product:PROD
+        per: product:PROD
   - process: paraformaldehyde-1
     dataset: paraformaldehyde-flakes
     conditions: {technology: "Two vacuum stages, flaking and rotary air drying", basis: "95 wt% flakes from 50 wt% formalin, both condensates returned externally, latent heat only", region: generic, year: 2026}

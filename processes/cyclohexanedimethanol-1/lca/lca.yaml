@@ -1,0 +1,67 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary inventory per kg molten CHDM at plant gate
+functional_unit:
+  product: PROD
+  amount: 1
+  unit: kg
+  kg_per_unit: 1
+  source: S15 pure CHDM equivalent
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: CHDM via DMT
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+case: design
+system_model: cutoff
+flows:
+- key: feed:PTA
+  missing: Purified terephthalic acid pending background link or treatment model
+  source: D-005
+- key: feed:MEOH
+  missing: Makeup methanol pending background link or treatment model
+  source: D-005
+- key: feed:HY
+  missing: Hydrogen pending background link or treatment model
+  source: D-005
+- key: feed:POWER
+  missing: Electric drives pending background link or treatment model
+  source: D-005
+- key: feed:HP
+  missing: High pressure steam pending background link or treatment model
+  source: D-005
+- key: product:CW
+  missing: Cooling water pending background link or treatment model
+  source: D-005
+- key: product:WW
+  missing: Water to treatment pending background link or treatment model
+  source: D-005
+- key: product:GAS
+  missing: Hydrogen to flare pending background link or treatment model
+  source: D-005
+- key: product:LOSS
+  missing: Methanol to incineration pending background link or treatment model
+  source: D-005
+- key: product:RES
+  missing: Ester overhead to incineration pending background link or treatment model
+  source: D-005
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: D-001 ASSUMED
+dataset:
+  version: 0.1.0
+  geography:
+    description: Generic industrial site
+    site: generic
+  system_model: cutoff
+  technology_level: current
+  classification:
+    isic: '2011'
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: Process library CHDM concept
+emission_exclusions:
+  - {id: ruthenium-carbon, method: non-routine, equipment: [R-102], reason: "GAP Ru/C consumption and spent catalyst treatment unknown pending loading and lifetime data (D-005)."}
+  - {id: copper-chromite, method: non-routine, equipment: [R-103], reason: "GAP Copper chromite consumption and spent catalyst treatment unknown pending loading and lifetime data (D-005)."}
