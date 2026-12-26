@@ -1,0 +1,63 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary foreground for dry technical sulfanilic acid. See DESIGN.md for exclusions.
+functional_unit:
+  product: ACID
+  amount: 1
+  unit: kg
+  source: D-001 dry basis
+boundary: gate-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Sulfanilic acid by continuous dry baking
+rights: CC-BY-4.0
+flows:
+- key: feed:ANI
+  missing: Connect to Liquid aniline supply or treatment, D-004
+  source: D-002 and D-003
+- key: feed:HSA
+  missing: Connect to Sulfuric acid 98.5 wt% supply or treatment, D-004
+  source: D-002 and D-003
+- key: feed:LYE
+  missing: Connect to Caustic 50 wt% supply or treatment, D-004
+  source: D-002 and D-003
+- key: feed:WATER
+  missing: Connect to Dissolution water supply or treatment, D-004
+  source: D-002 and D-003
+- key: feed:POWER
+  missing: Connect to Electric heating supply or treatment, D-004
+  source: D-002 and D-003
+- key: product:EFF
+  missing: Connect to Saline mother liquor supply or treatment, D-004
+  source: D-002 and D-003
+  treatment:
+    kind: waste
+    route: Brine treatment
+- key: product:COND
+  missing: Connect to Offgas condensate supply or treatment, D-004
+  source: D-002 and D-003
+  treatment:
+    kind: waste
+    route: Contaminated water treatment
+- key: product:REC
+  missing: Connect to Recovered aniline concentrate supply or treatment, D-004
+  source: D-002 and D-003
+  treatment:
+    kind: waste
+    route: External aniline reclamation
+- key: product:TAR
+  missing: Connect to Filter residues supply or treatment, D-004
+  source: D-002 and D-003
+  treatment:
+    kind: waste
+    route: Hazardous waste incineration
+dataset:
+  version: 0.1.0
+  geography: {description: Generic site without regional background}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011", cpc: "34150"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34150 amine-function compounds (sulfanilic acid is an aniline derivative, HS 2921.42; as ethylamines-1 and dmapa-1)
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: ChemE-as-Code process library concept study for sulfanilic acid
