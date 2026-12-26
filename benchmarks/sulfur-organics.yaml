@@ -19,6 +19,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source independent of the dataset with a plant's sulfur or H2S use per kg of methyl mercaptan found (searched 2026-12-12 as for mesh-specific-methanol; US 8,021,624 B2 describes the H2S synthesis without a conversion figure). The stoichiometric floor is 0.6665 kg sulfur per kg (0.7084 kg H2S)."
 
+  cs2-specific-methane:
+    title: Methane feed per kg liquid carbon disulfide
+    unit: kg/kg
+    no_open_reference: "Searched 2026-12-23. US2536680A gives reaction conditions and Indo Baijin a commercial specification. Neither establishes an independent plant methane consumption range."
+  cs2-specific-sulfur:
+    title: Fresh sulfur before external recovery per kg liquid carbon disulfide
+    unit: kg/kg
+    no_open_reference: "Searched 2026-12-23. US2536680A describes reactor excess, not an independent range of sulfur make-up before Claus recovery."
+
 datasets:
   - process: methanethiol-1
     dataset: methyl-mercaptan-from-methanol-and-hydrogen-sulfide-h2s-from-hydrogen-and-sulfur-50-kt-a
@@ -26,3 +35,9 @@ datasets:
     kpis:
       mesh-specific-methanol: {expression: feed:MEOHF / product:MESH, per: product:MESH}
       mesh-specific-sulfur: {expression: feed:SULF / product:MESH, per: product:MESH}
+  - process: carbon-disulfide-1
+    dataset: carbon-disulfide-from-methane-and-sulfur
+    conditions: {technology: Catalytic sulfurisation with sulfur recycle and external Claus, basis: "ASSUMED 99% conversion and 99.9% recovery, one kg liquid CS2"}
+    kpis:
+      cs2-specific-methane: {expression: feed:NG / product:CS2P, per: product:CS2P}
+      cs2-specific-sulfur: {expression: feed:SULF / product:CS2P, per: product:CS2P}
