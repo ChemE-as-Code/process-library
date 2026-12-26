@@ -68,6 +68,15 @@ kpis:
     unit: kWh/kg
     no_open_reference: "No open figure of the heat of a water-route BHET plant found (searched 2026-11-19): Luo et al. 2023 state that the EG/water distillation is the leading utility of their water-antisolvent case but give no heat per kg in the text read (their inventory is in the supporting information, not read); EP 0 723 951 A1 gives no energy."
 
+  pa6-scrap-use:
+    title: Sorted production scrap per kg of molten caprolactam
+    unit: kg/kg
+    no_open_reference: "US5869654A informs this design and is not an independent benchmark for purified monomer from wet scrap. No independent matching plant yield located."
+  pa6-electricity:
+    title: Electricity for once-through steam stripping and purification per kg of molten caprolactam
+    unit: kWh/kg
+    no_open_reference: "No independent electric plant inventory with once-through steam and single-effect evaporation located in the issue 1468 source review."
+
 datasets:
   - process: plastic-pyrolysis-1
     dataset: thermal-pyrolysis-of-sorted-mixed-polyolefin-waste-in-an-extruder-fed-rotary-kiln-to-raw-pyrolysis-oil-5-t-h
@@ -81,3 +90,9 @@ datasets:
     kpis:
       bhet-specific-pet: {expression: feed:PETF / product:BHET, per: product:BHET}
       bhet-specific-heat: {expression: (feed:HPS + feed:LPS) / product:BHET, per: product:BHET}
+  - process: caprolactam-pa6-recycling-1
+    dataset: steam-recovery-of-caprolactam
+    conditions: {technology: Once-through steam stripping at 5 kg per kg wet scrap with 90 wt% lactam condensate, feed: Sorted PA6 production scrap with 1 wt% water, basis: Concept balance D-002}
+    kpis:
+      pa6-scrap-use: {expression: feed:SCRAP / product:PROD, per: product:PROD}
+      pa6-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}

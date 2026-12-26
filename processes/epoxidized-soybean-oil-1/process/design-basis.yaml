@@ -1,0 +1,50 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Epoxidized soybean oil by solvent-free semi-batch epoxidation with performic acid formed in situ,
+# issue ChemE-as-Code/process-library#1475. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: dried epoxidized soybean oil to storage at the battery limit
+  esbo: {value: 5000, unit: t/a, provenance: assumed}             # ASSUMED (D-002)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}   # ASSUMED (D-002): 330 days of 24 h
+  batch: {value: 7782.6, unit: kg, provenance: assumed}           # one batch every 12.3 h (D-003)
+  batches_per_year: 642                  # from the recipe (process/recipe.yaml, D-003)
+feeds:
+  - name: Refined soybean oil
+    source_of_values: "ASSUMED surrogate (D-004): equimolar triolein and trilinolein, 4.5 C=C per molecule"
+    composition: "iodine value 129.4 g I2/100 g, 5.10 mol C=C per kg; saturated chains, linolenic acid, free fatty acids and minor lipids not carried"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+  - name: Hydrogen peroxide 50 wt% (hydrogen-peroxide-1)
+    source_of_values: ASSUMED (D-005)
+    note: "1.388 mol per mol of C=C, the ratio of SRC-1's test 17 (there as 60 wt%)"
+  - name: Formic acid 85 wt% (formic-acid-1)
+    source_of_values: ASSUMED (D-005)
+    note: "0.218 mol per mol of C=C, the ratio of SRC-1's test 17"
+  - name: Caustic soda 50 wt% (chlor-alkali-1)
+    source_of_values: ASSUMED (D-007, D-008)
+    note: "to the wash and to the effluent treatment, a small excess over the formic acid"
+  - name: Process water
+    source_of_values: ASSUMED (D-007)
+    note: "0.25 kg per kg of oil, one wash"
+products:
+  - name: Epoxidized soybean oil
+    purity: "specified: oxirane oxygen at least 6.5 wt%, iodine value at most 2.5 (D-010, a quality class of US 4,584,390); calculated 6.60 wt% and 2.4. Not specified for food contact: 21 CFR 172.723 asks for 7.0 to 8.0 wt%"
+    delivery: {temperature: {value: 313.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: storage tank}
+  - name: Neutralised effluent to peroxide polishing, then biological treatment (both by the receiving site)
+    note: "about 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% hydrogen peroxide; not fit for a biological plant before the peroxide is polished: a condition at the battery limit (D-008)"
+utilities:
+  - {name: Electric power, use: "agitators, pumps, vacuum pump (D-009)"}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "hot water of R-101's jacket, E-301, D-301 (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101, E-302, E-303, T-401 (D-009)", note: ASSUMED}
+  - {name: Nitrogen, use: "inerting and sweeping R-101: a per-batch consumable (lca/lca.yaml, D-012)", note: ASSUMED}
+site:
+  location: ASSUMED generic chemical site, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "ASSUMED route: performic acid formed in situ, no solvent, no mineral acid (D-001)."
+  - "ASSUMED one liquid phase with lumped rate laws fitted to SRC-1's tests; no mass transfer (D-005, L-2)."
+  - "ASSUMED settling, wash and drying splits; no liquid-liquid data read (D-007)."
+  - "ASSUMED caustic destruction of the peroxide left, 99 % (D-008), the rest polished downstream of the battery limit; no peroxide or acid recovery."
+  - "All flows are year averages of the recipe (D-003); duties and power are concept estimates (D-009)."

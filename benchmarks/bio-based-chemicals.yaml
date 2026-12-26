@@ -1,4 +1,4 @@
-# Benchmarks of bio-based chemicals: bio-ethylene by ethanol dehydration, biodiesel by transesterification and lactic acid by fermentation. Schema:
+# Benchmarks of bio-based chemicals: bio-ethylene by ethanol dehydration, biodiesel by transesterification, epoxidized soybean oil and lactic acid by fermentation. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
@@ -152,6 +152,31 @@ kpis:
         note: "Our ratio of the BioSTEAM lactic model's printed system streams: 243 kmol/h of Ca(OH)2 (as CaO, 243 x 56.077 = 13 627 kg/h) for 256 kmol/h of lactic acid in its product (23 060 kg/h): 0.5909 kg/kg. One modelled plant, recorded as a zero-width range; its lime also neutralises the acetic and succinic acids of a lignocellulosic broth and is dosed 10 % over the acids."
         conditions: {technology: "as biosteam-lactic-yield; lime to the fermenter on pH, the gypsum route", region: generic, year: 2021}
         source: *biosteam-lactic
+  esbo-specific-peroxide:
+    title: Hydrogen peroxide (counted as 100 %) per kg of soybean oil epoxidized
+    unit: kg/kg
+    references:
+      - id: us4584390-peroxide
+        range: [0.191, 0.208]
+        basis: unallocated
+        note: "Our ratios of the feeds of Examples 1 and 3: 10.9 and 11.9 kg/h of 70 % hydrogen peroxide for 40 kg/h of oil of iodine value 130 (1.1 and 1.2 mol per mol of double bonds). Pilot-scale continuous cascade, not a plant consumption. Per kg of oil fed, since the source gives no product flow."
+        conditions: {technology: "continuous four-stage cross-counter-flow cascade, performic acid in situ, no solvent, oxirane oxygen 6.47 and 6.62 wt%", region: generic}
+        source: &us4584390
+          citation: "US 4,584,390 A, Continuous process for the catalytic epoxidation of olefinic double bonds with hydrogen peroxide and formic acid"
+          url: https://patents.google.com/patent/US4584390A/en
+          locator: Examples 1 and 3
+          kind: other
+          accessed: "2026-12-23"
+  esbo-specific-formic-acid:
+    title: Formic acid (counted as 100 %) per kg of soybean oil epoxidized
+    unit: kg/kg
+    references:
+      - id: us4584390-formic-acid
+        range: [0.040, 0.040]
+        basis: unallocated
+        note: "One value, recorded as a zero-width range and not widened: 1.88 kg/h of 85 % formic acid for 40 kg/h of oil (Example 1; 0.17 mol per mol of double bonds, the same ratio in Example 3)."
+        conditions: {technology: "continuous four-stage cross-counter-flow cascade, performic acid in situ, no solvent", region: generic}
+        source: *us4584390
 
 datasets:
   - process: bio-ethylene-1
@@ -217,3 +242,17 @@ datasets:
         per: product:LAP
         reference: biosteam-lactic-lime
         out_of_range_reason: "0.423 against the model's 0.591 kg/kg: the dataset's glucose broth makes less acetic acid per kg of lactic acid and no succinic acid (D-004), and the model's lime stream may also serve other parts of its lignocellulosic plant; the same 10 % excess on the acids (D-006). Both are ratios on the acids neutralised, not measured plant data."
+  - process: epoxidized-soybean-oil-1
+    dataset: epoxidized-soybean-oil-by-semi-batch-performic-acid-epoxidation-5000-t-a
+    conditions: {technology: "semi-batch, performic acid in situ at 333 K, 6 h dosing and 3 h post-reaction, no solvent, no peroxide or acid recovery, oxirane oxygen 6.60 wt% (calculated)", basis: "concept flowsheet with lumped rates fitted to laboratory tests (DESIGN.md D-005)"}
+    kpis:
+      esbo-specific-peroxide:
+        expression: 0.5 * feed:HPF / feed:OIL
+        per: product:ESBO
+        reference: us4584390-peroxide
+        out_of_range_reason: "0.241 against 0.191 to 0.208 kg/kg, 16 % above the upper end: the dataset feeds 1.388 mol per mol of double bonds in one batch (the ratio of the laboratory test its rates are fitted to), and destroys the quarter left over, while the reference's counter-flow cascade uses it up in later stages at 1.1 to 1.2 mol (DESIGN.md D-005, D-008)."
+      esbo-specific-formic-acid:
+        expression: 0.85 * feed:FAC / feed:OIL
+        per: product:ESBO
+        reference: us4584390-formic-acid
+        out_of_range_reason: "0.0512 against 0.040 kg/kg, 28 % above: 0.218 mol per mol of double bonds, the ratio of the laboratory test, against 0.17 in the reference; no acid is recovered in either (DESIGN.md D-005, D-008)."
