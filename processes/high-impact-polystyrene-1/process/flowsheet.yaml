@@ -161,10 +161,8 @@ steps:
     title: Rubber bale grinder and chip conveying
     class: Grinding
     links: [{target: equipment, ref: X-101}]
-    recovery:
-      outlets: {out: {PBD: 1.0}}
-      provenance: assumed
-      source: "D-009: the grinder passes the rubber on as chips; its dust is caught in the conveying cyclone and returned (ASSUMED no loss)"
+    # core refuses `recovery:` on a pass-through class (the class already passes everything on):
+    # D-009: the grinder passes the rubber on as chips; its dust is caught in the conveying cyclone and returned (ASSUMED no loss)
     ports:
       - {id: in, direction: in, delegates: rubber}
       - {id: out, direction: out}
@@ -335,7 +333,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage at ambient temperature"}
         pressure: {value: 300.0, provenance: assumed, source: "D-003: the feed pump's discharge"}
         composition: {basis: mass_fraction, values: {STY: 0.9985, EB: 0.0015, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: assumed, source: "D-003: styrene-1's product as polystyrene-1 takes it, 99.85 wt% styrene with ethylbenzene"}
-        flow: {value: 6859.1, provenance: calculated, source: 'cheme process propagate: spec rate (S18 t/a 60000)', fingerprint: ea7b9471800d297b}
+        flow: {value: 6859.1, provenance: calculated, source: 'cheme process propagate: spec rate (S18 t/a 60000)', fingerprint: bf7d43f7ba0b7a93}
   - id: S2
     title: Recycled styrene and ethylbenzene
     from: X201.recycle
@@ -345,8 +343,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-008: E-103's condensate outlet"}
         pressure: {value: 300.0, provenance: assumed, source: "D-007: the recycle pump's discharge"}
-        flow: {value: 2810.46, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: 3d3267d121e4b89a}
-        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: 3d3267d121e4b89a}
+        flow: {value: 2810.46, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: cd9211a76930e292}
+        composition: {basis: mole_fraction, values: {STY: 0.749018, EB: 0.250982, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S24 (tear, broyden)', fingerprint: cd9211a76930e292}
   - id: S3
     title: Polybutadiene rubber bales
     from: RUB.out
@@ -357,7 +355,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
         pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient pressure"}
         composition: {basis: mass_fraction, values: {PBD: 1.0}, provenance: assumed, source: "D-003: counted as pure polybutadiene; the bale's 0.6 wt% of water, hexane and antioxidant is in the LCI link, not in this balance"}
-        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: spec rubber (S18 PBD mass fraction 0.07)', fingerprint: ea7b9471800d297b}
+        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: spec rubber (S18 PBD mass fraction 0.07)', fingerprint: bf7d43f7ba0b7a93}
   - id: S4
     title: Rubber chips
     from: X101.out
@@ -367,8 +365,8 @@ streams:
       design:
         temperature: {value: 298.15, provenance: assumed, source: "D-009: the grinder's heat leaves with the conveying air"}
         pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient pressure"}
-        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: separator X101 from S3', fingerprint: bb0a59baba5e8e61}
-        composition: {basis: mole_fraction, values: {PBD: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S3', fingerprint: bb0a59baba5e8e61}
+        flow: {value: 526.58, provenance: calculated, source: 'cheme process propagate: pass-through X101 from S3', fingerprint: b5fac3dd9ec553f2}
+        composition: {basis: mass_fraction, values: {PBD: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through X101 from S3', fingerprint: b5fac3dd9ec553f2}
   - id: S5
     title: White mineral oil
     from: OIL.out
@@ -379,7 +377,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
         pressure: {value: 300.0, provenance: assumed, source: D-003}
         composition: {basis: mass_fraction, values: {MO: 1.0}, provenance: assumed, source: "D-003: lumped as C28H58"}
-        flow: {value: 150.451, provenance: calculated, source: 'cheme process propagate: spec oil (S18 MO mass fraction 0.02)', fingerprint: ea7b9471800d297b}
+        flow: {value: 150.451, provenance: calculated, source: 'cheme process propagate: spec oil (S18 MO mass fraction 0.02)', fingerprint: bf7d43f7ba0b7a93}
   - id: S6
     title: Antioxidant
     from: AOX.out
@@ -390,7 +388,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient temperature"}
         pressure: {value: 101.325, provenance: assumed, source: D-003}
         composition: {basis: mass_fraction, values: {AO: 1.0}, provenance: assumed, source: "D-003: BHT as the stand-in"}
-        flow: {value: 22.5677, provenance: calculated, source: 'cheme process propagate: spec antioxidant (S18 AO mass fraction 0.003)', fingerprint: ea7b9471800d297b}
+        flow: {value: 22.5677, provenance: calculated, source: 'cheme process propagate: spec antioxidant (S18 AO mass fraction 0.003)', fingerprint: bf7d43f7ba0b7a93}
   - id: S7
     title: Rubber solution, the reactor feed
     from: D101.out
@@ -400,8 +398,8 @@ streams:
       design:
         temperature: {value: 308.4, provenance: assumed, source: "scripts/hips_balance.py: the feeds and the recycle mixed with constant liquid heat capacities, plus 90 % of the dissolvers' power P2 (D-004)"}
         pressure: {value: 300.0, provenance: assumed, source: "D-004: the feed pump's discharge"}
-        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: 9847d4d4a5ff2955}
-        composition: {basis: mole_fraction, values: {STY: 0.834299, EB: 0.066423, PS: 0.0, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: d0dc0d5cf4eb4a6e}
+        flow: {value: 10369.2, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: a5eb78ffa3f8b3f6}
+        composition: {basis: mole_fraction, values: {STY: 0.834299, EB: 0.066423, PS: 0.0, PBD: 0.0945806, MO: 0.00370271, AO: 0.000995024}, provenance: calculated, source: 'cheme process propagate: mixer D101 from S1 S2 S4 S5 S6', fingerprint: f992af081ba68a65}
   - id: S8
     title: Prepolymer solution after phase inversion
     from: R101.out
@@ -511,7 +509,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: D-009}
         pressure: {value: 400.0, provenance: assumed, source: D-009}
         composition: {basis: mass_fraction, values: {H2O: 1.0, STY: 0.0, EB: 0.0, PS: 0.0, PBD: 0.0, MO: 0.0, AO: 0.0}, provenance: assumed, source: "D-009: process water"}
-        flow: {value: 3892.54, provenance: calculated, source: 'cheme process propagate: spec rate (0.5675 x S1)', fingerprint: ea7b9471800d297b}
+        flow: {value: 3892.54, provenance: calculated, source: 'cheme process propagate: spec rate (0.5675 x S1)', fingerprint: bf7d43f7ba0b7a93}
   - id: S18
     title: High-impact polystyrene pellets
     from: X301.pellets
