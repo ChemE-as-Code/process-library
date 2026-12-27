@@ -1,0 +1,53 @@
+schema: cheme-as-code/process/v1
+id: ferromolybdenum-1
+title: Ferromolybdenum (60 % Mo) by silicoaluminothermic reduction of technical molybdenum trioxide (design brief)
+summary: >-
+  Design brief for ferromolybdenum: a batch of technical molybdenum trioxide, ferrosilicon, a little
+  aluminium, iron ore, steel scrap and lime reacts without electric heating in a refractory-lined
+  crucible; the alloy block is separated from the slag, quenched, crushed and sized, and filter dust is
+  recycled. No flowsheet and no inventory.
+families: [iron-steel]
+keywords: [ferromolybdenum, FeMo60, ferroalloy, molybdenum trioxide, roasted molybdenum concentrate, ferrosilicon, silicothermic, aluminothermic, metallothermic reduction, design brief]
+facets:
+  feedstock_basis: [mineral]
+  product_classes: [materials]
+  unit_operations: [reaction]
+  region: generic
+references:
+  - {title: "European Commission JRC (2017) BREF Non-Ferrous Metals Industries (NFM), EUR 28648 EN", url: "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf", doi: "10.2760/8224", note: "read in part, in the Internet Archive copy: ferro-molybdenum passages of chapter 8"}
+  - {title: "Commission Implementing Decision (EU) 2016/1032, BAT conclusions for the non-ferrous metals industries", url: "https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj", note: "BAT 154-162 read in the copy at INERIS"}
+  - {title: "RU 2506338 C1, Charge and method for aluminothermic production of ferromolybdenum (2014)", url: "https://patents.google.com/patent/RU2506338C1/en", note: "description, both examples and table read, in machine translation; example 1 is a silicoaluminothermic campaign"}
+  - {title: "US 4 047 942 A, Thermite smelting of ferromolybdenum (1977)", url: "https://patents.google.com/patent/US4047942A/en", note: "background and description read: typical charge, dust and slag handling"}
+  - {title: "Kornievskiy et al. (2015) Ferromolybdenum production according to silicoaluminthermal method, INFACON XIV, 139-144", url: "https://www.pyrometallurgy.co.za/InfaconXIV/139-Kornievskiy.pdf", note: "read in full: plant charge, slag and alloy analysis, stated recovery"}
+  - {title: "Wei et al. (2020) Energy consumption and greenhouse gas emissions during ferromolybdenum production, J. Sustain. Metall. 6, 103-112", url: "https://link.springer.com/article/10.1007/s40831-019-00260-8", doi: "10.1007/s40831-019-00260-8", note: "read, without the supplementary material; process model, CC BY 4.0"}
+  - {title: "Suri and Gupta (1997) Production of ferromolybdenum from Indian resources, NML Jamshedpur, 71-82", url: "https://eprints.nmlindia.org/2747/1/71-82.pdf", note: "read: heat of the charge, laboratory recoveries"}
+  - {title: "US 4 160 661 A, Process for the production of ferromolybdenum in an electric arc furnace (1979)", url: "https://patents.google.com/patent/US4160661A/en", note: "read in part: carbothermic comparison route"}
+  - {title: "NIST Chemistry WebBook, SRD 69 (condensed-phase data of Chase 1998)", url: "https://webbook.nist.gov/chemistry/", doi: "10.18434/T4D303", note: "formation enthalpies and heat-capacity equations of the oxides and metals"}
+  - {title: "Molybdenum and Molybdenum Compounds, Ullmann's Encyclopedia of Industrial Chemistry, pub2", url: "https://doi.org/10.1002/14356007.a16_655.pub2", doi: "10.1002/14356007.a16_655.pub2", note: "discovery pointer from issue 1493, not consulted, no value used"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ferromolybdenum-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+basis:
+  capacity: "3 000 t/a ferromolybdenum in 750 batches/a of 4 t on a dedicated train (ASSUMED for screening, open for review)"
+  location: generic
+chemistry:
+  inputs:
+    - {chemical: molybdenum-trioxide, role: feedstock, note: "Technical grade (roasted molybdenite concentrate), 62.5 wt% Mo; roasting is outside the boundary"}
+    - {chemical: ferrosilicon, role: reactant, note: "75 wt% Si, the main reductant; it also brings iron"}
+    - {chemical: aluminium, role: reactant, note: "Granules, the minor reductant that raises the heat of the charge"}
+    - {chemical: iron-ore, role: feedstock, note: "Hematite ore or mill scale: iron, heat and FeO for the slag"}
+    - {chemical: steel-scrap, role: feedstock, note: "Turnings or punchings, the rest of the alloy's iron"}
+    - {chemical: calcium-oxide, role: reactant, note: "Slag former"}
+  outputs:
+    # the slag has no registry slug yet: a gap, DESIGN.md section 10
+    - {chemical: ferromolybdenum, role: main-product, note: "product:ferromolybdenum-1: crushed and sized alloy, 60 wt% Mo. No inventory key because no dataset exists yet."}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Drying, grinding, mixing, crushing and off-gas fans; the reaction itself needs no electric heat"}
