@@ -215,6 +215,32 @@ RADFRAC C-201 (Aspen, feed S22, bottoms 186.52 kmol/h, 110/125 kPa(a); keys: n-b
 
 **Decision (classified property data, ADR 0113, settled with the trusted basis): C-201 stays 36 stages, feed stage 10, reflux 15, bottoms 186.52 kmol/h.** On NRTL the column needs a reflux of about 9 to 10 at 36 stages (the design is 1.5 times that, n-butanal six times inside its limit, isobutanol 9 % inside, which the bottoms flow fixes, D-012), and 36 stages are needed (30 miss at 10). On the ideal liquid it would need reflux 30 to 40 at 36 stages or 50 stages at 30: not designed to, because two simulators with fitted pairs agree and the pure-component vapour pressures bound the pair from below; an ideal-liquid C-201 would cost a reboiler of 1.7 MW (+26 %). No flowsheet, balance, equipment or LCA value changes (the plant values are DWSIM's); the sizing duties of D-012 (Aspen's, the larger) hold. Open for a person: measured VLE of n-butanal/n-butanol would confirm the activity coefficients (L-9); and DWSIM's S32 temperature above.
 
+## D-015 Alcohol column sizing and heavy ends temperature (2026-12-27, #1946)
+
+Use the rigorous NRTL designs for equipment sizing. The equipment list takes
+reboiler and condenser loads from the Aspen column of
+[the cross-check](process/simulation-run.aspen-plus.md), rounded to kW.
+The flowsheet and its energy balance retain the DWSIM run.
+
+- C-201 retains 36 stages, feed stage 10 and reflux 15. Both simulators meet
+  the keys with NRTL. The reflux is about 1.5 times the upper end of the
+  9 to 10 required in D-014. Measured n-butanal/butanol VLE remains a
+  limitation (L-9) acceptable at concept stage.
+- C-202 uses the 2026-12-20 RADFRAC design in D-013 with 120 stages, feed
+  stage 84 and reflux 36. The shortcut design at 27.2 misses both keys.
+  At the selected stage count and feed location, 33 misses and 34 meets.
+- C-203 retains 34 stages, feed stage 19 and reflux 1.5 (D-012). Both
+  simulators meet the split and Aspen gives the higher heat loads.
+
+Both models use n-hexyl acetate for the heavies (D-014). Use **450 K** for
+S32 at 120 kPa(a). Aspen gives 450.8 K and DWSIM calculates a bubble point
+of 449.7 K at the stream composition. Its reported 422.96 K is inconsistent
+with that bubble point and remains only as a simulation result.
+
+The decision on #1946 attributes the systematic minimum reflux discrepancy
+to the DWSIM shortcut method (ChemE-as-Code/core#585). The rigorous split
+checks settle the column choices independently of those shortcut minima.
+
 ## Limitations
 
 - **L-1** The oxo loop is sensitive. The CO partial pressure in the reactor feed (about 15

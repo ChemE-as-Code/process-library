@@ -1,0 +1,39 @@
+schema: cheme-as-code/process/v1
+id: propane-1-3-diol-1
+title: 1,3-Propanediol from acrolein
+summary: Acid resin hydration of aqueous acrolein followed by nickel hydrogenation of 3-hydroxypropanal, evaporation and vacuum finishing.
+description: >-
+  Continuous equivalent of two laboratory reaction examples with assumed acrolein and hydrogen
+  recycles. The screening inventory includes single-effect evaporation and gives no credit
+  for propanol or heavy ends. See DESIGN.md for the limits of the ideal product cut.
+families: [oxygenates]
+keywords: ["1,3-propanediol", acrolein, 3-hydroxypropanal, hydrogenation]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, evaporation, distillation]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Assumed conversion, separations and duties. Product quality needs mixture data and experimental confirmation.
+chemistry:
+  inputs:
+    - {chemical: acrolein, role: feedstock, inventory_key: "feed:ACF", note: "97.12 wt% delivered from acrolein-1. Hydration uses consumable:resin (acid ion exchanger, unmapped)."}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WAT"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:HYD", note: "Reduction uses consumable:nickel-bed (supported nickel, unmapped). "}
+  outputs:
+    - {chemical: propanediol-1-3, role: main-product, inventory_key: "product:PROD", note: "product:PROD: ideal dry cut, target at least 99.5 wt%"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Propanol-bearing condensate"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:HEAT"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POW"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:COOL"}
+basis:
+  capacity: 20 kt/a contained diol (ASSUMED)
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "CA2056681C, examples 11 and 12", url: "https://patents.google.com/patent/CA2056681C/en"}
+lca: {source: auto}
+publication: {status: public, license: CC-BY-4.0}

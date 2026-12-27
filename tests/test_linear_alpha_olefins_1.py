@@ -119,6 +119,15 @@ def test_utilities_as_stated(streams, duties):
     assert duties["Q3"] / 1000 == pytest.approx(20.6, abs=0.1)
 
 
+def test_e102_duty(sheet):
+    """D-018 fixes Q4 so DWSIM refill preserves the Aspen duty."""
+    cooler = next(s for s in sheet["streams"] if s["id"] == "Q4")
+    duty = cooler["state"]["design"]["duty"]
+    assert duty["value"] == 603
+    assert duty["provenance"] == "given"
+    assert "Aspen Plus" in duty["source"]
+
+
 def test_reaction_heat_close_to_the_script(duties, balance):
     """D-012: the DWSIM reaction heat is within 10 % of the ideal-gas value of the script."""
     sh = balance.mass_shares()

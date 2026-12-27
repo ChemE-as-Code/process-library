@@ -1,0 +1,42 @@
+schema: cheme-as-code/process/v1
+id: potassium-hydroxide-1
+title: Potassium hydroxide by membrane electrolysis of potassium chloride (design brief)
+summary: >-
+  Design brief for caustic potash: membrane-cell electrolysis of recirculated, purified potassium
+  chloride brine to 32 wt% potassium hydroxide, evaporated to a 50 wt% solution, with chlorine and
+  hydrogen as co-products. No flowsheet and no inventory.
+families: [chlor-alkali, electrolysis]
+keywords: [potassium hydroxide, KOH, caustic potash, potash lye, potassium chloride, chlor-alkali, membrane cell, mercury cell, brine, chlorine, hydrogen, design brief]
+references:
+  - {title: "European Commission JRC (2014) Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali", doi: 10.2791/13138, note: "read in part; section 2.9 and section 3.3.4.3.6 are specific to potassium chloride"}
+  - {title: "US 4 434 041 (Kelly and Justice, Olin, 1984) Method for conditioning carboxylate/sulfonate composite membranes for producing KOH", url: "https://patents.google.com/patent/US4434041A/en", note: "read in full"}
+  - {title: "US 4 586 992 (Miyake et al., Asahi Glass, 1986) Process for producing potassium hydroxide", url: "https://patents.google.com/patent/US4586992A/en", note: "description and Examples 1-2 read"}
+  - {title: "US 5 716 504 (Saito et al., Asahi Glass, 1998) Cation exchange membrane for electrolysis and process for producing potassium hydroxide of high purity", url: "https://patents.google.com/patent/US5716504A/en", note: "read in part; examples read"}
+  - {title: "US 4 253 923 (Lynch et al., Olin, 1981) Electrolytic process for producing potassium hydroxide", url: "https://patents.google.com/patent/US4253923A/en", note: "read in part; Table I read"}
+  - {title: "US 4 233 122 (Lynch et al., Olin, 1980) Electrolytic process for potassium hydroxide", url: "https://patents.google.com/patent/US4233122A/en", note: "read in part"}
+  - {title: "US 4 065 366 (Oda et al., Asahi Glass, 1977) Process for producing alkali metal hydroxide", url: "https://patents.google.com/patent/US4065366A/en", note: "the two potassium chloride examples read"}
+  - {title: "Commission Implementing Decision 2013/732/EU, BAT conclusions for the production of chlor-alkali", url: "https://www.legislation.gov.uk/eudn/2013/732/adopted", note: "scope and BAT 1 read"}
+  - {title: "Regulation (EU) 2017/852 on mercury, Annex III", url: "https://www.legislation.gov.uk/eur/2017/852/annex/III", note: "Annex III read in the UK copy"}
+  - {title: "US EPA (2022) Potassium Hydroxide Supply Chain Profile, EPA 817-F-22-039", url: "https://www.epa.gov/system/files/documents/2023-03/Potassium%20Hydroxide%20Supply%20Chain%20Profile.pdf", note: "pp. 1-4 of the profile read"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/potassium-hydroxide-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: potassium-chloride, role: feedstock, note: "Solid salt for the brine circuit; sodium and bromide in it matter (DESIGN.md D-004)"}
+    - {chemical: water, role: feedstock, note: "Reaction water and the water of the product solution"}
+  outputs:
+    - {chemical: potassium-hydroxide, role: main-product, note: "product:KOH: 50 wt% solution, membrane grade. No dataset exists yet."}
+    - {chemical: chlorine, role: co-product, note: "Dry gas; it carries bromine from the salt"}
+    - {chemical: hydrogen, role: co-product, note: "Cooled, low-pressure gas"}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Direct current of the cells, rectifier losses and auxiliaries"}
+    - {chemical: steam, role: utility, note: "Evaporation from 32 to 50 wt% and brine heating"}
