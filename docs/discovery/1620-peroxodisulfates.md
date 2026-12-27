@@ -49,6 +49,7 @@ catholyte to the anolyte feed. Peroxide manufacture by hydrolysis of the anolyte
 | Sodium salt by conversion | Anolyte or redissolved ammonium salt plus caustic soda under vacuum; ammonia is stripped and recycled, the sodium salt crystallised | Adds a reactor, an ammonia loop and a sodium sulfate outlet to the same cell |
 | Potassium salt by conversion | The same with potassium hydroxide | As above; its low solubility (about 6 g per 100 g water at 25 °C, against 85 for ammonium and 73 for sodium, S6) should ease crystallisation |
 | Sodium salt by direct electrolysis | Sodium sulfate anolyte, usually with some ammonium ions | Comparative tests in S2 and S3 gave about 80 % current efficiency at 7.5 to 7.9 V, and needed extra washing to remove nitrogen |
+| Potassium salt by direct electrolysis | Potassium sulfate in sulfuric acid; the salt crystallises from the recirculated electrolyte, which is topped up with sulfate and acid | No ammonia loop and no conversion, but the open examples use undivided cells, so hydrogen and oxygen leave together; the evidence on efficiency conflicts (see below) |
 
 Ideal conversion, `(NH4)2S2O8 + 2 MOH -> M2S2O8 + 2 NH3 + 2 H2O`, in kg per t of product salt:
 
@@ -59,6 +60,27 @@ Ideal conversion, `(NH4)2S2O8 + 2 MOH -> M2S2O8 + 2 NH3 + 2 H2O`, in kg per t of
 
 S1 feeds the anolyte straight to the conversion, which avoids crystallising the ammonium salt
 first. A later variant should start from that arrangement.
+
+#### Potassium salt by direct electrolysis
+
+Ideal reaction: `K2SO4 + H2SO4 -> K2S2O8 + H2`. Per t of product it takes 644.6 kg K2SO4 and
+362.8 kg H2SO4 and releases 7.5 kg H2 (1007.5 kg on each side). The theoretical charge is
+2 × 96 485 / (0.270308 × 3600) = 198.3 Ah/kg.
+
+- **S14, example 1** is the best open case: 230 g/L K2SO4 and 200 g/L H2SO4 at 25 °C, a platinum
+  anode and titanium cathode 6 mm apart without a divider, 5.4 V and about 75 % current efficiency
+  over several months. Our result is 0.1983 × 5.4 / 0.75 = **1.43 kWh/kg** of direct current.
+- **S15** (1942) also works without a divider. It keeps the product nearly insoluble in a potassium
+  bisulfate and sulfuric acid electrolyte, which limits reduction at the cathode, and uses
+  compressed air and upward flow to keep crystals off the anode. It claims 1.3 kWh/kg at 0.5 A/cm2.
+- **Conflict:** S1 dismisses a Japanese application from the same patent family as S14 as
+  impractical, because of very low current efficiency. S14 reports 75 %. Neither is independent
+  plant data, so the efficiency stays open.
+
+The low solubility is what makes this variant work: crystals form at the cell temperature, and
+S14 separates them by settling and centrifuging, with cooling but no evaporation step described.
+The mixed hydrogen and oxygen needs dilution or another explosion safeguard, which a brief for
+this variant must settle first.
 
 ## Electrochemical balance
 
@@ -79,8 +101,8 @@ ammonium sulfate and a use for ammonia, and is a sub-variant to compare later.
 
 ### Ideal materials
 
-Molar masses are 228.190, 132.134, 98.072 and 2.016 g/mol for the peroxodisulfate, ammonium
-sulfate, sulfuric acid and hydrogen. One tonne of product is 4.3823 kmol.
+The [constants and molar masses](#constants-and-molar-masses) are listed with their sources below.
+One tonne of product is 4.3823 kmol.
 
 | kg per t (NH4)2S2O8 | In | Out |
 | --- | ---: | ---: |
@@ -92,7 +114,7 @@ sulfate, sulfuric acid and hydrogen. One tonne of product is 4.3823 kmol.
 
 ### Theoretical charge
 
-Two electrons per ion, with F = 96 485 C/mol:
+Two electrons per ion, with F = 96 485 C/mol (S16):
 
 - 2 × 96 485 / 0.228190 = 845 655 C/kg
 - 845 655 / 3600 = 234.9 Ah/kg = **0.2349 kAh/kg**
@@ -129,6 +151,28 @@ current efficiency are both lower than those of S1.
 - Heat: 1.62 - 0.47 = about 1.1 kWh/kg goes to the electrolyte. This is a rough figure that ignores
   entropy effects and the energy held in the oxygen. Cooling is therefore a main utility.
 
+### Constants and molar masses
+
+All values are openly published. The Faraday constant is 96 485.332 C/mol, exact in the SI and
+truncated here, from the 2022 CODATA set (S16). The ideal-gas volume of 22.414 L/mol at 273.15 K
+and 101.325 kPa is from the same set (S17). Molar masses are our own sums of the abridged
+standard atomic weights (S18): H 1.0080, N 14.007, O 15.999, Na 22.990, S 32.06, K 39.098.
+
+| Species | Sum | g/mol |
+| --- | --- | ---: |
+| (NH4)2S2O8 | 2 N + 8 H + 2 S + 8 O | 228.190 |
+| Na2S2O8 | 2 Na + 2 S + 8 O | 238.092 |
+| K2S2O8 | 2 K + 2 S + 8 O | 270.308 |
+| (NH4)2SO4 | 2 N + 8 H + S + 4 O | 132.134 |
+| K2SO4 | 2 K + S + 4 O | 174.252 |
+| H2SO4 | 2 H + S + 4 O | 98.072 |
+| NaOH | Na + O + H | 39.997 |
+| KOH | K + O + H | 56.105 |
+| NH3 | N + 3 H | 17.031 |
+| H2O | 2 H + O | 18.015 |
+| H2 | 2 H | 2.016 |
+| O2 | 2 O | 31.998 |
+
 ## Why a high current density and a divided cell
 
 Water oxidation needs a lower potential than sulfate oxidation, so oxygen is the product the anode
@@ -145,6 +189,9 @@ would prefer. Three measures shift the balance:
 
 The divider keeps peroxodisulfate away from the cathode, where it would be reduced back to
 sulfate. It also keeps hydrogen and oxygen apart. It costs voltage and lets ions and water migrate.
+It is a choice, not a strict need: S14 ran undivided cells for all three salts, at about 65 to 70 %
+for ammonium, 60 to 65 % for sodium and 75 % for potassium. The divided cell is kept for the
+ammonium case because of its higher efficiency and separate gases.
 
 Temperature is a compromise. Warm electrolyte conducts better and holds more salt, but the product
 hydrolyses to peroxomonosulfate. S1 gives 15 to 40 °C and ran near 29 °C. In S5 a longer batch
@@ -207,7 +254,8 @@ dryer and mother-liquor recycle for an oxidising salt. Its cells are undivided.
 2. Voltage, current efficiency and current density of an operating plant, measured together with
    anolyte composition and conversion.
 3. Platinum wear per t of product and the anode life. Two searches of open sources found no figure.
-4. Diaphragm or membrane choice, with ion and water transport numbers.
+4. Diaphragm or membrane choice, with ion and water transport numbers; for the potassium variant,
+   the efficiency conflict between S1 and S14 and the safe handling of mixed cell gas.
 5. Split of the current loss between oxygen, hydrolysis and cathodic reduction.
 6. Fate of the polariser, and the purge that controls it and iron.
 7. Net ammonia and sulfuric acid make-up once both loops close. The ideal balance fixes only the
@@ -246,7 +294,12 @@ copied.
 | S11 | [US 4,144,144 A](https://patents.google.com/patent/US4144144A/en), electrolytic sodium persulfate | background |
 | S12 | [Australian industrial chemicals regulator, persulfates, human health tier II assessment](https://www.industrialchemicals.gov.au/sites/default/files/Persulfates_Human%20health%20tier%20II%20assessment.pdf) | sensitisation sections, in the Internet Archive copy |
 | S13 | [US 4,802,959 A](https://patents.google.com/patent/US4802959A/en), peroxydisulfate on glassy carbon anodes | experimental set-up |
-| Index | [Peroxo Compounds, Inorganic, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a19_177.pub2), sections 5.1 to 5.3 | indexed through issue #1620 only; not read for this brief, no number taken |
+| S14 | [CA 1,062,195 A](https://patents.google.com/patent/CA1062195A/en), alkali persulfates in a cell with a titanium cathode | description, examples for all three salts |
+| S15 | [US 2,281,090 A](https://patents.google.com/patent/US2281090A/en), electrolytic manufacture of potassium persulphate | description and claims, machine-read text with errors; its cell voltage was not legible and is not quoted |
+| S16 | [NIST, CODATA 2022, Faraday constant](https://physics.nist.gov/cgi-bin/cuu/Value?f) | value page |
+| S17 | [NIST, CODATA 2022, molar volume of ideal gas](https://physics.nist.gov/cgi-bin/cuu/Value?mvolstd) | value page |
+| S18 | [CIAAW, abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | entries H, N, O, Na, S and K |
+| Index | [Peroxo Compounds, Inorganic, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a19_177.pub2), pub2: **section 5.2, pp. 308-310** (production), with sections 5.1 (properties) and 5.3 (uses) | indexed through issue #1620 only; not read for this brief, no number taken |
 
 Patent examples describe what the applicant reports, not a licence to operate; patent status was
 not checked. Issue review and Project acceptance remain pending, calculation maturity is not
