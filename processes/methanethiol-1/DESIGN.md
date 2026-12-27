@@ -254,6 +254,13 @@ the estimate proxy cobalt-molybdenum-catalyst: 14 wt% MoO3 and 3.5 wt% CoO, the 
 tungstate catalyst stays a gap: the background has no caesium compound, and caesium is about
 half the mass of the Cs2WO4 (25 wt% on alumina, SRC-1); a proxy of the tungsten and the carrier
 alone would leave out the caesium.
+Revised 2026-12-27 (library #1782): the catalyst links the shared screening proxy
+caesium-tungstate-catalyst, whose caesium is now estimated from pollucite ore (hydrochloric acid
+digestion, evaporation, baking, water extraction: US 4,447,406 A and US 4,938,934 A, bench
+examples) and no longer counted as lithium. No open caesium inventory was found: ecoinvent's
+public correspondence file has no caesium compound, Nuss and Eckelman 2014 has no caesium, and the
+published caesium iodide result of Khalifa et al. 2020 is not openly licensed. The conversion to the
+tungstate is not counted and the amount stays ASSUMED (D-005): a screening figure, likely low.
 Allocation: mass between the mercaptan and the DMS (2.0 % of the output mass), with a
 `deviation` text: no open prices for the WBCSD price-ratio rule, no physical relationship, no
 system expansion (DMS is also made on purpose from methanol and H2S). Agent proposal, for the
@@ -374,9 +381,9 @@ water. 13. Allocation by mass (D-012). 14. Catalyst amounts. 15. Service life 25
   a recorded loss to the Claus unit; SRC-1's methanol wash is an improvement not modelled (D-007).
 - I-05 Hazards: HAZOP, toxic gas detection, relief and flare concept, fugitive emissions (need
   P&ID component counts) (D-016).
-- I-06 Library: a background for the caesium tungstate catalyst (kept as a gap: no caesium
-  compound in the background, D-012; the CoMo catalyst is linked to an estimate since
-  2026-12-12); an open plant figure for the benchmarks. Done: the
+- I-06 Library: plant data for the caesium of the caesium tungstate catalyst (estimated from
+  patents since 2026-12-27, D-012); the CoMo catalyst is linked to an estimate since
+  2026-12-12; an open plant figure for the benchmarks. Done: the
   organic sulfur family (`sulfur-organics`, D-014) and the shared chilled-water entry (D-010).
 - I-07 Property package: interaction parameters for H2S, mercaptan, DMS, methanol and water and a
   liquid-liquid check of V-202 and the columns (D-011).
