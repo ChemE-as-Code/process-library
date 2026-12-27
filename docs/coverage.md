@@ -339,6 +339,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
 | 228 | `anaerobic-wastewater-pretreatment` | High-rate anaerobic pretreatment of industrial wastewater | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | anaerobic-wastewater-pretreatment-1 (T2) |
+| - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
 | - | `biphenyl` | Biphenyl by thermal benzene coupling | aromatics | n/a, to be sourced | n/a | - | - | 2 | biphenyl-1 (T2) |
@@ -351,8 +352,11 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
+| - | `linear-paraffins` | Linear paraffins from kerosene | refining | n/a, to be sourced | low | molecular-sieve | linear-alkylbenzene | 2 | linear-paraffins-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
+| - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
+| - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
 | - | `polyester-polyol` | Polyester polyol (aliphatic adipate diol for polyurethanes) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyester-polyols-1 (T2) |
@@ -365,6 +369,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `sulfanilic-acid` | Sulfanilic acid | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | sulfanilic-acid-1 (T2) |
 | - | `synthesis-gas-residue` | Synthesis gas (CO-rich, from heavy residue) | syngas | n/a, to be sourced | n/a | - | - | 2 | syngas-residue-pox-1 (T2) |
 | - | `trioxane` | 1,3,5-Trioxane | oxygenates | n/a, to be sourced | low | - | - | 2 | trioxane-1 (T2) |
+| - | `uan-solution` | Urea-ammonium nitrate (UAN) solution | fertilizers | n/a, to be sourced | medium | integrated-partial-recycle, blending | - | 2 | - |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
