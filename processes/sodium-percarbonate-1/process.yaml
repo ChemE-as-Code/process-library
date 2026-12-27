@@ -1,0 +1,49 @@
+# Manifest-only design brief (issue #1619): no flowsheet, balance, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: sodium-percarbonate-1
+title: Sodium percarbonate from soda ash and hydrogen peroxide by crystallisation (design brief)
+summary: >-
+  Design brief for coated sodium percarbonate granules: soda ash dissolved in recycled mother liquor reacts
+  with hydrogen peroxide in a cooled crystalliser with sodium chloride as salting-out agent, followed by
+  centrifuging, fluidised-bed drying and a sodium sulfate coating. No flowsheet and no inventory.
+families: [inorganic-chemicals]
+keywords: [sodium percarbonate, sodium carbonate peroxyhydrate, SPC, bleach, active oxygen, soda ash, hydrogen peroxide, salting out, crystallisation, fluidised bed, coating, sodium perborate, urea peroxohydrate, design brief]
+references:
+  - {title: "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), sections 7.14 and 7.15", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf", note: "Internet Archive copy read: section 7.15 (pp. 544-557) in full, section 7.14 (perborate) pp. 532-538 in part; single figures used"}
+  - {title: "US 4 118 466 (Degussa, 1978) Process for the production of compact, coarse sodium percarbonate", url: "https://patents.google.com/patent/US4118466A/en", note: "description and Examples 1 to 4 read; reference crystallisation, 1 m3 tests"}
+  - {title: "US 6 482 385 B2 (Solvay Interox, 2002) Sodium percarbonate and process for producing sodium percarbonate", url: "https://patents.google.com/patent/US6482385B2/en", note: "description and examples read in part; process without salt, product quality, coating amount"}
+  - {title: "US 6 231 828 B1 (Solvay Interox, 2001) Process for producing sodium percarbonate", url: "https://patents.google.com/patent/US6231828B1/en", note: "description read in part; mother-liquor recycle, temperatures, stabilisers"}
+  - {title: "US 4 118 465 (L'Air Liquide, 1978) Process for the preparation of sodium percarbonate as regular rhombohedral crystals", url: "https://patents.google.com/patent/US4118465A/en", note: "description and Examples 1-2 read; cooling, encrustation, peroxide yield"}
+  - {title: "US 6 113 805 (Degussa-Huels, 2000) Coated sodium percarbonate particles, process for the production thereof and use thereof", url: "https://patents.google.com/patent/US6113805A/en", note: "description read; sodium sulfate coating conditions"}
+  - {title: "US 5 560 896 (Degussa, 1996) Method for producing granulated sodium percarbonate", url: "https://patents.google.com/patent/US5560896A/en", note: "description read in part; spray granulation"}
+  - {title: "US 4 966 762 (FMC, 1990) Process for manufacturing a soda ash peroxygen carrier", url: "https://patents.google.com/patent/US4966762A/en", note: "description read in part; dry mixer route"}
+  - {title: "US 6 228 342 B1 (Solvay Interox, 2001) Process for the production of sodium percarbonate", url: "https://patents.google.com/patent/US6228342B1/en", note: "introduction read; active oxygen of industrial product"}
+  - {title: "US 6 595 008 B2 (Degussa, 2003) Process for the safe storage of sodium percarbonate in bulk containers", url: "https://patents.google.com/patent/US6595008B2/en", note: "description read; silo storage and self-heating"}
+  - {title: "HERA (2002) Risk assessment of sodium percarbonate, CAS 15630-89-4, draft for public comment", url: "https://www.heraproject.com/files/6-F-04-HERA%20percarbonate%20full%20web%20wd.pdf", note: "sections 1.1 to 1.3 read; identity, purity, routes"}
+  - {title: "Solvay Chemicals (2019) Sodium percarbonate, safety and handling information, PCS-SH", url: "https://www.solvay.com/sites/g/files/srpend221/files/2019-10/PCS%20Sodium%20Percarbonate%20Safety%20and%20Handling%20Information.pdf", note: "Internet Archive copy read in full; decomposition, materials"}
+  - {title: "Vikegard, P. (TA Instruments) Decomposition kinetics with heat flow calorimetry and pressure measurements, exemplified by the degradation of sodium percarbonate, user meeting slides", url: "https://tainstruments.com/wp-content/uploads/4-Peter_Vikegard.pdf", note: "Internet Archive copy read; decomposition enthalpy (slides 3 and 22)"}
+  - {title: "NIST Chemistry WebBook, SRD 69: formation enthalpies of liquid H2O2 and H2O", url: "https://webbook.nist.gov/chemistry/", note: "values as recorded in processes/hydrogen-peroxide-1/DESIGN.md, not queried again"}
+  - {title: "Mohajeri et al. (2025) Valorization of Hydrogen Peroxide for Sodium Percarbonate and Hydrogen Coproduction via Alkaline Water Electrolysis, Ind. Eng. Chem. Res. 64 (5), 2801-2815, CC BY 4.0", doi: 10.1021/acs.iecr.4c03408, note: "known here only from the summary in issue 1619; no value used"}
+  - {title: "Peroxo Compounds, Inorganic. Ullmann's Encyclopedia of Industrial Chemistry, pub2", doi: 10.1002/14356007.a19_177.pub2, note: "licensed, not read here; pointer of issue 1619 to sections 3.1 and 7; no value, text or figure taken"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sodium-percarbonate-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca: {source: none}   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: sodium-carbonate, role: feedstock, note: "Soda ash from soda-ash-1 or soda-ash-trona-1, about 0.65 kg/kg"}
+    - {chemical: hydrogen-peroxide, role: feedstock, note: "50 wt% solution from hydrogen-peroxide-1, about 0.63 kg of solution per kg"}
+    - {chemical: sodium-chloride, role: feedstock, note: "Salting-out agent, make-up for the purge, about 0.07 kg/kg"}
+    - {chemical: sodium-sulfate, role: feedstock, note: "Coating, 0.05 kg/kg (ASSUMED)"}
+    - {chemical: sodium-silicate-solution, role: feedstock, note: "Stabiliser; magnesium sulfate and a phosphonate are alternatives or additions. Amount ASSUMED (DESIGN.md D-005)"}
+    - {chemical: water, role: feedstock, note: "Cake wash and coating solution"}
+  outputs:
+    - {chemical: sodium-percarbonate, role: main-product, note: "product:SPC: coated granule, 13.8 wt% active oxygen, counted by mass of the granule. No dataset exists yet."}
+    - {chemical: wastewater, role: waste, note: "Mother-liquor purge with sodium chloride, soda and residual peroxide, about 0.35 kg/kg"}
+    - {chemical: oxygen, role: emission, note: "From peroxide decomposition, in the vents and the dryer air"}
