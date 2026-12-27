@@ -349,6 +349,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
+| - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |

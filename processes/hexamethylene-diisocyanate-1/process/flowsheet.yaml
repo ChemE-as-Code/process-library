@@ -1,0 +1,811 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Monomeric HDI from HMDA
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: ASSUMED 1 t/h HDI
+  default: true
+tolerance:
+  abs: 1.0e-05
+  rel: 1.0e-08
+feeds:
+- id: HMDAF
+  title: Molten HMDA
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: PHF
+  title: Liquid phosgene
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: CBF
+  title: Chlorobenzene
+  category: raw_material
+  ports:
+  - id: s3
+    direction: out
+- id: POWER
+  title: Electricity
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: q6
+    direction: out
+    kind: energy
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+products:
+- id: HDIP
+  title: HDI monomer
+  category: product
+  ports:
+  - id: s12
+    direction: in
+- id: HCLG
+  title: Dry hydrogen chloride
+  category: product
+  ports:
+  - id: s8
+    direction: in
+- id: VENT
+  title: Purge to destruction
+  category: by_product
+  ports:
+  - id: s9
+    direction: in
+- id: RES
+  title: Residue to incineration
+  category: by_product
+  ports:
+  - id: s13
+    direction: in
+- id: CW
+  title: Cooling service
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: "ASSUMED site cooling service"}
+    return_temperature: {value: 308.15, provenance: assumed, source: "ASSUMED site cooling service"}
+  ports:
+  - id: q5
+    direction: in
+    kind: energy
+blocks:
+- id: BR101
+  title: Feed heating and gas reaction
+  class: ReactingChemicals
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s4
+    direction: out
+  - id: s7
+    direction: in
+  - id: s14
+    direction: in
+  - id: q1
+    direction: in
+    kind: energy
+- id: BT101
+  title: Solvent quench
+  class: SeparatingByContact
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  - id: s15
+    direction: in
+  - id: q5
+    direction: out
+    kind: energy
+- id: BV101
+  title: Gas compression and solvent and phosgene recovery
+  class: SeparatingByFlash
+  ports:
+  - id: s16
+    direction: out
+  - id: s5
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+- id: BC201
+  title: Solvent recovery
+  class: Distilling
+  ports:
+  - id: s6
+    direction: in
+  - id: s10
+    direction: out
+  - id: s11
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+- id: BC202
+  title: Vacuum finishing
+  class: Distilling
+  ports:
+  - id: s11
+    direction: in
+  - id: s12
+    direction: out
+  - id: s13
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+- id: BM201
+  title: Solvent distribution and wash heating
+  class: Mixing
+  ports:
+  - id: q6
+    direction: in
+    kind: energy
+  - id: s16
+    direction: in
+  - id: s3
+    direction: in
+  - id: s10
+    direction: in
+  - id: s14
+    direction: out
+  - id: s15
+    direction: out
+steps:
+- id: R101
+  title: Feed heating and gas reaction
+  block: BR101
+  class: ReactingChemicals
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s14
+    direction: in
+    delegates: s14
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  reactions:
+  - PHOS
+- id: T101
+  title: Solvent quench
+  block: BT101
+  class: SeparatingByContact
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s15
+    direction: in
+    delegates: s15
+  - id: q5
+    direction: out
+    kind: energy
+    delegates: q5
+- id: V101
+  title: Gas compression and solvent and phosgene recovery
+  block: BV101
+  class: SeparatingByFlash
+  ports:
+  - id: s16
+    direction: out
+    delegates: s16
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+- id: C201
+  title: Solvent recovery
+  block: BC201
+  class: Distilling
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+- id: C202
+  title: Vacuum finishing
+  block: BC202
+  class: Distilling
+  ports:
+  - id: s11
+    direction: in
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+- id: M201
+  title: Solvent distribution and wash heating
+  block: BM201
+  class: Mixing
+  ports:
+  - id: q6
+    direction: in
+    kind: energy
+    delegates: q6
+  - id: s16
+    direction: in
+    delegates: s16
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s10
+    direction: in
+    delegates: s10
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+streams:
+- id: S1
+  title: HMDA
+  template: mix
+  from: HMDAF.s1
+  to: R101.s1
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 701.429671185
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 200
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 333
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HMDA: 1.0
+- id: S2
+  title: Fresh phosgene
+  template: mix
+  from: PHF.s2
+  to: R101.s2
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1200.008619386
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 500
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 293
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          PH: 1.0
+- id: S3
+  title: Makeup
+  template: mix
+  from: CBF.s3
+  to: M201.s3
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 2.709843109
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 150
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 298
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: S4
+  title: Reactor gas
+  template: mix
+  from: R101.s4
+  to: T101.s4
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 3768.892781965
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 35
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 593.15
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HDI: 0.269370471682
+          PH: 0.316814113939
+          HCL: 0.233553917015
+          CB: 0.180261497364
+- id: S5
+  title: Acid gas
+  template: mix
+  from: T101.s5
+  to: V101.s5
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 4740.620612339
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 35
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 438.15
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          PH: 0.251873863127
+          HCL: 0.185680260881
+          CB: 0.562445875992
+- id: S6
+  title: Quenched HDI
+  template: mix
+  from: T101.s6
+  to: C201.s6
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1058.729022417
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 35
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 438.15
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HDI: 0.958912436421
+          CB: 0.041087563579
+- id: S7
+  title: Recovered phosgene
+  template: mix
+  from: V101.s7
+  to: R101.s7
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1188.068235113
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 500
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 293
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          PH: 1.0
+- id: S8
+  title: HCl
+  template: mix
+  from: V101.s8
+  to: HCLG.s8
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 880.239672038
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 150
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 303
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HCL: 1.0
+- id: S9
+  title: Phosgene purge
+  template: mix
+  from: V101.s9
+  to: VENT.s9
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 5.970192136
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 110
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 303
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          PH: 1.0
+- id: S10
+  title: Recovered solvent
+  template: mix
+  from: C201.s10
+  to: M201.s10
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 40.790752912
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 150
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 310
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: S11
+  title: Crude HDI
+  template: mix
+  from: C201.s11
+  to: C202.s11
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1017.938269505
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 5
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 400
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HDI: 0.997337910176
+          CB: 0.002662089824
+- id: S12
+  title: Distillate
+  template: mix
+  from: C202.s12
+  to: HDIP.s12
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1000
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 110
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 303
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HDI: 1.0
+- id: S13
+  title: Heavy ends
+  template: mix
+  from: C202.s13
+  to: RES.s13
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 17.938269505
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 5
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 400
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          HDI: 0.848935087729
+          CB: 0.151064912271
+- id: S14
+  title: Carrier
+  template: mix
+  from: M201.s14
+  to: R101.s14
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 679.386256281
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 150
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 310
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: S15
+  title: Wash
+  template: mix
+  from: M201.s15
+  to: T101.s15
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 2030.456852792
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 350
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 438.15
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: S16
+  title: Condensed chlorobenzene
+  template: mix
+  from: V101.s16
+  to: M201.s16
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 2666.342513051
+        basis: mass
+      pressure:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 150
+      temperature:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 310
+      composition:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        basis: mass_fraction
+        values:
+          CB: 1.0
+- id: Q1
+  title: Electric preheat
+  kind: energy
+  from: POWER.q1
+  to: R101.q1
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 577.049830015
+- id: Q2
+  title: Compression
+  kind: energy
+  from: POWER.q2
+  to: V101.q2
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 165.410569427
+- id: Q3
+  title: Solvent boilup
+  kind: energy
+  from: POWER.q3
+  to: C201.q3
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 5.438767055
+- id: Q4
+  title: HDI boilup
+  kind: energy
+  from: POWER.q4
+  to: C202.q4
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 125.0
+- id: Q5
+  title: Total site cooling allowance
+  kind: energy
+  from: T101.q5
+  to: CW.q5
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 1232.816450776
+- id: Q6
+  title: Wash heating
+  kind: energy
+  from: POWER.q6
+  to: M201.q6
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: scripts/balance.py and DESIGN.md
+        value: 108.417935702
+layout:
+  bfd: {}
+  pfd: {}
