@@ -80,8 +80,8 @@ and dispersible powders were recommended for withdrawal when the current one was
 | In | hexamethylenetetramine, and a dispersant and diluent | required by the product specification [1]; quantities open except HMTA's 20 g/kg maximum |
 | In | process water, wash water, electricity, cooling, drying medium | wash water and utilities not estimated |
 | Out | technical concentrate powder | composition table below |
-| Out | precipitation mother liquor, mainly sodium sulfate (quantified below) | treatment and any sodium sulfate recovery open |
-| Out | zinc-treatment liquor, a separate and much smaller stream (quantified below) | fate of its residual zinc open |
+| Out | precipitation filtrate and cake wash, mainly sodium sulfate (split and quantified below) | treatment and any sodium sulfate recovery open |
+| Out | zinc-treatment liquor, a separate and much smaller stream carrying the excess zinc (quantified below) | fate of its residual zinc open |
 | Out | vent gas: carbon disulfide, hydrogen sulfide | named and bounded below; no measured rate found |
 | Out | dryer exhaust with product dust and ETU | dust containment needed [3]; no rate found |
 
@@ -118,9 +118,10 @@ Two caveats go with it, and both are real.
    but 1.092 divalent metal ions carry 2.184. Either the solid holds about 0.09 mol of an extra
    anion per unit, which the published formula and molecular mass do not count, or zinc binds by
    displacing the two N–H protons of the ligand. The second reading costs 0.184 × 1.0080 =
-   0.186 g/mol, so it predicts 271.11 against the published 271.299 — a difference of 0.07 %.
+   0.185 g/mol, so it predicts 265.284 − 0.185 + 6.015 = **271.113** against the published
+   271.299 — a difference of 0.07 %.
    **That 0.07 % is the charge imbalance made visible**, and it is why the balance below is carried
-   on 271.11: the deprotonation reading is the only one that lets the third reaction close on
+   on 271.113: the deprotonation reading is the only one that lets the third reaction close on
    mass. This is open point **O-1**.
 2. **The withdrawn specification's metal minima do not both fit the current ratio.** Its technical
    material required at least 20 % Mn and 2.0 % Zn of the mancozeb found, and its cover page and
@@ -164,8 +165,9 @@ a formulation property, not a reactor condition. Both remain open for the proces
 
 ### Stoichiometric balance per tonne of contained mancozeb
 
-This is the balance that closes. At M = 271.11 g/mol, one tonne of contained mancozeb is
-1000/271.11 = **3.68849 kmol**. Ideal reagent demand, with no excess and no loss:
+This is the balance that closes. At the deprotonated M = 271.113 g/mol of open point O-1, one
+tonne of contained mancozeb is 1000/271.113 = **3.68849 kmol**. Ideal reagent demand, with no
+excess and no loss:
 
 | kg per t contained mancozeb | In | Out |
 |---|---:|---:|
@@ -198,16 +200,59 @@ evaluation:
 | Diluent and dispersant | 102.0 | **by difference**; the specification permits exactly these two and no other added agent [1] |
 | **Total** | **1000.0** | |
 
-The feed figures of the previous table scale by 0.850 to this tonne: EDA 188.43, CS2 477.37,
-NaOH 273.87, MnSO4 473.40 (529.88 as the monohydrate), ZnSO4 46.56 (82.94 as the heptahydrate),
-against 486.28 kg of sodium sulfate and 123.35 kg of water of reaction. **The diluent, the
-dispersant and the unidentified material are not given feeds**, because neither their identity nor
-their origin is sourced; the HMTA at 20.0 kg/t is a feed in its own right. Closing the input side
-of the technical tonne therefore still needs the diluent and dispersant identified, which is open
-point **O-2**. The first table remains the balance of record.
-
 At the manufacturer's declared 865 g/kg [1] the same rows leave 87.0 kg/t for diluent and
 dispersant instead of 102.0.
+
+### Closing the technical tonne, input against output
+
+The output column above is sourced. The input column is not, because the diluent, the dispersant
+and the unidentified material have no sourced identity or origin. Four stated assumptions close it
+anyway, and each is a thing a later brief can replace with a fact rather than a gap that stops the
+arithmetic:
+
+- **T-1 ASSUMED** stoichiometric conversion, no reagent excess and no loss, exactly as in the
+  contained-mancozeb table. The sourced excesses and the 80 % yield are applied separately below
+  and are deliberately kept out of this table, so that it stays an element balance.
+- **T-2 ASSUMED** the 18.0 kg of unidentified material has the same reagent demand per kilogram as
+  mancozeb itself. It is the manufacturer's own unidentified fraction of a batch of this chemistry
+  [1], so ligand-and-metal material is the nearest defensible stand-in. The reagent feeds therefore
+  scale on 850.0 + 18.0 = **868.0 kg of mancozeb-equivalent solids**, a factor of 0.868, not on the
+  850.0 kg of assayed mancozeb.
+- **T-3 ASSUMED** the HMTA (20.0 kg) and the lumped diluent and dispersant (102.0 kg) are fed as
+  received, added after the dryer, and pass through unchanged. Their identity stays open (**O-2**);
+  their mass does not, because the specification permits no other added agent [1] and the output
+  column fixes the total by difference.
+- **T-4 ASSUMED** the 10.0 kg of water in the product is process water retained through drying, so
+  it enters here as a 10.0 kg water feed. All other process and wash water is outside this table:
+  it enters with the solutions and leaves with the liquors and the dryer vent, and is accounted in
+  the liquor section below.
+
+| kg per t technical concentrate | In | Out |
+|---|---:|---:|
+| Ethylenediamine | 192.42 | |
+| Carbon disulfide | 487.48 | |
+| Caustic soda, as NaOH | 279.67 | |
+| Manganese(II) sulfate, as MnSO4 | 483.42 | |
+| Zinc sulfate, as ZnSO4 | 47.55 | |
+| Hexamethylenetetramine | 20.00 | |
+| Diluent and dispersant, lumped | 102.00 | |
+| Process water retained in the product | 10.00 | |
+| Technical concentrate (850 mancozeb + 18 unidentified + 20 HMTA + 102 diluent + 10 water) | | 1000.00 |
+| Sodium sulfate | | 496.58 |
+| Water of reaction | | 125.97 |
+| **Total** | **1622.54** | **1622.55** |
+
+The 0.01 kg residual is the rounding of the individual rows, 0.0006 % of the throughput. As
+hydrates the salt demand is **541.10 kg MnSO4·H2O** and **84.69 kg ZnSO4·7H2O** per technical
+tonne; feeding the hydrates rather than the anhydrous salts adds 57.68 and 37.14 kg of water to
+both sides of the table, which leaves with the liquors.
+
+**The contained-mancozeb table above remains the balance of record**, because it rests on
+stoichiometry alone. This one rests on T-1 to T-4 as well, and T-2 is the assumption that moves
+the reagent rows: on 850.0 kg rather than 868.0 the same rows would read EDA 188.43, CS2 477.37,
+NaOH 273.87, MnSO4 473.40 and ZnSO4 46.56, about 2.1 % lower, and the input column would then fall
+18.0 kg short of the output column. Which of the two is right is open point **O-2**, and the
+difference it makes is now a number rather than a hole.
 
 ### Reagent excesses the sources actually use
 
@@ -246,26 +291,38 @@ That last row matters: the patent that promotes the ammonia route claims the **c
 brief selects is the lower-yielding one**. It is a 1958 claim by an interested party against the
 route every later source uses, so it is not decisive, but a brief that goes further should test
 it. At 80 % yield on the EBDC-forming reagents, R1's demand rises to 277.10 kg EDA,
-702.02 kg CS2 and 368.75 kg NaOH per tonne of contained mancozeb.
+702.02 kg CS2 and 368.84 kg NaOH per tonne of contained mancozeb (R1's 2.000 mol of caustic
+at 295.07/0.80; R3's 0.184 mol, 27.14 kg, is not a yield-bearing step and does not scale).
 
 ## The liquors, the gases and the solids
 
-### Three different liquid streams, not one
+### Four different liquid streams, not one
 
-The sources describe three volumes, and they must not be added together or confused:
+The sources give two volumes and one mixing ratio; four distinct streams come out of them, and
+they must not be added together or confused. One feed volume, the precipitation filtrate, the cake
+wash and the zinc-treatment liquor:
 
-| Stream | Volume per t contained mancozeb | Sodium sulfate in it | Derivation |
-|---|---:|---:|---|
+| Stream | Volume per t contained mancozeb | What is dissolved in it | Derivation |
+|---|---:|---|---|
 | Combined **feed to the precipitation** (nabam solution plus manganese solution) | 4.43 m3 | — | the continuous route mixes equal volumes, 3000 mL against 3000 mL per 5 mol, so 1.2 L/mol [5] |
-| **Precipitation mother liquor**, after the cake is filtered off | 4.43 m3 less the water held in the cake, which is **not sourced** | 523.90 kg, so about 118 g/L on the un-reduced volume | R2 makes 1.000 mol of Na2SO4 per mol of product |
-| **Zinc-treatment liquor**, from the reslurry of the cake | 0.369 m3 | 48.20 kg, so about 131 g/L | the zinc step uses 500 mL per 5 mol, so 0.1 L/mol [5] |
-| Wash water, on the filter and after the zinc step | not quantified in any source | dilutes both liquors | [5, 8] describe washing without amounts |
+| **Precipitation liquor phase**, filtrate and cake moisture together, before any wash | ≈4.43 m3, less the volume the precipitated solid vacates | **523.90 kg Na2SO4**, so **about 118 g/L** | R2 makes 1.000 mol of Na2SO4 per mol of product; the concentration is a property of the phase, not of either part of it |
+| **Precipitation filtrate**, the part of that phase that leaves the filter | 4.43 m3 less the cake moisture, which is **not sourced** | 118 g/L, but **less than 523.90 kg**: the cake moisture holds the rest | the split follows the cake moisture (**O-6**) and nothing else, because both parts are the same liquor |
+| **Wash filtrate**, from washing the maneb cake | not quantified in any source | the balance of the 523.90 kg, diluted to whatever the wash ratio gives | [5, 8] describe washing without amounts |
+| **Zinc-treatment liquor**, from the reslurry of the washed cake | 0.369 m3 of zinc solution, plus the moisture the cake carries in | 48.20 kg Na2SO4 from R3 **if R3's alkali is dosed here** (see the caustic note above), plus whatever the carried-in moisture brings: **118 to 131 g/L**. Also **5.95 kg of unreacted ZnSO4, 2.41 kg as Zn, about 6.5 g Zn/L** at the 0.102 mol/mol read | the zinc step uses 500 mL per 5 mol, so 0.1 L/mol [5]; the zinc excess is 0.102 − 0.092 = 0.010 mol per mol of product |
 
-So the 4.43 m3 is a **feed volume**, and the mother liquor is smaller than it by the cake moisture;
-the brief does not know the cake moisture, so it does not state a filtrate volume. The zinc liquor
-is a twelfth of the size and carries a twelfth of the sodium sulfate, but it is the stream that
-carries the excess zinc, so it is the one with a discharge-consent question rather than a volume
-question. Sodium sulfate's solubility swings sharply with temperature, so whether either liquor is
+Three corrections to how these are read. First, the 4.43 m3 is a **feed volume**: the liquor phase
+it becomes is smaller by the volume the solid vacates, and the filtrate is smaller again by the
+cake moisture. Second, the 523.90 kg of sodium sulfate is in the **liquor phase, not in the
+filtrate**: the share the cake moisture retains leaves later in the wash filtrate, so the filtrate
+mass cannot be stated until the cake moisture is, while the 118 g/L concentration holds in both
+because they are the same liquid. Third, the zinc liquor's 131 g/L is the concentration of its own
+48.20 kg in its own 500 mL per 5 mol and so is an **upper** figure: moisture carried in on the
+washed cake adds volume and adds sodium sulfate at 118 g/L, which pulls the mixed liquor into the
+118–131 g/L band. It is the stream that carries the excess zinc, so its question is
+discharge consent on 2.41 kg of zinc per tonne, not volume. The two liquors must not be added
+together, and neither may be credited with the full 572.10 kg of sodium sulfate of the
+contained-mancozeb balance: that figure is 523.90 + 48.20 across both, and part of the first is in
+the wash. Sodium sulfate's solubility swings sharply with temperature, so whether either liquor is
 near saturation, and whether a cold filtrate would deposit the decahydrate in the lines, needs a
 sourced solubility curve this brief does not have (**O-4**). The Indian patent says the sodium
 sulfate by-product could be recovered and used, without saying how [4]; `viscose-staple-1` is the
@@ -280,17 +337,37 @@ and the precipitation must therefore stay alkaline, and the vents must assume bo
 documents cite this in a toxicological argument about metabolism in the gut, not about a reactor,
 so it establishes the pathway and the equimolar split but not a plant rate.
 
-An upper bound follows from the yield. At 80 % yield the ligand fed is 1/0.80 of the ligand in the
-product, so the **loss is 0.25 mol per mol of product, not 0.20** — the loss is a quarter of the
-product, being a fifth of the feed. If every lost unit released both of its dithiocarbamate groups
-as CS2:
+Bounds follow from the yield, and there are **two different ones, which must not be combined**.
+At 80 % yield the ligand fed is 1/0.80 of the ligand in the product, so the **loss is 0.25 mol per
+mol of product, not 0.20** — the loss is a quarter of the product, being a fifth of the feed:
 
-- lost ligand = 0.25 × 3.68849 = 0.92212 kmol per tonne of contained mancozeb
-- CS2 = 2 × 0.92212 × 76.131 = **140.40 kg/t**
-- H2S, equimolar with the CS2 on the finding above = 1.84424 × 34.076 = **62.84 kg/t**
+- lost ligand = 0.25 × 3.68849 = **0.92212 kmol** per tonne of contained mancozeb
+- sulfur in it = 4 × 0.92212 = **3.68849 kmol S**, the ligand C4H6N2S4 carrying four
 
-That is a bound, not an estimate, and it is far too large to vent: a real design needs a measured
-split between recovered CS2, scrubbed H2S and dissolved loss (**O-5**).
+**Scenario A, the CS2-only upper bound.** Every lost unit releases both dithiocarbamate groups as
+CS2 and nothing as H2S:
+
+- CS2 = 2 × 0.92212 × 76.131 = **140.40 kg/t**, H2S = **0**
+- sulfur check: 2 × 1.84424 = 3.68849 kmol S, all of it in the CS2
+
+This is the largest CS2 the lost ligand can give, and it is the figure to size a CS2 recovery
+against. It is **not** the equimolar case of source [9]: it has no sulfur left over for any H2S at
+all, so pairing it with an equimolar H2S rate would count the same sulfur twice.
+
+**Scenario B, the sulfur-balanced equimolar split.** Lopatecki and Newton found approximately
+equimolar CS2 and H2S [9]. With n mol of each per lost ligand, sulfur closes at 2n + n = 4, so
+n = 4/3 = 1.3333, not 2:
+
+- CS2 = 1.3333 × 0.92212 × 76.131 = **93.60 kg/t**
+- H2S = 1.3333 × 0.92212 × 34.076 = **41.90 kg/t**, equal to the CS2 in moles, 1.22949 kmol each
+- sulfur check: 2 × 1.22949 + 1.22949 = 3.68849 kmol S, closed
+
+So the equimolar reading gives two thirds of scenario A's CS2 and buys 41.90 kg/t of H2S to
+scrub in exchange. Both are bounds and neither is an estimate, because both charge the **whole** yield loss to
+decomposition; ETU, oligomer that never precipitates, and dissolved species take a share that no
+source read here splits out, and the true CS2 and H2S rates are below both. Each is also far too
+large to vent: a real design needs a measured split between recovered CS2, scrubbed H2S, ETU and
+dissolved loss (**O-5**).
 
 ### Drying, stability and the stabiliser
 
@@ -417,17 +494,23 @@ effluent carries both sodium sulfate and zinc, which is this process's effluent 
    molar mass, but is not stated by any source.
 2. **O-2** The identity and origin of the diluent and dispersant that make up about 102 kg of each
    technical tonne, and of the 11–18 g/kg the manufacturer's own batch analysis could not identify.
-   Until these are known, the input side of the technical tonne cannot be closed.
+   The technical tonne is closed above on assumptions T-1 to T-4 instead; T-2, which charges the
+   unidentified material the same reagent demand per kilogram as mancozeb, moves every reagent row
+   by 2.1 % and is the one to settle first.
 3. **O-3** Whether the zinc salt in the continuous route's examples is the anhydrous salt or the
    heptahydrate, which changes the zinc excess by a factor of about two.
 4. **O-4** The solubility of sodium sulfate over the liquors' temperature range, and whether either
    liquor must be kept warm; also whether the sodium sulfate is recovered or discharged, and where
    the excess zinc in the zinc-treatment liquor goes.
 5. **O-5** The measured split of the yield loss between recovered CS2, scrubbed H2S, ETU and
-   dissolved species, and the resulting vent load. The 140.40 kg/t CS2 figure above is a bound only.
+   dissolved species, and the resulting vent load. Both figures above are bounds that charge the
+   whole loss to decomposition: 140.40 kg/t CS2 with no H2S if the loss goes to CS2 alone, or
+   93.60 kg/t CS2 with 41.90 kg/t H2S on the sulfur-balanced equimolar split of [9]. They are
+   alternatives, not a pair.
 6. **O-6** Dryer type, product temperature, residence time and the moisture at which the cake enters,
-   reconciled against an ETU target; and the cake moisture itself, without which the precipitation
-   filtrate volume cannot be stated.
+   reconciled against an ETU target; and the cake moisture itself, without which neither the
+   precipitation filtrate volume nor its share of the 523.90 kg of sodium sulfate can be stated,
+   and nor can the moisture the cake carries into the zinc step.
 7. **O-7** Whether a modern technical concentrate uses formaldehyde in the reactor as well as the
    20 g/kg of HMTA in the product, and the ETU measured before and after.
 8. **O-8** Openly reusable property data for maneb, zineb, nabam and propineb; only mancozeb's are
@@ -452,9 +535,11 @@ effluent carries both sodium sulfate and zinc, which is this process's effluent 
 ## Next deliverable
 
 A **block flow diagram with a stream register** for the technical concentrate on 1 t of product,
-closing the precipitation liquor, the zinc liquor and the wash water separately, with the
-contained-mancozeb balance above as the backbone and the sourced excesses (CS2 1.10, Mn 1.0–1.1,
-Zn 1.11) as specified inputs rather than predictions. Points O-2, O-5 and O-6 should have a
+closing the precipitation filtrate, the cake wash and the zinc liquor as three separate streams,
+with the contained-mancozeb balance above as the backbone, the technical-tonne closure and its
+assumptions T-1 to T-4 as the product end, and the sourced excesses (CS2 1.10, Mn 1.0–1.1,
+Zn 1.11) as specified inputs rather than predictions. The two vent scenarios should be carried as
+two cases, not merged. Points O-2, O-5 and O-6 should have a
 sourced or owner-given basis before anything is called a balanced PFD, and O-15 should be answered
 before either. Nothing here authorises a process folder, a coverage entry or 3D work.
 
