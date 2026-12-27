@@ -345,6 +345,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `acetic-acid-recovery` | Dilute acetic acid recovery (reusable operation) | oxygenates | n/a, to be sourced | n/a | extraction-azeotropic, azeotropic-distillation | - | 2 | - |
 | - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
+| - | `alkali-cyanates` | Sodium cyanate and potassium cyanate | inorganic-chemicals | n/a, to be sourced | n/a; ammonia off-gas, cyanide traces | sodium-solid, sodium-melt, potassium-melt | - | 2 | - |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
 | - | `azelaic-acid` | Azelaic acid (with pelargonic acid as co-product, from oleic acid) | bio-based-chemicals | n/a, to be sourced | n/a; ozone-generation electricity, extraction water | ozonolysis-oxygen-cleavage, hydrogen-peroxide-tungsten, nitric-acid-vanadium, permanganate, ruthenium-catalysed, fermentation | - | 2 | - |
 | - | `azodicarbonamide` | Azodicarbonamide (chemical blowing agent) | nitrogen-organics | n/a, to be sourced | n/a | chlorine-oxidation, peroxide-oxidation, chlorate-oxidation | - | 2 | - |
@@ -375,6 +376,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
 | - | `nox-n2o-abatement` | Tail-gas NOx and N2O abatement | waste-treatment | n/a, to be sourced | high; N2O, NOx | tertiary-fe-zeolite, scr-vanadia-titania, nscr, secondary-den2o | - | 2 | - |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
+| - | `phenylhydrazine` | Phenylhydrazine and arylhydrazines | nitrogen-organics | <1 (cicad-19-phenylhydrazine) | low; sodium chloride and sulfate brine, aquatic toxicity, carcinogen | sulfite-reduction-hydrochloride, sulfite-reduction-free-base, diazosulfonate-hydrogenation, continuous-flow | - | 2 | - |
 | - | `pinacolone` | Pinacolone (3,3-dimethyl-2-butanone) | oxygenates | n/a, to be sourced | n/a; spent acid, chlorinated by-products | prins, ketonization | - | 2 | - |
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
 | - | `polyamide-12` | Polyamide 12 moulding pellets | polymers | n/a, to be sourced | n/a | - | - | 2 | - |
