@@ -1,0 +1,66 @@
+# Design brief of issue #1580: no plant.yaml, flowsheet or LCI dataset. Schema: schemas/process.schema.json
+schema: cheme-as-code/process/v1
+id: 2-ethylhexanoic-acid-1
+title: 2-Ethylhexanoic acid from n-butanal by aldol condensation, selective hydrogenation and oxidation (design brief)
+summary: >-
+  Design brief for 2-ethylhexanoic acid: purchased n-butanal condensed to 2-ethylhexenal, its C=C bond
+  hydrogenated over palladium, the 2-ethylhexanal oxidised with oxygen beside a potassium salt, and
+  the acid distilled under vacuum. No flowsheet or dataset.
+families: [oxygenates]
+keywords: [2-ethylhexanoic acid, 2-EHA, octoic acid, isooctanoic acid, 2-ethylhexanal, 2-ethylhexenal, n-butanal, aldol condensation, selective hydrogenation, palladium, aldehyde oxidation, oxygen, design brief]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, stripping, distillation]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only, without a flowsheet, simulation or LCI dataset. Stoichiometry closes on mass,
+    C, H and O (scripts/stoichiometry.py); it is a theoretical minimum, not a plant consumption.
+    Capacity, grade and boundary are proposals. Acceptance by a person is open.
+chemistry:
+  inputs:
+    - {chemical: n-butyraldehyde, role: feedstock, note: "Purchased, 98.7 wt% as n-butyraldehyde-1 makes it; theoretical minimum 1.000 kg/kg acid"}
+    - {chemical: hydrogen, role: feedstock, note: "Selective hydrogenation; theoretical minimum 0.014 kg/kg, excess and purge open"}
+    - {chemical: oxygen, role: feedstock, note: "Gas for the oxidation; theoretical minimum 0.111 kg/kg"}
+    - {chemical: sodium-hydroxide, role: reactant, note: "Aldol catalyst make-up, not quantified"}
+    - {chemical: potassium-hydroxide, role: reactant, note: "Forms the potassium 2-ethylhexanoate that raises the oxidation selectivity; recycled with the column bottoms, make-up open"}
+  outputs:
+    - {chemical: 2-ethylhexanoic-acid, role: main-product, note: "product:2-ethylhexanoic-acid-1: rectified liquid, at least 99.5 wt% (ASSUMED specification). No LCI dataset exists yet, so there is no flow an inventory_key could name"}
+    - {chemical: wastewater, role: waste, note: "Aldol caustic purge with the reaction water (theoretical 0.125 kg water/kg acid) and water from the light ends"}
+  utilities:
+    - {chemical: steam, role: utility, note: "Two vacuum columns; not quantified"}
+    - {chemical: cooling-water, role: utility, note: "Mainly the oxidiser, about 2 MJ/kg of reaction heat at 30 to 60 °C"}
+    - {chemical: electricity, role: utility, note: "Circulation pumps and vacuum system; not quantified"}
+    - {chemical: nitrogen, role: utility, note: "Stripping of dissolved oxygen, inerting; not quantified"}
+basis:
+  capacity: "30 kt/a of 2-ethylhexanoic acid (3.75 t/h), ASSUMED, at the rate of the plant in EP 4 200 273 B1, Example 1"
+  operating_hours_per_year: 8000
+  location: generic EU site, not chosen
+references:
+  - {title: "US 5,504,229 A (1996) Synthesis of aliphatic C2-C22 carboxylic acids", url: "https://patents.google.com/patent/US5504229A/en", note: "read in full; oxidation yield"}
+  - {title: "US 5,756,856 A (1998) Process for the preparation of 2-ethylhexanal", url: "https://patents.google.com/patent/US5756856A/en", note: "read in full; hydrogenation"}
+  - {title: "EP 4 200 273 B1 (BASF) Process for the preparation of C6-12 saturated aliphatic carboxylic acids", url: "https://patents.google.com/patent/EP4200273B1/en", note: "description and Examples 1 to 3 read; plant-scale oxidation, stripping, distillation"}
+  - {title: "CN 109438216 A (Wanhua, 2019) Preparation method of high-purity isooctanoic acid", url: "https://patents.google.com/patent/CN109438216A/en", note: "machine translation; description and Comparative Example 1"}
+  - {title: "Wang, Z. et al. (2022) Solvent Effect on Product Distribution in the Aerobic Autoxidation of 2-Ethylhexanal: Critical Role of Polarity. Frontiers in Chemistry 10, 855843", doi: 10.3389/fchem.2022.855843, note: "open access, CC BY; Tables 1 to 4"}
+  - {title: "CS 239237 B1 Process for the production of 2-ethylhexanoic acid", url: "https://patents.google.com/patent/CS239237B1/en", note: "machine translation; read in full"}
+  - {title: "US 4,018,831 A (1977) Production of 2-ethyl hexanal", url: "https://patents.google.com/patent/US4018831A/en", note: "read in full; nickel alternative"}
+  - {title: "US 3,957,838 A (1976) Process for production of fatty acid salt and ester thereof by alkaline fusion oxidation reaction", url: "https://patents.google.com/patent/US3957838A/en", note: "Examples 1 and 4; rejected route"}
+  - {title: "Commission Delegated Regulation (EU) 2022/692, harmonised classification of 2-ethylhexanoic acid and its salts (index 607-230-00-6)", url: "https://eur-lex.europa.eu/eli/reg_del/2022/692/oj", note: "read 2026-12-27, with the consolidated CLP Regulation of 2025-09-01"}
+  - {title: "PubChem CID 31241, 2-ethylhexanal (ILO-WHO safety card and HSDB fire data)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/31241"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT), single formation enthalpies and vapour pressures (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Carboxylic Acids, Aliphatic. Ullmann's Encyclopedia of Industrial Chemistry, pub2", doi: 10.1002/14356007.a05_235.pub2, note: "discovery pointer of issue 1580 for the routes, not read here; nothing taken"}
+lca:
+  source: none
+  notes: Design brief; no inventory yet.
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/2-ethylhexanoic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
