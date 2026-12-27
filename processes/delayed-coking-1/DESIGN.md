@@ -154,8 +154,8 @@ warm-up with vapour 5 h.
 **Averaging.** Feed, heater, fractionator and gas plant see a nearly constant load, so their streams
 are read as continuous. Everything a drum does in batches is averaged over the 18 h between two drums:
 steam-out steam, quench steam, blowdown condensate, cutting power, make-up water, coke discharge. For
-an LCI per kg this is exact, for equipment sizes it is not: the quench raises about 20 t/h of steam
-on average over its 5 h against 5.5 t/h in the flowsheet, and the jet pump takes about 2.9 MW while
+an LCI per kg this is exact, for equipment sizes it is not: the quench raises about 19 t/h of steam
+on average over its 5 h against 5.2 t/h in the flowsheet, and the jet pump takes about 2.9 MW while
 cutting against 0.40 MW. The dips and upsets of a drum switch are not shown.
 
 **Conditions.** Drum 25 psig (1.7 barg), overhead 100 degF below the heater outlet (440.6 degC), inside
@@ -166,11 +166,26 @@ check: velocity steam 10 (ASSUMED), light gas oil stripping 7.6 (SRC-4's 5 lb/bb
 steam-out. All of it is taken to the fractionator and the sour water (in practice the last part of
 the steam-out goes to the blowdown).
 
-**Water.** The coke's heat above 100 degC, and 15 % more for the drum steel (ASSUMED), evaporates
-43.6 kg/t of quench water, condensed in the blowdown condenser; 28.0 kg/t stays in the drained coke at
-10 wt% of the wet coke (SRC-3: 6 to 14 %) and evaporates later. The make-up is their sum, 72 kg/t; the
-cutting water is settled and reused. The blowdown condensate goes to the sour water. Units that reuse
-it for the quench need less make-up.
+**Water.** The drum stays at 200 kPa(a) during the whole quench (S12, ASSUMED), where water boils at
+393.36 K (120.2 degC, IAPWS). The coke's heat above that temperature, and 15 % more for the drum steel
+(ASSUMED), evaporates 41.6 kg/t of quench water, condensed in the blowdown condenser; 28.0 kg/t stays in
+the drained coke at 10 wt% of the wet coke (SRC-3: 6 to 14 %) and evaporates later. The make-up is their
+sum, 70 kg/t; the cutting water is settled and reused. The blowdown condensate goes to the sour water.
+Units that reuse it for the quench need less make-up.
+
+**End of the quench** (corrected 2026-12-27, review of #1501). The quench first ended at 100 degC, the
+boiling point at 1 atm, while its steam left at 200 kPa(a): at that pressure water no longer evaporates
+below 120 degC. scripts/balance.py now takes the saturation temperature at the pressure of S12 and stops
+if S12 is colder than that, so the two cannot drift apart. The change per t of residue: quench steam
+43.6 to 41.6 kg, make-up water 71.7 to 69.6 kg, sour water 98.6 to 96.6 kg, heater duty 1046.0 to
+1045.3 MJ (less heat stored in the steel) with fuel and its CO2 0.07 % lower; the blowdown condenser
+E-301 goes from 3.79 to 3.61 MW.
+
+Rejected: a depressurisation step from 200 kPa(a) to the atmosphere as its own stream. Cooling the coke
+and the steel from 120 to 100 degC by flashing would raise about 2 kg/t of steam, and more would come
+from the water standing in the drum. It would leave in the "vent and drain" hour through the drum vent,
+whose pressure and route are not set (D-009, exclusion `drum-vents-and-opening`). The heat below
+120 degC is therefore counted in Q5, to the cutting water and its pit.
 
 **Cutting pump.** 250 m3/h (ASSUMED) at 4000 psig (SRC-3) for 2.5 h of each 18 h: 3.2 kWh/t of feed.
 SRC-4 gives 30 kWh per t of coke, 7.6 kWh/t of feed, more than twice as much (D-010).
@@ -185,9 +200,9 @@ SRC-4 gives 30 kWh per t of coke, 7.6 kWh/t of feed, more than twice as much (D-
 | reaction, 441 kJ/kg: mean of 393 and 489 J/g (SRC-9) | 441 |
 | vaporisation, 144.5 kJ/kg: mean of 128 and 161 J/g (SRC-9) | 144 |
 | velocity steam | 5 |
-| heat stored in the drum steel and given to the quench | 15 |
+| heat stored in the drum steel and given to the quench | 14 |
 | drum and transfer line losses, 2 % of the duty (ASSUMED) | 21 |
-| **heater duty** | **1046** |
+| **heater duty** | **1045** |
 
 The heater supplies all of it, as the drums are not heated: the oil leaves at 496 degC and cools in the
 drum while it cracks. That fixes the drum temperature as the end state, and implies that about 0.8 of
@@ -206,7 +221,7 @@ steam heat.
 
 **Firing.** Natural gas as methane (LHV 50.03 MJ/kg), burnt completely with 2.5 mol-% O2 in the wet
 flue gas, flue gas at 200 degC, 2 % casing loss (all ASSUMED, as refinery-distillation-1): efficiency
-0.90, 23.3 kg of fuel or 1163 MJ/t, 63.8 kg of CO2/t, all the fuel's carbon. In a refinery this fuel is
+0.90, 23.2 kg of fuel or 1163 MJ/t, 63.7 kg of CO2/t, all the fuel's carbon. In a refinery this fuel is
 mostly the unit's own treated gas (89.5 kg/t made, 23 needed); the entry exports the gas and buys the fuel,
 so that no loop through the amine unit outside the boundary is hidden.
 
@@ -271,7 +286,7 @@ cut-off: no open dose was found.
 | steam used, kg | 55 (chosen) | 50 to 60 | |
 | steam raised, kg | 77 | 50 to 125 | |
 | cooling water at 17 K, m3 | 4.6 | 6 to 10 | |
-| waste water, kg | 99 | about 140 | |
+| waste water, kg | 97 | about 140 | |
 
 SRC-4's figures are per barrel; the conversion uses the assay's 1033 kg/m3 (our arithmetic), and its
 electricity the 30 kWh per t of coke plus 0.5 kWh per bbl of liquids.
@@ -329,7 +344,7 @@ instruments, control loops and settings.
 | composition of S1, stoichiometry of COK, coke formation enthalpy | scripts/yields.py (printed, copied by hand; CI re-runs it and compares S1, library ADR 0027) | carbon residue, temperature, pressure, sulfur and nitrogen splits, surrogates |
 | every flow and composition but the feeds' | `cheme process propagate --fill` | the stoichiometry, the splits, the air specification |
 | S10 and S28 flows, S2, S8, S32 and S33 temperatures, Q1 to Q15, P1 to P6 | scripts/balance.py | the propagated streams and the assumed temperatures |
-| the steam share of X102, the splits of V201 | printed by scripts/balance.py, rounded, copied by hand | coke heat and moisture; the ideal flash |
+| the steam share of X102, the splits of V201 | printed by scripts/balance.py, rounded, copied by hand | coke heat above saturation at the pressure of S12, and moisture; the ideal flash |
 | nominal diameters of the line list | scripts/line_sizes.py (printed, copied by hand; CI re-runs it and compares) | the streams, the velocities and the batch hours of D-006 |
 
 After a change: yields.py, propagate, balance.py, write its values, propagate, balance.py again,

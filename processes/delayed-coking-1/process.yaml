@@ -28,7 +28,7 @@ description: |
   measured enthalpies of residue pyrolysis (a balance script, since core has no coke drum model).
   Per tonne of residue: 252 kg of dry green coke, 90 kg of coker gas with the H2S, 163 kg of naphtha,
   187 kg of light and 308 kg of heavy gas oil; 1163 MJ of fuel (64 kg of CO2), 16 kWh of
-  electricity, 55 kg of steam used and 77 kg of steam exported, 72 kg of make-up water. Fluid coking,
+  electricity, 55 kg of steam used and 77 kg of steam exported, 70 kg of make-up water. Fluid coking,
   flexicoking, needle coke and calcining are not covered. See DESIGN.md for every assumption.
 families: [refining]
 keywords: [delayed coking, coker, vacuum residue, green petroleum coke, coker gas, coker naphtha, coker gas oil, coke drum, fired heater, hydraulic decoking, residue upgrading, thermal cracking]
@@ -54,9 +54,9 @@ chemistry:
   inputs:
     - {chemical: vacuum-residue, role: feedstock, inventory_key: "feed:VR", note: "Johan Sverdrup vacuum residue, 1.84 wt-% S, four surrogate lumps (DESIGN.md D-003); linked to refinery-distillation-1 in lca/mappings.yaml"}
     - {chemical: steam, role: feedstock, inventory_key: "feed:STM", note: "steam by mass: coil velocity steam, drum steam-out, LCGO stripping, 55 kg/t of feed; it leaves in the sour water"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:WATER", note: "make-up of the quench and cutting water circuit, 72 kg/t of feed"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:FUEL", note: "heater fuel, natural gas taken as methane, 23.3 kg/t of feed; linked to the shared natural-gas entry"}
-    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, 461 kg/t of feed, free"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER", note: "make-up of the quench and cutting water circuit, 70 kg/t of feed"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:FUEL", note: "heater fuel, natural gas taken as methane, 23.2 kg/t of feed; linked to the shared natural-gas entry"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, 460 kg/t of feed, free"}
   outputs:
     - {chemical: petroleum-coke, role: main-product, note: "product:COKE: green petroleum coke, dry mass, 252.3 kg/t of feed; the functional unit. No inventory_key on purpose: with one, the build would offer this unit as the Atlas producer of petroleum coke and re-point titanium-dioxide-1 and silicon-carbide-1 from the shared petroleum-coke entry without a review of their coke grade (DESIGN.md D-009)"}
     - {chemical: refinery-fuel-gas, role: co-product, note: "product:GAS: coker gas (H2, C1 to C4) with the H2S, 89.5 kg/t of feed, to the refinery's amine unit and fuel gas. No inventory_key on purpose: it leaves fcc-1 and catalytic-reforming-1 as the library's producers of this slug (DESIGN.md D-009)"}
@@ -65,8 +65,8 @@ chemistry:
     - {chemical: coker-heavy-gas-oil, role: co-product, inventory_key: "product:HCGO", note: "untreated, 308.3 kg/t of feed"}
     - {chemical: steam, role: co-product, note: "product:STX: MP steam raised by the gas oil pumparounds and exported, 53 kWh (77 kg) per t of feed, allocated by energy (D-009). No inventory_key on purpose: with one, the build would offer this unit as an Atlas producer of steam"}
     - {chemical: water, role: emission, inventory_key: "product:MOIST", note: "water left in the drained coke, 28 kg/t of feed, evaporating in storage"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "heater fuel burnt, 63.8 kg/t of feed"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:SW", note: "sour water, 99 kg/t of feed"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "heater fuel burnt, 63.7 kg/t of feed"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:SW", note: "sour water, 97 kg/t of feed"}
   # emission:NOx, CO, SO2, PM, CH4 and N2O are estimates per t or GJ of fuel (lca/lca.yaml, D-009).
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "15.8 kWh/t of feed: wet gas compressor, decoking pump, charge pump, fans and pumps"}

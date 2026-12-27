@@ -12,8 +12,9 @@ process/flowsheet.yaml, all as year averages of the drum cycle (D-006):
   pyrolysis (SRC-9), the heat the drum steel takes up and gives to the quench each cycle (Q14) and
   the drums' heat loss (Q3); all of it is put in by the heater, since the drums are not heated. The heater fuel (S28) follows from it, the flue gas temperature and the
   casing loss (Q4);
-- the quench water evaporated by the hot coke and the drum steel, the water left in the drained coke
-  and so the make-up water (S10) and the split of X102;
+- the quench water evaporated by the hot coke and the drum steel until they reach the saturation
+  temperature at the pressure of the quench steam S12, the water left in the drained coke and so the
+  make-up water (S10) and the split of X102;
 - the temperatures after the charge pump (S2) and the gas oil rundown pumps (S32, S33) and of the drum
   vapours with the steam-out steam (S8);
 - every other duty and power (Q1, Q5 to Q13, Q15, P1 to P6).
@@ -38,6 +39,7 @@ from pathlib import Path
 
 import yaml
 from chemicals.heat_capacity import Dadgostar_Shaw_integral
+from chemicals.iapws import iapws95_Tsat
 from chemicals.phase_change import Riedel, Watson
 from scipy.optimize import brentq
 from thermo import ChemicalConstantsPackage, EnthalpyVaporization, HeatCapacityGas, VaporPressure
@@ -59,7 +61,6 @@ CASING_LOSS = 0.02       # heater casing loss, share of the fuel's LHV, ASSUMED 
 CYCLE_H = 18.0           # h to fill one drum (SRC-3 slide 24), two drums (D-006)
 STEEL = 0.15             # heat of the drum steel cooled with the coke, share of the coke's, ASSUMED
 MOISTURE = 0.10          # wt% water in the drained coke, midpoint of 6 to 14 % (SRC-3 slide 30)
-T_EVAP = 373.15          # K, below which the quench no longer evaporates water
 CUT_FLOW, CUT_P, CUT_H = 250.0, 27.6e3, 2.5   # m3/h ASSUMED, kPa (4000 psig, SRC-3), h per cycle (SRC-3)
 ETA_PUMP, ETA_COMP, ETA_MOTOR = 0.70, 0.80, 0.95   # ASSUMED
 FAN = 0.01               # air cooler fan power per kW of duty, ASSUMED (as fcc-1)
@@ -84,6 +85,11 @@ LHV_CH4 = -(HF["CO2"] + 2 * HF["H2O"] - HF["CH4"]) / MW["CH4"]      # kJ/kg
 def h_water(t: float, p_kpa: float) -> float:
     """kJ/kg, IAPWS-97 at t and p (its reference, liquid at the triple point, throughout)."""
     return IAPWS97(T=t, P=p_kpa * 1e3, zs=[1.0]).H() / 1000.0
+
+
+def t_sat(p_kpa: float) -> float:
+    """K, saturation temperature of water (IAPWS-95; within a few mK of IAPWS-97 here)."""
+    return iapws95_Tsat(p_kpa * 1e3)
 
 
 def h_ig(c: str, t: float) -> float:
@@ -205,8 +211,11 @@ def main() -> None:
     q_feed = feed * residue_h(T("S3"), t_drum) / 3600.0
     q_rx, q_vap = feed * DH_REACTION / 3600.0, feed * DH_VAPORISATION / 3600.0
     q_steam = m["S4"] * (h_water(t_drum, P("S6")) - h_water(T("S4"), P("S4"))) / 3600.0
+    t_evap = t_sat(P("S12"))      # below it the quench evaporates no more water at the drum's pressure (D-006)
+    if T("S12") < t_evap:
+        raise SystemExit(f"S12 is steam at {T('S12')} K, below saturation at {P('S12')} kPa(a), {t_evap:.2f} K")
     h_coke = lambda t: sum(v * h_ig(c, t) for c, v in n["S9"].items()) / 3600.0
-    q14 = STEEL * (h_coke(T("S9")) - h_coke(T_EVAP))     # stored in the drum steel, given to the quench
+    q14 = STEEL * (h_coke(T("S9")) - h_coke(t_evap))     # stored in the drum steel, given to the quench
     q2 = (q_feed + q_rx + q_vap + q_steam + q14) / (1 - DRUM_LOSS)
     q3 = DRUM_LOSS * q2
     out["Q2"], out["Q3"], out["Q14"] = ({"duty": round(q2, 1)}, {"duty": round(q3, 1)}, {"duty": round(q14, 1)})
@@ -234,7 +243,7 @@ def main() -> None:
 
     # ------------------------------------------------ quench and decoking (D-006), year averages
     coke = m["S9"]
-    q_hot = h_coke(T("S9")) - h_coke(T_EVAP) + q14
+    q_hot = h_coke(T("S9")) - h_coke(t_evap) + q14
     evaporated = q_hot * 3600.0 / (h_water(T("S12"), P("S12")) - h_water(T("S10"), P("S10")))
     retained = coke * MOISTURE / (1 - MOISTURE)
     makeup = evaporated + retained
@@ -316,7 +325,8 @@ def main() -> None:
     print(f"Of the reaction and vaporisation heat, {coil / (q_rx + q_vap):.2f} is taken up in the coil if the heater "
           f"outlet is at {T('S5'):.0f} K, the rest by cooling to {t_drum:.0f} K in the drums")
     print(f"Coke drum: {coke * CYCLE_H / 1000:.0f} t of coke per drum and {CYCLE_H:.0f} h fill, {8000 / CYCLE_H:.0f} drums a year; "
-          f"quench water evaporated {evaporated / feed_t:.1f} kg/t, kept in the coke {retained / feed_t:.1f} kg/t; "
+          f"quench down to {t_evap:.2f} K (saturation at {P('S12'):.0f} kPa(a)), "
+          f"water evaporated {evaporated / feed_t:.1f} kg/t, kept in the coke {retained / feed_t:.1f} kg/t; "
           f"X102 steam share {share:.4f}; quench steam in the 5 h quench {evaporated * CYCLE_H / 5 / 1000:.0f} t/h")
     hc18 = {c: n["S18"].get(c, 0) + n["S20"].get(c, 0) for c in set(n["S18"]) | set(n["S20"])}
     vap, _ = raoult(hc18, T("S17"), P("S17"))

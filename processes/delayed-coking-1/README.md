@@ -40,11 +40,11 @@ kg, not for sizing the quench, blowdown or cutting equipment.
 | coker gas incl. H2S / naphtha | 89.5 / 162.9 kg |
 | light / heavy coker gas oil | 187.0 / 308.3 kg |
 | liquids together (naphtha and gas oils, C5+) | 658.2 kg (reported for conventional coking: about 650 kg, at a lower drum pressure; D-004) |
-| heater duty / fuel / its CO2 | 1046 MJ / 1163 MJ / 63.8 kg (REF BREF: 800 to 1200 MJ of fuel) |
+| heater duty / fuel / its CO2 | 1045 MJ / 1163 MJ / 63.7 kg (REF BREF: 800 to 1200 MJ of fuel) |
 | electricity | 15.8 kWh (REF BREF: 20 to 30 kWh) |
 | steam used / raised and exported | 55 kg / 77 kg (53 kWh) (REF BREF: 50 to 60 / 50 to 125 kg) |
 | cooling water | 90 kWh, 4.6 m3 at 17 K (REF BREF: 6 to 10 m3) |
-| make-up water / sour water | 72 / 99 kg |
+| make-up water / sour water | 70 / 97 kg |
 
 Allocation by energy over the five products and the exported steam: 19.8 % of the burdens to the coke.
 

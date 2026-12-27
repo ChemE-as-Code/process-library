@@ -121,7 +121,7 @@ def test_residue_elements_leave_in_the_five_products(streams, comps):
 def test_heater_fuel_covers_the_duty_and_its_co2_is_the_fuel_carbon(flowsheet, streams, comps):
     duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in flowsheet["streams"] if s.get("kind") == "energy"}
     fired_kw = _kg(streams["S28"], comps) * 50.01 / 3.6
-    assert duty["Q2"] * 3.6 / 125.0 == pytest.approx(1046.0, abs=1.0)
+    assert duty["Q2"] * 3.6 / 125.0 == pytest.approx(1045.3, abs=0.5)
     assert 0.85 < duty["Q2"] / fired_kw < 0.95
     assert duty["Q4"] == pytest.approx(0.02 * fired_kw, rel=0.005)
     flue = streams["S30"]
@@ -155,6 +155,49 @@ def test_pressure_rises_only_across_pumps_and_the_compressor(flowsheet, streams)
     assert rising <= driven
 
 
+def test_water_streams_have_the_phase_of_their_pressure_and_temperature(streams):
+    """Steam is not colder, liquid water not hotter, than saturation at the stream's own pressure."""
+    iapws = pytest.importorskip("chemicals.iapws")
+    phases = {}
+    for sid, state in streams.items():
+        comp = state.get("composition")
+        if comp and {c for c, x in comp["values"].items() if x > 0} == {"H2O"}:
+            t, t_sat = state["temperature"]["value"], iapws.iapws95_Tsat(state["pressure"]["value"] * 1e3)
+            phases[sid] = state["phase"]["value"]
+            assert t >= t_sat if phases[sid] == "vapor" else t <= t_sat, (sid, phases[sid], t, t_sat)
+    assert phases == {"S4": "vapor", "S7": "vapor", "S15": "vapor", "S12": "vapor",
+                      "S10": "liquid", "S13": "liquid", "S14": "liquid", "S21": "liquid"}
+
+
+def test_quench_ends_at_saturation_at_the_pressure_of_its_steam(flowsheet, streams, comps):
+    """D-006: the heat of the coke and the drum steel that evaporates the quench water counts down to the
+    boiling point at the pressure of S12, 393.4 K at 200 kPa(a), not at 1 atm (373 K, 5 % more steam)."""
+    iapws = pytest.importorskip("chemicals.iapws")
+    t_end = iapws.iapws95_Tsat(streams["S12"]["pressure"]["value"] * 1e3)
+
+    def coke_kw(t: float) -> float:
+        """Heat of the hot coke S9 above t, by the heat capacities of materials.yaml."""
+        coke, t_hot = streams["S9"], streams["S9"]["temperature"]["value"]
+        x = {c: v for c, v in coke["composition"]["values"].items() if v > 0}
+        kmol_h = coke["flow"]["value"] / sum(v * comps[c]["molar_mass"] for c, v in x.items())
+        heat = sum(v * a / (k + 1) * (t_hot ** (k + 1) - t ** (k + 1))
+                   for c, v in x.items() for k, a in enumerate(comps[c]["ideal_gas"]["cp_R"]))
+        return kmol_h * 8.314462618 * heat / 3600.0
+
+    def h(sid: str) -> float:
+        """kJ/kg of a water stream, IAPWS-95."""
+        t, p = (streams[sid][k]["value"] for k in ("temperature", "pressure"))
+        return iapws.iapws95_properties(t, p * 1e3)[3] / 1000.0
+
+    duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in flowsheet["streams"] if s.get("kind") == "energy"}
+    assert duty["Q14"] == pytest.approx(0.15 * coke_kw(t_end), rel=1e-3)
+    evaporated = 1.15 * coke_kw(t_end) * 3600.0 / (h("S12") - h("S10"))
+    assert streams["S12"]["flow"]["value"] == pytest.approx(evaporated, rel=2e-3)
+    assert duty["Q6"] == pytest.approx(evaporated * (h("S12") - h("S14")) / 3600.0, rel=2e-3)
+    assert streams["S10"]["flow"]["value"] == pytest.approx(
+        streams["S12"]["flow"]["value"] + streams["S13"]["flow"]["value"], rel=1e-4)
+
+
 @pytest.mark.parametrize("draw,pumped,power,cooler,step", [("S22", "S32", "P5", "Q11", "E202"),
                                                            ("S24", "S33", "P6", "Q12", "E203")])
 def test_rundown_pump_power(flowsheet, streams, comps, draw, pumped, power, cooler, step):
@@ -167,7 +210,7 @@ def test_rundown_pump_power(flowsheet, streams, comps, draw, pumped, power, cool
 
 
 @pytest.mark.parametrize("sid,per_t", [("S11", 252.3), ("S26", 89.5), ("S27", 162.9), ("S23", 187.0),
-                                       ("S25", 308.3), ("S10", 71.7), ("S13", 28.0), ("S28", 23.25)])
+                                       ("S25", 308.3), ("S10", 69.65), ("S12", 41.6), ("S13", 28.0), ("S28", 23.24)])
 def test_readme_yields_follow_the_streams(streams, comps, sid, per_t):
     assert _kg(streams[sid], comps) / 125.0 == pytest.approx(per_t, abs=0.06)
 
