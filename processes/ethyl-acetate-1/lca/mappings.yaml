@@ -1,0 +1,17 @@
+# ethyl-acetate-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The two feeds link their Atlas producers explicitly (DESIGN.md D-003, D-011): the glacial acid
+# acetic-acid-1 and the anhydrous ethanol bioethanol-1. The LP steam links as heat from steam;
+# the power, cooling water and wastewater link the shared entries by their registry slugs
+# (process.yaml `chemistry:`). Reported gap, kept on purpose: the ion-exchange resin
+# (consumable:esterification-resin). Its amount is a placeholder 0 because no open charge or life
+# was found (D-011); a link at 0 kg would hide the missing number, not close the gap (ADR 0056).
+# Once an amount is sourced, link the shared `ion-exchange-resin`.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, acetic acid, the fresh acid this plant takes (D-003); its transport is not counted"}
+  "feed:ETOHF": {dataset: {path: processes/bioethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer bioethanol-1, anhydrous fuel-grade ethanol, the fresh ethanol this plant takes (D-003); ethanol-1 (from ethylene) is the fossil alternative; its transport is not counted"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the feed heater and the three reboilers, counted as heat delivered (kWh, condensate returned) (D-010)"}

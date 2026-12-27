@@ -1,0 +1,11 @@
+# ammonia-terminal-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys.
+# The feed and the utilities link the shared lci/mappings.yaml by their registry slugs.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  # A terminal stores and reloads ammonia that a synthesis plant made; it does not produce it, so
+  # its product is never an automatic Atlas producer of ammonia (ADR 0068, DESIGN.md D-014). It
+  # stays linkable by a pin (link.dataset).
+  "product:SHIP": {atlas: false, source: "The terminal re-delivers the ammonia of feed:FEED; counting it beside ammonia-1 in a production mix or as a default producer would count that ammonia twice."}
+  # An output never links to the ammonium hydroxide supply (ADR 0042).
+  "product:AQ": {use: material-recovery, source: "the 25 wt% aqueous ammonia of the inert wash, sold or used as such (the first route its dataset states): cut-off at the point of recovery, no credit (ADR 0054, ADR 0056). No user is named yet; if it went to wastewater treatment instead, its ammonia load would count (D-015)"}

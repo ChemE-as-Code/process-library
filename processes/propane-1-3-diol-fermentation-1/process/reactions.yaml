@@ -1,0 +1,47 @@
+# Reactions of propane-1-3-diol-fermentation-1 (DESIGN.md D-003, D-004, D-005).
+# Schema cheme/reactions/v1. Conversion models, not kinetics. PDOF and BIOF are written per kmol
+# of glucose, GLYF per 7 kmol (the only whole-number form that balances); their extents follow
+# from the fermenter's selectivity (kmol of the named product per kmol of glucose converted,
+# D-003), so the form each equation is written in does not change the result. Heats of reaction are not given: there is no formation
+# enthalpy for the cell-mass lump, so the fermenter's heat is estimated from the oxygen uptake
+# instead (D-010, scripts/balance.py).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: PDOF
+    title: "1,3-Propanediol formation from glucose (net, redox neutral)"
+    equation: C6H12O6 -> 1.5 C3H8O2 + 1.5 CO2
+    stoichiometry: {GLC: -1, PDO: 1.5, CO2: 1.5}
+    phase: liquid
+    catalyst: "Engineered Escherichia coli K12 derivative (aerobic fed-batch, stirred tank)"
+    sources:
+      - "Ours: the redox-neutral overall equation, the only combination of glucose, the diol and
+         CO2 that closes C, H and O without oxygen. It sets the ceiling of the route at 1.5 kmol
+         diol per kmol glucose, 0.634 kg/kg (D-003); no source states an equation."
+      - "US 2004/0152174 A1 (Cervin, Soucaille, Valle; publ. 2004-08-05), fermenter examples: the
+         diol is made from D-glucose by a recombinant E. coli; the mass yield claimed is
+         'greater than 35 %, and preferably greater than 40 %' and its fermenter examples reach
+         about 130 to 141 g/L (D-003, D-004)."
+  - id: GLYF
+    title: Residual glycerol formation from glucose (net, redox neutral)
+    equation: 7 C6H12O6 + 6 H2O -> 12 C3H8O3 + 6 CO2
+    stoichiometry: {GLC: -7, H2O: -6, GLY: 12, CO2: 6}
+    phase: liquid
+    catalyst: "Engineered Escherichia coli K12 derivative"
+    sources:
+      - "Ours: the redox-neutral equation for glycerol from glucose (7 C6H12O6 + 6 H2O ->
+         12 C3H8O3 + 6 CO2). Glycerol is the pathway intermediate that is not
+         carried through to the diol (D-004)."
+      - "US 2004/0152174 A1, fermenter examples: glycerol is reported in the broth next to the
+         diol; the amount taken here is a design choice inside that range (D-004, ASSUMED)."
+  - id: BIOF
+    title: Cell-mass growth and maintenance on glucose and ammonia (net, aerobic)
+    equation: C6H12O6 + 0.346 NH3 + 4.1835 O2 -> 1.73 CH1.8O0.5N0.2 + 4.27 CO2 + 4.962 H2O
+    stoichiometry: {GLC: -1, NH3: -0.346, O2: -4.1835, BIO: 1.73, CO2: 4.27, H2O: 4.962}
+    phase: liquid
+    catalyst: "Engineered Escherichia coli K12 derivative"
+    sources:
+      - "Ours: 1.73 C-mol cell mass of formula CH1.8O0.5N0.2 per kmol glucose, 0.237 kg/kg, the
+         rest of the carbon to CO2 and the oxygen demand from the element balance. The yield is
+         ASSUMED and covers growth and maintenance respiration together, so that no separate
+         maintenance reaction is needed; it is set by the cell-mass concentration of D-005."

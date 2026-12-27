@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:708ba9ab9b4d13bbfc66677dd81e5a10e775e6343c9ea7593dedcb92568c88d9
-# cheme-derived-from: process/flowsheet.yaml sha256:609bd649f7584766274aa6a2a44fb5365693cf64447ff3d651d46f22b64bfc13
+# cheme-derived-from: process/simulation.yaml sha256:f9c2314453aa350e2a130e7475d2669f14cd4140616d448bbbc14d7e88e40b10
+# cheme-derived-from: process/flowsheet.yaml sha256:ff430df0536d11d15612805ff492582f675a601ee24d6695b32bc89ddfbd63d9
 # cheme-derived-from: process/materials.yaml sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27
 #
 # The header of process/simulation.yaml:
@@ -35,7 +35,7 @@ cases:
     description: 'Design case: chlorine 36.6 t/h, ethylene 1.005 mol per mol of chlorine, about 50 t/h of EDC (D-002, D-004)'
     default: true
 
-exclude: [M501, X501, R501, V501]
+exclude: [M501, X501, R501, V501, P101, P202, K201]
 
 specs:
   # ---- DCH (D-004, D-005, D-006)
@@ -57,11 +57,13 @@ specs:
     pressure_drop: {value: 10, unit: kPa, source: D-005}
   # ---- EDP (D-006, D-007)
   C201:
-    unit: shortcut_column
-    # light_key_in_bottoms (not carried): D-006: heavy-ends purge with about 37 mol% EDC; the value at which DWSIM's shortcut bottoms fractions close to 1 (the shortcut does not re-close its outlet; found by scanning)
-    # heavy_key_in_distillate (not carried): D-006: 1,1,2-trichloroethane in the product, 1500 ppm mol (merchant EDC is at least 99.5 wt%)
-    reflux_ratio: {value: 0.75, unit: "1"}  # D-006: about 1.07 x the Underwood minimum DWSIM finds (0.70); the key splits fix the mass balance
+    unit: distillation_column  # D-019: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 23  # ASSUMED, D-019: the seed of cheme process rigorous-spec (23)
+    feed_stage: 13  # ASSUMED, D-019: Kirkbride, rigorous-spec (13)
     condenser: total
+    reflux_ratio: {value: 0.75, unit: "1"}  # ASSUMED, D-019: the shortcut's reflux, kept
+    reboiler_spec:
+      flow: {value: 2.04794, unit: kmol/h, source: 'D-019: the bottoms of the shortcut run (2.04794 kmol/h)'}
     condenser_pressure: {value: 60, unit: "kPa{a}", source: 'D-006: vacuum so that LP steam heats the reboiler'}
     reboiler_pressure: {value: 75, unit: "kPa{a}", source: D-006}
   E201:

@@ -1,0 +1,411 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Sodium methoxide, 30 wt% in methanol, from caustic soda and methanol in a reaction column with
+# the water removed overhead and the methanol recycled through a rectifier (DESIGN.md D-001). Where
+# the values come from:
+# - the feeds, the reaction column's two outlets (S7 overhead, S8 bottoms) and the product S9
+#   are design values ASSUMED from scripts/balance.py (D-002 to D-006): a salt in water and in
+#   methanol, which the DWSIM route refuses, so the reaction column R-101 is a specified split on
+#   the product's composition and the overhead's water content of a sourced example (D-007);
+# - every stream and duty of the methanol loop and of the rectifier C-201 (S3 to S6, S10, Q1 to
+#   Q3, P1) is calculated by `cheme process simulate --fill` (DWSIM, NRTL, D-009);
+# - the product cooler's duty (Q4) comes from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Sodium methoxide, 30 wt% in methanol, from caustic soda and methanol (50 kt/a of solution)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+- {id: design, description: "Design case: 6.25 t/h of 30 wt% sodium methoxide solution (50 kt/a in 8000 h), water in the reaction column's overhead 3.93 wt%, reflux of C-201 1.3 (D-002, D-005, D-006)", default: true}
+- id: lci
+  description: "LCI case: the design case with the duties Q1, Q2, Q3 and Q5 of scripts/balance.py (tabulated methanol enthalpy data) in place of DWSIM's, which run about 5.5 % high on the heat of vaporization of methanol; the inventory is published from this case, the equipment is sized on the design case (D-009)"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+- {id: CAUS, title: "Caustic soda solution 50 wt% NaOH (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+- {id: MEOHF, title: "Methanol grade AA (methanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+- id: POWER
+  title: Electric power
+  category: utility
+  utility: {kind: electricity}
+  ports: [{id: p201, direction: out, kind: energy}]
+- id: LPS
+  title: LP steam 450 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+    pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+    supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+    min_approach: {value: 10, provenance: assumed, source: "D-008"}
+  ports: [{id: e101, direction: out, kind: energy}, {id: c201, direction: out, kind: energy}]
+products:
+- {id: NAOMEP, title: "Sodium methoxide 30 wt% in methanol to storage", category: product, ports: [{id: in, direction: in}]}
+- {id: WW, title: "Process water (1 wt% methanol) to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+    return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    min_approach: {value: 5, provenance: assumed, source: "D-008"}
+  ports:
+  - {id: c201, direction: in, kind: energy}
+  - {id: e201, direction: in, kind: energy}
+  - {id: e102, direction: in, kind: energy}
+
+blocks:
+- id: RXN
+  title: Reaction column with methanol vaporiser (caustic soda + methanol, water stripped overhead)
+  class: ReactingChemicals
+  ports:
+  - {id: caus, direction: in}
+  - {id: meohf, direction: in}
+  - {id: rec, direction: in}
+  - {id: ovh, direction: out}
+  - {id: prod, direction: out}
+  - {id: pw, direction: in, kind: energy}
+  - {id: stm, direction: in, kind: energy}
+  - {id: cw, direction: out, kind: energy}
+- id: SEP
+  title: Methanol / water rectifier (water out, methanol recycled)
+  class: Distilling
+  ports:
+  - {id: ovh, direction: in}
+  - {id: rec, direction: out}
+  - {id: ww, direction: out}
+  - {id: stm, direction: in, kind: energy}
+  - {id: cw, direction: out, kind: energy}
+  - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---- RXN (D-004, D-006, D-007)
+- id: M101
+  block: RXN
+  title: Methanol feed drum (fresh methanol and recycled distillate)
+  class: Mixing
+  links: [{target: equipment, ref: V-101}]
+  ports:
+  - {id: fresh, direction: in, delegates: meohf}
+  - {id: rec, direction: in, delegates: rec}
+  - {id: out, direction: out}
+- id: P201
+  block: RXN
+  title: Methanol feed pump
+  class: Pumping
+  links: [{target: equipment, ref: P-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out}
+  - {id: power, direction: in, kind: energy, delegates: pw}
+- id: E101
+  block: RXN
+  title: Methanol vaporiser (all of the methanol feed to vapour at the column bottom)
+  class: ExchangingThermalEnergy
+  links: [{target: equipment, ref: E-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out}
+  - {id: steam, direction: in, kind: energy, delegates: stm}
+  # The reaction column, one step: caustic soda fed near the top, methanol vapour up from the
+  # bottom, water stripped out with the methanol, 30 wt% methoxide solution from the bottom. A
+  # specified split on the product composition (scripts/balance.py), outside DWSIM (D-007).
+- id: R101
+  block: RXN
+  title: Reaction column (caustic soda + methanol, water stripped by methanol vapour, no reflux)
+  class: ReactingChemicals
+  reactions: [NAOME]
+  reactor: conversion
+  links: [{target: equipment, ref: R-101}]
+  ports:
+  - {id: caus, direction: in, delegates: caus}
+  - {id: meoh, direction: in}
+  - {id: ovh, direction: out, delegates: ovh}
+  - {id: bot, direction: out}
+- id: E102
+  block: RXN
+  title: Product cooler (solution to 40 C for storage)
+  class: Cooling
+  links: [{target: equipment, ref: E-102}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: prod}
+  - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---- SEP (D-005, D-009)
+- id: C201
+  block: SEP
+  title: Methanol / water rectifier
+  class: Distilling
+  links: [{target: equipment, ref: C-201}]
+  ports:
+  - {id: feed, direction: in, delegates: ovh}
+  - {id: top, direction: out}
+  - {id: bot, direction: out, delegates: ww}
+  - {id: reb, direction: in, kind: energy, delegates: stm}
+  - {id: cond, direction: out, kind: energy, delegates: cw}
+- id: E201
+  block: SEP
+  title: Distillate subcooler (condensate 5 K below its bubble point)
+  class: Cooling
+  links: [{target: equipment, ref: E-201}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: rec}
+  - {id: cw, direction: out, kind: energy, delegates: cw2}
+
+streams:
+- id: S1
+  title: Caustic soda solution 50 wt%
+  from: CAUS.out
+  to: R101.caus
+  template: caustic
+  state:
+    design:
+      pressure: {value: 250, provenance: assumed, source: "scripts/balance.py: delivered at the battery limit (D-003)"}
+      temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: heated to 75 C as in US 6,759,560 B2 Example 1 (D-003)"}
+      flow: {value: 2781.46, basis: mass, provenance: assumed, source: "scripts/balance.py: stoichiometry for 30 wt% sodium methoxide in 6250 kg/h of product plus 410 ppm residual NaOH (D-002, D-004)"}
+      composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: 50 wt% caustic soda (US 6,759,560 B2 Example 1; D-003)"}
+    lci:
+      pressure: {value: 250, provenance: assumed, source: "scripts/balance.py: delivered at the battery limit (D-003)"}
+      temperature: {value: 348.15, provenance: assumed, source: "scripts/balance.py: heated to 75 C as in US 6,759,560 B2 Example 1 (D-003)"}
+      flow: {value: 2781.46, basis: mass, provenance: assumed, source: "scripts/balance.py: stoichiometry for 30 wt% sodium methoxide in 6250 kg/h of product plus 410 ppm residual NaOH (D-002, D-004)"}
+      composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: 50 wt% caustic soda (US 6,759,560 B2 Example 1; D-003)"}
+- id: S2
+  title: Fresh methanol
+  from: MEOHF.out
+  to: M101.fresh
+  template: methanol
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: atmospheric storage (D-003)"}
+      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+      flow: {value: 5504.61, basis: mass, provenance: assumed, source: "scripts/balance.py: the methanol of the product, the methanol consumed and the 1 wt% of the waste water (D-004)"}
+      composition: {basis: mass_fraction, values: {MEOH: 0.99998, H2O: 2.0e-05}, provenance: assumed, source: "scripts/balance.py: 20 ppm water (US 6,759,560 B2 Example 1; D-003)"}
+    lci:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: atmospheric storage (D-003)"}
+      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: ambient (D-003)"}
+      flow: {value: 5504.61, basis: mass, provenance: assumed, source: "scripts/balance.py: the methanol of the product, the methanol consumed and the 1 wt% of the waste water (D-004)"}
+      composition: {basis: mass_fraction, values: {MEOH: 0.99998, H2O: 2.0e-05}, provenance: assumed, source: "scripts/balance.py: 20 ppm water (US 6,759,560 B2 Example 1; D-003)"}
+- id: S3
+  title: C-201 distillate (dry methanol at its bubble point)
+  from: C201.top
+  to: E201.in
+  template: methanol
+  state:
+    design:
+      temperature: {value: 337.755, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 101.325, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 49292.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999955, H2O: 4.46695e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 337.755, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 101.325, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 49292.3, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999955, H2O: 4.46695e-05}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: S11
+  title: Recycled methanol (subcooled distillate)
+  from: E201.out
+  to: M101.rec
+  template: methanol
+  state:
+    design:
+      temperature: {value: 332.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 101.325, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 49292.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999955, H2O: 4.46695e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 332.7, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 101.325, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 49292.3, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999955, H2O: 4.46695e-05}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: Q5
+  title: E-201 heat to cooling water
+  kind: energy
+  from: E201.cw
+  to: CW.e201
+  state:
+    design:
+      duty: {value: 279.745, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      duty:
+        value: 189.45
+        provenance: assumed
+        source: "scripts/balance.py: E-201 subcooler, thermo's tabulated methanol enthalpy data (D-009)"
+- id: S4
+  title: Methanol feed
+  from: M101.out
+  to: P201.in
+  template: methanol
+  state:
+    design:
+      temperature: {value: 329.224, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 101.325, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 54796.9, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 329.224, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 101.325, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 54796.9, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: S5
+  title: Methanol feed, pumped
+  from: P201.out
+  to: E101.in
+  template: methanol
+  state:
+    design:
+      temperature: {value: 329.239, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 145.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 54796.9, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 329.239, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 145.0, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 54796.9, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: P1
+  title: P-101 power
+  kind: energy
+  from: POWER.p201
+  to: P201.power
+  state:
+    design:
+      duty: {value: 1.40635, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      duty: {value: 1.40635, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: S6
+  title: Methanol vapour to the column bottom
+  from: E101.out
+  to: R101.meoh
+  template: methanol
+  state:
+    design:
+      temperature: {value: 345.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 130.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 54796.9, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 345.1, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 130.0, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 54796.9, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.999956, H2O: 4.37556e-05}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: Q1
+  title: E-101 steam
+  kind: energy
+  from: LPS.e101
+  to: E101.steam
+  state:
+    design:
+      duty: {value: 18465.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      duty:
+        value: 17208.368
+        provenance: assumed
+        source: "scripts/balance.py: E-101 vaporiser, all of the methanol feed vaporised, thermo's tabulated methanol enthalpy data (D-009)"
+- id: S7
+  title: Reaction column overhead (methanol with 3.93 wt% water)
+  from: R101.ovh
+  to: C201.feed
+  template: wetmeoh
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: ambient at the top, as the sourced examples (D-006)"}
+      temperature: {value: 340.117, provenance: assumed, source: "scripts/balance.py: dew point of the overhead at 101.325 kPa(a), ChemSep NRTL (D-006); the patent example's 75 C is inconsistent with 3.93 wt% water at 101.325 kPa(a); it fits about 138 kPa(a), so the top pressure may be the wrong number (D-006, I-09)"}
+      flow: {value: 51327.91, basis: mass, provenance: assumed, source: "scripts/balance.py: the water of the caustic, of the reaction and of the fresh methanol at 3.93 wt% (US 6,759,560 B2 Example 1; D-005)"}
+      composition: {basis: mass_fraction, values: {MEOH: 0.9607, H2O: 0.0393}, provenance: assumed, source: "scripts/balance.py: 3.93 wt% water (US 6,759,560 B2 Example 1; D-005)"}
+    lci:
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: ambient at the top, as the sourced examples (D-006)"}
+      temperature: {value: 340.117, provenance: assumed, source: "scripts/balance.py: dew point of the overhead at 101.325 kPa(a), ChemSep NRTL (D-006); the patent example's 75 C is inconsistent with 3.93 wt% water at 101.325 kPa(a); it fits about 138 kPa(a), so the top pressure may be the wrong number (D-006, I-09)"}
+      flow: {value: 51327.91, basis: mass, provenance: assumed, source: "scripts/balance.py: the water of the caustic, of the reaction and of the fresh methanol at 3.93 wt% (US 6,759,560 B2 Example 1; D-005)"}
+      composition: {basis: mass_fraction, values: {MEOH: 0.9607, H2O: 0.0393}, provenance: assumed, source: "scripts/balance.py: 3.93 wt% water (US 6,759,560 B2 Example 1; D-005)"}
+- id: S8
+  title: Reaction column bottoms (sodium methoxide 30 wt%)
+  from: R101.bot
+  to: E102.in
+  template: solution
+  state:
+    design:
+      pressure: {value: 125, provenance: assumed, source: "scripts/balance.py: 25 stages at about 1 kPa each over the top (D-006)"}
+      temperature: {value: 344.15, provenance: assumed, source: "scripts/balance.py: bottom 71 C (US 6,759,560 B2 Example 3; D-006)"}
+      flow: {value: 6250.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 50 kt/a of solution in 8000 h (D-002)"}
+      composition: {basis: mass_fraction, values: {NAOME: 0.3, NAOH: 0.00041, H2O: 6.0e-05, MEOH: 0.69953}, provenance: assumed, source: "scripts/balance.py: 30 wt% sodium methoxide with 410 ppm NaOH and 60 ppm water (US 6,759,560 B2 Example 1; D-002)"}
+    lci:
+      pressure: {value: 125, provenance: assumed, source: "scripts/balance.py: 25 stages at about 1 kPa each over the top (D-006)"}
+      temperature: {value: 344.15, provenance: assumed, source: "scripts/balance.py: bottom 71 C (US 6,759,560 B2 Example 3; D-006)"}
+      flow: {value: 6250.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 50 kt/a of solution in 8000 h (D-002)"}
+      composition: {basis: mass_fraction, values: {NAOME: 0.3, NAOH: 0.00041, H2O: 6.0e-05, MEOH: 0.69953}, provenance: assumed, source: "scripts/balance.py: 30 wt% sodium methoxide with 410 ppm NaOH and 60 ppm water (US 6,759,560 B2 Example 1; D-002)"}
+- id: S9
+  title: Sodium methoxide solution 30 wt% to storage
+  from: E102.out
+  to: NAOMEP.in
+  template: solution
+  state:
+    design:
+      pressure: {value: 120, provenance: assumed, source: "scripts/balance.py: after the cooler (D-006)"}
+      temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: storage temperature (D-006)"}
+      flow: {value: 6250.0, basis: mass, provenance: assumed, source: "scripts/balance.py: as S8 (D-002)"}
+      composition: {basis: mass_fraction, values: {NAOME: 0.3, NAOH: 0.00041, H2O: 6.0e-05, MEOH: 0.69953}, provenance: assumed, source: "scripts/balance.py: as S8 (D-002)"}
+    lci:
+      pressure: {value: 120, provenance: assumed, source: "scripts/balance.py: after the cooler (D-006)"}
+      temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: storage temperature (D-006)"}
+      flow: {value: 6250.0, basis: mass, provenance: assumed, source: "scripts/balance.py: as S8 (D-002)"}
+      composition: {basis: mass_fraction, values: {NAOME: 0.3, NAOH: 0.00041, H2O: 6.0e-05, MEOH: 0.69953}, provenance: assumed, source: "scripts/balance.py: as S8 (D-002)"}
+- id: Q4
+  title: E-102 heat to cooling water
+  kind: energy
+  from: E102.cw
+  to: CW.e102
+  state:
+    design:
+      duty: {value: 145.203, provenance: assumed, source: "scripts/balance.py: sensible heat of the solution, methanol's heat capacity per kg (D-008)"}
+    lci:
+      duty: {value: 145.203, provenance: assumed, source: "scripts/balance.py: sensible heat of the solution, methanol's heat capacity per kg (D-008)"}
+- id: S10
+  title: Process water (C-201 bottoms)
+  from: C201.bot
+  to: WW.in
+  template: wetmeoh
+  state:
+    design:
+      temperature: {value: 376.897, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      flow: {value: 2036.11, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+      composition: {basis: mole_fraction, values: {MEOH: 0.00576425, H2O: 0.994236}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      temperature: {value: 376.897, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      pressure: {value: 120.0, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      flow: {value: 2036.11, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+      composition: {basis: mole_fraction, values: {MEOH: 0.00576425, H2O: 0.994236}, provenance: assumed, source: 'the design case''s DWSIM value, unchanged: this case differs from it only in the duties Q1, Q2, Q3 and Q5 (D-009)'}
+- id: Q2
+  title: C-201 reboiler steam
+  kind: energy
+  from: LPS.c201
+  to: C201.reb
+  state:
+    design:
+      duty: {value: 19973.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      duty:
+        value: 18317.927
+        provenance: assumed
+        source: "scripts/balance.py: C-201 reboiler, thermo's tabulated methanol enthalpy data (D-009)"
+- id: Q3
+  title: C-201 condenser to cooling water
+  kind: energy
+  from: C201.cond
+  to: CW.c201
+  state:
+    design:
+      duty: {value: 36836.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: cb0fa5b4940eb2c9, origin: simulated}
+    lci:
+      duty:
+        value: 34676.255
+        provenance: assumed
+        source: "scripts/balance.py: C-201 condenser, thermo's tabulated methanol enthalpy data (D-009)"

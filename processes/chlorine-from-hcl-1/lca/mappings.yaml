@@ -1,0 +1,29 @@
+# chlorine-from-hcl-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written by cheme assess lca from the flowsheet; DESIGN.md D-012, D-013).
+#
+# The HCl feed links tdi-1, the producer whose by-product the plant is sized on, with the burden
+# tdi-1 allocates to it. It never links a hydrochloric acid entry: the reactor needs the dry gas.
+# Linked through their registry slugs without an entry here: the process water, the electricity
+# and the heat to cooling water. The ruthenium of the catalyst has no entry in the shared
+# vocabulary and stays a stated gap (D-013).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HCLF": {dataset: {path: processes/tdi-1/lca/dataset.yaml, product: "product:HCLG"}, source: "the Atlas producer tdi-1, anhydrous HCl gas by-product at 150 kPa(a) and 258 K with 14 ppm of o-dichlorobenzene, the state the guard bed and the compressor take (D-002, D-003); tdi-1 allocates by mass. The gas is a co-product of its producer, not a waste (D-012)"}
+  "feed:GOXF": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, gaseous oxygen 99.7 mol% at 31 bar(a), the grade the balance takes (D-002)"}
+  "feed:CAUS": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, kg of solution for kg of solution as both count it (D-009)"}
+  "feed:SAF": {use: sulfuric-acid, source: "sulfuric acid 98 wt% for the chlorine drying, as chlor-alkali-1 links its own (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 300 kPa(a) counted as heat delivered (kWh), D-010"}
+  "product:CHW": {use: chilled-water, source: "heat taken into chilled water at 6 C (D-005, D-008)"}
+  "product:BRINE": {use: chilled-water, source: "heat taken into the refrigerated brine of the second chlorine condenser: chilled-water picks the brine level that serves the exchange's carrier (ADR 0049), as ethylene-dichloride-1 (D-008)"}
+  "product:EFW": {use: wastewater, source: "water of reaction with 0.1 wt% HCl to the site's wastewater treatment, counted by mass (1 m3 = 1000 kg); its neutralisation is not counted (D-006)"}
+  "product:EFS": {use: wastewater, source: "scrubber bleed (NaCl, NaOCl, NaOH in water) to the site's wastewater treatment, counted by mass; the reduction of the hypochlorite is not counted (D-009)"}
+  "product:SPENT": {use: spent-sulfuric-acid, source: "78 wt% sulfuric acid of the chlorine drying to reconcentration or re-use: cut-off, no credit, as chlor-alkali-1 (D-007)"}
+  "product:GBW": {use: incineration-c45, source: "o-dichlorobenzene on the spent guard-bed carbon to hazardous-waste incineration: 49 wt% fossil carbon (C6H4Cl2), nearest level c45 (ADR 0054); the carbon is disposal:consumable.guard-bed-carbon (D-003)"}
+  "consumable:catalyst-support-tin": {use: tin, source: "tin of the SnO2 support counted as the metal (D-013); no credit for the recovery"}
+  "consumable:catalyst-support-alumina": {use: alumina-support, source: "alumina of the catalyst support, counted by its Al2O3 (D-013)"}
+  "consumable:guard-bed-carbon": {use: activated-carbon, source: "granular activated carbon of the guard bed (D-003)"}
+  "disposal:consumable.catalyst-ruthenium": {use: material-recovery, source: "spent catalyst to a precious-metal refiner: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.catalyst-support-tin": {use: material-recovery, source: "with the spent catalyst to the refiner: cut-off, no credit (ADR 0054)"}
+  "disposal:consumable.catalyst-support-alumina": {use: material-recovery, source: "with the spent catalyst to the refiner: cut-off, no credit (ADR 0054)"}
+  "disposal:consumable.guard-bed-carbon": {use: incineration-c90, source: "spent coal-based carbon to hazardous-waste incineration; ASSUMED 90 wt% fossil carbon dry, its o-dichlorobenzene counted at product:GBW; level c90 (ADR 0054)"}

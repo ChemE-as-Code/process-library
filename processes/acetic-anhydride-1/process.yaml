@@ -41,7 +41,14 @@ validation:
     covers acetic acid, ketene, anhydride and water); the script closes it on its own
     property data. Preliminary gate-to-gate LCI with every background unmapped (11 gaps). Not
     reviewed. Main products and feeds are listed under chemistry with their chemicals registry
-    entries (issue #251).
+    entries (issue #251). process/simulation.yaml is a DWSIM (Peng-Robinson) model of 3 of 16
+    steps (M103, H101, C201) and 5.63 of 15.52 MW (36 %) of the energy-stream duties; it fills no
+    value, has no run record, and is the primary simulation slot, not an ADR 0110 cross-check
+    (DESIGN.md D-015). Checks against open data (scripts/check_open_data.py, D-015): the acid
+    column C-201's reflux 3 is below its Underwood minimum (3.5-6.5) on every basis, so its duties
+    Q8 and Q9 and the 98 wt % acid recycle are not supported; ketene's heat of formation (six
+    sources) moves the coil duty by up to 11 % and the absorber duty by up to 32 %; the coil
+    duty itself is phase-consistent.
 chemistry:
   inputs:
     - {chemical: acetic-acid, role: feedstock, note: "feed:AA: glacial acetic acid, the main feed, 1.246 kg/kg product (e.g. from acetic-acid-1, D-003)"}

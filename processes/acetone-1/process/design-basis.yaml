@@ -27,7 +27,7 @@ products:
     purity: "acetone 99.7 wt%, water 0.3 wt% (ASSUMED design target, D-009); aldehydes, mesityl oxide not modelled"
     delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}    # ASSUMED
   - name: Phenol
-    purity: "phenol 100 wt% in the model (ASSUMED, D-009); trace impurities (2-methylbenzofuran, mesityl oxide, AMS) not modelled"
+    purity: "no sourced specification (D-018). The simulated product (99.99 mol% phenol, AMS 100 ppm mole) is an artefact of ASSUMED trace splits, not a specification; commercial phenol is sold against about 99.9 to 99.99 wt% with measurable impurities; 2-methylbenzofuran and mesityl oxide not modelled"
     delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 333.15, unit: K, provenance: assumed}}    # ASSUMED, above the phenol melting point
   - name: Tar (heavy ends) with acetophenone, to a furnace or boiler as fuel (BREF LVOC 8.3.6)
   - name: Aqueous effluent (neutralisation brine, acetone column bottoms) to the site waste water treatment
@@ -49,3 +49,8 @@ assumptions:
   - "ASSUMED AMS fully hydrogenated back to cumene; hydrogen vent 1 Nm3/t phenol (BREF 0.8-1.2) (D-008)."
   - "Utilities from BREF LVOC Table 8.5 (one plant data set), not calculated for this design (D-011)."
   - "Accuracy: concept estimate; no property method qualified for the polar mixture."
+  - "Open critical-unit differences between the simulation and the earlier hand balance (DESIGN.md D-017/D-018, ADR 0113); size the equipment against the more demanding value until they are settled. The flowsheet keeps the calculated values for C-401 and C-403 and the hand values for C-402 and C-404."
+  - "C-404 phenol column (property data, open): DWSIM shortcut with Peng-Robinson and an estimated acetophenone gives a reboiler of 41 MW (minimum reflux 7.8, 127 stages) against 6.2 MW in the hand allocation (BREF Table 8.5 share); size against 41 MW and the stage count, not the 6.2 MW kept in the flowsheet."
+  - "C-402 acetone finishing column (property data, open): no usable DWSIM value (Peng-Robinson gives negative minimum reflux for acetone/water/methanol); the hand 6.0 MW reboiler and condenser are unverified; rate with a rigorous model on fitted binary parameters before sizing."
+  - "C-401 crude acetone column (model choice, open): reboiler 8.5 MW from the shortcut (reflux 0.5 ASSUMED) against 8.0 MW in the hand allocation (+6 %); size against 8.5 MW. C-403 cumene/AMS column: reboiler 4.9 MW at 59 stages (1.3 x minimum reflux 4.81) against 5.0 MW hand; size against 5.0 MW."
+  - "E-405 phenol product condenser and cooler: 4.72 MW (3.66 condensing, 1.06 sensible, DWSIM Peng-Robinson); the sensible part rests on a mean liquid heat capacity of 1.84 kJ/kg K from the package, literature values quoted at 2.2 to 2.4 would give 1.3 to 1.4 MW sensible, 0.2 to 0.3 MW more (not settled; D-018): size against 5.0 MW."

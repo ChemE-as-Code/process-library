@@ -16,6 +16,9 @@
 # utility-flare (Tier 2): both KPIs come from US EPA AP-42 section 13.5 (02/18), which the dataset
 # also uses for its destruction efficiency and its NOx factor (processes/utility-flare/DESIGN.md
 # D-005): a plausibility check of the dataset's arithmetic, not an independent validation.
+#
+# chlorinated-residue-incineration-1 (Tier 2): the PCDD/F KPI is the UNEP toolkit factor the
+# dataset itself applies (a check of its arithmetic); the acid yield has no open reference.
 schema: cheme-as-code/benchmarks/v1
 family: waste-treatment
 
@@ -107,6 +110,36 @@ kpis:
         source:
           <<: *ap42flare
           locator: "Table 13.5-1"
+  cri-pcdd-f-to-air:
+    title: PCDD/F (TEQ) to air per t of chlorinated residue incinerated
+    unit: g/t
+    references:
+      - id: unep-toolkit-hwi-class-4
+        range: [7.5e-07, 7.5e-07]
+        basis: unallocated
+        note: >-
+          The toolkit's emission factor to air for hazardous waste incineration, class 4 (high
+          technology, plants meeting 0.1 ng TEQ/Nm3): 0.75 ug TEQ per t of waste, here in g/t. One
+          value, not widened. The dataset applies this same factor (processes/chlorinated-residue-
+          incineration-1 DESIGN.md D-011), so this is a check of its arithmetic, not an independent
+          validation; the cross-check against the LVOC BREF median concentration is in D-011.
+        conditions: {technology: "hazardous waste incinerators with high-technology air pollution control (class 4)", region: GLO}
+        source:
+          citation: "UNEP (2013) Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs under Article 5 of the Stockholm Convention. Secretariat of the Stockholm Convention, Geneva"
+          url: http://toolkit.pops.int/Publish/Main/II_01_Waste.html
+          locator: "Part II, section 1 (waste incineration), Table II.1.4 (hazardous waste incineration), class 4, air"
+          kind: other
+          accessed: "2026-12-17"
+  cri-acid-per-residue:
+    title: Hydrochloric acid (30 wt%) recovered per t of chlorinated residue incinerated
+    unit: t/t
+    no_open_reference: >-
+      No open source with a yield of acid per t of incinerated EDC/VCM residue found (2026-12-17).
+      Read: LVOC BREF 2017, sections 11.2.2.6 and 11.4.3.5 (acid strength 25 to 35 %, no yield per
+      t); the Port of Rotterdam dataset (Tan et al. 2024, node CL8), whose acid output includes a
+      dilute-acid import and an external tar feed and is the dataset's own basis, so not a check.
+      The dataset's value follows from the residues' chlorine content and its ASSUMED 30 wt%
+      strength and 99.9 % absorption (D-006).
 
 datasets:
   - process: waste-incineration-1
@@ -145,3 +178,16 @@ datasets:
         per: product:flare-gas
         reference: ap42-13-5-nox
         out_of_range_reason: "D-005 in processes/utility-flare/DESIGN.md: the dataset applies this same AP-42 factor; its 0.0292346 kg/GJ differs from the single value only in the rounding of the lb and Btu conversion (about 0.0003 %)"
+  - process: chlorinated-residue-incineration-1
+    dataset: incineration-of-chlorinated-edc-vcm-residues-with-hydrochloric-acid-recovery-3.2-t-h-of-residues
+    conditions: {technology: "liquid/vent-gas incinerator at 1473 K, waste-heat boiler, quench, HCl absorber to 30 wt% acid, caustic scrubber", basis: "Tier 2 concept flowsheet, 3.2 t/h of EDC/VCM light and heavy ends (node CL8 of the Port of Rotterdam dataset)"}
+    kpis:
+      cri-pcdd-f-to-air:
+        expression: emission:PCDD-F / (feed:HE + feed:LE)
+        reference: unep-toolkit-hwi-class-4
+        out_of_range_reason: >-
+          Same factor as the reference (D-011): the dataset stores the emission rounded to six
+          significant figures (2.41809e-9 kg/h for 3224.125 kg/h of residue), which puts the KPI
+          about 3e-6 (relative) below the single reference value. Not a deviation of the design.
+      cri-acid-per-residue:
+        expression: product:HCLAQ / (feed:HE + feed:LE)

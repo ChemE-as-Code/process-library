@@ -1,0 +1,32 @@
+# Components and templates of chloronitrobenzenes-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 conventional atomic weights applied to the
+# formula), normal_boiling_point in K (the chemicals 1.5.2 package's values, DESIGN.md SRC-6).
+#
+# - 1-chloro-2,4-dinitrobenzene stands for all dinitrochlorobenzenes;
+# - 4-chloro-2,6-dinitrophenol stands for the nitrophenols of the oxidation side reaction, nitric
+#   oxide for its nitrous gases (ASSUMED, D-004). The phenol leaves in the alkaline wash as its
+#   sodium salt; the neutralisation is not written as a reaction (same mass, D-006).
+# No ideal-gas data: no step asks core for a duty (scripts/balance.py, D-009).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: CB, name: Chlorobenzene, formula: C6H5Cl, cas: 108-90-7, molar_mass: 112.556, normal_boiling_point: 405.21}
+  - {id: PCN, name: 4-Chloronitrobenzene, formula: C6H4ClNO2, cas: 100-00-5, molar_mass: 157.553, normal_boiling_point: 511.15}
+  - {id: OCN, name: 2-Chloronitrobenzene, formula: C6H4ClNO2, cas: 88-73-3, molar_mass: 157.553, normal_boiling_point: 519.35}
+  - {id: MCN, name: 3-Chloronitrobenzene, formula: C6H4ClNO2, cas: 121-73-3, molar_mass: 157.553, normal_boiling_point: 509.65}
+  - {id: DNCB, name: "1-Chloro-2,4-dinitrobenzene (for the dinitrochlorobenzenes)", formula: C6H3ClN2O4, cas: 97-00-7, molar_mass: 202.55, normal_boiling_point: 588.15}
+  - {id: CDNP, name: "4-Chloro-2,6-dinitrophenol (for the nitrophenols)", formula: C6H3ClN2O5, cas: 88-87-9, molar_mass: 218.549}
+  - {id: HNO3, name: Nitric acid, formula: HNO3, cas: 7697-37-2, molar_mass: 63.012, normal_boiling_point: 356.15}
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, cas: 7664-93-9, molar_mass: 98.072}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: NOX, name: Nitric oxide (for the nitrous gases), formula: "NO", cas: 10102-43-9, molar_mass: 30.006, normal_boiling_point: 121.41}
+  - {id: NAOH, name: Sodium hydroxide, formula: NaOH, cas: 1310-73-2, molar_mass: 39.997}
+templates:
+  - id: process
+    title: Acids, aromatics and water (each stream holds the components it carries; the rest at zero)
+    components: [CB, PCN, OCN, MCN, DNCB, CDNP, HNO3, H2SO4, H2O, NOX, NAOH]
+# placeholder: no benchmarked package of core covers the sulfuric acid, nitric acid and water
+# electrolyte with the aromatics (DESIGN.md L-2)
+property_method:
+  adapter: thermo
+  status: placeholder

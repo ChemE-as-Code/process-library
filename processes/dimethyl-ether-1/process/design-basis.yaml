@@ -1,0 +1,43 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Dimethyl ether by dehydration of methanol, library issue ChemE-as-Code/process-library#951. Values
+# marked ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Built from open sources only (patents, a licensor brochure, a public
+# permit, a producer's technical bulletin, the TU Delft Port of Rotterdam dataset (CC BY 4.0, see
+# NOTICE.md), PubChem, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Dimethyl ether, aerosol grade, liquid under pressure, to storage
+  product: {value: 50000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): the 50 kt/a of the Rotterdam-Europoort permit (DCMR 2022); the TU Delft Rotterdam model's node M4 makes 64.5 kt/a
+  product_kg_per_h: 6250              # = 50 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Methanol
+    composition: "Grade AA methanol as methanol-1 delivers it: 99.95 wt% methanol, 0.05 wt% water (D-003); the ethanol and other traces of a real methanol are not modelled"
+    origin: "methanol-1 of this library (D-003); at Rotterdam the node M1 of the TU Delft model feeds M4 by pipeline"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+    rate: "about 1.39 kg per kg of DME, set by the stoichiometry and the traces lost (process/flowsheet.yaml S1)"
+products:
+  - name: Dimethyl ether
+    purity: "at least 99.99 wt% DME (Nouryon technical bulletin 2025: 99.99 % minimum); methanol at most 10 ppm(wt), ASSUMED as the design specification (EP 0 270 852 B1 reports its odourless, aerosol-suitable product at below 10 ppm methanol, basis not stated; it sets no limit)"
+    delivery: {pressure: {value: 880, unit: "kPa{a}", provenance: assumed}, temperature: {value: 312, unit: K, provenance: assumed}, battery_limit: "pressurised storage spheres or bullets (outside the boundary); DME's vapour pressure is 4.1 bar(g) at 20 C (Nouryon bulletin)"}
+  - name: Process water
+    use: "C-202 bottoms, the reaction water with about 450 ppm(wt) methanol, to biological wastewater treatment outside the boundary (D-006)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 305.15, unit: K, provenance: assumed}, note: "ASSUMED (D-007): a 7 K rise, so that the DME condenser at 312 K keeps a 7 K approach"}
+  - {name: MP steam, pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 457.2, unit: K, provenance: assumed}, use: "methanol vaporiser E-101 and the reboiler of the DME column C-201", note: "ASSUMED level (D-007); the Rotterdam permit names steam bought from a neighbour"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "reboiler of the methanol column C-202", note: ASSUMED level (D-007)}
+  - {name: Electric power, use: reactor feed pump, note: ASSUMED electric drive (D-007)}
+site:
+  location: "ASSUMED generic site, with the Rotterdam-Europoort plant (Nouryon) as the reference case of issue #951"
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: gas-phase dehydration of methanol over gamma-alumina in an adiabatic fixed bed, DME column and methanol column with the methanol recycled (D-001); direct synthesis from synthesis gas is a variant, not modelled."
+  - "Per-pass conversion of methanol 80 % (D-004), the upper end of the Toyo brochure's 75 to 80 %, checked below the equilibrium at the adiabatic outlet temperature (scripts/equilibrium.py)."
+  - "No side reactions and no light ends (D-004): the patents name methane, ethane and methyl formate (US 4,560,807 A) and CO2, light hydrocarbons and methyl formate (EP 0 270 852 B1) as traces, with no open selectivity; CO and hydrogen from methanol decomposition are our own expectation (ASSUMED). There is therefore no off-gas or purge stream."
+  - "Reactor section at 10 bar(a) and the DME column at 8.8 to 9 bar(a) (D-005, D-006), so that DME condenses against cooling water."
+  - "Column stages, the C-202 reflux ratio and the end specifications are ASSUMED; the C-201 reflux ratio 2.0 is US 4,560,807 A's (D-006)."
+  - "Heat recovery limited to the feed superheater E-102 against the reactor effluent (D-005); the further integration a real plant has (D-010) is an open item."
+  - "Property package NRTL with an ideal vapour (D-008)."

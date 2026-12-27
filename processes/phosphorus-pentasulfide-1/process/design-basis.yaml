@@ -1,0 +1,62 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Phosphorus pentasulfide, library issue ChemE-as-Code/process-library#1457. Values marked ASSUMED
+# are engineering choices of this concept study, not client or licensor data; every decision is in
+# DESIGN.md. Built from open sources only (patents, a US EPA background document, a US Bureau of
+# Mines bulletin, the NIST-JANAF tables, an open paper).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Phosphorus pentasulfide (P4S10) powder, distilled, packed under nitrogen
+  product: {value: 18000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): about the 20,000 short t/a of two US plants in 1998 (US EPA 2000, table 1.2)
+  product_kg_per_h: 2250              # = 18 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: White phosphorus
+    composition: "P4, counted as pure; organic impurities, arsenic and water are not modelled (D-003, ASSUMED)"
+    origin: "merchant white phosphorus, molten, stored under water (outside the boundary)"
+    conditions: {pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, temperature: {value: 333.15, unit: K, provenance: given}}
+    flow: "0.2798 kg per kg of product: stoichiometry on the product and its losses (scripts/balance.py)"
+  - name: Sulfur
+    composition: "S8, counted as pure (D-003, ASSUMED)"
+    origin: "sulfur-recovery-1 of this library, liquid (D-010)"
+    conditions: {pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, temperature: {value: 413.15, unit: K, provenance: given}}
+    flow: "0.7241 kg per kg of product, 10 S per P4"
+  - name: Caustic soda
+    composition: "50 wt% NaOH in water (chlor-alkali-1's product)"
+    origin: "chlor-alkali-1 of this library (D-007)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "3.3 g per kg of product, 20 % over the need of the vent scrubber (D-007)"
+  - name: Process water
+    composition: "Site process water, to the vent scrubber only"
+    origin: "site utility"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.091 kg per kg of product (D-007)"
+products:
+  - name: Phosphorus pentasulfide
+    purity: "P4S10, 27.9 wt% P by formula; the distilled product of US 5,198,202 A has 27.8-28.5 wt% P. Impurities are not modelled"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 323.15, unit: K, provenance: assumed}, battery_limit: "closed tote bins under nitrogen, filled (the bins themselves outside the boundary)"}
+  - name: Reactor residue
+    use: "0.5 kg/h as a year average, removed at shutdowns, to hazardous-waste incineration (D-005)"
+  - name: Off-spec product and dust
+    use: "6.5 kg/h to hazardous-waste incineration (D-005)"
+  - name: Scrubber effluent
+    use: "209 kg/h of alkaline water with phosphate and sulfide to wastewater treatment; never to be mixed with acid, which frees hydrogen sulfide (D-007)"
+  - name: Scrubbed vent
+    use: "nitrogen and water vapour with about 15 g/h of hydrogen sulfide to atmosphere (D-007)"
+utilities:
+  - {name: Nitrogen, use: "reactor sweep, inert gas loop make-up", note: "0.060 kg per kg of product, ASSUMED (D-007)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); never on the other side of a wall from the vapour or the condensing product"}
+  - {name: Electric power, use: "reactor heating, fans, mill, drives, pumps", note: ASSUMED electric drives (D-008)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: continuous reaction in a boiling product heel, the product distilled by the reaction heat (D-001); the reaction of purified feeds below the boiling point without distillation is the rejected option."
+  - "Feeds pure and in the ratio of P4S10; no other phosphorus sulfide in the product (D-003)."
+  - "Reactor at 520 C and atmospheric pressure, condensate at 335 C, as the example of US 5,198,202 A (D-004)."
+  - "Residue, off-spec product and scrubber effluent from the US EPA's 1998 figures, on a production ASSUMED from the sector's utilisation (D-005)."
+  - "The reactor's electric heating covers its wall losses (D-006)."
+  - "The condenser heat goes to cooling water through the nitrogen loop; no steam is raised or credited (D-006, open item I-03)."
+  - "Phosphorus and sulfur storage and melting, the tote bins and their washing are outside the boundary (D-010)."

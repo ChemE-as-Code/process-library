@@ -1,0 +1,91 @@
+# Process Atlas manifest of chlorine-dioxide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: chlorine-dioxide-1
+title: Chlorine dioxide water from sodium chlorate and methanol in a vacuum generator (10 t/d ClO2, concept)
+summary: >-
+  Chlorine dioxide water (10 g/kg) for pulp bleaching from sodium chlorate, methanol and sulfuric
+  acid: a vacuum generator that reacts, evaporates and crystallises in one vessel, a salt cake
+  filter, and absorption in chilled water. Sized for the bleach plant of kraft-pulp-1.
+  Consumptions from the EU BREF, conditions and by-products from patents. Concept.
+description: |
+  Sodium chlorate crystal is dissolved to 42 wt% and fed with diluted methanol and sulfuric acid
+  into the circulating liquor of a titanium generator, which boils at 74 C and 18 kPa(a) with
+  about 9 N acid. The methanol reduces the chlorate to chlorine dioxide and is itself oxidised to
+  formic acid and carbon dioxide; about a quarter passes through unreacted. Sodium sesquisulfate,
+  Na3H(SO4)2, crystallises in the same vessel, is filtered and washed, and goes to the pulp mill's
+  chemical recovery. The mother liquor returns to the generator.
+
+  The gas, chlorine dioxide diluted with steam and a little air, is cooled to 30 C and absorbed in
+  water at 5 C to a solution of 10 g/kg. Behind the gas cooler the partial pressure of the chlorine
+  dioxide is 8.5 kPa at the design point. It must stay above the 7.2 kPa in equilibrium with the
+  product and below a screening value of 10.1 kPa for explosive decomposition, which excessive
+  cooling, loss of air or loss of vacuum would pass. No measured limit for this gas mixture under
+  vacuum was found, so no safety margin is claimed.
+
+  Chlorate and methanol use are the figures of the pulp and paper BREF (2015). Acid, salt, chlorine
+  and unreacted methanol follow from the stoichiometry and agree with open plant and patent data;
+  the steam is about 20 % below the BREF's (DESIGN.md D-007). Not covered: the metathesis of the
+  salt, hydrogen peroxide and sulfur dioxide as reductants, chlorite-based units, and sodium
+  chlorite.
+families: [inorganic-chemicals]
+keywords: [chlorine dioxide, ClO2, sodium chlorate, methanol, sulfuric acid, sodium sesquisulfate, saltcake, vacuum generator, pulp bleaching, ECF bleaching, absorption, chilled water, kraft mill]
+facets:
+  feedstock_basis: [mineral, fossil, water]
+  product_classes: [chemicals]
+  unit_operations: [reaction, crystallization, filtration, absorption]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. Mass, component and element
+    balances close per block and step. No simulator was run (neither DWSIM nor Aspen Plus) and the
+    generator liquor has no electrolyte model (L-1). ASSUMED: liquor density, slurry and cake
+    figures, absorber and scrubber recoveries, heat loss and small drives. The vent's chlorine
+    dioxide and chlorine are indicative (L-3).
+chemistry:
+  inputs:
+    - {chemical: sodium-chlorate, role: feedstock, inventory_key: "feed:CHLF", note: "Crystal of 99.6 wt% NaClO3 (sodium-chlorate-1), 1.657 kg per kg ClO2; 1.65 kg as NaClO3, efficiency 95.6 % (D-004)"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Reductant (methanol-1), 0.17 kg per kg ClO2 (D-005)"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACF", note: "98.5 wt% (sulfuric-acid-1), 1.037 kg as delivered per kg ClO2 (D-004)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water, 98.7 kg per kg ClO2, 97 % of it for absorption"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient air bled into the generator to dilute the gas, 0.15 kg per kg ClO2, ASSUMED (D-006)"}
+  outputs:
+    - {chemical: chlorine-dioxide, role: main-product, inventory_key: "product:CLO2W", note: "Chlorine dioxide water, 10 g ClO2 per kg, counted by mass of the solution; 0.26 g/kg Cl2, 1.4 g/kg formic acid, 0.4 g/kg methanol"}
+    - {chemical: sodium-sesquisulfate, role: waste, inventory_key: "product:SALT", note: "Salt cake to the mill's chemical recovery, 1.49 kg wet (1.36 kg Na3H(SO4)2) per kg ClO2; cut off, not credited (D-008)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Condensate of the vacuum pump to the mill's effluent treatment, 5.4 g per kg ClO2 (D-012)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 1.97 kWh (3.34 kg) per kg ClO2"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.090 kWh per kg ClO2, the chiller not included"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.24 kWh removed per kg ClO2, the gas cooler"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:ICW", note: "Ice water at 1 C, 1.11 kWh of cold per kg ClO2"}
+basis:
+  capacity: "10 t/d ClO2 (3.5 kt/a in 8400 h) as 41.7 t/h of 10 g/kg water, the demand of 1000 ADt/d of bleached pulp, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8400
+  location: generic bleached kraft pulp mill (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 1567", url: "https://github.com/ChemE-as-Code/process-library/issues/1567"}
+  - {title: "Suhr et al. (2015) Best Available Techniques (BAT) Reference Document for the Production of Pulp, Paper and Board, JRC EUR 27235 EN, section 3.1.12.1, Tables 3.1 to 3.3", doi: 10.2791/370629}
+  - {title: "US 4,081,520 A (Google Patents): methanol process in a single vessel generator, run conditions", url: "https://patents.google.com/patent/US4081520A/en"}
+  - {title: "US 4,473,540 A (Google Patents): 14 t/d methanol generator, feed strengths, gas cooling and absorption", url: "https://patents.google.com/patent/US4473540A/en"}
+  - {title: "US 4,465,658 A (Google Patents): 15 t/d methanol generator, efficiency, partial pressure of chlorine dioxide", url: "https://patents.google.com/patent/US4465658A/en"}
+  - {title: "US 4,770,868 A (Google Patents): reactions, methanol loss, chlorine and salt made", url: "https://patents.google.com/patent/US4770868A/en"}
+  - {title: "US 6,436,345 B1 (Google Patents): decomposition criteria of chlorine dioxide gas", url: "https://patents.google.com/patent/US6436345B1/en"}
+  - {title: "TAPPI (1999) Technical Information Paper: Chlorine Dioxide (ClO2) Safe Storage and Handling", url: "https://www.paptac.ca/wp-content/uploads/2022/09/clo2safe.htm"}
+  - {title: "Alp and Boughner (2005) Risk Assessment for Chlorine Dioxide Systems, PSLM 2005", url: "https://www.cheminst.ca/wp-content/uploads/2019/04/Alp202620Boughner20-20CSChE202005.pdf"}
+  - {title: "US 5,006,326 A (Google Patents): explosive limit of chlorine dioxide and vacuum", url: "https://patents.google.com/patent/US5006326A/en"}
+  - {title: "US 4,938,943 A (Google Patents): hydrogen sulfide from acidic salt cake in black liquor", url: "https://patents.google.com/patent/US4938943A/en"}
+  - {title: "Nouryon, Chlorine dioxide technologies: best available techniques for ClO2 production (vendor brochure, typical consumptions)", url: "https://www.nouryon.com/globalassets/inriver/resources/brochure-eka-best-available-techniques-for-clo2-production-en_us.pdf"}
+  - {title: "Sander (2023) Compilation of Henry's law constants (version 5.0.0) for water as solvent, Atmos. Chem. Phys. 23, 10901-12440", doi: 10.5194/acp-23-10901-2023}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/chlorine-dioxide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

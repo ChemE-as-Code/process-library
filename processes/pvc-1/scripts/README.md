@@ -21,4 +21,8 @@ edit the XML (skill `pid-edit`). To move back, put the hand edits into the scrip
 A generator takes the sheet file as its argument and edits it in place, starting from the
 frame (for a new sheet: the one `cheme sheet new` wrote).
 
+`dryer_air.py` is a balance script (library ADR 0027), not a sheet generator: the fluid-bed
+dryer's air, exhaust and fans from its energy and humidity balance (DESIGN.md D-013); the
+flowsheet cites S27's flow and the duties P4 and P5 from it. Run `cheme run scripts/dryer_air.py`.
+
 `agent-run/` holds the runner and prompts of a staged agent design run (see its README).

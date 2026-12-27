@@ -473,3 +473,116 @@ Open:
   re-close the furnace and steam balances;
 - a sourced check of the CO2 solubility at V-201;
 - `cheme process props` covers none of the water-bearing streams.
+
+## D-017 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/hydrogen-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/hydrogen-1.bkp`, written from it by Aspen's batch engine (`aspen hydrogen-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The pre-reformer and reformer as `REQUIL`, the PSA as `SEP`; tear S2. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (191 values).
+- Result: converged, and close to DWSIM throughout: temperatures within 2.4 K (S7), flows within 0.4 %, duties within 0.8 %, compositions within 0.0021. No value beyond the listing thresholds (5 %, 5 K, 0.01).
+
+## D-018 Classification of the Aspen cross-check differences (2026-12-16)
+Decision: the cross-check (D-017) listed nothing at its first thresholds. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists one value here. It is settled by data in DWSIM's favour.
+- Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
+- CO2 in the process condensate S15 (V-201 at 313.15 K, 2950 kPa(a), 0.164 CO2 in the gas): 0.00212 in DWSIM, 0.00007 in Aspen. **Property data**, settled: the Henry's-law constant of CO2 in water as commonly cited (Sander 2015, Atmos. Chem. Phys. 15, 4399: 3.3e-4 mol m-3 Pa-1 at 298.15 K, temperature coefficient 2400 K; recalled, not read in this run) gives 0.0020, 7 % below DWSIM and about 29 times Aspen's. Aspen's EOS-LIT set evidently holds no usable CO2-water parameter. DWSIM's value stands; not critical (the condensate goes to M-401).
+
+## D-019 Product flow of the simulated basis in the design basis and the LCA README (2026-12-17)
+Context: issue #1902 (Port of Rotterdam comparison, tracker #1887). `process/design-basis.yaml`
+still gave `product_kg_per_h: 9109.9` "from stream S17", and the inventory table, the CO2 split
+and the balance check of `lca/README.md` still used that product flow of the concept balance,
+although S17 has been 9077.69 kg/h since the DWSIM run (D-016, 0.35 % below the 100 000 Nm3/h of
+D-002, the feed not rescaled). The generated `lca/` files were already on the simulated basis.
+Decision: `product_kg_per_h` is 9077.69, with a comment naming S17, D-016 and the old value; the
+100 000 Nm3/h design capacity (D-002) and `product_kmol_per_h` (its ideal-gas conversion) stay
+as the requirement. `lca/README.md` takes its per-kg figures from the `plant` column of
+`inventory.csv` divided by 9077.69 kg/h (unallocated; the `quantity` column carries hydrogen's
+exergy share of 90.1 %). Per kg H2, before -> after: natural gas feedstock 3.217 -> 3.228 kg,
+trim fuel 0.617 -> 0.619 kg, demineralised water 15.66 -> 15.71 kg, air 30.89 -> 31.00 kg,
+export steam 10.55 -> 10.585 kg, blowdown 0.210 -> 0.211 kg, heat to cooling water 3.30 -> 3.42
+kWh, fossil CO2 10.10 (stack) -> 10.135 (stack 10.107 + deaerator vent 0.028), of which
+feedstock carbon 8.47 -> 8.51 and trim-fuel carbon 1.63 -> 1.63; mass balance 50.383 -> 50.551
+kg in and out. Text only: no stream, inventory or result changes (9.13771 kg CO2-eq per kg H2,
+exergy-allocated). The D-013 result paragraph keeps its 2026-10-27 numbers as the record of
+that date.
+Rejected: rescaling the natural gas feed to restore 100 000 Nm3/h exactly (a new simulation for a
+0.35 % difference, not asked by the issue).
+
+## D-020 Sources of the boundary feeds, the furnace conversions and the steam drum split (2026-12-24)
+Context: issue #117. `cheme maturity` reached no level: `sourced.boundary` failed on the feeds S1,
+S20, S22 and S27, `balanced.model-basis` on the H-301 conversions and the V-401 (D401) outlets, all
+`assumed`.
+Sources read (all US government reports, facts only, nothing copied):
+
+| id | source | used for |
+|---|---|---|
+| SR-1 | NETL (2022) Comparison of Commercial, State-of-the-Art, Fossil-Based Hydrogen Production Technologies, DOE/NETL-2022/3241, https://www.netl.doe.gov/projects/files/ComparisonofCommercialStateofArtFossilBasedHydrogenProductionTechnologies_041222.pdf | Exhibit 2-6 (p. 26): pipeline natural gas; Exhibit 3-4 (pp. 60-61): stream table of Case 1, an SMR plant with PSA, off-gas firing and steam export, no capture; section 3.3.5.1 (p. 54): PSA recovery; Exhibits 3-5, 3-8 and 3-10 (pp. 63-66): performance, carbon and water balance |
+| SR-2 | US EPA, AP-42, section 1.4 Natural Gas Combustion, revision 10/26, https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf | p. 1.4-3: 99.9 % of the fuel carbon becomes CO2 in properly tuned boilers, nearly independent of the combustor type |
+| SR-3 | US DOE, Steam Tip Sheet 23, Install an Automatic Blowdown-Control System, https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/steam23_control_system.pdf | p. 2: blowdown often 1 to 8 % of the feed water, up to 20 % with a high-solids make-up |
+| SR-4 | NETL (2019) Quality Guidelines for Energy System Studies: Process Modeling Design Parameters, NETL-PUB-22478, https://netl.doe.gov/projects/files/QualityGuidelinesforEnergySystemStudiesProcessModelingDesignParameters_062819.pdf | Exhibit 5-5 (p. 46): 1 % blowdown for the steam system of natural gas combined cycles (engineering judgment there) |
+
+Decision: no number changes; the provenance and the stated source do. "Specification" below means
+the design specification of this study: an ASSUMED choice that the study sets itself, and the flow
+that follows from it. It is not a measurement, nor vendor or owner data (precedent:
+methylamines-1, its Maturity paragraph).
+
+| value | before | after | what it rests on | effect |
+|---|---|---|---|---|
+| S1, S20 composition (93.0 / 3.5 / 0.7 / 1.3 / 1.5 mol% CH4 / C2H6 / C3H8 / CO2 / N2) | assumed | given, same value | specification D-004; SR-1 Exhibit 2-6 has 93.1 / 3.2 / 0.7 / 1.0 / 1.6 and 0.4 n-butane, so no component differs by more than 0.4 mol% | none |
+| S1 flow 29 303.44 kg/h | assumed | given, same value | specification: the feedstock for the capacity of D-002 in scripts/h2_balance.py | none |
+| S20 flow 5 619.33 kg/h | assumed | given, same value | specification: closes the radiant balance (D-009) in scripts/h2_balance.py | none |
+| S22 flow 281 390.39 kg/h | assumed | given, same value | specification: 10 % excess air (D-009) in scripts/h2_balance.py | none |
+| S22 composition (78.12 / 20.95 / 0.93 mol% N2 / O2 / Ar) | assumed | given, same value | SR-1 Exhibit 3-4, stream 1, dried: 78.09 N2, 0.03 CO2 (counted as N2), 20.95 O2, 0.93 Ar | none |
+| S27 flow 142 569.83 kg/h, pure water | assumed | given, same value | specification: S28 of scripts/h2_balance.py less the water of the simulated S15 (D-016) | none |
+| H-301 conversions of CH4, C2H6, C3H8: 1.0 | assumed | given, same value | SR-2 (99.9 % of the fuel carbon, rounded to 1); SR-1 stack gas (below) | none |
+| H-301 conversions of H2 and CO: 1.0 | assumed | given, same value | SR-1 Exhibit 3-4, stream 16: no H2, CO or hydrocarbon in the stack gas of a reformer on the same kind of fuel, at 1.5 mol% O2 (S24: 1.5) | none |
+| S34 blowdown 1 916.22 kg/h | assumed | given, same value | 1 % of the feed water (D-010): the lower end of SR-3, the value of SR-4; it presumes demineralised make-up | none |
+| S32 steam 189 705.70 kg/h | assumed | given, same value | calculated split: the feed water less the blowdown | none |
+
+Plant figures, before and after alike: product 9 077.69 kg/h; per kg H2, natural gas 3.847 kg
+(feedstock 3.228, trim fuel 0.619), export steam 10.585 kg, direct CO2 10.135 kg (stack 10.107,
+deaerator vent 0.028).
+
+Side effect on `lca/`: no amount or impact changes, but core's default pedigree scores the reliability
+of a `given` exchange 3 and of an `assumed` one 4. The feeds NG, NGF, AIR and DMW and the blowdown
+BD therefore move from 4 to 3 in `lca/dataset.yaml`, although the evidence for these flows is no
+better: read them as 4. Core offers no origin for a study's own specification under `given`
+(`design-rule` belongs to `assumed`).
+
+Furnace check (scripts/h2_balance.py, new printout): if combustion went only to equilibrium in the
+script's flue gas at the 1273 K bridgewall, H2/H2O would be 4e-7, CO/CO2 7e-7 and CH4/CO2 below
+1e-30. So equilibrium does not limit burnout; mixing does, which this does not predict. SR-1's
+stack gas is itself a design model, not a measurement. The small slip that SR-2 leaves (0.1 % of the
+fuel carbon) stays with the emission estimate H301-firing of the LCA (D-013).
+
+Comparison with SR-1 Case 1 (not a validation: 20 126 kg/h H2 at 99.98 mol%, prereformer,
+steam-to-carbon 2.56 at the reformer, PSA recovery 0.85, compression to 6.5 MPa). Its per-kg values
+are derived here from its exhibits:
+
+| per kg H2 | hydrogen-1 | SR-1 Case 1 |
+|---|---|---|
+| natural gas, kg | 3.85 | 3.53 |
+| natural gas, MJ LHV | 180.6 | 166.5 |
+| export steam, kg | 10.6 | 7.9 |
+| stack CO2, kg | 10.1 | 9.3 |
+
+hydrogen-1 burns 8 % more gas and exports a third more steam, in line with its missing prereformer
+and air preheat (D-007, D-009); the difference is not resolved further.
+
+Maturity: `cheme maturity` (1.17.0) now reports **balanced** (checks/maturity.json). The claim stays
+`concept` and the review status `unreviewed`. What the level does not say:
+- the capacity, the gas and all operating conditions are still choices of this study;
+- **the PSA recovery 0.88 (D-008) still has no source.** Core counts U-301 as sourced because
+  `basis_source` holds text, although that text says ASSUMED (`process/simulation.yaml`). SR-1 designs
+  for 0.85, so 0.88 is on the optimistic side. Open input: a vendor or cited recovery at 0.88, or
+  0.85 with a new simulation;
+- the furnace and steam system stay on the script's duties: the trim fuel is 270 kW short of the
+  simulated Q4 and the steam is not re-derived from the simulated Q5 (D-016);
+- no block energy balance is evaluable (D-011), which core does not require at this level.
+
+Rejected:
+- taking SR-1's gas in place of D-004: n-butane is no component of the model, and a change of at most
+  0.4 mol% would need a new DWSIM run, new furnace and steam balances, and would make the Aspen
+  cross-check (D-017) stale;
+- the 4 to 8 % blowdown of DOE's Steam Tip Sheet 9
+  (https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/steam9_blowdown.pdf): it speaks of
+  boilers in general, and the make-up here is demineralised. It does show that 1 % is a low value;
+  at 4 % the blowdown would be about 7.7 t/h.

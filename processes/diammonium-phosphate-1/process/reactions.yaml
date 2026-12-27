@@ -1,0 +1,64 @@
+# Reactions of diammonium-phosphate-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1.
+# The chemistry is the ammoniation of wet-process phosphoric acid as the US EPA AP-42 section 8.5.3
+# and the EFMA BAT booklet No. 8 describe it (DESIGN.md SRC-1, SRC-3), written here for the
+# species of phosphoric-acid-1's merchant acid. Acid-base neutralisations go to completion with
+# ammonia in excess; the extents are set by scripts/balance.py from the NH4/P mole ratios of the
+# slurry (1.45) and of the granules (1.92), so no conversion is given here (core does not compute
+# these reactors: their streams are the script's, D-005).
+#
+# Heats of reaction (used in scripts/balance.py, kJ per kmol of extent as written, 298.15 K,
+# ammonia and HF as gas, water liquid): MAP -108 200 and DAP -82 500 from the heats per pound of
+# ammonia in US 4,758,261 A (Table II footnote); ammonium sulfate and ammonium fluoride from the
+# formation enthalpies of the `chemicals` 1.5.2 package (CRC values); the fluorosilicate's taken as
+# twice the MAP reaction (ASSUMED: no open formation enthalpy of H2SiF6 solution was read); the
+# hydrolysis that releases HF ASSUMED zero (a small extent); methane's combustion from the ATcT
+# values in `chemicals` 1.5.2.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R_MAP
+    title: Phosphoric acid neutralised to monoammonium phosphate
+    equation: H3PO4 + NH3 -> NH4H2PO4
+    stoichiometry: {H3PO4: -1, NH3: -1, MAP: 1}
+    phase: mixed
+    heat_of_reaction: {value: -108200, unit: kJ/kmol, provenance: given, source: "US 4,758,261 A, Table II footnote: 2731 Btu per lb of NH3 reacted to MAP solution, times 2.326 and 17.031"}
+    sources: ["US EPA AP-42 section 8.5.3 (1993), Ammonium phosphates", "US 4,758,261 A"]
+  - id: R_DAP
+    title: Monoammonium phosphate ammoniated to diammonium phosphate
+    equation: NH4H2PO4 + NH3 -> (NH4)2HPO4
+    stoichiometry: {MAP: -1, NH3: -1, DAP: 1}
+    phase: mixed
+    heat_of_reaction: {value: -82500, unit: kJ/kmol, provenance: given, source: "US 4,758,261 A, Table II footnote: 2083 Btu per lb of NH3 reacted from MAP to DAP, to a concentrated DAP solution; the step to solid DAP is credited separately in scripts/balance.py (D-004)"}
+    sources: ["US EPA AP-42 section 8.5.3 (1993)", "US 4,758,261 A"]
+  - id: R_AS
+    title: The acid's sulfuric acid neutralised to ammonium sulfate
+    equation: H2SO4 + 2 NH3 -> (NH4)2SO4
+    stoichiometry: {H2SO4: -1, NH3: -2, AS: 1}
+    phase: mixed
+    heat_of_reaction: {value: -275100, unit: kJ/kmol, provenance: given, source: "chemicals 1.5.2 (CRC): (NH4)2SO4(s) -1180.9, H2SO4(l) -814.0, NH3(g) -45.9 kJ/mol"}
+    sources: ["Achorn, Dillard, Frazier and Salladay (1980), Effect of impurities in wet-process phosphoric acids on DAP grades, OSTI 5483979: the acid's impurities in DAP", "European Commission JRC (2007) LVIC-AAF BREF 7.2.9: the acid's impurities stay in the fertiliser"]
+  - id: R_ASF
+    title: The acid's fluorosilicic acid neutralised to ammonium fluorosilicate
+    equation: H2SiF6 + 2 NH3 -> (NH4)2SiF6
+    stoichiometry: {H2SIF6: -1, NH3: -2, ASF: 1}
+    phase: mixed
+    heat_of_reaction: {value: -216400, unit: kJ/kmol, provenance: assumed, source: "ASSUMED twice the MAP reaction (no open formation enthalpy of the acid in solution read), D-004"}
+  - id: R_FVOL
+    title: Fluorosilicate hydrolysed, HF released with the vapour
+    equation: H2SiF6 + 2 H2O -> SiO2 + 6 HF
+    stoichiometry: {H2SIF6: -1, H2O: -2, SIO2: 1, HF: 6}
+    phase: mixed
+    heat_of_reaction: {value: 0, unit: kJ/kmol, provenance: assumed, source: "ASSUMED zero: the extent releases 0.17 kg F per t of product (D-004)"}
+    sources: ["LVIC-AAF BREF (2007) 7.2.9: most of the fluorine stays in the fertiliser, the rest leaves with the gases"]
+  - id: R_NH4F
+    title: Returned HF neutralised to ammonium fluoride
+    equation: HF + NH3 -> NH4F
+    stoichiometry: {HF: -1, NH3: -1, NH4F: 1}
+    phase: mixed
+    heat_of_reaction: {value: -144800, unit: kJ/kmol, provenance: given, source: "chemicals 1.5.2 (CRC): NH4F(s) -464.0, HF(g) -273.3, NH3(g) -45.9 kJ/mol"}
+  - id: R_COMB
+    title: Natural gas burnt in the dryer's air heater
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    heat_of_reaction: {value: -890590, unit: kJ/kmol, provenance: given, source: "chemicals 1.5.2 (ATcT): CO2(g) -393.474, H2O(l) -285.825, CH4(g) -74.534 kJ/mol (water liquid: the higher heating value)"}

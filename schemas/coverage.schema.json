@@ -21,9 +21,9 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["rank", "id", "title", "family", "volume", "relevance", "tier"],
+        "required": ["id", "title", "family", "volume", "relevance", "tier"],
         "properties": {
-          "rank": {"type": "integer", "minimum": 1},
+          "rank": {"description": "Where the entry stands on the criteria of docs/coverage.md. Optional (ADR 0073): a new entry is unranked, and unranked entries follow the ranked ones ordered by id. Ranks are unique and ascend in file order; they need not be contiguous, and no entry is renumbered.", "type": "integer", "minimum": 1},
           "id": {"$ref": "#/$defs/slug"},
           "title": {"type": "string"},
           "chemical": {"description": "Main product's registry slug (or the slug it will get).", "$ref": "#/$defs/slug"},

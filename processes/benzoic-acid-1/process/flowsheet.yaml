@@ -1,0 +1,533 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Benzoic acid by liquid-phase air oxidation of toluene over dissolved cobalt (DESIGN.md D-001).
+# Where the values come from:
+# - temperatures, pressures, conversions, recoveries and the two design specifications are design
+#   choices with their source (given or ASSUMED, D-002 to D-008);
+# - every flow and composition is solved by `cheme process propagate --fill` (core ADR 0070), with
+#   the toluene and intermediates recycle S2 as the tear stream;
+# - the heat the oxidiser rejects to cooling water (Q1) is core's conversion-step duty; every other
+#   duty, and the temperatures S2, S4, S5, S11 and S12, come from scripts/balance.py (library ADR
+#   0027).
+# The cobalt catalyst (80 ppm) is not a component: it leaves with the tar, but S18 is the tar's
+# organics only and lca/lca.yaml counts the spent cobalt acetate as its own waste (D-007).
+schema: cheme/process/v1
+kind: flowsheet
+title: Benzoic acid by liquid-phase air oxidation of toluene (cobalt catalyst), 75 kt/a
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 75 kt/a of technical benzoic acid flakes in 8000 h, 433 K, 500 kPa(a), 27 % toluene conversion per pass (D-002, D-004)", default: true, capacity: "9.375 t/h benzoic acid", provenance: assumed, source: "D-002: 75 kt/a ASSUMED"}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - {stream: S2, initial: {flow: 23000, unit: kg/h, basis: mass_fraction, composition: {TOL: 0.94, BAL: 0.03, BZOH: 0.005, BA: 0.02, BB: 0.002, H2O: 0.003}}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-06}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 7800}
+    target: {stream: S19, quantity: annual, value: 75000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 75 kt/a of benzoic acid flakes in 8000 h, ASSUMED"
+  - id: air
+    vary: {stream: S3, initial: 25000}
+    target: {stream: S7, component: O2, quantity: fraction, basis: mole, value: 0.04}
+    provenance: assumed
+    source: "D-005: 4 mol% oxygen in the vent after the condensers, ASSUMED; below the 8 vol% that US 3,210,416 A and Hoorn (2005) keep to for safety, inside the 0 to 6 vol% of Hoorn's continuous experiments"
+
+feeds:
+  - {id: TOLF, title: "Fresh toluene (btx-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Process air, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: x201, direction: out, kind: energy}]
+  - id: HPS
+    title: HP steam 4000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), D-008"}
+      min_approach: {value: 15, provenance: assumed, source: D-008}
+    ports: [{id: c201, direction: out, kind: energy}, {id: c202, direction: out, kind: energy}]
+products:
+  - {id: BAF, title: "Benzoic acid flakes, technical grade", category: product, ports: [{id: in, direction: in}]}
+  - {id: TAR, title: "Tar without the spent cobalt, to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Reaction water to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Vent after the catalytic oxidiser", category: emission, ports: [{id: in, direction: in}]}
+  - id: CHW
+    title: Ice water return
+    category: utility
+    utility:
+      kind: refrigerant
+      level: ice water
+      supply_temperature: {value: 274.15, provenance: assumed, source: "design basis, D-008: the level of processes/utility-ice-water"}
+      return_temperature: {value: 279.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 4, provenance: assumed, source: D-008}
+    ports: [{id: v101, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: k101, direction: in, kind: energy}
+      - {id: v101, direction: in, kind: energy}
+      - {id: d201, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: x201, direction: in, kind: energy}
+
+blocks:
+  - id: OXR
+    title: Oxidation and vent condensation
+    class: ReactingChemicals
+    ports:
+      - {id: tol, direction: in}
+      - {id: air, direction: in}
+      - {id: rec, direction: in}
+      - {id: gas, direction: out}
+      - {id: water, direction: out}
+      - {id: crude, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+      - {id: lps, direction: out, kind: energy}
+  - id: VNT
+    title: Vent treatment
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: stack, direction: out}
+  - id: PUR
+    title: Toluene recovery and benzoic acid rectification
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: rec, direction: out}
+      - {id: ba, direction: out}
+      - {id: tar, direction: out}
+      - {id: lps, direction: in, kind: energy}
+      - {id: hp1, direction: in, kind: energy}
+      - {id: hp2, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---- OXR (D-004, D-005)
+  - id: M101
+    block: OXR
+    title: Oxidiser feed (fresh toluene, recycled toluene and intermediates, catalyst solution)
+    class: Mixing
+    ports:
+      - {id: tol, direction: in, delegates: tol}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: K101
+    block: OXR
+    title: Process air compressor (two stages, intercooled)
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # q: the heat taken from the liquid by coils and rejected to cooling water; lps: the part of it
+  # that raises the LP steam of the toluene flash; vap: the heat the toluene and water vapour
+  # carries to the overhead condensers (V101), less the cold condensate returned (D-005).
+  - id: R101
+    block: OXR
+    title: Oxidiser (bubble column, dissolved cobalt, 433 K, 500 kPa(a))
+    class: ReactingChemicals
+    reactions: [OX1, OX2, OX3, OX4, OX5, OX6, OX7, OX8]
+    reactor: conversion
+    energy_port: q
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: air, direction: in}
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw1}
+      - {id: lps, direction: out, kind: energy, delegates: lps}
+      - {id: vap, direction: out, kind: energy}
+  - id: V101
+    block: OXR
+    title: Overhead condensers and decanter (vent, reaction water, crude acid)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, CO: 1.0, TOL: 0.00748, BAL: 0.0001, H2O: 0.0134}
+        water: {H2O: 0.957, BA: 0.0003, BAL: 0.0005, BZOH: 0.002, TOL: 0.00004}
+      provenance: assumed
+      source: "D-005: the gas is saturated with toluene and water at 278 K (scripts/balance.py, two immiscible liquids); 3 % of the water stays in the reactor liquid and the decanted water carries small amounts of the organics, both ASSUMED; the condensed toluene returns to the oxidiser and leaves with the crude"
+    links: [{target: equipment, ref: E-101}, {target: equipment, ref: E-102}, {target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: water, direction: out, delegates: water}
+      - {id: crude, direction: out, delegates: crude}
+      - {id: vap, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
+  # ---- VNT (D-006)
+  # E-103 is one exchanger; its two sides are two steps joined by the heat stream Q13, so that
+  # core passes each side's composition through.
+  - id: E103C
+    block: VNT
+    title: Vent feed/effluent exchanger, cold side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy}
+  - id: E103H
+    block: VNT
+    title: Vent feed/effluent exchanger, hot side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: stack}
+      - {id: q, direction: out, kind: energy}
+  - id: R102
+    block: VNT
+    title: Catalytic oxidiser (adiabatic)
+    class: ReactingChemicals
+    reactions: [CT1, CT2, CT3]
+    reactor: conversion
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  # ---- PUR (D-003, D-008)
+  - id: D201
+    block: PUR
+    title: Toluene flash evaporator (vacuum, on the oxidiser's LP steam)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {TOL: 0.8805, BAL: 0.5115, BZOH: 0.2605, BA: 0.0452, BB: 0.0126, H2O: 1.0}
+      provenance: assumed
+      source: "scripts/balance.py: ideal flash (Raoult's law, vapour pressures of thermo 0.6.1) at 400 K and 40 kPa(a), ASSUMED conditions (D-008); the trace of water taken overhead whole"
+    links: [{target: equipment, ref: D-201}, {target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+      - {id: lps, direction: in, kind: energy, delegates: lps}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C201
+    block: PUR
+    title: Light-ends column (toluene, benzaldehyde, benzyl alcohol overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 1.0, BAL: 0.999, BZOH: 0.98, BA: 0.01, H2O: 1.0}
+      provenance: assumed
+      source: "D-008: key recoveries ASSUMED; benzyl alcohol is the light key and benzoic acid the heavy key (stages and minimum reflux in scripts/balance.py)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: hp1}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: C202
+    block: PUR
+    title: Benzoic acid column (acid overhead, tar at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 1.0, BAL: 1.0, BZOH: 1.0, BA: 0.981, BB: 0.09, H2O: 1.0}
+      provenance: assumed
+      source: "D-008: ASSUMED; 1.9 % of the acid stays in the tar, as in US 4,578,511 A (1.9 kg per 100 kg of acid, stream 15 of its part A), and 9 % of the high boilers leave with the acid, for the 99.5 wt% of the technical grade (EU decision COMP/M.5785)"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: tar}
+      - {id: reb, direction: in, kind: energy, delegates: hp2}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+  - id: X201
+    block: PUR
+    title: Benzoic acid flaker (cooled drum)
+    class: Cooling
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ba}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: M201
+    block: PUR
+    title: Recycle to the oxidiser (toluene and intermediates)
+    class: Mixing
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: tol, direction: in}
+      - {id: lights, direction: in}
+      - {id: out, direction: out, delegates: rec}
+
+streams:
+  - id: S1
+    title: Fresh toluene
+    from: TOLF.out
+    to: M101.tol
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis: from storage"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: pumped to the oxidiser"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        composition: {basis: mole_fraction, values: {TOL: 1.0}, provenance: assumed, source: "D-002: taken as pure (btx-1 delivers 99.88 wt%)"}
+        flow: {value: 7802.62, provenance: calculated, source: 'cheme process propagate: spec rate (S19 t/a 75000)', fingerprint: 86f45afea0e4d09e}
+  - id: S2
+    title: Recycled toluene and intermediates
+    from: M201.out
+    to: M101.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: S13 and S15 mixed adiabatically"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: pumped to the oxidiser"}
+        phase: {value: liquid, provenance: assumed, source: "D-008: condensed"}
+        flow: {value: 21820.8, provenance: calculated, source: 'cheme process propagate: recycle M201 from S13 S15 (tear, broyden)', fingerprint: 7747b76a12eeaec3}
+        composition: {basis: mole_fraction, values: {TOL: 0.942041, BAL: 0.0241257, BZOH: 0.00358226, BA: 0.0190872, BB: 0.000111997, H2O: 0.0110517, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M201 from S13 S15 (tear, broyden)', fingerprint: 7747b76a12eeaec3}
+  - id: S3
+    title: Process air
+    from: AIR.out
+    to: K101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design basis: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        composition: {basis: mole_fraction, values: {O2: 0.21, N2: 0.79}, provenance: assumed, source: "dry air, argon counted with the nitrogen (D-005)"}
+        flow: {value: 20934.9, provenance: calculated, source: 'cheme process propagate: spec air (S7 O2 mole fraction 0.04)', fingerprint: 86f45afea0e4d09e}
+  - id: S4
+    title: Compressed air to the oxidiser
+    from: K101.out
+    to: R101.air
+    template: mixture
+    state:
+      design:
+        temperature: {value: 425.38, provenance: assumed, source: "scripts/balance.py: second of two stages, isentropic efficiency 0.80, no aftercooler (D-005)"}
+        pressure: {value: 600, provenance: assumed, source: "D-005: 100 kPa above the oxidiser for the liquid head and the sparger, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {O2: 0.21, N2: 0.79}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 88b79d904d1d199a}
+        flow: {value: 20934.9, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 88b79d904d1d199a}
+  - id: S5
+    title: Oxidiser liquid feed
+    from: M101.out
+    to: R101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.9, provenance: assumed, source: "scripts/balance.py: S1 and S2 mixed adiabatically"}
+        pressure: {value: 600, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 29623.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: e1d5be3dc9277d7b}
+        composition: {basis: mole_fraction, values: {TOL: 0.957327, BAL: 0.017763, BZOH: 0.0026375, BA: 0.0140533, BB: 8.24597e-05, H2O: 0.008137, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: 2013ba6ac8ecbcec}
+  - id: S6
+    title: Oxidiser effluent (liquid and overhead vapour)
+    from: R101.out
+    to: V101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 433.15, provenance: given, source: "US 4,339,599 A, Example I: 433 K"}
+        pressure: {value: 500, provenance: given, source: "US 4,339,599 A, Example I: 500 kPa"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: crude acid with the gas and the evaporated toluene and water"}
+        flow: {value: 50558.3, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: a8e20b11ab9a3f5c}
+        composition: {basis: mole_fraction, values: {TOL: 0.222716, BAL: 0.00566705, BZOH: 0.000854873, BA: 0.0818292, BB: 0.00208564, H2O: 0.0876077, O2: 0.0240834, N2: 0.568962, CO2: 0.00427127, CO: 0.00192207}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: 0ea4a083d48f0bfb}
+  - id: S7
+    title: Vent after the ice-water condenser
+    from: V101.gas
+    to: E103C.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-005: cooled with ice water at 274 K"}
+        pressure: {value: 450, provenance: assumed, source: "D-005: 50 kPa over the condensers"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 17254.9, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+        composition: {basis: mole_fraction, values: {TOL: 0.00276694, BAL: 9.41247e-07, BZOH: 0.0, BA: 0.0, BB: 0.0, H2O: 0.00194982, O2: 0.0400004, N2: 0.944995, CO2: 0.0070942, CO: 0.00319239}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+  - id: S8
+    title: Reaction water
+    from: V101.water
+    to: WW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: decanted after the cooling-water condenser"}
+        pressure: {value: 450, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 1526.13, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+        composition: {basis: mole_fraction, values: {TOL: 0.000106209, BAL: 3.37813e-05, BZOH: 2.03836e-05, BA: 0.00029267, BB: 0.0, H2O: 0.999547, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+  - id: S9
+    title: Crude benzoic acid in toluene
+    from: V101.crude
+    to: D201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-004: drawn from the oxidiser's liquid"}
+        pressure: {value: 500, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 31777.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+        composition: {basis: mole_fraction, values: {TOL: 0.70386, BAL: 0.0180347, BZOH: 0.00271672, BA: 0.26049, BB: 0.00664129, H2O: 0.00825747, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: c36805e38261e2dc}
+  - id: S10
+    title: Preheated vent
+    from: E103C.out
+    to: R102.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006: inlet temperature of the catalyst, ASSUMED"}
+        pressure: {value: 430, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 17254.9, provenance: calculated, source: 'cheme process propagate: pass-through E103C from S7', fingerprint: c9afa0cedf6b1ec1}
+        composition: {basis: mole_fraction, values: {TOL: 0.00276694, BAL: 9.41247e-07, BZOH: 0.0, BA: 0.0, BB: 0.0, H2O: 0.00194982, O2: 0.0400004, N2: 0.944995, CO2: 0.0070942, CO: 0.00319239}, provenance: calculated, source: 'cheme process propagate: pass-through E103C from S7', fingerprint: c9afa0cedf6b1ec1}
+  - id: S11
+    title: Oxidised vent
+    from: R102.out
+    to: E103H.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 882.7, provenance: assumed, source: "scripts/balance.py: adiabatic outlet of the catalytic oxidiser (D-006)"}
+        pressure: {value: 410, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 17254.9, provenance: calculated, source: 'cheme process propagate: reactor R102 from S10', fingerprint: 400debe345d99f85}
+        composition: {basis: mole_fraction, values: {TOL: 5.52735e-06, BAL: 1.88027e-09, BZOH: 0.0, BA: 0.0, BB: 0.0, H2O: 0.0129829, O2: 0.013544, N2: 0.94388, CO2: 0.0295562, CO: 3.18862e-05}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S10', fingerprint: 8be0fe8e44c0277c}
+  - id: S12
+    title: Vent to the stack
+    from: E103H.out
+    to: STACK.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 654.2, provenance: assumed, source: "scripts/balance.py: heat balance of E-103 (D-006)"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: let down to the stack; the pressure is not recovered (I-04)"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 17254.9, provenance: calculated, source: 'cheme process propagate: pass-through E103H from S11', fingerprint: ef5e591572e74988}
+        composition: {basis: mole_fraction, values: {TOL: 5.52735e-06, BAL: 1.88027e-09, BZOH: 0.0, BA: 0.0, BB: 0.0, H2O: 0.0129829, O2: 0.013544, N2: 0.94388, CO2: 0.0295562, CO: 3.18862e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E103H from S11', fingerprint: ef5e591572e74988}
+  - id: S13
+    title: Toluene from the flash, condensed
+    from: D201.vap
+    to: M201.tol
+    template: mixture
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-008: condensed at 40 kPa(a) and subcooled"}
+        pressure: {value: 40, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 18909.6, provenance: calculated, source: 'cheme process propagate: separator D201 from S9', fingerprint: d10b3ed2bb14de67}
+        composition: {basis: mole_fraction, values: {TOL: 0.953758, BAL: 0.0141964, BZOH: 0.00108912, BA: 0.0181197, BB: 0.000128779, H2O: 0.0127078, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S9', fingerprint: d10b3ed2bb14de67}
+  - id: S14
+    title: Crude acid after the flash
+    from: D201.liq
+    to: C201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 400.0, provenance: assumed, source: "D-008: 13 K below the LP steam, above the acid's melting point (395.6 K)"}
+        pressure: {value: 40, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 12867.7, provenance: calculated, source: 'cheme process propagate: separator D201 from S9', fingerprint: d10b3ed2bb14de67}
+        composition: {basis: mole_fraction, values: {TOL: 0.240178, BAL: 0.0251566, BZOH: 0.0057367, BA: 0.710203, BB: 0.0187251, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S9', fingerprint: d10b3ed2bb14de67}
+  - id: S15
+    title: Light ends to the recycle
+    from: C201.top
+    to: M201.lights
+    template: mixture
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-008: condensed at 20 kPa(a), the bubble point of the toluene-rich distillate"}
+        pressure: {value: 20, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 2911.16, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: 98ee13c78715ff2a}
+        composition: {basis: mole_fraction, values: {TOL: 0.863846, BAL: 0.09039, BZOH: 0.0202205, BA: 0.0255438, BB: 0.0, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: 98ee13c78715ff2a}
+  - id: S16
+    title: Benzoic acid with high boilers
+    from: C201.bot
+    to: C202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 478.7, provenance: assumed, source: "scripts/balance.py: bubble point at 27 kPa(a)"}
+        pressure: {value: 27, provenance: assumed, source: "D-008: 7 kPa over a structured packing, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 9956.54, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: 98ee13c78715ff2a}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BAL: 3.48446e-05, BZOH: 0.000158919, BA: 0.97387, BB: 0.0259363, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: 98ee13c78715ff2a}
+  - id: S17
+    title: Benzoic acid melt
+    from: C202.top
+    to: X201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 450.9, provenance: assumed, source: "scripts/balance.py: dew point of the overhead at 10 kPa(a)"}
+        pressure: {value: 10, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 9375.01, provenance: calculated, source: 'cheme process propagate: separator C202 from S16', fingerprint: df709e64bc8d5d06}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BAL: 3.63762e-05, BZOH: 0.000165904, BA: 0.997361, BB: 0.00243687, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S16', fingerprint: df709e64bc8d5d06}
+  - id: S18
+    title: Tar
+    from: C202.bot
+    to: TAR.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 478.1, provenance: assumed, source: "scripts/balance.py: bubble point at 15 kPa(a)"}
+        pressure: {value: 15, provenance: assumed, source: "D-008: 5 kPa over a structured packing, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 581.53, provenance: calculated, source: 'cheme process propagate: separator C202 from S16', fingerprint: df709e64bc8d5d06}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BAL: 0.0, BZOH: 0.0, BA: 0.439456, BB: 0.560544, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S16', fingerprint: df709e64bc8d5d06}
+  - id: S19
+    title: Benzoic acid flakes
+    from: X201.out
+    to: BAF.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: flakes cooled to 313 K, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "D-008: solid flakes; core has no solid phase on a stream (L-3)"}
+        flow: {value: 9375.01, provenance: calculated, source: 'cheme process propagate: pass-through X201 from S17', fingerprint: 745638031e90f83d}
+        composition: {basis: mole_fraction, values: {TOL: 0.0, BAL: 3.63762e-05, BZOH: 0.000165904, BA: 0.997361, BB: 0.00243687, H2O: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through X201 from S17', fingerprint: 745638031e90f83d}
+  # ---- energy streams
+  - {id: Q1, title: "Oxidiser heat to cooling water", kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 1730.28, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5 S6', fingerprint: 24734f6c1a87fcaa}}}}
+  - {id: Q2, title: "LP steam raised in the oxidiser for the toluene flash", kind: energy, from: R101.lps, to: D201.lps, state: {design: {duty: {value: 1320.4, provenance: assumed, source: "scripts/balance.py: heat balance of D-201 (D-008)"}}}}
+  - {id: Q3, title: "Heat of the overhead vapour to the condensers", kind: energy, from: R101.vap, to: V101.vap, state: {design: {duty: {value: 10589.2, provenance: assumed, source: "scripts/balance.py: toluene and water evaporated into the gas at 433 K, the condensate returned at 313 K (D-005)"}}}}
+  - {id: Q4, title: "Overhead condenser E-101", kind: energy, from: V101.cw, to: CW.v101, state: {design: {duty: {value: 11148.1, provenance: assumed, source: "scripts/balance.py: gas and vapour cooled from 433 to 313 K (D-005)"}}}}
+  - {id: Q5, title: "Ice-water condenser E-102", kind: energy, from: V101.chw, to: CHW.v101, state: {design: {duty: {value: 403.4, provenance: assumed, source: "scripts/balance.py: gas cooled from 313 to 278 K (D-005)"}}}}
+  - {id: Q6, title: "Toluene condenser E-201", kind: energy, from: D201.cw, to: CW.d201, state: {design: {duty: {value: 2620.8, provenance: assumed, source: "scripts/balance.py: the flash vapour condensed (D-008)"}}}}
+  - {id: Q7, title: "Reboiler of C-201", kind: energy, from: HPS.c201, to: C201.reb, state: {design: {duty: {value: 799.3, provenance: assumed, source: "scripts/balance.py: heat balance of C-201 at its reflux (D-008)"}}}}
+  - {id: Q8, title: "Condenser of C-201", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 521.4, provenance: assumed, source: "scripts/balance.py: reflux ratio 0.30, the wetting floor, above 1.2 times the minimum (D-008)"}}}}
+  - {id: Q9, title: "Reboiler of C-202", kind: energy, from: HPS.c202, to: C202.reb, state: {design: {duty: {value: 1689.9, provenance: assumed, source: "scripts/balance.py: heat balance of C-202 at its reflux (D-008)"}}}}
+  - {id: Q10, title: "Condenser of C-202 (tempered water)", kind: energy, from: C202.cond, to: CW.c202, state: {design: {duty: {value: 1818.8, provenance: assumed, source: "scripts/balance.py: reflux ratio 0.30, the wetting floor, above 1.2 times the minimum (D-008)"}}}}
+  - {id: Q11, title: "Flaker cooling", kind: energy, from: X201.cw, to: CW.x201, state: {design: {duty: {value: 897.5, provenance: assumed, source: "scripts/balance.py: melt cooled, solidified and the flakes cooled to 313 K (D-008)"}}}}
+  - {id: Q12, title: "Intercooler of K-101", kind: energy, from: K101.cw, to: CW.k101, state: {design: {duty: {value: 463.8, provenance: assumed, source: "scripts/balance.py: air cooled to 313 K between the stages (D-005)"}}}}
+  - {id: Q13, title: "Heat exchanged in E-103", kind: energy, from: E103H.q, to: E103C.q, state: {design: {duty: {value: 1227.6, provenance: assumed, source: "scripts/balance.py: vent heated from 278 to 523 K (D-006)"}}}}
+  - {id: P1, title: "Air compressor motor", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 1341.7, provenance: assumed, source: "scripts/balance.py: two stages, isentropic efficiency 0.80, drive 0.95 (D-005)"}}}}
+  - {id: P2, title: "Pumps, vacuum system and flaker", kind: energy, from: POWER.x201, to: X201.power, state: {design: {duty: {value: 158.3, provenance: assumed, source: "scripts/balance.py: pumps calculated, vacuum system and flaker an ASSUMED allowance (D-008)"}}}}

@@ -1,0 +1,29 @@
+# Reactions of chlorine-from-hcl-1 (DESIGN.md D-004, D-009). Schema: `cheme schema
+# process-reactions`. Model basis: conversions per step, not kinetics. The single-pass conversion of
+# DEACON is the target the supported ruthenium oxide catalyst held for two years in the licensor's
+# demonstration plant; scripts/check_equilibrium.py checks it against the equilibrium at the reactor
+# outlet. The reaction has no side reactions (Ando et al. 2010); its heat, -57.5 kJ/mol Cl2 at
+# 298 K from the ideal-gas formation enthalpies (the source states 59 released), is removed in
+# scripts/balance.py. The purge scrubber takes Cl2 as hypochlorite and the HCl trace as chloride.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DEACON
+    title: Oxidation of hydrogen chloride (Deacon reaction)
+    equation: 4 HCl + O2 -> 2 Cl2 + 2 H2O
+    stoichiometry: {HCL: -4, O2: -1, CL2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: HCL, value: 0.85, provenance: given, source: "Ando et al. (2010), Sumitomo Kagaku 2010-II, p. 6 and Fig. 13: 85 % HCl conversion, the target held for two years in the 1000 t/a demonstration plant, D-004"}
+    sources: ["Ando et al. (2010), Sumitomo Kagaku 2010-II, equation (9) and Fig. 13", "Iwanaga et al. (2004), Sumitomo Kagaku 2004-I, Fig. 9"]
+  - id: NEUT_CL2
+    title: Absorption of chlorine in caustic soda (purge scrubber)
+    equation: Cl2 + 2 NaOH -> NaCl + NaClO + H2O
+    stoichiometry: {CL2: -1, NAOH: -2, NACL: 1, NACLO: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: CL2, value: 0.9999975645, provenance: assumed, source: "scripts/balance.py: the conversion that leaves 1 mg Cl2 per m3 of dry vent gas, the top of BAT 8's 0.2 to 1.0 mg/m3 (CAK BREF 2014), D-009"}
+  - id: NEUT_HCL
+    title: Neutralisation of the HCl trace (purge scrubber)
+    equation: HCl + NaOH -> NaCl + H2O
+    stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HCL, value: 1.0, provenance: assumed, source: "D-009: complete with caustic in excess, ASSUMED"}

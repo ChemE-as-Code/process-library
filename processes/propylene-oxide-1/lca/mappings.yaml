@@ -6,9 +6,10 @@
 #
 # Linked here: the propylene to propylene-pdh-1, the hydrogen peroxide to hydrogen-peroxide-1
 # (the same 50 wt% grade, by mass of the solution), the methanol make-up to methanol-1, the
-# dilution nitrogen to asu-1's gaseous nitrogen, the LP steam counted as heat delivered (kWh) and
-# the extraction water to deionised water. Electricity, cooling water and the effluent are
-# linked by the shared lci/mappings.yaml. The vent to the flare stays a reported gap (D-010).
+# dilution nitrogen to asu-1's gaseous nitrogen, the MP steam counted as heat delivered (kWh) and
+# the extraction water to deionised water, the vent chillers' -15 C brine to the shared
+# chilled-water entry (its brine level, ADR 0049; D-011). Electricity, cooling water and the
+# effluent are linked by the shared lci/mappings.yaml; the vent below.
 #
 # Changed from the Tier 0 entry (chlorohydrin route): its chlorine (chlor-alkali-1) and lime
 # (lime-1) links are gone with the route, and the propylene, a gap there because no supplier was
@@ -21,6 +22,7 @@ exchanges:
   "feed:MEF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol, kg for kg (D-003)"}
   "feed:NIT": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); boosted to 19 bar(a) for D-102 with its power in P1 (D-007)"}
   "feed:DMW": {use: water, source: "demineralised extraction water by mass: the shared entry is water, deionised (D-006)"}
-  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-101, C-102 and C-301 (Q2, Q5, Q9), counted as the heat it delivers (kWh), D-008"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1600 kPa(a) to the reboiler of C-301B (Q9), counted as the heat it delivers (kWh); the other reboilers are heated by C-301A and C-301B (D-011)"}
+  "product:BRN": {use: chilled-water, source: "heat taken into the -15 C refrigeration brine of the vent chillers E-105 and E-306 (Q15, Q16): chilled-water picks the brine level that serves the exchange's carrier (ADR 0049), as benzyl-chloride-1 and ethylene-dichloride-1 (D-011)"}
   # Wave 7C: wastes of chemical outputs (#309, ADR 0054): by the first route the dataset states, to a treatment entry or a cut-off exclusion.
   "product:VENT": {use: thermal-oxidation-c00, source: "vent gas (90 wt% N2, 9 wt% O2, 1 wt% propylene) flared at the site: the lean gas is not the methane of flare-gas, so the thermal-oxidation entry stands for the flare; 0.9 wt% carbon by the stream's stated composition, the nearest level c00 (ADR 0054)"}

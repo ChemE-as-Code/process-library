@@ -9,27 +9,27 @@ equipment:
     TagName: K-101
     type: Compressor
     EquipmentDescription: 'CO feed compressor, two stages with intercooler and aftercooler'
-    note: '300 to 2300 kPa(a), about 207 kW shaft (ASSUMED efficiency 0.75, D-010)'
+    note: '300 to 2300 kPa(a), about 207 kW shaft (ASSUMED efficiency 0.75, D-010). The only step simulated in DWSIM (process/simulation.yaml, D-014, 1 of 9 steps): 204.3 kW shaft, 200.6 kW cooling; fills no value, 207 kW stands.'
   - id: eq_v101
     TagName: V-101
     type: Vessel
     EquipmentDescription: 'Reactor feed drum (fresh DMA, catalyst solution, methanol/DMA recycle)'
-    note: '450 kPa(a), above the bubble pressure of the DMA-rich feed (D-005)'
+    note: '450 kPa(a), above the bubble pressure of the DMA-rich feed (D-005); not simulated (D-014: sodium methoxide is not a DWSIM compound)'
   - id: eq_p101
     TagName: P-101
     type: Pump
     EquipmentDescription: Reactor feed pump
-    note: '450 to 2400 kPa(a), about 5.7 t/h'
+    note: '450 to 2400 kPa(a), about 5.7 t/h; not simulated (D-014: sodium methoxide). Hand check D-013: 7.7 kW against the 7.6 kW balance.'
   - id: eq_r101
     TagName: R-101
     type: Reactor
     EquipmentDescription: 'DMA carbonylation loop reactor (gas-liquid, CO induced by an ejector into the circulating liquid), with a finishing section under CO for catalyst deactivation'
-    note: '363 K, 2200 kPa(a), US 4,098,820 type (D-005, D-007); sodium formate solids in suspension'
+    note: '363 K, 2200 kPa(a), US 4,098,820 type (D-005, D-007); sodium formate solids in suspension. Not simulated (DWSIM: two inlets, sodium salts; D-014).'
   - id: eq_e101
     TagName: E-101
     type: HeatExchanger
     EquipmentDescription: Reactor circulation cooler (cooling water)
-    note: about 2.4 MW (D-010)
+    note: 'about 2.4 MW (D-010); not simulated (D-014). Hand check D-013: 1.8 MW if the DMA is taken as the liquid it is in the feed (-25 %); both stand.'
   - id: eq_p102
     TagName: P-102
     type: Pump
@@ -39,17 +39,17 @@ equipment:
     TagName: V-102
     type: Vessel
     EquipmentDescription: Reactor gas-liquid separator and vent knock-out
-    note: 'vent to thermal oxidiser (outside the boundary, D-008)'
+    note: 'vent to thermal oxidiser (outside the boundary, D-008); not simulated (D-014: sodium formate in the feed). Hand check D-013: vent methanol 3.6-4.4 mol% on ideal bases against 3 assumed.'
   - id: eq_f101
     TagName: F-101
     type: Filter
     EquipmentDescription: Sodium formate filter (pressure leaf or candle filter)
-    note: about 37 kg/h dry salt; wet cake 25 wt% liquor ASSUMED (D-008)
+    note: 'about 37 kg/h dry salt; wet cake 25 wt% liquor ASSUMED (D-008); not simulated (D-014: DWSIM has no solid phase)'
   - id: eq_c201
     TagName: C-201
     type: Column
     EquipmentDescription: Methanol/DMA recovery column (atmospheric)
-    note: reflux ratio 1.0 ASSUMED (D-009)
+    note: 'reflux ratio 1.0 ASSUMED (D-009); not simulated (D-014: one energy stream per column duty, sodium formate). Hand check D-013: Underwood Rmin 0.07-0.27, so R/Rmin 3.7 or more.'
   - id: eq_e201
     TagName: E-201
     type: HeatExchanger
@@ -68,7 +68,7 @@ equipment:
     TagName: C-202
     type: Column
     EquipmentDescription: 'DMF finishing column (vacuum, 20 kPa(a) top)'
-    note: reflux ratio 0.5 ASSUMED (D-009)
+    note: 'reflux ratio 0.5 ASSUMED (D-009); not simulated (D-014). Hand check D-013: the VLE minimum reflux is 0 (only a non-volatile salt is removed); 0.5 is a wash, not a VLE demand.'
   - id: eq_e203
     TagName: E-203
     type: HeatExchanger

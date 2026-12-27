@@ -1,0 +1,61 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Incineration of chlorinated EDC/VCM residues with HCl recovery, issue
+# ChemE-as-Code/process-library#1486 (Port of Rotterdam node CL8, tracker #1887). Values marked
+# ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data; every
+# decision is in DESIGN.md. The residue rates and compositions are individual values of node CL8 of
+# Tan et al. (2024), CC BY 4.0 (NOTICE.md).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: chlorinated light and heavy ends of one EDC/VCM plant, incinerated in one line
+  feed: {value: 3224.1, unit: kg/h, provenance: given}   # Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node CL8, WS-HE 6.961 kt/a + WS-LE 18.832 kt/a over 8000 h (D-002)
+  feed_kt_per_a: 25.79                 # 3224.1 kg/h in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: given}   # the dataset's annual basis (node CL8), D-002
+  thermal_input_power: {value: 8.71, unit: MW}   # LHV of the residues and the pilot gas, scripts/balance.py
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Heavy ends of EDC purification
+    terminal: HE
+    source_of_values: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node CL8, stream WS-HE: 6.961 kt/a, liquid at 40 C, mass fractions 1,1,2-trichloroethane 0.7842 and EDC 0.2157 (normalised); D-002"
+  - name: Light ends and vents of EDC purification
+    terminal: LE
+    source_of_values: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node CL8, stream WS-LE: 18.832 kt/a, vapour at 62.7 C, mass fractions EDC 0.6688, N2 0.1531, chloroethane 0.0935, MECL 0.0438 (read as chloromethane, ASSUMED), CCl4 0.0176, VCM 0.0149, Ar 0.0064 (sum 0.9981: the stream's H2O 0.0008 and CO2 0.0010 by mass, 0.18 wt% in all, are left out and the rest renormalised to 1); D-002"
+  - name: Natural gas (pilot and support burner)
+    terminal: NG
+    source_of_values: "ASSUMED 25 kg/h as a year average for the pilot flame and start-up; the node has none (D-004)"
+  - name: Combustion air
+    terminal: AIR
+    source_of_values: "composition: Tan et al. 2024 node CL8 stream FS-AIR-1 (mass fractions); rate: scripts/balance.py for a furnace exit of 1473 K (ASSUMED, D-004)"
+  - name: Caustic soda 50 wt%
+    terminal: CAUS
+    source_of_values: "chlor-alkali-1's product NAOH; rate scripts/balance.py, 10 % over the scrubber's HCl and Cl2 (ASSUMED, D-008)"
+  - name: Process water (quench, absorber, scrubber)
+    terminal: QW
+    source_of_values: "scripts/balance.py: quench by adiabatic saturation, absorber water for 30 wt% acid, scrubber make-up for a 10 wt% salt bleed (D-006, D-008)"
+products:
+  - name: Hydrochloric acid 30 wt%
+    terminal: HCLAQ
+    use: "to storage and sale or reuse in oxychlorination after stripping; 30 wt% HCl, within the 25 to 35 % the LVOC BREF names for aqueous absorbers (section 11.4.3.5); ASSUMED strength (D-006)"
+  - name: MP steam
+    terminal: MPS
+    use: "saturated steam at 1500 kPa(a) to the site's header (D-006)"
+  - name: Cleaned flue gas
+    terminal: STACK
+    use: "to the stack at the medians of LVOC BREF Table 11.4 for EDC/VCM end-of-pipe treatment, mg/Nm3 dry at 11 % O2: HCl 3, Cl2 1.2, NOx 36, CO 1.7, TVOC 0.2 (D-007)"
+  - name: Scrubber bleed
+    terminal: EFF
+    use: "NaCl, NaOCl and excess NaOH in water, 10 wt% salts (ASSUMED), to the site's wastewater treatment (D-008)"
+utilities:
+  - {name: MP steam raised in the waste-heat boiler, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 471.4, unit: K}, use: "export to the site's header", note: "ASSUMED pressure; saturated (IAPWS-95, CoolProp 8.0.0), D-006"}
+  - {name: Cooling water, use: "HCl absorber C-101 (heat of absorption)", note: "298.15 to 308.15 K, ASSUMED (D-006)"}
+  - {name: Electric power, use: "forced- and induced-draught fans (pumps not modelled, D-009)"}
+site:
+  location: "ASSUMED: an EU chemical site with an EDC/VCM plant (the Port of Rotterdam cluster of the dataset), an MP steam header, cooling water and a wastewater treatment plant"
+assumptions:
+  - "Furnace exit 1473 K (1200 C): ASSUMED 100 K above the 1100 C for 2 s of IED Article 50(2) for waste above 1 % organic chlorine; the residence time is not modelled (D-004)."
+  - "Organic destruction complete; the HCl/Cl2 split frozen at the Deacon equilibrium of the furnace exit: ASSUMED (D-005)."
+  - "Waste-heat boiler exit 773 K, MP steam at 1500 kPa(a) from feed water at 378 K: ASSUMED (D-006)."
+  - "Absorber: 99.9 % of the HCl into 30 wt% acid, gas out at 313 K saturated: ASSUMED (D-006)."
+  - "Caustic scrubber: 10 % NaOH excess, 10 wt% salts in the bleed, isothermal: ASSUMED (D-008)."
+  - "Stack: the LVOC BREF Table 11.4 medians (cited), not a design of the abatement (D-007)."
+  - "The external tar and the dilute-acid import of node CL8 are left out: ASSUMED boundary (D-002)."

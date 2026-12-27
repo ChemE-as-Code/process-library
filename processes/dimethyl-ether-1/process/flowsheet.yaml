@@ -1,0 +1,417 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Dimethyl ether by gas-phase dehydration of methanol over gamma-alumina, a DME column and a
+# methanol column, the unconverted methanol recycled (DESIGN.md D-001). Where the values come from:
+# - the methanol feed S1 is given by methanol-1's product (composition, D-003) at the rate
+#   ASSUMED for 50 kt/a of DME (D-002);
+# - every other stream and every duty is calculated by `cheme process simulate --fill` (DWSIM,
+#   NRTL, D-008) from the specs in process/simulation.yaml; the reactor is a conversion reactor
+#   at 80 % per pass (D-004).
+schema: cheme/process/v1
+kind: flowsheet
+title: Dimethyl ether by dehydration of methanol over gamma-alumina (50 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: about 6.25 t/h of DME, 99.99 wt% (50 kt/a in 8000 h), methanol conversion 80 % per pass, unconverted methanol recycled (D-002, D-004)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: MEOHF, title: "Methanol grade AA (methanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p101, direction: out, kind: energy}]
+  - id: MPS
+    title: MP steam 1100 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1100, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 457.2, provenance: assumed, source: "saturation at 1100 kPa(a), D-007"}
+      min_approach: {value: 10, provenance: assumed, source: "D-007"}
+    ports: [{id: e101, direction: out, kind: energy}, {id: c201, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-007"}
+      min_approach: {value: 10, provenance: assumed, source: "D-007"}
+    ports: [{id: c202, direction: out, kind: energy}]
+products:
+  - {id: DMEP, title: "Dimethyl ether 99.99 wt% (aerosol grade) to pressurised storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Process water (methanol traces) to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 305.15, provenance: assumed, source: "design basis, D-007"}
+      min_approach: {value: 5, provenance: assumed, source: "D-007"}
+    ports:
+      - {id: e103, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Methanol vaporisation and dehydration (fixed bed of gamma-alumina, feed / effluent superheater)
+    class: ReactingChemicals
+    ports:
+      - {id: meohf, direction: in}
+      - {id: rec, direction: in}
+      - {id: eff, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: SEP
+    title: DME column and methanol column (DME overhead, water out, methanol recycled)
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: dme, direction: out}
+      - {id: rec, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+
+steps:
+  # ---- RXN (D-004 to D-006)
+  - id: M101
+    block: RXN
+    title: Methanol feed drum (fresh methanol and recycled methanol)
+    class: Mixing
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: fresh, direction: in, delegates: meohf}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: P101
+    block: RXN
+    title: Reactor feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  - id: E101
+    block: RXN
+    title: Methanol vaporiser (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: stm}
+  - id: E102
+    block: RXN
+    title: Feed superheater (methanol vapour against the reactor effluent)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: cold_in, direction: in}
+      - {id: cold_out, direction: out}
+      - {id: hot_in, direction: in}
+      - {id: hot_out, direction: out}
+  - id: R101
+    block: RXN
+    title: Dehydration reactor (adiabatic fixed bed, gamma-alumina)
+    class: ReactingChemicals
+    reactions: [DME]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E103
+    block: RXN
+    title: Effluent cooler (partial condensation, cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: eff}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---- SEP (D-005, D-006)
+  - id: C201
+    block: SEP
+    title: DME column (DME overhead, methanol and water from the bottom)
+    class: Distilling
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: top, direction: out, delegates: dme}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: V201
+    block: SEP
+    title: Let-down valve to the methanol column
+    class: SteeringFlow
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: C202
+    block: SEP
+    title: Methanol column (methanol overhead to recycle, water from the bottom)
+    class: Distilling
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: E202
+    block: SEP
+    title: Process water cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ww}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+
+streams:
+  - id: S1
+    title: Fresh methanol
+    from: MEOHF.out
+    to: M101.fresh
+    template: methanol
+    state:
+      design:
+        pressure: {value: 300, provenance: given, source: "methanol-1 product S18 (300 kPa(a)), D-003"}
+        temperature: {value: 313.15, provenance: given, source: "methanol-1 product S18 (313.15 K), D-003"}
+        flow: {value: 8700, basis: mass, provenance: assumed, source: "D-002: the methanol for 6250 kg/h of DME (2 x 32.042 / 46.069 kg/kg) with the traces lost in the process water and the product"}
+        composition: {basis: mass_fraction, values: {MEOH: 0.9995, H2O: 0.0005}, provenance: given, source: "methanol-1 product S18: 0.999111 mol methanol and 0.000889 mol water (DWSIM), as mass fractions; its other traces are below 1e-6 (D-003)"}
+  - id: S2
+    title: Reactor feed (fresh and recycled methanol)
+    from: M101.out
+    to: P101.in
+    template: methanol
+    state:
+      design:
+        temperature: {value: 318.975, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.998226, H2O: 0.00171365, DME: 6.00718e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S3
+    title: Pumped reactor feed
+    from: P101.out
+    to: E101.in
+    template: methanol
+    state:
+      design:
+        temperature: {value: 319.26, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 1000.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.998226, H2O: 0.00171365, DME: 6.00718e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S4
+    title: Methanol vapour
+    from: E101.out
+    to: E102.cold_in
+    template: methanol
+    state:
+      design:
+        temperature: {value: 418.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 990.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.998226, H2O: 0.00171365, DME: 6.00718e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S5
+    title: Reactor inlet (superheated methanol vapour)
+    from: E102.cold_out
+    to: R101.in
+    template: methanol
+    state:
+      design:
+        temperature: {value: 493.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 980.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.998226, H2O: 0.00171365, DME: 6.00718e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S6
+    title: Reactor effluent
+    from: R101.out
+    to: E102.hot_in
+    template: process
+    state:
+      design:
+        temperature: {value: 615.987, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 950.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.199645, DME: 0.399351, H2O: 0.401004}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S7
+    title: Effluent after the superheater
+    from: E102.hot_out
+    to: E103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 547.665, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 940.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.199645, DME: 0.399351, H2O: 0.401004}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S8
+    title: DME column feed (partly condensed effluent)
+    from: E103.out
+    to: C201.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 10879.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.199645, DME: 0.399351, H2O: 0.401004}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S9
+    title: DME product (column distillate)
+    from: C201.top
+    to: DMEP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 312.62, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 880.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 6250.39, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 1.44e-05, DME: 0.999986, H2O: 1.02467e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S10
+    title: DME column bottoms (methanol and water)
+    from: C201.bot
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 394.14, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 4629.23, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.332343, DME: 0.0001, H2O: 0.667557}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S11
+    title: Methanol column feed
+    from: V201.out
+    to: C202.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 363.734, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 160.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 4629.23, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.332343, DME: 0.0001, H2O: 0.667557}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  # S12, S13 and S14: DWSIM's shortcut column C-202 returns its products with the key specs
+  # (water 0.005 in the distillate, methanol 2.5e-4 in the bottoms) but does not renormalise the
+  # rest; its compositions summed to 1.000023 (S12) and 0.999988 (S13, S14). They are closed here
+  # by hand on the non-key majority component (S12 methanol 0.994724 -> 0.994700543, S13/S14 water
+  # 0.999738 -> 0.99975), the flows unchanged; at most 2.3e-5, inside the balance tolerance (D-006).
+  - id: S12
+    title: Recycled methanol (methanol column distillate)
+    from: C202.top
+    to: M101.rec
+    template: methanol
+    state:
+      design:
+        temperature: {value: 342.008, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 2179.62, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.994700543, H2O: 0.005, DME: 0.000299457}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S13
+    title: Methanol column bottoms (process water)
+    from: C202.bot
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 384.473, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 2449.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.99975}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: S14
+    title: Process water to treatment
+    from: E202.out
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        flow: {value: 2449.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.99975}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  # Energy streams: duties calculated by cheme process simulate (DWSIM, D-008)
+  - id: Q1
+    title: P-101 power
+    kind: energy
+    from: POWER.p101
+    to: P101.power
+    state:
+      design:
+        duty: {value: 5.54957, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q2
+    title: E-101 vaporiser duty (MP steam)
+    kind: energy
+    from: MPS.e101
+    to: E101.steam
+    state:
+      design:
+        duty: {value: 4028.64, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q3
+    title: C-201 reboiler duty (MP steam)
+    kind: energy
+    from: MPS.c201
+    to: C201.reb
+    state:
+      design:
+        duty: {value: 1408.43, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q4
+    title: C-201 condenser duty (cooling water)
+    kind: energy
+    from: C201.cond
+    to: CW.c201
+    state:
+      design:
+        duty: {value: 1972.39, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q5
+    title: E-103 effluent cooler duty (cooling water)
+    kind: energy
+    from: E103.cw
+    to: CW.e103
+    state:
+      design:
+        duty: {value: 3206.68, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q6
+    title: C-202 reboiler duty (LP steam)
+    kind: energy
+    from: LPS.c202
+    to: C202.reb
+    state:
+      design:
+        duty: {value: 1566.11, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q7
+    title: C-202 condenser duty (cooling water)
+    kind: energy
+    from: C202.cond
+    to: CW.c202
+    state:
+      design:
+        duty: {value: 1757.06, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  - id: Q8
+    title: E-202 process water cooler duty (cooling water)
+    kind: energy
+    from: E202.cw
+    to: CW.e202
+    state:
+      design:
+        duty: {value: 267.832, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+layout: {bfd: {}, pfd: {}}

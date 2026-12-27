@@ -1,7 +1,21 @@
 name: docs
 # Builds the MkDocs site to check it (links, includes, nav). Build only: nothing is deployed.
+# Only when a file the site is built from changed (ADR 0071): the top-level Markdown, docs/,
+# mkdocs.yml and its requirements, the JSON schemas, lci/ and python/ READMEs, and each process's
+# process.yaml and README.md (docs/hooks/library.py, includes.py).
 on:
   pull_request:
+    paths:
+      - "*.md"
+      - "docs/**"
+      - mkdocs.yml
+      - requirements-docs.txt
+      - "schemas/**"
+      - lci/README.md
+      - python/README.md
+      - "processes/*/process.yaml"
+      - "processes/*/README.md"
+      - .github/workflows/docs.yml
   workflow_dispatch:
 
 permissions:

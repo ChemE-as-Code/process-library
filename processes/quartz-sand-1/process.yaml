@@ -1,0 +1,26 @@
+schema: cheme-as-code/process/v1
+id: quartz-sand-1
+title: Industrial silica sand beneficiation
+summary: Wet scrubbing, sizing and gas drying of quarried sand for metallurgical use at 10 t/h.
+families: [inorganic-chemicals]
+keywords: [quartz, silica sand, attrition, drying]
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: silicon-dioxide, role: feedstock, inventory_key: "feed:PIT", note: "Wet unprocessed sand, quarry gap"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:ATM"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG"}
+  outputs:
+    - {chemical: silicon-dioxide/quarried-sand, role: main-product, inventory_key: "product:SAND"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis:
+  capacity: "10 t/h as shipped (ASSUMED)"
+  operating_hours_per_year: 8000
+references:
+  - title: US EPA AP-42 11.19.1 Sand and Gravel Processing
+    url: https://www.epa.gov/sites/default/files/2020-10/documents/c11s19-1.pdf
+    note: "November 1995, pp. 3-4 and Table 11.19.1-1, p. 6"
+publication: {status: public, license: CC-BY-4.0}

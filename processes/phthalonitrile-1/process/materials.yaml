@@ -1,0 +1,124 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol.
+# Ideal-gas data: `cheme chemistry thermo ... --fit 298.15,1000` (chemicals 1.5.2, thermo 0.6.1).
+# Phthalonitrile, o-tolunitrile and phthalimide have no evaluated heat capacity there: theirs, and
+# the last two's formation enthalpies, are Joback group-contribution estimates (DESIGN.md D-004).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: OX
+    name: o-Xylene
+    formula: C8H10
+    cas: 95-47-6
+    molar_mass: 106.165
+    ideal_gas: {dHf_298: 19100.0, S_298: 353.6, cp_R: [0.401695, 0.0542892, 9.8543e-07, -3.39731e-08, 1.57481e-11], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)"}
+    critical: {Tc: 630.259, Pc: 3737.5, omega: 0.312, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.0305
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.6904, -0.000341543, 1.07847e-05, -1.12444e-08, 3.90876e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.17%)"}
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.9988
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.77947, -0.00302881, 1.00439e-05, -9.9971e-09, 3.39951e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.06%)"}
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.0134
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.73705, -0.00162221, 3.30033e-06, -1.59601e-09, 1.12428e-13], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.07%)"}
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.50001], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.00%)"}
+    critical: {Tc: 150.687, Pc: 4863, omega: -0.00219, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: HCN
+    name: Hydrogen cyanide
+    formula: CHN
+    cas: 74-90-8
+    molar_mass: 27.0253
+    ideal_gas: {dHf_298: 129291.0, S_298: 201.8, cp_R: [2.11079, 0.0112475, -1.66274e-05, 1.37753e-08, -4.46803e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.07%)"}
+    critical: {Tc: 457, Pc: 5400, omega: 0.407, provenance: "given", source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+  - id: CO
+    name: Carbon monoxide
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.0101
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.84311, -0.00252932, 5.88227e-06, -4.23869e-09, 1.03122e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.09%)"}
+    critical: {Tc: 132.86, Pc: 3494, omega: 0.0497, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.0095
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.13892, 0.0106487, -1.14951e-05, 7.22349e-09, -1.98484e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)"}
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.0153
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.15003, -0.00172022, 5.79411e-06, -4.78197e-09, 1.52313e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)"}
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: CH4
+    name: Methane
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.0425
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [3.87724, -0.00434078, 2.5411e-05, -2.33069e-08, 7.11402e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%)"}
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: "NO"
+    name: Nitric oxide
+    formula: "NO"
+    cas: 10102-43-9
+    molar_mass: 30.0061
+    ideal_gas: {dHf_298: 91089.0, S_298: 210.8, cp_R: [4.194, -0.0045325, 1.09161e-05, -9.34682e-09, 2.85904e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.05%)"}
+    critical: {Tc: 180, Pc: 6484.8, omega: 0.588, provenance: "given", source: "chemicals: Tc MATTHEWS, Pc MATTHEWS, omega PSRK"}
+  - id: PN
+    name: Phthalonitrile (1,2-dicyanobenzene)
+    formula: C8H4N2
+    cas: 91-15-6
+    molar_mass: 128.131
+    ideal_gas: {dHf_298: 367911.8, S_298: 367.2, cp_R: [1.39733, 0.0586377, -3.63897e-05, 8.03476e-09], temperature_range: [298.15, 1000], provenance: assumed, source: "dHf_298: chemicals 1.5.2 WEBBOOK, 367.9 kJ/mol (NIST WebBook lists 367.5 +/- 1.9, Sato-Toshima et al. 1980); S_298 and cp_R: Joback estimates, thermo 0.6.1 (D-004)"}
+    critical: {Tc: 867.18, Pc: 3380.2, omega: 0.54, provenance: assumed, source: "chemicals 1.5.2 (Joback)"}
+  - id: OTN
+    name: o-Tolunitrile
+    formula: C8H7N
+    cas: 529-19-1
+    molar_mass: 117.148
+    ideal_gas: {dHf_298: 181490.0, S_298: 361.1, cp_R: [-0.840704, 0.067379, -4.1441e-05, 9.41733e-09], temperature_range: [298.15, 1000], provenance: assumed, source: "dHf_298, S_298 and cp_R: Joback estimates, thermo 0.6.1; benzonitrile's 215.7 kJ/mol plus the toluene-benzene difference gives 183 kJ/mol (D-004)"}
+    critical: {Tc: 709.0, Pc: 3951.7, omega: 0.41, provenance: assumed, source: "chemicals 1.5.2 (Joback)"}
+  - id: PI
+    name: Phthalimide
+    formula: C8H5NO2
+    cas: 85-41-6
+    molar_mass: 147.131
+    ideal_gas: {dHf_298: -127840.0, S_298: 143.3, cp_R: [4.51538, 0.0397473, 8.40865e-06, -1.50862e-08], temperature_range: [298.15, 1000], provenance: assumed, source: "dHf_298, S_298 and cp_R: Joback estimates, thermo 0.6.1 (D-004: 0.14 kmol/h, no weight in the duty)"}
+    critical: {Tc: 879.59, Pc: 5015.7, omega: 0.7, provenance: assumed, source: "chemicals 1.5.2 (Joback); omega ASSUMED, not used by any calculation here"}
+
+# The process templates carry every component: propagate writes the zero flows of the components a
+# stream does not carry, and a template must name them.
+templates:
+  - {id: xylene, title: o-Xylene, components: [OX]}
+  - {id: ammonia, title: Ammonia, components: [NH3]}
+  - {id: air, title: Dry air, components: [N2, O2, AR]}
+  - {id: fuel, title: Natural gas (as methane), components: [CH4]}
+  - {id: organic, title: Organic liquid and vapour, components: [OX, NH3, O2, N2, AR, PN, OTN, PI, HCN, CO, CO2, H2O, CH4, "NO"]}
+  - {id: gas, title: Process gas, components: [OX, NH3, O2, N2, AR, PN, OTN, PI, HCN, CO, CO2, H2O, CH4, "NO"]}
+  - {id: slurry, title: "Phthalonitrile mash, cake and product", components: [OX, NH3, O2, N2, AR, PN, OTN, PI, HCN, CO, CO2, H2O, CH4, "NO"]}
+  - {id: aqueous, title: Aqueous process streams, components: [OX, NH3, O2, N2, AR, PN, OTN, PI, HCN, CO, CO2, H2O, CH4, "NO"]}
+  - {id: flue_gas, title: Thermal oxidiser gas, components: [OX, NH3, O2, N2, AR, PN, OTN, PI, HCN, CO, CO2, H2O, CH4, "NO"]}
+# property_method is a placeholder: no benchmarked package of cheme covers phthalonitrile solid with
+# ammonia water, or an ammonium phosphate solution (DESIGN.md L-1).
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -234,6 +234,77 @@ would give 1.1 % more flow and 0.4 kW more pump power, also inside the tolerance
 Rejected: keeping 1912.3 kW (it leaves out heat the cooler must remove); splitting Q11 into loop
 and transfer pumps (a 0.02 % effect).
 
+## D-017 Check of the C-301 reflux and of a recovery cap: the reflux and boil-up are far short (2026-12-16)
+
+**Decided.** Record only. No value of the flowsheet, equipment list or balance script is changed,
+`--fill` was not run and nothing is resized. Cause for the check: a library-wide screen with
+Raoult's-law volatilities flagged C-301 (design reflux 3.0, minimum 95.4 at constant volatility 2.10,
+saturated-liquid feed, breakeven volatility 31.2). There is no simulator package for this system
+(D-006), so every figure below is a hand estimate, ASSUMED, from vapour pressures that `thermo` 0.6.1
+and `chemicals` 1.5.2 return for the two chlorides (SRC-6; queried at run time, no coefficient copied)
+and from the entry's own ASSUMED liquid heat capacity (0.9 kJ/(kg K), D-008) and heats of vaporisation
+(PCl3 from thermo's correlation, POCl3 from the slope of its vapour pressure, both as in D-008).
+
+**1. The screen's pressure was the wrong one.** The 300 kPa(a) the screen used is a pump discharge:
+S8 (the column feed, after P-202) and S11 (the distillate, after P-301). The column runs at 110 to
+125 kPa(a) (D-010; the bottoms S12 at 125 kPa(a), the distillate temperature 355 K of S11 is a
+bubble point at 120 kPa(a), D-008). At 120 kPa(a) the feed's bubble point is 384 K by thermo's
+vapour pressures (the entry gives 381 K), the Raoult volatility is 2.25 at the feed and 2.4 at the
+top, and the saturated-feed minimum is 84 instead of 106 at 300 kPa(a). The pressure error changes
+the number but not the finding.
+
+**2. The recovery cap does not apply.** Feed S8 4056.1 kg/h is 26.47 kmol/h at 0.470 mol% PCl3,
+0.1245 kmol/h. The distillate S11, 36.0 kg/h at 50 mol%, is 0.2478 kmol/h of which 0.1239 kmol/h
+PCl3, 99.5 % of the feed, as D-008 states. D/F is 0.94 mol% (0.89 wt%) against z of 0.47 mol%, so
+even a pure PCl3 distillate could carry 199 % of what is fed: no cap. (The PCl3 recycle through
+M201 is not endangered by this arithmetic; see 4 for whether the column can do it.)
+
+**3. The feed state.** S8 enters at 323.15 K, 60 K below its bubble point of about 384 K, so q is
+1.25 with the entry's own heat capacity and POCl3's heat of vaporisation of 34.5 kJ/mol (1.18 to
+1.29 for heat capacities of 100 to 160 kJ/(kmol K), ASSUMED range). This is the heat that
+scripts/balance.py puts into the reboiler: Q5 is 65.4 kW, of which the condenser's 8.9 kW is the
+reflux and 56.5 kW the heating of the feed from 323 to 379 K (D-008).
+
+**4. Minimum reflux with the real feed state.** McCabe-Thiele pinch, constant molar overflow,
+temperature-dependent Raoult volatility, distillate 50 mol%, feed 0.470 mol%, column at 120 kPa(a):
+minimum 84 at q = 1 and **58 at q = 1.25** (54 to 66 over the heat-capacity range), against the
+design 3.0. The breakeven constant volatility for a minimum of 3.0 at q = 1.25 is 5.1 (31.2 at q = 1,
+as the screen found), against 2.25 to 2.4. The activity coefficient of PCl3 in POCl3 would have to
+be 2.1 to 2.3 times that of POCl3 for the design to pass; for two phosphorus chlorides with similar
+size and no strong polarity difference that is not expected (judgement, ASSUMED), and Raoult's law is
+a fair start here. A stage-by-stage constant-overflow calculation with volatility 2.3 finds no
+solution at reflux 3 for 30 to 100 stages or at reflux 30 for 100, and at 100 stages recovers 98.5 % at reflux 58 and
+all of it at 70, in line with the pinch.
+
+**5. Why the reflux of 3 fails: the stripping side.** The distillate is a tiny fraction of the feed,
+so the column is a stripper for PCl3 and what counts is the boil-up per unit of liquid, not the
+reflux. Boil-up below the feed V' = (R + 1) D + (q - 1) F = 4 x 0.248 + 0.25 x 26.5 = 7.5 kmol/h
+(the entry's reboiler duty of 65.4 kW is 6.8 kmol/h at 34.5 kJ/mol), liquid there L' = q F + R D =
+33.7 kmol/h. The stripping factor volatility x V' / L' = 2.3 x 7.5 / 33.7 = 0.5 is below 1, so with
+any number of stages no more than about half of the PCl3 is stripped out, against the 99.5 % of
+D-008 and the 76 % that the product specification alone (at most 0.1 wt% PCl3, about 0.11 mol%,
+D-002) would need from a 0.47 mol% feed. At design the product would hold at least about 0.2 mol%
+PCl3, over the specification, not the 21 ppm(wt) that D-002 reports from the specified split.
+At a reflux of 58 to 75 (the minimum and 1.3 times it) the reboiler would be about 0.2 to 0.25 MW
+and the condenser about 0.13 to 0.17 MW (ASSUMED, heat of vaporisation of PCl3 inferred from Q6),
+against 65.4 and 8.9 kW.
+
+**Verdict for C-301 (PCl3 over POCl3): infeasible as specified; a real design defect.** Not an
+ideal-solution artefact (the breakeven volatility is 5.1 against a Raoult value of 2.3, and two
+phosphorus chlorides are close to ideal), not a simulator parameter (no simulator is run, D-006);
+the screen's pressure and feed-state errors move the minimum from 95 to 58 and do not rescue the
+design. The cause is the assumption in D-008 that a reflux ratio of 3 is ordinary for an "easy
+separation", whereas a 0.47 mol% light key with a 0.94 % distillate makes the stripping section govern.
+Settled by the arithmetic above; two inputs would narrow the number, neither would change the
+verdict: a measured isobaric vapour-liquid equilibrium of PCl3 with POCl3 near 120 kPa(a) (the
+volatility), and a measured liquid heat capacity of POCl3 and PCl3 (q). Consequences if confirmed,
+not applied: the reflux, the duties Q5 and Q6, the LP steam use and the LCI's steam-heat figures
+that follow from them, and the column's size in the equipment list (C-301 note), all change; the
+PCl3 recycle S11 and the product purity in D-002 depend on it.
+Assumptions: all estimates ASSUMED; the liquid heat capacity is the entry's own placeholder, the
+vapour pressure of PCl3 is thermo's (a single value per temperature, facts only, library ADR 0037),
+and the pinch uses constant molar overflow.
+
 ## Calculation maturity (2026-10-28)
 `cheme maturity`: calculation maturity none; the claim `concept` (the lowest level of the
 manifest) is kept, as for phosgene-1, and the warning is accepted: feeds and conversions are

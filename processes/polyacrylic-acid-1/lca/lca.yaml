@@ -1,0 +1,54 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Foreground inventory of aqueous sodium polyacrylate dispersant for later supply-chain assessment
+functional_unit:
+  product: SOL
+  amount: 1
+  unit: kg
+  source: S9 solution as delivered, D-001
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Semibatch aqueous acrylic acid polymerisation with post-neutralisation
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:DI
+  missing: DI water generation
+  source: D-005
+- key: feed:ACID
+  missing: Glacial acrylic acid via library
+  source: D-005
+- key: feed:INIT
+  missing: Sodium persulfate at 5/63 mass fraction
+  source: D-005
+- key: feed:CTA
+  missing: Sodium hypophosphite monohydrate at 36.8/76.8 mass fraction
+  source: D-005
+- key: feed:BASE
+  missing: 50 wt% caustic via library
+  source: D-005
+- key: feed:LP
+  missing: Steam generation
+  source: D-005
+- key: product:CW
+  missing: Cooling tower circuit
+  source: D-005
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: ASSUMED D-002
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2013'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic site with merchant feeds
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: Codex for issue 1507, unreviewed

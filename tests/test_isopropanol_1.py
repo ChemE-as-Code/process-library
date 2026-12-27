@@ -10,6 +10,7 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
   99.96 wt% isopropanol;
 - the specific consumptions stated in process.yaml and README.md follow from the streams;
   DESIGN.md's duty table matches every energy stream;
+- the entrainer loop has a purge and the make-up replaces its cyclohexane (#1901, D-012);
 - the LCI subdivides the cut and links the converted propylene to propylene-pdh-1;
 - the process is public with CC-BY-4.0 and requires cheme-as-code 1.17.
 """
@@ -100,18 +101,41 @@ def test_the_design_specifications_hold(streams, comps):
 
 
 def test_specific_consumptions_as_stated(streams):
-    """process.yaml and README.md: 0.706 kg propylene, 0.306 kg water, 1.310 kWh LP steam per kg."""
+    """process.yaml and README.md: 0.707 kg propylene, 0.307 kg water, 1.311 kWh LP steam per kg."""
     p = streams["S24"]["flow"]["value"]
-    assert streams["S1"]["flow"]["value"] / p == pytest.approx(0.706, abs=5e-4)
-    assert streams["S5"]["flow"]["value"] / p == pytest.approx(0.306, abs=5e-4)
-    assert (_duty(streams, "Q2") + _duty(streams, "Q4")) / p == pytest.approx(1.310, abs=5e-4)
+    assert streams["S1"]["flow"]["value"] / p == pytest.approx(0.707, abs=5e-4)
+    assert streams["S5"]["flow"]["value"] / p == pytest.approx(0.307, abs=5e-4)
+    assert (_duty(streams, "Q2") + _duty(streams, "Q4")) / p == pytest.approx(1.311, abs=5e-4)
     assert _duty(streams, "Q1") / p == pytest.approx(0.0451, abs=5e-5)
     cw = sum(_duty(streams, q) for q in ("Q3", "Q5", "Q6", "Q7")) / p
     assert cw == pytest.approx(1.563, abs=5e-4)
     assert sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p == pytest.approx(0.0423, abs=5e-5)
-    for text in ("0.706 kg", "0.306 kg", "1.310 kWh", "0.0451 kWh", "1.563 kWh", "0.0423 kWh"):
+    for text in ("0.707 kg", "0.307 kg", "1.311 kWh", "0.0451 kWh", "1.563 kWh", "0.0423 kWh"):
         assert text in _text("process.yaml"), text
         assert text in _text("README.md"), text
+
+
+def test_the_entrainer_loop_is_purged(sheet, streams, comps):
+    """D-012 (#1901): X301 bleeds 0.155 % of the organic recycle to the light ends; the make-up
+    replaces its cyclohexane (6.34 g/kg), and the steam is stated as a lower bound."""
+    steps = {s["id"]: s for s in sheet["steps"]}
+    assert steps["X301"]["split"] == {"purge": 0.00155}
+    s14, s27 = streams["S14"]["flow"]["value"], streams["S27"]["flow"]["value"]
+    assert s27 / s14 == pytest.approx(0.00155, rel=1e-3)
+    p = streams["S24"]["flow"]["value"]
+    assert streams["S25"]["flow"]["value"] / p == pytest.approx(0.00634, abs=5e-6)
+    # the cyclohexane balance closes over the plant's outlets (residual gas, light ends with the
+    # purge, product), and the purge carries nearly all of it
+    cyh_out = sum(_kg(streams[s], comps).get("CYH", 0.0) for s in ("S8", "S28", "S24"))
+    assert cyh_out == pytest.approx(streams["S25"]["flow"]["value"], rel=1e-3)
+    assert _kg(streams["S27"], comps)["CYH"] / streams["S25"]["flow"]["value"] > 0.99
+    assert "6.34 g/kg" in _text("process.yaml") and "6.34 g/kg" in _text("lca/mappings.yaml")
+    assert "mg/kg" not in _text("lca/mappings.yaml")
+    # the C6 rate that sizes the purge is an assumption, not a bound (US 4,760,203 reports
+    # isohexenes plus n-propanol below 0.1 mol%)
+    assert "upper bound" not in _text("lca/lca.yaml")
+    lca = _text("lca/lca.yaml")
+    assert "lower bound" in lca and "lower bound" in _text("DESIGN.md")
 
 
 def test_design_duty_table_matches_the_flowsheet(streams):

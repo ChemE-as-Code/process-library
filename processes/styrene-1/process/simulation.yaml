@@ -116,24 +116,22 @@ specs:
     outlet_pressure: {value: 150, provenance: assumed, source: "D-010: P-201 discharge"}
     efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
   C301:
-    unit: shortcut_column
-    light_key: TOL
-    heavy_key: EB
-    light_key_in_bottoms: 0.003
-    heavy_key_in_distillate: 0.02
-    reflux_ratio: 29.86
+    unit: distillation_column         # D-018: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24                        # D-018: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 18                    # D-018: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    condenser_spec: {reflux_ratio: 29.86}  # D-018: ASSUMED, see there
+    reboiler_spec: {flow: {value: 579.986, unit: kmol/h, provenance: assumed, source: "D-018: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 50, provenance: assumed, source: D-008}
     reboiler_pressure: {value: 65, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}
   C304:
-    unit: shortcut_column
-    light_key: BZ
-    heavy_key: TOL
-    light_key_in_bottoms: 0.01
-    heavy_key_in_distillate: 0.005
-    reflux_ratio: 2.91
+    unit: distillation_column         # D-018: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 25                        # D-018: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 18                    # D-018: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    condenser_spec: {reflux_ratio: 4.5}  # D-018: ASSUMED, see there
+    reboiler_spec: {flow: {value: 10.45, unit: kmol/h, provenance: assumed, source: "D-018: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 45, provenance: assumed, source: D-008}
     reboiler_pressure: {value: 60, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}

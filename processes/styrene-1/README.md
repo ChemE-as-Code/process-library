@@ -54,8 +54,8 @@ history).
 ## Not counted yet (TODO)
 
 Off-gas aromatics recovery, heat recovery from the effluent, coke and its CO/CO2, gums, spent
-solvents, fugitive, vacuum-vent and storage emissions, vacuum systems and fans (cut off), catalyst
-ageing. The open inputs are listed in DESIGN.md.
+solvents, fugitive, vacuum-vent and storage emissions, catalyst ageing. Electricity (46 kWh/t with
+the vacuum systems and small machines, D-017) is a lower bound: the BREF's range is 50-170 kWh/t. The open inputs are listed in DESIGN.md.
 
 ## Working here
 

@@ -1,0 +1,36 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory per kg of 95 wt% flakes, without credit for condensate return.
+functional_unit: {product: PFA, amount: 1, unit: kg}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Two vacuum films, drum flaking and rotary air drying
+rights: CC-BY-4.0
+case: design
+system_model: cutoff
+allocation: {method: none}
+flows:
+  - {key: feed:FORMALIN, missing: Formalin solution linked in Atlas, source: DESIGN.md}
+  - {key: feed:HEAT, missing: Delivered steam heat, source: DESIGN.md}
+  - {key: feed:POWER, missing: Grid, source: DESIGN.md}
+  - {key: feed:WATER, missing: Process water, source: DESIGN.md}
+  - {key: feed:AIR, free: true, source: Ambient air}
+  - {key: product:RETURN, free: true, source: Returned to formalin plant without credit}
+  - {key: product:VENT, emission: true, source: DESIGN.md}
+  - {key: emission:CH2O, elementary: {compartment: air}, source: DESIGN.md}
+  - {key: emission:H2O, free: true, source: Water vapour}
+  - {key: emission:N2, free: true, source: Carrier air}
+  - {key: emission:O2, free: true, source: Carrier air}
+operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED}
+dataset:
+  version: 0.1.0
+  geography: {description: Generic integrated formalin site}
+  review: {type: none}
+  data_generator: ChemE-as-Code issue 1451
+emission_exclusions:
+  - id: absorber-return
+    method: effluent
+    exchange: product:RETURN
+    reason: The adjacent formalin plant recovers this stream in its absorber without credit. There is no effluent discharge at this boundary.
+    source: DESIGN.md

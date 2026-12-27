@@ -162,7 +162,10 @@ def test_the_lci_allocates_by_mass_and_links():
     assert lca["allocation"]["coproducts"] == ["BDP", "RAF1", "C4AC", "C3L", "HVY"]
     assert "method" not in lca["allocation"]
     mappings = _load("lca/mappings.yaml")["exchanges"]
-    assert mappings["feed:CC4"]["dataset"] == {"path": "processes/ethylene-1/lca/dataset.yaml", "product": "product:CRUDEC4"}
+    # the crude C4 comes from the naphtha cracker since #1905 (before: ethylene-1's ethane cracker cut)
+    assert mappings["feed:CC4"]["dataset"] == {"path": "processes/ethylene-naphtha-1/lca/dataset.yaml", "product": "product:CRUDEC4"}
+    supplier = yaml.safe_load((PROCESS.parent / "ethylene-naphtha-1" / "lca" / "dataset.yaml").read_text(encoding="utf-8"))
+    assert "product:CRUDEC4" in {e["key"] for e in supplier["exchanges"]}
     # no co-product is linked (ADR 0042)
     assert not any(key.startswith("product:") for key in mappings)
     assert not (PROCESS / "lca" / "datasets").exists()

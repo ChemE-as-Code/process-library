@@ -1,0 +1,29 @@
+# chloroacetic-acid-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), an exclusion, or a
+# `properties_reason`.
+#
+# Linked here: the acetic acid, the acetic anhydride, the chlorine and the hydrogen to their
+# library producers, the LP steam counted as heat delivered (kWh), the demineralised water, the
+# wastes and the consumables to shared entries. Electricity, cooling water and the chilled water
+# at 7 degC are linked by the shared lci/mappings.yaml (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, acetic acid by methanol carbonylation (99.93 wt%), the stream this feed takes, kg for kg (D-003)"}
+  "feed:AANF": {dataset: {path: processes/acetic-anhydride-1/lca/dataset.yaml, product: "product:AC2O"}, source: "the Atlas producer acetic-anhydride-1, acetic anhydride 99.5 wt%, the stream this feed takes, kg for kg (D-003)"}
+  "feed:CL2F": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas 400 kPa(a) with its 0.81 wt% oxygen, the stream this feed takes (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, 99.9 mol% hydrogen, kg for kg (D-003)"}
+  "feed:DMW1": {use: water, source: "demineralised water of the hydrolysis by mass: the shared entry is water, deionised (D-006)"}
+  "feed:DMW2": {use: water, source: "demineralised water of the hydrochloric acid by mass: the shared entry is water, deionised (D-008)"}
+  "feed:DMW3": {use: water, source: "demineralised water of the product solution by mass: the shared entry is water, deionised (D-009)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the three column reboilers (Q4, Q9, Q11), counted as heat delivered (kWh), D-010"}
+  "product:HEAVY": {use: incineration-c30, source: "incineration of the heavy ends; 28.3 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "product:PURGE": {use: thermal-oxidation-c00, source: "thermal oxidation of the hydrogen loop's purge, which carries no carbon (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c00, source: "the tail gas after the caustic scrubber to the thermal oxidiser; no carbon in it (ADR 0054); the caustic is the consumable vent-caustic"}
+  "consumable:vent-caustic": {use: sodium-hydroxide, source: "caustic soda counted as NaOH 100 %, the shared entry's basis (D-008)"}
+  "disposal:consumable.vent-caustic": {use: wastewater, source: "the scrubber's bleed to wastewater treatment, counted by the mass of its caustic; the bleed's water is not modelled (D-008)"}
+  "consumable:catalyst-palladium": {use: palladium, source: "the palladium of the catalyst by its metal content; its recovery from the spent charge is not credited (cut-off); HIGH IMPACT per kg (D-007)"}
+  "consumable:catalyst-carbon": {use: activated-carbon, source: "the activated carbon support of the catalyst by mass, granular carbon for the extrudates (D-007)"}
+  "disposal:consumable.catalyst-palladium": {use: material-recovery, source: "spent palladium catalyst to a precious-metal refiner: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "disposal:consumable.catalyst-carbon": {use: material-recovery, source: "the carbon goes with its palladium to the precious-metal refiner: cut-off at the point of recycling (ADR 0054)"}

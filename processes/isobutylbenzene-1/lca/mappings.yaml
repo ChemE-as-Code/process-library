@@ -1,0 +1,21 @@
+# isobutylbenzene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The toluene and the propylene link through their registry slugs (process.yaml `chemistry:`) and
+# the shared entries toluene (btx-1) and propylene. The MP steam is counted as heat delivered
+# (steam-heat), as methanethiol-1 does for its LP steam. The power and cooling water link the
+# shared entries by their registry slugs. The two organic by-product streams are burnt with heat
+# recovery: the cut-off exclusion energy-recovery (ADR 0054). The spent catalyst goes to
+# hazardous-waste deposit; the catalyst itself (sodium on potassium carbonate) links a screening
+# proxy by its components (DESIGN.md D-006, D-016).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:TOLF": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}, source: "the Atlas producer btx-1, toluene 99.88 wt% from catalytic reformate (D-003): the dominant source of toluene in the one open statement read (ATSDR toluene profile, about 80 % of the toluene produced in the United States); the other producers (the toluene co-product of styrene-1 at about 96 mol%, p-xylene-1's toluene-rich cut) are less pure than the dry toluene the exchange assumes"}
+  "feed:PROPF": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, polymer-grade propylene 99.6 mol% (D-003), as the feed's stream S5 assumes; ethylene-1's co-product propylene and mto-olefins-1 are not chosen. No open route statistic with an Atlas supplier exists for a market of the plant's region (markets/propylene.yaml has China exported, Europe and the United States planned)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to the trim heater E-102 and the reboilers of C-201 to C-203, counted as heat delivered (kWh, condensate returned) (D-010)"}
+  "consumable:alkylation-catalyst": {use: sodium-potassium-carbonate-catalyst, source: "the catalyst by its sodium and potassium carbonate, kg for kg, the Dy2O3 promoter not counted; the once-through 0.133 kg per kg of product is itself ASSUMED (D-006, D-016)"}
+  "product:HEXP": {use: energy-recovery, source: "hexene light ends burnt in the site's boiler or fuel system with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:NBBP": {use: energy-recovery, source: "n-butylbenzene-rich heavy ends burnt in the site's boiler or fuel system with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "disposal:consumable.alkylation-catalyst": {use: hazardous-waste-landfill, source: "the spent, quenched catalyst cake to hazardous-waste deposit (D-006)"}

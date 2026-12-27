@@ -1,0 +1,45 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Phosphorus pentoxide from white phosphorus, library issue ChemE-as-Code/process-library#1454.
+# Values marked ASSUMED are choices of this concept study; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: Phosphorus pentoxide powder, to packing
+  product: {value: 5000, unit: t/a, provenance: assumed}          # ASSUMED (D-002): no open plant capacity read
+  product_kg_per_h: 625               # = 5000 t/a / 8000 h/a
+  co_product: "phosphoric acid 85 wt%, 801 t/a (100.13 kg/h), from the tail-gas scrubber (D-007)"
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+feeds:
+  - name: White phosphorus
+    composition: "taken as pure P4 (ASSUMED, D-004); arsenic and organic impurities not modelled"
+    origin: "outside the boundary: the electric furnace is a separate candidate (library issue #1167)"
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: given}, temperature: {value: 348.15, unit: K, provenance: given}}
+    flow: "299.745 kg/h, 0.4796 kg per kg of powder (scripts/balance.py)"
+  - name: Ambient air
+    composition: "78.12 % N2 (with CO2), 20.95 % O2, 0.93 % Ar dry; 60 % relative humidity at 25 C (ASSUMED)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "2275.0 kg/h, of it 1811.8 kg/h dried to the burner"
+  - name: Demineralised water
+    composition: "taken as pure water"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "114.73 kg/h to the scrubber"
+products:
+  - name: Phosphorus pentoxide powder
+    purity: "taken as pure P4O10, hexagonal (loose, reactive) modification as US 4,219,533 A makes; no assay sourced (ASSUMED, D-006)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "sealed drums filled under dry gas (packing not modelled)"}
+  - name: Phosphoric acid 85 wt%
+    purity: "85 wt% H3PO4 in water (strength ASSUMED, D-007)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 314.32, unit: K, provenance: calculated}, battery_limit: "acid tank (outside the boundary)"}
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009)"}
+  - {name: Electric power, use: "air compressor C-101, acid pump P-201", note: "D-003, D-007"}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Capacity 5 kt/a, 8000 h/a (D-002)."
+  - "2.0 % O2 in the burnt gas, 900 C at the chamber outlet and 91 % of the phosphorus collected as powder, all of one patent example (D-004 to D-006)."
+  - "Air dried to a dew point of -40 C in a heatless dryer (D-003)."
+  - "All of the reaction heat is rejected to cooling water; steam raising is a variant (D-009)."
+  - "Not in this entry: thermal phosphoric acid and polyphosphoric acid as main products (D-001)."

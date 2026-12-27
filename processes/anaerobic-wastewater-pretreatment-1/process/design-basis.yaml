@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# High-rate anaerobic pretreatment, library issue ChemE-as-Code/process-library#1463. Values marked
+# ASSUMED are engineering choices of this concept study, not client or supplier data; every decision
+# is in DESIGN.md. Built from open sources only.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Wastewater treated (the service); the pretreated effluent goes to aerobic polishing
+  product: {value: 3000, unit: m3/d, provenance: assumed}            # ASSUMED (D-002), inside the 2720 to 5780 m3/d of a brewery (SRC-3)
+  cod_load_kg_per_h: 667.6           # 125 m3/h x 5.341 kg COD/m3
+  operating_time: {value: 8760, unit: h/a, provenance: assumed}     # ASSUMED: runs with the producing plant; year-round
+  turndown: {value: 50, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Wastewater, brewery type
+    composition: "total COD 5341 g/m3 (soluble 3902), protein 273 g/m3, ammonia nitrogen 8.6 g N/m3, orthophosphate 23.7 g/m3, pH 6.0: means of 14 samples of a brewery (SRC-1); alkalinity 500 g CaCO3/m3, the lowest value measured there (D-005); sulfate 50 g/m3 ASSUMED (D-006)"
+    origin: "the producing plant, screened (screening outside the boundary)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 301.05, unit: K, provenance: given}}
+    flow: "125 m3/h, 125 000 kg/h at 1000 kg/m3"
+  - name: Caustic soda
+    composition: "50 wt% NaOH in water (chlor-alkali-1's product)"
+    origin: "chlor-alkali-1 of this library"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.71 kg NaOH per m3 at the design alkalinity (scripts/balance.py); it falls to zero at about 1.7 kg CaCO3/m3 (D-005)"
+  - name: Urea
+    composition: "CH4N2O, counted dry"
+    origin: "urea-1 of this library"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "18 g per m3 (scripts/balance.py, D-005)"
+  - name: Iron hydroxide
+    composition: "counted as FeOOH, without binder and water"
+    origin: "supplier of desulfurisation media"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "23 g per m3, year average (D-008)"
+products:
+  - name: Pretreated effluent
+    purity: "COD 1121 g/m3 (79 % removed), 100 g/m3 of biomass, ammonium 10 g N/m3, pH 6.8, dissolved methane 17 g/m3; not fit for discharge"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 308.15, unit: K, provenance: assumed}, battery_limit: "to aerobic polishing (utility-wwtp), by gravity"}
+  - name: Biogas
+    use: "270 Nm3/h dry at 63 mol% methane: 69 % to the boiler, 26 % to the flare, 5 % lost by leakage (D-007 to D-009); none exported"
+  - name: Excess granular sludge
+    use: "522 kg/h at 40 g VSS per kg, to digestion or incineration with energy recovery, or as seed for other reactors (D-010)"
+utilities:
+  - {name: Electric power, use: "pumps, mixers, blower, boiler fan", note: "22 kW, 0.17 kWh per m3, ASSUMED heads and efficiencies (D-009)"}
+  - {name: Hot water, use: "feed heater", note: "raised on site from biogas (D-009)"}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 283.15, unit: K, provenance: assumed}            # ASSUMED, annual mean for the heat losses
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: UASB with granular sludge; contact process, anaerobic filter, fluidised bed, EGSB, IC, fixed-bed loop and membrane reactors are variants, not designed (D-001)."
+  - "One measured brewery influent stands for concentrated, mainly soluble organic effluents (D-002)."
+  - "79 % COD removal, the measured full-scale value of the same brewery (D-004)."
+  - "5 % of the biogas leaks: the IPCC default for digesters, not a measurement of a UASB reactor (D-007)."
+  - "All dissolved methane is counted as released to air downstream (D-007)."
+  - "Aerobic polishing, screening, sludge treatment and odour control are outside the boundary (D-001, D-010)."

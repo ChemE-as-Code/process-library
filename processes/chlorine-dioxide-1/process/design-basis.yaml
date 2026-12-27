@@ -1,0 +1,48 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Library issue ChemE-as-Code/process-library#1567. Values marked ASSUMED are engineering choices
+# of this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: Chlorine dioxide (as pure ClO2) in the solution delivered
+  product: {value: 3500, unit: t/a, provenance: assumed}          # ASSUMED (D-002): 10 t/d, the demand of kraft-pulp-1
+  operating_time: {value: 8400, unit: h/a, provenance: assumed}   # ASSUMED (D-002): as kraft-pulp-1
+  turndown: {value: 50, unit: "%", provenance: assumed}           # ASSUMED, not checked
+feeds:
+  - name: Sodium chlorate
+    composition: "crystal, 99.6 wt% NaClO3, 0.28 wt% NaCl, 0.12 wt% water (ASSUMED equal to the product of sodium-chlorate-1, rounded)"
+    origin: "sodium-chlorate-1 of this library (D-003)"
+    rate: "1.65 kg NaClO3 per kg ClO2 (BREF 2015 Table 3.2, D-004)"
+  - name: Methanol
+    composition: "Grade AA, counted as pure methanol"
+    origin: "methanol-1 of this library (D-003)"
+    rate: "0.17 kg per kg ClO2 (BREF 2015 Table 3.2, D-005)"
+  - name: Sulfuric acid
+    composition: "98.5 wt%"
+    origin: "sulfuric-acid-1 of this library (D-003)"
+    rate: "from the stoichiometry and the free acid of the cake (D-004)"
+  - name: Process water
+    composition: "treated mill water at 288 K, counted as pure water"
+    origin: "the pulp mill"
+    rate: "about 99 kg per kg ClO2, nearly all of it absorption water"
+products:
+  - name: Chlorine dioxide water
+    purity: "10 g ClO2 per kg of solution, with the chlorine (about 0.26 g/kg), formic acid (1.4 g/kg) and unreacted methanol (0.4 g/kg) of the generator gas (D-005)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed, source: "kraft-pulp-1, stream S14"}, temperature: {value: 280.8, unit: K, provenance: assumed, source: "scripts/balance.py"}, battery_limit: "pump discharge; the storage tanks and their vents belong to the mill (D-009)"}
+  - name: Sodium sesquisulfate cake
+    use: "sodium and sulfur make-up of the kraft mill's recovery cycle, outside the boundary (D-008)"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.05, unit: K, provenance: assumed}, use: "reboiler E-201 and dissolving tank T-101", note: ASSUMED (D-007)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: gas cooler E-301, note: ASSUMED (D-007)}
+  - {name: Ice water, supply_temperature: {value: 274.15, unit: K, provenance: assumed}, return_temperature: {value: 279.15, unit: K, provenance: assumed}, use: "absorption water chiller E-302", note: "ASSUMED, the level of utility-ice-water (D-007)"}
+  - {name: Electric power, use: "circulation pump, vacuum pump, product pump, filter and small drives", note: ASSUMED (D-007)}
+site:
+  location: ASSUMED generic bleached kraft pulp mill, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}   # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: methanol as reductant in a vacuum generator that crystallises sodium sesquisulfate, no salt metathesis (D-001)."
+  - "The chlorate not turned into ClO2 ends as chlorine; the little chlorate left in the cake aside (D-004)."
+  - "Methanol is oxidised to formic acid and CO2 only; the rest passes unreacted into the product (D-005)."
+  - "The ClO2 partial pressure behind the gas cooler is held at 8.5 kPa by an air bleed and an outlet temperature of 30 C; colder gas is richer in ClO2 (D-006, D-011)."
+  - "Recoveries of the absorber and scrubber, the slurry density, the cake moisture and the wash are ASSUMED (D-004, D-006)."

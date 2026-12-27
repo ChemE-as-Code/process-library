@@ -1,0 +1,75 @@
+# Components and templates of bromomethane-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial as printed by `cheme
+# chemistry thermo` (the `chemicals` package; bromomethane's cp/R fitted to thermo TRCIG
+# 298.15-1000 K, the others Poling 5th ed.). Hydrobromic acid and sulfuric acid are aqueous
+# electrolyte solutions: no ChemE-as-Code package covers them (`cheme process methods`), so
+# their enthalpy and phase are not calculated by cheme; the energy balance of scripts/balance.py
+# uses an ASSUMED heat of solution for the acid (DESIGN.md D-006). Sulfuric acid is a liquid
+# only: its gas-phase data would be wrong for it and are not given. Molar masses: IUPAC 2021
+# abridged atomic weights applied to the formulae, as chemicals/chemicals.yaml does.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: MEBR
+    name: Bromomethane (methyl bromide)
+    formula: CH3Br
+    cas: 74-83-9
+    inchikey: GZUXJHMPEANEGY-UHFFFAOYSA-N
+    molar_mass: 94.939
+    normal_boiling_point: 276.55    # 3.4 degC (thermo); Ullmann Bromine Compounds, DOI 10.1002/14356007.a04_405, Sec. 1.4.6, p. 11: 3.56 degC
+    critical: {Tc: 467, Pc: 8265.79, omega: 0.1642, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -36380.0, S_298: 246.4, cp_R: [2.00229, 0.0109073, -2.753e-07, -5.97681e-09, 2.91117e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.23%)"}
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    inchikey: OKKJLVBELUTLKV-UHFFFAOYSA-N
+    molar_mass: 32.042
+    normal_boiling_point: 337.63    # chemicals 1.5.2 / thermo 0.6.1 Tb
+    critical: {Tc: 513.38, Pc: 8215.85, omega: 0.5625, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -200700.0, S_298: 239.9, cp_R: [4.714, -0.006986, 4.211e-05, -4.443e-08, 1.535e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: HBR
+    name: Hydrogen bromide
+    formula: HBr
+    cas: 10035-10-6
+    inchikey: CPELXLSAUQHCOX-UHFFFAOYSA-N
+    molar_mass: 80.912
+    normal_boiling_point: 206.77    # chemicals 1.5.2 / thermo 0.6.1 Tb
+    ideal_gas: {dHf_298: -35850.0, S_298: 198.7, cp_R: [3.842, -0.003098, 9.17e-06, -1.032e-08, 4.26e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.), via cheme chemistry thermo"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12    # chemicals 1.5.2 / thermo 0.6.1 Tb
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: DME
+    name: Dimethyl ether
+    formula: C2H6O
+    cas: 115-10-6
+    inchikey: LCGLNKUTAGEVQW-UHFFFAOYSA-N
+    molar_mass: 46.068
+    normal_boiling_point: 248.37    # chemicals 1.5.2 / thermo 0.6.1 Tb
+    critical: {Tc: 400.378, Pc: 5336.8, omega: 0.196, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -184020.0, S_298: 266.4, cp_R: [4.361, 0.00607, 2.899e-05, -3.581e-08, 1.282e-11], temperature_range: [100, 1000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: H2SO4
+    name: Sulfuric acid
+    formula: H2SO4
+    cas: 7664-93-9
+    inchikey: QAOWNCQODCNURD-UHFFFAOYSA-N
+    molar_mass: 98.079
+    normal_boiling_point: 610.0     # chemicals 1.5.2 / thermo 0.6.1 Tb (610.15 K); a non-volatile marker only
+templates:
+  - {id: methanol, title: "Methanol feed", components: [MEOH]}
+  - {id: acid, title: "Hydrobromic acid 48 wt-%", components: [HBR, H2O]}
+  - {id: overhead, title: "Still overhead vapour and wet gas", components: [MEBR, DME, H2O, HBR, MEOH]}
+  - {id: aqueous, title: "Aqueous condensate and effluent", components: [MEBR, H2O, HBR, MEOH]}
+  - {id: gas, title: "Dry bromomethane gas and product", components: [MEBR, DME]}
+  - {id: sulfuric, title: "Sulfuric acid, fresh and spent", components: [H2SO4, H2O, DME]}
+# property_method is a placeholder: no benchmarked package covers HBr-water or sulfuric acid
+# (electrolytes, core's electrolyte support); stream properties are not filled (D-006).
+property_method:
+  adapter: thermo
+  status: placeholder

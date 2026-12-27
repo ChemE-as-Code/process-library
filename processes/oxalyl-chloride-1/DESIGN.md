@@ -452,6 +452,15 @@ removed, chilled water 0.386 kWh removed; out: POCl3 2.673 kg, hydrochloric acid
 2.760 kg, heel purge 0.272 kg, tail gas 0.167 kg (0.062 kg CO, 0.097 kg CO2, 0.008 kg chlorine).
 Not counted: the vacuum pump's and the vacuum break's vapours and the tanks' breathing
 (`emission_exclusions`, D-010).
+Addendum (2026-12-17, oxalic-acid-1, #1618): the oxalic acid (feed:OXAF) is no longer a gap. The
+Atlas links it to oxalic-acid-1's dihydrate at that product's oxalic acid content 0.713419 (ADR
+0043, lca/mappings.yaml), 1.402 kg of dihydrate per kg of the anhydrous acid this route needs.
+The energy to dry the dihydrate to the anhydrous acid is not counted (an open gap, named in
+lca.yaml). Before the link the open build fell back on the open Tier-0 sodium formate estimate
+(about 2.10 kg CO2-eq per kg of anhydrous acid); oxalic-acid-1 gives about 3.81, mostly its
+ASSUMED N2O (its D-005), so this product's open cradle-to-gate result moves from 6.01 to about
+6.91 kg CO2-eq per kg (open build of 2026-12-17). At oxalic-acid-1's analogue N2O cases (its
+D-005, 81 to 99 kg N2O per t) it would be about 18 to 21.
 
 ## D-013 Dedicated train (2026-11-12)
 Decision: R-101, V-102, E-102, E-103, C-201, K-201, T-203 and A-101 make only oxalyl chloride,

@@ -1,0 +1,89 @@
+# Goal and scope of the isobutylbenzene-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-012): every exchange comes from the solved
+# flowsheet (process/flowsheet.yaml, design case, DWSIM run of process/simulation-run.json).
+# Core's own study links no background: every feed, utility and treatment is `missing:` with the
+# activity it should connect to. The Atlas build links what the library holds through
+# lca/mappings.yaml and the shared lci/mappings.yaml (toluene of btx-1, propylene, the site
+# utilities); the rest stay gaps (never 0). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of isobutylbenzene from toluene and propylene by
+  side-chain alkylation over sodium on potassium carbonate, at the concept stage: the foreground
+  exchanges per kg of isobutylbenzene at the plant gate with their provenance, ready to be linked
+  to the library's toluene and propylene datasets and the site utilities. Flows are concept
+  estimates on patent selectivities and an assumed per-pass conversion, catalyst consumption and
+  column specifications (D-004 to D-010). It is the library's own producer of the isobutylbenzene
+  that ibuprofen-1 takes (D-013).
+functional_unit: {product: IBBP, amount: 1, unit: kg, source: "1 kg of liquid isobutylbenzene (about 99.8 wt%) at the plant gate, stream S20 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-012)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "Liquid-phase side-chain alkylation of toluene with propylene over metallic sodium on potassium carbonate (150 C, 5000 kPa(a), toluene/propylene 2 mol/mol) in a cooled stirred slurry reactor with feed/effluent exchange; light-ends, toluene (recycled) and isomer columns; 5 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # ---- raw materials
+  - {key: feed:TOLF, missing: "no background in core's study; the Atlas build links toluene through the shared lci/mappings.yaml (btx-1's product:TOLUENE); connect to: toluene, liquid, per kg", source: "stream S1, fresh toluene (D-003)"}
+  - {key: feed:PROPF, missing: "no background in core's study; the Atlas build links propylene through the shared lci/mappings.yaml; connect to: propylene, per kg", source: "stream S5, propylene feed (D-003)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams Q1 (P-101), Q2 (P-102) and Q3 (P-103), D-010"}
+  - {key: feed:MPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, MP 1000 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy streams Q4 (E-102) and Q7, Q9, Q11, the three column reboilers (D-010)"}
+  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q5 (R-101), Q6 (E-103), Q8, Q10 and Q12 (the column condensers) and Q13 (E-104), D-010"}
+  # ---- wastes and residues
+  - key: product:HEXP
+    treatment: {kind: waste, route: "hexene light ends (about 94 wt% 4-methyl-1-pentene with 5 wt% propylene and 0.6 wt% toluene) burnt in the site's boiler or fuel system with heat recovery", hazardous: true}
+    missing: "no background in core's study; the Atlas build maps it to the cut-off exclusion energy-recovery (burden-free under cut-off, the user of the heat carries the combustion); connect to: a fuel or waste-to-energy route if a recovery burden is to be carried"
+    source: "stream S15 (D-008)"
+  - key: product:NBBP
+    treatment: {kind: waste, route: "n-butylbenzene-rich heavy ends (98 wt% n-butylbenzene, 2 wt% isobutylbenzene) burnt in the site's boiler or fuel system with heat recovery, or sold as a solvent", hazardous: true}
+    missing: "no background in core's study; the Atlas build maps it to the cut-off exclusion energy-recovery; connect to: a solvent market if the stream is sold (it would then be a co-product with mass allocation, 9.9 % of the output mass, D-012)"
+    source: "stream S21 (D-008, D-012)"
+
+  - {key: product:RVNT, free: true, source: "reactor vapour outlet of the liquid-full reactor: zero flow at design (stream S11), nothing released"}
+
+emission_exclusions:
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive toluene, propylene and hexene from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-04)"
+    source: "DESIGN.md I-04"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "the toluene, propylene and product storages are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary"
+    source: "design basis"
+  - id: non-routine-releases
+    method: non-routine
+    reason: "start-up, shutdown and relief releases of propylene and toluene to the flare are not estimated at the concept stage (no relief or flare study, D-014)"
+    source: "D-014"
+
+consumables:
+  - id: alkylation-catalyst
+    title: Metallic sodium (about 5 wt%) on potassium carbonate with a Dy2O3 promoter, consumed once in R-101
+    unit: t
+    per_year: 680
+    catalyst: true
+    missing: "no background: production of sodium dispersed on potassium carbonate (sodium metal is made by molten-salt electrolysis; potassium carbonate by the chlor-alkali route), and the quench and treatment of the spent catalyst; linked in the Atlas LCI to a screening proxy by its components by lca/mappings.yaml (D-016)"
+    disposal:
+      kind: waste
+      route: "spent catalyst quenched with an alcohol (US 3,291,847 A: methanol or isopropanol), filtered, the cake to hazardous-waste deposit"
+      source: "as charged: the spent catalyst leaves as the quenched cake, its mass taken as the charge (the sodium and the quench reagent are not tracked)"
+      missing: "linked in lca/mappings.yaml to hazardous-waste-landfill; the quench reagent and the sodium's conversion are not counted (D-006)"
+    source: "ASSUMED (D-006): 0.133 kg per kg of isobutylbenzene from 7.5 kg of isobutylbenzene per kg of catalyst (US 4,952,546 A, Table 1, run 2, a 19 h batch), 5.1 kt/a of product; to be sourced"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, isobutylbenzene-1 concept run (agent-generated from open sources, unreviewed)"

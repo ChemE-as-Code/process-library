@@ -1,0 +1,32 @@
+schema: cheme-as-code/process/v1
+id: activated-carbon-1
+title: Granular activated carbon from hard coal
+summary: Continuous carbonisation and steam activation of sized hard coal with off-gas afterburning and internal heat recovery.
+description: |
+  One tonne per hour of non-caking coal supplies a rotary carboniser and a steam kiln.
+  The afterburner supplies process heat and raises activation steam. Dry screened granules
+  leave at the plant gate. The solids balance uses assumed conversions and a surrogate
+  volatile fraction. Grade performance and stack emissions need measurement.
+families: [inorganic-chemicals]
+keywords: [activated carbon, granular adsorbent, steam activation, hard coal]
+maturity: concept
+validation:
+  status: unreviewed
+  notes: ASSUMED assay and conversion, algebraic balance and preliminary LCI only.
+chemistry:
+  inputs:
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR"}
+  outputs:
+    - {chemical: activated-carbon, role: main-product, inventory_key: "product:GAC"}
+basis:
+  capacity: ASSUMED 1000 kg/h coal giving 429.99 kg/h granules
+  operating_hours_per_year: 8000
+  location: generic European site
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Activated carbon route and boundary, issue 1461", url: "https://github.com/ChemE-as-Code/process-library/issues/1461"}
+  - {title: "Granular activated carbon from brown coal, EP0002275A1", url: "https://patents.google.com/patent/EP0002275A1/en"}
+lca: {source: auto}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/activated-carbon-1, access: public}

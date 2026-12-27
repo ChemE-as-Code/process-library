@@ -1,0 +1,26 @@
+# Components and templates of sodium-bicarbonate-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 atomic weights). The mother liquor is a
+# concentrated electrolyte that no property package of core covers, so no component carries property
+# data and the stream values come from scripts/balance.py (DESIGN.md D-004 to D-007, L-1). NaHCO3 is
+# one component for the crystals and for the dissolved salt.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: Na2CO3, name: Sodium carbonate, formula: Na2CO3, cas: 497-19-8, inchikey: CDBYLPFSWZWCQE-UHFFFAOYSA-L, molar_mass: 105.988}
+  - {id: NaHCO3, name: Sodium bicarbonate, formula: CHNaO3, cas: 144-55-8, inchikey: UIIMBOGNXHQVGW-UHFFFAOYSA-M, molar_mass: 84.006}
+  - {id: NaCl, name: Sodium chloride (impurity of the soda ash), formula: NaCl, cas: 7647-14-5, inchikey: FAPWRFPIFSIZLT-UHFFFAOYSA-M, molar_mass: 58.440}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, inchikey: CURLTUGMZLYLDI-UHFFFAOYSA-N, molar_mass: 44.009}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N, molar_mass: 18.015}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N, molar_mass: 31.998}
+  - {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, inchikey: IJGRMHOSHXDMSA-UHFFFAOYSA-N, molar_mass: 28.014}
+templates:
+  - {id: ash, title: Soda ash, components: [Na2CO3, NaCl]}
+  - {id: liquor, title: "Carbonate solution, slurry, liquor and wet cake", components: [Na2CO3, NaHCO3, NaCl, H2O]}
+  - {id: product, title: Dry sodium bicarbonate, components: [NaHCO3, Na2CO3, NaCl, H2O]}
+  - {id: gas, title: Carbon dioxide gas and vent, components: [CO2, H2O]}
+  - {id: air, title: Humid air, components: [O2, N2, H2O]}
+  - {id: exhaust, title: Dryer exhaust, components: [O2, N2, H2O, CO2]}
+  - {id: water, title: Water, components: [H2O]}
+property_method:
+  adapter: thermo
+  status: placeholder

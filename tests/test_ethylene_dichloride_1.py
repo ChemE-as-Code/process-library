@@ -79,15 +79,15 @@ def _atoms(streams, mw, sids, table) -> float:
 
 
 def test_rate_and_product(streams, mw):
-    """D-002: 400 kt/a in 8000 h (402.6 kt/a from the chlorine feed); 99.6 mol% EDC, at least 99.5 wt%."""
+    """D-002, D-019: 400 kt/a in 8000 h (402.4 kt/a with the rigorous C201); 99.7 mol% EDC, at least 99.5 wt%."""
     product = _flow(streams, "S19")
-    assert product == pytest.approx(50328.6, abs=1.0)
-    assert product * 8000 / 1e6 == pytest.approx(402.6, abs=0.1)
+    assert product == pytest.approx(50306.1, abs=1.0)
+    assert product * 8000 / 1e6 == pytest.approx(402.4, abs=0.1)
     kg = _kg(streams["S19"], mw)
     assert kg["EDC"] / product >= 0.995
     x = streams["S19"]["composition"]["values"]
-    assert x["EDC"] == pytest.approx(0.996, abs=0.001)
-    assert x["TCE"] == pytest.approx(0.0015, rel=0.01)
+    assert x["EDC"] == pytest.approx(0.9973, abs=0.001)
+    assert x["TCE"] == pytest.approx(0.000216, rel=0.01)
     assert streams["S19"]["pressure"]["value"] == 300
     assert streams["S19"]["temperature"]["value"] == pytest.approx(313.3, abs=0.5)
 
@@ -132,19 +132,20 @@ def test_specific_consumptions(streams, duties):
     assert _flow(streams, "S1") / p == pytest.approx(0.2868, abs=5e-4)
     assert _flow(streams, "S2") / p == pytest.approx(0.7272, abs=5e-4)
     assert _flow(streams, "S2") * 0.991881 / p == pytest.approx(0.7213, abs=5e-4)
-    assert _flow(streams, "S34") / p == pytest.approx(0.0116, abs=5e-5)
+    assert _flow(streams, "S34") / p == pytest.approx(0.0127, abs=5e-5)
     assert duties["Q4"] / p == pytest.approx(0.160, abs=1e-3)
     cw = (duties["Q2"] + duties["Q5"] + duties["Q6"] + duties["Q8"]) / p
     assert cw == pytest.approx(0.250, abs=1e-3)
     assert duties["Q1"] / p == pytest.approx(0.544, abs=1e-3)
-    assert _flow(streams, "S37") / p == pytest.approx(0.0486, abs=2e-4)
+    assert _flow(streams, "S37") / p == pytest.approx(0.0504, abs=2e-4)
     co2 = _kg(streams["S36"], {"CO2": 44.009, "H2O": 18.015, "N2": 28.013, "O2": 31.999})["CO2"]
     assert co2 / p == pytest.approx(0.0114, abs=1e-4)
 
 
 def test_duty_table(sheet, duties):
-    """D-008, D-009: the duties of DESIGN.md match the energy streams; the steam raised is exported, not credited."""
-    expected = {"Q1": 27389, "Q2": 2344, "Q3": 142, "Q4": 8063, "Q5": 8691, "Q6": 262, "Q7": 4.2, "Q8": 1282}
+    """D-008, D-009, D-019 (update 2026-12-22): the duties of DESIGN.md match the energy streams; the steam raised is exported, not credited."""
+    expected = {"Q1": 27389, "Q2": 2344, "Q3": 142, "Q4": 8063, "Q5": 8691, "Q6": 262, "Q7": 4.2, "Q8": 1283.5,
+                "Q9": 34.5, "Q10": 4.1, "Q11": 1.5, "Q12": 16.77, "Q13": 13.16}
     for q, kw in expected.items():
         assert duties[q] == pytest.approx(kw, rel=2e-3, abs=0.02), q
     text = _text("DESIGN.md")
@@ -152,6 +153,14 @@ def test_duty_table(sheet, duties):
         assert token in text, token
     stm = next(p for p in sheet["products"] if p["id"] == "STMX")
     assert stm["utility"]["kind"] == "steam"
+    # D-017: the steam raised has at least a 10 K approach to the reactor outlet
+    r101_out = next(s["state"]["design"]["temperature"]["value"] for s in sheet["streams"] if s["id"] == "S4")
+    assert r101_out - stm["utility"]["supply_temperature"]["value"] >= 10.0
+    # D-016: every drive is counted, 74.5 kW or about 1.5 kWh/t of EDC
+    power = sum(duties[q] for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13"))
+    assert power == pytest.approx(74.5, abs=0.3)
+    assert {s["from"].split(".")[0] for s in sheet["streams"] if s.get("kind") == "energy" and s["from"].startswith("POWER.")} == {"POWER"}
+    assert sum(1 for s in sheet["streams"] if s.get("kind") == "energy" and s["from"].startswith("POWER.")) == 6
     lca = _load("lca/lca.yaml")
     assert lca["allocation"]["shares"] == {"EDCP": 1.0, "STMX": 0.0}
     # reaction heat: the direct chlorination of the formation enthalpies, -182.65 kJ/mol, within 1.5 % of the BREF's -180
@@ -161,11 +170,11 @@ def test_duty_table(sheet, duties):
 
 
 def test_heavy_ends_and_light_ends_limitation(streams, mw):
-    """D-007: the shortcut column's bottoms close to 1; chloroethane stays in the product (no light-ends column)."""
+    """D-007, D-019: the rigorous column's bottoms close to 1; chloroethane stays in the product (no light-ends column)."""
     heavies = streams["S16"]["composition"]["values"]
     assert sum(heavies.values()) == pytest.approx(1.0, abs=1e-4)
-    assert heavies["EDC"] == pytest.approx(0.3728, abs=0.001)
-    assert _flow(streams, "S16") / _flow(streams, "S19") == pytest.approx(0.0049, abs=2e-4)
+    assert heavies["EDC"] == pytest.approx(0.0541, abs=0.001)
+    assert _flow(streams, "S16") / _flow(streams, "S19") == pytest.approx(0.00536, abs=2e-4)
     assert streams["S19"]["composition"]["values"]["ETCL"] == pytest.approx(0.00094, rel=0.02)
     text = _text("DESIGN.md")
     assert "Light-ends column" in text and "not modelled" in text
@@ -191,10 +200,11 @@ def test_incinerator_and_scrubber(streams, mw):
 
 
 def test_simulation_scope():
-    """D-012: the incinerator and the scrubber are outside DWSIM (electrolyte); the rest is simulated."""
+    """D-012: the incinerator and the scrubber are outside DWSIM (electrolyte); the rest is simulated.
+    D-016: the power-only steps of the drives are excluded too (their power comes from scripts/edc_balance.py)."""
     sim = _load("process/simulation.yaml")
     assert sim["simulator"] == "dwsim"
-    assert set(sim["exclude"]) == {"M501", "X501", "R501", "V501"}
+    assert set(sim["exclude"]) == {"M501", "X501", "R501", "V501", "P101", "P202", "K201"}
     assert {"R101", "E101", "V101", "E102", "C201", "E201", "P201"} <= set(sim["specs"])
     assert sim["method_selection"]["facts"]["is_electrolyte"] is False
     assert (PROCESS / "process" / "simulation-run.json").is_file()

@@ -1,0 +1,69 @@
+# Components and templates of isobutylbenzene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS...> --fit 298.15,800` (the `chemicals`
+# 1.5.2 package: ATcT/CRC formation enthalpies, YAWS/CRC entropies, heat capacities fitted to
+# thermo 0.6.1's TRC ideal-gas correlations or its Joback estimate for isobutylbenzene;
+# HEOS/IUPAC/CRC critical constants). Normal boiling and melting points: `chemicals` 1.5.2 (Tb, Tm).
+# Package values are single facts with the package and method named (ADR 0037), not open data.
+# The catalyst (metallic sodium on potassium carbonate) is a solid: it is not a component of the
+# flowsheet and stays outside the DWSIM model (DESIGN.md D-006, D-011).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: TOL
+    name: Toluene
+    formula: C7H8
+    cas: 108-88-3
+    inchikey: YXFVVABEGXRONW-UHFFFAOYSA-N
+    molar_mass: 92.138
+    normal_boiling_point: 383.75
+    melting_point: 179.2
+    critical: {Tc: 591.75, Pc: 4126.3, omega: 0.2657, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 50410.0, S_298: 321.08, cp_R: [-0.899403, 0.0386746, 4.6033e-05, -9.93284e-08, 4.78011e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.12%)"}
+  - id: C3H6
+    name: Propylene
+    formula: C3H6
+    cas: 115-07-1
+    inchikey: QQONPFPTGQHPMA-UHFFFAOYSA-N
+    molar_mass: 42.08
+    normal_boiling_point: 225.53
+    melting_point: 88.08
+    critical: {Tc: 364.211, Pc: 4555, omega: 0.146, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 20370.0, S_298: 266.71, cp_R: [2.47396, 0.0127331, 2.85387e-05, -4.66282e-08, 2.0608e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.08%)"}
+  - id: IBB
+    name: Isobutylbenzene (2-methylpropylbenzene)
+    formula: C10H14
+    cas: 538-93-2
+    inchikey: KXUHSQYYJYAXGZ-UHFFFAOYSA-N
+    molar_mass: 134.218
+    normal_boiling_point: 445.85
+    melting_point: 222.15
+    critical: {Tc: 650, Pc: 3050, omega: 0.3694, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -21900.0, S_298: 434.38, cp_R: [-5.02606, 0.105941, -6.6703e-05, 1.59722e-08], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo 0.6.1 JOBACK (an estimate, not a TRC fit) 298.15-800 K (max deviation 0.00%)"}
+  - id: NBB
+    name: n-Butylbenzene
+    formula: C10H14
+    cas: 104-51-8
+    inchikey: OCKPCBLVNKHBMX-UHFFFAOYSA-N
+    molar_mass: 134.218
+    normal_boiling_point: 456.45
+    melting_point: 185.15
+    critical: {Tc: 660.5, Pc: 2890, omega: 0.392, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -11800.0, S_298: 437.86, cp_R: [2.30546, 0.0456517, 0.000103266, -1.84172e-07, 8.51006e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.14%)"}
+  - id: MP1
+    name: 4-Methyl-1-pentene (the propylene dimers, lumped)
+    formula: C6H12
+    cas: 691-37-2
+    inchikey: WSSSPWUEQFSQQG-UHFFFAOYSA-N
+    molar_mass: 84.159
+    normal_boiling_point: 327.15
+    melting_point: 119.55
+    critical: {Tc: 493.1, Pc: 3180, omega: 0.248, provenance: given, source: "chemicals 1.5.2: Tc CRC, Pc CRC, omega PSRK"}
+    ideal_gas: {dHf_298: -51300.0, S_298: 368.08, cp_R: [-1.58988, 0.0684153, -4.53327e-05, 1.89932e-08, -5.17428e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.11%)"}
+templates:
+  - {id: process, title: Process stream, components: [TOL, C3H6, IBB, NBB, MP1]}
+  - {id: toluene, title: Toluene, components: [TOL]}
+  - {id: propylene, title: Propylene, components: [C3H6]}
+property_method:
+  adapter: thermo
+  status: placeholder

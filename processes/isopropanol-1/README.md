@@ -20,7 +20,7 @@ cyclohexane and a decanter dries it to 99.9 wt% isopropanol. The indirect sulfur
 hydration and the acetone hydrogenation are recorded as alternatives (DESIGN.md D-001).
 
 `cheme process propagate` solves the whole material balance: three design specifications
-(`specs:`, core ADR 0070) set the feeds for 100 kt/a and the entrainer's loss, together with
+(`specs:`, core ADR 0070) set the feeds for 100 kt/a and the entrainer's make-up, together with
 three tear streams (ADR 0060), the conversion step of the reactor train and the component
 separators (`recovery:`). Needs cheme-as-code 1.17.0.
 
@@ -28,12 +28,21 @@ Headline numbers and their caveats:
 - 100 kt/a of isopropanol (12.5 t/h, ASSUMED), 99.96 wt% with 0.04 wt% water; 97.2 % of the
   propylene converted, 99.4 % of it to isopropanol and 0.6 % to diisopropyl ether (US 4,760,203
   Example 6, ASSUMED to carry over).
-- Per kg of product: 0.706 kg propylene converted (out of 0.793 kg of C3 cut, whose passing
-  propylene and propane go to the fuel system), 0.306 kg demineralised water; 1.310 kWh LP steam,
-  0.0451 kWh MP steam, 1.563 kWh to cooling water, 0.0423 kWh electricity.
-- The two columns take almost all the steam: C-101 7.31 MW, C-301 9.06 MW (the crude column's
+- Per kg of product: 0.707 kg propylene converted (out of 0.793 kg of C3 cut, whose passing
+  propylene and propane go to the fuel system), 0.307 kg demineralised water, 6.34 g cyclohexane
+  make-up; 1.311 kWh LP steam, 0.0451 kWh MP steam, 1.563 kWh to cooling water, 0.0423 kWh
+  electricity.
+- The two columns take almost all the steam: C-101 7.32 MW, C-301 9.07 MW (the crude column's
   reflux is 1.3 times its pinch-based minimum, modified UNIFAC); no heat integration of the
-  columns. The feed/effluent exchanger returns 2.14 MW to the reactor water.
+  columns. The feed/effluent exchanger returns 2.14 MW to the reactor water. The LP steam
+  (4.72 GJ/t) is a lower bound: both columns sit at or near their minimum energy, and a plant test
+  of a pressurised azeotropic column alone (US 4,161,429) takes about 4.2 GJ/t (DESIGN.md D-012).
+- A purge of 0.155 % of the circulating organic phase keeps the reactors' C6 by-products from
+  building up in the entrainer loop; it sets the cyclohexane make-up (6.34 g/kg, on an ASSUMED
+  C6 rate of half the patent's bound, all of it ASSUMED to reach the loop, a worst case, and an
+  ASSUMED 5 wt% limit of C6 in the loop; about 12.7 g/kg at the full bound) and goes to the fuel system with the light ends (D-012). The
+  ether selectivity (0.6 %) is bounded by the same patent at 0.5 to 1.0 % for the counterflow
+  mode (0.709 kg/kg propylene at 1.0 %) and 7 to 8 % for co-current operation (0.763 kg/kg).
 - The columns and the decanter are component splits with ASSUMED shares; there is no column
   model and no liquid-liquid model (DESIGN.md L-1 to L-4). DWSIM simulates only the cold feed of the reactors (D-011), so the
   energy balance is a script on thermo packages, not a rigorous simulation.

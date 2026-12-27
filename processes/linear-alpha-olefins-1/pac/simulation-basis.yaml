@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:ce708c228c1e014597e79800aebf7dc64dd1d2853fc2ee632d4246dfa86002d4
-# cheme-derived-from: process/flowsheet.yaml sha256:c0a87d23076b797fc62cda4ff759d9b8c0b7332049b60202ee300aa7ef34947d
+# cheme-derived-from: process/simulation.yaml sha256:5f6a6080617176da6f2c9185739144b12debdcb10b64fb0b4ae7340a92acf95a
+# cheme-derived-from: process/flowsheet.yaml sha256:a0e00b0a529872d918e04747a5ffd6db529e0850275e35937e6b2b9810d9879e
 # cheme-derived-from: process/materials.yaml sha256:622c295125313f4e27e2be97b256521f3ec279e31630cb3bf3adc36f94ad2bab
 #
 # The header of process/simulation.yaml:
@@ -96,9 +96,13 @@ specs:
     condenser_pressure: {value: 40, unit: "kPa{a}", source: 'D-007: vacuum'}
     reboiler_pressure: {value: 60, unit: "kPa{a}", source: D-007}
   C205:
-    unit: shortcut_column
-    reflux_ratio: {value: 0.81, unit: "1"}
+    unit: distillation_column  # D-016: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24  # D-016: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 12  # D-016: ASSUMED; Kirkbride's seed 11, scaled with the stages
     condenser: total
+    reflux_ratio: {value: 1.2, unit: "1"}  # D-016: ASSUMED; the shortcut's 0.81 (1.3 x DWSIM's minimum 0.623) misses both keys, 1.2 meets them
+    reboiler_spec:
+      flow: {value: 36.7308, unit: kmol/h, source: 'D-016: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 10, unit: "kPa{a}", source: 'D-007: vacuum'}
     reboiler_pressure: {value: 20, unit: "kPa{a}", source: D-007}
   C206:

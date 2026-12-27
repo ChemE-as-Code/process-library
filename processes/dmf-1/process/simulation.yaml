@@ -1,0 +1,55 @@
+# DWSIM model of ONE step of dmf-1: the CO compressor K101 (`cheme process simulate --check`;
+# schema `cheme schema process-simulation`). DESIGN.md D-014 has the reasons and the numbers.
+#
+# SCOPE, read this before the Atlas row "Process simulation" suggests more: this covers 1 of 9
+# flowsheet steps (K101) and 414 of 8469 kW (4.9 %), the sum of the 11 energy-stream duties
+# (Q1 and Q2 of K101; a duty counted on each side of a heat-transfer unit, so a unit-activity
+# measure, not a plant energy figure). It FILLS NO VALUE: `--fill` must never be run against this
+# file, the flowsheet stays as written, and no run record (process/simulation-run.json) exists.
+# This is the plant's primary simulation slot (process/simulation.yaml), not ADR 0110's labelled
+# cross-check (process/simulation.<label>.yaml); `cheme process crosscheck` does not exist in
+# the pinned core.
+#
+# Left out (`exclude`); each was tried alone and the simulator's own message is quoted:
+# - M101 and P101: "compound NAOME (CAS 124-41-4) is not in the DWSIM database" (sodium methoxide
+#   rides in S3, S5 and S6; M101 and P101 each fail on it).
+# - V102 and F101: "component NAFORM is a solid (phase: solid): the simulation has no solid phase"
+#   (S7 and S9 carry the sodium formate; a flash drum and a filter feed on them).
+# - R101: "2 material stream(s) in, 1 out; the unit takes 1 in" (liquid feed and CO gas feed are
+#   two inlets; ADR 0106 lists "reactors keep one inlet"), and its streams carry both salts.
+# - C201 and C202, the two columns (5563 kW of reboiler and condenser duty): "C201
+#   (distillation_column) has more than one reboiler energy stream (Q6, Q8) -- keep one energy
+#   stream per duty" (C202: Q9, Q11), because the pump power streams Q8 and Q11 enter the same
+#   steps as the reboilers; and "component NAFORM is a solid", their feeds S11 and S15 carry it at
+#   4e-5 and 6e-5 mole fraction. Moving the pump power onto other steps would change the
+#   flowsheet, which this model must not do. Even without those refusals PR misplaces DMF's
+#   normal boiling point by +6 K (432.4 K against 426.0 K) and the methanol/DMF volatility by
+#   about a third (scripts/check_columns.py, basis A against B), so a column result from this
+#   package would not be evidence.
+# - SPL: runs (tried alone, no error) but reproduces a specified split fraction, so it checks
+#   nothing and would only raise the step count.
+#
+# Property package: Peng-Robinson, because the simulated step handles only CO, N2 and H2
+# (99.5/0.3/0.2 mol%, non-polar gases, 3 to 23 bar). No activity-coefficient model is needed
+# or used; the polar DMF/methanol/DMA liquid is not in this model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 23
+    pressure_unit: bar(a)
+    is_polar: false
+    is_electrolyte: false
+    has_pseudocomponents: false
+    interaction_parameters_available: true
+    liquid_liquid_expected: false
+exclude: [M101, P101, R101, V102, F101, C201, SPL, C202]
+specs:
+  K101:
+    efficiency: {value: 0.75, provenance: assumed, source: "scripts/dmf_balance.py: isentropic efficiency 0.75 per stage, ASSUMED (D-010)"}
+    outlet_pressure: {value: 2300, provenance: assumed, source: "flowsheet S4, 300 to 2300 kPa(a) in two stages (D-005, D-010)"}
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "flowsheet S4: inter- and aftercooler outlet 313.15 K (D-010)"}
+    stages: 2
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "ASSUMED: no cooler pressure drop, as the flowsheet's S4 pressure"}

@@ -1,0 +1,94 @@
+# Goal and scope of the acetylacetone-1 LCI. Schema: `cheme schema lca`. Outputs are written by
+# `cheme assess lca --write`; never edit them by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012) of the design case. The study links
+# no background: every feed, utility and waste carries `missing:` with the activity it should connect
+# to, never zero. In the Atlas LCI lca/mappings.yaml and the shared lci/mappings.yaml make the links.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of acetylacetone made from acetic acid and acetone over
+  ketene and isopropenyl acetate, at the concept stage: which raw materials, utilities, wastes and
+  emissions the plant exchanges per kg of product, as the foreground of a cradle-to-gate study.
+functional_unit: {product: ACACP, amount: 1, unit: kg, source: "1 kg of acetylacetone product (calculated 99.86 wt%) at the plant gate to storage, stream S36 (D-002, D-009)"}
+# Cradle-to-gate keeps the purchased inputs as gaps or links instead of mapping them free.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Acetic acid cracked to ketene at 973 K and 36 kPa(a) (84 % conversion, 92 % selectivity), ketene added to 1.17 mol of acetone per mol with sulfuric acid at 328 K (71 % of the ketene fed to isopropenyl acetate), the ester rearranged without promoter at 803 K (76.8 % conversion, 85.2 % selectivity), liquid quench, light-ends column, two vacuum columns; vents burned in the cracking furnace; 5 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:AA
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): glacial acetic acid, per kg"
+    source: "stream S1, 1.184 kg per kg of product (D-003, D-004)"
+  - key: feed:ACEF
+    missing: "linked to processes/acetone-1 (lca/mappings.yaml): acetone, per kg"
+    source: "stream S14, 0.755 kg per kg of product (D-003, D-006)"
+  - key: feed:TEPF
+    missing: "linked in the Atlas LCI by its slug (lca/mappings.yaml); connect to: triethyl phosphate, an organophosphorus chemical, per kg"
+    source: "stream S2, cracking catalyst, 2.8 g per kg of product (D-004)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous liquid ammonia, per kg"
+    source: "stream S7, neutraliser of the catalyst, 0.5 g per kg of product (D-004)"
+  - key: feed:H2SO4F
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): concentrated sulfuric acid, per kg"
+    source: "stream S16, enolisation catalyst, 17.2 g per kg of product (D-006)"
+  - key: feed:NG
+    missing: "linked in the Atlas LCI to natural gas by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site's region, per kg; its combustion is in the foreground"
+    source: "stream S40, furnace fuel, 0.045 kg per kg of product (D-010)"
+  - {key: feed:AIR, free: true, source: "ambient combustion air, stream S41: taken from nature without burden"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site"
+    source: "energy streams P1 to P3: ketene gas pump, rearrangement tubes, pumps and vacuum, 0.439 kWh per kg of product (D-008, D-010)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "energy streams Q1, Q4, Q9, Q10, Q12, Q18, Q20, 2.08 kWh per kg of product (D-005, D-010)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "energy stream Q17: the reboiler of C-301, 0.457 kWh per kg of product (D-010)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh"
+    source: "energy streams of the condensers and coolers (D-010)"
+  - key: product:BRINE
+    missing: "linked in the Atlas LCI to brine at -15 C (lca/mappings.yaml); connect to: cold at -10 C from a refrigeration plant, per kWh of heat taken up"
+    source: "energy streams Q3, Q8 and Q16, 0.110 kWh per kg of product (D-010)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "reaction water of the acid cracking to biological wastewater treatment"}
+    missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml), which understates its organic load; connect to: treatment of wastewater with 0.65 wt% acetic acid and phosphate, per m3"
+    source: "stream S12, 0.346 kg per kg of product (D-005)"
+  - key: product:RES
+    treatment: {kind: waste, route: "still residue with the sulfuric acid, ester column bottoms, acetic acid cut and product column bottoms to hazardous-waste incineration", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration at 60 wt% carbon (lca/mappings.yaml); connect to: incineration of a liquid organic residue with 3.7 wt% sulfuric acid, per kg; its carbon dioxide is not counted as an emission here"
+    source: "stream S38, 0.461 kg per kg of product (D-010)"
+  # --- emissions
+  - key: product:STACK
+    emission: true
+    source: "stream S43: flue gas of the cracking furnace, natural gas and both vents burned completely (D-010)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "carbon dioxide of natural gas and of the vents; the vents' carbon comes from the acetic acid and acetone, both taken as fossil (ASSUMED, D-012)"
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour formed by combustion"}
+emission_exclusions:
+  - {id: furnace-pollutants, method: combustion, equipment: [F-101], exchange: product:STACK, reason: "Nitrogen oxides, carbon monoxide, unburnt organics and particulates of the cracking furnace are not estimated, not claimed negligible: no sourced emission factor for a furnace burning ketene vents has been chosen (O-6)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ketene, acetone, isopropenyl acetate and acetylacetone are not estimated (O-6)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [V-101, V-401, T-401], reason: "Breathing losses of the feed, product and residue tanks and the vent of the column vacuum system are not estimated (O-6)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; the CPC subclass of ketones was not verified and is left out
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with acetic acid and acetone supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1492, clean-room build from open sources, unreviewed"

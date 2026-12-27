@@ -1,0 +1,24 @@
+# Reactions of the chlorination of molten aluminium and of the off-gas scrubber (DESIGN.md D-005).
+# Schema cheme/reactions/v1. Sourced conversion model, not kinetics.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CHLOR
+    equation: Al + 1.5 Cl2 -> AlCl3
+    stoichiometry: {AL: -1.0, CL2: -1.5, ALCL3: 1.0}
+    reversible: false
+    conversion: {key: CL2, value: 0.995, provenance: assumed, source: "D-005: the article gives no chlorine ratio or yield; 0.5 % of the chlorine leaves as off-gas to the caustic scrubber (Sec. 4.1.2, p. 579), amount ASSUMED"}
+    heat_of_reaction:
+      value: -705630.0
+      provenance: given
+      source: "Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Compounds, Inorganic, DOI 10.1002/14356007.a01_527.pub2, Sec. 4.1.2, p. 579: -1411 kJ/mol for 2 Al + 3 Cl2 -> Al2Cl6(s), i.e. -705.5 kJ per mol AlCl3; Sec. 4.1.1, p. 578: heat of formation of AlCl3 -705.63 kJ/mol (kJ per kmol of extent as written, solid product at 25 C)"
+    catalyst: none
+    sources:
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Compounds, Inorganic, DOI 10.1002/14356007.a01_527.pub2, Sec. 4.1.2, p. 579 (chlorine through molten aluminium, 670-850 C, highly exothermic; the article writes the product as the dimer Al2Cl6, here the monomer AlCl3 is used)"
+  - id: SCRUB
+    equation: Cl2 + 2 NaOH -> NaCl + NaOCl + H2O
+    stoichiometry: {CL2: -1.0, NAOH: -2.0, NACL: 1.0, NAOCL: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: CL2, value: 1.0, provenance: assumed, source: "D-005: complete absorption of the off-gas chlorine in caustic soda (1.2 times stoichiometric, ASSUMED); the article only says chlorine is removed by conventional absorption in caustic soda solution (Sec. 4.1.2, p. 579)"}
+    catalyst: none
+    sources: ["stoichiometry of chlorine absorption in caustic soda (ours); Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Compounds, Inorganic, DOI 10.1002/14356007.a01_527.pub2, Sec. 4.1.2, p. 579 names the absorption"]

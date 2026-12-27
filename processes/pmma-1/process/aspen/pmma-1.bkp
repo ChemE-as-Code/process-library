@@ -1,0 +1,33 @@
+ ASPEN "40.0" DATETIME "12/19/2026  00:36:56:61" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; pmma-1, case design: drafted by cheme process aspen-input from"             
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model 38f3af" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ ) \ \ TITLE TITLE = "PMMA-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ; SI ; \    
+ BLOCK BLKID = K101 IN = (S9 X) OUT = (S10 X) \ \ BLOCK BLKID = M201 IN = (S7 X 
+ S10 X) OUT = (S16 X) \ \ BLOCK BLKID = E103 IN = (S16 X) OUT = (S17 X) \ \     
+ BLOCK BLKID = V103 IN = (S17 X) OUT = (S18 X S19 X) \ \ BLOCK BLKID = X201 IN  
+ = (S19 X) OUT = (S20 X S2 X) \ ? COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID =   
+ MMA ANAME = "METHYL-METHACRYLATE" / CID = MA ANAME = "METHYL-ACRYLATE" / CID = 
+ PMMA ANAME = "PMMA" / CID = PMA ANAME = "PMA" \ ? %M PROPERTIES MAIN ? \       
+ GPROPERTIES GOPSETNAME = PENG-ROB \ ? %M DATABANKS ? \ DATABANKS FILE-SYM-NAM  
+ = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC"        
+ NOASPENP ) \ ? %M PROPERTIES PROP-DATA PARAMS MW-USER ? ; SI ; \ PROP-LIST     
+ PARAMNAME = MW \ \ PVAL PARAMNAME2 = MW CID = PMMA VALUE = 100.1170 <0> <0> \  
+ \ PROP-LIST PARAMNAME = MW \ \ PVAL PARAMNAME2 = MW CID = PMA VALUE =          
+ 86.090 <0> <0> \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM    
+ MATERIAL S7 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 523.150 <22> <1> PRES =   
+ 21000.0 <20> <1> FLOWBASE = MASS TOTFLOW = 1.028950 <-80> <1> BASIS =          
+ MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = MMA FLOW = .94232371730 <-4> <0> / 
+ SSID1 = MIXED CID = MA FLOW = .05767628270 <-4> <0> \ ? STREAM MATERIAL S9 ? ; 
+ SI ; \ SUBSTREAM SSID = MIXED TEMP = 543.150 <22> <1> PRES = 8000.0 <20> <1>   
+ FLOWBASE = MASS TOTFLOW = .08321083333 <-80> <1> BASIS = MOLE-FRAC \ \         
+ MOLE-FLOW SSID1 = MIXED CID = MMA FLOW = .94232371730 <-4> <0> / SSID1 = MIXED 
+ CID = MA FLOW = .05767628270 <-4> <0> \ ? BLOCK COMPR K101 ? ; SI ; \ PARAM    
+ TYPE = ISENTROPIC PRES = 21000.0 <20> <1> SEFF = .550 <0> <0> MEFF =           
+ .90 <0> <0> \ ? BLOCK MIXER M201 ? ; SI ; ? BLOCK HEATER E103 ? ; SI ; \ PARAM 
+ TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ? BLOCK FLASH2 V103 ? ; SI ; \   
+ PARAM TEMP = 313.150 <22> <1> PRES = 21000.0 <20> <1> \ ? BLOCK FSPLIT X201 ?  
+ ; SI ; \ PARAM SID = S20 FRAC = .0374720 <0> <0> \ "\@"                        

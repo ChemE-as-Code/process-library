@@ -1,0 +1,216 @@
+# The Aspen Plus cross-check of asu-1 (ADR 0110): cheme process crosscheck aspen-plus.
+# It solves the design case in Aspen Plus in a copy of the plant and compares each value with
+# the plant's (process/simulation-run.aspen-plus.json and .md). It fills no plant value: those
+# come from dwsim (process/simulation.yaml).
+#
+# The model process/aspen/asu-1.bkp is the input file process/aspen/asu-1.inp, drafted by
+# cheme process aspen-input from the plant's flowsheet and turned into a backup file by Aspen
+# Plus V14's batch engine (aspen asu-1.inp /mmbackup), with the user name removed from its
+# header. It is a drafted model, not reviewed by an engineer: a cross-check, not the plant's
+# simulator (ADR 0110). The section below is the drafted mapping: the feeds are written, every
+# value the design case does not author is read back.
+# not read back (authored in case design): S2.temperature, S3L.temperature, S3.temperature, S4.temperature, S4B.temperature, S4D.temperature, S4E.temperature, S5.temperature
+# not read back (authored in case design): S5B.temperature, S6.temperature, S7.temperature, S8.temperature, S9.temperature, S9B.temperature, S10.temperature, S11.temperature
+# not read back (authored in case design): S12H.temperature, S2.pressure, S3.pressure, S4.pressure, S4B.pressure, S4C.pressure, S4D.pressure, S5.pressure
+# not read back (authored in case design): S5B.pressure, S6.pressure, S17.pressure, S7.pressure, S8.pressure, S9.pressure, S9B.pressure, S10.pressure
+# not read back (authored in case design): S11.pressure, S12A.pressure, S12B.pressure, S12C.pressure, S3.flow, S4.flow, S4A.flow, S4B.flow
+# not read back (authored in case design): S4C.flow, S4D.flow, S5.flow, S5B.flow, S6.flow, S14.flow, S15.flow, S16.flow
+# not read back (authored in case design): S17.flow, S7.flow, S8.flow, S9.flow, S9B.flow, S10.flow, S11.flow, S12A.flow
+# not read back (authored in case design): S12H.flow, S12B.flow, S12C.flow, S4.composition, S5.composition, S5B.composition, S6.composition, S17.composition
+# not read back (authored in case design): S7.composition, S8.composition, S9.composition, S9B.composition, E3.duty
+# not read back (no flow in case design, so no state in Aspen): S12C.temperature, S12C.composition
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen-plus
+# The steps dwsim leaves out (process/simulation.yaml): their outlets are this model's
+# boundary feeds, and the cross-check keeps their values (ADR 0112).
+exclude: [C1102]
+aspen:
+  release: V14
+  timeout_s: 1800                       # the licence checkout alone took over 10 min on some runs
+  model: asu-1 Aspen Plus V14 PENG-ROB (drafted by cheme process aspen-input, ADR 0109)
+  input: process/aspen/asu-1.bkp
+  files:
+  - process/aspen/asu-1.bkp
+  components:
+    N2: N2
+    O2: O2
+    AR: AR
+    H2O: H2O
+    CO2: CO2
+  writes:
+  - path: \Data\Streams\S1\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S1
+      quantity: temperature
+  - path: \Data\Streams\S1\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S1
+      quantity: pressure
+  - path: \Data\Streams\S1\Input\TOTFLOW\MIXED
+    unit: kg/sec
+    require:
+    - path: \Data\Streams\S1\Input\FLOWBASE\MIXED
+      token: MASS
+    from:
+      stream: S1
+      quantity: flow
+  - path: \Data\Streams\S1\Input\FLOW\MIXED\{component}
+    basis: mole_fraction
+    require:
+    - path: \Data\Streams\S1\Input\BASIS\MIXED
+      token: MOLE-FRAC
+    from:
+      stream: S1
+      quantity: composition
+  outputs:
+  - path: \Data\Streams\{stream}\Output\RES_TEMP
+    unit: K
+    to:
+      streams:
+      - S1C
+      - S3C
+      - S3CU
+      - S4F
+      - S4A
+      - S4C
+      - S13
+      - S18
+      - S13B
+      - S18B
+      - S14
+      - S15
+      - S16
+      - S16B
+      - S16C
+      - S17
+      - S12A
+      - S12B
+      - S2W
+      - S12D
+      quantity: temperature
+  - path: \Data\Streams\{stream}\Output\RES_PRES
+    unit: N/sqm
+    to:
+      streams:
+      - S3L
+      - S1C
+      - S3C
+      - S3CU
+      - S4F
+      - S4A
+      - S4E
+      - S13
+      - S18
+      - S13B
+      - S18B
+      - S14
+      - S15
+      - S16
+      - S16B
+      - S16C
+      - S12H
+      - S2W
+      - S12D
+      quantity: pressure
+  - path: \Data\Streams\{stream}\Output\RES_MASSFLOW
+    unit: kg/sec
+    to:
+      streams:
+      - S2
+      - S3L
+      - S1C
+      - S3C
+      - S3CU
+      - S4F
+      - S4E
+      - S13
+      - S18
+      - S13B
+      - S18B
+      - S16B
+      - S16C
+      - S2W
+      - S12D
+      quantity: flow
+  - path: \Data\Streams\{stream}\Output\MOLEFRAC\MIXED\{component}
+    basis: mole_fraction
+    to:
+      streams:
+      - S2
+      - S3L
+      - S3
+      - S1C
+      - S3C
+      - S3CU
+      - S4F
+      - S4A
+      - S4B
+      - S4C
+      - S4D
+      - S4E
+      - S13
+      - S18
+      - S13B
+      - S18B
+      - S14
+      - S15
+      - S16
+      - S16B
+      - S16C
+      - S10
+      - S11
+      - S12A
+      - S12H
+      - S12B
+      - S2W
+      - S12D
+      quantity: composition
+  - path: \Data\Blocks\K1101\Output\WNET
+    unit: Watt
+    to:
+      stream: E1
+      quantity: duty
+  - path: \Data\Blocks\K1101\Output\QNET
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q1
+      quantity: duty
+  - path: \Data\Blocks\C1101\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q2
+      quantity: duty
+  - path: \Data\Blocks\E3104\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q5
+      quantity: duty
+  - path: \Data\Blocks\K4101\Output\WNET
+    unit: Watt
+    to:
+      stream: E4
+      quantity: duty
+  - path: \Data\Blocks\K4101\Output\QNET
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q3
+      quantity: duty
+  - path: \Data\Blocks\K4102\Output\WNET
+    unit: Watt
+    to:
+      stream: E5
+      quantity: duty
+  - path: \Data\Blocks\K4102\Output\QNET
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q4
+      quantity: duty
+  acyclic: true

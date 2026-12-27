@@ -1,6 +1,7 @@
 # 0027. Balance scripts write the values the flowsheet cites; CI re-runs them and compares
 
-- **Status:** Proposed, 2026-10-31
+- **Status:** Proposed, 2026-10-31; amended by [0069](0069-check-scripts-declare-themselves-and-ci-runs-them.md)
+  (a script follows the contract when its code, not a docstring or comment, names `BALANCE_OUTPUT`)
 - **Deciders:** the owner (proposed by an agent session)
 - **Scope:** process folders (`processes/<id>/scripts/`, `process/flowsheet.yaml`), the library
   tooling (`scripts/check_balance_scripts.py`) and CI (`.github/workflows/validate.yml`)

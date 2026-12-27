@@ -1,0 +1,38 @@
+# What the terminal must do. Schema: `cheme schema design_basis`. Anhydrous ammonia storage and
+# ship-loading terminal, candidate issue ChemE-as-Code/process-library#1412. Values marked
+# ASSUMED are engineering choices of this concept design; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: Refrigerated anhydrous ammonia loaded to ships
+  product_t_per_a: 350000          # ASSUMED (D-002): about 1000 t/d, a world-scale single-train plant's output
+  product_kg_per_h: 43750          # = 350 000 t/a / 8000 h/a
+  operating_hours_per_year: 8000   # ASSUMED (D-002)
+  storage_capacity_t: 20000        # about 20 days of throughput (article: about 20 days of plant output is customary, Sec. 4.1.2, p. 118); inside the 4500-45 000 t range of Table 9
+feeds:
+  - name: Liquid ammonia from the synthesis loop
+    source_of_values: ASSUMED (D-003)
+    conditions: {pressure_kPa_a: 1800, temperature_K: 303.15}   # ASSUMED: ambient liquid, above the vapour pressure at 30 C
+    inerts: "dissolved H2, N2, CH4, Ar, 200 mL (gas at 0 C, 101.325 kPa) per kg of liquid, ASSUMED (D-005)"
+  - name: Wash water
+    conditions: {pressure_kPa_a: 120, temperature_K: 298.15}    # ASSUMED
+products:
+  - name: Refrigerated ammonia to the ship
+    purity: "about 99.996 wt% NH3 with dissolved inerts at 50 mL/kg (Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 5, Table 10 footnote, p. 121), inside the commercial-grade minimum of 99.5 wt%; the 0.2 wt% water inhibitor for transport vessels is not modelled (D-010)"
+    delivery: {pressure_kPa_a: 500, temperature_K: 241.5, battery_limit: ship loading line}
+  - name: Aqueous ammonia (by-product)
+    use: "25 wt% NH3, the maximum the article gives for storage and transport up to 35 C (Sec. 4.1.4, p. 120); use outside the boundary"
+  - name: Washed inert vent gas
+    use: "vent header outside the boundary (D-009)"
+utilities:
+  - {name: Electric power, use: compressor and loading pump, note: "ASSUMED electric drives; the article says the standby unit is mostly diesel-driven (D-008)"}
+  - {name: Cooling air, supply_K: 303.15, return_K: 323.15, use: "condenser and intercooler (the article's Fig. 5 shows an air-cooled condenser)", note: "ASSUMED levels (D-008)"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: wash cooler, note: "ASSUMED (D-008)"}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_K: 303.15
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Throughput 350 kt/a, 8000 h/a, storage about 20 days (D-002)."
+  - "Tank at 110 kPa(a), inside the 1.1-1.2 bar of the article's Table 9; boil-off 0.05 percent of the 20 000 t inventory per day (D-004)."
+  - "Inerts: 200 mL/kg in the loop liquid, 50 mL/kg left in the cold product (article), split H2 0.30, N2 0.45, CH4 0.15, Ar 0.10 mole fraction (D-005)."
+  - "All flows, temperatures and duties come from a steady-state loop balance on the ammonia reference equation of state (D-006); the article gives none."

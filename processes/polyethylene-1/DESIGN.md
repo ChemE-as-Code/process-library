@@ -294,10 +294,11 @@ pet-1 and terephthalic-acid-1 removed theirs; its sources stay in this register,
 - **Linked** (lca/mappings.yaml): ethylene to ethylene-1 (`product:ETHYLENE`, kg for kg, fossil
   polymer grade; bio-ethylene-1 is not the supplier of a fossil plant next to a cracker), the purge
   nitrogen to asu-1 (`product:GANP`), the pellet water to demineralised-water-1
-  (`product:DEMIN`), hydrogen to the shared background (`atlas: false`, supplier not chosen, as
+  (`product:DEMIN`), the isobutane diluent make-up to butane-isomerisation-1 (`product:IC4P`, kg
+  for kg, its 0.09 wt% n-butane counted as isobutane; linked 2026-12-17, #1889), hydrogen to the shared background (`atlas: false`, supplier not chosen, as
   the Tier 1 entry), the LP steam as steam heat; electricity, cooling water and wastewater through
   the shared vocabulary.
-- **Gaps:** 1-butene and isobutane (no library producer, no shared entry), the polymer waste's
+- **Gaps:** 1-butene (no library producer, no shared entry), the polymer waste's
   incineration (no treatment entry for plastics in the shared vocabulary; `waste-incineration-1`
   is not linked because it burns mixed municipal waste per t as a producer of power and heat,
   with a different composition and heating value, not a treatment service for polyethylene), the
@@ -420,4 +421,6 @@ Not counted still: fugitives, the flare's NOx, CO and soot.
   chain-end types of a grade.
 - The flash and condenser splits from an equation of state (L-2); a heavies column.
 - The purge's destination (flare, fuel gas or cracker) and the flare's emissions.
-- Library producers of 1-butene and isobutane; a treatment entry for plastic waste.
+- A library producer of 1-butene; a treatment entry for plastic waste.
+
+2026-12-25 — For #879 the Atlas link for feed:C4E now takes 1-butene-1 S7 kg for kg, treating its 21.5 ppm(wt) ethylene as comonomer. This supersedes the D-010 gap in the linked inventory only. Trace purity and delivery pumping remain outside that link.

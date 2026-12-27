@@ -1,6 +1,9 @@
 # What the plant must do. Schema: `cheme schema design_basis`.
 # N,N-Dimethylformamide by one-step carbonylation of dimethylamine, issue
-# ChemE-as-Code/process-library#127. Values marked ASSUMED are engineering choices of this
+# ChemE-as-Code/process-library#127. Simulation scope (DESIGN.md D-014): process/simulation.yaml models
+# the CO compressor K-101 alone in DWSIM, 1 of 9 steps and 414 of 8469 kW (4.9 %), and fills no
+# value; every other number here is a short-cut estimate (D-006), hand-checked in D-013.
+# Values marked ASSUMED are engineering choices of this
 # concept study, not client or licensor data; every decision is in DESIGN.md.
 provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
@@ -52,3 +55,5 @@ assumptions:
   - "ASSUMED compressor isentropic efficiency 0.75, pump efficiency 0.6, liquid heat capacity 2.2 kJ/(kg K); loop pump 30 kW, column pumps and vacuum 25 kW (D-010)."
   - "ASSUMED dry feeds: no water, no CO2, no methyl formate, no formic acid, no trimethylamine in the model (D-004, D-005)."
   - "All flows and duties are concept estimates from a short-cut balance (scripts/dmf_balance.py), not a qualified simulation; accuracy not stated (D-006)."
+  - "Simulation scope (D-014): the DWSIM model in process/simulation.yaml covers the CO compressor K-101 only, 1 of 9 flowsheet steps and 414 of 8469 kW (4.9 %) of the summed energy-stream duties, and fills no value. Its result (shaft 204.3 kW, cooling 200.6 kW) is recorded beside the assumed 207 kW and 207 kW, which stand."
+  - "Hand check (D-013): the reactor cooler duty 2429 kW takes the DMA feed as a gas (-109.9 kJ/mol); with the DMA as the liquid it is in S6 the heat to remove is 1827 kW (-25 %). Both stand until a sourced reactor heat decides. This file's 100 ppm methanol design target in the product is stale against the flowsheet's 30 ppm (S16, D-009)."

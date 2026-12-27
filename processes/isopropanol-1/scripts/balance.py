@@ -2,8 +2,8 @@
 
 `cheme process propagate --fill` solves the material balance from process/flowsheet.yaml: the
 C3 cut and the make-up water and cyclohexane (design specifications), the reactor train R101
-(conversion step), the component separators V101, C101, C301 and DEC and the three recycles
-(tears S14, S15, S16). R101's heat balance is core's conversion-step duty (ADR 0059), which
+(conversion step), the component separators V101, C101, C301 and DEC, the entrainer purge X301
+(DESIGN.md D-012) and the three recycles (tears S14, S15, S16). R101's heat balance is core's conversion-step duty (ADR 0059), which
 vanishes at the assumed inlet S6 (the reactor is adiabatic, D-005). This script reads the
 propagated streams and gives what core has no model for:
 
@@ -22,6 +22,9 @@ through the pure-component heats of vaporization at the condenser's temperature;
 mixing left out. C-101's reflux is 1.3 times its minimum, found from the pinch of the
 isopropanol/water binary at the feed's flash (the cyclohexane and ether traces left out). C-301
 has no reflux beyond the organic phase returned from the decanter (ASSUMED, DESIGN.md D-007).
+Both columns are taken at or near their minimum energy (C-101 near its minimum reflux, C-301 with
+its top fixed at Chumjam's calculated top product and no reflux beyond the organic phase), so the
+reboiler duties are lower bounds (DESIGN.md D-012).
 The script also prints R101's heat balance on its own heat capacities, as a cross-check of core.
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
@@ -246,8 +249,9 @@ def main() -> None:
     q4 = (r101 + 1.0) * lat12 + lat13 + (h_liq(n["S13"], t12) - h_liq(n["S13"], temp["S13"]))
     q3 = q4 + h_liq(n["S12"], t12) + h_liq(n["S13"], temp["S13"]) + h_liq(n["S16"], t16) - h_liq(n["S11"], t11)
 
-    # S21: C-101's distillate S12, the organic phase S14 and the make-up S25 mixed adiabatically
-    t21 = mix_temperature([(n["S12"], t12), (n["S14"], temp["S14"]), (n["S25"], temp["S25"])], n["S21"])
+    # S21: C-101's distillate S12, the organic phase S26 (S14 less the entrainer purge S27, D-012)
+    # and the make-up S25 mixed adiabatically
+    t21 = mix_temperature([(n["S12"], t12), (n["S26"], temp["S26"]), (n["S25"], temp["S25"])], n["S21"])
     out["S21"] = {"temperature": round(t21, 2)}
 
     # C-301: the vapour S22 condensed at its bubble point and cooled to the decanter's temperature
@@ -271,7 +275,7 @@ def main() -> None:
     p1 = pump(mass["S4"], RHO["C3"], DP["c3"]) + pump(mass["S17"], RHO["H2O"], DP["water"])
     p2 = (pump(r101 * mass["S12"], rho("S12"), DP["c101_reflux"]) + pump(mass["S15"], rho("S15"), DP["aq"])
           + pump(mass["S12"], rho("S12"), DP["feed301"]))
-    p3 = (pump(mass["S14"], rho("S14"), DP["c301_org"]) + pump(mass["S24"], rho("S24"), DP["prod"]))
+    p3 = (pump(mass["S14"], rho("S14"), DP["c301_org"]) + pump(mass["S24"], rho("S24"), DP["prod"]))  # S14 with its purge
 
     for key, value in (("Q2", q3), ("Q3", q4), ("Q4", q5), ("Q5", q6), ("Q6", q7),
                        ("P1", p1), ("P2", p2), ("P3", p3)):

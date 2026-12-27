@@ -37,8 +37,8 @@ description: |
   The balance is solved by DWSIM (Peng-Robinson) with three recycle tears: 2.01 kg of mixed
   xylenes and 0.017 kg of hydrogen per kg of p-xylene, with 0.43 kg o-xylene, 0.37 kg benzene
   and 0.16 kg fuel gas alongside. The pressurised splitter's overhead reboils the raffinate
-  column (LVOC BREF 4.2.2.3.1): 38.1 MW of steam, 3.2 MW fired and 0.9 MW of electricity, about
-  2.55 MWh per t of p- and o-xylene, inside the BREF's range for xylene units (3.2 MWh/t before
+  column (LVOC BREF 4.2.2.3.1): 38.1 MW of steam, 3.2 MW fired and 1.05 MW of electricity, about
+  2.56 MWh per t of p- and o-xylene, inside the BREF's range for xylene units (3.2 MWh/t before
   the integration).
 families: [aromatics]
 keywords: [p-xylene, para-xylene, PX, o-xylene, ortho-xylene, OX, mixed xylenes, xylene loop, xylene splitter, simulated moving bed, SMB, Parex, adsorption, faujasite, p-diethylbenzene, desorbent, xylene isomerisation, ethylbenzene dealkylation, hydrogen recycle, benzene, terephthalic acid feedstock, phthalic anhydride feedstock]
@@ -83,7 +83,7 @@ chemistry:
     - {chemical: ethane, role: co-product, inventory_key: "product:FUELGAS", note: "Recycle-gas purge and stabiliser off-gas to the site fuel gas header, 1.88 t/h: about 89 wt% ethane, 4 wt% hydrogen, 5 wt% benzene; energy allocation"}
     - {chemical: hydrogen, role: co-product, inventory_key: "product:FUELGAS", note: "The hydrogen in the fuel gas (purge and off-gas)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "876 kW: recycle gas compressor (807 kW) and four pumps; other consumers are a cut-off (D-010)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "876 kW: recycle gas compressor (807 kW) and four pumps (D-010); a further 172 kW calculated outside the simulation (bed circulation, reflux, bottoms and transfer pumps, heater's forced-draft fan) is the consumable auxiliary-power, 63 kWh per t of p- and o-xylene in all; the rest of the gap to the LVOC BREF's 292 is explained, not added; the consumers left out are a cut-off without an amount (D-016)"}
     # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
     # slug by mass (kg); lca/mappings.yaml links feed:HPS, feed:MPS and feed:LPS to steam-heat.
     - {chemical: steam, role: utility, note: "HP steam 4200 kPa(a) 21.0 MW (feed:HPS), MP steam 1500 kPa(a) 16.1 MW (feed:MPS), LP steam 450 kPa(a) 0.9 MW (feed:LPS); heat delivered, after the condenser-reboiler between C-103 and C-202 (D-012)"}
@@ -95,6 +95,7 @@ basis:
 references:
   - {title: "UOP LLC (2008) US 7,375,047 B2: xylene isomerisation with ethylbenzene dealkylation on a molybdenum / MFI zeolite catalyst (Example II, Table 1: 400 C, 689 kPa(g), H2/hydrocarbon 4, ethylbenzene conversion and p-xylene approach; Table 2 ring loss)", url: "https://patents.google.com/patent/US7375047B2/en"}
   - {title: "Tosoh Corporation (2014) US 8,791,039 B2: faujasite-type zeolite adsorbent for p-xylene by simulated moving bed (Example 7: 24 columns, p-diethylbenzene desorbent, 177 C, 0.8 MPa, 99.75 % purity at 99.0 % recovery)", url: "https://patents.google.com/patent/US8791039B2/en"}
+  - {title: "IFP Energies nouvelles (2014) US 8,722,955 B2: simulated moving bed separation device (Example 1, the prior-art unit: 24 beds of 7 m diameter, zone flows of 30.06, 25.87, 32.66 and 22.58 m3/min, 0.0252 MPa per bed; the basis of the bed-circulation power, D-016)", url: "https://patents.google.com/patent/US8722955B2/en"}
   - {title: "UOP (1972) US 3,686,342: p-xylene separation by adsorption on X and Y zeolites with p-diethylbenzene as the desorbent", url: "https://patents.google.com/patent/US3686342A/en"}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC EUR 28882 EN, sections 4.2.2.3 (xylene fractionation at elevated pressure with heat-integrated condensers, p-xylene recovery by adsorption or crystallisation, xylene isomerisation), Tables 4.3 and 4.4", doi: 10.2760/77304}
   - {title: "Riehm, R.A. (2001) US 6,323,382 B1: C8 alkyl aromatic hydrocarbon isomerization process, pressure held by the make-up hydrogen instead of a recycle-gas purge (its statement of the make-up hydrogen a conventional purged loop needs, the anchor of the purge share in D-004)", url: "https://patents.google.com/patent/US6323382B1/en"}

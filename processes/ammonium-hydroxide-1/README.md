@@ -29,8 +29,8 @@ Headline numbers and their caveats:
 - 20 kt/a of solution (2.5 t/h, ASSUMED), 25.0 wt% NH3 at 303 K. The grade boils at 37.2 degC at
   atmospheric pressure, so it keeps in a low-pressure tank; 28 and 30 wt% boil at 31.4 and
   27.7 degC.
-- Per t of product: 0.2501 t ammonia, 0.7500 t demineralised water, 22.1 kWh to cooling water,
-  0.46 kWh electricity, 22.1 g of methane (dissolved in ammonia-1's product) and about 0.04 mg
+- Per t of product: 0.2500 t ammonia, 0.7500 t demineralised water, 22.1 kWh to cooling water,
+  0.46 kWh electricity, 4.6 g of methane (dissolved in ammonia-1's product) and about 0.04 mg
   of ammonia to air.
 - Phase equilibrium: Tillner-Roth and Friend's equation of state (IAPWS G4-01) in teqp,
   within 3 % of the ICSC's vapour pressure and 1 K of its boiling points. Heat of solution: the

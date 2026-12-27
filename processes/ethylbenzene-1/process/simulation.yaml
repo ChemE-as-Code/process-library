@@ -79,13 +79,12 @@ specs:
     reboiler_pressure: {value: 480, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}
   C202:
-    unit: shortcut_column
-    light_key: EB
-    heavy_key: DEB
-    light_key_in_bottoms: 0.005       # D-008: EB in the C-202 bottoms (recycled through C-203)
-    heavy_key_in_distillate: 0.00002  # D-008: DEB in the EB product, 20 ppm mol
-    reflux_ratio: 0.97                # D-008 rule 1.3 x Underwood minimum, on the minimum DWSIM finds at the arriving (partly flashed) feed, 0.742 (D-014); the script's minimum is 0.519
+    unit: distillation_column         # D-021: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 68                        # D-021: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 54                    # D-021: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    condenser_spec: {reflux_ratio: 0.97}  # D-021: ASSUMED, see there
+    reboiler_spec: {flow: {value: 38.8, unit: kmol/h, provenance: assumed, source: "D-021: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 150, provenance: assumed, source: "D-008: inside the BREF's 110 to 170 kPa for the EB column"}
     reboiler_pressure: {value: 170, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}

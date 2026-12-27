@@ -31,7 +31,10 @@ Headline numbers and their caveats:
 - Per kg of product: 0.634 kg isobutene (taken out of 1.781 kg of raffinate-1, whose 1.147 kg of
   inert C4 return as raffinate-2 but for 0.009 kg that leaves in the MTBE), 0.360 kg methanol,
   0.0040 kg make-up water; 0.631 kWh MP steam, 0.245 kWh LP steam, 0.934 kWh to cooling water,
-  0.0038 kWh electricity.
+  0.0038 kWh electricity (the pumps, a lower bound).
+- The MP steam and cooling water are upper estimates: the source's reflux ratio 7 is about 5
+  times the separation's minimum (1.3); at 1.3 times that minimum the MP steam would be about
+  0.10 kWh/kg (0.37 GJ/t) instead of 0.631 (DESIGN.md D-012).
 - C-101's condenser (49.7 MW) and reboiler (39.3 MW) are the source's values; the raffinate
   vaporiser (13.0 MW) is the largest other duty. No heat integration.
 - The column is a conversion step and a component split: core has no reactive-distillation
@@ -50,7 +53,7 @@ Headline numbers and their caveats:
 | `pid/` | P&ID sheets (DEXPI 2.0.1 XML); none yet |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components (with their ideal-gas data), blocks, steps, streams, design specifications, tears and the reaction: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
-| `process/simulation.yaml` | the reactive zone declared adiabatic (its heat stays in the column) |
+| `process/simulation.yaml`, `process/simulation-run.json` | DWSIM (Peng-Robinson) for the feed heaters and product coolers as a cross-check of the duties; the columns, wash and reactive zone are not simulated (D-011) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
 | `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
 | `checks/checks.yaml` | engineering-step gates |

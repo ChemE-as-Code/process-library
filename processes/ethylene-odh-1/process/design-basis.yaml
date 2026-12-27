@@ -1,0 +1,45 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ethylene and acetic acid by oxidative dehydrogenation (ODH) of ethane with oxygen, issue
+# ChemE-as-Code/process-library#1479 (DESIGN.md D-001). Values marked ASSUMED are choices of this
+# concept study, not client, licensor or vendor data; every decision is in DESIGN.md.
+provenance: specified  # the study's requirements; a value marked otherwise says so
+capacity:
+  basis: polymer-grade ethylene to the battery limit
+  product: {value: 400, unit: kt/a, provenance: assumed}              # ASSUMED (D-002)
+  product_kg_per_h: 50000             # = 400 kt/a / 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  co_product: "acetic acid, 0.319 kg per kg of ethylene, follows from the reactor's selectivity (D-004)"
+feeds:
+  - name: Purity ethane, propane-free
+    source_of_values: ASSUMED (D-003)
+    composition: {basis: mole, unit: "%", values: {ethane: 99.0, methane: 1.0}}   # ASSUMED (D-003)
+    conditions: {pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
+    note: "Library link: no ethane-producing process in the library; the shared mapping `ethane` (D-013)."
+  - name: Gaseous oxygen (processes/asu-1)
+    composition: {basis: mole, unit: "%", values: {oxygen: 99.7, argon: 0.3}}   # asu-1's GOX (D-003)
+  - name: Demineralised water for the dilution steam (processes/demineralised-water-1)
+  - name: Caustic soda 10 wt% (from 50 wt% NaOH)
+  - name: Ethyl acetate make-up (extraction solvent)
+  - name: Combustion air of the tail gas boiler
+products:
+  - name: Ethylene, polymer grade
+    purity: "C2H4 >= 99.9 mol%, acetylene <= 1 ppm(mol), CO2 <= 5 ppm(mol), O2 <= 5 ppm(mol); acetylene limit from EP 4 778 909 A1, the others ASSUMED, no open polymer-grade specification read (D-002). Modelled: 99.97 mol%, 0.3 ppm acetylene, 1.0 ppm CO2, no O2 (the model sends it all overhead in T-401)"
+    delivery: {pressure: {value: 1900, unit: "kPa{a}", provenance: assumed}, temperature: {value: 242.4, unit: K, provenance: assumed}, battery_limit: "C2 splitter top, vapour; warming, compression and storage outside the boundary"}
+  - name: Acetic acid, glacial
+    purity: "acetic acid >= 99.8 wt% (ASSUMED, D-006); modelled 99.81 wt% with 0.12 wt% water and 0.07 wt% ethyl acetate"
+  - name: HP steam to the site (surplus of the reactor cooling and the tail gas boiler, D-011)
+utilities:
+  - {name: Electric power, use: "product gas and refrigeration compressors (D-010)", note: "ASSUMED electric drives; the raised steam could drive turbines"}
+  - {name: HP steam raised, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, use: "own reboilers and dilution steam, the surplus exported (D-011)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010)"}
+  - {name: Refrigeration, note: "propylene and ethylene cascade inside the plant (K-701), driven by power (D-009, D-010)"}
+site:
+  location: ASSUMED generic site, not chosen
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Reactor: 52.3 % ethane conversion, 82.3 % ethylene, 12.2 % acetic acid, 3.6 % CO and 1.9 % CO2 selectivity of one pilot run (US 12 829 514 B2 and US 12 454 500 B2), as a conversion model, not kinetics (D-004)."
+  - "The oxygen feed follows from that run's oxygen balance and its measured residual oxygen, 0.70 mol% of the dry gas; the acetylene is ASSUMED (D-004)."
+  - "Separations are specified recoveries, not rigorous columns (D-006 to D-009)."
+  - "Compressor isentropic efficiency 0.78, drives 0.95, refrigeration at 60 % of the Carnot COP (D-010)."
+  - "Neither the mixed reactor feed nor the oxygen-bearing gases from the reactor outlet to the demethaniser overhead are shown to lie outside the flammable range at their temperatures and pressures: an engineering hold (H-1, D-014)."
+  - "All values are concept estimates; accuracy not stated."

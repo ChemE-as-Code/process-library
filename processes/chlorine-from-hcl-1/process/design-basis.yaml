@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Chlorine from by-product hydrogen chloride by catalytic oxidation, issue
+# ChemE-as-Code/process-library#1487. Values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: the whole anhydrous HCl by-product of the library's TDI plant tdi-1, oxidised in one line
+  feed: {value: 11019.9, unit: kg/h, provenance: given}   # HCl gas, tdi-1 stream S55 (D-002)
+  product: {value: 10695, unit: kg/h, provenance: calculated}   # Cl2, scripts/balance.py; 85.6 kt/a
+  operating_time: {value: 8000, unit: h/a, provenance: given}   # tdi-1's annual basis (D-002)
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Hydrogen chloride gas
+    terminal: HCLF
+    source_of_values: "tdi-1 process/flowsheet.yaml S55 and lca/dataset.yaml product:HCLG: 150 kPa(a), 258 K, 14 ppm by mass of o-dichlorobenzene; D-002"
+  - name: Oxygen
+    terminal: GOXF
+    source_of_values: "asu-1 lca/dataset.yaml product:GOXP: 99.71 mol% O2, the rest argon, 31 bar(a), 40 C; rate scripts/balance.py (D-002, D-004)"
+  - name: Sulfuric acid 98 wt%
+    terminal: SAF
+    source_of_values: "rate scripts/balance.py: diluted to 78 wt% by the water of the chlorine gas (ASSUMED strengths, D-007)"
+  - name: Caustic soda 50 wt%
+    terminal: CAUS
+    source_of_values: "chlor-alkali-1's product NAOH; rate scripts/balance.py, 10 % over the purge's chlorine (ASSUMED, D-009)"
+  - name: Process water
+    terminal: SCW
+    source_of_values: "purge scrubber make-up for a 10 wt% salt bleed (ASSUMED, D-009)"
+products:
+  - name: Liquid chlorine
+    terminal: CL2P
+    use: "99.9 mol% Cl2 with 0.08 % O2, the purity Iwanaga et al. (2004) Table 5 reports for the process, liquid at 308 K and 1580 kPa(a), back to the phosgene synthesis (D-008)"
+  - name: Water of reaction
+    terminal: EFW
+    use: "about 0.1 wt% HCl (ASSUMED), to the site's wastewater treatment (D-006)"
+  - name: Spent sulfuric acid 78 wt%
+    terminal: SPENT
+    use: "off site for reconcentration (D-007)"
+  - name: Vent gas
+    terminal: VENT
+    use: "oxygen and argon with at most 1 mg Cl2 per m3, the top of BAT 8 of the CAK BREF (D-009)"
+utilities:
+  - {name: MP steam raised by the reactor's salt boiler, pressure: {value: 1600, unit: "kPa{a}", provenance: assumed}, use: "used inside the plant: desorber and water column reboilers (D-010)"}
+  - {name: LP steam, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, use: "the rest of the water column's reboiler and the chlorine stripper (D-010)"}
+  - {name: Cooling water, use: "absorber, column condensers, compressor coolers", note: "298.15 to 308.15 K, ASSUMED (D-010)"}
+  - {name: Chilled water, use: "absorber top, first chlorine condenser", note: "279.15 to 285.15 K, utility-chiller's level (D-010)"}
+  - {name: Brine, use: "second chlorine condenser", note: "243.15 to 248.15 K, utility-brine-minus-30's level (D-010)"}
+  - {name: Electric power, use: "HCl and chlorine compressors, acid pumps"}
+site:
+  location: "ASSUMED: a generic site next to a TDI plant with oxygen from a pipeline, steam, cooling water, chilled water and brine, and a wastewater treatment plant"
+assumptions:
+  - "85 % HCl conversion per pass at HCl/O2 = 2 and 583 K at the outlet: the conversion is cited, the temperature and pressure ASSUMED (D-004)."
+  - "HCl recovery: desorber bottoms 17 wt%, water column bottoms 22 wt%, inside patent ranges; the set points ASSUMED, no vapour-liquid model (D-006)."
+  - "Chlorine condensation and stripping on Peng-Robinson with zero interaction parameters: ASSUMED (D-008)."
+  - "10 mol% argon in the oxygen recycle, one purge: ASSUMED (D-009)."

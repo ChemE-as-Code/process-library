@@ -1,0 +1,121 @@
+# Reactions of the naphtha steam cracker. Schema: `cheme schema process-reactions`.
+#
+# Naphtha coils (H101): one lumped conversion step, NOT kinetics (DESIGN.md D-005). NCRK turns the
+# hydrocarbon lumps of the surrogate naphtha, in the feed's molar proportions, into the product
+# lumps in the proportions of the BREF LVOC 2017 (JRC109279) Table 3.3 'once-through' yields for
+# light naphtha, the aromatics split into benzene, toluene and C8 aromatics as the Rotterdam node
+# O1 makes them (D-005). scripts/balance.py derives the coefficients per kmol of n-hexane: the
+# carbon balance is closed by scaling the products (a 1e-5 relative adjustment), the hydrogen
+# balance by choosing the naphthene share of the feed (D-003), so the reaction is element-balanced
+# by construction. Toluene and methylcyclohexane appear on both sides in the source's sense (feed
+# lumps and product lumps); only their net coefficient is written. THIOL_HDS turns the feed's
+# sulfur (methanethiol) into H2S in the coils (D-003).
+#
+# Ethane recycle coil (H103): the formation reactions of processes/ethylene-1 (stoichiometry), each
+# converting the fraction of the inlet ethane that reproduces the BREF Table 3.3 ethane column at
+# 70 % conversion (scripts/balance.py prints the fractions), with isoprene as the C5/C6 lump here.
+#
+# Heats of reaction follow from the ideal-gas formation enthalpies of process/materials.yaml.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NCRK
+    title: Lumped steam cracking of the naphtha surrogate to the BREF light-naphtha slate
+    equation: "1.33304 C5H12 + C6H14 + 0.59234 C7H16 + 0.40447 C8H18 + 0.21776 C9H20 + 0.18292 C10H22 + 1.02128 C7H14 + 0.40721 C7H8 -> H2 + CH4 + C2 + C3 + C4 + C5H8 + C6H6 + C8H10 + C10H8 + C18H12 (coefficients per kmol of n-hexane below)"
+    stoichiometry: {NC5: -1.333040657, NC6: -1.0, NC7: -0.5923414562, NC8: -0.4044741329, NC9: -0.2177623787, NC10: -0.1829164465, MCH: -1.021278409, C7H8: -0.4072069095, H2: 1.97591003335, CH4: 4.18994078438, C2H2: 0.1338593128, C2H4: 5.040598394, C2H6: 0.6457907002, C3H4: 0.04971109921, C3H6: 1.952347232, C3H8: 0.05645740503, C4H6: 0.4510469292, C4H8: 0.4614638913, C4H10: 0.08566513825, C5H8: 0.2850724571, C6H6: 0.3692327396, C8H10: 0.1051900137, C10H8: 0.2020046793, C18H12: 0.0741552987}
+    reversible: false
+    conversion: {key: NC8, value: 1.0, provenance: assumed, source: "D-005: keyed on n-octane, the lump that limits after the 6-digit rounding of the propagated coil inlet; the whole feed is turned into the source's once-through slate (its unconverted part is in the slate's lumps: ethane, the C7+ non-aromatics); the coefficients are the BREF LVOC 2017 Table 3.3 light-naphtha yields, applied to the full-range feed (ASSUMED, no open full-range slate read), scripts/balance.py"}
+    heat_of_reaction: {value: 906554.6, provenance: calculated, source: "scripts/balance.py: ideal-gas formation enthalpies at 298.15 K of process/materials.yaml; per kmol of n-hexane, endothermic"}
+    sources: ["https://eippcb.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals-0"]
+  - id: THIOL_HDS
+    title: Conversion of the feed sulfur to hydrogen sulfide in the coils
+    equation: CH3SH + H2 -> CH4 + H2S
+    stoichiometry: {CH3SH: -1, H2: -1, CH4: 1, H2S: 1}
+    reversible: false
+    conversion: {key: CH3SH, value: 1.0, provenance: assumed, source: "D-003: the feed sulfur leaves the furnace as H2S and is taken out by the caustic wash (BREF LVOC 2017 section 3.2.2.3)"}
+  - id: C2H6_DH
+    equation: C2H6 <=> C2H4 + H2
+    stoichiometry: {C2H6: -1, C2H4: 1, H2: 1}
+    reversible: true
+    conversion: {key: C2H6, value: 0.600240, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 56 wt% C2H4 per pass (scripts/balance.py, D-005)"}
+    sources: ["https://eippcb.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals-0"]
+  - id: C2H6_C2H2
+    equation: C2H6 -> C2H2 + 2 H2
+    stoichiometry: {C2H6: -1, C2H2: 1, H2: 2}
+    conversion: {key: C2H6, value: 0.004619, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 0.4 wt% C2H2 (D-005)"}
+  - id: C2H6_HGL
+    equation: C2H6 + H2 -> 2 CH4
+    stoichiometry: {C2H6: -1, H2: -1, CH4: 2}
+    conversion: {key: C2H6, value: 0.039361, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 4.2 wt% CH4 (D-005)"}
+  - id: C2H6_C3H4
+    equation: 3 C2H6 -> 2 C3H4 + 5 H2
+    stoichiometry: {C2H6: -3, C3H4: 2, H2: 5}
+    conversion: {key: C2H6, value: 0.001126, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 0.1 wt% propadiene (D-005)"}
+  - id: C2H6_C3H6
+    equation: 3 C2H6 -> 2 C3H6 + 3 H2
+    stoichiometry: {C2H6: -3, C3H6: 2, H2: 3}
+    conversion: {key: C2H6, value: 0.010719, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 1.0 wt% propylene (D-005)"}
+  - id: C2H6_C3H8
+    equation: 3 C2H6 -> 2 C3H8 + H2
+    stoichiometry: {C2H6: -3, C3H8: 2, H2: 1}
+    conversion: {key: C2H6, value: 0.002046, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 0.2 wt% propane (D-005)"}
+  - id: C2H6_C4H6
+    equation: 2 C2H6 -> C4H6 + 3 H2
+    stoichiometry: {C2H6: -2, C4H6: 1, H2: 3}
+    conversion: {key: C2H6, value: 0.017789, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 1.6 wt% butadiene (D-005)"}
+  - id: C2H6_C4H8
+    equation: 2 C2H6 -> C4H8 + 2 H2
+    stoichiometry: {C2H6: -2, C4H8: 1, H2: 2}
+    conversion: {key: C2H6, value: 0.002144, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 0.2 wt% butylenes (D-005)"}
+  - id: C2H6_C4H10
+    equation: 2 C2H6 -> C4H10 + H2
+    stoichiometry: {C2H6: -2, C4H10: 1, H2: 1}
+    conversion: {key: C2H6, value: 0.002069, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 0.2 wt% butane (D-005)"}
+  - id: C2H6_C5H8
+    equation: 5 C2H6 -> 2 C5H8 + 7 H2
+    stoichiometry: {C2H6: -5, C5H8: 2, H2: 7}
+    conversion: {key: C2H6, value: 0.019864, provenance: given, source: "BREF LVOC 2017 Table 3.3 ethane: 1.8 wt% C5/C6, lumped as isoprene (D-005)"}
+  - id: AH_C2H4
+    equation: C2H2 + H2 -> C2H4
+    stoichiometry: {C2H2: -1, H2: -1, C2H4: 1}
+    conversion: {key: C2H2, value: 0.80, provenance: assumed, source: "D-011: full acetylene conversion, 80 % to ethylene"}
+  - id: AH_C2H6
+    equation: C2H2 + 2 H2 -> C2H6
+    stoichiometry: {C2H2: -1, H2: -2, C2H6: 1}
+    conversion: {key: C2H2, value: 0.20, provenance: assumed, source: "D-011: the rest over-hydrogenated to ethane"}
+  - id: MAPD_C3H6
+    equation: C3H4 + H2 -> C3H6
+    stoichiometry: {C3H4: -1, H2: -1, C3H6: 1}
+    conversion: {key: C3H4, value: 0.90, provenance: assumed, source: "D-011: full MAPD conversion, 90 % to propylene"}
+  - id: MAPD_C3H8
+    equation: C3H4 + 2 H2 -> C3H8
+    stoichiometry: {C3H4: -1, H2: -2, C3H8: 1}
+    conversion: {key: C3H4, value: 0.10, provenance: assumed, source: "D-011: the rest to propane"}
+  - id: CAUSTIC
+    equation: H2S + 2 NaOH -> Na2S + 2 H2O
+    stoichiometry: {H2S: -1, NAOH: -2, NA2S: 1, H2O: 2}
+    conversion: {key: H2S, value: 1.0, provenance: assumed, source: "D-009: the caustic wash takes out all H2S"}
+  - id: COMB_H2
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1, O2: -0.5, H2O: 1}
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}
+  - id: COMB_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}
+  - id: COMB_C2H4
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}
+  - id: COMB_C2H6
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}
+  - id: COMB_C3H6
+    equation: C3H6 + 4.5 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {C3H6: -1, O2: -4.5, CO2: 3, H2O: 3}
+    conversion: {key: C3H6, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}
+  - id: COMB_C3H8
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {C3H8: -1, O2: -5, CO2: 3, H2O: 4}
+    conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "D-013: complete combustion"}

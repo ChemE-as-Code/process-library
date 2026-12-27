@@ -107,13 +107,14 @@ def test_specific_flows_as_stated(streams, sid, per_kg):
 
 
 def test_utilities_as_stated(duties, streams):
+    """process.yaml's per-kg utilities; C-301's reboiler Q6 and condenser Q7 are the rigorous column's (D-014)."""
     per = _flow(streams, "S28")
     power = sum(duties[q] for q in ("Q1", "Q5", "Q9", "Q11", "Q12"))
     steam = sum(duties[q] for q in ("Q6", "Q13", "Q10"))
     cw = sum(duties[q] for q in ("Q2", "Q4", "Q7", "Q8"))
     assert power / per == pytest.approx(0.1324, rel=2e-3)
-    assert steam / per == pytest.approx(0.5053, rel=2e-3)
-    assert cw / per == pytest.approx(1.556, rel=2e-3)
+    assert steam / per == pytest.approx(0.5643, rel=2e-3)
+    assert cw / per == pytest.approx(1.6155, rel=2e-3)
 
 
 def test_simulation_scope():

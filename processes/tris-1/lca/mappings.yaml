@@ -9,7 +9,8 @@
 # stoichiometric placeholder is still the base case (scripts/lca_chain.py, scripts/nitromethane-proxy/), replaced
 # arithmetically by nitromethane-1's reported value in scripts/lca_sensitivity.py. The shared lci/mappings.yaml links the process water, the electricity, the cooling
 # water, the wastewater, the chilled water at 10 degC (the Atlas utility-chiller, library ADR 0048) and the brine at
-# -10 degC (the Atlas utility-brine-minus-15, library ADR 0049); the rest (KOH, triethylamine, oxalic acid, carbon, Raney nickel, the incineration and the
+# -10 degC (the Atlas utility-brine-minus-15, library ADR 0049); the oxalic acid is linked to oxalic-acid-1's dihydrate at
+# its oxalic acid content (ADR 0043, issue #1618); the rest (KOH, carbon, Raney nickel, the incineration and the
 # metal recovery) are gaps (CONTRIBUTING, "Gaps").
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
@@ -19,6 +20,7 @@ exchanges:
   "feed:MUF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol Grade AA, kg for kg: the fresh make-up of the 95 % recovery (D-009)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to E-101, the dissolver, the dryer and the reboilers of C-301 and C-401, counted as heat delivered (kWh), D-010"}
   "consumable:triethylamine": {dataset: {path: processes/ethylamines-1/lca/dataset.yaml, product: "product:TEAP"}, source: "Triethylamine from the Atlas producer ethylamines-1 (99.7 mol%), kg for kg."}
+  "consumable:oxalic-acid": {dataset: {path: processes/oxalic-acid-1/lca/dataset.yaml, product: "product:PROD"}, content: {component: OXA, fraction: 0.713419}, source: "the Atlas producer oxalic-acid-1 (glycol oxidised by nitric acid and oxygen, concept), at its oxalic acid content: this exchange counts oxalic acid (half a mole per mole of KOH, D-012), oxalic-acid-1's product is the dihydrate with 71.34 wt% oxalic acid (its stream S22; OXA 0.713419 in its dataset's composition), so the build links 1/0.713419 = 1.402 kg of dihydrate per kg of acid (`content`, ADR 0043, issue #1618)"}
   # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.

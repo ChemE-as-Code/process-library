@@ -1,0 +1,42 @@
+; bromomethane-1, case design: drafted by cheme process aspen-input from
+; process/flowsheet.yaml and process/simulation.yaml (simulator model 6c556544efb775da),
+; then reviewed: the unused components removed, the dimethyl ether alias checked, and the
+; bubble-pressure blocks BP-PR and BP-ID added (D-016).
+;
+; BP-PR and BP-ID flash the product at 313.15 K to its bubble point (vapour fraction 0)
+; and report the bubble pressure: BP-PR on PENG-ROB (the plant's method), BP-ID on IDEAL, whose
+; pure-component vapour pressure is Aspen's databank (PLXANT) correlation.
+
+TITLE 'bromomethane-1 case design'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC'
+COMPONENTS
+    MEBR CH3BR /
+    DME C2H6O-1
+PROPERTIES PENG-ROB
+PROPERTIES IDEAL
+FLOWSHEET
+    BLOCK K301 IN=S9 OUT=S11
+    BLOCK E301 IN=S11 OUT=S12
+    BLOCK BP-PR IN=BPF1 OUT=BPV1 BPL1
+    BLOCK BP-ID IN=BPF2 OUT=BPV2 BPL2
+STREAM S9
+    SUBSTREAM MIXED TEMP=313.15 PRES=95000. MASS-FLOW=0.1388888889
+    MASS-FRAC MEBR 0.9998769 / DME 0.0001231
+STREAM BPF1
+    SUBSTREAM MIXED TEMP=313.15 PRES=500000. MASS-FLOW=0.1388888889
+    MASS-FRAC MEBR 0.9998769 / DME 0.0001231
+STREAM BPF2
+    SUBSTREAM MIXED TEMP=313.15 PRES=500000. MASS-FLOW=0.1388888889
+    MASS-FRAC MEBR 0.9998769 / DME 0.0001231
+BLOCK K301 COMPR
+    PARAM TYPE=ISENTROPIC PRES=400000. SEFF=0.75
+BLOCK E301 HEATER
+    PARAM TEMP=313.15 PRES=-10000.
+BLOCK BP-PR FLASH2
+    PARAM TEMP=313.15 VFRAC=0.
+BLOCK BP-ID FLASH2
+    PROPERTIES IDEAL
+    PARAM TEMP=313.15 VFRAC=0.

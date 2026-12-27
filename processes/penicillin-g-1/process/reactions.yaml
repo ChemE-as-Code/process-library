@@ -1,0 +1,113 @@
+# Reactions of benzylpenicillin by fed-batch fermentation and of the potassium salt's
+# formation (D-001, D-005 to D-008). Schema: `cheme schema process-reactions`.
+#
+# Conversion models, not kinetics: each extent follows from the conversion given here (a fraction
+# of the key component's inlet flow of the step). Core carries no growth or product-formation
+# kinetics, and none was taken from a source (limit L-4); the fed-batch run is represented by the
+# net conversions below, with the `fermenter:` block of process/flowsheet.yaml checking the same
+# batch against its own element balance, the oxygen transfer and the cooling.
+#
+# The four fermentation reactions share glucose as the key component, so their conversions are
+# the shares of the glucose fed (D-005). They were set to reproduce, at the design batch, the
+# four quantities the industrial records give or bound (SRC-1, SRC-2):
+#   - glucose 5.5 kg per kg of penicillin, inside the records' 4.2 to 7.2 (D-005);
+#   - soybean oil 2.0 kg per kg of penicillin, inside the records' 1.6 to 2.4 (D-005);
+#   - the growth reaction at SRC-1's Y_sx = 1.85 kg glucose per kg of dry cells;
+#   - the product reaction at SRC-1's Y_sP = 0.9 kg glucose per kg of penicillin.
+# The remaining glucose and all of the oil are oxidised for maintenance. That is consistent with
+# SRC-1's maintenance coefficient m_s = 0.029 kg glucose per kg of cells per hour at the ASSUMED
+# final biomass of 45 kg/m3 and the 230 h batch, to within about 4 % (the arithmetic is in
+# DESIGN.md D-006); it is a calibration of the net reactions to the records, not a kinetic result.
+#
+# Reconciliation against `cheme process fermenter`, which solves the same batch from the yields
+# and m_s above instead of from these conversions, and carries glucose as the only substrate:
+#   - growth and product: the check gives 26 231 kg of glucose per batch, these reactions give
+#     27 146 kg (extents FGROW 14.6532 and FPEN 0.768324 kmol/h over the 30.2 h between harvests).
+#     3.5 % apart, which is the rounding of the four conversions.
+#   - maintenance: the check gives 49 030 kg of glucose per batch, from m_s times the integral of
+#     the biomass over the 230 h. Here maintenance is whatever the growth and the product leave,
+#     and it is met by two substrates: 15 621 kg of glucose (FMAIN) and 15 553 kg of oil (FOIL),
+#     and the oil is worth 42 195 kg of glucose on an oxygen basis (17.566 kmol of triolein at 80
+#     kmol of O2 each is 1405 kmol of O2, which 234.2 kmol = 42 195 kg of glucose would also
+#     demand at 6 kmol each). The two routes therefore differ by 18 %: 57 816 against 49 030 kg.
+# That 18 % is the slack in D-006's assumption that every mole of the oil is burnt for maintenance
+# and none of its carbon reaches the cells or the product (limit L-3). The published split of the
+# oil's carbon would close it; it is the largest single uncertainty in the fermentation balance,
+# and it makes this design's substrate demand the conservative (higher) of the two.
+# The feed ratios that follow are inside the records either way: 5.625 kg of glucose and 2.004 kg
+# of oil per kg of penicillin, against SRC-1's 4.2 to 7.2 and 1.6 to 2.4.
+#
+# Heats of reaction. No formation enthalpy of benzylpenicillin or of the biomass lump was found
+# in an open source, so the usual route (formation enthalpies at 298.15 K) is not open here.
+# Instead every aerobic reaction carries the metabolic heat on its own oxygen: 460 kJ per mol of
+# O2 consumed (Cooney, Wang and Mateles 1969, SRC-11), the correlation this skill's and core's
+# fermenter check also use. So each heat below is -460 kJ/mol times that reaction's oxygen
+# coefficient, which makes the flowsheet's energy balance give the cooling duty directly, and
+# `cheme process fermenter` is then an independent check of the same number rather than a second
+# source of it (D-009).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: FGROW
+    title: Growth of the mycelium on glucose (lump)
+    equation: 0.2529 C6H12O6 + 0.2 NH3 + 0.4674 O2 -> CH1.8O0.5N0.2 + 0.5174 CO2 + 0.9174 H2O
+    stoichiometry: {GLC: -0.2529, NH3: -0.2, O2: -0.4674, X: 1, CO2: 0.5174, H2O: 0.9174}
+    phase: liquid
+    conversion: {key: GLC, value: 0.462, provenance: assumed, source: "D-006: the share of the glucose that reaches the ASSUMED final biomass of 45 kg/m3 at SRC-1's Y_sx = 1.85 kg/kg (21.6 t of the 46.75 t fed per batch). The biomass itself is not measured in SRC-1's records (limit L-2); 45 kg/m3 is Harding's input for penicillin V (SRC-10, Table 3.2) and sits inside the 27.5 to 55 kg/m3 of SRC-6's industrial CFD study"}
+    heat_of_reaction: {value: -215004, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11, Cooney, Wang and Mateles 1969: 460 +/- 30 kJ/mol over several aerobic cultures), times this reaction's 0.4674 mol of O2: -0.4674 x 460 = -215.0 kJ/mol of extent"}
+    catalyst: "Penicillium chrysogenum, high-yield industrial strain (SRC-1, SRC-2: a 100 m3 production fermenter at 298 K and pH 6.5)"
+    sources: ["SRC-1 Parameter_list.m (Y_sx = 1.85 g/g)", "SRC-5 (the average microbial lump CH1.8O0.5N0.2)"]
+    # The stoichiometry implies 0.607 kg of O2 per kg of dry cells against SRC-1's model
+    # parameter Y_O2_X = 0.65 (a 7 % difference): the element balance over the ASSUMED biomass
+    # formula governs here, since the balance must close (D-006).
+  - id: FPEN
+    title: Benzylpenicillin from glucose, the phenylacetic acid precursor and ammonium sulfate (net)
+    equation: 1.67046 C6H12O6 + (NH4)2SO4 + C8H8O2 + 0.52276 O2 -> C16H18N2O4S + 2.02276 CO2 + 9.02276 H2O
+    stoichiometry: {GLC: -1.67046, AMS: -1, PAA: -1, O2: -0.52276, PENG: 1, CO2: 2.02276, H2O: 9.02276}
+    phase: liquid
+    conversion: {key: GLC, value: 0.160, provenance: assumed, source: "D-006: the share of the glucose that reaches the titre of 32 kg/m3 at SRC-1's Y_sP = 0.9 kg glucose per kg of penicillin (7.49 t of the 46.75 t fed per batch)"}
+    heat_of_reaction: {value: -240470, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times this reaction's 0.52276 mol of O2: -0.52276 x 460 = -240.5 kJ/mol of extent. The correlation is a heat per mol of oxygen respired and says nothing about the product's own formation enthalpy, which no open source gives (limit L-7)"}
+    catalyst: "Penicillium chrysogenum; the phenylacetyl group of the precursor is incorporated into the beta-lactam nucleus"
+    sources: ["SRC-1 Parameter_list.m (Y_sP = 0.9 g/g)", "SRC-2 Table 1 (the precursor's control window in the broth)"]
+    # Ammonium sulfate carries both nitrogen atoms and the sulfur of the ring; the medium's
+    # sulfate is the sulfur source (D-007). One mole of precursor per mole of penicillin is the
+    # stoichiometric minimum, 0.4072 kg per kg: the open per-kg figures for the precursor
+    # (about 0.3 for penicillin G derived from SRC-1's fitted feed concentrations, 0.36 for
+    # penicillin V in SRC-10 Table 3.3) are both BELOW that minimum and so cannot hold as
+    # stated; D-007 records the conflict and takes an incorporation efficiency instead.
+  - id: FMAIN
+    title: Maintenance oxidation of glucose
+    equation: C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O
+    stoichiometry: {GLC: -1, O2: -6, CO2: 6, H2O: 6}
+    phase: liquid
+    conversion: {key: GLC, value: 0.358, provenance: assumed, source: "D-006: the glucose left after growth and product formation, oxidised for maintenance (16.7 t of the 46.75 t fed per batch); the remaining 2 % of the glucose is ASSUMED to leave unconsumed in the broth"}
+    heat_of_reaction: {value: -2760000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 6 mol of O2: -2760 kJ/mol of glucose. Complete oxidation of glucose releases -2803 kJ/mol (the standard heat of combustion of D-glucose), so the correlation reproduces the true heat of this reaction to within 2 %, which is the check that it is the right magnitude"}
+    catalyst: Penicillium chrysogenum
+    sources: ["SRC-1 Parameter_list.m (m_s = 0.029 g/(g h))"]
+  - id: FOIL
+    title: Maintenance oxidation of the soybean oil (lump, as triolein)
+    equation: C57H104O6 + 80 O2 -> 57 CO2 + 52 H2O
+    stoichiometry: {OIL: -1, O2: -80, CO2: 57, H2O: 52}
+    phase: liquid
+    conversion: {key: OIL, value: 1.0, provenance: assumed, source: "D-006: all of the oil ASSUMED oxidised for maintenance, none of its carbon taken into biomass or product. SRC-1 feeds 3.5 to 7.0 m3 of neat oil per batch as a carbon source and antifoam; the split of its carbon between energy, cells and product is not published (limit L-3)"}
+    heat_of_reaction: {value: -36800000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 80 mol of O2: -36 800 kJ/mol of triolein, i.e. -41.6 MJ per kg of oil, which is the expected calorific value of a vegetable oil (about 39 to 40 MJ/kg) to within 5 %"}
+    catalyst: Penicillium chrysogenum
+    sources: ["SRC-1 fctrl_indpensim.m and the batch records (the oil feed profile)"]
+  - id: FPAAOX
+    title: Oxidation of the phenylacetic acid precursor not incorporated (side reaction)
+    equation: C8H8O2 + 9 O2 -> 8 CO2 + 4 H2O
+    stoichiometry: {PAA: -1, O2: -9, CO2: 8, H2O: 4}
+    phase: liquid
+    conversion: {key: PAA, value: 0.15, provenance: assumed, source: "D-007: ASSUMED 85 % of the precursor incorporated and 15 % oxidised by the mould, giving 0.479 kg of precursor per kg of penicillin. No open source gives the incorporation efficiency at industrial scale (limit L-5); the figure is chosen so that the consumption lies above the stoichiometric minimum of 0.4072 kg/kg, which the published per-kg figures do not"}
+    heat_of_reaction: {value: -4140000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 9 mol of O2: -4140 kJ/mol of phenylacetic acid"}
+    catalyst: Penicillium chrysogenum
+    sources: ["D-007"]
+  - id: KSALT
+    title: Potassium salt formation in the crystalliser (metathesis with potassium acetate)
+    equation: C16H18N2O4S + C2H3KO2 -> C16H17KN2O4S + C2H4O2
+    stoichiometry: {PENG: -1, KOAC: -1, PENGK: 1, HOAC: 1}
+    phase: liquid
+    conversion: {key: PENG, value: 0.95, provenance: assumed, source: "D-012: ASSUMED; SRC-7 (WO2007/063107) adds 0.4 to 3 mol-equivalents of potassium per mole of penicillin, about 1.0 preferred, and states a yield of 90 to 98 % for the crystallisation as a whole. 95 % is taken for the salt formed and crystallised together, inside that band"}
+    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0. This reaction respires no oxygen, so the metabolic correlation does not apply to it, and no formation enthalpy of either salt was found in an open source. A metathesis between two dissolved salts carries little heat next to the crystalliser's sensible cooling, and leaving it at 0 understates that duty rather than overstating it (limit L-7)"}
+    catalyst: none
+    sources: ["SRC-7 WO2007/063107 (the potassium donor, the equivalents and the crystallisation yield)", "SRC-8 US3502655 (potassium acetate in methanol, the classic route)"]

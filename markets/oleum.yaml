@@ -1,0 +1,39 @@
+# Markets of oleum. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: one market, exported. The Atlas producer is oleum-1, added in the same change as this file
+# (a market naming a producer must land with that producer, because a `process:` that does not
+# resolve is a build error).
+#
+# Oleum is made in the absorption section of contact sulfuric acid plants: the LVIC-AAF BREF's list
+# of European producers (2007, Table 4.2) marks about 20 of some 50 sulfur-burning plants and
+# several smelter-gas and regeneration plants "H2SO4 & oleum", but gives no oleum tonnages, and no open statistic of oleum
+# production by route or region was read. The single supplier at a share of 1.0 is therefore an
+# ASSUMPTION, not a statistic: it stands for oleum from any contact plant by the one route the
+# library models. Oleum made from smelter-gas or regenerated-acid SO3 is not represented.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: oleum/free-so3-32
+    region: GLO
+    layer: production-mix
+    title: Oleum 32 wt% free SO3, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: oleum-1
+        technology: oleum-tower-on-contact-gas
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, an oleum tower on
+            the contact gas of a sulfur-burning double-contact plant (oleum-1). The LVIC-AAF BREF
+            (2007, Table 4.2) lists European plants making oleum beside their acid from sulfur,
+            smelter gas, pyrite and spent acid, without oleum tonnages; no open source read splits
+            oleum production by SO2 source, so the other sources are not represented and the share
+            of 1.0 overstates the sulfur-burning route by however much they contribute.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

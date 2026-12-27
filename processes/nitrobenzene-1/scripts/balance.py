@@ -11,7 +11,7 @@ and gives what core has no model for (DESIGN.md L-1 to L-4):
   in mixed acid) and with it the separator's crude S8 and spent acid S9, the heated spent acid
   S10, the outlets of the three washes (S15, S16, S21, S22, S24, S25), the dilute caustic S19, the
   effluent S33, the column feed S26 after the feed/bottoms exchanger and the cooled bottoms S31;
-- every duty and power (kW), the energy streams Q1 to Q7 and P1 to P3.
+- every duty and power (kW), the energy streams Q1 to Q7 and P1 to P4.
 
 Enthalpy basis: liquids from 298.15 K at constant mass heat capacities (the CRC standard-state
 liquid values packaged in chemicals 1.5.2; the nitro by-products at nitrobenzene's, ASSUMED);
@@ -90,7 +90,8 @@ RHO_ACID = 1615.0  # kg/m3 of about 70 wt% sulfuric acid (ASSUMED, D-009)
 DP_ACID = 600.0 - 10.0  # kPa, P-101 from the flash to the tee
 ETA_PUMP = 0.70
 P2_KW = 75.0  # the flash concentrator's vacuum pump (non-condensables and leaks), ASSUMED
-P3_KW = 150.0  # C-101's vacuum pump, the wash, reflux, product and effluent pumps, ASSUMED
+P3_KW = 100.0  # the wash, effluent and acid-side pumps (two thirds of a 150 kW lump), ASSUMED
+P4_KW = 50.0  # C-101's vacuum system, reflux and product pumps (one third of the lump), ASSUMED
 
 
 def load():
@@ -223,6 +224,7 @@ def main() -> None:
     out["Q5"] = {"duty": round(q5, 1)}
     out["Q6"] = {"duty": round(q6, 1)}
     out["P3"] = {"duty": P3_KW}
+    out["P4"] = {"duty": P4_KW}
 
     # E105: the product to storage
     q7 = h_liq(m("S31"), t31) - h_liq(m("S32"), T_PRODUCT)
@@ -235,11 +237,11 @@ def main() -> None:
     print("temperatures: " + ", ".join(f"{s} {t:.2f} K" for s, t in temps.items()))
     print(f"nitration heat {q_rx:.1f} kW on {nb_formed:.3f} kmol/h; tee dilution {q_dil:.1f} kW")
     print(f"flash: {vap['H2O']:.1f} kg/h water at {T_FLASH} K needs {q_need - h_liq(m('S9'), T_FLASH):.1f} kW above S9 at {T_FLASH} K")
-    for k in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "P1", "P2", "P3"):
+    for k in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "P1", "P2", "P3", "P4"):
         print(k, out[k], f"{out[k]['duty'] / product:.4f} kWh/kg")
     steam = q1 + q6
     cw = q2 + q3 + q5 + q7
-    power = p1 + P2_KW + P3_KW
+    power = p1 + P2_KW + P3_KW + P4_KW
     print(f"per kg of product ({product:.1f} kg/h): steam {steam / product:.4f} kWh, cooling water {cw / product:.4f} kWh, power {power / product:.4f} kWh")
 
     target = os.environ.get("BALANCE_OUTPUT")

@@ -1,0 +1,79 @@
+# Goal and scope of the hydrated-lime-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of dry hydrated lime from the design case of process/flowsheet.yaml (the water, the air, the
+# shell loss and the electricity from scripts/balance.py). Core's study links no background, so
+# every feed, utility and treatment carries `missing:` with the activity it should connect to,
+# never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the quicklime to lime-1's dataset, the water to the shared water entry,
+# the grit to inert landfill and the vent dust to particulate matter by size (ADR 0055); the shared
+# lci/mappings.yaml links the electricity.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of dry hydrated lime (calcium hydroxide powder)
+  made by atmospheric hydration of high-calcium quicklime, at the concept stage: which raw
+  materials, utilities, wastes and emissions the plant exchanges per kg of hydrated lime, as the
+  foreground for a cradle-to-gate study (with lime-1's quicklime, which carries the calcination
+  CO2) and for the library processes that buy hydrated lime (bromine-1, potassium-permanganate-1).
+functional_unit: {product: hydrated-lime, amount: 1, unit: kg, source: "1 kg of dry hydrated lime (96.9 wt% Ca(OH)2, 1.1 wt% CaCO3, 0.9 wt% MgO, 0.5 wt% free water, the rest inert oxides and 0.07 wt% unhydrated CaO), stream S12, at the plant gate (D-002, D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free), as lime-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Atmospheric hydration of high-calcium PFRK quicklime (lime-1: 93.6 wt% CaO) milled to a fine feed: water sprayed on in a premixer, a paddle hydrator and a finishing chamber at about 100 C, the excess water (2.09 times the water bound) evaporated by the hydration heat, the vent steam with the air drawn in through a fabric filter on the hydrator that returns the dust, an air classifier rejecting 3.9 % of grit (coarse, carbonate-rich) to landfill; 10 t/h of hydrated lime (CLM BREF 2013 sections 2.2.6.4 and 2.3.2.2)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:QL
+    missing: "linked to lime-1's dataset (lca/mappings.yaml), product:quicklime kg for kg: this feed is lime-1's commercial quicklime of its own composition, not pure CaO (D-003); connect to: quicklime, milled, at the plant, per kg"
+    source: "flowsheet stream S1, set by the design specification for 10 t/h of hydrated lime: 0.795 kg/kg (D-003)"
+  - key: feed:WATER
+    missing: "linked to the shared water entry (lca/mappings.yaml), a conservative proxy for process water (deionised); connect to: process water, at the site, per kg"
+    source: "flowsheet stream S3: water bound, moisture kept and the excess the hydration heat evaporates, 0.497 kg/kg (scripts/balance.py, D-006, D-007)"
+  - {key: feed:AIR, free: true, source: "air drawn into the hydrator by the filter fan, S4: a resource taken from nature without burden; it leaves with the vent gas"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "not mapped in this folder (the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 (quicklime mill, 7 kWh per t of quicklime) and P2 (hydrator, classifier, conveying and filter fan, 17.5 kWh per t of quicklime), 0.0195 kWh/kg (D-010)"
+  - {key: product:LOSS, free: true, source: "Q1: the heat lost through the shells of the premixer, hydrator and finishing chamber (D-006); no burden of its own"}
+  # --- wastes
+  - key: product:GRIT
+    treatment: {kind: waste, route: "classifier grit (coarse, carbonate-rich, with unhydrated cores) to landfill (D-009)"}
+    missing: "linked to the shared inert-waste-landfill entry (lca/mappings.yaml); connect to: inert waste, for final disposal, per kg"
+    source: "flowsheet stream S13, 0.0385 kg/kg (D-009)"
+  # --- the vent
+  - {key: product:STACK, emission: true, source: "hydrator vent gas S10 after the fabric filter F-101 to atmosphere (D-008)"}
+  - {key: emission:H2O, free: true, source: "the excess water evaporated by the hydration heat, as steam in the vent (D-006)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air drawn in"}
+  - {key: emission:O2, free: true, source: "oxygen of the air drawn in"}
+  - {key: emission:AR, free: true, source: "argon of the air drawn in"}
+  - {key: emission:CAOH2, missing: "linked by lca/mappings.yaml to particulate matter to air, split into the three size classes by dust.lime-hydrator-fabric-filter (AP-42 Appendix B.2 category 4 through a fabric filter, ASSUMED proxy; ADR 0055, D-011)", source: "dust in the vent after the fabric filter, about 4 g per t of hydrated lime with the other dust keys, about 5 mg/Nm3 as emitted (D-008)"}
+  - {key: emission:CAO, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "unhydrated CaO of the vent dust (D-008)"}
+  - {key: emission:CACO3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "carbonate of the vent dust (D-008)"}
+  - {key: emission:MGO, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "MgO of the vent dust (D-008)"}
+  - {key: emission:SIO2, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "inert oxides of the vent dust (D-008)"}
+  - {key: emission:AL2O3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "alumina of the vent dust (D-008)"}
+  - {key: emission:FE2O3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "iron oxide of the vent dust (D-008)"}
+emission_exclusions:
+  - {id: silo-venting, method: storage-tank, equipment: [T-101, T-201, T-202], reason: "The quicklime bin, the hydrate silo and the grit bin hold dry solids, no volatile liquid: their displaced air is dedusted by bin-vent filters (CLM BREF section 2.2.8.1.2: bulk hydrate silos vented through a filter); that dust is not estimated (D-011)"}
+  - {id: mill-aspiration, method: non-routine, equipment: [Z-101], reason: "The quicklime mill's aspiration filter and its dust: not estimated (its dust returns to the feed, ASSUMED; the CLM BREF gives no flow per t for it) (D-011)"}
+  - {id: diffuse-dust, method: non-routine, reason: "Diffuse dust from conveying, loading and bagging of the hydrate: not estimated; the CLM BREF (section 2.3.3.1.2) gives no flow per t (D-011)"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, as lime-1); 30 a ASSUMED, as lime-1's kiln; no construction inventory at this stage"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2394"}   # ISIC Rev.4 2394 Manufacture of cement, lime and plaster
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU site beside a lime kiln, not chosen (RER); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1617, unreviewed"

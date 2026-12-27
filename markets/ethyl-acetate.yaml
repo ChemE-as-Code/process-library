@@ -1,0 +1,96 @@
+# Markets of ethyl acetate. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: both markets are exported. The Atlas producer of the esterification route is
+# ethyl-acetate-1, added in the same change as this file - a market naming a producer must land
+# with that producer, because a `process:` that does not resolve is a build error.
+#
+# The GLO market's single supplier at a share of 1.0 is an ASSUMPTION, not a statistic: no open
+# source read splits world or European ethyl acetate production among the four routes, and the
+# sources disagree on which route leads (see below). Replace it by sourced route shares, with gaps
+# for Tishchenko and ethanol dehydrogenation, as soon as such a source is read.
+#
+# Ethyl acetate has several industrial routes: esterification of acetic acid with ethanol,
+# Tishchenko dimerisation of acetaldehyde, direct dehydrogenation of ethanol, and addition of acetic
+# acid to ethylene. The open sources disagree on the main one: a Chinese industry article (below)
+# puts esterification above 90 % of China's capacity, while the background of US 8,080,684 B2
+# (read 2026-12-16) calls the Tishchenko reaction "the main industrial process" without a number.
+# The only route shares read are China's, so only China has a statistic here; no region the
+# library's consumers use (RER, GLO) has one.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: ethyl-acetate
+    region: CN
+    layer: production-mix
+    title: Ethyl acetate, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2019
+      note: >-
+        The source gives esterification as a share "above 90 %" of capacity: 0.90 is a lower bound
+        and the remainder an upper bound, not exact figures. It does not split the other processes.
+    suppliers:
+      - process: ethyl-acetate-1
+        technology: acetic-acid-esterification
+        share:
+          value: 0.9
+          status: cited
+          source: >-
+            智研咨询 (Zhiyan Consulting), 环保要求提升醋酸乙酯需求，2018年醋酸乙酯需求量约150万吨，
+            产能过剩仍是行业主要挑战, 10 December 2019: the acetic acid esterification process holds
+            more than 90.0 % of China's capacity among the four main processes (a lower bound).
+          url: https://www.chyxx.com/industry/201912/816169.html
+          locator: >-
+            the sentence on the four main production processes and the share of the
+            esterification process
+          accessed: "2026-12-16"
+      - technology: other-processes
+        gap: >-
+          Acetaldehyde condensation (Tishchenko), ethanol dehydrogenation and the addition of acetic
+          acid to ethylene, together: the source gives no split, and no Atlas process makes ethyl
+          acetate by any of them.
+        share:
+          value: 0.1
+          status: calculated
+          source: >-
+            智研咨询 (Zhiyan Consulting), 环保要求提升醋酸乙酯需求，2018年醋酸乙酯需求量约150万吨，
+            产能过剩仍是行业主要挑战, 10 December 2019. Calculated: 1 - 0.90, the three other main
+            processes together (an upper bound, the source stating esterification above 90 %).
+          url: https://www.chyxx.com/industry/201912/816169.html
+          locator: >-
+            the sentence on the four main production processes and the share of the
+            esterification process
+          accessed: "2026-12-16"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: ethyl-acetate
+    region: GLO
+    layer: production-mix
+    title: Ethyl acetate, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: ethyl-acetate-1
+        technology: acetic-acid-esterification
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, esterification of
+            acetic acid with ethanol. Only China's share is sourced (above 90 % of its capacity,
+            Zhiyan Consulting 2019, the CN market below); the Tishchenko, ethanol-dehydrogenation
+            and ethylene-addition routes have no Atlas process and no open source read gives their
+            share of world or European production, so they are not represented here. A share of 1.0
+            therefore overstates the esterification route by however much those three contribute.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

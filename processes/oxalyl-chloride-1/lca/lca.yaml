@@ -7,8 +7,9 @@
 # recipe (D-003). Per batch: multiply by 1642.1 kg. The backgrounds are left unmapped
 # (`missing:` with the activity each should connect to), except where lca/mappings.yaml links a
 # library producer or a shared entry: a gap, never zero, and no values from licensed databases.
-# Phosphorus trichloride, anhydrous oxalic acid and 2,4-dimethylpyridine have no exported
-# library producer: their gaps name the proxy each should connect to (D-012).
+# Phosphorus trichloride and 2,4-dimethylpyridine have no exported library producer: their gaps
+# name the proxy each should connect to (D-012). The anhydrous oxalic acid is linked in the Atlas
+# LCI to oxalic-acid-1's dihydrate at its oxalic acid content (lca/mappings.yaml, ADR 0043).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -59,7 +60,7 @@ flows:
     missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas"
     source: "flowsheet stream S6 (D-004)"
   - key: feed:OXAF
-    missing: "not mapped yet (D-012); no library process makes oxalic acid. Connect to: oxalic acid, anhydrous, by oxidation of carbohydrates (glucose) with nitric acid or with air over vanadium pentoxide, crystallised as the dihydrate and dried (Wikipedia, Oxalic acid; recorded proxy, not linked); its main burdens are the sugar, the nitric acid (processes/nitric-acid-1) and the drying"
+    missing: "linked to processes/oxalic-acid-1 (lca/mappings.yaml): its dihydrate at the oxalic acid content 0.713419 (ADR 0043, #1618), 1.402 kg of dihydrate per kg of anhydrous acid; the dehydration of the dihydrate to the anhydrous acid is not counted (D-012). Connect otherwise to: oxalic acid, anhydrous, dried from the dihydrate"
     source: "flowsheet stream S8 (D-004)"
   - key: feed:LUTF
     missing: "not mapped yet (D-012); connect to: 2,4-dimethylpyridine (a pyridine base from coal tar or by synthesis), per kg; 3.1 g per kg of PCl3, below the cut-off's 1 % of the input mass but kept as a gap"

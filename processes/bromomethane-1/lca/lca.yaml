@@ -1,0 +1,82 @@
+# Goal and scope of the bromomethane-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-011): every exchange comes from the balanced
+# flowsheet (process/flowsheet.yaml, design case; values from scripts/balance.py). Core's own
+# study links no background: every feed, utility and treatment is `missing:` with the activity it
+# should connect to. The Atlas build links what the library holds through lca/mappings.yaml and
+# the shared lci/mappings.yaml (methanol-1, hydrogen-bromide-1, the site utilities); the rest stay
+# gaps (never 0). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of liquid bromomethane (methyl bromide) from
+  methanol and 48 wt-% hydrobromic acid in a reactive still with condensate stripping, sulfuric
+  acid drying and compression, at the concept stage: the foreground exchanges per kg of product
+  at the plant gate with their provenance, ready to be linked to the library's methanol and
+  hydrobromic acid datasets and the site utilities. Flows are concept estimates on assumed
+  yields, distillate quality and column specifications (D-004 to D-009). The emission paths of an
+  ozone-depleting substance (vent, storage, loading, fugitives) are NOT estimated (D-011, D-012).
+functional_unit: {product: MEBR, amount: 1, unit: kg, source: "1 kg of liquid bromomethane (99.99 wt-%) at the plant gate, stream S12 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-011)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "methanol and 48 wt-% hydrobromic acid in a reactive still (about 45 wt-% HBr, 121 C), partial condensation, steam stripping of the condensate, sulfuric acid drying and dimethyl ether absorption, compression to 400 kPa(a) and condensation at 40 C; 4 kt/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # ---- raw materials (boundary feeds made by other library processes, D-003)
+  - {key: feed:MEOH, missing: "no background in core's study; the Atlas build links methanol-1's product:MEOH (lca/mappings.yaml); connect to: methanol, Grade AA, per kg", source: "stream S1, methanol (D-003)"}
+  - {key: feed:HBRAC, missing: "no background in core's study; the Atlas build links hydrogen-bromide-1's product:HBRACID (lca/mappings.yaml); connect to: hydrobromic acid 48 wt-%, per kg of acid", source: "stream S2, 48 wt-% hydrobromic acid (D-003)"}
+  - {key: feed:H2SO4F, missing: "no background in core's study; the Atlas build links sulfuric acid by its registry slug (lca/mappings.yaml); connect to: sulfuric acid, 98 wt-%, per kg", source: "stream S8, make-up of the drying circuit (D-008)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams Q5 and Q8 (D-009, D-010)"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy streams Q1 and Q4, the still and the stripper reboiler (D-010)"}
+  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q2, Q3, Q6 and Q7 (D-010)"}
+  # ---- wastes and residues
+  - key: product:EFF
+    treatment: {kind: waste, route: "stripped aqueous effluent (0.2 wt-% HBr, 0.3 wt-% methanol, 18 mg/kg bromomethane) to neutralisation and the site's biological wastewater treatment"}
+    missing: "no background in core's study; the Atlas build links it to the wastewater treatment utility per kg through its registry slug; connect to: treatment of industrial wastewater (processes/utility-wwtp), per kg; the bromide load is not characterised"
+    source: "stream S7 (D-007)"
+  - key: product:SPENT
+    treatment: {kind: waste, route: "spent 90 wt-% sulfuric acid with absorbed dimethyl ether to regeneration or neutralisation outside the boundary"}
+    missing: "no background: the library has no treatment of spent sulfuric acid with dissolved organics; connect to: sulfuric acid regeneration or neutralisation, per kg (gap, never 0)"
+    source: "stream S10 (D-008)"
+
+emission_exclusions:
+  - id: effluent-bromomethane
+    method: effluent
+    reason: "the 0.01 kg/h (18 mg/kg) of bromomethane left in the stripped effluent S7 (calculated, D-007) goes to wastewater treatment as a technosphere flow; dissolved bromomethane strips to air from an aerated treatment plant, so some of it is an air emission of an ozone-depleting substance that is NOT estimated here and NOT claimed zero (DESIGN.md I-04)"
+    source: "D-007, I-04"
+  - id: inert-vent
+    method: non-routine
+    reason: "no vent in the design case: all dry gas condenses and no inert enters (D-009); a real product condenser vents air in-leakage and nitrogen blanket gas carrying bromomethane, not estimated (DESIGN.md I-04); an ozone-depleting-substance loss, NOT claimed zero"
+    source: "D-009, I-04"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "the methanol, acid and product storages are outside the battery limit (D-001): their breathing losses belong to the storage, not to this boundary; bromomethane storage is under pressure"
+    source: "D-001"
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive bromomethane, methanol and HBr from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-04)"
+    source: "DESIGN.md I-04"
+  - id: non-routine-releases
+    method: non-routine
+    reason: "start-up, shutdown, loading and relief releases of bromomethane are not estimated at the concept stage (D-012)"
+    source: "D-012"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34110 hydrocarbons and their halogenated derivatives, as allyl-chloride-1 (to verify against UNSD)
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, bromomethane-1 concept design (agent-generated from open sources and one encyclopedia article, unreviewed)"

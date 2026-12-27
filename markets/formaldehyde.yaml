@@ -1,0 +1,60 @@
+# Markets of formaldehyde. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Formaldehyde is made from methanol by two routes: oxidative dehydrogenation over silver
+# (formaldehyde-silver-1) and oxidation in air excess over an iron-molybdate catalyst
+# (formaldehyde-1). Both Atlas processes deliver formalin of 50 wt% formaldehyde, counted by the
+# mass of the solution, under the registry slug formaldehyde without a grade.
+#
+# The only open route statistic read is the qualitative one of the LVOC BREF (2017): European
+# capacity is split roughly equally between the two routes. No region other than Europe has an
+# open route statistic yet.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: formaldehyde
+    region: RER
+    layer: production-mix
+    title: Formaldehyde (formalin 50 wt%), production mix of Europe (by catalyst route)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    statistic:
+      basis: capacity
+      year: 2017
+      area: the European formaldehyde plants of the LVOC BREF (the European Union of 2017)
+      note: >-
+        The source states the split only in words ("roughly equally"), with no capacity figures and
+        no reference year; 0.5 for each route is that statement, not an exact share, and 2017 is
+        the year the BREF was published. The silver route's high- and partial-conversion variants
+        are not split; formaldehyde-silver-1 is a high-conversion plant.
+    suppliers:
+      - process: formaldehyde-silver-1
+        technology: silver-catalyst
+        share:
+          value: 0.5
+          status: cited
+          source: >-
+            European Commission, Joint Research Centre (EIPPCB), Best Available Techniques (BAT)
+            Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF,
+            2017): European formaldehyde capacity is divided about evenly between the silver
+            process and the metal oxide process.
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 6.2.1 (process options), PDF p. 372, printed p. 335, first paragraph
+          accessed: "2026-12-17"
+      - process: formaldehyde-1
+        technology: metal-oxide-catalyst
+        share:
+          value: 0.5
+          status: cited
+          source: >-
+            European Commission, Joint Research Centre (EIPPCB), Best Available Techniques (BAT)
+            Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF,
+            2017): European formaldehyde capacity is divided about evenly between the silver
+            process and the metal oxide process.
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Section 6.2.1 (process options), PDF p. 372, printed p. 335, first paragraph
+          accessed: "2026-12-17"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

@@ -1,0 +1,52 @@
+schema: cheme-as-code/process/v1
+id: toluene-disproportionation-1
+title: Toluene disproportionation to benzene and mixed xylenes
+summary: >-
+  A mordenite bed converts reformate toluene to benzene and mixed xylenes at 400 °C.
+  Hydrogen circulates through the bed and four columns recover products and recycle toluene.
+  The concept takes 9.21 t/h of fresh toluene without a C9 co-feed.
+description: |
+  At an assumed 40% conversion per pass, 150 kmol/h of recovered toluene
+  joins 100 kmol/h of fresh feed. The reactor model includes a small secondary
+  transfer to C9 aromatics. The separator returns hydrogen to the heater.
+  Stabilisation and successive benzene, toluene and xylene cuts yield 9.15 t/h
+  of combined products. Sharp splits give idealised purity. The utility estimate
+  assumes heat recovery around the reactor and independent column reboilers.
+families: [aromatics]
+keywords: [TDP, methyl transfer, mordenite, toluene recycle, benzene, mixed xylenes]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [distillation, reaction, compression, heat-exchange]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: "ASSUMED conversion, selectivity and sharp splits. Scripted utility estimates. No rigorous simulation."
+chemistry:
+  inputs:
+    - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F"}
+  outputs:
+    - {chemical: benzene, role: main-product, inventory_key: "product:BEN"}
+    - {chemical: xylenes, role: co-product, inventory_key: "product:XYL"}
+    - {chemical: heavy-aromatics, role: waste, inventory_key: "product:C9", note: "C9 residue to fuel"}
+    - {chemical: refinery-fuel-gas, role: waste, inventory_key: "product:PUR", note: "Hydrogen-rich purge to site fuel"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis:
+  capacity: "100 kmol/h fresh toluene, ASSUMED"
+  operating_hours_per_year: 8000
+  location: Generic EU aromatics site
+references:
+  - {title: "US3281483A, disproportionation over hydrogen mordenite", url: "https://patents.google.com/patent/US3281483A/en"}
+lca: {source: auto}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/toluene-disproportionation-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}

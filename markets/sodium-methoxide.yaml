@@ -1,0 +1,51 @@
+# Market of sodium methoxide (30 wt% solution in methanol): what a consumer of the registry slug
+# `sodium-methoxide` links to in the Atlas LCI database. Schema: schemas/markets.schema.json;
+# rules: docs/markets.md.
+#
+# STATE: exported, with a single supplier at an ASSUMED share of 1.0. The Atlas producer,
+# sodium-methoxide-1 (caustic soda and methanol in a reaction column), is added in the same change
+# as this file - a market naming a producer must land with that producer, because a `process:`
+# that does not resolve is a build error.
+#
+# No open source that splits the world's or any region's sodium methoxide production by route was
+# read, so the share of 1.0 is an assumption, not a statistic: it stands for the one route the
+# library models and silently carries whatever the others contribute. Replace it by sourced route
+# shares as soon as such a source is read. The routes found in open sources:
+#   - caustic soda (alkali hydroxide) and methanol, in a reaction (reactive distillation) column:
+#     sodium-methoxide-1.
+#   - sodium metal and methanol, and the mercury amalgam process: no Atlas process. (The patents
+#     name these routes; neither states where the amalgam itself comes from, so nothing is said
+#     here about its origin.)
+# Sources read (patents, background sections): US 6,759,560 B2 (Method for producing alkali methylates) (hydroxide and alcohol known
+# per se; amalgam or alkali-metal routes named for the purest product) and US 11,634,372 B2 (energy-efficient production of sodium and potassium alcoholates)
+# ("Description of Related Art": alkoxides produced by reactive distillation of hydroxide and
+# alcohol). Neither says which route has which share of production.
+#
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: sodium-methoxide
+    region: GLO
+    layer: production-mix
+    title: Sodium methoxide, 30 wt% solution, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: sodium-methoxide-1
+        technology: caustic-soda-methanol-reaction-column
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the one route the library models, caustic soda and
+            methanol in a reaction column, as a single supplier. US 6,759,560 B2 calls the
+            hydroxide-and-alcohol route known per se and names the amalgam and alkali-metal routes
+            as giving the purest product; US 11,634,372 B2 (Description of Related Art) describes
+            alkoxide production by reactive distillation of hydroxide and alcohol. Neither states
+            any route's share of production, so a share of 1.0 overstates this route by whatever
+            the sodium-metal and amalgam routes contribute.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

@@ -280,7 +280,13 @@ bismuth compound). Revised 2026-12-12: hydroquinone links the shared estimate pr
 library ADR 0050). The catalyst stays a gap: the shared vocabulary now has MoO3 and cobalt oxide,
 but ecoinvent 3.11 cut-off has no bismuth or iron compound (its public correspondence file), and
 bismuth, a critical raw material and a main metal of the catalyst, is never cut; a proxy of the
-molybdenum, cobalt and carrier alone would leave it out. The acid water, first a gap here, is
+molybdenum, cobalt and carrier alone would leave it out. Revised 2026-12-27 (library #1782): the
+catalyst links the shared screening proxy bismuth-molybdate-coated-catalyst. The tube charge of
+SRC-1's Example A (1.0 m at 37 and 1.7 m at 42 wt% active material) gives 40.1 wt% active
+material, and SRC-2's preferred atomic ratio (Mo 15, Co 6.37, Bi 1.3, Fe 1.35, K 0.071) its metals:
+per kg of catalyst 0.284 kg MoO3, 0.063 kg CoO, 0.036 kg Bi and 0.014 kg Fe2O3, the rest a ceramic
+carrier. ASSUMED that SRC-2's composition stands for SRC-1's; the amount stays ASSUMED. The gap texts
+in lca/lca.yaml describe core's own study, which links no background. The acid water, first a gap here, is
 burnt in the foreground (D-016). One
 product: since D-015 no steam is exported, so nothing is allocated (the earlier exergy
 allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
@@ -289,7 +295,7 @@ Fossil CO2: 0.213 kg/kg from the reactor and the oxidiser and 0.312 kg/kg from t
 that holds only this CO2 (and the incinerator's methane slip).
 Catalyst: a consumable with an ASSUMED charge, 29.5 m3 of coated catalyst (SRC-1 Example A's
 20.8 m3 for 40 960 m3(STP)/h, scaled to this reactor's 58 050 m3(STP)/h), at 1.2 t/m3 and replaced
-every 4 years (no open catalyst life read): about 9 t/a, its metal contents unknown (I-07).
+every 4 years (no open catalyst life read): about 9 t/a, its metal contents estimated (I-07).
 Emission exclusions: fugitive leaks, the column vents (to X-501 in a real plant), storage
 breathing, the oxidiser's and the incinerator's NOx and CO, the catalyst change.
 Consumer link: dl-methionine-1 counts pure acrolein (its D-003); its lca/mappings.yaml links its
@@ -375,6 +381,37 @@ Rejected: a shared treatment entry (none fits, above); recovering the acrylic ac
 burning the acid water in the regenerative oxidiser X-501 (a vapour-phase unit; atomising 4.2 t/h
 of water would need the same support fuel and a different oxidiser).
 
+## D-017 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated gas section (`process/aspen/acrolein-1.inp`, `.bkp`,
+mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built
+with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`,
+ADR 0110, 0113). It carries the compressors K101, K102 and K501, the mixers, the reactor R101
+and the incinerator reactors X501 and X502 (RSTOIC with the conversions of the DWSIM model),
+the quench cooler E201, the specified splits V201 and C301, the off-gas split X301 and the
+recycle tear S12 (Broyden). The recovery section REC and the steam system stay outside, as in
+D-012. Peng-Robinson (PENG-ROB) on both sides, as in D-012.
+Hand edits to the draft: three aliases whose bare formula Aspen does not resolve or resolves
+to the wrong compound, each checked by its normal boiling point: acetaldehyde `C2H4O-1`
+(293.9 K), acetic acid `C2H4O2-1` (392.0 K) and acrylic acid `C3H4O2-1` (414.0 K; the bare
+`C3H4O2` is a compound that boils at 344.8 K). Acrolein (`C3H4O`, 327.4 K) and propylene
+(`C3H6-2`, 225.2 K) are the intended compounds. The draft's note on RSTOIC (conversions in
+parallel unless `SERIES=YES`) was reviewed: the parallel application reproduces DWSIM's
+reactor outlet to 1e-6, so it is left as drafted. With the three aliases Aspen ends with no
+error and one warning: the recycle compressor K102's feed (S12, saturated gas at 306 K) is
+below its dew point and Aspen flashes it in two phases, as DWSIM does.
+Property data compared: standard Peng-Robinson on both sides; Aspen's pure-component constants
+and binary parameters from its databank, DWSIM's from its own. Neither is qualified for this
+mixture (D-012).
+Result: the two models agree. All 17 material streams within 0.01 % in flow, 0.2 K in
+temperature (S31 -1.9 K) and 3e-6 in mole fraction; the energy streams Q1, Q2, Q13 within
+0.1 %, Q3 (R101) +0.2 %, Q4 (E201 quench cooler) +0.9 %. The only listed difference is S32
+(flue gas of the incinerator X502): 1120 against 1127 K (-7.1 K), **property data** (heat
+capacities and formation enthalpies of CO2, H2O and N2 at about 1100 K of the two packages
+in an adiabatic combustion), **convention** (enthalpy basis) in part; not critical (no
+sizing value of the plant depends on it beyond the oxidiser's material limit, for which the
+more demanding 1127 K stays). S7 and S8 (reactor and cooler outlets) have no plant value to
+compare. No difference is critical and none stays open.
+
 ## ASSUMED values (summary)
 1. Capacity 60 kt/a, 8000 h/a (D-002). 2. Feed grade and state (D-003). 3. Reactor inlet
 propylene 6 %, water 8 %, O2 ratio 1.8 inside the sources' ranges (D-004). 4. Pressures (D-004).
@@ -398,8 +435,9 @@ destruction, fan data and the fan's heat neglected in the script (D-016).
 - I-05 Closed 2026-12-12: the reactor's steam heats the reboilers (D-015). Open within it: the
   steam system's losses and a back-pressure turbine on K-101 as a variant.
 - I-06 Closed 2026-12-12: SRC-6 and SRC-8 read in the original PDFs (source register, D-013).
-- I-07 Catalyst charge, life and composition from an open source, and a background for its
-  bismuth (and iron) so that a component proxy can be built (D-014); until then it stays a gap.
+- I-07 Catalyst charge and life from an open source, and the composition of the very catalyst of
+  SRC-1 (DE-A 29 09 597, not read). Its background is closed 2026-12-27 by a component proxy with
+  bismuth and iron (D-014, library #1782).
   Hydroquinone closed 2026-12-12 by the shared estimate proxy (D-011). The acid water's
   treatment is closed by the foreground incinerator (D-016).
 - I-08 The incinerator's heat recovery (a waste-heat boiler would cover part of the LP steam

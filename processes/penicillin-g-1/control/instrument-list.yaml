@@ -1,0 +1,337 @@
+# Instrument list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema instruments`; the fields: skill lists-sync.
+#
+# Every entry is drawn on a P&ID: the sheet is the source and this list follows it (skill
+# lists-sync). Set points are left out until `cheme datasheets fill` and the control narrative
+# have been written; the ones the drawing already carries are in its notes. Every signal on this
+# plant is electronic, so signal_type is not repeated on each entry.
+#
+# SensingLocation names the equipment or line each instrument measures on, by its list id.
+# cheme-as-code does not read the field (it takes the sensing location from the P&ID), so it
+# reports it as shared-list-unread; the field is kept because it is the only machine-readable
+# link from this list to the equipment and line lists for the tools that do read it, and the
+# finding is accepted in checks/checks.yaml.
+schema: pac/instrument-list/0.1
+instruments:
+  # ======== P-01 medium preparation and sterilisation ========
+  - {id: li_1001, tag: LI-1001, sheet: P-01, service: T-101A glucose syrup level,
+     SensingLocation: eq_t101a}
+  - {id: li_1002, tag: LI-1002, sheet: P-01, service: T-101B glucose syrup level,
+     SensingLocation: eq_t101b}
+  - {id: li_1003, tag: LI-1003, sheet: P-01, service: T-102 soybean oil level,
+     SensingLocation: eq_t102}
+  - {id: li_1004, tag: LI-1004, sheet: P-01, service: T-103 phenylacetic acid solution level,
+     SensingLocation: eq_t103}
+  - {id: li_1005, tag: LI-1005, sheet: P-01, service: V-103 ammonium sulfate solution level,
+     SensingLocation: eq_v103}
+  - {id: wic_1006, tag: WIC-1006, sheet: P-01, SensingLocation: eq_v101,
+     service: "V-101 medium make-up by weight, drives FV-1005",
+     note: 'The batch is charged by weight, not by level: the recipe is a mass recipe and the
+       syrup density moves with temperature (D-022). Load cells on the V-101 skirt.'}
+  - {id: lic_1007, tag: LIC-1007, sheet: P-01, SensingLocation: eq_v101,
+     service: "V-101 level, makes up the batch with process water on LV-1007"}
+  - {id: fic_1012, tag: FIC-1012, sheet: P-01, SensingLocation: l_150md1012,
+     service: Steriliser feed rate on FV-1012,
+     note: 'The steriliser is a continuous unit fed from a batch tank: the holding time in the
+       tube is set by this flow and the tube volume, so it is the first thing the sterilisation
+       argument rests on.'}
+  - {id: pi_1013, tag: PI-1013, sheet: P-01, service: P-101A/B discharge pressure,
+     SensingLocation: l_150md1012}
+  - {id: tic_1020, tag: TIC-1020, sheet: P-01, SensingLocation: l_150sm1018,
+     service: "Sterile medium temperature out of E-102, on TV-1020 chilled water"}
+  - {id: tic_1021, tag: TIC-1021, sheet: P-01, SensingLocation: eq_x101,
+     service: "Holding tube temperature, on TV-1015 injected steam",
+     note: 'The sterilisation itself. TALL-1021 on the same element closes HV-1022 and opens
+       TV-1019 to drain (C&E I-01); TV-1015 fails closed.'}
+  - {id: lic_1018, tag: LIC-1018, sheet: P-01, service: V-102 sterile hold tank level,
+     SensingLocation: eq_v102}
+  - {id: pi_1019, tag: PI-1019, sheet: P-01, service: V-102 head space pressure,
+     SensingLocation: eq_v102}
+  - {id: pi_1024, tag: PI-1024, sheet: P-01, service: P-102A/B discharge pressure,
+     SensingLocation: l_100sm1024}
+  - {id: pi_1052, tag: PI-1052, sheet: P-01, service: T-104 ammonia bullet pressure,
+     SensingLocation: eq_t104,
+     note: 'The bullet holds liquid ammonia under its own vapour pressure; its relief and toxic
+       envelope are an open item (OI-9).'}
+  - {id: li_1053, tag: LI-1053, sheet: P-01, service: T-104 ammonia bullet level,
+     SensingLocation: eq_t104}
+
+  # ======== P-02: process air ========
+  - {id: pdi_2001, tag: PDI-2001, sheet: P-02, service: F-200 intake filter differential,
+     SensingLocation: eq_f200,
+     note: 'The intake filter is changed on its differential; there is no other sign that the
+       compressors are being starved.'}
+  - {id: pi_2002, tag: PI-2002, sheet: P-02, service: Compressor discharge header pressure,
+     SensingLocation: l_700ar2006}
+  - {id: ti_2003, tag: TI-2003, sheet: P-02, service: Compressor discharge header temperature,
+     SensingLocation: l_700ar2006}
+  - {id: tic_2004, tag: TIC-2004, sheet: P-02,
+     service: "Air temperature leaving E-202, on the cooling water valve TV-2004",
+     SensingLocation: l_600ar2014,
+     note: 'TV-2004 fails open: on an instrument air failure the cooling water opens, and the
+       sterile filters never see the compressors discharge temperature.'}
+  - {id: lsh_2005, tag: LSH-2005, sheet: P-02, service: V-202 condensate level high alarm,
+     SensingLocation: eq_v202,
+     note: 'Alarms a steam trap that has stopped: wet air blinds the sterile filters.'}
+  - {id: pdi_2006, tag: PDI-2006, sheet: P-02, service: F-202A sterile filter differential,
+     SensingLocation: eq_f202a}
+  - {id: pdi_2007, tag: PDI-2007, sheet: P-02, service: F-202B sterile filter differential,
+     SensingLocation: eq_f202b}
+  - {id: fi_2008, tag: FI-2008, sheet: P-02, service: Sterile air flow to the fermenters,
+     SensingLocation: l_600sa2019}
+  - {id: pi_2009, tag: PI-2009, sheet: P-02, service: Sterile air header pressure,
+     SensingLocation: l_600sa2019}
+
+  # ======== P-07: seed train ========
+  # One loop per vessel and nothing else: the seed stages hold temperature, and pH and
+  # dissolved oxygen are handled by the recipe rather than by a controller (D-042).
+  - {id: tic_7107, tag: TIC-7107, sheet: P-07,
+     service: "V-211A broth temperature, on the jacket valve TV-7104", SensingLocation: eq_v211a}
+  - {id: tic_7207, tag: TIC-7207, sheet: P-07,
+     service: "V-211B broth temperature, on the jacket valve TV-7204", SensingLocation: eq_v211b}
+  - {id: tic_7307, tag: TIC-7307, sheet: P-07,
+     service: "V-212A broth temperature, on the jacket valve TV-7304", SensingLocation: eq_v212a}
+  - {id: tic_7407, tag: TIC-7407, sheet: P-07,
+     service: "V-212B broth temperature, on the jacket valve TV-7404", SensingLocation: eq_v212b}
+  - {id: tic_7507, tag: TIC-7507, sheet: P-07,
+     service: "V-213A broth temperature, on the jacket valve TV-7504", SensingLocation: eq_v213a}
+  - {id: tic_7607, tag: TIC-7607, sheet: P-07,
+     service: "V-213B broth temperature, on the jacket valve TV-7604", SensingLocation: eq_v213b}
+
+  # ======== P-08: production fermenters ========
+  # Eight loops on R-201A, drawn and listed once and typical of all nine fermenters (D-047);
+  # the control design must multiply them by nine before the detail stage (OI-15). Temperature,
+  # pressure and dissolved oxygen fail open: a lost signal must not stop the cooling or the air.
+  # The two dosing valves fail closed, because an unmetered dose spoils the batch.
+  - {id: tic_8101, tag: TIC-8101, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A broth temperature, on the chilled water valve TV-8104 (fails open)",
+     note: 'Nine off, one per fermenter. 298.15 K, the records'' set point (D-006).'}
+  - {id: pic_8102, tag: PIC-8102, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A head space pressure, on the off-gas valve PV-8101 (fails open)",
+     note: 'Nine off. 190 kPa(a) in the design case; the head space pressure keeps the vessel
+       positive against ingress and is what the sterile boundary rests on.'}
+  - {id: aic_8103, tag: AIC-8103, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A broth pH, on the ammonia valve AV-8110 (fails closed)",
+     note: 'Nine off. pH 6.5 (D-001). The ammonia is also the nitrogen feed, so this loop and
+       the residual nitrogen of SRC-2 Table 1 are the same decision (D-006).'}
+  - {id: aic_8104, tag: AIC-8104, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A dissolved oxygen, on the sterile air valve FV-8103 (fails open)",
+     note: 'Nine off. Held above 10 % of saturation (SRC-2 Table 1). The air rate is the only
+       handle drawn; agitator speed is fixed (D-045).'}
+  - {id: aic_8105, tag: AIC-8105, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A residual precursor, on the precursor valve AV-8109 (fails closed)",
+     note: 'Nine off. The one loop the titre depends on: too little starves the side chain, too
+       much is toxic to the mould (D-027). The measurement itself is ASSUMED to be an on-line
+       analyser; it may in practice be a laboratory sample on a schedule (limit L-13).'}
+  - {id: lsh_8106, tag: LSH-8106, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A foam in the head space, alarm only",
+     note: 'Nine off. Foam carried into the off-gas line wets the sterile filter, which blocks
+       and can over-pressure the vessel (D-026): a HAZOP node, and the reason this alarm is
+       here before any antifoam system is designed.'}
+  - {id: ai_8107, tag: AI-8107, sheet: P-08, SensingLocation: l_350vt8101,
+     service: "R-201A off-gas oxygen and carbon dioxide, indication",
+     note: 'Nine off. The only real-time measure of what the culture is doing; the oxygen
+       uptake rate it gives is how a batch is judged before the titre is known.'}
+  - {id: li_8108, tag: LI-8108, sheet: P-08, SensingLocation: eq_r201a,
+     service: "R-201A broth level, indication",
+     note: 'Nine off. 170 m3 at the start of the fed-batch and 242.5 m3 at harvest
+       (process/flowsheet.yaml); the charge itself is weighed on P-01 (WIC-1006, D-022).'}
+
+  # ======== P-09: off-gas, dosing and harvest ========
+  # One real loop on this sheet, FIC-9006: it is the let-down that turns nine batch fermenters
+  # into a continuous recovery train. Everything else indicates.
+  - {id: pdi_9001, tag: PDI-9001, sheet: P-09, SensingLocation: eq_f201a,
+     service: "F-201A differential pressure across the filter element",
+     note: 'A rising dP is a blinding filter, and a blinding filter is the fermenters'' relief
+       case (D-026): this is the measurement the whole station exists for. Drawn with one
+       connection to the housing; the upstream and downstream taps of the real transmitter are
+       a detail-stage matter.'}
+  - {id: pdi_9002, tag: PDI-9002, sheet: P-09, SensingLocation: eq_f201b,
+     service: "F-201B differential pressure across the filter element",
+     note: 'See PDI-9001.'}
+  - {id: pi_9003, tag: PI-9003, sheet: P-09, SensingLocation: l_1000vt9093,
+     service: "Filtered off-gas header pressure, indication",
+     note: 'The back pressure the nine fermenters breathe against; with PIC-8102 on P-08 it says
+       how much of the head space pressure the filters are taking.'}
+  - {id: ti_9004, tag: TI-9004, sheet: P-09, SensingLocation: l_1000vt9092,
+     service: "Fermenter off-gas header temperature, indication",
+     note: 'Also the check that the housings are warm enough not to condense broth vapour onto
+       the element between steamings.'}
+  - {id: li_9005, tag: LI-9005, sheet: P-09, SensingLocation: eq_v203,
+     service: "V-203 broth level, indication",
+     note: 'The buffer between a 30.2 h harvest interval and a steady 8430 kg/h let-down: 300 m3
+       holds one harvest of 254.6 t with room to spare (process/recipe.yaml).'}
+  - {id: fic_9006, tag: FIC-9006, sheet: P-09, SensingLocation: l_100hb9014,
+     service: "Broth let-down to the drum filters on P-03, on FV-9014 (fails closed)",
+     note: 'The sheet''s one controller and the plant''s batch-to-continuous boundary. Its set
+       point is the year-average 8429.82 kg/h of S11; the level LI-9005 is what a reviewer
+       should read with it, because a wrong set point shows there first.'}
+
+  # ======== P-03: filtration and acidification ========
+  - {id: lic_3001, tag: LIC-3001, sheet: P-03, SensingLocation: eq_v301,
+     service: "V-301 filtrate receiver level, on LV-3015 (fails closed)",
+     note: 'The receiver takes the filtrate as the two filters make it and LV-3015 lets it out
+       at the same rate. Fails closed: losing the level breaks the vacuum and runs P-302A/B dry,
+       and the filtrate is better held than spilled.'}
+  - {id: pi_3002, tag: PI-3002, sheet: P-03, SensingLocation: l_200vg3009,
+     service: "Drum filter vacuum, indication",
+     note: 'The filters'' duty in one reading: a falling vacuum is a blinded precoat or a leaking
+       drum seal, and both show as wet cake and lost penicillin before they show anywhere else.'}
+  - {id: aic_3003, tag: AIC-3003, sheet: P-03, SensingLocation: l_80af3023,
+     service: "Acidified filtrate pH, on AV-3019 (fails closed)",
+     note: 'The set point is pH 2.5 ASSUMED (D-030): below it the benzylpenicillin is the free
+       acid that partitions into butyl acetate on P-04, above it the extraction does not work,
+       and far below it the hydrolysis that D-024 is about runs faster. Fails closed, because
+       too much acid is the worse error.'}
+  - {id: ti_3004, tag: TI-3004, sheet: P-03, SensingLocation: l_80af3024,
+     service: "Extraction feed temperature leaving E-401, indication",
+     note: '277 K ASSUMED. It is a yield measurement, not a comfort one: the cold is what slows
+       the hydrolysis between here and the contactors (D-024, L-10).'}
+  - {id: fi_3005, tag: FI-3005, sheet: P-03, SensingLocation: l_80ft3015,
+     service: "Filtrate flow to the acidification, indication",
+     note: '8887 kg/h. Read with LIC-3001: the flow is what the filters make, not what anything
+       on this sheet sets.'}
+  - {id: li_3006, tag: LI-3006, sheet: P-03, SensingLocation: eq_t301,
+     service: "T-301 sulfuric acid level, indication",
+     note: '10 m3, about seven days of the 42 kg/h the dosing takes.'}
+
+  # ======== P-04: extraction and vacuum evaporation ========
+  - {id: fic_4003, tag: FIC-4003, sheet: P-04, SensingLocation: l_80af4003,
+     service: "Extraction feed flow, on FV-4003 (fails closed)",
+     note: 'The aqueous half of the 4:1 broth to solvent ratio, which is the extraction''s one
+       design variable (D-011). Fails closed: feed without solvent carries the penicillin
+       straight to the effluent.'}
+  - {id: fic_4012, tag: FIC-4012, sheet: P-04, SensingLocation: l_50sv4012,
+     service: "Solvent flow to X-501B, on FV-4012 (fails closed)",
+     note: 'The solvent half of the same ratio. Fails closed, because solvent without feed only
+       fills the raffinate with butyl acetate (D-028).'}
+  - {id: li_4014, tag: LI-4014, sheet: P-04, SensingLocation: eq_t501,
+     service: "T-501 solvent level, indication",
+     note: '30 m3, about 30 days of the 40 kg/h make-up. Read at the tanker connection: the fill
+       is manual through HV-4014 and this is the reading the operator watches while it runs.'}
+  - {id: lic_4017, tag: LIC-4017, sheet: P-04, SensingLocation: eq_v601,
+     service: "V-601 level, on LV-4017 (fails closed)",
+     note: 'Lets the concentrate down from 20 kPa(a) to the crystallisation as fast as the
+       evaporator makes it. Fails closed: losing the level breaks the vacuum and the product
+       sees a rising temperature (OI-22).'}
+  - {id: pic_4019, tag: PIC-4019, sheet: P-04, SensingLocation: l_80vg4019,
+     service: "Evaporator vacuum, on PV-4019 (fails closed)",
+     note: '20 kPa(a) ASSUMED (D-012). At that pressure the extract boils at 320 K; above it the
+       penicillin degrades faster than the water leaves (D-024). Fails closed, which holds the
+       vacuum on the train.'}
+  - {id: ti_4021, tag: TI-4021, sheet: P-04, SensingLocation: l_50cd4021,
+     service: "Condenser condensate temperature, indication",
+     note: 'What the condenser is doing, read where it can be read: a rising condensate
+       temperature is a fouled or starved E-602, and it shows as a falling vacuum next.'}
+  - {id: tic_4091, tag: TIC-4091, sheet: P-04, SensingLocation: l_80ex4016,
+     service: "Evaporator outlet temperature, on TV-4091 (fails closed)",
+     note: 'The product-critical loop of this sheet: 320 K is the limit the heat-labile free acid
+       sets (D-012, D-024, limit L-1). Fails closed, so a lost signal takes the steam away.'}
+
+  # ======== P-05: crystallisation and drying ========
+  - {id: tic_5091, tag: TIC-5091, sheet: P-05, SensingLocation: l_80sl5010,
+     service: "Crystalliser temperature, on TV-5091 (fails open)",
+     note: 'Read on the slurry leaving R-601, which is the vessel''s temperature where it can be
+       read without a thermowell in the crystal bed. 291 K ASSUMED inside the 283 to 298 K of
+       SRC-7 (D-012). Fails OPEN, the opposite of the rest of the plant: cooling is what the
+       crystals need, and a lost signal that leaves the chilled water on is the safe way to be
+       wrong here. It is also the only lever on crystal size this sheet has (limit L-15).'}
+  - {id: li_5002, tag: LI-5002, sheet: P-05, SensingLocation: eq_r601,
+     service: "R-601 level, indication",
+     note: 'A batch vessel filled by three streams in sequence. Indication only: the charge is
+       sequenced, not levelled (control/sequences.yaml is not written yet, OI-16).'}
+  - {id: li_5003, tag: LI-5003, sheet: P-05, SensingLocation: eq_t602,
+     service: "T-602 methanol level, indication",
+     note: '20 m3, about 70 days of the 12 kg/h make-up. Read at the tanker connection, as
+       LI-4014 is: the fill is manual through HV-5008 and this is what the operator watches.'}
+  - {id: li_5004, tag: LI-5004, sheet: P-05, SensingLocation: eq_t601,
+     service: "T-601 potassium acetate level, indication",
+     note: '30 m3, about 7 days of the 183 kg/h solution. Indication only.'}
+  - {id: fic_5005, tag: FIC-5005, sheet: P-05, SensingLocation: l_50me5005,
+     service: "Methanol charge to R-601, on FV-5005 (fails closed)",
+     note: 'The antisolvent ratio, which is what the crystal yield depends on and is ASSUMED
+       (D-012). Fails closed: methanol into a vessel nobody is watching is the hazard the
+       methanol inventory brings to this sheet (D-029, D-030).'}
+  - {id: pi_5006, tag: PI-5006, sheet: P-05, SensingLocation: l_100vg5014,
+     service: "Drying vacuum, indication",
+     note: 'Indication only, and that is a gap: the drying pressure sets the temperature the
+       cake really sees, and nothing on this sheet controls it (OI-26). The vacuum set D-601
+       runs flat out instead.'}
+  - {id: tic_5093, tag: TIC-5093, sheet: P-05, SensingLocation: eq_s601,
+     service: "Filter-dryer product temperature, on TV-5093 (fails closed)",
+     note: 'The product-critical loop of this sheet: 318 K is as warm as the salt may be dried,
+       below the 313 to 323 K of SRC-8, because it is heat labile (D-012). Fails closed, so a
+       lost signal takes the steam away and the batch only dries more slowly.'}
+
+  # ======== P-10: solvent recovery ========
+  # Two columns, one temperature loop each and no composition measurement anywhere: there is no
+  # analyser on this sheet and none is proposed, because nothing here is calculated from
+  # thermodynamics in the first place (limit L-1, D-056).
+  - {id: tic_10091, tag: TIC-10091, sheet: P-10, SensingLocation: l_150pu10021,
+     service: "C-701 bottoms temperature, on TV-10091 (fails closed)",
+     note: 'Read on the line down to E-701, which is the column''s own liquid and leaves the
+       crowded bottom head alone. The set point is ASSUMED: no stage count and no temperature
+       profile is calculated (limit L-1, limit L-11). Fails closed, like every loop on the
+       plant but TIC-5091.'}
+  - {id: tic_10092, tag: TIC-10092, sheet: P-10, SensingLocation: l_100ml10009,
+     service: "C-702 bottoms temperature, on TV-10092 (fails closed)",
+     note: 'As TIC-10091, for the methanol column.'}
+  - {id: lic_10001, tag: LIC-10001, sheet: P-10, SensingLocation: eq_c702,
+     service: "C-702 bottoms level, on LV-10001 (fails closed)",
+     note: 'The bottoms level sets the draw to C-701. Fails closed: a lost signal holds the
+       column''s inventory where it is rather than pushing it into the next column.'}
+  - {id: lic_10002, tag: LIC-10002, sheet: P-10, SensingLocation: eq_c701,
+     service: "C-701 bottoms level, on LV-10002 (fails closed)",
+     note: 'The same loop on the second column, and here the draw is the purge itself: this is
+       the valve that decides how much acetic acid stays in the loop (D-028).'}
+  - {id: lic_10003, tag: LIC-10003, sheet: P-10, SensingLocation: eq_v702,
+     service: "V-702 reflux drum level, on LV-10003 (fails closed)",
+     note: 'The drum level sets the REFLUX, not the distillate: at the ASSUMED reflux ratio of
+       2 the reflux is the larger and steadier flow (D-013). The distillate is then the one
+       that is metered, on FIC-10005.'}
+  - {id: lic_10004, tag: LIC-10004, sheet: P-10, SensingLocation: eq_v701,
+     service: "V-701 reflux drum level, on LV-10004 (fails closed)",
+     note: 'As LIC-10003. The butyl acetate distillate is not metered: it runs into T-701,
+       which is the surge the loop is built around.'}
+  - {id: fic_10005, tag: FIC-10005, sheet: P-10, SensingLocation: l_50me10008,
+     service: "Recovered methanol to P-05, on FV-10005 (fails closed)",
+     note: 'The one product flow worth controlling here: it is the antisolvent the crystalliser
+       on P-05 meters against (FIC-5005), and 95 % of the methanol in the plant passes through
+       it. Fails closed, as every methanol valve on this plant does (D-029, D-030).'}
+  - {id: li_10006, tag: LI-10006, sheet: P-10, SensingLocation: eq_t701,
+     service: "T-701 recovered solvent level, indication",
+     note: '15 m3, about 12 h of the circulation. Indication only, and it is the operator''s
+       only warning that the columns and the contactors have drifted apart (OI-28).'}
+  - {id: pi_10007, tag: PI-10007, sheet: P-10, SensingLocation: l_150sv10012,
+     service: "C-701 overhead pressure, indication",
+     note: 'Indication only. Both columns are drawn running at atmospheric pressure with no
+       pressure control; C-701 and its drum are rated for full vacuum so the bottoms can be
+       kept cool if the acetic acid proves too hot to hold, which is not drawn (OI-29).'}
+  - {id: pi_10008, tag: PI-10008, sheet: P-10, SensingLocation: l_150me10002,
+     service: "C-702 overhead pressure, indication",
+     note: 'As PI-10007.'}
+
+  # ======== P-06: clean-in-place ========
+  - {id: li_6001, tag: LI-6001, sheet: P-06, SensingLocation: eq_t105,
+     service: "T-105 caustic level, indication",
+     note: 'Indication only. The charge is made up by the skid through the return line, watched
+       by the operator against this (D-055).'}
+  - {id: li_6002, tag: LI-6002, sheet: P-06, SensingLocation: eq_t106,
+     service: "T-106 acid level, indication",
+     note: 'As LI-6001, for the acid.'}
+  - {id: tic_6091, tag: TIC-6091, sheet: P-06, SensingLocation: l_100ci6005,
+     service: "Cleaning solution supply temperature, on TV-6091 (fails closed)",
+     note: 'The one control loop of this sheet. 353 K ASSUMED on the supply header, which is what
+       makes 2 wt% caustic clean (D-055). Fails closed like the rest of the plant: a lost signal
+       takes the steam away and the wash only cleans less well, which the sequence and AI-6006
+       can catch, whereas hot caustic nobody is watching cannot be caught.'}
+  - {id: fi_6005, tag: FI-6005, sheet: P-06, SensingLocation: l_150ci6005,
+     service: "Cleaning solution supply flow, indication",
+     note: 'Indication only: the flow a wash needs is a property of the vessel being washed, and
+       which vessel that is belongs to the sequence, not to this sheet (OI-16).'}
+  - {id: ai_6006, tag: AI-6006, sheet: P-06, SensingLocation: l_150cr6006,
+     service: "Return conductivity, indication",
+     note: 'How the sequence tells caustic, acid and rinse water apart on the return, and
+       therefore when a rinse is finished. Indication here; the sequence that reads it is not
+       written yet (OI-16). It is also the only thing that would see acid and caustic meeting
+       (D-030).'}

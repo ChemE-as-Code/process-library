@@ -1,0 +1,567 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Steam recovery of caprolactam
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: One tonne hourly of sorted scrap
+  default: true
+tolerance:
+  abs: 0.001
+  rel: 1.0e-06
+feeds:
+- id: SCRAP
+  title: Shredded PA6
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: DMW
+  title: Demineralised water
+  ports:
+  - id: s2
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Electricity
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: PROD
+  title: Molten caprolactam
+  ports:
+  - id: s10
+    direction: in
+  category: product
+- id: HEEL
+  title: Polymer heel
+  ports:
+  - id: s5
+    direction: in
+  category: solid_waste
+- id: TOP
+  title: Steam condensate
+  ports:
+  - id: s6
+    direction: in
+  category: wastewater
+- id: WW
+  title: Evaporator water
+  ports:
+  - id: s8
+    direction: in
+  category: wastewater
+- id: PURGE
+  title: Solidified still bottoms
+  ports:
+  - id: s11
+    direction: in
+  category: solid_waste
+blocks:
+- id: BE101
+  title: Steam generation
+  ports:
+  - id: s2
+    direction: in
+  - id: s3
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+  class: Evaporating
+- id: BR101
+  title: Melt hydrolysis and stripping
+  ports:
+  - id: s1
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: s5
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BC101
+  title: Partial condensation and trim condenser
+  ports:
+  - id: s4
+    direction: in
+  - id: s6
+    direction: out
+  - id: s7
+    direction: out
+  class: Separating
+- id: BE201
+  title: Single effect evaporation
+  ports:
+  - id: s7
+    direction: in
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+  class: Evaporating
+- id: BD201
+  title: Vacuum rectification and product cooling
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: out
+  - id: s11
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+  class: Separating
+steps:
+- id: E101
+  title: Steam generation
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: Evaporating
+  block: BE101
+- id: R101
+  title: Melt hydrolysis and stripping
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  class: ReactingChemicals
+  block: BR101
+  reactions:
+  - UNZIP
+- id: C101
+  title: Partial condensation and trim condenser
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  class: Separating
+  block: BC101
+- id: E201
+  title: Single effect evaporation
+  ports:
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  class: Evaporating
+  block: BE201
+- id: D201
+  title: Vacuum rectification and product cooling
+  ports:
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  class: Separating
+  block: BD201
+streams:
+- id: S1
+  title: Shredded PA6 to Melt hydrolysis and stripping
+  from: SCRAP.s1
+  to: R101.s1
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 1000.0
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          PA6: 0.99
+          H2O: 0.01
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S2
+  title: Demineralised water to Steam generation
+  from: DMW.s2
+  to: E101.s2
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 1700
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 5000
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S3
+  title: Steam generation to Melt hydrolysis and stripping
+  from: E101.s3
+  to: R101.s3
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 603
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 5000
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S4
+  title: Melt hydrolysis and stripping to Partial condensation and trim condenser
+  from: R101.s4
+  to: C101.s4
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 603
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 1520
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 5950.5
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          CL: 0.15805394504663473
+          H2O: 0.8419460549533653
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S5
+  title: Melt hydrolysis and stripping to Polymer heel
+  from: R101.s5
+  to: HEEL.s5
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 49.5
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          PA6: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S6
+  title: Partial condensation and trim condenser to Steam condensate
+  from: C101.s6
+  to: TOP.s6
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 4905.5
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S7
+  title: Partial condensation and trim condenser to Single effect evaporation
+  from: C101.s7
+  to: E201.s7
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 363
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 1045.0
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          H2O: 0.09999999999999998
+          CL: 0.9
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S8
+  title: Single effect evaporation to Evaporator water
+  from: E201.s8
+  to: WW.s8
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 104.49999999999997
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S9
+  title: Single effect evaporation to Vacuum rectification and product cooling
+  from: E201.s9
+  to: D201.s9
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 363
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 50
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 940.5
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          CL: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S10
+  title: Vacuum rectification and product cooling to Molten caprolactam
+  from: D201.s10
+  to: PROD.s10
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 921.6899999999999
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          CL: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: S11
+  title: Vacuum rectification and product cooling to Solidified still bottoms
+  from: D201.s11
+  to: PURGE.s11
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 18.81000000000006
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+        basis: mass
+      composition:
+        values:
+          CL: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: component splits D-002'
+- id: Q1
+  title: Electricity to Steam generation
+  from: POWER.q1
+  to: E101.q1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 4112.5
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+- id: Q2
+  title: Electricity to Melt hydrolysis and stripping
+  from: POWER.q2
+  to: R101.q2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 369.85
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+- id: Q3
+  title: Electricity to Single effect evaporation
+  from: POWER.q3
+  to: E201.q3
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 66.76388888888887
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+- id: Q4
+  title: Electricity to Vacuum rectification and product cooling
+  from: POWER.q4
+  to: D201.q4
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 218.325
+        provenance: assumed
+        source: 'scripts/balance.py: design balance D-002'
+layout:
+  bfd: {}
+  pfd: {}

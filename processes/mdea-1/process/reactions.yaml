@@ -1,0 +1,76 @@
+# Reactions of mdea-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+#
+# Ethylene oxide opens on the nitrogen of methylamine (R1) and of N-methylethanolamine (R2); on
+# the tertiary amine MDEA it can only add to a hydroxyl group (R3), which gives the ethoxylated
+# MDEA that ends in the residue. No catalyst and no water (SRC-1).
+#
+# Rate laws: second order, k in m3/(kmol s) at R-101's 358.15 K only, FITTED IN THIS WORK to one
+# run, Example 8 of RU 2 380 354 C1 (SRC-1), by scripts/balance.py, which stops when these
+# numbers differ from the fit. They reproduce that run at that temperature; they are not a
+# general kinetic law and carry no activation energy. Their ratios (k2/k1 = 1.00, k3/k2 = 0.075)
+# set the balance; their absolute size sets the reactor volume only (DESIGN.md L-4). The
+# ripening step R102 at 413 K is given by its selectivities instead (process/flowsheet.yaml).
+#
+# Heats of reaction: liquid basis at 298.15 K, J/mol, negative = exothermic, from formation
+# enthalpies (DESIGN.md D-007, SRC-7): the ideal-gas values of `chemicals` 1.5.2 less the heats
+# of vaporization at 298.15 K, kJ/mol:
+#   ethylene oxide -52.68 - 24.72 = -77.40; methylamine -20.91 - 23.93 = -44.84;
+#   MMEA -198.00 - 57.67 = -255.67; MDEA -379.99 - 80.0 (ASSUMED) = -459.99
+#   R1 = -255.67 + 44.84 + 77.40 = -133.43; R2 = -459.99 + 255.67 + 77.40 = -126.92
+#   R3: by analogy with ethylene glycol and ethylene oxide to diethylene glycol, liquid formation
+#   enthalpies -460.0, -78.0 and -628.5: -90.5, ASSUMED.
+# R1 + R2 does not depend on MMEA's value: -130.2 kJ per mol of ethylene oxide on average.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R1
+    title: Ethylene oxide and methylamine to N-methylethanolamine (MMEA)
+    equation: C2H4O + CH3NH2 -> CH3NHCH2CH2OH
+    stoichiometry: {EO: -1, MMA: -1, MMEA: 1}
+    phase: liquid
+    catalyst: none; the hydroxyl groups of the amino alcohols promote it
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 1.0616e-3}
+      orders: {EO: 1, MMA: 1}
+      temperature_range: [357, 359]
+      provenance: calculated
+      source: "scripts/balance.py: fitted to Example 8 of RU 2 380 354 C1 (SRC-1), D-004"
+    heat_of_reaction: {value: -133430, temperature: 298.15, provenance: calculated, source: "header: formation enthalpies of chemicals 1.5.2 less thermo 0.6.1 heats of vaporization (DESIGN.md D-007)"}
+    sources: ["RU 2 380 354 C1 (2010), description and Example 8"]
+  - id: R2
+    title: Ethylene oxide and MMEA to N-methyldiethanolamine (consecutive)
+    equation: C2H4O + CH3NHCH2CH2OH -> CH3N(CH2CH2OH)2
+    stoichiometry: {EO: -1, MMEA: -1, MDEA: 1}
+    phase: liquid
+    catalyst: none
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 1.0589e-3}
+      orders: {EO: 1, MMEA: 1}
+      temperature_range: [357, 359]
+      provenance: calculated
+      source: "scripts/balance.py: fitted to Example 8 of RU 2 380 354 C1 (SRC-1), D-004"
+    heat_of_reaction: {value: -126920, temperature: 298.15, provenance: calculated, source: "header: as R1, MDEA's heat of vaporization at 298 K 80 kJ/mol ASSUMED (DESIGN.md D-007)"}
+    sources: ["RU 2 380 354 C1 (2010), description and Example 8"]
+  - id: R3
+    title: Ethylene oxide and MDEA to ethoxylated MDEA (heavy by-product, lump)
+    equation: C2H4O + CH3N(CH2CH2OH)2 -> C7H17NO3
+    stoichiometry: {EO: -1, MDEA: -1, HE: 1}
+    phase: liquid
+    catalyst: none
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 7.9837e-5}
+      orders: {EO: 1, MDEA: 1}
+      temperature_range: [357, 359]
+      provenance: calculated
+      source: "scripts/balance.py: fitted to Example 8 of RU 2 380 354 C1 (SRC-1), D-004"
+    heat_of_reaction: {value: -90500, temperature: 298.15, provenance: assumed, source: "header: ASSUMED by analogy with ethylene glycol to diethylene glycol (DESIGN.md D-007)"}
+    sources: ["RU 2 380 354 C1 (2010), description and Example 8"]

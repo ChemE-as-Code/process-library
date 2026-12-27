@@ -1,0 +1,26 @@
+# Reactions of the aniline hydrogenation route (DESIGN.md D-001, D-004). Schema cheme/reactions/v1.
+# Conversion model, not kinetics: the per-pass aniline conversion (0.98) and the split between
+# the two reactions follow from the ASSUMED selectivity 0.965 (D-004). The article states a
+# cyclohexylamine yield above 96 % at 6 MPa and 230 C over Raney cobalt; it gives no rate law and
+# no heat of reaction (DESIGN.md O-03).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    equation: C6H5NH2 + 3 H2 -> C6H11NH2
+    stoichiometry: {ANI: -1.0, H2: -3.0, CHA: 1.0}
+    phase: mixed
+    reversible: false
+    conversion: {key: ANI, value: 0.9457, provenance: assumed, source: "D-004: per-pass conversion 0.98 times selectivity 0.965 (ASSUMED); the article's >96 % yield (Ullmann's, Amines, Aliphatic, DOI 10.1002/14356007.a02_001.pub3, Sec. 5, p. 20) is the overall yield the selectivity is set to meet"}
+    catalyst: Raney cobalt treated with CaO and Na2CO3 (or Ni or Co treated with basic oxides), 6 MPa, 230 C
+    sources:
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, DOI 10.1002/14356007.a02_001.pub3, Sec. 5, p. 20-21: aniline hydrogenation, yield >96 % at 6 MPa and 230 C"
+  - id: DCHA
+    equation: 2 C6H5NH2 + 6 H2 -> (C6H11)2NH + NH3
+    stoichiometry: {ANI: -2.0, H2: -6.0, DCHA: 1.0, NH3: 1.0}
+    phase: mixed
+    reversible: false
+    conversion: {key: ANI, value: 0.0343, provenance: assumed, source: "D-004: 0.98 x (1 - 0.965), ASSUMED; the article names dicyclohexylamine as the by-product of cyclohexylamine production but gives no amount"}
+    catalyst: as HYD
+    sources:
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, DOI 10.1002/14356007.a02_001.pub3, Sec. 5, p. 23: dicyclohexylamine as by-product. Lumped here as one step from aniline (the sum of hydrogenation and the condensation 2 C6H11NH2 -> (C6H11)2NH + NH3), D-004"

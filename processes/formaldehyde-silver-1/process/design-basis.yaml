@@ -1,0 +1,57 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Formaldehyde by oxidative dehydrogenation of methanol over silver (high-conversion, water
+# ballast process), issue ChemE-as-Code/process-library#1907 (tracker #1887). Methanol is a
+# boundary feed (made by processes/methanol-1 in this library, D-003). Values marked ASSUMED are
+# engineering choices of this concept study, not client or licensor data; every decision is in
+# DESIGN.md. Values from the Rotterdam cluster dataset are cited as Tan et al. 2024, 4TU dataset
+# DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node M7 (CC BY 4.0, NOTICE.md).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: formalin 50 wt% HCHO to storage (product stream incl. its water and residual methanol)
+  product: {value: 300, unit: t/d, provenance: assumed}                # = 12.5 t/h formalin; ASSUMED (D-002) from the HCHO rate of the Rotterdam node
+  product_kg_per_h: 12500.0
+  formaldehyde_100pct: {value: 6250.0, unit: kg/h}   # 50 000 t/a of 100 % HCHO at 8000 h/a; Tan et al. 2024 node M7 product: 135 kt/a of 37 wt% formalin = 49.95 kt/a HCHO (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: given}         # Tan et al. 2024 node M7: the stream mole and mass rates give 8000 h/a (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
+feeds:
+  - name: Methanol (boundary feed, from processes/methanol-1 or the market)
+    source_of_values: "ASSUMED (D-003): US Federal Specification O-M-232 Grade AA quality as made by methanol-1; BREF LVOC 2017 s. 6.2.1: 99.5-99.9 % methanol is used; Tan et al. 2024 node M7 FS-CH3OH: 99.85 wt% methanol"
+    composition: "CH3OH 1.0 (water <= 0.15 wt% neglected)"
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED battery limit from the tank farm
+    flow: set by the product rate and the yield (stream S3 of process/flowsheet.yaml)
+  - name: Process air
+    source_of_values: "dry air N2 78.084 / O2 20.946 / Ar 0.934 mol% (CO2 neglected) with 0.44 mol% water and 293.15 K as Tan et al. 2024 node M7 FS-AIR-1 (D-005); rate set by the adiabatic bed (D-004)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: given}}
+  - name: Process water (demineralised), to the vaporiser as steam ballast and to the absorber top
+    source_of_values: "ASSUMED (D-003, D-006): ballast 0.25 kg per kg methanol (US 4,072,717 A Example 1); absorber water set by its water balance for 50 wt% formalin"
+  - name: Combustion air to the thermal oxidiser
+    source_of_values: "293.15 K as Tan et al. 2024 node M7 FS-AIR-2; its 0.44 mol% water ASSUMED equal to the process air, because M7 gives FS-AIR-2 dry (D-005); rate for 6.0 mol% O2 in the wet flue gas, ASSUMED close to Tan et al. 2024 node M7 WS-FG (6.2 mol%) (D-008)"
+products:
+  - name: Formalin 50 wt%
+    purity: "HCHO 50.0 wt%, methanol about 0.7 wt% (US 4,072,717 A Example 1: 0.85 wt%; BREF LVOC 2017 s. 6.2.2.1: up to 3 wt%), formic acid not modelled (D-002)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}, battery_limit: "heated product tanks (outside the boundary)"}
+  - name: Flue gas of the thermal oxidiser
+    use: to atmosphere by the stack; BAT-AEL formaldehyde 2-5 mg/Nm3, TVOC < 5-30 mg/Nm3 (BREF LVOC 2017 BAT 45, Table 13.2)
+  - name: MP and HP steam export
+    use: to the site steam headers (outside the boundary)
+utilities:
+  - {name: Electric power, use: "air blower, combustion air fan and pumps", note: "ASSUMED electric drives (D-007)"}
+  - {name: LP steam imported, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 412.0, unit: K, provenance: assumed}, use: methanol vaporisation and feed superheating, note: "ASSUMED level (D-007); Tan et al. 2024 node M7 also imports low-pressure steam"}
+  - {name: MP steam raised, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: export to the site header, note: "ASSUMED level (D-007); waste-heat boiler under the silver bed"}
+  - {name: HP steam raised, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: export to the site header, note: "ASSUMED level (D-007); thermal oxidiser boiler; Tan et al. 2024 node M7 also exports HP and MP steam"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-007); absorber gas cooler and pump-around coolers"}
+  - {name: Boiler feed water, note: "for the two boilers; counted with the steam export in the LCI (D-010)"}
+site:
+  location: "ASSUMED generic European site; capacity and boundary conditions follow the Rotterdam industrial cluster model (Tan et al. 2024, node M7), the BREF LVOC 2017 is the reference for emissions"
+  design_ambient_temperature: {value: 293.15, unit: K, provenance: assumed}            # ASSUMED, as the Rotterdam node's air
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: high-conversion silver process (BASF type): methanol-rich methanol/air/steam feed above the upper explosion limit over a thin silver bed at about 680 C, quench in a waste-heat boiler, absorption in water to 50 wt% formalin, off-gas burnt in a thermal oxidiser with steam recovery (BAT 45 c); single pass, no off-gas recycle, no methanol recovery column (D-001)."
+  - "Reactor model: selectivity model with the plant yield 88.7 % on methanol fed (US 4,072,717 A Example 1: 5.218 t/h HCHO from 6.28 t/h methanol; its 89.88 % of theory is on methanol converted) and conversion 98.6 % (US 4,072,717 A Example 1; BREF LVOC 2017 Table 6.2: 89.5-90.5 % and 97.5-99.5 %), CO/CO2 0.5/4.4 by volume (patent off-gas), and the air rate that holds the adiabatic bed at 953.15 K (ASSUMED within the BREF's 650-700 C); not kinetics (D-004)."
+  - "ASSUMED O2 slip 0.05 % of the O2 fed, reactor inlet superheated to 378.15 K, steam ballast 0.25 kg water per kg methanol (D-003, D-004, D-005)."
+  - "ASSUMED blower 101.3 -> 155 kPa(a), combustion air fan to 110 kPa(a), isentropic efficiency 0.75, motor 0.95; pumps lump 80 kW (D-007)."
+  - "ASSUMED quench to 473.15 K, absorber off-gas 313.15 K and 115 kPa(a) saturated with water, HCHO 300 and methanol 1500 mg/Nm3 in the off-gas (within BREF Table 6.3), product 333.15 K (D-006)."
+  - "ASSUMED heat of solution of gaseous formaldehyde in water 62 kJ/mol; the open dilute-limit value is 56.5-59.9 kJ/mol including hydration (Sander 2023, Atmos. Chem. Phys. 23, 10901, CC BY 4.0); the integral heat at 50 wt% is not sourced (D-006)."
+  - "ASSUMED thermal oxidiser destruction 99.8 % for each combustible (BREF s. 6.4.1.1.1: 99.8 %), flue O2 6.0 mol% wet, stack 428.15 K as Tan et al. 2024 node M7 (D-008)."
+  - "All flows, temperatures and duties are concept estimates; the energy balance rests on ideal-gas enthalpies and assumed liquid-side heats, not on a qualified property method (D-009)."

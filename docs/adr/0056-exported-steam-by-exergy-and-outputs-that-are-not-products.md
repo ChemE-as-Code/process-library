@@ -1,6 +1,13 @@
 # 0056. Exported steam is allocated by exergy; an output that is not a product is released, internal or recovered
 
 - **Status:** Proposed, 2026-12-13
+- **Amended 2026-12-17** (#1893): core ADR 0105 (in the pinned core) adopted the mean-temperature
+  fix the Decision proposes: exported steam with a pressure is priced at the Carnot factor of
+  Tm = dh/ds of raising it from feed water, the utility's `return_temperature` or else 105 C
+  (ASSUMED in core). The steam shares under Applied and the CO2 figures under Consequences are
+  those of 2026-12-13; the current values are in each entry's lca/results.md. For ethylene-1 the
+  steam share is now 8.1 % and the fossil CO2 0.3998 kg per kg of ethylene, with its 115 C BFW as
+  `return_temperature` (its DESIGN D-021).
 - **Deciders:** the owner, as the library's maintainer (drafted by an agent session for #309)
 - **Scope:** the LCI pipeline: `scripts/build_lci.py` (two exchange-override kinds, emission
   proxies), `schemas/lci-mappings.schema.json`, the shared vocabulary `lci/mappings.yaml`

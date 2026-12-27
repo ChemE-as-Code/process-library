@@ -13,8 +13,8 @@ stops the two from drifting apart (ADR 0027):
 1. It collects every flowsheet value whose ``source`` starts with ``scripts/<name>.py``:
    ``streams[].state.<case>.<quantity>`` with quantity ``flow``, ``temperature``,
    ``pressure``, ``duty``, ``composition`` or ``phase``.
-2. A script that follows the balance-output contract (its text names ``BALANCE_OUTPUT``) is
-   re-run with ``cheme run scripts/<name>.py`` in the process folder, with the environment
+2. A script that follows the balance-output contract (its code names ``BALANCE_OUTPUT``; a
+   mention in a docstring or a comment does not count, ``follows_contract``) is re-run with ``cheme run scripts/<name>.py`` in the process folder, with the environment
    variable ``BALANCE_OUTPUT`` set to a file path; the script writes its values there as JSON::
 
        {"contract": "balance-output/1",
@@ -66,6 +66,7 @@ scripts/check_balance_scripts.py --library . [--process hydrogen-1 ...]``.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import os
@@ -396,9 +397,31 @@ def stale_known(results: list[ScriptResult], known: list[dict], used: set[int]) 
     ]
 
 
+def follows_contract(text: str) -> bool:
+    """Whether a script's code names ``BALANCE_OUTPUT``: a string constant in an expression or a
+    statement, not a docstring, a bare string or a comment (ADR 0069). A script that only explains
+    the contract in its docstring does not follow it. Text that does not parse falls back to the
+    plain substring (running it fails anyway)."""
+    if ENV not in text:
+        return False
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return True
+    prose = {
+        id(node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+    }
+    return any(
+        isinstance(node, ast.Constant) and node.value == ENV and id(node) not in prose
+        for node in ast.walk(tree)
+    )
+
+
 def is_migrated(script: Path) -> bool:
     try:
-        return ENV in script.read_text(encoding="utf-8")
+        return follows_contract(script.read_text(encoding="utf-8"))
     except OSError:
         return False
 

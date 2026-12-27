@@ -70,7 +70,7 @@ Carbon balance of the dataset (kg C per 1 h of operation): in 3320.43 (biogenic 
 | feed:HCLG (input) | operation | 0.0044598 kg | assumed | missing: linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt% |
 | feed:LPS (input) | operation | 0.110677 kWh | assumed | missing: linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat |
 | feed:MPS (input) | operation | 0.0283191 kWh | assumed | missing: linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat |
-| feed:POWER (input) | operation | 0.0163083 kWh | assumed | missing: not mapped yet (D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country |
+| feed:POWER (input) | operation | 0.0347322 kWh | assumed | missing: not mapped yet (D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country |
 | product:BD (output) | operation | 1 kg | calculated | coproduct |
 | product:CGLY (output) | operation | 0.119694 kg | calculated | coproduct |
 | product:WW (output) | operation | 1.02705 kg | calculated | missing: not mapped yet (D-011); connect to: treatment of wastewater with a low organic load in a municipal or industrial biological plant, per kg (processes/utility-wwtp) |
@@ -92,7 +92,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | feed:HCLG | 0.0044598 kg | declared missing: no background available (linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%) |
 | climate-change | feed:LPS | 0.110677 kWh | declared missing: no background available (linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat) |
 | climate-change | feed:MPS | 0.0283191 kWh | declared missing: no background available (linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat) |
-| climate-change | feed:POWER | 0.0163083 kWh | declared missing: no background available (not mapped yet (D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country) |
+| climate-change | feed:POWER | 0.0347322 kWh | declared missing: no background available (not mapped yet (D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country) |
 | climate-change | product:WW | 1.02705 kg | declared missing: no background available (not mapped yet (D-011); connect to: treatment of wastewater with a low organic load in a municipal or industrial biological plant, per kg (processes/utility-wwtp)) |
 | climate-change | product:CW | 0.0857982 kWh | declared missing: no background available (not mapped yet (D-011); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed) |
 

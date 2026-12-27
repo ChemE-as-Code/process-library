@@ -1,0 +1,779 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Phthalonitrile by fluid-bed ammoxidation of o-xylene, 1250 kg/h (10 kt/a at 8000 h/a). Where the
+# values come from (DESIGN.md):
+# - feeds and the quench water: design specifications that `cheme process propagate --fill` solves;
+# - R101: conversions of EP 0 222 249 B1 Example 1 (D-004); R401: ASSUMED destruction (D-008);
+# - quench, filter, dryer, ammonia recovery and decanter: component separators with splits from
+#   saturation, US 4 287 162 or ASSUMED (D-005 to D-007); four recycles torn and converged;
+# - the duties of R101 and R401: core, ideal gas; the other duties: scripts/balance.py (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Phthalonitrile (o-xylene ammoxidation), 1250 kg/h
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 1250 kg/h dried phthalonitrile (10 kt/a at 8000 h/a), o-xylene/ammonia/oxygen 1/25.8/5.0 mol at R-101 (D-002, D-004)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+specs:
+  - id: SP-RATE
+    vary:
+      stream: S1
+      initial: 1204
+      with: {S6: 6.510213, S30: 0.92, S29: 0.034}
+    target: {stream: S15, quantity: flow, value: 1250}
+    provenance: assumed
+    source: "D-002: 10 kt/a at 8000 h/a; followers in kg per kg o-xylene: process air for 5.0 mol O2 per mol (D-004), support fuel and combustion air of the oxidiser (scripts/balance.py, D-008)"
+  - id: SP-NH3
+    vary: {stream: S4, initial: 460}
+    target: {stream: S8, component: NH3, quantity: ratio, value: 25.77, basis: mole, per: {stream: S8, component: OX}}
+    provenance: assumed
+    source: "D-004: 83.75 / 3.25 vol%, EP 0 222 249 B1 Example 1, met by recycle plus make-up"
+  - id: SP-QW
+    vary: {node: SPW, port: recycle, initial: 0.32}
+    target: {stream: S12, component: H2O, quantity: ratio, value: 0.208, basis: mole, per: {stream: S12}}
+    provenance: assumed
+    source: "D-005: gas saturated over the mash liquor at 343.15 K and 135 kPa(a): water vapour pressure 31.2 kPa (IAPWS) times a water activity of 0.90, ASSUMED"
+
+tears:
+  - stream: S14
+    initial: {flow: 7040, unit: kg/h, basis: mole_fraction, composition: {H2O: 0.92, NH3: 0.08}}
+  - stream: S19
+    initial: {flow: 4580, unit: kg/h, basis: mole_fraction, composition: {NH3: 0.9935, H2O: 0.0055, CO2: 0.0005, N2: 0.0005}}
+  - stream: S25
+    initial: {flow: 88, unit: kg/h, basis: mole_fraction, composition: {OTN: 0.96, PN: 0.04}}
+  - stream: S27
+    initial: {flow: 1300, unit: kg/h, basis: mole_fraction, composition: {H2O: 1.0}}
+convergence: {method: wegstein, max_iterations: 300}
+
+feeds:
+  - {id: OXF, title: "o-Xylene (made by processes/p-xylene-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AMMF, title: "Liquid ammonia (made by processes/ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Process air (dry), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: Natural gas support fuel to the thermal oxidiser, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAIR, title: Combustion air to the thermal oxidiser, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: e301, direction: out, kind: energy}, {id: a301, direction: out, kind: energy}]
+  - id: MPS
+    title: MP steam bought
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1000, provenance: assumed, source: "D-009"}
+      supply_temperature: {value: 453.0, provenance: assumed, source: "saturation at 1000 kPa(a), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: "D-009"}
+    ports: [{id: a301, direction: out, kind: energy}, {id: e102, direction: out, kind: energy}, {id: e103, direction: out, kind: energy}, {id: d201, direction: out, kind: energy}]
+products:
+  - {id: PNP, title: Phthalonitrile product (dried crystals) to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Process wastewater (traces of ammonia) to biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Thermal oxidiser flue gas to stack (atmosphere), category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-009: the library cooling tower, 25/35 C"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "D-009: the library cooling tower, 25/35 C"}
+      min_approach: {value: 10, provenance: assumed, source: "D-009"}
+    ports: [{id: q201, direction: in, kind: energy}, {id: a301, direction: in, kind: energy}, {id: e301, direction: in, kind: energy}]
+  - id: AMBIENT
+    title: Heat lost from the thermal oxidiser's casing to the ambient air
+    category: utility
+    utility: {kind: other}
+    ports: [{id: r401, direction: in, kind: energy}]
+
+blocks:
+  - id: FEED
+    title: Feed preparation
+    class: Mixing
+    ports:
+      - {id: ox, direction: in}
+      - {id: otn, direction: in}
+      - {id: steam_x, direction: in, kind: energy}
+      - {id: nh3, direction: in}
+      - {id: steam_n, direction: in, kind: energy}
+      - {id: air, direction: in}
+      - {id: power, direction: in, kind: energy}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: RXN
+    title: Fluid-bed ammoxidation and heat recovery
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: steam_r, direction: out, kind: energy}
+      - {id: out, direction: out}
+      - {id: steam_e, direction: out, kind: energy}
+  - id: QCH
+    title: Aqueous quench, filtration and drying
+    class: SeparatingByPhysicalProcess
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: cw, direction: out, kind: energy}
+      - {id: product, direction: out}
+      - {id: steam, direction: in, kind: energy}
+      - {id: out, direction: out}
+  - id: AMR
+    title: Ammonia recovery (phosphate)
+    class: SeparatingByPhysicalProcess
+    ports:
+      - {id: gas, direction: in}
+      - {id: tail, direction: out}
+      - {id: steam_r, direction: in, kind: energy}
+      - {id: steam_e, direction: in, kind: energy}
+      - {id: steam_o, direction: in, kind: energy}
+      - {id: steam, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: nh3, direction: out}
+      - {id: ww, direction: out}
+      - {id: cond, direction: in}
+      - {id: water, direction: out}
+  - id: ORG
+    title: Tail-gas chilling and o-tolunitrile recovery
+    class: SeparatingByPhysicalProcess
+    ports:
+      - {id: in, direction: in}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: otn, direction: out}
+      - {id: water, direction: out}
+      - {id: gas, direction: out}
+  - id: INC
+    title: Thermal oxidiser with waste-heat boiler
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: fuel, direction: in}
+      - {id: air, direction: in}
+      - {id: out, direction: out}
+      - {id: steam, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+
+steps:
+  - id: M100
+    block: FEED
+    title: o-Xylene and returned organics
+    class: Mixing
+    ports:
+      - {id: ox, direction: in, delegates: ox}
+      - {id: rec, direction: in, delegates: otn}
+      - {id: out, direction: out}
+  - id: E102
+    block: FEED
+    title: o-Xylene vaporiser
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam_x}
+  - id: E103
+    block: FEED
+    title: Ammonia vaporiser
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam_n}
+  - id: K101
+    block: FEED
+    title: Process air compressor
+    class: Compressing
+    method: CentrifugalMotion
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # D-004: the mixture is fuel-rich; air enters by its own grid, written as one mixer.
+  - id: M101
+    block: FEED
+    title: Reactor feed (air grid and vapour/ammonia sparger)
+    class: Mixing
+    ports:
+      - {id: ox, direction: in}
+      - {id: nh3, direction: in}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: air, direction: in}
+      - {id: out, direction: out, delegates: out}
+  # D-004: conversions of EP 0 222 249 B1 Example 1, not kinetics.
+  - id: R101
+    block: RXN
+    title: Fluid-bed ammoxidation reactor with steam coils and cyclones
+    class: ReactingChemicals
+    reactions: [AMMOX, OTN_F, PI_F, OX_CO2, OX_CO, OX_HCN, OTN_PN, OTN_CO2, NH3_OX]
+    reactor: conversion
+    energy_port: heat
+    catalyst: VSBA
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy, delegates: steam_r}
+  - id: E101
+    block: RXN
+    title: Effluent cooler (steam generator)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: heat, direction: out, kind: energy, delegates: steam_e}
+  - id: Q201
+    block: QCH
+    title: Quench with mash filtrate
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        mash: {PN: 0.998, PI: 1.0, H2O: 0.74, NH3: 0.11}
+      provenance: assumed
+      source: "D-005: phthalonitrile and phthalimide crystallise (EP 0 222 249 B1 Example 1: ammonia water, 70 C); mash about 15 wt% solids, liquor about 8 wt% ammonia, ASSUMED; 0.2 % of the product stays in the gas, ASSUMED"
+    links: [{target: equipment, ref: C-201}, {target: equipment, ref: P-201}, {target: equipment, ref: E-201}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: water, direction: in, delegates: water}
+      - {id: filtrate, direction: in}
+      - {id: mash, direction: out}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: F201
+    block: QCH
+    title: Vacuum drum filter
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        cake: {PN: 1.0, PI: 1.0, H2O: 0.0441, NH3: 0.0441}
+      provenance: assumed
+      source: "D-005: cake with about 20 wt% liquor, ASSUMED; the filtrate carries no solids"
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out}
+      - {id: filtrate, direction: out}
+  - id: D201
+    block: QCH
+    title: Contact dryer and product cooler
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        product: {PN: 0.999, PI: 1.0, H2O: 0.0084}
+      provenance: assumed
+      source: "D-005: 0.2 wt% residual water and 0.1 % of the product carried back with the vapour, ASSUMED"
+    links: [{target: equipment, ref: D-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: product, direction: out, delegates: product}
+      - {id: vapour, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam}
+  - id: M301
+    block: QCH
+    title: Quenched gas and dryer vapour
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: vap, direction: in}
+      - {id: out, direction: out, delegates: out}
+  - id: A301
+    block: AMR
+    title: Ammonia absorber and stripper with the phosphate solution loop
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        vapour: {NH3: 0.995, H2O: 0.725, CO2: 0.01, N2: 0.0007}
+      provenance: assumed
+      source: "D-006: ammonia recovery 99.5 % ASSUMED (US 4 287 162: tail gas essentially free of ammonia); CO2 and N2 carried over after its Example 2; tail gas saturated with water at 333 K over the salt solution"
+    links: [{target: equipment, ref: C-301}, {target: equipment, ref: C-302}, {target: equipment, ref: E-303}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: tail, direction: out, delegates: tail}
+      - {id: vapour, direction: out}
+      - {id: steam_r, direction: in, kind: energy, delegates: steam_r}
+      - {id: steam_e, direction: in, kind: energy, delegates: steam_e}
+      - {id: steam_o, direction: in, kind: energy, delegates: steam_o}
+      - {id: steam, direction: in, kind: energy, delegates: steam}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: C303
+    block: AMR
+    title: Ammonia column (water from the bottom)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        top: {NH3: 0.9999, H2O: 0.0135, CO2: 1.0, N2: 1.0}
+      provenance: assumed
+      source: "D-006: overhead about 0.55 mol% water, US 4 287 162 Example 2; bottoms about 0.01 % of the ammonia, ASSUMED"
+    links: [{target: equipment, ref: C-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: nh3}
+      - {id: bottom, direction: out}
+  - id: SPW
+    block: AMR
+    title: Water to the quench and wastewater
+    class: SplittingMaterial
+    split: {}
+    ports:
+      - {id: in, direction: in}
+      - {id: recycle, direction: out}
+      - {id: purge, direction: out, delegates: ww}
+  - id: M302
+    block: AMR
+    title: Quench make-up water
+    class: Mixing
+    ports:
+      - {id: col, direction: in}
+      - {id: cond, direction: in, delegates: cond}
+      - {id: out, direction: out, delegates: water}
+  - id: E301
+    block: ORG
+    title: Tail-gas cooler and chiller
+    class: Cooling
+    links: [{target: equipment, ref: E-301}, {target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: cold, direction: out, kind: energy}
+  - id: V301
+    block: ORG
+    title: Organic/water/gas separator
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        organic: {OTN: 0.962, PN: 1.0}
+        water: {H2O: 0.956, HCN: 0.20}
+      provenance: assumed
+      source: "D-007: o-tolunitrile and water by their vapour pressures at 278 K; 20 % of the HCN dissolves in the condensate, ASSUMED"
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: organic, direction: out, delegates: otn}
+      - {id: water, direction: out, delegates: water}
+      - {id: gas, direction: out}
+  - id: E304
+    block: ORG
+    title: Cold recovery (tail gas reheated against the gas to the chiller)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-304}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: gas}
+      - {id: cold, direction: in, kind: energy}
+  - id: M401
+    block: INC
+    title: Burner (tail gas, support fuel, air)
+    class: Mixing
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: R401
+    block: INC
+    title: Thermal oxidiser with recuperator and waste-heat boiler
+    class: ReactingChemicals
+    reactions: [TO_CO, TO_HCN, TO_HCN_NO, TO_NH3, TO_NH3_NO, TO_OTN, TO_CH4]
+    reactor: conversion
+    energy_port: heat   # recoverable: the enthalpy released less the casing loss Q15
+    links: [{target: equipment, ref: H-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: heat, direction: out, kind: energy, delegates: steam}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+
+streams:
+  - id: S1
+    title: "o-Xylene (liquid)"
+    from: OXF.out
+    to: M100.ox
+    template: xylene
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {OX: 1.0}, provenance: assumed, source: "D-003: taken as pure; p-xylene-1 makes 99.3 wt%"}
+        flow: {value: 1202.85, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S15 flow kg/h 1250)', fingerprint: c7e592c9a4f51a8e}
+  - id: S2
+    title: "o-Xylene and returned organics (liquid)"
+    from: M100.out
+    to: E102.in
+    template: organic
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "design basis"}
+        temperature: {value: 296.79, provenance: assumed, source: "scripts/balance.py: mixing of S1 and S25 (D-003)"}
+        flow: {value: 1290.52, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S25', fingerprint: 07a328a62c426b94}
+        composition: {basis: mole_fraction, values: {OX: 0.938249, NH3: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.00238772, OTN: 0.0593635, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S25', fingerprint: 5885ef3e673006dc}
+  - id: S3
+    title: "o-Xylene and o-tolunitrile vapour"
+    from: E102.out
+    to: M101.ox
+    template: organic
+    state:
+      design:
+        pressure: {value: 175, provenance: assumed, source: "D-004"}
+        temperature: {value: 438.15, provenance: assumed, source: "D-003: 15 K below the steam; vaporised in a sweep of recycled ammonia, written here without it"}
+        flow: {value: 1290.52, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S2', fingerprint: 5f69ab4c08484f89}
+        composition: {basis: mole_fraction, values: {OX: 0.938249, NH3: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.00238772, OTN: 0.0593635, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S2', fingerprint: 5f69ab4c08484f89}
+  - id: S4
+    title: "Ammonia make-up (liquid)"
+    from: AMMF.out
+    to: E103.in
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 1100, provenance: assumed, source: "D-003: above the vapour pressure at 298 K"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+        flow: {value: 458.117, provenance: calculated, source: 'cheme process propagate: spec SP-NH3 (S8 NH3 per S8 OX (mole) 25.77)', fingerprint: c7e592c9a4f51a8e}
+  - id: S5
+    title: "Ammonia make-up vapour"
+    from: E103.out
+    to: M101.nh3
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 175, provenance: assumed, source: "D-004"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        flow: {value: 458.117, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S4', fingerprint: 747c20b567f70149}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S4', fingerprint: 747c20b567f70149}
+  - id: S6
+    title: "Process air (dry)"
+    from: AIR.out
+    to: K101.in
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {N2: 0.7812, O2: 0.2095, AR: 0.0093}, provenance: assumed, source: "D-003: dry air, CO2 and humidity neglected"}
+        flow: {value: 7830.81, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (6.51021 x S1)', fingerprint: c7e592c9a4f51a8e}
+  - id: S7
+    title: "Compressed air"
+    from: K101.out
+    to: M101.air
+    template: air
+    state:
+      design:
+        pressure: {value: 200, provenance: assumed, source: "D-004"}
+        temperature: {value: 377.85, provenance: assumed, source: "scripts/balance.py: outlet of the compressor at 0.80 isentropic efficiency (D-009)"}
+        flow: {value: 7830.81, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S6', fingerprint: e11fa4a4032a2ad5}
+        composition: {basis: mole_fraction, values: {N2: 0.7812, O2: 0.2095, AR: 0.0093}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S6', fingerprint: e11fa4a4032a2ad5}
+  - id: S8
+    title: "Reactor feed"
+    from: M101.out
+    to: R101.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 175, provenance: assumed, source: "D-004"}
+        temperature: {value: 354.13, provenance: assumed, source: "scripts/balance.py: adiabatic mixing of S3, S5, S7 and S19 (D-004)"}
+        flow: {value: 14129.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S5 S7 S19', fingerprint: b72d3900dd0d9dd9}
+        composition: {basis: mole_fraction, values: {OX: 0.019664, NH3: 0.506742, O2: 0.0983208, N2: 0.366887, AR: 0.0043646, PN: 5.00424e-05, OTN: 0.00124415, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.000208111, H2O: 0.00251946, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S5 S7 S19', fingerprint: 4d165c70f250b9fd}
+  - id: S9
+    title: "Reactor effluent"
+    from: R101.out
+    to: E101.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 160, provenance: assumed, source: "D-004: slightly above atmospheric"}
+        temperature: {value: 743.15, provenance: assumed, source: "D-004: 470 C, EP 0 222 249 B1 Example 1"}
+        flow: {value: 14129.4, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: a69a960963679f5e}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.451523, O2: 0.0114101, N2: 0.363329, AR: 0.00426194, PN: 0.0162993, OTN: 0.00126288, PI: 0.000217553, HCN: 0.000390174, CO: 0.000975588, CO2: 0.0203215, H2O: 0.130009, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: 07cba1253dd9a7f0}
+  - id: S10
+    title: "Cooled effluent"
+    from: E101.out
+    to: Q201.gas
+    template: gas
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        temperature: {value: 523.15, provenance: assumed, source: "D-005: above the desublimation point of phthalonitrile"}
+        flow: {value: 14129.4, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S9', fingerprint: 614c974800a178cb}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.451523, O2: 0.0114101, N2: 0.363329, AR: 0.00426194, PN: 0.0162993, OTN: 0.00126288, PI: 0.000217553, HCN: 0.000390174, CO: 0.000975588, CO2: 0.0203215, H2O: 0.130009, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S9', fingerprint: 614c974800a178cb}
+  - id: S11
+    title: "Phthalonitrile mash"
+    from: Q201.mash
+    to: F201.in
+    template: slurry
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-005: 70 C, EP 0 222 249 B1 Example 1"}
+        flow: {value: 8569.62, provenance: calculated, source: 'cheme process propagate: separator Q201 from S10 S14 S27', fingerprint: 4e00db570ae6c5be}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0783733, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0229685, OTN: 0.0, PI: 0.000307184, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.898351, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator Q201 from S10 S14 S27', fingerprint: 4e00db570ae6c5be}
+  - id: S12
+    title: "Quenched gas"
+    from: Q201.out
+    to: M301.gas
+    template: gas
+    state:
+      design:
+        pressure: {value: 135, provenance: assumed, source: "D-005"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-005: 70 C"}
+        flow: {value: 13852.0, provenance: calculated, source: 'cheme process propagate: separator Q201 from S10 S14 S27', fingerprint: 4e00db570ae6c5be}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.41787, O2: 0.0106169, N2: 0.338072, AR: 0.00396566, PN: 3.03325e-05, OTN: 0.00117509, PI: 0.0, HCN: 0.000453813, CO: 0.000907768, CO2: 0.0189088, H2O: 0.208, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator Q201 from S10 S14 S27', fingerprint: 4e00db570ae6c5be}
+  - id: S13
+    title: "Wet cake"
+    from: F201.cake
+    to: D201.in
+    template: slurry
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        flow: {value: 1571.57, provenance: calculated, source: 'cheme process propagate: separator F201 from S11', fingerprint: d1f41ecd91144857}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.052092, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.346176, OTN: 0.0, PI: 0.00462981, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.597102, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator F201 from S11', fingerprint: d1f41ecd91144857}
+  - id: S14
+    title: "Mash filtrate"
+    from: F201.filtrate
+    to: Q201.filtrate
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        flow: {value: 6998.05, provenance: calculated, source: 'cheme process propagate: recycle F201 from S11 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0802411, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.919759, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F201 from S11 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+  - id: S15
+    title: "Phthalonitrile product"
+    from: D201.product
+    to: PNP.in
+    template: slurry
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled for storage"}
+        flow: {value: 1249.99, provenance: calculated, source: 'cheme process propagate: separator D201 from S13', fingerprint: 49255aaab0ee19e5}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.972866, OTN: 0.0, PI: 0.0130243, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.0141097, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S13', fingerprint: 49255aaab0ee19e5}
+  - id: S16
+    title: "Dryer vapour"
+    from: D201.vapour
+    to: M301.vap
+    template: gas
+    state:
+      design:
+        pressure: {value: 130, provenance: assumed, source: "D-005"}
+        temperature: {value: 378.15, provenance: assumed, source: "D-005: below the melting point (413 K)"}
+        flow: {value: 321.575, provenance: calculated, source: 'cheme process propagate: separator D201 from S13', fingerprint: 49255aaab0ee19e5}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0808224, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.000537103, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.918641, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S13', fingerprint: 49255aaab0ee19e5}
+  - id: S17
+    title: "Gas to ammonia recovery"
+    from: M301.out
+    to: A301.gas
+    template: gas
+    state:
+      design:
+        pressure: {value: 130, provenance: assumed, source: "D-006"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        flow: {value: 14173.6, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S16', fingerprint: af2edf48693c6b33}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.408632, O2: 0.0103259, N2: 0.328806, AR: 0.00385697, PN: 4.42221e-05, OTN: 0.00114288, PI: 0.0, HCN: 0.000441375, CO: 0.000882887, CO2: 0.0183905, H2O: 0.227477, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S16', fingerprint: 8ee376da9278a1a2}
+  - id: S18
+    title: "Ammonia-free tail gas"
+    from: A301.tail
+    to: E301.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 122, provenance: assumed, source: "D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "D-006: inside the 50 to 115 C absorption window of US 4 287 162"}
+        flow: {value: 7712.15, provenance: calculated, source: 'cheme process propagate: separator A301 from S17', fingerprint: 8ab0691df66147e1}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.00477289, O2: 0.0241217, N2: 0.767564, AR: 0.00901001, PN: 0.000103304, OTN: 0.00266981, PI: 0.0, HCN: 0.00103107, CO: 0.00206245, CO2: 0.0425312, H2O: 0.146133, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S17', fingerprint: 8ab0691df66147e1}
+  - id: S19
+    title: "Recycled ammonia"
+    from: C303.top
+    to: M101.rec
+    template: gas
+    state:
+      design:
+        pressure: {value: 180, provenance: assumed, source: "D-006: above the reactor feed pressure, no recycle compressor"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        flow: {value: 4549.97, provenance: calculated, source: 'cheme process propagate: recycle C303 from S20 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.993547, O2: 0.0, N2: 0.000562487, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.000449441, H2O: 0.00544109, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C303 from S20 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+  - id: S20
+    title: "Stripped ammonia and water vapour"
+    from: A301.vapour
+    to: C303.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        temperature: {value: 378.15, provenance: assumed, source: "D-006"}
+        flow: {value: 6461.45, provenance: calculated, source: 'cheme process propagate: separator A301 from S17', fingerprint: 8ab0691df66147e1}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.710914, O2: 0.0, N2: 0.000402439, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.000321555, H2O: 0.288362, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S17', fingerprint: 8ab0691df66147e1}
+  - id: S21
+    title: "Water from the ammonia column"
+    from: C303.bottom
+    to: SPW.in
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "D-006: cooled"}
+        flow: {value: 1911.49, provenance: calculated, source: 'cheme process propagate: separator C303 from S20', fingerprint: c8d840154e4d681c}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.000249847, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.99975, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S20', fingerprint: c8d840154e4d681c}
+  - id: S22
+    title: "Water returned to the quench"
+    from: SPW.recycle
+    to: M302.col
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "D-006"}
+        flow: {value: 590.159, provenance: calculated, source: 'cheme process propagate: splitter SPW from S21', fingerprint: c86a07634aedab66}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.000249847, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.99975, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPW from S21', fingerprint: 67b948a6918c9f58}
+  - id: S23
+    title: "Wastewater"
+    from: SPW.purge
+    to: WW.in
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "D-006"}
+        flow: {value: 1321.33, provenance: calculated, source: 'cheme process propagate: splitter SPW from S21 S22', fingerprint: 61d45c197b2f7ac2}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.000249847, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.99975, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPW from S21', fingerprint: 67b948a6918c9f58}
+  - id: S24
+    title: "Chilled tail gas with condensate"
+    from: E301.out
+    to: V301.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 115, provenance: assumed, source: "D-007"}
+        temperature: {value: 278.15, provenance: assumed, source: "D-007: above the freezing point of water"}
+        flow: {value: 7712.15, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S18', fingerprint: aaab800dc79dc34c}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.00477289, O2: 0.0241217, N2: 0.767564, AR: 0.00901001, PN: 0.000103304, OTN: 0.00266981, PI: 0.0, HCN: 0.00103107, CO: 0.00206245, CO2: 0.0425312, H2O: 0.146133, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S18', fingerprint: aaab800dc79dc34c}
+  - id: S25
+    title: "Returned organics (o-tolunitrile)"
+    from: V301.organic
+    to: M100.rec
+    template: organic
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        temperature: {value: 278.15, provenance: assumed, source: "D-007"}
+        flow: {value: 87.6727, provenance: calculated, source: 'cheme process propagate: recycle V301 from S24 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0386667, OTN: 0.961333, PI: 0.0, HCN: 0.0, CO: 0.0, CO2: 0.0, H2O: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V301 from S24 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+  - id: S26
+    title: "Water condensate (with HCN)"
+    from: V301.water
+    to: M302.cond
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        temperature: {value: 278.15, provenance: assumed, source: "D-007"}
+        flow: {value: 704.018, provenance: calculated, source: 'cheme process propagate: separator V301 from S24', fingerprint: 92e0e7e48960becd}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.00147391, CO: 0.0, CO2: 0.0, H2O: 0.998526, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S24', fingerprint: 92e0e7e48960becd}
+  - id: S27
+    title: "Quench make-up water"
+    from: M302.out
+    to: Q201.water
+    template: aqueous
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        temperature: {value: 303.23, provenance: assumed, source: "scripts/balance.py: mixing of S22 and S26"}
+        flow: {value: 1294.18, provenance: calculated, source: 'cheme process propagate: recycle M302 from S22 S26 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.000113979, O2: 0.0, N2: 0.0, AR: 0.0, PN: 0.0, OTN: 0.0, PI: 0.0, HCN: 0.000801515, CO: 0.0, CO2: 0.0, H2O: 0.999085, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M302 from S22 S26 (tear, broyden)', fingerprint: 81a509932c14f0a9}
+  - id: S28
+    title: "Dry tail gas"
+    from: V301.gas
+    to: E304.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 112, provenance: assumed, source: "D-007"}
+        temperature: {value: 278.15, provenance: assumed, source: "D-007"}
+        flow: {value: 6920.46, provenance: calculated, source: 'cheme process propagate: separator V301 from S24', fingerprint: 92e0e7e48960becd}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.00556658, O2: 0.0281329, N2: 0.895204, AR: 0.0105083, PN: 0.0, OTN: 0.000118324, PI: 0.0, HCN: 0.000962023, CO: 0.00240542, CO2: 0.0496038, H2O: 0.00749908, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S24', fingerprint: 92e0e7e48960becd}
+  - id: S33
+    title: "Tail gas to the thermal oxidiser"
+    from: E304.out
+    to: M401.gas
+    template: gas
+    state:
+      design:
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-007: 5 K below the cooled gas that gives the heat"}
+        flow: {value: 6920.46, provenance: calculated, source: 'cheme process propagate: pass-through E304 from S28', fingerprint: a9932f1697dd9405}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.00556658, O2: 0.0281329, N2: 0.895204, AR: 0.0105083, PN: 0.0, OTN: 0.000118324, PI: 0.0, HCN: 0.000962023, CO: 0.00240542, CO2: 0.0496038, H2O: 0.00749908, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E304 from S28', fingerprint: a9932f1697dd9405}
+  - id: S29
+    title: "Natural gas (support fuel)"
+    from: NG.out
+    to: M401.fuel
+    template: fuel
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-008"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-008: taken as methane"}
+        flow: {value: 40.8969, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.034 x S1)', fingerprint: c7e592c9a4f51a8e}
+  - id: S30
+    title: "Combustion air"
+    from: CAIR.out
+    to: M401.air
+    template: air
+    state:
+      design:
+        pressure: {value: 110, provenance: assumed, source: "D-008"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-008"}
+        composition: {basis: mole_fraction, values: {N2: 0.7812, O2: 0.2095, AR: 0.0093}, provenance: assumed, source: "D-008: dry air"}
+        flow: {value: 1106.62, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.92 x S1)', fingerprint: c7e592c9a4f51a8e}
+  - id: S31
+    title: "Gas to the thermal oxidiser"
+    from: M401.out
+    to: R401.in
+    template: flue_gas
+    state:
+      design:
+        pressure: {value: 108, provenance: assumed, source: "D-008"}
+        temperature: {value: 302.42, provenance: assumed, source: "scripts/balance.py: adiabatic mixing (D-008)"}
+        flow: {value: 8067.98, provenance: calculated, source: 'cheme process propagate: mixer M401 from S33 S29 S30', fingerprint: c2c1bb912e4e47a1}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 0.00475642, O2: 0.0526221, N2: 0.871501, AR: 0.0102478, PN: 0.0, OTN: 0.000101103, PI: 0.0, HCN: 0.00082201, CO: 0.00205534, CO2: 0.0423845, H2O: 0.00640767, CH4: 0.0091021, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S33 S29 S30', fingerprint: 996a57ab09f3ef23}
+  - id: S32
+    title: "Flue gas to stack"
+    from: R401.out
+    to: STACK.in
+    template: flue_gas
+    state:
+      design:
+        pressure: {value: 102, provenance: assumed, source: "D-008"}
+        temperature: {value: 453.15, provenance: assumed, source: "D-008: after the recuperator and the waste-heat boiler"}
+        flow: {value: 8067.98, provenance: calculated, source: 'cheme process propagate: reactor R401 from S31', fingerprint: 840da28809b3f879}
+        composition: {basis: mole_fraction, values: {OX: 0.0, NH3: 4.75603e-05, O2: 0.0276128, N2: 0.873962, AR: 0.010247, PN: 0.0, OTN: 1.01095e-06, PI: 0.0, HCN: 8.21943e-06, CO: 2.05517e-05, CO2: 0.0551223, H2O: 0.0324115, CH4: 9.10136e-06, 'NO': 0.000557798}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S31', fingerprint: 619bf1466bf48299}
+  - {id: Q1, title: "K-101 air compressor power", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 183.9, provenance: assumed, source: "scripts/balance.py: ideal gas, isentropic efficiency 0.80, motor 0.95, ASSUMED (D-009)"}}}}
+  - {id: Q2, title: "Off-gas chiller power", kind: energy, from: POWER.e301, to: E301.power, state: {design: {duty: {value: 50.6, provenance: assumed, source: "scripts/balance.py: refrigeration of E-302 at an electric COP of 3.5, ASSUMED (D-007)"}}}}
+  - {id: Q3, title: "Pumps, filter, dryer and solution circulation (lump)", kind: energy, from: POWER.a301, to: A301.power, state: {design: {duty: {value: 150, provenance: assumed, source: "D-009: ASSUMED lump, of which the phosphate circulation about 40 kW"}}}}
+  - {id: Q4, title: "R-101 reaction heat to MP steam, used in C-302", kind: energy, from: R101.heat, to: A301.steam_r, state: {design: {duty: {value: 2556.43, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S8 S9', fingerprint: d0627e19dda79e70}}}}
+  - {id: Q5, title: "E-101 effluent heat to MP steam, used in C-302", kind: energy, from: E101.heat, to: A301.steam_e, state: {design: {duty: {value: 1515.4, provenance: assumed, source: "scripts/balance.py: ideal-gas sensible heat of S9 from 743.15 to 523.15 K (D-005)"}}}}
+  - {id: Q6, title: "Thermal oxidiser heat to MP steam, used in C-302", kind: energy, from: R401.heat, to: A301.steam_o, state: {design: {duty: {value: 423.11, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S31 S32', fingerprint: 8a1eb95a10dd9e58}}}}
+  - {id: Q7, title: "MP steam bought for the ammonia stripper", kind: energy, from: MPS.a301, to: A301.steam, state: {design: {duty: {value: 5910.6, provenance: assumed, source: "scripts/balance.py: stripper duty less the steam of R-101, E-101 and H-401 (net of its casing loss Q15) (D-009)"}}}}
+  - {id: Q8, title: "MP steam to the o-xylene vaporiser", kind: energy, from: MPS.e102, to: E102.heat, state: {design: {duty: {value: 224.0, provenance: assumed, source: "scripts/balance.py: liquid heating, vaporisation and superheat (D-003)"}}}}
+  - {id: Q9, title: "MP steam to the ammonia vaporiser", kind: energy, from: MPS.e103, to: E103.heat, state: {design: {duty: {value: 148.4, provenance: assumed, source: "scripts/balance.py: vaporisation at 298 K (D-003)"}}}}
+  - {id: Q10, title: "MP steam to the dryer", kind: energy, from: MPS.d201, to: D201.heat, state: {design: {duty: {value: 282.7, provenance: assumed, source: "scripts/balance.py: cake water and ammonia evaporated, 80 % thermal efficiency ASSUMED (D-005)"}}}}
+  - {id: Q11, title: "Quench circulation cooler to cooling water", kind: energy, from: Q201.cw, to: CW.q201, state: {design: {duty: {value: 652.9, provenance: assumed, source: "scripts/balance.py: enthalpy balance of C-201 (D-005)"}}}}
+  - {id: Q12, title: "Ammonia recovery coolers and condenser to cooling water", kind: energy, from: A301.cw, to: CW.a301, state: {design: {duty: {value: 11744.9, provenance: assumed, source: "scripts/balance.py: enthalpy balance of C-301 to C-303 (D-006)"}}}}
+  - {id: Q13, title: "Tail-gas cooler and chiller condenser to cooling water", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 630.4, provenance: assumed, source: "scripts/balance.py: S18 cooled to 308 K, and the chiller condenser (D-007)"}}}}
+  - {id: Q14, title: "Cold recovered from the dry tail gas", kind: energy, from: E301.cold, to: E304.cold, state: {design: {duty: {value: 49.1, provenance: assumed, source: "scripts/balance.py: S28 warmed to S33 (D-007)"}}}}
+  - {id: Q15, title: "H-401 casing loss to the ambient air", kind: energy, from: R401.loss, to: AMBIENT.r401, state: {design: {duty: {value: 23.9, provenance: assumed, source: "scripts/balance.py: 3 % of the heat released in the oxidiser, ASSUMED (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

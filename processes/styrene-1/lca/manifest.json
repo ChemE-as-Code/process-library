@@ -7,13 +7,13 @@
   "inputs": {
     "process.yaml": "sha256:5f44fac7a9aec020577f6e669f441195faea093e8f84b33867d899f035d4b31d",
     "process/materials.yaml": "sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013",
-    "process/flowsheet.yaml": "sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15",
-    "lca/lca.yaml": "sha256:f70fd3ebf4e38902eafa5f682cb06a1fe84c1c3dfb449a34ab1c940616c035f4",
+    "process/flowsheet.yaml": "sha256:6acdd5cdf40d1d6b80fdad960e7a37a2f3db809d4670ae57d6e497faffb3fb8b",
+    "lca/lca.yaml": "sha256:a12e7b8fa5ff7bed5fe1d1d70964e1e1f0fd4517cefdeae61f60c1ee155abc6b",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
-    "process/simulation.yaml": "sha256:e4d25c6d3d7d83824910933b1691cad187b42d9f53fcf570cc3f4de49118900a"
+    "process/simulation.yaml": "sha256:2497164b58b9f733341b6bfb2e727615e2b82e7284fc8983d6d0bc6e3be06585"
   },
-  "results": "sha256:596c07cdf21568172ed554db79af236fef1c213ee4cfcb89b63be19674ae549f",
-  "mapping": "sha256:a27a97d4789f2492d4da221065d481329aab0f4350c7a64f752b9f36bdf2eaec",
+  "results": "sha256:bc94123173a2e7b3efd064cafc59f438355121bd3fd6f181eb9beb97371c7d0c",
+  "mapping": "sha256:b7721d4b6461e4c2bed99a72cb1b7aa5a94c85c463baf16ac4ecfe20ea35f467",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -43,7 +43,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 11,
+    "gaps": 13,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -78,7 +78,9 @@
       "emission:SO2": "none",
       "consumable:catalyst": "gap",
       "disposal:consumable.catalyst": "gap",
-      "consumable:inhibitor": "gap"
+      "consumable:inhibitor": "gap",
+      "consumable:small-machines-power": "gap",
+      "consumable:vacuum-systems-power": "gap"
     }
   },
   "data_quality": {
@@ -93,7 +95,7 @@
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 23
+    "exchanges": 25
   },
   "balance": {
     "dataset": "styrene-by-adiabatic-ethylbenzene-dehydrogenation-300-kt-a-concept",
@@ -112,25 +114,25 @@
     "mass": {
       "unit": "kg",
       "in": 165603.0225,
-      "out": 165600.5155,
-      "residual": 2.507,
-      "relative": 1.5e-05,
+      "out": 165601.1645,
+      "residual": 1.858,
+      "relative": 1.1e-05,
       "closed": true
     },
     "mass_unassessable": null,
     "elements": {
       "C": {
         "in": 36824.97407,
-        "out": 36825.25665,
-        "residual": -0.282577779,
-        "relative": -8e-06,
+        "out": 36825.981,
+        "residual": -1.006925433,
+        "relative": -2.7e-05,
         "closed": true
       },
       "H": {
         "in": 13052.20804,
-        "out": 13052.28863,
-        "residual": -0.080589364,
-        "relative": -6e-06,
+        "out": 13052.29916,
+        "residual": -0.091120678,
+        "relative": -7e-06,
         "closed": true
       },
       "N": {
@@ -142,9 +144,9 @@
       },
       "O": {
         "in": 82790.00053,
-        "out": 82789.94468,
-        "residual": 0.055846607,
-        "relative": 1e-06,
+        "out": 82789.85881,
+        "residual": 0.141725859,
+        "relative": 2e-06,
         "closed": true
       }
     },
@@ -161,17 +163,17 @@
         "atmospheric": 0.0
       },
       "outputs": {
-        "products": 35743.41511,
-        "outputs": 331.0618165,
+        "products": 35744.14225,
+        "outputs": 331.0590211,
         "emissions": 750.7797267
       },
       "declared_outputs": {
         "fossil": 750.7797267
       },
       "in": 36824.97407,
-      "out": 36825.25665,
-      "residual": -0.282577779,
-      "relative": -8e-06,
+      "out": 36825.981,
+      "residual": -1.006925433,
+      "relative": -2.7e-05,
       "closed": true,
       "mismatched": [],
       "problems": []
@@ -179,16 +181,21 @@
     "energy": {
       "unit": "kWh",
       "inputs": {
-        "electricity": 1091.28439,
-        "steam": 41088.193,
-        "heat rejected": 116408.66
+        "electricity": 1091.28377,
+        "steam": 41123.635,
+        "heat rejected": 116445.701
       },
       "outputs": {},
       "closure": 0.0,
-      "unclassified": [],
+      "unclassified": [
+        "consumable:small-machines-power",
+        "consumable:vacuum-systems-power"
+      ],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "consumable:small-machines-power": "energy: in the energy closure",
+      "consumable:vacuum-systems-power": "energy: in the energy closure",
       "emission:CO": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
       "emission:NOX": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
       "emission:SO2": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
@@ -198,16 +205,6 @@
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
-      "cutoff:small-machines-power": {
-        "direction": "input",
-        "amount": 500.0,
-        "unit": "kWh"
-      },
-      "cutoff:vacuum-systems-power": {
-        "direction": "input",
-        "amount": 500.0,
-        "unit": "kWh"
-      },
       "emission-excluded:fugitive-leaks": {
         "direction": "output",
         "amount": null,

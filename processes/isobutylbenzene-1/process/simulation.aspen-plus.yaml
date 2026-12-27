@@ -1,0 +1,247 @@
+# The Aspen Plus cross-check of isobutylbenzene-1 (ADR 0110): cheme process crosscheck aspen-plus.
+# It solves the design case in Aspen Plus in a copy of the plant and compares each value with
+# the plant's (process/simulation-run.aspen-plus.json and .md). It fills no plant value: those
+# come from dwsim (process/simulation.yaml).
+#
+# The model process/aspen/isobutylbenzene-1.bkp is the input file process/aspen/isobutylbenzene-1.inp, drafted by
+# cheme process aspen-input from the plant's flowsheet and turned into a backup file by Aspen
+# Plus V14's batch engine (aspen isobutylbenzene-1.inp /mmbackup), with the user name removed from its
+# header. It is a drafted model, not reviewed by an engineer: a cross-check, not the plant's
+# simulator (ADR 0110). The section below is the drafted mapping: the feeds are written, every
+# value the design case does not author is read back.
+# not read back (authored in case design): S11.composition
+# not read back (no flow in case design, so no state in Aspen): S11.temperature, S11.pressure
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen-plus
+# The steps dwsim leaves out (process/simulation.yaml): their outlets are this model's
+# boundary feeds, and the cross-check keeps their values (ADR 0112).
+exclude: [M101]
+aspen:
+  release: V14
+  timeout_s: 1800                       # the licence checkout alone took over 10 min on some runs
+  model: isobutylbenzene-1 Aspen Plus V14 PENG-ROB (drafted by cheme process aspen-input, ADR 0109)
+  input: process/aspen/isobutylbenzene-1.bkp
+  files:
+  - process/aspen/isobutylbenzene-1.bkp
+  components:
+    TOL: TOL
+    C3H6: C3H6
+    IBB: IBB
+    NBB: NBB
+    MP1: MP1
+  writes:
+  - path: \Data\Streams\S3\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S3
+      quantity: temperature
+  - path: \Data\Streams\S3\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S3
+      quantity: pressure
+  - path: \Data\Streams\S3\Input\TOTFLOW\MIXED
+    unit: kg/sec
+    require:
+    - path: \Data\Streams\S3\Input\FLOWBASE\MIXED
+      token: MASS
+    from:
+      stream: S3
+      quantity: flow
+  - path: \Data\Streams\S3\Input\FLOW\MIXED\{component}
+    basis: mole_fraction
+    require:
+    - path: \Data\Streams\S3\Input\BASIS\MIXED
+      token: MOLE-FRAC
+    from:
+      stream: S3
+      quantity: composition
+  - path: \Data\Streams\S5\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S5
+      quantity: temperature
+  - path: \Data\Streams\S5\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S5
+      quantity: pressure
+  - path: \Data\Streams\S5\Input\TOTFLOW\MIXED
+    unit: kg/sec
+    require:
+    - path: \Data\Streams\S5\Input\FLOWBASE\MIXED
+      token: MASS
+    from:
+      stream: S5
+      quantity: flow
+  - path: \Data\Streams\S5\Input\FLOW\MIXED\{component}
+    basis: mole_fraction
+    require:
+    - path: \Data\Streams\S5\Input\BASIS\MIXED
+      token: MOLE-FRAC
+    from:
+      stream: S5
+      quantity: composition
+  outputs:
+  - path: \Data\Streams\{stream}\Output\RES_TEMP
+    unit: K
+    to:
+      streams:
+      - S2
+      - S4
+      - S6
+      - S7
+      - S8
+      - S9
+      - S10
+      - S12
+      - S13
+      - S14
+      - S15
+      - S16
+      - S17
+      - S18
+      - S19
+      - S20
+      - S21
+      quantity: temperature
+  - path: \Data\Streams\{stream}\Output\RES_PRES
+    unit: N/sqm
+    to:
+      streams:
+      - S2
+      - S4
+      - S6
+      - S7
+      - S8
+      - S9
+      - S10
+      - S12
+      - S13
+      - S14
+      - S15
+      - S16
+      - S17
+      - S18
+      - S19
+      - S20
+      - S21
+      quantity: pressure
+  - path: \Data\Streams\{stream}\Output\RES_MASSFLOW
+    unit: kg/sec
+    to:
+      streams:
+      - S2
+      - S4
+      - S6
+      - S7
+      - S8
+      - S9
+      - S10
+      - S11
+      - S12
+      - S13
+      - S14
+      - S15
+      - S16
+      - S17
+      - S18
+      - S19
+      - S20
+      - S21
+      quantity: flow
+  - path: \Data\Streams\{stream}\Output\MOLEFRAC\MIXED\{component}
+    basis: mole_fraction
+    to:
+      streams:
+      - S2
+      - S4
+      - S6
+      - S7
+      - S8
+      - S9
+      - S10
+      - S12
+      - S13
+      - S14
+      - S15
+      - S16
+      - S17
+      - S18
+      - S19
+      - S20
+      - S21
+      quantity: composition
+  - path: \Data\Blocks\P101\Output\BRAKE_POWER
+    unit: Watt
+    to:
+      stream: Q1
+      quantity: duty
+  - path: \Data\Blocks\P102\Output\BRAKE_POWER
+    unit: Watt
+    to:
+      stream: Q2
+      quantity: duty
+  - path: \Data\Blocks\E102\Output\QCALC
+    unit: Watt
+    to:
+      stream: Q4
+      quantity: duty
+  - path: \Data\Blocks\R101\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q5
+      quantity: duty
+  - path: \Data\Blocks\E103\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q6
+      quantity: duty
+  - path: \Data\Blocks\C201\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q7
+      quantity: duty
+  - path: \Data\Blocks\C201\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q8
+      quantity: duty
+  - path: \Data\Blocks\C202\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q9
+      quantity: duty
+  - path: \Data\Blocks\C202\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q10
+      quantity: duty
+  - path: \Data\Blocks\P103\Output\BRAKE_POWER
+    unit: Watt
+    to:
+      stream: Q3
+      quantity: duty
+  - path: \Data\Blocks\C203\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q11
+      quantity: duty
+  - path: \Data\Blocks\C203\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q12
+      quantity: duty
+  - path: \Data\Blocks\E104\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q13
+      quantity: duty
+  acyclic: true

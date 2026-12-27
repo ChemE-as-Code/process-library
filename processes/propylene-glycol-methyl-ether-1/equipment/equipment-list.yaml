@@ -1,0 +1,57 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# The main items of the PFD, as the flowsheet links them; concept stage, no P&ID yet. Values from
+# process/flowsheet.yaml and scripts/balance.py (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Reactor feed pump: propylene oxide, fresh and recycle methanol and the catalyst solution to R-101'
+    note: '39.0 t/h from 300 to 3200 kPa(a) at 326 K (P1 with the other pumps, 74 kW, efficiency 0.65, ASSUMED, D-007). Ratio controllers hold 6.1 mol methanol per mol propylene oxide and the catalyst dose (D-003).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Multitubular reactor, the cold feed in the shell cools the tubes; propylene oxide and methanol over dissolved sodium methoxide'
+    note: 'Feed 326 K and 3.2 MPa(a), outlet 450 K and 3.0 MPa(a) (adiabatic overall, 4.01 MW of reaction heat on the 298.15 K basis, scripts/balance.py); outlet bubble pressure 2.16 MPa(a). Complete conversion of the propylene oxide (D-004); residence time not sized (no open kinetics read). FVO 3206 keeps its reactor below 170 degC; this outlet is 7 K above that (D-003, I-02).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Methanol column (near atmospheric): methanol overhead to the recycle and purge, crude glycol ethers at the bottom'
+    note: 'Top 101.3 kPa(a) and 338 K, bottom 131.3 kPa(a) and 404 K (FVO 3206 T7 pressures); reflux 0.22 (FVO 3206 T7); condenser 9.55 MW (Q2), LP steam reboiler 6.37 MW (Q1) (D-005).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'PGME column (vacuum): PGME overhead, the heavier ethers and the catalyst at the bottom'
+    note: 'Top 50 kPa(a) and 372 K, bottom 70 kPa(a) and 443 K (vacuum ASSUMED); reflux 4.93 (FVO 3206 T12); condenser 9.18 MW (Q4), MP steam reboiler 9.01 MW (Q3) (D-006).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: PGME product cooler (cooling water)
+    note: '11.25 t/h from 372 to 313 K, 377 kW (Q5).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'Isomer-cut column (vacuum): 2-methoxy-1-propanol with PGME overhead to incineration'
+    note: 'Top 20 kPa(a) and 353 K, bottom 30 kPa(a) and 449 K (vacuum ASSUMED); reflux 2.28 (ASSUMED, by analogy with FVO 3206 T21); condenser 94 kW (Q7), MP steam reboiler 91 kW (Q6) (D-006).'
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: Isomer-cut cooler (cooling water)
+    note: '205 kg/h from 353 to 313 K, 4.5 kW (Q8).'
+  - id: eq_c303
+    TagName: C-303
+    type: Column
+    EquipmentDescription: 'DPGME column (vacuum): DPGME overhead, TPGME with the catalyst at the bottom to incineration'
+    note: 'Top 5 kPa(a) and 404 K, bottom 10 kPa(a) and 454 K (vacuum ASSUMED); reflux 0.16 (FVO 3206 T28); condenser 219 kW (Q10), MP steam reboiler 180 kW (Q9) (D-006).'
+  - id: eq_e303
+    TagName: E-303
+    type: HeatExchanger
+    EquipmentDescription: DPGME product cooler (cooling water)
+    note: '1413 kg/h from 404 to 313 K, 75 kW (Q11).'
+  - id: eq_e304
+    TagName: E-304
+    type: HeatExchanger
+    EquipmentDescription: Residue cooler (cooling water)
+    note: '574 kg/h from 454 to 313 K, 45 kW (Q12).'

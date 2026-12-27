@@ -1,0 +1,93 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:dd483aaf9ce03d5f72b0d91bcdb4d4d0dff0ace23df5695f9489d3a7643400d3
+# cheme-derived-from: process/flowsheet.yaml sha256:612105572314972834340bc71f205fc380900fefc2ec0806d06646d3f572f789
+# cheme-derived-from: process/materials.yaml sha256:b671b171c0cf097d5f7558da53128e1ce3b472cee08c5d66496216a9ea15b9e5
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of cyclohexanone-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-012 in DESIGN.md. It is a CROSS-CHECK of the balance already
+# in process/flowsheet.yaml and scripts/balance.py (core ADR 0113): it fills no plant value
+# (every stream already carries a value, and simulate never overwrites a given, assumed or
+# propagate-calculated one), it lists the differences. Route modelled: gas-phase hydrogenation
+# of phenol to cyclohexanone with cyclohexanol dehydrogenation (D-001), not the cyclohexane
+# oxidation route (O-7).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 5, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) for a polar mixture at 5 bar(a) without known interaction parameters and with a liquid-liquid split recommends UNIFAC for liquid-liquid systems (UNIFAC-LL), which this route does not run (methods.yml: no executable substitute, and the route''s NRTL/UNIQUAC need DWSIM''s own binary parameters). With the parameters assumed available, the tree recommends NRTL or UNIQUAC with an ideal-gas vapour, which the route runs; that was tried first and refused, because the heavy by-product CHCH (2-cyclohexylcyclohexanone, 0.1 % of the phenol) is not in DWSIM''s database and a user-defined compound is registered only for the cubic equations of state (Peng-Robinson, PR78, SRK), never for NRTL or UNIQUAC. CHCH is not deleted or replaced by a look-alike: the model uses Peng-Robinson with CHCH registered from its constants (process/materials.yaml, ASSUMED estimates). Known weak spots of the substitute, all of which show up in the differences of D-012: (1) kij of every pair is DWSIM''s default, the hydrogen-bonded pairs (phenol with cyclohexanone, which forms a maximum-boiling azeotrope the design ASSUMES, D-006) are not represented with a trustworthy parameter; (2) DWSIM''s flash is VLE only, so the water / organic liquid-liquid split of the lights column''s decanter cannot be predicted (C-201 is excluded); (3) the shortcut columns'' effective volatilities are far below the vapour-pressure ratios of the same compounds: cyclohexanone to cyclohexanol 1.12 against 1.74 to 1.94 at 370 to 390 K from Peng-Robinson vapour pressures (thermo''s own measured correlations give 1.54 to 1.86), and phenol to the high boilers 1.6 against 7.6 to 8.0; this is a tool result the package''s own constants do not explain, not a property-data difference (D-013). Accepted for a concept-level cross-check as mtbe-1 and cumene-1 do; to be confirmed by the reviewer.'
+
+cases:
+  - id: design
+    description: 'Design case: 11.22 t/h cyclohexanone (89.8 kt/a at 8000 h/a), the feed of caprolactam-1 (D-002)'
+    default: true
+
+exclude: [C201, C202, V101, R101]
+
+specs:
+  # ---- HYD (D-005): S10 (350 kPa(a), 443.15 K, propagate) cooled to drum D101's 313.15 K
+  E102:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-005: cooling water 298 K plus approach'}
+    pressure_drop: {value: 20, unit: kPa, source: 'flowsheet S10 350 to S11 330 kPa(a), D-005'}
+  D101:
+    unit: flash
+  X101:
+    split:
+      purge: {value: 0.0058152, unit: "1", source: 'flowsheet S14/S12 = 11.888/2044.23 kg/h, the result of the nitrogen design specification SP-N2 (D-005)'}
+  K101:
+    efficiency: {value: 0.75, unit: "1", source: 'D-009: isentropic efficiency of K-101 (scripts/balance.py ETA_COMPRESSOR)'}
+    drive_efficiency: {value: 0.95, unit: "1", source: 'D-009: motor and gear (scripts/balance.py ETA_DRIVE)'}
+  # ---- DIS (D-006): the two columns that can be simulated, as Fenske-Underwood-Gilliland
+  # shortcut columns. The key specs are the mole fractions the design's own product streams
+  # carry (propagate's S21, S22, S23); the reflux ratio is the design's where it is feasible.
+  C203:
+    # light_key_in_bottoms (not carried): propagate's S22: x(CHOL) in the bottoms (the 95 % cyclohexanol recovery of D-006)
+    # heavy_key_in_distillate (not carried): propagate's S21: x(PHEN) in the distillate (the 2 % phenol overhead of D-006)
+    reflux_ratio: {value: 3.0, unit: "1"}  # the design's reflux (D-009, scripts/balance.py REFLUX['C203'])
+    condenser: total
+    condenser_pressure: {value: 10, unit: "kPa{a}", source: 'D-006: 10 kPa(a) top'}
+    reboiler_pressure: {value: 20, unit: "kPa{a}", source: 'D-006: bottoms at 20 kPa(a) (S22)'}
+  C204:
+    # light_key_in_bottoms (not carried): propagate's S23: x(PHEN) in the residue (the 2 % phenol loss of D-006)
+    # NUMERICAL FLOOR, disclosed (D-012): the design's CHCH in the distillate S03 is exactly 0
+    # and a key spec must be above 0; 1e-6 is used. DWSIM's minimum reflux for 1e-6, 1e-4 and
+    # 1e-3 is 1.669, 1.659 and 1.567 (1.362 at 3e-3, 1.158 at 5e-3); 1e-2 does not solve. A
+    # minimum reflux that falls steadily with an arbitrary trace spec on a 0.1 % by-product is
+    # itself a sign of an artefact. On a binary phenol/CHCH feed (a scratch run, not committed)
+    # DWSIM still reports 3.25 where Underwood on the package's own vapour pressures (alpha 7.6
+    # to 8.0 at kij 0) gives 0.13: the difference is in DWSIM's shortcut column, not in the data
+    # (DESIGN.md D-013).
+    # NOT THE DESIGN'S REFLUX. The design's reflux ratio 1 (D-009, scripts/balance.py
+    # REFLUX['C204']) is BELOW the minimum DWSIM reports, 1.669, and the column does not solve
+    # at 1 ("Defined Reflux Ratio (1) lower than calculated minimum (1.669)"). To let the rest of
+    # the flowsheet run, the model uses 2.17 = 1.3 x 1.669, a feasible reflux chosen here
+    # (ASSUMED); C-204's duties in this run are therefore NOT a test of the design's duties.
+    reflux_ratio: {value: 2.17, unit: "1"}
+    condenser: total
+    condenser_pressure: {value: 10, unit: "kPa{a}", source: 'D-006: 10 kPa(a) top'}
+    reboiler_pressure: {value: 15, unit: "kPa{a}", source: 'D-006: bottoms at 15 kPa(a) (S23)'}
+  # ---- DHY (D-007)
+  E301:
+    outlet_temperature: {value: 513.15, unit: K, source: 'D-007: 240 C reactor inlet (S24)'}
+  E302:
+    outlet_temperature: {value: 313.15, unit: K, source: D-007}
+  D301:
+    unit: flash
+  K301:
+    efficiency: {value: 0.75, unit: "1", source: 'D-009: isentropic efficiency of K-301'}
+    drive_efficiency: {value: 0.95, unit: "1", source: 'D-009: motor and gear'}

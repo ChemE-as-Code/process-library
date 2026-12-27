@@ -1,0 +1,1186 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+#
+# The concept's twelve steps (process/flowsheet.yaml) split into their parts, with the seed train
+# and the sterilisation the recipe adds, the storage the design basis implies, and the pumps,
+# receivers and vacuum sets that go with them. Decisions D-020 to D-031 of DESIGN.md.
+#
+# EVERY size, design pressure, design temperature and material here is ASSUMED unless its note
+# names a source. They are screening sizes for the 3D layout and the material take-off, not
+# datasheet values: `cheme datasheets fill` sizes the exchangers, pumps and columns properly from
+# the flowsheet, and until that is done these numbers carry only the basis in their note.
+#
+# Conventions:
+# - dimensions are the overall envelope (a vertical vessel: bottom of skirt or legs to top of
+#   head), which is what the 3D model needs;
+# - an atmospheric tank carries UpperLimitDesignPressure 0.05 bar(g) (vented); "FV" in a note
+#   means the item is also designed for full vacuum;
+# - product-contact and broth-contact metal is 316L, because the broth is chloride-bearing and at
+#   pH 2.5 after acidification, and the product is an API (D-021). Non-contact storage is 304.
+#   Air upstream of the sterile filters is carbon steel; downstream of them it is 316L.
+# - tags: area 100 medium, 200 air and fermentation, 300 filtration, 400 acidification,
+#   500 extraction, 600 crystallisation and drying, 700 solvent recovery (D-020).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+
+  # ======== Area 100: medium preparation and continuous sterilisation (P-01) ========
+  - id: eq_t101a
+    TagName: T-101A
+    type: Tank
+    EquipmentDescription: Glucose syrup 50 wt% storage
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS304
+    note: 'Two tanks, 250 m3 each: 7 days of the 2890 kg/h syrup S1 is 486 t, 395 m3 at an ASSUMED 1230 kg/m3. Kept above 320 K by a steam coil, since a 50 wt% syrup crystallises when cold (D-022).'
+    dimensions: {provenance: assumed, outside diameter: {value: 6.5, unit: m}, height: {value: 9.5, unit: m}, dry weight: {value: 14, unit: t}, head type: cone_roof, support type: skirt, orientation: vertical}
+  - id: eq_t101b
+    TagName: T-101B
+    type: Tank
+    EquipmentDescription: Glucose syrup 50 wt% storage
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS304
+    note: 'The second of the pair; see T-101A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 6.5, unit: m}, height: {value: 9.5, unit: m}, dry weight: {value: 14, unit: t}, head type: cone_roof, support type: skirt, orientation: vertical}
+  - id: eq_t102
+    TagName: T-102
+    type: Tank
+    EquipmentDescription: Soybean oil storage (carbon source and antifoam)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS304
+    note: '100 m3: 7 days of the 515 kg/h oil S6 is 86.5 t, 94 m3 at 920 kg/m3 (ASSUMED). Trace heated, since the oil clouds below about 285 K.'
+    dimensions: {provenance: assumed, outside diameter: {value: 4.5, unit: m}, height: {value: 7.5, unit: m}, dry weight: {value: 7, unit: t}, head type: cone_roof, support type: skirt, orientation: vertical}
+  - id: eq_t103
+    TagName: T-103
+    type: Tank
+    EquipmentDescription: Phenylacetic acid solution 50 wt% storage (precursor)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '50 m3: 7 days of the 247 kg/h solution S7 is 41.5 t, 40 m3 at an ASSUMED 1050 kg/m3. Heated and vented to a carbon bed: phenylacetic acid has a strong and persistent odour, which is the usual neighbour complaint against a penicillin plant (D-022).'
+    dimensions: {provenance: assumed, outside diameter: {value: 3.6, unit: m}, height: {value: 6.5, unit: m}, dry weight: {value: 5, unit: t}, head type: cone_roof, support type: skirt, orientation: vertical}
+  - id: eq_t104
+    TagName: T-104
+    type: PressureVessel
+    EquipmentDescription: Anhydrous ammonia storage bullet
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 18, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 55, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '20 m3 horizontal bullet: 7 days of the 50 kg/h ammonia S8 is 8.4 t, 14 m3 at 600 kg/m3, filled to 85 %. Design pressure covers the vapour pressure of ammonia at the design ambient with margin; the minimum design temperature is 253 K, for the auto-refrigeration of a depressurisation. The single largest acute hazard on the plant and a HAZOP node of its own (D-022).'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.4, unit: m}, length: {value: 5.5, unit: m}, dry weight: {value: 9, unit: t}, head type: ellipsoidal_2_1, support type: saddles, orientation: horizontal}
+  - id: eq_v103
+    TagName: V-103
+    type: Tank
+    EquipmentDescription: Ammonium sulfate dissolving tank (agitated)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '8 m3: a day of the 102 kg/h ammonium sulfate S4 is 2.44 t, made up to 6.1 m3 as a 40 wt% solution. Charged from a bag-tip station with dust extraction.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.0, unit: m}, height: {value: 4.2, unit: m}, dry weight: {value: 2.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  # M-101 and M-103 were missing from revision A of this list, which called V-101 and V-103
+  # "agitated" without listing an agitator. Drawing P-01 needed both as tagged items: they are
+  # motor-driven, they are on the motor list for the electrical design, and HAZOP needs them as
+  # a cause (loss of agitation during make-up leaves an unmixed medium).
+  - id: eq_m101
+    TagName: M-101
+    type: Agitator
+    EquipmentDescription: Medium make-up tank agitator
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-101. ASSUMED 0.2 kW/m3 on 120 m3 gives 24 kW; neither the impeller
+      type nor the speed has been chosen.'
+    dimensions: {provenance: assumed, height: {value: 7.0, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+  - id: eq_m103
+    TagName: M-103
+    type: Agitator
+    EquipmentDescription: Ammonium sulfate dissolving tank agitator
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-103. ASSUMED 0.3 kW/m3 on 8 m3 gives 2.4 kW: dissolving a solid needs
+      more than blending.'
+    dimensions: {provenance: assumed, height: {value: 3.6, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
+  - id: eq_v101
+    TagName: V-101
+    type: Tank
+    EquipmentDescription: Medium make-up tank (agitated)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '120 m3: about 4 h of the fill rate the steriliser must hold up. Blends S1 to S4 into the medium S5 before sterilisation; agitator ASSUMED 0.2 kW/m3.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.0, unit: m}, height: {value: 8.0, unit: m}, dry weight: {value: 11, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_e101
+    TagName: E-101
+    type: PlateHeatExchanger
+    EquipmentDescription: Medium steriliser regenerator (medium against sterilised medium)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Recovers an ASSUMED 72 % of the 1020 kW the medium needs between 298 and 413 K, 735 kW, which is what makes the steam duty Q1 only 286 kW. About 55 m2 at an ASSUMED U of 1.2 kW/(m2 K) over a 12 K approach; a plate unit so it can be opened and inspected (D-023).'
+    dimensions: {provenance: assumed, length: {value: 2.6, unit: m}, width: {value: 1.0, unit: m}, height: {value: 2.0, unit: m}, dry weight: {value: 2.0, unit: t}, orientation: vertical}
+  - id: eq_x101
+    TagName: X-101
+    type: ProcessEquipment
+    EquipmentDescription: Steam injector and holding tube (continuous steriliser)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Direct steam injection to 413 K and a holding tube sized for the hold time. The hold time and the Del factor are NOT sized here (limit L-16); the tube length shown is a placeholder for the layout and must be set before the basic-stage sign-off.'
+    dimensions: {provenance: assumed, length: {value: 12.0, unit: m}, outside diameter: {value: 0.2, unit: m}, dry weight: {value: 0.8, unit: t}, orientation: horizontal}
+  - id: eq_e102
+    TagName: E-102
+    type: PlateHeatExchanger
+    EquipmentDescription: Sterile medium cooler (to 298 K on chilled water)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Takes the 285 kW the regenerator E-101 leaves, cooling the sterilised medium from about 330 to 298 K on chilled water. About 25 m2 at an ASSUMED U of 1.0 kW/(m2 K).'
+    dimensions: {provenance: assumed, length: {value: 1.8, unit: m}, width: {value: 0.8, unit: m}, height: {value: 1.6, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+  - id: eq_v102
+    TagName: V-102
+    type: Tank
+    EquipmentDescription: Sterile medium hold tank
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '200 m3, the buffer that lets the steriliser run steadily. Without it the steriliser would have to deliver 25.5 t/h for the 7 h of a fermenter fill and 0.23 t/h for the 230 h of the fed-batch feed, a hundredfold turndown on one train (process/recipe.yaml, limit L-16). Holds one charge of 178.5 t, 173 m3. Sterilisable in place and held under a sterile air or nitrogen blanket, so it is a pressure vessel, not a tank. FV (the cool-down after sterilisation pulls vacuum).'
+    dimensions: {provenance: assumed, outside diameter: {value: 6.0, unit: m}, height: {value: 10.0, unit: m}, dry weight: {value: 24, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_p101a
+    TagName: P-101A
+    type: CentrifugalPump
+    EquipmentDescription: Medium make-up transfer pump
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 10 m3/h to the steriliser.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p101b
+    TagName: P-101B
+    type: CentrifugalPump
+    EquipmentDescription: Medium make-up transfer pump (spare)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-101A.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  # P-103A/B were missing from revision A of this list and were found by drawing P-01: nothing
+  # moved the glucose syrup or the ammonium sulfate solution into the make-up tank. Neither can
+  # go by gravity (both tanks stand on a 0.3 m plinth and V-101 is 8 m tall), and P-101A/B take
+  # suction from V-101, not from storage. One pair on a common suction manifold serves both.
+  - id: eq_p103a
+    TagName: P-103A
+    type: CentrifugalPump
+    EquipmentDescription: Medium raw material transfer pump (syrup and ammonium sulfate solution)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Common suction manifold from T-101A, T-101B and V-103, discharge to V-101; about 15 m3/h on a batch charge. The syrup leg is heat traced, since a 50 wt% syrup crystallises when cold (D-022).'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p103b
+    TagName: P-103B
+    type: CentrifugalPump
+    EquipmentDescription: Medium raw material transfer pump (spare)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-103A.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p102a
+    TagName: P-102A
+    type: CentrifugalPump
+    EquipmentDescription: Sterile medium charge pump (to the fermenters)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 25 m3/h during a fill, aseptic design with a double mechanical seal on clean steam.'
+    dimensions: {provenance: assumed, length: {value: 1.8, unit: m}, width: {value: 0.8, unit: m}, height: {value: 1.0, unit: m}, dry weight: {value: 0.6, unit: t}, orientation: horizontal}
+  - id: eq_p102b
+    TagName: P-102B
+    type: CentrifugalPump
+    EquipmentDescription: Sterile medium charge pump (spare)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-102A.'
+    dimensions: {provenance: assumed, length: {value: 1.8, unit: m}, width: {value: 0.8, unit: m}, height: {value: 1.0, unit: m}, dry weight: {value: 0.6, unit: t}, orientation: horizontal}
+  - id: eq_x102
+    TagName: X-102
+    type: ProcessEquipment
+    EquipmentDescription: Clean-in-place skid (caustic, acid and rinse, with its heater)
+    sheet: P-06
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Serves the fermenters, the seed train and the recovery train. Per production batch it circulates 24.25 m3 of 2 wt% caustic and 24.25 m3 of 1 wt% nitric acid and uses 72.75 m3 of rinse water (process/recipe.yaml), which over 267 batches a year is 143 t of sodium hydroxide and 70 t of nitric acid.'
+    dimensions: {provenance: assumed, length: {value: 6.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 8, unit: t}, orientation: horizontal}
+  - id: eq_t105
+    TagName: T-105
+    type: Tank
+    EquipmentDescription: Cleaning caustic tank (2 wt% sodium hydroxide)
+    sheet: P-06
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 90, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '30 m3, one batch cycle of the fermenter clean plus the seed train. Held at an ASSUMED 353 K.'
+    dimensions: {provenance: assumed, outside diameter: {value: 3.0, unit: m}, height: {value: 5.5, unit: m}, dry weight: {value: 3.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_t106
+    TagName: T-106
+    type: Tank
+    EquipmentDescription: Cleaning acid tank (1 wt% nitric acid)
+    sheet: P-06
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '30 m3; see T-105. Bunded apart from the caustic: mixing the two is an exotherm and a HAZOP node (D-030).'
+    dimensions: {provenance: assumed, outside diameter: {value: 3.0, unit: m}, height: {value: 5.5, unit: m}, dry weight: {value: 3.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+
+  # ======== Area 200: process air (P-02), seed train (P-07), fermenters (P-08),
+  # ========          off-gas, dosing and harvest (P-09)
+  # One area, four sheets: 32 items do not fit on one A3 (D-038), and the nine fermenters with
+  # their headers fill a sheet on their own (D-044).
+  - id: eq_f200
+    TagName: F-200
+    type: Filter
+    EquipmentDescription: Air intake filter (compressor suction)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 0.1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Coarse and fine stages ahead of the compressors, 66 480 normal m3/h. Sited away from the fermenter vents and the solvent area, which is a layout constraint, not a filter one (D-029).'
+    dimensions: {provenance: assumed, length: {value: 3.5, unit: m}, width: {value: 2.5, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, orientation: vertical}
+  - id: eq_k201a
+    TagName: K-201A
+    type: CentrifugalCompressor
+    EquipmentDescription: Process air compressor (oil-free, 50 %)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 220, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Three at 50 %, two running and one spare. The duty Q14, 4046 kW across the train, is the energy balance of K201 at the ASSUMED 0.75 isentropic efficiency: about 2023 kW on the shaft of each running machine. Oil-free, because the air goes straight into the culture. Modelled as one adiabatic stage, which overstates the power an intercooled machine would need by roughly 8 % (limit L-19).'
+    dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
+  - id: eq_k201b
+    TagName: K-201B
+    type: CentrifugalCompressor
+    EquipmentDescription: Process air compressor (oil-free, 50 %)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 220, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'The second of three; see K-201A.'
+    dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
+  - id: eq_k201c
+    TagName: K-201C
+    type: CentrifugalCompressor
+    EquipmentDescription: Process air compressor (oil-free, 50 %, spare)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 220, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'The spare of three; see K-201A. A fermentation cannot be restarted, so losing the air for more than a few minutes loses every batch in progress: this spare is the reason the plant carries three machines rather than two.'
+    dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: Air aftercooler (cooling water)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 220, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Cools 85 270 kg/h of air from the compressors calculated 465 K to 303 K: the duty Q15, 3950 kW. About 1300 m2 at an ASSUMED U of 0.06 kW/(m2 K) for gas to water and a 60 K mean difference, so a large unit; a finned or plate-fin design would be smaller and is the thing to look at next (D-023).'
+    dimensions: {provenance: assumed, length: {value: 8.0, unit: m}, outside diameter: {value: 2.2, unit: m}, dry weight: {value: 22, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_v202
+    TagName: V-202
+    type: PressureVessel
+    EquipmentDescription: Air receiver and condensate separator
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 80, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Knocks out the water the aftercooler condenses before the sterile filters, which must stay dry to hold their rating. Drains on a steam trap.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.0, unit: m}, height: {value: 5.0, unit: m}, dry weight: {value: 5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_f202a
+    TagName: F-202A
+    type: Filter
+    EquipmentDescription: Sterile air filter, 0.2 micrometre (100 %)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Two at 100 %, so one can be changed and steamed while the other runs: the air may not stop (see K-201C). Hydrophobic membrane cartridges, sterilisable in place and integrity tested between batches (D-026).'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.2, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_f202b
+    TagName: F-202B
+    type: Filter
+    EquipmentDescription: Sterile air filter, 0.2 micrometre (100 %)
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see F-202A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.2, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, support type: legs, orientation: vertical}
+  # The sixteen agitators M-201A to M-203 were missing from revision A of this list, in the same
+  # way M-101 and M-103 were (see above): every fermenter and the harvest tank is called agitated
+  # and none had an agitator. They are motor-driven, they are the plant's largest motor load
+  # (9 x 485 kW is about half of it), and HAZOP needs loss of agitation as a cause -- in a
+  # fermenter it means oxygen starvation and a lost batch within the hour. Power is ASSUMED at
+  # 2 kW/m3 gassed on the broth volume for the fermenters (the figure in R-201A's note) and
+  # 0.2 kW/m3 for the harvest tank, which only keeps mycelium in suspension.
+  - id: eq_m211a
+    TagName: M-211A
+    type: Agitator
+    EquipmentDescription: First seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-211A. ASSUMED 2 kW/m3 gassed on 0.2 m3 of culture gives 0.4 kW;
+      neither the impeller type nor the speed has been chosen (limit L-16).'
+    dimensions: {provenance: assumed, height: {value: 2.0, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: vertical}
+  - id: eq_m211b
+    TagName: M-211B
+    type: Agitator
+    EquipmentDescription: First seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-211A.'
+    dimensions: {provenance: assumed, height: {value: 2.0, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: vertical}
+  - id: eq_m212a
+    TagName: M-212A
+    type: Agitator
+    EquipmentDescription: Second seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-212A. ASSUMED 2 kW/m3 gassed on 2 m3 of culture gives 4 kW.'
+    dimensions: {provenance: assumed, height: {value: 3.4, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
+  - id: eq_m212b
+    TagName: M-212B
+    type: Agitator
+    EquipmentDescription: Second seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-212A.'
+    dimensions: {provenance: assumed, height: {value: 3.4, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
+  - id: eq_m213a
+    TagName: M-213A
+    type: Agitator
+    EquipmentDescription: Third seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-213A. ASSUMED 2 kW/m3 gassed on 20 m3 of culture gives 40 kW.'
+    dimensions: {provenance: assumed, height: {value: 6.5, unit: m}, dry weight: {value: 1.4, unit: t}, orientation: vertical}
+  - id: eq_m213b
+    TagName: M-213B
+    type: Agitator
+    EquipmentDescription: Third seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-213A.'
+    dimensions: {provenance: assumed, height: {value: 6.5, unit: m}, dry weight: {value: 1.4, unit: t}, orientation: vertical}
+  - id: eq_v211a
+    TagName: V-211A
+    type: PressureVessel
+    EquipmentDescription: First seed fermenter, 0.25 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '0.25 m3 holding 0.2 m3 of culture, 43 h of growth (process/recipe.yaml). Two in parallel, so one is inoculated while the other grows. Jacketed, sterilisable in place, sparged with sterile air. FV, as every vessel that is steamed and then cooled. Everything about the seed train is ASSUMED (limit L-16).'
+    dimensions: {provenance: assumed, outside diameter: {value: 0.8, unit: m}, height: {value: 2.4, unit: m}, dry weight: {value: 0.6, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_v211b
+    TagName: V-211B
+    type: PressureVessel
+    EquipmentDescription: First seed fermenter, 0.25 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see V-211A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 0.8, unit: m}, height: {value: 2.4, unit: m}, dry weight: {value: 0.6, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_v212a
+    TagName: V-212A
+    type: PressureVessel
+    EquipmentDescription: Second seed fermenter, 2.5 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '2.5 m3 holding 2.0 m3 of culture, 36 h of growth; two in parallel. Receives the whole 0.2 m3 of the first stage, a tenth of its working volume. FV.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.4, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 1.8, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_v212b
+    TagName: V-212B
+    type: PressureVessel
+    EquipmentDescription: Second seed fermenter, 2.5 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see V-212A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.4, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 1.8, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_v213a
+    TagName: V-213A
+    type: PressureVessel
+    EquipmentDescription: Third seed fermenter, 25 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '25 m3 holding 17 m3 of culture, 28 h of growth; two in parallel. Its 17 m3 is the 10 % v/v inoculum of a production fermenter, and its transfer is that fermenter inoculation. FV.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.8, unit: m}, height: {value: 7.5, unit: m}, dry weight: {value: 9, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_v213b
+    TagName: V-213B
+    type: PressureVessel
+    EquipmentDescription: Third seed fermenter, 25 m3
+    sheet: P-07
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see V-213A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.8, unit: m}, height: {value: 7.5, unit: m}, dry weight: {value: 9, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_m201a
+    TagName: M-201A
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on R-201A. 2 kW/m3 gassed on 242.5 m3 of broth gives 485 kW at the shaft,
+      the figure R-201A''s cooling duty is calculated from. Nine of these are about half the
+      plant''s motor load. The impeller train (ASSUMED three Rushton or hydrofoil stages on a
+      14 m shaft), the speed and the seal are not chosen; a mycelial broth is shear sensitive
+      (D-025), so the choice is a real one and belongs to the detail stage.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201b
+    TagName: M-201B
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201c
+    TagName: M-201C
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The third of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201d
+    TagName: M-201D
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The fourth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201e
+    TagName: M-201E
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The fifth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201f
+    TagName: M-201F
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The sixth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201g
+    TagName: M-201G
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The seventh of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201h
+    TagName: M-201H
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The eighth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201j
+    TagName: M-201J
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The ninth of nine; see M-201A. The letter I is skipped, as the tagging convention asks.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_r201a
+    TagName: R-201A
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Nine in parallel on a 271.8 h cycle, one harvested every 30.2 h (process/recipe.yaml). 242.5 m3 of broth at harvest in about 337 m3 at an ASSUMED fill fraction of 0.72, so 5.56 m across and 13.9 m on the straight side at a height over diameter of 2.5. Agitated at 2 kW/m3 gassed (485 kW at the shaft), sparged at 0.6 vvm, cooled by jacket and helical coils to a total UA of 420 kW/K against a peak duty of 1846 kW. Design pressure covers sterilisation in place at 394 K; FV covers the cool-down. The whole geometry is ASSUMED: the industrial records are of a 100 m3 vessel (limit L-8).'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201b
+    TagName: R-201B
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201c
+    TagName: R-201C
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The third of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201d
+    TagName: R-201D
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The fourth of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201e
+    TagName: R-201E
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The fifth of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201f
+    TagName: R-201F
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The sixth of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201g
+    TagName: R-201G
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The seventh of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201h
+    TagName: R-201H
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The eighth of nine; see R-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_r201j
+    TagName: R-201J
+    type: PressureVessel
+    EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
+    sheet: P-08
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The ninth of nine; see R-201A. The letter I is skipped, as the tagging convention asks.'
+    dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_f201a
+    TagName: F-201A
+    type: Filter
+    EquipmentDescription: Fermenter exhaust sterile filter, 0.2 micrometre
+    sheet: P-09
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Two at 100 % on the off-gas header, 85 293 kg/h. Keeps the organism inside: a penicillin plant must not vent viable spores, and the filter is as much a containment as a sterility measure. Jacketed to stay above the dew point, since a wetted hydrophobic filter blocks and can over-pressure the vessels (D-026, a HAZOP node).'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 2.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_f201b
+    TagName: F-201B
+    type: Filter
+    EquipmentDescription: Fermenter exhaust sterile filter, 0.2 micrometre
+    sheet: P-09
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see F-201A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 2.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_m203
+    TagName: M-203
+    type: Agitator
+    EquipmentDescription: Harvest broth tank agitator
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-203. ASSUMED 0.2 kW/m3 on 300 m3 gives 60 kW: this one only keeps the
+      mycelium in suspension, and must do it gently -- broken hyphae blind the drum filters
+      downstream (D-025).'
+    dimensions: {provenance: assumed, height: {value: 11.0, unit: m}, dry weight: {value: 4, unit: t}, orientation: vertical}
+  - id: eq_v203
+    TagName: V-203
+    type: Tank
+    EquipmentDescription: Harvest broth tank
+    sheet: P-09
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '300 m3, agitated: takes one harvest of 254.6 t in 10 h and lets it down to the filters at the steady 8430 kg/h the rest of the plant runs at. This tank is where the plant stops being batch and starts being continuous.'
+    dimensions: {provenance: assumed, outside diameter: {value: 6.5, unit: m}, height: {value: 12.0, unit: m}, dry weight: {value: 28, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_p201a
+    TagName: P-201A
+    type: CentrifugalPump
+    EquipmentDescription: Fermenter harvest pump
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 25 m3/h of a viscous mycelial broth; low shear, since broken hyphae blind the drum filters downstream (D-025).'
+    dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 0.9, unit: m}, height: {value: 1.1, unit: m}, dry weight: {value: 0.9, unit: t}, orientation: horizontal}
+  - id: eq_p201b
+    TagName: P-201B
+    type: CentrifugalPump
+    EquipmentDescription: Fermenter harvest pump (spare)
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-201A.'
+    dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 0.9, unit: m}, height: {value: 1.1, unit: m}, dry weight: {value: 0.9, unit: t}, orientation: horizontal}
+  - id: eq_p202a
+    TagName: P-202A
+    type: ReciprocatingPump
+    EquipmentDescription: Soybean oil feed pump (fed-batch dosing)
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Doses the oil S6 against the fermenter head space on the fed-batch profile; sterile-barrier design.'
+    dimensions: {provenance: assumed, length: {value: 1.5, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p202b
+    TagName: P-202B
+    type: ReciprocatingPump
+    EquipmentDescription: Soybean oil feed pump (spare)
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-202A.'
+    dimensions: {provenance: assumed, length: {value: 1.5, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p203a
+    TagName: P-203A
+    type: ReciprocatingPump
+    EquipmentDescription: Phenylacetic acid precursor dosing pump
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Doses on the broth residual precursor, which SRC-2 Table 1 holds in a narrow window: too little starves the side chain, too much is toxic to the mould. The loop that does this is the one control loop the titre depends on (D-027).'
+    dimensions: {provenance: assumed, length: {value: 1.5, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p203b
+    TagName: P-203B
+    type: ReciprocatingPump
+    EquipmentDescription: Phenylacetic acid precursor dosing pump (spare)
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-203A.'
+    dimensions: {provenance: assumed, length: {value: 1.5, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+
+  # ======== Area 300 and 400: mycelium filtration and acidification (P-03) ========
+  - id: eq_s301a
+    TagName: S-301A
+    type: Filter
+    EquipmentDescription: Rotary vacuum drum filter with wash (50 %)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Two at 50 %, both running: 8430 kg/h of broth with 1686 kg/h of wash water, giving 1229 kg/h of cake at an ASSUMED 60 wt% moisture. A precoat drum filter is the classical mycelium separation; the cake carries 0.5 % of the penicillin away, which is the largest single loss of the recovery train after the extraction (D-025, limit L-10).'
+    dimensions: {provenance: assumed, length: {value: 5.0, unit: m}, outside diameter: {value: 3.0, unit: m}, height: {value: 4.5, unit: m}, dry weight: {value: 14, unit: t}, orientation: horizontal}
+  - id: eq_s301b
+    TagName: S-301B
+    type: Filter
+    EquipmentDescription: Rotary vacuum drum filter with wash (50 %)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see S-301A.'
+    dimensions: {provenance: assumed, length: {value: 5.0, unit: m}, outside diameter: {value: 3.0, unit: m}, height: {value: 4.5, unit: m}, dry weight: {value: 14, unit: t}, orientation: horizontal}
+  - id: eq_v301
+    TagName: V-301
+    type: PressureVessel
+    EquipmentDescription: Filtrate receiver (vacuum)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '20 m3, about 2 h of the 8887 kg/h filtrate. Sits under the drum filters vacuum, so FV is its normal operating condition, not an upset.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.6, unit: m}, height: {value: 5.5, unit: m}, dry weight: {value: 5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_p301a
+    TagName: P-301A
+    type: RotaryCompressor
+    EquipmentDescription: Drum filter vacuum pump (liquid ring)
+    sheet: P-03
+    MaterialOfConstructionCode: SS316L
+    note: 'One per filter. Part of the 180 kW the filtration draws (Q11).'
+    dimensions: {provenance: assumed, length: {value: 2.5, unit: m}, width: {value: 1.2, unit: m}, height: {value: 1.6, unit: m}, dry weight: {value: 2.0, unit: t}, orientation: horizontal}
+  - id: eq_p301b
+    TagName: P-301B
+    type: RotaryCompressor
+    EquipmentDescription: Drum filter vacuum pump (liquid ring)
+    sheet: P-03
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see P-301A.'
+    dimensions: {provenance: assumed, length: {value: 2.5, unit: m}, width: {value: 1.2, unit: m}, height: {value: 1.6, unit: m}, dry weight: {value: 2.0, unit: t}, orientation: horizontal}
+  - id: eq_p302a
+    TagName: P-302A
+    type: CentrifugalPump
+    EquipmentDescription: Filtrate pump
+    sheet: P-03
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 9 m3/h from a vessel under vacuum, so the suction head governs its elevation.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p302b
+    TagName: P-302B
+    type: CentrifugalPump
+    EquipmentDescription: Filtrate pump (spare)
+    sheet: P-03
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-302A.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_c301
+    TagName: C-301
+    type: Conveyor
+    EquipmentDescription: Mycelium cake conveyor to the skip
+    sheet: P-03
+    MaterialOfConstructionCode: SS304
+    note: '1229 kg/h of wet cake. The cake carries live mould and must be inactivated before it leaves the site; that treatment is outside the battery limit and is not designed here (limit L-10).'
+    dimensions: {provenance: assumed, length: {value: 12.0, unit: m}, width: {value: 1.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 3, unit: t}, orientation: horizontal}
+  - id: eq_t301
+    TagName: T-301
+    type: Tank
+    EquipmentDescription: Sulfuric acid 93 wt% storage
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '10 m3, about 7 days of the 42 kg/h acid S15. Carbon steel is right for 93 wt% acid and wrong for dilute, so the fill line, the bund and the dilution point all need care (D-030, a HAZOP node).'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.2, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 2, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_p303a
+    TagName: P-303A
+    type: ReciprocatingPump
+    EquipmentDescription: Sulfuric acid dosing pump
+    sheet: P-03
+    MaterialOfConstructionCode: CS
+    note: 'One running, one spare. Doses on the pH of the acidified filtrate, which must reach 2.5 for the free acid to partition into the solvent.'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p303b
+    TagName: P-303B
+    type: ReciprocatingPump
+    EquipmentDescription: Sulfuric acid dosing pump (spare)
+    sheet: P-03
+    MaterialOfConstructionCode: CS
+    note: 'The spare of the pair; see P-303A.'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_m401
+    TagName: M-401
+    type: StaticMixer
+    EquipmentDescription: Acidification static mixer (to pH 2.5)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'In-line, with the pH element downstream. The acidified filtrate must reach the chiller and the contactors fast: benzylpenicillin hydrolyses in acid, and the residence time between this mixer and the extract is the design variable that governs the loss (D-024, limit L-10).'
+    dimensions: {provenance: assumed, length: {value: 1.5, unit: m}, outside diameter: {value: 0.15, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: horizontal}
+  - id: eq_e401
+    TagName: E-401
+    type: PlateHeatExchanger
+    EquipmentDescription: Acidified filtrate chiller (to 277 K)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The duty Q3, 210 kW: 8929 kg/h from 298 to 277 K on chilled water. About 30 m2 at an ASSUMED U of 1.0 kW/(m2 K); minimum design temperature 263 K, for the chilled water. The cold is what slows the hydrolysis; it is a yield measure, not a comfort one.'
+    dimensions: {provenance: assumed, length: {value: 1.8, unit: m}, width: {value: 0.8, unit: m}, height: {value: 1.8, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+
+  # ======== Area 500: extraction and vacuum evaporation (P-04) ========
+  - id: eq_x501a
+    TagName: X-501A
+    type: MechanicalSeparator
+    EquipmentDescription: Centrifugal contactor, extraction into n-butyl acetate (stage 1)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Two in series, countercurrent: 8929 kg/h of acidified filtrate against about 1103 kg/h of recovered solvent and 40 kg/h of make-up. A centrifugal contactor rather than a column because the contact time is seconds: the free acid is only stable at pH 2.5 for minutes (D-024). Minimum design temperature 263 K, since the feed arrives at 277 K. No distribution coefficient is calculated, since no benchmarked package covers this partition (limit L-1); the recovery is ASSUMED.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 2.8, unit: m}, dry weight: {value: 4.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_x501b
+    TagName: X-501B
+    type: MechanicalSeparator
+    EquipmentDescription: Centrifugal contactor, extraction into n-butyl acetate (stage 2)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The second stage; see X-501A.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 2.8, unit: m}, dry weight: {value: 4.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_t501
+    TagName: T-501
+    type: Tank
+    EquipmentDescription: n-Butyl acetate storage (solvent make-up)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '30 m3, about 30 days of the 40 kg/h make-up S18. Butyl acetate flashes at about 300 K, so this tank, its bund and its vent set the hazardous area of the solvent yard (layout/zones.yaml, D-029).'
+    dimensions: {provenance: assumed, outside diameter: {value: 3.0, unit: m}, height: {value: 5.5, unit: m}, dry weight: {value: 3.5, unit: t}, head type: cone_roof, support type: legs, orientation: vertical}
+  - id: eq_p501a
+    TagName: P-501A
+    type: CentrifugalPump
+    EquipmentDescription: Extraction feed pump
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 9 m3/h of chilled acidified filtrate.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p501b
+    TagName: P-501B
+    type: CentrifugalPump
+    EquipmentDescription: Extraction feed pump (spare)
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-501A.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p502a
+    TagName: P-502A
+    type: CentrifugalPump
+    EquipmentDescription: Solvent circulation pump
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 1.3 m3/h of recovered butyl acetate from the column back to the contactors; in a flammable area, so canned or magnetic drive.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p502b
+    TagName: P-502B
+    type: CentrifugalPump
+    EquipmentDescription: Solvent circulation pump (spare)
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-502A.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_e601
+    TagName: E-601
+    type: TubularHeatExchanger
+    EquipmentDescription: Vacuum evaporator (falling film, extract concentration)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The duty Q4, 180 kW at 20 kPa(a) and 320 K: takes 234 kg/h of water and solvent off the extract. A falling film under vacuum because the product is heat labile; 320 K is as warm as it may go (D-024). FV, its operating condition.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.2, unit: m}, height: {value: 6.0, unit: m}, dry weight: {value: 4, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_v601
+    TagName: V-601
+    type: PressureVessel
+    EquipmentDescription: Evaporator vapour separator
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Separates the 234 kg/h of vapour from the concentrated extract and carries the demister. FV, its operating condition.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 2.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_e602
+    TagName: E-602
+    type: TubularHeatExchanger
+    EquipmentDescription: Evaporator vacuum condenser
+    sheet: P-04
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Condenses the 234 kg/h of water and solvent vapour on chilled water; the condensate goes to biological treatment with its solvent, which is a load the effluent plant must be told about (D-028).'
+    dimensions: {provenance: assumed, length: {value: 3.0, unit: m}, outside diameter: {value: 0.8, unit: m}, dry weight: {value: 1.5, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_p504a
+    TagName: P-504A
+    type: RotaryCompressor
+    EquipmentDescription: Evaporator vacuum set (liquid ring)
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'Holds the evaporator at 20 kPa(a). Its seal liquid carries solvent and is a small emission point.'
+    dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 1.0, unit: m}, height: {value: 1.4, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: horizontal}
+  - id: eq_p504b
+    TagName: P-504B
+    type: RotaryCompressor
+    EquipmentDescription: Evaporator vacuum set (spare)
+    sheet: P-04
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-504A.'
+    dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 1.0, unit: m}, height: {value: 1.4, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: horizontal}
+
+  # ======== Area 600: crystallisation, drying and packing (P-05) ========
+  - id: eq_t601
+    TagName: T-601
+    type: Tank
+    EquipmentDescription: Potassium acetate solution 40 wt% make-up and storage
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '30 m3, about 7 days of the 183 kg/h solution S21. The potassium donor of the metathesis; SRC-7 adds 0.4 to 3 mol-equivalents and this plant adds about 1.1.'
+    dimensions: {provenance: assumed, outside diameter: {value: 3.0, unit: m}, height: {value: 5.5, unit: m}, dry weight: {value: 3.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_t602
+    TagName: T-602
+    type: Tank
+    EquipmentDescription: Methanol storage (antisolvent make-up)
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '20 m3, about 70 days of the 12 kg/h make-up S24. Methanol is flammable and toxic by every route; this tank, its bund and its vent are a hazardous area and a HAZOP node (D-029, D-030).'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.6, unit: m}, height: {value: 5.0, unit: m}, dry weight: {value: 3, unit: t}, head type: cone_roof, support type: legs, orientation: vertical}
+  - id: eq_r601
+    TagName: R-601
+    type: PressureVessel
+    EquipmentDescription: Crystalliser (potassium salt metathesis, cooled to 291 K)
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '12 m3, about 7 h of the 1676 kg/h slurry. Draft-tube agitated and jacketed on chilled water, the duty Q5 of 117 kW; FV and a minimum design temperature of 263 K. The crystal habit and size distribution are NOT designed here (limit L-15, limit L-17): they decide whether the filter-dryer works at all, and they are the first thing a laboratory campaign has to settle.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.4, unit: m}, height: {value: 6.0, unit: m}, dry weight: {value: 6, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_s601
+    TagName: S-601
+    type: Filter
+    EquipmentDescription: Agitated filter-dryer (filtration, wash and vacuum drying)
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Filters, washes and dries in one vessel, so the product is never exposed: 249 kg/h of dried salt from 1676 kg/h of slurry. Dried at 318 K under vacuum (the duty Q6, 95 kW), below the 313 to 323 K of SRC-8, because the salt is heat labile. Takes the residual butyl acetate to about 2240 ppm and methanol to 960 ppm (process/flowsheet.yaml, S601). FV, its drying condition. The drying time is not sized (limit L-17).'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.2, unit: m}, height: {value: 4.5, unit: m}, dry weight: {value: 8, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  - id: eq_d601
+    TagName: D-601
+    type: ProcessEquipment
+    EquipmentDescription: Filter-dryer vacuum and solvent recovery set
+    sheet: P-05
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The condenser, receiver and vacuum pump that take the solvent off the cake and return it to the recovery train. Part of the 90 kW the crystallisation draws (Q13). FV.'
+    dimensions: {provenance: assumed, length: {value: 3.5, unit: m}, width: {value: 2.0, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 3, unit: t}, orientation: horizontal}
+  - id: eq_v603
+    TagName: V-603
+    type: Silo
+    EquipmentDescription: Product receiver and packing hopper
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '10 m3, about a shift of the 249 kg/h product. Discharges to drum or big-bag packing under local extraction: benzylpenicillin dust is a potent sensitiser and the reason the packing room is segregated and held under negative pressure (D-030, a HAZOP node).'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.2, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 1.5, unit: t}, head type: cone_roof, support type: legs, orientation: vertical}
+  - id: eq_p601a
+    TagName: P-601A
+    type: CentrifugalPump
+    EquipmentDescription: Crystal slurry pump
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 1.7 m3/h of slurry to the filter-dryer; low shear, so the crystals survive.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p601b
+    TagName: P-601B
+    type: CentrifugalPump
+    EquipmentDescription: Crystal slurry pump (spare)
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-601A.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  # The six items below came out of drawing P-05 (D-053). Two are the agitators of R-601 and
+  # S-601, missing from revision A in the same way M-101 and the area 200 agitators were (D-045):
+  # both vessels are called agitated and neither had one. The other four are the transfer pumps
+  # the two tanks on this sheet need: a tank cannot push its contents into a crystalliser, and
+  # T-601's duty is to reach P-04 on the next sheet but one.
+  - id: eq_m601
+    TagName: M-601
+    type: Agitator
+    EquipmentDescription: Crystalliser agitator, draft tube
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'On R-601. A draft-tube agitator, which is what the vessel''s note calls for: it sets
+      the circulation the crystal size distribution depends on, and it is the one lever this
+      plant has on habit besides temperature (limit L-15, limit L-17). ASSUMED 0.5 kW/m3 on
+      12 m3 gives 6 kW at the shaft; the impeller, the speed and the seal are not chosen.'
+    dimensions: {provenance: assumed, height: {value: 7.0, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+  - id: eq_m602
+    TagName: M-602
+    type: Agitator
+    EquipmentDescription: Filter-dryer agitator
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'On S-601. The agitated filter-dryer''s own stirrer: it smooths the cake for the wash
+      and turns it for the drying, and raises and lowers to discharge. ASSUMED 4 kW. It is part
+      of the machine and comes with it, but it is a motor and a HAZOP cause of its own (a stalled
+      stirrer in a drying cake), so it is listed.'
+    dimensions: {provenance: assumed, height: {value: 5.0, unit: m}, dry weight: {value: 1.0, unit: t}, orientation: vertical}
+  - id: eq_p602a
+    TagName: P-602A
+    type: CentrifugalPump
+    EquipmentDescription: Methanol transfer pump
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Takes the make-up from T-602 and the recovered methanol
+      returning from P-10 to the crystalliser and the cake wash, about 0.6 m3/h. In the hazardous
+      area of the methanol tank: canned or magnetic drive, as P-502A/B are (D-029).'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.5, unit: m}, height: {value: 0.7, unit: m}, dry weight: {value: 0.2, unit: t}, orientation: horizontal}
+  - id: eq_p602b
+    TagName: P-602B
+    type: CentrifugalPump
+    EquipmentDescription: Methanol transfer pump (spare)
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-602A.'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.5, unit: m}, height: {value: 0.7, unit: m}, dry weight: {value: 0.2, unit: t}, orientation: horizontal}
+  - id: eq_p603a
+    TagName: P-603A
+    type: ReciprocatingPump
+    EquipmentDescription: Potassium acetate dosing pump
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 0.17 m3/h of 40 wt% solution from T-601 to the extract
+      on P-04. A dosing pump, because the ratio to the penicillin in the extract is what the
+      metathesis is controlled on; the ratio itself is ASSUMED at 1.1 mol-equivalents (T-601).'
+    dimensions: {provenance: assumed, length: {value: 0.9, unit: m}, width: {value: 0.4, unit: m}, height: {value: 0.6, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: horizontal}
+  - id: eq_p603b
+    TagName: P-603B
+    type: ReciprocatingPump
+    EquipmentDescription: Potassium acetate dosing pump (spare)
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-603A.'
+    dimensions: {provenance: assumed, length: {value: 0.9, unit: m}, width: {value: 0.4, unit: m}, height: {value: 0.6, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: horizontal}
+  # ======== Area 700: solvent recovery (P-10, split from P-05 by D-052) ========
+  - id: eq_c701
+    TagName: C-701
+    type: ProcessColumn
+    EquipmentDescription: n-Butyl acetate recovery column
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Second in the flow and first in the tags (D-056): it takes C-702''s bottoms, not the raw mother liquor, and returns about 1103 kg/h of butyl acetate overhead to the contactors at an ASSUMED 98 % recovery. The heavies -- acetic acid, potassium acetate, water and the last penicillin -- leave its bottom as the purge S29. Packed, 20 theoretical stages ASSUMED. No stage count is calculated: butyl acetate, methanol and water form an azeotropic system no benchmarked package of core covers (limit L-1, limit L-11), so the column shown is a placeholder whose duty Q7 is a hand estimate. FV, since it may be run under vacuum to keep the bottoms cool.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.0, unit: m}, height: {value: 22.0, unit: m}, dry weight: {value: 11, unit: t}, lift weight: {value: 11, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_c702
+    TagName: C-702
+    type: ProcessColumn
+    EquipmentDescription: Methanol recovery column
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'First in the flow and second in the tags (D-056): it takes the 1427 kg/h of mother liquor from P-05 and returns about 241 kg/h of methanol overhead to the crystalliser at an ASSUMED 95 % recovery. Methanol boils at 338 K, below everything else in the liquor, so it has to come off before the butyl acetate; its bottoms feed C-701. The same limits as C-701 apply.'
+    dimensions: {provenance: assumed, outside diameter: {value: 0.7, unit: m}, height: {value: 18.0, unit: m}, dry weight: {value: 7, unit: t}, lift weight: {value: 7, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_e701
+    TagName: E-701
+    type: TubularHeatExchanger
+    EquipmentDescription: n-Butyl acetate column reboiler (LP steam)
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Part of the 1250 kW of Q7, the largest steam user on the plant. Thermosiphon.'
+    dimensions: {provenance: assumed, length: {value: 4.0, unit: m}, outside diameter: {value: 0.9, unit: m}, dry weight: {value: 3, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_e702
+    TagName: E-702
+    type: TubularHeatExchanger
+    EquipmentDescription: Methanol column reboiler (LP steam)
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The other part of Q7; thermosiphon.'
+    dimensions: {provenance: assumed, length: {value: 3.0, unit: m}, outside diameter: {value: 0.7, unit: m}, dry weight: {value: 2, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_e703
+    TagName: E-703
+    type: TubularHeatExchanger
+    EquipmentDescription: n-Butyl acetate column condenser (cooling water)
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'Part of the 1250 kW of Q8, taken as equal to the reboiler duty with the columns adiabatic (D-013).'
+    dimensions: {provenance: assumed, length: {value: 4.0, unit: m}, outside diameter: {value: 0.9, unit: m}, dry weight: {value: 3, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_e704
+    TagName: E-704
+    type: TubularHeatExchanger
+    EquipmentDescription: Methanol column condenser (cooling water)
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: 'The other part of Q8.'
+    dimensions: {provenance: assumed, length: {value: 3.0, unit: m}, outside diameter: {value: 0.7, unit: m}, dry weight: {value: 2, unit: t}, support type: saddles, orientation: horizontal}
+  - id: eq_v701
+    TagName: V-701
+    type: PressureVessel
+    EquipmentDescription: n-Butyl acetate column reflux drum
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '5 m3, about 10 minutes of hold-up at the ASSUMED reflux ratio of 2. FV, with its column.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.4, unit: m}, length: {value: 3.5, unit: m}, dry weight: {value: 2, unit: t}, head type: ellipsoidal_2_1, support type: saddles, orientation: horizontal}
+  - id: eq_v702
+    TagName: V-702
+    type: PressureVessel
+    EquipmentDescription: Methanol column reflux drum
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '3 m3; see V-701.'
+    dimensions: {provenance: assumed, outside diameter: {value: 1.2, unit: m}, length: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, head type: ellipsoidal_2_1, support type: saddles, orientation: horizontal}
+  - id: eq_p701a
+    TagName: P-701A
+    type: CentrifugalPump
+    EquipmentDescription: n-Butyl acetate column reflux and bottoms pump
+    sheet: P-10
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. In a flammable area; canned or magnetic drive.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p701b
+    TagName: P-701B
+    type: CentrifugalPump
+    EquipmentDescription: n-Butyl acetate column reflux and bottoms pump (spare)
+    sheet: P-10
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-701A.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p702a
+    TagName: P-702A
+    type: CentrifugalPump
+    EquipmentDescription: Methanol column reflux and bottoms pump
+    sheet: P-10
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. In a flammable area; canned or magnetic drive.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_p702b
+    TagName: P-702B
+    type: CentrifugalPump
+    EquipmentDescription: Methanol column reflux and bottoms pump (spare)
+    sheet: P-10
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-702A.'
+    dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  - id: eq_t701
+    TagName: T-701
+    type: Tank
+    EquipmentDescription: Recovered solvent surge tank
+    sheet: P-10
+    UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS316L
+    note: '15 m3, about 12 h of the 1103 kg/h circulation. Decouples the columns from the contactors so a column upset does not stop the extraction.'
+    dimensions: {provenance: assumed, outside diameter: {value: 2.4, unit: m}, height: {value: 4.5, unit: m}, dry weight: {value: 2.5, unit: t}, head type: cone_roof, support type: legs, orientation: vertical}

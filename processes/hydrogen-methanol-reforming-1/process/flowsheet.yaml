@@ -1,0 +1,651 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: On-site hydrogen by methanol steam reforming and PSA
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  normal_conditions:
+    temperature: 273.15
+    pressure: 101.325
+    basis: ideal_gas
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: On-site hydrogen by methanol steam reforming and PSA
+  default: true
+  capacity: 10 kg/h hydrogen
+  provenance: assumed
+  source: DESIGN.md D-001
+tolerance:
+  abs: 0.001
+  rel: 1.0e-05
+feeds:
+- id: M
+  title: Liquid methanol
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: W
+  title: Demineralised water
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: AIR
+  title: Combustion air
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: POWER
+  title: Electricity
+  category: utility
+  utility: {kind: electricity}
+  ports:
+  - {id: feed, direction: out, kind: energy}
+  - {id: rec, direction: out, kind: energy}
+  - {id: oil, direction: out, kind: energy}
+  - {id: air, direction: out, kind: energy}
+products:
+- id: H2P
+  title: Hydrogen
+  category: product
+  ports:
+  - id: in
+    direction: in
+- id: FLUE
+  title: Stack gas
+  category: emission
+  ports:
+  - id: in
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility: {kind: cooling_water}
+  ports:
+  - {id: ret, direction: in, kind: energy}
+blocks:
+- id: REF
+  title: Vaporisation and reforming
+  class: ReactingChemicals
+  ports:
+  - id: wfeed
+    kind: energy
+    direction: in
+  - id: m
+    direction: in
+  - id: w
+    direction: in
+  - id: rec
+    direction: in
+  - id: gas
+    direction: out
+  - id: q1
+    kind: energy
+    direction: in
+  - id: q2
+    kind: energy
+    direction: in
+- id: PUR
+  title: Cooling and PSA
+  class: Adsorbing
+  ports:
+  - id: wcw
+    kind: energy
+    direction: out
+  - id: wrec
+    kind: energy
+    direction: in
+  - id: gas
+    direction: in
+  - id: rec
+    direction: out
+  - id: prod
+    direction: out
+  - id: tail
+    direction: out
+- id: FIR
+  title: Oil heater
+  class: ReactingChemicals
+  ports:
+  - id: wair
+    kind: energy
+    direction: in
+  - id: woil
+    kind: energy
+    direction: in
+  - id: tail
+    direction: in
+  - id: air
+    direction: in
+  - id: stack
+    direction: out
+  - id: q1
+    kind: energy
+    direction: out
+  - id: q2
+    kind: energy
+    direction: out
+steps:
+- id: E101
+  title: Feed mixing and vaporisation
+  class: ExchangingThermalEnergy
+  block: REF
+  ports:
+  - id: wfeed
+    kind: energy
+    direction: in
+    delegates: wfeed
+  - id: m
+    direction: in
+    delegates: m
+  - id: w
+    direction: in
+    delegates: w
+  - id: rec
+    direction: in
+    delegates: rec
+  - id: vap
+    direction: out
+  - id: q1
+    kind: energy
+    direction: in
+    delegates: q1
+  links:
+  - target: equipment
+    ref: E-101
+- id: R101
+  title: Oil heated reformer
+  class: ReactingChemicals
+  block: REF
+  ports:
+  - id: vap
+    direction: in
+  - id: gas
+    direction: out
+    delegates: gas
+  - id: q2
+    kind: energy
+    direction: in
+    delegates: q2
+  links:
+  - target: equipment
+    ref: R-101
+  reactor: conversion
+  reactions:
+  - MSR
+- id: U201
+  title: Condenser, knockout and condensate return pump
+  class: SeparatingByFlash
+  block: PUR
+  ports:
+  - id: wcw
+    kind: energy
+    direction: out
+    delegates: wcw
+  - id: wrec
+    kind: energy
+    direction: in
+    delegates: wrec
+  - id: gas
+    direction: in
+    delegates: gas
+  - id: rec
+    direction: out
+    delegates: rec
+  - id: dry
+    direction: out
+  links:
+  - target: equipment
+    ref: U-201
+  recovery:
+    outlets:
+      rec:
+        H2O: 1.0
+        H2: 0.0
+        CO2: 0.0
+    provenance: assumed
+    source: DESIGN.md D-002
+- id: U202
+  title: Pressure swing adsorption
+  class: Adsorbing
+  block: PUR
+  ports:
+  - id: dry
+    direction: in
+  - id: prod
+    direction: out
+    delegates: prod
+  - id: tail
+    direction: out
+    delegates: tail
+  links:
+  - target: equipment
+    ref: U-202
+  recovery:
+    outlets:
+      prod:
+        H2: 0.7
+        CO2: 0.0
+    provenance: assumed
+    source: DESIGN.md D-002
+- id: H301
+  title: Tail gas fired thermal oil heater
+  class: ReactingChemicals
+  block: FIR
+  ports:
+  - id: wair
+    kind: energy
+    direction: in
+    delegates: wair
+  - id: woil
+    kind: energy
+    direction: in
+    delegates: woil
+  - id: tail
+    direction: in
+    delegates: tail
+  - id: air
+    direction: in
+    delegates: air
+  - id: stack
+    direction: out
+    delegates: stack
+  - id: q1
+    kind: energy
+    direction: out
+    delegates: q1
+  - id: q2
+    kind: energy
+    direction: out
+    delegates: q2
+  links:
+  - target: equipment
+    ref: H-301
+  reactor: conversion
+  reactions:
+  - COMB_H2
+streams:
+- id: S1
+  title: Methanol
+  from: M.out
+  to: E101.m
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 1200
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 75.6849962207105
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          MEOH: 1.0
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S2
+  title: Makeup
+  from: W.out
+  to: E101.w
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 1200
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 42.55243764172336
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2O: 1.0
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S3
+  title: Mixed vapour
+  from: E101.vap
+  to: R101.vap
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 523
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 1100
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 139.51365268329553
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          MEOH: 0.4
+          H2O: 0.6
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S4
+  title: Reformate
+  from: R101.gas
+  to: U201.gas
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 523
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 1000
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 139.51365268329553
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2: 0.6666666666666666
+          CO2: 0.2222222222222222
+          H2O: 0.1111111111111111
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S5
+  title: Condensate
+  from: U201.rec
+  to: E101.rec
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 1200
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 21.27621882086168
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2O: 1.0
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S6
+  title: Dry gas
+  from: U201.dry
+  to: U202.dry
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 950
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 118.23743386243386
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2: 0.75
+          CO2: 0.25
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S7
+  title: Product
+  from: U202.prod
+  to: H2P.in
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 900
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 10.0
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2: 1.0
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S8
+  title: Tail gas
+  from: U202.tail
+  to: H301.tail
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 108.23743386243385
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          H2: 0.4736842105263158
+          CO2: 0.5263157894736842
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S9
+  title: Air
+  from: AIR.out
+  to: H301.air
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 105
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 175.23469387755102
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          O2: 0.21
+          N2: 0.79
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: S10
+  title: Stack
+  from: H301.stack
+  to: FLUE.in
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 423
+        provenance: assumed
+        source: DESIGN.md D-001
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-001
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-001
+      flow:
+        value: 283.4721277399849
+        provenance: given
+        source: DESIGN.md D-002 material balance
+      composition:
+        basis: mole_fraction
+        values:
+          CO2: 0.24866785079928952
+          H2O: 0.22380106571936056
+          O2: 0.022380106571936058
+          N2: 0.5051509769094139
+        provenance: given
+        source: DESIGN.md D-002 material balance
+- id: Q1
+  title: Feed heating
+  kind: energy
+  from: H301.q1
+  to: E101.q1
+  state:
+    design:
+      duty:
+        value: 78.73519778281683
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q2
+  title: Reforming
+  kind: energy
+  from: H301.q2
+  to: R101.q2
+  state:
+    design:
+      duty:
+        value: 36.08696565045771
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W1
+  title: Feed pumps
+  kind: energy
+  from: POWER.feed
+  to: E101.wfeed
+  state:
+    design:
+      duty:
+        value: 0.0705
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W2
+  title: Recycle pump
+  kind: energy
+  from: POWER.rec
+  to: U201.wrec
+  state:
+    design:
+      duty:
+        value: 0.00246
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W3
+  title: Oil circulation
+  kind: energy
+  from: POWER.oil
+  to: H301.woil
+  state:
+    design:
+      duty:
+        value: 1.196
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W4
+  title: Air blower
+  kind: energy
+  from: POWER.air
+  to: H301.wair
+  state:
+    design:
+      duty:
+        value: 0.276
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q3
+  title: Condenser cooling
+  kind: energy
+  from: U201.wcw
+  to: CW.ret
+  state:
+    design:
+      duty:
+        value: 33.91
+        provenance: assumed
+        source: DESIGN.md D-003

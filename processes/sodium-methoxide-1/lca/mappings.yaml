@@ -1,0 +1,15 @@
+# sodium-methoxide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The two feeds link their Atlas producers explicitly (DESIGN.md D-003, D-010): the caustic soda
+# chlor-alkali-1 (50 wt% solution, per kg of solution as this exchange counts it) and the
+# methanol methanol-1. The LP steam is counted as heat delivered. The power, cooling water and
+# wastewater link the shared entries and site utilities by their registry slugs (process.yaml
+# `chemistry:`).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:CAUS": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-003)"}
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol, the fresh methanol this plant takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the vaporiser and the reboiler, counted as heat delivered (kWh, condensate returned) (D-008)"}

@@ -15,6 +15,7 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 | `plant.yaml` | name, stage, sheets |
 | `pid/` | P&ID sheets (DEXPI 2.0.1 XML) |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
+| `process/simulation.yaml` | DWSIM model of 1 of 9 steps only, the CO compressor K-101 (414 of 8469 kW, 4.9 %); fills no value, never run `--fill` on it; the rest is excluded for reasons in DESIGN.md D-014 |
 | `process/materials.yaml`, `process/flowsheet.yaml` | components, blocks, steps and streams: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists, consistent with the P&IDs |
 | `control/cause-effect.yaml` | interlocks and trips (cause and effect) |
@@ -24,8 +25,21 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 | `reviews/` | review records |
 | `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | generator scripts: the source of generated sheets (`generator:` in `plant.yaml`), provenance for the others |
+| `scripts/` | generator scripts: the source of generated sheets (`generator:` in `plant.yaml`), provenance for the others; `dmf_balance.py` (the short-cut balance), `check_columns.py` and `check_energy.py` (hand checks on open data, DESIGN.md D-013, `cheme run`, need the `props` extra) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
+
+## Caveats
+
+- All flows and duties are concept estimates from a short-cut balance (`scripts/dmf_balance.py`),
+  not a qualified simulation. `process/simulation.yaml` is **not** a simulation of the plant: it
+  holds a DWSIM model of 1 of 9 steps (the CO compressor K-101) and 414 of 8469 kW (4.9 %) of the
+  summed duties, and it fills no value. The reactor, separator, filter, feed drum, pump and both
+  distillation columns are not simulated (no DWSIM compound for sodium methoxide, no solids, one
+  inlet per reactor, one energy stream per column duty; DESIGN.md D-014).
+- The hand checks (D-013) found the reactor cooler duty (2429 kW) to count dimethylamine as a gas
+  although it is fed as a liquid: 1827 kW on the liquid basis (-25 %). Both numbers stand; nothing
+  was refilled. The reflux ratios and the other duties survived within a few percent.
+- The model carries no water; the closed methanol recycle would concentrate any (D-013, open).
 
 ## How this repository works
 
@@ -60,4 +74,6 @@ cheme check                     # engineering-step gates (--write only at sign-o
 cheme runs list                 # the record of each design session in runs/
 cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
+cheme process simulate --check  # DWSIM model of the CO compressor K-101 only (1 of 9 steps); never --fill
+cheme run scripts/check_columns.py   # hand checks on open data (also check_energy.py), DESIGN.md D-013
 ```

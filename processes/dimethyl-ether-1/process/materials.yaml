@@ -1,0 +1,50 @@
+# Components and templates of dimethyl-ether-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point and melting_point in K at
+# 101.325 kPa. Ideal-gas and critical data: `cheme chemistry thermo 67-56-1 115-10-6 7732-18-5
+# --fit 298.15,700` (the `chemicals` 1.5.2 package: ATcT formation enthalpies, CRC entropies, heat
+# capacities fitted to thermo 0.6.1's TRC ideal-gas or HEOS correlations; HEOS critical
+# constants). Normal boiling and melting points: `chemicals` 1.5.2 (Tb, Tm). Package values are
+# single facts with the package and method named (ADR 0037), not open data. The liquid-phase and
+# VLE properties DWSIM uses come from its own compound database and NRTL set (DESIGN.md D-008).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    inchikey: OKKJLVBELUTLKV-UHFFFAOYSA-N
+    molar_mass: 32.042
+    normal_boiling_point: 337.63
+    melting_point: 175.15
+    critical: {Tc: 513.38, Pc: 8215.85, omega: 0.5625, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -200700.0, S_298: 239.9, cp_R: [5.50344, -0.0151027, 7.0746e-05, -8.59838e-08, 3.65802e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: DME
+    name: Dimethyl ether
+    formula: C2H6O
+    cas: 115-10-6
+    inchikey: LCGLNKUTAGEVQW-UHFFFAOYSA-N
+    molar_mass: 46.069
+    normal_boiling_point: 248.31
+    melting_point: 131.65
+    critical: {Tc: 400.378, Pc: 5336.8, omega: 0.196, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -184020.0, S_298: 266.4, cp_R: [4.95853, 0.000138109, 4.94792e-05, -6.52517e-08, 2.78177e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+templates:
+  - {id: methanol, title: Methanol (feed and recycle), components: [MEOH, H2O, DME]}
+  - {id: process, title: Methanol / dimethyl ether / water mixture, components: [MEOH, DME, H2O]}
+# property_method is a placeholder: no property package qualified by core covers dimethyl ether
+# (core's packages: air, syngas, water-methanol liquid density). The stream values are simulated
+# by DWSIM with NRTL (DESIGN.md D-008), an unqualified model, not validated data.
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,76 @@
+# Reactions of oxalic-acid-1 (DESIGN.md D-004, D-005). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics.
+#
+# R101, oxidation of ethylene glycol by nitric acid in a sulfuric acid / nitric acid / water medium
+# under oxygen, 353 K and about 4 kg/cm2 gauge, no metal catalyst (US 3,678,107 A, SRC-1, Example
+# 4; US 3,691,232 A, SRC-2). Every mole of glycol fed is converted (the patents report no glycol
+# left; ASSUMED complete). As fractions of the glycol entering:
+#   to oxalic acid 0.911 in total (SRC-1 Example 4: 91.1 % yield on glycol), split between OXN
+#   (NO as the nitrogen product, 0.8986) and OXN2O (N2O as the nitrogen product, 0.0124). SRC-1
+#   Example 4 reports that no nitrogen gas and no nitrogen oxide that cannot be recovered as nitric
+#   acid was found and that all the nitric acid charged was found again as nitric acid; the
+#   description says no nitric acid is consumed (SRC-2: such gases scarcely form, none in its
+#   Examples 1 and 2). The N2O can therefore be at most what the analytical slack of that nitric
+#   acid closure allows: 0.0124 mol per mol glycol is the N2O that would destroy 5 % of Example 4's
+#   charge (0.332 mol HNO3 for 0.668 mol glycol), about 6.7 kg per t of anhydrous oxalic acid, the
+#   upper end of the 0 to 5 % taken as the closure's uncertainty (ASSUMED, D-005; the patent states
+#   no detection limit). The 99 kg N2O per t of glyoxylic acid of the Japanese inventory (SRC-3)
+#   is a sensitivity case only (D-005);
+#   to CO2 0.089 (BURN): SRC-1 Example 4 reports 6 % of the glycol lost as CO2; the 2.9 % that
+#   Example 4 leaves unaccounted is also counted as CO2 (ASSUMED, D-004).
+# SRC-1 writes the overall reaction only as glycol + oxygen to oxalic acid with nitric acid as the
+# carrier; the stoichiometries below are ours, element-balanced.
+#
+# R102 (REG) and R201 (ABS), nitric acid regeneration: NO oxidised by oxygen and taken up by the
+# liquor as nitric acid (SRC-1: oxygen is the oxidant and the nitrogen oxides are re-oxidised and
+# absorbed; SRC-2: absorbed in the filtration mother liquor). REG in the reactor under oxygen,
+# 95 % of the NO; ABS in the off-gas absorber, 96 % of the NO left (ASSUMED, D-005). Two entries
+# with the same stoichiometry because each step has its own conversion.
+#
+# Heats of reaction at 298.15 K from the standard formation enthalpies of process/materials.yaml
+# (chemicals 1.5.2): liquids and the solid acid in their standard states, gases ideal; heats of
+# solution and dilution are not counted (D-009). Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: OXN
+    title: Oxidation of ethylene glycol to oxalic acid (NO as the nitrogen product)
+    equation: 3 C2H6O2 + 8 HNO3 -> 3 C2H2O4 + 8 NO + 10 H2O
+    stoichiometry: {EG: -3, HNO3: -8, OXA: 3, "NO": 8, H2O: 10}
+    phase: liquid
+    catalyst: "none (US 3,691,232 A: no heavy-metal catalyst needed in the sulfuric acid medium)"
+    conversion: {key: EG, value: 0.8986, provenance: assumed, source: "D-004, D-005: 0.911 to oxalic acid (US 3,678,107 A Example 4) less the 0.0124 of OXN2O"}
+    heat_of_reaction: {value: -1846438, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 3 x (-829.9) + 8 x 91.089 + 10 x (-285.825) - 3 x (-460.0) - 8 x (-174.1) kJ/mol, oxalic acid solid, liquids standard, NO gas"}
+    sources: ["US 3,678,107 A (Mitsubishi Edogawa Kagaku, 1972), Example 4", "US 3,691,232 A (Mitsubishi Edogawa Kagaku, 1972)"]
+  - id: OXN2O
+    title: Oxidation of ethylene glycol to oxalic acid (N2O as the nitrogen product)
+    equation: C2H6O2 + 2 HNO3 -> C2H2O4 + N2O + 3 H2O
+    stoichiometry: {EG: -1, HNO3: -2, OXA: 1, N2O: 1, H2O: 3}
+    phase: liquid
+    conversion: {key: EG, value: 0.0124, provenance: assumed, source: "D-005: bounded by the nitric acid closure of US 3,678,107 A Example 4 (all the nitric acid charged found again as nitric acid, no unrecoverable nitrogen gas): the N2O that would destroy 5 % of the example's 0.332 mol HNO3 per 0.668 mol glycol, 6.7 kg per t of anhydrous oxalic acid, the upper end of a 0 to 5 % closure uncertainty (ASSUMED; no detection limit stated)"}
+    heat_of_reaction: {value: -796601, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): -829.9 + 82.574 + 3 x (-285.825) + 460.0 + 2 x 174.1 kJ/mol"}
+    sources: ["US 3,678,107 A (Mitsubishi Edogawa Kagaku, 1972), description and Examples 4 and 7", "US 3,691,232 A (Mitsubishi Edogawa Kagaku, 1972), Examples 1 and 2"]
+  - id: BURN
+    title: Over-oxidation of ethylene glycol to CO2 (NO as the nitrogen product)
+    equation: 3 C2H6O2 + 10 HNO3 -> 6 CO2 + 10 NO + 14 H2O
+    stoichiometry: {EG: -3, HNO3: -10, CO2: 6, "NO": 10, H2O: 14}
+    phase: liquid
+    conversion: {key: EG, value: 0.089, provenance: assumed, source: "D-004: US 3,678,107 A Example 4, 6 % of the glycol lost as CO2, plus the 2.9 % the example leaves unaccounted counted as CO2 (ASSUMED)"}
+    heat_of_reaction: {value: -2330504, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 6 x (-393.474) + 10 x 91.089 + 14 x (-285.825) - 3 x (-460.0) - 10 x (-174.1) kJ/mol"}
+    sources: ["US 3,678,107 A (Mitsubishi Edogawa Kagaku, 1972), Example 4"]
+  - id: REG
+    title: Nitric acid regeneration in the reactor (NO oxidised by oxygen, absorbed in the liquor)
+    equation: 4 NO + 3 O2 + 2 H2O -> 4 HNO3
+    stoichiometry: {"NO": -4, O2: -3, H2O: -2, HNO3: 4}
+    phase: mixed
+    conversion: {key: "NO", value: 0.95, provenance: assumed, source: "D-005: US 3,678,107 A runs the reactor under oxygen and reports no nitrogen gas or unrecoverable nitrogen oxide in its examples and all the nitric acid recovered as nitric acid; 95 % of the NO re-oxidised in the reactor (ASSUMED)"}
+    heat_of_reaction: {value: -489106, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 4 x (-174.1) - 4 x 91.089 - 2 x (-285.825) kJ/mol, nitric acid and water liquid"}
+    sources: ["US 3,678,107 A (Mitsubishi Edogawa Kagaku, 1972)"]
+  - id: ABS
+    title: Nitric acid regeneration in the off-gas absorber (NO oxidised by oxygen, absorbed in the mother liquor)
+    equation: 4 NO + 3 O2 + 2 H2O -> 4 HNO3
+    stoichiometry: {"NO": -4, O2: -3, H2O: -2, HNO3: 4}
+    phase: mixed
+    conversion: {key: "NO", value: 0.96, provenance: assumed, source: "D-005: US 3,691,232 A absorbs the re-oxidised NO in the filtration mother liquor; 96 % of the NO reaching the absorber (ASSUMED), 99.8 % over reactor and absorber"}
+    heat_of_reaction: {value: -489106, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 4 x (-174.1) - 4 x 91.089 - 2 x (-285.825) kJ/mol, nitric acid and water liquid"}
+    sources: ["US 3,691,232 A (Mitsubishi Edogawa Kagaku, 1972)"]

@@ -1,0 +1,95 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Benzylpenicillin potassium by aerobic fed-batch fermentation of Penicillium chrysogenum with a
+# phenylacetic acid precursor, mycelium filtration, extraction of the acidified filtrate into
+# n-butyl acetate and crystallisation of the potassium salt. Values marked ASSUMED are engineering
+# choices of this concept study, not client or licensor data; every decision is in DESIGN.md, and
+# the sources it registers as SRC-1 to SRC-15 are all openly licensed or open access.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: benzylpenicillin potassium as the dried bulk crystalline salt at the battery limit to packing
+  benzylpenicillin_potassium: {value: 2000, unit: t/a, provenance: specified}   # D-002: the study's brief
+  operating_time: {value: 8064, unit: h/a, provenance: assumed}                 # D-002: 336 days at 24 h, ASSUMED; the rest is turnaround and the annual shutdown
+  product_kg_per_h: 248.0            # 2000 t / 8064 h of contained salt; the dried cake about 249.2 kg/h at 99.5 wt%
+  note: >-
+    A year average over a batch plant. Nine production fermenters on a staggered cycle (D-003) make
+    the fermentation continuous at the battery limit; every flow of process/flowsheet.yaml is that
+    average, and the batch quantities behind it are in process/recipe.yaml. No single vessel ever
+    runs at the average rate.
+feeds:
+  - name: Glucose syrup 50 wt% (dextrose; no library producer)
+    source_of_values: "D-005: bought-in sugar, ASSUMED 50 wt% glucose in water, the strength a fed-batch feed is usually made up to. SRC-1 feeds a sugar solution but does not publish its strength (limit L-12)"
+    quantity: "2890 kg/h of syrup, 1445 kg/h of glucose: 5.83 kg of glucose per kg of product, 5.63 per kg of the penicillin formed, inside SRC-1's 4.2 to 7.2"
+    composition: "glucose 50 wt%, water 50 wt%"
+    conditions: {temperature: {value: 313.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
+  - name: Soybean oil (no library producer)
+    source_of_values: "D-005, D-006: SRC-1 feeds 3.5 to 7.0 m3 of neat oil per batch as a carbon source and an antifoam. Carried as triolein (limit L-3)"
+    quantity: "515 kg/h, 2.08 kg per kg of product and 2.00 per kg of the penicillin formed, inside SRC-1's 1.6 to 2.4"
+  - name: Phenylacetic acid solution 50 wt% (the side-chain precursor; no library producer)
+    source_of_values: "D-007: fed on the broth's residual precursor, which SRC-2 Table 1 holds in a narrow window. The strength is ASSUMED; phenylacetic acid is a solid at ambient temperature and is dosed as a solution or a melt"
+    quantity: "247 kg/h of solution, 123 kg/h of the acid: 0.479 kg per kg of the penicillin formed at the ASSUMED 85 % incorporation (D-007). Both open per-kg figures for the precursor lie BELOW the 1:1 stoichiometric minimum of 0.4072 and so cannot hold as stated"
+  - name: Complex nitrogen source, 40 wt% solids (corn steep liquor or an oilseed flour; no library producer)
+    source_of_values: "D-005: ASSUMED. SRC-1 does not say which source it feeds or at what strength (limit L-14); the lump NUT stands in for its solids and takes part in no reaction"
+    quantity: "154 kg/h, 62 kg/h of solids"
+  - name: Ammonium sulfate (no library producer)
+    source_of_values: "D-007: the sulfur of the beta-lactam ring and a nitrogen source. SRC-1 logs ammonium sulfate shots in 2 of its 10 batches"
+    quantity: "102 kg/h, 1 mol per mol of the penicillin formed"
+  - name: Ammonia (ammonia-1)
+    source_of_values: "D-006: ASSUMED anhydrous, dosed on pH and on the residual nitrogen SRC-2 Table 1 holds above 300 mg/L. The industrial acid and base are not published (limit L-13)"
+    quantity: "50 kg/h"
+  - name: Process air
+    source_of_values: "D-008: SRC-1's records average about 0.6 vvm; the records do not state the air's reference state (limit L-9). Compressed to 350 kPa(a), cooled and filtered through 0.2 micrometre sterile filters"
+    quantity: "85 270 kg/h, 66 480 normal m3/h; 621 kmol/h of oxygen offered against the 72 kmol/h the reactions take, a utilisation of 11.6 %"
+  - name: Sulfuric acid 93 wt% (sulfuric-acid-1)
+    source_of_values: "D-011: the filtrate acidified to pH 2.5 before extraction, because the free acid partitions into the solvent and the salt does not. The strength follows lactic-acid-1; the quantity is ASSUMED (limit L-13)"
+    quantity: "42 kg/h"
+  - name: n-Butyl acetate make-up (no library producer)
+    source_of_values: "D-011, D-013: make-up for the losses of the closed solvent loop, ASSUMED at about 2 % of the circulation, which the column's 98 % recovery leaves"
+    quantity: "40 kg/h against a circulation of about 1100 kg/h"
+  - name: Potassium acetate solution 40 wt% (no library producer)
+    source_of_values: "D-012: the potassium donor. SRC-7 (WO2007/063107) adds 0.4 to 3 mol-equivalents of potassium per mole of penicillin, about 1.0 preferred; SRC-8 (US3502655) uses potassium acetate in methanol. The strength is ASSUMED"
+    quantity: "183 kg/h, 73 kg/h of the salt, about 1.1 mol-equivalents"
+  - name: Methanol make-up (methanol-1)
+    source_of_values: "D-012, D-013: the crystallisation antisolvent, make-up for the losses of its closed loop"
+    quantity: "12 kg/h against a circulation of about 240 kg/h"
+  - name: Process water
+    source_of_values: "D-005, D-010: the medium water that sets the titre, and the filter wash. The wash is ASSUMED at 0.2 kg per kg of broth"
+    quantity: "4495 kg/h of medium water, 1686 kg/h of wash water"
+products:
+  - name: Benzylpenicillin potassium, bulk crystalline, non-sterile
+    purity: >-
+      99.5 wt% of the salt in the solved stream S27, with about 2240 ppm of butyl acetate and 960
+      ppm of methanol (inside the 5000 and 3000 ppm that ICH Q3C allows a class 3 and a class 2
+      solvent by default) and 0.35 wt% of volatiles in all, inside the pharmacopoeial loss on
+      drying of 1.0 to 1.5 wt% (SRC-14, SRC-15). The assay by the pharmacopoeial method, the
+      related substances, the degradation products, endotoxin, particle size and crystal habit are
+      NOT modelled (limit L-15); this is a mass balance, not a specification sheet.
+    delivery: {temperature: {value: 318.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: dry product to packing}
+  - name: Mycelium filter cake (waste)
+    note: "1229 kg/h, about 4.96 kg per kg of product, at an ASSUMED 60 wt% moisture (D-010). Spent fungal biomass with the medium solids; to inactivation and disposal or to anaerobic digestion, not credited"
+  - name: Fermenter off-gas (emission)
+    note: "85 293 kg/h through the exhaust sterile filters: the air's nitrogen and unused oxygen, 2.05 mol% carbon dioxide and water at saturation. 76 308 kg of CO2 per batch is the process's own biogenic carbon, not a fossil emission; the LCA's treatment of it is in lca/lca.yaml"
+  - name: Spent broth and raffinate (wastewater)
+    note: "8597 kg/h to the site's biological treatment, with the residual glucose, the salts and the butyl acetate the raffinate carries; the largest stream of the plant after the air"
+  - name: Solvent column purge (wastewater or incineration)
+    note: "83 kg/h of acetic acid, water and heavies, bleeding the metathesis's by-product out of the solvent loop (D-013)"
+  - name: Evaporator condensate (wastewater)
+    note: "234 kg/h of water with a little solvent, from the vacuum evaporation of the extract"
+utilities:
+  - {name: Electric power, use: "the air compressors (4046 kW) and the fermenter agitators (4104 kW), which are 95 % of the 8600 kW the plant draws; then the filters, the contactors, the crystalliser and the vacuum systems (D-008, D-009)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "the continuous medium steriliser, the vacuum evaporator, the filter-dryer and the solvent columns' reboilers: 1811 kW, of which the columns are 1250 (D-009)", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 286.15, unit: K, provenance: assumed}, use: "the fermenters (13 456 kW), the extraction feed chiller and the crystalliser: 13 784 kW. SRC-1's model takes its fermenter coolant in at 285 K, so the service is chilled water, not cooling water (D-008)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the air aftercooler and the solvent columns' condensers: 5200 kW (D-008, D-009)", note: ASSUMED}
+  - {name: Clean steam and clean utilities, use: "sterilisation in place of the fermenters, the seed train and the transfer lines, and cleaning in place of the recovery train (process/recipe.yaml, process/solutions.yaml)", note: "ASSUMED; not sized at concept stage (limit L-16)"}
+site:
+  location: ASSUMED generic site, not chosen; a non-sterile bulk API plant, not a sterile fill-finish facility
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: aerobic fed-batch fermentation of Penicillium chrysogenum at 298 K and pH 6.5 with glucose, soybean oil and a phenylacetic acid precursor; mycelium filtration; the filtrate acidified to pH 2.5 and extracted into n-butyl acetate; the extract evaporated and the potassium salt crystallised by metathesis with potassium acetate in methanol; filtration and vacuum drying at 318 K; solvent and methanol recovered by distillation. D-001."
+  - "Fermentation of the design batch: 230 h, 170 to 242.5 m3, 32 kg/m3 of penicillin, 45 kg/m3 of dry cells. Duration, titre, temperature, pressure, dissolved oxygen and air rate are SRC-1's and SRC-2's industrial records; the volume, the biomass, the kLa, the agitation and the cooling are ASSUMED (D-003, D-006), because the records are of a 100 m3 vessel."
+  - "No kinetics: the fed-batch run is represented by four net conversions of the glucose, calibrated to reproduce the records' glucose and oil per kg of penicillin and SRC-1's own yield parameters (D-005, D-006, limit L-4). `cheme process fermenter` checks the same batch independently against its element balance, the oxygen transfer and the heat removal."
+  - "Heat: every aerobic reaction carries the metabolic heat on its own oxygen at 460 kJ/mol (SRC-11), because no formation enthalpy of benzylpenicillin or of the biomass lump is published (D-009, limit L-7). The flowsheet's energy balance then gives the fermenters' duty, 13 456 kW, and the fermenter check gives 10 845 kW from the batch's own oxygen uptake, which excludes the oil's: the design takes the higher."
+  - "Filters, contactors, the evaporator, the crystalliser, the filter-dryer and the columns run on specified component recoveries (core's component separators), every one ASSUMED. No benchmarked property package of core covers a mycelial broth, an aqueous beta-lactam solution or its partition into butyl acetate (limit L-1), so no distribution coefficient or stage count is calculated; the recoveries stand in their place."
+  - "No heat integration (limit L-11). The air compression is modelled as one adiabatic stage, which overstates the power an intercooled machine would need by roughly 8 % (limit L-19)."
+  - "Non-sterile bulk crystalline product. Sterile crystallisation, sterile filtration, aseptic handling, the clean-room classifications and the qualification that a sterile grade needs are out of scope (D-002)."

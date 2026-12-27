@@ -1,0 +1,19 @@
+# chlorinated-residue-incineration-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written by cheme assess lca from the flowsheet; DESIGN.md D-011).
+#
+# The caustic soda links its Atlas producer chlor-alkali-1 kg for kg of the 50 wt% solution, as
+# vcm-1 and ethylene-dichloride-1 link theirs. The pilot gas links by mass to the shared
+# natural-gas entry, as waste-incineration-1's support gas does. The scrubber bleed goes to the
+# shared wastewater entry by mass. Linked through their registry slugs without an entry here: the
+# three process waters (water), the fans' electricity (feed:POWER) and the absorber's heat to
+# cooling water (product:CW). The residues (feed:HE, feed:LE) are free under the cut-off model
+# (D-003). The exported MP steam (product:MPS) has no entry on purpose: it is an exergy co-product
+# (lci/mappings.yaml allocation), never an automatic producer of site steam (ADR 0056).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:CAUS": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, kg of solution for kg of solution as both count it (D-008)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas of the pilot and support burner, counted by mass and taken as methane by the shared natural-gas entry, as waste-incineration-1 links its support gas (D-004)"}
+  # Waste, recovery and slug-less outputs (#309, ADR 0054): each waste by the route its dataset
+  # states first, to a treatment entry of lci/mappings.yaml.
+  "product:EFF": {use: wastewater, source: "the caustic scrubber's bleed (NaCl, NaOCl and excess NaOH in water, 10 wt% salts) to the site's wastewater treatment, counted by mass as the shared unit proxy converts it (1 m3 = 1000 kg), D-008; its salt load and the hypochlorite's reduction are not counted beyond that"}

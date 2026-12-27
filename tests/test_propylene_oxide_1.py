@@ -8,7 +8,8 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
   the by-products' ratios to the propylene oxide);
 - the design specifications hold (100 kt/a, 1.85 mol propylene per mol H2O2 and 57 wt% methanol
   at the reactor, 15 wt% water in C-102's bottoms, 8 mol% oxygen in both vents);
-- the specific consumptions stated in process.yaml and README.md follow from the streams;
+- the specific consumptions stated in process.yaml and README.md follow from the streams, with
+  the two-pressure methanol column heat integration of D-011 (#1896);
   DESIGN.md's duty table matches every energy stream;
 - the LCI links the feeds to their library producers and the chlorohydrin Tier 0 dataset is gone;
 - the process is public with CC-BY-4.0 and requires cheme-as-code 1.13.
@@ -104,7 +105,7 @@ def test_the_design_specifications_hold(streams, comps):
     assert _w(streams["S5"], comps, "MEOH") == pytest.approx(0.97, abs=0.005)
 
 
-def test_specific_consumptions_as_stated(streams):
+def test_specific_consumptions_as_stated(streams, sheet):
     """process.yaml and README.md: the per-kg figures follow from the streams."""
     p = streams["S14"]["flow"]["value"]
     f = {s: streams[s]["flow"]["value"] / p for s in ("S1", "S2", "S3", "S12", "S24", "S23")}
@@ -115,13 +116,17 @@ def test_specific_consumptions_as_stated(streams):
     assert f["S24"] == pytest.approx(1.360, abs=5e-4)
     assert f["S23"] == pytest.approx(0.397, abs=5e-4)
     assert (streams["S25"]["flow"]["value"] + streams["S26"]["flow"]["value"]) / p == pytest.approx(0.357, abs=5e-4)
-    steam = sum(_duty(streams, q) for q in ("Q2", "Q5", "Q9")) / p
-    assert steam == pytest.approx(5.13, abs=5e-3)
-    assert _duty(streams, "Q9") / p == pytest.approx(3.74, abs=5e-3)
-    cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q4", "Q6", "Q7", "Q8", "Q10", "Q11", "Q12")) / p
-    assert cw == pytest.approx(6.33, abs=5e-3)
-    assert (_duty(streams, "P1") + _duty(streams, "P2")) / p == pytest.approx(0.0589, abs=5e-5)
-    for text in ("0.750 kg", "1.358 kg", "5.13 kWh", "0.0589 kWh"):
+    # D-011 (#1896): MP steam on C-301B only; C-101 and C-102 reboiled by C-301A's top vapour
+    ends = {s["id"]: s["from"] for s in sheet["streams"] if s.get("kind") == "energy"}
+    assert ends["Q2"] == "C301.td1" and ends["Q5"] == "C301.td2" and ends["Q9"] == "MPS.c301"
+    assert not any(e.startswith("LPS.") for e in ends.values())
+    assert _duty(streams, "Q9") / p == pytest.approx(1.768, abs=5e-4)
+    cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q4", "Q6", "Q7", "Q8", "Q10", "Q11", "Q12", "Q17")) / p
+    assert cw == pytest.approx(2.98, abs=5e-3)
+    assert (_duty(streams, "Q15") + _duty(streams, "Q16")) / p == pytest.approx(0.0169, abs=5e-5)
+    power = sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p
+    assert power == pytest.approx(0.0804, abs=5e-5)
+    for text in ("0.750 kg", "1.358 kg", "1.768 kWh", "0.0804 kWh"):
         assert text in _text("process.yaml") or text.replace(" kg", " kg/kg") in _text("process.yaml"), text
         assert text in _text("README.md"), text
 

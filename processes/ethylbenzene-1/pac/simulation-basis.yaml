@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:080a160e24eced5c491a711352c7865fce0815d101386b662277bd29f1f4f7f4
-# cheme-derived-from: process/flowsheet.yaml sha256:2d6aef49c61d2234c5c0d704502a6b4905a62c92275718515cfbf4edb9304947
+# cheme-derived-from: process/simulation.yaml sha256:23eddddf6e1d17af9647282eb30d4e0c1a9968a613f1d6c7ce0a7d396a372d0e
+# cheme-derived-from: process/flowsheet.yaml sha256:3dfa579f36035275a34f34590b30ce67cebbabf01a88aa209adb98072f388edf
 # cheme-derived-from: process/materials.yaml sha256:b5e8878db9d4b455c514f5f975822c89a383c0615b14f861db9e64353ae27335
 #
 # The header of process/simulation.yaml:
@@ -69,11 +69,13 @@ specs:
     condenser_pressure: {value: 450, unit: "kPa{a}", source: 'D-008: condensing at about 411 K raises 200 kPa(a) steam'}
     reboiler_pressure: {value: 480, unit: "kPa{a}", source: D-008}
   C202:
-    unit: shortcut_column
-    # light_key_in_bottoms (not carried): D-008: EB in the C-202 bottoms (recycled through C-203)
-    # heavy_key_in_distillate (not carried): D-008: DEB in the EB product, 20 ppm mol
-    reflux_ratio: {value: 0.97, unit: "1"}  # D-008 rule 1.3 x Underwood minimum, on the minimum DWSIM finds at the arriving (partly flashed) feed, 0.742 (D-014); the script's minimum is 0.519
+    unit: distillation_column  # D-021: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 68  # D-021: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 54  # D-021: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    reflux_ratio: {value: 0.97, unit: "1"}  # D-021: ASSUMED, see there
+    reboiler_spec:
+      flow: {value: 38.8, unit: kmol/h, source: 'D-021: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 150, unit: "kPa{a}", source: 'D-008: inside the BREF''s 110 to 170 kPa for the EB column'}
     reboiler_pressure: {value: 170, unit: "kPa{a}", source: D-008}
   E207:

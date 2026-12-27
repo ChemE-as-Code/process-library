@@ -1,0 +1,85 @@
+# Benchmarks of the chlor-alkali family: for now chlorine from by-product hydrogen chloride by
+# catalytic oxidation. Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Values are
+# facts from the cited source, in our own form.
+#
+# How independent they are: the three references come from the licensor's own paper (Iwanaga et al.
+# 2004), the dataset's source for the flowsheet and the chlorine purity, but not for these
+# consumptions, which are the dataset's own balance. They are single values, recorded as such: any
+# difference is "outside", so each binding explains it. chlor-alkali-1 (membrane cells) and
+# hydrogen-chloride-1 are not bound here yet.
+schema: cheme-as-code/benchmarks/v1
+family: chlor-alkali
+
+kpis:
+  hcl-oxidation-specific-hcl:
+    title: Hydrogen chloride consumption per t of chlorine from HCl oxidation
+    unit: t/t
+    references:
+      - id: sumitomo-2004-hcl-oxidation-hcl
+        range: [1.05, 1.05]
+        basis: unallocated
+        note: "A single value at a stated yield of 99 %; the stoichiometry is 1.029 t/t. Licensor's figure, not a measured plant average."
+        conditions: &conditions {technology: "catalytic oxidation of HCl with oxygen over RuO2/TiO2 in a salt-cooled fixed bed", product: chlorine, year: 2004}
+        source: &sumitomo
+          citation: "Iwanaga, K., Seki, K., Hibi, T., Issoh, K., Suzuta, T., Nakada, M., Mori, Y., Abe, T. (2004) The Development of Improved Hydrogen Chloride Oxidation Process. Sumitomo Kagaku 2004-I"
+          url: https://www.sumitomo-chem.co.jp/english/rd/report/files/docs/20040100_p0e.pdf
+          locator: "Table 6, p. 10"
+          kind: manufacturer
+          accessed: "2026-12-24"
+  hcl-oxidation-specific-oxygen:
+    title: Oxygen consumption per t of chlorine from HCl oxidation (volume at 0 C and 101.325 kPa)
+    unit: m3/t
+    references:
+      - id: sumitomo-2004-hcl-oxidation-oxygen
+        range: [163, 163]
+        basis: unallocated
+        note: "A single value in Nm3 per t of chlorine at a stated yield of 99 %; the stoichiometry is 158 Nm3/t. Licensor's figure."
+        conditions: *conditions
+        source: *sumitomo
+  hcl-oxidation-specific-power:
+    title: Electric power per t of chlorine from HCl oxidation, refrigeration included
+    unit: kWh/t
+    references:
+      - id: sumitomo-2004-hcl-oxidation-power
+        range: [165, 165]
+        basis: unallocated
+        note: "A single value; the source does not say what it covers (refrigeration, cooling-water pumps, final chlorine pressure). Licensor's figure. The same table gives 1100 kWh/t for hydrochloric acid electrolysis with gas diffusion cathodes."
+        conditions: *conditions
+        source: *sumitomo
+
+datasets:
+  - process: chlorine-from-hcl-1
+    dataset: chlorine-from-hydrogen-chloride-by-catalytic-oxidation-with-oxygen-86-kt-a
+    conditions: {technology: "supported RuO2 in a salt-cooled fixed bed, all unreacted HCl desorbed and recycled, oxygen recycle", purity: "99.9 mol% Cl2, 0.08 % O2", pressure: "liquid at 1580 kPa(a)", capacity: "85.6 kt/a", basis: "Tier 2 concept flowsheet"}
+    constants:
+      oxygen-volume:
+        value: 0.69997
+        unit: m3/kg
+        provenance: calculated
+        source: "Ideal gas at 273.15 K and 101.325 kPa: 22.414 m3/kmol over 32.021 kg/kmol, the molar mass of asu-1's oxygen gas (99.71 mol% O2, the rest argon; process/flowsheet.yaml S4)"
+      chilled-water-power:
+        value: 0.2038
+        unit: kWh/kWh
+        provenance: calculated
+        source: "processes/utility-chiller lca/dataset.yaml: electricity per kWh of cold at 6 C, as scripts/balance.py counts it (DESIGN.md D-010)"
+      brine-power:
+        value: 0.532
+        unit: kWh/kWh
+        provenance: calculated
+        source: "processes/utility-brine-minus-30 lca/dataset.yaml: electricity per kWh of cold at -30 C, as scripts/balance.py counts it (DESIGN.md D-010)"
+    kpis:
+      hcl-oxidation-specific-hcl:
+        expression: feed:HCLF / product:CL2P
+        per: product:CL2P
+        reference: sumitomo-2004-hcl-oxidation-hcl
+        out_of_range_reason: "D-006 in processes/chlorine-from-hcl-1/DESIGN.md: 1.030 t/t is a yield of 99.8 % against the source's 99 %, because the design desorbs and recycles all the unreacted HCl and counts no fugitive or upset losses; optimistic by up to 2 %"
+      hcl-oxidation-specific-oxygen:
+        expression: feed:GOXF * const:oxygen-volume / product:CL2P
+        per: product:CL2P
+        reference: sumitomo-2004-hcl-oxidation-oxygen
+        out_of_range_reason: "D-009 in processes/chlorine-from-hcl-1/DESIGN.md: 162.4 m3/t against 163, 0.4 % lower: the higher chlorine yield and an argon-only oxygen, whose purge is small"
+      hcl-oxidation-specific-power:
+        expression: (feed:POWER + product:CHW * const:chilled-water-power + product:BRINE * const:brine-power) / product:CL2P
+        per: product:CL2P
+        reference: sumitomo-2004-hcl-oxidation-power
+        out_of_range_reason: "D-010 in processes/chlorine-from-hcl-1/DESIGN.md: about 102 kWh/t against 165: the design counts the compressors, the acid pumps and the refrigeration, not the salt and acid circulation pumps, vacuum set and cooling-water system; optimistic, and the source does not state its boundary"

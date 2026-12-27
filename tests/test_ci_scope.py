@@ -8,6 +8,9 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+import yaml
+
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "scripts"))
 
@@ -121,7 +124,11 @@ def test_what_a_plant_job_reads_still_checks_every_plant(tmp_path):
 
 def test_balance_checker_checks_every_process_but_no_plant(tmp_path):
     lib = _library(tmp_path)
-    for path in ("scripts/check_balance_scripts.py", "scripts/balance_known_deviations.yaml"):
+    for path in (
+        "scripts/check_balance_scripts.py",
+        "scripts/balance_known_deviations.yaml",
+        "scripts/run_check_scripts.py",
+    ):
         got = ci_scope.scope(lib, [path])
         assert got["full"] is False and got["plants"] == [] and got["engineering"] is False
         assert got["processes"] == ["a-1", "b-1", "no-plant", "pilot-1"], path
@@ -143,22 +150,23 @@ def _job_text(job: dict) -> str:
 
 def test_tooling_is_not_read_by_a_plant_job():
     """ADR 0051: no step of the validate or balance-scripts job names a script, schema or
-    package of the library tooling; they run only core's cheme and the balance checker. The
-    engineering job installs ./python for the tests, but its marked modules import no tooling."""
+    package of the library tooling; they run only core's cheme, the balance checker and the
+    check-script runner (ADR 0069). The engineering job installs ./python for the tests, but its
+    marked modules import no tooling."""
     import ast
 
     workflow = _workflow()
     scripts = {p.name for p in (KIT / "scripts").iterdir() if p.is_file()}
     listed = {f"{name}.py" for name in ci_scope.TOOLING_SCRIPTS}
     assert listed <= scripts, f"TOOLING_SCRIPTS names a script that is gone: {listed - scripts}"
-    assert not listed & {"ci_scope.py", "check_balance_scripts.py"}
+    assert not listed & {"ci_scope.py", "check_balance_scripts.py", "run_check_scripts.py"}
     for name in ("validate", "balance-scripts"):
         text = _job_text(workflow["jobs"][name])
         for script in listed:
             assert script not in text, (name, script)
         assert "schemas/" not in text and "./python" not in text and "cheme_as_code_lci" not in text, name
         used = set(re.findall(r"scripts/([\w.\-]+)", text))
-        assert used <= {"ci_scope.py", "check_balance_scripts.py"}, (name, used)
+        assert used <= {"ci_scope.py", "check_balance_scripts.py", "run_check_scripts.py"}, (name, used)
     # the balance job's checker reads its list of known deviations
     assert "balance_known_deviations.yaml" in (KIT / "scripts" / "check_balance_scripts.py").read_text()
     assert not any(rule.fullmatch("scripts/balance_known_deviations.yaml") for rule in ci_scope.TOOLING)
@@ -212,6 +220,15 @@ def test_slow_plants_first_and_in_parts(tmp_path, monkeypatch):
     ]
 
 
+def test_matrix_reserves_space_for_every_plant(monkeypatch):
+    monkeypatch.setattr(ci_scope, "SLOW", {"slow": 20, "next": 6})
+    plants = ["slow", "next", *(str(i) for i in range(252))]
+    jobs = ci_scope.validate_matrix(plants)
+    assert len(jobs) == 256
+    assert [job["part"] for job in jobs[:3]] == list(ci_scope.PARTS)
+    assert jobs[3:] == [{"plant": plant, "part": "all"} for plant in plants[1:]]
+
+
 def test_marker_inside_a_string_does_not_count(tmp_path):
     lib = _library(tmp_path)
     (lib / "tests" / "test_scope.py").write_text("FIXTURE = 'x = pytest.mark.engineering'\n")
@@ -222,10 +239,31 @@ def test_marker_inside_a_string_does_not_count(tmp_path):
     assert ci_scope.scope(lib, ["tests/test_mod.py"])["engineering"] is True
 
 
-def test_library_matrix_fits_one_github_matrix():
-    """GitHub expands at most 256 jobs from one matrix; a full run must stay below it."""
-    every = ci_scope.scope(KIT, None)["plants"]
-    assert len(ci_scope.validate_matrix(every)) <= 256, "split the validate matrix (two jobs)"
+def test_library_matrix_fits_the_matrix_jobs():
+    """GitHub expands at most 256 jobs from one matrix; a full run is split over validate and
+    validate-2 (ADR 0072), each within the limit, together all the jobs in order."""
+    jobs = ci_scope.validate_matrix(ci_scope.scope(KIT, None)["plants"])
+    first, rest = ci_scope.matrix_halves(jobs)
+    assert len(first) <= 256 and len(rest) <= 256, "add a matrix job to validate.yml (ADR 0072)"
+    assert first + rest == jobs
+
+
+def test_matrix_halves_split_after_the_limit():
+    jobs = [{"plant": f"processes/p-{i}", "part": "all"} for i in range(300)]
+    first, rest = ci_scope.matrix_halves(jobs)
+    assert (len(first), len(rest)) == (256, 44) and first[0]["plant"] == "processes/p-0"
+    assert ci_scope.matrix_halves(jobs[:10]) == (jobs[:10], [])
+    with pytest.raises(SystemExit):
+        ci_scope.matrix_halves(jobs * 2)
+
+
+def test_workflow_second_matrix_job_runs_the_same_steps():
+    """validate-2 runs validate's steps on matrix2 (one YAML anchor), and only when it has jobs."""
+    jobs = yaml.safe_load((KIT / ".github" / "workflows" / "validate.yml").read_text())["jobs"]
+    assert jobs["validate-2"]["steps"] == jobs["validate"]["steps"]
+    assert "matrix2" in jobs["validate-2"]["strategy"]["matrix"]["include"]
+    assert "matrix2" in jobs["validate-2"]["if"]
+    assert jobs["discover"]["outputs"]["matrix2"]
 
 
 def test_this_repository_engineering_trigger():

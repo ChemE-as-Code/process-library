@@ -1,0 +1,54 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Cyclohexane by gas-phase catalytic hydrogenation of benzene, library issue
+# ChemE-as-Code/process-library#1739. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md. Built from open
+# documents (EU LVOC BREF, US EPA report, patents, PubChem); property values of the chemicals and
+# thermo packages are single facts with their source, not open data (ADR 0037, DESIGN.md SRC-CHEM).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Cyclohexane, liquid, to storage (feed of adipic acid, caprolactam and solvent users)
+  product: {value: 100000, unit: t/a, provenance: assumed}         # ASSUMED (D-002): the benzene of hda-1 (100 kt/a) hydrogenated; within the US plant sizes of the EPA report (about 90 to 300 kt/a)
+  product_kg_per_h: 12500             # = 100 000 t/a / 8000 h/a, the target; the solved flowsheet delivers 12 512 kg/h (stream S17)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}    # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}            # ASSUMED, not checked
+feeds:
+  - name: Benzene
+    composition: "99.9 mol% benzene, 0.1 mol% toluene, sulfur-free (hda-1's product S21); US 4,731,496 A (background) reports that liquid-phase nickel and platinum processes need benzene with below 1 ppm sulfur, taken as ASSUMED for this gas-phase nickel bed, so a sulfur guard is outside the boundary (D-012)"
+    origin: "hda-1 of this library (toluene hydrodealkylation); btx-1's benzene is the alternative (D-003)"
+    conditions: {pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+    rate: "11 646 kg/h: the stoichiometric need of the target product plus about 0.25 % for the losses with the purge and the off-gas (scripts/hand_balance.py, D-002)"
+  - name: Hydrogen
+    composition: "99.9 mol% hydrogen, the rest nitrogen (hydrogen-1's PSA product S17); no CO or CO2, which would poison the nickel (D-003)"
+    origin: "hydrogen-1 of this library (steam methane reforming with PSA)"
+    conditions: {pressure: {value: 2850, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+    rate: "947 kg/h of gas (934 kg/h hydrogen, 13 kg/h nitrogen): the hydrogen consumed plus the purge, off-gas and dissolved losses, about 3.5 % of the make-up hydrogen (D-004, D-006)"
+  - name: Hydrogenation catalyst
+    composition: "nickel on a support (kieselguhr or alumina), reduced; about 6 t per charge, a life of about 6 years (ASSUMED, D-012)"
+    rate: "about 1 t/a as charged, 0.01 g per kg of cyclohexane (D-012)"
+products:
+  - name: Cyclohexane
+    purity: "at least 99.8 wt% cyclohexane, ASSUMED (D-002); the model gives 99.86 wt% with 0.12 wt% methylcyclohexane from the toluene of the benzene, about 100 ppm each of methylcyclopentane and benzene"
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "liquid to storage (outside the boundary)"}
+  - name: Loop purge gas
+    use: "96 mol% hydrogen with nitrogen, to the site fuel gas (D-006)"
+  - name: Stabiliser off-gas
+    use: "hydrogen, nitrogen and about 9 mol% cyclohexane vapour, to the site fuel gas (D-007)"
+  - name: Exported steam
+    use: "saturated steam at 600 kPa(a) raised from the reaction heat on the reactor shell, exported to the site header (D-008)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009), the level of processes/utility-cooling-tower"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "stabiliser heater E-202", note: "ASSUMED level (D-009)"}
+  - {name: Steam export, pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 432.0, unit: K, provenance: assumed}, use: "raised on the R-101 shell from boiler feed water", note: "ASSUMED level, 11 K below the reactor inlet (D-008)"}
+  - {name: Electric power, use: "benzene charge pump P-101 and recycle compressor K-101", note: "ASSUMED electric drives (D-010)"}
+site:
+  location: ASSUMED generic site, not chosen; benzene from an aromatics complex or a hydrodealkylation unit and hydrogen from a reformer on the same site
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}   # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Gas-phase hydrogenation over supported nickel in a multitubular reactor with boiling water on the shell, 443 K in, 503 K out, 2800 kPa(a) (US 4,108,912 A; US 6,153,805 A; LVOC BREF), D-001, D-004, D-005."
+  - "Benzene conversion 0.9999 per pass: 0.9998 to cyclohexane, 0.0001 to methylcyclopentane; toluene 0.9999 to methylcyclohexane (D-005)."
+  - "Hydrogen at the reactor inlet about 1.75 times the stoichiometric need (US 4,108,912 A: 1.8), 4 % of the separator gas purged (D-004, D-006)."
+  - "High-pressure separator at 313 K and 2600 kPa(a); the make-up hydrogen enters the loop at its delivery pressure without compression (D-006)."
+  - "Stabilisation modelled as one heated flash at 385 K, 310 kPa(a) with an off-gas condenser at 313 K: one equilibrium stage standing for the stabiliser column (D-007)."
+  - "Property package Peng-Robinson with DWSIM's own interaction-parameter table, which has no kij for hydrogen or nitrogen with cyclohexane, methylcyclohexane or methylcyclopentane, nor for hydrogen/benzene (D-011)."

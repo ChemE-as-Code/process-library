@@ -6,11 +6,12 @@
 # plant with its amount per kg of resin, from the flowsheet's year averages of the recipe
 # (D-003). Per batch: multiply by 41 794 kg. Linked in lca/mappings.yaml: the VCM to vcm-1, the
 # demineralised water and the steam to the shared entries; the electricity, the cooling water,
-# the chilled water (the Atlas chiller) and the wastewater go to the library defaults. The
+# the chilled water (the Atlas chiller, with its compressor's electricity at a COP of 5.46) and
+# the wastewater go to the library defaults; the dryer's air is free (ambient air). The
 # suspending agent, the initiator, the short-stop and the vent treatment are gaps with the
-# activity each should connect to, and the dryer's VCM to air has no biosphere3 flow identity
-# (not in lci/mappings.yaml biosphere): five gaps, never zero, and no values from licensed
-# databases.
+# activity each should connect to: four gaps, never zero, and no values from licensed
+# databases. The dryer's VCM to air has its biosphere3 identity through lci/mappings.yaml
+# biosphere (Chloroethylene, air) and no factor in the climate method.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -53,7 +54,8 @@ flows:
     source: "flowsheet stream S11 (D-007)"
   - key: feed:POWER
     missing: "the library default (electricity, medium voltage) of the undecided site's country"
-    source: "flowsheet energy streams P1 to P4: 139 kWh per t of resin (EU Polymers BREF 2007, Table 5.10), D-008"
+    source: "flowsheet energy streams P1 to P5: 139 kWh per t of resin (EU Polymers BREF 2007, Table 5.10, without off-site and utilities), of which the dryer's fans P4, 25.0 kWh/t, are calculated from the dryer's air (scripts/dryer_air.py), D-008. The chiller's electricity is not in it: it comes with product:CHW (about 103 kWh/t, below)"
+  - {key: feed:AIR, free: true, source: "ambient air through the fluid-bed dryer, stream S27, 14.27 kg per kg of resin (scripts/dryer_air.py, D-009): a resource taken from nature without burden; its nitrogen and oxygen leave unchanged in the exhaust S28"}
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy streams Q1 (the charge and the autoclave's metal heated, by hand, D-003, L-6) and Q3 (the dryer, core's dryer model), D-008, D-009"
@@ -61,7 +63,7 @@ flows:
     missing: "the library default: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q4 (slurry cooler) and Q5 (stripper condenser), D-007, D-009"
   - key: product:CHW
-    missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (the Atlas processes/utility-chiller, 6 C supply, ADR 0048) (D-011); connect to: cold from an electric chiller at 283 K, per kWh of heat removed: compressor electricity at its COP, condenser cooling water, refrigerant losses"
+    missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (the Atlas processes/utility-chiller, 6 C supply, ADR 0048) (D-011), which carries the chiller's electricity: 0.204 kWh per kWh of cold for its compressor (COP 5.46) and chilled-water pump, and 0.023 kWh for its condenser heat at the Atlas utility-cooling-tower (0.0194 kWh/kWh), 0.227 kWh/kWh, about 103 kWh per t of resin on top of feed:POWER (D-008, D-013; a build without prefer_atlas uses the screening proxy, 0.216 kWh/kWh, about 98 kWh/t). A study that maps this exchange elsewhere must count that electricity; never map it to a proxy without the refrigeration"
     source: "flowsheet energy streams Q2 (the polymerisation heat, from core's batch model; in the plant 26 to 45 % of it goes to the reflux condenser on cooling water, L-3) and Q6 (the recovery's condensers with the compressor's shaft power), D-006, D-008"
   # wastes and emissions
   - key: product:WW
@@ -74,13 +76,15 @@ flows:
     source: "flowsheet stream S19 (D-006)"
   - key: product:DRYEX
     emission: true
-    source: "stream S24: the dryer's exhaust, water vapour with VCM traces, through cyclones to air (D-009)"
+    source: "stream S28: the dryer's exhaust, the drying air with the evaporated water and VCM traces, through cyclones to air, about 250 000 Nm3/h (D-009)"
+  - {key: emission:N2, free: true, source: "nitrogen of the dryer's air, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the dryer's air, returned unchanged"}
   - key: emission:H2O
     free: true
     source: "water vapour evaporated from the wet cake, to air"
   - key: emission:VCM
     elementary: {compartment: air, subcompartment: unspecified}
-    source: "the VCM the dryer drives off the stripped resin, 0.16 g per t of resin (D-007, D-009); no biosphere3 flow identity for vinyl chloride to air in lci/mappings.yaml biosphere yet, a gap (D-011)"
+    source: "the VCM the dryer drives off the stripped resin, 0.16 g per t of resin (D-007, D-009); identified in the Atlas build through lci/mappings.yaml biosphere (Chloroethylene, air); no factor in the IPCC climate method (D-011)"
 operation:
   hours_per_year: 8000
   life_years: 20

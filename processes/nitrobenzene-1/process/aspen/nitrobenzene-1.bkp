@@ -1,0 +1,62 @@
+ ASPEN "40.0" DATETIME "12/19/2026  18:53:16:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; nitrobenzene-1, case design: drafted by cheme process aspen-input from"     
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model 22fe6d" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ "; C101: RADFRAC (ADR 0118, 0119): 8 stages, feed on 4, reflux ratio 1.5, bot" 
+ "; renamed block E104B+E104A -> E104B-E1"                                      
+ "; renamed block E104B+E104A-C -> E104B-E3"                                    
+ "; renamed block E104B+E104A-H -> E104B-E2"                                    
+ "; renamed stream QE104B+E104A -> QE104B-E"                                    
+ "; REVIEW NB, DNP, PA: the alias is the formula, which isomers share"          
+ "; REVIEW P102 (pump): drive_efficiency is not carried; the mapped duty is th" 
+ "; E104B+E104A: two-stream exchanger as E104B-E2 (hot, S34) and E104B-E3 (col" 
+ ) \ \ TITLE TITLE = "NITROBENZENE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ;   
+ SI ; \ BLOCK BLKID = C101 IN = (S26 X) OUT = (S27 X S28 X) \ \ BLOCK BLKID =   
+ V103 IN = (S27 X) OUT = (S30 X S29 X) \ \ BLOCK BLKID = P102 IN = (S28 X) OUT  
+ = (S34 X) \ \ BLOCK BLKID = E104B-E2 IN = (S34 X) OUT = (S31 X QE104B-E X) \ \ 
+ BLOCK BLKID = E104B-E3 IN = (S24 X QE104B-E X) OUT = (S26 X) \ \ BLOCK BLKID = 
+ E105 IN = (S31 X) OUT = (S32 X) \ ? COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID  
+ = BZ ANAME = "C6H6" / CID = NB ANAME = "C6H5NO2" / CID = DNB ANAME =           
+ "M-DINITROBENZENE" / CID = H2O ANAME = "H2O" / CID = DNP ANAME = "C6H4N2O5" /  
+ CID = PA ANAME = "C6H3N3O7" / CID = HNO3 ANAME = "HNO3" / CID = H2SO4 ANAME =  
+ "H2SO4" / CID = NOX ANAME = "NO" / CID = NAOH ANAME = "NAOH" \ ? %M            
+ PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = PENG-ROB \ ? %M DATABANKS ? \     
+ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS"    
+ "APV140 INORGANIC" "APV140 VLE-IG" NOASPENP ) \ ? SETUP GLOBAL ? \             
+ STREAM-CLASS SCLASS = CONVEN \ ? HEATSTREAMS QE104B-E ? ? STREAM MATERIAL S24  
+ ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 309.410 <22> <1> PRES = 250000.0 <20> 
+ <1> FLOWBASE = MASS TOTFLOW = 9.7988888890 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = BZ FLOW = .05926408388 <-4> <0> / SSID1 = MIXED  
+ CID = NB FLOW = .92087174950 <-4> <0> / SSID1 = MIXED CID = DNB FLOW =         
+ .00013487196 <-4> <0> / SSID1 = MIXED CID = H2O FLOW = .01972929463 <-4> <0> \ 
+ ? STREAM MATERIAL S26 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 411.910 <22>    
+ <1> PRES = 200000.0 <20> <1> FLOWBASE = MASS TOTFLOW = 9.7988888890 <-80> <1>  
+ BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = BZ FLOW = .05926408388     
+ <-4> <0> / SSID1 = MIXED CID = NB FLOW = .92087174950 <-4> <0> / SSID1 = MIXED 
+ CID = DNB FLOW = .00013487196 <-4> <0> / SSID1 = MIXED CID = H2O FLOW =        
+ .01972929463 <-4> <0> \ ? BLOCK RADFRAC C101 ? ; SI ; \ PARAM NSTAGE = 8 \ \   
+ COL-SPECS RR-BASIS = MOLE BASIS-RR = 1.50 <-1> <0> B-BASIS = MOLE BASIS-B =    
+ .07617416667 <-89> <1> \ \ FEEDS FEED-SID = S26 FEED-STAGE = 4 FEED-CONVEN =   
+ ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 35000.0 <20> <1> / PRES-STAGE  
+ = 8 STAGE-PRES = 40000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S27 PROD-STAGE =  
+ 1 PROD-PHASE = L / PROD-STREAM = S28 PROD-STAGE = 8 PROD-PHASE = L \ \         
+ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK SEP V103 ? ; SI ; \ PARAM PARAM-STREAM  
+ = S30 SUBSTREAM = MIXED COMPS = BZ FRACS = 1.0 <0> <0> / PARAM-STREAM = S30    
+ SUBSTREAM = MIXED COMPS = NB FRACS = 1.0 <0> <0> / PARAM-STREAM = S30          
+ SUBSTREAM = MIXED COMPS = DNB FRACS = 1.0 <0> <0> / PARAM-STREAM = S30         
+ SUBSTREAM = MIXED COMPS = H2O FRACS = 0.0 <0> <0> / PARAM-STREAM = S30         
+ SUBSTREAM = MIXED COMPS = DNP FRACS = 0.0 <0> <0> / PARAM-STREAM = S30         
+ SUBSTREAM = MIXED COMPS = PA FRACS = 0.0 <0> <0> / PARAM-STREAM = S30          
+ SUBSTREAM = MIXED COMPS = HNO3 FRACS = 0.0 <0> <0> / PARAM-STREAM = S30        
+ SUBSTREAM = MIXED COMPS = H2SO4 FRACS = 0.0 <0> <0> / PARAM-STREAM = S30       
+ SUBSTREAM = MIXED COMPS = NOX FRACS = 0.0 <0> <0> / PARAM-STREAM = S30         
+ SUBSTREAM = MIXED COMPS = NAOH FRACS = 0.0 <0> <0> \ ? BLOCK PUMP P102 ? ; SI  
+ ; \ PARAM PRES = 300000.0 <20> <1> EFF = .650 <0> <0> \ ? BLOCK HEATER         
+ E104B-E2 ? ; SI ; \ PARAM TEMP = 339.410 <22> <1> PRES = 0.0 <20> <1> \ ?      
+ BLOCK HEATER E104B-E3 ? ; SI ; \ PARAM PRES = -50000.0 <20> <1> \ ? BLOCK      
+ HEATER E105 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ?   
+ CONVERGENCE BROYDEN TEARS ? ; SI ; \ TEAR SID = S26 \ \ PARAM MAXIT = 200 \    
+ "\@"                                                                           

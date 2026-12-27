@@ -1,0 +1,37 @@
+# Market of hydrochloric acid 30 wt% (docs/markets.md; schema: schemas/markets.schema.json).
+#
+# The library's only producer of the registry grade hydrogen-chloride/acid-30 is
+# chlorinated-residue-incineration-1 (HCl recovered from incinerated EDC/VCM residues).
+# benzoyl-chloride-1 and oxalyl-chloride-1 also make 30 wt% by-product acid, but declare it as the
+# plain substance hydrogen-chloride (with zero or a small allocated burden), not as this grade, so
+# they are not suppliers here. Most hydrochloric acid is by-product acid of
+# chlorinations, or is burnt from hydrogen and chlorine (hydrogen-chloride-1 makes 33 wt% acid,
+# another grade); no open route statistic was read, so the share is ASSUMED, not cited, and the
+# market stands for this one route only.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: hydrogen-chloride/acid-30
+    region: GLO
+    layer: production-mix
+    title: Hydrochloric acid 30 wt%, world production mix (the library's residue-incineration route only)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    suppliers:
+      - process: chlorinated-residue-incineration-1
+        technology: residue-incineration-hcl-recovery
+        share:
+          value: 1
+          status: assumed
+          source: >-
+            ASSUMED: chlorinated-residue-incineration-1 is the only producer of the registry grade
+            hydrogen-chloride/acid-30 in the library, so it takes the whole market; no open route statistic of hydrochloric acid
+            production was read, and the larger routes (by-product acid of chlorinations, acid
+            burnt from hydrogen and chlorine) are not represented in this grade. To be replaced
+            by cited route shares.
+    excluded:
+      - "Transport from the plant to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Other production routes of 30 wt% hydrochloric acid (by-product acid of chlorinations, synthesis from hydrogen and chlorine): not in this grade in the Atlas. By-product 30 wt% acid of chlorinations exists in the library (benzoyl-chloride-1, oxalyl-chloride-1), declared as the plain substance hydrogen-chloride, not tagged with this grade, and so not a supplier."

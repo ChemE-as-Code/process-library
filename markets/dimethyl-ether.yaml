@@ -1,0 +1,39 @@
+# Markets of dimethyl ether. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: the GLO market is exported. Its producer, dimethyl-ether-1 (methanol dehydration), is
+# added in the same change as this file: a market naming a producer must land with that
+# producer, because a `process:` that does not resolve is a build error.
+#
+# The single supplier at a share of 1.0 is an ASSUMPTION, not a statistic. Dimethyl ether is made
+# industrially by dehydrating methanol over an acid catalyst (the route of dimethyl-ether-1); direct
+# synthesis from synthesis gas over a bifunctional catalyst (250 to 300 C, 2 to 20 bar;
+# Cabrera-Gallardo et al. 2026, doi:10.3390/methane5020016) is a second route, run in a 100 t/d
+# demonstration plant in 2003 and 2004 (Ohno et al. 2006, JFE Technical Report No. 8, p. 34; both
+# via DESIGN.md D-001 of dimethyl-ether-1), but no open source read gives the share of world or
+# European DME production by route. Replace the share by sourced route shares as soon as such a source is read.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: dimethyl-ether
+    region: GLO
+    layer: production-mix
+    title: Dimethyl ether, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: dimethyl-ether-1
+        technology: methanol-dehydration
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, gas-phase
+            dehydration of methanol over gamma-alumina. Direct synthesis from synthesis gas has no
+            Atlas process and no open source read gives its share of world production, so it is not
+            represented; a share of 1.0 overstates the dehydration route by however much it
+            contributes.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

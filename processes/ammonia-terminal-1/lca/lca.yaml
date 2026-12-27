@@ -1,0 +1,83 @@
+# Goal and scope of the ammonia-terminal-1 preliminary LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-013): the terminal's own consumption per kg of
+# ammonia loaded, from the balanced flowsheet (design case, all flows ASSUMED). The stored ammonia
+# itself is a feed whose background is the ammonia plant, not linked here. No background is linked:
+# every feed, utility and waste is `missing:` with the activity it should connect to later, so the
+# inventory carries them as gaps (never 0) and no impact result is claimed (process.yaml
+# lca.source none). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of an anhydrous ammonia storage and ship-loading
+  terminal at the concept stage (issue #1412): the foreground exchanges per kg of refrigerated
+  ammonia loaded at the jetty with their provenance, ready to be linked to background datasets
+  later. Not an impact assessment: no background is linked. Flows are concept estimates on an
+  assumed throughput, boil-off and inert content (D-002, D-004, D-005, D-006).
+functional_unit: {product: SHIP, amount: 1, unit: kg}
+boundary: cradle-to-gate
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "atmospheric refrigerated ammonia tank at about -32 C (110 kPa), boil-off and flash vapour recompressed in two stages and condensed in an air-cooled condenser, inert bleed washed with water, loading pump; 350 kt/a throughput, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  - {key: feed:FEED, missing: "no background chosen yet: ammonia, anhydrous, liquid, market for (ammonia-1 of this library makes it), per kg; the stored product itself, 1.002 kg per kg loaded (the vent and wash take the difference)", source: "loop liquid S1 (D-002, D-006)"}
+  - {key: feed:WATER, missing: "no background chosen yet: tap water or process water, per kg", source: "wash water S10 (D-009)"}
+  - {key: feed:POWER, missing: "no background chosen yet: electricity, medium voltage, market for the site's grid (site not chosen), per kWh", source: "compressor and loading pump drives Q1, Q2 (D-006, D-008)"}
+  - {key: product:CWR, missing: "no background chosen yet: cooling water from a recirculating cooling tower, per kWh of heat rejected; processes/utility-cooling-tower of this library", source: "wash cooler Q5 (D-009)"}
+  - {key: product:AIRC, free: true, source: "heat rejected to ambient air in the condenser and intercooler, Q3, Q4: a sink without burden; the fan power is excluded (air-cooling)"}
+  - key: product:AQ
+    treatment:
+      kind: waste
+      route: "sold or used as 25 wt% aqueous ammonia (by-product); treated as a waste stream here until a user is named"
+    missing: "no background chosen yet: aqueous ammonia use or wastewater treatment with ammonia load, per kg; a co-product allocation is not made (all exchanges attributed to the loaded ammonia, mass share of the aqueous ammonia 0.6 percent)"
+    source: "stream S11 (D-009)"
+  - {key: product:VENT, emission: true, source: "washed inert vent S12 to the vent header (D-009)"}
+  # The washed vent S12 is listed by component (D-009): the permanent gases are the atmosphere's own,
+  # ammonia, methane and hydrogen are released. The packaged climate method has no factor for
+  # ammonia and hydrogen: they stay uncharacterised gaps (cheme.lca-elementary-uncharacterised),
+  # not zero.
+  - {key: emission:N2, free: true, source: "nitrogen of the washed vent S12, returned to the atmosphere"}
+  - {key: emission:AR, free: true, source: "argon of the washed vent S12, returned to the atmosphere"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "ammonia left in the washed vent S12 (1 percent of the vent, 0.1 percent of the vent ammonia, D-009)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "methane of the loop inerts in the washed vent S12 (D-005, D-009)"}
+  - {key: emission:H2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydrogen of the loop inerts in the washed vent S12 (D-005, D-009)"}
+
+emission_exclusions:
+  - id: standby-diesel
+    method: combustion
+    reason: "the diesel standby compressor of the article runs only on failure and is not in the flowsheet; its fuel and exhaust are not estimated, not claimed negligible (D-008)"
+    source: "D-008"
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive ammonia from flanges, seals, valves and the ship connection is not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage"
+    source: "design basis"
+  - id: relief-and-loading-arm
+    method: non-routine
+    reason: "relief discharges, loading-arm purges and ship vapour return (not drawn, D-001, I-03) are not estimated"
+    source: "D-001, I-03"
+  - id: fan-power-air-cooler
+    method: effluent
+    reason: "fan power of the air-cooled condenser is not in the flowsheet (air cooling is a free sink here)"
+    source: "D-008"
+
+cutoff:
+  - {id: fan-power, title: "Air-cooler fan power", unit: kWh, per_year: 3000000, reason: "about 6.4 MW of air-cooled duty at an assumed 0.06 kW per kW of duty is about 380 kW x 8000 h/a (ASSUMED order of magnitude, no air cooler designed); not in the flowsheet", source: "D-008"}
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "5224"}
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, ammonia-terminal-1 concept entry (agent-generated, unreviewed)"

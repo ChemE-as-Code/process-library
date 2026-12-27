@@ -1,0 +1,47 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Phthalonitrile by fluid-bed ammoxidation of o-xylene, issue ChemE-as-Code/process-library#1506.
+# Values marked ASSUMED are engineering choices of this concept study, not client or licensor
+# data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: dried phthalonitrile crystals to storage (stream S15 of process/flowsheet.yaml, incl. phthalimide and residual water)
+  product: {value: 1250.0, unit: kg/h, provenance: assumed}            # ASSUMED (D-002)
+  product_t_per_a: 10000
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked (fluid-bed velocity limits)
+feeds:
+  - name: o-Xylene (from processes/p-xylene-1)
+    source_of_values: "ASSUMED (D-003): taken as pure; the co-product of p-xylene-1 is 99.3 wt%"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: set by the product rate (spec SP-RATE)
+  - name: Ammonia make-up, liquid (from processes/ammonia-1)
+    source_of_values: "ASSUMED (D-003): pure; the rate closes the reactor's ammonia/o-xylene ratio of 25.77 mol/mol (spec SP-NH3)"
+    conditions: {pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Process air
+    source_of_values: "ASSUMED (D-003): dry air N2 78.12 / O2 20.95 / Ar 0.93 mol%; 5.0 mol O2 per mol o-xylene (US 3 637 797 Example 1, D-004)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Natural gas (support fuel of the thermal oxidiser, taken as methane)
+    source_of_values: "ASSUMED (D-008): the amount that keeps the firebox near 1115 K (scripts/balance.py)"
+products:
+  - name: Phthalonitrile, dried crystals
+    purity: "one grade: about 98.3 wt% phthalonitrile, 1.5 wt% phthalimide, 0.2 wt% water (US 3 637 797 Example 8 reports 98.3 % for a dried pilot product; the impurity and the water ASSUMED, D-005). A sublimed or distilled grade is outside this entry"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "product silo (outside the boundary)"}
+  - name: Process wastewater
+    use: "to biological treatment (D-006)"
+utilities:
+  - {name: Electric power, use: "air blower, tail-gas chiller, pumps, filter and dryer drives", note: "ASSUMED (D-009)"}
+  - {name: MP steam bought, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, use: "ammonia stripper (beyond the plant's own steam), vaporisers, dryer", note: "ASSUMED level (D-009); no steam is exported"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009): the library cooling tower utility-cooling-tower, 25/35 C"}
+  - {name: Refrigeration, note: "tail gas to 278 K; electric chiller COP 3.5 ASSUMED (D-007)"}
+site:
+  location: ASSUMED generic site (not chosen), integrated with o-xylene and ammonia supply
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: vapour-phase ammoxidation of o-xylene in a fluidised bed over vanadium-antimony oxide on alumina (D-001)."
+  - "Reactor model: conversion step with the single-pass product slate of EP 0 222 249 B1, Example 1 (470 C, 79.6 mol% phthalonitrile and 6.6 mol% o-tolunitrile on o-xylene; 79.7 mol% phthalonitrile on returned o-tolunitrile). Not kinetics."
+  - "ASSUMED: air instead of the source's oxygen, so nitrogen dilutes the feed; oxygen 5.0 mol per mol o-xylene (D-004)."
+  - "ASSUMED: burnt carbon 93 % to CO2, 5 % to CO, 2 % to HCN; 2 % of the ammonia fed burns to N2; phthalimide 1.13 mol% on o-xylene (D-004)."
+  - "ASSUMED: ammonia recovered by a phosphate absorber and stripper (US 4 287 162) with 99.5 % recovery (D-006)."
+  - "ASSUMED: tail gas chilled to 278 K to return o-tolunitrile (D-007), then burnt with 99 % destruction and 10 % of the fuel nitrogen to NO (D-008)."

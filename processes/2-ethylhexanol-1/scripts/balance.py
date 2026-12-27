@@ -77,7 +77,10 @@ CPG = {
 
 # design choices (DESIGN.md D-009), ASSUMED unless stated
 ALPHA_ISO = 1.43  # isobutanal/n-butanal relative volatility at 338 K (thermo's vapour pressures)
-C102_R_OVER_RMIN = 1.10  # 100 theoretical plates are 2.7 x Fenske's minimum (SRC-1)
+# C-102's design reflux: the Aspen RADFRAC design of D-015 (94 stages, feed stage 78, reflux ratio 100 on the
+# distillate S15), 1.1 x the 90 that the less favourable property basis (ideal liquid) needs; not 1.1 x Underwood's
+# minimum at a constant volatility (D-004, D-013)
+C102_REFLUX = 100.0
 C102_TOP_K = 338.15  # head 60-70 C (SRC-1)
 REFLUX = {"C401": 3.0, "C402": 1.0, "C403": 1.0}
 TOP_K = {"C401": 350.15, "C402": 409.15, "C403": 420.15}
@@ -104,7 +107,7 @@ CLOSURE = (
     ("V101", ("S7",), ("S8", "S12"), (), ()),
     ("X101", ("S8",), ("S9", "S10"), (), ()),
     ("C101", ("S51", "S2"), ("S3", "S13"), (), ()),
-    ("C102", ("S13",), ("S14", "S15", "S16", "S17"), ("Q1", "Q17"), ("Q5",)),
+    ("C102", ("S13",), ("S14", "S15", "S16", "S17"), ("Q1", "Q17", "Q19"), ("Q5",)),
     ("M201", ("S17", "S18", "S19"), ("S20",), (), ()),
     ("R201", ("S20",), ("S21",), (), ("Q6",)),
     ("E201", ("S21",), ("S22",), (), ("Q7",)),
@@ -253,21 +256,23 @@ def main() -> None:
     d15 = n("S15")
     x_d = d15["IBAL"] / sum(d15.values())
     r_min = (x_d / x_f - ALPHA_ISO * (1 - x_d) / (1 - x_f)) / (ALPHA_ISO - 1)
-    r102 = C102_R_OVER_RMIN * r_min
+    r102 = C102_REFLUX
     v102 = {c: v * (r102 + 1) for c, v in d15.items()}
     for c, v in n("S16").items():
         v102[c] = v102.get(c, 0.0) + v
     q_c102 = (latent(v102, C102_TOP_K) + h("S15", C102_TOP_K) - h("S15") + h("S16", C102_TOP_K)
               - h("S16") + h("S14", C102_TOP_K, "vapor") - h("S14"))
     q_reb102 = q_c102 + h("S14") + h("S15") + h("S16") + h("S17") - h("S13")
-    if q_r101 < q_reb102:
-        raise SystemExit("C-102's reboiler exceeds R-101's heat: add steam to it (D-009)")
-    # R-101's heat covers C-102's reboiler (Q17 from the heavies step, Q1 the rest from the
-    # hydroformylation step); the hydroformylation step's surplus goes to the trim cooler
+    # R-101's heat goes first to C-102's reboiler (Q17 from the heavies step, Q1 the rest from the
+    # hydroformylation step); the hydroformylation step's surplus goes to the trim cooler, and a
+    # reboiler larger than R-101's heat takes the rest from MP steam (Q19, D-015)
     q17 = h("S6") - h("S7")
+    q_hf = h("S5") - h("S6")  # heat of the hydroformylation step
+    q_need = q_reb102 - q17
     out["Q17"] = {"duty": round(q17, 1)}
-    out["Q1"] = {"duty": round(q_reb102 - q17, 1)}
-    out["Q18"] = {"duty": round(h("S5") - h("S6") - (q_reb102 - q17), 1)}
+    out["Q1"] = {"duty": round(min(q_need, q_hf), 1)}
+    out["Q18"] = {"duty": round(max(q_hf - q_need, 0.0), 1)}
+    out["Q19"] = {"duty": round(max(q_need - q_hf, 0.0), 1)}
     out["Q5"] = {"duty": round(q_c102, 1)}
     # C-102's vent compressor: the vent from the head (about atmospheric, no air leaking in) to
     # the fuel gas header at 150 kPa(a)

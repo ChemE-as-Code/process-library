@@ -1,7 +1,11 @@
 """MkDocs hook: include sections of repository files (README.md above all) into pages.
 
 Copied from ChemE-as-Code/core (docs/hooks/includes.py), so every ChemE-as-Code docs site
-includes its sources the same way; the only change is that GitHub links follow ``repo_url``.
+includes its sources the same way. The changes: GitHub links follow ``extra.repository_url``, else
+``repo_url`` (a site can link the repository's files without mkdocs-material's repository widget,
+which calls the GitHub API from the reader's browser), and badge images are dropped from
+included sections: shields.io (an outside image per reader; the published docs' CSP refuses it)
+and GitHub Actions status badges (their relative path resolves only on GitHub).
 
 The README and the project template are the single sources of the command guides; the pages
 only arrange their sections. A page includes one with a comment on a line of its own:
@@ -36,6 +40,15 @@ DIRECTIVE = re.compile(
     r"^<!--\s*(?P<kind>readme|include|include-code):\s*(?P<spec>.+?)\s*-->\s*$", re.M
 )
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
+# a badge image: shields.io, or a GitHub Actions status badge (its relative path only resolves on GitHub)
+_BADGE_SRC = r"\bsrc=\"(?:https://img\.shields\.io/|[^\"]*actions/workflows/[^\"]*/badge\.svg)[^>]*>"
+BADGE = re.compile(rf"<a\b[^>]*>\s*<img\b[^>]*{_BADGE_SRC}\s*</a>|<img\b[^>]*{_BADGE_SRC}")
+EMPTY_P = re.compile(r"<p\b[^>]*>\s*</p>\n?")
+
+
+def _debadge(text: str) -> str:
+    """The text without its badge images, and without a paragraph only they filled."""
+    return EMPTY_P.sub("", BADGE.sub("", text))
 LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)")
 
 _root = Path(".")
@@ -49,8 +62,13 @@ class IncludeError(ValueError):
 def on_config(config):
     global _root, _repo_blob
     _root = Path(config.config_file_path).parent
-    _repo_blob = (config.repo_url or "").rstrip("/") + "/blob/main/"
+    _repo_blob = repository_url(config) + "/blob/main/"
     return config
+
+
+def repository_url(config) -> str:
+    """The repository the pages link files in: ``extra.repository_url``, else ``repo_url``."""
+    return ((config.extra or {}).get("repository_url") or config.repo_url or "").rstrip("/")
 
 
 def _read(rel: str) -> list[str]:
@@ -159,12 +177,12 @@ def on_page_markdown(markdown, page, config, files):
         kind, spec = m.group("kind"), m.group("spec")
         try:
             if kind == "readme":
-                return _section_text("README.md", spec, page.file.src_uri)
+                return _debadge(_section_text("README.md", spec, page.file.src_uri))
             if kind == "include":
                 source, sep, rest = spec.partition("::")
                 if not sep:
                     raise IncludeError("expected PATH :: HEADING")
-                return _section_text(source.strip(), rest.strip(), page.file.src_uri)
+                return _debadge(_section_text(source.strip(), rest.strip(), page.file.src_uri))
             return _code_text(spec)
         except IncludeError as err:
             log.warning("%s: %s", page.file.src_uri, err)

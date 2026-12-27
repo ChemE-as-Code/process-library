@@ -1,7 +1,7 @@
 # Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/materials.yaml sha256:f7f183520be0549171819a3ba2040ec957febdb45205ed7675d677b540f6a99d
+# cheme-derived-from: process/materials.yaml sha256:b671b171c0cf097d5f7558da53128e1ce3b472cee08c5d66496216a9ea15b9e5
 #
 # The header of process/materials.yaml:
 # Components and templates of cyclohexanone-1. Schema cheme/process/v1 (`cheme schema
@@ -21,7 +21,9 @@
 #   estimates from thermo 0.6.1, ASSUMED. It is 0.1 % of the phenol converted, so its heat is
 #   negligible in R101's duty.
 # - normal boiling and melting points: thermo 0.6.1 / chemicals 1.5.2 as packaged (CRC and
-#   the HEOS reference equations); CHCH's from Joback, ASSUMED.
+#   the HEOS reference equations); CHCH's boiling point (537.15 K) and melting point (241.15 K)
+#   are the tabulated values of CRC / CAS Common Chemistry / Yaws as packaged for CAS 90-42-6
+#   (DESIGN.md D-014; the Joback estimates, 581.1 K and 308.0 K, were replaced).
 # - The heats of reaction these data give at 298.15 K (gas): phenol + 2 H2 -> cyclohexanone
 #   -226.1 + 96.4 = -129.7 kJ/mol; phenol + 3 H2 -> cyclohexanol -189.8 kJ/mol; cyclohexanol ->
 #   cyclohexanone + H2 +60.1 kJ/mol. R101's and R301's duties, which `cheme process propagate`
@@ -73,4 +75,4 @@ components:
     CASRegistryNumber: 90-42-6
     MolecularFormula: C12H20O
     MolecularWeight: {value: 180.291, unit: kg/kmol}
-    NormalBoilingPoint: {value: 581.1, unit: K}
+    NormalBoilingPoint: {value: 537.15, unit: K}

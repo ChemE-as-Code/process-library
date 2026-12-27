@@ -24,7 +24,8 @@ dehydrogenated over CuO/ZnO (US 4,670,605) back to cyclohexanone and hydrogen.
 hydrogen for 5 mol per mol phenol at the reactor and the purge for 5 mol% nitrogen, together with
 three tear streams (ADR 0060), two conversion reactors and seven component separators
 (`recovery:`). It writes the reactors' duties from the ideal-gas data (ADR 0059): R-101's 4.22 MW
-raised as 650 kPa(a) steam. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used
+raised as 650 kPa(a) steam. Needs cheme-as-code 1.13.0 for the balance and the first release
+after 1.17.0 for the DWSIM cross-check (process/simulation.yaml). DESIGN.md lists the core features used
 and the core limits hit.
 
 Headline numbers and their caveats:
@@ -39,7 +40,15 @@ Headline numbers and their caveats:
   cyclohexanone/cyclohexanol ratio; this plant's ratio is Example 2's. The columns are component splits with
   ASSUMED reflux ratios: no property package of core covers these liquids or the
   phenol-cyclohexanone azeotrope, so every duty but the reactors' comes from `scripts/balance.py`
-  (L-1, L-2).
+  (L-1, L-2). The reflux ratios carry open questions: on measured vapour pressures
+  (`scripts/column_shortcut.py`) C-202's reflux of 2 is 1.45 times the minimum, not the 1.6 of
+  D-009, so its duty (and the LP steam figure above) could be about 7 % higher (D-013, O-8);
+  C-204's bottoms are about 403 K by two calculations, not the assumed 450 K that puts its
+  reboiler on HP steam (D-014).
+- A DWSIM (Peng-Robinson) cross-check of the balance, `process/simulation.yaml` (D-012 to D-015),
+  fills no plant value. Its minimum refluxes for C-202 and C-204 contradict the package's own
+  vapour pressures and are not used; its 40 % cyclohexanone cut for C-203 is a sensitivity test
+  of the ASSUMED azeotrope split.
 - The flash drums' splits come from a Raoult flash in `scripts/flash_splits.py`, copied by hand
   (L-3, core issue ChemE-as-Code/core#397).
 - The LCI links phenol to `acetone-1` and hydrogen to `hydrogen-1`; the purge gas and the heavy

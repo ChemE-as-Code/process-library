@@ -1,0 +1,95 @@
+# Process Atlas manifest of chlorinated-residue-incineration-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+#
+# Issue #1486 (Port of Rotterdam node CL8, tracker #1887). The residues enter burden-free under the
+# library's cut-off model (docs/system-model.md section 3): the recovered hydrochloric acid and the
+# exported MP steam carry the treatment, the EDC/VCM plant that hands the residues over carries
+# none (DESIGN.md D-003). The steam carries no inventory_key: exported steam is a co-product
+# allocated by exergy (library ADR 0056) and is never an automatic producer of the site's steam.
+schema: cheme-as-code/process/v1
+id: chlorinated-residue-incineration-1
+title: Incineration of chlorinated EDC/VCM residues with hydrochloric acid recovery (3.2 t/h)
+summary: >-
+  The light and heavy ends of an EDC/VCM plant (3.2 t/h, mostly 1,2-dichloroethane and
+  1,1,2-trichloroethane) burnt with air at 1200 C, the heat raised as MP steam, the HCl absorbed to
+  30 wt% hydrochloric acid and the rest scrubbed with caustic soda. Concept stage, balance solved
+  by core, preliminary LCI per kg of acid with the steam allocated by exergy.
+description: |
+  The liquid heavy ends and the light-ends vent gas of EDC purification, at the rates and
+  compositions of node CL8 of the Port of Rotterdam dataset (Tan et al. 2024), burn in a
+  refractory-lined liquid/vent-gas incinerator on ambient air with a natural-gas pilot. The air is
+  set so that the gas leaves the furnace at 1473 K (1200 C, 100 K above the 1100 C the Industrial
+  Emissions Directive asks for waste of more than 1 % organic chlorine), which gives 9.6 % O2 dry.
+  Every organic burns out to CO2, water and HCl; the HCl/Cl2 split is the Deacon equilibrium at the
+  furnace exit (3.6 % of the chlorine as Cl2), taken as frozen on cooling. A fire-tube waste-heat
+  boiler cools the gas to 773 K and raises 8.16 t/h of saturated steam at 1500 kPa(a); a water
+  quench takes it to 339 K, through the PCDD/F de novo window (the time through it ASSUMED under
+  about 1 s, the quench not sized, D-006). A cooled
+  falling-film absorber with a tails tower takes 99.9 % of the HCl into 30 wt% hydrochloric acid
+  (6.80 t/h); a caustic scrubber neutralises the remaining HCl and the chlorine, its bleed going to
+  wastewater treatment, and an induced-draught fan sends the gas to the stack at the medians of
+  the LVOC BREF's combined EDC/VCM end-of-pipe data (Table 11.4).
+
+  The material balance is solved by cheme-as-code: conversion steps for the furnace, the Deacon
+  equilibrium and the scrubber, component separators for the absorber and the scrubber's bleed.
+  The furnace's energy balance, the equilibrium, the boiler, the quench, the absorber and the
+  scrubber's water are scripts/balance.py's. Per kg of acid: 0.474 kg of residue, 1.20 kg of MP
+  steam exported, 0.028 kg of 50 wt% caustic soda, 0.0037 kg of natural gas, 0.018 kWh of fan
+  power, 0.95 kg of process water and 0.375 kg of fossil CO2. 96.3 % of the chlorine fed leaves
+  in the acid. See DESIGN.md for every assumption and for where this design departs from node CL8.
+families: [waste-treatment, chlorinated-organics]
+keywords: [chlorinated residues, heavy ends, light ends, EDC, VCM, "1,1,2-trichloroethane", incineration, liquid injection incinerator, hydrogen chloride recovery, hydrochloric acid, HCl absorption, falling-film absorber, waste-heat boiler, quench, Deacon equilibrium, caustic scrubber, PCDD/F, Port of Rotterdam, chlorine recovery]
+facets:
+  feedstock_basis: [fossil]
+  unit_operations: [combustion, incineration, heat-exchange, absorption, scrubbing]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The capacity and the residues come
+# from the Rotterdam dataset; the furnace temperature, the absorber's recovery, the acid strength,
+# the caustic excess and the fans are assumed, the emissions are the LVOC BREF's medians (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 9 steps within tolerance; cheme assess lca --balance closes
+    C, H, O, N, Cl, Na and Ar). cheme process propagate solves the conversion steps R101, R102 and
+    R201 and the component separators C101 and V201; their conversions and splits, the air, the
+    process waters, the caustic, the gas temperatures and every energy stream come from
+    scripts/balance.py (re-checked by the library's scripts/check_balance_scripts.py).
+chemistry:
+  inputs:
+    - {chemical: ethylene-dichloride, role: feedstock, inventory_key: "feed:LE", note: "feed:LE: light ends and vents of EDC purification, vapour, 2354 kg/h (67 wt% EDC, nitrogen, chloroethane, chloromethane, CCl4, VCM; node CL8 stream WS-LE), burden-free under the library's cut-off (D-002, D-003)"}
+    - {chemical: 1-1-2-trichloroethane, role: feedstock, inventory_key: "feed:HE", note: "feed:HE: heavy ends of EDC purification, liquid, 870 kg/h (78 wt% 1,1,2-trichloroethane, the rest EDC; node CL8 stream WS-HE), burden-free under the library's cut-off (D-002, D-003)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "feed:AIR: combustion air, free; its N2, O2 and argon leave with the flue gas"}
+    - {chemical: methane, role: feedstock, note: "feed:NG: pilot and support natural gas, 25 kg/h as a year average (ASSUMED, D-004), linked by mass to the shared natural-gas entry (no inventory_key, as waste-incineration-1)"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:CAUS", note: "feed:CAUS: caustic soda 50 wt% for the scrubber, 10 % over the HCl and Cl2 it takes (D-008), linked kg for kg of solution to chlor-alkali-1's product NAOH"}
+    - {chemical: water, role: utility, inventory_key: "feed:QW", note: "feed:QW: quench water, evaporated into the gas (D-006)"}
+    - {chemical: water, role: utility, inventory_key: "feed:AW", note: "feed:AW: absorber water, the water of the 30 wt% acid with what the gas brings (D-006)"}
+    - {chemical: water, role: utility, inventory_key: "feed:SW", note: "feed:SW: scrubber make-up water, set by the bleed's 10 wt% salts (D-008)"}
+  outputs:
+    - {chemical: hydrogen-chloride/acid-30, role: main-product, inventory_key: "product:HCLAQ", note: "product:HCLAQ: hydrochloric acid 30 wt% HCl, 6.80 t/h, counted by mass of the acid (2.11 kg per kg of residue); the functional unit"}
+    - {chemical: steam, role: co-product, note: "product:MPS: saturated MP steam at 1500 kPa(a) from the waste-heat boiler, 8.16 t/h (5.32 MW), allocated by exergy; no inventory_key (see the header)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil CO2 of the residues and the pilot gas"}
+    - {chemical: hydrogen-chloride, role: emission, inventory_key: "emission:HCL", note: "HCl slip at the LVOC BREF median, 3 mg/Nm3 (D-007)"}
+    - {chemical: chlorine, role: emission, inventory_key: "emission:CL2", note: "Cl2 slip at the LVOC BREF median, 1.2 mg/Nm3 (D-007)"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "water vapour in the flue gas"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "forced- and induced-draught fans, 122 kW; pumps not modelled (D-009)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "298/308 K (ASSUMED), the HCl absorber's heat of absorption, 3.89 MW (D-006)"}
+basis: {capacity: "3224 kg/h of EDC/VCM light and heavy ends (25.8 kt/a in 8000 h), node CL8 of the Port of Rotterdam dataset; the LCI per kg of 30 wt% hydrochloric acid (0.474 kg of residue per kg)"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "ChemE-as-Code/process-library#1486: incineration of chlorinated organic residues with HCl recovery (this entry)", url: "https://github.com/ChemE-as-Code/process-library/issues/1486"}
+  - {title: "ChemE-as-Code/process-library#1887: Port of Rotterdam dataset (Tan et al. 2024) tracker", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0 (node CL8, Chlorine recovery; NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam. Circular Economy and Sustainability (the paper the dataset underlies)", doi: 10.1007/s43615-024-00410-5}
+  - {title: "Falcke, H., Holbrook, S., Clenahan, I., López Carretero, A., Sanalan, T., Brinkmann, T., Roth, J., Zerger, B., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (sections 11.2.2.6, 11.4.1.3, 11.4.3.5, Tables 11.4 and 11.19, BAT 76 and 77)", doi: 10.2760/77304}
+  - {title: "Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration. JRC Science for Policy Report EUR 29971 EN (section 2.5.8, the PCDD/F de novo window)", doi: 10.2760/761437}
+  - {title: "Directive 2010/75/EU on industrial emissions (IED), Chapter IV, Article 50(2): 1100 C for two seconds for hazardous waste with more than 1 % halogenated organic substances, as chlorine", url: "https://eur-lex.europa.eu/eli/dir/2010/75/oj"}
+  - {title: "UNEP (2013) Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs under Article 5 of the Stockholm Convention, Part II, section 1.2 Hazardous waste incineration (emission factors by class)", url: "https://toolkit.pops.int/"}
+  - {title: "Parker, V.B. (1965) Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards (heat of solution of HCl at infinite dilution)", doi: 10.6028/NBS.NSRDS.2}
+  - {title: "Szargut, J., Morris, D.R., Steward, F.R. (1988) Exergy Analysis of Thermal, Chemical and Metallurgical Processes. Hemisphere, New York (standard chemical exergies of the elements, reference environment model II)"}
+  - {title: "Bell, C. et al. chemicals 1.5.2 and thermo 0.6.1 (MIT licence): ideal-gas formation enthalpies, entropies and heat capacities", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Bell, I.H., Wronski, J., Quoilin, S., Lemort, V. (2014) CoolProp 8.0.0 (IAPWS-95 for water and steam)", doi: 10.1021/ie4033999}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/chlorinated-residue-incineration-1, access: public}

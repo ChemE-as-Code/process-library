@@ -43,7 +43,7 @@ route, catalytic cracking, and the recovery of the incinerator's HCl (DESIGN.md 
 | chlorine (as Cl2) | 595 kg | 590 |
 | oxygen | 130 kg | 130-140 |
 | natural gas | 3.78 GJ | fuel 3.4-4.2 |
-| steam import | 0 | 0.3-1.7 GJ (with 0.43-3.5 GJ recovered) |
+| steam import | 0.18 GJ (MP steam to C-402, D-016) | 0.3-1.7 GJ (with 0.43-3.5 GJ recovered) |
 | electricity | 111 kWh | 110-210 |
 | caustic soda (100 %) | 32.5 kg | named, not quantified |
 | light + heavy residues, incinerated | 33 kg | 20-62 |
@@ -69,7 +69,8 @@ the oxychlorination water's HCl and the incinerated residues' and vents' HCl (D-
   furnace's loss are ASSUMED inside the sources' ranges.
 - The oxychlorinator is the patent's fixed bed. Most plants run fluidised beds.
 - The cracking heat from the ATcT data (+60 kJ/mol) is lower than the BREF's +71 (D-005).
-- No steam import: both reaction heats are used in full, an idealisation (D-008).
+- Both reaction heats are used in full, an idealisation (D-008); the only steam import is the
+  1.85 MW (0.18 GJ/t) by which the DWSIM check's C-402 reboiler exceeds the hand balance (D-016).
 - Fugitive EDC and VCM, storage, the incinerator's residual pollutants and the effluent's
   pollutants are declared exclusions, not estimated. The catalyst is a gap.
 

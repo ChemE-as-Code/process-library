@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-12T11:42:53Z",
+      "run_at": "2026-12-22T23:46:21Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,16 +14,15 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "7fe097415b609153",
       "inputs": {
-        "commit": "25f10edd8697e8847abdfb893dfa9e2e73d01f29",
+        "commit": "4ca573ef1dc7a8eeeb1d2c9c0e888e8926e30f31",
         "dirty": [
-          "process/flowsheet.yaml",
-          "process/simulation.yaml"
+          "process/flowsheet.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:8ec2a5c8961ef3afe33ec330be6cc16a1fcc5328d5ede5884d4c92ccf1c83560",
+          "process/flowsheet.yaml": "sha256:d510b54b8bacbc74fa6be472d8e4b5bffeddebc4444eda252aee00dc15043dd4",
           "process/materials.yaml": "sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be",
           "process/reactions.yaml": "sha256:f1548e56e120b76949c1487fbe7bd8280bf59f4e166f0cc8699a98a3caf0fcc9",
-          "process/simulation.yaml": "sha256:db03314eb63f76fe624e3b0f84ce80aaa1ac46a3e0f81471b452efb812014f8c"
+          "process/simulation.yaml": "sha256:68cf7111f5f22069395893aab533422af1beedd067b666361508348edf5c1065"
         }
       },
       "converged": true,
@@ -455,7 +454,7 @@
           "converged": true,
           "results": {
             "condenser_kW": 19.666451303723328,
-            "reboiler_kW": 4311.4974407275,
+            "reboiler_kW": 4330.278286827447,
             "min_reflux": -0.024002220039729384,
             "min_stages": 2.0560403600034425,
             "stages": 3.6079532320325236
@@ -539,6 +538,11 @@
         },
         {
           "id": "D201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "X202",
           "status": "excluded",
           "reason": "exclude: in process/simulation.yaml"
         }
@@ -2108,7 +2112,7 @@
           "id": "S50",
           "values": {
             "temperature": {
-              "value": 284.068,
+              "value": 313.739,
               "unit": "K"
             },
             "pressure": {
@@ -2680,7 +2684,7 @@
           "id": "Q401",
           "values": {
             "duty": {
-              "value": 4311.5,
+              "value": 4330.28,
               "unit": "kW"
             }
           },
@@ -2784,7 +2788,7 @@
       "findings": [
         {
           "file": "process/flowsheet.yaml",
-          "line": 1027,
+          "line": 1105,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S53: solved iteratively (DWSIM Recycle)",
@@ -2796,7 +2800,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 861,
+          "line": 939,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S32: solved iteratively (DWSIM Recycle)",
@@ -2808,7 +2812,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 883,
+          "line": 961,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S34: solved iteratively (DWSIM Recycle)",
@@ -2820,7 +2824,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 171,
+          "line": 172,
           "level": "info",
           "rule": "cheme.process-sim-exchanger-zones",
           "message": "E301: S33, S37 change phase; the internal approach is not checked (no zone temperatures), only the composites at constant heat capacity flow",
@@ -2832,7 +2836,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 114,
+          "line": 115,
           "level": "info",
           "rule": "cheme.process-sim-energy-stated",
           "message": "X201: specified split, enthalpy out minus in -0.7177 kW (tolerance 0.382 kW; positive: heat the unit would have to take in); stated as a residual of the plant closure, not judged and not a utility",
@@ -2844,7 +2848,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 180,
+          "line": 181,
           "level": "warning",
           "rule": "cheme.process-sim-formation-data",
           "message": "R301: the reaction heat DWSIM simulates differs from the formation enthalpies declared in process/materials.yaml by 5.94 kW (data tolerance 4.76 kW, 1% of the reaction heat): C2H6 -83780 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -83820 in DWSIM (ChemSep): +40 kJ/kmol, +0.6192 kW; BZ 83180 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%)), 82880 in DWSIM (ChemSep): +300 kJ/kmol, +4.644 kW; TOL 50410 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 50170 in DWSIM (ChemSep): +240 kJ/kmol, +0.22 kW; EB 29900 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 29920 in DWSIM (ChemSep): -20 kJ/kmol, +0.3096 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.03667 kW; C9A -13800 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -13920 in DWSIM (ChemSep): +120 kJ/kmol, +0.11 kW",
@@ -2856,7 +2860,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 187,
+          "line": 188,
           "level": "info",
           "rule": "cheme.process-sim-formation-data",
           "message": "R301B: the simulated reaction heat differs by -0.173 kW from the project's formation enthalpies, within the data tolerance 0.174 kW: PX 18000 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 18030 in DWSIM (ChemSep): -30 kJ/kmol, -0.6537 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.4582 kW; OX 19100 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)), 19080 in DWSIM (ChemSep): +20 kJ/kmol, +0.02246 kW",
@@ -2868,7 +2872,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 601,
+          "line": 655,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S3 (design): the mole fractions C101 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2881,7 +2885,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 612,
+          "line": 666,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S4 (design): the mole fractions C101 returned sum to 0.99907073, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2894,7 +2898,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 668,
+          "line": 722,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S10 (design): the mole fractions P201 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2907,7 +2911,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 994,
+          "line": 1072,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S50 (design): the mole fractions C401 returned sum to 1.0000322, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2920,7 +2924,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1005,
+          "line": 1083,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S51 (design): the mole fractions C401 returned sum to 0.99999782, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2933,7 +2937,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1016,
+          "line": 1094,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S52 (design): the mole fractions C402 returned sum to 0.99994502, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2946,7 +2950,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1027,
+          "line": 1105,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S53 (design): the mole fractions C402 returned sum to 1.0000062, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2959,7 +2963,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1038,
+          "line": 1116,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S54 (design): the mole fractions C403 returned sum to 0.99999795, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2972,7 +2976,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1049,
+          "line": 1127,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S55 (design): the mole fractions E401 returned sum to 0.99999795, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2985,7 +2989,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1060,
+          "line": 1138,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S56 (design): the mole fractions C403 returned sum to 0.9991863, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -2998,7 +3002,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1071,
+          "line": 1149,
           "level": "warning",
           "rule": "cheme.process-composition-sum",
           "message": "stream S57 (design): the mole fractions E402 returned sum to 0.9991863, not 1 within 1e-06 (kept as returned, not normalised)",
@@ -3532,14 +3536,14 @@
             {
               "id": "C401",
               "unit": "shortcut_column",
-              "heat_in_kW": 4291.830989423777,
+              "heat_in_kW": 4310.611835523724,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -4633.134039810485,
-              "enthalpy_out_kW": -341.30305038670724,
+              "enthalpy_out_kW": -322.5222042867606,
               "residual_kW": 0.0,
-              "tolerance_kW": 43.48162329821882
+              "tolerance_kW": 43.66943175921829
             },
             {
               "id": "C402",
@@ -3606,7 +3610,7 @@
               "S6",
               "S8"
             ],
-            "heat_in_kW": -1196.9954840848043,
+            "heat_in_kW": -1178.2146379848575,
             "work_in_kW": 876.3668925276559,
             "basis": "formation",
             "reasons": [],
@@ -3616,9 +3620,9 @@
             },
             "status": "ok",
             "enthalpy_in_kW": -3609.203568771818,
-            "enthalpy_out_kW": -3471.70589039486,
-            "residual_kW": 0.3016782226889063,
-            "tolerance_kW": 21.249819977547766,
+            "enthalpy_out_kW": -3452.9250442949137,
+            "residual_kW": 0.30167822268845157,
+            "tolerance_kW": 21.0620115165483,
             "formation_kW": -458.54226941262397,
             "project_formation_kW": -452.77622405222314
           }
@@ -3899,7 +3903,7 @@
         ],
         "utilities": {
           "totals_kW": {
-            "hot_utility": 41268.576283580835,
+            "hot_utility": 41287.35712968078,
             "cold_utility": 42626.185981761664,
             "power_in": 876.3668925276559,
             "power_out": 0.0,
@@ -4078,7 +4082,7 @@
               "id": "C401",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 4311.4974407275,
+              "kW": 4330.278286827447,
               "terminal": "HPS"
             },
             {

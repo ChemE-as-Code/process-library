@@ -1,6 +1,8 @@
 # 0051. A change to library tooling checks no plant
 
-- **Status:** Proposed
+- **Status:** Proposed; amended by [0069](0069-check-scripts-declare-themselves-and-ci-runs-them.md)
+  (`BALANCE` also takes `scripts/run_check_scripts.py`; a change to it checks every process's
+  balance and check scripts)
 - **Deciders:** the owner (drafted by an agent session to cut CI cost)
 - **Scope:** continuous integration (`scripts/ci_scope.py`, `.github/workflows/validate.yml`);
   amends [0046](0046-ci-checks-the-plants-a-change-can-affect-slowest-first.md)

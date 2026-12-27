@@ -281,9 +281,12 @@ def test_lca_links_and_allocation(streams, mw):
     }
     sheet = _load("process/flowsheet.yaml")
     hps = next(n for n in sheet["products"] if n["id"] == "HPS")
-    t_steam = hps["utility"]["supply_temperature"]["value"]  # K, core's carrier temperature
+    assert hps["utility"]["return_temperature"]["value"] == 378.15
+    assert hps["utility"]["pressure"]["value"] == 4100
+    # D-012, CoolProp from feed water to saturated vapour at 4100 kPa.
+    t_mean = 2357.104 / 4.699122  # delta h / delta s, K
     duty = sum(s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("to", "").startswith("HPS."))
-    exergy["the exported HP steam"] = duty * 3600 * (1 - 298.15 / t_steam)  # Carnot factor
+    exergy["the exported HP steam"] = duty * 3600 * (1 - 298.15 / t_mean)  # Carnot factor
     total = sum(exergy.values())
     for name, value in exergy.items():  # the shares D-011 states
         _stated(value / total * 100, "DESIGN.md", rf"Allocation by exergy between .*?{name} \(([0-9.]+) %\)", name)

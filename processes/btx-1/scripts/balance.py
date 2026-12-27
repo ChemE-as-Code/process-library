@@ -14,8 +14,13 @@ reacts, so core writes no duty. This script reads the propagated streams and giv
   the column's energy balance;
 - the extraction section's heat (Q3), 526 Btu per lb of extract, the conventional scheme of
   US 5,176,821 (DESIGN.md SRC-3), and its heat rejected (Q4) from its energy balance;
-- the clay treater feed heater E-301 (Q5), the rundown coolers (Q8, Q11, Q14, Q15) and the
-  pumps (P1).
+- the clay treater feed heater E-301 (Q5), the rundown coolers (air coolers down to T_AIR_CW,
+  Q16 to Q19, and cooling-water trims, Q8, Q11, Q14, Q15) and the pumps (P1);
+- the fans (DESIGN.md D-014), from the air flow each needs: at C-101 the furnace's
+  forced-draft (combustion-air) fan and the condenser's air-cooler fans (P2; the furnace's
+  induced-draft fan is not counted, it is in the lca/lca.yaml cut-off other-power); in the
+  fractionation the fans of the condensers (Q7, Q10, Q13) and of the rundown air coolers (Q16
+  to Q19) (P3).
 
 Phase equilibrium: Raoult's law with thermo's vapour pressures (thermo 0.6.1); the aromatics
 and the lumped non-aromatics are taken as an ideal liquid (an estimate, DESIGN.md L-2), water
@@ -60,6 +65,19 @@ DP = {  # pressure rises, kPa, of the pumped streams (flowsheet pressures; reflu
     "S26": 270.0, "S29": 280.0, "S32": 340.0, "S34": 300.0,  # products to storage
 }
 REFLUX_DP = 300.0
+# air coolers and fans (DESIGN.md D-014), ASSUMED unless a source is named
+T_AIR_CW = 328.15  # K: heat above to air coolers, below to cooling water (as refinery-distillation-1 D-010)
+AIR_T_IN = 298.15  # K: ambient air, the cooling water's supply temperature (D-007)
+AIR_DT = 20.0  # K: air temperature rise across an air cooler (10 K below the coldest process outlet, 328 K)
+FAN_DP = 150.0  # Pa: fan static pressure of an air cooler (bundle and plenum)
+FAN_EFF = 0.65  # fan, drive and motor
+FURNACE_EFF = 0.90  # C-101 furnace: absorbed duty per fuel LHV, with an air preheater
+CH4_LHV = 802.3 / 16.043  # MJ/kg: methane, standing for natural gas (heat of combustion, gas water)
+AIR_PER_CH4 = 2.0 / 0.2095 * 28.96 / 16.043  # kg of stoichiometric air per kg of methane
+EXCESS_AIR = 0.15  # fraction of excess combustion air
+FD_DP = 2500.0  # Pa: forced-draft fan, burners, air preheater and ducts (no induced-draft fan, D-014)
+CP_AIR = 1.006  # kJ/(kg K)
+RHO_AIR = 101325.0 * 28.96e-3 / (8.314 * AIR_T_IN)  # kg/m3, ideal gas at the fan inlet
 
 
 def load():
@@ -215,16 +233,36 @@ def main() -> None:
     q4 = q3 + p_ext + h_ext_in - h_ext_out
 
     q5 = h_liq(n["S10"], temp["S18"]) - h_liq(n["S10"], temp["S10"])
-    q8 = h_liq(n["S25"], t22) - h_liq(n["S26"], temp["S26"])
-    q11 = h_liq(n["S27"], t27) - h_liq(n["S29"], temp["S29"])
-    q14 = h_liq(n["S30"], t30) - h_liq(n["S32"], temp["S32"])
-    q15 = h_liq(n["S33"], t33) - h_liq(n["S34"], temp["S34"])
+
+    # rundown coolers: an air cooler down to T_AIR_CW, a cooling-water trim below (D-014)
+    def rundown(hot: str, t_hot: float, cold: str) -> tuple[float, float]:
+        t_split = max(T_AIR_CW, temp[cold])
+        air = h_liq(n[hot], t_hot) - h_liq(n[hot], t_split) if t_hot > t_split else 0.0
+        return air, h_liq(n[hot], min(t_hot, t_split)) - h_liq(n[cold], temp[cold])
+
+    q16, q8 = rundown("S25", t22, "S26")
+    q17, q11 = rundown("S27", t27, "S29")
+    q18, q14 = rundown("S30", t30, "S32")
+    q19, q15 = rundown("S33", t33, "S34")
+
+    # fans (D-014): air-cooler fans from the air flow each duty needs; the furnace's
+    # combustion-air fan from the fuel the C-101 furnace burns
+    def fan(q_kw: float) -> float:
+        return q_kw / (CP_AIR * AIR_DT) / RHO_AIR * FAN_DP / FAN_EFF / 1000.0
+
+    q_air_frc = duty["C401"][1] + duty["C402"][1] + duty["C403"][1] + q16 + q17 + q18 + q19
+    q_air = duty["C101"][1] + q_air_frc
+    fuel_kg_s = duty["C101"][0] / FURNACE_EFF / 1000.0 / CH4_LHV
+    p_fd = fuel_kg_s * AIR_PER_CH4 * (1.0 + EXCESS_AIR) / RHO_AIR * FD_DP / FAN_EFF / 1000.0
+    p2 = p_fd + fan(duty["C101"][1])  # C-101: furnace combustion-air fan and condenser fans
+    p3 = fan(q_air_frc)  # fractionation: condenser and rundown air-cooler fans
 
     values = {
         "Q1": duty["C101"][0], "Q2": duty["C101"][1], "Q3": q3, "Q4": q4, "Q5": q5,
         "Q6": duty["C401"][0], "Q7": duty["C401"][1], "Q8": q8,
         "Q9": duty["C402"][0], "Q10": duty["C402"][1], "Q11": q11,
-        "Q12": duty["C403"][0], "Q13": duty["C403"][1], "Q14": q14, "Q15": q15, "P1": p1,
+        "Q12": duty["C403"][0], "Q13": duty["C403"][1], "Q14": q14, "Q15": q15,
+        "Q16": q16, "Q17": q17, "Q18": q18, "Q19": q19, "P1": p1, "P2": p2, "P3": p3,
     }
     for key, value in values.items():
         out[key] = {"duty": round(float(value), 1)}
@@ -235,17 +273,22 @@ def main() -> None:
         print(line)
     btx = mass["S26"] + mass["S29"] + mass["S32"]
     steam = q3 + q5 + duty["C401"][0] + duty["C402"][0] + duty["C403"][0]
-    cooling = q4 + duty["C101"][1] + duty["C401"][1] + duty["C402"][1] + duty["C403"][1] + q8 + q11 + q14 + q15
-    print(f"benzene + toluene + xylenes {btx:.1f} kg/h; per t of them: fired heat (C-101) {duty['C101'][0] / btx * 1000:.1f} kWh, "
-          f"MP steam {steam / btx * 1000:.1f} kWh (extraction {q3 / btx * 1000:.1f}, E-301 {q5 / btx * 1000:.1f}, "
-          f"C-401 {duty['C401'][0] / btx * 1000:.1f}, C-402 {duty['C402'][0] / btx * 1000:.1f}, C-403 {duty['C403'][0] / btx * 1000:.1f}), "
-          f"power {p1 / btx * 1000:.2f} kWh (extraction {p_ext / btx * 1000:.2f}), cooling water {cooling / btx * 1000:.1f} kWh")
+    cw = q4 + q8 + q11 + q14 + q15
+    per_t = lambda kw: kw / btx * 1000.0  # noqa: E731
+    print(f"benzene + toluene + xylenes {btx:.1f} kg/h; per t of them: fired heat (C-101) {per_t(duty['C101'][0]):.1f} kWh, "
+          f"MP steam {per_t(steam):.1f} kWh (extraction {per_t(q3):.1f}, E-301 {per_t(q5):.1f}, "
+          f"C-401 {per_t(duty['C401'][0]):.1f}, C-402 {per_t(duty['C402'][0]):.1f}, C-403 {per_t(duty['C403'][0]):.1f}), "
+          f"electricity {per_t(p1 + p2 + p3):.2f} kWh (pumps {per_t(p1):.2f}, of them extraction {per_t(p_ext):.2f}; "
+          f"furnace fan {per_t(p_fd):.2f}; air-cooler fans {per_t(p2 + p3 - p_fd):.2f}), "
+          f"heat to air {per_t(q_air):.1f} kWh, cooling water {per_t(cw):.1f} kWh")
+    print(f"air-cooler fans {(p2 + p3 - p_fd) / q_air * 1000.0:.2f} kW per MW rejected; "
+          f"furnace fuel {fuel_kg_s * 3600:.0f} kg/h as methane, combustion-air fan {p_fd:.1f} kW")
 
     # cross-check, not a flowsheet value: the plant's energy closure (no reaction)
     h_feeds = h_liq(n["S1"], temp["S1"]) + h_liq(n["S20"], temp["S20"]) + h_liq(n["S21"], temp["S21"])
     h_products = sum(h_liq(n[s], temp[s]) for s in ("S7", "S16", "S26", "S29", "S32", "S34")) + h_liq(n["S24"], t22)
     e_in = duty["C101"][0] + steam + p1 + h_feeds
-    e_out = cooling + h_products
+    e_out = cw + q_air + h_products
     print(f"energy closure: in {e_in:.1f} kW, out {e_out:.1f} kW, difference {(e_in - e_out) / e_in * 100:.3f} %")
 
     target = os.environ.get("BALANCE_OUTPUT")

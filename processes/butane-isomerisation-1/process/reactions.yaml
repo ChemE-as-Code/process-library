@@ -1,0 +1,70 @@
+# Reactions of butane-isomerisation-1 (DESIGN.md D-004, D-007). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics.
+# R-201 A/B: n-butane isomerised over chlorided platinum-alumina in hydrogen with an organic
+# chloride promoter. The per-pass conversion (ISO) is ASSUMED inside the 30-60 % of the n-butane
+# that US 7 638 675 B2 isomerises per pass (SRC-2); scripts/balance.py checks the outlet against
+# the equilibrium of Chen, Wilhoit and Zwolinski (1975, Table 15; SRC-5). The hydrocracking to
+# C1-C3 (HC1, HC2) is sized to the propane and ethane of node P11's fuel gas and purge (Tan et
+# al. 2024; SRC-1): the converged flowsheet makes 2.5 % more of each, its light ends in total
+# within 0.7 % of the node's. The tetrachloroethylene is hydrogenolysed
+# to ethane and HCl (CLX): US 10 815 166 B2 reports 99.83 % of it converted in the reactors
+# (SRC-3), taken here as complete. Core counts each conversion on the n-butane (or
+# tetrachloroethylene) entering the step, so ISO, HC1 and HC2 add up to 61.05 % of the n-butane
+# fed.
+# C-301: the HCl of the net gas is neutralised by the caustic (NEU).
+# Left out: the cracking of isobutane, disproportionation to propane and pentanes, and the
+# isomerisation of the isopentane (node P11 turns some of it to n-pentane; here it passes the
+# reactors at most as the 2 % of the side draw, D-004).
+# Heats of reaction: ideal gas at 298.15 K from the formation enthalpies of
+# process/materials.yaml; negative = exothermic, J/mol (kJ/kmol).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ISO
+    title: Skeletal isomerisation of n-butane to isobutane
+    equation: n-C4H10 <=> i-C4H10
+    stoichiometry: {NC4: -1, IC4: 1}
+    reversible: true
+    phase: vapor
+    catalyst: "platinum on chlorided gamma-alumina (about 0.25 wt% Pt and 5.5 wt% chloride in US 4 877 919 A's example; SRC-6), kept active by the organic chloride"
+    conversion: {key: NC4, value: 0.60, provenance: assumed, source: "D-004: ASSUMED at the top of the 30-60 % per pass of US 7 638 675 B2 (SRC-2); it gives an effluent isobutane to n-butane mass ratio of about 1.6, inside that patent's preferred 1.4-2:1, and about 85 % of the way to equilibrium at the lag reactor's 433 K (scripts/balance.py, Chen et al. 1975 Table 15)"}
+    heat_of_reaction: {value: -9510, temperature: 298.15, provenance: calculated, source: "ideal gas: the ATcT formation enthalpies of process/materials.yaml (chemicals 1.5.2); Chen, Wilhoit and Zwolinski (1975, SRC-5) adopt -2.12 kcal/mol = -8870 J/mol"}
+    sources: ["US 7 638 675 B2 (UOP, 2009): per-pass isomerisation and approach to equilibrium", "Chen, Wilhoit and Zwolinski (1975) J. Phys. Chem. Ref. Data 4, 859, Table 15: equilibrium of the isomerisation"]
+  - id: HC1
+    title: Hydrocracking of n-butane to methane and propane
+    equation: C4H10 + H2 => CH4 + C3H8
+    stoichiometry: {NC4: -1, H2: -1, CH4: 1, C3: 1}
+    reversible: false
+    phase: vapor
+    catalyst: "the same catalyst (metal and acid sites)"
+    conversion: {key: NC4, value: 0.00539, provenance: assumed, source: "D-004: sized to node P11's propane in its fuel gas and purge together (3.55 kt/a, 10.07 kmol/h; Tan et al. 2024, outputs WS-FUEL and WS-PRG1; SRC-1); the converged flowsheet makes 10.32 kmol/h (3.64 kt/a), 2.5 % more, the total light ends within 0.7 % of the node's (D-004); a fraction of the n-butane fed to the reactors (core counts each conversion on the step's inlet)"}
+    heat_of_reaction: {value: -53074, temperature: 298.15, provenance: calculated, source: "ideal gas: formation enthalpies of process/materials.yaml"}
+    sources: ["Tan et al. 2024, node P11 (light ends in the fuel gas and purge)"]
+  - id: HC2
+    title: Hydrocracking of n-butane to ethane
+    equation: C4H10 + H2 => 2 C2H6
+    stoichiometry: {NC4: -1, H2: -1, C2: 2}
+    reversible: false
+    phase: vapor
+    catalyst: "the same catalyst"
+    conversion: {key: NC4, value: 0.00514, provenance: assumed, source: "D-004: sized so that the ethane made, with the ethane from the tetrachloroethylene, comes to node P11's ethane in its fuel gas and purge together (4.63 kt/a, 19.26 kmol/h; Tan et al. 2024; SRC-1); the converged flowsheet makes 19.73 kmol/h (4.75 kt/a), 2.5 % more; a fraction of the n-butane fed to the reactors"}
+    heat_of_reaction: {value: -41710, temperature: 298.15, provenance: calculated, source: "ideal gas: formation enthalpies of process/materials.yaml"}
+    sources: ["Tan et al. 2024, node P11 (light ends in the fuel gas and purge)"]
+  - id: CLX
+    title: Hydrogenolysis of the tetrachloroethylene promoter to ethane and HCl
+    equation: C2Cl4 + 5 H2 => C2H6 + 4 HCl
+    stoichiometry: {PCE: -1, H2: -5, C2: 1, HCL: 4}
+    reversible: false
+    phase: vapor
+    catalyst: "the same catalyst"
+    conversion: {key: PCE, value: 1.0, provenance: assumed, source: "D-004: complete; US 10 815 166 B2 gives 99.83 % in the isomerisation reactors (SRC-3), the rest leaving in the C5 drag, neglected"}
+    heat_of_reaction: {value: -441572, temperature: 298.15, provenance: calculated, source: "ideal gas: formation enthalpies of process/materials.yaml"}
+    sources: ["US 10 815 166 B2 (UOP, 2020): tetrachloroethylene as the chloriding agent and its conversion in the reactors"]
+  - id: NEU
+    title: Neutralisation of HCl by caustic soda in the scrubber
+    equation: HCl + NaOH => NaCl + H2O
+    stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: HCL, value: 1.0, provenance: assumed, source: "D-007: the caustic scrubber takes all the HCl out of the net gas (US 4 804 803 A, SRC-4), NaOH in twofold excess"}
+    sources: ["US 4 804 803 A (UOP, 1989): stabiliser net gas to a caustic scrubber", "REF BREF 2015, section 3.16: fuel gas caustic-treated to remove HCl"]

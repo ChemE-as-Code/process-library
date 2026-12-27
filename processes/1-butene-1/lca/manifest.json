@@ -1,0 +1,162 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg C4",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:1ea0ea50314b229a5dbdad338cf74a8f58bf15387702629eb12f5a4517bda4e5",
+    "process/materials.yaml": "sha256:e3bde8a7829eb6f1ab7aaa48ae2e24ed5f7bb6d3ee662a24645c5243ba09fba0",
+    "process/flowsheet.yaml": "sha256:a4baa8c95c04a5dfdd06d5b7f089d2fb9f9c61cd761889010fac74dda47cb362",
+    "lca/lca.yaml": "sha256:982f3b7f3d5f0709a9fa4af44eb55069a232026c0d8f0a882a061df61a2fda1a",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:f56c3ff691ebdd966a9f94070b9a3a702eb466c8e2d29450fbc2a8bfb0460baf"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:640556c02fd45d6fa3a108b79422ad742202e929e4b5c45bae1d287e54941125",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ETHYLENE": "gap",
+      "feed:POWER": "gap",
+      "feed:LPS": "gap",
+      "product:C4": "none",
+      "product:C6": "none",
+      "product:CW": "gap",
+      "consumable:ti-system": "gap",
+      "disposal:consumable.ti-system": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "1-butene-by-ethylene-dimerisation",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:ti-system (no composition), disposal:consumable.ti-system (no composition)",
+      "carbon balance not assessable: no composition for consumable:ti-system (no composition), disposal:consumable.ti-system (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 5000.5,
+      "out": 5000.5,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 4281.385899,
+        "out": 4281.385899,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 718.6141014,
+        "out": 718.6141014,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:ti-system": "no composition",
+      "disposal:consumable.ti-system": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 4281.385899,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 4281.385899
+      },
+      "declared_outputs": {},
+      "in": 4281.385899,
+      "out": 4281.385899,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 49.995,
+        "steam": 1278.7519,
+        "heat rejected": 3981.7593
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:voc": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

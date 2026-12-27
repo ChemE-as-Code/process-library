@@ -1,0 +1,26 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps with
+# the duties of scripts/balance.py (process/flowsheet.yaml, design case). Design pressures and
+# temperatures and sizes are not set (basic engineering); the materials named are the kinds
+# DESIGN.md D-011 records with their sources, not a selection. All values ASSUMED or calculated
+# from ASSUMED set points unless a source is named.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Activated-carbon guard bed for the o-dichlorobenzene in the HCl gas", note: "0.149 kg/h of o-dichlorobenzene held; two beds in series, one in service while the other is changed, ASSUMED; not sized (D-003)."}
+  - {id: k_101, TagName: K-101, type: Compressor, EquipmentDescription: "HCl gas compressor, 150 to 550 kPa(a)", note: "378 kW (Q1), outlet 413 K at efficiency 0.75, ASSUMED (D-004). Dry HCl."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Feed/effluent exchanger: reactor feed to 523 K", note: "790 kW (Q2); the effluent leaves at 409 K, at least 10 K above the acid dew point estimated in D-005 (D-005, D-011). Nickel on the hot HCl and chlorine side (D-011)."}
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "Multi-tubular fixed-bed reactor, supported ruthenium oxide in the tubes, molten heat-transfer salt in several shell zones, salt-heated steam boiler", note: "2172 kW to the salt (Q3 and Q4); about 22 t of catalyst at 0.48 kg Cl2 per kg and hour; 583 K at the outlet; tubes of nickel (D-004, D-011). Tube count not sized."}
+  - {id: c_101, TagName: C-101, type: Column, EquipmentDescription: "Quench and HCl absorber with acid circulation coolers, chilled top section", note: "3075 kW to cooling water (Q5), 47 kW to chilled water (Q6); 99.95 % of the HCl absorbed, ASSUMED (D-005). Fluoropolymer lining or tantalum (D-011)."}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Rich acid pump, 400 to 700 kPa(a)", note: "1.6 kW (Q7), 13.7 t/h."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Rich acid / weak acid exchanger", note: "1049 kW (Q9) (D-006). Graphite or tantalum, ASSUMED."}
+  - {id: c_201, TagName: C-201, type: Column, EquipmentDescription: "HCl desorber at 600 kPa(a) with reboiler, overhead condenser and gas cooler", note: "Reboiler 1392 kW of MP steam (Q3), condenser 188 kW (Q10); bottoms 17 wt% HCl (D-006). The overhead HCl holds 0.5 mol% water, ASSUMED."}
+  - {id: c_202, TagName: C-202, type: Column, EquipmentDescription: "Water column at 15 kPa(a) with reboiler, condenser and vacuum set", note: "Reboiler 2560 kW (Q4 and Q11), condenser 2651 kW (Q12); bottoms 22 wt% HCl, water overhead at 0.1 wt% HCl (D-006). The vacuum set's power is not counted."}
+  - {id: p_202, TagName: P-202, type: Pump, EquipmentDescription: "Lean acid pump, 15 to 500 kPa(a)", note: "1.7 kW (Q8), 9.1 t/h."}
+  - {id: e_202, TagName: E-202, type: HeatExchanger, EquipmentDescription: "Lean acid cooler", note: "201 kW (Q13), 335 to 308 K."}
+  - {id: c_301, TagName: C-301, type: Column, EquipmentDescription: "Sulfuric acid drying tower (packed bottom with acid circulation and cooler, trays on top)", note: "40 kg/h of water into 158 kg/h of 98 wt% acid; below 20 mg water per kg of gas (D-007). The dilution heat is not counted."}
+  - {id: k_301, TagName: K-301, type: Compressor, EquipmentDescription: "Chlorine/oxygen gas compressor, 370 to 1600 kPa(a), three stages with coolers", note: "410 kW (Q14), coolers 385 kW (Q15); at most 363 K at a stage outlet, below the 393 K limit of dry chlorine on carbon steel (D-008, D-011)."}
+  - {id: c_401, TagName: C-401, type: Column, EquipmentDescription: "Chlorine condensers (chilled water at 285 K, then brine at 248 K) and oxygen stripper with reboiler", note: "536 kW to chilled water (Q16), 346 kW to brine (Q17), reboiler 175 kW (Q18); six theoretical stages at 1600 kPa(a) (D-008)."}
+  - {id: e_401, TagName: E-401, type: HeatExchanger, EquipmentDescription: "Liquid chlorine product cooler", note: "55 kW (Q19), 327 to 308 K."}
+  - {id: c_501, TagName: C-501, type: Column, EquipmentDescription: "Caustic scrubber of the purge gas with sump and circulation", note: "17 kg/h of chlorine to hypochlorite; vent at most 1 mg Cl2 per m3 (D-009). The emergency absorption of the plant is separate and not designed (D-011)."}

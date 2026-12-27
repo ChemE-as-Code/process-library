@@ -60,17 +60,17 @@ def _flow(streams, sid: str) -> float:
 
 
 def test_rate_and_purities(streams, mw):
-    """D-002, D-005: 100 kt/a of n-butanol leaves C-202; n-butanol 99.3 wt%, isobutanol 99.5 wt%."""
+    """D-002, D-005, D-012: 100 kt/a of n-butanol leaves C-202; n-butanol 99.7 wt% (rigorous C-203), isobutanol 99.5 wt%."""
     assert _kg(streams["S22"], mw)["NBOL"] * HOURS / 1000 == pytest.approx(100000, rel=1e-3)
     nbol = _kg(streams["S31"], mw)
-    assert nbol["NBOL"] / sum(nbol.values()) == pytest.approx(0.993, abs=0.001)
+    assert nbol["NBOL"] / sum(nbol.values()) == pytest.approx(0.997, abs=0.001)
     ibol = _kg(streams["S28"], mw)
     assert ibol["IBOL"] / sum(ibol.values()) == pytest.approx(0.995, abs=0.001)
 
 
 @pytest.mark.parametrize(
     "sid,per_kg",
-    [("S1", 0.660), ("S2", 0.464), ("S16", 0.041), ("S28", 0.098), ("S33", 0.0485), ("S25", 0.011), ("S32", 0.0082)],
+    [("S1", 0.660), ("S2", 0.464), ("S16", 0.041), ("S28", 0.098), ("S33", 0.0485), ("S25", 0.011), ("S32", 0.0101)],
 )
 def test_specific_flows_as_stated(streams, sid, per_kg):
     assert _flow(streams, sid) / _flow(streams, "S31") == pytest.approx(per_kg, rel=0.02)

@@ -30,22 +30,22 @@ feeds:
     conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Demineralised make-up water
     terminal: DMW
-    source_of_values: "the site's demineralised water; solved so that the reactor feed holds 10 kg of water per kg of C3 cut (US 4 760 203 Examples 1 and 6; ASSUMED the same ratio, D-005); about 3.83 t/h: the water of reaction (3.77 t/h for the isopropanol and the ether) and what the residual gas, the light ends and the product carry (0.06 t/h)"
+    source_of_values: "the site's demineralised water; solved so that the reactor feed holds 10 kg of water per kg of C3 cut (US 4 760 203 Examples 1 and 6; ASSUMED the same ratio, D-005); about 3.83 t/h: the water of reaction (3.77 t/h for the isopropanol and the ether) and what the residual gas, the light ends, the entrainer purge and the product carry (0.06 t/h)"
     composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
   - name: Cyclohexane make-up
     terminal: CYH
-    source_of_values: "the entrainer's losses in the product and the crude column's bottoms only (50 g/h, ASSUMED trace losses, D-007); the loop's inventory is filled once at start-up and not booked"
+    source_of_values: "the cyclohexane of the entrainer purge X301 (about 79 kg/h, 6.34 g/kg, sized on an ASSUMED C6 rate and an ASSUMED 5 wt% C6 limit in the loop, D-012) and traces in the product; the loop's inventory is filled once at start-up and not booked"
     composition_wt: {cyclohexane: {value: 100, unit: "%", provenance: assumed}}
 products:
   - name: Isopropanol
     terminal: IPAP
-    purity: "99.96 wt% isopropanol, 0.04 wt% water, below 1 wppm cyclohexane (C-301's split, ASSUMED, D-007); no commercial specification read"
+    purity: "99.96 wt% isopropanol, 0.04 wt% water, about 4 wppm cyclohexane (C-301's split, an ASSUMED loss share, D-007); no commercial specification read"
   - name: Residual gas
     terminal: RGAS
     use: "propane, the unconverted propylene and 79 % of the ether with 25 wt% water vapour (1.2 t/h), to the fuel gas system (D-005, D-010)"
   - name: Light ends
     terminal: LTE
-    use: "the ether of the crude with a little isopropanol and water (44 kg/h) to the fuel system (D-006, D-010)"
+    use: "the light ends of the crude column (ether, isopropanol, water, 44 kg/h) and the entrainer purge (88 kg/h, mostly cyclohexane), about 133 kg/h to the fuel system (D-006, D-010, D-012)"
 utilities:
   - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.1, unit: K, provenance: assumed}, use: "reboilers of C-101 (388 K bottoms) and C-301 (369 K)", note: ASSUMED level}
   - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "trim heater E-102 (water to 408 K)", note: ASSUMED level}

@@ -60,7 +60,7 @@ validation:
     and cooling-tower water (12.08 MW at an ASSUMED 10 K range) are the rates of SRC-1's appendix,
     the power (2090 kW) is SRC-1's with its area shares; the steam's split between the users, the
     fermentation's heat and the product condenser are ASSUMED or by hand (no property package
-    covers corn mash or ethanol-water). Preliminary gate-to-gate LCI with mass allocation between ethanol and DDGS
+    covers corn mash or ethanol-water). A DWSIM model of the rectifier C402 alone (process/simulation.yaml, NRTL; the plant's simulation selection, not an ADR 0110 labelled cross-check, no run record; DESIGN.md D-013 to D-020) was added: it checks nothing upstream, the beer column, the sieve or the 99.55 wt% product is not simulated, and its rectifier purities are NOT a check (they follow from ASSUMED stages and reflux). OPEN DIFFERENCE (ADR 0113, DESIGN.md D-018, I-001, critical): the two columns need at least 15.8 MW of steam by enthalpy balance, more than the plant's whole 15.34 MW, so the steam and the plant are not final. Preliminary gate-to-gate LCI with mass allocation between ethanol and DDGS
     (the WBCSD rule on SRC-1's income split), biogenic and fossil CO2 kept apart, SRC-1's caustic,
     acid, lime, urea, enzymes and yeast as consumables; the corn, the enzymes, the yeast and the
     trash are gaps. Not reviewed. Needs cheme-as-code 1.12.0.
@@ -77,7 +77,7 @@ chemistry:
     - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "Dryer exhaust: fossil CO2 from the natural gas (0.204 kg/kg) with the water evaporated from the DDGS"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.232 kWh/kg: SRC-1's 2090 kW (grain handling, fermentation, solids separation, evaporation and drying, the rest)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.704 kWh/kg of MP steam 150 psig (1135.5 kPa(a)): liquefaction, cooking, distillation, evaporation, the sieve's superheater (SRC-1's 27 681 kg/h)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.704 kWh/kg of MP steam 150 psig (1135.5 kPa(a)): liquefaction, cooking, distillation, evaporation, the sieve's superheater (SRC-1's 27 681 kg/h). CAVEAT, OPEN DIFFERENCE (DESIGN.md D-018, I-001): an enthalpy balance of the two columns alone gives at least 15.8 MW (9.3 beer column + 6.5 rectifier, at the assumed reflux 3.5), more than this whole steam supply of 15.34 MW, so the split between the users is not demonstrated and the distillation share is probably understated; only heat integration, which is not modelled, could reconcile it"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.554 kWh/kg removed by cooling water: the fermentors, the product condenser and the rest of SRC-1's cooling-tower water (column and evaporator condensers, coolers)"}
 basis:
   capacity: "71 300 t/a anhydrous ethanol (9.00 t/h) from 633 dry short tons of corn a day, SRC-1's 25 million US gal/a of fuel ethanol less its 5 vol% denaturant (DESIGN.md D-002)"

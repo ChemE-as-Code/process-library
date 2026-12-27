@@ -177,7 +177,8 @@ meets the 5 K with C-302 unchanged (reflux 1.0). The overhead now joins the recy
 900 kPa(a), so K-201 compresses from 900 instead of 870 kPa(a). The S20 temperature in the
 flowsheet stays low by about 28 K (the shortcut's bubble point) and with it the mixed recycle
 gas S17 and K-201's power (about 7 % of it in the 870 kPa(a) design); not corrected, since
-calculated values are not overwritten. I-02 is closed as decided; a rigorous stripper remains
+calculated values are not overwritten. (Corrected 2026-12-23, D-019: DWSIM now gives S20 at its
+dew point, 292.8 K.) I-02 is closed as decided; a rigorous stripper remains
 basic-engineering work.
 Assumptions: every key recovery and reflux ratio; stage efficiencies are not considered
 (shortcut); C-301's shortcut minimum reflux is negative, 1.5 is a converging value (0.5 did
@@ -202,7 +203,8 @@ processes/utility-chiller (minimum approach 5 K); LP steam 450
 kPa(a), 420.8 K saturated (minimum approach 10 K); electric drives (compressors 0.75
 isentropic, pumps 0.65, drives 0.95); a process/process exchanger approach of at least 10 K.
 All ASSUMED. Per kg of product: 0.546 kWh LP steam, 0.022 kWh power, 0.863 kWh to cooling water,
-0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008).
+0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008). Revised by D-019 (2026-12-23):
+0.597 kWh LP steam, 0.0244 kWh power, 0.915 kWh to cooling water, 0.228 kWh to chilled water.
 Chilled water (revised 2026-12-12): linked in the Atlas build through the shared treatment entry
 `chilled-water` of `lci/mappings.yaml` (library ADR 0048), which links the Atlas utility-chiller
 (cold at 6 C or warmer; this plant's 6 C is inside its range) and, as the background
@@ -252,6 +254,13 @@ the estimate proxy cobalt-molybdenum-catalyst: 14 wt% MoO3 and 3.5 wt% CoO, the 
 tungstate catalyst stays a gap: the background has no caesium compound, and caesium is about
 half the mass of the Cs2WO4 (25 wt% on alumina, SRC-1); a proxy of the tungsten and the carrier
 alone would leave out the caesium.
+Revised 2026-12-27 (library #1782): the catalyst links the shared screening proxy
+caesium-tungstate-catalyst, whose caesium is now estimated from pollucite ore (hydrochloric acid
+digestion, evaporation, baking, water extraction: US 4,447,406 A and US 4,938,934 A, bench
+examples) and no longer counted as lithium. No open caesium inventory was found: ecoinvent's
+public correspondence file has no caesium compound, Nuss and Eckelman 2014 has no caesium, and the
+published caesium iodide result of Khalifa et al. 2020 is not openly licensed. The conversion to the
+tungstate is not counted and the amount stays ASSUMED (D-005): a screening figure, likely low.
 Allocation: mass between the mercaptan and the DMS (2.0 % of the output mass), with a
 `deviation` text: no open prices for the WBCSD price-ratio rule, no physical relationship, no
 system expansion (DMS is also made on purpose from methanol and H2S). Agent proposal, for the
@@ -305,6 +314,52 @@ Decision: no HAZOP, P&ID or relief study at the concept stage; containment, dete
 relief and flare concept, and the toxic-gas zones are basic-engineering work (I-05). The H2S
 generator and the reaction loop sit on one plot with the Claus unit that takes the purge.
 
+## D-017 Columns C-301 to C-304: stay shortcut columns, no rigorous design yet; no Aspen model (2026-12-19)
+
+ADR 0118 asked for rigorous columns; `cheme process rigorous-spec` seeded C-302 (33 stages, feed 10, reflux 1.0, bottoms 146.19 kmol/h), C-303 (15 / 11 / 7.6, 135.055) and C-304 (24 / 9 / 3.3, 9.03328); C-301 (partial condenser) was seeded by hand (8 stages, feed 2, reflux 1.5, vapour 64.673 kmol/h, bottoms 276.352). All four stay shortcut columns in DWSIM, and the plant has **no Aspen Plus model** (core#583, core#584 for the other plants): the model was built but its recycle loops do not converge, see below. Nothing of the attempts is committed except this entry.
+
+**DWSIM.** C-301: not possible. A partial condenser in the rigorous column needs a vapour product and a liquid distillate port (`outlets` names each connected port once as vapour, distillate and bottoms, `cheme.process-sim-spec`); the flowsheet's C-301 has only the vapour S20 (ADR 0119: the flowsheet gets the second outlet once DWSIM can produce it). C-302: eight set-ups (stages / feed / reflux ratio: 33 / 10 / 1.0, 40 / 12 / 1.5, 30 / 10 / 1.2, 45 / 15 / 2.0 with bottoms 146.5, 33 / 12 / 3.0, 20 / 8 / 1.0, 60 / 20 / 1.5, 33 / 10 / 0.9 with bottoms 146.4) end with the maximum number of iterations, the 33 / 12 / 3.0 one with the mass balance of methanol (12.5 %, core#591). C-303: seven (15 / 11 / 7.6, 20 / 14 / 9, 25 / 17 / 8, 30 / 20 / 7.6, 15 / 11 / 12, 18 / 13 / 10 with bottoms 135.5, 12 / 9 / 7.6): maximum iterations in all. C-304: nine; 30 / 11 / 4.0 converged once (methanol in the DMS product 0.0181, DMS in the methanol 4.1e-5, condenser 78 kW, reboiler 76 kW) and not again from the same files in three reruns, so it is not a reproducible design; 24 / 9 / 3.3, 28 / 10 / 4.0 stop on C-302's shortcut ("reflux ratio 1 lower than the calculated minimum 2.009": the minimum of C-302's shortcut moves with the methanol loop's state), 20 / 7 / 5, 30 / 11 / 4.5, 32 / 12 / 4.0, 36 / 14 / 6.0 (bottoms 9.1) end with the maximum number of iterations. The water, methanol and DMS columns carry a second liquid (water with DMS and mercaptan) that DWSIM's VLE-only flash cannot hold (D-011); the shortcut columns stay.
+
+**Aspen Plus (not built).** `cheme process aspen-input` drafted the model of the whole plant (all columns RADFRAC, the aliases `DMS` = `C2H6S-2`, `DME` = `C2H6O-1` by hand as in core#583) and it translates and runs, with the tears S5 and S9 converging on Aspen's side. What was found:
+- **C-301 alone** (RADFRAC, PARTIAL-V, the feed S30 of the DWSIM run): 8 stages, feed on stage 2, reflux ratio 1.5, vapour distillate 64.67 kmol/h meets both key fractions: H2S in the bottoms 2.5e-4 (limit 5e-4), mercaptan in the vapour 0.0776 (limit 0.08); condenser 571 kW, reboiler 1 288 kW (the shortcut: 802 and 1 183 kW; its minimum reflux is negative here, so the shortcut's duties are not a design basis). In the loop its vapour distillate has to be 73.7 kmol/h (0.0205 kmol/s) for H2S in the bottoms 5e-4: Aspen's 30 bar liquid S30 holds more H2S than DWSIM's.
+- **C-302 alone** (the feed from the loop, 33 stages, feed on 10): with `PARAM NPHASE=3` and `L2-STAGES 1 33`, `L2-COMPS H2O` (three-phase RADFRAC) it solves; without them the bottoms stage has no bubble point (the temperature falls to 47 K, "stages dried up"), which is core#583's failure in RADFRAC form. The seed's reflux 1.0 misses the keys (mercaptan in the bottoms 0.0021, DMS in the product 0.0018); **reflux 1.75 meets them** (mercaptan in the bottoms 5.0e-4, DMS in the distillate 1.5e-4; condenser 2 243 kW, 38 % above the shortcut's 1 629 kW). C-303 needs the same options.
+- **The loop does not converge.** With the four columns joined, the methanol loop (S9) and the gas loop (S5) end with C-302, C-303 or C-304 "stages dried up" or "not in mass balance" in the first tear iterations, and the DMS, which only C-304's distillate (S28, 2.1 kmol/h) lets out, accumulates in the methanol loop (DMS 0.4 to 0.86 mole fraction in S27) whenever C-304's distillate is not held at the reactor's DMS make (5.8e-4 kmol/s). Internal mole-fraction specs (SPEC/VARY) and pinned flows were tried on each column, five combinations, none ran without a block error. Not tried: a good initial state for all columns' internal profiles, a sequential build-up (loops opened and closed one by one), another property method for the water / sulfide liquids.
+Next step (needs an engineer with Aspen): build the loop step by step in the GUI from the three-phase columns above, then save the `.bkp`. Until then the plant's cross-check against Aspen does not exist and ADR 0113 has no Aspen value for these columns.
+*Superseded for Aspen by D-018 (2026-12-21): the model is built and the columns are designed in Aspen RADFRAC; the DWSIM part of this entry stands.*
+
+## D-018 The Aspen Plus model; C-301 to C-304 rigorous in Aspen RADFRAC (2026-12-21)
+
+**The model.** `process/aspen/methanethiol-1.inp` and `.bkp` (user name removed), the mapping `process/simulation.aspen-plus.yaml`, the record `process/simulation-run.aspen-plus.json` and `.md` (ADR 0110). `cheme process aspen-input` drafted it (aliases `DMS` = `C2H6S-2`, `DME` = `C2H6O-1` by hand, core#583) and it was built up by hand, as D-017 proposed, without the GUI:
+1. **Loops open.** The recycles S5 and S27 entered as feeds at the DWSIM values and the computed recycles left as separate streams. With fixed distillate rates the plant solved once through, but showed why the loop of D-017 failed: C-302's distillate (D:F 0.471) left 2.1 kmol/h of mercaptan in its bottoms, which went over the top of C-303 and filled C-304's fixed distillate, so the DMS went back with the methanol (23 mol% in the recycle).
+2. **Each column holds its light-key spec of `process/simulation.yaml`** (`SPEC`/`VARY`) by varying its distillate (C-303: bottoms) to feed ratio, not a flow: H2S 5e-4 in C-301's bottoms, mercaptan 5e-4 in C-302's bottoms, methanol 0.00113 in C-303's water, DMS 5e-4 in C-304's methanol. The distillates then follow the loop, and the DMS made in R-201 leaves with C-304's distillate. The open loop solved with no error and gave back recycles close to DWSIM's (S5 170.8 against 176.4 kmol/h, S27 9.02 against 9.03 kmol/h).
+3. **Loops closed**, the tears S5 and S27 (Wegstein) started from those values: converged in 23 iterations, no error or warning. The cross-check through COM converges too.
+C-302 and C-303 are three-phase RADFRAC (`NPHASE=3`, water as the second liquid on all stages, D-017). Peng-Robinson (PENG-ROB) as in DWSIM, Aspen's databank interaction parameters.
+
+**Columns (ADR 0118, 0119).** DWSIM keeps the shortcut columns of D-008 (D-017); Aspen RADFRAC holds the rigorous design (stages counting the condenser and reboiler / feed stage / reflux ratio):
+- **C-301** 8 / 2 / 1.5, partial condenser (vapour only), D:F 0.2134 (74.9 kmol/h vapour). Mercaptan in the vapour 0.036 (limit 0.08). Condenser 618 kW, reboiler 1 361 kW.
+- **C-302** 33 / 10 / 1.0, the seed of `rigorous-spec`. DMS in the product 6.3e-4 (limit 8e-4); the product S22 is 99.67 mol% mercaptan, 130.2 kmol/h. D-017's reflux 1.75 is not needed: it was found with a fixed distillate. Condenser 1 644 kW, reboiler 1 171 kW.
+- **C-303** 15 / 11 / 7.6, the seed. Water in the methanol 3.0e-4 (limit 0.00356). Condenser 913 kW, reboiler 992 kW.
+- **C-304** 30 / 12 / 4.0. The seed 24 / 9 / 3.3 puts 7.9 mol% methanol into the DMS (limit 0.02); 30 / 12 / 4.0 gives 1.0 mol%. Condenser 78 kW, reboiler 77 kW.
+
+**Differences DWSIM against Aspen (ADR 0113).** Reaction loop and reactor agree: K-101 +0.0 %, reactor heat Q3 +3.0 %, effluent cooler E-202 Q4 -1.3 %, loop flows S10 to S14 -0.1 %, methanol feed and product S22 within 0.1 %, the water S26 within 0.1 %.
+- **Condensation, property data.** E-203 Q5 1 029 against 625 kW (+64.7 %), V-201's gas S15 -9.1 %, the crude S16 +2.7 % with H2S +0.032: Aspen's Peng-Robinson with its databank interaction parameters dissolves more H2S in the 298 K condensate than DWSIM's (I-07). Critical (chilled water): E-203 is sized for 1 029 kW.
+- **Stripper overhead and recycle gas, model choice.** C-301's vapour S20 is 13.4 % larger and 20.5 K warmer (285.4 against 264.9 K, H2S +0.053) because the rigorous column holds 5e-4 H2S in the bottoms against the larger H2S load of S16; the recycle gas S17 to S19 follows (+17 K) and so do S5 (+30.9 K) and K-201: 39.6 against 23.7 kW (+67 %). Aspen's power agrees with an isentropic estimate (0.049 kmol/s, pressure ratio 1.28, efficiency 0.75: about 22 K and 40 kW); DWSIM's S5 is only 8.6 K above its S19. Not critical (below 40 kW); K-201 is sized for 40 kW.
+- **Mixer M-201, not isolated.** S6, the mix of the compressed make-up S4 (490 K, the same in both) and the recycle S5, is 389.5 K in Aspen and 294.2 K in DWSIM (+95 K); an enthalpy-weighted estimate gives about 380 K. DWSIM's mixer closes its own balance (residual 4e-5 kW), so the difference lies in DWSIM's enthalpy of S4 or S5 (I-09). It does not reach the reactor (E-201 heats to 443.15 K in both); S10 +12 K and S29 +8.5 K follow from it.
+- **Columns, model choice** (shortcut against three-phase rigorous). C-301 reboiler Q6 +15.0 %, condenser Q7 -23.0 %; C-302 reboiler Q8 -37.7 %, condenser Q9 +0.9 %; C-303 reboiler Q11 992 against 291 kW (+241 %), condenser Q12 -1.9 %; C-304 Q13 +15.7 %, Q14 +16.4 %. C-302's bottoms S23 leave at 360.6 K in Aspen (the bubble point with the second liquid) against 412.9 K in DWSIM, so C-303 gets a cold feed: its reboiler takes 0.70 MW more and C-302's 0.71 MW less; the two reboilers together agree (2 163 against 2 170 kW). Critical (LP steam and cooling water); sizing takes the more demanding value of each (ADR 0113): C-301 reboiler 1.36 MW (Aspen), condenser 0.80 MW (DWSIM); C-302 reboiler 1.88 MW (DWSIM), condenser 1.64 MW (Aspen); C-303 reboiler 0.99 MW (Aspen), condenser 0.93 MW (DWSIM); C-304 reboiler 77 kW and condenser 78 kW (Aspen).
+The plant's balance, utilities and LCA stay on DWSIM (ADR 0110: the cross-check fills no plant value). The rigorous design needs an AspenTech licence to repeat; DWSIM reproduces only the shortcut.
+(2026-12-23: the recycle-gas, M-201, E-202 and C-301 points are superseded by D-019.)
+
+## D-019 C-301's overhead at its dew point in DWSIM; I-09 closed (2026-12-23)
+
+**Cause.** DWSIM 9.0.5's shortcut column with a partial condenser computes the distillate's temperature at vapour fraction 1 and then flashes the distillate at that temperature and pressure, which returned S20 as liquid at its bubble point (264.9 K, the "bubble point" of D-008). The liquid S20 carried its low enthalpy through the recycle gas S17 to S19, K-201 and the mixer M-201, so S6 came out 95 K below Aspen (I-09); and C-301's reboiler, which DWSIM closes from the overall balance, was low by the latent heat of the overhead. core#596 (cheme-as-code PR #597) gives a partial condenser's distillate to DWSIM at vapour fraction 1, and core#598 judges a trace key of R-201's conversion check against the resolution of the flows. The values were refilled with `cheme process simulate --fill` (the model inputs did not change, so the calculated values were marked stale by hand first: the fingerprint covers the model, not the worker).
+
+**What changed in the plant** (DWSIM, before -> now): S20 264.9 -> 292.8 K (the dew point of D-008's table, 292.7 K); S17 to S19 275.5 -> 295.6 K; S5 284.1 -> 318.3 K; S6 294.2 -> 391.0 K; S10 323.3 -> 336.6 K; S29 386.6 -> 394.7 K; K-201 (P2) 23.7 -> 39.4 kW; C-301 reboiler (Q6) 1 183 -> 1 504 kW (condenser Q7 unchanged, 802 kW); E-202 (Q4) 1 588 -> 1 914 kW. Flows and compositions are unchanged. LP steam 3.42 -> 3.74 MW (0.597 kWh/kg of product; 0.585 in `lca/` after D-012's mass allocation), power 137 -> 153 kW (0.024 kWh/kg), cooling water 5.41 -> 5.73 MW (0.915 kWh/kg), chilled water 1.43 MW; `lca/` was rewritten (`cheme assess lca --write`).
+
+**Against Aspen** (the cross-check re-recorded, ADR 0113), replacing the corresponding points of D-018:
+- **Recycle gas and M-201: now agree.** S6 391.0 against 389.5 K, S5 -3.3 K, S17 to S19 -3.1 K, S10 -1.1 K, S29 +0.4 K; K-201 39.4 against 39.6 kW (+0.7 %). S20 is 7.4 K warmer and 13.4 % larger in DWSIM: model choice (shortcut against RADFRAC holding 5e-4 H2S in the bottoms, D-018).
+- **E-202 and E-203, property data.** Q4 1 914 against 1 568 kW (-18.1 %), Q5 625 against 1 029 kW (+64.6 %): Aspen keeps more vapour at E-202's outlet S13 (318.15 K: vapour fraction 0.69 against 0.47) and condenses it in E-203; the two coolers together agree (2 539 against 2 598 kW, -2.2 %). Before this fix Q4 agreed only because DWSIM's S29 was too cold and too wet. The cause is I-07 (H2S solubility). Critical (cooling water): E-202 is sized for 1.91 MW (DWSIM), E-203 stays at 1.03 MW (Aspen).
+- **C-301 reboiler.** Q6 1 504 against 1 361 kW (Aspen -9.5 %), condenser 802 against 618 kW: model choice. Sizing takes DWSIM's 1.50 MW reboiler now (was Aspen's 1.36 MW).
+
 ## ASSUMED values (summary)
 1. Capacity 50 kt/a, 8000 h/a, product purity (D-002). 2. Feed purities and states (D-003).
 3. R-101: complete sulfur conversion, 0.2 % H2 excess, 650 kPa(a), 140 C outlet (D-004).
@@ -321,16 +376,19 @@ water. 13. Allocation by mass (D-012). 14. Catalyst amounts. 15. Service life 25
   feed pump P-202, 7.5 K approach on chilled water (D-008). A rigorous column instead of the
   shortcut stays basic-engineering work.
 - I-03 Heat integration: steam raising from the R-201 salt circuit and R-101 (1.2 MW together)
-  against the 3.4 MW of LP steam; C-303's condenser (0.93 MW) and the hot C-302 bottoms.
+  against the 3.7 MW of LP steam (D-019); C-303's condenser (0.93 MW) and the hot C-302 bottoms.
 - I-04 Mercaptan in the purge: closed as decided (2026-12-12): 0.5 % of the product accepted as
   a recorded loss to the Claus unit; SRC-1's methanol wash is an improvement not modelled (D-007).
 - I-05 Hazards: HAZOP, toxic gas detection, relief and flare concept, fugitive emissions (need
   P&ID component counts) (D-016).
-- I-06 Library: a background for the caesium tungstate catalyst (kept as a gap: no caesium
-  compound in the background, D-012; the CoMo catalyst is linked to an estimate since
-  2026-12-12); an open plant figure for the benchmarks. Done: the
+- I-06 Library: plant data for the caesium of the caesium tungstate catalyst (estimated from
+  patents since 2026-12-27, D-012); the CoMo catalyst is linked to an estimate since
+  2026-12-12; an open plant figure for the benchmarks. Done: the
   organic sulfur family (`sulfur-organics`, D-014) and the shared chilled-water entry (D-010).
 - I-07 Property package: interaction parameters for H2S, mercaptan, DMS, methanol and water and a
   liquid-liquid check of V-202 and the columns (D-011).
+- I-09 DWSIM's mixer M-201 gave S6 at 294 K where Aspen and an enthalpy-weighted estimate give
+  about 380 to 390 K (D-018): closed (2026-12-23, D-019). The cause was C-301's distillate S20,
+  which DWSIM 9.0.5 returned as liquid at its bubble point (core#596); S6 is now 391.0 K.
 - I-08 Kinetics: a rate model for R-201 instead of the conversion model, and the temperature
   dependence of the selectivity (D-005).

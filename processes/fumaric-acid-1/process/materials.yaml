@@ -1,0 +1,72 @@
+# Components and templates of fumaric-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 atomic weights on the formula),
+# liquid_heat_capacity in kJ/(kmol K) (the heat capacity core's conversion-step, crystallizer and
+# dryer energy balances take; for a dissolved acid it stands for its share of the solution's heat
+# capacity). Sources per value; ASSUMED where no open value was read (DESIGN.md D-008).
+#
+# The acids are carried twice where they change phase: maleic acid only dissolved (MAC), fumaric
+# acid dissolved (FA) and as crystals (FA_S, phase solid), as core's crystallizer model asks
+# (DESIGN.md D-006). No component here enters a vapour-liquid calculation: the only vapour is the
+# dryer's water, whose latent heat is given on the dryer step.
+schema: cheme/process/v1
+kind: materials
+components:
+  # Melting point 326.0 K (NIST WebBook, C108316, phase-change data). Heat capacity: the solid's 119.9 J/(mol K) at 300 K (NIST WebBook, condensed phase) taken for the melt, ASSUMED: no open liquid value read; the feed is 1.1 t/h warmed by 20 K, a small term (D-008)
+  - id: MA
+    name: Maleic anhydride (molten feed)
+    formula: C4H2O3
+    cas: 108-31-6
+    inchikey: FPYJFEHAWHCUMM-UHFFFAOYSA-N
+    molar_mass: 98.057
+    melting_point: 326.0
+    liquid_heat_capacity: 119.9
+  # Liquid heat capacity at 330 K, thermo 0.6.1 method HEOS_FIT (IAPWS-95)
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_heat_capacity: 75.37
+  # The solid's heat capacity 135.6 J/(mol K) at 294 K (NIST WebBook, C110167) taken for the dissolved acid, ASSUMED: no open partial molar heat capacity read (D-008)
+  - id: MAC
+    name: Maleic acid (dissolved)
+    formula: C4H4O4
+    cas: 110-16-7
+    inchikey: VZCYOOQTPOCHFL-UPHRSURJSA-N
+    molar_mass: 116.072
+    liquid_heat_capacity: 135.6
+  # The solid's heat capacity taken for the dissolved acid, ASSUMED as for MAC (D-008)
+  - id: FA
+    name: Fumaric acid (dissolved)
+    formula: C4H4O4
+    cas: 110-17-8
+    inchikey: VZCYOOQTPOCHFL-OWOJBTEDSA-N
+    molar_mass: 116.072
+    liquid_heat_capacity: 141.8
+  # Solid heat capacity 141.8 J/(mol K) at 297.1 K (NIST WebBook, C110178, condensed phase; thermo 0.6.1 CRCSTD gives 142.0)
+  - id: FA_S
+    name: Fumaric acid, crystals
+    formula: C4H4O4
+    cas: 110-17-8
+    inchikey: VZCYOOQTPOCHFL-OWOJBTEDSA-N
+    molar_mass: 116.072
+    phase: solid
+    liquid_heat_capacity: 141.8
+  # ASSUMED about 1.2 kJ/(kg K): no open value read; about 0.7 wt% of the solution, a negligible term (D-008)
+  - id: TU
+    name: Thiourea (isomerisation catalyst)
+    formula: CH4N2S
+    cas: 62-56-6
+    inchikey: UMGDCJDMYOKAJW-UHFFFAOYSA-N
+    molar_mass: 76.117
+    liquid_heat_capacity: 90.0
+templates:
+  - id: mixture
+    title: Process streams (maleic anhydride, maleic and fumaric acid in water, fumaric acid crystals, thiourea)
+    components: [MA, H2O, MAC, FA, FA_S, TU]
+property_method:
+  adapter: thermo
+  status: placeholder

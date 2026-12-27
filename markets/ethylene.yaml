@@ -1,10 +1,9 @@
 # Markets of ethylene: production mixes with route shares (ADR 0047). Schema:
 # schemas/markets.schema.json; rules: docs/markets.md.
 #
-# Routes: ethane steam cracking is ethylene-1, methanol-to-olefins is mto-olefins-1 and ethanol
-# dehydration is bio-ethylene-1. Steam cracking of naphtha and other liquid feeds, and steam
-# cracking whose feed a source does not split, are gaps: ethylene-1 cracks ethane, a different
-# feed and yield.
+# Routes: ethane steam cracking is ethylene-1, naphtha steam cracking is ethylene-naphtha-1,
+# methanol-to-olefins is mto-olefins-1 and ethanol dehydration is bio-ethylene-1. Steam cracking
+# whose feed a source does not split takes ethylene-naphtha-1 as a proxy (an estimate).
 #
 # Open, output-basis statistics of ethylene by route are scarce. Only China 2017 is encoded: Jiang
 # et al. 2024 (Nature Communications, CC BY 4.0) give 80 % of China's ethylene from steam cracking
@@ -52,9 +51,12 @@ markets:
             process (CTO/MTO); Supplementary Information p. 17
           accessed: "2026-12-12"
       - technology: steam-cracking
-        gap: >-
-          Ethylene from steam cracking of naphtha and other feeds, not split by feed in the source:
-          no Atlas process can be linked (ethylene-1 cracks ethane, a different feed and yield).
+        proxy:
+          process: ethylene-naphtha-1
+          reason: >-
+            Ethylene from steam cracking of naphtha and other feeds, not split by feed in the
+            source: the naphtha cracker ethylene-naphtha-1 stands for the whole route, an estimate
+            (the light-hydrocarbon crackers' share is not stated; ethylene-1 cracks ethane).
         share:
           value: 0.8
           status: cited

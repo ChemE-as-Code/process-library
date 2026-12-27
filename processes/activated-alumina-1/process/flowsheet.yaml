@@ -1,0 +1,299 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Activated alumina balls by rapid (flash) dehydration of Bayer aluminium hydroxide (DESIGN.md
+# D-001): flash calcination with hot gas to a partly dehydrated, nearly amorphous alumina, cooling
+# and grinding, forming of balls in a pan agglomerator with water, rehydration (hardening),
+# drying, and reactivation in a rotary activator to a loss on ignition of 6 wt%.
+# Where the values come from: the article gives no flows and no conversions. The product rate,
+# the dehydration and rehydration extents, the binder water and all temperatures and duties are
+# ASSUMED (D-002 to D-008). The outlets of the three conversion reactors and of the agglomerator
+# mixer are calculated by cheme process propagate; the cyclone and dryer splits (all solids to
+# the solid outlet, all water to the vent) and the milling and cooling steps are specified here.
+schema: cheme/process/v1
+kind: flowsheet
+title: Activated alumina balls by flash dehydration of Bayer hydroxide (20 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+  - {id: design, description: "Design case: 2500 kg/h activated alumina balls, loss on ignition 6 wt% (D-002, D-004)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+feeds:
+  - {id: FEED, title: "Dried Bayer aluminium hydroxide (boundary feed; e.g. the hydroxide of alumina-1 before calcination)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WATER, title: "Binder and rehydration water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: FUEL
+    title: Fired heat (fuel gas, hot gas to the flash calciner and the activators)
+    category: utility
+    utility: {kind: fired_heat}
+    ports: [{id: f1, direction: out, kind: energy}, {id: f2, direction: out, kind: energy}, {id: f3, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: m, direction: out, kind: energy}, {id: a, direction: out, kind: energy}]
+products:
+  - {id: PROD, title: "Activated alumina balls to screening and packing (outside the boundary)", category: product, ports: [{id: in, direction: in}]}
+  - {id: V1, title: "Flash calciner steam to the vent (dust removal outside the boundary)", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: V2, title: "Dryer vapour to the vent", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: V3, title: "Activator steam to the vent (dust removal outside the boundary)", category: off_gas, ports: [{id: in, direction: in}]}
+  - id: AIRC
+    title: Cooling air (powder cooler)
+    category: utility
+    utility:
+      kind: air_cooling
+      supply_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 343.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 10, provenance: assumed, source: "D-008"}
+    ports: [{id: in, direction: in, kind: energy}]
+blocks:
+  - id: FDH
+    title: Flash dehydration, cooling
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: solid, direction: out}
+      - {id: gas, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: cool, direction: out, kind: energy}
+  - id: FRM
+    title: Grinding, ball forming and rehydration
+    class: ProcessStep
+    ports:
+      - {id: in, direction: in}
+      - {id: water, direction: in}
+      - {id: out, direction: out}
+      - {id: pm, direction: in, kind: energy}
+      - {id: pa, direction: in, kind: energy}
+  - id: ACB
+    title: Drying and reactivation
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: prod, direction: out}
+      - {id: gas, direction: out}
+      - {id: heat_d, direction: in, kind: energy}
+      - {id: heat_a, direction: in, kind: energy}
+steps:
+  - id: FC
+    block: FDH
+    title: Flash calciner (hot gas, seconds contact)
+    class: ReactingChemicals
+    reactions: [DEHYD]
+    reactor: conversion
+    conversion: {DEHYD: 0.80}
+    ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out}, {id: heat, direction: in, kind: energy, delegates: heat}]
+  - id: CY
+    block: FDH
+    title: Product cyclone (solids from steam)
+    class: SeparatingByCyclonicMotion
+    ports: [{id: in, direction: in}, {id: solid, direction: out}, {id: gas, direction: out, delegates: gas}]
+  - id: COOL
+    block: FDH
+    title: Powder air cooler
+    class: Cooling
+    ports: [{id: in, direction: in}, {id: out, direction: out, delegates: solid}, {id: heat, direction: out, kind: energy, delegates: cool}]
+  - id: MILL
+    block: FRM
+    title: Mill (fine grinding)
+    class: Milling
+    ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: pm}]
+  - id: AGG
+    block: FRM
+    title: Pan agglomerator (powder and water to balls)
+    class: Mixing
+    ports: [{id: powder, direction: in}, {id: water, direction: in, delegates: water}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: pa}]
+  - id: CURE
+    block: FRM
+    title: Cure (rehydration to bayerite, hardening)
+    class: ReactingChemicals
+    reactions: [RHYD]
+    reactor: conversion
+    conversion: {RHYD: 0.60}
+    ports: [{id: in, direction: in}, {id: out, direction: out, delegates: out}]
+  - id: DRY
+    block: ACB
+    title: Ball dryer (free water off)
+    class: Drying
+    ports: [{id: in, direction: in, delegates: in}, {id: solid, direction: out}, {id: vap, direction: out, delegates: vap}, {id: heat, direction: in, kind: energy, delegates: heat_d}]
+  - id: ACT
+    block: ACB
+    title: Rotary activator (reactivation at about 725 K)
+    class: ReactingChemicals
+    reactions: [DEHYD]
+    reactor: conversion
+    conversion: {DEHYD: 0.8227}
+    ports: [{id: in, direction: in}, {id: out, direction: out}, {id: heat, direction: in, kind: energy, delegates: heat_a}]
+  - id: CY2
+    block: ACB
+    title: Activator solids and steam separation
+    class: SeparatingByCyclonicMotion
+    ports: [{id: in, direction: in}, {id: solid, direction: out, delegates: prod}, {id: gas, direction: out, delegates: gas}]
+streams:
+  - id: S1
+    title: "Dried Bayer aluminium hydroxide (soda below 0.07 wt%)"
+    from: FEED.out
+    to: FC.in
+    template: hydrate
+    state:
+      design:
+        flow: {value: 3594.310, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.9993, NA2O: 0.0007}, provenance: assumed, source: "ASSUMED: the article gives only an upper limit for soda (below 0.07 percent for some grades, Ullmann Aluminum Oxide, DOI 10.1002/14356007.a01_557.pub2, Sec. 6.2.1, p. 51); the limit is used as the value, the rest taken as Al(OH)3 (D-003)"}
+  - id: S2
+    title: "Flash calciner outlet (partly dehydrated solid and steam)"
+    from: FC.out
+    to: CY.in
+    template: wet
+    state:
+      design:
+        temperature: {value: 650.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        flow: {value: 3594.31, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: 1d350c4e01e3ee2f}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.111057, NA2O: 0.000489541, AL2O3: 0.222113, H2O: 0.66634}, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: b96cd726778a0067}
+  - id: S3
+    title: "Partly dehydrated alumina powder (rho-alumina) from the cyclone"
+    from: CY.solid
+    to: COOL.in
+    template: solids
+    state:
+      design:
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 650.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S4
+    title: "Flash calciner steam to the vent (cyclone gas)"
+    from: CY.gas
+    to: V1.in
+    template: steam
+    state:
+      design:
+        flow: {value: 995.428, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 650.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S5
+    title: "Powder after the air cooler"
+    from: COOL.out
+    to: MILL.in
+    template: solids
+    state:
+      design:
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 330.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S6
+    title: "Ground powder to the pan agglomerator"
+    from: MILL.out
+    to: AGG.powder
+    template: solids
+    state:
+      design:
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 330.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S7
+    title: "Binder and rehydration water"
+    from: WATER.out
+    to: AGG.water
+    template: steam
+    state:
+      design:
+        flow: {value: 909.596, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S8
+    title: "Wet agglomerated balls"
+    from: AGG.out
+    to: CURE.in
+    template: wet
+    state:
+      design:
+        temperature: {value: 330.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        flow: {value: 3508.44, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: f7a31f17f89e74f7}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.117827, AL2O3: 0.235653, NA2O: 0.000519383, H2O: 0.646001}, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: 297b4b16deaf0389}
+  - id: S9
+    title: "Cured balls (rehydrated to bayerite, hardened)"
+    from: CURE.out
+    to: DRY.in
+    template: wet
+    state:
+      design:
+        temperature: {value: 330.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        flow: {value: 3508.44, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: d4155f433bb78652}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.558563, AL2O3: 0.131426, NA2O: 0.000724165, H2O: 0.309287}, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: d4f8a3c87282384d}
+  - id: S10
+    title: "Cured balls after drying"
+    from: DRY.solid
+    to: ACT.in
+    template: solids
+    state:
+      design:
+        flow: {value: 3196.124, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 400.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.764181866, AL2O3: 0.235030925, NA2O: 0.000787209}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S11
+    title: "Dryer vapour to the vent"
+    from: DRY.vap
+    to: V2.in
+    template: steam
+    state:
+      design:
+        flow: {value: 312.339, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 400.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S12
+    title: "Activator outlet (activated balls and steam)"
+    from: ACT.out
+    to: CY2.in
+    template: wet
+    state:
+      design:
+        temperature: {value: 725.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        flow: {value: 3196.12, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: 76999e2c31e061b1}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.0860976, AL2O3: 0.314013, NA2O: 0.000629576, H2O: 0.59926}, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: ec7b2069d9283547}
+  - id: S13
+    title: "Activated alumina balls (loss on ignition 6 wt%)"
+    from: CY2.solid
+    to: PROD.in
+    template: solids
+    state:
+      design:
+        flow: {value: 2500.000, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 725.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.173216422, AL2O3: 0.825777171, NA2O: 0.001006407}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - id: S14
+    title: "Activator steam to the vent"
+    from: CY2.gas
+    to: V3.in
+    template: steam
+    state:
+      design:
+        flow: {value: 696.098, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
+        temperature: {value: 725.0, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
+  - {id: Q1, title: "Flash calciner heat (hot gas, fired heat absorbed by the solids)", kind: energy, from: FUEL.f1, to: FC.heat, state: {design: {duty: {value: 1415.0, provenance: assumed, source: "D-008"}}}}
+  - {id: Q2, title: "Powder cooler duty to air", kind: energy, from: COOL.heat, to: AIRC.in, state: {design: {duty: {value: 254.0, provenance: assumed, source: "D-008"}}}}
+  - {id: Q3, title: "Mill power", kind: energy, from: POWER.m, to: MILL.power, state: {design: {duty: {value: 40.0, provenance: assumed, source: "D-008 (15 kWh/t of powder, ASSUMED)"}}}}
+  - {id: Q4, title: "Pan agglomerator and conveying power", kind: energy, from: POWER.a, to: AGG.power, state: {design: {duty: {value: 15.0, provenance: assumed, source: "D-008 (ASSUMED)"}}}}
+  - {id: Q5, title: "Ball dryer heat", kind: energy, from: FUEL.f2, to: DRY.heat, state: {design: {duty: {value: 330.0, provenance: assumed, source: "D-008"}}}}
+  - {id: Q6, title: "Reactivation heat (rotary activator)", kind: energy, from: FUEL.f3, to: ACT.heat, state: {design: {duty: {value: 1100.0, provenance: assumed, source: "D-008"}}}}

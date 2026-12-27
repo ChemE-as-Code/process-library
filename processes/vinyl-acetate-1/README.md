@@ -43,6 +43,12 @@ Headline numbers and their caveats:
 - The separators' splits, the purge and the columns' boil-ups are ASSUMED (D-005 to D-008); no
   property package of core covers these liquids, so every duty but R-101's comes from
   `scripts/balance.py` on an ideal-gas and constant-heat-capacity basis (L-1, L-2).
+- The DWSIM model (`process/simulation.yaml`) is a cross-check that fills no value and covers 8
+  of the 21 steps and about 4 % of the plant's duty (2.75 of 66.7 MW); it excludes the reactor,
+  the saturator, every column and the scrubbers, and its agreement bounds the ideal-gas basis at
+  about 5 % rather than confirming the design (D-011 to D-013). I-01 is open, and so is I-08:
+  C-202's published condenser (4.43 MW) and reboiler (5.14 MW) may be about 6-7 times too large,
+  which would put the 0.247 kWh/kg of imported LP steam about 3.8 MW too high.
 - The flammability of the 8.6 mol% oxygen feed and the reactor's thermal runaway are reasoned
   in D-009, not screened: core's screening needs kinetics the open sources do not give (L-3).
 
@@ -54,6 +60,7 @@ Headline numbers and their caveats:
 | `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components (with their ideal-gas data), blocks, steps, streams, design specifications, tears and reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
 | `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `process/simulation.yaml` | the DWSIM cross-check (8 of 21 steps; fills no value; `cheme process simulate --check`, D-011 to D-013) |
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `scripts/balance.py` | the duties and powers core does not calculate, the mixers' and the compressor's outlet temperatures (D-008) |
@@ -82,5 +89,6 @@ cheme process streams           # stream table with provenance, block balances
 cheme process propagate --fill  # the feeds, the loop, the recycles and R-101's duty
 cheme run scripts/balance.py    # the other duties and powers (then propagate again: Q1 follows)
 cheme process reactors          # R-101's extents and duty
+cheme process simulate --check  # the DWSIM cross-check (needs the cheme-dwsim image; never --fill)
 cheme assess lca --write        # the preliminary LCI
 ```

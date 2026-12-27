@@ -1,0 +1,63 @@
+# The DWSIM model of isophorone-diamine-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`), DESIGN.md D-010. Scope: the hydrogen loop and the three-stage make-up
+# compressor, whose streams hold hydrogen, nitrogen and ammonia only. The rest is excluded: the
+# nitrile section holds a salt, a base and a polymer; the amines and their by-products have no
+# compounds in DWSIM's databases and only estimated constants; the reactors' and separators'
+# results are the balance's (scripts/balance.py, D-006 to D-009). The streams from the excluded
+# steps (S29, S34) enter as feeds.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 232               # the highest pressure of the simulated part, 23200 kPa(a) (D-005)
+    pressure_unit: bar(a)
+    is_polar: true                    # ammonia, up to 19 mol% of the gas
+    is_electrolyte: false             # no water, salts or ions in the simulated part
+    has_pseudocomponents: false       # three pure compounds with CAS numbers
+    interaction_parameters_available: false  # the two gas-ammonia pairs are ammonia-1's fits; the hydrogen-nitrogen pair is DWSIM's own, the conservative answer
+    liquid_liquid_expected: false     # single gas phase
+    vapor_association_expected: false
+  substitution: >-
+    The selection recommends a cubic equation of state with Huron-Vidal mixing rules for a polar
+    mixture at 232 bar without interaction parameters, which the DWSIM route does not run;
+    methods.yml names Peng-Robinson as the executable substitute. The simulated part is a
+    hydrogen-rich gas above its dew point, which a cubic equation describes; the weak spot is the
+    ammonia's dew point after the intercoolers, for which the fitted pairs are set.
+# ammonia-1's fits to measured solubilities in liquid ammonia (its DESIGN.md D-060)
+interaction_parameters:
+  - components: [NH3, H2]
+    kij: {value: 0.249, unit: "1", provenance: given, source: "ammonia-1 D-060: fitted there to 29 measured points, 248-298 K, 8-203 bar; used here at 310-420 K, extrapolated"}
+  - components: [NH3, N2]
+    kij: {value: 0.218, unit: "1", provenance: given, source: "ammonia-1 D-060: fitted there to 18 measured points, 255-298 K, 23-205 bar; used here at 310-420 K, extrapolated"}
+exclude: [M101, R101, N101, C101, C102, C103, M200, P201, E201, M201, R201, M202, R202, E211, E212, E203, V201, V202, E202, C201, C202, K205, M301, C203, V204, K206, V203, X203, C204, E206]
+specs:
+  # excluded steps without a utility: the reaction heat stays in the streams (D-003, D-005)
+  N101: {mode: adiabatic}
+  R201: {mode: adiabatic}
+  R202: {mode: adiabatic}
+  K201:
+    outlet_pressure: {value: 5750, provenance: assumed, source: "D-006: equal pressure ratios of the three stages"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
+    drive_efficiency: {value: 1.0, provenance: assumed, source: "D-009: shaft power"}
+  E204:
+    outlet_temperature: {value: 323.15, provenance: assumed, source: "D-006: 50 C, above the gas's dew point"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-006"}
+  K202:
+    outlet_pressure: {value: 11600, provenance: assumed, source: "D-006: equal pressure ratios of the three stages"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
+    drive_efficiency: {value: 1.0, provenance: assumed, source: "D-009: shaft power"}
+  E205:
+    outlet_temperature: {value: 323.15, provenance: assumed, source: "D-006: 50 C, above the gas's dew point"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-006"}
+  K203:
+    outlet_pressure: {value: 23200, provenance: assumed, source: "D-005: to the reactor"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
+    drive_efficiency: {value: 1.0, provenance: assumed, source: "D-009: shaft power"}
+  K204:
+    outlet_pressure: {value: 23200, provenance: assumed, source: "D-005: to the reactor"}
+    efficiency: {value: 0.7, provenance: assumed, source: "D-009: isentropic efficiency"}
+    drive_efficiency: {value: 1.0, provenance: assumed, source: "D-009: shaft power"}
+  X201:
+    split: {purge: 0.0026042, out: 0.9973958}

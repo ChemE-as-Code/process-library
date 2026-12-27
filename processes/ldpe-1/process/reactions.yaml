@@ -1,0 +1,52 @@
+# Reactions of ldpe-1 (DESIGN.md D-004, D-005, D-007). Schema cheme/reactions/v1
+# (`cheme schema process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
+#
+# The polymer is written per structural unit (materials.yaml): ethylene units PEU and one unit
+# PAEND per chain, the propionaldehyde that ended one chain with its hydrogen and started the next
+# with its acyl radical. Peroxide fragments, termination by combination, transfer to monomer and
+# to polymer (the long-chain branches) are not carried. Each conversion is the fraction of its key
+# component in the reactor feed that reacts in one pass.
+#
+# Heats of reaction at 298.15 K, negative = exothermic, kJ/kmol of extent. The reactor's heat
+# balance is closed in scripts/balance.py on the reference equation of state of ethylene, not on
+# core's constant heat capacities. The flare R401 works on the ideal-gas basis (materials.yaml).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------- tubular reactor (D-004, D-005)
+  - id: POL
+    title: Radical polymerisation of ethylene to an ethylene unit
+    equation: C2H4 -> C2H4 (unit)
+    stoichiometry: {C2H4: -1, PEU: 1}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.31, provenance: assumed, source: "D-004: per pass over four peroxide injections, ASSUMED near the 31.3 % of Example 1 of US 9,908,954 B2 (1125 m tube, 340 MPa design pressure); POL BREF Table 3.4: up to 36 % in tubular reactors"}
+    heat_of_reaction: {value: -107600, temperature: 298.15, provenance: given, source: "Ostrovskii et al. (1969), -107.6 +/- 2.5 kJ/mol per ethylene polymerised (secondary, as polyethylene-1 cites it); from the gas to the semicrystalline solid"}
+  - id: CT
+    title: Chain transfer to propionaldehyde (one molecule taken up per chain)
+    equation: C3H6O -> C3H6O (chain end)
+    stoichiometry: {PA: -1, PAEND: 1}
+    phase: vapor
+    conversion: {key: PA, value: 0.115, provenance: assumed, source: "D-005: 1 - (1 - 0.31)^Cs with the transfer constant Cs = 0.33 (US 10,494,457 B2, after Mortimer, at 1360 atm and 130 degC), taken as constant along the tube (ASSUMED); the patent states 10 %"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "ASSUMED negligible: one transfer per about 780 propagation steps"}
+  # ------------------------------------------------- flare (D-007)
+  - id: FC2
+    title: Combustion of ethylene in the flare
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.98, provenance: assumed, source: "D-007: 98 % destruction in a well-operated elevated flare, ASSUMED (the usual value, e.g. US EPA AP-42 section 13.5, not read in this work)"}
+    heat_of_reaction: {value: -1323152, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2 -393.474, water -241.822, ethylene +52.56 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC2A
+    title: Combustion of ethane in the flare
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: C2H6, value: 0.98, provenance: assumed, source: "D-007, as FC2"}
+    heat_of_reaction: {value: -1428634, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, ethane -83.78 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FPA
+    title: Combustion of propionaldehyde in the flare
+    equation: C3H6O + 4 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {PA: -1, O2: -4, CO2: 3, H2O: 3}
+    phase: vapor
+    conversion: {key: PA, value: 0.98, provenance: assumed, source: "D-007, as FC2"}
+    heat_of_reaction: {value: -1720288, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, propionaldehyde -185.6 kJ/mol (chemicals 1.5.2, CRC)"}

@@ -1,0 +1,360 @@
+schema: cheme/process/v1
+kind: flowsheet
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+tolerance:
+  abs: 1.0
+  rel: 0.005
+title: Sodium-cycle water softening
+cases:
+- id: design
+  description: 20 h cycle average
+  default: true
+feeds:
+- id: RAW
+  title: Hard water
+  ports:
+  - id: out
+    direction: out
+  category: raw_material
+- id: SALT
+  title: Dry sodium chloride
+  ports:
+  - id: out
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Electricity
+  ports:
+  - id: out
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: SOFT
+  title: Softened water
+  ports:
+  - id: in
+    direction: in
+  category: product
+- id: WW
+  title: Spent brine and washes
+  ports:
+  - id: in
+    direction: in
+  category: wastewater
+blocks:
+- id: PRE
+  title: Pressure filtration
+  ports:
+  - id: raw
+    direction: in
+  - id: power
+    direction: in
+    kind: energy
+  - id: filt
+    direction: out
+  class: Filtering
+- id: IX
+  title: Alternating sodium beds
+  ports:
+  - id: water
+    direction: in
+  - id: salt
+    direction: in
+  - id: soft
+    direction: out
+  - id: drain
+    direction: out
+  class: SeparatingByPhysicalProcess
+steps:
+- id: P101
+  title: Feed pump
+  ports:
+  - id: in
+    direction: in
+    delegates: raw
+  - id: power
+    direction: in
+    kind: energy
+    delegates: power
+  - id: out
+    direction: out
+  class: GeneratingFlow
+  block: PRE
+- id: F101
+  title: Guard cartridge
+  ports:
+  - id: in
+    direction: in
+  - id: out
+    direction: out
+    delegates: filt
+  class: Filtering
+  block: PRE
+- id: D201
+  title: Service and wash allocation
+  ports:
+  - id: in
+    direction: in
+    delegates: water
+  - id: svc
+    direction: out
+  - id: wash
+    direction: out
+  class: SplittingMaterial
+  split:
+    wash: 0.047619047619047616
+  block: IX
+- id: T201
+  title: Brine preparation and rinse supply
+  ports:
+  - id: water
+    direction: in
+  - id: salt
+    direction: in
+    delegates: salt
+  - id: out
+    direction: out
+  class: Mixing
+  block: IX
+- id: M201
+  title: Cycle accounting junction
+  ports:
+  - id: svc
+    direction: in
+  - id: regen
+    direction: in
+  - id: out
+    direction: out
+  class: Mixing
+  block: IX
+- id: X201
+  title: Duty and standby resin beds
+  ports:
+  - id: in
+    direction: in
+  - id: prod
+    direction: out
+    delegates: soft
+  - id: waste
+    direction: out
+    delegates: drain
+  class: SeparatingByPhysicalProcess
+  recovery:
+    outlets:
+      prod:
+        H2O: 0.9523809523809523
+        CaCl2: 0.009523809523809525
+        MgCl2: 0.009523809523809525
+        NaCl: 0.5190597955877044
+    provenance: assumed
+    source: DESIGN.md D2, equivalent exchange
+  block: IX
+streams:
+- id: S1
+  title: Hard water
+  from: RAW.out
+  to: P101.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 100
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow:
+        value: 10500
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 0.99962439
+          CaCl2: 0.00022196
+          MgCl2: 9.521e-05
+          NaCl: 5.844e-05
+        provenance: assumed
+        source: DESIGN.md D1
+- id: S2
+  title: Pressurised feed
+  from: P101.out
+  to: F101.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 400
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 10500.0, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: a548dcfdfc5edaa1}
+      composition: {basis: mass_fraction, values: {H2O: 0.99962439, CaCl2: 0.00022196, MgCl2: 9.521e-05, NaCl: 5.844e-05}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: a548dcfdfc5edaa1}
+- id: S3
+  title: Filtered water
+  from: F101.out
+  to: D201.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 380
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 10500.0, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S2', fingerprint: 5ff4553959f782fa}
+      composition: {basis: mass_fraction, values: {H2O: 0.99962439, CaCl2: 0.00022196, MgCl2: 9.521e-05, NaCl: 5.844e-05}, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S2', fingerprint: 5ff4553959f782fa}
+- id: S4
+  title: Service
+  from: D201.svc
+  to: M201.svc
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 380
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 10000.0, provenance: calculated, source: 'cheme process propagate: splitter D201 from S3 S5', fingerprint: 84c726f2d5382436}
+      composition: {basis: mass_fraction, values: {H2O: 0.99962439, CaCl2: 0.00022196, MgCl2: 9.521e-05, NaCl: 5.844e-05}, provenance: calculated, source: 'cheme process propagate: splitter D201 from S3', fingerprint: 39cfd2f4f13233be}
+- id: S5
+  title: Regeneration supply
+  from: D201.wash
+  to: T201.water
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 380
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 500.0, provenance: calculated, source: 'cheme process propagate: splitter D201 from S3', fingerprint: 25703759fb7f6960}
+      composition: {basis: mass_fraction, values: {H2O: 0.99962439, CaCl2: 0.00022196, MgCl2: 9.521e-05, NaCl: 5.844e-05}, provenance: calculated, source: 'cheme process propagate: splitter D201 from S3', fingerprint: 39cfd2f4f13233be}
+- id: S6
+  title: Salt
+  from: SALT.out
+  to: T201.salt
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 100
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow:
+        value: 7.2
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      composition:
+        basis: mass_fraction
+        values:
+          NaCl: 1.0
+        provenance: assumed
+        source: DESIGN.md D1
+- id: S7
+  title: Regeneration sequence
+  from: T201.out
+  to: M201.regen
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 350
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 507.2, provenance: calculated, source: 'cheme process propagate: mixer T201 from S5 S6', fingerprint: a7ad3a9068197f28}
+      composition: {basis: mole_fraction, values: {H2O: 0.995508, NaCl: 0.00443867, CaCl2: 3.58816e-05, MgCl2: 1.79408e-05}, provenance: calculated, source: 'cheme process propagate: mixer T201 from S5 S6', fingerprint: 2872c5b1814c773b}
+- id: S8
+  title: Cycle total
+  from: M201.out
+  to: X201.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 350
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 10507.2, provenance: calculated, source: 'cheme process propagate: mixer M201 from S4 S7', fingerprint: 3210df11ad4d2f96}
+      composition: {basis: mole_fraction, values: {H2O: 0.999717, NaCl: 0.000229418, CaCl2: 3.60333e-05, MgCl2: 1.80167e-05}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S4 S7', fingerprint: a8d9578478e8a3c0}
+- id: S9
+  title: Soft water
+  from: X201.prod
+  to: SOFT.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 300
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 10000.3, provenance: calculated, source: 'cheme process propagate: separator X201 from S8', fingerprint: c698a3b1448a7fd6}
+      composition: {basis: mole_fraction, values: {H2O: 0.999874, NaCl: 0.000125055, CaCl2: 3.6039e-07, MgCl2: 1.80195e-07}, provenance: calculated, source: 'cheme process propagate: separator X201 from S8', fingerprint: c698a3b1448a7fd6}
+- id: S10
+  title: Combined drain
+  from: X201.waste
+  to: WW.in
+  template: water
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      pressure:
+        value: 100
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED
+      flow: {value: 506.869, provenance: calculated, source: 'cheme process propagate: separator X201 from S8', fingerprint: c698a3b1448a7fd6}
+      composition: {basis: mole_fraction, values: {H2O: 0.99657, NaCl: 0.00230977, CaCl2: 0.000747133, MgCl2: 0.000373568}, provenance: calculated, source: 'cheme process propagate: separator X201 from S8', fingerprint: c698a3b1448a7fd6}
+- id: E1
+  title: Pump electricity
+  kind: energy
+  from: POWER.out
+  to: P101.power
+  state:
+    design:
+      duty:
+        value: 1.25
+        provenance: assumed
+        source: DESIGN.md D1-D3, ASSUMED

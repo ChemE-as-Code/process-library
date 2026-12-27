@@ -1,0 +1,29 @@
+# The reactions of bromomethane-1 (DESIGN.md D-005). Schema `cheme schema process-reactions`.
+# Heat of reaction in kJ/kmol per extent as written. Liquid-phase basis of scripts/balance.py:
+# ATcT formation enthalpies of process/materials.yaml, bromomethane gas and liquid water, methanol liquid (gas value less
+# its vaporisation enthalpy 37.46 kJ/mol, thermo), and hydrogen bromide in 48 wt-% acid with the
+# ASSUMED heat of solution -72.0 kJ/mol HBr(g) of hydrogen-bromide-1 D-009. The reaction is
+# liquid-phase in the still, so no cheme reactor model is attached (an ideal-gas duty is not
+# valid here; the still's duty is in scripts/balance.py, D-006). The heat_of_reaction below is
+# the gas-phase value that matches the components' ideal_gas data.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: MEBR_SYN
+    title: Methanol and hydrogen bromide to bromomethane
+    equation: CH3OH + HBr -> CH3Br + H2O
+    stoichiometry: {MEOH: -1.0, HBR: -1.0, MEBR: 1.0, H2O: 1.0}
+    reversible: true
+    conversion: {key: MEOH, value: 0.985, provenance: assumed, source: "ASSUMED overall: 98.5 mol-% of the methanol fed leaves as bromomethane, 1.0 % as methanol in the effluent, 0.5 % as dimethyl ether (D-005); EP 0 446 537 A1 gives 98-99.9 % purity of the bromomethane and above 90 % alcohol yields for ethanol and isopropanol, no overall methanol yield"}
+    heat_of_reaction:
+      value: -41652.0
+      provenance: calculated
+      source: "ATcT formation enthalpies of the ideal gases of process/materials.yaml (CH3Br -36.38, H2O -241.82, CH3OH -200.70, HBr -35.85 kJ/mol at 298.15 K), gas-phase basis as cheme checks it. The still is liquid-phase: scripts/balance.py uses MeOH(l) + HBr in 48 wt-% acid -> CH3Br(g) + H2O(l), +23.8 kJ/mol with the ASSUMED heat of solution of HBr (-72.0 kJ/mol), D-006"
+    sources: ["EP 0 446 537 A1 (Bromine Compounds Ltd.): Process for preparing lower alkyl-halides, https://data.epo.org/publication-server/rest/v1.2/patents/EP0446537NWA1/document.html", "doi:10.1002/14356007.a04_405 (Ullmann, Bromine Compounds, Sec. 1.4.6, p. 11: commercial manufacture from hydrogen bromide and methanol)"]
+  - id: DME_SIDE
+    title: Dimethyl ether by methanol condensation (side reaction)
+    equation: 2 CH3OH -> CH3OCH3 + H2O
+    stoichiometry: {MEOH: -2.0, DME: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: MEOH, value: 0.005, provenance: assumed, source: "ASSUMED: 0.5 mol-% of the methanol fed (D-005); the issue and the patent literature name dimethyl ether as the side product, no open selectivity found"}
+    sources: ["ChemE-as-Code/process-library#1586 (dimethyl ether and unreacted methanol as the likely side streams)", "US 3,682,805 (Dow): methyl ether in crude methyl bromide, removed by sulfuric acid scrubbing"]

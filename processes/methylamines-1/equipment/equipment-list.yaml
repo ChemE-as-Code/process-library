@@ -39,7 +39,7 @@ equipment:
     UpperLimitDesignPressure: {value: 24, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 465, unit: Cel}
     MaterialOfConstructionCode: 'CS or low alloy, hot ammonia (nitriding) review open'
-    note: 'Feed 453 -> 625 K, effluent 713 -> 560 K, ~3.8 MW. ASSUMED.'
+    note: 'Feed 453 -> 625 K, effluent 713 -> 560 K, ~3.8 MW (balance, 3,837 kW). OPEN DIFFERENCE (D-018): the DWSIM cross-check gives 4,065 kW (+5.9 %, beyond the 5 % threshold, enthalpy model); size for 4,065 kW. ASSUMED.'
   - id: eq_r101
     TagName: R-101
     type: Reactor
@@ -64,7 +64,7 @@ equipment:
     UpperLimitDesignPressure: {value: 21, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 160, unit: Cel}
     MaterialOfConstructionCode: CS
-    note: '1900 kPa(a) top, reflux ratio 1.0; reboiler ~11.3 MW MP steam, condenser ~9.0 MW cooling water (D-008). Reboiler and condenser not listed separately at concept. ASSUMED.'
+    note: '1900 kPa(a) top, reflux ratio 1.0; reboiler ~11.3 MW MP steam, condenser ~9.0 MW cooling water (D-008). Reboiler and condenser not listed separately at concept. OPEN DIFFERENCE (D-018): the DWSIM cross-check gives 13.9 MW (+22.9 %) for a DIFFERENT separation (TMA to the bottoms), so it is not a cross-check of this duty and gives no sizing margin; the separation itself (NH3-TMA azeotrope, D-016) is unsettled. ASSUMED.'
   # ---- amine separation (block AMS)
   - id: eq_c102
     TagName: C-102
@@ -73,7 +73,7 @@ equipment:
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 135, unit: Cel}
     MaterialOfConstructionCode: CS
-    note: '500 kPa(a), extraction water 1 kg/kg feed, reflux ratio 3; reboiler ~1.6 MW LP steam (D-008). Caustic dosing against corrosion (US 7,309,403 B2) not modelled. ASSUMED.'
+    note: '500 kPa(a), extraction water 1 kg/kg feed, reflux ratio 3; reboiler ~1.6 MW LP steam (D-008). OPEN (D-017, O-10): the stated reflux 3 is not the one behind the published condenser duty (implies about 15.6) and the reboiler duty is a minimum boil-up floor (0.1 kmol/kmol bottoms), not a calculated duty; not simulated in the DWSIM cross-check. Caustic dosing against corrosion (US 7,309,403 B2) not modelled. ASSUMED.'
   - id: eq_c103
     TagName: C-103
     type: ProcessColumn
@@ -81,7 +81,7 @@ equipment:
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 190, unit: Cel}
     MaterialOfConstructionCode: CS
-    note: '600 kPa(a), reflux ratio 1.0; reboiler ~4.2 MW MP steam (D-008). Higher-amine side draw (US 4,283,254 A) not modelled. ASSUMED.'
+    note: '600 kPa(a), reflux ratio 1.0; reboiler ~4.2 MW MP steam (D-008). OPEN DIFFERENCE (D-018): the DWSIM cross-check gives 2.0 MW (Peng-Robinson, -53 %) and 2.7 MW (NRTL, -34 %); the balance value of 4.2 MW is the more demanding, size for it. Higher-amine side draw (US 4,283,254 A) not modelled. ASSUMED.'
   - id: eq_c104
     TagName: C-104
     type: ProcessColumn
@@ -89,7 +89,7 @@ equipment:
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 90, unit: Cel}
     MaterialOfConstructionCode: CS
-    note: '600 kPa(a), reflux ratio 4; reboiler ~5.0 MW LP steam (D-008). ASSUMED.'
+    note: '600 kPa(a), reflux ratio 4; reboiler ~5.0 MW LP steam (D-008). Cross-check (D-017, D-018): the reflux 4 is only 4.5 % above the minimum 3.83 (DWSIM, Peng-Robinson); its reboiler difference (-4.0 % to -17.2 %) depends on key fractions assumed by the cross-check. ASSUMED.'
   # ---- methanol recovery and water (block MRW)
   - id: eq_c105
     TagName: C-105
@@ -98,4 +98,4 @@ equipment:
     UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 145, unit: Cel}
     MaterialOfConstructionCode: CS
-    note: 150 kPa(a) top; reboiler ~1.4 MW LP steam; bottoms water with 100 ppm(wt) methanol (D-008). ASSUMED.
+    note: '150 kPa(a) top; reboiler ~1.4 MW LP steam (balance, an assumed boil-up floor); bottoms water with 100 ppm(wt) methanol (D-008). OPEN (D-017, O-10, D-018): the stated reflux 1.5 is BELOW the minimum reflux of the DWSIM cross-check (15.8 Peng-Robinson, 12.0 NRTL), so infeasible, and not the one behind the published condenser duty (implies about 72). DWSIM at reflux 20.5 gives a reboiler of 2.6 MW (Peng-Robinson) and 3.2 MW (NRTL): size for 3.2 MW (the highest value, a contingency, not a validated duty). ASSUMED.'

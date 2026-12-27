@@ -7,9 +7,10 @@
 # study links no background, so every feed, utility and waste carries `missing:` with the
 # activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
 # lca/mappings.yaml links the propylene to propylene-pdh-1, the hydrogen peroxide to
-# hydrogen-peroxide-1, the methanol to methanol-1, the nitrogen to asu-1, the LP steam as heat
+# hydrogen-peroxide-1, the methanol to methanol-1, the nitrogen to asu-1, the MP steam as heat
 # and the extraction water to deionised water; the shared lci/mappings.yaml links electricity,
-# cooling water and the effluent through its entries. The vent to the flare stays a gap.
+# cooling water, the -15 C brine of the vent chillers (D-011) and the effluent through its
+# entries.
 #
 # Propylene oxide is the one product: the HPPO route makes no co-product, so no allocation is
 # needed (D-001). The methoxypropanols and propylene glycol leave with the effluent to
@@ -30,7 +31,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "HPPO: propylene and 50 wt% hydrogen peroxide (1.85 mol propylene per mol H2O2, 57 wt% methanol) over titanium silicalite TS-1 in a cooled fixed-bed tube reactor at 2.5 MPa(a) and 308-323 K, 95.8 % H2O2 conversion and 90 % selectivity to propylene oxide (US 6,878,836 B2 Example 4); pre-evaporator at 300 kPa(a) with propylene recovery by compression and condensation, oxygen vent diluted with nitrogen to the flare; extractive distillation of the propylene oxide with water; residual H2O2 decomposed; methanol column at 200 kPa(a) and reflux 2 with the methanol recycled (US 7,141,683 B2); about 100 kt/a in 8000 h; no heat integration"
+technology: "HPPO: propylene and 50 wt% hydrogen peroxide (1.85 mol propylene per mol H2O2, 57 wt% methanol) over titanium silicalite TS-1 in a cooled fixed-bed tube reactor at 2.5 MPa(a) and 308-323 K, 95.8 % H2O2 conversion and 90 % selectivity to propylene oxide (US 6,878,836 B2 Example 4); pre-evaporator at 300 kPa(a) with propylene recovery by compression and absorption into the methanol recycle, oxygen vents diluted with nitrogen and chilled on brine to the flare; extractive distillation of the propylene oxide with water; residual H2O2 decomposed; two-pressure methanol distillation (600 and 1200 kPa(a), the high-pressure column's condenser reboiling the low-pressure one, whose top vapour reboils the pre-evaporator and the extractive column; MP steam on the high-pressure column only, US 8,134,018 B2) with the methanol recycled; about 100 kt/a in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
@@ -43,7 +44,7 @@ flows:
     source: "flowsheet stream S2, 1.358 kg of 50 wt% solution per kg (0.679 kg H2O2), D-003, D-004"
   - key: feed:MEF
     missing: "linked to processes/methanol-1 (lca/mappings.yaml): Grade AA methanol, kg for kg"
-    source: "flowsheet stream S3, the methanol make-up, 0.0196 kg/kg: what the methoxypropanols take (0.0116 kg/kg) and what the effluent and the product carry (D-005, D-006)"
+    source: "flowsheet stream S3, the methanol make-up, 0.0196 kg/kg: what the methoxypropanols take (0.0116 kg/kg) and what the effluent and the product carry (D-005, D-006); understated by the methanol that passes the vent chillers to the flare, about 2.6 g/kg (33 kg/h, 13 % of S3), which is not in the material balance (D-010, D-011)"
   - key: feed:DMW
     missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
     source: "flowsheet stream S12, the extraction water of C-102, 0.272 kg/kg (D-006)"
@@ -53,13 +54,16 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 (K-101 and the nitrogen booster) and P2 (pumps), 0.0589 kWh/kg (D-008)"
-  - key: feed:LPS
-    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q2 (C-101), Q5 (C-102) and Q9 (C-301), 5.13 kWh/kg, 3.74 kWh/kg of it the methanol column (D-008)"
+    source: "flowsheet energy streams P1 (K-101 and the nitrogen booster, 0.0495 kWh/kg), P2 (pumps, 0.0105 kWh/kg) and P3 (R-101's tempered-water pump, 0.0204 kWh/kg), 0.0804 kWh/kg (D-008, D-011)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1600 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q9, the reboiler of C-301B, 1.768 kWh/kg; C-101's and C-102's reboilers are heated by C-301A's top vapour and C-301A by C-301B's condenser, so no other steam (D-011)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q1 (R-101, 1.08 kWh/kg), Q8 (R-301) and the condensers and coolers Q3, Q4, Q6, Q7, Q10 to Q12, 6.33 kWh/kg in all (D-008)"
+    source: "flowsheet energy streams Q1 (R-101, 1.10 kWh/kg), Q8 (R-301) and the condensers and coolers Q3, Q4, Q6, Q7, Q10 to Q12 and V-301's vent condenser Q17, 2.98 kWh/kg in all (D-008, D-011)"
+  - key: product:BRN
+    missing: "linked in the Atlas LCI by lca/mappings.yaml to the shared chilled-water entry at its -15 C brine level (processes/utility-brine-minus-15, library ADR 0049); connect to: cold at -15 C brine from a compression refrigeration plant, per kWh removed: compressor electricity at its COP and condenser cooling water"
+    source: "flowsheet energy streams Q15 and Q16, the vent chillers E-105 (D-102) and E-306 (V-301) to 268 K, 0.0169 kWh/kg (D-011)"
   # --- wastes
   - key: product:WW
     treatment: {kind: waste, route: "biological treatment of the aqueous effluent of C-301 (water with 2.4 wt% methoxypropanols, 0.9 wt% propylene glycol and 0.6 wt% methanol); recovering the glycol ethers and glycol is a next-stage option (D-006)"}
@@ -72,8 +76,8 @@ flows:
 emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, propylene oxide and methanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
   - {id: storage-breathing, method: storage-tank, reason: "The propylene oxide and methanol tanks' losses (nitrogen-blanketed, vented to the flare, ASSUMED) are not estimated (D-010)."}
-  - {id: v301-vent-methanol, method: flare, reason: "The methanol vapour carried by V-301's oxygen and nitrogen at 372 K is ASSUMED returned by a vent condenser; what passes it to the flare is not estimated (D-007, D-010)."}
-  - {id: flare-combustion, method: flare, reason: "The vent's 4.0 g of propylene per kg burns to about 12.5 g CO2 in the flare; the flare is the gap product:VENT, not modelled here (D-010)."}
+  - {id: v301-vent-methanol, method: flare, reason: "The methanol vapour of both vents is condensed by a cooling-water vent condenser on V-301 and the brine vent chillers E-105 and E-306 to 268 K; what passes them at saturation, about 1.0 kmol/h (2.6 g per kg of product, script estimate), goes to the flare with S23 and is not in the material balance (D-007, D-011)."}
+  - {id: flare-combustion, method: flare, reason: "The vent's 4.0 g of propylene and about 2.6 g of methanol per kg burn to about 12.5 + 3.6 = 16 g CO2 in the flare; the flare is the gap product:VENT, not modelled here (D-010)."}
 cutoff:
   - {id: ts1-catalyst, title: "Titanium silicalite catalyst of R-101", unit: kg, per_year: 4600, reason: "About 23 m3 of TS-1 extrudates (LHSV 5 1/h, ASSUMED, D-005) at about 0.6 t/m3 bulk (ASSUMED), replaced every three years (ASSUMED: no open source read here gives its life; SRC-1 regenerates it in place every 300 h or more): about 4.6 t/a, 0.046 g per kg of product, 17 ppm of the input mass (0.58 of 34 463 kg/h); its manufacture and disposal cut off with the amount", source: "D-010; volume, density and life ASSUMED"}
   - {id: ammonia-ph, title: "Ammonia added to the hydrogen peroxide feed", unit: kg, per_year: 150000, reason: "About 1100 ppm(wt) of the H2O2 solution to hold its pH at 4.5, as US 6,878,836 B2's examples do (on 60 wt% H2O2, taken over for 50 wt%, ASSUMED): 18.7 kg/h, 1.5 g per kg of product, 0.054 % of the input mass (18.7 of 34 463 kg/h); cut off with the amount, it leaves with the effluent", source: "D-010; SRC-1 Examples"}
@@ -84,7 +88,7 @@ operation:
   life_years: 20
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
 dataset:
-  version: 0.2.0
+  version: 0.3.0   # 0.3.0: two-pressure methanol distillation, vent chillers, R-101 coolant pump (D-011, #1896)
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen (GLO); one design case"}

@@ -199,11 +199,11 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a), heat (reboiler and dryer air heater)
   type: input
-  amount: 3789.55
+  amount: 4232.37
   unit: kWh
   link:
     source: 'flowsheet energy streams Q6, Q13 (DWSIM: monomer column reboiler and feed preheater) and
-      Q10 (dryer air heater, ASSUMED), 0.505 kWh/kg (D-010)'
+      Q10 (dryer air heater, ASSUMED), 0.564 kWh/kg (D-010; the rigorous C-301 of D-014)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: LP steam 450 kPa(a), per kWh
       of condensing heat'
     notes: 'No heat integration: the overhead condenser''s 8.05 MW is rejected to cooling water while
@@ -213,7 +213,7 @@ exchanges:
   - Q13
   - Q10
   source: 'flowsheet energy streams Q6, Q13 (DWSIM: monomer column reboiler and feed preheater) and Q10
-    (dryer air heater, ASSUMED), 0.505 kWh/kg (D-010)'
+    (dryer air heater, ASSUMED), 0.564 kWh/kg (D-010; the rigorous C-301 of D-014)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -339,12 +339,12 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 11672.99
+  amount: 12115.816
   unit: kWh
   provenance: calculated
   link:
-    source: 'flowsheet energy streams Q2, Q4, Q7 and Q8, 1.56 kWh/kg: reactor 0.11, stripper condenser
-      1.07, solvent cooler 0.36, column condenser 0.02 (D-010)'
+    source: 'flowsheet energy streams Q2, Q4, Q7 and Q8, 1.62 kWh/kg: reactor 0.11, stripper condenser
+      1.07, solvent cooler 0.35, column condenser 0.08 (D-010; the rigorous C-301 of D-014)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower, per kWh removed'
@@ -353,8 +353,8 @@ exchanges:
   - Q4
   - Q7
   - Q8
-  source: 'flowsheet energy streams Q2, Q4, Q7 and Q8, 1.56 kWh/kg: reactor 0.11, stripper condenser 1.07,
-    solvent cooler 0.36, column condenser 0.02 (D-010)'
+  source: 'flowsheet energy streams Q2, Q4, Q7 and Q8, 1.62 kWh/kg: reactor 0.11, stripper condenser 1.07,
+    solvent cooler 0.35, column condenser 0.08 (D-010; the rigorous C-301 of D-014)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -530,8 +530,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:fe5d7b16a4b4f99ea65be19ba8dd96d1db32ed1baf130fc8a261f00ea435b514
-    lca/lca.yaml: sha256:792c75f4d219d90c439104f697a3abef3a64d7723a3f4852bd86646a370cdbbd
-    process.yaml: sha256:e7c7d719572a7f558cfe94afe2ba34c623c1d2f9822e2073c3927ee90283a4bb
-    process/flowsheet.yaml: sha256:2b259aceb3ef7feb974df1c0d61c8cc11042b320ddd7d205e9330dc5d588bf49
+    lca/lca.yaml: sha256:b13f6c2b48f30c69b4afd5562bbecc703119cf4497ca2a1062c14f709b836298
+    process.yaml: sha256:882c99bbf4eb977fb73cd16d59f7feeaa6ca8502fce5b24af52a6a5ac5d8c114
+    process/flowsheet.yaml: sha256:e6ba1b085511a6aa2715d4f133e6cf29ddb7f8726f6292730f17d6691b68ff8c
     process/materials.yaml: sha256:721a2be4b1c581b76dfa6d04d926f46714e338265553be256eafe0a3d1260986
-    process/simulation.yaml: sha256:91d97f0ae9725ca0dd90f3685305417bfc3f2993a1e9bc8469e4106e194f1161
+    process/simulation.yaml: sha256:9a4c27a304e95bb22a6646df3e9a0315abfb27a603e2d21b813e9f5b170e7127

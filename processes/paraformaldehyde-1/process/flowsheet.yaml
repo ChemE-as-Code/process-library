@@ -1,0 +1,687 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Paraformaldehyde flakes
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0e-05
+  rel: 1.0e-08
+feeds:
+- id: FORMALIN
+  title: Formalin
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: AIR
+  title: Dry air
+  ports:
+  - id: s7
+    direction: out
+  category: raw_material
+- id: WATER
+  title: Wash water
+  ports:
+  - id: s10
+    direction: out
+  category: raw_material
+- id: HEAT
+  title: Steam heat
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: steam
+- id: POWER
+  title: Electricity
+  ports:
+  - id: q4
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: PFA
+  title: Paraformaldehyde flakes
+  ports:
+  - id: s8
+    direction: in
+  category: product
+- id: RETURN
+  title: Weak formalin return
+  ports:
+  - id: s13
+    direction: in
+  category: wastewater
+- id: VENT
+  title: Treated exhaust
+  ports:
+  - id: s11
+    direction: in
+  category: emission
+blocks:
+- id: BE101
+  class: Evaporating
+  title: First vacuum film
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: out
+  - id: s3
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+- id: BE102
+  class: Evaporating
+  title: Second vacuum film
+  ports:
+  - id: s2
+    direction: in
+  - id: s4
+    direction: out
+  - id: s5
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+- id: BF101
+  class: Crystallizing
+  title: Soak and drum flaker
+  ports:
+  - id: s4
+    direction: in
+  - id: s6
+    direction: out
+- id: BD101
+  class: Drying
+  title: Rotary dryer
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: in
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+- id: BA101
+  class: Absorbing
+  title: Dust filter and water scrubber
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: in
+  - id: s11
+    direction: out
+  - id: s12
+    direction: out
+- id: BV101
+  class: Mixing
+  title: Vacuum condensers and return header
+  ports:
+  - id: s3
+    direction: in
+  - id: s5
+    direction: in
+  - id: s12
+    direction: in
+  - id: s13
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+steps:
+- id: E101
+  title: First vacuum film
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: out
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  block: BE101
+  class: Evaporating
+- id: E102
+  title: Second vacuum film
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  block: BE102
+  class: Evaporating
+- id: F101
+  title: Soak and drum flaker
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s6
+    direction: out
+    delegates: s6
+  block: BF101
+  class: Crystallizing
+- id: D101
+  title: Rotary dryer
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  block: BD101
+  class: Drying
+- id: A101
+  title: Dust filter and water scrubber
+  ports:
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s10
+    direction: in
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  block: BA101
+  class: Absorbing
+- id: V101
+  title: Vacuum condensers and return header
+  ports:
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s12
+    direction: in
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  block: BV101
+  class: Mixing
+streams:
+- id: S1
+  title: Formalin
+  to: E101.s1
+  state:
+    design:
+      flow:
+        value: 2561.517027863777
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.5
+          H2O: 0.5
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: FORMALIN.s1
+  template: mix
+- id: S2
+  title: Intermediate
+  to: E102.s2
+  state:
+    design:
+      flow:
+        value: 1678.235294117647
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.7
+          H2O: 0.3
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 334.15
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 6.666
+        provenance: assumed
+        source: DESIGN.md
+  from: E101.s2
+  template: mix
+- id: S3
+  title: First vapour
+  to: V101.s3
+  state:
+    design:
+      flow:
+        value: 883.2817337461299
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.12
+          H2O: 0.88
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 334.15
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 6.666
+        provenance: assumed
+        source: DESIGN.md
+  from: E101.s3
+  template: mix
+- id: S4
+  title: Concentrate
+  to: F101.s4
+  state:
+    design:
+      flow:
+        value: 1118.8235294117646
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.8500000000000001
+          H2O: 0.15
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 363.15
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 16.665
+        provenance: assumed
+        source: DESIGN.md
+  from: E102.s4
+  template: mix
+- id: S5
+  title: Second vapour
+  to: V101.s5
+  state:
+    design:
+      flow:
+        value: 559.4117647058825
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.4
+          H2O: 0.6
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 363.15
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 16.665
+        provenance: assumed
+        source: DESIGN.md
+  from: E102.s5
+  template: mix
+- id: S6
+  title: Wet flakes
+  to: D101.s6
+  state:
+    design:
+      flow:
+        value: 1118.8235294117646
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.8500000000000001
+          H2O: 0.15
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 308
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: F101.s6
+  template: mix
+- id: S7
+  title: Drying air
+  to: D101.s7
+  state:
+    design:
+      flow:
+        value: 6000.0
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.0
+          H2O: 0.0
+          N2: 0.77
+          O2: 0.23
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 344.26
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: AIR.s7
+  template: mix
+- id: S8
+  title: Flakes
+  to: PFA.s8
+  state:
+    design:
+      flow:
+        value: 1000.0
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.95
+          H2O: 0.05
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 318
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: D101.s8
+  template: mix
+- id: S9
+  title: Exhaust
+  to: A101.s9
+  state:
+    design:
+      flow:
+        value: 6118.823529411765
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.00016343010959430878
+          H2O: 0.019255912324552968
+          N2: 0.7550471063257066
+          O2: 0.22553355124014612
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 318
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: D101.s9
+  template: mix
+- id: S10
+  title: Scrubber water
+  to: A101.s10
+  state:
+    design:
+      flow:
+        value: 100.0
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.0
+          H2O: 1.0
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: WATER.s10
+  template: mix
+- id: S11
+  title: Cleaned gas
+  to: VENT.s11
+  state:
+    design:
+      flow:
+        value: 6117.833529411765
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 1.6345655617997028e-06
+          H2O: 0.019259028354616497
+          N2: 0.7551692895514627
+          O2: 0.225570047528359
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 308
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: A101.s11
+  template: mix
+- id: S12
+  title: Captured material
+  to: V101.s12
+  state:
+    design:
+      flow:
+        value: 100.99
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.009802950787206655
+          H2O: 0.9901970492127934
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 308
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: A101.s12
+  template: mix
+- id: S13
+  title: Return liquor
+  to: RETURN.s13
+  state:
+    design:
+      flow:
+        value: 1543.6834984520124
+        basis: mass
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      composition:
+        basis: mass_fraction
+        values:
+          CH2O: 0.2142592793558779
+          H2O: 0.7857407206441221
+          N2: 0.0
+          O2: 0.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+      temperature:
+        value: 308
+        provenance: assumed
+        source: DESIGN.md
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md
+  from: V101.s13
+  template: mix
+- id: Q1
+  title: First heat
+  to: E101.q1
+  state:
+    design:
+      duty:
+        value: 507.3962848297213
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+  from: HEAT.q1
+  kind: energy
+- id: Q2
+  title: Second heat
+  to: E102.q2
+  state:
+    design:
+      duty:
+        value: 219.10294117647064
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+  from: HEAT.q2
+  kind: energy
+- id: Q3
+  title: Dryer heat
+  to: D101.q3
+  state:
+    design:
+      duty:
+        value: 76.9125816993464
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+  from: HEAT.q3
+  kind: energy
+- id: Q4
+  title: Site drives
+  to: V101.q4
+  state:
+    design:
+      duty:
+        value: 50
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md)
+  from: POWER.q4
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

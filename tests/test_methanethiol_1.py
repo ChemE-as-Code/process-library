@@ -108,7 +108,8 @@ def test_stripper_pressure_for_the_chilled_water_approach(sheet, streams):
 
 
 def test_utilities_as_stated(sheet, streams):
-    """D-010: LP steam 0.546, power 0.022, cooling water 0.863 and chilled water 0.228 kWh/kg."""
+    """D-010 as revised by D-019: LP steam 0.597, power 0.0244, cooling water 0.915 and chilled
+    water 0.228 kWh/kg."""
     totals: dict[str, float] = {}
     for s in sheet["streams"]:
         if s.get("kind") != "energy":
@@ -117,7 +118,7 @@ def test_utilities_as_stated(sheet, streams):
         terminal = next(e for e in ends if e in {"LPS", "POWER", "CW", "CHW"})
         totals[terminal] = totals.get(terminal, 0.0) + s["state"]["design"]["duty"]["value"]
     product = _flow(streams, "S24")
-    for terminal, per_kg in (("LPS", 0.546), ("POWER", 0.022), ("CW", 0.863), ("CHW", 0.228)):
+    for terminal, per_kg in (("LPS", 0.597), ("POWER", 0.0244), ("CW", 0.915), ("CHW", 0.228)):
         assert totals[terminal] / product == pytest.approx(per_kg, rel=0.02), terminal
 
 

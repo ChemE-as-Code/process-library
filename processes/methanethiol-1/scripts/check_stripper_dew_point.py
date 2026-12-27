@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-008 (dew point of the stripper overhead S20)
 """Dew and bubble point of the H2S stripper overhead S20 (DESIGN.md D-008).
 
 DWSIM's shortcut column reports the temperature of a partial condenser as the bubble point of

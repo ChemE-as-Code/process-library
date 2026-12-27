@@ -194,6 +194,82 @@ Reason: concept stage; datasheets belong to the next stage.
 Rejected: sizing the columns by a stage calculation (needs VLE, L-4).
 Assumptions: the biggest case of each item governs.
 
+## D-013 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated part, the bed's feed preheater E-101
+(`process/aspen/acrylate-esters-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`),
+was drafted by `cheme process aspen-input` for the butyl case, built with the batch engine and
+compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It is one
+HEATER (outlet 353.15 K, 50 kPa pressure drop) on the propagated feed S3; everything else stays
+outside, as in L-5. Peng-Robinson (PENG-ROB) on both sides.
+Only the butyl case is cross-checked. S3's flow and composition are `calculated` (the tear of
+`propagate`) and so are not written into the Aspen model: it keeps the butyl feed it was
+drafted with, and the methyl, ethyl and ethylhexyl cases cannot be compared with it (core#582).
+Hand edits to the draft: the bare formulas of the eight compounds named in its review note are
+shared by isomers, so each alias was checked by its normal boiling point and the suffixed one
+chosen where Aspen names isomers: acrylic acid `C3H4O2-1` (414.0 K), n-butanol `C4H10O-1` (390.0 K), ethanol
+`C2H6O-2` (350.1 K), 2-ethylhexanol `C8H18O-3` (457.6 K), methyl acrylate `C4H6O2-2` (353.8 K)
+and n-butyl acrylate by its databank name `N-BUTYL-ACRYLATE` (420.3 K; the bare `C7H12O2`
+boils at 500 K, another compound). Ethyl acrylate `C5H8O2` (372.3 K), 2-ethylhexyl acrylate
+`C11H20O2` (487.8 K), MEHQ `C7H8O2` (517.3 K) and methanol are the intended compounds. The
+dimer DAA (2-carboxyethyl acrylate) has no certain identity in Aspen: the bare `C6H8O4`
+resolves to a compound that boils at 477 K and stands for it, as n-hexyl acetate does in DWSIM.
+With these Aspen ends with no error and no warning.
+Property data compared: the real compounds in Aspen against DWSIM's surrogates (D-010: n-butyl
+acetate for butyl acrylate, n-hexyl acetate for the dimer, p-cresol for MEHQ, 1-octanol for
+2-ethylhexanol, methyl propionate and methyl methacrylate for the other acrylates); the
+pure-component constants of Peng-Robinson are Aspen's databank values and DWSIM's own.
+Listed difference (ADR 0113): Q2 (E-101 duty), 97.85 against 90.85 kW (+7.7 %), **property
+data** (the liquid heat capacities of the real compounds against the surrogates'), not
+**model choice** (one heater, the same outlet temperature and pressure drop) and not
+**convention**. The cause is identified: a hand estimate of the feed's liquid heat capacity
+(acrylic acid and n-butanol about 85 mol% of it, about 2.3 kJ/kg/K for the mixture) gives about
+98 kW at the 8 K rise, and the balance script's thermo values gave 101.2 kW (D-010), both nearer
+Aspen than DWSIM. Critical (changes the heater's sizing by 7.7 %): sizing takes Aspen's 97.9 kW,
+the more demanding of the two simulators (the script's 101.2 kW is higher still). S4's flow and
+composition agree to 1e-8. Open: issue #1949 (`needs:human`); the tracker is #1942.
+Amendment (2026-12-26): the other three cases were run in Aspen with inputs that carry each case's S3 by hand
+(D-014); the sizing value is the highest of the three values, which for the butyl case is the script's 101.2 kW.
+
+## D-014 E-101 duty in the four cases: Aspen, DWSIM and the script (2026-12-26)
+Decision (issue #1949, ADR 0113): the preheater E-101 is sized on the highest of the three
+values of each case: Aspen Plus V14, DWSIM (flowsheet Q2) and the balance script (D-010).
+The Aspen inputs of the methyl, ethyl and ethylhexyl cases
+(`process/aspen/acrylate-esters-1-<case>.inp`, `.bkp`) are hand-made from the butyl input,
+because S3 is a calculated tear that the mapping cannot write (core#582): one HEATER E101 on
+S3 as the flowsheet gives it for the case (flow, 6-digit mole fractions, 345.15 K, 400 kPa),
+outlet 353.15 K with 50 kPa pressure drop, Peng-Robinson, the real compounds of Aspen's
+databank with the aliases of D-013 (methyl acrylate, ethyl acrylate, 2-ethylhexyl acrylate,
+methanol, ethanol, 2-ethylhexanol, the dimer as in D-013). RATIO_* are ratio specifications of
+the alcohol feeds, not operating cases, so they have no run. Each run ended without error or
+warning. The `process/simulation.aspen-plus.yaml` mapping still covers the butyl case only; the
+three cases are not part of `cheme process crosscheck aspen-plus`.
+
+| case | Aspen (kW) | DWSIM, Q2 (kW) | script (kW) | Aspen vs DWSIM | sizing value (kW) |
+|---|---:|---:|---:|---:|---|
+| butyl | 97.85 | 90.85 | 101.2 | +7.7 % | 101.2 (script) |
+| methyl | 68.76 | 61.80 | 62.8 | +11.3 % | 68.8 (Aspen) |
+| ethyl | 79.18 | 71.74 | 74.5 | +10.4 % | 79.2 (Aspen) |
+| ethylhexyl | 143.75 | 137.86 | 163.7 | +4.3 % | 163.7 (script) |
+
+Classification (ADR 0113): **property data**. The three values differ by the liquid heat
+capacities of their compounds (DWSIM's surrogates, D-010, against the real compounds in Aspen
+and thermo's own data and Joback estimates in the script); the model (one liquid HEATER, same
+outlet temperature and pressure drop) is the same. Hand check by Aspen's own result: the
+heat capacity implied by each duty (duty over mass flow over the 8 K rise) is 2.46 (methyl),
+2.44 (ethyl), 2.30 (butyl) and 2.16 kJ/kg/K (ethylhexyl), in the range of liquid organic
+acids, alcohols and esters (2 to 2.6 kJ/kg/K, general knowledge, no coefficient set used); the
+script's 163.7 kW implies 2.45 kJ/kg/K for the ethylhexyl mixture, 14 % above Aspen's, which
+probably comes from its Joback estimate for the dimer and the ester, so the script is the most
+conservative value in the butyl and ethylhexyl cases, Aspen in the two light cases.
+Critical? No change of sizing: the plant's E-101 is sized on its largest case, ethylhexyl,
+and its largest value, the script's 163.7 kW, is the 164 kW of the equipment list; the butyl
+note (101 kW) is the script's too. Aspen's values are below it in both. No design record changes.
+Flowsheet: the calculated Q2 cells stay DWSIM's (origin simulated); Aspen values are not written
+into them.
+Rejected: replacing DWSIM's surrogates by user-defined compounds (Joback data). It would
+improve the model, but it is not needed to settle the sizing and is not done here.
+Assumptions: the feed S3 of each case is the flowsheet's (propagated) one, rounded to six digits.
+
 ## Method and dependency table
 
 | what | tool | notes |
@@ -233,3 +309,6 @@ Assumptions: the biggest case of each item governs.
 - Commercial ester specifications (water, acid, inhibitor) to compare with the model's purities.
 - An equilibrium or kinetic model of the resin bed, and the by-product selectivities per alcohol.
 - A sized vacuum system and the oxygen sparge; the fate of the vents.
+- The E-101 duty of the four cases is settled by D-014 (issue #1949); open only: DWSIM's surrogates
+  are not replaced by user-defined compounds, and the three hand-made Aspen cases are outside the
+  mapping until core#582.

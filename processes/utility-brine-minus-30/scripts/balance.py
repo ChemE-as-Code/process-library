@@ -8,7 +8,7 @@ What core calculates itself (cheme process propagate): the refrigerant flows of 
 downstream of the tear (the intercooler's content), the make-up mixer, the leak split and the
 intercooler's vapour/liquid split. This script gives what core has no model for (DESIGN.md L-1,
 L-2): the ammonia states of the two-stage cycle with an open flash intercooler (CoolProp 8.0.0,
-the reference equation of state of Gao et al.), the compressors' electric power from a sourced
+the reference equation of state of Gao et al.), the compressors' electric power from a corrected
 full-load efficiency (D-003), the circulating refrigerant of each stage, the condenser duty, the
 brine pump (D-004, the glycol's properties from CoolProp's incompressible-fluid model MEG) and
 the refrigerant make-up and leak (D-005). Every input is sourced (SRC-n) or ASSUMED in DESIGN.md;
@@ -19,9 +19,8 @@ The efficiency (D-003) is found as utility-chiller and utility-ice-water find th
 tons, 0.628 kW/ton at AHRI 550/590 rating conditions (US DOE FEMP's table, SRC-2), applies to a
 chiller of any refrigerant; on the ammonia cycle at the rating conditions it gives the
 compressor's overall efficiency (isentropic work over electric input). Each stage here works
-across a pressure ratio of 3.92, above the rating cycle's 2.81; the same efficiency is ASSUMED
-for it, which leans optimistic (a screw compressor's efficiency falls away from its built-in
-volume ratio; DESIGN.md D-003).
+across a pressure ratio of 3.92. Apply the ASSUMED fixed-volume undercompression correction
+from D-003 to the rating efficiency.
 """
 
 from __future__ import annotations
@@ -105,11 +104,18 @@ def brine(t: float) -> tuple[float, float, float]:
 def design() -> dict[str, float]:
     r: dict[str, float] = {}
     eta, cop_rating, ratio_rating = efficiency()
-    r["eta_overall"], r["cop_rating"], r["ratio_rating"] = eta, cop_rating, ratio_rating
     t_evap, t_cond = T_SUPPLY - APPROACH_EVAP, T_CWR + APPROACH_COND
     e, c = sat(t_evap), sat(t_cond)
     # intermediate pressure at the geometric mean: equal pressure ratios of the two stages
     p_i = (e["p"] * c["p"]) ** 0.5
+    # Ideal gas, fixed port opening at the rating ratio (D-003).
+    k = 1.30  # ASSUMED effective isentropic exponent
+    a = (k - 1) / k
+    ratio = p_i / e["p"]
+    matched = (ratio**a - 1) / a
+    fixed = (ratio_rating**a - 1) / a + (ratio - ratio_rating) / ratio_rating**(1 / k)
+    eta *= matched / fixed
+    r["eta_overall"], r["cop_rating"], r["ratio_rating"] = eta, cop_rating, ratio_rating
     t_i = PropsSI("T", "P", p_i * 1e3, "Q", 1, FLUID) - T0
     i = sat(t_i)
     r.update({"t_evap": t_evap, "t_cond": t_cond, "t_int": t_i, "p_e": e["p"], "p_i": p_i, "p_c": c["p"],

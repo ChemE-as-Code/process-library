@@ -1,0 +1,15 @@
+# high-impact-polystyrene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of lca/dataset.yaml.
+# Electricity, cooling water, wastewater, the process water (as `water`, a conservative proxy)
+# and the white mineral oil link by their registry slugs and the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:SM": {dataset: {path: processes/styrene-1/lca/dataset.yaml, product: "product:STYRENE"}, source: "the Atlas producer styrene-1 (ethylbenzene dehydrogenation), 99.85 % styrene, the grade of this feed (D-003); kg for kg"}
+  "feed:RUB": {dataset: {path: processes/polybutadiene-1/lca/dataset.yaml, product: "product:BRP"}, content: {component: BR, fraction: 0.993990785}, source: "the Atlas producer polybutadiene-1 (neodymium high-cis BR), at its polybutadiene content: this exchange counts pure polybutadiene, the bale also holds water, hexane and antioxidant (BR 0.993990785 in its dataset's composition), so the build links 1.006 kg of bale per kg (`content`, ADR 0043). High-cis rubber is one of the two grades the POL BREF names for HIPS (section 4.2.1.2.7; D-003)"}
+  "feed:AOX": {use: specialty-organic-additive, source: "hindered phenol antioxidant (BHT stand-in): ASSUMED the generic organic chemical, whose entry names antioxidants (D-011)"}
+  "feed:HOTOIL": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polystyrene-1 counts it (D-008)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit, as polystyrene-1 (D-011)"}
+  "disposal:consumable.nitrogen": {use: thermal-oxidation-c00, source: "blanketing nitrogen through the site's thermal oxidiser, heated there; level c00 (ADR 0054)"}
+  "product:OFFSPEC": {use: material-recovery, source: "off-spec polymer and scrap sold as off-grade for mechanical recycling: cut-off at the point of recovery, no credit (ADR 0054, D-011)"}
+  "product:PURGE": {use: incineration-c90, source: "recycle purge (styrene, ethylbenzene), a liquid, to the site's thermal oxidiser (the first route named); 91.8 wt% carbon by the stream's composition, the nearest level c90 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c75, source: "vacuum system vent (styrene, ethylbenzene) to the thermal oxidiser; 91.8 wt% carbon, above the highest thermal-oxidation level c75, which is taken (76 mg per kg of product: negligible, ADR 0054)"}

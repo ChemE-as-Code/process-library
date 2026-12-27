@@ -6,9 +6,9 @@
 # per kg of 1,3-butadiene from the design case of process/flowsheet.yaml. This study links no
 # background, so every feed, utility and waste carries `missing:` with the activity it should
 # connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the
-# crude C4 to ethylene-1's C4 cut, both steams as heat and the wash water to deionised water;
-# the shared lci/mappings.yaml links electricity and cooling water through its proxies. The NMP
-# and TBC make-ups stay reported gaps (no library producer, no shared proxy).
+# crude C4 to the naphtha cracker ethylene-naphtha-1's C4 cut (since #1905), both steams as heat
+# and the wash water to deionised water; the shared lci/mappings.yaml links electricity and
+# cooling water through its proxies, the NMP and TBC make-ups by their slugs (D-010).
 #
 # Multi-output: the butadiene, the raffinate-1 and the three C3/C4 residues to the fuel system
 # leave one physical separation of the crude C4 and are allocated by mass (D-011): no prices are
@@ -36,7 +36,7 @@ technology: "Extractive distillation of a naphtha-cracker crude C4 cut (US EPA 1
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
-  # method: mass (D-011) is the default and is left unset on purpose, as ethylene-1 does: core
+  # method: mass (D-011) is the default and is left unset on purpose: core
   # does not write a default method into lca/dataset.yaml, and the strict library build
   # (scripts/build_lci.py) would flag an explicit 'mass' here as differing from the dataset's None.
   coproducts: [BDP, RAF1, C4AC, C3L, HVY]
@@ -45,7 +45,7 @@ allocation:
     to the site's fuel system (the diluted C4 acetylenes, the propyne column overhead and the
     butadiene column bottoms). All five leave one separation of the crude C4 as C3/C4
     hydrocarbons; the raffinate-1 is a chemical feedstock (mtbe-1, tert-butanol-1), the residues
-    are exported fuels. As ethylene-1 (D-016) allocates its crude C4, mass is the physical basis.
+    are exported fuels; mass is the physical basis of one separation of C3/C4 hydrocarbons.
   deviation: >-
     D-011: the WBCSD price-ratio test cannot be applied at the concept stage because no
     co-product prices are set; and the residues, as exported fuels, would take an energy (LHV)
@@ -55,7 +55,7 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:CC4
-    missing: "linked in the Atlas LCI to ethylene-1's crude C4 cut by mass (lca/mappings.yaml; an ethane cracker's cut standing in for a naphtha cracker's, which ethylene-1 allocates by mass so that every kg of its C4 cut carries the same burden, D-010); connect to: crude C4 of a naphtha steam cracker, per kg"
+    missing: "linked in the Atlas LCI kg for kg to the naphtha cracker ethylene-naphtha-1's crude C4 cut (lca/mappings.yaml, since #1905; that cracker allocates by exergy over its products and exported steam, see its DESIGN.md on exergy allocation, so the cut carries its own exergy share; before, ethylene-1's ethane-cracker cut stood in, D-010); connect to: crude C4 of a naphtha steam cracker, per kg"
     source: "flowsheet stream S1, the crude C4 (US EPA 1996, Table 4-3), 2.647 kg/kg (D-003)"
   - key: feed:NMPM
     missing: "not mapped (an Atlas gap): no library entry makes N-methyl-2-pyrrolidone and the shared vocabulary has no proxy; connect to: N-methyl-2-pyrrolidone from gamma-butyrolactone and methylamine, per kg"

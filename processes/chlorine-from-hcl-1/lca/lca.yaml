@@ -1,0 +1,156 @@
+# Goal and scope of the chlorine-from-hcl-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results);
+# never edit those by hand. Decisions: DESIGN.md D-012 (LCI, HCl burden) and D-013 (catalyst).
+#
+# Gate-to-gate foreground from the design case of process/flowsheet.yaml. One product (liquid
+# chlorine), no allocation inside this plant: every kilogram of unreacted HCl is recycled and the
+# reaction heat is used inside the plant. The HCl feed arrives with the burden its producer
+# tdi-1 allocates to it; the burden-free variant is a sensitivity in DESIGN.md D-012. This study
+# links no background, so purchased inputs carry `missing:` with what they connect to; in the
+# Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links them.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of chlorine made by catalytic oxidation of the
+  by-product hydrogen chloride of a TDI plant, at the concept stage: how much hydrogen chloride,
+  oxygen, power, steam, cold and catalyst metal the recycling route takes per kg of chlorine, as
+  the library's dataset of a route to compare with chlor-alkali electrolysis.
+functional_unit: {product: CL2P, amount: 1, unit: kg, source: "1 kg of liquid chlorine, 99.9 mol% Cl2 with 0.08 % O2, at 308 K and 1580 kPa(a), stream S26 (D-008)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Catalytic gas-phase oxidation of anhydrous by-product HCl with oxygen over supported ruthenium oxide in a salt-cooled multi-tubular fixed bed (HCl/O2 2, 85 % conversion per pass, 583 K and 450 kPa(a) at the outlet), HCl absorption with pressure desorption and vacuum water removal returning all unreacted HCl, sulfuric acid drying, compression to 1600 kPa(a), liquefaction on chilled water and -30 C brine with oxygen stripping, oxygen recycle with a caustic-scrubbed purge; 85.6 kt/a of chlorine"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA), on facts of the open literature named in DESIGN.md"
+system_model: cutoff
+allocation:
+  method: none
+  source: >-
+    DESIGN.md D-012: chlorine is the only product. The unreacted HCl returns to the reactor instead
+    of leaving as hydrochloric acid, and the reaction heat is used as steam inside the plant, so
+    nothing is allocated here. The spent sulfuric acid is a waste to recovery (cut-off).
+flows:
+  # --- raw materials
+  - key: feed:HCLF
+    missing: "linked in the Atlas LCI to processes/tdi-1 product:HCLG, anhydrous hydrogen chloride gas, with the burden tdi-1 allocates to it by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S1, 11 019.9 kg/h: the whole HCl by-product of tdi-1 (D-002)"
+  - key: feed:GOXF
+    missing: "linked in the Atlas LCI to processes/asu-1 product:GOXP, gaseous oxygen 99.7 mol% (lca/mappings.yaml)"
+    source: "flowsheet stream S4, set by HCl/O2 = 2 at the reactor inlet and the oxygen recycle (D-004, D-009)"
+  - key: feed:SAF
+    missing: "linked in the Atlas LCI to the shared sulfuric-acid entry, kg of 98 wt% acid for kg (lca/mappings.yaml)"
+    source: "flowsheet stream S21: 98 wt% acid diluted to 78 wt% by the gas's water, ASSUMED strengths (D-007)"
+  - key: feed:CAUS
+    missing: "linked in the Atlas LCI to processes/chlor-alkali-1 product:NAOH, caustic soda 50 wt%, kg of solution for kg of solution (lca/mappings.yaml)"
+    source: "flowsheet stream S29: 10 % over the purge's chlorine, ASSUMED (D-009)"
+  - key: feed:SCW
+    missing: "linked in the Atlas LCI to the shared water entry (process.yaml slug water); connect to: process water, per kg"
+    source: "flowsheet stream S30: make-up for a 10 wt% salt bleed, ASSUMED (D-009)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "grid electricity at medium voltage of the site's country (site not chosen); linked in the Atlas LCI to the shared electricity entry"
+    source: "energy streams Q1 (HCl compressor), Q14 (chlorine gas compressor), Q7 and Q8 (acid pumps); the refrigeration power is in the cold services (D-010)"
+  - key: feed:LPS
+    missing: "linked in the Atlas LCI to the shared steam-heat entry, kWh of heat delivered (lca/mappings.yaml)"
+    source: "energy streams Q11 and Q18: the heat the reactor's steam does not cover (D-010)"
+  - key: product:CW
+    missing: "heat rejected to the site cooling-water system (linked in the Atlas LCI to the shared cooling-water entry)"
+    source: "energy streams Q5, Q10, Q12, Q13, Q15 and Q19 (D-010)"
+  - key: product:CHW
+    missing: "heat taken into chilled water at 6 C (linked in the Atlas LCI to the shared chilled-water entry)"
+    source: "energy streams Q6 and Q16 (D-005, D-008)"
+  - key: product:BRINE
+    missing: "heat taken into refrigerated brine at -30 C (linked in the Atlas LCI to the brine level of the shared chilled-water entry, ADR 0049)"
+    source: "energy stream Q17 (D-008)"
+  # --- effluents and wastes
+  - key: product:EFW
+    treatment: {kind: waste, route: "the site's wastewater treatment, after neutralisation: water of reaction with 0.1 wt% HCl"}
+    missing: "linked in the Atlas LCI to the shared wastewater entry by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S18 (D-006)"
+  - key: product:EFS
+    treatment: {kind: waste, route: "the site's wastewater treatment, the hypochlorite reduced first: scrubber bleed with NaCl, NaOCl and excess NaOH, 10 wt% salts"}
+    missing: "linked in the Atlas LCI to the shared wastewater entry by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S32 (D-009)"
+  - key: product:SPENT
+    treatment: {kind: recyclable, hazardous: true, route: "reconcentration or re-use of 78 wt% sulfuric acid off site"}
+    missing: "cut-off at the point of recycling (the shared exclusion spent-sulfuric-acid, lca/mappings.yaml): the user or reconcentrator carries the treatment"
+    source: "flowsheet stream S22 (D-007)"
+  - key: product:GBW
+    treatment: {kind: waste, hazardous: true, route: "hazardous-waste incineration with the spent guard-bed carbon"}
+    missing: "linked in the Atlas LCI to the shared hazardous-waste incineration entry (lca/mappings.yaml)"
+    source: "flowsheet stream S34: the o-dichlorobenzene of the HCl held on the guard bed (D-003)"
+  # --- the vent
+  - {key: product:VENT, emission: true, source: "flowsheet stream S33: the scrubbed purge gas (D-009)"}
+  - {key: emission:CL2, elementary: {compartment: air, subcompartment: unspecified}, source: "1 mg per m3 of dry vent gas, the top of the 0.2 to 1.0 mg/m3 of BAT 8 of the CAK BREF (2014) (D-009)"}
+  - {key: emission:O2, free: true, source: "oxygen of the purge"}
+  - {key: emission:AR, free: true, source: "argon of asu-1's oxygen, returned to the air it came from"}
+  - {key: emission:H2O, free: true, source: "water vapour of the scrubber"}
+  - {key: emission:HCL, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "neutralised completely in the purge scrubber (D-009)"}
+  - {key: emission:H2SO4, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "stays in the drying tower (D-007)"}
+  - {key: emission:NAOH, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "stays in the scrubber liquor (D-009)"}
+  - {key: emission:NACL, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "stays in the scrubber liquor (D-009)"}
+  - {key: emission:NACLO, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "stays in the scrubber liquor (D-009)"}
+  - {key: emission:ODCB, missing: "not a flow: 0 kg in the vent S33, whose template lists every component of the plant (declared zero)", source: "held on the guard bed (D-003)"}
+# Catalyst and guard bed (DESIGN.md D-003, D-013). The amounts are per change; the metals are
+# counted as bought, with no credit for what a refiner recovers (cut-off).
+consumables:
+  - id: catalyst-ruthenium
+    title: "Ruthenium of the oxidation catalyst (supported RuO2)"
+    unit: kg
+    per_replacement: 434
+    every_years: 2
+    catalyst: true
+    metals: {Ru: 1.0}
+    missing: "a stated gap: the shared vocabulary (lci/mappings.yaml) has no ruthenium entry, although the open background holds one (lci/open/metals-alloys.yaml, 2110 kg CO2e/kg, Nuss and Eckelman 2014). At that factor the ruthenium bought would add about 0.005 kg CO2e per kg of chlorine (D-013)"
+    source: "22.28 t of catalyst (10 695 kg Cl2/h at 0.48 kg per kg and hour, US 9 242 860 B2 Example 1) at 1.95 wt% Ru (its 10 g of RuCl3 hydrate, taken as 40 wt% Ru, ASSUMED, on 200 g of support); life 2 years, ASSUMED the whole life although the source reports two years of operation, not the end of life (D-013)"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED ruthenium content of the hydrate and catalyst life"}
+    disposal: {kind: recyclable, route: "spent catalyst to a precious-metal refiner", source: "D-013: cut-off at the point of recycling, no credit"}
+  - id: catalyst-support-tin
+    title: "Tin of the catalyst's tin dioxide support"
+    unit: kg
+    per_replacement: 14535
+    every_years: 2
+    catalyst: true
+    metals: {Sn: 1.0}
+    missing: "linked in the Atlas LCI to the shared tin entry (lca/mappings.yaml), the metal content only; the oxidation, shaping and impregnation are not counted"
+    source: "support of tin dioxide and alumina 85:15 by mass (US 9 242 860 B2 Example 1), 18.45 t SnO2 in 22.28 t of catalyst, 78.8 wt% Sn; life 2 years, ASSUMED (D-013)"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED catalyst life"}
+    disposal: {kind: recyclable, route: "with the spent catalyst to a refiner", source: "D-013: cut-off at the point of recycling, no credit"}
+  - id: catalyst-support-alumina
+    title: "Alumina binder of the catalyst support"
+    unit: kg
+    per_replacement: 3256
+    every_years: 2
+    catalyst: true
+    missing: "linked in the Atlas LCI to the shared alumina-support entry (lca/mappings.yaml)"
+    source: "15 wt% of the support (US 9 242 860 B2 Example 1), 3.26 t in 22.28 t of catalyst; life 2 years, ASSUMED (D-013)"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED catalyst life"}
+    disposal: {kind: recyclable, route: "with the spent catalyst to a refiner", source: "D-013: cut-off at the point of recycling, no credit"}
+  - id: guard-bed-carbon
+    title: "Activated carbon of the HCl guard bed"
+    unit: kg
+    per_replacement: 5960
+    every_years: 1
+    missing: "linked in the Atlas LCI to the shared activated-carbon entry (lca/mappings.yaml)"
+    source: "1192 kg/a of o-dichlorobenzene (0.149 kg/h, S34) at a loading of 0.2 kg per kg of carbon, ASSUMED (D-003)"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED loading"}
+    disposal: {kind: waste, hazardous: true, route: "hazardous-waste incineration with the o-dichlorobenzene it holds", missing: "linked in the Atlas LCI to the shared hazardous-waste incineration entry (lca/mappings.yaml)", source: "D-003; the o-dichlorobenzene itself is product:GBW"}
+emission_exclusions:
+  - {id: fugitive-chlorine, method: storage-tank, equipment: [C-401, K-301], reason: "Fugitive chlorine and HCl of flanges and seals and the breathing of a chlorine store (outside the boundary) are not estimated: no open factor for this process was read (D-011)."}
+  - {id: start-up-and-upsets, method: non-routine, reason: "Gas sent to the emergency absorption at start-up, shutdown and trips is not modelled; the absorption unit is not designed (D-011)."}
+cutoff:
+  - {id: heat-transfer-salt, title: "Fill and make-up of the reactor's heat-transfer salt", direction: input, unit: kg, reason: "a closed circuit; no fill or loss was sourced at the concept stage", source: "D-004"}
+  - {id: boiler-water, title: "Feed water and blowdown of the salt-heated boiler", direction: input, unit: kg, reason: "the steam condenses in the plant's own reboilers and returns as condensate", source: "D-010"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "8000 h/a: the annual basis of tdi-1, whose HCl the plant takes (D-002); 25 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "a generic European site next to a TDI plant, not chosen; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1487, unreviewed"

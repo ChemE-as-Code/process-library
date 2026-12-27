@@ -59,6 +59,7 @@ jobs:
     outputs:
       plants: ${{ steps.find.outputs.plants }}
       matrix: ${{ steps.find.outputs.matrix }}
+      matrix2: ${{ steps.find.outputs.matrix2 }}
       processes: ${{ steps.find.outputs.processes }}
       full: ${{ steps.find.outputs.full }}
       engineering: ${{ steps.find.outputs.engineering }}
@@ -89,6 +90,8 @@ jobs:
           grep -E '^(full|processes|engineering)=' "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # One job per plant, slowest first; a slow plant (ci_scope.py SLOW) in three parallel parts,
+  # over two matrix jobs: GitHub expands at most 256 jobs from one matrix, so validate takes the
+  # first 256 (matrix) and validate-2 the rest (matrix2) with the same steps (ADR 0072).
   # each running only its steps: validate (fmt, validate), lca (the LCA checks) and gates
   # (ADR 0046). part `all` runs every step.
   validate:
@@ -106,7 +109,7 @@ jobs:
     defaults:
       run:
         working-directory: ${{ matrix.plant }}
-    steps:
+    steps: &validate-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
@@ -114,6 +117,11 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          # core installs from a git URL, so without a cache every plant job clones and builds it
+          # again; the glob is this file, which carries the pin, so bumping core invalidates it
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: validate
       # core b20bbcc (1.17.0 and main to #534), pinned by commit (tests/test_workflows.py), with
       # the props extra: the consistency rules that screen a stream's phase and density
       # (cheme.line-velocity and the line_flow_shares check, ADR 0098/0101) find nothing without
@@ -183,13 +191,76 @@ jobs:
           exit "$status"
         continue-on-error: true
 
-  # The library contract: manifests, chemical registry, catalog and LCI database build strictly;
-  # the tooling's tests, including the Brightway round trip.
+  # The rest of the validate jobs (ci_scope.py matrix2), with validate's steps
+  validate-2:
+    needs: discover
+    if: needs.discover.outputs.matrix2 != '' && needs.discover.outputs.matrix2 != '[]'
+    name: validate (${{ matrix.plant }}${{ matrix.part != 'all' && format(', {0}', matrix.part) || '' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.discover.outputs.matrix2) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.plant }}
+    steps: *validate-steps
+
+  # The tooling's tests, including the Brightway round trip, in four parallel shards (ADR 0071).
+  # A pull request that changes only process folders runs every module except the other
+  # processes' own tests/test_<id>.py; any other change, a push to main, the weekly and the
+  # manual run run every module (scripts/select_tests.py).
+  library-tests:
+    name: library tests (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    # one shard took 3-5 min in Dec 2026; the whole suite in one job took 13
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      # core b20bbcc (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # full history, as before the split: some tests read the library's own git log
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: library-tests
+      - name: select this shard's test modules
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            # a pull request is checked out as its merge commit: parent 1 is the base it merges into
+            git diff --name-only --no-renames HEAD^1 HEAD > changed.txt
+            python3 scripts/select_tests.py --library . --changed changed.txt --shard ${{ matrix.shard }} --shards 4 > modules.txt
+          else
+            python3 scripts/select_tests.py --library . --shard ${{ matrix.shard }} --shards 4 > modules.txt
+          fi
+          echo "$(wc -l < modules.txt) test modules in this shard" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: tooling tests
+        shell: bash
+        run: |
+          [ -s modules.txt ] || { echo "no test modules in this shard"; exit 0; }
+          uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q $(cat modules.txt) -m "not engineering" -n auto
+        env:
+          ATLAS_REQUIRE_BRIGHTWAY: "1"
+          ATLAS_REQUIRE_CORE: "1"
+
+  # The library contract: manifests, chemical registry, catalog and LCI database build strictly.
+  # The tooling tests run beside it in library-tests (ADR 0071).
   library:
     runs-on: ubuntu-latest
-    # 10-13 min on main in Dec 2026 (10 of them the tests, run serially) and growing with each
-    # process; 15 cut off PR merge runs. The tests now run on the runner's four cores (pytest-xdist,
-    # ADR 0046).
+    # 7-8 min in Dec 2026 without the tests
     timeout-minutes: 30
     env:
       # core b20bbcc (the same commit as every job)
@@ -206,11 +277,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      - name: tooling tests
-        run: uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering" -n auto
-        env:
-          ATLAS_REQUIRE_BRIGHTWAY: "1"
-          ATLAS_REQUIRE_CORE: "1"
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: library
       # errors fail; warnings (e.g. previews, which the Atlas build renders with cheme) are listed
       - name: catalog
         run: uv run --with "$CORE" scripts/build_catalog.py --library . --out dist
@@ -256,6 +325,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: engineering
       - name: engineering regeneration tests
         # the library job's test dependencies too: pytest collects every module of tests/
         run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m engineering
@@ -265,7 +337,9 @@ jobs:
   # Balance scripts reproduce the flowsheet values that cite them (ADR 0027): every process
   # script that follows the balance-output contract is re-run with the pinned cheme and its
   # output compared with process/flowsheet.yaml; --strict: every cited script follows the contract.
-  # A change checks the processes it touches, a full check every process (scripts/ci_scope.py).
+  # Check scripts (a `# check-script:` comment, ADR 0069) are run with the same install and fail
+  # on a non-zero exit. A change checks the processes it touches, a full check every process
+  # (scripts/ci_scope.py).
   balance-scripts:
     needs: discover
     if: needs.discover.outputs.processes != ''
@@ -278,6 +352,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: balance-scripts
       # core b20bbcc with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
       - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
@@ -290,6 +367,22 @@ jobs:
           if [ "$FULL" != true ]; then for id in $PROCESSES; do only+=(--process "$id"); done; fi
           uv run --python 3.12 scripts/check_balance_scripts.py --library . --strict --jobs 4 \
             "${only[@]}" --markdown balance-check.md --json balance-check.json
+      # The scripts whose printed bounds DESIGN.md quotes (a minimum reflux, an energy-balance
+      # residual): no flowsheet cites them, so the step above never runs them (#1878). Only
+      # whether each still runs is checked, not its numbers (ADR 0069). Runs after a failed
+      # balance check too, so that one report covers both.
+      - name: check scripts still run
+        if: ${{ !cancelled() }}
+        env:
+          FULL: ${{ needs.discover.outputs.full }}
+          PROCESSES: ${{ needs.discover.outputs.processes }}
+        run: |
+          only=()
+          if [ "$FULL" != true ]; then for id in $PROCESSES; do only+=(--process "$id"); done; fi
+          uv run --python 3.12 scripts/run_check_scripts.py --library . --jobs 4 \
+            "${only[@]}" --markdown check-scripts.md --json check-scripts.json
       - name: summary
         if: always()
-        run: if [ -f balance-check.md ]; then cat balance-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: |
+          if [ -f balance-check.md ]; then cat balance-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f check-scripts.md ]; then printf '\n### Check scripts\n\n' >> "$GITHUB_STEP_SUMMARY"; cat check-scripts.md >> "$GITHUB_STEP_SUMMARY"; fi

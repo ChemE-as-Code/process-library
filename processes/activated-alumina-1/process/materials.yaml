@@ -1,0 +1,22 @@
+# Components and templates of the activated alumina concept. Schema cheme/process/v1 (`cheme
+# schema process-materials`). molar_mass in kg/kmol. All components except water are solids and
+# have no boiling point. Al(OH)3 stands for gibbsite and bayerite (same formula); Al2O3 for the
+# transition (rho, chi, gamma) aluminas of the dehydration, which retain hydroxyl: the
+# article's loss on ignition is carried as residual Al(OH)3 (DESIGN.md D-004). Na2O is the soda
+# of the Bayer hydroxide, an inert passenger. The ideal-gas and critical data blocks of the
+# model process are left out (the props extra of cheme is not installed; DESIGN.md I-05).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: ALOH3, name: "Aluminium hydroxide (gibbsite, bayerite)", formula: Al(OH)3, cas: 21645-51-2, molar_mass: 78.004}
+  - {id: AL2O3, name: "Alumina (transition aluminas)", formula: Al2O3, cas: 1344-28-1, molar_mass: 101.961}
+  - {id: NA2O, name: "Sodium oxide (soda of the hydroxide)", formula: Na2O, cas: 1313-59-3, molar_mass: 61.979}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+templates:
+  - {id: hydrate, title: "Bayer hydroxide feed", components: [ALOH3, NA2O]}
+  - {id: solids, title: "Dry hydroxide / alumina solids", components: [ALOH3, AL2O3, NA2O]}
+  - {id: wet, title: "Solids with water (reactor outlets, wet balls)", components: [ALOH3, AL2O3, NA2O, H2O]}
+  - {id: steam, title: "Water or steam", components: [H2O]}
+property_method:
+  adapter: thermo
+  status: placeholder

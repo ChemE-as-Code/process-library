@@ -59,9 +59,9 @@ Headline numbers and their caveats:
 - Upgraded from a Tier 1 entry (the eco-profile's European averages of slurry and gas-phase
   plants together): the monomer use falls from 1016 to 1008 kg/t and the energy is now one loop's
   (DESIGN.md D-011).
-- The LCI links the ethylene (`ethylene-1`), the purge nitrogen (`asu-1`) and the pellet water
-  (`demineralised-water-1`); the hydrogen the shared background. 1-Butene and isobutane are gaps:
-  no library process makes them. No library plant consumes polyethylene yet.
+- The LCI links the ethylene (`ethylene-1`), the purge nitrogen (`asu-1`), the pellet water
+  (`demineralised-water-1`) and the isobutane diluent (`butane-isomerisation-1`); the hydrogen the
+  shared background. 1-Butene is a gap: no library process makes it. No library plant consumes polyethylene yet.
 
 | path | what |
 |---|---|

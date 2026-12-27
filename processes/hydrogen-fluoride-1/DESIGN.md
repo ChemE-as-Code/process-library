@@ -203,8 +203,10 @@ outside the boundary (D-011).
   burden-free as a by-product. A mass allocation would put most of the burden on the anhydrite,
   which no source supports; no prices are sourced.
 - Linked: sulfuric acid to sulfuric-acid-1, quicklime to lime-1, caustic to chlor-alkali-1, the
-  oleum's SO3 to the shared sulfur-trioxide entry, water, natural gas (by mass, as burnt, D-009),
-  steam heat, inert landfill and waste water to shared entries. The combustion air is free and
+  oleum's free SO3 to oleum-1's liquid SO3 (product SO3L, kg for kg; the oleum's H2SO4 is in feed
+  ACID; amended 2026-12-17, issue #1686, before that the shared sulfur-trioxide entry), water,
+  natural gas (by mass, as burnt, D-009), steam heat, inert landfill and waste water to shared
+  entries. The combustion air is free and
   the furnace losses (Q10) leave without a burden.
 - Gaps: fluorspar (no library producer, no shared entry), refrigeration, electricity in
   `cheme assess lca` (the Atlas build links it through the shared entry).

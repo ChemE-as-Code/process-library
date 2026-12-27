@@ -18,7 +18,7 @@ method_selection:
     interaction_parameters_available: false  # not checked which pairs DWSIM's PR set covers (HCl and ethylene with the chlorinated ethanes); uncertain, so the conservative answer
     liquid_liquid_expected: false     # no water; the chlorinated hydrocarbons are miscible
     vapor_association_expected: false # no carboxylic acids or HF
-exclude: [M501, X501, R501, V501]
+exclude: [M501, X501, R501, V501, P101, P202, K201]   # P101, P202, K201: power-only steps of the drives DWSIM does not model (D-016), from scripts/edc_balance.py
 specs:
   # ---- DCH (D-004, D-005, D-006)
   R101:
@@ -42,13 +42,12 @@ specs:
     pressure_drop: {value: 10, unit: kPa, provenance: assumed, source: "D-005"}
   # ---- EDP (D-006, D-007)
   C201:
-    unit: shortcut_column
-    light_key: EDC
-    heavy_key: TCE
-    light_key_in_bottoms: 0.372845      # D-006: heavy-ends purge with about 37 mol% EDC; the value at which DWSIM's shortcut bottoms fractions close to 1 (the shortcut does not re-close its outlet; found by scanning)
-    heavy_key_in_distillate: 0.0015   # D-006: 1,1,2-trichloroethane in the product, 1500 ppm mol (merchant EDC is at least 99.5 wt%)
-    reflux_ratio: 0.75                # D-006: about 1.07 x the Underwood minimum DWSIM finds (0.70); the key splits fix the mass balance
+    unit: distillation_column         # D-019: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 23                        # ASSUMED, D-019: the seed of cheme process rigorous-spec (23)
+    feed_stage: 13                    # ASSUMED, D-019: Kirkbride, rigorous-spec (13)
     condenser: total
+    condenser_spec: {reflux_ratio: 0.75}  # ASSUMED, D-019: the shortcut's reflux, kept
+    reboiler_spec: {flow: {value: 2.04794, unit: kmol/h, provenance: assumed, source: "D-019: the bottoms of the shortcut run (2.04794 kmol/h)"}}
     condenser_pressure: {value: 60, provenance: assumed, source: "D-006: vacuum so that LP steam heats the reboiler"}
     reboiler_pressure: {value: 75, provenance: assumed, source: "D-006"}
     outlets: {top: distillate, bot: bottoms}

@@ -219,6 +219,16 @@ The run is a cross-check of the script and of the flowsheet's assumed recoveries
 the property model. It leaves two `cheme.process-sim-deviation` warnings: the vent's composition
 (the vent's 0.8 kg/h are ASSUMED and the simulated vapour is nil).
 
+## D-013 The Aspen Plus cross-check (2026-12-19)
+An Aspen Plus V14 model of the simulated part (`process/aspen/pmma-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds what D-012 simulates and no polymer: the booster compressor K-101, the mixer M-201, the condenser E-103 (outlet 313.15 K), the receiver V-103 (isothermal flash at 313.15 K and 21 kPa(a)) and the purge splitter X-201; Peng-Robinson (PENG-ROB) on both sides. The vapour streams S7 and S9 are the model's feeds, as in DWSIM.
+
+Hand edits to the draft: the aliases. The draft stopped on the polymer units and flagged the formulas of the monomers (core#578 applies): the bare formula `C5H8O2` resolves silently to ethyl acrylate (372.3 K), not methyl methacrylate. Probed at 101.3 kPa by boiling point and by name: methyl methacrylate is `METHYL-METHACRYLATE` (372.5 K; 373.5 K measured) and methyl acrylate `METHYL-ACRYLATE` (353.8 K; 353.7 K measured; the same compound as `C4H6O2-2`). The two polymer units PMMA and PMA carry no flow in the simulated part, so they are in the model with a hand-written `PROP-DATA` of molecular weights only (100.117 and 86.090 per repeat unit; core#584, as tdi-1). The model ends with no error and no warning.
+
+Temperatures, pressures and the condenser outlet are authored by the case, so the check tests the booster, the mixing and the condensation duty. Of 35 values compared, one is listed. Listed differences (ADR 0113):
+- S18 (V-103 vent): 0.8 against 0 kg/h (-100 %). **Property data** (or the flash tolerance of DWSIM), cause established in part: a hand calculation with thermo 0.6.1 gives the pure vapour pressures at 313.15 K as 10.5 kPa (methyl methacrylate) and 22.8 kPa (methyl acrylate), so the bubble pressure of the 94:6 mole mixture is about 11 kPa, below the receiver's 21 kPa(a): the stream is a subcooled liquid and Aspen gives no vapour. DWSIM's 0.8 kg/h (0.02 % of the recovered flow, D-012) has no support in this estimate; the cause in DWSIM is not found. Not critical: the vent carries 0.8 kg/h of monomer, no equipment is sized from it, and the vacuum system is sized on the air leak, which neither model carries. The composition of S18 is not read back (it does not exist in Aspen), as the mapping notes.
+- Everything else agrees: Q4 (E-103) 758.5 against 759.4 kW (-0.1 %), P3 (K-101) +0.1 %, S10 +0.3 K, S16 +0.03 K, compositions within 3e-07. The nearly exact agreement follows from the case authoring T, P and duty everywhere: the check tests the mixing, the booster and the condenser, not the vapour-liquid equilibrium of the receiver beyond the vent.
+
+Open: none. The tracker is #1942.
 ## Core features used and limits hit
 
 - Conversion reactors writing their duties (core ADR 0059), component separators with a specified

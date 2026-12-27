@@ -29,7 +29,8 @@ permissions:
 jobs:
   draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # the tooling tests alone outgrew 20 min (2026-12-14, serial); they run in parallel as in validate.yml
+    timeout-minutes: 60
     env:
       VERSION: ${{ inputs.version }}
       PREVIOUS_REF: ${{ inputs.previous_ref }}
@@ -50,7 +51,7 @@ jobs:
             || { echo "version '$VERSION' is not MAJOR.MINOR.PATCH"; exit 1; }
           if [ -n "$PREVIOUS_REF" ] && [ -z "$PREVIOUS_VERSION" ]; then echo "previous_ref needs previous_version"; exit 1; fi
       - name: tooling tests
-        run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering"
+        run: uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering" -n auto
         env:
           ATLAS_REQUIRE_BRIGHTWAY: "1"
           ATLAS_REQUIRE_CORE: "1"

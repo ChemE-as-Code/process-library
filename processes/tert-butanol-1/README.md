@@ -30,7 +30,8 @@ Headline numbers and their caveats:
   isobutene converted (ASSUMED, the middle of the patent's preferred 70 to 90 %), no by-product.
 - Per kg of product: 0.757 kg isobutene converted (out of 2.10 kg of raffinate-1, whose inert
   C4 and passing isobutene, 1.35 kg, return as raffinate-2), 0.244 kg process water; 0.945 kWh
-  LP steam, 0.997 kWh to cooling water and 0.047 kWh to tempered water, 0.0033 kWh electricity.
+  LP steam, 0.997 kWh to cooling water and 0.047 kWh to tempered water, 0.0040 kWh electricity
+  (the pumps and R-101's circulation pump, D-011; a lower bound of a plant's power).
 - The reactors release 1.59 MW (core's conversion-step duty, liquid heat of reaction
   -35.8 kJ/mol). The two columns take all the steam: C-101 5.50 MW, C-201 6.32 MW at a reflux
   of 7.3 (1.3 times its minimum, modified UNIFAC); no heat integration.
@@ -42,7 +43,7 @@ Headline numbers and their caveats:
   `isobutene-1`'s high-purity isobutene (DESIGN.md D-010).
 - The LCI subdivides the raffinate: only the isobutene converted carries a burden (linked to
   `butadiene-1`'s raffinate-1), the passing isobutene, the inert C4 and the raffinate-2 are
-  outside the system (D-010). `potassium-tert-butoxide-1` links this product.
+  outside the system (D-010). `potassium-tert-butoxide-1` and `isobutene-tba-1` link this product.
 
 | path | what |
 |---|---|

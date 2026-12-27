@@ -205,17 +205,21 @@ def main():
     for kk in ("CO", "HCHO", "CH3OH", "DME"):
         print(f"stack {kk}: {stack[kk] * MW[kk] * 1e6 / (sum(stack.values()) * NM3):.2f} mg/Nm3 (wet)")
     # the values process/flowsheet.yaml cites from this script (balance-output contract), by the
-    # flowsheet's stream ids; compositions as mole fractions
-    def state(d):
-        return {"flow": {"value": sum(n * MW[kk] for kk, n in d.items()), "basis": "mass"},
-                "composition": {"values": {kk: n / sum(d.values()) for kk, n in d.items()},
-                                "basis": "mole_fraction"}}
+    # flowsheet's stream ids; compositions as mole fractions, the formalin S14 as mass fractions
+    # (its grade is 50 wt% HCHO, D-002; cheme reads a product's purity off its largest fraction)
+    def state(d, mass=False):
+        m = {kk: n * MW[kk] for kk, n in d.items()}
+        x = ({kk: v / sum(m.values()) for kk, v in m.items()} if mass
+             else {kk: n / sum(d.values()) for kk, n in d.items()})
+        return {"flow": {"value": sum(m.values()), "basis": "mass"},
+                "composition": {"values": x,
+                                "basis": "mass_fraction" if mass else "mole_fraction"}}
 
     write_balance_output({"design": {
         "S1": state(air), "S2": {"temperature": t_in}, "S3": {"temperature": t_out},
         "S4": {"flow": {"value": meoh_feed * MW["CH3OH"], "basis": "mass"}},
         "S6": {"temperature": t6}, "S9": {"flow": {"value": pw * MW["H2O"], "basis": "mass"}},
-        "S10": state(offgas_all), "S14": state(product),
+        "S10": state(offgas_all), "S14": state(product, mass=True),
         "Q1": {"duty": p_el}, "Q3": {"duty": q_r101 / 3600}, "Q4": {"duty": q_r301 / 3600},
         "Q5": {"duty": q_c201 / 3600}, "Q6": {"duty": q_e101 / 3600}}})
     mass_in = (sum(n * MW[kk] for kk, n in air.items()) + meoh_feed * MW["CH3OH"] + pw * MW["H2O"])

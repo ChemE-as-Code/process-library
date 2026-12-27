@@ -1,0 +1,20 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of process/flowsheet.yaml (design case). Design pressures, temperatures, sizes
+# and materials are not set (basic engineering). Hot sulfuric / nitric acid liquor with oxalic
+# acid: acid-resistant alloys or lined equipment, to be chosen (DESIGN.md I-05). All values
+# ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "Oxidation reactor: glycol into the circulating sulfuric / nitric acid liquor under oxygen, gas-dispersing agitator, cooling coils",
+     note: "353 K, 493.6 kPa(a) (US 3,678,107 A Example 4); about 3.1 h liquid residence (US 3,691,232 A Example 2), about 24 m3 of liquor, possibly as two vessels in series as that example; oxidation and in-situ regeneration duties Q1 and Q2 to cooling water (about 2.5 MW); power P1 (D-004, D-005, D-009)."}
+  - {id: c_201, TagName: C-201, type: Column, EquipmentDescription: "Off-gas absorber: the reactor off-gas NO re-oxidised by its oxygen and absorbed in the concentrated mother liquor, cooled",
+     note: "About 450 kPa(a), 313 K, cooling water Q3; tail gas to the stack with the N2O, CO2, unused oxygen and argon (D-005)."}
+  - {id: k_301, TagName: K-301, type: Vessel, EquipmentDescription: "Cooling crystalliser with circulation cooler, and pusher or peeler centrifuge with cake wash",
+     note: "Cooled to 313 K with cooling water (Q4); dihydrate cake washed with about 0.29 kg water per kg of cake on the centrifuge; power P2 (D-006)."}
+  - {id: e_301, TagName: E-301, type: HeatExchanger, EquipmentDescription: "Mother liquor vacuum concentrator with a short rectifying section, condenser and vacuum pump",
+     note: "15 kPa(a), LP steam Q5 and condenser Q6, reflux 1.0 ASSUMED; takes out about 570 kg/h of water with 0.5 wt% nitric acid (D-007, I-01)."}
+  - {id: d_401, TagName: D-401, type: Dryer, EquipmentDescription: "Dryer and cooler for the dihydrate crystals, warm air below 101 C",
+     note: "LP steam Q7, fan and solids handling P4; vent to the stack (D-006)."}

@@ -1,0 +1,22 @@
+# butane-isomerisation-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the field butane to the shared n-butane entry (no Atlas producer of n-butane), the
+# hydrogen to the shared hydrogen entry with its supplier undecided, the tetrachloroethylene, the
+# 10 wt% caustic by mass of solution (atlas: false: no market of sodium hydroxide exists, and the
+# Atlas producer chlor-alkali-1 sells 50 wt% caustic, not the 10 wt% solution), and both steams
+# counted as heat delivered (kWh). Electricity, cooling water, chilled water and the spent
+# caustic's treatment are linked by the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:C4F": {use: n-butane, chemical: n-butane, source: "field butane, 95.02 wt% n-butane with 3.38 wt% isobutane and 1.60 wt% isopentane (node P11 of Tan et al. 2024), counted by mass as n-butane: no library process exports n-butane (natural-gas-processing-1 sells an ethane-propane NGL), so the shared background entry (D-010)"}
+  "feed:H2F":
+    atlas: false
+    source: "The supplier is not decided: several Atlas processes make the slug (hydrogen-1 by SMR with PSA as its main product; chlor-alkali-1, catalytic-reforming-1 and hda-1 as a co-product). Node P11 takes it from the site's hydrogen unit. The shared background entry until one is linked explicitly (D-010)."
+  "feed:PCE": {use: tetrachloroethylene, source: "tetrachloroethylene, the organic chloride promoter (D-004), by mass"}
+  "feed:NAOH": {use: sodium-hydroxide-10, atlas: false, source: "caustic soda 10 wt% counted by mass of the solution (D-007); atlas: false because no market of sodium-hydroxide exists and chlor-alkali-1's plant gate sells 50 wt% caustic, not the 10 wt% solution"}
+  "feed:LLPS": {use: steam-heat, source: "LLP steam 350 kPa(a) to C-101's reboiler (Q1), counted as the heat it delivers (kWh), D-008"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 2000 kPa(a) to the reactor feed heater and C-201's reboiler (Q5, Q7), counted as the heat it delivers (kWh), D-008"}

@@ -25,7 +25,7 @@ molybdate catalyst, with off-gas recycle, absorption in water to formalin and ca
 oxidation of the vent (ECS), as the case notes of the run ask. Gate-to-gate boundary: methanol,
 air and process water in; formalin, treated off-gas, exported steam and the heat to cooling water
 out; electricity in. Methanol is a boundary feed; in this library it is made by
-`processes/methanol-1` (Grade AA), which has no LCI dataset yet. Product storage, ion exchange
+`processes/methanol-1` (Grade AA), whose LCI dataset the library build links since #309 (D-013). Product storage, ion exchange
 (formic acid removal), boiler feed water preparation, the cooling tower and the tank farm are
 outside the boundary.
 Reason: the metal oxide route reaches a higher yield than the silver route (BREF s. 6.3.3,
@@ -117,7 +117,13 @@ glycol and oligomers), so the absorber cannot be simulated (D-009). The heat of 
 largest single term (about 5.7 MW). A web search (2026-10-28) found the same figure, about
 -62 kJ/mol and nearly independent of concentration, attributed to the Ullmann chapter (ULL,
 section on aqueous solutions); the publisher version was not read, so the value stays
-ASSUMED until it is checked there or in another primary source.
+ASSUMED until it is checked there or in another primary source. Open dilute-limit reference
+(added 2026-12-18, #1907 review): Sander (2023), Compilation of Henry's law constants v5.0.0,
+Atmos. Chem. Phys. 23, 10901-12440, doi:10.5194/acp-23-10901-2023 (CC BY 4.0;
+henrys-law.org, CAS 50-00-0), gives the effective temperature dependence of formaldehyde,
+hydration included, as 6800-7200 K (7100 K recommended), i.e. 56.5-59.9 kJ/mol at infinite
+dilution; 62 kJ/mol lies 4-10 % above it, plausibly because 50 wt% formalin is not dilute. The
+integral heat at 50 wt% is not sourced; at 59 kJ/mol the cooling duty would fall by about 0.3 MW.
 Assumptions: rinse and ion-exchange regeneration waters (BREF s. 6.3.2: discontinuous) are not
 in the design case.
 
@@ -180,8 +186,8 @@ build stopped on the kWh/kg unit mismatch, hence the new name (2026-11-19, audit
 
 ### LCI result (per kg formalin 50 wt%, design case, unallocated)
 
-Since D-012 `lca/inventory.csv` gives the formalin 92.5 % of these inputs and emissions (methanol
-0.531 kg, fossil CO2 0.0473 kg); the table keeps the unallocated amounts of the flowsheet.
+Since D-012 `lca/inventory.csv` gives the formalin 92.7 % of these inputs and emissions (methanol
+0.532 kg, fossil CO2 0.0474 kg); the table keeps the unallocated amounts of the flowsheet.
 
 
 | exchange | amount | provenance |
@@ -209,8 +215,8 @@ element balance is reported "not assessable" only because the consumables carry 
 composition, which this cheme version (0.8.0) cannot take on a consumable. The "energy closure
 75.9 %" of `--balance` counts only utilities and excludes the chemical energy of the methanol
 and the formalin: it is not an energy balance of the plant.
-Coverage (`cheme assess lca --coverage`): partial screening, 14 gaps (9 exchanges without a
-background, 5 emissions outside the climate method). The 0.051 kg CO2-eq it prints is only the
+Before D-012 (2026-12-13), the partial screening had 14 gaps (9 exchanges without a
+background, 5 emissions outside the climate method). The unallocated 0.051 kg CO2-eq covered only the
 direct fossil CO2 of the stack: no footprint is claimed. The library LCI build
 (`scripts/build_lci.py` into a scratch folder, library at the 2026-11-19 audit fix) lists 6 gaps
 for this process and no error: methanol (feed:MEOH), the exported steam (product:MPS), the two
@@ -223,8 +229,9 @@ steam on the override.
 - **Energy closure in core** (gated): no property package for the O2-containing
   gas with water and organics or for aqueous formaldehyde (D-009); the duties rest on the
   script's ideal-gas enthalpies and the ASSUMED heat of solution.
-- **Heat of solution of formaldehyde in water** (open input, D-006): source it (largest term of
-  the cooling duty).
+- **Heat of solution of formaldehyde in water** (open input, D-006): the dilute-limit value
+  is now cited (Sander 2023, 56.5-59.9 kJ/mol); the integral heat at 50 wt% (largest term of the
+  cooling duty) is still to be sourced.
 - **Yield and by-product split** (open input, D-004): a plant- or licensor-specific yield and
   CO/CO2/DME split; the BREF text range 88-91 % against the table's 91-94 % is the main
   sensitivity of the methanol use (+2 to +6 %).
@@ -233,10 +240,9 @@ steam on the override.
 - **NOx, fugitives, storage**: NOx is a two-plant estimate; fugitives need the P&ID take-off.
 - **Registry** (one consolidated library PR): `chemicals/chemicals.yaml` lacks `formaldehyde`
   (CAS 50-00-0) with a `formalin` grade (50 wt%, as made here), `methanol` (67-56-1),
-  `carbon-monoxide` (630-08-0) and `dimethyl-ether` (115-10-6); `lci/mappings.yaml` lacks a
-  technosphere entry for methanol (link methanol-1), formaldehyde/formalin, iron molybdate and
-  platinum oxidation catalysts, heat-transfer oil, and biosphere identities for methanol,
-  formaldehyde and dimethyl ether emissions to air.
+  `carbon-monoxide` (630-08-0) and `dimethyl-ether` (115-10-6). The Atlas links of methanol
+  (to methanol-1), the catalysts, the oil and filters and their disposal are in
+  `lca/mappings.yaml` since #309 (D-013).
 - **Allocation of the steam export**: settled by exergy (D-012); a substitution credit or
   economic allocation stays a scenario.
 
@@ -254,10 +260,51 @@ chemical exergy, 9166 kJ/kg, is computed from its composition: formaldehyde and 
 ideal-gas basis (formation enthalpy and absolute entropy from the chemicals package 1.5.2, element
 exergies of Szargut, Morris and Steward 1988, model II, 298.15 K), the water as liquid (50 kJ/kg);
 the Gibbs energy of solution of the formaldehyde is not counted. The steam's exergy per kWh is
-core's Carnot factor of its carrier (198 C). Shares: formalin 92.5 %, MP steam 7.5 %; fossil CO2
+the Carnot factor at the mean temperature of raising steam from feed water (D-014). Shares:
+formalin 92.7 %, MP steam 7.3 %; fossil CO2
 0.047 kg per kg formalin (lca/results.md). The library build uses the same method (rule
 physical-exergy); the steam row in process.yaml keeps no `inventory_key`, so it does not become an
 Atlas supplier of `steam` to other plants.
 Rejected: energy allocation (it weighs heat like the formalin's chemical energy and would give the
 steam 21 %); 100 % to the formalin (a burden-free export, against the system model); a
 substitution credit (the cut-off model gives none).
+
+## D-013 Product grade by mass; methanol link text brought up to date (2026-12-17)
+Context: the Port of Rotterdam comparison (issue #1897, tracker #1887) found two defects in the
+published dataset. (1) The `product:FORMALIN` state gave `purity: 0.62245, basis: mole,
+component: H2O`: cheme reads a product's purity off the largest fraction of its stream, and on a
+mole basis the formalin's largest fraction is water (HCHO 0.376, H2O 0.622 mol/mol). (2) The
+`feed:MEOH` text in `lca/lca.yaml` (and so in the generated dataset, inventory, gaps and results)
+still said "methanol-1 has no dataset yet", and the `lca/mappings.yaml` header still said "There is
+no override", although `lca/mappings.yaml` links `feed:MEOH` to methanol-1's `product:MEOH` since
+the #309 wave (2026-12-13).
+Decision: stream S14 (formalin) carries its composition as mass fractions (HCHO 0.500, CH3OH
+0.0028, H2O 0.4972), the basis of its grade (50 wt% HCHO, D-002); `scripts/formox_balance.py`
+reports S14 by mass for the balance-output check. The dataset now records `purity: 0.5, basis:
+mass, component: HCHO`. The same composition, so no inventory amount, allocation share or result
+changes (lca/results.md: 0.0474 kg fossil CO2 per kg formalin, exergy-allocated, before and
+after). The `feed:MEOH` text
+says that the library's Atlas build links methanol-1 and that this project's own assessment,
+without a Brightway background, keeps it as a gap; the mappings header lists the overrides it has.
+D-001 and the open-inputs list no longer call the methanol link missing.
+Rejected: leaving the mole basis and dropping the state's purity (core derives it from the stream,
+with no per-product override); stating the purity in the design basis only (not what the dataset
+reads).
+Revised 2026-12-27 (library #1782): the iron of the Fe-Mo catalyst's proxy (iron-molybdate-catalyst)
+is counted as Fe2O3, 0.143 kg per kg of catalyst at the ASSUMED 10 wt% Fe, by the library's open red
+iron oxide pigment; before, as iron ore. The link itself (consumable:femo-catalyst) is unchanged.
+
+## D-014 Feed water for steam exergy (2026-12-23)
+
+D-007 uses 378 K boiler feed water to convert the steam duty to mass. We retain that design
+assumption. Set the steam utility's `return_temperature` explicitly so the allocation basis
+survives changes to defaults. The supply-temperature Carnot factor overstates the value of the
+heat absorbed below saturation. Keep exergy allocation and the existing steam duty.
+
+At 1500 kPa(a), core gives Tm = Δh/Δs = 462.43 K and 1278.94 kJ/kWh (`lca/dataset.yaml`).
+Independent check with CoolProp (Water, liquid feed to saturated vapour at that pressure) gives
+Δh = 2350.295 kJ/kg and Δs = 5.082430 kJ/(kg K), hence Tm = 462.44 K and 3600 × (1 − 298.15
+K/Tm) = 1278.94 kJ/kWh. Both agree within 0.5 %.
+
+The previous prose gave 92.5 % to formalin and 7.5 % to steam. The generated shares remain 92.7
+% and 7.3 % before and after the explicit feed temperature (one decimal place).
