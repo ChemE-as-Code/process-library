@@ -62,12 +62,12 @@ Romanian ones through machine translation. No figure was checked on a scan.
 |---|---|---|
 | Steps | Sulfonation, steam hydrolysis of the 1-acid, neutralisation, fusion, acidification, distillation | Alkylation with isomerisation, purification of 2-IPN, oxidation, acid cleavage, separation of acetone and 2-naphthol |
 | Conditions | Sulfonation 160-165 °C, 2.5-3 h (S2). Fusion about 320 °C, 2 h (S4), or 360 °C, 1 h, in aqueous alkali at up to about 2400 psi (S3) | Alkylation 150-250 °C over a solid superacid (S9). Oxidation 90 °C, 13 h, oxygen, aqueous emulsion; cleavage in boiling acetone with 1 % sulfuric acid (S8) |
-| Selectivity | About 85 % 2-acid and 15 % 1-acid before steaming, which returns the 1-acid to naphthalene (S3) | 90 to 98 % 2-isomer in the isopropylnaphthalenes (S9); at 37-54 % yield in the two examples read |
+| Selectivity | About 85 % 2-acid and 15 % 1-acid before steaming, which returns the 1-acid to naphthalene (S3) | 90 to 98 % 2-isomer in the isopropylnaphthalenes (S9); at 37-54 % yield in the two examples read, which use cumene and 2-chloropropane, not propene |
 | Yield | 80 %* on naphthalene consumed (S2 Example 1); 90-95 % claimed on naphthalene (S3, laboratory and pilot plant); 57 %* on naphthalene charged, 63 % as stated (S5 Example 1) | 51 %* on 2-IPN charged, 58 %* after a second oxidation with hydrogen peroxide (S8 Example I, 3 g scale). S8 also quotes 86 % after cleavage |
 | Salt per t product | 874 kg Na2SO3*, more with excess acid or caustic | None in the main reactions |
 | Organic co-product | None | 403 kg acetone* |
 | Consumed reagents per t* | 680 kg H2SO4, 555 kg NaOH | 292 kg propene, 222 kg O2 |
-| Industrial evidence | The route S1 describes; S2 and S4 start from operating plants | S8 (background) says low conversion, at most 30 % HP, kept the older version from industrial use. **No open source read confirms a running plant** |
+| Industrial evidence | The route S1 describes; S2 and S4 describe it as present industrial practice | S8 (background) says low conversion, at most 30 % HP, kept the older version from industrial use. **No open source read confirms a running plant** |
 | Main hazard | Molten caustic at about 320 °C, SO2 | Organic hydroperoxide |
 
 ### BON acid (Kolbe-Schmitt)
@@ -84,7 +84,8 @@ frees one 2-naphthol for each acid formed (K2 in section 5).
 
 ### D-001 Route: A, sulfonation and caustic fusion
 
-- It is the route in use according to S1, and the only one with open consumption figures from a plant (S2).
+- It is the route in use according to S1, and the only one for which a kilogram-scale balance with naphthalene and acid use was read (S2, a patent example in
+  industrial equipment, not plant statistics).
 - B has only gram-scale oxidation data here, needs a 2-IPN free of the 1-isomer (S8: 10 % 1-isomer limits the HP to about 20 %) and no
   open source read gives its alkylation and purification balance.
 - Price of A: the sulfite and sulfate liquor. B avoids it and earns an acetone credit, so B stays a named variant in `coverage.yaml`.
