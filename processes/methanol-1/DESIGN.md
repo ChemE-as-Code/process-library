@@ -838,6 +838,20 @@ The inerts CH4 + N2 in S12 are 0.3073 (main) and 0.3052 (rerun DWSIM). Less CO2 
   - No line was resized, so no P&ID changed. The vessel sizes of V-201 and C-201 are not calculated (stages not known). The equipment-list and line-list notes carry the new duties and flows.
 - Not done: no rigorous C-201 (ADR 0118/0119), no change to the purge, the loop or any given value, no change to the H2-H2O or CO-methanol parameters (no data, D-025).
 
+## D-027 Independent check of the gas-methanol kij (2026-12-26)
+Decision: the kij of D-025 stay. A second fit of CH4, H2 and CO2 with methanol, made in parallel for process-library#118 before D-025 was merged, is kept as a check of them: `scripts/check_gas_solubility.py`, a check script that carries its data and runs in CI (the fit of D-025 needs downloaded files). It fails when a gas-methanol kij of `process/simulation.yaml` misses these data by more than 10 % on average (ASSUMED limit, a little above the 7 to 8 % of D-025's fit). It sets no value.
+- What is independent: the data of Yarym-Agaev et al. (CH4), Krichevskii et al. 1937 and Michels et al. (H2) are not in D-025's fit, and Krichevskii and Efremova (H2) is only a check there; the critical constants (reference equations of state, package chemicals), the code and the weighting are separate too. The records of Frost 2014, Xia S. 2004, Descamps, Wu, Hohler, Kariznovi, Xia J. and Xie are shared with D-025.
+
+| pair | points | T, K | P, bar | kij of D-025 | mean deviation of x (bias) with it | kij these data alone give |
+|---|---|---|---|---|---|---|
+| CH3OH-CH4 | 24 | 298-338 | 25-151 | -0.031 | 8.0 % (+1.7 %) | -0.031 |
+| CH3OH-H2 | 28 | 291-320 | 3-152 | -0.268 | 7.1 % (-2.7 %) | -0.289 |
+| CH3OH-CO2 | 31 | 298-323 | 2-29 | 0.053 | 5.0 % (-0.2 %) | 0.050 |
+
+- At the separators' temperature: CH4 in methanol at 313.2 K, 25-125 bar (Yarym-Agaev et al.) is met within -4 to +6 %. The +19 % of D-025's check at 313 K, in 38 mol% methanol, is therefore not in the CH4-methanol pair; it points to CH4-H2O or the leaner solvent.
+- One flash of the recorded S9 with the script's constants, the five kij and thermo's ChemSep kij for the other pairs gives S13 CH4 0.0095, H2 0.0050 and CO2 0.0094, 4 to 5 % below the DWSIM rerun (0.0101, 0.0052, 0.0098). For H2 this is a third calculation near DWSIM's and not near Aspen's 0.0020 (I-17).
+- Limits: too much dissolved gas above the separators' temperature (H2 +10 % at 320 K, +33 % at 348 K; CH4 +18 % at 338 K), so in C-201 the kij must not be read as data. Measured H2 together with CO2 over methanol at 298 K (Bezanehtak et al. 2004, seven points with at most 0.2 CO2 in the liquid) is 1.5 to 1.9 times the model; those H2 values are also about 1.6 times the binary data where only 0.04 CO2 is dissolved, so they are not used. The pairs with water are not checked here.
+
 ## 3. Reaction and model evidence
 
 | item | basis in this case | source and status | consistency check |
@@ -878,6 +892,9 @@ up to 8 MPa, and methanol-water VLE at 100-200 kPa for the columns.
 | Schuler et al. (2012) J. Chem. Eng. Data 57, 2304-2308, doi:10.1021/je300332b; Kruger et al. (2012) J. Chem. Eng. Data 57, 1737-1744, doi:10.1021/je2013582 | as above | data files read; the papers not read | cite only | not used, reasons in D-025 |
 | IUPAC Solubility Data Series 5/6, Hydrogen and Deuterium (1981), and 27/28, Methane (1987), `https://srdata.nist.gov/solubility/` | 5/6: evaluation of H2 in methanol above 0.2 MPa (p. 435) and the data of Krichevskii and Efremova, Zh. Fiz. Khim. 25 (1951) 577-583 (p. 438); 27/28: evaluation of CH4 in methanol at 0.1 MPa (p. 584-585) | those pages read; the original papers not read | single values, facts only | checks of the kij outside the fit (D-025) |
 | DWSIM 9.0.5's Peng-Robinson package: its kij table and the critical constants and acentric factors of its ChemSep database (CH4, H2, CO2, CH3OH, H2O) | read from the package of the `cheme-dwsim:9.0.5` image | package queried; the underlying works not read | open-source package queried; single values, facts only | scripts/fit_gas_methanol_kij.py and the comparison in D-025 |
+| IUPAC Solubility Data Series 5/6 (H2), data sheets as compiled: Krichevskii, Zhavoronkov and Tsiklis (1937) Zh. Fiz. Khim. 9, 317-328; Krichevskii and Efremova (1951), as above; Michels, de Graaff and van der Somme (1953) Appl. Sci. Res. A4, 105-108; checks only: Frolich et al. (1931) Ind. Eng. Chem. 23, 548-550, and Katayama and Nitta (1976) J. Chem. Eng. Data 21, 194-196 | pp. 437; 438; 439; 436; 192 | those pages read; the original papers not read (the two of Krichevskii compiled from Stephan and Stephan, 1963) | copyright IUPAC, free to read; single values, facts only | scripts/check_gas_solubility.py (D-027) |
+| IUPAC Solubility Data Series 27/28 (CH4), data sheets as compiled: Yarym-Agaev et al. (1985) Zh. Prikl. Khim. 58(1), 165-168; checks only: Lannung and Gjaldbaek (1960) Acta Chem. Scand. 14, 1124-1128, and Ben-Naim and Yaacobi (1974) J. Phys. Chem. 78, 175-178 | pp. 631; 598; 599 | those pages read; the original papers not read | as above | scripts/check_gas_solubility.py (D-027) |
+| NIST ThermoML records of Frost 2014, Xia S. 2004, Descamps 2005, Wu 2019, Hohler 2018, Kariznovi 2013, Xia J. 2004 and Xie 2005 (references above); check only: Bezanehtak et al. (2004) J. Chem. Eng. Data 49, 430-434, doi:10.1021/je0301491 | `https://trc.nist.gov/ThermoML/<doi>.xml` | data files read; the papers not read | licence nist.gov/open/license; single values, facts only | scripts/check_gas_solubility.py (D-027) |
 
 No table, figure or text of these sources is reproduced here.
 
