@@ -93,6 +93,27 @@ exchanges:
       N2: N2
       O2: O2
     source: stream table (S9)
+- key: feed:POWER
+  title: Electricity
+  type: input
+  amount: 1.54496
+  unit: kWh
+  link:
+    source: DESIGN.md D-003, W1–W4 feed and recycle pumps, oil circulation and air blower
+    missing: Medium-voltage grid electricity for the site
+  streams:
+  - W1
+  - W2
+  - W3
+  - W4
+  source: DESIGN.md D-003, W1–W4 feed and recycle pumps, oil circulation and air blower
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: electricity
+    source: utility of POWER in process/flowsheet.yaml
 - key: product:H2P
   title: Hydrogen
   type: product
@@ -143,6 +164,24 @@ exchanges:
       N2: N2
       O2: O2
     source: stream table (S10)
+- key: product:CW
+  title: Cooling water return
+  type: output
+  amount: 33.91
+  unit: kWh
+  link:
+    source: DESIGN.md D-003, Q3 condenser duty at U-201
+    missing: Recirculating cooling water service per kWh rejected
+  streams:
+  - Q3
+  source: DESIGN.md D-003, Q3 condenser duty at U-201
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    source: utility of CW in process/flowsheet.yaml
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
@@ -291,7 +330,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4f26859a2252d533a35bd633da471ddbdd2c705cbe57c94120f299b861696def
-    lca/lca.yaml: sha256:57ef4bbdf5cea5af1893bb3761de7632882e8e205f39885f5acff519ec530877
-    process.yaml: sha256:3bdafe4763ac210e02501eed38d364705091ed5fe3078b02b3be0e1bb72a1966
-    process/flowsheet.yaml: sha256:5669dbf9a3bff2a88b9f4be4f1c19afd2f2f1a526c17046d84c02e659210fd0f
+    lca/lca.yaml: sha256:3a9daf1fc52201667cd67d4991de04b95922da4898f6457b01e2900df7655815
+    process.yaml: sha256:fc2d0a95d794bf0375d4662cadd8e24515b091365abb552865b51e048d34de8c
+    process/flowsheet.yaml: sha256:5572a264f5d1c3c17308b1e4ddcd4bf0e860fbe9018c67519e5e12da197b5f2f
     process/materials.yaml: sha256:4daec32469b5463565e5420fbdf1cbeb9c2dc9264ad4701559870007d8c8a3ea

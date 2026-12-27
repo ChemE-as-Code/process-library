@@ -43,6 +43,15 @@ feeds:
   ports:
   - id: out
     direction: out
+- id: POWER
+  title: Electricity
+  category: utility
+  utility: {kind: electricity}
+  ports:
+  - {id: feed, direction: out, kind: energy}
+  - {id: rec, direction: out, kind: energy}
+  - {id: oil, direction: out, kind: energy}
+  - {id: air, direction: out, kind: energy}
 products:
 - id: H2P
   title: Hydrogen
@@ -56,11 +65,20 @@ products:
   ports:
   - id: in
     direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility: {kind: cooling_water}
+  ports:
+  - {id: ret, direction: in, kind: energy}
 blocks:
 - id: REF
   title: Vaporisation and reforming
   class: ReactingChemicals
   ports:
+  - id: wfeed
+    kind: energy
+    direction: in
   - id: m
     direction: in
   - id: w
@@ -79,6 +97,12 @@ blocks:
   title: Cooling and PSA
   class: Adsorbing
   ports:
+  - id: wcw
+    kind: energy
+    direction: out
+  - id: wrec
+    kind: energy
+    direction: in
   - id: gas
     direction: in
   - id: rec
@@ -91,6 +115,12 @@ blocks:
   title: Oil heater
   class: ReactingChemicals
   ports:
+  - id: wair
+    kind: energy
+    direction: in
+  - id: woil
+    kind: energy
+    direction: in
   - id: tail
     direction: in
   - id: air
@@ -109,6 +139,10 @@ steps:
   class: ExchangingThermalEnergy
   block: REF
   ports:
+  - id: wfeed
+    kind: energy
+    direction: in
+    delegates: wfeed
   - id: m
     direction: in
     delegates: m
@@ -152,6 +186,14 @@ steps:
   class: SeparatingByFlash
   block: PUR
   ports:
+  - id: wcw
+    kind: energy
+    direction: out
+    delegates: wcw
+  - id: wrec
+    kind: energy
+    direction: in
+    delegates: wrec
   - id: gas
     direction: in
     delegates: gas
@@ -199,6 +241,14 @@ steps:
   class: ReactingChemicals
   block: FIR
   ports:
+  - id: wair
+    kind: energy
+    direction: in
+    delegates: wair
+  - id: woil
+    kind: energy
+    direction: in
+    delegates: woil
   - id: tail
     direction: in
     delegates: tail
@@ -542,5 +592,60 @@ streams:
     design:
       duty:
         value: 36.08696565045771
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W1
+  title: Feed pumps
+  kind: energy
+  from: POWER.feed
+  to: E101.wfeed
+  state:
+    design:
+      duty:
+        value: 0.0705
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W2
+  title: Recycle pump
+  kind: energy
+  from: POWER.rec
+  to: U201.wrec
+  state:
+    design:
+      duty:
+        value: 0.00246
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W3
+  title: Oil circulation
+  kind: energy
+  from: POWER.oil
+  to: H301.woil
+  state:
+    design:
+      duty:
+        value: 1.196
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: W4
+  title: Air blower
+  kind: energy
+  from: POWER.air
+  to: H301.wair
+  state:
+    design:
+      duty:
+        value: 0.276
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q3
+  title: Condenser cooling
+  kind: energy
+  from: U201.wcw
+  to: CW.ret
+  state:
+    design:
+      duty:
+        value: 33.91
         provenance: assumed
         source: DESIGN.md D-003

@@ -1,5 +1,6 @@
-"""Independent material checks for the ideal generator in issue #1547."""
+"""Independent material and utility checks for the ideal generator in issue #1547."""
 
+import csv
 from pathlib import Path
 
 import pytest
@@ -64,3 +65,24 @@ def test_element_closure_at_each_step():
                 for element, count in re.findall(r"([A-Z])(\d*)", components[k]["formula"]):
                     residual[element] += rate * int(count or 1)
         assert residual == pytest.approx(dict.fromkeys("CHON", 0), abs=1e-8), step["id"]
+
+
+def test_screening_utilities_per_kg_hydrogen():
+    chemistry = yaml.safe_load((ROOT / "process.yaml").read_text())["chemistry"]
+    utilities = {u["inventory_key"]: u["chemical"] for u in chemistry["utilities"]}
+    assert utilities["feed:POWER"] == "electricity"
+    assert utilities["product:CW"] == "cooling-water"
+
+    with (ROOT / "lca/inventory.csv").open(newline="") as inventory:
+        rows = {row["key"]: row for row in csv.DictReader(inventory)}
+
+    for key, duty, streams in (
+        ("feed:POWER", 0.0705 + 0.00246 + 1.196 + 0.276, {"W1", "W2", "W3", "W4"}),
+        ("product:CW", 33.91, {"Q3"}),
+    ):
+        row = rows[key]
+        assert set(row["streams"].split()) == streams
+        assert row["provenance"] == "assumed"
+        assert row["unit"] == "kWh"
+        assert float(row["quantity"]) == pytest.approx(duty / 10)
+        assert row["mapping"].startswith("missing:")

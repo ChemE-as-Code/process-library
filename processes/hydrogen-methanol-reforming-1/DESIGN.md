@@ -78,16 +78,37 @@ without a temperature margin). Multiplying by feed kmol/h and dividing by
 3.6 gives Q1 and Q2 in kW. ASSUMED hydrogen lower heating value rounded to
 240 kJ/mol for a fuel screen gives 216 available and 175 required, about
 81% transfer required. No furnace efficiency or energy closure is demonstrated.
-Check pinch temperatures, startup and auxiliary fuel, cooling water duty,
-pump and blower electricity, oil circulation and PSA controls before costing.
+Q3 screens U-201 cooling from 523 to 303 K with no heat recovery.
+ASSUMED mean gas heat capacities for H₂, CO₂ and steam are 29, 40 and
+34 J/(mol K). Approximate condensation at the cold end with 40 kJ/mol
+of water. For F = 10/(2.1 × 2.016) kmol/h methanol, sensible plus latent
+heat gives F × [(3 × 29 + 40 + 0.5 × 34) × 220/1000 + 0.5 × 40]/3.6
+= 33.91 kW rejected to cooling water (3.391 kWh/kg H₂). Check the
+temperature approach and actual condensation path before sizing.
+
+ASSUMED electrical loads use volume flow (m³/s) × pressure rise (kPa)
+divided by 0.60 overall efficiency. Include delivery pumping in the
+foreground even though S1 and S2 specify discharge conditions.
+
+- W1 at E-101, from 100 to 1200 kPa, with densities in kg/m³,
+  (75.685/790 + 42.552/1000) × 1100/3600/0.60 = 0.0705 kW.
+- W2 at U-201, condensate from 950 to 1200 kPa,
+  (21.276/1000) × 250/3600/0.60 = 0.00246 kW.
+- W3 at H-301, oil carrying Q1 + Q2 across 20 K with heat capacity
+  2 kJ/(kg K), density 800 kg/m³ and loop loss 200 kPa,
+  114.822/(2 × 20 × 800) × 200/0.60 = 1.196 kW.
+- W4 at H-301, blower from 101 to 105 kPa at 24.5 m³/kmol inlet,
+  F × (0.54/0.21) × 24.5 × 4/3600/0.60 = 0.276 kW.
+
+Together these draw about 1.545 kW (0.1545 kWh/kg H₂). Verify pressure
+losses, efficiencies, pinch temperatures and auxiliary fuel before costing.
 No purchased process steam is assumed.
 
 Use the 2026 generic foreground per kg S7 as a screening scenario (ASSUMED
-study year). Link fossil methanol kg for kg ignoring grade traces and pressure
-adjustment. Link S2 to demineralised-water-1 by mass, excluding pressure
-adjustment. Air enters freely and nitrogen, oxygen and water vapour return
+study year). Link fossil methanol kg for kg ignoring grade traces. Link S2 to
+demineralised-water-1 by mass. Air enters freely and nitrogen, oxygen and water vapour return
 without assigned burdens. Upstream water treatment completeness, catalysts, adsorbent, thermal oil,
-maintenance waste, utilities and burner NOx and slip remain gaps. Ideal zero
+maintenance waste, startup fuel, PSA controls and burner NOx and slip remain gaps. Ideal zero
 slip is not measurement. The generated climate result is incomplete.
 
 ## Review limits and next work

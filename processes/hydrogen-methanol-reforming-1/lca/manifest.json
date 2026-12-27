@@ -5,14 +5,14 @@
   "boundary": "cradle-to-gate",
   "allocation": "mass",
   "inputs": {
-    "process.yaml": "sha256:3bdafe4763ac210e02501eed38d364705091ed5fe3078b02b3be0e1bb72a1966",
+    "process.yaml": "sha256:fc2d0a95d794bf0375d4662cadd8e24515b091365abb552865b51e048d34de8c",
     "process/materials.yaml": "sha256:4daec32469b5463565e5420fbdf1cbeb9c2dc9264ad4701559870007d8c8a3ea",
-    "process/flowsheet.yaml": "sha256:5669dbf9a3bff2a88b9f4be4f1c19afd2f2f1a526c17046d84c02e659210fd0f",
-    "lca/lca.yaml": "sha256:57ef4bbdf5cea5af1893bb3761de7632882e8e205f39885f5acff519ec530877",
+    "process/flowsheet.yaml": "sha256:5572a264f5d1c3c17308b1e4ddcd4bf0e860fbe9018c67519e5e12da197b5f2f",
+    "lca/lca.yaml": "sha256:3a9daf1fc52201667cd67d4991de04b95922da4898f6457b01e2900df7655815",
     "lca/factors.yaml": "sha256:d89e0605555bbd6557313f7b90c46d6d8acedecb26ee51223456541fce144717"
   },
   "results": "sha256:6157ba1e7ba50d2b7306fdc1ef037a23aa22e24ccb7c3df0f02636d14da24e48",
-  "mapping": "sha256:ab5db67caac6ca915ba91f86bc28c9a3c154c831f3a9d98327e164f8ebfb2308",
+  "mapping": "sha256:f2ff4723d63393af3a24d10a2f744fd1b03b974b77a73e4f7919c0e6fb6ec266",
   "background": {
     "backend": "factors",
     "profiles": [],
@@ -37,7 +37,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 2,
+    "gaps": 4,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -45,8 +45,10 @@
       "feed:M": "gap",
       "feed:W": "gap",
       "feed:AIR": "none",
+      "feed:POWER": "gap",
       "product:H2P": "none",
       "product:FLUE": "none",
+      "product:CW": "gap",
       "emission:CO2": "PUBLISHED",
       "emission:H2": "none",
       "emission:H2O": "none",
@@ -67,7 +69,7 @@
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 5
+    "exchanges": 7
   },
   "balance": {
     "dataset": "on-site-hydrogen-by-methanol-steam-reforming-and-psa",
@@ -143,13 +145,18 @@
     },
     "energy": {
       "unit": "kWh",
-      "inputs": {},
+      "inputs": {
+        "electricity": 1.54496,
+        "heat rejected": 33.91
+      },
       "outputs": {},
-      "closure": null,
+      "closure": 0.0,
       "unclassified": [],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
       "product:FLUE": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
