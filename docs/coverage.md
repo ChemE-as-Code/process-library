@@ -353,6 +353,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
+| - | `linear-paraffins` | Linear paraffins from kerosene | refining | n/a, to be sourced | low | molecular-sieve | linear-alkylbenzene | 2 | linear-paraffins-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |

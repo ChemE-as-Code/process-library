@@ -1,0 +1,23 @@
+schema: cheme-as-code/process/v1
+id: linear-paraffins-1
+title: Linear paraffins from kerosene
+summary: Liquid molecular sieve adsorption separates 30 t/h of kerosene into detergent-range paraffins and refinery raffinate. Specified splits and estimated duties, no DWSIM run.
+families: [refining]
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: kerosene, role: feedstock, inventory_key: "feed:K"}
+    - {chemical: heptane-toluene-desorbent, role: feedstock, inventory_key: "feed:D"}
+  outputs:
+    - {chemical: n-paraffins-c10-c13, role: main-product, inventory_key: "product:PAR"}
+    - {chemical: kerosene-raffinate, role: co-product, inventory_key: "product:RAF"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis: {capacity: "30 t/h kerosene", operating_hours_per_year: 8000}
+lca: {source: none, notes: "Foreground inventory only, solvent supply unresolved."}
+references:
+  - {title: "CN119823782A, Example 1", url: "https://patents.google.com/patent/CN119823782A/en"}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/linear-paraffins-1, access: public}
+publication: {status: public, license: CC-BY-4.0}
