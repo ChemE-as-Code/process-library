@@ -771,6 +771,15 @@ kpis:
           Divide 0.545–0.550 kg NaOH/kg by 0.50 for 50 wt% caustic.
           Access date refers to the open inventory. The BREF was consulted indirectly.
 
+  sand-power:
+    title: Plant electricity per kg of industrial sand
+    unit: kWh/kg
+    no_open_reference: "EPA AP-42 11.19.1 pp. 3-6 describes equipment and emissions without drive loads. The open quarry proxy covers a different boundary."
+  sand-gas:
+    title: Methane fuel per kg of industrial sand
+    unit: kg/kg
+    no_open_reference: "EPA AP-42 11.19.1 p. 3 describes dryer moisture conditions. Table 11.19.1-1 (p. 6) gives 14 kg CO2/Mg dried, a single emissions factor, with no methane consumption range matched to this discharge moisture."
+
 datasets:
   - process: phosphorus-tribromide-1
     dataset: phosphorus-tribromide-by-semi-batch-bromination-of-white-phosphorus-in-a-pbr3-heel-1000-t-a
@@ -1020,3 +1029,9 @@ datasets:
           The model uses 1.086 kg/kg, just below the range because the sold mass includes
           residual monosodium phosphate and sodium pyrophosphate and assumed losses
           are limited to 0.18 kg/h of stack dust.
+  - process: quartz-sand-1
+    dataset: industrial-silica-sand-beneficiation
+    conditions: {technology: "Wet attrition, classification and gas drying to 1 wt% moisture"}
+    kpis:
+      sand-power: {expression: feed:POWER / product:SAND, per: product:SAND}
+      sand-gas: {expression: feed:NG / product:SAND, per: product:SAND}

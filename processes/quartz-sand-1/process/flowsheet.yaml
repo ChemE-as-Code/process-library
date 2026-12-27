@@ -1,0 +1,766 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Industrial silica sand beneficiation
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Continuous wet beneficiation and drying
+  capacity: 10 t/h sand
+  default: true
+  provenance: assumed
+  source: ASSUMED concept scale
+tolerance:
+  abs: 0.001
+  rel: 0.0001
+feeds:
+- id: PIT
+  title: Quarried sand
+  category: raw_material
+  ports:
+  - id: raw
+    direction: out
+- id: WATER
+  title: Wash make-up
+  category: raw_material
+  ports:
+  - id: make
+    direction: out
+- id: NG
+  title: Natural gas
+  category: raw_material
+  ports:
+  - id: gas
+    direction: out
+- id: ATM
+  title: Combustion air
+  category: raw_material
+  ports:
+  - id: air
+    direction: out
+- id: POWER
+  title: Plant drives
+  category: utility
+  ports:
+  - id: handling
+    direction: out
+    kind: energy
+  - id: scrub
+    direction: out
+    kind: energy
+  - id: pumps
+    direction: out
+    kind: energy
+  - id: fan
+    direction: out
+    kind: energy
+  - id: screen
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: SAND
+  title: Metallurgical sand
+  category: product
+  ports:
+  - id: sale
+    direction: in
+- id: OV
+  title: Oversize
+  category: solid_waste
+  ports:
+  - id: over
+    direction: in
+- id: SL
+  title: Wet tailings
+  category: solid_waste
+  ports:
+  - id: tail
+    direction: in
+- id: FN
+  title: Collected fines
+  category: solid_waste
+  ports:
+  - id: fines
+    direction: in
+- id: STACK
+  title: Filtered exhaust
+  category: off_gas
+  ports:
+  - id: vent
+    direction: in
+blocks:
+- id: B1
+  title: Reception and scalping
+  class: SeparatingMechanically
+  ports:
+  - id: raw
+    direction: in
+  - id: over
+    direction: out
+  - id: pass
+    direction: out
+  - id: handling
+    direction: in
+    kind: energy
+- id: B2
+  title: Washing and attrition
+  class: Mixing
+  ports:
+  - id: pass
+    direction: in
+  - id: make
+    direction: in
+  - id: return
+    direction: in
+  - id: pulp
+    direction: out
+  - id: scrub
+    direction: in
+    kind: energy
+- id: B3
+  title: Desliming, sizing and dewatering
+  class: SeparatingMechanically
+  ports:
+  - id: return
+    direction: out
+  - id: pulp
+    direction: in
+  - id: tail
+    direction: out
+  - id: cake
+    direction: out
+  - id: pumps
+    direction: in
+    kind: energy
+- id: B4
+  title: Gas burner
+  class: ReactingChemicals
+  ports:
+  - id: gas
+    direction: in
+  - id: air
+    direction: in
+  - id: hot
+    direction: out
+- id: B5
+  title: Rotary drying and bag filter
+  class: Drying
+  ports:
+  - id: cake
+    direction: in
+  - id: hot
+    direction: in
+  - id: vent
+    direction: out
+  - id: dry
+    direction: out
+  - id: fan
+    direction: in
+    kind: energy
+- id: B6
+  title: Dry screening and dust recovery
+  class: SeparatingMechanically
+  ports:
+  - id: dry
+    direction: in
+  - id: fines
+    direction: out
+  - id: sale
+    direction: out
+  - id: screen
+    direction: in
+    kind: energy
+steps:
+- id: Z101
+  title: Reception and scalping
+  ports:
+  - id: raw
+    direction: in
+    delegates: raw
+  - id: over
+    direction: out
+    delegates: over
+  - id: pass
+    direction: out
+    delegates: pass
+  - id: handling
+    direction: in
+    kind: energy
+    delegates: handling
+  block: B1
+  class: SeparatingMechanically
+- id: Z201
+  title: Washing and attrition
+  ports:
+  - id: pass
+    direction: in
+    delegates: pass
+  - id: make
+    direction: in
+    delegates: make
+  - id: return
+    direction: in
+    delegates: return
+  - id: pulp
+    direction: out
+    delegates: pulp
+  - id: scrub
+    direction: in
+    kind: energy
+    delegates: scrub
+  block: B2
+  class: Mixing
+- id: Z301
+  title: Desliming, sizing and dewatering
+  ports:
+  - id: return
+    direction: out
+    delegates: return
+  - id: pulp
+    direction: in
+    delegates: pulp
+  - id: tail
+    direction: out
+    delegates: tail
+  - id: cake
+    direction: out
+    delegates: cake
+  - id: pumps
+    direction: in
+    kind: energy
+    delegates: pumps
+  block: B3
+  class: SeparatingMechanically
+- id: Z401
+  title: Gas burner
+  ports:
+  - id: gas
+    direction: in
+    delegates: gas
+  - id: air
+    direction: in
+    delegates: air
+  - id: hot
+    direction: out
+    delegates: hot
+  block: B4
+  class: ReactingChemicals
+  reactions:
+  - FIRE
+- id: Z501
+  title: Rotary drying and bag filter
+  ports:
+  - id: cake
+    direction: in
+    delegates: cake
+  - id: hot
+    direction: in
+    delegates: hot
+  - id: vent
+    direction: out
+    delegates: vent
+  - id: dry
+    direction: out
+    delegates: dry
+  - id: fan
+    direction: in
+    kind: energy
+    delegates: fan
+  block: B5
+  class: Drying
+- id: Z601
+  title: Dry screening and dust recovery
+  ports:
+  - id: dry
+    direction: in
+    delegates: dry
+  - id: fines
+    direction: out
+    delegates: fines
+  - id: sale
+    direction: out
+    delegates: sale
+  - id: screen
+    direction: in
+    kind: energy
+    delegates: screen
+  block: B6
+  class: SeparatingMechanically
+streams:
+- id: RAW
+  title: Raw
+  from: PIT.raw
+  to: Z101.raw
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 11700.05353
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.9188037902934278
+          Al2O3: 0.02991439304978975
+          H2O: 0.05128181665678243
+        basis: mass_fraction
+- id: OVER
+  title: Over
+  from: Z101.over
+  to: OV.over
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 525
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.8952380952380953
+          Al2O3: 0.05714285714285714
+          H2O: 0.047619047619047616
+        basis: mass_fraction
+- id: PASS
+  title: Pass
+  from: Z101.pass
+  to: Z201.pass
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 11175.05353
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.9199108981807267
+          Al2O3: 0.028635209589013937
+          H2O: 0.05145389223025942
+        basis: mass_fraction
+- id: MAKE
+  title: Make
+  from: WATER.make
+  to: Z201.make
+  template: mat1
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 1163.2978723404256
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+- id: RETURN
+  title: Return
+  from: Z301.return
+  to: Z201.return
+  template: mat1
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 24261.702127659573
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+- id: PULP
+  title: Pulp
+  from: Z201.pulp
+  to: Z301.pulp
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 36600.05353
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.2808753687087845
+          Al2O3: 0.00874315661144335
+          H2O: 0.7103814746797722
+        basis: mass_fraction
+- id: TAIL
+  title: Tail
+  from: Z301.tail
+  to: SL.tail
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 1700
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.19411764705882353
+          Al2O3: 0.1588235294117647
+          H2O: 0.6470588235294118
+        basis: mass_fraction
+- id: CAKE
+  title: Cake
+  from: Z301.cake
+  to: Z501.cake
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 10638.351402340424
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.935300325557116
+          Al2O3: 0.0046999763505650004
+          H2O: 0.059999698092319156
+        basis: mass_fraction
+- id: GAS
+  title: Gas
+  from: NG.gas
+  to: Z401.gas
+  template: mat2
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 43.71185158839524
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          CH4: 1.0
+        basis: mass_fraction
+- id: AIR
+  title: Air
+  from: ATM.air
+  to: Z401.air
+  template: mat3
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 901.9027487283986
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          O2: 0.23199999999999998
+          N2: 0.768
+        basis: mass_fraction
+- id: HOT
+  title: Hot
+  from: Z401.hot
+  to: Z501.hot
+  template: mat4
+  state:
+    design:
+      temperature:
+        value: 2073.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 945.6146003167938
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          CO2: 0.1268063350855723
+          O2: 0.0368792666051775
+          N2: 0.7324985367097326
+          H2O: 0.1038158615995176
+        basis: mass_fraction
+- id: VENT
+  title: Vent
+  from: Z501.vent
+  to: STACK.vent
+  template: mat5
+  state:
+    design:
+      temperature:
+        value: 393.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 1483.9660026572194
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          CO2: 0.08080368529660906
+          O2: 0.023500250604384522
+          N2: 0.4667635982112237
+          H2O: 0.4288963936328225
+          SiO2: 3.60722549601191e-05
+        basis: mass_fraction
+- id: DRY
+  title: Dry
+  from: Z501.dry
+  to: Z601.dry
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 353.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 10100
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.9851485148514851
+          Al2O3: 0.0049504950495049506
+          H2O: 0.009900990099009901
+        basis: mass_fraction
+- id: FINES
+  title: Fines
+  from: Z601.fines
+  to: FN.fines
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 353.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 100
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 1.0
+          Al2O3: 0.0
+          H2O: 0.0
+        basis: mass_fraction
+- id: SALE
+  title: Sale
+  from: Z601.sale
+  to: SAND.sale
+  template: mat0
+  state:
+    design:
+      temperature:
+        value: 353.15
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED atmospheric plant, DESIGN.md
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 10000
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        values:
+          SiO2: 0.985
+          Al2O3: 0.005
+          H2O: 0.01
+        basis: mass_fraction
+- id: HANDLING
+  title: Handling
+  from: POWER.handling
+  to: Z101.handling
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 12
+- id: SCRUB
+  title: Scrub
+  from: POWER.scrub
+  to: Z201.scrub
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 40
+- id: PUMPS
+  title: Pumps
+  from: POWER.pumps
+  to: Z301.pumps
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 32
+- id: FAN
+  title: Fan
+  from: POWER.fan
+  to: Z501.fan
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 20
+- id: SCREEN
+  title: Screen
+  from: POWER.screen
+  to: Z601.screen
+  kind: energy
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED splits and heat balance, DESIGN.md'
+        value: 6
