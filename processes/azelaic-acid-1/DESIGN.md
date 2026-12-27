@@ -137,7 +137,7 @@ as a named option for the low-monoacid grade; whether S3's fractionation reaches
 | Capacity | 5 kt/a azelaic acid flakes, 8000 h/a: 0.625 t/h | **ASSUMED**. No open production figure was read; S12 gives only a market value (94 MUSD in 2017). A single plant much larger than this could exceed the whole merchant market, so the figure is a normalisation basis, not a market claim (O-01) |
 | Operation | Continuous: countercurrent absorber, a cascade of stirred reactors, continuous vacuum stills | S1 (its preferred mode is continuous), S4 |
 | Geography | Generic site | ASSUMED |
-| Oleic acid | Commercial (technical) oleic acid, iodine value about 90, titre about 5.5 °C, liquid, ambient | S1's example feed. IV 90 is essentially all the unsaturation of pure oleic acid (89.9*), so the cut is mostly monounsaturated; its saturated C12-C18 acids pass through to the insoluble cut. Limits for polyunsaturates, water and colour **unknown** (O-02) |
+| Oleic acid | Commercial (technical) oleic acid, iodine value about 90, titre about 5.5 °C, liquid, ambient | S1's example feed. IV 90 equals that of pure oleic acid (89.9*), but it is a total: polyunsaturates can offset saturated acids, so it does not give the oleic acid content, which is **unknown** (O-02); the feed's saturated C12-C18 acids pass through to the insoluble cut. Limits for polyunsaturates, water and colour **unknown** (O-02) |
 | Oxygen | >= 99 %, recommended 99.5 %, dry; make-up 0.54 t* per t AZ | S1 (it states why nitrogen above 0.5 % discolours the product and why air enlarges the plant) |
 | Diluent | Pelargonic acid from the plant, 0.5 kg per kg of oleic acid | S1's example; alternatives named there (acetic acid, ethyl acetate) are rejected because they would need their own recovery |
 | Ozonisation | Countercurrent absorber, cooled over its whole length, below 45 °C; ozone 1.75 wt% in the circulating oxygen; ozone fed to near-complete absorption, raising the feed weight by about 17 % | S1; S4 and S6 give the same temperature ceiling, S6 the 10-50 °C window |
@@ -286,9 +286,12 @@ or per tonne, so no conversion is needed.
   extraction water 8000 lb, 15.385 t.
 - **Yield of the example**: azelaic 520/666.4 = **78.0 %** of theory on the oleic acid charged;
   pelargonic 400/560.2 = **71.4 %**. Its ozone charge, 169.75 lb per 1000 lb of oleic acid, is
-  the stoichiometric 169.9 kg/t to within 0.1 %: the example adds **no measurable ozone excess**,
-  which also means the 22 % of the oleic acid that does not end as azelaic acid is lost in the
-  cleavage and the separation, not in the ozonisation.
+  the stoichiometric 169.9 kg/t to within 0.1 %: the example adds **no measurable ozone excess**
+  over pure oleic acid. Both yields count the whole commercial feed as pure oleic acid. **The origin
+  of the 22 % shortfall in azelaic acid is open** (O-03): it cannot be divided between the feed
+  (saturated acids, polyunsaturates, other double-bond positions), incomplete conversion in any
+  step, side reactions and separation losses without the feed composition and the conversions. No
+  feed composition and no oleic acid conversion was read in S1.
 - **Iodine value of pure oleic acid**: 2 x 126.904/282.468 x 100 = 89.9 g I2 per 100 g, against
   the IV 90 of S1's feed.
 - **At 5 kt/a azelaic acid and 8000 h/a** (0.625 t/h): oleic acid 9.6 kt/a; ozone 1.63 kt/a;
@@ -297,10 +300,12 @@ or per tonne, so no conversion is needed.
 - **Ozone electricity**: 0.326 t O3 per t AZ x 8.0 kWh/kg = 2.6 MWh per t AZ (13.1 GWh/a);
   x 16.5 kWh/kg = 5.4 MWh per t AZ (27.0 GWh/a). Both from S15's vendor data; see section 6 for
   why the transfer is ASSUMED.
-- **Heat of ozonisation**: S6 gives about 2000 kcal per kg of ozone, i.e.
-  418.4 kJ/mol of double bonds / 0.047997 kg = 8.72 MJ per kg of ozone, the two figures agreeing.
-  Per kg of **undiluted** oleic acid that is 0.170 x 8.72 = 1.48 MJ/kg; with a liquid heat capacity
-  of 2.0 kJ/(kg K) (**ASSUMED**, no measured value read) the adiabatic rise would be about 740 K.
+- **Heat of ozonisation**: S6 gives about 2000 kcal per kg of ozone, i.e. 2000 x 4.184 / 1000 =
+  **8.37 MJ per kg of ozone**. S6 also gives about 100 kcal per mol of double bonds, which is
+  418.4 kJ/mol / 0.047997 kg/mol = 8.72 MJ/kg, 4 % higher: the two are rounded figures, and the one
+  per kg of ozone is used here. Per kg of **undiluted** oleic acid that is 0.1699 x 8.37 =
+  1.42 MJ/kg; with a liquid heat capacity of 2.0 kJ/(kg K) (**ASSUMED**, no measured value read),
+  per kg of oleic acid charged, the adiabatic rise would be about 710 K.
   This is the reason for S1's cooled, countercurrent, pelargonic-diluted absorber and for the
   45 °C ceiling, and it is the number a reactor design must start from.
 - **Alternative oxidants, eight electrons per molecule cleaved** (four oxygen atoms added):
@@ -322,7 +327,7 @@ or per tonne, so no conversion is needed.
 | Hazard | Evidence | Consequence for the design |
 |---|---|---|
 | **Ozonide and peroxide decomposition** (the governing hazard) | S6: ozonised products tend to decompose explosively, which is why it keeps the liquid hold-up of each reactor low; S7: the products are unstable and can decompose explosively, and hot spots are the risk; S14: an **ethyl oleate** ozonide decomposes exothermically at 150-155 °C with 243 kJ/mol | Low hold-up, no accumulation of neat ozonide, dilution with pelargonic acid, distributed cooling, a temperature trip below the scission temperature (about 60 °C, S1), and calorimetry on **this** ozonide: S14's value is a neighbouring ester, not the acid |
-| **Reaction heat of the ozonisation** | S6 (2000 kcal/kg ozone); the 740 K adiabatic rise of section 8 | The absorber must be cooled over its whole length, as S1 does, and the heat removal, not the kinetics, sizes it |
+| **Reaction heat of the ozonisation** | S6 (2000 kcal/kg = 8.37 MJ/kg ozone); the adiabatic rise of about 710 K of section 8 | The absorber must be cooled over its whole length, as S1 does, and the heat removal, not the kinetics, sizes it |
 | **Ozone itself** | S1 destroys none: it watches for ozone breakthrough with the potassium iodide test; S9 names strict safety control as a cost of the route | Ozone destruction on every vent, continuous ozone monitoring, no ozone to the atmosphere, generator interlocks |
 | **Oxygen-rich organic system** | S7: air or CO2 is used instead of pure oxygen to reduce the risk of ignition or explosion, at the price of nitrogen oxides; S1 argues the opposite way for product colour and plant size | The selected pure-oxygen loop is the higher-hazard choice and needs an explosion assessment of the absorber, the reactor cascade and the recycle gas (O-09) |
 | **Organic mist in the recycle gas** | S1: the mist films the generator tubes and is removed electrostatically | The precipitator is a process requirement, not a polishing step; an electrostatic device in an oxygen-rich organic-laden gas needs its own ignition assessment |
@@ -361,10 +366,12 @@ found.
 1. **O-01** Accept or change the capacity, the geography and the route (D-001), knowing that no
    open production volume was read.
 2. **O-02** A supplier and a specification for the commercial oleic acid (#978, #810), including
-   the polyunsaturate content, which S2 says widens the diacid distribution.
-3. **O-03** The stoichiometry and the fate of the 22 % of the oleic acid that does not become
-   azelaic acid: the gaseous decomposition products, the waste acids and the pitch are named in
-   S1 but never identified or quantified by component.
+   its oleic acid, saturated acid and polyunsaturate contents; S2 says polyunsaturates widen the
+   diacid distribution.
+3. **O-03** The origin of the 22 % shortfall against the theoretical azelaic acid yield. It needs
+   the feed composition (O-02) and the conversion of each step. The gaseous decomposition products,
+   the waste acids and the pitch are named in S1 but never identified by component. The ratio of the
+   two scission splits (R2) is open too.
 4. **O-04** Product limits (monoacid content, colour and its stability, water, ash) from a buyer,
    and whether S3's fractionation reaches S2's <= 0.1 wt% monoacids or whether the octane
    extraction is needed.
