@@ -1,0 +1,56 @@
+# Process Atlas manifest of hard-coal-preparation-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# Manifest-only design brief (issue #1569): no flowsheet, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: hard-coal-preparation-1
+title: Washed steam coal from raw hard coal by dense-medium separation and fines flotation (design brief)
+summary: >-
+  Design brief for a hard coal washery, 272 t/h of raw coal: dense-medium separation of the coarse
+  and small coal, flotation of the fines, mechanical dewatering and a closed water circuit give
+  steam coal and refuse. No flowsheet or inventory exists yet.
+families: [fuels]
+keywords: [coal preparation, coal washing, washery, hard coal, steam coal, dense-medium separation, magnetite, froth flotation, refuse, tailings, washability, design brief]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fuels]
+  region: generic
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only: no flowsheet, simulation, inventory or dataset. DESIGN.md holds the source
+    review, the route comparison, the selected boundary and a hand balance of solids, ash and water.
+    Capacity, moistures and the split of the refuse are ASSUMED or from a generic flowchart; the
+    open items are listed there. The brief awaits review by a person.
+chemistry:
+  inputs:
+    - {chemical: hard-coal, role: feedstock, note: "Raw (run-of-mine) coal, 27.8 wt% ash dry, 1.43 t dry per t of dry washed coal. The registry has no entry for raw coal (DESIGN.md, section 8)"}
+  outputs:
+    - chemical: hard-coal
+      role: main-product
+      note: "product:hard-coal-preparation-1: washed steam coal, 10.8 wt% ash dry, 8.5 wt% moisture (ASSUMED). No inventory_key, because no dataset exists yet. The refuse, 0.43 t dry per t, has no registry entry."
+  utilities:
+    - {chemical: electricity, role: utility, note: "Amount open: 3 to 4 kWh per t of raw coal in one model study (DESIGN.md, section 6)"}
+    - {chemical: water, role: utility, note: "Make-up of the closed circuit, 0.07 t per t of dry washed coal by the hand balance, before evaporation and seepage"}
+basis:
+  capacity: "272 t/h of dry raw coal, 191 t/h of dry washed coal (300 short tons per hour of raw coal, the default plant of USGS PP 1625-F, chapter G; taken as dry, ASSUMED)"
+  operating_hours_per_year: 6667
+  location: generic site at the mine, not chosen
+lca: {source: none}
+references:
+  - {title: "Bhagwat, S.B. (2009) Estimation of Coal-Cleaning Costs: A Spreadsheet-Based Interactive Software for Use in the Estimation of Economically Recoverable Coal, USGS Professional Paper 1625-F, chapter G: Figure 1, Tables 2 to 5 and Default Operating Parameters", url: "https://pubs.usgs.gov/pp/1625f/downloads/ChapterG.pdf"}
+  - {title: "Hadley, S.R., Mishra, R.M., Placha, M. (1999) Development, Testing, and Demonstration of an Optimal Fine Coal Cleaning Circuit, final report, DOE contract DE-AC22-94PC94154", url: "https://www.osti.gov/servlets/purl/774961"}
+  - {title: "US DOE and National Mining Association (2002) Energy and Environmental Profile of the U.S. Mining Industry, chapter 2 Coal: sections 2.3 to 2.6 and Table 2-7", url: "https://www.energy.gov/sites/default/files/2013/11/f4/coal.pdf"}
+  - {title: "NETL (2013) Life Cycle Inventory Data, Unit Process: Coal Cleaning, version 02", url: "https://edx.netl.doe.gov/resource/561dd89c-dae7-48af-b31b-ffdfb9e5065f/download"}
+  - {title: "US EPA (1995) AP-42, Compilation of Air Pollutant Emission Factors, Volume I, section 11.10 Coal Cleaning", url: "https://www.epa.gov/sites/default/files/2020-10/documents/c11s10.pdf"}
+  - {title: "TERI for NITI Aayog (2020) Economic and Environmental Impact of Coal Washing in India: sections 3.1 and 5.1", url: "https://www.niti.gov.in/sites/default/files/2021-08/CoalWasheryReport.pdf"}
+  - {title: "Pillay, P., Mgweba, B., Venkatesan, L. (2025) Optimization of magnetite recovery circuits in a navigation coal-washing plant challenged with scaling due to gypsum formation, MATEC Web of Conferences 416, 07001 (CC BY 4.0)", doi: 10.1051/matecconf/202541607001}
+  - {title: "European Commission JRC (2018) Best Available Techniques Reference Document for the Management of Waste from Extractive Industries, EUR 28963 EN: sections on spontaneous combustion, gas emissions and thickened tailings, and Annex 4", doi: 10.2760/35297}
+  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, chapter 4 Fugitive Emissions: section 4.1, Equation 4.1.4", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_4_Ch4_Fugitive_Emissions.pdf"}
+  - {title: "Coal, Ullmann's Encyclopedia of Industrial Chemistry (pointer of issue #1569; not read for this brief, no number used)", doi: 10.1002/14356007.a07_153.pub4}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/hard-coal-preparation-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
