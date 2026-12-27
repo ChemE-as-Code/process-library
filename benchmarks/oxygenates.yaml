@@ -1540,6 +1540,14 @@ kpis:
     title: Steam heat per kg of anthraquinone (acylation of benzene and ring closure)
     unit: kWh/kg
     no_open_reference: "No open source with a plant's steam use per kg of anthraquinone found (searched 2026-12-24: CN 106008187 B, CN 101125808 A, US 1,656,575 A, US 1,895,788 A, US 2,842,562 A and US 4,379,092 A, which give temperatures, charges and yields but no energy per kg). The dataset's value is scripts/balance.py's duties on ASSUMED water amounts and dryer efficiency (anthraquinone-1 DESIGN.md D-008)."
+  cpo-acid:
+    title: Adipic acid per t of distilled cyclopentanone
+    unit: kg/t
+    no_open_reference: No independent industrial melt consumption found in the laboratory preparation or fluid-bed patent reviewed for issue 1491 (2026-12-24).
+  cpo-power:
+    title: Electricity per t of distilled cyclopentanone
+    unit: kWh/t
+    no_open_reference: No comparable electrically heated melt train in the references reviewed for issue 1491 (2026-12-24).
   acetylacetone-specific-acetone:
     title: Acetone per kg of acetylacetone (isopropenyl acetate route)
     unit: kg/kg
@@ -2124,6 +2132,13 @@ datasets:
       anthraquinone-specific-phthalic-anhydride: {expression: feed:PAN / (product:AQ * const:aq-in-product), per: product:AQ, reference: aq-patent-overall-yields}
       anthraquinone-aluminium-chloride-ratio: {expression: feed:ALCL / feed:PAN, reference: aq-patent-aluminium-chloride}
       anthraquinone-specific-steam: {expression: feed:MPS / product:AQ, per: product:AQ}
+
+  - process: cyclopentanone-1
+    dataset: cyclopentanone-by-melt-ketonisation-of-adipic-acid
+    conditions: {technology: "Melt ketonisation and electric heat", basis: "ASSUMED 90% yield and decanter split, DESIGN.md D-01 to D-03"}
+    kpis:
+      cpo-acid: {expression: feed:ACID / product:PROD, per: product:PROD}
+      cpo-power: {expression: feed:POWER / product:PROD, per: product:PROD}
   - process: acetylacetone-1
     dataset: acetylacetone-from-acetic-acid-and-acetone-over-isopropenyl-acetate-5-kt-a-concept
     conditions: {technology: "acetic acid cracked to ketene, isopropenyl acetate from ketene and acetone, rearrangement at 803 K without promoter, liquid quench, vacuum distillation; continuous, 5 kt/a", basis: "concept balance on patent yields in series, ASSUMED column splits and refluxes (acetylacetone-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
