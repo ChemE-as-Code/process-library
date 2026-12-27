@@ -12,7 +12,8 @@
 | --- | --- |
 | [quartz-sand-1](https://github.com/ChemE-as-Code/process-library/blob/main/processes/quartz-sand-1/DESIGN.md) (#1529) | Industrial sand only. It excludes high-purity quartz, so it **must not** be linked as nutrient. The nutrient supply is an open gap. |
 | [Sapphire and ruby](1578-sapphire-ruby.md) (#1578) | Melt growth, different product and equipment. |
-| Fused silica (#1363), #1235 | Named in the issue. Their live scope was not available here; check it before opening children. |
+| Fused silica (#1363) | Open on 2026-12-27. A glassy product from quartz or synthetic silica: no overlap in product, but it may share the high-purity feed. |
+| Semiconductor wafers and devices (#1235) | Open on 2026-12-27. Different materials and downstream steps: no overlap with as-grown quartz. |
 | [chlor-alkali-1](https://github.com/ChemE-as-Code/process-library/blob/main/processes/chlor-alkali-1/DESIGN.md), [soda-ash-1](https://github.com/ChemE-as-Code/process-library/blob/main/processes/soda-ash-1/DESIGN.md) | Possible mineraliser suppliers. Grade fit not checked. |
 
 - **In:** granular quartz nutrient (natural lascas or rejected cultured quartz), prepared seed plates, mineraliser, lithium additive if used, purified water, electricity.
@@ -61,20 +62,26 @@ Use **1 kg of accepted deposited quartz** as the functional basis and show seed 
 
 These use published values with stated assumptions. They are not plant data.
 
+| Density used | Value | Reference condition | Basis |
+| --- | ---: | --- | --- |
+| Quartz | 2,649 kg/m³ | Temperature and pressure not stated by the source; ASSUMED to apply at loading, about 20 °C and 101.325 kPa | Producer value [S3] |
+| Pure water | 998.2 kg/m³ | 20 °C, 101.325 kPa; loading at this condition is ASSUMED | Calculated with IAPWS-95 [S12] |
+| Vessel steel | 7,850 kg/m³ | About 20 °C | ASSUMED, typical low-alloy steel |
+
 **Heat input, carbonate case.** S5 describes a 79 L autoclave (8 in bore, 8 ft inside height) with 180–200 seeds, 4 kW heat input, an average of 2 lb/day of quartz transport and 40–45 days per run *including clean-out and restart*.
 
 - 4 kW × 24 h ÷ 0.907 kg = **about 106 kWh per kg of quartz transported**, ASSUMING both are averages over the same period.
 - ASSUMING transport on every day of the cycle gives 36–41 kg per run. This is an upper bound, since the cycle includes downtime. At 190 seeds it is about 0.2 kg per crystal, similar to the 0.24 kg estimated for older Y-bar crystals [S4].
-- Heating the steel once needs about 80 kWh: roughly 1.5 t from the stated 14 in outside diameter and an outside height near 106.5 in (the scan is unclear), ASSUMED 0.55 kJ/(kg K) and a 340 K rise, closure ignored. The run uses 3,800–4,300 kWh, so **steady heat loss dominates**.
+- Heating the steel once needs about 80 kWh: roughly 1.5 t at the steel density above, from the stated 14 in outside diameter and an outside height near 106.5 in (the scan is unclear), ASSUMED 0.55 kJ/(kg K) and a 340 K rise, closure ignored. The run uses 3,800–4,300 kWh, so **steady heat loss dominates**.
 
 The figure excludes rejects, water purification, seed preparation and auxiliaries. A larger vessel has less surface per unit volume, so do not scale it linearly. No modern metered value was found.
 
-**Silica left in the liquor, hydroxide case.** S6 charges 31.78 kg of nutrient in a chamber of about 6 in × 132 in. At 2,650 kg/m³ and 82% fill of the free volume, neglecting seeds and racks, this is about 40 L of 1 M solution containing 1.6 kg NaOH.
+**Silica left in the liquor, hydroxide case.** S6 charges 31.78 kg of nutrient in a chamber of about 6 in × 132 in. At the quartz density above and 82% fill of the free volume, neglecting seeds and racks, this is about 40 L of 1 M solution containing 1.6 kg NaOH.
 
 - An analysed spent growth liquor contained 4.8 wt% Na as NaOH and 6.9 wt% SiO₂ [S11], or 1.44 kg SiO₂ per kg NaOH equivalent.
 - ASSUMING the same ratio here gives about 2.3 kg of silica in the liquor, **about 7% of the nutrient charged**. The two sources describe different plants, and the S11 liquor may have started as silicate, so this only shows that the term cannot be neglected.
 
-**Pressure check.** Pure water at constant vessel volume was calculated with the IAPWS-95 equation of state, taking fill × 998 kg/m³ as the density:
+**Pressure check.** Pure water at constant vessel volume was calculated with the IAPWS-95 equation of state [S12]. The density at temperature is ASSUMED to be fill × 998.2 kg/m³, the water density at loading, with no vessel expansion:
 
 | Case | Reported (MPa) | Pure water, growth to dissolution temperature (MPa) |
 | --- | ---: | ---: |
@@ -134,6 +141,7 @@ All were accessed on 2026-12-27. Facts are restated and calculations are our own
 | S9 | [US 3,805,044](https://patents.google.com/patent/US3805044A/en), Western Electric, filed 1971 | Excerpts | Patent; facts only |
 | S10 | [US 3,976,535](https://patents.google.com/patent/US3976535A/en), 1976 | Excerpts | Patent; facts only |
 | S11 | [WO 2025/142826](https://patents.google.com/patent/WO2025142826A1/en), 2025 | Background and liquor analysis, machine translation | Patent; facts only |
+| S12 | IAPWS, [R6-95(2018)](https://iapws.org/technical-guidance/release/IAPWS-95), formulation for ordinary water | Release page only; values calculated with the open-source `iapws` Python package | Facts only |
 
 The scanned text of S6 gives 0.1 M NaOH for its second run, below the 0.2 M minimum sodium in its own claim. Check the original page image before using that composition.
 
@@ -147,4 +155,4 @@ Accept or change these provisional choices:
 2. The first case is the S5 carbonate batch, at its published scale. Hydroxide follows once solubility and yield data exist.
 3. The basis is 1 kg of accepted deposited quartz, seed mass shown separately.
 
-Next deliverable: a **single-batch inventory** with matched weights for nutrient, seeds, bars, rejects and liquor, plus metered electricity. A balanced flowsheet should wait for solubility data. Annual capacity, site, power mix and product grade are open. Calculation maturity is not assessed. Maintainer review, checks against live issues and Project updates remain pending. No move to 3D.
+Next deliverable: a **single-batch inventory** with matched weights for nutrient, seeds, bars, rejects and liquor, plus metered electricity. A balanced flowsheet should wait for solubility data. Annual capacity, site, power mix and product grade are open. Calculation maturity is not assessed. Maintainer review and Project updates remain pending. No move to 3D.
