@@ -7,7 +7,7 @@ the ideal-gas reaction heat, and prints the olefin cuts the DWSIM run of the flo
 reproduce. Run: python3 scripts/lao_balance.py   (stdlib only)
 
 The flowsheet cites its fresh ethylene flow S1 from here (balance-output contract of the library,
-ADR 0027); every other stream value and duty is the DWSIM run, not this script.
+ADR 0027); every other stream value and duty except Q4 (D-018) is the DWSIM run, not this script.
 """
 
 MW = {2: 28.054, 4: 56.108, 6: 84.162, 8: 112.216, 10: 140.270, 12: 168.324, 14: 196.378,
