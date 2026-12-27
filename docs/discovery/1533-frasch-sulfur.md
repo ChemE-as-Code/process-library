@@ -38,7 +38,7 @@ Together that is 334 kt, or 0.4 % of the 83.9 Mt of sulfur produced worldwide in
 
 ### Overlap check against #1249
 
-#1249 is an open candidate for SO2 supply. It leaves its product open: liquefied merchant SO2 or an
+Issue #1249 is an open candidate for SO2 supply. It leaves its product open: liquefied merchant SO2 or an
 integrated gas stream. Its discovery notes list the routes compared here.
 
 | Route or step in #1249 | Relation to this brief | Owner |
@@ -55,7 +55,7 @@ counting:
 
 - Water heating, melting, bleed-water treatment and mine H2S belong here. Sulfur filtration before
   a burner, combustion, heat recovery and gas cleaning belong to #1249.
-- #1249 should accept sulfur from any source. By `S + O2 -> SO2`, 1 t of SO2 needs at least 0.50 t of
+- Issue #1249 should accept sulfur from any source. By `S + O2 -> SO2`, 1 t of SO2 needs at least 0.50 t of
   sulfur. At the reference case that would carry 1.6 GJ of mine fuel (0.50 × 3.21).
 - Mined sulfur is a sensitivity case for #1249, not its default: `sulfur-recovery-1` already
   supplies sulfur in the library, and mined sulfur is a small share of supply.
