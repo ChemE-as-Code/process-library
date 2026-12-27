@@ -1,10 +1,10 @@
 # Lithium metal from molten lithium chloride (#1643)
 
 **Use dry LiCl to cast lithium ingot as the reference boundary.** Start with a
-diaphragm-free circulating LiCl–KCl cell. The public example [1] pairs voltage
-and current efficiency for lithium alone and describes how to separate the
-metal and return the salt. That makes the calculation reproducible, although
-the example runs at only 45 A.
+diaphragm-free circulating LiCl–KCl cell. The patent [1] describes
+lithium production at 45 A, 5 kA and 12 kA. Use the 12 kA case for electricity
+because it is the largest lithium-only case with both voltage and current
+efficiency. Use the 5 kA balance to estimate salt depletion per pass.
 
 This is an unreviewed discovery brief for [#1643](https://github.com/ChemE-as-Code/process-library/issues/1643).
 No process ID, plant design or calculation maturity has been approved.
@@ -29,18 +29,22 @@ to the choice. There is no matched industrial comparison here.
 | Item per 1 t contained Li at the gate | Reference choice | Evidence or status |
 | --- | --- | --- |
 | Feed | Dry solid anhydrous LiCl and dry KCl make-up | ASSUMED pure for calculation. Water and Na limits open |
-| Molten bath | 58.5 mol % LiCl and 41.5 mol % KCl | Eutectic [2], ASSUMED nominal operating composition |
-| Cell temperature | 450 °C | ASSUMED within the 400–500 °C range in [1] |
-| Cell voltage | 6.0 V DC | ASSUMED from the binary salt example [1] |
-| Lithium current efficiency | 85 % | ASSUMED lower end of 85–90 % in [1] |
+| Molten bath at inlet | About 69 mol % LiCl, balance KCl | ASSUMED from the LiCl-rich feed in [1], above the 58.5 mol % LiCl eutectic [2] |
+| Cell temperature | 450 °C | 12 kA case [1] |
+| Cell voltage | 7 V DC | 12 kA case [1] |
+| Lithium current efficiency | 90 % | 12 kA case [1] |
 | Utilities | Electricity and dry argon | ASSUMED blanket over separation, transfer and casting |
 | Sold metal | Solid standard-grade ingot, 1 t Li equivalent | ASSUMED full recovery. Assay and residual Na guarantee open |
 | Other outputs | Gaseous chlorine co-product and spent electrolyte purge | ASSUMED gate before chlorine compression. Purity and purge rate open |
 | Capacity and operating hours | Annual tonnes and hours per year unknown | ASSUMED steady state, no annualisation |
 | Geography | Generic site, no grid mix assigned | ASSUMED pending site and chlorine customer |
 
+The 12 kA feed contains about 10 mole percentage points more LiCl than the
+eutectic. The patent gives a possible drop from about 69 mol % LiCl at the
+inlet to 56 mol % at the outlet [1]. The outlet depends on circulation.
+
 Replenish consumed LiCl and monitor bath composition. KCl replaces carryover
-and purge losses. The eutectic ratio describes circulating inventory and
+and purge losses. The bath composition describes circulating inventory and
 cannot determine the make-up rate. Rod, granule and foil are alternative sold
 forms. Include shaping, scrap recovery and packaging in each respective
 variant. Confirm sodium transfer and customer limits before claiming battery
@@ -75,10 +79,12 @@ Using conventional atomic weights [4] gives molar masses in g/mol of
 With the CODATA Faraday constant [5], the charge and energy follow directly.
 
 1. Lithium amount = 1,000,000 / 6.94 = 144,092.22 mol.
-2. Applied charge = 144,092.22 × 1 × 96,485.33212 / 0.85 ≈ 1.63562 × 10¹⁰ C.
-3. DC work = charge × 6.0 V / (3.6 × 10⁶ J/kWh) ≈ 27,260 kWh/t,
-   or **27.26 kWh/kg Li**. At 90 % efficiency the same calculation gives
-   27.26 × 0.85 / 0.90 = 25.75 kWh/kg.
+2. Applied charge = 144,092.22 × 1 × 96,485.33212 / 0.90 ≈ 1.54475 × 10¹⁰ C.
+3. DC work = charge × 7 V / (3.6 × 10⁶ J/kWh) ≈ 30,037 kWh/t,
+   or **30.04 kWh DC/kg Li**.
+
+For comparison, the 45 A case [1] at 6 V and 85–90 % efficiency gives
+25.75–27.26 kWh DC/kg Li, below the 12 kA result.
 
 Obtain metered AC consumption and output over the same campaign to test
 scale-up. Rectifier losses, melt heating, cooling, gas treatment, drying and
@@ -98,9 +104,16 @@ Review blanket failure, air ingress, hot salt containment, chlorine capture
 and emergency scrubbing, including the resulting waste liquor. Qualify
 electrode and lining life against corrosion and wear.
 
+**Circulation at 5 kA.** The worked balance [1] uses 1 m³/h of circulating
+salt and 0.2 m² of separator area. LiCl falls from 62.5 to 62.3 mol %.
+Of the 18,518 mol/h of LiCl entering the cell, 167 mol/h reacts, or about
+0.9 % per pass. Outputs are 167 mol/h Li and 83.5 mol/h Cl₂. The implied
+current efficiency is 167 × 96,485.33212 / (5,000 × 3,600) ≈ 89.5 % [1, 5].
+Confirm circulation, separator sizing and per-pass depletion at plant scale.
+
 **Next deliverable after review** is a block flow diagram showing the salt
 return, purge, gas outlets and optional dryer. Before balancing a PFD, obtain
-cell pressure, residence time, per-pass depletion, recombination and other
+cell pressure, residence time, recombination and other
 side-current data, metal entrainment and overall recovery. Check molten-salt
 activity and liquidus data for LiCl–KCl and measured Li solubility and phase
 splits before selecting a property model. Capacity, product grade, feed gate
@@ -113,8 +126,11 @@ source material are assumed. Patent disclosures are examples, with no assessment
 of patent rights or commercial performance.
 
 1. [US4617098A, Continuous electrolysis of lithium chloride into lithium metal](https://patents.google.com/patent/US4617098A/en).
-   Public patent. Read circulation, separator and electrode descriptions and
-   the 45 A LiCl–KCl example. Excluded the Li–Ca alloy case.
+   Public patent. The lithium-only LiCl–KCl cases cover 45 A, a 5 kA
+   inlet and outlet mole balance with no stated voltage, and 12 kA across
+   four 3 kA units. At 450 °C and 7 V, the last case reports 90 % current
+   efficiency and 2.8 kg Li/h. Also used for bath composition, electrodes,
+   circulation and separation. Excluded the Li–Ca alloy case.
 2. [OSTI 12358, hydrodynamic simulation, PDF p. 5](https://www.osti.gov/servlets/purl/12358-sLVUaI/webviewable/#page=5).
    Public report excerpt read for the binary salt composition only.
    Reuse licence unverified.
