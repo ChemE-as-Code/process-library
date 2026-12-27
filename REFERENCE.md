@@ -318,6 +318,7 @@ See [coverage](docs/coverage.md) for planned tiers and implemented routes.
 | [`wwtp-a2o`](processes/wwtp-a2o/) | A2/O wastewater waterline with direct QSDsan simulation (ASM2d, software example) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, QSDsan simulation, no LCI dataset) |
 | [`wwtp-adm1`](processes/wwtp-adm1/) | ADM1 anaerobic digestion of municipal wastewater sludge | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet) |
 | [`wwtp-mle`](processes/wwtp-mle/) | MLE pre-denitrification wastewater waterline | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet) |
+| [`xylidines-1`](processes/xylidines-1/) | 2,4-Xylidine by m-xylene nitration, isomer separation and hydrogenation | concept (unreviewed) | design brief only, no flowsheet or inventory |
 
 Three separate axes, named as in core's [glossary](https://github.com/ChemE-as-Code/core/blob/main/docs/concepts/glossary.md):
 
