@@ -384,6 +384,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `trioxane` | 1,3,5-Trioxane | oxygenates | n/a, to be sourced | low | - | - | 2 | trioxane-1 (T2) |
 | - | `uan-solution` | Urea-ammonium nitrate (UAN) solution | fertilizers | n/a, to be sourced | medium | integrated-partial-recycle, blending | - | 2 | - |
 | - | `vinylidene-chloride` | Vinylidene chloride (1,1-dichloroethylene) | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-chlorination-caustic, vcm-chlorination-caustic, gas-phase | - | 2 | - |
+| - | `viscose-staple` | Regenerated cellulose fibres (viscose staple reference) | polymers | n/a, to be sourced | n/a; sulfur emissions, zinc in wastewater | viscose, modal, lyocell, cupro | - | 2 | - |
 | - | `water-softening` | Softened make-up water | utilities | n/a, to be sourced | n/a | - | - | 2 | water-softening-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
