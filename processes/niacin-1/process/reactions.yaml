@@ -1,0 +1,128 @@
+# Reactions of niacin-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+# Every conversion is a fraction of the key component's INLET flow, all at once (core's conversion
+# reactor): the reactor slates are not kinetics. R101 follows US 5,719,045 Example 2b for the
+# nitrile and US 8,357,334 B2 Table 1 for the by-products and for the oxygen ratio, which is not
+# Example 2b's own (1:1.9:1.5 there): that combination is ASSUMED (DESIGN.md D-004); the hydrolysis steps
+# follow US 5,719,045 Example 3b and US 4,959,478 Examples 1 and 2 (D-006, D-007). No
+# heat_of_reaction is typed: where core has formation data it takes the heat from the components.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # --- R101, multitubular gas-phase ammoxidation (D-004)
+  - id: AMMOX
+    title: Ammoxidation of 3-picoline to 3-cyanopyridine
+    equation: C6H7N + NH3 + 3/2 O2 -> C6H4N2 + 3 H2O
+    stoichiometry: {MP: -1.0, NH3: -1.0, O2: -1.5, CP: 1.0, H2O: 3.0}
+    phase: vapor
+    catalyst: VTIZRMO
+    conversion:
+      key: MP
+      value: 0.904
+      provenance: given
+      source: "D-004: US 5,719,045 Example 2b, the 600 h run of the 51-tube pilot reactor: 1860 kg of 3-picoline gave 1880 kg of 3-cyanopyridine, 90.4 mol% at full conversion"
+    sources: ["US 5,719,045 A, Example 2b"]
+  - id: MP_HCN
+    title: Ring destruction of 3-picoline to hydrogen cyanide
+    equation: C6H7N + 5 NH3 + 4 O2 -> 6 HCN + 8 H2O
+    stoichiometry: {MP: -1.0, NH3: -5.0, O2: -4.0, HCN: 6.0, H2O: 8.0}
+    phase: vapor
+    catalyst: VTIZRMO
+    conversion:
+      key: MP
+      value: 0.0138
+      provenance: assumed
+      source: "D-004: set so that the hydrogen cyanide formed per kg of nitrile matches the recycle-corrected reading of US 8,357,334 B2 Table 1 (0.024 kg HCN per kg 3-cyanopyridine); the patent reports no selectivity to HCN, so the split of the lost 3-picoline is ASSUMED"
+  - id: MP_COMB
+    title: Total combustion of 3-picoline
+    equation: C6H7N + 31/4 O2 -> 6 CO2 + 7/2 H2O + 1/2 N2
+    stoichiometry: {MP: -1.0, O2: -7.75, CO2: 6.0, H2O: 3.5, N2: 0.5}
+    phase: vapor
+    catalyst: VTIZRMO
+    conversion:
+      key: MP
+      value: 0.0622
+      provenance: assumed
+      source: "D-004: the rest of the 98 % conversion derived from US 8,357,334 B2 Table 1 (19 kg/h of unconverted methylpyridine against 958 kg/h fed) taken as burnt to CO2; gives 0.17 kg CO2 per kg of nitrile against the 0.18 kg of that table, ASSUMED split"
+  # --- R401, enzymatic hydration of the nitrile to nicotinamide (D-006)
+  - id: HYDRAT
+    title: Nitrile hydratase hydration of 3-cyanopyridine to nicotinamide
+    equation: C6H4N2 + H2O -> C6H6N2O
+    stoichiometry: {CP: -1.0, H2O: -1.0, NAM: 1.0}
+    phase: liquid
+    catalyst: NHASE
+    conversion:
+      key: CP
+      value: 0.99
+      provenance: given
+      source: "D-006: US 5,719,045 Example 3b, the production cascade on immobilised Rhodococcus rhodochrous J1: conversion above 99.0 %; the lower bound is used. The amide is not hydrolysed on to the acid (Nagasawa et al. 1988: no nicotinic acid formed)"
+    sources: ["US 5,719,045 A, Example 3b", "Appl. Environ. Microbiol. 54(7):1766 (1988)"]
+  # --- R501, alkaline hydrolysis of the nitrile to sodium nicotinate (D-007)
+  - id: SAPON
+    title: Alkaline hydrolysis of 3-cyanopyridine to sodium nicotinate and ammonia
+    equation: C6H4N2 + NaOH + H2O -> C6H4NNaO2 + NH3
+    stoichiometry: {CP: -1.0, NAOH: -1.0, H2O: -1.0, NANIC: 1.0, NH3: 1.0}
+    phase: liquid
+    conversion:
+      key: CP
+      value: 1.0
+      provenance: assumed
+      source: "D-007: US 4,959,478 hydrolyses an equimolar caustic/nitrile solution at 180 C and 2.0 MPa in 10 min and strips the ammonia off before acidification, so the hydrolysis is taken as complete; the patent's 93.6 to 97.2 % are isolated yields after crystallisation, carried by X601 instead"
+    sources: ["US 4,959,478 A, Examples 1 to 3"]
+  # --- R601, acidification of the nicotinate (D-007)
+  - id: ACIDIF
+    title: Acidification of sodium nicotinate with sulfuric acid
+    equation: 2 C6H4NNaO2 + H2SO4 -> 2 C6H5NO2 + Na2SO4
+    stoichiometry: {NANIC: -2.0, H2SO4: -1.0, NIA: 2.0, NA2SO4: 1.0}
+    phase: liquid
+    conversion:
+      key: NANIC
+      value: 1.0
+      provenance: assumed
+      source: "D-007: US 4,959,478 Example 2 adds 20 wt% sulfuric acid slowly at 110 C to pH 3.9 to 4.0, below the first pKa of the pyridinium nitrogen, so the salt is taken as fully converted; the mother liquor keeps the dissolved acid (X601)"
+    sources: ["US 4,959,478 A, Example 2"]
+  - id: NEUTR
+    title: Neutralisation of the caustic excess
+    equation: 2 NaOH + H2SO4 -> Na2SO4 + 2 H2O
+    stoichiometry: {NAOH: -2.0, H2SO4: -1.0, NA2SO4: 1.0, H2O: 2.0}
+    phase: liquid
+    conversion:
+      key: NAOH
+      value: 1.0
+      provenance: assumed
+      source: "D-007: the 0.2 mol% of caustic soda that the hydrolysis does not consume (SP-NAOH) is neutralised by the acid before the nicotinate is, ASSUMED; it adds 0.001 mol of sulfuric acid per mole of nitrile"
+  # --- H301, thermal oxidiser of the purge gas (D-008); every conversion ASSUMED
+  - id: TO_HCN
+    title: Hydrogen cyanide burnt to nitrogen
+    equation: 4 HCN + 5 O2 -> 4 CO2 + 2 H2O + 2 N2
+    stoichiometry: {HCN: -4.0, O2: -5.0, CO2: 4.0, H2O: 2.0, N2: 2.0}
+    conversion: {key: HCN, value: 0.891, provenance: assumed, source: "D-008: 99 % destruction with a tenth of the fuel nitrogen to NO, ASSUMED"}
+  - id: TO_HCN_NO
+    title: Hydrogen cyanide burnt to nitrogen monoxide
+    equation: 4 HCN + 7 O2 -> 4 CO2 + 2 H2O + 4 NO
+    stoichiometry: {HCN: -4.0, O2: -7.0, CO2: 4.0, H2O: 2.0, "NO": 4.0}
+    conversion: {key: HCN, value: 0.099, provenance: assumed, source: "D-008, as TO_HCN"}
+  - id: TO_NH3
+    title: Ammonia burnt to nitrogen
+    equation: 2 NH3 + 3/2 O2 -> N2 + 3 H2O
+    stoichiometry: {NH3: -2.0, O2: -1.5, N2: 1.0, H2O: 3.0}
+    conversion: {key: NH3, value: 0.891, provenance: assumed, source: "D-008, as TO_HCN"}
+  - id: TO_NH3_NO
+    title: Ammonia burnt to nitrogen monoxide
+    equation: 4 NH3 + 5 O2 -> 4 NO + 6 H2O
+    stoichiometry: {NH3: -4.0, O2: -5.0, "NO": 4.0, H2O: 6.0}
+    conversion: {key: NH3, value: 0.099, provenance: assumed, source: "D-008, as TO_HCN"}
+  - id: TO_MP
+    title: 3-Picoline slip burnt
+    equation: C6H7N + 31/4 O2 -> 6 CO2 + 7/2 H2O + 1/2 N2
+    stoichiometry: {MP: -1.0, O2: -7.75, CO2: 6.0, H2O: 3.5, N2: 0.5}
+    conversion: {key: MP, value: 0.99, provenance: assumed, source: "D-008: 99 % destruction ASSUMED; its nitrogen taken wholly to N2, which understates the NO slightly"}
+  - id: TO_CP
+    title: 3-Cyanopyridine slip burnt
+    equation: C6H4N2 + 7 O2 -> 6 CO2 + 2 H2O + N2
+    stoichiometry: {CP: -1.0, O2: -7.0, CO2: 6.0, H2O: 2.0, N2: 1.0}
+    conversion: {key: CP, value: 0.99, provenance: assumed, source: "D-008, as TO_MP"}
+  - id: TO_CH4
+    title: Support fuel burnt
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    conversion: {key: CH4, value: 0.999, provenance: assumed, source: "D-008: support fuel burnt out, ASSUMED"}
