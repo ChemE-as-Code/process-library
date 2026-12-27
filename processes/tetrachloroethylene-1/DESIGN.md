@@ -18,15 +18,36 @@ which this change adds.
 | [mdi-1](../mdi-1/DESIGN.md), [tdi-1](../tdi-1/DESIGN.md) | Export 12.0 and 11.0 t/h of hydrogen chloride gas. [chlorine-from-hcl-1](../chlorine-from-hcl-1/DESIGN.md) already takes all of tdi-1's |
 | [butane-isomerisation-1](../butane-isomerisation-1/DESIGN.md), [catalytic-reforming-1](../catalytic-reforming-1/DESIGN.md) | Consume PCE as chloriding agent: 6.73 and 0.35 kg/h, together 0.14 % of the 5000 kg/h proposed here. They do not set the capacity |
 
-Neighbouring issues. This run could not read GitHub, so the issue texts were **not checked**:
+Neighbouring issues:
 
-- **#1543** (vinylidene chloride): its brief, on an unmerged branch, chlorinates EDC to
-  1,1,2-trichloroethane and removes hydrogen chloride with caustic soda. The two share the EDC feed
-  and chlorinated C2 heavy ends. PCE and TCE stay here, vinylidene chloride stays there.
-- **#1545**: no text about it exists in the repository, so its overlap is **unknown**. A person must
-  compare it with the boundary in section 5 before accepting this brief.
+- **#1543** (vinylidene chloride): compared with its brief on an unmerged branch, not with the issue
+  text. It chlorinates EDC to 1,1,2-trichloroethane and removes hydrogen chloride with caustic soda. The
+  two share the EDC feed and chlorinated C2 heavy ends. PCE and TCE stay here, vinylidene chloride there.
+- **#1545** (methyl chloroform, 1,1,1-trichloroethane, as a fluorocarbon feedstock): compared below, from
+  the public issue page (read 2026-12-27; no comments, its boundary still to be agreed).
 - #907, #905, #912, #915, #1128, #1343, #883, #603 and #174 are named by #1544. #905 is the issue of
   ethylene-dichloride-1 and #603 that of vcm-1; the others were not compared.
+
+### Comparison with #1545
+
+| Point | #1545, methyl chloroform | This brief | Overlap |
+|---|---|---|---|
+| Product | 1,1,1-trichloroethane | PCE, with TCE | None |
+| Routes | Vinyl chloride and HCl to 1,1-dichloroethane, then photochlorination or thermal chlorination; vinylidene chloride and HCl; ethane and chlorine | EDC, HCl and air (D-001); alternatives B to E | No shared route. Ethane can start both (S2 here), with different chemistry and products |
+| Feeds | Vinyl chloride and HCl of an EDC cracker, chlorine | EDC, HCl from mdi-1, air | HCl. vcm-1 returns all its cracker HCl to its own oxychlorination, so #1545 must settle its supply. This unit leaves 9.6 of mdi-1's 12.0 t/h |
+| By-products | 1,1,2-trichloroethane and tetrachloroethanes, which #1545 names as feeds for vinylidene chloride and TCE units | Recycles its own chlorinated ethanes | **The one real link**: #1545's by-products could feed this reactor |
+| Equipment | Hydrochlorination and photochlorination reactors, stabilised distillation | Fluidised oxychlorination bed, acid recovery, distillation | Only the patterns for distillation, vents and residues |
+
+**Consequence.** #1545 stays a separate candidate, and 1,1,1-trichloroethane is outside this boundary. Its
+by-products may cross this boundary as an optional feed that replaces EDC. They already carry more
+chlorine, so they need less HCl than the 2 mol per mol of EDC:
+
+- C2H3Cl3 + HCl + O2 → C2Cl4 + 2 H2O
+- C2H2Cl4 + 0.5 O2 → C2Cl4 + H2O
+
+The basis in section 5 leaves this feed out: #1545 gives no rate or composition, and the S1 runs used here
+fed EDC. If both units are developed for one site, the later brief defines the transfer stream, so that
+the by-product is counted once.
 
 ## 2. Sources
 
@@ -258,7 +279,7 @@ bed scale-up, attrition and catalyst volatility are not modelled.
 **Open for a person**
 
 1. Accept or reject D-001 to D-004, the capacity and the product grades.
-2. Compare the boundary with #1545, #907 and the other issues of section 1.
+2. Confirm the split with #1543 and #1545 proposed in section 1; compare #907 and the others named there.
 3. Decide whether a sink for vcm-1's residues matters more than TCE co-production; if so, choose route B.
 4. Say whether mdi-1's gas can be fed, or whether chlorine is used.
 5. Read the Ullmann sections and the LVOC BREF for plant figures that may be cited.
