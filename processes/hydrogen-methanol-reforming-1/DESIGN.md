@@ -54,12 +54,27 @@ Fresh water and direct CO₂ similarly give 18.015 and 44.009 divided by
 (2.1 × 2.016), respectively 4.2552 and 10.3952 kg/kg. Stream values marked
 given are inputs from this hand balance. The fast library test checks them.
 
+The [Aspen Plus abstract](http://www.sylzyhg.com/EN/abstract/abstract4026.shtml) reports
+5.96 kg/kg at 240 °C, 1.5 MPa, water/methanol 1.8 mol/mol and 90% PSA
+yield. At that recovery our ideal balance gives 5.89 kg/kg. The
+[Caloric paper](https://www.caloric.com/wp-content/uploads/2016/09/Caloric-Downloads-OptionenWasserstoffVersorgung.pdf)
+(p. 1) gives about 0.65 kg/m³ for on-site reforming at typically 250–300 °C
+and up to 25 bar. It specifies STP without numerical limits. Taking 0 °C
+and 1 atm gives 0.65 × 22.414 / 2.016 ≈ 7.23 kg/kg. Its general PSA
+efficiency of about 80% (p. 2) appears under high-temperature reforming.
+The methanol case has no explicit recovery.
+
+We choose 70% to screen operation on tail gas alone. At 80% and 90%
+recovery the remaining hydrogen supplies only 144 and 72 kJ/mol methanol
+respectively, below D-003's 175 even before transfer losses. At 70% it
+supplies 216, at the cost of higher methanol use per kg delivered.
+
 ## D-003 — Heat and inventory
 
 ASSUMED screening allowances in kJ/mol methanol are 120 for E-101
 (two and a half moles of liquid at roughly 40 each for evaporation plus
-20 sensible) and 55 for endothermic R-101 (round gas-phase reaction allowance
-including a temperature margin). Multiplying by feed kmol/h and dividing by
+20 sensible) and 55 for endothermic R-101 (rough gas-phase estimate
+without a temperature margin). Multiplying by feed kmol/h and dividing by
 3.6 gives Q1 and Q2 in kW. ASSUMED hydrogen lower heating value rounded to
 240 kJ/mol for a fuel screen gives 216 available and 175 required, about
 81% transfer required. No furnace efficiency or energy closure is demonstrated.
@@ -79,8 +94,9 @@ slip is not measurement. The generated climate result is incomplete.
 
 PSA gives a distinct fuel stream. A Pd–Ag membrane needs a permeation pressure
 gradient and a CO₂ wash alone does not ensure CO removal. Both, dry decomposition
-and town-gas methanation are outside scope. Neither material KPI has a matched
-plant benchmark. Next obtain vendor conversion, catalyst life, space velocity,
+and town-gas methanation are outside scope. The simulation and vendor estimate give context for
+methanol use. Neither validates this scale or the fuel balance. Net makeup
+water after recycle still lacks a comparable open benchmark. Next obtain vendor conversion, catalyst life, space velocity,
 PSA breakthrough and recovery data, then close a heat-integrated PFD. Test
 NRTL for methanol/water condensate against measured VLE and an equation of
 state for pressurised gas. No separate organic phase assumed. Kinetic and
