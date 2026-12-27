@@ -41,7 +41,6 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 
 Carbon balance of the dataset (kg C per 1 h of operation): in 1873.01 (biogenic 0), out 1873.01 (biogenic 0), residual -1.26933e-05; biogenic share of the pool 0.0%.
 Carbon content unknown (not balanced): consumable:resin, consumable:nickel-bed.
-Counted as fossil (no biogenic fraction declared): feed:ACF.
 
 ## Climate change (kg CO2-eq, GWP100), baseline
 

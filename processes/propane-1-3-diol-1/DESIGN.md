@@ -28,8 +28,14 @@ Read [CA2056681C](https://patents.google.com/patent/CA2056681C/en),
 examples 10–12, public patent text. Example 11 supplies the H-form TP 208
 acid resin bed, 16.9 wt% aqueous acrolein, 50 °C, 0.53/h LHSV and about
 80% HPA selectivity. Its accessible text did not establish conversion at
-this point. Use 40% per pass (ASSUMED 25–50% to limit dimer formation,
-a sensitivity interval for partial conversion). At fixed selectivity the
+this point. The patent description gives acrolein conversion of 30–90%
+or more, preferably 40–90% and in particular 50–80%. Claim 8 specifies
+30–90%.
+
+The maintainer chose 40% conversion per pass (ASSUMED), below 50–80%,
+to limit dimer formation by keeping per-pass conversion low and recycling
+unreacted acrolein. The ASSUMED sensitivity band of 25–50% starts at 25%,
+below the patent's 30% lower bound. At fixed selectivity the
 unreacted/converted ratio spans 3 to 1 and is 1.5 here. The other 20% of
 converted acrolein closes as half as many moles of the Diels–Alder dimer
 3,4-dihydro-2H-pyran-2-carboxaldehyde. This is a C6H8O2 surrogate for

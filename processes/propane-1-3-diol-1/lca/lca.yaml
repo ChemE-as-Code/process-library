@@ -27,20 +27,17 @@ flows:
 operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED}
 carbon_accounting:
   content:
-    feed:SUG: {biogenic_fraction: 1.0, source: 'D-002: glucose from starch, all of its carbon from the plant'}
-  source: 'D-003: the carbon of the product, the glycerol, the cell mass and the fermenter CO2 all comes from the
-    glucose; no fossil carbon enters the process streams. The fossil carbon of the steam and the power is in their
-    background datasets, which are not linked here (gaps)'
+    feed:ACF: {biogenic_fraction: 0, source: 'ASSUMED fossil propylene for the oxidation route in acrolein-1/DESIGN.md'}
+  source: 'DESIGN.md D-001 and D-002: acrolein from acrolein-1 supplies all process carbon.'
 dataset:
   version: 0.1.0
   classification: {isic: '2011'}
   modelling: {principle: attributional}
-  geography: {description: 'Generic site beside a corn wet mill or sugar refinery, not chosen (GLO); one design
-      case'}
+  geography: {description: 'Generic site for acrolein hydration and hydrogenation (GLO), one design case'}
   system_model: cutoff
   technology_level: current
   review: {type: none}
-  data_generator: 'ChemE-as-Code, issue #2064; written by the maintainer''s assistant, unreviewed'
+  data_generator: 'ChemE-as-Code, issue #1424; written by the maintainer''s assistant, unreviewed'
 consumables:
   - {id: resin, title: Acid ion exchange resin, unit: kg, per_year: 40000, missing: No qualified resin dataset, source: "ASSUMED D-004"}
   - {id: nickel-bed, title: Supported nickel catalyst, unit: kg, per_year: 10000, missing: Support and nickel loading unknown, source: "ASSUMED D-004"}
