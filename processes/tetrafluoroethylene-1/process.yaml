@@ -1,0 +1,60 @@
+schema: cheme-as-code/process/v1
+id: tetrafluoroethylene-1
+title: Tetrafluoroethylene by steam-diluted pyrolysis of chlorodifluoromethane (design brief)
+summary: >-
+  Design brief for tetrafluoroethylene (TFE): purchased chlorodifluoromethane (HCFC-22) cracked in
+  superheated steam, quench, hydrochloric acid recovery, caustic wash, drying, distillation and HCFC-22
+  recycle. Hexafluoropropene is a minor by-product; its on-purpose route is deferred. No flowsheet and no inventory.
+# the taxonomy has no organofluorine family: this is the family of the feed and of its HCl elimination
+families: [chlorinated-organics]
+keywords: [tetrafluoroethylene, TFE, hexafluoropropene, hexafluoropropylene, HFP, chlorodifluoromethane, HCFC-22, R-22, pyrolysis, steam dilution, hydrochloric acid, octafluorocyclobutane, HFC-23, fluoromonomer, design brief]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [chemicals]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: chlorodifluoromethane, role: feedstock, note: "HCFC-22, purchased, 1.85 kg/kg in the planning estimate (ASSUMED selectivity, DESIGN.md section 5); no library process makes it yet (#1128)"}
+    - {chemical: steam, role: reactant, note: "Superheated diluent and heat carrier, 4.1 kg/kg in the planning estimate; almost all of it condenses in the quench"}
+    - {chemical: sodium-hydroxide, role: reactant, note: "Caustic wash after the acid absorption; amount open"}
+  outputs:
+    - {chemical: tetrafluoroethylene, role: main-product, inventory_key: "product:TFE", note: "Liquefied, refrigerated, inhibited, more than 99 %. Proposed key; no dataset exists yet."}
+    - {chemical: hexafluoropropene, role: co-product, note: "About 0.02 kg/kg in the planning estimate, in an impure cut with HCFC-22; outlet open (DESIGN.md D-002)"}
+    - {chemical: hydrogen-chloride, role: co-product, note: "0.77 kg/kg as aqueous acid with traces of hydrogen fluoride; grade and outlet open"}
+basis:
+  capacity: "10 kt/a TFE (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "US 6 924 402 B2 (2005) Simultaneous preparation of tetrafluoroethylene and hexafluoropropylene", url: "https://patents.google.com/patent/US6924402B2/en", note: "description, Examples 1 and 2 and claims read; steam-diluted pyrolysis, basis of the reactor conditions"}
+  - {title: "US 4 849 554 A (Imperial Chemical Industries, 1989) Production of tetrafluoroethylene and hexafluoropropylene", url: "https://patents.google.com/patent/US4849554A/en", note: "description and Table 1 read; prior practice, short-residence isothermal reactor"}
+  - {title: "US 2 551 573 A (Downing, Benning and McHarness, Du Pont, 1951) Pyrolysis of chloro-fluoro alkanes", url: "https://patents.google.com/patent/US2551573A/en", note: "machine-read text; description and examples read; undiluted pyrolysis"}
+  - {title: "US 5 672 784 A (1997) Synthesis of tetrafluoroethylene with octafluorocyclobutane in the feed", url: "https://patents.google.com/patent/US5672784A/en", note: "read in part: description and Examples 1 to 3; undiluted pyrolysis, octafluorocyclobutane formation"}
+  - {title: "US 3 221 070 A (Okamura, Kometani and Tatemoto, 1965) Isolation of tetrafluoroethylene and hexafluoropropene from the pyrolyzates of chlorodifluoromethane", url: "https://patents.google.com/patent/US3221070A/en", note: "machine-read text; description read; separation train"}
+  - {title: "CN 104016304 B (2015) Concentrated hydrochloric acid from the by-product hydrogen chloride of tetrafluoroethylene", url: "https://patents.google.com/patent/CN104016304B/en", note: "machine translation; description and Embodiment 1 read; acid recovery"}
+  - {title: "US 3 446 858 A (Daikin, 1969) Process for the manufacture of hexafluoropropene", url: "https://patents.google.com/patent/US3446858A/en", note: "description read in part; hexafluoropropene from tetrafluoroethylene in steam"}
+  - {title: "US 6 403 848 B1 (2002) Hexafluoropropylene from the pyrolysis of trifluoromethane and tetrafluoroethylene", url: "https://patents.google.com/patent/US6403848B1/en", note: "description read in part"}
+  - {title: "US 3 009 966 A (Hauptschein and Fainberg, Pennsalt, 1961) Production of fluorinated compounds", url: "https://patents.google.com/patent/US3009966A/en", note: "description read in part; trifluoromethane pyrolysis"}
+  - {title: "US 5 334 783 A (1994) Process for the preparation of hexafluoropropene", url: "https://patents.google.com/patent/US5334783A/en", note: "description read in part; review of hexafluoropropene routes and the by-products of HCFC-22 pyrolysis"}
+  - {title: "US 5 345 013 A (Du Pont, 1994) Safe handling of tetrafluoroethylene", url: "https://patents.google.com/patent/US5345013A/en", note: "description read in part; decomposition hazard"}
+  - {title: "US 2 407 405 A (Du Pont, 1946) Stabilization of tetrafluoroethylene", url: "https://patents.google.com/patent/US2407405A/en", note: "description read in part; oxygen limit"}
+  - {title: "US 2 737 533 A (Du Pont, 1956) Inhibition of tetrafluoroethylene polymerization", url: "https://patents.google.com/patent/US2737533A/en", note: "description read in part; inhibitor classes"}
+  - {title: "Mühle et al. (2021) Global emissions of perfluorocyclobutane (PFC-318, c-C4F8) resulting from the use of HCFC-22 feedstock to produce PTFE and related fluorochemicals, ACP Discussions preprint acp-2021-857", doi: 10.5194/acp-2021-857, url: "https://acp.copernicus.org/preprints/acp-2021-857/acp-2021-857.pdf", note: "open access (CC BY 4.0); introduction, Table 1 and results read in the preprint, not in the final paper"}
+  - {title: "UNEP TEAP (September 2026) Volume 3, Response to decision XXXVII/2: Emissions of HFC-23", url: "https://ozone.unep.org/system/files/documents/TEAP-reponse-to-decision-XXXVII-2.pdf", note: "read in part: executive summary, section 2.3.2 and annex 1"}
+  - {title: "GHG Protocol (August 2024) IPCC Global Warming Potential Values, version 2.0", url: "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf", note: "AR6 100-year values of HCFC-22, HFC-23 and PFC-318 read"}
+  - {title: "NIST Chemistry WebBook, gas-phase enthalpies of formation", url: "https://webbook.nist.gov/chemistry/", note: "tetrafluoroethylene, chlorodifluoromethane, trifluoromethane, hexafluoropropene, HCl and HF read"}
+  - {title: "ILO/WHO International Chemical Safety Card 1779, Tetrafluoroethylene (2019)", url: "https://inchem.org/documents/icsc/icsc/eics1779.htm", note: "read in full"}
+  - {title: "ILO/WHO International Chemical Safety Card 1216, Perfluoroisobutylene (2004)", url: "https://inchem.org/documents/icsc/icsc/eics1216.htm", note: "read in full"}
+  - {title: "ILO/WHO International Chemical Safety Card 0049, Chlorodifluoromethane (2002)", url: "https://inchem.org/documents/icsc/icsc/eics0049.htm", note: "read in full"}
+  - {title: "Fluorine Compounds, Organic, Ullmann's Encyclopedia of Industrial Chemistry, pub3", doi: 10.1002/14356007.a11_349.pub3, note: "discovery pointer from issue 1594, not read here; no value taken from it"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/tetrafluoroethylene-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
