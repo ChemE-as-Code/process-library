@@ -1,0 +1,81 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Foreground inventory of normal paraffin recovery for LAB supply screening, issue 1484
+functional_unit:
+  product: PAR
+  amount: 1
+  unit: kg
+  source: DESIGN.md D-001
+boundary: cradle-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Liquid molecular sieve extraction with solvent recycle
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+allocation:
+  method: mass
+  coproducts:
+  - PAR
+  - RAF
+  source: D-003 physical hydrocarbon throughput
+  deviation: No prices for WBCSD test. Both products are refinery materials.
+  compare:
+  - energy
+  properties:
+    PAR:
+      energy: 44000
+      source: ASSUMED kJ/kg D-003
+    RAF:
+      energy: 42000
+      source: ASSUMED kJ/kg D-003
+flows:
+- key: feed:K
+  missing: Foreground only pending Atlas linking
+  source: scripts/paraffin_balance.py (DESIGN.md D-002)
+- key: feed:D
+  missing: Foreground only pending Atlas linking
+  source: scripts/paraffin_balance.py (DESIGN.md D-002)
+- key: feed:FUEL
+  missing: Foreground only pending Atlas linking
+  source: scripts/paraffin_balance.py (DESIGN.md D-002)
+- key: feed:POWER
+  missing: Foreground only pending Atlas linking
+  source: scripts/paraffin_balance.py (DESIGN.md D-002)
+- key: product:CW
+  missing: Foreground only pending Atlas linking
+  source: scripts/paraffin_balance.py (DESIGN.md D-002)
+emission_exclusions:
+- id: combustion
+  method: combustion
+  reason: Combustion counted in purchased heat
+  source: D-003
+- id: equipment-leaks
+  method: equipment-leaks
+  reason: No equipment counts for fugitive estimate
+  source: D-003
+- id: storage-tank
+  method: storage-tank
+  reason: Storage outside boundary
+  source: D-003
+- id: effluent
+  method: effluent
+  reason: No process water in dry separation
+  source: D-003
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: ASSUMED D-001
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2011'
+    cpc: '34110'
+  modelling:
+    principle: attributional
+  geography:
+    description: One concept design for a generic, not chosen site; no regional background
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: ChemE-as-Code issue 1484, unreviewed

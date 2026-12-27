@@ -3355,6 +3355,25 @@ entries:
       Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Issue #1463. No open world figure of the wastewater treated was read, so the band stays n/a.
+  - id: acetylacetone
+    title: Acetylacetone (2,4-pentanedione)
+    chemical: acetylacetone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: isopropenyl-acetate, title: Thermal rearrangement of isopropenyl acetate made from acetone and ketene}
+      - {id: claisen, title: Claisen condensation of acetone with ethyl acetate}
+      - {id: acetoacetate, title: Acetylation of an acetoacetate and decarboxylation}
+      - {id: metal-acetylacetonates, title: "Metal acetylacetonates from acetylacetone (downstream)"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: acetylacetone-1, tier: 2, note: "isopropenyl-acetate variant, 5 kt/a ASSUMED: acetic acid cracked to ketene inside the boundary, ketene added to acetone with sulfuric acid, isopropenyl acetate rearranged at 803 K in heated tubes, liquid quench, light-ends column and vacuum distillation to 99.86 wt% (calculated); patent yields in series, column splits ASSUMED; preliminary LCI linking acetic-acid-1 and acetone-1; metal acetylacetonates and the Claisen and acetoacetate routes not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1492. The OECD SIDS report of 2003 gives about 10 kt/a worldwide, an old
+      figure, so the band stays n/a; no open route shares were found.
   - id: activated-carbon
     title: Granular activated carbon
     chemical: activated-carbon
@@ -3507,6 +3526,19 @@ entries:
       docs/coverage.md. Issue #1515. An entry of its own beside polystyrene
       (rank 54), whose chemical it does not make. The POL BREF gives only the EU-15 capacity of
       GPPS and HIPS together (2000), so the band stays n/a.
+  - id: linear-paraffins
+    title: Linear paraffins from kerosene
+    chemical: n-paraffins-c10-c13
+    family: refining
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [linear-alkylbenzene]
+    open_sources: []
+    tier: 2
+    variants:
+      - {id: molecular-sieve, title: Liquid molecular sieve adsorption, market_mix: true}
+    covered_by: [{process: linear-paraffins-1, tier: 2, note: "Simulated moving bed with two solvent recovery columns, concept, unreviewed"}]
+    note: "Not ranked yet (ADR 0073). Issue #1484. No global tonnage established."
   - id: metallurgical-coke
     title: Metallurgical coke and coke oven gas (by-product coke ovens)
     chemical: metallurgical-coke
@@ -3534,6 +3566,27 @@ entries:
     note: >-
       Not yet ranked on the criteria. Issue #1437. No open world production figure was read, so
       the band stays n/a.
+  - id: n-n-dimethylaniline
+    title: N,N-Dimethylaniline
+    chemical: n-n-dimethylaniline
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [aniline, methanol]
+    open_sources: []
+    tier: 1
+    note: "Issue #1537, design brief only for pressure methylation of aniline with methanol. Tier 1 is provisional."
+  - id: nitric-acid-concentrated
+    title: Concentrated nitric acid
+    chemical: nitric-acid
+    family: nitric-acid
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: nitric-acid-concentrated-1, tier: 2, note: "Magnesium nitrate extractive rectification of 60 wt% acid with vacuum regeneration, concept, unreviewed"}]
+    note: "Provisional rank and ASSUMED relevance, no separate grade tonnage verified (#1500)."
   - id: phenylenediamines
     title: Phenylenediamines
     chemical: m-phenylenediamine
@@ -3694,6 +3747,23 @@ entries:
     tier: 2
     covered_by: [{process: trioxane-1, tier: 2, note: "Acid reactive still, benzene extraction and distillation with weak liquor and solvent recycle. Concept splits, DWSIM condensate cooling only."}]
     note: "Provisional rank for #1450. Volume unknown. Consumer polyoxymethylene (#808) has no coverage ID yet."
+  - id: uan-solution
+    title: Urea-ammonium nitrate (UAN) solution
+    chemical: urea-ammonium-nitrate-solution
+    family: fertilizers
+    volume: {band: "n/a"}
+    relevance: {ghg: medium, note: "carries the burdens of its ammonia and the N2O of its nitric acid"}
+    variants:
+      - {id: integrated-partial-recycle, title: "Partial-recycle urea unit with its off-gas ammonia neutralised by nitric acid"}
+      - {id: blending, title: "Blending of solid or dissolved urea and ammonium nitrate with water"}
+    feeds: []
+    open_sources: [bref-lvic-aaf]
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073): not judged on the criteria of docs/coverage.md. Issue #1538. Only
+      a design brief exists (processes/uan-solution-1, integrated-partial-recycle variant), without
+      a flowsheet or inventory, so no tier is covered. Relevance ASSUMED; no world production
+      volume from an open source read, so the band stays n/a.
   - id: water-softening
     title: Softened make-up water
     chemical: water
@@ -3704,4 +3774,7 @@ entries:
     open_sources: []
     tier: 2
     covered_by: [{process: water-softening-1, tier: 2, note: "Strong-acid sodium cycle with brine regeneration, concept, unreviewed"}]
-    note: "Provisional rank for #1453. Condensate polishing, lime and weak-acid routes remain open."
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1453. Condensate polishing, lime and weak-acid routes remain
+      open. No open world production figure applies, so the band stays n/a.
