@@ -10,21 +10,21 @@ calculation maturity unassessed. No design approval or automatic progression to 
 
 ## Coverage and gates
 
-[Coverage](../../coverage.yaml) has no silicon nitride powder entry. Against the
+[Coverage](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml) has no silicon nitride powder entry. Against the
 issue scopes supplied for parent trackers #306 and #174, stop at packed powder
 for silicon nitride or SiAlON manufacture. Leave additive blending, shaping,
 reaction bonding of silicon compacts, sintering (including gas pressure), hot
 pressing and HIP to #782. Boron nitride (#747) and aluminium nitride are
 separate products. Live tracker changes have not been checked. No children proposed.
 
-- [Silicon metal](../../processes/silicon-metal-1/DESIGN.md), S22, supplies
+- [Silicon metal](https://github.com/ChemE-as-Code/process-library/blob/main/processes/silicon-metal-1/DESIGN.md), S22, supplies
   crushed 99.27 wt% Si. Qualify an upgraded source and micronisation separately.
   Grinding alone cannot close the purity gap.
-- [Air separation](../../processes/asu-1/DESIGN.md), D-004, offers gaseous
+- [Air separation](https://github.com/ChemE-as-Code/process-library/blob/main/processes/asu-1/DESIGN.md), D-004, offers gaseous
   nitrogen with up to 10 ppm O₂. Check moisture, pressure and oxygen tolerance
   before connecting. Exclude air separation, hydrogen manufacture and silicon
   production from the gate balance.
-- [Silicon carbide](../../processes/silicon-carbide-1/) offers a furnace and
+- [Silicon carbide](https://github.com/ChemE-as-Code/process-library/tree/main/processes/silicon-carbide-1/) offers a furnace and
   solids-handling comparison for the carbon route. Its Acheson power and yield
   do not apply here.
 
@@ -60,7 +60,9 @@ to frame qualification, with no inference of continuous production capacity.
 
 1. Specify solid Si at 99.5 wt% purity and 5 µm mean size. Use a pusher furnace
    with 15 vol% H₂ in N₂ at 1380 °C for one hour as the example point.
-   Pressure, gas excess, bed loading and scale-dependent temperature profile
+   The patent description gives typical ranges of 1350–1450 °C and 1–5 h
+   and a preferred reaction pressure of about 10–100 mmAq.
+   Design pressure, gas excess, bed loading and scale-dependent temperature profile
    remain open. No catalyst proposed.
 2. Cool and crush the nitrided solid. The example reports 93 wt% alpha at
    this intermediate stage. Dry mill then wet mill in water. Track iron wear
@@ -76,6 +78,19 @@ to frame qualification, with no inference of continuous production capacity.
    fraction, individual metals, moisture, BET area, morphology and coarse tail
    before accepting a lot. Total nitride assay and customer sinterability
    criteria remain open. Impurity limits alone cannot establish assay.
+
+### Finishing batch in the EP0581080B1 Example
+
+The Example wet milled 40 kg of dry-milled powder for 10 h with 1 t of
+1/4-inch iron balls in 100 L of water. The acid addition took 1.5 h and
+used 40 kg of 55% HF and 50 kg of 73% HNO₃. After 4 h at 80 °C, filtration,
+washing and drying, the batch yielded 31 kg of dry powder.
+
+Apparent finishing mass recovery was 31/40 ≈ **78%**. Per tonne of dry
+product, the charges correspond to about **1.3 t of 55% HF** (40/31)
+and **1.6 t of 73% HNO₃** (50/31). These single-batch experimental values
+cover wet milling through drying only. They establish neither nitridation
+yield nor industrial acid consumption.
 
 ## Independent mass check
 
@@ -98,6 +113,12 @@ or yield follows from the mass check.
 
 ## Evidence needed before modelling
 
+- Reconcile the 9 kg finishing mass difference across impurity removal,
+  dissolved solids and powder losses. Measure nitride recovery by assay
+  across repeated batches before combining it with furnace yield.
+- Use the Example’s acid charges to start fluoride and nitrogen balances.
+  Measure spent liquor and wash water flows and compositions, sludge
+  inventories and NOx emissions before sizing effluent or gas treatment.
 - Start with separate solids and ideal hot gases for screening. Obtain solid
   heat capacities, formation enthalpies and bed kinetics versus particle size
   and gas composition. Use aqueous electrolyte speciation for the acid wash.
