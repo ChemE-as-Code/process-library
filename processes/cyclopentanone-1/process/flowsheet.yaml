@@ -1,0 +1,687 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Cyclopentanone by melt ketonisation of adipic acid
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 0.001
+  rel: 1.0e-06
+feeds:
+- id: ACID
+  title: Adipic acid crystals
+  category: raw_material
+  ports:
+  - id: pS1
+    direction: out
+- id: POWER
+  title: Electric heating and drives
+  category: utility
+  ports:
+  - id: pQ1
+    direction: out
+    kind: energy
+  - id: pQ2
+    direction: out
+    kind: energy
+  - id: pQ3
+    direction: out
+    kind: energy
+  - id: pQ4
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: VENT
+  title: Fossil carbon dioxide
+  category: emission
+  ports:
+  - id: pS5
+    direction: in
+- id: WW
+  title: Aqueous phase
+  category: wastewater
+  ports:
+  - id: pS7
+    direction: in
+- id: RES
+  title: Heavy residue
+  category: solid_waste
+  ports:
+  - id: pS4
+    direction: in
+- id: DR
+  title: Dryer condensate
+  category: wastewater
+  ports:
+  - id: pS9
+    direction: in
+- id: TOP
+  title: Wet heads
+  category: wastewater
+  ports:
+  - id: pS11
+    direction: in
+- id: PROD
+  title: Distilled cyclopentanone
+  category: product
+  ports:
+  - id: pS12
+    direction: in
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - id: pQ5
+    direction: in
+    kind: energy
+  - id: pQ6
+    direction: in
+    kind: energy
+  - id: pQ7
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: D-03}
+blocks:
+- id: BM101
+  title: Acid melting
+  ports:
+  - id: pS1
+    direction: in
+  - id: pS2
+    direction: out
+  - id: pQ1
+    direction: in
+    kind: energy
+  class: ExchangingThermalEnergy
+- id: BR101
+  title: Catalytic melt and vapour takeoff
+  ports:
+  - id: pS2
+    direction: in
+  - id: pS3
+    direction: out
+  - id: pS4
+    direction: out
+  - id: pQ2
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BE101
+  title: Condensation and venting
+  ports:
+  - id: pS3
+    direction: in
+  - id: pS5
+    direction: out
+  - id: pS6
+    direction: out
+  - id: pQ5
+    direction: out
+    kind: energy
+  class: Cooling
+- id: BV101
+  title: Decantation
+  ports:
+  - id: pS6
+    direction: in
+  - id: pS7
+    direction: out
+  - id: pS8
+    direction: out
+  class: Separating
+- id: BD101
+  title: Adsorption drying and regeneration
+  ports:
+  - id: pS8
+    direction: in
+  - id: pS9
+    direction: out
+  - id: pS10
+    direction: out
+  - id: pQ3
+    direction: in
+    kind: energy
+  - id: pQ6
+    direction: out
+    kind: energy
+  class: Drying
+- id: BC101
+  title: Water stripping and product cooling
+  ports:
+  - id: pS10
+    direction: in
+  - id: pS11
+    direction: out
+  - id: pS12
+    direction: out
+  - id: pQ4
+    direction: in
+    kind: energy
+  - id: pQ7
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: M101
+  title: Acid melting
+  ports:
+  - id: pS1
+    direction: in
+    delegates: pS1
+  - id: pS2
+    direction: out
+    delegates: pS2
+  - id: pQ1
+    direction: in
+    kind: energy
+    delegates: pQ1
+  class: ExchangingThermalEnergy
+  block: BM101
+- id: R101
+  title: Catalytic melt and vapour takeoff
+  ports:
+  - id: pS2
+    direction: in
+    delegates: pS2
+  - id: pS3
+    direction: out
+    delegates: pS3
+  - id: pS4
+    direction: out
+    delegates: pS4
+  - id: pQ2
+    direction: in
+    kind: energy
+    delegates: pQ2
+  class: ReactingChemicals
+  block: BR101
+  reactions:
+  - KET
+- id: E101
+  title: Condensation and venting
+  ports:
+  - id: pS3
+    direction: in
+    delegates: pS3
+  - id: pS5
+    direction: out
+    delegates: pS5
+  - id: pS6
+    direction: out
+    delegates: pS6
+  - id: pQ5
+    direction: out
+    kind: energy
+    delegates: pQ5
+  class: Cooling
+  block: BE101
+- id: V101
+  title: Decantation
+  ports:
+  - id: pS6
+    direction: in
+    delegates: pS6
+  - id: pS7
+    direction: out
+    delegates: pS7
+  - id: pS8
+    direction: out
+    delegates: pS8
+  class: Separating
+  block: BV101
+- id: D101
+  title: Adsorption drying and regeneration
+  ports:
+  - id: pS8
+    direction: in
+    delegates: pS8
+  - id: pS9
+    direction: out
+    delegates: pS9
+  - id: pS10
+    direction: out
+    delegates: pS10
+  - id: pQ3
+    direction: in
+    kind: energy
+    delegates: pQ3
+  - id: pQ6
+    direction: out
+    kind: energy
+    delegates: pQ6
+  class: Drying
+  block: BD101
+- id: C101
+  title: Water stripping and product cooling
+  ports:
+  - id: pS10
+    direction: in
+    delegates: pS10
+  - id: pS11
+    direction: out
+    delegates: pS11
+  - id: pS12
+    direction: out
+    delegates: pS12
+  - id: pQ4
+    direction: in
+    kind: energy
+    delegates: pQ4
+  - id: pQ7
+    direction: out
+    kind: energy
+    delegates: pQ7
+  class: Distilling
+  block: BC101
+streams:
+- id: S1
+  title: Acid melting
+  from: ACID.pS1
+  to: M101.pS1
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 1461.42
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          AA: 1.0
+        provenance: assumed
+        source: D-02
+- id: S2
+  title: Catalytic melt and vapour takeoff
+  from: M101.pS2
+  to: R101.pS2
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 443
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 1461.42
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          AA: 1.0
+        provenance: assumed
+        source: D-02
+- id: S3
+  title: Condensation and venting
+  from: R101.pS3
+  to: E101.pS3
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 563
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 1315.2779999999998
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.5755908636805299
+          H2O: 0.12327051771564644
+          CO2: 0.30113861860382374
+        provenance: assumed
+        source: D-02
+- id: S4
+  title: Heavy residue
+  from: R101.pS4
+  to: RES.pS4
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 563
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 146.14200000000002
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          AA: 1.0
+        provenance: assumed
+        source: D-02
+- id: S5
+  title: Fossil carbon dioxide
+  from: E101.pS5
+  to: VENT.pS5
+  template: vent
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 396.081
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          CO2: 1.0
+        provenance: assumed
+        source: D-02
+- id: S6
+  title: Decantation
+  from: E101.pS6
+  to: V101.pS6
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 919.1969999999999
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.8236123486042709
+          H2O: 0.17638765139572912
+        provenance: assumed
+        source: D-02
+- id: S7
+  title: Aqueous phase
+  from: V101.pS7
+  to: WW.pS7
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 52.22917894736844
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.286
+          H2O: 0.714
+        provenance: assumed
+        source: D-02
+- id: S8
+  title: Adsorption drying and regeneration
+  from: V101.pS8
+  to: D101.pS8
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 866.9678210526315
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.8560000000000001
+          H2O: 0.144
+        provenance: assumed
+        source: D-02
+- id: S9
+  title: Dryer condensate
+  from: D101.pS9
+  to: DR.pS9
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 99.87469298526315
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: D-02
+- id: S10
+  title: Water stripping and product cooling
+  from: D101.pS10
+  to: C101.pS10
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 767.0931280673684
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.9674502712477396
+          H2O: 0.0325497287522604
+        provenance: assumed
+        source: D-02
+- id: S11
+  title: Wet heads
+  from: C101.pS11
+  to: TOP.pS11
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 48.93859956277895
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.5
+          H2O: 0.5
+        provenance: assumed
+        source: D-02
+- id: S12
+  title: Distilled cyclopentanone
+  from: C101.pS12
+  to: PROD.pS12
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 303
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+      flow:
+        value: 718.1545285045894
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          KETONE: 0.9993046434366067
+          H2O: 0.0006953565633933401
+        provenance: assumed
+        source: D-02
+- id: Q1
+  title: Duty Q1
+  from: POWER.pQ1
+  to: M101.pQ1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 188
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q2
+  title: Duty Q2
+  from: POWER.pQ2
+  to: R101.pQ2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 600
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q3
+  title: Duty Q3
+  from: POWER.pQ3
+  to: D101.pQ3
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 160
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q4
+  title: Duty Q4
+  from: POWER.pQ4
+  to: C101.pQ4
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 130
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q5
+  title: Duty Q5
+  from: E101.pQ5
+  to: CW.pQ5
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 340
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q6
+  title: Duty Q6
+  from: D101.pQ6
+  to: CW.pQ6
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 160
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+- id: Q7
+  title: Duty Q7
+  from: C101.pQ7
+  to: CW.pQ7
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 130
+        provenance: assumed
+        source: DESIGN.md D-01 to D-03
+layout:
+  bfd: {}
+  pfd: {}

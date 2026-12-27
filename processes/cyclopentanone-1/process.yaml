@@ -1,0 +1,36 @@
+schema: cheme-as-code/process/v1
+id: cyclopentanone-1
+title: Cyclopentanone by melt ketonisation of adipic acid
+summary: >-
+  A continuous concept converts 10 kmol/h dry adipic acid to about 718 kg/h distilled liquid
+  cyclopentanone with an aqueous decanter, adsorption dryer and finishing column.
+families: [oxygenates]
+keywords: [cyclopentanone, adipic acid, decarboxylation, ketonisation]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, phase-separation]
+  region: generic
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: adipic-acid, role: feedstock, inventory_key: "feed:ACID"}
+  outputs:
+    - {chemical: cyclopentanone, role: main-product, inventory_key: "product:PROD"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:VENT", note: Fossil carbon from adipic acid}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:DR"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:TOP", note: Segregate solvent-rich heads for treatment}
+    - {chemical: adipic-acid, role: waste, inventory_key: "product:RES", note: Heavy purge as acid equivalent}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis: {capacity: "10 kmol/h adipic acid", operating_hours_per_year: 8000}
+lca: {source: auto}
+references:
+  - {title: "US4895985A, fluidised-bed examples 1–3", url: "https://patents.google.com/patent/US4895985A/en"}
+  - {title: "US2623072A, separator 63", url: "https://patents.google.com/patent/US2623072A/en"}
+  - {title: "Ketones, Ullmann's Encyclopedia of Industrial Chemistry, pub2, section 4.1, pp. 13–15", doi: 10.1002/14356007.a15_077.pub2}
+  - {title: "Unitized Experiments in Organic Chemistry, experiment 19, PDF p. 78", url: "https://www.sciencemadness.org/library/books/unitized_experiments_in_ochem.pdf#page=78"}
+publication: {status: public, license: CC-BY-4.0}
