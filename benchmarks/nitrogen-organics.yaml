@@ -576,6 +576,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "Searched Google Patents DE4038285A1 on 2026-12-25 for sulfuric acid consumption. No plant range found for baking plus re-acidification at this concentration."
 
+  hdi-specific-hmda:
+    title: Hexamethylenediamine per kg of monomeric HDI
+    unit: kg/kg
+    no_open_reference: "US20050070734A1 Example 1 sets the yield in this model. No independent plant consumption series identified in the issue sources (2026-12-26)."
+  hdi-specific-phosgene:
+    title: Fresh phosgene per kg of monomeric HDI
+    unit: kg/kg
+    no_open_reference: "US20050070734A1 Example 1 reports gross feed without recycle losses. No net plant reference found in the issue sources (2026-12-26)."
+
   mpd-specific-benzene:
     title: Net benzene per kg molten meta-phenylenediamine
     unit: kg/kg
@@ -800,6 +809,12 @@ datasets:
     kpis:
       sulfanilic-aniline: {expression: feed:ANI / product:ACID, per: product:ACID}
       sulfanilic-acid-solution: {expression: feed:HSA / product:ACID, per: product:ACID}
+  - process: hexamethylene-diisocyanate-1
+    dataset: monomeric-hdi-from-hmda
+    conditions: {technology: "Gas-phase phosgenation with chlorobenzene wash and HDI vacuum distillation", basis: "Unallocated balance using US20050070734A1 Example 1 yield and ASSUMED purge"}
+    kpis:
+      hdi-specific-hmda: {expression: feed:HMDAF / product:HDIP, per: product:HDIP}
+      hdi-specific-phosgene: {expression: feed:PHF / product:HDIP, per: product:HDIP}
   - process: m-phenylenediamine-1
     dataset: meta-phenylenediamine-via-isolated-meta-dinitrobenzene
     conditions: {technology: "Mixed acid nitration, crystallization, palladium slurry reduction", basis: "ASSUMED recovery, DESIGN D-2"}
