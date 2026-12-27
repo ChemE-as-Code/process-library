@@ -290,6 +290,9 @@ D-001 and the open-inputs list no longer call the methanol link missing.
 Rejected: leaving the mole basis and dropping the state's purity (core derives it from the stream,
 with no per-product override); stating the purity in the design basis only (not what the dataset
 reads).
+Revised 2026-12-27 (library #1782): the iron of the Fe-Mo catalyst's proxy (iron-molybdate-catalyst)
+is counted as Fe2O3, 0.143 kg per kg of catalyst at the ASSUMED 10 wt% Fe, by the library's open red
+iron oxide pigment; before, as iron ore. The link itself (consumable:femo-catalyst) is unchanged.
 
 ## D-014 Feed water for steam exergy (2026-12-23)
 

@@ -9,8 +9,8 @@
 # the shared lci/mappings.yaml. The exported HP steam (product:HPS) has no override on purpose: a
 # positive technosphere exchange is a consumption, so `use: steam-heat` would book the export as
 # steam bought in; it stays a reported gap until its credit or allocation is decided. Natural
-# gas, the quench liquor, the catalyst make-up and the uncharacterised emissions are gaps too
-# (DESIGN.md D-011).
+# gas and the uncharacterised emissions are gaps too (DESIGN.md D-011); the catalyst make-up links a
+# screening proxy that counts its bismuth, and the quench liquor a cut-off exclusion (below).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:C3": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, polymer-grade propylene; the ammoxidation takes chemical or refinery grade (EPA-450/4-84-007a p. 16: 90+ % purity), which the purer grade meets; kg for kg (D-003)"}
@@ -20,6 +20,6 @@ exchanges:
   "feed:NG": {atlas: false, source: "Natural gas support fuel of the oxidiser: the natural-gas background, not an Atlas biomethane or e-methane plant (the slug methane has several Atlas producers, none a fuel gas supply)."}
   # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
   # every composition or amount guessed is marked ASSUMED in the entry it uses.
-  "consumable:ammox-catalyst": {use: bismuth-molybdate-catalyst, source: "bismuth molybdate fluid-bed catalyst make-up as bismuth, MoO3 and silica (screening proxy, ASSUMED 50 wt% active phase)"}
+  "consumable:ammox-catalyst": {use: bismuth-molybdate-catalyst, source: "bismuth molybdate fluid-bed catalyst make-up as bismuth, MoO3 and silica (screening proxy: 50 wt% silica, the middle of the 40 to 60 wt% US 6,596,897 B1 prefers, SRC-1; the rest ASSUMED to be all Bi2Mo3O12, so the bismuth is likely high; iron, nickel and cobalt promoters not counted, #1782)"}
   # Wave 7C: wastes of chemical outputs (#309, ADR 0054): by the first route the dataset states, to a treatment entry or a cut-off exclusion.
   "product:LIQ": {use: material-recovery, source: "quench liquor to ammonium sulfate recovery by crystallisation (the first route named), the organics incinerated there: cut-off at the point of material recovery, no credit (ADR 0054)"}

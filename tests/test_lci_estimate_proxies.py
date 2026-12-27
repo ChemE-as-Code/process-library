@@ -349,6 +349,60 @@ def test_the_library_proxy_for_chlorosulfonic_acid_conserves_mass() -> None:
     assert hcl["amount"] * hcl["content"]["fraction"] == pytest.approx(36.458 / 116.515, rel=1e-5)
 
 
+# --- the catalysts with bismuth, iron oxide and caesium (#1782) ---------------------------------
+
+
+def _amounts(pid: str) -> dict[str, float]:
+    proxy = build_lci.load_mappings(KIT / "lci" / "mappings.yaml")["proxies"][pid]
+    return {i["use"]: i["amount"] for i in proxy["inputs"]}
+
+
+@pytest.mark.parametrize(("pid", "key", "proxy"), [
+    ("acrolein-1", "consumable:oxidation-catalyst", "bismuth-molybdate-coated-catalyst"),
+    ("acrylonitrile-1", "consumable:ammox-catalyst", "bismuth-molybdate-catalyst"),
+    ("formaldehyde-1", "consumable:femo-catalyst", "iron-molybdate-catalyst"),
+    ("methanethiol-1", "consumable:thiolation-catalyst", "caesium-tungstate-catalyst"),
+])
+def test_the_four_catalysts_link_a_proxy(pid: str, key: str, proxy: str) -> None:
+    maps = yaml.safe_load((KIT / "processes" / pid / "lca" / "mappings.yaml").read_text(encoding="utf-8"))["exchanges"]
+    assert maps[key]["use"] == proxy
+    assert build_lci.load_mappings(KIT / "lci" / "mappings.yaml")["technosphere"][proxy]["proxy"] == proxy
+
+
+def test_the_coated_bismuth_molybdate_catalyst_follows_its_patents() -> None:
+    """US 4,129,600 A: Mo 15, Co 6.37, Bi 1.3, Fe 1.35, K 0.071; US 5,821,390 A: 1.0 m of tube at 37 and
+    1.7 m at 42 wt% active material. Atomic weights IUPAC 2021."""
+    o = 15.999
+    oxides = {"Mo": 15 * (95.95 + 3 * o), "Co": 6.37 * (58.933 + o), "Bi": 1.3 * (208.980 + 1.5 * o), "Fe": 1.35 * (55.845 + 1.5 * o), "K": 0.071 * (39.098 + 0.5 * o)}
+    active = (1.0 * 0.37 + 1.7 * 0.42) / 2.7
+    per_kg = active / sum(oxides.values())
+    got = _amounts("bismuth-molybdate-coated-catalyst")
+    assert got == pytest.approx({"molybdenum-trioxide": oxides["Mo"] * per_kg, "cobalt-oxide": oxides["Co"] * per_kg, "bismuth": 1.3 * 208.980 * per_kg,
+                                 "iron-oxide": oxides["Fe"] * per_kg, "clay": 1 - active}, abs=1e-5)
+
+
+def test_iron_oxide_reuses_the_open_pigment_and_carries_the_iron_of_the_fe_mo_catalyst() -> None:
+    mappings = build_lci.load_mappings(KIT / "lci" / "mappings.yaml")
+    assert mappings["technosphere"]["iron-oxide"]["open"]["activity"] == "iron-oxide-pigment-red-from-copperas"
+    fe2o3 = 2 * 55.845 + 3 * 15.999
+    assert _amounts("iron-molybdate-catalyst")["iron-oxide"] == pytest.approx(0.10 * fe2o3 / (2 * 55.845), abs=1e-5)
+
+
+def test_the_caesium_of_the_tungstate_catalyst_comes_from_pollucite() -> None:
+    """Per 375 g of ore at 20.93 wt% Cs (US 4,447,406 A, Example I) and 85 % recovery (US 4,938,934 A):
+    0.9 L of 20 wt% HCl, 1.997 kg of liquor leaving 20.4 g of residue per 122 g, 2 kg of water per kg of it."""
+    got = _amounts("caesium-tungstate-catalyst")
+    assert "lithium" not in got
+    cs = 0.25 * 2 * 132.905 / (2 * 132.905 + 183.84 + 4 * 15.999)  # kg Cs per kg of catalyst
+    recovered = 0.375 * 0.2093 * 0.85
+    residue = 1.997 * 20.4 / 122
+    water = 1.997 - residue + 2 * residue
+    assert got["limestone"] == pytest.approx(0.375 / recovered * cs, rel=1e-4)
+    assert got["electricity"] == pytest.approx(0.05 * 0.375 / recovered * cs, rel=1e-3)
+    assert got["hydrochloric-acid"] == pytest.approx(0.9 * 1.098 * 0.20 / recovered * cs, rel=1e-4)
+    assert got["heat-natural-gas-furnace"] == pytest.approx(water / recovered * (2.257 + 0.00418 * 80) * cs, rel=1e-4)
+
+
 def _producer(library: Path, public: bool = False) -> str:
     """fixture-solvent: a dedicated library producer of unused-solvent (the proxy's chemical)."""
     _process(library, "fixture-solvent", [{"key": "feed:electricity", "title": "Power", "type": "input", "amount": 50.0, "unit": "kWh"},
