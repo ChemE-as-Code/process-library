@@ -54,18 +54,24 @@ The [National Research Council report](https://www.nationalacademies.org/read/92
 (1995, DOI 10.17226/9248, ch. 4, pp. 39–44, aluminothermic discussion,
 public chapter skim excerpt read only) describes self-sustaining operation.
 Test whether heat released by reaction after ignition covers sensible heating,
-fusion and vessel losses for the proposed charge. No heat margin or auxiliary
-fuel requirement has been established.
+fusion and vessel losses for the proposed charge. Assess whether the charge
+needs preheating or an oxidising booster. A chromate booster would introduce
+Cr(VI) into the feed and expand the Cr(VI) assessment to charge preparation.
+No heat margin or auxiliary fuel requirement has been established.
 
 ## Electrowinning comparator
 
 [US2663686A](https://patents.google.com/patent/US2663686A/en) (1953,
-Claims section, iron crystallisation and anolyte reduction passages read)
+description and claims 1 and 3)
 supports a historical separation and recycle scheme. Start with solid
 ferrochromium, aqueous sulfuric acid, ammonium sulfate as the ammonia source,
 water and electricity. Leach, filter, crystallise ferrous ammonium sulfate,
 recover and redissolve chrome alum, then electrowin in divided cells.
-Return reduced anolyte to leaching. Track liquor bleeds, filter cake,
+After ferrous ammonium sulfate removal, return both the reduced anolyte
+and the catholyte overflow to the liquor aging tank for chrome alum
+crystallisation. Recycle the chromium-depleted mother liquor from alum
+crystallisation to leaching with make-up sulfuric acid.
+Track liquor bleeds, filter cake,
 cathode hydrogen and anode gas separately. Strip and wash chromium flake.
 Specify degassing or deoxidation against a buyer's oxygen limit.
 
