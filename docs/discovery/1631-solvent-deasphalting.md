@@ -121,11 +121,56 @@ with pitch = 46 × 0.10 / 0.90 = 5.1 t   with DAO = 299.5 t
 The 10 wt% butane in the pitch phase is ASSUMED from a bitumen measurement at
 130 °C, 10 MPa and 80 wt% butane [5, Table 5.6].
 
-**Solvent loss is a gap.** The BREF gives losses of the order of 1 % for solvent
-lubricant plants without a clear denominator [1]. On circulation that would be
-3 t per 100 t of residue. Patent [6] reports under 0.35 % of the asphalt mass
-leaving with asphalt granules, which here would be under 0.16 t. It covers one
-loss path of a different, granulating process. Neither is adopted.
+**Solvent loss, recycle and make-up.** No source read gives a measured loss for
+a butane unit per tonne of residue. The screening case therefore takes a loss of
+**0.20 t per 100 t of residue (ASSUMED)**, in two equal parts.
+
+- **Left in the products, 0.10 t.** 0.1 wt% in both stripped DAO and stripped
+  pitch (ASSUMED). Patent [6] measured 0.22 % and 0.3 % in asphalt particles
+  after a flash without stripping, with a heavier, mainly pentane solvent.
+  Butane is more volatile and our products are steam stripped, so a lower value
+  is reasonable. As a check, ideal mixing (Raoult's law) at 150 °C and 1 atm
+  of butane, with an oil of 800 g/mol (ASSUMED) and a butane vapour pressure of
+  36.7 bar [7], leaves 0.2 wt%. Halving the butane partial pressure with steam
+  gives 0.1 wt%.
+- **Vents, sour water and leaks, 0.10 t.** Set equal to the product loss
+  (ASSUMED). This part has no data behind it and is the weakest number here.
+
+Steady state, no solvent in the residue feed and no change in solvent inventory:
+
+| Solvent, t per 100 t of residue | DAO side | Pitch side | Common loop | Total |
+| --- | --- | --- | --- | --- |
+| Leaving the extractor | 299.49 | 5.11 | – | 304.60 |
+| Left in stripped product | 0.054 | 0.046 | – | 0.10 |
+| Recovered from the phase | 299.43 | 5.07 | – | 304.50 |
+| Vents, sour water and leaks | – | – | 0.10 | 0.10 |
+| **Recycle to the extractor** | – | – | 304.40 | **304.40** |
+| **Fresh make-up** | – | – | 0.20 | **0.20** |
+
+```text
+recycle + make-up = 304.40 + 0.20 = 304.60 t = 221.5 t mixer + 83.1 t wash
+overall: 100 t residue + 0.20 t make-up
+         = 54.054 t DAO + 46.046 t pitch (with solvent) + 0.10 t other losses
+```
+
+Recovery is 99.93 % of circulation. Make-up is 3.7 kg/t DAO, or 0.20 t/h and
+1600 t/a at the reference capacity. It is taken to have the composition of the
+circulating solvent (ASSUMED). In practice the lighter components would leave
+faster through vents, so the make-up blend needs its own balance later.
+
+| Case, all ASSUMED | In products | Other losses, t | Loss = make-up, t | Recycle, t | Make-up, kg/t DAO |
+| --- | --- | --- | --- | --- | --- |
+| Low | 0.05 wt% | 0.05 | 0.10 | 304.50 | 1.9 |
+| Reference | 0.10 wt% | 0.10 | 0.20 | 304.40 | 3.7 |
+| High, products as unstripped [6] | 0.35 wt% | 0.35 | 0.70 | 303.90 | 13.0 |
+
+The high case applies the upper limit stated in [6] to both products. The BREF
+gives losses of the order of 1 % for solvent lubricant plants, without a clear
+denominator [1]. That would be 1 t on residue or 3 t on circulation, above the
+high case. It is kept as a stress test, not adopted, because it describes
+conventional lubricant complexes as a whole and its basis is unclear.
+**Measured plant losses remain an open benchmark**, listed below, and replace
+these values once found.
 
 ## Transfer to the library crude
 
@@ -242,7 +287,9 @@ Benchmarks to obtain first are
 1. a measured butane yield and quality curve for the library residue, or a
    decision to use the Safaniya feed throughout,
 2. metered fuel, steam, power and butane make-up of a supercritical unit, with
-   feed, yield and denominator stated,
+   feed, yield and denominator stated. Solvent loss should be split into residual
+   solvent in DAO and in pitch, vents, sour water and leaks, to test the ASSUMED
+   0.20 t per 100 t of residue,
 3. pitch viscosity from 200 to 300 °C and the gasifier's limits,
 4. FCC limits for metals and carbon residue in a DAO blend, and
 5. equilibrium data for mixed butanes with vacuum residue up to 180 °C.
@@ -274,10 +321,11 @@ permission to reproduce text, tables or drawings from any source is assumed.
    MSc thesis, University of Calgary, 2019. Read abstract, p. 56 (Table 5.2),
    pp. 59 and 62–63 (Tables 5.4–5.7). Openly readable, author's copyright.
 6. [US 7,597,794 B2](https://patents.google.com/patent/US7597794B2/en). Read the
-   detailed description on solvent recovery and loss. Different process,
-   C4–C6 solvents.
+   detailed description on solvent recovery and loss, and the examples with
+   residual solvent in asphalt. Different process, C4–C6 solvents.
 7. Bell et al., [CoolProp](https://doi.org/10.1021/ie4033999), open-source (MIT)
-   property library, run for n-butane and solvent densities. Paper not read.
+   property library, run for n-butane (enthalpies, vapour pressure) and solvent
+   densities. Paper not read.
 8. Pazos, Aquino and Pachano, [Upgrading of high metals Venezuelan residua](https://www.osti.gov/biblio/6446145).
    Abstract only. Yields and conditions still to read.
 9. Agrawal, P., [Phase Behavior of Solvent Diluted Bitumens](https://www.ucalgary.ca/ENCH/AER/theses/2012%20MSc%20Thesis%20Pawan%20Agrawal.pdf),
