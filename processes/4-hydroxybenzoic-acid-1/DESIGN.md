@@ -14,9 +14,13 @@ a molar basis is stated; "per t" means per tonne of isolated 4-hydroxybenzoic ac
 **Result.** The reference route carboxylates dry potassium phenolate with carbon dioxide at 200
 to 230 °C and 3 to 6 bar(g), takes the melt up in water, extracts the phenol, acidifies with
 hydrochloric acid and crystallises the acid. Three facts decide the design, and all three differ
-from [salicylic-acid-1](../salicylic-acid-1/DESIGN.md): **only about 60 to 65 % of the phenolate
-is converted per pass** [S1, S2], because one potassium of the dipotassium salt is taken from a
-second phenolate and released as phenol; **the potassium leaves the plant as a chloride brine**
+from [salicylic-acid-1](../salicylic-acid-1/DESIGN.md): **about 1.7 mol of phenolate are charged
+per mol of acid isolated**, so only 55 to 59 % of the phenolate charged leaves as product
+[calculated from S2 and S3], because the dipotassium salt takes a second potassium from another
+phenolate and gives its ring back as phenol — the phenolate itself reacts almost completely (90
+to 96 % by the potassium balance of the same two examples), and the "65 % conversion" the patents
+state counts that released phenol as unconverted phenolate (D-004); **the potassium leaves the
+plant as a chloride brine**
 of about 913 kg per t [calculated], which only an electrolysis can turn back into caustic potash
 [S5]; and the para/ortho split is set by temperature, not by a catalyst [S1, S3, S6].
 
@@ -25,7 +29,7 @@ of about 913 kg per t [calculated], which only an electrolysis can turn back int
 | Place | What it holds | Consequence here |
 |---|---|---|
 | `coverage.yaml` | No entry for 4-hydroxybenzoic acid or any paraben | A new, unranked entry is added with this folder |
-| `chemicals/chemicals.yaml` | No HBA and no paraben slug | `4-hydroxybenzoic-acid`, the five esters and `potassium-sulfate` are added |
+| `chemicals/chemicals.yaml` | No HBA and no paraben slug | `4-hydroxybenzoic-acid`, the five esters (`methylparaben`, `ethylparaben`, `propylparaben`, `butylparaben`, `benzylparaben`) and `potassium-sulfate` are added, identifiers from [S12]. Only the acid is named by a flow; the esters and the sulfate belong to the variants of D-006 and D-008 |
 | [salicylic-acid-1](../salicylic-acid-1/) | The **sodium** Kolbe-Schmitt counterpart: phenol neutralised with caustic soda, dried in a kneader-reactor, CO2 dosed at 463 K, acidified with sulfuric acid, two crops, phenol recovered | The nearest process. What differs: section 3 |
 | [potassium-hydroxide-1](../potassium-hydroxide-1/) | Caustic potash 50 wt% by membrane electrolysis of KCl, a brief as well | The alkali supplier, and the only library route that could close the potassium loop (D-006) |
 | [acetone-1](../acetone-1/) | Phenol and acetone by the cumene route, 200 kt/a phenol | The phenol supplier. Issue #1142 (phenol) has no folder of its own; `cumene-1` is upstream of acetone-1 |
@@ -56,7 +60,7 @@ not plant performance.
 |---|---|---|---|
 | S1 | [US 5,124,477 A](https://patents.google.com/patent/US5124477A/en) (Nakamura et al., Mitsubishi Gas Chemical / Mitsui, 1992) | background and reaction sections in full, the examples in part | state of the industrial route, the about 50 % yield of the plain solid-gas reaction, the 230 °C lower limit and why, the CO2 pressure window, 4-hydroxyisophthalic acid as the over-carboxylation by-product, the LCP and paraben end uses |
 | S2 | [US 3,435,068 A](https://patents.google.com/patent/US3435068A/en) (Gehring and Sailer, Inventa, 1969) | in full | **the reference case**: 800 kg of briquetted phenolate in a 1000 L vessel, 197-203 °C, 3.5 to 5 bar(g) in stages, 3 h, 208 kg of phenol condensed, 494 kg of acid, free of salicylic acid; and the account of the older autoclave practice (60 h for a 4200 kg charge) |
-| S3 | [US 3,187,037 A](https://patents.google.com/patent/US3187037A/en) (Giesen and Berther, Inventa, 1965) | in full | the stirred autoclave with a circulating inert gas: 6325 kg of phenolate at 200-210 °C and 6 atm, 6 h, 1575 kg of phenol, 3650 kg of acid; conversion 65-70 % and yield above 85 % as the process range |
+| S3 | [US 3,187,037 A](https://patents.google.com/patent/US3187037A/en) (Giesen and Berther, Inventa, 1965) | in full | the stirred autoclave with a circulating inert gas: 6325 kg of phenolate at 200-210 °C and 6 atm, 6 h, 1575 kg of phenol, 3650 kg of acid; conversion 65-70 % and yield above 85 % as the process range, both in the patent's own convention (D-004) |
 | S4 | [US 3,816,521 A](https://patents.google.com/patent/US3816521A/en) (Ueno and Miyazaki, Ueno Pharmaceutical, 1974) | description in full, Examples 1-12 | the suspension variant in kerosene or light oil, the role of added phenol, **Example 5's measured reactor outlet** (dipotassium and monopotassium salt, phenol, unreacted phenolate), the water wash, toluene extraction of phenol and caustic-potash neutralisation with 98.5 % phenol recovery, and the flash dehydration of the phenolate |
 | S5 | [US 4,814,495 A](https://patents.google.com/patent/US4814495A/en) (Shin-Etsu, 1989) | background, process description and Examples 1-3 with Comparative Example 1 | the work-up as practised: phenolate from 50 % KOH, water and phenol distilled off, water take-up, solvent extraction of phenol, acidification with hydrochloric acid, the **mother-liquor analysis**, and the potassium problem (KCl recovery and electrolysis) |
 | S6 | [US 4,814,498 A](https://patents.google.com/patent/US4814498A/en) (Rhone-Poulenc, 1989) | in full | the acidification as it is usually done (large acid excess, washes, recrystallisation) and its residual potassium sulfate, salicylic acid and 4-hydroxyisophthalic acid; the ether-assisted alternative and its crystallisation profile |
@@ -79,8 +83,8 @@ method, no accessible primary figure) — the only production figure in this bri
 | Alkali | Caustic soda 50 wt% | Caustic potash 50 wt% [S5], from potassium-hydroxide-1 |
 | Isomer | Ortho (salicylic) | **Para**: the alkali metal decides, potassium giving the para acid whichever of the Kolbe or Kolbe-Schmitt variants is run [S1] |
 | Temperature | 463 K, one stage | 470 to 505 K. Below about 200 °C salicylic acid forms increasingly, above it decomposition sets in [S2]; S1 puts the window of its own improved variant at 230 to 450 °C |
-| Conversion per pass | 89 % of the phenoxide | **59 to 65 % of the phenolate** [S2, S3], because the product is the dipotassium salt: one potassium comes from a second phenolate, which leaves as phenol (D-004) |
-| Yield | 88 % of salicylate on phenol charged | 85 to 93 % on **converted** phenolate [S2, S3], about 50 % for the plain solid-gas reaction in general practice [S1] |
+| Conversion per pass | 89 % of the phenoxide | **90 to 96 % of the phenolate** [calculated from the potassium balance of S2 and S3]. The "65 % conversion" both patents state is their own convention: it counts the phenol the reaction itself releases as phenolate that did not react (D-004) |
+| Yield | 88 % of salicylate on phenol charged | **55 to 59 % of the phenolate charged is isolated as acid** [S2, S3], because the dipotassium salt consumes two phenolate per ring carboxylated; the patents express the same examples as 85 to 93 % "on converted phenolate". About 50 % for the plain solid-gas reaction in general practice [S1] |
 | Phenol handling | Stripped under vacuum, recovered from the liquors | Carried out continuously by a hot CO2/inert gas loop and condensed [S2, S3], plus extraction from the aqueous liquor [S4, S5] |
 | Acid | Sulfuric, sodium sulfate liquor | **Hydrochloric** preferred [S5], chloride brine, so that the potassium can be electrolysed back (D-006) |
 | Reactor | Kneader-reactor on the dry powder | Granular or briquetted fixed bed in a gas loop [S2], stirred autoclave [S3], or a stirred suspension in light oil [S4] (D-002) |
@@ -118,7 +122,8 @@ the sensitivity case (D-005).
 Rejected, with the reason:
 
 - **Suspension in kerosene or light oil** [S4]: the best open numbers of any route (yields of 70
-  to 75 % on phenolate with added phenol, reaction complete in 10 to 30 min, measured continuous
+  to 75 % on the phenolate charged with added phenol, which is above the 2:1 limit of the plain
+  reaction because the added phenol takes the second potassium, reaction complete in 10 to 30 min, measured continuous
   operation and 98.5 % phenol recovery in its Example 5), but it adds a hydrocarbon medium to
   recover and a toluene extraction, and its medium losses of 1.3 to 1.6 % per pass become a
   solvent consumption no open source quantifies at plant scale. A strong candidate for a later
@@ -153,8 +158,8 @@ closes on C, H, O, K, S and Cl:
 
 1. `PhOH + KOH -> PhOK + H2O`
 2. `2 PhOK + CO2 -> K2(HBA) + PhOH` — the **dipotassium** salt, which is why one phenol comes
-   back per molecule made and why the per-pass conversion cannot approach 100 % without the
-   phenol being taken out of the loop [S1, S4]
+   back per molecule made this way and why the acid isolated cannot reach one mol per mol of
+   phenolate charged, whatever the conversion [S1, S4]
 3. `PhOK + CO2 -> K(HBA)` — the monopotassium salt, the minority product
 4. `K2(HBA) + PhOH -> K(HBA) + PhOK` — the exchange S4 uses to put potassium back to work
 5. `K2(HBA) + 2 HCl -> HBA + 2 KCl` (or `+ H2SO4 -> HBA + K2SO4`)
@@ -162,6 +167,17 @@ closes on C, H, O, K, S and Cl:
 S4's Example 5 is the one measured reactor outlet read: its potassium and its aromatic rings
 close to 1.031 and 1.012 of what entered [calculated, so the analysis is complete to about 3 %],
 the HBA salts are 89 mol% the dipotassium salt, and 54.1 % of the phenolate charged is in them.
+It also settles what the distilled phenol is: its free phenol is 0.96 mol per mol of dipotassium
+salt [calculated], the 1.00 of reaction 2. The phenol taken out of the gas loop is therefore a
+**product of the reaction, not unreacted feed** — it is recycled to the neutraliser, and the
+potassium balance `2 K2(HBA) + K(HBA) + PhOK(unreacted) = PhOK(charged)` then puts the phenolate
+actually converted at 95.6 % in S2 and 90.2 % in S3 [calculated], against the 63.5 % and 65.0 %
+those patents call conversion. What the dipotassium salt limits is not the conversion but the
+acid per phenolate: 59.1 % and 55.2 % of the rings charged are isolated as HBA, which is why
+1.69 to 1.81 mol of phenolate, and so of caustic potash, are charged per mol of acid (D-005).
+The patents' "yield on converted phenolate" of 93.1 % and 84.9 % is their own ratio and is not
+used here. Both readings are printed side by side by the script, so no number is quoted twice
+under two meanings.
 
 Side reactions: salicylic acid below about 200 °C [S2] and 4-hydroxyisophthalic acid at high CO2
 pressure [S1]. S2's product is reported free of salicylic acid; in S5's Example 1 salicylic acid
@@ -172,23 +188,35 @@ strongly exothermic [S2, S3] and that is all this brief can state.
 ### D-005 Material balance per tonne
 
 Computed in the script from S2's charge, with the losses of D-006 and D-007. The reference line
-takes S2's 800 kg of phenolate → 208 kg of phenol condensed → 494 kg of acid, which is 63.5 %
-converted, 93.1 % yield on converted and 59.1 % on charged [calculated]:
+takes S2's 800 kg of phenolate → 208 kg of phenol condensed → 494 kg of acid: 95.6 % of the
+phenolate converted and 59.1 % of the charge isolated as acid [calculated; the patent's own wording for
+the same three weights is 63.5 % converted at a 93.1 % yield, see D-004]. The totals below are
+the whole balance, so the acid excess appears on both sides:
 
 | per t of isolated HBA (100 %) | reference, S2 | sensitivity, S3 |
 |---|---|---|
+| **In** | | |
 | Phenol, fresh | 705.5 | 709.0 |
 | Caustic potash, as KOH | 687.3 | 735.4 |
 | Carbon dioxide, reacted | 329.2 | 329.2 |
 | Hydrochloric acid, as HCl (5 % excess ASSUMED) | 468.9 | 501.8 |
+| Total in | 2190.9 | 2275.4 |
+| **Out** | | |
 | HBA isolated | 1000 | 1000 |
 | HBA lost in the mother liquor | 22.2 | 22.2 |
 | Salicylic acid formed | 11.1 | 11.1 |
 | Phenol lost (5 % of what is freed, ASSUMED) | 1.4 | 4.9 |
 | Potassium chloride in the brine | 913.2 | 977.2 |
+| Hydrochloric acid, unreacted excess, in the brine | 22.3 | 23.9 |
 | Water of neutralisation | 220.7 | 236.1 |
+| Total out | 2190.9 | 2275.4 |
 
-Both close on mass to better than 1 g/t [the script stops otherwise]. The theoretical minimum is
+Both close on mass to better than 1 g/t [the script stops otherwise]: the 5 % excess acid of the
+input line leaves unreacted in the brine, and listing it is what makes the two totals equal.
+The water arriving with the 33 wt% acid, the dissolution water and the crystal wash are carriers
+rather than reactants and stay outside the table; they are treated in D-006 and D-007.
+
+The theoretical minimum is
 681.4 kg of phenol and 318.6 kg of CO2 per t; the fresh phenol is only 3.5 % above it because
 the phenol released by reaction 2 is recycled. Internally, 1152.8 kg of phenol per t passes the
 neutraliser: 705.5 fresh, 421.1 condensed from the gas loop and 26.3 extracted from the liquor
@@ -222,8 +250,10 @@ Note that S5's Comparative Example 1 reports more KCl in the liquor than its sta
 acid charge can give (4.02 mol from 3.36 mol HCl, calculated), so its mass figures are not
 consistent to the digit; the KCl load here is computed from the potassium, not read from it.
 
-**Sulfuric acid instead** would give 631 kg of H2SO4 and 1067 kg of K2SO4 per t [calculated], a
-saleable fertiliser salt rather than a brine, but K2SO4 dissolves only at about 12 g/100 mL at
+**Sulfuric acid instead** would give 631 kg of H2SO4 (the same 5 % excess) and 1067 kg of
+`potassium-sulfate` per t [calculated], a saleable fertiliser salt rather than a brine — it is
+in the registry for this line and for S6's account of the usual acidification, though no flow of
+this brief names it — but K2SO4 dissolves only at about 12 g/100 mL at
 25 °C [S12], so it needs about 8900 kg of water per t to stay in solution — and that water would
 hold some 53 kg/t of dissolved HBA at S10's 6 g/L. The chloride route is selected for the
 potassium loop, not because the brine is harmless.
@@ -238,8 +268,17 @@ potassium loop, not because the brine is harmless.
 3. **Decolourisation** at pH about 5.8 with bisulfite, zinc dust and activated carbon, then
    filtration [S9]. Whether a polymer-grade product needs it is open; a zinc-bearing filter cake
    would be a waste this brief has not quantified.
-4. **Acidification** with 33 wt% hydrochloric acid to about pH 3 to 3.4 [S5, S9], 5 % above
-   stoichiometry (ASSUMED; S6 uses 5 to 10 % for sulfuric acid).
+4. **Acidification** with 33 wt% hydrochloric acid. The balance charges 5 % above the
+   stoichiometric 446.6 kg/t, so 468.9 kg/t (ASSUMED; S6 uses 105 to 110 % of stoichiometry for
+   sulfuric acid, to finish the release quickly). **That excess and the pH 3.0 to 3.4 of S5 and
+   S9 are two different operating points, and the brief keeps the acid-rich one.** A 5 % excess
+   over all the potassium leaves 0.13 mol/L of free hydrochloric acid in the liquor of D-006,
+   which is pH 0.9 [calculated]. The published pH 3.0 to 3.4, on the other hand, is essentially
+   the stoichiometric point: once the potassium is neutralised, the dissolved acid alone sets
+   the pH, and 6 g/L of HBA at pK1 4.582 [S10] gives pH 3.0 [calculated] with no excess at
+   all. So the acid demand is a band, 447 kg/t at the patents' pH against the 469 kg/t the
+   balance carries, and the 22 kg/t between them is the one number in D-005 that a pH
+   measurement would settle. Neither end changes the potassium or the brine (D-006).
 5. **Crystallisation, filtration, washing and drying.** S6's profile — distil the solvent while
    adding water, then cool 100 → 85 °C over 2 h and 85 → 40 °C over 1 h — is the only published
    cooling curve read, and belongs to its ether variant. Solubility of HBA: 6 g/L at 25 °C [S10];
@@ -252,8 +291,11 @@ wash ratio and drying duty are all **open**.
 ### D-008 Parabens: a variant, not designed
 
 The methyl, ethyl, propyl, butyl and benzyl esters are made by acid-catalysed esterification of
-HBA with the corresponding alcohol [S1 names the alkyl esters as preservatives]. The theoretical
-charge per t of ester [calculated]:
+HBA with the corresponding alcohol [S1 names the alkyl esters as preservatives]. All five are in
+`chemicals/chemicals.yaml` (`methylparaben`, `ethylparaben`, `propylparaben`, `butylparaben`,
+`benzylparaben`; identifiers from [S12]) so that a later esterification process, or a coverage
+entry, has a slug to name; nothing in this brief's `process.yaml` names them, because nothing
+here makes them. The theoretical charge per t of ester [calculated]:
 
 | ester | g/mol | HBA, kg/t | alcohol, kg/t | water formed, kg/t |
 |---|---|---|---|---|

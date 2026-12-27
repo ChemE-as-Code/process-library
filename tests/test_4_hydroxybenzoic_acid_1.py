@@ -18,6 +18,7 @@ PROC = KIT / "processes" / "4-hydroxybenzoic-acid-1"
 MANIFEST = yaml.safe_load((PROC / "process.yaml").read_text(encoding="utf-8"))
 README = (PROC / "README.md").read_text(encoding="utf-8")
 DESIGN = (PROC / "DESIGN.md").read_text(encoding="utf-8")
+COVERAGE = (KIT / "coverage.yaml").read_text(encoding="utf-8")
 
 
 def test_it_is_a_brief_and_says_so() -> None:
@@ -41,12 +42,22 @@ def test_no_coverage_tier_is_credited() -> None:
     assert entry["volume"]["source"] in coverage["sources"]
 
 
-def test_the_registry_holds_the_product() -> None:
+def test_the_registry_holds_the_product_and_the_five_parabens() -> None:
     registry = yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))
     acid = next(c for c in registry["chemicals"] if c["slug"] == "4-hydroxybenzoic-acid")
     assert acid["cas"] == "99-96-7" and acid["inchikey"] == "FJKROLUGYXJWQN-UHFFFAOYSA-N"
     assert acid["formula"] == "C7H6O3"
     slugs = {c["slug"] for c in registry["chemicals"]}
+    esters = {"methylparaben": ("99-76-3", "C8H8O3"), "ethylparaben": ("120-47-8", "C9H10O3"),
+              "propylparaben": ("94-13-3", "C10H12O3"), "butylparaben": ("94-26-8", "C11H14O3"),
+              "benzylparaben": ("94-18-8", "C14H12O3")}  # fmt: skip
+    for slug, (cas, formula) in esters.items():
+        ester = next(c for c in registry["chemicals"] if c["slug"] == slug)
+        assert (ester["cas"], ester["formula"]) == (cas, formula), slug
+        assert slug in DESIGN and slug in COVERAGE
+    sulfate = next(c for c in registry["chemicals"] if c["slug"] == "potassium-sulfate")
+    assert sulfate["cas"] == "7778-80-5" and sulfate["formula"] == "K2O4S"
+    assert "`potassium-sulfate`" in DESIGN  # the sulfuric-acid variant of D-006 names it
     for flow in [f for key in ("inputs", "outputs", "utilities") for f in MANIFEST["chemistry"][key]]:
         assert flow["chemical"].split("/")[0] in slugs, flow
 
@@ -66,8 +77,20 @@ def printed() -> str:
     ("line", "quoted"),
     [
         ("All reactions close on every element.", "closes on C, H, O, K, S and Cl"),
-        ("converted 63.5 %, yield on converted 93.1 %, on charged 59.1 %", "63.5 %\nconverted, 93.1 % yield on converted and 59.1 % on charged"),
+        ("the patent's own reading, phenol counted as unconverted phenolate: converted 63.5 %, yield on that 93.1 %",
+         "63.5 % converted at a 93.1 % yield"),
+        ("phenolate converted 95.6 %, isolated yield 59.1 % of the phenolate charged",
+         "95.6 % of the\nphenolate converted and 59.1 % of the charge isolated as acid"),
+        ("US 3,187,037, stirred autoclave: the patent's own reading", "55 to 59 % of the phenolate charged is isolated as acid"),
+        ("by the stoichiometry: phenolate converted 90.2 %", "95.6 % in S2 and 90.2 % in S3"),
+        ("phenol per dipotassium salt 0.96 mol/mol", "0.96 mol per mol of dipotassium"),
         ("phenol 681.4, CO2 318.6", "681.4 kg of phenol and 318.6 kg of CO2"),
+        ("in   phenol 705.5, KOH 687.3, CO2 329.2, HCl 468.9; total 2190.9", "| Total in | 2190.9 | 2275.4 |"),
+        ("HCl excess 22.3", "| Hydrochloric acid, unreacted excess, in the brine | 22.3 | 23.9 |"),
+        ("out  HBA 1000.0", "| Total out | 2190.9 | 2275.4 |"),
+        ("the stoichiometric acid is 446.6 kg/t", "447 kg/t at the patents' pH against the 469 kg/t"),
+        ("0.132 mol/L of free HCl in the liquor, pH 0.9", "which is pH 0.9 [calculated]"),
+        ("0.0434 mol/L at pKa1 4.582, pH 3.0", "6 g/L of HBA at pK1 4.582 [S10] gives pH 3.0"),
         ("in   phenol 705.5, KOH 687.3, CO2 329.2, HCl 468.9", "| 705.5 | 709.0 |"),
         ("KCl 913.2", "| 913.2 | 977.2 |"),
         ("phenol charged to the neutraliser 1152.8", "1152.8 kg of phenol per t passes the"),
@@ -75,10 +98,10 @@ def printed() -> str:
         ("without the extraction the phenol need is 731.8", "phenol need would be 731.8 kg/t"),
         ("from 50 wt% KOH 908", "about 908 kg of water per t"),
         ("KCl 19.6 g/100 g water", "**19.6 g KCl per 100 g of water**"),
-        ("H2SO4 631, K2SO4 1067 kg/t", "631 kg of H2SO4 and 1067 kg of K2SO4"),
+        ("H2SO4 631, K2SO4 1067 kg/t", "631 kg of H2SO4 (the same 5 % excess) and 1067 kg of\n`potassium-sulfate`"),
         ("potassium 1.031, aromatic rings 1.012", "1.031 and 1.012 of what entered"),
         ("dipotassium share of the salts 89 %", "89 mol% the dipotassium salt"),
-        ("isolated HBA 53.0 %", "54.1 % of the phenolate charged is in them"),
+        ("HBA salts 54.1 %", "54.1 % of the phenolate charged is in them"),
         ("salicylic acid 1040, KOH 845, KCl 1123", "1040 kg of salicylic acid, 845 kg of KOH and still makes 1123 kg of KCl"),
         ("KOH/p-cresol 3.85 mol/mol", "3.85 mol KOH/mol"),
         ("8 h cycle 20 m3; phenolate 2024 kg/h", "about **20 m3**"),
@@ -93,5 +116,7 @@ def test_the_quoted_numbers_are_the_scripts(printed: str, line: str, quoted: str
 
 def test_the_readme_quotes_the_same_balance() -> None:
     for number in ("706 kg of fresh phenol", "687 kg of KOH", "329 kg of CO2", "469 kg of HCl",
-                   "913 kg of potassium chloride", "681 kg of phenol and 319 kg of CO2"):  # fmt: skip
+                   "the stoichiometric 447 kg plus an assumed 5 % excess", "913 kg of potassium chloride",
+                   "22 kg of unreacted acid", "total 2191 kg", "681 kg of phenol and 319 kg of CO2",
+                   "90 to 96 %", "55 to 59 %"):  # fmt: skip
         assert number in README, number

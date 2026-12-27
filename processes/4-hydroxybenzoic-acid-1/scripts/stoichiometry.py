@@ -9,6 +9,8 @@ It stops with an error when a reaction or the balance does not close.
 
 from __future__ import annotations
 
+from math import log10
+
 # IUPAC 2021 abridged standard atomic weights, g/mol
 AW = {"C": 12.011, "H": 1.008, "O": 15.999, "K": 39.098, "S": 32.06, "Cl": 35.45}
 ATOMS = {
@@ -58,6 +60,7 @@ PHENOL_RECOVERY = 0.95  # ASSUMED, as in salicylic-acid-1
 ACID_EXCESS = 0.05  # ASSUMED
 WATER = 1000 / 270  # kg dissolution water per kg HBA, same example
 ACID_STRENGTH = 0.33  # hydrochloric acid of hydrogen-chloride-1
+PKA1 = 4.582  # first dissociation of HBA at 25 degC, OECD SIDS
 
 
 def check_reactions() -> None:
@@ -74,12 +77,32 @@ def per_t(species: str, mol: float) -> float:
 
 
 def example(name: str, phenolate: float, phenol: float, hba: float) -> dict[str, float]:
-    """Read one patent example (kg) as mol per mol of isolated HBA, and check its stated yields."""
+    """Read one patent example (kg) as mol per mol of isolated HBA.
+
+    Two readings of the same three weights, and they are not the same number:
+
+    * the patent's own, which counts the distilled phenol as phenolate that did not react, so
+      that "conversion" is 1 - phenol/phenolate and the "yield" is on that converted part;
+    * this brief's, which follows the stoichiometry: the distilled phenol is made by the
+      reaction (2 PhOK + CO2 -> K2(HBA) + PhOH), so it measures the dipotassium salt, not an
+      unconverted rest. The potassium then balances as 2*(dipotassium) + (monopotassium) +
+      (unreacted phenolate) = phenolate charged, which leaves
+      unreacted = phenolate - phenol - HBA and makes the real conversion much higher.
+
+    The second reading is the one the balance below uses; both are printed so the difference
+    from the patents' wording is on the record.
+    """
     k, back, acid = phenolate / MW["phenolate"], phenol / MW["phenol"], hba / MW["HBA"]
-    gap = k - back - acid
-    print(f"{name}: converted {100 * (1 - back / k):.1f} %, yield on converted {100 * acid / (k - back):.1f} %, "
-          f"on charged {100 * acid / k:.1f} %; phenolate {k / acid:.4f}, phenol distilled {back / acid:.4f}, "
-          f"not isolated {gap / acid:.4f} mol/mol HBA")  # fmt: skip
+    gap = k - back - acid  # unreacted phenolate plus the HBA salts that are not isolated
+    print(f"{name}: the patent's own reading, phenol counted as unconverted phenolate: "
+          f"converted {100 * (1 - back / k):.1f} %, yield on that {100 * acid / (k - back):.1f} %, "
+          f"on charged {100 * acid / k:.1f} %")  # fmt: skip
+    print(f"  by the stoichiometry: phenolate converted {100 * (back + acid) / k:.1f} %, isolated yield "
+          f"{100 * acid / k:.1f} % of the phenolate charged and {100 * acid / (back + acid):.1f} % of the "
+          f"phenolate that reacted; the distilled phenol is {100 * back / acid:.1f} % of the HBA, so that "
+          f"much of it is made as the dipotassium salt")  # fmt: skip
+    print(f"  per mol of isolated HBA: phenolate {k / acid:.4f}, phenol distilled {back / acid:.4f}, "
+          f"not isolated {gap / acid:.4f} mol")  # fmt: skip
     return {"K": k / acid, "back": back / acid, "gap": gap / acid}
 
 
@@ -118,7 +141,8 @@ def main() -> None:
     fed, phenol, rest = 20 / MW["phenolate"], 6.57 / MW["phenol"], 0.20 / MW["phenolate"]
     print(f"US 3,816,521 Example 5, reactor outlet over inlet: potassium {(2 * k2 + k1 + rest) / fed:.3f}, "
           f"aromatic rings {(k2 + k1 + phenol + rest) / fed:.3f}; dipotassium share of the salts {100 * k2 / (k1 + k2):.0f} %, "
-          f"HBA salts {100 * (k1 + k2) / fed:.1f} % and isolated HBA {100 * 11.07 / MW['HBA'] / fed:.1f} % of the phenolate")  # fmt: skip
+          f"HBA salts {100 * (k1 + k2) / fed:.1f} % and isolated HBA {100 * 11.07 / MW['HBA'] / fed:.1f} % of the phenolate; "
+          f"phenol per dipotassium salt {phenol / k2:.2f} mol/mol, the 1.00 of the reaction")  # fmt: skip
     koh, kcl = 57.66 * 0.5 / MW["KOH"], 230 * 0.166 / MW["KCl"]
     print(f"US 4,814,495 Example 1: potassium as KCl in the liquor {100 * kcl / koh:.1f} % of the KOH; salicylic acid "
           f"{100 * (0.71 + 230 * 0.003) / 37.1:.1f} % of the isolated HBA, half of it in the crystals")  # fmt: skip
@@ -141,6 +165,15 @@ def main() -> None:
     print(f"  dissolution water {1000 * WATER:.0f} and water with the {100 * ACID_STRENGTH:.0f} wt% acid {acid_water:.0f} kg/t; "
           f"KCl {100 * per_t('KCl', k) / water:.1f} g/100 g water")  # fmt: skip
     print(f"  HBA dissolved at 6 g/kg of the dissolution water {6 * WATER:.1f} kg/t, assumed loss {1000 * HBA_IN_LIQUOR:.1f} kg/t")
+    excess_mol = 1000 / MW["HBA"] * k * ACID_EXCESS * 1000  # mol of free HCl per t of HBA
+    free = excess_mol / water  # mol/L, taking 1 kg of liquor as 1 L
+    saturated = 6.0 / MW["HBA"]  # mol/L of HBA at its 25 degC solubility
+    stoichiometric = (PKA1 - log10(saturated)) / 2  # weak-acid pH where the acid only frees the salts
+    print(f"  acid excess and pH: the stoichiometric acid is {per_t('HCl', k):.1f} kg/t, the assumed "
+          f"{100 * ACID_EXCESS:.0f} % excess {per_t('HCl', k * ACID_EXCESS):.1f} kg/t more, which leaves "
+          f"{free:.3f} mol/L of free HCl in the liquor, pH {-log10(free):.1f}")  # fmt: skip
+    print(f"  at the stoichiometric point the dissolved HBA sets the pH itself: {saturated:.4f} mol/L at pKa1 "
+          f"{PKA1}, pH {stoichiometric:.1f}, which is the pH 3.0 to 3.4 the patents acidify to")  # fmt: skip
     k2so4 = per_t("K2SO4", k / 2)
     need = k2so4 / 0.12
     print(f"  with sulfuric acid: H2SO4 {per_t('H2SO4', k / 2 * (1 + ACID_EXCESS)):.0f}, K2SO4 {k2so4:.0f} kg/t, "
