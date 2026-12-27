@@ -43,20 +43,30 @@ anhydride. With rounded formula masses, 98.06 + 2 × 18.015 = 134.09 g/mol
 and 268.7 kg net water, or 1.367 kg product per kg pure anhydride.
 These exclude excess water, impurities and losses.
 
-Screen uncatalysed pressurised aqueous tubular hydration first. In [2] Modes
-1A/B, the maleic solution test basis was 45% mass/volume at 185 °C and
+Screen uncatalysed pressurised aqueous tubular hydration first. Patent [2]
+describes a reaction window of 135–195 °C and 11–15 bar. In Modes 1A/B,
+the maleic solution test basis was 45% mass/volume at 185 °C and
 12 bar (pressure reference unresolved). Turbulent operation without catalyst
 took 90 minutes to equilibrium versus 200 without turbulence. Aluminium
 borate shortened the turbulent case to 60 minutes but raises removal and
 residue questions. Catalyst life is unknown. These times do not size a
 continuous reactor. Compare stirred batch operation if solids limit circulation.
 
-Across feed types [2] reports 57–58% of charged acid equivalents as malic
-after reaction. For an all-maleic charge, the reported 1.2–1.5% residual
-would imply 98.5–98.8% single-pass maleic disappearance, including isomerisation.
-The pooled ranges cannot establish matched-run selectivity or conversion
-of a mixed recycle. Resolve the reported 2–3% unaccounted fraction before
-closing carbon. Overall isolated yield per fresh anhydride remains unknown.
+Across feed types, Table 3 of [2] reports the distribution of charged acid
+equivalents after reaction. Malic acid accounts for 57–58%, fumaric acid
+for 37–38% and residual maleic acid for 1.2–1.5%. The remaining 2–3% is
+unaccounted for and needs resolution before closing the carbon balance.
+For an all-maleic charge, the residual implies 98.5–98.8% single-pass
+maleic disappearance. Most of that disappearance splits between hydration
+to malic acid and isomerisation to fumaric acid. Only the malic fraction
+counts toward product yield.
+
+Before solubility losses, the estimated fumaric load is **0.55–0.58 kg
+fumaric acid per kg malic acid formed per pass** (own calculation using
+the molar mass ratio, (37/58 to 38/57) × 116.07/134.09). These bounds
+combine pooled ranges across feeds. They cannot establish matched-run
+selectivity or conversion of a mixed recycle. Overall isolated yield per
+fresh anhydride remains unknown.
 
 ## Recovery and recycle decisions
 
@@ -76,7 +86,8 @@ closing carbon. Overall isolated yield per fresh anhydride remains unknown.
    Test returning crude mother liquor to hydration with a controlled bleed
    to wastewater treatment. Measure acid losses in purge, discarded washes,
    fines and filter residues. Set purge by impurity accumulation and product
-   limits. Neither recycle ratio nor wash displacement is known.
+   limits. The fumaric load estimate gives a starting point for recovery.
+   The design recycle ratio and wash displacement remain open.
 
 ## Next deliverable
 
