@@ -340,6 +340,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
 | 228 | `anaerobic-wastewater-pretreatment` | High-rate anaerobic pretreatment of industrial wastewater | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | anaerobic-wastewater-pretreatment-1 (T2) |
 | - | `2-naphthol` | 2-Naphthol (with BON acid as a later step) | oxygenates | <1 (oecd-sids-2-naphthol) | n/a; sulfite and sulfate liquor, wastewater | sulfonation-caustic-fusion, isopropylnaphthalene-hydroperoxide, bon-acid | - | 2 | - |
+| - | `2-phenylphenol` | 2-Phenylphenol (ortho-phenylphenol) | oxygenates | n/a, to be sourced | low | - | - | 2 | ortho-phenylphenol-1 (T2) |
 | - | `acetic-acid-recovery` | Dilute acetic acid recovery (reusable operation) | oxygenates | n/a, to be sourced | n/a | extraction-azeotropic, azeotropic-distillation | - | 2 | - |
 | - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
