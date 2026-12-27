@@ -101,8 +101,12 @@ are assumed.
   MSF billet conversion passage and footnote 161 read via indexed text.
   Accepted rod divided by issued billet
   mass gives 1,556.557 / 2,081.116 ≈ 74.8% over the reported orders.
-  That corresponds to 1.337 t issued per accepted tonne, including about
+  The 74.8% low-side benchmark corresponds to 1.337 t issued per accepted tonne, including about
   18 kg/t rejected after receipt (28.10 t divided by accepted tonnage).
+  The audit criticised the roughly 75% yield as low, although the orders
+  set a minimum of 70%. For comparison, one converter had previously
+  achieved 86.4% (reported as 86.43%, with 13,720 kg of rod from
+  15,875 kg of billet).
   The shortfall includes rejects. Its recoverable fraction is unknown.
 - Bureau of Energy Efficiency, [Jamnagar 500 kg/batch furnace project
   report, §1.2, table 1.1](https://sidhiee.beeindia.gov.in/images/DigitalLibrary/637873442708923560.pdf#page=15),
