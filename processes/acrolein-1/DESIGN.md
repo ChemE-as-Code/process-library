@@ -280,7 +280,13 @@ bismuth compound). Revised 2026-12-12: hydroquinone links the shared estimate pr
 library ADR 0050). The catalyst stays a gap: the shared vocabulary now has MoO3 and cobalt oxide,
 but ecoinvent 3.11 cut-off has no bismuth or iron compound (its public correspondence file), and
 bismuth, a critical raw material and a main metal of the catalyst, is never cut; a proxy of the
-molybdenum, cobalt and carrier alone would leave it out. The acid water, first a gap here, is
+molybdenum, cobalt and carrier alone would leave it out. Revised 2026-12-27 (library #1782): the
+catalyst links the shared screening proxy bismuth-molybdate-coated-catalyst. The tube charge of
+SRC-1's Example A (1.0 m at 37 and 1.7 m at 42 wt% active material) gives 40.1 wt% active
+material, and SRC-2's preferred atomic ratio (Mo 15, Co 6.37, Bi 1.3, Fe 1.35, K 0.071) its metals:
+per kg of catalyst 0.284 kg MoO3, 0.063 kg CoO, 0.036 kg Bi and 0.014 kg Fe2O3, the rest a ceramic
+carrier. ASSUMED that SRC-2's composition stands for SRC-1's; the amount stays ASSUMED. The gap texts
+in lca/lca.yaml describe core's own study, which links no background. The acid water, first a gap here, is
 burnt in the foreground (D-016). One
 product: since D-015 no steam is exported, so nothing is allocated (the earlier exergy
 allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
@@ -289,7 +295,7 @@ Fossil CO2: 0.213 kg/kg from the reactor and the oxidiser and 0.312 kg/kg from t
 that holds only this CO2 (and the incinerator's methane slip).
 Catalyst: a consumable with an ASSUMED charge, 29.5 m3 of coated catalyst (SRC-1 Example A's
 20.8 m3 for 40 960 m3(STP)/h, scaled to this reactor's 58 050 m3(STP)/h), at 1.2 t/m3 and replaced
-every 4 years (no open catalyst life read): about 9 t/a, its metal contents unknown (I-07).
+every 4 years (no open catalyst life read): about 9 t/a, its metal contents estimated (I-07).
 Emission exclusions: fugitive leaks, the column vents (to X-501 in a real plant), storage
 breathing, the oxidiser's and the incinerator's NOx and CO, the catalyst change.
 Consumer link: dl-methionine-1 counts pure acrolein (its D-003); its lca/mappings.yaml links its
@@ -429,8 +435,9 @@ destruction, fan data and the fan's heat neglected in the script (D-016).
 - I-05 Closed 2026-12-12: the reactor's steam heats the reboilers (D-015). Open within it: the
   steam system's losses and a back-pressure turbine on K-101 as a variant.
 - I-06 Closed 2026-12-12: SRC-6 and SRC-8 read in the original PDFs (source register, D-013).
-- I-07 Catalyst charge, life and composition from an open source, and a background for its
-  bismuth (and iron) so that a component proxy can be built (D-014); until then it stays a gap.
+- I-07 Catalyst charge and life from an open source, and the composition of the very catalyst of
+  SRC-1 (DE-A 29 09 597, not read). Its background is closed 2026-12-27 by a component proxy with
+  bismuth and iron (D-014, library #1782).
   Hydroquinone closed 2026-12-12 by the shared estimate proxy (D-011). The acid water's
   treatment is closed by the foreground incinerator (D-016).
 - I-08 The incinerator's heat recovery (a waste-heat boiler would cover part of the LP steam
