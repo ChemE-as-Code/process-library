@@ -178,14 +178,14 @@ lead sitting in grids in the feed above.
 
 | Source | Finding | Use |
 |---|---|---|
-| S1 Table 5.7, route A plant | 43 000 t/a of crude lead from 42 000 t/a of batteries, with 5 400 lead scrap, 2 600 secondary material and 10 700 returns. Even if those three were pure lead, the batteries would need 58 % Pb. With 54.6 % they hold 22 900 t | Crude lead per t of battery is **not** a recovery |
+| S1 Table 5.7, route A plant | 43 000 t/a of crude lead from 42 000 t/a of batteries, with 5 400 lead scrap, 2 600 secondary material and 10 700 returns. Even if those three were pure lead, the batteries would need 58 % Pb. At the 54.6 % assumed for the feed proposed here, they would hold 22 900 t | Crude lead per t of battery is **not** a recovery |
 | Same | 7 000 t/a NaOH and 2 200 t/a soda; the NaOH alone could form 12 400 t/a Na₂SO₄, but 4 700 is listed | NaOH strength and other uses are not stated; do not derive alkali demand |
 | Same | 4 700 t of sulfate is 112 kg per t of battery, near the paste-only value of 101 | Fits paste sulfur, with acid handled elsewhere |
 | Same | 33 Nm³ gas, 56 kg coke and 88 kWh per t of crude lead, all below the Table 5.9 ranges; slag appears twice at 10 000 t/a | Returns inflate the divisor; one slag line may be a duplicate |
 | S1 Table 5.8, route B plant | Batteries (50 000-60 000 t/a, dry) hold 35 000-42 000 t Pb at 70 % on a dry basis; other scrap adds up to 13 250-16 500 t. Bullion is 49 000-50 000 t | Plausible, but recovery cannot be derived without the scrap's lead content |
 | Same | Matte is about 200 kg, coke 100-120 kg and iron 110-140 kg per t of bullion | Matte and coke agree with the ranges above |
 | Same | Electricity is printed as 10 390 000 Wh/a | Almost certainly kWh, which gives 210 kWh/t; not used |
-| S2 | 2.12 kg of batteries (labelled above 80 % Pb) per 1.786 kg of metal hold only about 1.16 kg Pb at 54.6 % | About a third of the metal comes from other scrap; the battery demand must not be copied |
+| S2 | 2.12 kg of batteries per 1.786 kg of metal, with the battery input labelled above 80 % Pb: at least 1.70 kg Pb by that label. If the input instead had the 54.6 % assumed for the feed proposed here, it would hold about 1.16 kg | The label and the proposed feed differ in lead content, and the reason is not established. The contribution of other scrap is **unknown** and is not inferred from this gap; do not copy the battery demand to the proposed feed |
 | S2 | Kilogram inputs and outputs differ: 2.19 to 2.04 in battery preparation, 5.50 to 6.02 in smelting | Benchmark only, not a balance |
 
 ## Emissions
