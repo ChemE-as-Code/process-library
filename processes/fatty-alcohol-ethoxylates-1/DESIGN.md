@@ -34,7 +34,7 @@ opened and read in this work on 2026-12-27 (patents: the text on Google Patents)
 | SRC-18 | this library: `ethylene-oxide-1`, `mdea-1`, `fatty-amines-1`, `lci/open/chemicals-organics-b3.yaml`, `coverage.yaml` | overlap, feed link and the open estimates (D-001, D-007) | library, internal |
 
 Found but not read: the original of SRC-7's rate constant (Amaral and Giudici 2011,
-doi:10.1002/ceat.201100215) and the kinetic papers of Santacesaria et al. (1992), behind a paywall;
+doi:10.1002/ceat.201100215) and the kinetic papers of Santacesaria et al. (1992), not opened;
 the ERASM surfactant inventories (doi:10.1007/s11367-017-1384-x), whose site refused the request.
 No value is taken from them.
 
