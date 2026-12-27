@@ -17,9 +17,20 @@ criteria before it could displace fresh LiCl.
 
 ## Route and gate choices
 
-A diaphragm cell physically separates the electrode products to limit reaction
-of lithium with chlorine. Compare the added electrical resistance and diaphragm
-replacement against the risk of product remixing in an undivided bath [1, 7].
+The issue’s index of [7] identifies the diaphragm cell as the dominant
+industrial route and diaphragm-free and circulating-melt cells as minor
+variants. The diaphragm keeps lithium and chlorine apart to limit
+recombination [1]. Removing it simplifies the apparatus [1]. According to
+the issue’s index of [7], the unlined diaphragm-free cell lasts longer but
+uses more power. The power difference is unquantified here.
+
+Use the diaphragm-free circulating cell as the reference because the open
+patent [1] reports voltage, current efficiency and a mole balance across
+its examples. The 30.04 kWh DC/kg Li estimate applies to the 12 kA patent
+case for this minor variant and should not be treated as an industry average.
+Before fixing the route, obtain publicly available diaphragm-cell data on
+voltage, current efficiency and diaphragm life.
+
 For the reference variant, circulation carries liquid lithium away from the
 steel cathode. Withdraw chlorine separately at the graphite anode. Settle the
 metal and salt under dry argon, skim the lighter metal for casting and return
