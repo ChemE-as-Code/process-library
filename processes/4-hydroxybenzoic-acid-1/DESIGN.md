@@ -12,8 +12,8 @@ a molar basis is stated; "per t" means per tonne of isolated 4-hydroxybenzoic ac
 100 % basis.
 
 **Result.** The reference route carboxylates dry potassium phenolate with carbon dioxide at 200
-to 230 °C and 3 to 6 bar(g), takes the melt up in water, extracts the phenol, acidifies with
-hydrochloric acid and crystallises the acid. Three facts decide the design, and all three differ
+to 230 °C and 3 to 6 bar(g), takes the melt up in water, acidifies with hydrochloric acid,
+crystallises the acid and extracts the phenol from the mother liquor. Three facts decide the design, and all three differ
 from [salicylic-acid-1](../salicylic-acid-1/DESIGN.md): **about 1.7 mol of phenolate are charged
 per mol of acid isolated**, so only 55 to 59 % of the phenolate charged leaves as product
 [calculated from S2 and S3], because the dipotassium salt takes a second potassium from another
@@ -42,9 +42,10 @@ feed gap that motivates the entry is the liquid-crystalline polyester of **#1512
 families name HBA as the monomer of high-strength, heat-resistant liquid-crystalline polyesters
 [S1, S6], and the library has no LCP process.
 
-**Inside the brief:** phenol neutralisation, phenolate drying, carboxylation, phenol recovery,
-dissolution, acidification, crystallisation, filtration and drying of crystalline HBA, and the
-brine leaving the plant.
+**Inside the brief:** phenol neutralisation, phenolate drying, carboxylation with the gas loop
+that condenses the phenol of the reaction, dissolution, acidification, crystallisation,
+filtration and drying of crystalline HBA, recovery of the phenol from the acidified mother
+liquor, and the brine leaving the plant.
 
 **Outside:** phenol, caustic potash, CO2 and acid production; the electrolysis that would
 regenerate potassium from the brine (D-006); the esterification to the parabens, which is
@@ -86,7 +87,7 @@ method, no accessible primary figure) — the only production figure in this bri
 | Temperature | 463 K, one stage | 470 to 505 K. Below about 200 °C salicylic acid forms increasingly, above it decomposition sets in [S2]; S1 puts the window of its own improved variant at 230 to 450 °C |
 | Conversion per pass | 89 % of the phenoxide | **at least 90 to 96 % of the phenolate** [calculated from the potassium balance of the weights of S2 and S3; 92 to 98 % on the balance of D-005, which also counts the dissolved acid and the salicylic acid as reacted]. The "65 % conversion" both patents state is their own convention: it counts the phenol the reaction itself releases as phenolate that did not react (D-004) |
 | Yield | 88 % of salicylate on phenol charged | **55 to 59 % of the phenolate charged is isolated as acid** [S2, S3], because the dipotassium salt consumes two phenolate per ring carboxylated; the patents express the same examples as 85 to 93 % "on converted phenolate". About 50 % for the plain solid-gas reaction in general practice [S1] |
-| Phenol handling | Stripped under vacuum, recovered from the liquors | Carried out continuously by a hot CO2/inert gas loop and condensed [S2, S3], plus extraction from the aqueous liquor [S4, S5] |
+| Phenol handling | Stripped under vacuum, recovered from the liquors | Carried out continuously by a hot CO2/inert gas loop and condensed [S2, S3], plus extraction of the acidified mother liquor, where the unreacted phenolate ends up as phenol [S4, S5] (D-007) |
 | Acid | Sulfuric, sodium sulfate liquor | **Hydrochloric** preferred [S5], chloride brine, so that the potassium can be electrolysed back (D-006) |
 | Reactor | Kneader-reactor on the dry powder | Granular or briquetted fixed bed in a gas loop [S2], stirred autoclave [S3], or a stirred suspension in light oil [S4] (D-002) |
 
@@ -181,7 +182,7 @@ also came from phenolate that reacted, and neither is in the three weights. The 
 adds both, as the losses S5's Example 1 measures (22.2 and 11.1 kg per t, **ASSUMED** to apply to
 these charges), and its own conversions are therefore 97.6 % and 92.1 % [calculated], with 38.9
 and 137.7 kg/t of phenolate left unreacted — the phenolate that the acidification turns back into
-phenol, and which the extraction of D-007 recovers. **Patent-derived bound and balance figure are
+phenol, and which step 6 of D-007 recovers. **Patent-derived bound and balance figure are
 printed and quoted apart; neither is the patents' 65 %.**
 
 What the dipotassium salt limits is not the conversion but the acid per phenolate: 59.1 % and
@@ -230,15 +231,17 @@ The water arriving with the 33 wt% acid, the dissolution water and the crystal w
 rather than reactants and stay outside the table; they are treated in D-006 and D-007.
 
 The phenolate left unreacted, 38.9 kg/t in the reference line and 137.7 kg/t in the sensitivity,
-takes no carbon dioxide and makes no acid: it comes back as the phenol the acidification frees,
-of which D-007 extracts 95 %, so it appears above only in the phenol lines. The conversion of
+takes no carbon dioxide and makes no acid: it comes back as the 27.7 kg/t of phenol the
+acidification frees, of which step 6 of D-007 recovers 95 %, so it appears above only in the
+phenol lines. The conversion of
 this balance and its assumed liquor loss are therefore one assumption seen twice — count less
 acid as dissolved, and the same kilograms move from converted to unreacted phenolate and out
 again as recovered phenol. The theoretical minimum is
 681.4 kg of phenol and 318.6 kg of CO2 per t; the fresh phenol is only 3.5 % above it because
 the phenol released by reaction 2 is recycled. Internally, 1152.8 kg of phenol per t passes the
-neutraliser: 705.5 fresh, 421.1 condensed from the gas loop and 26.3 extracted from the liquor
-[calculated]. Without the liquor extraction the phenol need would be 731.8 kg/t.
+neutraliser: 705.5 fresh, 421.1 condensed from the gas loop and 26.3 recovered from the
+acidified mother liquor, where the unreacted phenolate turns into phenol (D-007, step 6)
+[calculated]. Without that recovery the phenol need would be 731.8 kg/t.
 
 Drying the phenolate evaporates about 908 kg of water per t (the water of 50 wt% caustic potash
 plus the water of neutralisation, calculated). Its duty is **open**; S4 reports the alternative,
@@ -280,9 +283,14 @@ potassium loop, not because the brine is harmless.
 
 1. **Water take-up** of the carboxylation melt; S5's comparative example uses about 3.7 kg of
    water per kg of acid, adopted here as the water basis.
-2. **Phenol extraction** from the aqueous phase with a water-immiscible solvent — toluene in S4
-   and S5, which then goes to a caustic-potash wash so the phenol returns as phenolate. **95 % of
-   the phenol freed is recovered, ASSUMED**, as in salicylic-acid-1; S4 reports 98.5 % and over.
+2. **Phenol extraction from the alkaline solution** with a water-immiscible solvent — toluene in
+   S4 and S5, which then goes to a caustic-potash wash so the phenol returns as phenolate. It
+   takes out the *free* phenol the solution carries. In the reference case that is nearly
+   nothing: the gas loop has already condensed 421.1 kg/t out of the reactor and S2 reports only
+   0.3 % phenol left in the melt, so **the balance credits this step with no phenol** and the
+   whole extraction credit of D-005 belongs to step 6. The step stays in the train because the
+   suspension variant of S4, where no gas loop removes the phenol, needs it here: its Example 5
+   extracts 6.57 kg of free phenol per 20 kg of phenolate at exactly this point.
 3. **Decolourisation** at pH about 5.8 with bisulfite, zinc dust and activated carbon, then
    filtration [S9]. Whether a polymer-grade product needs it is open; a zinc-bearing filter cake
    would be a waste this brief has not quantified.
@@ -302,6 +310,17 @@ potassium loop, not because the brine is harmless.
    cooling curve read, and belongs to its ether variant. Solubility of HBA: 6 g/L at 25 °C [S10];
    **the solubility against temperature, which sets the crop, is open**, so the mother-liquor
    loss is taken as the 6 g/L of the dissolution water, 22.2 kg/t.
+6. **Phenol recovery from the acidified mother liquor**, by the same solvent extraction and
+   caustic-potash wash as step 2. This is where the phenol of D-005's extraction credit appears,
+   and it cannot appear earlier: the 38.9 kg/t of phenolate that never reacted is a potassium
+   salt in the alkaline solution of steps 1 to 3 and stays in the water phase there; the
+   acidification of step 4 is what turns it into 27.7 kg/t of free phenol [calculated]. S5's
+   analysis of its *acidified* mother liquor, 2.5 wt% phenol beside 16.6 wt% KCl, is the
+   measurement that puts the phenol at this point of the train. **95 % of it is recovered,
+   ASSUMED**, as in salicylic-acid-1 — 26.3 kg/t back to the neutraliser and 1.4 kg/t out with
+   the brine; S4 reports 98.5 % and over for its own extraction. Whether the extraction is run
+   on the filtrate (as written) or on the acidified slurry before filtration is **open**, and
+   the balance is the same either way.
 
 Equipment, materials of construction (hot alkali melt, then hot chloride brine), filtration area,
 wash ratio and drying duty are all **open**.
@@ -324,8 +343,8 @@ here makes them. The theoretical charge per t of ester [calculated]:
 | benzyl | 228.25 | 605 | 474 benzyl alcohol | 79 |
 
 The food grade is specified: at least 99 % assay for E 218 and 99.5 % for E 214, loss on drying
-at most 0.5 %, sulphated ash at most 0.05 %, and **p-hydroxybenzoic acid plus salicylic acid at
-most 0.35 %** expressed as the acid [S11]. That last limit ties the ester plant to the acid
+at most 0.5 %, sulphated ash at most 0.05 %, and **free 4-hydroxybenzoic acid plus salicylic
+acid at most 0.35 %** — the two acids named by the entry, not the 4-hydroxyisophthalic acid [S11]. That last limit ties the ester plant to the acid
 plant's isomer control. Catalyst, excess alcohol, water removal, the ester distillation or
 crystallisation and the alcohol recovery are **open**; nothing here is a design.
 

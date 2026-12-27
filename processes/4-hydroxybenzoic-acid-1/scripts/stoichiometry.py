@@ -127,8 +127,10 @@ def balance(name: str, case: dict[str, float]) -> dict[str, float]:
     print("  in   " + ", ".join(f"{s} {per_t(s, n):.1f}" for s, n in feeds.items()) + f"; total {fed:.1f}")
     print("  out  " + ", ".join(f"{s} {per_t(alias.get(s, s), n):.1f}" for s, n in outs.items()) + f"; total {made:.1f}")
     print(f"  phenol charged to the neutraliser {per_t('phenol', k):.1f}, returned by the gas loop "
-          f"{per_t('phenol', case['back']):.1f}, by extraction {per_t('phenol', freed - lost):.1f}")  # fmt: skip
-    print(f"  without the extraction the phenol need is {per_t('phenol', 1 + case['gap']):.1f}")
+          f"{per_t('phenol', case['back']):.1f}, recovered from the acidified mother liquor "
+          f"{per_t('phenol', freed - lost):.1f} of the {per_t('phenol', freed):.1f} the acidification frees "
+          f"from the unreacted phenolate")  # fmt: skip
+    print(f"  without that recovery the phenol need is {per_t('phenol', 1 + case['gap']):.1f}")
     reacted = case["back"] + carboxylated  # phenolate taken by reactions 2 and 3, 2 per dipotassium salt
     print(f"  phenolate converted {100 * reacted / k:.1f} % on this balance (the weights alone give at least "
           f"{100 * (case['back'] + 1) / k:.1f} %; the difference is the {1000 * HBA_IN_LIQUOR:.1f} kg/t "

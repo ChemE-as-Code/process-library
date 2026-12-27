@@ -6,6 +6,7 @@ texts quote are those scripts/stoichiometry.py prints.
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -100,8 +101,10 @@ def printed() -> str:
         ("in   phenol 705.5, KOH 687.3, CO2 329.2, HCl 468.9", "| 705.5 | 709.0 |"),
         ("KCl 913.2", "| 913.2 | 977.2 |"),
         ("phenol charged to the neutraliser 1152.8", "1152.8 kg of phenol per t passes the"),
-        ("returned by the gas loop 421.1, by extraction 26.3", "421.1 condensed from the gas loop and 26.3 extracted"),
-        ("without the extraction the phenol need is 731.8", "phenol need would be 731.8 kg/t"),
+        ("returned by the gas loop 421.1, recovered from the acidified mother liquor 26.3 of the 27.7",
+         "421.1 condensed from the gas loop and 26.3 recovered from the\nacidified mother liquor"),
+        ("the acidification frees from the unreacted phenolate", "27.7 kg/t of free phenol [calculated]"),
+        ("without that recovery the phenol need is 731.8", "Without that recovery the phenol need would be 731.8 kg/t"),
         ("from 50 wt% KOH 908", "about 908 kg of water per t"),
         ("KCl 19.6 g/100 g water", "**19.6 g KCl per 100 g of water**"),
         ("H2SO4 631, K2SO4 1067 kg/t", "631 kg of H2SO4 (the same 5 % excess) and 1067 kg of\n`potassium-sulfate`"),
@@ -118,6 +121,19 @@ def printed() -> str:
 def test_the_quoted_numbers_are_the_scripts(printed: str, line: str, quoted: str) -> None:
     assert line in printed
     assert quoted in DESIGN
+
+
+def test_the_phenol_recovery_follows_the_acidification() -> None:
+    """D-005 credits the phenol the acidification frees, so D-007 must recover it after step 4."""
+    train = DESIGN.split("### D-007")[1].split("### D-008")[0]
+    numbered = re.split(r"^(\d)\. ", train, flags=re.MULTILINE)[1:]
+    steps = {int(n): body for n, body in zip(numbered[::2], numbered[1::2])}
+    assert "Acidification" in steps[4] and "Phenol recovery from the acidified mother liquor" in steps[6]
+    assert "the balance credits this step with no phenol" in steps[2]
+    assert "26.3 kg/t back to the neutraliser and 1.4 kg/t out with" in train
+    assert "0.35 %" in DESIGN.split("### D-008")[1] and "4-hydroxyisophthalic" not in DESIGN.split("at most 0.35 %")[0][-400:]
+    note = next(f["note"] for f in MANIFEST["chemistry"]["outputs"] if f["chemical"] == "salicylic-acid")
+    assert "free 4-hydroxybenzoic acid plus salicylic acid in E 218 and E 214 to 0.35 % together" in note
 
 
 def test_the_readme_quotes_the_same_balance() -> None:

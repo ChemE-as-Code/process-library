@@ -2,8 +2,9 @@
 
 A [design brief](DESIGN.md) for
 [#1597](https://github.com/ChemE-as-Code/process-library/issues/1597): 4-hydroxybenzoic acid by
-Kolbe-Schmitt carboxylation of dry potassium phenolate with carbon dioxide, water take-up, phenol
-extraction, acidification with hydrochloric acid and crystallisation. The basis is 10 kt/a at a
+Kolbe-Schmitt carboxylation of dry potassium phenolate with carbon dioxide, water take-up,
+acidification with hydrochloric acid, crystallisation and extraction of the phenol from the
+acidified mother liquor. The basis is 10 kt/a at a
 generic site (ASSUMED, for sizing arithmetic only).
 
 Potassium, not sodium, is what makes the para acid; the counterpart with sodium is
