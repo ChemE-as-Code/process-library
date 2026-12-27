@@ -105,10 +105,8 @@ steps:
     block: PREP
     title: Quicklime mill
     class: Crushing
-    recovery:
-      outlets: {out: {CAO: 1.0, CACO3: 1.0, MGO: 1.0, SIO2: 1.0, AL2O3: 1.0, FE2O3: 1.0}}
-      provenance: assumed
-      source: "D-004: the mill passes all of the quicklime to the premixer (its aspiration dust returned, ASSUMED)"
+    # core refuses `recovery:` on a pass-through class (the class already passes everything on):
+    # D-004: the mill passes all of the quicklime to the premixer (its aspiration dust returned, ASSUMED)
     links: [{target: equipment, ref: Z-101}]
     ports:
       - {id: in, direction: in, delegates: ql}
@@ -203,7 +201,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-003: from the quicklime silo, 30 C (ASSUMED); the NASA data of the solids start at 300 K"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {CAO: 0.936117, CACO3: 0.034097, MGO: 0.015944, SIO2: 0.007534, AL2O3: 0.004731, FE2O3: 0.001577}, provenance: given, source: "D-003: lime-1's product stream S9 (calculated there by cheme process propagate) as mass fractions: 93.6 wt% CaO, 1.5 wt% residual CO2 as 3.4 wt% CaCO3, 1.6 wt% MgO and the inert oxides"}
-        flow: {value: 7953.52, provenance: calculated, source: 'cheme process propagate: spec rate (S12 flow kg/h 10000)', fingerprint: 0fad2d6e2b7d704f}
+        flow: {value: 7953.52, provenance: calculated, source: 'cheme process propagate: spec rate (S12 flow kg/h 10000)', fingerprint: 67d9b412b2945bc0}
   - id: S2
     title: Milled quicklime to the premixer
     from: Z101.out
@@ -212,8 +210,8 @@ streams:
     state:
       design:
         temperature: {value: 303.15, provenance: assumed, source: "D-003: the mill's heat-up neglected (ASSUMED)"}
-        flow: {value: 7953.52, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1', fingerprint: 4a216ba456702210}
-        composition: {basis: mole_fraction, values: {CAO: 0.947878, CAOH2: 0.0, CACO3: 0.0193442, MGO: 0.0224624, SIO2: 0.00712002, AL2O3: 0.00263467, FE2O3: 0.00056075, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1', fingerprint: 4a216ba456702210}
+        flow: {value: 7953.52, provenance: calculated, source: 'cheme process propagate: pass-through Z101 from S1', fingerprint: 1e892f643c201cc7}
+        composition: {basis: mass_fraction, values: {CAO: 0.936117, CACO3: 0.034097, MGO: 0.015944, SIO2: 0.007534, AL2O3: 0.004731, FE2O3: 0.001577}, provenance: calculated, source: 'cheme process propagate: pass-through Z101 from S1', fingerprint: 1e892f643c201cc7}
   - id: S3
     title: Process water to the premixer
     from: WATER.out
@@ -243,8 +241,8 @@ streams:
     template: all
     state:
       design:
-        composition: {basis: mole_fraction, values: {CAO: 0.319069, CAOH2: 0.0, CACO3: 0.00651152, MGO: 0.00756115, SIO2: 0.0023967, AL2O3: 0.000886866, FE2O3: 0.000188756, H2O: 0.663386, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 08a3bdef3344cff7}
-        flow: {value: 12926.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 6f6a44be34230cac}
+        composition: {basis: mole_fraction, values: {CAO: 0.319069, CAOH2: 0.0, CACO3: 0.00651151, MGO: 0.00756115, SIO2: 0.0023967, AL2O3: 0.000886866, FE2O3: 0.000188756, H2O: 0.663386, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: a2dbfcab3e386dae}
+        flow: {value: 12926.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 08e860862aab527d}
   - id: S6
     title: Hydrate, steam and air from the hydrator
     from: R101.out
@@ -252,8 +250,8 @@ streams:
     template: all
     state:
       design:
-        composition: {basis: mole_fraction, values: {CAO: 0.00132748, CAOH2: 0.264577, CACO3: 0.00542655, MGO: 0.00630129, SIO2: 0.00199735, AL2O3: 0.000739093, FE2O3: 0.000157305, H2O: 0.287829, N2: 0.337162, O2: 0.0904504, AR: 0.00403286}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S9', fingerprint: c44cd3720a7b0421}
-        flow: {value: 19193.9, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S9', fingerprint: 19cede68c785ab8d}
+        composition: {basis: mole_fraction, values: {CAO: 0.00132748, CAOH2: 0.264577, CACO3: 0.00542654, MGO: 0.00630129, SIO2: 0.00199735, AL2O3: 0.000739093, FE2O3: 0.000157305, H2O: 0.287829, N2: 0.337162, O2: 0.0904504, AR: 0.00403286}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S9', fingerprint: bc16036654d0d963}
+        flow: {value: 19193.9, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5 S9', fingerprint: 2e1ec7a498c91f4e}
   - id: S7
     title: Hydrate, steam and air from the finishing chamber
     from: R102.out
@@ -262,8 +260,8 @@ streams:
     state:
       design:
         temperature: {value: 373.15, provenance: assumed, source: "D-006: hydrator outlet at 100 C (ASSUMED)"}
-        flow: {value: 19193.9, provenance: calculated, source: 'cheme process propagate: mixer R102 from S6', fingerprint: 0b1b1982560e9e2a}
-        composition: {basis: mole_fraction, values: {CAO: 0.00132748, CAOH2: 0.264577, CACO3: 0.00542655, MGO: 0.00630129, SIO2: 0.00199735, AL2O3: 0.000739093, FE2O3: 0.000157305, H2O: 0.287829, N2: 0.337162, O2: 0.0904504, AR: 0.00403286}, provenance: calculated, source: 'cheme process propagate: mixer R102 from S6', fingerprint: 59d85d0f24997ee5}
+        flow: {value: 19193.9, provenance: calculated, source: 'cheme process propagate: mixer R102 from S6', fingerprint: 41b5e15f28b000b3}
+        composition: {basis: mole_fraction, values: {CAO: 0.00132748, CAOH2: 0.264577, CACO3: 0.00542654, MGO: 0.00630129, SIO2: 0.00199735, AL2O3: 0.000739093, FE2O3: 0.000157305, H2O: 0.287829, N2: 0.337162, O2: 0.0904504, AR: 0.00403286}, provenance: calculated, source: 'cheme process propagate: mixer R102 from S6', fingerprint: 3c748a13908e6ce0}
   - id: S8
     title: Hydrator vent gas with its dust
     from: V101.gas
@@ -272,8 +270,8 @@ streams:
     state:
       design:
         temperature: {value: 373.15, provenance: assumed, source: "D-006: vent leaves at the hydrator temperature (ASSUMED)"}
-        flow: {value: 8808.58, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 2d5d4c81aabbdb68}
-        composition: {basis: mole_fraction, values: {CAO: 2.87373e-06, CAOH2: 0.000572757, CACO3: 1.17474e-05, MGO: 1.3641e-05, SIO2: 4.32387e-06, AL2O3: 1.59999e-06, FE2O3: 3.40534e-07, H2O: 0.39497, N2: 0.47212, O2: 0.126656, AR: 0.00564712}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 2d5d4c81aabbdb68}
+        flow: {value: 8808.58, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 5b6b63498b384e24}
+        composition: {basis: mole_fraction, values: {CAO: 2.87373e-06, CAOH2: 0.000572757, CACO3: 1.17474e-05, MGO: 1.3641e-05, SIO2: 4.32387e-06, AL2O3: 1.59999e-06, FE2O3: 3.40534e-07, H2O: 0.39497, N2: 0.47212, O2: 0.126656, AR: 0.00564712}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 5b6b63498b384e24}
   - id: S9
     title: Filter dust back to the hydrator
     from: F101.dust
@@ -281,8 +279,8 @@ streams:
     template: all
     state:
       design:
-        composition: {basis: mole_fraction, values: {CAO: 0.00473212, CAOH2: 0.943146, CACO3: 0.0193442, MGO: 0.0224624, SIO2: 0.00712002, AL2O3: 0.00263467, FE2O3: 0.00056075, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F101 from S8 (tear, broyden)', fingerprint: 834527ffbd5d421e}
-        flow: {value: 15.96, provenance: calculated, source: 'cheme process propagate: recycle F101 from S8 (tear, broyden)', fingerprint: 834527ffbd5d421e}
+        composition: {basis: mole_fraction, values: {CAO: 0.00473212, CAOH2: 0.943146, CACO3: 0.0193442, MGO: 0.0224624, SIO2: 0.00712002, AL2O3: 0.00263467, FE2O3: 0.00056075, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F101 from S8 (tear, broyden)', fingerprint: 3b0e13dce2d88347}
+        flow: {value: 15.96, provenance: calculated, source: 'cheme process propagate: recycle F101 from S8 (tear, broyden)', fingerprint: 3b0e13dce2d88347}
   - id: S10
     title: Clean vent gas to atmosphere
     from: F101.gas
@@ -301,8 +299,8 @@ streams:
     state:
       design:
         temperature: {value: 373.15, provenance: assumed, source: "D-006: hydrator outlet at 100 C (ASSUMED)"}
-        flow: {value: 10385.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 2d5d4c81aabbdb68}
-        composition: {basis: mole_fraction, values: {CAO: 0.00463669, CAOH2: 0.924129, CACO3: 0.0189542, MGO: 0.0220095, SIO2: 0.00697645, AL2O3: 0.00258154, FE2O3: 0.000549444, H2O: 0.0201632, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 2d5d4c81aabbdb68}
+        flow: {value: 10385.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 5b6b63498b384e24}
+        composition: {basis: mole_fraction, values: {CAO: 0.00463669, CAOH2: 0.924129, CACO3: 0.0189541, MGO: 0.0220095, SIO2: 0.00697645, AL2O3: 0.00258154, FE2O3: 0.000549444, H2O: 0.0201632, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 5b6b63498b384e24}
   - id: S12
     title: Hydrated lime product
     from: S201.product
@@ -310,8 +308,8 @@ streams:
     template: all
     state:
       design:
-        composition: {basis: mole_fraction, values: {CAO: 0.000962696, CAOH2: 0.949771, CACO3: 0.00787076, MGO: 0.0159941, SIO2: 0.00362122, AL2O3: 0.00133998, FE2O3: 0.000285197, H2O: 0.0201553, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 5544935e2b11e453}
-        flow: {value: 9999.95, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 5544935e2b11e453}
+        composition: {basis: mole_fraction, values: {CAO: 0.000962696, CAOH2: 0.949771, CACO3: 0.00787071, MGO: 0.0159941, SIO2: 0.00362122, AL2O3: 0.00133998, FE2O3: 0.000285197, H2O: 0.0201553, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 1274b7ee9e1a9e42}
+        flow: {value: 9999.95, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 1274b7ee9e1a9e42}
   - id: S13
     title: Grit
     from: S201.grit
@@ -319,8 +317,8 @@ streams:
     template: all
     state:
       design:
-        composition: {basis: mole_fraction, values: {CAO: 0.100995, CAOH2: 0.251615, CACO3: 0.309643, MGO: 0.179778, SIO2: 0.0949748, AL2O3: 0.0351441, FE2O3: 0.00747993, H2O: 0.0203702, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 5544935e2b11e453}
-        flow: {value: 385.346, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 5544935e2b11e453}
+        composition: {basis: mole_fraction, values: {CAO: 0.100996, CAOH2: 0.251615, CACO3: 0.309642, MGO: 0.179778, SIO2: 0.094975, AL2O3: 0.0351442, FE2O3: 0.00747994, H2O: 0.0203702, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 1274b7ee9e1a9e42}
+        flow: {value: 385.346, provenance: calculated, source: 'cheme process propagate: separator S201 from S11', fingerprint: 1274b7ee9e1a9e42}
   - id: P1
     title: Quicklime mill electricity
     kind: energy
