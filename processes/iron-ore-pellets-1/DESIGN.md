@@ -27,24 +27,33 @@ activity unchanged.
 
 ## D-002 · Route and operations
 
-EPA pp. 11.23-5–6 and BREF p. 191 guide the comparison.
+AP-42 p. 11.23-5 reports that most large plants and new plants use the
+grate-kiln. For this gas-fired case select the travelling grate because
+it typically burns oil or gas, while grate-kilns predominantly burn coal
+(BREF p. 191). A single supported bed also avoids hot transfers between
+preheating, firing and cooling.
 
-- Select a travelling grate. One supported bed passes through drying,
-  preheating, oxidative firing and cooling. This avoids transferring hot
-  partially hardened balls and accommodates gas firing and cooler air return.
-  Screen and recirculate fired hearth pellets to protect the grate.
-- A grate-kiln separates grate preheat, rotary firing and annular cooling.
-  Independent kiln speed offers residence control but adds hot transfers
-  and a separate cooler to model.
+- On the travelling grate, recycle fired pellets as a 5–10 cm protective
+  hearth layer. Charge green balls to a total bed depth of 40–55 cm.
+  Dry and preheat the bed, heat the balls to 1300–1350 °C for oxidation
+  and sintering with side burners, then cool on the strand
+  (BREF §4.1.3.1, pp. 184–185).
+- A grate-kiln preheats a 20–25 cm bed directly on grate plates. A chute
+  feeds a rotary kiln operating near 1250 °C with one oil or coal burner.
+  A separate annular cooler returns hot air upstream
+  (BREF §4.1.3.2, p. 186).
 - A shaft uses ascending gas through descending balls. Retain for smaller
   magnetite cases flagged in #1614 pending evidence on capacity, bed
   permeability and sticking.
 
-Check cake fineness before optional regrinding. Mix with powdered bentonite,
-ground limestone for basicity and trim water as needed. Ball on a disc
-(drum alternative), screen, return undersize and break oversize back to
-the mixer. Dry and fire accepted balls in air. EPA p. 11.23-5 gives
-1290–1400 °C for several minutes as a taconite comparison. Establish zone
+Specify final wet grinding and dewatering upstream, following the Swedish
+preparation route (BREF §4.1.1, pp. 182–183). Check cake fineness on receipt.
+Mix with dry bentonite and ground limestone for basicity. Check for 7–9 wt%
+moisture before disc balling (drum alternative). Use a provisional 9–16 mm
+cut for both green balls and cooled pellets (BREF pp. 182, 184, 186,
+§§4.1.2 and 4.1.4). Return green undersize and crushed green oversize to
+the mixer. Screen fired pellets for product and hearth recycle.
+AP-42 p. 11.23-5 gives 1290–1400 °C for several minutes as a taconite comparison. Establish zone
 profiles, pressure drop and strand speed experimentally. Recover cooler air
 to hot zones. Enclose transfers, filter dust and dedust the exhaust bleed
 before discharge. Test collected solids and fired fines before recycling.
@@ -53,7 +62,7 @@ recovery models across cases. Ball growth and bed heat transfer need calibration
 
 ## D-003 · Screening balance
 
-All choices here are ASSUMED. Use 10 wt% cake water, dry concentrate
+All choices here are ASSUMED. Use 8 wt% cake water, dry concentrate
 95 wt% Fe3O4 and 5 wt% inert gangue, 6 kg dry retained bentonite
 (within BREF Table 4.1) and 20 kg pure CaCO3 per tonne. The roughly 2%
 flux addition follows the EPA p. 11.23-5 range of 1–10%, above the EU
@@ -68,21 +77,29 @@ Using rounded atomic masses Fe 56, O 16, Ca 40 and C 12, in kg per tonne:
 - CaCO3 → CaO + CO2 retains 20 × 56/100 = 11.20 kg and vents 8.80 kg CO2.
 - Dry concentrate D = (1000 − 6 − 11.20)/(1 + 0.95 × 8/232)
   = 951.63 kg, within the BREF ore range of 935–965 kg/t if on a dry basis.
-- Wet cake = D/0.90 = 1057.36 kg. Oxygen uptake = 31.17 kg.
-  Excluding combustion and unchanged gas, inputs 1057.36 + 6 + 20 + 31.17
-  equal outputs 1000 + 105.74 water vapour + 8.80 CO2 to rounding.
+- Wet cake = D/0.92 = 1034.38 kg, including 82.75 kg water. Balling feed
+  moisture = 82.75/(1034.38 + 6 + 20) = 7.80 wt% without trim water.
+  Oxygen uptake = 31.17 kg.
+  Excluding combustion and unchanged gas, inputs 1034.38 + 6 + 20 + 31.17
+  equal outputs 1000 + 82.75 water vapour + 8.80 CO2 to rounding.
 - Iron = D × 0.95 × 168/232 = 654.65 kg. At 65.47 wt% Fe the product
   falls short of the steel case. Revisit concentrate grade and flux after
-  measuring silica and binder chemistry. Size cut, CaO/SiO2, crushing
+  measuring silica and binder chemistry. CaO/SiO2, crushing
   strength, abrasion, reducibility and swelling limits remain open.
 
 ## D-004 · Energy and emissions
 
-BREF §4.2.2.4 links the low end of 186–662 MJ/t to magnetite oxidation
-and heat recovery. ASSUMED external fuel at that endpoint, treated as
-lower heating value, gives 186/50 = 3.72 kg CH4 equivalent/t at an
-ASSUMED 50 MJ/kg. For CH4 + 2 O2 → CO2 + 2 H2O this adds
-3.72 × 44/16 = 10.23 kg fossil CO2/t separately from carbonate CO2.
+BREF §4.2.2.4 (p. 191) links the low end of the 2005 external energy
+range (186 MJ/t) to Swedish magnetite plants where oxidation supplies
+about 60% of thermal demand. Treat this as an optimistic lower bound.
+It is not specific to a gas-fired travelling grate with 2% limestone.
+The high end (662 MJ/t) reflects plants using carbon-bearing additives.
+
+For sensitivity, assume methane supplies all external heat at 50 MJ/kg
+lower heating value. Dividing 186–662 MJ/t by 50 gives 3.72–13.24 kg CH4/t.
+For CH4 + 2 O2 → CO2 + 2 H2O, multiplying by 44/16 gives 10.23–36.41 kg
+fossil CO2/t. Adding 8.80 kg carbonate CO2/t gives 19.03–45.21 kg direct
+CO2/t. These estimates hold the recipe fixed and exclude solid fuel.
 Confirm energy accounting before adding electricity or applying efficiencies.
 BREF Table 4.1 gives plant power equivalent to 54/3.6 to 99/3.6 =
 15–27.5 kWh/t. Use (15 + 27.5)/2 = 21.25 kWh/t as an ASSUMED proxy
@@ -108,6 +125,7 @@ zone balance. No automatic progression to detailed design.
 - [US EPA AP-42, fifth edition, February 1997](https://www.epa.gov/sites/default/files/2020-10/documents/c11s23.pdf),
   §§11.23.2–3, pp. 11.23-5–7, read selectively for taconite practice and emissions.
 - [Remus et al., JRC EUR 25521 EN, 2013](https://doi.org/10.2791/97469),
+  §§4.1.1–4.1.4 pp. 182–186 read for preparation, routes and screening.
   Table 4.1 p. 188 and §4.2.2.4 p. 191 read for EU benchmarks.
   Selected facts with attribution only. No rights assumed over third-party tables.
 - [Ullmann's, Iron, 1, pub6](https://doi.org/10.1002/14356007.a14_461.pub6),
