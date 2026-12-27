@@ -28,11 +28,10 @@ says how to add a process.
 
 ## Processes
 
-The table lists 259 public process folders: 259 engineering projects (a `plant.yaml` with a process
-flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
-LCI dataset only form; no manifest-only entries remain.
-The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
-`coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
+The table includes engineering projects with a `plant.yaml` and manifest-only
+design briefs such as [diketene-1](processes/diketene-1/).
+The last column identifies the available engineering files.
+See [coverage](docs/coverage.md) for planned tiers and implemented routes.
 
 | id | process | design maturity | engineering project |
 |---|---|---|---|
@@ -120,6 +119,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`demineralised-water-1`](processes/demineralised-water-1/) | Demineralised water by media filtration, two-stage reverse osmosis and mixed-bed ion exchange regenerated with HCl and NaOH (50 m3/h site utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`di-tert-butyl-dicarbonate-1`](processes/di-tert-butyl-dicarbonate-1/) | Di-tert-butyl dicarbonate (Boc2O) by semi-batch carbonation and phosgenation of potassium tert-butoxide in hexane with a CO2 vent through a vent condenser, hexane strip, wash and vacuum distillation (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`diammonium-phosphate-1`](processes/diammonium-phosphate-1/) | Granular diammonium phosphate from wet-process phosphoric acid and ammonia (400 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`diketene-1`](processes/diketene-1/) | Methyl acetoacetate via captive diketene from acetic acid (design brief) | concept (design brief, unreviewed) | no (design brief only) |
 | [`dimethyl-ether-1`](processes/dimethyl-ether-1/) | Dimethyl ether by gas-phase dehydration of methanol over gamma-alumina (50 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`direct-air-capture-1`](processes/direct-air-capture-1/) | Carbon dioxide by direct air capture: aqueous KOH in cross-flow contactors, causticisation in pellet reactors, steam slaker and oxy-fired calciner on natural gas, CO2 compressed to 15 MPa, grid power (885 kt/a from the air, continuous) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`divinylbenzene-1`](processes/divinylbenzene-1/) | Technical divinylbenzene by steam-diluted dehydrogenation (800 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
