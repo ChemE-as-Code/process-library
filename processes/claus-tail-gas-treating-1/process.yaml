@@ -1,0 +1,56 @@
+# Design brief of issue #1532: no plant.yaml, flowsheet or LCI dataset. Schema: schemas/process.schema.json
+schema: cheme-as-code/process/v1
+id: claus-tail-gas-treating-1
+title: Claus tail gas treating by hydrogenation and selective amine absorption (SCOT type)
+summary: >-
+  Design brief for the reduction-absorption tail gas unit behind a Claus plant: sulfur species
+  hydrogenated to hydrogen sulfide with imported hydrogen, water quench, selective MDEA absorption,
+  acid gas recycled to the Claus furnace. No flowsheet or dataset.
+families: [sulfuric-acid]
+keywords: [tail gas treating unit, TGTU, SCOT, Claus tail gas, hydrogenation, hydrolysis, MDEA, selective absorption, acid gas recycle, sulfur recovery, SO2 emissions]
+facets:
+  unit_operations: [reaction, absorption, stripping, heat-exchange]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only, without a flowsheet, simulation or LCI dataset. A hand sulfur balance
+    (scripts/sulfur_balance.py) closes on every element; its conversions, slip and trace species are
+    set values, partly ASSUMED (DESIGN.md D-005), not predictions. Acceptance by a person is open.
+chemistry:
+  inputs:
+    - {chemical: hydrogen-sulfide, role: feedstock, note: "Main sulfur species of the Claus tail gas, 1.32 mol% beside sulfur vapour, COS, CS2 and SO2 in nitrogen, steam and CO2. The tail gas itself has no registry entry (DESIGN.md, open items)"}
+    - {chemical: sulfur-dioxide, role: feedstock, note: "In the Claus tail gas, 0.07 mol%"}
+    - {chemical: hydrogen, role: reactant, note: "Imported reducing gas, 4.2 kg/t of sulfur made in the Claus section; an upper bound, the tail gas's own H2 and CO are not credited"}
+    - {chemical: n-methyldiethanolamine, role: reactant, note: "Solvent, 25 wt% in water; make-up not known"}
+  outputs:
+    - {chemical: hydrogen-sulfide, role: main-product, note: "product:claus-tail-gas-treating-1: the functional output is the recycled acid gas (82.5 mol% H2S) to the Claus furnace, counted per kg of contained sulfur. No dataset exists yet. No inventory_key on purpose: an internal recycle of the sulfur plant, not a supply of H2S"}
+    - {chemical: water, role: waste, note: "Sour water from the quench to a sour water stripper outside the boundary, about 0.54 t/t of sulfur"}
+  utilities:
+    - {chemical: steam, role: utility, note: "Tail gas heater (HP) and amine reboiler (LP); the reboiler duty is the largest open input"}
+    - {chemical: electricity, role: utility, note: "Quench and solvent pumps; not quantified"}
+    - {chemical: cooling-water, role: utility, note: "Quench water, lean solvent and reflux coolers; not quantified"}
+basis:
+  capacity: "10.4 t/h of Claus tail gas with 255 kg/h of sulfur, behind a Claus section fed with 102 t/d of sulfur (sulfur-recovery-1 without its oxidation stage)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
+references:
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. EUR 27140 EN: section 4.23.5.2 (tail gas treatment, Tables 4.83, 4.87 to 4.89, 4.92)", doi: 10.2791/010758}
+  - {title: "Commission Implementing Decision 2014/738/EU, BAT conclusions for the refining of mineral oil and gas: BAT 54 and Table 17", url: "https://eur-lex.europa.eu/eli/dec_impl/2014/738/oj"}
+  - {title: "US EPA (2015) AP-42, 5th ed., Vol. I, section 8.13 Sulfur Recovery (4/15)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.13_sulfur_recovery.pdf"}
+  - {title: "Wu, J. et al. (2026) Life-Cycle Carbon Footprint Assessment of the MDEA-Based Gas Separation and Purification in SRU Tail Gas Treatment and Feasible Decarbonization Pathway. Separations 13 (10), 282", doi: 10.3390/separations13100282}
+  - {title: "US 11,136,511 B2, Reactivated hydroprocessing catalysts for use in sulfur abatement", url: "https://patents.google.com/patent/US11136511B2/en"}
+  - {title: "US 6,506,349 B1, Process for removal of contaminants from a gas stream", url: "https://patents.google.com/patent/US6506349B1/en"}
+lca:
+  source: none
+  notes: Design brief; no inventory yet.
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/claus-tail-gas-treating-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
