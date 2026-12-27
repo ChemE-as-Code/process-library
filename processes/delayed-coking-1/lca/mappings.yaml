@@ -1,0 +1,23 @@
+# delayed-coking-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are those of the generated dataset
+# (lca/dataset.yaml, DESIGN.md D-009). Electricity, cooling water, the make-up water and the sour
+# water are linked by the shared lci/mappings.yaml. The allocation between the products and the
+# exported steam is the curated rule `delayed-coking-1` of lci/mappings.yaml (energy).
+#
+# Not changed here: the shared entry `petroleum-coke` of lci/mappings.yaml, which
+# titanium-dioxide-1 and silicon-carbide-1 use, still points to its open supply activity. Pointing
+# it to this process is a follow-up with its own review (DESIGN.md D-009).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:VR": {dataset: {path: processes/refinery-distillation-1/lca/dataset.yaml, product: "product:vacuum-residue"}, source: "the Atlas producer refinery-distillation-1, vacuum residue of the vacuum unit (above 560 degC, Johan Sverdrup crude); this flowsheet takes the same stream on the same surrogate lumps, without its 10 mg/kg of salt (D-003)"}
+  "feed:STM":
+    use: steam
+    atlas: false
+    source: "Velocity, steam-out and stripping steam by mass: the shared background entry, not one Atlas producer's pressure level (as fcc-1). The steam the unit raises is exported (product:STX, a co-product), not netted against it (D-009)."
+  "feed:FUEL":
+    use: natural-gas
+    atlas: false
+    source: "Heater fuel of F-101, refinery fuel gas or natural gas taken as pipeline natural gas by mass (methane in the flowsheet, D-007); its combustion is in the dataset's own emissions, as refinery-distillation-1."
+  "emission:PM":
+    biosphere: "PM2.5"
+    source: "particulates of the heater's flue gas, natural gas firing, to air: all particulate matter of gas firing is below 1 um (US EPA AP-42 section 1.4, Table 1.4-2 note c), so the PM2.5 flow, as refinery-distillation-1 (ADR 0055)."
