@@ -31,8 +31,8 @@ description: |
   equilibrium (Tillner-Roth and Friend in teqp; Henry's law), the cooler's duty from the NBS
   heats of solution (Wagman et al. 1982) and the feed's enthalpy (Gao et al. 2020), both in a
   balance script, since core has no heat of solution for a continuous step and no property
-  package for liquid ammonia-water. Per t of product: 0.2501 t ammonia, 0.7500 t demineralised
-  water, 22.1 kWh to cooling water, 0.46 kWh electricity, 22.1 g of methane and about 0.04 mg of
+  package for liquid ammonia-water. Per t of product: 0.2500 t ammonia, 0.7500 t demineralised
+  water, 22.1 kWh to cooling water, 0.46 kWh electricity, 4.6 g of methane and about 0.04 mg of
   ammonia to air. See DESIGN.md for every assumption.
 families: [ammonia]
 keywords: [ammonium hydroxide, aqueous ammonia, aqua ammonia, ammonia solution, ammonia water, absorption, heat of solution, vapour pressure, vent scrubber, Tillner-Roth, IAPWS, design specification, recycle]
@@ -51,7 +51,7 @@ validation:
     Concept continuous PFD with closed mass, component and element balances (cheme validate,
     cheme process streams: 3 blocks and 9 steps within tolerance). cheme process propagate
     solves the ammonia, the water and the breathing air with three design specifications (20
-    kt/a; 25.0 wt% NH3; 0.256 kg of air per t of product) together with two tears, the
+    kt/a; 25.0 wt% NH3; 0.326 kg of air per t of product) together with two tears, the
     circulation split and two component separators whose shares come from the phase
     equilibrium in scripts/balance.py. Phase equilibrium: Tillner-Roth and Friend (1998, IAPWS
     G4-01) in teqp 0.23.2 (scripts/vle_basis.py), within 3 % of ICSC 0215's vapour pressure at
@@ -64,12 +64,12 @@ validation:
     1.13.0.
 chemistry:
   inputs:
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "Refrigerated liquid ammonia from ammonia-1 (240.15 K, 99.981 mol% NH3 with 188 ppm(mol) CH4 and argon), 0.2501 kg per kg; linked to ammonia-1 (lca/mappings.yaml)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "Refrigerated liquid ammonia from ammonia-1 (240.15 K, 99.998 mol% NH3 with 22 ppm(mol) CH4 and argon), 0.2500 kg per kg; linked to ammonia-1 (lca/mappings.yaml)"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water, 0.7500 kg per kg, all of it through the vent scrubber"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient air the storage tank draws in as it is emptied, 0.26 g per kg; free, it leaves with the vent"}
   outputs:
     - {chemical: ammonium-hydroxide, role: main-product, inventory_key: "product:AQ", note: "Aqueous ammonia, 25.0 wt% NH3, 303 K, 2.5 t/h; a solution of NH3 in water, not a pure NH4OH fluid"}
-    - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "Methane dissolved in ammonia-1's product, released in the storage tank and passing the scrubber to air, 22.1 g per t of product; the scrubbed vent (product:VENT, 0.34 g per kg) is otherwise breathing air and argon"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "Methane dissolved in ammonia-1's product, released in the storage tank and passing the scrubber to air, 4.6 g per t of product; the scrubbed vent (product:VENT, 0.34 g per kg) is otherwise breathing air and argon"}
     - {chemical: ammonia, role: emission, inventory_key: "emission:NH3", note: "Ammonia left in the scrubbed vent, about 0.04 mg per t of product (two theoretical stages of the whole make-up water); loading and fugitive losses are not estimated (lca/lca.yaml emission_exclusions)"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.46 kWh per t: four pumps"}
