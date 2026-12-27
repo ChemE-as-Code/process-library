@@ -38,6 +38,13 @@ layer. Assuming additive volumes and densities of 1.00 and 0.954 kg/L for water
 and ketone gives approximately 14.4 and 28.6 wt% respectively. The temperature
 is unclear. Applying this tie line at the E101 outlet temperature of 303 K is provisional.
 
+S5 is modelled as pure CO2. Extrapolating the [NIST Antoine fit](https://webbook.nist.gov/cgi/cbook.cgi?ID=C120923&Mask=4#Thermo-Phase)
+from its 298.79 K upper limit to 303 K gives a pure ketone vapour pressure
+of 100 × 10^(1.08305 − 376.418/(303 − 168.499)) ≈ 1.93 kPa.
+At unit ketone activity, neglecting water vapour, saturated CO2 could carry
+9 × 1.93/(101.325 − 1.93) × 84.12 ≈ 15 kg/h ketone (2% of production).
+Check actual activity and vent recovery before revising the liquid balance.
+
 The lever rule gives S7 = (162.135 − 0.144 × 919.197)/(0.714 − 0.144)
 = 52.23 kg/h, including 14.94 kg/h ketone and 23.0% of the incoming water.
 S8 carries 124.84 kg/h water. D101 adsorbs 80% with no ketone loss and
@@ -76,6 +83,9 @@ M101 uses 188 kW for 1,461.42 kg/h times (1.6 kJ/kg/K × 145 K + 230 kJ/kg fusio
 R101 allows 600 kW for liquid heating (1.8 kJ/kg/K × 120 K on all acid, 88 kW)
 and 9 kmol/h times 205 MJ/kmol (100 reaction, 35 ketone and 41 water vaporisation,
 29 vapour sensible allowance, 512.5 kW rounded). These are trial enthalpies.
+Open item — reconcile the assumed 100 MJ/kmol reaction heat with the
+roughly 45–50 MJ/kmol formation-enthalpy estimate. Match reference phases
+and correct to 563 K without counting fusion or vaporisation twice.
 A ±50 MJ/kmol change in reaction heat changes input by ±125 kW.
 E101 rejects about 340 kW from 190 kW latent plus cooling the vapour mixture
 by 260 K at about 1.58 kJ/kg/K. D101 allows 160 kW for
