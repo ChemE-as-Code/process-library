@@ -73,13 +73,19 @@ Derived figures (marked *) are calculated in section 7.
 | F. Gas phase, catalytic | S12 Table I: 415-450 °C, 41-53 psig, caesium salts on silica gel. S13: 125-275 °C, chlorides of K, Rb or Cs on silica, dilute feed | **Conflict**: S12 34-41 % selectivity at 41-95 % conversion; S13 77-92 wt% VDC in the organic product (Examples 1-10), 99 % conversion at 250 °C (Example 4), in small tubes with diluted feed, one run of 100 h | HCl recovered dry. cis- and trans-1,2-dichloroethylene are the rest |
 | G. Gas phase, thermal or over NaCl | S14: 300-500 °C. S13 (background): 425-500 °C | S14: about 50 % VDC at full conversion. S13: not more than 50 wt% of the dichloroethylenes | As F |
 
-S15 names the salt as the drawback of the caustic route. Fate of the chlorine atoms, by stoichiometry only:
+S15 names the salt as the drawback of the caustic route. Fate of the chlorine atoms per molecule of VDC, by
+stoichiometry only. The rows with A use the ethylene co-feed of the design case in section 5 (0.7179 EDC and 1.2821 Cl2
+per VDC); the EDC-only reference case is listed for comparison:
 
 | Combination | Chlorine atoms fed | In VDC | As HCl | As NaCl |
 |---|---|---|---|---|
-| A + E | 4 (EDC 2, Cl2 2) | 2 | 1 | 1 |
-| A + F | 4 | 2 | 2 | 0 |
+| **A + E, selected, with ethylene co-feed** | 4 (EDC 1.4359, Cl2 2.5641) | 2 | 1 | 1 |
+| A + E, reference case, EDC only | 4 (EDC 2, Cl2 2) | 2 | 1 | 1 |
+| A + F, with ethylene co-feed | 4 (EDC 1.4359, Cl2 2.5641) | 2 | 2 | 0 |
 | D + E | 3 (VCM 1, Cl2 2) | 2 | 0 | 1 |
+
+The co-feed changes where the chlorine comes from, not where it goes: ethylene brings none, so Cl2 supplies the
+difference of 0.5641 atoms.
 
 ### D-001 Route: A followed by E
 
