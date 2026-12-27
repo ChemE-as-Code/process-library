@@ -8,7 +8,9 @@ Choose pivalic acid. A single C5 structure [I] and two existing olefin suppliers
 
 [Coverage](../../coverage.yaml) mentions pivalic acid as a ketonization feed for pinacolone. No matching neo-acid production entry was found. In the supplied issue context, #1351 concerns upstream higher olefins and #1539 downstream vinyl esters. Neither step belongs here. No live issue search or child creation. Check remaining cross-links (#895, #1490, #1201) before splitting work.
 
-Use [MTBE cleavage](../isobutene-1/) or [alcohol dehydration](../isobutene-tba-1/) for purified isobutene. Exclude mixed C4 feed to avoid assigning other olefins the same selectivity. Direct [tert-butanol](../tert-butanol-1/) could bypass dehydration but shifts water addition into the acid phase and changes injection kinetics [B]. Compare it separately. [Hydrogen-1](../hydrogen-1/) exports hydrogen from reforming and PSA. Its internal syngas cannot serve as a purified CO export. External CO supply and impurity limits remain gaps.
+Use [MTBE cleavage](../isobutene-1/) or [alcohol dehydration](../isobutene-tba-1/) for purified isobutene. Exclude mixed C4 feed to avoid assigning other olefins the same selectivity. Direct [tert-butanol](../tert-butanol-1/) could bypass dehydration but shifts water addition into the acid phase and changes injection kinetics [B]. Compare it separately.
+
+[Hydrogen-1](../hydrogen-1/) exports hydrogen from reforming and PSA. Its internal syngas cannot serve as a purified CO export. The two pilot skids in [co2-electrolysis-bpm-1](../co2-electrolysis-bpm-1/) (coverage ID `carbon-monoxide-co2-electrolysis`) each produce 0.1 kg/h of CO, far below the stoichiometric demand of 1,250 kg acid/h × 0.27425 kg CO/kg acid ≈ 343 kg CO/h. External CO supply and impurity limits remain gaps.
 
 ## Proposed basis
 
@@ -64,9 +66,9 @@ Accessed 2026-12-27 unless noted. Only the indicated portions were reviewed. Use
   family: oxygenates
   volume: {band: "n/a"}
   relevance: {ghg: n/a}
-  feeds: [isobutene, carbon-monoxide, water]
+  feeds: []
   open_sources: []
   tier: 1
   covered_by: []
-  note: "pivalic-acid-1 is a proposed brief only. No achieved tier."
+  note: "pivalic-acid-1 is a proposed brief for production from isobutene, carbon monoxide and water. No achieved tier."
 ```
