@@ -255,3 +255,26 @@ of Energy, Advanced Manufacturing Office, "Bandwidth Study on Energy Use and Pot
 U.S. Plastics and Rubber Manufacturing" (DOE/EE-1573, 2017): a work of the US Government, public domain, attribution
 requested. Changes: converted from Btu per lb of resin to kWh per kg and split into electricity and gas heat by our
 own ASSUMED shares. The Plastics Europe eco-profiles and any other licensed result are not used as a value.
+
+## Caesium from pollucite: two expired US patents (#1782)
+
+The caesium of the `caesium-tungstate-catalyst` proxy (`lci/mappings.yaml`, `proxies:`; not an activity of
+`lci/open`) is estimated from pollucite ore with single facts from two patents of Carus Corporation:
+
+- US 4,447,406 A, Mein PG, "Process for recovering cesium from cesium ore", filed 1983, granted 1984:
+  https://patents.google.com/patent/US4447406A/en
+  (used: the caesium content and fineness of the ore, the acid and its amount per ore, the mass of the liquor).
+- US 4,938,934 A, Pillai GC, Pisarcyzk KS, "Recovery of cesium chloride from pollucite ore", filed 1989, granted 1990:
+  https://patents.google.com/patent/US4938934A/en
+  (used: the caesium recovery, the residue left per liquor, the range of the extraction water).
+
+Rights: Google Patents shows both as "Expired - Lifetime" (read 2026-12-27; Google's status, not a legal opinion), so
+the patent rights in the methods have ended. The documents state no open licence for their text and drawings, and none
+is assumed: only facts are used, each cited in our own words next to the amount it enters, and no passage, table or
+drawing is copied.
+
+The inventory is not in either patent. The ore, acid, electricity and heat per kg of catalyst are our own independently
+calculated estimates from those facts, atomic weights and values marked ASSUMED (the mining proxy, the milling energy,
+the acid density, the evaporation without heat recovery); the calculation stands in the `source:` of each input. The
+caesium iodide result of Khalifa et al. 2020 (all rights reserved) is cited there as a check of scale only and enters
+no amount.
