@@ -22,7 +22,12 @@ leaving nitrate manufacture upstream. Safety remains a decision gate.
   would end before merchant liquefaction.
 
 The local process manifests and [coverage file](../../coverage.yaml) show
-no merchant N₂O route. Nitric acid (#119) and adipic acid treat N₂O as an
+no existing process entry for merchant N₂O. The library does have an
+[open Tier-0 screening estimate](../../lci/open/inorganics-gases-fertilisers.yaml),
+`nitrous-oxide-from-ammonium-nitrate-decomposition`, for medical and food
+N₂O from the same route. The [coverage list](../../lci/open/coverage/candidates.yaml)
+marks `nitrous-oxide-medical` as covered by this dataset.
+Nitric acid (#119) and adipic acid treat N₂O as an
 emissions problem. The overlap check covers the related issues identified
 in [#1553](https://github.com/ChemE-as-Code/process-library/issues/1553).
 
@@ -70,6 +75,17 @@ conditions. Scrubbing must control NOx and drying must limit moisture
 before liquefaction. Neither establishes N₂O capture. A later LCA must
 quantify vented and fugitive N₂O separately and follow dissolved losses
 through wastewater treatment because N₂O is a potent greenhouse gas (G1).
+
+The Tier-0 screening comparator in D-001 labels all four values ASSUMED:
+
+- 100 % yield (1.8186 kg AN per kg N₂O)
+- 0.3 kWh electricity and 0.3 kWh steam heat per kg N₂O
+- 0.5 % N₂O loss to air
+
+The reviewed sources do not validate these assumptions. They are excluded
+from the design basis. **Open item** — The comparator uses fertiliser
+prills from `ammonium-nitrate-1`, which conflicts with D-003's high-purity
+feed requirement. Identify a suitable high-purity AN supply for the inventory.
 
 ## D-005 — Next deliverable
 
