@@ -62,7 +62,7 @@ No heat margin or auxiliary fuel requirement has been established.
 ## Electrowinning comparator
 
 [US2663686A](https://patents.google.com/patent/US2663686A/en) (1953,
-description and claims 1 and 3)
+description, worked example and claims 1 and 3 reviewed)
 supports a historical separation and recycle scheme. Start with solid
 ferrochromium, aqueous sulfuric acid, ammonium sulfate as the ammonia source,
 water and electricity. Leach, filter, crystallise ferrous ammonium sulfate,
@@ -75,17 +75,31 @@ Track liquor bleeds, filter cake,
 cathode hydrogen and anode gas separately. Strip and wash chromium flake.
 Specify degassing or deoxidation against a buyer's oxygen limit.
 
+In the [worked example (patent scan, col. 6)](https://patentimages.storage.googleapis.com/0a/de/eb/1e70430d94c4ef/US2663686.pdf#page=4),
+the cell ran at 3,000 A and 4.7 V for 39 h. The catholyte held 17 g/L Cr(III)
+and 23 g/L Cr(II). The anolyte overflow contained 22 g/L Cr(VI) and about
+300 g/L free H₂SO₄. The patent reports 101 lb of metal at 99.3% Cr and
+rounds the deposited chromium to 100 lb in its balance.
+
+Using that balance for this single 1950s test gives 100 × 0.453592 ≈ 45.36 kg Cr.
+
+- DC cell energy, excluding rectifier losses and auxiliary loads, was
+  (3,000 A × 4.7 V × 39 h) / (1,000 W/kW × 45.36 kg) ≈ **12.1 kWh/kg Cr**.
+- Assuming three electrons per Cr atom, current efficiency was
+  [(45,360 g / 52.00 g/mol) × 3 × 96,485 C/mol] /
+  (3,000 A × 39 h × 3,600 s/h) ≈ **60%**.
+
 Check acid and ammonia interfaces against `sulfuric-acid-1` and `ammonia-1`.
 Review crystallisation and solids separation in `ammonium-sulfate-1` for
-reuse with new salt equilibria. Seek matched cell voltage, current efficiency,
-electrolyte analyses, purge splits and kWh/kg flake with rectifier and
-auxiliary boundaries from operating reports. The patent alone cannot
-benchmark a modern plant.
+reuse with new salt equilibria. Seek modern plant operating data matching
+voltage, current efficiency and electrolyte analyses to metered kWh/kg flake.
+Purge splits, rectifier losses and auxiliary power remain open evidence needs.
 
 ## Controlling constraint and review gate
 
-Treat Cr(VI) in anolyte and potential Cr(VI) in airborne dust as controlling
-exposure and release hazards. Include enclosure, local extraction, particulate
+The example’s 22 g/L Cr(VI) in anolyte overflow makes that stream a
+priority for containment and reduction. Treat it and potential Cr(VI) in
+airborne dust as controlling exposure and release hazards. Include enclosure, local extraction, particulate
 capture, mist control at cells, segregated liquor reduction and wastewater
 treatment inside the respective boundaries. Require chromium speciation in
 air, solids and effluent and verification of capture and treatment before
