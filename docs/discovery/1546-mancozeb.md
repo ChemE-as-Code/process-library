@@ -306,23 +306,44 @@ wash and the zinc-treatment liquor:
 |---|---:|---|---|
 | Combined **feed to the precipitation** (nabam solution plus manganese solution) | 4.43 m3 | — | the continuous route mixes equal volumes, 3000 mL against 3000 mL per 5 mol, so 1.2 L/mol [5] |
 | **Precipitation liquor phase**, filtrate and cake moisture together, before any wash | ≈4.43 m3, less the volume the precipitated solid vacates | **523.90 kg Na2SO4**, so **about 118 g/L** | R2 makes 1.000 mol of Na2SO4 per mol of product; the concentration is a property of the phase, not of either part of it |
-| **Precipitation filtrate**, the part of that phase that leaves the filter | 4.43 m3 less the cake moisture, which is **not sourced** | 118 g/L, but **less than 523.90 kg**: the cake moisture holds the rest | the split follows the cake moisture (**O-6**) and nothing else, because both parts are the same liquor |
-| **Wash filtrate**, from washing the maneb cake | not quantified in any source | the balance of the 523.90 kg, diluted to whatever the wash ratio gives | [5, 8] describe washing without amounts |
-| **Zinc-treatment liquor**, from the reslurry of the washed cake | 0.369 m3 of zinc solution, plus the moisture the cake carries in | 48.20 kg Na2SO4 from R3 **if R3's alkali is dosed here** (see the caustic note above), plus whatever the carried-in moisture brings: **118 to 131 g/L**. Also **5.95 kg of unreacted ZnSO4, 2.41 kg as Zn, about 6.5 g Zn/L** at the 0.102 mol/mol read | the zinc step uses 500 mL per 5 mol, so 0.1 L/mol [5]; the zinc excess is 0.102 − 0.092 = 0.010 mol per mol of product |
+| **Precipitation filtrate**, the part of that phase that leaves the filter | 4.43 m3 less the cake moisture, which is **not sourced** | 118 g/L, but **less than 523.90 kg**: the moisture the cake retains holds the rest | the split follows the cake moisture (**O-6**) and nothing else, because both parts are the same liquor |
+| **Wash filtrate**, from washing the maneb cake | not quantified in any source | the part of the retained sodium sulfate that the wash displaces, diluted to whatever the wash ratio gives | [5, 8] describe washing without amounts |
+| **Zinc-treatment liquor**, from the reslurry of the washed cake | 0.369 m3 of zinc solution, plus the moisture the washed cake carries in | 48.20 kg Na2SO4 from R3 **if R3's alkali is dosed here** (see the caustic note above), plus the part of the retained sodium sulfate the wash did **not** displace. Also **5.95 kg of unreacted ZnSO4, 2.41 kg as Zn**, at the 0.102 mol/mol read. Undiluted, that is 131 g/L Na2SO4 and 6.5 g Zn/L; the mixed concentrations are lower and are not sourced (see below) | the zinc step uses 500 mL per 5 mol, so 0.1 L/mol [5]; the zinc excess is 0.102 − 0.092 = 0.010 mol per mol of product |
 
 Three corrections to how these are read. First, the 4.43 m3 is a **feed volume**: the liquor phase
 it becomes is smaller by the volume the solid vacates, and the filtrate is smaller again by the
 cake moisture. Second, the 523.90 kg of sodium sulfate is in the **liquor phase, not in the
-filtrate**: the share the cake moisture retains leaves later in the wash filtrate, so the filtrate
-mass cannot be stated until the cake moisture is, while the 118 g/L concentration holds in both
-because they are the same liquid. Third, the zinc liquor's 131 g/L is the concentration of its own
-48.20 kg in its own 500 mL per 5 mol and so is an **upper** figure: moisture carried in on the
-washed cake adds volume and adds sodium sulfate at 118 g/L, which pulls the mixed liquor into the
-118–131 g/L band. It is the stream that carries the excess zinc, so its question is
-discharge consent on 2.41 kg of zinc per tonne, not volume. The two liquors must not be added
-together, and neither may be credited with the full 572.10 kg of sodium sulfate of the
-contained-mancozeb balance: that figure is 523.90 + 48.20 across both, and part of the first is in
-the wash. Sodium sulfate's solubility swings sharply with temperature, so whether either liquor is
+filtrate**, and it divides **exactly once**, into three shares and no more: what leaves with the
+precipitation filtrate, what the wash displaces out of the retained cake moisture and sends to the
+wash filtrate, and what is still in the washed cake's moisture and so is carried **forward into
+the zinc step**. The filtrate's share cannot be stated until the cake moisture is, and the split
+of the retained share between the wash filtrate and the zinc step cannot be stated until the wash
+efficiency is; the 118 g/L concentration holds across the filtrate and the unwashed retained
+moisture, because they are the same liquid. Third, **131 g/L Na2SO4 and 6.5 g Zn/L are nominal
+undiluted estimates** for the zinc liquor: they are R3's own 48.20 kg of sodium sulfate and
+2.41 kg of excess zinc in the 0.369 m3 of zinc solution alone, with no carried-in moisture and no
+volume change on reslurry. The moisture the washed cake carries in adds volume and dilutes both,
+and because that moisture is wash liquor rather than precipitation liquor, **how far below the
+nominal figures the mixed liquor lands depends on the cake moisture and the wash efficiency and is
+left open here** (**O-6**); no lower bound is asserted, and 118 g/L in particular is not one,
+because a well-washed cake carries liquor far weaker than that.
+
+For scale only, and on two stated assumptions a later brief should replace with measurements:
+**W-1 ASSUMED** the cake retains 0.5 L of liquor per kg of dry solids, on 978.50 kg of maneb per
+tonne of contained mancozeb, so 0.489 m3 of retained moisture after each filtration; **W-2
+ASSUMED** the wash displaces 95 % of the sodium sulfate dissolved in that retained moisture. The
+523.90 kg then divides as 466.0 kg in 3.94 m3 of precipitation filtrate (118 g/L), 55.0 kg to the
+wash filtrate, and 2.9 kg carried into the zinc step — 523.9 kg in total, counted once. The zinc
+liquor would then be 0.858 m3 carrying 51.1 kg of sodium sulfate (**60 g/L**, against the 131 g/L
+nominal) and 2.41 kg of zinc (**2.8 g Zn/L**, against 6.5 g/L nominal). Neither W-1 nor W-2 is
+sourced, and the figures move roughly in proportion to them, so they illustrate the size of the
+dilution rather than fix it.
+
+The zinc liquor is the stream that carries the excess zinc, so its question is discharge consent on
+2.41 kg of zinc per tonne, not volume. The liquors must not be added together, and none may be
+credited with the full 572.10 kg of sodium sulfate of the contained-mancozeb balance: that figure
+is 523.90 kg from R2, which divides over the three shares above, plus 48.20 kg from R3 in the zinc
+liquor. Sodium sulfate's solubility swings sharply with temperature, so whether either liquor is
 near saturation, and whether a cold filtrate would deposit the decahydrate in the lines, needs a
 sourced solubility curve this brief does not have (**O-4**). The Indian patent says the sodium
 sulfate by-product could be recovered and used, without saying how [4]; `viscose-staple-1` is the
@@ -509,8 +530,11 @@ effluent carries both sodium sulfate and zinc, which is this process's effluent 
    alternatives, not a pair.
 6. **O-6** Dryer type, product temperature, residence time and the moisture at which the cake enters,
    reconciled against an ETU target; and the cake moisture itself, without which neither the
-   precipitation filtrate volume nor its share of the 523.90 kg of sodium sulfate can be stated,
-   and nor can the moisture the cake carries into the zinc step.
+   precipitation filtrate volume nor its share of the 523.90 kg of sodium sulfate can be stated.
+   With it, the **wash efficiency**, which decides how the retained share divides between the wash
+   filtrate and the sodium sulfate carried forward into the zinc step, and hence the zinc liquor's
+   mixed concentrations below its nominal 131 g/L Na2SO4 and 6.5 g Zn/L. Assumptions W-1 and W-2
+   stand in for both above.
 7. **O-7** Whether a modern technical concentrate uses formaldehyde in the reactor as well as the
    20 g/kg of HMTA in the product, and the ETU measured before and after.
 8. **O-8** Openly reusable property data for maneb, zineb, nabam and propineb; only mancozeb's are
@@ -535,7 +559,9 @@ effluent carries both sodium sulfate and zinc, which is this process's effluent 
 ## Next deliverable
 
 A **block flow diagram with a stream register** for the technical concentrate on 1 t of product,
-closing the precipitation filtrate, the cake wash and the zinc liquor as three separate streams,
+closing the precipitation filtrate, the cake wash and the zinc liquor as three separate streams
+that divide R2's sodium sulfate exactly once (W-1 and W-2 above, or measured values in their
+place),
 with the contained-mancozeb balance above as the backbone, the technical-tonne closure and its
 assumptions T-1 to T-4 as the product end, and the sourced excesses (CS2 1.10, Mn 1.0–1.1,
 Zn 1.11) as specified inputs rather than predictions. The two vent scenarios should be carried as
