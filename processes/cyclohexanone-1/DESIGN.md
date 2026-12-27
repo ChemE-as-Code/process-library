@@ -489,6 +489,7 @@ Not a listed difference but of note: Aspen's DSTWU minimum reflux ratios are 1.0
 committed Underwood script's 0.87 (PR basis) and 0.128 of D-013. They do not settle D-013's
 finding that DWSIM's C-204 value is not usable: Aspen's lies between the two and I did not find
 the cause of the spread; it is not a sizing basis either.
+
 ## D-017 C-203 cyclohexanone retention and sizing margin (2026-12-27)
 
 Keep 40 % of the incoming cyclohexanone overhead and 60 % in the bottoms (ASSUMED,
