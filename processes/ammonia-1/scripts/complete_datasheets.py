@@ -23,6 +23,8 @@ refresh - (D-052) bring sheets written on an earlier balance back to the current
           wrote (area, LMTD, U, reactor duty) become TBD again with `draft: true`, and the main
           dimensions D-043 derived from an area are dropped. Then run `cheme datasheets fill`
           on those sheets, `final`, and scripts/datasheet_dimensions.py.
+operating - (D-062) only the operating values of the sheets (TAGS filter), for the items kept as
+          sized.
 """
 
 import json
@@ -295,7 +297,9 @@ ITEMS = {
               "u": "heater/flue-gases-steam", "arr": "counter-current", "util": MP_BOIL},
     "E-503": {"mat": (*CS, "loop gas at 40-70 degC"),
               "sides": {"process": ["S45", "S46"], "cooling_water": ("marker",) + CW_SIDE},
-              "ts": {"duty_kw": (settled("Q24")[0], "kW", settled("Q24")[1], False)},
+              # D-062: the duty is the energy stream's (Q24, DWSIM); Aspen Plus's larger value sizes the area
+              # through the area margin (cheme datasheets fill --tag E-503 --param area_margin=...)
+              "ts": {"duty_kw": (abs(q("Q24")), "kW", settled("Q24")[1].replace("sizes the item", "sizes the area through the area margin") + "; the duty here is the energy stream's, DWSIM", False)},
               "u": "cooler/gases-water", "arr": "counter-current", "util": CW},
     "E-505": {"mat": (*LT, COLD + " (recycle gas from -10 degC)"),
               "sides": {"hot_chiller_feed": ["S46", "S47"], "cold_recycle_gas": ["S51", "S39"]},
@@ -871,5 +875,18 @@ def refresh():
     inputs()
 
 
+def operating():
+    """D-062: only the operating values that name a flowsheet stream get the stream's current value
+    and provenance (TAGS filter). For the items kept as sized (the loop equipment with margin at the
+    smaller circulation of the accepted state): their areas, powers and dimensions stay."""
+    for path in sheets():
+        _, header, d = load(path.stem)
+        changed = refresh_operating(d)
+        dump(path, header, d)
+        print(f"{d['tag']}: {len(changed)} operating value(s) changed")
+        for c in changed:
+            print(f"    {c}")
+
+
 if __name__ == "__main__":
-    {"inputs": inputs, "final": final, "refresh": refresh}[sys.argv[1]]()
+    {"inputs": inputs, "final": final, "refresh": refresh, "operating": operating}[sys.argv[1]]()
