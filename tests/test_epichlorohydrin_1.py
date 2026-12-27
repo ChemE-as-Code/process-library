@@ -204,6 +204,9 @@ def test_finishing_column_is_simulated(streams, materials):
     assert 350.0 < streams["S26"]["temperature"]["value"] < 370.0
     # the product is the distillate cooled: same flow and composition as S26
     assert _flow(streams, "S23") == pytest.approx(_flow(streams, "S26"), rel=1e-6)
+    for sid in ("S26", "S23"):
+        mol = _kmol(streams, materials, sid)
+        assert 1e6 * mol["TCP"] / sum(mol.values()) == pytest.approx(3.0, abs=0.005)
     record = json.loads((PROCESS / "process" / "simulation-run.json").read_text(encoding="utf-8"))
     assert record["cases"]["design"]["converged"] is True
     text = _text("DESIGN.md")

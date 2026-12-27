@@ -1,0 +1,40 @@
+# Manifest-only design brief (issue #1568): no flowsheet, balance, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: sodium-hypochlorite-1
+title: Sodium hypochlorite solution (bleach liquor) by absorption of chlorine in caustic soda (design brief)
+summary: >-
+  Design brief for sodium hypochlorite solution with 13 wt% available chlorine: chlorine gas and 50 wt%
+  caustic soda from a chlor-alkali plant, absorbed in a cooled circulating loop with a tail absorber.
+  On-site electrochlorination and calcium hypochlorite are variants. No flowsheet and no inventory.
+families: [inorganic-chemicals, chlor-alkali]
+keywords: [sodium hypochlorite, bleach, bleach liquor, available chlorine, chlorine absorption, caustic soda, electrochlorination, calcium hypochlorite, bleaching powder, over-chlorination, design brief]
+references:
+  - {title: "European Commission JRC (2014) BAT Reference Document for the Production of Chlor-alkali", url: "https://doi.org/10.2791/13138", note: "sections 2.6.12, 4.3.5.1-4.3.5.2, 4.3.6.3.4 and BAT 8 read"}
+  - {title: "EU Risk Assessment Report, Sodium hypochlorite, final report, November 2007", url: "https://echa.europa.eu/documents/10162/330fee6d-3220-4db1-add3-3df9bbc2e5e5", note: "sections 1.2-1.4, 2.1, 2.2 and 2.4 read"}
+  - {title: "US 4 780 303 (Dugua, Ugine Kuhlmann, 1988) Continuous process for high strength sodium hypochlorite solutions", url: "https://patents.google.com/patent/US4780303A/en", note: "description, example and claim read"}
+  - {title: "US Chemical Safety Board (2007) DPC Enterprises Glendale chlorine release, investigation report", url: "https://www.csb.gov/assets/1/20/DPC2-_Final.pdf", note: "pp. 6, 16-18, 22 and Appendix B read"}
+  - {title: "US Chemical Safety Board (2018) MGPI Processing case study", url: "https://www.csb.gov/assets/1/20/mgpi_case_study.pdf", note: "pp. 5, 9 and 10 read"}
+  - {title: "US 4 330 521 (Glineur, Solvay, 1982) Manufacture of aqueous solutions of alkali metal hypochlorite", url: "https://patents.google.com/patent/US4330521A/en", note: "description read; redox control"}
+  - {title: "US EPA and NSF (2001) ETV verification statement, ClorTec T-12 on-site hypochlorite generator", url: "https://archive.epa.gov/nrmrl/archive-etv/web/pdf/02_vs_exceltec.pdf", note: "read; electrochlorination variant"}
+  - {title: "US 3 954 948 (Sakowski, Olin, 1976) Process for manufacture of calcium hypochlorite", url: "https://patents.google.com/patent/US3954948A/en", note: "read in part; calcium hypochlorite variant"}
+  - {title: "US 4 849 201 (Smith et al., US Army, 1989) Process for preparing chlorinated lime", url: "https://patents.google.com/patent/US4849201A/en", note: "read in part; calcium hypochlorite variant"}
+  - {title: "Wagman et al. (1982) NBS Tables of Chemical Thermodynamic Properties", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf", note: "single enthalpies, pp. 2-38, 2-47, 2-299 and 2-300"}
+  - {title: "ILO/WHO International Chemical Safety Card 1119, Sodium hypochlorite solution (2017)", url: "https://inchem.org/documents/icsc/icsc/eics1119.htm", note: "read in full"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sodium-hypochlorite-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: chlorine, role: feedstock, note: "Dry gas from chlor-alkali-1, 99.19 wt% Cl2 with oxygen"}
+    - {chemical: sodium-hydroxide, role: feedstock, note: "50 wt% solution from chlor-alkali-1, diluted on site to 17.4 wt%"}
+    - {chemical: water, role: feedstock, note: "Demineralised, for diluting the caustic"}
+  outputs:
+    - {chemical: sodium-hypochlorite, role: main-product, note: "product:NAOCL: solution with 13 wt% available chlorine (13.65 wt% NaOCl) and 0.5 wt% NaOH; the salt formed stays in it. No dataset exists yet."}

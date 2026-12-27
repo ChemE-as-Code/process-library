@@ -352,6 +352,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
 | - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
 | - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
+| - | `delayed-coking` | Delayed coking of vacuum residue (green petroleum coke, coker distillates) | refining | n/a, to be sourced | medium | - | - | 2 | delayed-coking-1 (T2) |
 | - | `diketene` | Diketene and acetoacetates | oxygenates | n/a, to be sourced | n/a | - | - | 0 | - |
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
@@ -373,9 +374,11 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
 | - | `polyamide-12` | Polyamide 12 moulding pellets | polymers | n/a, to be sourced | n/a | - | - | 2 | - |
 | - | `polyester-polyol` | Polyester polyol (aliphatic adipate diol for polyurethanes) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyester-polyols-1 (T2) |
+| - | `polyurethane-recycling` | Recovered polyol from polyurethane scrap (chemical recycling) | chemical-recycling | n/a, to be sourced | n/a; aromatic amines, plastic waste | split-phase-glycolysis, single-phase-glycolysis, acidolysis, hydrolysis | - | 2 | - |
 | - | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2) |
 | - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
+| - | `sebacic-acid` | Sebacic acid | bio-based-chemicals | n/a, to be sourced | n/a | castor-oil, kolbe | - | 2 | - |
 | - | `sodium-bicarbonate` | Sodium bicarbonate (refined) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-bicarbonate-1 (T2) |
 | - | `sodium-sulfite` | Anhydrous sodium sulfite | inorganic-chemicals | n/a, to be sourced | low | - | chlor-alkali, paracetamol | 2 | sodium-sulfite-1 (T2) |
 | - | `sodium-tripolyphosphate` | Sodium tripolyphosphate (STPP) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-tripolyphosphate-1 (T2) |
