@@ -187,9 +187,11 @@ furnace load. A plant for 100 t/d needs a Claus section about 5 % larger.
 | 95 % (balance case) | 229 ppmv | 99.945 % |
 | 99 % | 126 ppmv | 99.97 % |
 
-250 ppmv needs 94 % conversion. S5 found weak COS hydrolysis at 220 °C, and S9 advises a titania
+The 250 ppmv limit needs at least about 94.2 % conversion of both (calculated); 94 % gives 255 ppmv and
+misses it. S5 found weak COS hydrolysis at 220 °C, and S9 advises a titania
 layer in the first Claus converter that destroys more than 90 % of COS and CS2 there. Plan for that
-layer, or for a hotter reactor, unless catalyst data show 94 % at 230 °C.
+layer, or for a hotter reactor, unless catalyst data show at least 94.2 % for both at 230 °C. The balance
+case's 95 % leaves a margin of only 21 ppmv.
 
 **Against sulfur-recovery-1.** 1.06 instead of 30.4 kg SO2 per t of sulfur (all off-gas sulfur burnt).
 The extra inputs are hydrogen, reboiler steam and about 0.54 t/t of sour water (S1 gives about
@@ -243,7 +245,7 @@ Hazards, for screening only (no HAZOP; unreferenced statements are general engin
 
 ## Open items
 
-1. COS and CS2 conversion at 220 to 240 °C, and their real content and that of H2 and CO in the tail gas.
+1. COS and CS2 conversion at 220 to 240 °C (at least 94.2 % needed, D-006), and their real content and that of H2 and CO in the tail gas.
 2. Circulation, loadings and reboiler duty; solvent strength (25 wt% or stronger); solvent losses.
 3. Pressure profile and the possible booster blower.
 4. Sour water stripper: outside the boundary, and no library process or known issue covers it.
