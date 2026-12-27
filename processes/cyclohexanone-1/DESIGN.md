@@ -152,8 +152,8 @@ compositions SRC-1 states:
   balance gives 510 ppm, 99.95 wt%), no phenol overhead.
 - C203 cyclohexanol column, 10 kPa(a) top: 95 % of the cyclohexanol, 40 % of the cyclohexanone
   and 2 % of the phenol overhead to the dehydrogenation (91.9 wt% cyclohexanol, SRC-1: above 85
-  wt%); the rest of the cyclohexanone held in the bottoms with the phenol, which forms a
-  maximum-boiling azeotrope with it (ASSUMED share; no VLE data read, L-2).
+  wt%); the rest of the cyclohexanone held in the bottoms with the phenol, consistent with a predicted
+  maximum-boiling azeotrope (60 % retained, ASSUMED, D-017, L-2).
 - C204 phenol recovery column, 10 kPa(a) top: 98 % of the phenol and all the cyclohexanone and
   cyclohexanol overhead, back to the hydrogenation (SRC-1); the high boilers and 2 % of the
   phenol to the residue (ASSUMED), 30.0 kg/h (62 wt% phenol).
@@ -395,21 +395,15 @@ in the C-202 margin below (an overstated margin), not for DWSIM's numbers.
 - C-201 and the reflux of 2 on the aqueous distillate (Q4, Q5) are not checked.
 
 ## D-014 The cyclohexanone cut of C-203, the dehydrogenation feed and the phenol recycle (2026-12-16, revised after review)
-Decision: the design's 40 % cyclohexanone overhead of C-203, "held in the bottoms by phenol's
-maximum-boiling azeotrope" (D-006, ASSUMED, no VLE data read), is NOT reproduced by DWSIM. This
-is a SENSITIVITY TEST of our ASSUMED split, not a second opinion from a simulator: Peng-Robinson
-with kij zero cannot represent a maximum-boiling azeotrope at all, so with the cyclohexanone the
-lighter of the two it goes overhead (the shortcut column holds the CHOL and PHEN key specs and
-the lighter cyclohexanone follows). It shows what the plant looks like if the azeotrope share is
-wrong, not that it is. Differences (DWSIM against design): S22 x(CHN) 0.0014 against 0.116; S21
+DWSIM tests the sensitivity of the ASSUMED 40 % cyclohexanone overhead (D-006, D-017).
+Peng-Robinson with zero kij misses the predicted maximum-boiling azeotrope in this pair.
+With the CHOL and PHEN key specifications fixed, the shortcut sends nearly all the lighter
+cyclohexanone overhead. Differences (DWSIM against design): S22 x(CHN) 0.0014 against 0.116; S21
 (the cut to R-301) 1516.8 against 1370.6 kg/h (+10.7 %) with x(CHOL) 0.833 against 0.917; S28
 1496.3 against 1351.7 kg/h (+10.7 %); S03 (the phenol recycle) 975.3 against 1121.3 kg/h
-(-13.0 %), x(CHN) 0.0015 against 0.119; S04 11892 against 12038 kg/h (-1.2 %). Source: the
-missing phenol-cyclohexanone VLE (O-1/L-2); the answer is measured or published VLE. Critical:
-S21 sizes E-301, R-301, E-302 and K-301, and it is C-203's split. OPEN QUESTION: until a VLE
-settles it those units are sized against the more demanding result, 1517 kg/h of cut rather
-than 1371 (the same number either way), and the plant is not final. The flowsheet keeps the
-design's streams. If the design's azeotrope share is wrong the cyclohexanone circulates through
+(-13.0 %), x(CHN) 0.0015 against 0.119; S04 11892 against 12038 kg/h (-1.2 %). D-017 retains the design streams and uses the higher
+S21 result (1517 kg/h) to size E-301, R-301, E-302 and K-301 pending measured VLE (O-1).
+If the design's azeotrope share is wrong the cyclohexanone circulates through
 the dehydrogenation instead of the phenol recycle, 10.7 % more mass through R-301 and a smaller
 recycle to R-101 (whose feed phenol is then 0.9497 against 0.9392 mole fraction in S04).
 Also in this decision, the bottoms of C-204: S23 at 404.9 K (DWSIM, bubble point of the residue
@@ -469,9 +463,9 @@ S02 (water) are written as mass fractions, as the case gives them (the draft con
 mole fractions, which the cross-check rejects: core#579). Aspen ends with no error and no
 warning; the four design specs converge.
 Property data compared: standard Peng-Robinson, Aspen's pure-component constants against
-DWSIM's; no phenol/cyclohexanone parameter on either side, so neither can show phenol's
-maximum-boiling azeotrope (D-014). I did not check whether Aspen retrieved any binary
-parameter of its own for these pairs.
+DWSIM's. Neither input supplied a fitted phenol/cyclohexanone interaction parameter.
+Aspen's automatic parameter retrieval was not verified. Agreement between these two
+Peng-Robinson runs does not resolve the azeotrope question (D-017).
 Listed differences against the design's flowsheet values (ADR 0113), the same as DWSIM's in D-014
 and D-015 within 0.3 %, so their classification and cause are D-014's and D-015's:
 - C-203's cyclohexanone cut: S21 1514 against 1371 kg/h (+10.5 %, DWSIM 1517), x(CHOL) 0.834
@@ -479,9 +473,9 @@ and D-015 within 0.3 %, so their classification and cause are D-014's and D-015'
   S26 +10.5 %, S03 (phenol recycle) 978 against 1121 kg/h (-12.8 %, DWSIM 975), x(CHN) 0.004
   against 0.119, S04 -1.2 %. **Model choice** (the shortcut column holds the key specs and the
   lighter cyclohexanone follows the cyclohexanol overhead) with **property data** (kij zero
-  cannot represent the azeotrope the design assumes, D-006 ASSUMED, no VLE read). Critical (S21
+  misses the predicted azeotrope, D-017). Critical (S21
   sizes E-301, R-301, E-302 and K-301). The sizing value stays D-014's, the more demanding
-  1517 kg/h of cut (Aspen: 1514). Open, issue #1950.
+  1517 kg/h of cut (Aspen: 1514). Measured VLE remains open under O-1.
 - The loop gas and recycle: S06, S12, S14, S15 flow +0.9 %, x(H2O) 0.0073 against 0.0010 in the
   gas, S13 x(H2O) 0.0257 against 0.0457, S16 -0.018: the water carried by the gas at D-101,
   DWSIM's 0.00743 and 0.0254 (D-015). **Model choice** (an equation of state with its water
@@ -495,7 +489,29 @@ Not a listed difference but of note: Aspen's DSTWU minimum reflux ratios are 1.0
 committed Underwood script's 0.87 (PR basis) and 0.128 of D-013. They do not settle D-013's
 finding that DWSIM's C-204 value is not usable: Aspen's lies between the two and I did not find
 the cause of the spread; it is not a sizing basis either.
-Open: the cyclohexanone cut (issue #1950, `needs:human`, O-1); the tracker is #1942.
+## D-017 C-203 cyclohexanone retention and sizing margin (2026-12-27)
+
+Keep 40 % of the incoming cyclohexanone overhead and 60 % in the bottoms (ASSUMED,
+issue #1950). S21 remains 1370.6 kg/h. Use 1517 kg/h for E-301, R-301, E-302 and K-301
+(about 11 % margin, D-014 and D-016) until measured VLE supports releasing the margin.
+
+Run `cheme run scripts/c203_vle.py` from this folder. The check uses thermo 0.6.1
+(Caleb Bell, MIT) for group assignments, modified UNIFAC (Dortmund, 2016 interactions)
+and pure vapour pressures. With ideal vapour, it finds equal activity-corrected vapour
+pressures on each binary bubble curve and checks for boiling above both pure endpoints.
+No plant split enters the prediction.
+
+At 10 and 20 kPa(a) respectively, Dortmund predicts maximum-boiling azeotropes with
+phenol at 11.62 and 12.15 mol% cyclohexanone, and separately at 21.89 and 19.10 mol%
+cyclohexanol. S22 contains 11.60 mol% cyclohexanone overall, or 12.34 mol% on the
+phenol plus cyclohexanone basis. At the assumed bottoms pressure of 20 kPa, multiplying
+the S22 phenol molar flow by x/(1 − x) for x = 0.12154 gives about 59 % of the S20
+cyclohexanone flow. Using the preliminary rounded x = 0.13 gives 64 %.
+
+This binary estimate supports the assumed split but omits cyclohexanol and finite-stage
+effects. Model choice matters. Original UNIFAC gives only 0.73 and 4.35 mol% cyclohexanone
+at the same pressures. The search extends below 1 mol%, resolving a weak crossing missed
+in the preliminary 10 kPa screen. No measured VLE for this pair was identified (O-1).
 
 ## Method and dependency table
 
@@ -507,7 +523,7 @@ Open: the cyclohexanone cut (issue #1950, `needs:human`, O-1); the tracker is #1
 | hydrogen, phenol and cyclohexanol recycles | done in cheme (tears S06, S03, S21) | core ADR 0060 |
 | phenol feed, fresh hydrogen, purge split | done in cheme (design specifications SP-RATE, SP-H2, SP-N2) | core ADR 0070 |
 | other duties, power, mixer and compressor temperatures | balance script scripts/balance.py; reflux ratios, efficiencies and power ASSUMED | D-009 |
-| VLE of the columns (azeotrope), stages | not done (no open parameters read); cross-checked by DWSIM Peng-Robinson shortcut columns (C-203, C-204), whose minimum refluxes are not usable (D-013), and by the committed Underwood script on two vapour-pressure bases (scripts/column_shortcut.py); C-201, C-202, V-101, R-101 excluded | L-2, D-012 to D-015 |
+| VLE of the columns (azeotrope), stages | C-203 binary predictions only (D-017), stages unresolved; cross-checked by DWSIM Peng-Robinson shortcut columns (C-203, C-204), whose minimum refluxes are not usable (D-013), and by the committed Underwood script on two vapour-pressure bases (scripts/column_shortcut.py); C-201, C-202, V-101, R-101 excluded | L-2, D-012 to D-015 |
 | LCI inventory | done; phenol and hydrogen linked, purge and residue gaps | D-011 |
 
 ## Core features used (core 1.13.0 for the balance; the DWSIM cross-check needs core after 1.17.0)
@@ -560,7 +576,7 @@ simulation.yaml` does not validate.
 
 | id | what | why it matters |
 |---|---|---|
-| O-1 | VLE of phenol/cyclohexanone/cyclohexanol/water (UNIFAC or measured), column stages and reflux | the columns' splits and duties, the phenol recycle's cyclohexanone (D-014, D-016, issue #1950) |
+| O-1 | Measured phenol/cyclohexanone/cyclohexanol VLE at 10–20 kPa, water effects, column stages and reflux | Confirm or revise C-203's split and phenol recycle before releasing the S21 sizing margin (D-017). Check column splits and duties. |
 | O-2 | the examples' temperatures, pressures and hydrogen ratio of SRC-1, a kinetic model of the hydrogenation | the per-pass figures, R-101's size and its runaway screening |
 | O-3 | catalyst life, palladium loss and regeneration (SRC-2's air/hydrogen treatment) | the LCI's catalyst input |
 | O-4 | heat integration: a feed/effluent exchanger on R-101, E-102's heat to the lights column | steam import (SRC-1's plant integrates its heat; its examples, 0.7 and 1.6 MJ/kg, differ by catalyst age) |

@@ -124,3 +124,12 @@ def test_links_and_publication():
     manifest = _load("process.yaml")
     assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.13"
+
+
+def test_c203_binary_estimate_and_design_split(streams, comps):
+    feed, cut, bottoms = (_kmol(streams[s], comps) for s in ("S20", "S21", "S22"))
+    assert cut["CHN"] / feed["CHN"] == pytest.approx(0.40, abs=1e-4)
+    assert bottoms["CHN"] / (bottoms["CHN"] + bottoms["PHEN"]) == pytest.approx(0.1234, abs=1e-4)
+    # D-017 uses the retained phenol and a binary azeotrope at 20 kPa.
+    retained = bottoms["PHEN"] * 0.12154 / (1 - 0.12154)
+    assert retained / feed["CHN"] == pytest.approx(0.59, abs=0.005)
