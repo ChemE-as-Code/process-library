@@ -3,11 +3,12 @@
 ## Decision and overlap
 
 For #1591 (trackers #306 and #174), select vapour-phase toluene ammoxidation
-with ammonia and air in a fixed bed. Patent A ties an air feed to an observed
-yield and condensation step. This makes the route testable even though the
-reported yield leaves substantial losses unresolved. A cooled multitubular
-bed is ASSUMED for heat-removal studies. Bed geometry and industrial viability
-remain open.
+with ammonia and air. Use a fixed bed provisionally because Example 7 is
+the only worked example in patent A with air and links the feed to a yield
+and condensation step. A cooled multitubular bed is ASSUMED for heat-removal
+studies. The choice between fixed and fluidised beds remains open because
+the examples vary catalyst and operating conditions alongside bed type.
+Bed geometry and industrial viability also remain open.
 
 * Benzoic acid plus ammonia via amide formation and dehydration has the net
   balance C7H6O2 + NH3 → C7H5N + 2 H2O. It could use the flaked acid from
@@ -48,9 +49,26 @@ ambient gaseous air. Vaporisation and air compression are inside. Check
 supplier impurities, moisture, delivery pressures and catalyst poisons.
 For screening take dry air as 21 mol% O2 and 79 mol% N2 (ASSUMED).
 
-A, Example 7 alone, reports a fixed bed of silica-supported V/Cr/Sb/Bi
+Patent A recommends a molar toluene/NH3/air ratio of 1:5:40 at about
+400–420 °C and a space velocity of 0.25 h⁻¹. This supplies about
+40 × 0.21 = 8.4 mol O2 per mol toluene. The worked cases differ.
+
+* Example 1 uses O2 at 420 °C with the preferred V:Cr:Sb:Bi ratio of
+  1:3:3.5:2 on alumina in a “flüssig” bed (apparently fluidised). Toluene
+  conversion is 100% and benzonitrile yield is 95.4 mol%.
+* Example 6 uses O2 in a fixed bed at 380 °C. Toluene conversion is 87%
+  and benzonitrile yield is 80.9 mol%.
+
+Example 7 reports the lowest yield among the fixed-bed examples. It uses
+a non-preferred catalyst of silica-supported V/Cr/Sb/Bi
 oxides at 480 °C with molar toluene/NH3/air of 1/5/25, complete toluene
-conversion and 55 mol% benzonitrile yield on feed. Thus the apparent
+conversion and 55 mol% benzonitrile yield on feed. The reported space
+velocity of 0.25 h⁻¹ and productivity of 132 g benzonitrile per litre of
+catalyst per hour are consistent with a liquid toluene volume basis.
+Assuming 867 g/L for liquid toluene and using source C molar masses,
+0.25 × 867 × 0.55 × 103.1213/92.1384 ≈ 133 g/(L catalyst·h).
+
+For Example 7 the apparent
 selectivity is 0.55/1 = 55% if isolation is quantitative. Per mole fed,
 7 × 0.55 = 3.85 mol C appears in product and 7 − 3.85 = 3.15 mol C
 (45%) remains unresolved, including potential recovery losses. Use this
@@ -60,8 +78,8 @@ isolated product and complete combustion of all remaining toluene would
 consume 1.5 × 0.55 + 9 × 0.45 = 4.875 mol O2. That hypothesis leaves
 only 0.375 mol O2 for ammonia oxidation and residual oxygen. Measure
 outlet O2, CO, CO2, HCN and condensate carbon to test it. The data cannot
-establish combustion losses or distillation recovery. Pressure, space velocity,
-kinetics, catalyst life and overall plant yield remain open.
+establish combustion losses or distillation recovery. Pressure, kinetics,
+catalyst life and overall plant yield remain open.
 
 ## Element accounting
 
@@ -129,9 +147,9 @@ Accessed 2026-12-27. Open records below support individual facts and
 original calculations only. No rights to republish source material assumed.
 
 - A. [DE2632628A1, production of benzonitrile](https://patents.google.com/patent/DE2632628A1/en),
-  German description, Example 7 read via Google Patents. Reactor benchmark
-  and condensation. Check the scan before using ambiguous OCR for catalyst
-  proportions or space velocity.
+  German description and Examples 1, 6 and 7 via Google Patents. Recommended
+  air conditions, reactor comparisons, productivity and condensation.
+  Check the scan before using ambiguous OCR for catalyst proportions.
 - B. [US3246028A, preparation of carbocyclic aromatic nitriles](https://patents.google.com/patent/US3246028A/en),
   Example 1 apparatus and charge read for the manganese/bromide alternative.
 - C. NIST Chemistry WebBook, SRD 69, identity and molecular weight headers
