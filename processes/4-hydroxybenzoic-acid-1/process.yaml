@@ -1,0 +1,84 @@
+# Design brief of issue #1597: no plant.yaml, flowsheet or LCI dataset. Schema: schemas/process.schema.json
+schema: cheme-as-code/process/v1
+id: 4-hydroxybenzoic-acid-1
+title: 4-Hydroxybenzoic acid by Kolbe-Schmitt carboxylation of dry potassium phenolate (design brief)
+summary: >-
+  Design brief for 4-hydroxybenzoic acid: phenol neutralised with caustic potash, the phenolate dried
+  and carboxylated with carbon dioxide at 200 to 230 degC in a gas loop that carries the released
+  phenol out, water take-up, phenol extraction, acidification with hydrochloric acid and
+  crystallisation. Potassium leaves as a chloride brine. No flowsheet or dataset.
+description: |
+  The potassium salt decides the isomer: potassium phenolate gives the para acid where sodium
+  phenolate gives salicylic acid. The product of the carboxylation is the dipotassium salt, so one
+  phenol is released per molecule made and only about 60 to 65 % of the phenolate converts per pass;
+  the released phenol is condensed out of the circulating carbon dioxide and recycled. The brief
+  selects the granular-bed variant of US 3,435,068 as the reference case, compares the stirred
+  autoclave, the suspension in light oil, the isomerisation of dipotassium salicylate and the
+  oxidation of p-cresol, and computes a per-tonne balance that closes on every element
+  (scripts/stoichiometry.py). The parabens are described as a downstream variant, not designed.
+  Capacity, utilities, kinetics, heats of reaction, the solubility curve and whether the potassium
+  chloride brine is electrolysed back to caustic potash are open. See DESIGN.md.
+families: [oxygenates]
+keywords: [4-hydroxybenzoic acid, p-hydroxybenzoic acid, PHBA, parabens, methylparaben, Kolbe-Schmitt, carboxylation, CO2 utilisation, potassium phenolate, potassium phenoxide, phenol, caustic potash, liquid-crystalline polyester, preservative, design brief]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [chemicals]
+  unit_operations: [reaction, drying, extraction, crystallization, filtration]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only, without a flowsheet, simulation or LCI dataset. The reactions and the
+    per-tonne balance close on mass and on C, H, O, K, S and Cl (scripts/stoichiometry.py); they
+    rest on the charge of US 3,435,068 and on assumed phenol recovery, acid excess and dissolution
+    water, not on a plant. Capacity, grade, acid choice and the fate of the potassium brine are
+    proposals. No kinetics, heat of reaction or utility figure was found in an open source.
+    Acceptance by a person is open.
+chemistry:
+  inputs:
+    - {chemical: phenol, role: feedstock, note: "Fresh phenol (acetone-1 makes phenol and acetone), 706 kg/t of acid calculated, against a theoretical minimum of 681 kg/t; 1153 kg/t passes the neutraliser with the recycle"}
+    - {chemical: potassium-hydroxide, role: reactant, note: "Caustic potash 50 wt% (potassium-hydroxide-1, a brief as well), 687 kg/t as KOH; it all leaves as potassium chloride unless an electrolysis is added (DESIGN.md D-006)"}
+    - {chemical: carbon-dioxide, role: reactant, note: "Carboxylation gas, 329 kg/t reacted (theoretical 319 kg/t); circulated hot with an inert gas to carry the released phenol out (US 3,435,068). Candidate supplier carbon-capture-1"}
+    - {chemical: hydrogen-chloride, role: feedstock, note: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), 469 kg/t as HCl with an ASSUMED 5 % excess; sulfuric acid is the alternative and would give 1067 kg/t of potassium sulfate instead"}
+    - {chemical: water, role: feedstock, note: "Water to dissolve the carboxylation melt, about 3.7 t/t (US 4,814,495, comparative example), plus the water of the acid and the crystal wash; the wash is not quantified"}
+  outputs:
+    - {chemical: 4-hydroxybenzoic-acid, role: main-product, note: "product:4-hydroxybenzoic-acid-1: dried crystals, ASSUMED 99.5 wt%, the monomer of liquid-crystalline polyesters and the feed of the parabens. No LCI dataset exists yet, so there is no flow an inventory_key could name"}
+    - {chemical: salicylic-acid, role: by-product, note: "The ortho isomer, 11 kg/t in the balance; US 3,435,068 reports its product free of it, US 4,814,495 about 3.8 % of the isolated acid. It and 4-hydroxyisophthalic acid set the ester grade (0.35 % limit, Regulation (EU) No 231/2012)"}
+    - {chemical: potassium-chloride, role: waste, note: "913 kg/t in the acidified mother liquor, about 20 g per 100 g of water; a purge, or the feed of a potassium electrolysis (DESIGN.md D-006)"}
+    - {chemical: wastewater, role: waste, note: "The brine itself with 22 kg/t of dissolved product, residual phenol and the decolourisation filter cake; treatment not chosen"}
+  utilities:
+    - {chemical: steam, role: utility, note: "Phenolate drying (about 908 kg/t of water evaporated), the gas-loop preheat and the dryer; duty open"}
+    - {chemical: cooling-water, role: utility, note: "The exothermic carboxylation is cooled by the gas loop's condenser; duty open, no heat of reaction found"}
+    - {chemical: electricity, role: utility, note: "Gas circulator, pumps, centrifuge, dryer; not quantified"}
+    - {chemical: nitrogen, role: utility, note: "The inert carrier of the gas loop and the inerting of the hot phenolate; make-up not quantified"}
+basis:
+  capacity: "10 kt/a of crystalline 4-hydroxybenzoic acid (1250 kg/h at 8000 h/a), ASSUMED for sizing arithmetic only, at the order of the one Japanese producer in the OECD SIDS report (10 000 t/a in 1995)"
+  operating_hours_per_year: 8000
+  location: generic site with phenol, caustic potash, CO2 and hydrochloric acid supply (not chosen)
+references:
+  - {title: "US 3,435,068 A (Gehring, A.; Sailer, R.; Inventa AG, 1969) Process for the manufacture of p-hydroxybenzoic acid", url: "https://patents.google.com/patent/US3435068A/en", note: "read in full; the reference case: briquetted phenolate in a circulating CO2/inert gas loop at 197-203 degC, 3.5 to 5 bar(g), 800 kg charge, 208 kg phenol recovered, 494 kg acid"}
+  - {title: "US 3,187,037 A (Giesen, J.; Berther, C.; Inventa AG, 1965) Process for the manufacture of p-hydroxybenzoic acid", url: "https://patents.google.com/patent/US3187037A/en", note: "read in full; stirred autoclave with gas circulation, 6325 kg phenolate, 200-210 degC, 6 atm, conversion 65-70 %"}
+  - {title: "US 5,124,477 A (Nakamura, H. et al., 1992) Process for preparing para-hydroxybenzoic acid", url: "https://patents.google.com/patent/US5124477A/en", note: "background and reaction sections read in full, examples in part; the alkali metal decides the isomer, the about 50 % yield of the plain solid-gas reaction, the 230 to 450 degC window and the CO2 pressure effect on 4-hydroxyisophthalic acid"}
+  - {title: "US 3,816,521 A (Ueno, R.; Miyazaki, T.; Ueno Pharmaceutical, 1974) Process for the production of p-hydroxy benzoic acid", url: "https://patents.google.com/patent/US3816521A/en", note: "description read in full, Examples 1 to 12; the suspension variant, the measured reactor outlet of Example 5, the toluene extraction and 98.5 % phenol recovery"}
+  - {title: "US 4,814,495 A (Shin-Etsu Chemical, 1989) Method for the preparation of hydroxybenzoic acid", url: "https://patents.google.com/patent/US4814495A/en", note: "background, process description and Examples 1 to 3 with Comparative Example 1 read; the work-up, the mother-liquor analysis and the recovery of potassium by calcination and electrolysis"}
+  - {title: "US 4,814,498 A (Rhone-Poulenc, 1989) Separation/purification of para-hydroxybenzoic acid", url: "https://patents.google.com/patent/US4814498A/en", note: "read in full; the usual acidification and its residual potassium sulfate, salicylic and 4-hydroxyisophthalic acid, and a crystallisation profile"}
+  - {title: "US 1,937,477 A (Mills, L. E.; Allen, W. W.; Dow, 1933) Process of preparing para-hydroxybenzoic acid", url: "https://patents.google.com/patent/US1937477A/en", note: "read in full; the rejected isomerisation of dipotassium salicylate, 95.5 to 96 % of theory"}
+  - {title: "US 3,360,553 A (Wakasa, R. et al., Asahi Kasei, 1967) Process for producing hydroxybenzoic acid", url: "https://patents.google.com/patent/US3360553A/en", note: "read in full; the rejected p-cresol oxidation with copper oxide and oxygen, 70 % conversion at 78 % yield"}
+  - {title: "US 2,749,362 A (Berni, R. P.; Heyden Chemical, 1956) Process for the decolorization and purification of p-hydroxybenzoic acid", url: "https://patents.google.com/patent/US2749362A/en", note: "read in full; decolourisation of the carboxylator liquor with bisulfite, zinc dust and carbon"}
+  - {title: "OECD SIDS Initial Assessment Report for 4-hydroxybenzoic acid, 9th SIAM (1999), UNEP Publications", url: "https://hpvchemicals.oecd.org/ui/handler.axd?id=D8B1CCDF-DFA2-4B6E-A6F6-1B1EF7EF9F9F", note: "identity, production and physical-chemical sections read; melting point, water solubility, pKa values, biodegradability and the only open production figure (10 000 t/a, one company in Japan, 1995)"}
+  - {title: "Commission Regulation (EU) No 231/2012 laying down specifications for food additives, Annex, entries E 218 (methyl p-hydroxybenzoate) and E 214 (ethyl p-hydroxybenzoate), as adopted", url: "https://www.legislation.gov.uk/eur/2012/231/annex/division/58/adopted", note: "both entries read in full; assay, loss on drying, sulphated ash and the 0.35 % limit on p-hydroxybenzoic plus salicylic acid"}
+  - {title: "PubChem (PUG REST and PUG View) and ChEBI via EBI OLS, queried 2026-12-27 for identifiers and two solubilities", url: "https://pubchem.ncbi.nlm.nih.gov/compound/135", note: "CAS, formula, InChIKey and ChEBI ids of the acid, the five esters and potassium sulfate; potassium sulfate and potassium chloride solubilities"}
+  - {title: "Hydroxycarboxylic Acids, Aromatic. Ullmann's Encyclopedia of Industrial Chemistry, pub2", doi: 10.1002/14356007.a13_519.pub2, note: "discovery pointer of issue #1597 for the routes; not read here, nothing taken"}
+lca:
+  source: none
+  notes: Design brief; no inventory yet.
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/4-hydroxybenzoic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
