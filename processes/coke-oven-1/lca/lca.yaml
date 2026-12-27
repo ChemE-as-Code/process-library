@@ -1,0 +1,252 @@
+# Goal and scope of the coke-oven-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the battery
+# and its gas treatment per kg of dry coke from the design case of process/flowsheet.yaml, with
+# the exported gas, tar, benzole and sulfur as co-products (D-011). This study links no
+# background, so every purchased input carries `missing:` with the activity it should connect to,
+# never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the coal to the shared hard-coal entry and the steam as heat; the shared
+# lci/mappings.yaml links electricity, cooling water and the waste water.
+#
+# The gas burnt under the ovens is this plant's own (internal stream S21): it is no input and no
+# product, and its CO2 is counted once, in the battery stack.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of dry metallurgical coke from a by-product coke
+  oven battery with gas cooling, cleaning and by-product recovery at the concept stage: which
+  coal, energy, water, co-products and emissions the plant exchanges per kg of coke, as the coke
+  producer of the library's blast furnace and lime kiln entries.
+functional_unit: {product: COKE, amount: 1, unit: kg, source: "1 kg of metallurgical coke with its breeze, dry basis (88 wt% C, 9.6 wt% ash), stream S8 (D-002, D-005)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as iron-steel-1.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "By-product slot coke ovens, 160 t/h (1.4 Mt/a) of dry coke, coal blend with 26 % volatile matter (daf) charged at 8 % moisture, final coke temperature 1050 degC, pushing with hood and fabric filter, wet quenching with baffles, primary gas cooling, tar separation, H2S and NH3 scrubbing with a Claus plant, benzole wash, underfiring on the plant's own clean coke oven gas, net gas exported (Iron and Steel BREF 2013, chapter 5)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); coal analyses from Sciazko et al. 2020 (CC BY 4.0, NOTICE.md)"
+system_model: cutoff
+# D-011: coke, gas, tar and benzole are fuels made in one step from one coal, so energy content
+# (LHV) is the physical relationship (docs/system-model.md section 2, step 2).
+allocation:
+  method: energy
+  coproducts: [COKE, COG, TARP, BENZ, SULF]
+  source: "DESIGN.md D-011: energy (LHV) allocation between the products that leave the plant, the library's rule for refinery-type products (docs/system-model.md section 2, step 2); the gas burnt under the ovens is internal and gets no share"
+  deviation: >-
+    No curated rule of lci/mappings.yaml covers this split, and the WBCSD price ratio cannot be
+    used: no sourced prices exist at concept for coke, coke oven gas, crude tar and crude benzole.
+    Four of the five products are fuels made from one coal in one step and are sold or used for
+    their heating value, so energy (LHV) is the physical basis that fits them. The recovered
+    sulfur gets its own small heating value (0.05 % of the burden) instead of a rule of its own
+    (DESIGN.md D-011).
+  properties:
+    COKE: {energy: 29516, source: "LHV of stream S8 from its elements (graphite, sulfur, bound hydrogen as H2), scripts/balance.py (D-011); the BREF's example plant has 29 294 kJ/kg (Figure 5.11)"}
+    COG: {energy: 43002, source: "LHV of stream S28 from the formation enthalpies of its components, scripts/balance.py (D-011); 17.8 MJ/Nm3"}
+    TARP: {energy: 39423, source: "LHV of stream S11 as naphthalene, scripts/balance.py (D-011)"}
+    BENZ: {energy: 40574, source: "LHV of stream S26 as benzene, scripts/balance.py (D-011)"}
+    SULF: {energy: 9259, source: "LHV of stream S18, sulfur burnt to SO2, scripts/balance.py (D-011)"}
+flows:
+  # --- raw materials
+  - key: feed:COAL
+    missing: "linked in the Atlas LCI to the shared hard-coal entry by mass (lca/mappings.yaml), a lower bound for coking coal; connect to: coking coal blend, 8 wt% moisture, at the coke oven plant, per kg, with its mining, mine methane and transport"
+    source: "flowsheet stream S1, 1.334 t/t of dry coke as charged, 1.227 t/t dry (D-003, D-004)"
+  - {key: feed:PAIR, free: true, source: "air burning coke at pushing, stream S5: taken from nature without burden"}
+  - {key: feed:CAIR, free: true, source: "air to the Claus plant, stream S16"}
+  - {key: feed:UAIR, free: true, source: "underfiring combustion air, stream S22"}
+  - {key: feed:QW, resource: true, source: "stream S6: quench water evaporated, raw or recycled plant water without treatment (ASSUMED, D-005), 0.627 t/t of coke"}
+  - key: resource:H2O
+    elementary: {compartment: resource, subcompartment: in-water, flow: water-unspecified-natural-origin}
+    source: "the quench water make-up S6, of unspecified natural origin (the site is not chosen, D-005)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, 600 kPa(a), from a site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q3: 188 MJ/t of coke, the BREF's example plant (Figure 5.11, D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 and P2: 63 MJ/t of coke, the BREF's example plant (Figure 5.11, D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q2 and Q4 (gas cooling, stills and Claus plant) (D-008)"
+  # --- waste water
+  - key: product:WW
+    treatment: {kind: waste, route: "surplus gas condensate, ammonia-stripped, to the biological waste water treatment"}
+    missing: "no background in this study; the Atlas build links it to the waste water treatment utility per kg through its registry slug; connect to: treatment of coke oven waste water (nitrification and denitrification), per kg"
+    source: "flowsheet stream S25, 0.133 t/t of coke; phenol, cyanide, thiocyanate and residual ammonia not carried (D-006, L-2)"
+  # product:COKE, COG, TARP, BENZ and SULF are the co-products (allocation above, D-011)
+  # --- emissions to air
+  - {key: product:STACK, emission: true, source: "battery stack, underfiring waste gas, stream S23 (D-007)"}
+  - {key: product:PLUME, emission: true, source: "pushing fume and quench tower plume, stream S9 (D-005)"}
+  - key: emission:CO2
+    elementary: {compartment: air, origin: fossil}
+    source: "carbon of the coke oven gas burnt under the ovens (S23, 148.8 kg/t of coke) and of the coke burnt at pushing (S9, 10.7 kg/t), D-010; the carbon of the products is emitted by their users"
+  - {key: emission:SO2, elementary: {compartment: air}, source: "the sulfur of the clean gas burnt under the ovens (S23, 142 g/t of coke, D-007); estimate pushing adds the AP-42 sulfur oxides of pushing"}
+  - {key: emission:CO, elementary: {compartment: air, origin: fossil}, source: "zero in the flowsheet (complete combustion in the model); estimates battery-stack, pushing and quench-tower (D-012)"}
+  - {key: emission:CH4, elementary: {compartment: air, origin: fossil}, source: "zero in the flowsheet; estimates battery-stack and battery-leaks (D-012)"}
+  - {key: emission:BZ, elementary: {compartment: air, origin: fossil}, source: "benzene, zero in the flowsheet's stacks; estimates battery-stack, pushing, battery-leaks and by-product-plant (D-012)"}
+  - {key: emission:NOx, elementary: {compartment: air}, source: "estimates battery-stack-nox and pushing (D-012)"}
+  - {key: emission:NH3, elementary: {compartment: air}, source: "zero in the flowsheet's stacks; estimates pushing and quench-tower (D-012)"}
+  - {key: emission:H2S, elementary: {compartment: air}, source: "zero in the flowsheet's stacks; estimate quench-tower (D-012)"}
+  # emission:PM2.5, PM2.5-10, PM10-plus (dust by size) and PAH (sum of 16) have no CAS number, so core
+  # takes no `elementary:` for them: they stay unmapped here; the Atlas build links the dust by its ids
+  # declared zeros: components of the plant's streams that reach neither stack nor plume in the model
+  - {key: emission:H2, free: true, source: "zero: burnt completely in the flues (D-007)"}
+  # C2H4, TAR and NB are not `free`: the shared lci/mappings.yaml has no pass-through decision for them,
+  # and a release would be an emission. The Atlas build lists them as declared zeros (ADR 0053). NB, the
+  # nitrogen bound in the coke, has no CAS number and stays unmapped.
+  - {key: emission:C2H4, elementary: {compartment: air, origin: fossil}, source: "zero: burnt completely in the flues (D-007)"}
+  - {key: emission:TAR, elementary: {compartment: air, origin: fossil}, source: "zero: all tar (as naphthalene) is separated (D-006); PAH is an estimate below"}
+  - {key: emission:C2H6, free: true, source: "zero: burnt completely in the flues (D-007)"}
+  - {key: emission:C, free: true, source: "zero: the coke stays with the product; its dust is counted by size above"}
+  - {key: emission:ASH, free: true, source: "zero: stays in the coke"}
+  - {key: emission:S, free: true, source: "zero: stays in the coke or is condensed in the Claus plant"}
+  - {key: emission:H2O, free: true, source: "water vapour of the quench tower and the battery stack; the quench water is counted at feed:QW"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the waste gas"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air and the gas"}
+  - {key: emission:AR, free: true, source: "argon of the air"}
+# D-012. AP-42 counts per Mg of coal charged; applied to the charge S1 with its 8 % moisture. The
+# particle size classes are our arithmetic: the total times AP-42's size distribution. The method
+# `combustion` is core's "activity times factor" and is used for the leaks and the quench tower
+# too (as iron-steel-1 for its cast house): core's other methods need a P&ID or an event rate.
+emission_estimates:
+  - id: battery-stack
+    title: Battery stack, pollutants the flowsheet does not carry
+    method: combustion
+    stream: S1
+    source: "D-012: US EPA AP-42 section 12.2 (May 2008), Tables 12.2-13 and 12.2-16, underfiring with desulfurised coke oven gas, per Mg of coal charged; size classes by Table 12.2-19, combustion stack (93.5 % below 2.5 um, 95.9 % below 10 um)"
+    add: true
+    factors:
+      PM2.5: {value: 31.79, unit: g/t, source: "filterable PM 34 g/Mg x 0.935"}
+      "PM2.5-10": {value: 0.816, unit: g/t, source: "filterable PM 34 g/Mg x (0.959 - 0.935)"}
+      PM10-plus: {value: 1.394, unit: g/t, source: "filterable PM 34 g/Mg x (1 - 0.959)"}
+      CO: {value: 340, unit: g/t, source: "AP-42 Table 12.2-16: 0.34 kg/Mg of coal"}
+      CH4: {value: 100, unit: g/t, source: "AP-42 Table 12.2-16: 0.10 kg/Mg of coal"}
+      BZ: {value: 7.5, unit: g/t, source: "AP-42 Table 12.2-16: 0.0075 kg benzene/Mg of coal"}
+  - id: battery-stack-nox
+    title: Battery stack, nitrogen oxides
+    method: combustion
+    stream: S23
+    activity: {value: 167800, unit: Nm3, source: "waste gas S23, dry, at 5 % O2: 1049 Nm3/t of coke x 160 t/h, scripts/balance.py arithmetic"}
+    source: "D-012: Iron and Steel BREF (2013) Table 5.5, annual averages of coke oven underfiring with desulfurised coke, mixed gas or coke gas, at 5 % O2"
+    add: true
+    cas: {NOx: "10102-44-0"}
+    factors:
+      NOx: {value: 368, unit: mg/Nm3, source: "BREF Table 5.5: 322 to 414 mg/Nm3, midpoint (our choice)"}
+  - id: pushing
+    title: Coke pushing with hood and fabric filter, with the uncaptured part
+    method: combustion
+    stream: S1
+    source: "D-012: US EPA AP-42 section 12.2 (May 2008), Tables 12.2-6 and 12.2-9, per Mg of coal charged, controlled and uncaptured emissions together (74 % capture); size classes by note b of Table 12.2-6 (uncontrolled: 23 % below 2.5 um, 46 % below 10 um, ASSUMED for the controlled total)"
+    add: true
+    cas: {NOx: "10102-44-0"}
+    factors:
+      PM2.5: {value: 43.7, unit: g/t, source: "filterable PM 190 g/Mg x 0.23"}
+      "PM2.5-10": {value: 43.7, unit: g/t, source: "filterable PM 190 g/Mg x (0.46 - 0.23)"}
+      PM10-plus: {value: 102.6, unit: g/t, source: "filterable PM 190 g/Mg x (1 - 0.46)"}
+      CO: {value: 32, unit: g/t, source: "AP-42 Table 12.2-9: 0.032 kg/Mg of coal"}
+      NOx: {value: 9.7, unit: g/t, source: "AP-42 Table 12.2-9: 0.0097 kg/Mg of coal"}
+      SO2: {value: 49, unit: g/t, source: "AP-42 Table 12.2-9: sulfur oxides 0.049 kg/Mg of coal, counted as SO2"}
+      NH3: {value: 6, unit: g/t, source: "AP-42 Table 12.2-9: 0.006 kg/Mg of coal"}
+      BZ: {value: 16, unit: g/t, source: "AP-42 Table 12.2-9: 0.016 kg benzene/Mg of coal"}
+  - id: battery-leaks
+    title: Charging, doors, lids and offtakes
+    method: combustion
+    stream: S1
+    source: "D-012: US EPA AP-42 section 12.2 (May 2008): benzene-soluble organics of a controlled (post-NESHAP) battery, 0.25 g charging + 7.1 g doors + 0.044 g lids + 0.15 g offtakes = 7.544 g/Mg of coal, times AP-42's ratios to them"
+    add: true
+    factors:
+      BZ: {value: 3.77, unit: g/t, source: "7.544 g/Mg x 0.5 kg benzene per kg of benzene-soluble organics"}
+      CH4: {value: 20.4, unit: g/t, source: "7.544 g/Mg x 2.7 kg methane per kg of benzene-soluble organics"}
+  - id: quench-tower
+    title: Wet quench tower with baffles
+    method: combustion
+    stream: S8
+    source: "D-012: Iron and Steel BREF (2013) Table 5.7, per t of coke, midpoints of the ranges (our choice); size classes by AP-42 Table 12.2-19, quenching with baffles and clean water (6.0 % below 2.5 um, 9.8 % below 10 um)"
+    add: true
+    factors:
+      PM2.5: {value: 1.8, unit: g/t, source: "dust 10 to 50 g/t, midpoint 30, x 0.060"}
+      "PM2.5-10": {value: 1.14, unit: g/t, source: "dust midpoint 30 g/t x (0.098 - 0.060)"}
+      PM10-plus: {value: 27.06, unit: g/t, source: "dust midpoint 30 g/t x (1 - 0.098)"}
+      CO: {value: 1050, unit: g/t, source: "BREF Table 5.7: 100 to 2000 g/t"}
+      H2S: {value: 87.5, unit: g/t, source: "BREF Table 5.7: 25 to 150 g/t"}
+      NH3: {value: 4.5, unit: g/t, source: "BREF Table 5.7: 1 to 8 g/t"}
+  - id: by-product-plant
+    title: Gas treatment and by-product plant, fugitive benzene
+    method: combustion
+    stream: S8
+    source: "D-012: Iron and Steel BREF (2013) Table 5.8, by-product plants, per t of coke, midpoint of a range over two orders of magnitude (our choice)"
+    add: true
+    factors:
+      BZ: {value: 12.05, unit: g/t, source: "BREF Table 5.8: 100 to 24 000 mg/t"}
+  - id: battery-pah
+    title: Battery, polycyclic aromatic hydrocarbons (sum of 16)
+    method: combustion
+    stream: S8
+    source: "D-012: Iron and Steel BREF (2013) Table 5.2 with its note 15: 16 compounds from pushing, quenching and the battery stack, three plants; midpoint of the range (our choice)"
+    add: true
+    factors:
+      PAH: {value: 0.603, unit: g/t, source: "BREF Table 5.2: 115 to 1091 mg/t"}
+emission_exclusions:
+  - {id: trace-pollutants, method: combustion, reason: "Hydrogen cyanide, phenols, toluene, other volatile organics, condensable particulate, heavy metals and PCDD/F of the stack, pushing and quenching: AP-42 (Tables 12.2-7 to 12.2-17) and the BREF (Tables 5.2, 5.3) have figures for some, not estimated at the concept stage (D-012)."}
+  - {id: gas-flare, method: flare, reason: "Bleeder flares burn raw gas on upsets and surplus gas; the BREF calls it rare and gives one example per t only (Table 5.6), no yearly rate; not estimated (D-012)."}
+  - {id: tanks, method: storage-tank, equipment: ["*"], reason: "Tar and benzole tank breathing losses are inside the BREF's fugitive benzene of by-product plants (estimate by-product-plant); other organics of the tanks are not estimated (D-012)."}
+  - {id: effluent-pollutants, method: effluent, reason: "The surplus condensate leaves to treatment (product:WW); its phenol, cyanide, thiocyanate, ammonia and PAH are not carried (L-2), so the treatment's burden is that of the linked average waste water (D-006)."}
+  - {id: coal-coke-handling, method: non-routine, reason: "Diffuse dust of the coal yard, coal preparation, coke screening and conveying: the BREF leaves it out of its tables for want of data (section 5.2.2); not estimated (D-012)."}
+# D-008. Supplies the flowsheet does not hold. An amount nobody has found is a gap with a placeholder
+# amount of 0, never a cut-off of 0 kg: the cut-off rule needs an amount.
+consumables:
+  - id: process-water
+    title: Process water of the gas treatment, bought or raw water make-up
+    unit: t
+    per_year: 149722
+    missing: "linked in the Atlas LCI to the shared water entry (lca/mappings.yaml); connect to: process water at the coke oven plant, per kg"
+    source: "D-008: Iron and Steel BREF (2013) Table 5.2, total process water 0.24 to 1.5 m3/t of coke (note 10: the total flow, coal water included), lower bound 0.24 (the maintainer's choice, a low estimate) x 160 t/h = 38.40 t/h, less the plant's own condensate in it, stream S25, 21.308 t/h = 17.09 t/h, x 8760 h/a. All of the difference taken as water make-up (ASSUMED)"
+    disposal:
+      kind: waste
+      route: "with the surplus condensate to the biological waste water treatment"
+      missing: "linked in the Atlas LCI to the waste water treatment utility (lca/mappings.yaml); connect to: treatment of coke oven waste water, per kg"
+      source: "D-008: the BREF's total flow leaves as waste water; product:WW counts the condensate only"
+  - id: wash-oil
+    title: Wash oil make-up of the benzole scrubber
+    unit: kg
+    per_year: 0
+    missing: "no open consumption figure found: the wash oil make-up is a gap, not zero (not estimated at the concept stage); connect to: petroleum wash oil or coal tar wash oil, per kg"
+    source: "D-008: the BREF names the wash oil (section 5.1.4.6) but gives no amount"
+  - id: caustic-soda
+    title: Alkali of the ammonia still
+    unit: kg
+    per_year: 0
+    missing: "no open consumption figure found: the alkali is a gap, not zero (not estimated at the concept stage); connect to: sodium hydroxide, per kg as NaOH"
+    source: "D-008: the BREF names caustic soda as the most common alkali (section 5.1.5) but gives no amount"
+  - id: claus-catalyst
+    title: Catalyst of the Claus plant and the ammonia destruction
+    unit: kg
+    per_year: 0
+    catalyst: true
+    missing: "no open figure found for the charge or its life: the catalyst and its disposal are a gap, not zero (not estimated at the concept stage)"
+    source: "D-008: to be sourced"
+  - id: refractories
+    title: Silica bricks, repair mass and door seals of the battery
+    unit: kg
+    per_year: 0
+    missing: "no open figure read for the consumption: the refractories are a gap, not zero (not estimated at the concept stage)"
+    source: "D-008: to be sourced"
+cutoff:
+  - {id: compressed-air, title: "Compressed air", unit: kg, per_year: 27200000, reason: "at most 15 Nm3/t of coke (BREF Table 5.2: 1 to 15), about 0.5 % of the input mass; ambient air, its compression taken as inside the plant's electricity (ASSUMED)", source: "D-008: 15 Nm3/t x 1.293 kg/Nm3 x 1 401 600 t/a, the range's upper end"}
+  - {id: bottled-gases, title: "Nitrogen and oxygen", unit: kg, per_year: 9700, reason: "0.0047 and 0.0007 Nm3/t of coke (BREF Table 5.2), below 0.001 % of the input mass", source: "D-008: (0.0047 x 1.250 + 0.0007 x 1.429) kg/t x 1 401 600 t/a"}
+  - {id: residues, title: "Tar decanter sludge, coal and coke dusts", direction: output, unit: kg, per_year: 0, reason: "about 1 kg/t of coke of residues, returned to the coal charge (BREF Table 5.11 and section 5.2.2.3): internal, so nothing leaves the plant", source: "D-006"}
+operation:
+  hours_per_year: 8760
+  life_years: 30
+  source: "design basis: continuous operation, 8760 h/a at the year-average rate (D-002); 30 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "1910"}   # ISIC Rev.4 1910 Manufacture of coke oven products
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU site, not chosen; plant data of the EU BREF (2005 and earlier) and US EPA AP-42 emission factors; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #970, unreviewed"
