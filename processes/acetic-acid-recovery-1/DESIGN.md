@@ -62,7 +62,7 @@ the water. Our conversion divides the heating duty by the 31.2 t/h of acid (31 5
 | Double-effect distillation, fully heat integrated | 128.1 | 14.8 | No solvent; two large columns, one under vacuum |
 | Azeotropic distillation, isobutyl acetate | 86.3 | 10.0 | All feed water is evaporated. Best for concentrated or vapour feeds (S5) |
 | Extraction and azeotropic distillation, EA | 70.0 | 8.1 | Most water leaves as liquid. EA dissolves more water and hydrolyses to ethanol |
-| **Extraction and azeotropic distillation, MTBE** | 41.5 | 4.8 | Lowest duty; section 5 finds it optimistic |
+| **Extraction and azeotropic distillation, MTBE** | 41.5 | 4.8 | Lowest duty in S1, but it rests on an azeotrope that section 5 finds too wet |
 
 **Independent support.** S5 gives relative steam demands of 125 for plain distillation, 70 for azeotropic
 distillation and 55 for extraction before it, all at 1000 ppm acid in the water (calculated for terephthalic acid
@@ -103,11 +103,12 @@ bottom. The overhead condenses in a decanter. Its organic layer goes back to the
 reflux to the column. Its water layer joins the raffinate in the stripper, whose overhead returns to the decanter
 (the arrangement in S1 and S2).
 
-**D-003 Solvent: MTBE.** Reasons: the lowest duty in S1 and S2, open tie lines (S3), low solubility of
-water in it, no ester hydrolysis, and a library producer. Drawbacks: it boils at 55 °C and is highly
-flammable; it is mobile in groundwater and tasted in water from about 20 to 40 µg/L (S11). **EA is the
-fallback** where a site rules MTBE out, at more steam. Diisopropyl ether was rejected for its low
-distribution coefficient, 0.4 against 1.0 kg/kg (S2).
+**D-003 Solvent: MTBE, provisional.** Reasons: open tie lines (S3), low solubility of water in it, no ester
+hydrolysis, a library producer, and the lowest duty within S1 and within S2. Section 5 does not confirm the
+energy reason: it depends on the water content of the azeotrope (open point 2). Drawbacks: it boils at 55 °C
+and is highly flammable; it is mobile in groundwater and tasted in water from about 20 to 40 µg/L (S11). **EA
+is the fallback** where a site rules MTBE out, or if measured data remove the energy advantage. Diisopropyl
+ether was rejected for its low distribution coefficient, 0.4 against 1.0 kg/kg (S2).
 
 **D-004 Basis.** One case that consumers scale by their own rate:
 
@@ -170,8 +171,13 @@ Below A, Y = 0.95 X. Between points, linear. Solvent: 25 000 kg/h of decanted or
 is the approximation. S1 uses 8 extraction trays, S2 15 stages at 10 % feed, and S8 names 5 to 10 stages for its liquor.
 Proposed: 6 theoretical stages (ASSUMED margin); the device efficiency is open.
 
-**Minimum solvent.** The limit lies at the dilute end: 6200 / 0.95 = 6530 kg/h of MTBE, or 0.65 kg/kg of feed.
-Stages therefore do not set the solvent rate; the water in the extract does:
+**Dilute-end screening of the solvent rate.** The extraction factor is E = 0.95 x MTBE / water in the raffinate.
+E = 1 at 6200 / 0.95 = 6530 kg/h of MTBE, or 0.65 kg/kg of feed. Below this rate, many stages could not
+strip the dilute end to a low acid content. This is a screening estimate, **not the minimum solvent** for 99.5 % recovery
+from 30 % acid: at 6530 kg/h the extract would need Y of about 0.46, far beyond point C, where the
+line Y = 0.95 X and the constant water rate no longer hold. The true minimum needs a stage calculation with a
+fitted model up to the plait point (open point 3). The design rate has E = 3.8, and the table below, whose
+extracts all lie within points A to C, has E from about 2.3 to 4.6. In that range the water in the extract guides the choice:
 
 | Solvent, kg/h | Y | w | Water in extract | Water with solvent | Net water extracted, kg/h |
 |---|---|---|---|---|---|
@@ -180,7 +186,8 @@ Stages therefore do not set the solvent rate; the water in the extract does:
 | **25 000** | 0.122 | 0.0441 | 1077 | 275 | **802** |
 | 30 000 | 0.102 | 0.0395 | 1159 | 330 | 829 |
 
-This net water must leave overhead with MTBE, so its minimum near 2.5 kg/kg also minimises the heat.
+This net water must leave overhead with MTBE, so the lowest value in the table, near 2.5 kg/kg, is also favourable
+for the heat.
 
 ### Water content of the MTBE azeotrope
 
@@ -189,54 +196,83 @@ The heat depends on how much water one kg of MTBE vapour carries, and the source
 saturation pressure, 14.04 kPa at 52.6 °C (S12), taking the vapour as ideal:
 
 - MTBE: at most 14.04 / 101.325 = 0.139 mol/mol, or **3.2 %**. S1's 4.0 % lies above this.
+- S2's 2.2 % lies below the bound, so **the bound does not exclude it**. It corresponds to 0.099 mol/mol, or 10.0 kPa of
+  water, 0.72 of saturation. Vapour in equilibrium with a separate water layer should be close to saturation, so
+  2.2 % looks too dry for the heteroazeotrope. This is our argument, not a measurement.
 - EA, as a test of the method: 31.74 / 101.325 = 0.313 mol/mol at 70.4 °C, or 8.5 %. S1 gives 8.47 % and S2 8.2 %.
 
-This brief takes **3.1 %** (0.0320 kg/kg MTBE; ASSUMED activities of 0.99 for water and 0.95 for MTBE).
+This brief takes **3.1 %** (0.0320 kg/kg MTBE; ASSUMED activities of 0.99 for water and 0.95 for MTBE) as the
+central case and carries both cited values through the balance.
 
 ### Duties
 
-Organic reflux R carries 0.0111 kg water per kg MTBE. Water balance on the overhead:
-1077 + 0.0111 R = 0.0320 (24 430 + R), so R = 14 100 and 38 500 kg/h of MTBE goes overhead.
+Organic reflux R carries 0.0111 kg water per kg MTBE. With a kg water per kg MTBE in the overhead, the water
+balance is 1077 + 0.0111 R = a (24 430 + R):
 
-| Solvent column, MJ/h | 3.1 % water | 4.0 % water, as S1 |
-|---|---|---|
-| MTBE overhead, kg/h | 38 500 | 26 300 |
-| MTBE vaporised, 0.3227 MJ/kg | 12 440 | 8500 |
-| Water vaporised, 1233 and 1098 kg/h, 2.376 MJ/kg | 2930 | 2610 |
-| Extract MTBE and water from 25 to 52 °C | 1570 | 1570 |
-| Reflux from 40 to 52 °C | 390 | 50 |
-| Acid from 25 to 118 °C, 2.26 kJ/(kg K) | 630 | 630 |
-| **Total** | **17 960 = 5.0 MW** | **13 360 = 3.7 MW** |
+| Water in overhead | a | R, kg/h MTBE | MTBE overhead, kg/h |
+|---|---|---|---|
+| 4.0 % (S1) | 0.0417 | 1930 | 26 300 |
+| **3.1 %** | 0.0320 | 14 100 | 38 500 |
+| 2.2 % (S2) | 0.0225 | 46 300 | 70 700 |
 
-The right column gives 4.5 MJ/kg acid. S1's simulated column needs 36.18 MW, or 4.2 MJ/kg, so the hand
-method reproduces S1 within 7 % when it uses S1's azeotrope.
+Each kg of MTBE removes only a - 0.0111 kg of water net, so the overhead rate rises steeply as a falls.
+
+| Solvent column, MJ/h | 4.0 % water, as S1 | **3.1 % water** | 2.2 % water, as S2 |
+|---|---|---|---|
+| MTBE vaporised, 0.3227 MJ/kg | 8500 | 12 440 | 22 820 |
+| Water vaporised, 1098, 1233 and 1591 kg/h, 2.376 MJ/kg | 2610 | 2930 | 3780 |
+| Extract MTBE and water from 25 to 52 °C | 1570 | 1570 | 1570 |
+| Reflux from 40 to 52 °C | 50 | 390 | 1280 |
+| Acid from 25 to 118 °C, 2.26 kJ/(kg K) | 630 | 630 | 630 |
+| **Total** | **13 360 = 3.7 MW** | **17 960 = 5.0 MW** | **30 080 = 8.4 MW** |
+
+The 4.0 % column gives 4.5 MJ/kg acid. S1's simulated column needs 36.18 MW, or 4.2 MJ/kg, so the hand
+method reproduces S1 within 7 % when it uses S1's azeotrope. It does not reproduce S2: at 2.2 % it gives
+10.1 MJ/kg for the solvent column at 30 % acid, while S2 reports 6.0 at 10 % acid, where more would be expected. The
+cause is open (the reflux, the decanter water content and the solvent rate are candidates); S2's supporting
+information was not read.
 
 The stripper is scaled from S1: 5.32 MW for 76.3 t/h of water is 0.25 MJ/kg, so 0.5 MW here.
 
-| Result | Low, S1's azeotrope | **Design estimate** |
-|---|---|---|
-| Steam heat | 4.2 MW | **5.5 MW** |
-| Per kg acid recovered | 5.1 MJ | **6.6 MJ** |
-| Per kg water in the feed | 2.2 MJ | **2.8 MJ** |
-| Cooling | 4.0 MW | **5.3 MW** |
+| Result | 4.0 % water, S1 | **3.1 %, central estimate** | 2.2 % water, S2 |
+|---|---|---|---|
+| Steam heat | 4.2 MW | **5.5 MW** | 8.8 MW |
+| Per kg acid recovered | 5.1 MJ | **6.6 MJ** | 10.7 MJ |
+| Per kg water in the feed | 2.2 MJ | **2.8 MJ** | 4.5 MJ |
+| Cooling | 4.0 MW | **5.3 MW** | 8.7 MW |
+
+The range to quote is **5.1 to 10.7 MJ/kg acid**, with 6.6 as the central estimate. Its low end uses an azeotrope
+above the saturation bound, so it is optimistic.
 
 Cooling is the steam heat less 0.15 MW for products leaving at 40 °C. Heat losses, column heat
 recovery and power are not counted; the reflux covers only the water balance, not extra stages.
 
 **Comparison with the library.** Both are assumed duties, not measurements.
 
-- acetic-anhydride-1, C-401: 979 kW for 768 kg/h of acid is 4.6 MJ/kg, at 39.5 % acid. This is below the design
-  estimate, so D-009 may be too low.
+- acetic-anhydride-1, C-401: 979 kW for 768 kg/h of acid is 4.6 MJ/kg, at 39.5 % acid. This is below the whole
+  range, so D-009 may be too low.
 - ethylene-odh-1, with EA: 28.7 + 4.4 MW for 15.9 t/h of acid is 7.5 MJ/kg, at 18.9 % acid.
 
+**Energy advantage of MTBE: conditional.** S1 finds 8.1 MJ/kg with EA at 29 % acid. Against that figure:
+
+- At 4.0 and 3.1 % water, MTBE needs less heat: 5.1 and 6.6 MJ/kg.
+- At 2.2 % water it needs **more**: 10.7 MJ/kg, about 30 % above EA.
+- The two are equal at about 2.6 % water in the overhead.
+
+S1 and S2 each rank MTBE first, S2 with its own 2.2 %, but at 10 % acid. Our balance cannot confirm that ranking
+at 30 %. The comparison also sets a hand estimate against a simulation; EA was not put through the same hand
+balance, for want of EA tie lines here. The advantage is therefore likely if the azeotrope is near 3.1 %, but
+not established.
+
 **What the check does not show.** It proves neither the acid content of the overhead nor the column stages,
-and it does not cover impurities. The preference for MTBE holds with the higher duty: 6.6 MJ/kg is still
-below the 8.1 MJ/kg that S1 finds with EA.
+and it does not cover impurities.
 
 ## 6. Open points
 
 1. **Acceptance.** A person must accept the boundary, solvent and basis.
-2. **Azeotrope.** Measured vapour-liquid-liquid data for water and MTBE are needed; the duty moves by 30 %.
+2. **Azeotrope.** Measured vapour-liquid-liquid data for water and MTBE are needed. Between 4.0 and 2.2 % water the duty
+   doubles, and below about 2.6 % MTBE loses its energy advantage over EA (section 5). Settle this before
+   confirming D-003, and put EA through the same balance.
 3. **Property set.** Choose NRTL parameters that fit S3 and the corrected azeotrope. Check the licence before
    committing any. S3 is the only independent MTBE tie-line set found.
 4. **Impurities.** Triethyl phosphate and ammonia (acetic-anhydride-1), paracetamol, formic acid and
