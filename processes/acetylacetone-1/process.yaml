@@ -1,0 +1,83 @@
+# Process Atlas manifest of acetylacetone-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: acetylacetone-1
+title: Acetylacetone (2,4-pentanedione) from acetic acid and acetone over isopropenyl acetate (5 kt/a)
+summary: >-
+  Acetic acid is cracked to ketene, which adds to acetone to give isopropenyl acetate; the ester
+  rearranges without a catalyst in a heated tube at 530 C to acetylacetone, is quenched with liquid
+  and distilled to 99.86 wt% (calculated). Concept stage, 5 kt/a, preliminary LCI; open patents only.
+description: |
+  Three reactions in series. Ketene comes from the low-pressure cracking of acetic acid with triethyl
+  phosphate, on the same patent data as acetic-anhydride-1 but inside this plant's boundary. It is absorbed
+  in an excess of acetone with sulfuric acid; a crude still leaves the acid and the heavy ends behind, and
+  two columns recover acetone and isopropenyl acetate. The ester vapour is rearranged in electrically
+  heated tubes, quenched with cooled column bottoms, freed of light ends and unconverted ester (both
+  recycled or burned), and distilled under vacuum in an acetic acid column and a product column.
+
+  Yields are the worked examples of patents put in series; how the by-products split is ASSUMED where a
+  source names them without amounts. The balance is solved by cheme process propagate with four recycles
+  as tears and two design specifications. The boundary ends at distilled acetylacetone: metal
+  acetylacetonates, the Claisen route from acetone and ethyl acetate and the acetoacetate route are not
+  modelled (DESIGN.md D-001).
+families: [oxygenates]
+keywords: [acetylacetone, "2,4-pentanedione", diketone, isopropenyl acetate, ketene, acetic acid cracking, enolisation, thermal rearrangement, tubular reactor, liquid quench, vacuum distillation, recycle, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, thermal-cracking, compression, absorption, evaporation, distillation]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, element and carbon balances. cheme process propagate solves four tears
+    and two design specifications; scripts/balance.py solves the same plant on its own, gives the duties
+    and the furnace, and the tests compare the two. Reaction conditions, conversions and main
+    selectivities are from patent examples; by-product splits, column splits and the capacity are ASSUMED.
+    The columns are checked only by minimum stages and minimum reflux with Raoult volatilities; no
+    measured vapour-liquid data of acetylacetone was found and no simulator was run (DESIGN.md D-011,
+    O-1). The feed of acetone lies below the only plant-scale figure found (D-006). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:AA", note: "Glacial acetic acid (acetic-acid-1), cracked to ketene, 1.184 kg per kg of product"}
+    - {chemical: acetone, role: feedstock, inventory_key: "feed:ACEF", note: "Acetone (acetone-1), 0.755 kg per kg"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:H2SO4F", note: "Enolisation catalyst (sulfuric-acid-1), 17.2 g per kg, leaves with the residue"}
+    - {chemical: triethyl-phosphate, role: reactant, inventory_key: "feed:TEPF", note: "Cracking catalyst, 2.8 g per kg"}
+    - {chemical: ammonia, role: reactant, inventory_key: "feed:NH3F", note: "Neutralises the cracking catalyst (ammonia-1), 0.5 g per kg"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas (as methane), support fuel of the cracking furnace, 0.045 kg per kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the cracking furnace, 1.91 kg per kg"}
+  outputs:
+    - {chemical: acetylacetone, role: main-product, inventory_key: "product:ACACP", note: "Acetylacetone 99.86 wt% (calculated), 625 kg/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water of the acid cracking to treatment, 0.346 kg per kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 2.08 kWh per kg"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.46 kWh per kg: the light-ends column"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.439 kWh per kg, of which 0.353 the rearrangement tubes"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.81 kWh per kg removed"}
+basis:
+  capacity: "5 kt/a of acetylacetone (625 kg/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with acetic acid and acetone supply (not chosen)
+references:
+  - {title: "Wacker (2001) US 6,310,258 B1: acetylacetone by rearrangement of isopropenyl acetate (heated tube, liquid quench, conversion and yield; Example 1)", url: "https://patents.google.com/patent/US6310258B1/en"}
+  - {title: "Wacker (1974) US 3,794,686 A: thermal rearrangement of isopropenyl acetate (gas and liquid by-products)", url: "https://patents.google.com/patent/US3794686A/en"}
+  - {title: "Hoffmann-La Roche (1964) US 3,142,700 A: isopropenyl acetate from ketene and acetone (absorption, conversion of ketene, composition of the product stream)", url: "https://patents.google.com/patent/US3142700A/en"}
+  - {title: "US 2,476,860 A: isopropenyl acetate from ketene and acetone with acetylsulfoacetic acid (yield on ketene, Example 1)", url: "https://patents.google.com/patent/US2476860A/en"}
+  - {title: "US 2,481,669 A: continuous isopropenyl acetate process (sulfuric acid in acetone, stream weights)", url: "https://patents.google.com/patent/US2481669A/en"}
+  - {title: "Hoechst (1984) US 4,455,439: ketene from acetic acid (as read for acetic-anhydride-1, its D-005)", url: "https://patents.google.com/patent/US4455439A/en"}
+  - {title: "CN 103333063 A (2013): acetylacetone from acetic acid and acetone, whole process (column temperatures, feed and product weights; machine translation)", url: "https://patents.google.com/patent/CN103333063A/en"}
+  - {title: "CN 101514151 B: refining of acetylacetone by vacuum distillation (theoretical plates, reflux, purity; machine translation)", url: "https://patents.google.com/patent/CN101514151B/en"}
+  - {title: "OECD SIDS (2003) Initial assessment report, 2,4-pentanedione, CAS 123-54-6 (production route, volumes, purity, physical data)"}
+  - {title: "Ketones, Ullmann's Encyclopedia of Industrial Chemistry, Sec. 6.1 (pointer to the route only; no text or number used)", doi: 10.1002/14356007.a15_077.pub2}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/acetylacetone-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
