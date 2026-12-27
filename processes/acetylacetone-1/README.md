@@ -16,20 +16,22 @@ Calculated for the design case (process/flowsheet.yaml):
 | | per kg of product | |
 |---|---|---|
 | Product | 625.0 kg/h, 5 kt/a (ASSUMED) | 99.86 wt% acetylacetone |
-| Acetic acid | 1.222 kg | stoichiometric floor 0.600 |
-| Acetone | 0.757 kg | floor 0.580; one patent's plant examples 0.91 to 0.99 |
-| Steam | 2.57 kWh | no heat integration |
-| Electricity | 0.441 kWh | 0.353 for the rearrangement tubes |
-| Organic residue | 0.487 kg | to incineration, with the sulfuric acid |
-| Wastewater | 0.357 kg | reaction water of the cracking |
+| Acetic acid | 1.184 kg | stoichiometric floor 0.600 |
+| Acetone | 0.755 kg | floor 0.580; one patent's plant examples 0.91 to 0.99 |
+| Steam | 2.54 kWh | no heat integration |
+| Electricity | 0.439 kWh | 0.353 for the rearrangement tubes |
+| Organic residue | 0.461 kg | to incineration, with the sulfuric acid |
+| Wastewater | 0.346 kg | reaction water of the cracking |
 
 Read these before using a number:
 
 - The yields are worked examples of patents from different decades, put in series. The largest lever is
-  the ester yield on ketene: 0.71 is used; at the 0.44 of another patent the acid use rises to
-  1.97 kg per kg (D-006).
+  the ester yield on ketene fed: 0.71 is used, the optimistic end; at the 0.43 of another patent the acid
+  use rises to 1.95 kg per kg (D-006).
 - The purity follows from ASSUMED column splits. No measured vapour-liquid data was found and no
   simulator was run (D-009, D-011).
+- Moist acetylacetone corrodes metals: product storage, rundown, vacuum columns and the residue system
+  are specified lined or non-metallic; only the dry reaction and quench section is stainless (D-010).
 - The LCI is preliminary (`lca/README.md`).
 
 `cheme process propagate` solves the balance with four recycles and two specifications;

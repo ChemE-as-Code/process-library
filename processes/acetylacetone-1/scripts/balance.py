@@ -41,7 +41,11 @@ W_TEP, NH3_PER_P = 0.002, 2.0  # D-004
 REC_ACID, W_ACID = 0.99, 0.998  # D-005
 ACE_PER_KET = 1.17  # mol/mol, US 3,142,700 Example 1 (D-006)
 W_H2SO4 = 0.014  # of the acetone fed, US 2,481,669 (D-006)
-X_KET = {"ENOL": 0.969 * 0.71, "OLIGO": 0.969 * 0.24, "COND": 0.969 * 0.05}  # D-006
+# D-006: both patent figures are per mole of ketene FED, so they are not multiplied with each other
+X_KET_TOTAL = 0.969  # ketene converted per ketene fed, US 3,142,700 Example 1
+Y_IPAC = 0.71  # ester made per ketene fed, US 2,476,860 Example 1; selectivity 0.71 / 0.969 = 0.733
+X_COND = 0.05 * X_KET_TOTAL  # to acetone condensation, ASSUMED
+X_KET = {"ENOL": Y_IPAC, "OLIGO": X_KET_TOTAL - Y_IPAC - X_COND, "COND": X_COND}  # share of the ketene fed
 X_IPAC = 0.654 / 0.852  # US 6,310,258 B1 Example 1 (D-008)
 LOSS = {"RETRO": 0.050, "HEAVY": 0.048, "GAS": 0.050}  # of the converted ester, D-008
 QUENCH = 3.0  # kg per kg of reactor effluent (D-008)

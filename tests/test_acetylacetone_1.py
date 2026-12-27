@@ -119,7 +119,30 @@ def test_ketene_and_enolisation_follow_the_patents(n: dict) -> None:
     assert n["S17"]["ACE"] / n["S17"]["KET"] == pytest.approx(1.17, abs=1e-3)
     used = n["S17"]["KET"] - n["S18"]["KET"]
     assert used / n["S17"]["KET"] == pytest.approx(0.969, abs=1e-4)
-    assert (n["S18"]["IPAC"] - n["S17"]["IPAC"]) / used == pytest.approx(0.71, abs=1e-4)
+    # both patent figures are per mole of ketene fed (D-006): the yield is not multiplied with the conversion
+    made = n["S18"]["IPAC"] - n["S17"]["IPAC"]
+    assert made / n["S17"]["KET"] == pytest.approx(0.71, abs=1e-4)
+    assert made / used == pytest.approx(0.71 / 0.969, abs=1e-4)
+    x = _conversions()
+    assert x["ENOL"] == 0.71 and x["ENOL"] + x["OLIGO"] + x["COND"] == pytest.approx(0.969, abs=1e-9)
+    # the liquor DESIGN.md D-006 holds against the ranges of US 3,142,700
+    total = sum(v * MW[c] for c, v in n["S20"].items())
+    ester, acetone = (100 * n["S20"][c] * MW[c] / total for c in ("IPAC", "ACE"))
+    design = " ".join((PROCESS / "DESIGN.md").read_text(encoding="utf-8").split())
+    assert f"{ester:.1f} wt% ester, {acetone:.1f} wt% acetone and {100 - ester - acetone:.1f} wt% rest" in design
+
+
+def test_moist_acetylacetone_touches_no_bare_metal() -> None:
+    """Storage, vacuum columns and residue drum lined or non-metallic, stainless steel only dry (D-010)."""
+    material = {e["TagName"]: e.get("MaterialOfConstructionCode", "") for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    for tag in ("T-401", "C-302", "C-303", "V-401"):
+        assert "lined" in material[tag] and "stainless" not in material[tag], tag
+    for tag in ("R-301", "Z-301", "E-301", "C-301", "C-201", "C-202"):
+        assert "dry service only" in material[tag], tag
+    lines = {x["LineNumber"]: x for x in _load("piping/line-list.yaml")["lines"]}
+    for number in ("AA-302", "AA-303", "AA-401", "RS-401"):
+        assert "lined" in lines[number]["note"], number
+    assert lines["AA-303"]["to"] == "eq_t401"
 
 
 def test_purity_and_cut_points(streams: dict, n: dict) -> None:
@@ -147,7 +170,7 @@ def test_stated_figures_are_the_flowsheets(streams: dict) -> None:
                 f"| Product | {product:.1f} kg/h", "99.86 wt% acetylacetone"):
         assert row in readme, row
     design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
-    assert (f"| base, 0.71 ester on ketene | {per['S1']:.3f} | {per['S14']:.3f} | {per['S38']:.3f} | {steam:.2f} |"
+    assert (f"| base, 0.71 ester on ketene fed | {per['S1']:.3f} | {per['S14']:.3f} | {per['S38']:.3f} | {steam:.2f} |"
             in design)
     assert "99.86 wt% acetylacetone, 0.12 wt% acetic" in design
     chem = _load("process.yaml")["chemistry"]
