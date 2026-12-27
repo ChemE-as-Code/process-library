@@ -69,7 +69,7 @@ dependency.
 | | `nitrogen` | market for nitrogen, liquid | RER | Atlas market of liquid nitrogen (asu-1) | #1756 |
 | | `potassium-hydroxide` | market for potassium hydroxide | GLO | Tier-0: KCl electrolysis | #1756 |
 | | `1-1-1-2-tetrafluoroethane` | market for refrigerant R134a | GLO | Tier-0: from ethylene, chlorine and HF | #1756 |
-| | `sodium-carbonate` | market for soda ash, dense | GLO | Atlas market of soda ash (soda-ash-1) | #1756 |
+| | `sodium-carbonate` | market for soda ash, dense | GLO | Atlas market of soda ash (soda-ash-1, soda-ash-trona-1) | #1756 |
 | | `sodium-chloride`, `sodium-chloride-brine` | market for sodium chloride, powder / brine solution | GLO | Tier-0: rock salt; solution-mined brine | #1756 |
 | | `sodium-sulfite` | market for sodium sulfite | GLO | Tier-0: from soda ash and SO2 | #1756 |
 | | `sulfur` | market for sulfur | GLO | sulfur-recovery-1 dataset | #1756 |

@@ -79,8 +79,8 @@ Tier 0 entry took 298.15 K, which cooling water cannot reach; D-006 gives the ef
 ## D-003 Feeds (2026-12-02)
 
 - **Ammonia**: ammonia-1's product as it is (its stream S60, SRC-10): refrigerated liquid at
-  240.15 K and 110 kPa(a), 99.9812 mol% NH3 with 93.9 ppm(mol) methane, 93.6 ppm argon, 0.4 ppm
-  hydrogen and 0.04 ppm nitrogen (the last two counted with the argon). The dissolved inerts come
+  240.15 K and 110 kPa(a), 99.9978 mol% NH3 with 19.6 ppm(mol) methane, 0.83 ppm argon, 0.87 ppm
+  hydrogen and 0.21 ppm nitrogen (the last two counted with the argon). The dissolved inerts come
   out in this plant: they leave with the tank's vapour through the scrubber (D-007). The feed is
   only 7 kPa above its saturation pressure (102.9 kPa(a) at 240.15 K, SRC-4), which sets the
   feed pump (D-009). The flow is solved by the spec `rate` (20 kt/a).
@@ -88,6 +88,10 @@ Tier 0 entry took 298.15 K, which cooling water cannot reach; D-006 gives the ef
   softens its water; demineralised water keeps hardness and carbonate out of the product). All
   of it passes the vent scrubber first (D-007). The flow is solved by the spec `strength`.
 - **Air**: the air the storage tank draws in when it is emptied (D-007).
+
+**Update 2026-12-27**: S1 follows ammonia-1's S60 after its rerun with the fitted gas-NH3 interaction
+parameters (ammonia-1 D-060 to D-062): 22 ppm(mol) of dissolved gas instead of 188 ppm. The air drawn in
+(D-007), the vent and the LCI were recalculated with it; the duties and the product did not change.
 
 ## D-004 Absorber, cooler and circulation (2026-12-02)
 
@@ -201,7 +205,7 @@ vapour space open to the scrubber C-101. As it fills, it breathes out one volume
 volume of product; as it is emptied into road tankers, it draws in air. The vapour is in
 equilibrium with the product at 303.15 K (D-005): 71.5 mol% NH3, 2.7 % water and 25.8 % air and
 inerts. Per t of product (1.106 m3): 44.9 mol of vapour with 32.1 mol (0.55 kg) of NH3; the
-non-condensable part (11.6 mol) is the feed's inerts (2.76 mol) and air (8.83 mol, 0.256 kg, the
+non-condensable part (11.6 mol) is the feed's inerts (0.32 mol) and air (11.27 mol, 0.326 kg, the
 spec `breathing`). The road tankers' displaced gas is returned to T-101 by a vapour line
 (ASSUMED); an empty tanker returns air at most, so counting the whole volume as air drawn in is
 the conservative case. Thermal breathing (day and night) is not counted. The tank's recovery
@@ -216,9 +220,9 @@ stage 1.8e-7 mol per mol of carrier. **The vent carries about 0.04 mg of NH3 per
 are taken. The vent is saturated with water at 298.15 K. The absorbed NH3 returns to A-101 with
 the make-up water, a loop torn at S14.
 
-**The vent's methane**: the 94 ppm(mol) of methane in ammonia-1's product (D-003) leaves here,
-22.1 g per t of aqueous ammonia (88 g per t of NH3), with 58.6 g of argon. It is an emission to
-air (lca/lca.yaml), 0.66 kg CO2-eq per t of product at the GWP100 of IPCC AR6.
+**The vent's methane**: the 20 ppm(mol) of methane in ammonia-1's product (D-003) leaves here,
+4.6 g per t of aqueous ammonia (19 g per t of NH3), with 5.5 g of argon (most of it the air's). It is an emission to
+air (lca/lca.yaml), 0.14 kg CO2-eq per t of product at the GWP100 of IPCC AR6.
 
 **Losses not in the balance** (lca/lca.yaml `emission_exclusions`): the loading arm's and hose's
 ammonia at disconnection (SRC-1 names a hose bleed and a vapour return, no amount), fugitive
@@ -271,7 +275,7 @@ process's electricity was found (benchmarks).
 ## D-010 Preliminary LCI, the Tier 0 to Tier 2 changes and the consumers (2026-12-02)
 
 The LCI is written by `cheme assess lca --write` from the flowsheet (lca/lca.yaml): per kg of
-25.0 wt% solution, 0.2501 kg of ammonia (linked to ammonia-1), 0.7500 kg of demineralised water
+25.0 wt% solution, 0.2500 kg of ammonia (linked to ammonia-1), 0.7500 kg of demineralised water
 (deionised water), 0.46 Wh of electricity and 22.1 Wh to cooling water (the shared proxies),
 22.1 mg of methane and 3.6e-11 kg of NH3 to air; the air and the vent's air, argon and water are
 free. One product, no allocation. The Atlas build reports no gap for it once ammonia-1 is linked.
@@ -282,7 +286,7 @@ free. One product, no allocation. The Atlas build reports no gap for it once amm
 | water | 749.81 kg | 750.01 kg (0.01 kg leaves with the vent) |
 | cooling water | 26.0 kWh (linear NBS rows, product at 25 degC) | 22.1 kWh (fitted rows +1.3, product at 30 degC -5.7, pumps' heat +0.3) |
 | electricity | 0.62 kWh (three pumps, 5 bar) | 0.46 kWh (four pumps at their own heads) |
-| emissions | none counted (losses a TODO) | 22.1 g CH4 (the feed's), 0.04 mg NH3 (the scrubbed vent) |
+| emissions | none counted (losses a TODO) | 4.6 g CH4 (the feed's), 0.04 mg NH3 (the scrubbed vent) |
 | model | stoichiometry and an enthalpy formula | core's balance with three specs and two tears; the phase equilibrium (Tillner-Roth and Friend) for the tank and the scrubber |
 
 Kept from the Tier 0 entry: the id, route, grade, registry slug `ammonium-hydroxide`, the link

@@ -1,0 +1,39 @@
+schema: cheme-as-code/process/v1
+id: cyanide-detoxification-1
+title: Cyanide detoxification of chemical wastewater by peroxide oxidation (design brief)
+summary: >-
+  Pretreatment of a segregated aqueous purge from hydrogen cyanide production
+  before biological treatment. Tailings require a separate assessment.
+families: [wastewater-treatment]
+keywords: [cyanide, cyanate, hydrogen peroxide, wastewater, pretreatment]
+facets:
+  unit_operations: [reaction, sedimentation]
+  region: generic
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cyanide-detoxification-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only. No flowsheet or dataset. Feed speciation, dose and
+    biological acceptance criteria await evidence and human review.
+chemistry:
+  inputs:
+    - {chemical: wastewater, role: feedstock, note: "S16 of hydrogen-cyanide-1 before mixing"}
+    - {chemical: hydrogen-peroxide, role: reactant, note: "Oxidation to cyanate"}
+    - {chemical: sodium-hydroxide, role: reactant, note: "Alkalinity control"}
+  outputs:
+    - chemical: wastewater
+      role: main-product
+      note: "product:cyanide-detoxification-1: treated wastewater, reference flow only. No saleable product or dataset."
+  utilities:
+    - {chemical: electricity, role: utility, note: "Agitation and pumping"}
+    - {chemical: cooling-water, role: utility, note: "Temperature control if required"}
+basis:
+  capacity: "3640.01 kg/h aqueous feed (hydrogen-cyanide-1 S16)"
+  location: generic
+references:
+  - {title: "US EPA, Treatment of Cyanide Heap Leaches and Tailings (1994), EPA530-R-94-037", url: "https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/cyanide.pdf"}
