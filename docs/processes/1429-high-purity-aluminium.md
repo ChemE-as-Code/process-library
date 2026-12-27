@@ -118,20 +118,63 @@ therefore turns on how the enriched metal is used and allocated as much as on re
 
 ## Impurity bleed
 
-With recovery *Y*, feed content *x*F and product content *x*P, the enriched stream is 1/*Y* − 1 t per t refined and holds
-(*x*F − *Y x*P)/(1 − *Y*) of an impurity that goes nowhere else.
+Balances per t of refined metal leaving the step, at steady state. `F` is metal fed, `M` make-up, `B` bleed (t/t refined);
+`x` is a mass fraction of component *i* in feed (F), make-up (M), product (P) or bleed (B). `O` is what leaves by every
+other outlet: slag and anode sludge, dross, spent electrolyte, lining and fume (t of *i* per t refined).
 
-For S7's test 1 that gives 0.56 t per t refined with about 2 300 ppm Fe and 680 ppm Si. It is still about 99.7 % Al on
-these two elements, so it is a saleable lower grade, not a waste. The figures are calculated, not analysed.
+### Crystallisation residue
 
-For the three-layer cell, impurities collect in the anode alloy. At steady state the alloy bleed is the noble impurity
-fed divided by its permitted content in the alloy, and copper make-up is the copper in that bleed. **The permitted Fe and
-Si contents were not found**, so bleed and copper make-up cannot be calculated yet. S2 §5.3 confirms that spent alloy
-and electrolyte arise and that impurities lower the alloy's value.
+ASSUMED: the residue (drained melt plus sawn-off metal) is the only outlet besides the product, with no melt loss, dross
+or pick-up from the crucible. With recovery `Y`, the residue is then `1/Y − 1` t/t and holds `(xF − Y·xP) / (1 − Y)` of *i*.
+
+For S7's test 1 that gives 0.56 t per t refined with about 2 300 ppm Fe and 680 ppm Si. These are calculated, not
+analysed, and S7 reports no other element. Fe and Si alone sum to about 0.30 %, so aluminium is at most about 99.7 %, and
+lower by whatever else is present. Whether this metal can be sold, and as which grade, is **open**: it needs a full
+analysis (at least Cu, Zn, Ga, Mg, Mn, Ti, V, Cr and boron from pretreatment) and a buyer's specification. Until then
+treat it as a residual stream of undecided use, with no credit and no waste classification.
+
+### Anode-alloy bleed and copper make-up
+
+Net balance of each impurity *i* that stays in the alloy (Fe, Si and others):
+
+```text
+F·xF,i + M·xM,i = xP,i + B·xB,i + Oi
+Bi = (F·xF,i + M·xM,i − xP,i − Oi) / xB,i
+```
+
+Set `xB,i` to the highest content the alloy tolerates. The largest `Bi` over all impurities fixes the bleed `B`; the other
+impurities then settle below their limits.
+
+Net balance of copper, with its content in the bleed set by the alloy density needed:
+
+```text
+M·xM,Cu = B·xB,Cu + xP,Cu + OCu − F·xF,Cu
+```
+
+Copper in the feed therefore reduces the make-up, and copper lost to the product or other outlets increases it. If the
+right side is negative, no make-up is needed and copper builds up until the bleed is raised. The two equations are solved
+together when the make-up copper carries impurities.
+
+The aluminium balance closes the set and gives the feed, which must agree with the recovery in the table above.
+ASSUMED: aluminium supplied or withdrawn by the electrolyte is neglected.
+
+```text
+F·xF,Al + M·xM,Al = xP,Al + B·xB,Al + OAl
+```
+
+A shorter estimate, `B = F·xF,i / xB,i` with copper make-up `B·xB,Cu`, holds only if the make-up is pure copper, the feed holds no
+copper, and nothing leaves through the product or other outlets. It is not used here. Between alloy replacements (every two
+to three years, S1 §4.1) a cell also accumulates impurities, so a steady state is a time average over the replacement cycle.
+
+**Not found:** permitted Fe and Si contents of the alloy, the outlets `O`, and the feed's copper content. Bleed and copper
+make-up therefore stay without a number. S2 §5.3 confirms that spent alloy and electrolyte arise and that impurities lower
+the alloy's value. Its sale or reprocessing is as open as that of the crystallisation residue.
+
+### What each step removes
 
 S5's example shows what each step removes. The cell takes the feed from 282 to 15 ppm Fe, 20 to below 0.1 ppm Ti and
-167 to 1 ppm Ga, but copper only from 33 to 25 ppm. Crystallisation then takes Fe from 15 to 1 ppm and Si from 20 to
-3 ppm. Use the compositions only: its daily masses, as printed, do not close (the 68 kg fed to the cell and the 23 kg
+167 to 1 ppm Ga, but copper only from 33 to 25 ppm, so copper leaving
+with the product cannot be neglected. Crystallisation then takes Fe from 15 to 1 ppm and Si from 20 to 3 ppm. Use the compositions only: its daily masses, as printed, do not close (the 68 kg fed to the cell and the 23 kg
 recycled to the cell's product do not match the 68 kg sent to crystallisation).
 
 ## Reusable operations, hazards and gaps
@@ -150,12 +193,13 @@ salt and contaminate the product (S2 §4.2.1).
 **Unknown, needed before a balance:**
 
 1. Smelter metal analysis with Fe, Si, Ga, Zn, Ti and V, and the buyer's limits per element.
-2. Permitted anode-alloy impurity content, bleed rate and copper make-up.
+2. Permitted anode-alloy impurity content, copper content of feed and product, and what leaves with slag, sludge and
+   spent electrolyte: together these fix bleed and copper make-up.
 3. Electrolyte make-up per t, spent electrolyte, fume and cell life. No open figure was found.
 4. AC consumption with rectifier and auxiliary loads; start-up energy.
 5. Measured energy of crystallisation including remelting, with its boundary.
 6. Boron dose and boride sludge for the crystallisation route.
-7. Allocation between refined metal and enriched metal.
+7. Full analysis of the residual metal and spent alloy, and a buyer's specification; only then their use and allocation.
 
 ## Sources and reuse limits
 
