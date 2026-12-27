@@ -31,14 +31,23 @@ cyanohydrin in the boundary. It implies no particular charging sequence.
 
 Select gaseous chlorine from chlor-alkali-1 for the reference case.
 [CN103896808A](https://patents.google.com/patent/CN103896808A/en)
-(2014, claim 1 and embodiments, steps 4–5) links the cyanohydrin route
-to an aqueous acid outlet and alcohol recrystallisation. The English
-translation conflicts with the title on product names. Use only the
-qualitative sequence pending original-language verification. No route
-share or yield inferred. Peroxide from hydrogen-peroxide-1 avoids the
-stoichiometric chloride load but leaves oxidant compatibility, bromide
-losses, catalyst lifetime and possible acidic purge unresolved.
-[RU2243211C2](https://patents.google.com/patent/RU2243211C2/en), Example 3,
+(2014, claim 1) links the cyanohydrin route to alcohol recrystallisation.
+In embodiment step 4, chilled brine keeps chlorine oxidation below 20 °C.
+The crude product is washed to pH 7. In step 5, the product is
+recrystallised from methanol or ethanol by cooling to 0–2 °C, then
+recovered by centrifugation. The English translation conflicts with the
+title on product names. Verify terminology against the original.
+
+Peroxide from hydrogen-peroxide-1 avoids the stoichiometric chloride load
+but leaves oxidant compatibility, bromide losses, catalyst lifetime and
+possible acidic purge unresolved.
+[RU2243211C2](https://patents.google.com/patent/RU2243211C2/en), Example 1,
+describes condensation of acetone cyanohydrin with hydrazine hydrate for
+4 h at 30–35 °C, followed by peroxide oxidation at pH 1–2 with the
+temperature held at 15–20 °C. Each route's conditions come from a single
+patent and do not establish design limits.
+
+For the peroxide route, RU2243211C2 Example 3
 reports 94.5% of theoretical AIBN on hydrazine with sodium bromide,
 metavanadate and a surfactant. This laboratory comparison cannot supply
 a chlorine-route yield or establish performance with bromide alone.
@@ -77,7 +86,15 @@ independent containment. Keep cyanide residues away from acidic liquor and
 oxidants. Require a residual cyanide acceptance test before transfer from
 condensation to aqueous slurry oxidation. Include chlorine containment and
 scrubbing, acid collection for treatment without sales credit and separate
-solvent recovery. Neutralisation would create a chloride brine whose
+solvent recovery.
+
+The background of CN103896808A describes 8–12 wt% by-product hydrochloric
+acid as difficult to sell and usually neutralised. At that single-patent
+concentration, collecting all 444 kg HCl per tonne of AIBN gives about
+3.7–5.6 t of dilute acid (444 / 0.12 to 444 / 0.08 kg). The patent uses
+this acid to neutralise crude hydrazine from the urea process. Our purified
+hydrazine hydrate feed leaves no such stream on site.
+Neutralisation would create a chloride brine whose
 quantity depends on base choice and excess acid.
 
 Separate crude solids, evaluate alcohol recrystallisation with chilled
@@ -91,7 +108,7 @@ Do not recycle mother liquor until impurity accumulation is quantified.
 20 °C and reports a self-accelerating decomposition temperature of 50 °C.
 Adopt the storage requirement provisionally subject to package qualification.
 Neither value defines a dryer limit. A [Texas A&M thermal study](https://oaktrust.library.tamu.edu/server/api/core/bitstreams/937e28a5-cc8d-4d8a-8657-84a8c5310962/content#page=121)
-(chapter 6, discussion before Fig. 6.4, indexed excerpt only) reports
+(chapter 6, discussion before Fig. 6.4, unverified, indexed excerpt only) reports
 apparent decomposition around 94 °C at 4 °C/min with overlapping melting.
 Onset depends on test conditions. Set no drying temperature until calorimetry
 on wet cake and dry powder, heat removal failure analysis and residence
@@ -102,9 +119,10 @@ pressure relief, dust ignition and loss of refrigeration through storage.
 
 Retain a concept brief pending human review. Next prepare a block flow
 diagram after confirming grade, capacity, HCN interface, acid disposal,
-solvent and thermal limits. Obtain primary data on reactor phases, pressure,
-temperature, residence time, side reactions, per-pass and overall yields,
-filtration losses and purge splits. Screen electrolyte NRTL for aqueous
+solvent and thermal limits. For the chlorine route, obtain per-pass and
+overall yields, operating pressure, oxidation time, side reaction data,
+recovery losses, purge splits and a validated drying temperature limit.
+Screen electrolyte NRTL for aqueous
 speciation and vapour equilibrium against measured data. Obtain crystal
 solubilities, liquid phase splits and decomposition kinetics independently.
 Check materials against wet chlorine, acid and cyanide service. Meter or
