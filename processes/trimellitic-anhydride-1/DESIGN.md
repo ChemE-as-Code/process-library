@@ -84,7 +84,7 @@ folder, started from phthalic-anhydride-1.
 | Reaction to TMLA | C9H12 + 4.5 O2 → C9H6O6 + 3 H2O | C9H12 + 6 HNO3 → C9H6O6 + 6 NO + 6 H2O | As A, through dimethylbenzoic acid and dimethylbenzaldehyde |
 | Conditions | 320-410 °F (433-483 K), 140-370 psig (1067-2652 kPa(a)) (S1); last stage 463-513 K, 1.5-3 MPa (S4) | 5-20 wt% acid at 453-473 K, then 50-100 wt% acid at 473-493 K; 5-6 mol HNO3 per mol (S10) | First step 393-423 K, 0.4-0.8 MPa gauge (S6) |
 | Yield of TMLA on PSC | 87.4-89.7 mol% at 433-483 K, 91.5-93.0 mol% in a series at 393-448 K (S3); 84.5-86.6 mol% without a co-feed (S4); 77-92 % (S1) | 84.2 and 80.3 mol%; about 85 % in one stage with 15 % acid; below 30 % with 70 % acid (S10) | Not evaluated here |
-| Losses | 6.9 mol% of the PSC burnt, HAc burnt too (S3) | 9.9 % nitration products in the crude acid; NOx to be recovered | No solvent to burn |
+| Losses | 6.0-7.9 mol% of the PSC burnt at 433-483 K, HAc burnt too (S3) | 9.9 % nitration products in the crude acid; NOx to be recovered | No solvent to burn |
 | Water load | Reaction water, plus 2-10 % in the solvent | 7.8 kg water per kg TMLA, 21.5 in one stage (S10) | Water is the solvent |
 | Weak point | Bromide corrosion, soluble product, batch finish | 1.80 kg HNO3 per kg TMLA* even at full yield, NOx, nitro compounds in a heated melt | Several separations between the steps |
 
@@ -127,10 +127,10 @@ scale in S13. #1562 names the gas-phase route. Which one dominates today was not
 | Air | Compressed to reactor pressure; 1-5 vol% O2 in the off-gas during normal operation | S4. The batch finish of S3 ends at 14 % O2, see section 8 |
 | Solvent | HAc with 6 wt% water, 2.0 kg per kg PSC | S1, Example I |
 | Catalyst | Co, Mn and a little Zr as acetates, 0.28 wt% metals; hydrobromic acid, 0.30 wt% Br, both on PSC | S2: 0.22-0.32 wt% preferred; at most 0.30 wt% Br. **S1's Example I relates its 0.28 and 0.31 wt% to the solvent**, twice as much |
-| Oxidation | 433 K rising to 483 K, 1100 to 2800 kPa(a), about 70 min | S3 (150 to 400 psig, 66-76 min) |
-| Yield in oxidation | 88.0 mol% TMLA, 6.9 burnt, 5.1 to other aromatics | S3, base case of Table 4. The better 89.7 mol% is a laboratory result |
+| Oxidation | 433 K rising to 483 K, 1100 to 2800 kPa(a), about 70 min | S3 (150 to 400 psig, 66-76 min: its batch runs; no time is given for the semi-continuous ones) |
+| Yield in oxidation | 88.4 mol% TMLA, 6.6 burnt, 5.0 to other aromatics | S3, Example 11 (Table 7): semi-continuous, bromide staged, about 433-483 K, the case that matches D-003. That it holds at plant scale and with the catalyst and solvent ratios above, which Table 7 does not state, is ASSUMED |
 | Recovery, TMLA to product | 90 % | S1, Example I; 88.5 and 91.5 % in its other examples |
-| Overall yield | 79.2 mol%* | Product of the two, **from different plants**: ASSUMED to combine |
+| Overall yield | 79.6 mol%* | Product of the two, **from different plants**: ASSUMED to combine |
 | Product | Flakes, at least 97 wt% TMA | ASSUMED; S1 reaches 97.5 wt%, S4 98.7 wt%. No producer's specification was read |
 | Colour | Triethylene glycol colour at most 170 | S1's typical limit |
 | Free acid, bromine, metals | **Unknown**: to be agreed with a user. S4 finds 50-200 ppm bromine | Open |
@@ -152,6 +152,11 @@ tank, transport, use in plasticizers and resins.
 6. **Mother liquor.** HAc and water are stripped off; the TMLA in the residue turns to anhydride. A quarter of the
    combined residue returns to the first dehydrator, the rest with the catalyst metals is waste (S1).
 7. **Solvent recovery.** A column returns HAc of 93-98 wt%; water leaves overhead (S1).
+
+**Choice of the oxidation yield.** S3 at about 433-483 K, mol% of the PSC (TMLA / burnt): batch 88.0 / 6.9 without and 89.7 / 6.0
+with staged bromide; semi-continuous 87.4 / 7.9 without and 88.4 / 6.6 with it. The last is the basis because D-003 doses the PSC first and
+adds most of the bromide in the finish; the unstaged base case (88.0 / 6.9) is not used. The staged semi-continuous run at 393-448 K gives
+93.0 / 3.7, but below the selected temperatures; it appears only in the range of section 6.2.
 
 **Dehydration window.** S8 warns of colour above 523 K and S1 of loss of carbon dioxide, to iso- and terephthalic acid, from about
 483 K. S1's own dehydrators run hotter than that. S8 dehydrates from 443 K with an inert gas sweep; a variant.
@@ -180,43 +185,50 @@ The main reactions release **no CO2**. The intermediate is 1093.8 kg TMLA per t 
 
 ### 6.2 With the yields of section 4 (estimate, not a plant consumption)
 
-Basis 1 mol TMA. PSC fed 1 / (0.880 × 0.90) = 1.2626 mol: 1.1111 to TMLA, 0.0871 burnt, 0.0644 to other aromatics.
+Basis 1 mol TMA. PSC fed 1 / (0.884 × 0.90) = 1.2569 mol: 1.1111 to TMLA, 0.0830 burnt, 0.0628 to other aromatics.
 
 - **Burnt PSC:** C9H12 + 12 O2 → 9 CO2 + 6 H2O. Carbon oxides are all counted as CO2; the CO share is unknown, and an off-gas
   oxidiser would convert CO anyway.
 - **Burnt HAc:** C2H4O2 + 2 O2 → 2 CO2 + 2 H2O. S3 attributes 75 % of the carbon oxides to the hydrocarbon, but says so only
-  for durene; ASSUMED to hold for PSC. Solvent carbon = 9 × 0.0871 / 3 = 0.2614 mol, or 0.1307 mol HAc.
+  for durene; ASSUMED to hold for PSC. Solvent carbon = 9 × 0.0830 / 3 = 0.2489 mol, or 0.1244 mol HAc.
 - **Other aromatics:** counted with the oxygen and water of R1 (ASSUMED); their own carbon loss is neglected.
+- **Unrecovered TMLA:** 1.1111 − 1 = 0.1111 mol. It leaves in the residue as anhydride (section 5, step 6), so it gives off its water
+  of R2 like the product does. Complete conversion is ASSUMED: S1 gives no free-acid content of the residue. Acid that stays
+  undehydrated would lower the water by up to 10 kg/t and raise the residue by the same mass.
 
 | | mol/mol TMA | kg/t TMA | At 65 kt/a |
 |---|---|---|---|
-| PSC, pure | 1.2626 | 790 | 51.3 kt/a |
-| PSC, 98.5 wt% | | 802 | 52.1 kt/a |
-| O2 consumed: R1 5.0000, PSC burnt 1.0455, HAc burnt 0.2614, other 0.2898 | 6.5966 | 1099 | 71.4 kt/a |
-| Air holding that oxygen (21 mol% O2, rest as N2), no excess | 31.41 | 4717 | 307 kt/a |
-| Water: oxidation 4.3106, dehydration of the product 1.0000 | 5.3106 | 498 | 32.4 kt/a |
-| CO2 from PSC 0.7841, from HAc 0.2614 | 1.0455 | 239 (180 + 60) | 15.6 kt/a |
-| HAc burnt | 0.1307 | 41 | 2.7 kt/a |
+| PSC, pure | 1.2569 | 786 | 51.1 kt/a |
+| PSC, 98.5 wt% | | 798 | 51.9 kt/a |
+| O2 consumed: R1 5.0000, PSC burnt 0.9955, HAc burnt 0.2489, other 0.2828 | 6.5271 | 1087 | 70.7 kt/a |
+| Air holding that oxygen (21 mol% O2, rest as N2), no excess | 31.08 | 4667 | 303 kt/a |
+| Water: oxidation 4.2685, dehydration of the product 1.0000, of the unrecovered TMLA 0.1111 | 5.3796 | 504 | 32.8 kt/a |
+| CO2 from PSC 0.7466, from HAc 0.2489 | 0.9955 | 228 (171 + 57) | 14.8 kt/a |
+| HAc burnt | 0.1244 | 39 | 2.5 kt/a |
 | TMLA not recovered, as anhydride | 0.1111 | 111 | 7.2 kt/a |
 
-Carbon check, mol: PSC 11.363 = TMA 9.000 + not recovered 1.000 + burnt 0.784 + other aromatics 0.580 (within rounding).
+Checks per mol TMA, other aromatics counted as C9H6O6 as their oxygen and water are:
+
+- Carbon, PSC only: 11.312 = TMA 9.000 + not recovered 1.000 + burnt 0.747 + other aromatics 0.566 (within rounding).
+- Hydrogen: PSC 15.083 + HAc 0.498 = 15.581; TMA 4.000 + not recovered 0.444 + other aromatics 0.377 + water 10.759 = 15.581 (within rounding).
+- Mass, kg/t: PSC 786 + O2 1087 + HAc 39 = 1912; TMA 1000 + not recovered 111 + other aromatics 69 + water 504 + CO2 228 = 1912.
 
 **Range.** The lowest sourced yields (84.5 mol%, S4; 88.5 %, S1) give 837 kg PSC per t TMA, the highest (93.0 mol%, S3; 91.5 %, S1)
 735 kg. S1's Example I alone gives 91.9 mol%* and 756 kg.
 
-**HAc make-up.** 41 kg/t is burning only. It is close to the 39 kg/t that terephthalic-acid-1 uses for all losses. The rounded
+**HAc make-up.** 39 kg/t is burning only. It equals the 39 kg/t that terephthalic-acid-1 uses for all losses. The rounded
 effluent composition in S1's Example I leaves about 75 kg/t* unaccounted for, including vapour in the off-gas. Losses in off-gas, water and
-residue are unknown, so the make-up is **41 kg/t or more**.
+residue are unknown, so the make-up is **39 kg/t or more**.
 
 **Heat of oxidation.** From S19 and the formation enthalpies of liquid water (−285.83) and CO2 (−393.51 kJ/mol), at 298 K:
-R1 to solid TMLA −1179.2 − 3 × 285.83 + 61.9 = **−1975 kJ/mol PSC**. With the burnt PSC (−5195 kJ/mol), 13.8 MJ per kg TMA or
-about 31 MW at 8.125 t/h, without the burnt HAc. No formation enthalpy of TMA was found, so R2 has no value.
+R1 to solid TMLA −1179.2 − 3 × 285.83 + 61.9 = **−1975 kJ/mol PSC**. With the burnt PSC (−5195 kJ/mol), 13.7 MJ per kg TMA or
+about 31 MW at 8.125 t/h, without the burnt HAc and the other aromatics. No formation enthalpy of TMA was found, so R2 has no value.
 
 ## 7. Derived numbers
 
-- **Supplier shares.** HAc 2.7 of 504 kt/a = 0.5 %. Bromine 0.30 % × 790 = 2.4 kg/t, about 156 t/a or 2 % of 8 kt/a, if
+- **Supplier shares.** HAc 2.5 of 504 kt/a = 0.5 %. Bromine 0.30 % × 786 = 2.4 kg/t, about 153 t/a or 2 % of 8 kt/a, if
   none is recycled.
-- **Catalyst.** 0.28 % × 790 = 2.2 kg metals per t TMA charged. If the residue is burnt, up to that amount has to be bought, against
+- **Catalyst.** 0.28 % × 786 = 2.2 kg metals per t TMA charged. If the residue is burnt, up to that amount has to be bought, against
   0.01-0.03 kg/t each of cobalt and manganese in the source of terephthalic-acid-1. S1 recycles a quarter of the residue; how active its metals still are is not stated.
 - **S1, Example I.** 157.5 lb TMLA per 100 lb feed of 98 wt% PSC: 1.575 / (210.141 / 120.195) / 0.98 = 91.9 mol%. Effluent
   157.5 / 0.38 = 414.5 lb; HAc in 188, out 0.43 × 414.5 = 178, difference 9.8 lb on 129.6 lb TMA = 75 kg/t. Percentages are rounded to
@@ -233,7 +245,7 @@ about 31 MW at 8.125 t/h, without the burnt HAc. No formation enthalpy of TMA wa
 |---|---|---|
 | Oxidation off-gas | N2, O2, CO, CO2, HAc vapour; methyl bromide expected as in terephthalic-acid-1. Absorber, catalytic oxidiser, expander, scrubber | S1 vents after the absorber; the oxidiser is taken from terephthalic-acid-1. No TMA off-gas analysis was read |
 | Reaction water | About 0.5 t/t*, with traces of HAc, to wastewater treatment | No open HAc content |
-| Residue | Unrecovered anhydride, other aromatics, two-ring acids (S7), catalyst metals, bromine. S9 incinerates the distillation purge with other wastes | About 0.17 t/t (111 kg, plus 0.0644 mol at an ASSUMED 170 g/mol = 57 kg). Metal recovery open |
+| Residue | Unrecovered anhydride, other aromatics, two-ring acids (S7), catalyst metals, bromine. S9 incinerates the distillation purge with other wastes | About 0.17 t/t (111 kg, plus 0.0628 mol at an ASSUMED 170 g/mol = 56 kg). Metal recovery open |
 | Vacuum system and flaker vents | Scrubbing and dust filters | ASSUMED; needed because of the sensitiser |
 
 **Utilities.** Needed: power for air, steam for the strippers and the HAc/water column, **hot oil at 589 to 644 K** (S1) from a
@@ -268,7 +280,7 @@ bromide-bearing anhydride melt above 500 K were read.
 ## 10. Open points
 
 - **O-1** A PSC supplier: a new entry (C9 aromatics to PSC, 250-400 stages in all by S11) or an unlinked feed.
-- **O-2** Oxidation and recovery yields from the same plant or patent family; the 79.2 mol% combines two.
+- **O-2** Oxidation and recovery yields from the same plant or patent family; the 79.6 mol% combines two.
 - **O-3** Batch, semi-continuous or continuous oxidation in today's plants; number of reactors and cycle time.
 - **O-4** HAc losses other than burning, and the PSC/HAc split of the carbon oxides measured for PSC.
 - **O-5** Recovery and activity of cobalt, manganese and bromine from the residue.
