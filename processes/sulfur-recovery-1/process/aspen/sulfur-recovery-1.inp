@@ -1,0 +1,147 @@
+; sulfur-recovery-1, case design: Aspen Plus V14 model written by hand (DESIGN.md D-013, ADR 0122).
+; Property method PENG-ROB with Aspen's own databanks. Sulfur is one component, S8, vapour and
+; liquid, as in process/materials.yaml (D-004). Every reaction is an RSTOIC step with the
+; conversions of process/reactions.yaml and the flowsheet (D-005, D-006): the model is the
+; lumped hand model on Aspen's enthalpies, vapour-liquid equilibrium and heat capacities, not
+; a Claus equilibrium. Feeds S1, S2, S17, S24, S25 are the flowsheet's (the four design
+; specifications of process/flowsheet.yaml are solved by `cheme process propagate`).
+; Heat: R101 and R102 (lumped furnace steps) adiabatic, R103 cools to the waste heat boiler's
+; outlet, converters R201, R202, R301 and incinerator R401 adiabatic, reheaters and condensers at
+; the flowsheet's outlet temperatures, the condensers FLASH2 with S8 liquid.
+; S8 parameters (D-013): Aspen's databank record of S8 holds a molecular weight only (no TC, PC,
+; OMEGA, CPIG, VC, ZC; DHFORM 0). TC, PC, VC and ZC below are the databank's own values for its
+; sulfur record S (1313 K, 18.208 MPa, 0.158 m3/kmol, 0.264). DHFORM and CPIG are the ideal-gas
+; data of process/materials.yaml (106800 kJ/kmol; cp/R coefficients times 8314.462618 J/kmol-K,
+; 298.15 to 2200 K). OMEGA 0.1008 is fitted so that the Peng-Robinson vapour pressure of S8
+; follows the vapour pressure of the thermo 0.6.1 package for sulfur (VDI_PPDS) between 433 and
+; 623 K (-10 to +15 %): the databank's own omega, 0.2463, gives a vapour pressure about 12 times
+; too low at 433 K.
+TITLE 'sulfur-recovery-1 case design'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC'
+COMPONENTS
+    H2S H2S /
+    SO2 O2S /
+    S8 S8 /
+    H2O H2O /
+    CO2 CO2 /
+    C2H6 C2H6 /
+    CH4 CH4 /
+    N2 N2 /
+    O2 O2 /
+    AR AR
+PROPERTIES PENG-ROB
+PROPERTY-REP PARAMS
+PROP-DATA S8-CONST
+    IN-UNITS SI
+    PROP-LIST TC
+    PVAL S8 1313.
+    PROP-LIST PC
+    PVAL S8 18208100.
+    PROP-LIST OMEGA
+    PVAL S8 0.1008
+    PROP-LIST VC
+    PVAL S8 0.158
+    PROP-LIST ZC
+    PVAL S8 0.264
+    PROP-LIST DHFORM
+    PVAL S8 1.068E+08
+PROP-DATA S8-CPIG
+    IN-UNITS SI
+    PROP-LIST CPIG
+    PVAL S8 121573.24 172.92586 -0.18755515 8.86197E-05 -1.5215799E-08 0. 298.15 2200.
+FLOWSHEET
+    BLOCK K101 IN=S2 OUT=S3
+    BLOCK R101 IN=S1 S3 OUT=S4
+    BLOCK R102 IN=S4 OUT=S5
+    BLOCK R103 IN=S5 OUT=S6
+    BLOCK E101 IN=S6 OUT=S7 S8
+    BLOCK H201 IN=S7 OUT=S9
+    BLOCK R201 IN=S9 OUT=S10
+    BLOCK E201 IN=S10 OUT=S11 S12
+    BLOCK H202 IN=S11 OUT=S13
+    BLOCK R202 IN=S13 OUT=S14
+    BLOCK E202 IN=S14 OUT=S15 S16
+    BLOCK K301 IN=S17 OUT=S18
+    BLOCK M301 IN=S15 S18 OUT=S19
+    BLOCK H301 IN=S19 OUT=S20
+    BLOCK R301 IN=S20 OUT=S21
+    BLOCK E301 IN=S21 OUT=S22 S23
+    BLOCK R401 IN=S22 S24 S25 OUT=S26
+    BLOCK M501 IN=S8 S12 S16 S23 OUT=S27
+    BLOCK P501 IN=S27 OUT=S28
+STREAM S1
+    SUBSTREAM MIXED TEMP=318.15 PRES=170000. MASS-FLOW=1.469152778
+    MOLE-FRAC H2S 0.849203 / SO2 0. / S8 0. / H2O 0.056441 / CO2 0.089638 / C2H6 0.004718 / CH4 0. / N2 0. / O2 0. / AR 0.
+STREAM S2
+    SUBSTREAM MIXED TEMP=298.15 PRES=101325. MASS-FLOW=2.524200000
+    MOLE-FRAC H2S 0. / SO2 0. / S8 0. / H2O 0. / CO2 0. / C2H6 0. / CH4 0. / N2 0.78112 / O2 0.20958 / AR 0.0093
+STREAM S17
+    SUBSTREAM MIXED TEMP=298.15 PRES=101325. MASS-FLOW=0.2340938889
+    MOLE-FRAC H2S 0. / SO2 0. / S8 0. / H2O 0. / CO2 0. / C2H6 0. / CH4 0. / N2 0.78112 / O2 0.20958 / AR 0.0093
+STREAM S24
+    SUBSTREAM MIXED TEMP=298.15 PRES=300000. MASS-FLOW=0.06534444444
+    MOLE-FRAC H2S 0. / SO2 0. / S8 0. / H2O 0. / CO2 0. / C2H6 0. / CH4 1. / N2 0. / O2 0. / AR 0.
+STREAM S25
+    SUBSTREAM MIXED TEMP=298.15 PRES=101325. MASS-FLOW=1.566550000
+    MOLE-FRAC H2S 0. / SO2 0. / S8 0. / H2O 0. / CO2 0. / C2H6 0. / CH4 0. / N2 0.78112 / O2 0.20958 / AR 0.0093
+BLOCK K101 COMPR
+    PARAM TYPE=ISENTROPIC PRES=175000. SEFF=0.75 MEFF=0.95
+BLOCK R101 RSTOIC
+    PARAM DUTY=0. PRES=165000. NPHASE=1 PHASE=V
+    STOIC 1 MIXED C2H6 -1. / O2 -3.5 / CO2 2. / H2O 3.
+    CONV 1 MIXED C2H6 1.
+BLOCK R102 RSTOIC
+    PARAM DUTY=0. PRES=165000. NPHASE=1 PHASE=V
+    STOIC 1 MIXED H2S -1. / O2 -1.5 / SO2 1. / H2O 1.
+    CONV 1 MIXED O2 1.
+BLOCK R103 RSTOIC
+    PARAM TEMP=623.15 PRES=160000. NPHASE=1 PHASE=V
+    STOIC 1 MIXED H2S -2. / SO2 -1. / S8 0.375 / H2O 2.
+    CONV 1 MIXED SO2 0.7
+BLOCK E101 FLASH2
+    PARAM TEMP=433.15 PRES=155000.
+BLOCK H201 HEATER
+    PARAM TEMP=513.15 PRES=152000.
+BLOCK R201 RSTOIC
+    PARAM DUTY=0. PRES=147000. NPHASE=2
+    STOIC 1 MIXED H2S -2. / SO2 -1. / S8 0.375 / H2O 2.
+    CONV 1 MIXED SO2 0.85
+BLOCK E201 FLASH2
+    PARAM TEMP=433.15 PRES=142000.
+BLOCK H202 HEATER
+    PARAM TEMP=483.15 PRES=139000.
+BLOCK R202 RSTOIC
+    PARAM DUTY=0. PRES=134000. NPHASE=2
+    STOIC 1 MIXED H2S -2. / SO2 -1. / S8 0.375 / H2O 2.
+    CONV 1 MIXED SO2 0.85
+BLOCK E202 FLASH2
+    PARAM TEMP=433.15 PRES=129000.
+BLOCK K301 COMPR
+    PARAM TYPE=ISENTROPIC PRES=135000. SEFF=0.75 MEFF=0.95
+BLOCK M301 MIXER
+    PARAM PRES=128000.
+BLOCK H301 HEATER
+    PARAM TEMP=483.15 PRES=125000.
+BLOCK R301 RSTOIC
+    PARAM DUTY=0. PRES=120000. NPHASE=2
+    STOIC 1 MIXED H2S -1. / O2 -0.5 / S8 0.125 / H2O 1.
+    STOIC 2 MIXED H2S -1. / O2 -1.5 / SO2 1. / H2O 1.
+    CONV 1 MIXED H2S 0.722
+    CONV 2 MIXED H2S 0.05
+BLOCK E301 FLASH2
+    PARAM TEMP=433.15 PRES=115000.
+BLOCK R401 RSTOIC
+    PARAM DUTY=0. PRES=101325. NPHASE=1 PHASE=V
+    STOIC 1 MIXED H2S -1. / O2 -1.5 / SO2 1. / H2O 1.
+    STOIC 2 MIXED S8 -1. / O2 -8. / SO2 8.
+    STOIC 3 MIXED CH4 -1. / O2 -2. / CO2 1. / H2O 2.
+    CONV 1 MIXED H2S 1.
+    CONV 2 MIXED S8 1.
+    CONV 3 MIXED CH4 1.
+BLOCK M501 MIXER
+    PARAM PRES=101325.
+BLOCK P501 PUMP
+    PARAM PRES=500000. EFF=0.5
