@@ -43,7 +43,7 @@ Searching the issues for furfuryl alcohol, THFA, DHP and methylfuran found no se
 **Which route is used where.** The issue describes the vapour phase as the route of all large plants and the
 liquid phase as that of small producers. Open sources do not fully support this. IARC (S7, p. 84) calls the
 vapour phase the most widely used route *except in China*, and puts 80-85 % of world capacity in China. A
-Chinese patent filed in 2007 (S1) says most production there used the continuous medium-pressure slurry process.
+Chinese patent filed in 2007 (S1) says most production used the continuous medium-pressure slurry process, without naming a region.
 By tonnage the slurry process may therefore be the larger one. The vapour phase is still proposed first because
 the issue asks for it and it is the main route outside China. **The reviewer should confirm this choice**; a
 plant meant to represent world production would start from the slurry process.
