@@ -69,31 +69,51 @@ exchanges:
       SiO2: SiO2
     source: stream table (S1)
 - key: feed:COKE
-  title: Coke (kiln fuel)
+  title: Coke (kiln fuel), dry basis
   type: input
-  amount: 3648.0
+  amount: 3575.0
   unit: kg
   link:
-    source: stream S2 (process/furnaces.yaml, D-004)
-    missing: 'no background linked yet. Connect: metallurgical coke (from coking coal in a coke oven plant),
-      market for coke, per kg as fired (89 % C, D-005)'
+    source: 'stream S2, dry coke: 0.98 kg per kg as fired (process/furnaces.yaml, 2 wt% moisture, D-004,
+      D-005)'
+    missing: 'linked in the Atlas LCI to the library''s coke producer coke-oven-1 (lca/mappings.yaml);
+      connect to: metallurgical coke (from coking coal in a coke oven plant), per kg dry'
   streams:
   - S2
-  source: stream S2 (process/furnaces.yaml, D-004)
+  source: 'stream S2, dry coke: 0.98 kg per kg as fired (process/furnaces.yaml, 2 wt% moisture, D-004,
+    D-005)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.02
-      SiO2: 0.09
-      C: 0.89
+      SiO2: 0.091837
+      C: 0.908163
     formulas:
-      H2O: H2O
       SiO2: SiO2
       C: C
     source: stream table (S2)
+- key: feed:COKEW
+  title: Moisture carried by the coke
+  type: input
+  amount: 73.0
+  unit: kg
+  free: true
+  streams:
+  - S2W
+  source: 'stream S2W, the 2 wt% moisture the coke brings: water without a supply of its own, no coke
+    is counted for it (D-005)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S2W)
 - key: feed:AIR
   title: Kiln combustion air
   type: input
@@ -503,8 +523,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:2b463eec66ff67f0c4e714fc5a0fb5ae567d27102f9f222d2d83cc6acd49ac81
-    lca/lca.yaml: sha256:6c7945991776b529071a2036bbf14958df3287979caed4fe981e34058ee4d07b
-    process.yaml: sha256:44e07730d936fe6c7536252827319623a99fa9b24c1ed1b6e38a0d41de934093
-    process/flowsheet.yaml: sha256:d6ae2c8941cf0518da833a2994a693168cfbb9293617e70a933a7ff26ac41b89
+    lca/lca.yaml: sha256:5e7aa6426c980674f2c043e2dec38039b0d2a44b04af5fb656a54c7d0d31004e
+    process.yaml: sha256:4b24a875710fbcf69215b62b3e7628c633affd37c770319ce0a90242412190ed
+    process/flowsheet.yaml: sha256:6debfe4ec33bd266fa468cb4d14f329aba62fc7f91a0c0bf45421094e4f9ac35
     process/materials.yaml: sha256:efcb9fec5e627687abbbbae976b1a400d1bc363bc8e5f278a8f63ec925428035
     process/simulation.yaml: sha256:38198c88615e34450ac526982a0e69f5102a3ec1f873d9c49add43a1b8805104
