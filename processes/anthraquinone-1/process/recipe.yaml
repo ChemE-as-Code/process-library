@@ -1,0 +1,70 @@
+# The batch recipe of anthraquinone-1 (schema cheme/recipe/v1, `cheme process recipe`, DESIGN.md
+# D-003). One dedicated train; the flowsheet's rates are its year averages. The dosing and the
+# post-reaction take their times from R101's semi-batch model; the hydrolysis, ring closure and all
+# handling times are ASSUMED unless a source is named. The absorber, the mixers and the coolers are
+# not batch units.
+schema: cheme/recipe/v1
+kind: recipe
+title: Anthraquinone by Friedel-Crafts acylation and ring closure
+batch_size: {value: 2599.75, unit: kg, stream: S36, provenance: assumed, source: "2500 t/a over 961.6 batches, 315.66 kg/h x the 8.24 h cycle that R-101 sets (D-002, D-003)"}
+hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h (D-002)"}
+unit_procedures:
+  - id: ACYLATE
+    units: [M101, R101]
+    title: Charge, dose aluminium chloride, post-react (R-101)
+    vessel:
+      fill_fraction: 0.8
+      aspect_ratio: 1.2
+      jacket: {u: 300, coolant_temperature: 303.15, provenance: assumed, source: "enamelled steel, cooling water in the jacket at the mean of its supply and return temperatures (D-003, D-008)"}
+      provenance: assumed
+      source: "usual fill and proportions of an enamelled stirred vessel (D-003)"
+    operations:
+      - {id: charge, kind: charge, title: "Nitrogen purge, charge benzene and phthalic anhydride", duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: dose, kind: dose, title: Dose the aluminium chloride, from: R101}
+      - {id: react, kind: react, title: Post-reaction, from: R101}
+      - {id: transfer, kind: transfer, title: Reaction mass to H-101, duration: {value: 1.0, provenance: assumed, source: D-003}}
+  - id: HYDROLYSE
+    units: [H101, D101, E102]
+    title: Hydrolysis, benzene stripping and cooling (H-101 A/B)
+    parallel: 2
+    operations:
+      - {id: heel, kind: charge, title: Charge the dilute sulfuric acid, duration: {value: 0.75, provenance: assumed, source: D-003}}
+      - {id: quench, kind: dose, title: Receive the reaction mass under cooling, duration: {value: 1.0, provenance: assumed, source: "R-101's transfer (D-003)"}}
+      - {id: strip, kind: distil, title: Heat up and distil the benzene off, duration: {value: 5.0, provenance: assumed, source: D-003}}
+      - {id: cool, kind: cool, title: Cool to 303 K, duration: {value: 3.0, provenance: assumed, source: D-003}}
+      - {id: empty, kind: transfer, title: Slurry to F-101, duration: {value: 2.0, provenance: assumed, source: D-003}}
+  - id: ISOLATE
+    units: [F101, DR101]
+    title: Filter, wash and dry o-benzoylbenzoic acid in the agitated filter-dryer (F-101 A/B)
+    parallel: 2
+    operations:
+      - {id: filter, kind: filter, title: Filter the liquor off, duration: {value: 2.0, provenance: assumed, source: D-003}}
+      - {id: wash, kind: other, title: Wash with water, duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: dry, kind: dry, title: Vacuum drying, duration: {value: 7.0, provenance: assumed, source: D-003}}
+      - {id: discharge, kind: transfer, title: Discharge to R-201, duration: {value: 1.0, provenance: assumed, source: D-003}}
+  - id: CLOSE
+    unit: R102
+    title: Ring closure in sulfuric acid (R-201)
+    operations:
+      - {id: charge, kind: charge, title: Charge the acid and the dry o-benzoylbenzoic acid, duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: heat, kind: heat, title: Heat to 405 K, duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: react, kind: react, title: Hold at 405 K, duration: {value: 2.0, provenance: given, source: "CN 106008187 B, claim 1: 0.5 to 2 h at 130 to 135 C, the upper end (SRC-1)"}}
+      - {id: transfer, kind: transfer, title: Drown the mass into X-201, duration: {value: 1.5, provenance: assumed, source: D-003}}
+  - id: DROWN
+    unit: X101
+    title: Drowning in water, precipitation and cooling (X-201)
+    operations:
+      - {id: heel, kind: charge, title: Charge the water, duration: {value: 0.75, provenance: assumed, source: D-003}}
+      - {id: drown, kind: dose, title: Receive the ring closure mass under cooling, duration: {value: 1.5, provenance: assumed, source: "R-201's transfer (D-003)"}}
+      - {id: hold, kind: hold, title: Cool to 303 K and hold, duration: {value: 1.5, provenance: assumed, source: D-003}}
+      - {id: empty, kind: transfer, title: Slurry to F-201, duration: {value: 1.5, provenance: assumed, source: D-003}}
+  - id: FINISH
+    units: [F102, R103, F103, D102]
+    title: Filter, water wash, alkaline wash, hot wash and drying in the agitated filter-dryer (F-201 A/B)
+    parallel: 2
+    operations:
+      - {id: filter, kind: filter, title: Filter the spent acid off and wash, duration: {value: 2.5, provenance: assumed, source: D-003}}
+      - {id: alkali, kind: other, title: Reslurry in 3 wt% caustic, duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: hotwash, kind: filter, title: Filter and wash with hot water, duration: {value: 2.5, provenance: assumed, source: D-003}}
+      - {id: dry, kind: dry, title: Drying, duration: {value: 7.0, provenance: assumed, source: D-003}}
+      - {id: discharge, kind: transfer, title: Discharge to packing, duration: {value: 1.0, provenance: assumed, source: D-003}}

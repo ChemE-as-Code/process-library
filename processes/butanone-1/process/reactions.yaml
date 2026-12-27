@@ -1,0 +1,70 @@
+# Reactions of butanone-1 (DESIGN.md D-004, D-006). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics. Each conversion is checked against the
+# equilibrium by scripts/balance.py. Heats of reaction on the ideal-gas basis at 298.15 K from the
+# formation enthalpies of process/materials.yaml, kJ/kmol of extent, positive = endothermic.
+#
+# R101 (hydration): 18.377 % of the n-butenes entering the reactor react per pass. This is the
+# mass balance of US 4 476 333 (SRC-1): 3.6 mol/h of n-butenes fed, 1.7 mol/h in the residual gas,
+# and a mixed reactor gas of 79.5 wt% n-butenes (the middle of its 78 to 81 %) from the 87 wt% feed
+# and the 76 wt% recycle. 0.85 % of the converted butene gives di-sec-butyl ether (0.7 to 1.4 g per
+# 140 g of alcohol), the rest 2-butanol (selectivity above 99 %).
+# R201 (dehydrogenation): 85 % of the 2-butanol per pass, 97 % of it to butanone (D-006).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydration of n-butenes to 2-butanol
+    equation: C4H8 + H2O <=> C4H10O
+    stoichiometry: {BUT: -1, H2O: -1, SBA: 1}
+    reversible: true
+    phase: vapor
+    catalyst: "macroporous strongly acidic cation-exchange resin, fixed bed (SRC-1)"
+    conversion: {key: BUT, value: 0.18221, provenance: assumed, source: "D-004: 18.377 % of the reactor feed's n-butenes per pass (mass balance of US 4 476 333, Example I) times 99.15 % to 2-butanol"}
+    heat_of_reaction: {value: -39798, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -292.80 + 11.18 + 241.822 kJ/mol (trans-2-butene; -50.95 for 1-butene)"}
+    sources: ["US 4 476 333 A (Deutsche Texaco, 1984) Process for the continuous production of secondary butyl alcohol"]
+  - id: ETH
+    title: Etherification to di-sec-butyl ether (by-product)
+    equation: 2 C4H8 + H2O -> C8H18O
+    stoichiometry: {BUT: -2, H2O: -1, DBE: 1}
+    reversible: false
+    phase: vapor
+    catalyst: "the same resin (SRC-1)"
+    conversion: {key: BUT, value: 0.00156, provenance: assumed, source: "D-004: 0.85 % of the converted n-butenes, the middle of the 0.7 to 1.4 g of ether per 140 g of 2-butanol of US 4 476 333, Example I, times 18.377 % per pass"}
+    heat_of_reaction: {value: -96418, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -360.60 + 2 x 11.18 + 241.822 kJ/mol"}
+    sources: ["US 4 476 333 A (Deutsche Texaco, 1984)"]
+  - id: DH
+    title: Dehydrogenation of 2-butanol to butanone and hydrogen
+    equation: C4H10O <=> C4H8O + H2
+    stoichiometry: {SBA: -1, MEK: 1, H2: 1}
+    reversible: true
+    phase: vapor
+    catalyst: "copper on silica, fixed bed in heated tubes (SRC-2)"
+    conversion: {key: SBA, value: 0.8245, provenance: assumed, source: "D-006: 85 % of the 2-butanol per pass, ASSUMED (the crude ketone of US 2 647 861 holds 79.9 wt% butanone and 14.8 wt% 2-butanol, 84 to 85 % converted; below the equilibrium that scripts/balance.py prints), times 97 % to butanone, ASSUMED between the 95 % US 5 723 679 gives for a commercial catalyst and the 99.8 % of its own at 300 degC"}
+    heat_of_reaction: {value: 54300, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -238.50 + 0 + 292.80 kJ/mol"}
+    sources: ["US 5 723 679 A (1998) Process for the preparation of methyl ethyl ketone from secondary butyl alcohol using an improved copper silica catalyst", "US 2 647 861 A (Standard Oil Development, 1953) Purification of ketones by distillation"]
+  - id: DHY
+    title: Dehydration of 2-butanol to n-butenes and water (side reaction)
+    equation: C4H10O -> C4H8 + H2O
+    stoichiometry: {SBA: -1, BUT: 1, H2O: 1}
+    reversible: false
+    phase: vapor
+    catalyst: "acidic sites of the support"
+    conversion: {key: SBA, value: 0.0085, provenance: assumed, source: "D-006: 1 % of the converted 2-butanol, ASSUMED (US 5 723 679 names olefins as by-products without an amount)"}
+    heat_of_reaction: {value: 39798, temperature: 298.15, provenance: calculated, source: "the reverse of HYD"}
+    sources: ["US 5 723 679 A (1998): olefins named as by-products"]
+  - id: COND
+    title: Condensation to C8 ketones, written as 5-methyl-3-heptanone (side reaction, lumped heavies)
+    equation: 2 C4H10O -> C8H16O + H2O + H2
+    stoichiometry: {SBA: -2, C8K: 1, H2O: 1, H2: 1}
+    reversible: false
+    phase: vapor
+    catalyst: "the same catalyst"
+    conversion: {key: SBA, value: 0.017, provenance: assumed, source: "D-006: 2 % of the converted 2-butanol, ASSUMED: the crude ketone of US 2 647 861 holds 1.8 wt% higher ketones beside 79.9 wt% butanone"}
+    heat_of_reaction: {value: -1322, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (C8K on 2-octanone's data): -345.10 - 241.822 + 2 x 292.80 kJ/mol"}
+    sources: ["US 2 647 861 A (Standard Oil Development, 1953): higher ketones in the crude ketone"]
+  - id: COMB_CH4
+    title: Combustion of the natural gas (as methane) in the heater H-201
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}

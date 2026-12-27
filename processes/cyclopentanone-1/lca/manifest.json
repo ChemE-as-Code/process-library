@@ -1,0 +1,161 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PROD",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:2da9bacf196463931f50a0af048efbc24b98f64fc8b2a3fa74095906cc65f342",
+    "process/materials.yaml": "sha256:df2ecd69c0dde92b989ebb11824301c9d5c46c00856c3243cafb7ce072eecd78",
+    "process/flowsheet.yaml": "sha256:aadce84f18ea3b2543022698618e9a3e10d9227adb5ac88abe7d8cf7efd68637",
+    "lca/lca.yaml": "sha256:6614363ae2c3c4dcce7d3afd6b68f47648f7a6f2717cfcea80a7e3c1ae906ef8",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:ca217eef314c933838d6db6d5c8f2dee4f1fbdcfe687bd325c97653bdbce3d87",
+  "mapping": "sha256:6ae485be09bf4756401a2716d282125bb6a666515c678fc9986d6ab7c85714a0",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 7,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ACID": "gap",
+      "feed:POWER": "gap",
+      "product:VENT": "none",
+      "product:WW": "gap",
+      "product:RES": "gap",
+      "product:DR": "gap",
+      "product:TOP": "gap",
+      "product:PROD": "none",
+      "product:CW": "gap",
+      "emission:CO2": "PUBLISHED"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 8
+  },
+  "balance": {
+    "dataset": "cyclopentanone-by-melt-ketonisation-of-adipic-acid",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 1461.42,
+      "out": 1461.42,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 720.66,
+        "out": 720.6599998,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 100.8,
+        "out": 100.8,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "O": {
+        "in": 639.96,
+        "out": 639.9600002,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 720.66,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "outputs": 100.2000269,
+        "products": 512.3609729,
+        "emissions": 108.099
+      },
+      "declared_outputs": {
+        "fossil": 108.099
+      },
+      "in": 720.66,
+      "out": 720.6599998,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 1078.0,
+        "heat rejected": 630.0
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:VENT": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {}
+  }
+}

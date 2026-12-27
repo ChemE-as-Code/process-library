@@ -1,0 +1,67 @@
+schema: cheme/lca/v1
+kind: lca
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+goal: Screen material and utility inputs and stack emissions of on-site hydrogen production before utility design.
+technology: On-site hydrogen by methanol steam reforming and PSA
+functional_unit:
+  product: H2P
+  amount: 1
+  unit: kg
+  source: S7 at 900 kPa(a), DESIGN.md D-001
+flows:
+- key: feed:M
+  source: DESIGN.md D-003, material balance D-002
+  missing: Liquid methanol from methanol-1 via Atlas mapping
+- key: feed:W
+  source: DESIGN.md D-003, material balance D-002
+  missing: Demineralised process water
+- key: feed:POWER
+  source: DESIGN.md D-003, W1–W4 feed and recycle pumps, oil circulation and air blower
+  missing: Medium-voltage grid electricity for the site
+- key: product:CW
+  source: DESIGN.md D-003, Q3 condenser duty at U-201
+  missing: Recirculating cooling water service per kWh rejected
+- key: feed:AIR
+  source: DESIGN.md D-003, material balance D-002
+  free: true
+- key: product:FLUE
+  source: DESIGN.md D-003, material balance D-002
+  emission: true
+- key: emission:CO2
+  source: DESIGN.md D-003, material balance D-002
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+    origin: fossil
+- key: emission:N2
+  source: DESIGN.md D-003, material balance D-002
+  free: true
+- key: emission:O2
+  source: DESIGN.md D-003, material balance D-002
+  free: true
+- key: emission:H2O
+  source: DESIGN.md D-003, material balance D-002
+  free: true
+- key: emission:H2
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+  source: Ideal zero only, see D-003
+- key: emission:MEOH
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+  source: Ideal zero only, see D-003
+emission_exclusions:
+- id: burner-slip
+  method: combustion
+  equipment:
+  - H-301
+  reason: Burner NOx and slip remain unknown pending burner selection and stack testing. Complete oxidation is an
+    idealisation.
+  source: DESIGN.md D-003

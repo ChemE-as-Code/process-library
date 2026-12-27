@@ -468,11 +468,8 @@ technosphere:
   sodium-sulfite:
     activity: {name: "market for sodium sulfite", reference_product: "sodium sulfite", unit: kilogram, location: GLO}
     open:
-      activity: sodium-sulfite-soda-ash-sulfur-dioxide
-      source: >-
-        The open profile (ADR 0052): Tier-0 estimate of Na2SO3 from the soda ash of soda-
-        ash-1 and SO2 of the sulfur of sulfur-recovery-1, with the CO2 of the reaction;
-        lci/open/chemicals-tier0.yaml (#1756).
+      atlas: sodium-sulfite
+      source: "Anhydrous sodium sulfite supplied by sodium-sulfite-1 through the global market (#1248)."
     source: Sodium sulfite for brine dechlorination (chlor-alkali-1 feed:NA2SO3).
   # co2-electrolysis-bpm-1 (#331): the KOH anolyte and the merchant CO2 of the pilot skids. The
   # names follow ecoinvent 3.11 and are not checked: no ecoinvent licence (ADR 0017); install()
@@ -1172,7 +1169,9 @@ technosphere:
   # confirmed to exist in ecoinvent 3.11 cut-off (GLO, kilogram) in ecoinvent's public
   # Correspondence File v3.10.1 - v3.11 (Cut-off sheet, the 3.11 columns, read 2026-12-12); not
   # checked with scripts/check_mappings.py (no licence). Bismuth, caesium and iron oxide have no
-  # market activity in that file, so the Bi-Mo, Fe-Bi-Mo and Cs-W catalysts stay gaps.
+  # market activity in that file: bismuth has an entry whose open target is sourced (below), iron oxide
+  # reuses the open red pigment (iron-oxide), and caesium is estimated from pollucite ore inside the
+  # caesium-tungstate-catalyst proxy (#1782).
   molybdenum-trioxide:
     activity: {name: "market for molybdenum trioxide", reference_product: "molybdenum trioxide", unit: kilogram, location: GLO}
     open:
@@ -1194,6 +1193,19 @@ technosphere:
       cobalt-molybdenum-catalyst proxy. ASSUMED that the background's cobalt oxide stands for the
       CoO the catalyst compositions state (the background does not name the oxidation state).
     notes: "name and location confirmed in ecoinvent's public correspondence file v3.10.1 - v3.11 (cut-off); not checked: no ecoinvent licence"
+  iron-oxide:
+    activity: {name: "market for iron ore, beneficiated, 65% Fe, pellets", reference_product: "iron ore, beneficiated, 65% Fe", unit: kilogram, location: GLO}
+    open:
+      activity: iron-oxide-pigment-red-from-copperas
+      source: >-
+        The open profile (ADR 0052): the open red iron oxide pigment, Fe2O3 from copperas by calcination
+        (lci/open/inorganics-gases-fertilisers.yaml, #1811 batch 4), reused here and not built a second time (#1782); screening.
+    source: >-
+      Iron(III) oxide Fe2O3, the iron of a catalyst counted as its oxide; used by the iron-molybdate-catalyst and
+      bismuth-molybdate-coated-catalyst proxies. ecoinvent's public correspondence file v3.10.1 - v3.11 has no iron
+      oxide market (#1780), so in the default profile beneficiated iron ore stands for it kg for kg (ASSUMED: 65 % Fe
+      against the 69.9 % of Fe2O3, a mined mineral and not a chemical grade, so low).
+    notes: "not checked: no ecoinvent licence"
   cobalt-molybdenum-catalyst:
     proxy: cobalt-molybdenum-catalyst
     source: >-
@@ -2699,7 +2711,7 @@ technosphere:
   nitric-acid:
     activity: {name: "market for nitric acid, without water, in 50% solution state", reference_product: "nitric acid, without water, in 50% solution state", unit: kilogram, location: RER}
     open:
-      atlas: nitric-acid
+      dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}
       source: >-
         The open profile (ADR 0052): nitric-acid-1's weak nitric acid (60 wt% HNO3 in water, per kg of
         solution) as the Atlas plant of nitric acid (no market exists), counted by mass of the solution as
@@ -3226,8 +3238,13 @@ technosphere:
   bismuth-molybdate-catalyst:
     proxy: bismuth-molybdate-catalyst
     source: >-
-      Bismuth molybdate on silica oxidation or ammoxidation catalyst (acrolein-1, acrylonitrile-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
+      Bismuth molybdate on silica ammoxidation catalyst (acrylonitrile-1 consumable:ammox-catalyst). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
       stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+  bismuth-molybdate-coated-catalyst:
+    proxy: bismuth-molybdate-coated-catalyst
+    source: >-
+      Mo-Co-Bi-Fe oxide coated on an inert carrier, the propylene oxidation catalyst of acrolein-1 (consumable:oxidation-catalyst). No background activity is curated for it, so the screening proxy of the `proxies:` block
+      stands for it (ADR 0039: a proxy without a basis, its shares stated in its inputs; #1782).
   vanadium-antimony-alumina-catalyst:
     proxy: vanadium-antimony-alumina-catalyst
     source: >-
@@ -3650,9 +3667,9 @@ technosphere:
     open:
       activity: lithium
       source: >-
-        The open profile (ADR 0052): the global cradle-to-gate GWP of lithium of Nuss and Eckelman 2014 Table S38, 7.1 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309). Used only as the ASSUMED stand-in of caesium.
+        The open profile (ADR 0052): the global cradle-to-gate GWP of lithium of Nuss and Eckelman 2014 Table S38, 7.1 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309).
     source: >-
-      Lithium metal, the ASSUMED stand-in of the caesium of the caesium tungstate catalyst proxy (the paper has no caesium).
+      Lithium metal; used by the open lithium carbonate and lithium hydroxide activities, by their lithium.
     notes: "not checked: no ecoinvent licence"
   potassium-borate:
     proxy: potassium-borate
@@ -4707,11 +4724,28 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: bismuth, amount: 0.233, source: "ASSUMED 50 wt% active phase Bi2Mo3O12 (acrylonitrile-1 D-011: silica-supported multicomponent bismuth molybdate; the loading is not stated): Bi is 46.6 wt% of Bi2Mo3O12, 0.5 x 0.466"}
+      - {use: bismuth, amount: 0.233, source: "50 wt% active phase, the middle of the 40 to 60 wt% silica that US 6,596,897 B1 (acrylonitrile-1 SRC-1) prefers, ASSUMED to be all Bi2Mo3O12: Bi is 46.6 wt% of Bi2Mo3O12, 0.5 x 0.466"}
       - {use: molybdenum-trioxide, amount: 0.2405, source: "Mo of the same phase as MoO3, 48.1 wt% of Bi2Mo3O12 x 0.5"}
       - {use: silicon-dioxide, amount: 0.5, source: "the silica support, the other 50 wt%, as silica sand"}
     source: >-
-      Bi-Mo mixed-oxide catalyst of an oxidation or ammoxidation (acrylonitrile-1 fluid bed, acrolein-1 coated tubes) as bismuth, MoO3 and silica; the iron, cobalt, nickel and potassium promoters are not counted, and the coated catalyst of acrolein-1 is taken as the same composition (ASSUMED). Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+      Bi-Mo mixed-oxide catalyst of an ammoxidation (acrylonitrile-1 fluid bed) as bismuth, MoO3 and silica; the iron, cobalt, nickel and potassium promoters are not counted (their content is not read for this catalyst). A multicomponent catalyst holds less bismuth than the pure phase (compare bismuth-molybdate-coated-catalyst), so the bismuth share is likely high. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+  bismuth-molybdate-coated-catalyst:
+    name: "Mo-Co-Bi-Fe oxide coated catalyst, 40 wt% active material, by its components (Atlas screening proxy)"
+    reference_product: "bismuth molybdate coated catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: molybdenum-trioxide, amount: 0.28417, source: "active material 0.40148 of the mass: 1.0 m of tube at 37 wt% and 1.7 m at 42 wt% (US 5,821,390 A, Example A, acrolein-1 SRC-1), by length (equal bulk density ASSUMED): (0.37 + 1.7 x 0.42) / 2.7. Its oxides from the atomic ratio Mo 15, Co 6.37, Bi 1.3, Fe 1.35, K 0.071 (US 4,129,600 A, preferred catalyst, acrolein-1 SRC-2): 2159.21 MoO3 + 477.32 CoO + 302.87 Bi2O3 + 107.79 Fe2O3 + 3.34 K2O = 3050.53; 0.40148 x 2159.21 / 3050.53"}
+      - {use: cobalt-oxide, amount: 0.06282, source: "CoO of the same active material: 0.40148 x 477.32 / 3050.53"}
+      - {use: bismuth, amount: 0.03576, source: "Bi of the same active material, as the element: 1.3 x 208.980 = 271.67; 0.40148 x 271.67 / 3050.53"}
+      - {use: iron-oxide, amount: 0.01419, source: "Fe2O3 of the same active material: 0.40148 x 107.79 / 3050.53"}
+      - {use: clay, amount: 0.59852, source: "the inert ceramic carrier, the rest of the mass: 1 - 0.40148 (the carrier's material is not stated), ASSUMED as quarried clay (firing not counted)"}
+    source: >-
+      Propylene oxidation catalyst of acrolein-1 as MoO3, CoO, bismuth, Fe2O3 and a ceramic carrier (#1782): the share of
+      active material from the BASF patent the reactor follows, the composition from the Dow patent of the design's
+      source register. ASSUMED that the one's composition stands for the other's, whose own is given only by reference to
+      DE-A 29 09 597. The potassium (0.04 wt% K2O) and the oxygen of the bismuth oxide are not counted. Not counted: the
+      precursor salts (nitrates, ammonium molybdate) and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   vanadium-antimony-alumina-catalyst:
     name: "vanadium-antimony oxide catalyst on alumina, by its components (Atlas screening proxy)"
     reference_product: "vanadium-antimony-alumina catalyst, estimated"
@@ -4729,10 +4763,10 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: molybdenum-trioxide, amount: 0.75, source: "Mo about 50 wt% (formaldehyde-1 D-006, ASSUMED) as MoO3: 0.50 x 1.5"}
-      - {use: iron-ore, amount: 0.217, source: "Fe about 10 wt% (formaldehyde-1 D-006, ASSUMED) as crude ore at 46 % Fe: 0.10 / 0.46"}
+      - {use: molybdenum-trioxide, amount: 0.75, source: "Mo about 50 wt% (formaldehyde-1 lca/lca.yaml femo-catalyst, ASSUMED) as MoO3: 0.50 x 1.5"}
+      - {use: iron-oxide, amount: 0.14297, source: "Fe about 10 wt% (formaldehyde-1 lca/lca.yaml femo-catalyst, ASSUMED) as Fe2O3: 0.10 x 159.687 / (2 x 55.845)"}
     source: >-
-      Fe2(MoO4)3 with excess MoO3 as MoO3 and iron ore. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+      Fe2(MoO4)3 with excess MoO3 as MoO3 and Fe2O3 (0.89 kg per kg: the rounded, ASSUMED metal contents do not close the mass). Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   raney-nickel-catalyst:
     name: "Raney nickel catalyst, 90 wt% Ni, by its components (Atlas screening proxy)"
     reference_product: "Raney nickel catalyst, estimated"
@@ -5116,12 +5150,29 @@ proxies:
     location: GLO
     inputs:
       - {use: tungsten, amount: 0.08948, source: "W 183.84 / Cs2WO4 513.646 = 0.35792 of 25 wt% (methanethiol-1 DESIGN.md, US 5,866,721 A, US 5,852,219 A: 15 to 40 wt%, 25 wt% named); IUPAC 2021 atomic weights"}
-      - {use: lithium, amount: 0.12937, source: "Cs 2 x 132.905 / 513.646 = 0.51748 of 25 wt%. ASSUMED the lithium figure of Nuss and Eckelman 2014 (7.1 kg CO2-eq per kg) as the stand-in of caesium, which the paper does not cover; caesium from pollucite is likely higher, so low"}
+      - {use: limestone, amount: 0.72721, source: "caesium: the pollucite ore. Cs 2 x 132.905 / 513.646 = 0.51750 of 25 wt% = 0.12937 kg Cs per kg of catalyst; 1 / (0.2093 x 0.85) = 5.6210 kg of ore per kg Cs at 20.93 wt% Cs (US 4,447,406 A, Example I) and about 85 % recovery (US 4,938,934 A, Example II); 5.6210 x 0.12937. ASSUMED crushed limestone for the mining and crushing of the ore, no burden shared with the lithium minerals mined with it"}
+      - {use: electricity, amount: 0.03636, source: "caesium: ASSUMED 0.05 kWh per kg of ore for milling to minus 200 mesh (the fineness of US 4,447,406 A; the energy is not stated there) x 0.72721 kg of ore"}
+      - {use: hydrochloric-acid, amount: 0.38327, source: "caesium: 0.9 L of 20 wt% HCl per 375 g of ore (US 4,447,406 A, Example I) at ASSUMED 1.098 kg/L = 0.19764 kg HCl; caesium recovered 0.375 x 0.2093 x 0.85 = 0.066714 kg; 2.9625 kg HCl per kg Cs x 0.12937. The HCl given off when the residue is baked is not credited"}
+      - {use: heat-natural-gas-furnace, amount: 11.714, source: "caesium: evaporation, MJ. The liquor of the same 375 g of ore is 1.997 kg (US 4,447,406 A, Example I) and leaves 20.4 g of residue per 122 g (US 4,938,934 A, Examples I and III): 1.6631 kg evaporated and 0.33392 kg of residue, extracted with 2 kg of water per kg (the middle of the 100 to 300 parts per 100 of US 4,938,934 A), also evaporated: 2.3309 kg / 0.066714 kg Cs = 34.939 kg per kg Cs. x (2.257 + 0.00418 x 80) MJ/kg = 90.54 MJ per kg Cs x 0.12937. ASSUMED water from 20 degC in one effect, no heat recovery"}
       - {use: alumina-support, amount: 0.75, source: "the alumina support, the rest of the mass: 0.75 kg, counted as the library's alumina-1 by its Al2O3"}
     source: >-
-      Caesium tungstate catalyst as its tungsten, a lithium stand-in for the caesium and the alumina support. Not counted:
-      the oxygen of the tungstate, the precursor salts, impregnation and calcination, packaging, transport; no recovered
-      metal is credited (cut-off). Screening, likely low by an unknown amount.
+      Caesium tungstate catalyst as its tungsten, its caesium and the alumina support. The caesium is a Tier-0 estimate
+      of caesium chloride from pollucite ore (hydrochloric acid digestion, evaporation, baking of the aluminium chloride
+      to alumina, water extraction, evaporation), calculated independently here from cited facts of two patents of Carus
+      Corporation: US 4,447,406 A, "Process for recovering cesium from cesium ore" (1984, the digestion;
+      https://patents.google.com/patent/US4447406A/en) and US 4,938,934 A, "Recovery of cesium chloride from pollucite
+      ore" (1990, the rest; https://patents.google.com/patent/US4938934A/en), both read on Google Patents 2026-12-27 and
+      shown there as expired (Expired - Lifetime). Neither patent states an inventory: the amounts are our own estimates
+      from single facts and ASSUMED values, and no text, table or figure is copied (lci/open/NOTICE.md). The facts are
+      bench examples, United States, no plant data. The recovery is uncertain: the text of US 4,938,934 A gives about 85 %, its Table A prints 65.84 and
+      64.3 %, at which the caesium share would be about 1.3 times higher. It replaces the lithium figure that stood in for
+      caesium (#1782). No open caesium inventory was found: Nuss and Eckelman 2014 has no caesium, and Khalifa et al.
+      2020 (ACS Sustainable Chem. Eng. 8, 16537; caesium iodide, 20.3 kg CO2-eq per kg, more than half of it the
+      incineration of spent sulfuric acid) states that no commercial LCA database had one; that result is all rights
+      reserved and for another salt and route, so it is a check of scale only. Not counted: the baking's own heat, the
+      heating of the solids, treatment of the silica and alumina residue and of the acid gas, the conversion of the
+      chloride to the tungstate, the oxygen of the tungstate, impregnation and calcination, packaging, transport; no
+      recovered metal is credited (cut-off). Screening, likely low by an unknown amount.
   brine-bromine-wellfield:
     name: "bromide brine from a deep wellfield, per kg, by the pumping power (Atlas screening proxy)"
     reference_product: "bromide brine, at the plant fence"
@@ -5675,6 +5726,25 @@ allocation:
       step 2): the ethanol's LHV from formation enthalpies, the electricity at 3.6 MJ/kWh, as the
       study gives them (processes/bioethanol-sugarcane-1/lca/lca.yaml, DESIGN.md D-013). About
       87.6 % to the ethanol and 12.4 % to the electricity.
+  butanone-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      2-Butanol dehydrogenation co-produces a hydrogen-rich gas (98.4 mol% H2, the registry grade
+      hydrogen/2-butanol-dehydrogenation-gas) with the butanone. The hierarchy names energy content
+      (LHV) for co-produced hydrogen (step 2, docs/system-model.md section 2). LHVs from the
+      formation enthalpies of the flowsheet's materials, the butanone as a liquid; given in the
+      study (processes/butanone-1/lca/lca.yaml, DESIGN.md D-012). About 88.8 % to butanone and
+      11.2 % to the hydrogen-rich gas (by mass the gas would carry 4.1 %).
+  syngas-residue-pox-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Partial oxidation of vacuum residue to synthesis gas; the synthesis gas cooler exports
+      saturated HP steam (10 000 kPa(a), 311 C): exported steam is a co-product allocated by exergy
+      (step 2a, ADR 0056). The gas at its chemical exergy (Szargut), the steam at the Carnot factor
+      of raising it. Same method as the study (syngas-residue-pox-1 DESIGN.md D-011): about 95.0 %
+      to the gas and 5.0 % to the steam.
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.
@@ -6889,6 +6959,14 @@ pass_through:
     decision: "Declared zero (bioethanol-1: glucose, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
   GLY:
     decision: "Declared zero (bioethanol-1: glycerol, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  # propane-1-3-diol-fermentation-1: components of its fermenter off-gas template, at 0 in S8. The
+  # off-gas is the unused aeration air with the biogenic CO2; it carries no solute and no cell.
+  AMS:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: the medium's ammonium sulfate, a dissolved salt, at 0 in the off-gas S8; it leaves with the still residue, DESIGN.md D-006); not exported. A release is an emission with its flow, not free."
+  BIO:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: the lumped cell mass CH1.8O0.5N0.2, a solid, at 0 in the off-gas S8; all of it leaves with the filter cake, DESIGN.md D-007); not exported. A release is an emission with its flow, not free."
+  PDO:
+    decision: "Declared zero (propane-1-3-diol-fermentation-1: 1,3-propanediol, which boils at 487 K and is not volatile at the fermenter's 307 K, at 0 in the off-gas S8); not exported. A release is an emission with its flow, not free."
   # bioethanol-sugarcane-1: components of its stream templates, at 0 in the scrubbed CO2 S20 and, where
   # listed there, in the flue gas S38.
   FIB:
@@ -7039,3 +7117,31 @@ pass_through:
     decision: "Declared zero (carbon-black-1: the potassium acetate additive stays in the black; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
   OIL:
     decision: "Declared zero (carbon-black-1: the feedstock oil pseudo-component is fully converted in the reactor; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
+  # cellulosic-ethanol-1: its gas, vent and water templates list every component of the plant, so
+  # the fermentation vent, the scrubber vent, the enzyme and digester vents, the combustor stack
+  # and the surplus treated water carry the non-volatile and solid components at 0 kg (D-004,
+  # D-010, D-014). Nothing is released, so nothing is exported.
+  ACET:
+    decision: "Declared zero (cellulosic-ethanol-1: the acetyl groups of the stover are hydrolysed to acetic acid in pretreatment; ACET itself, bound in the solid, is at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  AMAC:
+    decision: "Declared zero (cellulosic-ethanol-1: ammonium acetate from the conditioning, a dissolved salt, non-volatile, held back with the brine of the wastewater plant and at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  AMS:
+    decision: "Declared zero (cellulosic-ethanol-1: ammonium sulfate from the conditioning, a dissolved salt, non-volatile, held back with the brine and at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  BYP:
+    decision: "Declared zero (cellulosic-ethanol-1: the lumped fermentation by-product, non-volatile, digested in the wastewater plant or held back with the brine, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  CELL:
+    decision: "Declared zero (cellulosic-ethanol-1: the stover's glucan lump, a solid, burnt in the combustor or held back with the brine, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  EXTR:
+    decision: "Declared zero (cellulosic-ethanol-1: the stover's lumped extractives, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  LIG:
+    decision: "Declared zero (cellulosic-ethanol-1: the stover's lignin, a solid, burnt in the combustor, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  LIGS:
+    decision: "Declared zero (cellulosic-ethanol-1: the soluble lignin of the pretreatment liquor, non-volatile, burnt with the brine solids or held back, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  PROT:
+    decision: "Declared zero (cellulosic-ethanol-1: the stover's protein lump and the cellulase made on site, non-volatile, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  XYL:
+    decision: "Declared zero (cellulosic-ethanol-1: xylose, non-volatile, fermented or digested, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  XYLN:
+    decision: "Declared zero (cellulosic-ethanol-1: the stover's xylan and arabinan lump, a solid, hydrolysed or burnt, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."
+  ZYMO:
+    decision: "Declared zero (cellulosic-ethanol-1: the lumped microbial cell mass, a solid, burnt with the hydrolysate residue or held back with the brine, at 0 kg in the vents, the stack and the surplus water); not exported. A release is an emission with its flow, not free."

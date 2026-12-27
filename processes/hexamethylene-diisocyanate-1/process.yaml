@@ -1,0 +1,31 @@
+schema: cheme-as-code/process/v1
+id: hexamethylene-diisocyanate-1
+title: Hexamethylene diisocyanate by gas-phase phosgenation
+summary: Monomeric HDI from molten HMDA and liquid phosgene with chlorobenzene quench, HCl recovery and vacuum finishing.
+families: [nitrogen-organics]
+keywords: [HDI, HMDA, aliphatic diisocyanates, coatings, phosgenation]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation]
+  region: generic
+maturity: concept
+validation: {status: unreviewed, notes: "Example-based yield with ASSUMED splits and electric duties. Vent treatment unresolved."}
+chemistry:
+  inputs:
+    - {chemical: hexamethylenediamine, role: feedstock, inventory_key: "feed:HMDAF"}
+    - {chemical: phosgene, role: feedstock, inventory_key: "feed:PHF"}
+    - {chemical: chlorobenzene, role: feedstock, inventory_key: "feed:CBF"}
+  outputs:
+    - {chemical: hexamethylene-diisocyanate, role: main-product, inventory_key: "product:HDIP"}
+    - {chemical: hydrogen-chloride, role: co-product, inventory_key: "product:HCLG"}
+    - {chemical: phosgene, role: waste, inventory_key: "product:VENT", note: "To external destruction"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis: {capacity: "8000 t/a HDI", operating_hours_per_year: 8000}
+lca: {source: auto}
+references:
+  - {title: "US20050070734A1, Example 1", url: "https://patents.google.com/patent/US20050070734A1/en"}
+  - {title: "Ullmann's Isocyanates, Organic, pub2 (discovery pointer)", doi: 10.1002/14356007.a14_611.pub2}
+publication: {status: public, license: CC-BY-4.0}

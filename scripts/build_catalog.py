@@ -1208,6 +1208,12 @@ def _family(slug: str, count: int, taxonomy: dict[str, dict]) -> dict:
     return {"slug": slug, "count": count, "title": entry.get("title"), "group": entry.get("group"), "isic": entry.get("isic", []), "nace": entry.get("nace", [])}
 
 
+def coverage_order(entries: list[dict]) -> list[dict]:
+    """``coverage.yaml``'s entries in the order the file and the table keep them (ADR 0073):
+    the ranked ones first by ascending rank, then the unranked ones by ``id``."""
+    return sorted(entries, key=lambda e: (e.get("rank") is None, e.get("rank") or 0, e["id"]))
+
+
 #: What "the top N" of coverage.json's summary are ranked by (docs/coverage.md, "Ranking criteria").
 SUMMARY_BASIS = "rank: judgement on volume, GHG and other burdens, value-chain reach and open sources; not production volume alone"
 
@@ -1227,7 +1233,7 @@ def _coverage(path: Path, details: list[dict], taxonomy: dict[str, dict], chemic
         return {"schema": CATALOG_SCHEMA, "entries": [], "summary": None}
     built = {d["id"]: d for d in details}
     entries, ids = [], set()
-    for entry in sorted(data["entries"], key=lambda e: e["rank"]):
+    for entry in coverage_order(data["entries"]):
         at = f"{where} {entry['id']}"
         if entry["id"] in ids:
             report.error(at, "id appears twice")
@@ -1254,7 +1260,9 @@ def _coverage(path: Path, details: list[dict], taxonomy: dict[str, dict], chemic
             if link not in ids:
                 report.error(f"{where} {entry['id']}", f"feeds unknown entry {link!r}")
     top = data.get("summary_top", 50)
-    ranked = entries[:top]
+    # only ranked entries can be "the top N" (ADR 0073): the unranked ones are a queue, not a
+    # ranking, and they sort after every ranked entry
+    ranked = [e for e in entries if e.get("rank") is not None][:top]
     tiers: dict[str, int] = defaultdict(int)
     for entry in ranked:
         if entry["covered_by"]:

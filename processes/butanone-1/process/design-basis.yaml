@@ -1,0 +1,71 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Butanone from C4 raffinate-2 by hydration to 2-butanol and dehydrogenation, issue
+# ChemE-as-Code/process-library#736. The hydration follows US 4 476 333 (DESIGN.md SRC-1), the
+# dehydrogenation US 5 723 679 (SRC-2), the purification the principle of US 2 647 861 (SRC-3).
+# Values marked ASSUMED are engineering choices of this concept study, not owner, licensor or
+# vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: butanone distillate of C-202, cooled to storage
+  product: {value: 270, unit: t/d}                  # 11.25 t/h
+  product_kg_per_h: 11250               # 99.8 wt% butanone; 90 kt/a (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Raffinate-2, its n-butenes converted
+    terminal: BUC
+    source_of_values: "87 wt% n-butenes as the feed gas of US 4 476 333, Example I (D-003); booked as three terminals, one stream physically; flow solved for 90 kt/a of butanone"
+    composition_wt: {n-butenes: {value: 100, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Raffinate-2, its n-butenes passing
+    terminal: BUU
+    source_of_values: "1.7 mol passing per 1.9 mol converted, US 4 476 333, Example I (D-003)"
+    composition_wt: {n-butenes: {value: 100, unit: "%", provenance: assumed}}
+  - name: Raffinate-2, its butanes
+    terminal: C4I
+    source_of_values: "13 wt% of the raffinate-2, taken as n-butane (D-003)"
+    composition_wt: {n-butane: {value: 100, unit: "%", provenance: assumed}}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the water of reaction and what leaves with the raffinate-3 and the crude alcohol; solved for 17 wt% water in the alcohol leaving the reactor (D-004)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+  - name: Natural gas
+    terminal: NG
+    source_of_values: "pipeline natural gas taken as methane, fuel of H-201 (D-007)"
+    composition_mol_percent: {methane: 100}
+  - name: Combustion air
+    terminal: AIR
+    source_of_values: "ambient air, 79/21 mol% N2/O2, solved for 3 mol% O2 in the flue gas (D-007)"
+products:
+  - name: Butanone
+    terminal: MEKP
+    purity: "99.78 wt% butanone, 0.19 wt% 2-butanol, 0.03 wt% water (C-201's and C-202's ASSUMED splits, D-009); no commercial specification read"
+  - name: Hydrogen co-product
+    terminal: H2P
+    use: "98.4 mol% hydrogen with n-butenes, 2-butanol and butanone vapour at 150 kPa(a) and 284 K to a site hydrogen user or fuel header, not compressed (D-008)"
+  - name: Raffinate-3
+    terminal: RAF3
+    use: "75.6 wt% n-butenes, 23.9 wt% butanes, 0.45 wt% water back to the C4 supplier (D-005)"
+  - name: Heavy ends
+    terminal: HVY
+    use: "di-sec-butyl ether, C8 ketones and 2-butanol to the site boiler as liquid fuel (D-009)"
+  - name: Stripped water
+    terminal: WW
+    use: "water with 0.12 wt% butanone to the site's biological wastewater treatment (D-009)"
+utilities:
+  - {name: MP steam, pressure: {value: 2500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 497.1, unit: K, provenance: assumed}, use: "reboilers of C-101 and C-203", note: "ASSUMED level, set by C-203's bottoms at 474 K (D-011)"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.1, unit: K, provenance: assumed}, use: "feed vaporiser E-201 and the reboilers of C-201, C-202 and C-204", note: ASSUMED level (D-011)}
+  - {name: Natural gas, use: "heater H-201 (reactor tubes and the convection superheater)", note: "D-007"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-011); condensers, coolers"}
+  - {name: Chilled water, supply_temperature: {value: 279.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, note: "ASSUMED (D-011); effluent and wash alcohol chillers"}
+  - {name: Electric power, use: "C4 recycle compressor and pumps (D-005, D-011)"}
+site:
+  location: ASSUMED generic site beside a C4 supplier with a hydrogen user, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "The hydration's conversion, selectivity and recycle gas are the mass balance of a laboratory example (1.2 litres of resin, US 4 476 333, SRC-1), ASSUMED to hold at plant scale (D-004)."
+  - "Dehydrogenation at 543 K in and 573 K out with 200 kPa(a) at the outlet, 85 % per pass and 97 % to butanone: ASSUMED inside the window of US 5 723 679 (SRC-2) and near the crude ketone of US 2 647 861 (SRC-3) (D-006)."
+  - "V-201 and T-201 are component splits from an equilibrium flash and a Kremser estimate; the splits of V-101 (sourced water share), C-101, C-201, C-202 and C-203 are recoveries, ASSUMED unless DESIGN.md names a source; reflux from scripts/balance.py, checked by scripts/check_columns.py (D-005, D-008, D-009)."
+  - "The hydrogen is delivered without compression (D-008)."

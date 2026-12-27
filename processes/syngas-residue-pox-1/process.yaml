@@ -1,0 +1,84 @@
+# Process Atlas manifest of syngas-residue-pox-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: syngas-residue-pox-1
+title: Synthesis gas from vacuum residue by non-catalytic partial oxidation (one 600 t/d train)
+summary: >-
+  Vacuum residue gasified with oxygen and steam at about 1300 C and 65 bar to a CO-rich synthesis
+  gas (H2/CO 0.93); a synthesis gas cooler exports HP steam; soot scrubbing and filtration, COS
+  hydrolysis and a selective amine wash. Concept stage, preliminary inventory.
+description: |
+  Hot vacuum residue is atomised with steam into an empty, refractory-lined reactor and partly
+  burnt with oxygen to hydrogen and carbon monoxide, without a catalyst. The raw gas cools in a
+  boiler that raises saturated steam at 100 bar(a), of which the plant uses a quarter (as moderator
+  and heating steam) and exports the rest. A water scrubber takes out soot and ash, which leave as a
+  filter cake for metals recovery; COS is hydrolysed on the water-saturated gas; a selective amine
+  wash sends the H2S to a sulfur recovery unit outside the boundary. Shift, hydrogen purification
+  and air separation are outside too.
+
+  The gasifier outlet comes from element balances, set soot and CH4 slips and the shift and COS
+  equilibria; the oxygen feed is the one that closes the adiabatic energy balance. Run on the two
+  gas generators in the example of US 4,483,690 A, the same model needs 97 and 98 % of the stated
+  oxygen. The residue has the analysis of processes/refinery-distillation-1's vacuum residue and
+  the oxygen is that of processes/asu-1. Per kg of gas: 0.456 kg residue, 0.472 kg oxygen, 0.51 kWh
+  of exported steam; cold gas efficiency 84.6 % (LHV).
+families: [syngas, refining]
+keywords: [synthesis gas, syngas, partial oxidation, POX, gasification, vacuum residue, heavy residue, heavy oil, asphalt, soot, synthesis gas cooler, COS hydrolysis, acid gas removal, oxo gas]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, fuels]
+  unit_operations: [reaction, heat-exchange, steam-generation, scrubbing, filtration, absorption, compression]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest (see validation.notes and DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams). Core solves the gasifier from the same feeds as a conversion step and an equilibrium
+    step and reproduces the composition of scripts/balance.py; the oxygen feed, the temperatures and
+    every duty are the script's ideal-gas energy balance, which closes within 0.2 kW on the gasifier.
+    The check against the example of US 4,483,690 A is only partly independent: the shift equilibrium
+    temperature and the CH4 slip were read from it, the oxygen and the yield were not (D-006). The
+    acid gas removal is a specified split with ASSUMED selectivity. No DWSIM or other independent
+    simulation was run. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: vacuum-residue, role: feedstock, inventory_key: "feed:RES", note: "0.456 kg/kg synthesis gas, 1.84 wt% S; linked to refinery-distillation-1 (lca/mappings.yaml, D-003)"}
+    - {chemical: oxygen/gox-30barg-99.5, role: feedstock, inventory_key: "feed:OXY", note: "0.472 kg/kg, 99.7 mol% at 31 bar(a); linked to asu-1 (D-003, D-005)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:BFW", note: "demineralised feed water of the moderator steam, 0.182 kg/kg (D-005)"}
+  outputs:
+    - {chemical: synthesis-gas/residue-pox, role: main-product, inventory_key: "product:SYN", note: "50.0 mol% CO, 46.4 % H2, 2.9 % CO2, 0.4 % CH4, about 4 ppm H2S, 58.5 bar(a), 40 C"}
+    - {chemical: hydrogen-sulfide, role: waste, note: "product:ACID: acid gas with 43.6 mol% H2S, rest CO2 and water, 23.1 g/kg, to sulfur recovery (cut-off, D-011); no inventory_key, the acid gas is not a supply"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "filtered soot water, 76 g/kg, to treatment (D-008)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "13.8 g/kg: the CO2 taken up with the H2S, released through the Claus unit (D-011)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0274 kWh/kg, mostly the oxygen compressor (D-010)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "heat rejected, 0.18 kWh/kg"}
+    - {chemical: steam, role: co-product, note: "HP steam 10 000 kPa(a) saturated, lca key product:HPS, 0.51 kWh/kg; allocated by exergy, 5.0 % of the burdens (D-011); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)"}
+basis:
+  capacity: "25 t/h (600 t/d) of vacuum residue to 54.8 t/h of synthesis gas (438 kt/a at 8000 h/a, ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
+references:
+  - {title: "Issue ChemE-as-Code/process-library#1481 (synthesis gas from heavy residue by partial oxidation)", url: "https://github.com/ChemE-as-Code/process-library/issues/1481"}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN: sections 2.10, 3.10, 4.10.3.4, 4.14.3, 4.23.5.1 and Table 3.69", doi: 10.2791/010758}
+  - {title: "Texaco (1984) US 4,483,690 A: Apparatus for production of synthesis gas from heavy hydrocarbon fuels containing high metal concentrations (example, Table I)", url: "https://patents.google.com/patent/US4483690A/en"}
+  - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 1, Production of Ammonia, section 2.2.5", url: "https://www.diquima.upm.es/old_diquima/docencia/tqi/docs/amonia00.pdf"}
+  - {title: "Ximenez Bruidegom, N. (2010) The merits of heavy residue gasification in today's world. Shell Global Solutions, IChemE conference, 5 October 2010 (manufacturer literature)", url: "https://netl.doe.gov/File%20Library/Research/Coal/energy%20systems/gasification/gasifipedia/shellsgasificationactivitiesineuropeximenez.pdf"}
+  - {title: "Korea Institute of Energy Research (2003) Experimental study on the characteristics of vacuum residue gasification in an entrained-flow gasifier (abstract)", url: "https://koreascience.or.kr/article/JAKO200311921621437.page?lang=en"}
+  - {title: "Channiwala, S. A., Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81, 1051-1063", doi: 10.1016/S0016-2361(01)00131-4}
+  - {title: "Szargut, J., Morris, D. R., Steward, F. R. (1988) Exergy analysis of thermal, chemical, and metallurgical processes (standard chemical exergies, reference environment model II)"}
+  - {title: "Bell, C. et al. thermo and chemicals (Python packages, MIT licence): ideal-gas data, water properties", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/syngas-residue-pox-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

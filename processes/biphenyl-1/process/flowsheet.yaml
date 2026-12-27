@@ -1,0 +1,606 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Biphenyl from benzene
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 0.001
+  rel: 1.0e-05
+feeds:
+- id: BZ
+  title: Fresh benzene
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: FUEL
+  title: Net fired heat
+  ports:
+  - id: q11
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: fired_heat
+    supply_temperature:
+      value: 1200
+      provenance: assumed
+      source: DESIGN.md D-002
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: DESIGN.md D-002
+- id: HT
+  title: Hot oil service
+  ports:
+  - id: q13
+    direction: out
+    kind: energy
+  - id: q15
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: hot_oil
+    supply_temperature:
+      value: 650
+      provenance: assumed
+      source: DESIGN.md D-002
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: DESIGN.md D-002
+    return_temperature:
+      value: 600
+      provenance: assumed
+      source: DESIGN.md D-002
+products:
+- id: BP
+  title: Molten biphenyl
+  ports:
+  - id: s9
+    direction: in
+  category: product
+- id: TP
+  title: Mixed terphenyls
+  ports:
+  - id: s10
+    direction: in
+  category: by_product
+- id: GAS
+  title: Internal fuel purge
+  ports:
+  - id: s6
+    direction: in
+  category: off_gas
+- id: CW
+  title: Cooling water
+  ports:
+  - id: q12
+    direction: in
+    kind: energy
+  - id: q14
+    direction: in
+    kind: energy
+  - id: q16
+    direction: in
+    kind: energy
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298
+      provenance: assumed
+      source: DESIGN.md D-002
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: DESIGN.md D-002
+    return_temperature:
+      value: 308
+      provenance: assumed
+      source: DESIGN.md D-002
+blocks:
+- id: RX
+  title: Thermal coupling
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s6
+    direction: out
+  - id: s7
+    direction: out
+  - id: q11
+    direction: in
+    kind: energy
+  - id: q12
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: SEP
+  title: Fractionation
+  ports:
+  - id: s2
+    direction: out
+  - id: s7
+    direction: in
+  - id: s9
+    direction: out
+  - id: s10
+    direction: out
+  - id: q13
+    direction: in
+    kind: energy
+  - id: q14
+    direction: out
+    kind: energy
+  - id: q15
+    direction: in
+    kind: energy
+  - id: q16
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: M101
+  title: Charge drum
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+  block: RX
+  links:
+  - target: equipment
+    ref: M-101
+  class: Mixing
+- id: R101
+  title: Fired tubular reactor
+  reactions: [FIRST, SECOND]
+  ports:
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: q11
+    direction: in
+    kind: energy
+    delegates: q11
+  block: RX
+  links:
+  - target: equipment
+    ref: R-101
+  class: ReactingChemicals
+- id: E101
+  title: Indirect quench
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: q12
+    direction: out
+    kind: energy
+    delegates: q12
+  block: RX
+  links:
+  - target: equipment
+    ref: E-101
+  class: Cooling
+- id: V101
+  title: Gas knockout
+  ports:
+  - id: s5
+    direction: in
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  block: RX
+  links:
+  - target: equipment
+    ref: V-101
+  class: SeparatingByFlash
+- id: C201
+  title: Benzene recovery
+  ports:
+  - id: s2
+    direction: out
+    delegates: s2
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+  - id: q13
+    direction: in
+    kind: energy
+    delegates: q13
+  - id: q14
+    direction: out
+    kind: energy
+    delegates: q14
+  block: SEP
+  links:
+  - target: equipment
+    ref: C-201
+  class: Distilling
+- id: C202
+  title: Vacuum finishing
+  ports:
+  - id: s8
+    direction: in
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: q15
+    direction: in
+    kind: energy
+    delegates: q15
+  - id: q16
+    direction: out
+    kind: energy
+    delegates: q16
+  block: SEP
+  links:
+  - target: equipment
+    ref: C-202
+  class: Distilling
+streams:
+- id: S1
+  title: Fresh benzene
+  from: BZ.s1
+  to: M101.s1
+  template: mix
+  state:
+    design:
+      flow:
+        value: 646.61033333333
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 300
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 150
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S2
+  title: Recycle
+  from: C201.s2
+  to: M101.s2
+  template: mix
+  state:
+    design:
+      flow:
+        value: 7164.7896666667
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 350
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 150
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S3
+  title: Combined charge
+  from: M101.s3
+  to: R101.s3
+  template: mix
+  state:
+    design:
+      flow:
+        value: 7811.400000000001
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 345
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 150
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S4
+  title: Hot vapour
+  from: R101.s4
+  to: E101.s4
+  template: mix
+  state:
+    design:
+      flow:
+        value: 7811.400000000001
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 898
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 130
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 0.91722222222222
+          BP: 0.073538635839926
+          TP: 0.0081353534577669
+          H2: 0.0011037884800847
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S5
+  title: Quenched effluent
+  from: E101.s5
+  to: V101.s5
+  template: mix
+  state:
+    design:
+      flow:
+        value: 7811.400000000001
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 315
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 120
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 0.91722222222222
+          BP: 0.073538635839926
+          TP: 0.0081353534577669
+          H2: 0.0011037884800847
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S6
+  title: Fuel purge
+  from: V101.s6
+  to: GAS.s6
+  template: mix
+  state:
+    design:
+      flow:
+        value: 8.6221333333333
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 315
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 120
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          H2: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S7
+  title: Condensate
+  from: V101.s7
+  to: C201.s7
+  template: mix
+  state:
+    design:
+      flow:
+        value: 7802.7778666667
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 315
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 115
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BZ: 0.91823576027642
+          BP: 0.073619896633736
+          TP: 0.0081443430898473
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S8
+  title: Crude biphenyl
+  from: C201.s8
+  to: C202.s8
+  template: mix
+  state:
+    design:
+      flow:
+        value: 637.9882
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 540
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BP: 0.90039235835396
+          TP: 0.099607641646037
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S9
+  title: Biphenyl
+  from: C202.s9
+  to: BP.s9
+  template: mix
+  state:
+    design:
+      flow:
+        value: 574.4397
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 420
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 10
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          BP: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: S10
+  title: Terphenyl cut
+  from: C202.s10
+  to: TP.s10
+  template: mix
+  state:
+    design:
+      flow:
+        value: 63.5485
+        provenance: assumed
+        source: DESIGN.md D-002
+        basis: mass
+      temperature:
+        value: 550
+        provenance: assumed
+        source: DESIGN.md D-002
+      pressure:
+        value: 10
+        provenance: assumed
+        source: DESIGN.md D-002
+      composition:
+        basis: mass_fraction
+        values:
+          TP: 1.0
+        provenance: assumed
+        source: DESIGN.md D-002
+- id: Q11
+  title: External heat
+  from: FUEL.q11
+  to: R101.q11
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 3055.6656604938
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q12
+  title: Quench duty
+  from: E101.q12
+  to: CW.q12
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 3150
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q13
+  title: Reboiler C201
+  from: HT.q13
+  to: C201.q13
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1592.1754814815
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q14
+  title: Condenser C201
+  from: C201.q14
+  to: CW.q14
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1592.1754814815
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q15
+  title: Reboiler C202
+  from: HT.q15
+  to: C202.q15
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 143.609925
+        provenance: assumed
+        source: DESIGN.md D-003
+- id: Q16
+  title: Condenser C202
+  from: C202.q16
+  to: CW.q16
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 143.609925
+        provenance: assumed
+        source: DESIGN.md D-003
+layout:
+  bfd: {}
+  pfd: {}

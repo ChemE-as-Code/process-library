@@ -11,8 +11,9 @@
 # Phosphorus precipitation (D-008): FECL3 the ferric chloride dosed (counted without water),
 # FEPO4 and FEOH3 the chemical sludge, HCL the acid it releases (in the effluent as chloride).
 # Alkalinity (D-012): ALK the influent's bicarbonate the precipitation consumes, as NaHCO3 (the
-# cation ASSUMED), NACL what it leaves (in the effluent as chloride); the rest of the influent's
-# alkalinity, and what nitrification consumes, is not carried (L-2).
+# cation ASSUMED), NACL what it leaves (in the effluent as chloride); ALKN the bicarbonate
+# the nitrogen conversion consumes (D-013), as H2CO3: HCO3- with the proton that the model's neutral
+# NH3 and HNO3 stand for. The alkalinity left in the effluent is not carried (L-2).
 schema: cheme/process/v1
 kind: materials
 components:
@@ -36,10 +37,11 @@ components:
   - {id: HCL, name: "Hydrogen chloride (dissolved, as chloride)", formula: HCl, cas: 7647-01-0, molar_mass: 36.458}
   - {id: ALK, name: "Bicarbonate alkalinity (as NaHCO3)", formula: NaHCO3, cas: 144-55-8, molar_mass: 84.006}
   - {id: NACL, name: "Sodium chloride (dissolved, as chloride)", formula: NaCl, cas: 7647-14-5, molar_mass: 58.44}
+  - {id: ALKN, name: "Bicarbonate consumed by the nitrogen conversion (as H2CO3)", formula: CH2O3, molar_mass: 62.024}
 templates:
   - id: water
     title: "Wastewater, mixed liquor, effluent, sludge, aeration air and off-gas"
-    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O, FECL3, FEPO4, FEOH3, HCL, ALK, NACL]
+    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O, FECL3, FEPO4, FEOH3, HCL, ALK, NACL, ALKN]
 # property_method is a placeholder: dilute water at 20 degC throughout (BSM1's temperature); no
 # enthalpy is needed (no heat duty: the biological heat is not counted, D-003).
 property_method:

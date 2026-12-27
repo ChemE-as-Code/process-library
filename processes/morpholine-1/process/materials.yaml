@@ -1,0 +1,99 @@
+# Components and templates of morpholine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 abridged atomic weights applied to the
+# formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-9), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - ideal_gas: `cheme chemistry thermo` (core 1.17.0 with chemicals 1.5.2 and thermo 0.6.1): the
+#   compilation of each formation enthalpy is named per component. Heat capacities of the organic
+#   components are Joback estimates.
+# - MDEG is in no open package: its boiling point, heat capacity and formation enthalpy are
+#   Joback group estimates made here, the enthalpy corrected by the difference between the Joback
+#   and the tabulated values of diethylene glycol and morpholine (-476.6 - 8.6 - 10.6 kJ/mol).
+#   ASSUMED (D-005); its entropy (a round figure) is not used by any calculation here.
+# - liquid_heat_capacity: thermo 0.6.1 near 370 K (ammonia near 310 K), rounded, ASSUMED constant
+#   (scripts/balance.py, D-009). MDEG ASSUMED.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: DEG
+    name: Diethylene glycol
+    formula: C4H10O3
+    cas: 111-46-6
+    molar_mass: 106.121
+    normal_boiling_point: 518.65
+    liquid_heat_capacity: 277.0
+    ideal_gas: {dHf_298: -571200.0, S_298: 440.07, cp_R: [4.2497, 0.0467378, -1.72711e-05, 1.44327e-10], temperature_range: [298.15, 1000], source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS; cp_R fitted to thermo 0.6.1 JOBACK (an estimate)"}
+  - id: NH3
+    name: Ammonia
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 88.0
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: CH4
+    name: Methane (from the ether cleavage to 2-methoxyethanol, ASSUMED)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: MOR
+    name: Morpholine
+    formula: C4H9NO
+    cas: 110-91-8
+    simulator_compound: user-defined   # not in DWSIM's databases (D-012)
+    molar_mass: 87.122
+    normal_boiling_point: 401.35
+    liquid_heat_capacity: 185.0
+    ideal_gas: {dHf_298: -156000.0, S_298: 232.51, cp_R: [-4.57636, 0.0620605, -3.07536e-05, 3.92088e-09], temperature_range: [298.15, 1000], source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS; cp_R fitted to thermo 0.6.1 JOBACK (an estimate)"}
+  - id: MOE
+    name: 2-Methoxyethanol (methyl glycol)
+    formula: C3H8O2
+    cas: 109-86-4
+    simulator_compound: user-defined   # not in DWSIM's databases (D-012)
+    molar_mass: 76.095
+    normal_boiling_point: 397.45
+    liquid_heat_capacity: 200.0
+    ideal_gas: {dHf_298: -377199.0, S_298: 359.38, cp_R: [3.72267, 0.0312251, -7.07201e-06, -2.46558e-09], temperature_range: [298.15, 1000], source: "chemicals 1.5.2: dHf_298 WEBBOOK, S_298 YAWS; cp_R fitted to thermo 0.6.1 JOBACK (an estimate)"}
+  - id: ADG
+    name: 2-(2-Aminoethoxy)ethanol (aminodiglycol)
+    formula: C4H11NO2
+    cas: 929-06-6
+    molar_mass: 105.137
+    normal_boiling_point: 496.25
+    liquid_heat_capacity: 285.0
+    ideal_gas: {dHf_298: -365000.0, S_298: 445.64, cp_R: [4.39403, 0.0500934, -1.88347e-05, 2.88654e-10], temperature_range: [298.15, 1000], source: "chemicals 1.5.2: dHf_298 YAWS, S_298 YAWS; cp_R fitted to thermo 0.6.1 JOBACK (an estimate)"}
+  - id: MDEG
+    name: 2-(2-Morpholinoethoxy)ethanol (stands for the morpholinyl intermediates)
+    formula: C8H17NO3
+    cas: 3603-45-0
+    molar_mass: 175.228
+    normal_boiling_point: 556.6
+    liquid_heat_capacity: 360.0
+    ideal_gas: {dHf_298: -495800.0, S_298: 550.0, cp_R: [-4.0155, 0.121925, -7.3645e-05, 1.6285e-08], temperature_range: [298.15, 1000], source: "ASSUMED: Joback group estimates of this study (header); S_298 a round figure, not used"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 76.0
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+templates:
+  - id: process
+    title: Diethylene glycol, ammonia, hydrogen, methane, morpholine, its intermediates and water
+    components: [DEG, NH3, H2, CH4, MOR, MOE, ADG, MDEG, H2O]
+# property_method is a placeholder: no benchmarked package of core covers this system
+# (DESIGN.md D-008, L-2). scripts/columns.py uses NRTL for the water column.
+property_method:
+  adapter: thermo
+  status: placeholder

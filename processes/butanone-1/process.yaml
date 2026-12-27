@@ -1,0 +1,104 @@
+# Process Atlas manifest of butanone-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: butanone-1
+title: Butanone from C4 raffinate-2 via 2-butanol by hydration and dehydrogenation, hydrogen co-product (90 kt/a)
+summary: >-
+  The n-butenes of a C4 raffinate-2 are hydrated on acidic resin to 2-butanol, which is
+  dehydrogenated in the vapour phase over copper at 270 to 300 degC; the hydrogen is washed with
+  cold 2-butanol and three columns give 99.8 wt% butanone. Concept stage, preliminary LCI with
+  energy allocation.
+description: |
+  2-Butanol is made on site and not purchased (DESIGN.md D-001). Raffinate-2 with 87 wt% n-butenes
+  and process water pass a fixed bed of acidic ion-exchange resin at 150 degC and 70 bar (Deutsche
+  Texaco, US 4,476,333 A). The effluent is let down and liquefied, 90 % of its water drops out and
+  returns to the reactor, and a C4 column leaves a crude 2-butanol with 0.03 wt% water, dry enough
+  for the dehydrogenation. The C4 gas is recompressed to the reactor; a purge returns to the C4
+  supplier as raffinate-3. 52.8 % of the n-butenes fed are converted.
+
+  2-Butanol is dehydrogenated to butanone and hydrogen (+54.3 kJ/mol at 298 K) over copper on
+  silica in tubes heated by a natural-gas fired heater, 543 K in, 573 K out and 200 kPa(a) at the
+  outlet, inside the window of US 5,723,679 A. 85 % is converted per pass (ASSUMED, below the
+  calculated equilibrium of 91 %), 97 % of it to butanone (ASSUMED). The effluent is condensed and
+  chilled to 283 K; cold crude 2-butanol washes the butanone out of the hydrogen, so no water is
+  added. A column at 400 kPa(a) with a decanter takes the water out of the crude ketone as the
+  pressure azeotrope (the principle of US 2,647,861 A), the next distils butanone overhead and the
+  last returns the 2-butanol and rejects the ether and the C8 ketones as fuel.
+
+  The material balance is solved by cheme-as-code (core ADRs 0059, 0060, 0070): the reactors and
+  the heater's firebox are conversion steps, the separators component splits, and three design
+  specifications with five tears close the recycles. scripts/balance.py gives the duties, powers,
+  temperatures and the fuel (Peng-Robinson for the hydration section, modified UNIFAC for the
+  rest); scripts/check_columns.py shows the reflux of all four columns above its minimum, 1.29 to
+  1.30 times, with 17 to 54 theoretical stages, and the boil-up of the water stripper 1.30 times
+  its minimum; the stripper's overhead is condensed and pumped back to the decanter. No DWSIM run. Per kg of butanone: 0.816 kg
+  n-butenes converted, 0.265 kg water, 0.0222 kg natural gas (0.308 kWh LHV), 0.387 kWh MP and
+  0.881 kWh LP steam, 0.123 kWh electricity; 0.0424 kg hydrogen-rich gas as co-product.
+families: [oxygenates]
+keywords: [butanone, methyl ethyl ketone, MEK, 2-butanone, 2-butanol, sec-butyl alcohol, SBA, n-butenes, raffinate-2, hydration, ion-exchange resin, dehydrogenation, copper catalyst, hydrogen co-product, fired heater, pressure azeotrope, decanter, energy allocation]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, absorption, phase-separation, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The hydration follows one patent's
+# laboratory example; the dehydrogenation's conversion and selectivity, the column splits and the
+# utility levels are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate).
+    cheme process propagate solves the feeds and the five recycles (C4 gas, water, rich alcohol,
+    2-butanol, the water stripper's overhead) with three design specifications (90 kt/a, 17 wt% water in the alcohol leaving the
+    hydration, 3 mol% O2 in the flue gas). The hydration conversion is the mass balance of US
+    4,476,333 A's laboratory example, at 81 % of the calculated equilibrium; the dehydrogenation
+    conversion of 85 % is ASSUMED below the calculated 91 %. Duties, powers and temperatures from
+    scripts/balance.py, R201's duty compared by core with its own; the reflux of the four columns
+    and the boil-up of the water stripper above the minimum by scripts/check_columns.py (pseudo-binary, constant molar overflow; no
+    rigorous column model). Column splits ASSUMED. No DWSIM run. Preliminary cradle-to-gate LCI
+    with the raffinate subdivided and energy (LHV) allocation between butanone and hydrogen. Not
+    reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: c4-raffinate-2, role: feedstock, inventory_key: "feed:BUC", note: "The n-butenes of raffinate-2 (87 wt% n-butenes) the hydration converts, 0.816 kg/kg. The n-butenes that pass (feed:BUU, 0.730 kg/kg) and the butanes (feed:C4I, 0.231 kg/kg) return as raffinate-3, outside the system (DESIGN.md D-012)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the hydration, 0.265 kg/kg (D-004)"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas (as methane) to the heater H-201, 0.0222 kg/kg, 0.308 kWh/kg LHV (D-007)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of H-201, free (D-007)"}
+  outputs:
+    - {chemical: butanone, role: main-product, inventory_key: "product:MEKP", note: "Butanone, 99.78 wt% with 0.19 wt% 2-butanol and 0.03 wt% water, 11.25 t/h; allocated about 88.8 % of the burdens by energy content (D-012)"}
+    - {chemical: hydrogen/2-butanol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 98.4 mol% H2 (66.5 wt%) with n-butenes, 2-butanol and butanone vapour, 150 kPa(a), 0.0424 kg/kg, of which 0.0282 kg hydrogen; allocated about 11.2 % by energy content (D-008, D-012)"}
+    - {chemical: c4-raffinate-3, role: by-product, inventory_key: "product:RAF3", note: "Raffinate-3: the unconverted n-butenes (75.6 wt%) and the butanes with 0.45 wt% water, back to the C4 supplier; outside the system with the feeds it comes from (D-012)"}
+    - {chemical: butanone-heavy-ends, role: by-product, inventory_key: "product:HVY", note: "Di-sec-butyl ether, C8 ketones and 2-butanol, 0.0291 kg/kg, to the site boiler as fuel (D-009)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped water of C-204 with 0.12 wt% butanone, 0.0052 kg/kg, to biological treatment (D-013)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Fossil CO2 from the heater's natural gas, 0.061 kg/kg before allocation (D-007)"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Combustion water vapour"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.881 kWh/kg of LP steam 450 kPa(a): feed vaporiser E-201 (1.82 MW), reboilers of C-201 (2.87 MW), C-204 (0.012 MW) and C-202 (5.20 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.387 kWh/kg of MP steam 2500 kPa(a): reboilers of C-101 (2.78 MW) and C-203 (1.58 MW)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.123 kWh/kg, 92 % of it the C4 recycle compressor K-101 (1.27 MW)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.405 kWh/kg removed: condensers and coolers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "6/12 degC (ASSUMED), 0.050 kWh/kg: effluent and wash alcohol chillers"}
+basis:
+  capacity: "90 kt/a of butanone (11.25 t/h in 8000 h), the butanone capacity of the Shell Pernis site in the PBL/TNO MIDDEN report (Table 7), D-002"
+  operating_hours_per_year: 8000
+  location: generic site beside a C4 supplier (steam cracker with butadiene and isobutene removal) with a hydrogen user, not chosen
+references:
+  - {title: "ChemE-as-Code/process-library#736: 2-butanone (methyl ethyl ketone), a sourced library process", url: "https://github.com/ChemE-as-Code/process-library/issues/736"}
+  - {title: "US 4,476,333 A (Deutsche Texaco, 1984) continuous production of secondary butyl alcohol: hydration conditions, mass balance, water separator, C4 column", url: "https://patents.google.com/patent/US4476333A/en"}
+  - {title: "US 5,723,679 A (1998) methyl ethyl ketone from secondary butyl alcohol over a copper silica catalyst: temperature and pressure window, selectivities", url: "https://patents.google.com/patent/US5723679A/en"}
+  - {title: "US 2,647,861 A (Standard Oil Development, 1953) purification of ketones by distillation: crude ketone analysis, water content of the azeotrope against pressure, column sequence", url: "https://patents.google.com/patent/US2647861A/en"}
+  - {title: "Block, T.J., Gamboa Palacios, S., Van Dril, A.W.N. (2020) Decarbonisation options for Large Volume Organic Chemical Production, Shell Pernis. PBL and TNO (MIDDEN), The Hague: route share, capacity, energy use of the sulfuric acid route", url: "https://pbl.nl/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis-4274pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, heats of vaporization, vapour pressures, Peng-Robinson, modified UNIFAC (Dortmund); single values with the package and method named, not open data (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/butanone-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

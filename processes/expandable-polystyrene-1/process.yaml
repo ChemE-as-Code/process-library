@@ -1,0 +1,56 @@
+schema: cheme-as-code/process/v1
+id: expandable-polystyrene-1
+title: Expandable polystyrene beads by batch suspension polymerisation
+summary: One dedicated train producing coated beads impregnated with isopentane for downstream expansion.
+families:
+- polymers
+maturity: concept
+validation:
+  status: unreviewed
+publication:
+  status: public
+  license: CC-BY-4.0
+basis:
+  capacity: "8000 t/a coated beads: 1,000 batches/a of 8 t on a dedicated train (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: Generic
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/expandable-polystyrene-1
+  access: public
+chemistry:
+  inputs:
+  - chemical: styrene
+    role: feedstock
+    inventory_key: feed:SM
+  - chemical: isopentane
+    role: feedstock
+    inventory_key: feed:PEN
+  - chemical: water
+    role: feedstock
+    inventory_key: feed:W
+  - chemical: di-tert-butyl-peroxide
+    role: feedstock
+    inventory_key: feed:INIT
+  - chemical: polyvinyl-alcohol
+    role: feedstock
+    inventory_key: feed:PVA
+  - chemical: polyvinyl-alcohol
+    role: feedstock
+    inventory_key: feed:COAT
+  outputs:
+  - chemical: expandable-polystyrene
+    role: main-product
+    inventory_key: product:EPS
+  - chemical: wastewater
+    role: waste
+    inventory_key: product:WW
+  utilities:
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+lca:
+  source: auto
+references:
+- title: European Commission, POL BREF (2007), chapter 4, tables 4.14 and 4.15
+  url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
