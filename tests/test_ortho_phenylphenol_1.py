@@ -18,6 +18,8 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
 - the melt crystalliser carries its crystallisation cooling and its remelting heat as two duties
   on two utilities, each at least the heat of fusion of the drawn product, never netted;
 - every component separator closes per component;
+- each vacuum column's reboiler and condenser close its energy balance on the enthalpies of the
+  streams the flowsheet connects to it, the feed at its own temperature;
 - the vacuum columns' bottoms stay below the HP steam's saturation temperature, and the
   dehydration loop carries both its duties (the take-off's steam and E-102's cooling water);
 - the coverage entry, the benchmarks, docs/coverage.md and REFERENCE.md name the entry, the
@@ -329,6 +331,48 @@ def test_separators_close_per_component(streams, comps):
             assert fout.get(c, 0.0) == pytest.approx(fin[c], abs=0.05), (step, c)
 
 
+COLUMNS = {  # feed, distillate, bottoms, reboiler, condenser, (the duties on bubble-point feeds)
+    "C201": ("S8", "S9", "S10", "Q3", "Q4", (97.4345, 65.297)),
+    "C202": ("S10", "S11", "S12", "Q5", "Q6", (92.4596, 94.8826)),
+    "C401": ("S19", "S26", "S27", "Q10", "Q11", (24.3045, 12.019)),
+    "C402": ("S27", "S28", "S29", "Q12", "Q13", (234.7594, 237.5933)),
+}
+
+
+def _liquid_kw(state: dict, comps) -> float:
+    """Enthalpy flow of a liquid stream at its stated temperature, kW (ideal gas at 298.15 K = 0).
+
+    The ideal-gas heat capacities of process/materials.yaml less a heat of vaporisation from
+    chemicals' Morgan-Kobayashi correlation, so without scripts/balance.py and its thermo package.
+    """
+    from chemicals.phase_change import MK
+    r, t0, t = 8.314462618, 298.15, state["temperature"]["value"]
+    total = 0.0
+    for c, n in _kmol(state, comps).items():
+        if n <= 0:
+            continue
+        cp, crit = comps[c]["ideal_gas"]["cp_R"], comps[c]["critical"]
+        sensible = r * sum(a / (i + 1) * (t ** (i + 1) - t0 ** (i + 1)) for i, a in enumerate(cp))
+        total += n * (sensible - MK(t, crit["Tc"], crit["omega"]))
+    return total / 3600.0
+
+
+@pytest.mark.parametrize("name", COLUMNS)
+def test_each_column_closes_on_the_enthalpy_its_feed_stream_brings(name, sheet, streams, comps):
+    """No heater or cooler stands on a column feed, so the reboiler pays for a cold one (D-009)."""
+    feed, top, bottom, reb, cond, former = COLUMNS[name]
+    by_id = {s["id"]: s for s in sheet["streams"]}
+    assert by_id[feed]["to"] == f"{name}.feed"
+    assert by_id[top]["from"] == f"{name}.top" and by_id[bottom]["from"] == f"{name}.bot"
+    assert by_id[reb]["to"] == f"{name}.reb" and by_id[cond]["from"] == f"{name}.cond"
+    needed = (_liquid_kw(streams[top], comps) + _liquid_kw(streams[bottom], comps)
+              - _liquid_kw(streams[feed], comps))
+    q_reb, q_cond = streams[reb]["duty"]["value"], streams[cond]["duty"]["value"]
+    assert q_reb - q_cond == pytest.approx(needed, abs=2.0)
+    # the duties the entry had with every feed set to its bubble point do not close
+    assert abs(former[0] - former[1] - needed) > 5.0
+
+
 def test_the_hp_steam_can_reach_every_reboiler(streams):
     saturation = 523.5          # 4000 kPa(a), design-basis.yaml
     for bottoms in ("S10", "S12", "S27", "S29"):
@@ -339,12 +383,12 @@ def test_quoted_utilities_follow_from_the_duties(streams):
     q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
     prod = streams["S32"]["flow"]["value"]
     steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"] + q["Q19"]) / prod
-    assert steam == pytest.approx(1.038, abs=5e-3)             # process.yaml, README.md
+    assert steam == pytest.approx(0.989, abs=2e-3)             # process.yaml, README.md
     power = (q["P1"] + q["P2"] + q["P3"] + q["P4"]) / prod
     assert power == pytest.approx(0.0034, abs=5e-5)
     cooling = sum(q[k] for k in ("Q2", "Q18", "Q4", "Q6", "Q9", "Q11",
                                  "Q13", "Q14", "Q15")) / prod
-    assert cooling == pytest.approx(1.358, abs=5e-3)
+    assert cooling == pytest.approx(1.363, abs=2e-3)
 
 
 def test_registry_coverage_benchmarks_and_docs_name_the_entry():

@@ -144,7 +144,7 @@ not report; and an atmospheric recovery column, which would hold the dimer near 
 
 Assumptions: the identity of the lump and **every one of its properties** are ESTIMATED (Joback
 and Ambrose-Walton through SRC-8, see `process/materials.yaml`), so C-202's bottoms temperature
-(443.5 K), its reboiler duty (92.5 kW) and its condenser duty (94.9 kW) are the least certain
+(443.5 K), its reboiler duty (59.2 kW) and its condenser duty (95.7 kW) are the least certain
 figures in the plant; the column pressures, the component recoveries and the 1.3 factor over the
 minimum reflux are ASSUMED; no open source gives the vacuum levels of a real unit.
 
@@ -293,12 +293,25 @@ The script also prints the checks the issue asks for. Each vacuum column gets a 
 (Fenske) and minimum-reflux (Underwood) figure on the chosen key pair, and is run at 1.3 times the
 minimum reflux:
 
-| column | p top / bottom, kPa(a) | T top / bottom, K | alpha LK | N min | R min | R | reboiler, kW | steam dT, K |
-|---|---|---|---|---|---|---|---|---|
-| C-201 | 20 / 30 | 374 / 484 | 18.4 | 4.2 | 0.10 | 0.14 | 97 | 40 |
-| C-202 | 2.5 / 4 | 404 / 444 | 3.59 | 7.7 | 0.39 | 0.51 | 92 | 80 |
-| C-401 | 8 / 12 | 345 / 476 | 11.0 | 3.8 | 2.58 | 3.35 | 24 | 48 |
-| C-402 | 3 / 6 | 446 / 469 | 1.60 | 19.5 | 1.62 | 2.10 | 235 | 54 |
+| column | p top / bottom, kPa(a) | T top / bottom, K | feed T, K | feed q | alpha LK | N min | R min | R | condenser, kW | reboiler, kW | steam dT, K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C-201 | 20 / 30 | 374 / 484 | 432 (S8) | 0.81 | 18.4 | 4.2 | 0.13 | 0.17 | 67 | 74 | 40 |
+| C-202 | 2.5 / 4 | 404 / 444 | 484 (S10) | 0.50 | 3.59 | 7.7 | 0.40 | 0.52 | 96 | 59 | 80 |
+| C-401 | 8 / 12 | 345 / 476 | 353 (S19) | 1.43 | 11.0 | 3.8 | 2.58 | 3.35 | 12 | 59 | 48 |
+| C-402 | 3 / 6 | 446 / 469 | 476 (S27) | 0.88 | 1.60 | 19.5 | 1.62 | 2.11 | 238 | 226 | 54 |
+
+Feed enthalpy of the columns (corrected 2026-12-27; earlier versions put every feed at its bubble
+point at the mean column pressure, which no equipment brings about): there is no heater or cooler
+on any column feed, so each reboiler is the condenser plus the products less the enthalpy of the
+feed **stream as the flowsheet delivers it**. S8, S10 and S27 arrive hotter than their bubble point
+in the column (399, 412 and 453 K) and flash as they are let down, which takes load off the
+reboilers: C-201 97 -> 74 kW, C-202 92 -> 59 kW, C-402 235 -> 226 kW. S19 arrives from V-301 at
+353 K, 89 K below its bubble point of 443 K, and C-401's reboiler has to heat it: 24 -> 59 kW. The
+same state sets the q of the Underwood step (q is 1 less the vapour share of the adiabatic flash):
+the flashed feeds raise the minimum reflux a little and the three condensers by 3 kW in all. For
+the subcooled S19 q is held at 1: its real q of 1.43 would cut the minimum reflux to 0.03, too
+little to wet a column, so no credit is taken and C-401's condenser stays at 12 kW. The script
+stops if a column feed is not a liquid at its own line pressure.
 
 Every bottoms temperature stays at least 40 K below the 523.5 K saturation of the 4000 kPa(a) HP
 steam (D-010), so the heating medium fits.
@@ -307,7 +320,10 @@ Closure of the design case: total mass closes to 0.0002 %, and carbon, hydrogen,
 nitrogen each to better than 0.001 % -- well inside the 0.1 % the issue asks for. Core's own duty
 for R-301 and the script's are the same 334.1 kW (the script computes exactly what core's
 conversion model does, so the flowsheet carries core's value and the script's is a cross-check
-only, library ADR 0027).
+only, library ADR 0027). The energy balance of the whole plant, from the stream enthalpies at the
+gate and every utility, is open by -16.3 kW, all but 0.3 kW of it from two enthalpy bases outside
+the columns that are known and not corrected (O-14); the script stops when more than 1 kW is
+unexplained, so a column duty on the wrong feed enthalpy cannot come back unnoticed.
 
 Reason: core cannot calculate bubble points of these mixtures, column duties or a Raoult flash;
 putting them in one script keeps them reproducible and checked in CI.
@@ -321,8 +337,8 @@ stages and the minimum reflux, not a stage count (O-3).
 
 Decision: HP steam at 4000 kPa(a) (523.5 K saturated) for the preheater, the dehydration take-off
 of R-101, all four reboilers and the crystalliser's remelt; cooling water 298/308 K; electric power
-for three pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 1.038 kWh HP steam
-(649 kW), 1.358 kWh to cooling water (849 kW), 0.0034 kWh electricity; 0.031 kg of hydrogen-rich
+for three pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 0.989 kWh HP steam
+(618 kW), 1.363 kWh to cooling water (852 kW), 0.0034 kWh electricity; 0.031 kg of hydrogen-rich
 gas exported and 0.226 kg of residue.
 
 Reason: the 4000 kPa(a) header is the one `cyclohexanone-1` (SRC-11) already uses, so a site that
@@ -392,10 +408,10 @@ the by-product split of the dehydrogenation; the carrier-gas and fuel-gas split 
 353 K and the ideal-solution freezing point behind it; the vaporiser's 573 K outlet and P-301's
 200 kPa(a) discharge; the crystalliser's recovery and
 temperatures; 3 mol% O2, the 523 K stack and the heater's 1.6 % casing
-loss; the utility levels and the machine efficiencies. Of the 649 kW of HP steam, the four
-reboilers (449 kW, or 69 %) rest on ASSUMED splits and the reflux factor, the dehydration
-take-off (67 kW, 10 %) on the ASSUMED take-off vapour of D-004 and the crystalliser's remelt
-(28 kW, 4 %) on its ASSUMED stage temperatures; the preheater (105 kW) and the
+loss; the utility levels and the machine efficiencies. Of the 618 kW of HP steam, the four
+reboilers (419 kW, or 68 %) rest on ASSUMED splits and the reflux factor, the dehydration
+take-off (67 kW, 11 %) on the ASSUMED take-off vapour of D-004 and the crystalliser's remelt
+(28 kW, 5 %) on its ASSUMED stage temperatures; the preheater (105 kW) and the
 condensers are calculated from SRC-8 data at sourced or stated conditions, as are the two reactor
 duties.
 
@@ -439,6 +455,15 @@ duties.
   distillate and bottoms, 3 to 8 kPa(a)) reach the 110 kPa(a) of V-501 and X-401 with no pump
   modelled. Lifting them would take well under 0.1 kW in all; whether by pumps or by barometric
   legs is not decided.
+- O-14 Two duties outside the columns rest on another enthalpy basis than their streams, found by
+  the plant's energy balance (D-009). R-101's cooling Q2 is core's conversion duty on ideal-gas
+  enthalpies (11.2 kW), while both S5 and S6 are liquids: on liquid enthalpies it would be 28.2 kW,
+  17 kW (2 % of the plant's cooling water) more. E-302's Q9 condenses the few condensables that
+  leave V-301 with the gas, which overstates it by 1.0 kW. Closing the first needs a liquid basis
+  in core's conversion step, or a duty from `scripts/balance.py` in its place.
+- O-15 No heat integration of the column feeds: C-401's 59 kW reboiler spends 35 kW on heating the
+  353 K crude to its bubble point with HP steam. An interchanger against a hot stream (C-402's
+  condenser at 446 K rejects 238 kW) would save most of it.
 
 ## Limits
 

@@ -33,11 +33,15 @@ It also prints, as cross-checks that no flowsheet value depends on:
   ASSUMED `recovery:` (the organics the dehydration vapour carries per mol of water), and the
   bubble point of S6 at 250 kPa(a), which says the reactor liquid boils at 453 K (D-004);
 - the minimum stages (Fenske) and minimum reflux (Underwood) of the four vacuum columns at
-  constant relative volatility, the basis of the reflux ratios used for their duties, and the
+  constant relative volatility, the basis of the reflux ratios used for their duties, with the
+  thermal condition q in which each feed stream really arrives (no feed heater or cooler is
+  modelled, so its enthalpy is the one at the feed stream's own temperature), and the
   temperature difference each reboiler has against the HP steam;
 - the fired heat of the fuel share of the net gas (lower heating value) against the heater's
   absorbed duty, which is how the split SP302 was sized;
-- the mass, carbon, hydrogen and oxygen balances of the whole plant.
+- the mass, carbon, hydrogen and oxygen balances of the whole plant, and its energy balance,
+  which stops the script when it is open by more than 1 kW beyond the two known enthalpy bases of
+  R-101 (core's duty takes the liquid as an ideal gas) and E-302 (O-14).
 
 Model and its limits (DESIGN.md D-009, D-011): ideal gas from the formation enthalpies and
 fitted heat capacities of process/materials.yaml (reference: ideal gas at 298.15 K, the
@@ -258,13 +262,53 @@ def mix_temperature(parts, p, liquid=True):
     return 0.5 * (lo + hi), total
 
 
-def column(name, S, T):
-    """Fenske / Underwood check and the duties of a two-product column."""
+def feed_condition(f, t_feed, p_feed):
+    """The feed's thermal condition q at the feed tray, and the state it enters in.
+
+    The liquid f arrives at t_feed and is let down to p_feed at constant enthalpy. Above its
+    bubble point there it flashes (q = 1 less the vapour fraction of the adiabatic flash); below
+    it, the subcooled liquid condenses vapour from the stripping section (q > 1 by its sensible
+    heat over its heat of vaporisation at the bubble point).
+    """
+    h_f = h_liq(f, t_feed, True)
+    t_bub = bubble(f, p_feed)
+    h_bub = h_liq(f, t_bub, True)
+    if h_f <= h_bub:
+        lam = sum(v * hvap(c, t_bub) for c, v in f.items()) / 3600.0
+        return {"q": 1.0 + (h_bub - h_f) / lam, "t_bubble": t_bub, "t_flash": t_feed}
+    tot = sum(f.values())
+
+    def flashed(t):
+        fl = flash_tp(f, t, p_feed)
+        vap = {c: min(fl["V"] * fl["y"][c] * tot, v) for c, v in f.items()}
+        return fl["V"], h_gas(vap, t, True) + h_liq({c: v - vap[c] for c, v in f.items()}, t, True)
+
+    lo, hi = t_bub, t_feed          # the flash cools: the outlet lies between the two
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if flashed(mid)[1] > h_f:
+            hi = mid
+        else:
+            lo = mid
+    t = 0.5 * (lo + hi)
+    return {"q": 1.0 - flashed(t)[0], "t_bubble": t_bub, "t_flash": t}
+
+
+def column(name, S, T, P):
+    """Fenske / Underwood check and the duties of a two-product column.
+
+    The feed enters with the enthalpy of the stream the flowsheet delivers (its own temperature,
+    no feed heater or cooler in between, D-009), in the reboiler's balance and in Underwood's q.
+    """
     lk, hk, top, bot, feed = COLS[name]
     ptop, pbot = P_COL[name]
     d, b, f = S[top], S[bot], S[feed]
-    t_top, t_bot = T[top], T[bot]
-    t_feed = bubble(f, 0.5 * (ptop + pbot))
+    t_top, t_bot, t_feed = T[top], T[bot], T[feed]
+    # h_liq below is only right for a feed that arrives as a liquid at its line pressure
+    if bubble(f, P[feed]) < t_feed - 0.01:
+        raise SystemExit(f"{feed}, the feed of {name}, is taken as a liquid but is above its "
+                         f"bubble point at {t_feed:.2f} K and {P[feed]} kPa(a) (D-009)")
+    cond = feed_condition(f, t_feed, 0.5 * (ptop + pbot))
     # relative volatility at the mean of the end temperatures
     t_m = 0.5 * (t_top + t_bot)
     alpha = {c: psat(c, t_m) / psat(hk, t_m) for c in set(list(d) + list(b))}
@@ -273,13 +317,17 @@ def column(name, S, T):
     xf = {c: f.get(c, 0.0) / sum(f.values()) for c in alpha}
     nmin = (math.log((xd[lk] / max(xd[hk], 1e-12)) * (xb[hk] / max(xb[lk], 1e-12)))
             / math.log(alpha[lk]))
-    # Underwood with a saturated-liquid feed (q = 1)
+    # Underwood with the feed's own q: sum(alpha xf / (alpha - theta)) = 1 - q. A flashed feed
+    # raises the minimum reflux; a subcooled one would lower it, and no credit is taken for that
+    # (C-401's would fall to 0.03, a reflux too small to wet a column), so q is capped at 1 here.
+    # The reboiler's balance below always carries the feed's whole enthalpy (D-009).
+    q_uw = min(cond["q"], 1.0)
     keys = [c for c in alpha if xf[c] > 1e-9 and alpha[c] > 0]
     lo, hi = 1.0 + 1e-9, alpha[lk] - 1e-9
     for _ in range(300):
         th = 0.5 * (lo + hi)
         s = sum(alpha[c] * xf[c] / (alpha[c] - th) for c in keys if abs(alpha[c] - th) > 1e-12)
-        if s > 0:
+        if s > 1.0 - q_uw:
             hi = th
         else:
             lo = th
@@ -291,10 +339,11 @@ def column(name, S, T):
     # condenser: the distillate and its reflux condensed at the top temperature
     lam = sum(xd[c] * hvap(c, t_top) for c in xd)
     qc = sum(d.values()) * (1.0 + reflux) * lam / 3600.0
-    # reboiler from the column's energy balance (feed at its bubble point)
+    # reboiler from the column's energy balance on the enthalpy the feed stream brings
     qr = qc + h_liq(d, t_top, True) + h_liq(b, t_bot, True) - h_liq(f, t_feed, True)
     return {"nmin": nmin, "rmin": rmin, "reflux": reflux, "theta": theta,
             "alpha_lk": alpha[lk], "qc": qc, "qr": qr, "t_feed": t_feed,
+            "feed_q": cond["q"], "feed_bubble_T": cond["t_bubble"], "feed_tray_T": cond["t_flash"],
             "dT_steam": HPS_TSAT - t_bot}
 
 
@@ -351,7 +400,7 @@ def main() -> None:
     q["Q17"] = (h_gas(S["S34"], T["S34"], True) + h_liq(S["S35"], T["S35"], True)
                 - h_liq(S["S6"], T["S6"], True))
     q["Q18"] = h_gas(S["S34"], T["S34"], True) - h_liq(S["S36"], T["S36"], True)
-    cols = {name: column(name, S, T) for name in COLS}
+    cols = {name: column(name, S, T, P) for name in COLS}
     q["Q3"], q["Q4"] = cols["C201"]["qr"], cols["C201"]["qc"]
     q["Q5"], q["Q6"] = cols["C202"]["qr"], cols["C202"]["qc"]
     q["Q10"], q["Q11"] = cols["C401"]["qr"], cols["C401"]["qc"]
@@ -413,7 +462,27 @@ def main() -> None:
                  - h_gas(S["S25"], T_STACK, True))
     stack = fired - available
     q["Q16"] = available - absorbed   # casing loss, the residual of the heater's balance
-    elements = {"C": {}, "H": {}, "O": {}}
+    # the energy balance of the whole plant: every feed, product and utility at the gate. A step
+    # whose duty starts from another enthalpy than its feed stream brings shows up here (D-009).
+    cw_total = st["Q2"]["duty"]["value"] + sum(
+        q[k] for k in ("Q18", "Q4", "Q6", "Q9", "Q11", "Q13", "Q14", "Q15"))
+    steam_total = sum(q[k] for k in ("Q1", "Q17", "Q3", "Q5", "Q10", "Q12", "Q19"))
+    e_in = (h_liq(S["S1"], T["S1"], True) + h_gas(S["S24"], T["S24"], True) + steam_total
+            + q["P1"] + q["P2"] + q["P3"] + q["P4"])
+    e_out = (h_liq(S["S7"], T["S7"], True) + h_gas(S["S23"], T["S23"], True)
+             + h_gas(S["S25"], T["S25"], True) + h_liq(S["S33"], T["S33"], True)
+             + h_liq(S["S30"], T["S30"], True) - q["Q15"] + cw_total + q["Q16"])
+    # two known differences of enthalpy basis, not hidden and not corrected here (O-14): core's
+    # conversion duty Q2 takes R-101's liquid as an ideal gas, and Q9 condenses the small share of
+    # condensables that leaves V-301 with the gas
+    e_known = {
+        "R101": st["Q2"]["duty"]["value"] - (h_liq(S["S5"], T["S5"], True)
+                                             - h_liq(S["S6"], T["S6"], True)),
+        "E302": h_gas(S["S18"], T["S18"], True) + h_liq(S["S19"], T["S19"], True) - h17,
+    }
+    e_open = e_out - e_in - sum(e_known.values())
+    if abs(e_open) > 1.0:
+        raise SystemExit(f"the plant's energy balance is open by {e_open:.2f} kW (D-009)")
     import re as _re
 
     def atoms(formula):
@@ -455,12 +524,12 @@ def main() -> None:
             "hydrogen_stoichiometric_kg_per_kg": round(4 * COMPS["H2"]["molar_mass"]
                                                        / COMPS["OPP"]["molar_mass"], 5),
             "carrier_H2_per_dimer_mol": round(S["S14"].get("H2", 0.0) / S["S13"]["DIM"], 3),
-            "HP_steam_kWh_per_kg": round((q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"]
-                                          + q["Q12"] + q["Q19"]) / prod, 4),
+            "HP_steam_kWh_per_kg": round(steam_total / prod, 4),
             "power_kWh_per_kg": round((q["P1"] + q["P2"] + q["P3"] + q["P4"]) / prod, 6),
-            "cooling_water_kWh_per_kg": round((st["Q2"]["duty"]["value"] + q["Q18"] + q["Q4"]
-                                               + q["Q6"] + q["Q9"] + q["Q11"] + q["Q13"]
-                                               + q["Q14"] + q["Q15"]) / prod, 4),
+            "cooling_water_kWh_per_kg": round(cw_total / prod, 4),
+            "plant_energy_out_less_in_kW": round(e_out - e_in, 2),
+            "plant_energy_known_basis_kW": {k: round(v, 2) for k, v in e_known.items()},
+            "plant_energy_unexplained_kW": round(e_open, 2),
             "fired_LHV_kW": round(fired, 2),
             "heater_absorbed_kW": round(absorbed, 2),
             "heater_stack_loss_kW": round(stack, 2),

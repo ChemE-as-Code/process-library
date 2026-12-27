@@ -111,3 +111,26 @@ Two findings of the pull-request review:
   Raoult flash, the same flash on the former conditions (0 and 76.6 %), the pressure profile from
   C-202 to the reactor, and the split of the heater's duty.
 
+## 2026-12-27 Column feeds at their own enthalpy (fourth review of #1502)
+
+The four columns' reboiler duties took every feed at its bubble point at the mean column pressure,
+although no heater or cooler stands on any of them. They now start from the enthalpy of the feed
+stream as delivered (S8 432 K, S10 484 K, S19 353 K, S27 476 K), and Underwood's q follows from the
+same state (D-009).
+
+| duty, kW | before | now |
+|---|---|---|
+| C-201 reboiler Q3 / condenser Q4 | 97.4 / 65.3 | 74.0 / 67.1 |
+| C-202 reboiler Q5 / condenser Q6 | 92.5 / 94.9 | 59.2 / 95.7 |
+| C-401 reboiler Q10 / condenser Q11 | 24.3 / 12.0 | 59.3 / 12.0 |
+| C-402 reboiler Q12 / condenser Q13 | 234.8 / 237.6 | 226.1 / 238.0 |
+
+- Utilities per kg of product: HP steam 1.038 -> 0.989 kWh, cooling water 1.358 -> 1.363 kWh; no
+  stream changes. `lca/` rewritten by `cheme assess lca --write`; BFD and PFD rebuilt.
+- `scripts/balance.py`: the feed's adiabatic flash and q, an error if a column feed is not liquid at
+  its line pressure, and an energy balance of the whole plant that stops the script when more than
+  1 kW is unexplained. It found two differences outside the columns, recorded and not corrected
+  (new open item O-14: 17 kW on R-101's core duty, 1 kW on E-302); O-15 is C-401's cold feed.
+- `tests/test_ortho_phenylphenol_1.py`: each column's energy balance closed on its own stream
+  enthalpies, calculated without the script or thermo, and the former duties refused by it.
+

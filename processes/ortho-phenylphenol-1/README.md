@@ -39,7 +39,7 @@ Headline numbers and their caveats:
 - **0.029 kg of net hydrogen per kg of product** exported (0.031 kg/kg of gas, 94.6 wt% H2),
   against the stoichiometric 0.0474
   kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
-- Per kg of product: 1.038 kWh HP steam (4000 kPa(a)), 1.358 kWh to cooling water, 0.0034 kWh
+- Per kg of product: 0.989 kWh HP steam (4000 kPa(a)), 1.363 kWh to cooling water, 0.0034 kWh
   electricity, 0.226 kg of residue to off-site incineration and 0.141 kg of reaction water to
   treatment. Raising the dehydration vapour takes 67 kW of that steam and condensing it 99 kW of
   the cooling water, and both move with the ASSUMED take-off vapour (D-004, open item O-9).
@@ -56,7 +56,8 @@ Headline numbers and their caveats:
 - Mass, carbon, hydrogen and oxygen each close to better than 0.001 % on the design case.
 - The two reactor duties are core's conversion-step duties from formation enthalpies; everything
   else comes from `scripts/balance.py`, which also gives each vacuum column a Fenske minimum-stage
-  and an Underwood minimum-reflux check and runs it at 1.3 times the minimum. There is **no**
+  and an Underwood minimum-reflux check, runs it at 1.3 times the minimum and takes its feed at
+  the enthalpy the feed stream really brings (no feed heater is assumed). There is **no**
   rigorous column model and no DWSIM run (DESIGN.md D-009, L-1).
 - The LCI allocates between the product and the gas by lower heating value, about 91 % / 9 %
   (D-011).
