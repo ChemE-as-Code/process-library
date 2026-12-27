@@ -56,7 +56,7 @@ clearance is implied. Patents were read as Google Patents text, not checked on a
 
 | Id | Source and year | Locator | Access and read status | Used for | Reuse limits |
 |---|---|---|---|---|---|
-| S1 | [US 4 134 915](https://patents.google.com/patent/US4134915A/en), Hohenschutz et al. (BASF), 1979 | Description, example, claims 1-5 | Open. Read | Loop reactor: conditions, size, flows, heat load, yield | Facts only |
+| S1 | [US 4 134 915](https://patents.google.com/patent/US4134915A/en), Hohenschutz et al. (BASF), 1979 | Description, example, claims 1-5 | Open. Read | Loop reactor: conditions, size, flows, yield; heat load only through an ASSUMED correction (below) | Facts only |
 | S2 | [US 4 659 866](https://patents.google.com/patent/US4659866A/en), Bott et al. (BASF), 1987 | Description, example, claims 1-2 | Open. Read | Reaction column; bottom temperature limits; nitrogen in the methanol; back-reaction | Facts only |
 | S3 | [JP H11-124359 A](https://patents.google.com/patent/JPH11124359A/en), Mitsubishi Rayon, 1999 | Paragraphs 0001-0023: examples 1-3, comparative examples 1-3 | Open. Machine translation read | Ammonia excess, diformamide, three-column work-up | Facts only |
 | S4 | [JP 2002-003458 A](https://patents.google.com/patent/JP2002003458A/en), Mitsubishi Gas Chemical, 2002 | Paragraphs 0001-0016: example 1, comparative example 1 | Open. Machine translation read; its table 1 is an image and was not read | Methanol column, treatment of the heavy recycle, fouling | Facts only |
@@ -77,8 +77,9 @@ The ECHA support document on formamide could not be opened: the site refused the
 
 ### Inconsistencies found in the sources
 
-- **S1, heat load.** The text prints about 5·10⁶ J/h for 4.5 t/h. That would warm its 110 m³/h of cooling water by 0.01 K*; 5·10⁹ J/h
-  gives 11 K*. We read 5·10⁹ J/h.
+- **S1, heat load.** The patent states about 5·10⁶ J/h for 4.5 t/h. That would warm its 110 m³/h of cooling water by only 0.01 K*, while 5·10⁹ J/h
+  would warm it by 11 K*. A correction to **5·10⁹ J/h is ASSUMED**: it is our inference from the water flow, not a value in the patent, and no
+  scan or other family member was checked for it.
 - **S1, ammonia.** 1.7 t/h matches the product, but the 2150 m³/h (S.T.P.) beside it is only 1.63 t/h* and would mean 103 %* yield. We use the mass.
 - **S2, feed.** The example names 1100 g of formamide as the feed. Its mole ratio of 1:1 with 312 g of ammonia only fits methyl formate, so we read that.
 - **S3, product.** Product plus purged column bottoms come to about 104 %* of the theoretical formamide. Its distillation flows are not used for a balance.
@@ -208,9 +209,13 @@ Formation enthalpies at 25 °C in kJ/mol, S9: liquid methyl formate -386.1, meth
 | R2, gaseous ammonia | -254.0 - 239.2 + 386.1 + 45.9 = **-61.2 kJ/mol** | 1.72 MW, at 99 % yield |
 | R3 | -97.6 kJ/mol | Sum |
 
-- **Uncertain by about a fifth or more.** With S8's -251 kJ/mol for formamide R2 gives -58.2 kJ/mol. S1's stated heat load is 1.39 MW or 50 kJ/mol*, and its
-  example loop removes about 1.1 MW* (82 m³/h, 20 K, density 980 kg/m³ ASSUMED). Cold feeds and evaporation explain part of the gap. The cooler should be sized
-  on 61.2 until a measured value is found.
+- **Calculated enthalpy.** R2 is -61.2 kJ/mol from S9 alone. With S8's -251 kJ/mol for formamide instead, it is -58.2 kJ/mol*. Neither value uses S1.
+- **Estimates from S1, kept separate.** They are cooling duties, not reaction enthalpies:
+  - With the **ASSUMED** correction of S1's printed 5·10⁶ to 5·10⁹ J/h (section 2), the duty would be about 1.39 MW*, or 50 kJ/mol* of formamide. The patent
+    states neither figure.
+  - The example's loop flow and temperatures give about 1.1 MW* (82 m³/h, 20 K, density 980 kg/m³ ASSUMED), without that correction.
+- Both estimates are below the calculated 1.72 MW. Cold feeds and evaporation may explain part of the gap; the rest is **open**. The cooler should be sized
+  on the calculated 61.2 kJ/mol until a measured value is found.
 - **Cooling cannot fail safely by itself.** The heat would warm the product mixture by about 320 K* if nothing evaporated (heat capacity 2.45 kJ/(kg K)*
   from 107.6 (S8) and 81.1 J/(mol K) (S15)). The loop flow is what limits the rise to about 20 K.
 - **Cooling water is enough** for the reactor (`utility-cooling-tower`, 25 °C supply).
@@ -304,7 +309,8 @@ Open points for the reviewer:
 5. Grade: 99.5 or 99.7 wt%, and whether the product column is needed.
 6. Source and purity of the carbon monoxide.
 7. Nitrogen and water limits of the methanol returned to the methoxide catalyst.
-8. Heat of reaction R2: 50 to 61 kJ/mol.
+8. Heat of reaction R2: calculated as -61.2 kJ/mol (S9), or -58.2 with S8's formamide value; no measured value was found. Separately, whether the ASSUMED
+   correction of S1's printed heat load holds; the 1.39 MW and 50 kJ/mol derived from it are cooling-duty estimates, not a bound on the enthalpy.
 9. Purge rates, methanol make-up, and the real overall yield between 93 and 99 %.
 10. Vapour-liquid equilibrium and kinetic data; a literature search beyond the one made here.
 11. Emission limits for the wash and oxidiser, and the legal classification of formamide.
