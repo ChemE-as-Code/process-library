@@ -1,25 +1,40 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:473460f64d8abb23db987c04d8565de873c750300cf0423fce22e0a9149e8d3d
-# cheme-derived-from: process/flowsheet.yaml sha256:195bfcd4d1b53cf22b17b84f60a9ea1c57e8073dd606960c20d102717f61e56c
+# cheme-derived-from: process/simulation.yaml sha256:8c9217a0344dae01ad9f57eee9309ba3e05a492e91199ab2d04894bff8f53f83
+# cheme-derived-from: process/flowsheet.yaml sha256:b3150ca63b985872f4cb0618156138d7319536381c951bcae58c0f0643808c2d
 # cheme-derived-from: process/materials.yaml sha256:08b450efec5fd905e4a05d6472f722acbb778e91874315c4a9ff6209201762bd
 #
 # The header of process/simulation.yaml:
-# Simulation settings. Schema: `cheme schema process-simulation`.
-# Not run: no property package of the DWSIM route is qualified for phosgene or the caustic
-# scrubber liquor (DESIGN.md D-006).
-# This file only records the energy mode of the thermal oxidiser (D-009): adiabatic, its air
-# flow set so that the outlet reaches 1123 K (scripts/balance.py); cheme process reactors gives
-# its duty as 0.0004 kW, which confirms the adiabatic balance on core's ideal-gas data.
+# The Aspen Plus model of phosgene-1: the plant's primary simulation (`cheme process simulate`;
+# schema `cheme schema process-simulation`), under core ADR 0122. DESIGN.md D-014 gives the
+# reason, D-015 the comparison with scripts/balance.py. Rerunning it needs an AspenTech licence.
+# Reason: no benchmarked DWSIM package for phosgene (core#623); there is no DWSIM model, so no
+# cross-check. The model is reviewed, not benchmarked (library#2120).
+# The model process/aspen/phosgene-1.bkp is the hand-written input process/aspen/phosgene-1.inp
+# (`aspen phosgene-1.inp /mmbackup`, user name removed from the .bkp header): PENG-ROB for the
+# reactor R101, the condensers E102 and E103, the separator V101, the air fan K301 and the
+# thermal oxidiser X301. The caustic mixer M201 and scrubber T201 are excluded: the scrubber
+# liquor is an electrolyte and the Aspen model's component list must equal materials.yaml, which
+# holds no ions (core#615). The scrubbed vent S23 enters as a feed. T201's heat of reaction is
+# studied in the ELECNRTL input process/aspen/phosgene-1-scrubber-study.inp (D-014, D-016).
+# The streams of the excluded part keep scripts/balance.py's values (D-006).
+# Every temperature, pressure and duty and the S7/S8 values of the flowsheet are ASSUMED (from
+# scripts/balance.py), which `simulate` never overwrites: the mapped outputs publish only the
+# flows of S3 to S6, S31 and S32 (`propagate` calculated them before; those cells were cleared
+# for Aspen, D-014, and `propagate --check` shows the two agree), and `compare` lists each
+# deviation of an assumed value or of `propagate`'s composition as cheme.aspen-deviation.
+# D-015 classifies every one.
+# X301 is adiabatic (D-009): `DUTY=0.` in the Aspen model. The aspen-plus route takes no `specs:`,
+# so the earlier record `specs: {X301: {mode: adiabatic}}` is gone (D-014).
 schema: pac/simulation-basis/0.2
 profiles: [pac-process/0.3]
 provenance: assumed
+simulator: aspen-plus
 
 cases:
   - id: design
     description: 'Design case: the 12 500 kg/h Cl2 of chlor-alkali-1 converted with 5 % CO excess to 17.3 t/h liquid phosgene (D-002, D-004)'
     default: true
 
-specs:
-  X301: {}
+exclude: [M201, T201]
