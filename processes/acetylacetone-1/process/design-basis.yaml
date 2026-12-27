@@ -1,0 +1,36 @@
+# What the plant must do. Schema: `cheme schema design_basis`. Every value is ASSUMED unless a
+# source is named in DESIGN.md; the capacity normalises the inventory, it is no plant claim.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: acetylacetone product leaving to storage (99.86 wt% calculated)
+  product: {value: 625, unit: kg/h, provenance: assumed}   # 5 kt/a, D-002
+  product_t_per_a: 5000
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}
+  turndown_percent: null   # not set at this stage
+feeds:
+  - {name: Glacial acetic acid, terminal: AA, source_of_values: "set by the design specification rate; acetic-acid-1 (D-003)"}
+  - {name: Acetone, terminal: ACEF, source_of_values: "set by the design specification acetone, 1.17 mol acetone per mol ketene at the absorber (US 3,142,700 A, Example 1); acetone-1 (D-003, D-006)"}
+  - {name: Triethyl phosphate, terminal: TEPF, source_of_values: "0.2 wt% of the cracker feed (D-004)"}
+  - {name: Ammonia, terminal: NH3F, source_of_values: "2 mol per mol of phosphorus (D-004)"}
+  - {name: Sulfuric acid, terminal: H2SO4F, source_of_values: "1.4 wt% of the acetone fed to the absorber (US 2,481,669 A, D-006)"}
+  - {name: Natural gas, terminal: NG, source_of_values: "heat balance of the cracking furnace (D-010)"}
+  - {name: Combustion air, terminal: AIR, source_of_values: "15 % excess oxygen (D-010)"}
+products:
+  - {name: Acetylacetone, terminal: ACACP, purity: "at least 99.5 wt% (ASSUMED target); the balance gives 99.86 wt% with 0.12 wt% acetic anhydride and 0.02 wt% acetic acid (D-009)", storage: "T-401: glass- or PTFE/PFA-lined, dry nitrogen blanket, no bare metal in contact with the product (D-010)"}
+  - {name: Organic residue, terminal: RES, use: "incineration outside the boundary (D-010)"}
+  - {name: Wastewater, terminal: WW, use: "reaction water of the acid cracking, to treatment (D-005)"}
+  - {name: Flue gas, terminal: STACK, use: "to atmosphere (D-010)"}
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "acid vaporiser, acid recovery, crude still and the reboilers of C-201, C-202, C-302, C-303"}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, use: "reboiler of C-301 (bottoms 415 K)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "condensers and coolers"}
+  - {name: Brine, supply_temperature: {value: 263.15, unit: K, provenance: assumed}, use: "last cracked-gas condenser and the two vent condensers"}
+  - {name: Electric power, use: "rearrangement tubes, ketene gas pump, pumps and column vacuum"}
+site:
+  location: ASSUMED generic site, not chosen
+  atmospheric_pressure: {value: 101.325, unit: "kPa{a}"}
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "The yields are patent examples from different plants and laboratories put in series; none is a plant record (D-004, D-006, D-008)."
+  - "The component splits of the columns are ASSUMED and checked only by constant-volatility limits; no measured vapour-liquid data of acetylacetone with acetic acid or acetic anhydride was found (D-009, O-1)."

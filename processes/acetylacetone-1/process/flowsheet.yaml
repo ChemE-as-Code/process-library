@@ -1,0 +1,1176 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build`). Schema cheme/process/v1.
+#
+# Acetylacetone from acetic acid and acetone over isopropenyl acetate (D-001). Where values come from:
+# - the balance is solved by `cheme process propagate --fill`: conversions (process/reactions.yaml),
+#   component splits (`recovery:`, ASSUMED), four tears (recovered acid S3, recycled acetone S15,
+#   quench S27, unconverted ester S30) and two design specifications (product rate, acetone ratio);
+# - the small feeds, the furnace's gas and air, every duty and power come from scripts/balance.py,
+#   which solves the same balance on its own (tests/test_acetylacetone_1.py compares the two);
+# - temperatures and pressures: a source where one is named, else ASSUMED.
+schema: cheme/process/v1
+kind: flowsheet
+title: Acetylacetone from acetic acid and acetone over isopropenyl acetate (5 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - id: design
+    description: "Design case: 625 kg/h of acetylacetone, 5 kt/a in 8000 h (D-002)"
+    default: true
+tolerance: {abs: 0.5, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 139.518, unit: kg/h, basis: mass_fraction, composition: {ACOH: 0.998, H2O: 0.002}}
+  - stream: S15
+    initial: {flow: 307.247, unit: kg/h, basis: mass_fraction, composition: {ACE: 0.966295, IPAC: 0.0337049}}
+  - stream: S27
+    initial: {flow: 3064.23, unit: kg/h, basis: mass_fraction, composition: {IPAC: 0.000312601, AC2O: 0.0360855, ACAC: 0.907059, ACOH: 0.00800307, IPH: 0.0485393}}
+  - stream: S30
+    initial: {flow: 272.01, unit: kg/h, basis: mass_fraction, composition: {ACE: 0.0859071, IPAC: 0.8637, ACAC: 0.0380095, ACOH: 0.0123835}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 739.795}
+    target: {stream: S36, component: ACAC, quantity: annual, value: 4992.93, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 625 kg/h of product (5 kt/a in 8000 h) at the 99.86 wt% the balance gives, ASSUMED capacity"
+  - id: acetone
+    vary: {stream: S14, initial: 471.81}
+    target: {stream: S17, component: ACE, quantity: ratio, basis: mole, per: {stream: S17, component: KET}, value: 1.17}
+    provenance: given
+    source: "US 3,142,700 A (SRC-2), Example 1: 3090 ml/h of acetone to 1500 g/h of ketene, 1.17 mol/mol (acetone at 0.784 g/ml); within the 15 to 30 % excess the patent prefers (D-006)"
+
+feeds:
+  - {id: AA, title: "Glacial acetic acid (acetic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACEF, title: "Acetone (acetone-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: TEPF, title: "Triethyl phosphate (cracking catalyst)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: "Ammonia (neutralises the catalyst)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2SO4F, title: "Sulfuric acid (enolisation catalyst)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas to the furnace", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p1, direction: out, kind: energy}, {id: p2, direction: out, kind: energy}, {id: p3, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-010"}
+    ports: [{id: q1, direction: out, kind: energy}, {id: q4, direction: out, kind: energy}, {id: q9, direction: out, kind: energy}, {id: q10, direction: out, kind: energy}, {id: q12, direction: out, kind: energy}, {id: q18, direction: out, kind: energy}, {id: q20, direction: out, kind: energy}]
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-010"}
+    ports: [{id: q17, direction: out, kind: energy}]
+products:
+  - {id: ACACP, title: "Acetylacetone to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Organic residue to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Wastewater of the acid recovery", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Furnace flue gas", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+    ports: [{id: q2, direction: in, kind: energy}, {id: q5, direction: in, kind: energy}, {id: q6, direction: in, kind: energy}, {id: q7, direction: in, kind: energy}, {id: q11, direction: in, kind: energy}, {id: q13, direction: in, kind: energy}, {id: q14, direction: in, kind: energy}, {id: q15, direction: in, kind: energy}, {id: q19, direction: in, kind: energy}, {id: q21, direction: in, kind: energy}]
+  - id: BRINE
+    title: Brine -10 C return
+    category: utility
+    utility:
+      kind: refrigerant
+      level: brine -10 C
+      supply_temperature: {value: 263.15, provenance: given, source: "US 4,455,439 (SRC-1), Example: brine at -10 C on the last condensers"}
+      return_temperature: {value: 266.15, provenance: assumed, source: "design basis, D-010"}
+    ports: [{id: q3, direction: in, kind: energy}, {id: q8, direction: in, kind: energy}, {id: q16, direction: in, kind: energy}]
+blocks:
+  - id: KGEN
+    title: "Acetic acid cracking to ketene, dilute acid recovery"
+    class: ReactingChemicals
+    ports:
+      - {id: s1, direction: in}
+      - {id: s2, direction: in}
+      - {id: s7, direction: in}
+      - {id: s10, direction: out}
+      - {id: s12, direction: out}
+      - {id: s19, direction: in}
+      - {id: s29, direction: in}
+      - {id: s40, direction: in}
+      - {id: s41, direction: in}
+      - {id: s43, direction: out}
+      - {id: q1, direction: in, kind: energy}
+      - {id: q4, direction: in, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+      - {id: q3, direction: out, kind: energy}
+      - {id: q5, direction: out, kind: energy}
+  - id: ENOL
+    title: "Ketene addition to acetone and crude still"
+    class: ReactingChemicals
+    ports:
+      - {id: s10, direction: in}
+      - {id: s14, direction: in}
+      - {id: s15, direction: in}
+      - {id: s16, direction: in}
+      - {id: s19, direction: out}
+      - {id: s21, direction: out}
+      - {id: s22, direction: out}
+      - {id: q9, direction: in, kind: energy}
+      - {id: p1, direction: in, kind: energy}
+      - {id: q6, direction: out, kind: energy}
+      - {id: q7, direction: out, kind: energy}
+      - {id: q8, direction: out, kind: energy}
+  - id: PURE
+    title: "Acetone recovery and isopropenyl acetate distillation"
+    class: Distilling
+    ports:
+      - {id: s15, direction: out}
+      - {id: s21, direction: in}
+      - {id: s24, direction: out}
+      - {id: s25, direction: out}
+      - {id: s30, direction: in}
+      - {id: q10, direction: in, kind: energy}
+      - {id: q12, direction: in, kind: energy}
+      - {id: q11, direction: out, kind: energy}
+      - {id: q13, direction: out, kind: energy}
+  - id: REAR
+    title: "Rearrangement, quench and light-ends column"
+    class: ReactingChemicals
+    ports:
+      - {id: s24, direction: in}
+      - {id: s29, direction: out}
+      - {id: s30, direction: out}
+      - {id: s33, direction: out}
+      - {id: q17, direction: in, kind: energy}
+      - {id: p2, direction: in, kind: energy}
+      - {id: q14, direction: out, kind: energy}
+      - {id: q15, direction: out, kind: energy}
+      - {id: q16, direction: out, kind: energy}
+  - id: DIST
+    title: "Vacuum distillation of acetylacetone"
+    class: Distilling
+    ports:
+      - {id: s22, direction: in}
+      - {id: s25, direction: in}
+      - {id: s33, direction: in}
+      - {id: s36, direction: out}
+      - {id: s38, direction: out}
+      - {id: q18, direction: in, kind: energy}
+      - {id: q20, direction: in, kind: energy}
+      - {id: p3, direction: in, kind: energy}
+      - {id: q19, direction: out, kind: energy}
+      - {id: q21, direction: out, kind: energy}
+steps:
+  - id: M101
+    block: KGEN
+    title: "Acid feed drum (fresh and recovered acid, catalyst)"
+    class: Mixing
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: fresh, direction: in, delegates: s1}
+      - {id: cat, direction: in, delegates: s2}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: E101
+    block: KGEN
+    title: "Acetic acid vaporiser"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q1, direction: in, kind: energy, delegates: q1}
+  - id: R101
+    block: KGEN
+    title: "Cracking coil"
+    class: ReactingChemicals
+    reactions: [CRACK, DECARB, KETDEC]
+    reactor: conversion
+    selectivity: {key: ACOH, conversion: 0.84, products: {KET: 0.92, CH4: 0.04}, provenance: assumed, source: "D-004: conversion 84 % and ketene 92 % from US 4,455,439 (SRC-1), Example; the methane share ASSUMED"}
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: M102
+    block: KGEN
+    title: "Ammonia injection"
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3, direction: in, delegates: s7}
+      - {id: out, direction: out}
+  - id: E102
+    block: KGEN
+    title: "Cracked-gas condensers (cooling water, then brine)"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q2, direction: out, kind: energy, delegates: q2}
+      - {id: q3, direction: out, kind: energy, delegates: q3}
+  - id: V102
+    block: KGEN
+    title: "Condensate separator"
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {KET: 1.0, CH4: 1.0, CO2: 1.0, CO: 1.0, C2H4: 1.0}
+      provenance: assumed
+      source: "D-004: ketene gas taken dry, no ketene dissolved, ASSUMED"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: s10}
+      - {id: liq, direction: out}
+  - id: C101
+    block: KGEN
+    title: "Dilute acid recovery (extraction and azeotropic dehydration, lumped)"
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        acid: {ACOH: 0.99, H2O: 0.001310472}
+      provenance: assumed
+      source: "D-005: 99 % of the acid recovered at 99.8 wt%, ASSUMED as in acetic-anhydride-1 (its D-009)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: acid, direction: out}
+      - {id: feed, direction: in}
+      - {id: ww, direction: out, delegates: s12}
+      - {id: q4, direction: in, kind: energy, delegates: q4}
+      - {id: q5, direction: out, kind: energy, delegates: q5}
+  - id: M103
+    block: KGEN
+    title: "Burners (vent gases, natural gas, air)"
+    class: Mixing
+    ports:
+      - {id: v1, direction: in, delegates: s19}
+      - {id: v2, direction: in, delegates: s29}
+      - {id: ng, direction: in, delegates: s40}
+      - {id: air, direction: in, delegates: s41}
+      - {id: out, direction: out}
+  - id: H101
+    block: KGEN
+    title: "Cracking furnace firebox"
+    class: ReactingChemicals
+    reactions: [COMB_CH4, COMB_CO, COMB_C2H4, COMB_KET, COMB_ACE, COMB_IPAC]
+    reactor: conversion
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: s43}
+      - {id: heat, direction: out, kind: energy}
+  - id: K101
+    block: ENOL
+    title: "Ketene gas liquid-ring pump"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: s10}
+      - {id: out, direction: out}
+      - {id: p1, direction: in, kind: energy, delegates: p1}
+      - {id: q6, direction: out, kind: energy, delegates: q6}
+  - id: M201
+    block: ENOL
+    title: "Absorber inlets (ketene gas, acetone, catalyst)"
+    class: Mixing
+    ports:
+      - {id: ket, direction: in}
+      - {id: ace, direction: in, delegates: s14}
+      - {id: rec, direction: in, delegates: s15}
+      - {id: cat, direction: in, delegates: s16}
+      - {id: out, direction: out}
+  - id: R201
+    block: ENOL
+    title: "Ketene absorber-reactor"
+    class: ReactingChemicals
+    reactions: [ENOL, OLIGO, COND]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q7, direction: out, kind: energy, delegates: q7}
+  - id: V201
+    block: ENOL
+    title: "Vent condenser and separator"
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {KET: 1.0, CH4: 1.0, CO2: 1.0, CO: 1.0, C2H4: 1.0, ACE: 0.01, IPAC: 0.002}
+      provenance: assumed
+      source: "D-006: all gas and unconverted ketene to the vent; acetone and ester at about their vapour pressures at 268 K, ASSUMED"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: s19}
+      - {id: liq, direction: out}
+      - {id: q8, direction: out, kind: energy, delegates: q8}
+  - id: V202
+    block: ENOL
+    title: "Crude still (catalyst and heavy ends left behind)"
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {ACE: 0.998, IPAC: 0.985, AC2O: 0.3, IPH: 0.05, ACOH: 0.9}
+      provenance: assumed
+      source: "D-007: ASSUMED; 85 to 95 C after CN 103333063 A (SRC-7)"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: vap, direction: out, delegates: s21}
+      - {id: res, direction: out, delegates: s22}
+      - {id: q9, direction: in, kind: energy, delegates: q9}
+  - id: C201
+    block: PURE
+    title: "Acetone column"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACE: 0.995, IPAC: 0.01}
+      provenance: assumed
+      source: "D-007: ASSUMED; top 54 C, bottom 98 C after CN 103333063 A (SRC-7)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: top, direction: out, delegates: s15}
+      - {id: f1, direction: in, delegates: s21}
+      - {id: bot, direction: out}
+      - {id: f2, direction: in, delegates: s30}
+      - {id: q10, direction: in, kind: energy, delegates: q10}
+      - {id: q11, direction: out, kind: energy, delegates: q11}
+  - id: C202
+    block: PURE
+    title: "Isopropenyl acetate column (ester vapour overhead)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACE: 1.0, IPAC: 0.99, ACOH: 0.5, AC2O: 0.02, ACAC: 0.3}
+      provenance: assumed
+      source: "D-007: ASSUMED; overhead vapour above 98 wt% ester, top 98 C, bottom 120 C after CN 103333063 A (SRC-7)"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: s24}
+      - {id: bot, direction: out, delegates: s25}
+      - {id: q12, direction: in, kind: energy, delegates: q12}
+      - {id: q13, direction: out, kind: energy, delegates: q13}
+  - id: R301
+    block: REAR
+    title: "Rearrangement tube reactor"
+    class: ReactingChemicals
+    reactions: [REARR, RETRO, HEAVY, GASES]
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in, delegates: s24}
+      - {id: out, direction: out}
+      - {id: p2, direction: in, kind: energy, delegates: p2}
+  - id: M301
+    block: REAR
+    title: "Quench (transfer line)"
+    class: Mixing
+    links: [{target: equipment, ref: Z-301}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: quench, direction: in}
+      - {id: out, direction: out}
+  - id: C301
+    block: REAR
+    title: "Light-ends column with vent condenser"
+    class: Distilling
+    recovery:
+      outlets:
+        gas: {KET: 1.0, CH4: 1.0, CO2: 1.0, ACE: 0.03, IPAC: 0.003}
+        dist: {ACE: 0.97, IPAC: 0.992, ACOH: 0.1, ACAC: 0.003}
+      provenance: assumed
+      source: "D-008: ASSUMED; the two vents and the distillate from US 6,310,258 B1 (SRC-5), the reflux from the pinch in scripts/balance.py"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: gas, direction: out, delegates: s29}
+      - {id: dist, direction: out, delegates: s30}
+      - {id: bot, direction: out}
+      - {id: q17, direction: in, kind: energy, delegates: q17}
+      - {id: q15, direction: out, kind: energy, delegates: q15}
+      - {id: q16, direction: out, kind: energy, delegates: q16}
+  - id: SP301
+    block: REAR
+    title: "Quench draw"
+    class: SplittingMaterial
+    split: {quench: 0.80892}   # D-008: 3 kg of quench per kg of reactor effluent, scripts/balance.py
+    ports:
+      - {id: in, direction: in}
+      - {id: quench, direction: out}
+      - {id: crude, direction: out, delegates: s33}
+  - id: E301
+    block: REAR
+    title: "Quench cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: out, direction: out}
+      - {id: in, direction: in}
+      - {id: q14, direction: out, kind: energy, delegates: q14}
+  - id: C302
+    block: DIST
+    title: "Acetic acid column (vacuum)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACOH: 0.98, IPAC: 1.0, ACAC: 0.02, AC2O: 0.02}
+      provenance: assumed
+      source: "D-009: ASSUMED; Fenske and minimum reflux in scripts/balance.py"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: feed, direction: in, delegates: s33}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: q18, direction: in, kind: energy, delegates: q18}
+      - {id: q19, direction: out, kind: energy, delegates: q19}
+  - id: C303
+    block: DIST
+    title: "Product column (vacuum)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACAC: 0.97, ACOH: 1.0, AC2O: 0.03}
+      provenance: assumed
+      source: "D-009: ASSUMED; Fenske and minimum reflux in scripts/balance.py"
+    links: [{target: equipment, ref: C-303}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: s36}
+      - {id: bot, direction: out}
+      - {id: q20, direction: in, kind: energy, delegates: q20}
+      - {id: p3, direction: in, kind: energy, delegates: p3}
+      - {id: q21, direction: out, kind: energy, delegates: q21}
+  - id: M401
+    block: DIST
+    title: "Residue drum"
+    class: Mixing
+    links: [{target: equipment, ref: V-401}]
+    ports:
+      - {id: a, direction: in, delegates: s22}
+      - {id: b, direction: in, delegates: s25}
+      - {id: c, direction: in}
+      - {id: d, direction: in}
+      - {id: out, direction: out, delegates: s38}
+streams:
+  - id: S1
+    title: "Glacial acetic acid"
+    from: AA.out
+    to: M101.fresh
+    template: crack
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        composition: {basis: mass_fraction, values: {ACOH: 1.0}, provenance: assumed, source: "D-003: glacial acid taken as pure"}
+        flow: {value: 739.796, provenance: calculated, source: 'cheme process propagate: spec rate (S36 ACAC t/a 4992.93)', fingerprint: 9ae23ef64208bb67}
+  - id: S2
+    title: "Triethyl phosphate"
+    from: TEPF.out
+    to: M101.cat
+    template: crack
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1.7621514, provenance: assumed, source: "scripts/balance.py: 0.2 wt% of the cracker feed (D-004)"}
+        composition: {basis: mass_fraction, values: {TEP: 1.0}, provenance: assumed, source: "D-004"}
+  - id: S3
+    title: "Recovered acetic acid"
+    from: C101.acid
+    to: M101.rec
+    template: crack
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005: cooled to storage temperature"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 139.518, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+        composition: {basis: mole_fraction, values: {ACOH: 0.993364, KET: 0.0, H2O: 0.00663592, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+  - id: S4
+    title: "Cracker feed"
+    from: M101.out
+    to: E101.in
+    template: crack
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 881.076, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: a094bed6b7cf35d9}
+        composition: {basis: mole_fraction, values: {ACOH: 0.998284, KET: 0.0, H2O: 0.00105633, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, TEP: 0.000659744, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: ff88fddbe8faa03d}
+  - id: S5
+    title: "Acetic acid vapour"
+    from: E101.out
+    to: R101.in
+    template: crack
+    state:
+      design:
+        temperature: {value: 367, provenance: assumed, source: "D-004: acetic acid saturation near 45 kPa(a) (thermo)"}
+        pressure: {value: 45, provenance: assumed, source: "D-004: coil inlet, 9 kPa above its outlet"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 881.076, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: e3692e0617d93498}
+        composition: {basis: mole_fraction, values: {ACOH: 0.998284, KET: 0.0, H2O: 0.00105633, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, TEP: 0.000659744, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: e3692e0617d93498}
+  - id: S6
+    title: "Cracked gas"
+    from: R101.out
+    to: M102.gas
+    template: crack
+    state:
+      design:
+        temperature: {value: 973.15, provenance: given, source: "US 4,455,439 (SRC-1), Example: 700 C"}
+        pressure: {value: 36, provenance: given, source: "US 4,455,439 (SRC-1), Example: 358 mbar at the furnace outlet"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 881.076, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 6281cf1d9058fd70}
+        composition: {basis: mole_fraction, values: {ACOH: 0.0860901, KET: 0.415815, H2O: 0.434463, CH4: 0.0180789, CO2: 0.0180789, CO: 0.0180789, C2H4: 0.00903946, TEP: 0.000355594, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 99613a44dca389b4}
+  - id: S7
+    title: "Ammonia"
+    from: NH3F.out
+    to: M102.nh3
+    template: crack
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 0.32951098, provenance: assumed, source: "scripts/balance.py: 2 mol per mol of phosphorus (D-004)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-004"}
+  - id: S8
+    title: "Cracked gas with ammonia"
+    from: M102.out
+    to: E102.in
+    template: crack
+    state:
+      design:
+        temperature: {value: 972, provenance: assumed, source: "D-004: cold ammonia is 0.04 wt%"}
+        pressure: {value: 35.8, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 881.406, provenance: calculated, source: 'cheme process propagate: mixer M102 from S6 S7', fingerprint: 504cceaeeacb7946}
+        composition: {basis: mole_fraction, values: {ACOH: 0.0860289, KET: 0.41552, H2O: 0.434154, CH4: 0.0180661, CO2: 0.0180661, CO: 0.0180661, C2H4: 0.00903304, TEP: 0.000355341, NH3: 0.000710682}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S6 S7', fingerprint: e4c458a194212c58}
+  - id: S9
+    title: "Cooled gas and dilute acid"
+    from: E102.out
+    to: V102.in
+    template: crack
+    state:
+      design:
+        temperature: {value: 268.15, provenance: given, source: "US 4,455,439 (SRC-1), Example: crude ketene at -5 C"}
+        pressure: {value: 27, provenance: given, source: "US 4,455,439 (SRC-1), Example: 266 mbar behind the condensers"}
+        phase: {value: two-phase, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 881.406, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S8', fingerprint: e8327d53c20b2854}
+        composition: {basis: mole_fraction, values: {ACOH: 0.0860289, KET: 0.41552, H2O: 0.434154, CH4: 0.0180661, CO2: 0.0180661, CO: 0.0180661, C2H4: 0.00903304, TEP: 0.000355341, NH3: 0.000710682}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S8', fingerprint: e8327d53c20b2854}
+  - id: S10
+    title: "Crude ketene gas"
+    from: V102.gas
+    to: K101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 268.15, provenance: given, source: "US 4,455,439 (SRC-1), Example: -5 C"}
+        pressure: {value: 27, provenance: given, source: "US 4,455,439 (SRC-1), Example: 266 mbar"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 525.741, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: c7a7150c92ff79af}
+        composition: {basis: mole_fraction, values: {ACOH: 0.0, KET: 0.867924, H2O: 0.0, CH4: 0.0377359, CO2: 0.0377359, CO: 0.0377359, C2H4: 0.0188679, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: c7a7150c92ff79af}
+  - id: S11
+    title: "Dilute acetic acid"
+    from: V102.liq
+    to: C101.feed
+    template: crack
+    state:
+      design:
+        temperature: {value: 268.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 27, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 355.665, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: c7a7150c92ff79af}
+        composition: {basis: mole_fraction, values: {ACOH: 0.165044, KET: 0.0, H2O: 0.832911, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, TEP: 0.000681711, NH3: 0.00136342}, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: c7a7150c92ff79af}
+  - id: S12
+    title: "Wastewater of the acid recovery"
+    from: C101.ww
+    to: WW.in
+    template: crack
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 216.147, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: b841821ee6814064}
+        composition: {basis: mole_fraction, values: {ACOH: 0.00197536, KET: 0.0, H2O: 0.995577, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, TEP: 0.000815917, NH3: 0.00163183}, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: b841821ee6814064}
+  - id: S13
+    title: "Ketene gas to the absorber"
+    from: K101.out
+    to: M201.ket
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: liquid-ring pump, seal liquid cooled"}
+        pressure: {value: 120, provenance: assumed, source: "D-006: just above atmospheric"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 525.741, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: ebdcbb85681470b2}
+        composition: {basis: mole_fraction, values: {ACOH: 0.0, KET: 0.867924, H2O: 0.0, CH4: 0.0377359, CO2: 0.0377359, CO: 0.0377359, C2H4: 0.0188679, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: ebdcbb85681470b2}
+  - id: S14
+    title: "Fresh acetone"
+    from: ACEF.out
+    to: M201.ace
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        composition: {basis: mass_fraction, values: {ACE: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+        flow: {value: 471.81, provenance: calculated, source: 'cheme process propagate: spec acetone (S17 ACE per S17 KET (mole) 1.17)', fingerprint: 9ae23ef64208bb67}
+  - id: S15
+    title: "Recycled acetone"
+    from: C201.top
+    to: M201.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 312.15, provenance: assumed, source: "D-007: subcooled distillate"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 307.247, provenance: calculated, source: 'cheme process propagate: recycle C201 from S21 S30 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.980166, IPAC: 0.0198336, AC2O: 0.0, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S21 S30 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+  - id: S16
+    title: "Sulfuric acid"
+    from: H2SO4F.out
+    to: M201.cat
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 10.761829, provenance: assumed, source: "scripts/balance.py: 1.4 wt% of the acetone fed (D-006)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 1.0}, provenance: assumed, source: "D-006: concentrated acid counted as H2SO4"}
+  - id: S17
+    title: "Absorber feed"
+    from: M201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310, provenance: assumed, source: "D-006: estimate; the heat is balanced over the absorber"}
+        pressure: {value: 120, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1315.56, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S15 S16', fingerprint: 539726e52283652f}
+        composition: {basis: mole_fraction, values: {KET: 0.427165, CH4: 0.0185724, CO2: 0.0185724, CO: 0.0185724, C2H4: 0.00928619, ACE: 0.499782, IPAC: 0.00390591, AC2O: 0.0, IPH: 0.0, DHA: 0.0, H2SO4: 0.00414372, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S15 S16', fingerprint: 2f3d4bd4816edc1a}
+  - id: S18
+    title: "Enolisation effluent"
+    from: R201.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: given, source: "US 3,142,700 A (SRC-2), Example 1: 50 to 60 C, the middle taken"}
+        pressure: {value: 115, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1315.56, provenance: calculated, source: 'cheme process propagate: reactor R201 from S17', fingerprint: 17163ff8145f9c73}
+        composition: {basis: mole_fraction, values: {KET: 0.0217597, CH4: 0.0305185, CO2: 0.0305185, CO: 0.0305185, C2H4: 0.0152592, ACE: 0.297378, IPAC: 0.504785, AC2O: 0.0170041, IPH: 0.00850207, DHA: 0.0369476, H2SO4: 0.00680903, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S17', fingerprint: 211882d262fe1019}
+  - id: S19
+    title: "Absorber vent gas"
+    from: V201.gas
+    to: M103.v1
+    template: process
+    state:
+      design:
+        temperature: {value: 268.15, provenance: assumed, source: "D-006: vent condenser on brine"}
+        pressure: {value: 110, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 69.3647, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: cf11a5cbc6d31cfc}
+        composition: {basis: mole_fraction, values: {KET: 0.164153, CH4: 0.230228, CO2: 0.230228, CO: 0.230228, C2H4: 0.115114, ACE: 0.0224338, IPAC: 0.00761608, AC2O: 0.0, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: cf11a5cbc6d31cfc}
+  - id: S20
+    title: "Ester liquor"
+    from: V201.liq
+    to: V202.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 115, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1246.2, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: cf11a5cbc6d31cfc}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.339393, IPAC: 0.580759, AC2O: 0.0196026, IPH: 0.00980131, DHA: 0.0425937, H2SO4: 0.00784955, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: cf11a5cbc6d31cfc}
+  - id: S21
+    title: "Acetone and ester vapour"
+    from: V202.vap
+    to: C201.f1
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: given, source: "CN 103333063 A (SRC-7), Example 1: crude still at 90 C"}
+        pressure: {value: 105, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1085.0, provenance: calculated, source: 'cheme process propagate: separator V202 from S20', fingerprint: 504fad0024dade0b}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.369319, IPAC: 0.623735, AC2O: 0.00641214, IPH: 0.000534345, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S20', fingerprint: 504fad0024dade0b}
+  - id: S22
+    title: "Still residue with the catalyst"
+    from: V202.res
+    to: M401.a
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 105, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 161.203, provenance: calculated, source: 'cheme process propagate: separator V202 from S20', fingerprint: 504fad0024dade0b}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.00819132, IPAC: 0.105126, AC2O: 0.16559, IPH: 0.112364, DHA: 0.514004, H2SO4: 0.0947253, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S20', fingerprint: 504fad0024dade0b}
+  - id: S23
+    title: "Crude isopropenyl acetate"
+    from: C201.bot
+    to: C202.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 371.15, provenance: given, source: "CN 103333063 A (SRC-7), Example 1: 98 C at the acetone column bottom"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1049.76, provenance: calculated, source: 'cheme process propagate: separator C201 from S21 S30', fingerprint: b8f2e3fae9eaaf77}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.00244308, IPAC: 0.97393, AC2O: 0.007819, IPH: 0.000651584, DHA: 0.0, H2SO4: 0.0, ACOH: 0.00533484, ACAC: 0.00982172, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S21 S30', fingerprint: b8f2e3fae9eaaf77}
+  - id: S24
+    title: "Isopropenyl acetate vapour"
+    from: C202.top
+    to: R301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 371.15, provenance: given, source: "CN 103333063 A (SRC-7), Example 1: 98 C at the ester column top"}
+        pressure: {value: 105, provenance: assumed, source: "D-008: about atmospheric (US 6,310,258 B1, SRC-5)"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1021.41, provenance: calculated, source: 'cheme process propagate: separator C202 from S23', fingerprint: b0ab51f3b7d638a7}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.00251241, IPAC: 0.991554, AC2O: 0.000160818, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.00274312, ACAC: 0.00303014, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S23', fingerprint: b0ab51f3b7d638a7}
+  - id: S25
+    title: "Ester column bottoms"
+    from: C202.bot
+    to: M401.b
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: given, source: "CN 103333063 A (SRC-7), Example 1: 120 C at the ester column bottom"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 28.3456, provenance: calculated, source: 'cheme process propagate: separator C202 from S23', fingerprint: b0ab51f3b7d638a7}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.352923, AC2O: 0.27767, IPH: 0.0236114, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0966592, ACAC: 0.249137, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S23', fingerprint: b0ab51f3b7d638a7}
+  - id: S26
+    title: "Reactor effluent"
+    from: R301.out
+    to: M301.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 803.15, provenance: given, source: "US 6,310,258 B1 (SRC-5), Example 1: 530 C at the reactor outlet"}
+        pressure: {value: 102, provenance: assumed, source: "D-008: atmospheric process"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1021.41, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24', fingerprint: 8de60dce5c9e48c8}
+        composition: {basis: mole_fraction, values: {KET: 0.0362183, CH4: 0.0120728, CO2: 0.0120728, CO: 0.0, C2H4: 0.0, ACE: 0.0386094, IPAC: 0.219304, AC2O: 0.0238157, IPH: 0.0236627, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0142005, ACAC: 0.620044, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24', fingerprint: eee41d360e43de92}
+  - id: S27
+    title: "Cooled quench"
+    from: E301.out
+    to: M301.quench
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: given, source: "US 6,310,258 B1 (SRC-5): quench preferably at 50 to 80 C, 70 C taken"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 3064.24, provenance: calculated, source: 'cheme process propagate: recycle E301 from S32 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.000315356, AC2O: 0.0357004, IPH: 0.035471, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0134601, ACAC: 0.915053, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E301 from S32 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+  - id: S28
+    title: "Quenched effluent"
+    from: M301.out
+    to: C301.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 401.15, provenance: given, source: "US 6,310,258 B1 (SRC-5), Example 1: quenched to 128 C"}
+        pressure: {value: 102, provenance: assumed, source: "D-008"}
+        phase: {value: two-phase, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 4085.65, provenance: calculated, source: 'cheme process propagate: mixer M301 from S26 S27', fingerprint: edd168774c9d1185}
+        composition: {basis: mole_fraction, values: {KET: 0.00947104, CH4: 0.00315702, CO2: 0.00315702, CO: 0.0, C2H4: 0.0, ACE: 0.0100963, IPAC: 0.0575806, AC2O: 0.0325926, IPH: 0.0323831, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0136537, ACAC: 0.837909, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S26 S27', fingerprint: abfbd26b46921fe3}
+  - id: S29
+    title: "Light-ends vent gas"
+    from: C301.gas
+    to: M103.v2
+    template: process
+    state:
+      design:
+        temperature: {value: 268.15, provenance: assumed, source: "D-008: vent condenser on brine"}
+        pressure: {value: 101.5, provenance: assumed, source: "D-008"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 25.578, provenance: calculated, source: 'cheme process propagate: separator C301 from S28', fingerprint: 6d2d17841330f1a8}
+        composition: {basis: mole_fraction, values: {KET: 0.582449, CH4: 0.19415, CO2: 0.19415, CO: 0.0, C2H4: 0.0, ACE: 0.018627, IPAC: 0.0106233, AC2O: 0.0, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0, ACAC: 0.0, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S28', fingerprint: 6d2d17841330f1a8}
+  - id: S30
+    title: "Unconverted ester and acetone"
+    from: C301.dist
+    to: C201.f2
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 272.01, provenance: calculated, source: 'cheme process propagate: recycle C301 from S28 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.13834, IPAC: 0.806865, AC2O: 0.0, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.019287, ACAC: 0.0355084, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C301 from S28 (tear, broyden)', fingerprint: f507a2b0a91104a8}
+  - id: S31
+    title: "Light-ends column bottoms"
+    from: C301.bot
+    to: SP301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 415.15, provenance: assumed, source: "D-008: just above the boiling point of acetylacetone"}
+        pressure: {value: 106, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 3788.06, provenance: calculated, source: 'cheme process propagate: separator C301 from S28', fingerprint: 6d2d17841330f1a8}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.000315356, AC2O: 0.0357004, IPH: 0.0354709, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0134601, ACAC: 0.915053, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S28', fingerprint: 6d2d17841330f1a8}
+  - id: S32
+    title: "Quench draw"
+    from: SP301.quench
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 415.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 106, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 3064.24, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S31', fingerprint: cd0af01f9a1bd467}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.000315356, AC2O: 0.0357004, IPH: 0.0354709, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0134601, ACAC: 0.915053, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S31', fingerprint: 4325f58ba3be5918}
+  - id: S33
+    title: "Crude acetylacetone"
+    from: SP301.crude
+    to: C302.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 415.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 106, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 723.82, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S31 S32', fingerprint: 7676df38baf1069b}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.000315356, AC2O: 0.0357004, IPH: 0.0354709, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0134601, ACAC: 0.915053, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S31', fingerprint: 4325f58ba3be5918}
+  - id: S34
+    title: "Acetic acid cut"
+    from: C302.top
+    to: M401.c
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 15, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 19.5565, provenance: calculated, source: 'cheme process propagate: separator C302 from S33', fingerprint: f80c4bda0be095e0}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.0096969, AC2O: 0.0219551, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.405608, ACAC: 0.56274, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S33', fingerprint: f80c4bda0be095e0}
+  - id: S35
+    title: "Deacidified crude"
+    from: C302.bot
+    to: C303.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 18, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 704.263, provenance: calculated, source: 'cheme process propagate: separator C302 from S33', fingerprint: f80c4bda0be095e0}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.0, AC2O: 0.0361625, IPH: 0.0366632, DHA: 0.0, H2SO4: 0.0, ACOH: 0.000278251, ACAC: 0.926896, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S33', fingerprint: f80c4bda0be095e0}
+  - id: S36
+    title: "Acetylacetone product"
+    from: C303.top
+    to: ACACP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: cooled to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 624.998, provenance: calculated, source: 'cheme process propagate: separator C303 from S35', fingerprint: fa295cba0fdf21fb}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.0, AC2O: 0.00120481, IPH: 0.0, DHA: 0.0, H2SO4: 0.0, ACOH: 0.000309013, ACAC: 0.998486, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S35', fingerprint: fa295cba0fdf21fb}
+  - id: S37
+    title: "Product column bottoms"
+    from: C303.bot
+    to: M401.d
+    template: process
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 19, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 79.2653, provenance: calculated, source: 'cheme process propagate: separator C303 from S35', fingerprint: fa295cba0fdf21fb}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.0, IPAC: 0.0, AC2O: 0.35237, IPH: 0.368298, DHA: 0.0, H2SO4: 0.0, ACOH: 0.0, ACAC: 0.279332, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S35', fingerprint: fa295cba0fdf21fb}
+  - id: S38
+    title: "Organic residue"
+    from: M401.out
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 110, provenance: assumed, source: "D-010"}
+        phase: {value: liquid, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 288.37, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S25 S34 S37', fingerprint: 51773a2889b451d3}
+        composition: {basis: mole_fraction, values: {KET: 0.0, CH4: 0.0, CO2: 0.0, CO: 0.0, C2H4: 0.0, ACE: 0.00400071, IPAC: 0.0954706, AC2O: 0.21954, IPH: 0.164942, DHA: 0.251044, H2SO4: 0.0462647, ACOH: 0.0516802, ACAC: 0.167058, H2O: 0.0, TEP: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S25 S34 S37', fingerprint: efb5e28eddbaf349}
+  - id: S40
+    title: "Natural gas (as methane)"
+    from: NG.out
+    to: M103.ng
+    template: fuel
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 300, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 27.842159, provenance: assumed, source: "scripts/balance.py: heat balance of the furnace (D-010)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-010: natural gas taken as methane"}
+  - id: S41
+    title: "Combustion air"
+    from: AIR.out
+    to: M103.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 103, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1194.2395, provenance: assumed, source: "scripts/balance.py: 15 % excess oxygen (D-010)"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-010: dry air without argon"}
+  - id: S42
+    title: "Burner fuel and air"
+    from: M103.out
+    to: H101.in
+    template: burner
+    state:
+      design:
+        temperature: {value: 300, provenance: assumed, source: "D-010: estimate"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1317.0242, provenance: assumed, source: "scripts/balance.py: the two vents, natural gas and air (D-010)"}
+        composition: {basis: mole_fraction, values: {KET: 0.0161051, CH4: 0.0513132, CO2: 0.013531, C2H4: 0.00535373, CO: 0.0107075, ACE: 0.00131426, IPAC: 0.000508706, O2: 0.189245, N2: 0.711922}, provenance: assumed, source: "scripts/balance.py: the two vents, natural gas and air (D-010)"}
+  - id: S43
+    title: "Furnace flue gas"
+    from: H101.out
+    to: STACK.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 443.15, provenance: assumed, source: "D-010: behind the convection section"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "at the stated temperature and pressure"}
+        flow: {value: 1317.0242, provenance: assumed, source: "scripts/balance.py: complete combustion of S42 (D-010)"}
+        composition: {basis: mole_fraction, values: {CO2: 0.125335, H2O: 0.135827, N2: 0.71408, O2: 0.0247589}, provenance: assumed, source: "scripts/balance.py: complete combustion of S42 (D-010)"}
+  - id: COIL
+    title: "Furnace heat to the cracking coil"
+    from: H101.heat
+    to: R101.heat
+    kind: energy
+    state:
+      design:
+        duty: {value: 824.437, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q1
+    title: "Acid vaporiser E-101"
+    from: LPS.q1
+    to: E101.q1
+    kind: energy
+    state:
+      design:
+        duty: {value: 135.193, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q4
+    title: "Dilute acid recovery C-101"
+    from: LPS.q4
+    to: C101.q4
+    kind: energy
+    state:
+      design:
+        duty: {value: 177.44, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q9
+    title: "Crude still V-202"
+    from: LPS.q9
+    to: V202.q9
+    kind: energy
+    state:
+      design:
+        duty: {value: 141.219, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q10
+    title: "Acetone column reboiler"
+    from: LPS.q10
+    to: C201.q10
+    kind: energy
+    state:
+      design:
+        duty: {value: 66.0611, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q12
+    title: "Ester column reboiler"
+    from: LPS.q12
+    to: C202.q12
+    kind: energy
+    state:
+      design:
+        duty: {value: 191.197, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q17
+    title: "Light-ends column reboiler"
+    from: MPS.q17
+    to: C301.q17
+    kind: energy
+    state:
+      design:
+        duty: {value: 285.582, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q18
+    title: "Acetic acid column reboiler"
+    from: LPS.q18
+    to: C302.q18
+    kind: energy
+    state:
+      design:
+        duty: {value: 200.998, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q20
+    title: "Product column reboiler"
+    from: LPS.q20
+    to: C303.q20
+    kind: energy
+    state:
+      design:
+        duty: {value: 386.951, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: P1
+    title: "Ketene gas liquid-ring pump"
+    from: POWER.p1
+    to: K101.p1
+    kind: energy
+    state:
+      design:
+        duty: {value: 38.4872, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: P2
+    title: "Electrical heating of the rearrangement tubes"
+    from: POWER.p2
+    to: R301.p2
+    kind: energy
+    state:
+      design:
+        duty: {value: 220.625, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: P3
+    title: "Pumps and column vacuum of the plant"
+    from: POWER.p3
+    to: C303.p3
+    kind: energy
+    state:
+      design:
+        duty: {value: 15, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q2
+    title: "Cracked-gas condensers"
+    from: E102.q2
+    to: CW.q2
+    kind: energy
+    state:
+      design:
+        duty: {value: 429.941, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q3
+    title: "Cracked-gas condensers, last stage"
+    from: E102.q3
+    to: BRINE.q3
+    kind: energy
+    state:
+      design:
+        duty: {value: 58.5404, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q5
+    title: "Dilute acid recovery"
+    from: C101.q5
+    to: CW.q5
+    kind: energy
+    state:
+      design:
+        duty: {value: 163.694, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q6
+    title: "Seal-liquid cooler"
+    from: K101.q6
+    to: CW.q6
+    kind: energy
+    state:
+      design:
+        duty: {value: 30.5096, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q7
+    title: "Enolisation cooler"
+    from: R201.q7
+    to: CW.q7
+    kind: energy
+    state:
+      design:
+        duty: {value: 245.731, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q8
+    title: "Vent condenser"
+    from: V201.q8
+    to: BRINE.q8
+    kind: energy
+    state:
+      design:
+        duty: {value: 7.85696, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q11
+    title: "Acetone column condenser"
+    from: C201.q11
+    to: CW.q11
+    kind: energy
+    state:
+      design:
+        duty: {value: 181.536, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q13
+    title: "Ester column reflux condenser"
+    from: C202.q13
+    to: CW.q13
+    kind: energy
+    state:
+      design:
+        duty: {value: 92.2556, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q14
+    title: "Quench cooler"
+    from: E301.q14
+    to: CW.q14
+    kind: energy
+    state:
+      design:
+        duty: {value: 141.788, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q15
+    title: "Light-ends column condenser"
+    from: C301.q15
+    to: CW.q15
+    kind: energy
+    state:
+      design:
+        duty: {value: 466.265, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q16
+    title: "Light-ends vent condenser"
+    from: C301.q16
+    to: BRINE.q16
+    kind: energy
+    state:
+      design:
+        duty: {value: 2.553, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q19
+    title: "Acetic acid column condenser"
+    from: C302.q19
+    to: CW.q19
+    kind: energy
+    state:
+      design:
+        duty: {value: 230.15, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
+  - id: Q21
+    title: "Product column condenser and cooler"
+    from: C303.q21
+    to: CW.q21
+    kind: energy
+    state:
+      design:
+        duty: {value: 401.329, provenance: assumed, source: "scripts/balance.py: D-004 to D-010"}
