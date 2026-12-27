@@ -24,7 +24,7 @@ no access to GitHub issues.
 
 All read 2026-12-27. Facts and numbers are used in our own form; no text, table or drawing is reproduced, and no
 patent clearance is implied. Patents were read as Google Patents text, which is machine-read: values whose digits
-were missing or garbled there are not used.
+were missing or garbled there are used only where the scan was checked.
 
 | Id | Source | Read | Used for |
 |---|---|---|---|
@@ -33,16 +33,16 @@ were missing or garbled there are not used.
 | S3 | [US 3 919 337](https://patents.google.com/patent/US3919337A/en), Gordon and Theodore, 1975 | In part: description, Example I | TCE from EDC without ethylene |
 | S4 | [US 2 174 737](https://patents.google.com/patent/US2174737A/en), Coleman and Moore, 1939 | In full | TCE from EDC under light |
 | S5 | [US 1 944 306](https://patents.google.com/patent/US1944306A/en), Still, 1934 | In part: description | TCE from VCM |
-| S6 | [US 5 382 727](https://patents.google.com/patent/US5382727A/en) | In part: background, example headings | TCE from VCM: known chemistry only |
-| S7 | [US 3 984 489](https://patents.google.com/patent/US3984489A/en), 1976 | In full; cols. 3-4 checked on the scan | Caustic step: conditions, example (col. 3), inhibitor |
-| S8 | [US 3 290 398](https://patents.google.com/patent/US3290398A/en), 1966 | In full | Caustic step at lower temperature, Examples 1-4 |
-| S9 | [US 4 000 204](https://patents.google.com/patent/US4000204A/en), 1976 | In part: description, Examples 1-3 | Dichloroacetylene limit and removal |
-| S10 | [US 3 993 705](https://patents.google.com/patent/US3993705A/en), 1976 | In part: description, one result | Chloroacetylenes: hazard, removal with hydrosulphide |
+| S6 | [US 5 382 727](https://patents.google.com/patent/US5382727A/en), Taylor et al. (PPG), 1995 | In part: background, example headings | TCE from VCM: known chemistry only |
+| S7 | [US 3 984 489](https://patents.google.com/patent/US3984489A/en), Mogford (Dow), 1976 | In full; cols. 3-4 checked on the scan | Caustic step: conditions, example (col. 3), inhibitor |
+| S8 | [US 3 290 398](https://patents.google.com/patent/US3290398A/en), Richtzenhain and Riegger (Feldmühle), 1966 | In full | Caustic step at lower temperature, Examples 1-4 |
+| S9 | [US 4 000 204](https://patents.google.com/patent/US4000204A/en), Walraevens and Devos (Solvay), 1976 | In part: description, Examples 1-3 | Dichloroacetylene limit and removal |
+| S10 | [US 3 993 705](https://patents.google.com/patent/US3993705A/en), McColl and Pugh (ICI), 1976 | In part: description, one result | Chloroacetylenes: hazard, removal with hydrosulphide |
 | S11 | Milchert et al. (1995) Ind. Eng. Chem. Res. 34(6), doi:10.1021/ie00045a025 | **Abstract only** ([OSTI 178380](https://www.osti.gov/biblio/178380)) | Caustic step: optimum in a laboratory study |
-| S12 | [US 4 225 519](https://patents.google.com/patent/US4225519A/en), PPG, 1980 | In full | Gas-phase catalytic step, Table I |
-| S13 | [US 3 870 762](https://patents.google.com/patent/US3870762A/en), Stacey and Tribbeck, 1975 | In part: description, Examples 1-8 | Gas-phase catalytic step |
+| S12 | [US 4 225 519](https://patents.google.com/patent/US4225519A/en), Reinhardt (PPG), 1980 | In full | Gas-phase catalytic step, Table I |
+| S13 | [US 3 870 762](https://patents.google.com/patent/US3870762A/en), Stacey and Tribbeck (ICI), 1975 | In full, on the scan | Gas-phase catalytic step |
 | S14 | [US 3 760 015](https://patents.google.com/patent/US3760015A/en), Berkowitz, 1973 | In part: description, Example 1 | Gas-phase step over sodium chloride |
-| S15 | [US 9 732 017](https://patents.google.com/patent/US9732017B2/en) | In part: background | Yield and salt burden of the caustic route |
+| S15 | [US 9 732 017](https://patents.google.com/patent/US9732017B2/en), Wlassics et al. (Solvay), 2017 | In part: background | Yield and salt burden of the caustic route |
 | S16 | ILO/WHO International Chemical Safety Cards [0083](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0083&p_version=2) (VDC), [0080](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0080&p_version=2) (TCE), [1426](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=1426&p_version=2) (dichloroacetylene) | In part: hazard and limit fields | Hazards |
 | S17 | NIST Chemistry WebBook, SRD 69, doi:10.18434/T4D303, gas-phase data of [VDC](https://webbook.nist.gov/cgi/cbook.cgi?ID=C75354&Mask=1) and [TCE](https://webbook.nist.gov/cgi/cbook.cgi?ID=C79005&Mask=1) | In part: formation enthalpies | Heat of the gas-phase step |
 | S18 | Kováč, Svoboda, Ondruš (1985) Chem. Zvesti / Chem. Papers 39(6) 729-736 | **Abstract only** ([HERO 5439991](https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/5439991)); the journal's site refused access | Where VLE data exist |
@@ -70,7 +70,7 @@ Derived figures (marked *) are calculated in section 7.
 | E. Caustic soda, liquid phase | S1 (p. 11): about 100 °C, 5-10 wt% NaOH, 2-10 % excess. S7: 90-120 °C, 15-35 psig (205-343 kPa(a)). S8: 68-90 °C, 12 wt% NaOH. S11: 70-80 °C, 10 wt% NaOH, NaOH/TCE 1.1 | Sources **disagree on yield**: 85-90 % (S1), about 90 % (S15), 97.5 mol% (S11, laboratory), 98 % (S9 Example 3, batch), 99 %* on fresh TCE (S7 example). Per pass 80 %* (S7) | One chlorine per molecule lost as NaCl. Traces of mono- and dichloroacetylene |
 | E'. Milk of lime | 5-20 % Ca(OH)2 suspension (S8) | None read | CaCl2 brine and solids |
 | E''. Diaphragm-cell liquor | None read in an open source | None read | Would recycle the salt to the brine system |
-| F. Gas phase, catalytic | S12 Table I: 415-450 °C, 41-53 psig, caesium salts on silica gel. S13: 125-275 °C, chlorides of K, Rb or Cs on silica, dilute feed | **Conflict**: S12 34-41 % selectivity at 41-95 % conversion; S13 77-92 % VDC in the organic product, in small tubes with diluted feed, one run of 100 h | HCl recovered dry. cis- and trans-1,2-dichloroethylene are the rest |
+| F. Gas phase, catalytic | S12 Table I: 415-450 °C, 41-53 psig, caesium salts on silica gel. S13: 125-275 °C, chlorides of K, Rb or Cs on silica, dilute feed | **Conflict**: S12 34-41 % selectivity at 41-95 % conversion; S13 77-92 wt% VDC in the organic product (Examples 1-10), 99 % conversion at 250 °C (Example 4), in small tubes with diluted feed, one run of 100 h | HCl recovered dry. cis- and trans-1,2-dichloroethylene are the rest |
 | G. Gas phase, thermal or over NaCl | S14: 300-500 °C. S13 (background): 425-500 °C | S14: about 50 % VDC at full conversion. S13: not more than 50 wt% of the dichloroethylenes | As F |
 
 S15 names the salt as the drawback of the caustic route. Fate of the chlorine atoms, by stoichiometry only:
