@@ -105,7 +105,8 @@ Side reactions to include: reduction of iron oxides, dissolution of iron, reoxid
 air, and oxidation of ferrous iron by leftover dioxide:
 `MnO2 + 2 FeSO4 + 2 H2SO4 -> MnSO4 + Fe2(SO4)3 + 2 H2O`.
 
-Molar masses in g/mol: MnO2 86.936, MnO 70.937, C 12.011, H2SO4 98.072, CO2 44.009, MnCO3 114.946,
+Molar masses in g/mol, from the abridged standard atomic weights H 1.008, C 12.011, O 15.999,
+S 32.06 and Mn 54.938 [14]: MnO2 86.936, MnO 70.937, C 12.011, H2SO4 98.072, CO2 44.009, MnCO3 114.946,
 MnSO4 150.994, MnSO4·H2O 169.009, Mn 54.938. One tonne of monohydrate is 5.917 kmol.
 
 | kg per t MnSO4·H2O | Ideal | With losses |
@@ -180,12 +181,14 @@ not name the solid phase. Check the curve against a second data set before desig
 
 **Evaporation depends on the leach strength.** With full mother-liquor recycle and no wash water:
 
-| Feed to the evaporator | Water evaporated, t/t | Heat at 2.257 GJ/t, single effect |
+| Feed to the evaporator | Water evaporated, t/t | Heat at 2.256 GJ/t [15], single effect |
 |---|---|---|
 | Saturated at 20 °C, 38.52 % MnSO4 | 1.32 | 3.0 GJ/t |
 | 6 % Mn, as in one patent example [8] | 4.42 | 10.0 GJ/t |
 
-The heat is the latent heat of water at 100 °C only. These are screening values without feed preheating, boiling-point rise, bleed or losses. Multiple
+The heat covers only the latent heat of pure water at 100 °C, 2.256 GJ/t: the saturated vapour
+enthalpy minus the saturated liquid enthalpy at 373.15 K [15]. These are screening values without
+feed preheating, boiling-point rise, bleed or losses. Multiple
 effects or vapour recompression would cut the heat. Leach concentration is likely the main
 energy lever of the plant.
 
@@ -197,7 +200,7 @@ or electricity use per tonne was found in the sources read.
 <summary>Script for the numbers above</summary>
 
 ```python
-Mn, O, H, S, C = 54.938, 15.999, 1.008, 32.06, 12.011
+Mn, O, H, S, C = 54.938, 15.999, 1.008, 32.06, 12.011  # atomic weights [14]
 mno2, mno, acid, co2 = Mn + 2*O, Mn + O, 2*H + S + 4*O, C + 2*O
 salt = Mn + S + 4*O
 msm = salt + 2*H + O
@@ -213,7 +216,7 @@ for red, leach, rec in ((1, 1, 1), (0.97, 0.98, 0.98)):
 print("% Mn", 100*Mn/msm, "purity for 31 % Mn", 31*msm/Mn)
 for w in (0.3852, 0.06*salt/Mn):    # MnSO4 mass fraction of evaporator feed
     evap = n*salt/w - 1000
-    print("evaporated", evap, "GJ", evap*2.257e-3)
+    print("evaporated", evap, "GJ", evap*2.256e-3)  # latent heat [15]
 crystals = (0.3852 - 0.2613) / (salt/msm - 0.2613)
 print("Mn crystallised by heating", crystals*salt/msm/0.3852)
 print("kiln GJ/t", 15.6*4.184*n/1000)
@@ -284,7 +287,9 @@ their text, so nothing is copied.
 | 11 | [US 3,932,945](https://patents.google.com/patent/US3932945A/en), cooling of reduced ore, Description | part | facts only |
 | 12 | Zhang et al. (2021), *IOP Conf. Ser.: Earth Environ. Sci.* 651, 042055, [doi:10.1088/1755-1315/651/4/042055](https://doi.org/10.1088/1755-1315/651/4/042055), pp. 1–4, Table 1 | full | CC BY 3.0 |
 | 13 | [Commission Directive (EU) 2017/164](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017L0164), Annex, manganese entry. National limits not checked | part | official text; facts only |
-| – | *Manganese Compounds*, Ullmann's Encyclopedia, [doi:10.1002/14356007.a16_123](https://doi.org/10.1002/14356007.a16_123), sections named in #1629 | not read here | pointer only; no value used |
+| 14 | IUPAC Commission on Isotopic Abundances and Atomic Weights, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), 2024 edition, table entries 1 (H), 6 (C), 8 (O), 16 (S) and 25 (Mn) | part | facts only |
+| 15 | NIST Chemistry WebBook, SRD 69, [Thermophysical properties of water](https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=SatP&Digits=6&TLow=373.15&THigh=374.15&TInc=1&RefState=DEF&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm), saturation table, liquid and vapour enthalpy at 373.15 K | part | NIST Standard Reference Data, copyright terms apply; one derived value used |
+| – | *Manganese Compounds*, Ullmann's Encyclopedia of Industrial Chemistry, original edition, [doi:10.1002/14356007.a16_123](https://doi.org/10.1002/14356007.a16_123): Section 2.2, pp. 230–231 (manganese monoxide); Section 3, pp. 231–233 (divalent salts); Section 6, pp. 241–242 (safety and environment). Edition, sections and pages as given in #1629 | not read | pointer only; no value used |
 
 **Tried without success:** the US EPA report on manganese emission sources and the 2016 EFSA opinion on
 manganese feed additives. Neither link returned the document.
