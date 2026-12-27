@@ -31,10 +31,38 @@ Together that is 334 kt, or 0.4 % of the 83.9 Mt of sulfur produced worldwide in
   (#623)** makes the same product from H2S that refineries must remove anyway. Frasch sulfur is
   mined on purpose. Same chemical, different origin and different LCA treatment.
 - **`sulfuric-acid-1`** is a possible consumer. It should keep its Claus feed as the default.
-- **#1249** is named in the issue as related. Its text was not available in this run, so its
-  boundary still has to be checked.
+- **[#1249](https://github.com/ChemE-as-Code/process-library/issues/1249), sulfur dioxide supply:**
+  no route overlap; it is a possible consumer (next section).
 - **Reusable parts:** `utility-steam-ng-boiler`, `water-softening-1`, and the sulfur handling of
   `sulfur-recovery-1`.
+
+### Overlap check against #1249
+
+#1249 is an open candidate for SO2 supply. It leaves its product open: liquefied merchant SO2 or an
+integrated gas stream. Its discovery notes list the routes compared here.
+
+| Route or step in #1249 | Relation to this brief | Owner |
+|---|---|---|
+| Burning elemental sulfur to SO2 | starts where this brief ends, with liquid sulfur | #1249; the burner inside `sulfuric-acid-1` stays there |
+| Roasting pyrite, smelter gas, spent acid | other sulfur sources; no native sulfur | #1249 and the metal and acid entries |
+| Burning H2S, or recovering SO2 from flue gas | other feeds; mine H2S is captured, not burned for SO2 | #1249 |
+| Reducing SO2 back to sulfur | same product, but made by reaction from a gas | not Frasch; assign with #1249 or #623 |
+| Liquefying and storing SO2 | different product | #1249 |
+
+**Result: keep both issues.** They share no main process step and make different products. The hand-over
+is liquid sulfur at the mine gate, and transport lies between the two. Three rules avoid double
+counting:
+
+- Water heating, melting, bleed-water treatment and mine H2S belong here. Sulfur filtration before
+  a burner, combustion, heat recovery and gas cleaning belong to #1249.
+- #1249 should accept sulfur from any source. By `S + O2 -> SO2`, 1 t of SO2 needs at least 0.50 t of
+  sulfur. At the reference case that would carry 1.6 GJ of mine fuel (0.50 × 3.21).
+- Mined sulfur is a sensitivity case for #1249, not its default: `sulfur-recovery-1` already
+  supplies sulfur in the library, and mined sulfur is a small share of supply.
+
+Sulfur purity links the two: ash and carbon in dark sulfur affect the burner and the gas. The full
+product analysis is still missing (see the gaps below). If #1249 later chooses another product or
+route, only its sulfur demand changes, not this boundary.
 
 ## Proposed basis and boundary
 
@@ -250,7 +278,7 @@ fraction and return temperature, not a predictive reservoir model.
 
 A block flow diagram with stream table for 25 t/h, closing water, heat and sulfur, run at the
 Osiek ratio and at W = 4, 11 and 19 m³/t. Before that, a maintainer should confirm the capacity,
-the Polish reference and the liquid-sulfur gate, and check #1249. Project fields and child issues
+the Polish reference and the liquid-sulfur gate. Project fields and child issues
 stay with the maintainers. No 3D work is proposed.
 
 ## Source register
@@ -289,3 +317,6 @@ confirmed for any of these sources, so no text, tables or figures may be copied 
     bleed water. Selected passages read.
 13. [Ullmann's, Sulfur](https://doi.org/10.1002/14356007.a25_507.pub2). **Not read** in this run;
     known only from the scope notes in the issue. No numbers taken.
+14. Library issues [#1249](https://github.com/ChemE-as-Code/process-library/issues/1249) and
+    [#623](https://github.com/ChemE-as-Code/process-library/issues/623). Public pages read on
+    2026-12-27, used for scope only. The encyclopedia chapters they cite were not read.
