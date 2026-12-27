@@ -227,7 +227,10 @@ fuel 0.014).
   lci/mappings.yaml (medium-voltage electricity, the cooling-water and wastewater-treatment
   services). Gaps there, each with its connection named in lca.yaml: natural gas, the quench
   liquor, the catalyst make-up (60 t/a, ASSUMED order of magnitude) and
-  the emissions without a characterisation. In this folder's own LCI (`cheme assess lca`,
+  the emissions without a characterisation. Revised 2026-12-27 (library #1782): the catalyst
+  make-up is no longer a gap; it links the screening proxy bismuth-molybdate-catalyst (bismuth,
+  MoO3 and silica at 50 wt% silica, the middle of SRC-1's preferred 40 to 60 wt%; the active
+  phase ASSUMED to be all Bi2Mo3O12); the amount stays ASSUMED. In this folder's own LCI (`cheme assess lca`,
   lca/gaps.csv) every background is a gap.
 - The exported HP steam (product:HPS) has no mapping on purpose: the build writes every linked
   non-product exchange as a positive technosphere amount, i.e. a consumption, so linking it as

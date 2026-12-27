@@ -4,7 +4,8 @@
 # kg CO2-eq per kg; read 2026-12-13 from the paper's S1 file), carried as one flow of fossil CO2 (screening, climate
 # change only; every other category is missing). Single figures, no table copied; see NOTICE.md. The columns of the
 # TOTAL row are: production, share, energy demand (three values), water, GWP (three values); the GWP is the second
-# triplet. Lithium stands in for caesium, which the paper does not cover (ASSUMED, stated in the proxy that uses it).
+# triplet. The paper does not cover caesium (estimated from pollucite in the
+# caesium-tungstate-catalyst proxy of lci/mappings.yaml, #1782).
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: tungsten
@@ -73,7 +74,7 @@ activities:
     notes: 'The paper models boron through borax and boric acid, so the acid is its boron; refining beyond that boundary is not counted.'
   source: Boric acid per kg, by its boron content at Nuss and Eckelman 2014's boron figure.
 - id: lithium
-  name: "lithium, primary and secondary production mix, cradle to gate (open), used as the stand-in of caesium"
+  name: "lithium, primary and secondary production mix, cradle to gate (open)"
   reference_product: "lithium"
   unit: kilogram
   location: GLO
@@ -81,7 +82,7 @@ activities:
   - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
     amount: 7.1
     source: >-
-      Nuss and Eckelman 2014 Table S38, Li TOTAL: 7.1 kg CO2-eq per kg (95 % interval 5.7 to 8.9). Carried as fossil CO2 (screening, climate change only). Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.
+      Nuss and Eckelman 2014 Table S38, Li TOTAL: 7.1 kg CO2-eq per kg (95 % interval 5.7 to 8.9). Carried as fossil CO2 (screening, climate change only).
   data_quality:
     status: screening
     sources:
@@ -92,6 +93,6 @@ activities:
     reference_year: 2008
     geography: Global production mix of 2008
     notes: >-
-      Climate change only: every other impact category is zero. Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.
+      Climate change only: every other impact category is zero.
   source: >-
-    Lithium, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only). Used here only as the ASSUMED stand-in of caesium (no figure for caesium in the paper); caesium from pollucite is produced at a far smaller scale, so the stand-in is likely low.
+    Lithium, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only).

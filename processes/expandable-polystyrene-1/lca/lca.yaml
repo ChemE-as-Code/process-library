@@ -1,0 +1,89 @@
+schema: cheme/lca/v1
+kind: lca
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+goal: Preliminary foreground for expandable bead supply
+functional_unit:
+  product: EPS
+  amount: 1
+  unit: kg
+  source: Coated beads after storage
+technology: Expandable polystyrene beads by batch suspension polymerisation
+flows:
+- key: feed:SM
+  source: ASSUMED S1 batch balance
+  missing: Connect to styrene
+- key: feed:PEN
+  source: ASSUMED S2 batch balance
+  missing: Connect to isopentane
+- key: feed:W
+  source: ASSUMED S3 batch balance
+  missing: Connect to water
+- key: feed:INIT
+  source: ASSUMED S4 batch balance
+  missing: Connect to di-tert-butyl-peroxide
+- key: feed:PVA
+  source: ASSUMED S5 batch balance
+  missing: Connect to polyvinyl-alcohol
+- key: feed:POWER
+  source: ASSUMED S6 batch balance
+  missing: Connect to Train electricity
+- key: product:RV
+  source: ASSUMED S7 batch balance
+  missing: Connect to Reactor gas to oxidation
+  treatment:
+    kind: waste
+    route: Reactor gas to oxidation
+- key: product:WW
+  source: ASSUMED S9 batch balance
+  missing: Connect to Biological wastewater treatment
+  treatment:
+    kind: waste
+    route: Biological wastewater treatment
+- key: product:DV
+  source: ASSUMED S10 batch balance
+  missing: Connect to Dryer gas to oxidation
+  treatment:
+    kind: waste
+    route: Dryer gas to oxidation
+- key: feed:COAT
+  source: ASSUMED S12 batch balance
+  missing: Connect to PVA coating
+- key: product:REJECT
+  source: ASSUMED S13 batch balance
+  missing: Connect to Rejects to incineration
+  treatment:
+    kind: waste
+    route: Rejects to incineration
+- key: product:SV
+  source: ASSUMED S15 batch balance
+  missing: Connect to Storage gas to oxidation
+  treatment:
+    kind: waste
+    route: Storage gas to oxidation
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2013'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic polymer site
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: Issue 1480 concept
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: ASSUMED
+emission_exclusions:
+- id: silo
+  equipment: [T-101]
+  method: storage-tank
+  reason: Storage losses already carried by stream S15 to oxidation.

@@ -1,0 +1,79 @@
+# Process Atlas manifest of sodium-bicarbonate-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: sodium-bicarbonate-1
+title: Refined sodium bicarbonate from soda ash and carbon dioxide (50 kt/a, concept)
+summary: >-
+  Refined sodium bicarbonate (99.7 wt%) from soda ash: the ash is dissolved in recycled mother
+  liquor, the filtered solution carbonated with concentrated by-product carbon dioxide in a cooled
+  crystalliser, and the crystals centrifuged, washed and dried with warm air. 50 kt/a. Liquor and
+  operating conditions from two patents, consumptions checked against the EU BREF. Concept.
+description: |
+  Soda ash dissolves at 85 C in the mother liquor that returns from the centrifuge. The solution, 12 wt%
+  sodium carbonate, is filtered and fed to a stirred crystalliser at 75 C and 157 kPa(a), where
+  carbon dioxide turns the carbonate into bicarbonate. The bicarbonate is less soluble and
+  crystallises; the slurry holds 6.7 wt% crystals. Cooling water takes the heat out through a slurry loop.
+
+  The crystals are centrifuged, washed and dried with air at 130 C in cocurrent flow; they leave at 60 C,
+  below the range where bicarbonate decomposes quickly. The mother liquor goes back to the
+  dissolving tank. A purge of 1.1 % of it takes out the sodium chloride of the soda ash, and
+  with it 3.7 % of the sodium. This is why 0.658 kg of soda ash is used per kg instead of the
+  stoichiometric 0.631.
+
+  The carbon dioxide is the by-product gas of an ammonia plant; 95 % of it is ASSUMED to be taken up.
+  Not covered: crude bicarbonate of the Solvay process or trona as the feed, lime kiln gas as the
+  carbon dioxide, dry carbonation, pharmaceutical and other special grades, and packing.
+families: [inorganic-chemicals]
+keywords: [sodium bicarbonate, sodium hydrogencarbonate, baking soda, NaHCO3, E 500(ii), soda ash, sodium carbonate, carbonation, carbon dioxide, crystallisation, mother liquor recycle, drying, flue gas treatment, feed additive]
+facets:
+  feedstock_basis: [mineral, fossil, water]
+  product_classes: [chemicals]
+  unit_operations: [reaction, crystallization, filtration, drying]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. Mass, component and element
+    balances close per block and step, with the recycle and the purge converged. No simulator was
+    run (neither DWSIM nor Aspen Plus) and the liquor has no electrolyte model (L-1): its composition
+    is one published example. ASSUMED: carbon dioxide uptake, chloride limit, cake moisture and wash,
+    decomposition in the dryer, heat losses and all drives. No open source for the plant's steam or
+    power was found.
+chemistry:
+  inputs:
+    - {chemical: sodium-carbonate, role: feedstock, inventory_key: "feed:ASH", note: "Light soda ash of 99.5 wt% (soda-ash-1), 0.658 kg per kg product (D-005)"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2F", note: "By-product gas of an ammonia plant, 97.9 wt% CO2, 0.287 kg (0.281 kg CO2) per kg product (D-003, D-004)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Make-up and cake wash, 0.27 kg per kg product"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient air to the dryer, 1.46 kg per kg product"}
+  outputs:
+    - {chemical: sodium-bicarbonate, role: main-product, inventory_key: "product:BICARB", note: "Refined sodium bicarbonate, 99.7 wt% NaHCO3, dried and sized, unpacked"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:PURGE", note: "Mother-liquor purge with the chloride of the ash, 0.157 kg per kg product (D-005)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Carbonator vent and dryer, 0.0146 kg per kg product, fossil (D-008)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 0.162 kWh (0.27 kg) per kg product"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.046 kWh per kg product, all drives ASSUMED (D-007)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.270 kWh removed per kg product, the carbonator"}
+basis:
+  capacity: "50 kt/a of dried product (6.25 t/h in 8000 h), ASSUMED; the size of two EU plants in the LVIC-S BREF (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside an ammonia plant (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 1531", url: "https://github.com/ChemE-as-Code/process-library/issues/1531"}
+  - {title: "European Commission (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), section 2.3.6.2", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"}
+  - {title: "EP 0 005 981 A1 (Google Patents): carbonation process for the manufacture of sodium bicarbonate", url: "https://patents.google.com/patent/EP0005981A1/en"}
+  - {title: "US 3,870,784 A (Google Patents): sodium bicarbonate production", url: "https://patents.google.com/patent/US3870784A/en"}
+  - {title: "US 1,865,832 A (Google Patents): precipitating sodium bicarbonate in form of coarse crystals", url: "https://patents.google.com/patent/US1865832A/en"}
+  - {title: "Thermal decomposition of solid sodium bicarbonate, J. Chem. Soc., Faraday Trans. 1, 1986, 82, 3709 (abstract)", doi: 10.1039/f19868203709}
+  - {title: "Commission Regulation (EU) No 231/2012, specifications for food additives, E 500(ii) sodium hydrogen carbonate", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0231"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sodium-bicarbonate-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

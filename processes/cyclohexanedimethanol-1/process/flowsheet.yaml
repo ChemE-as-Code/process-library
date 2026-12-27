@@ -1,0 +1,907 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: CHDM via DMT
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: 10 kmol/h PTA
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: PTA
+  title: Purified terephthalic acid
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: MEOH
+  title: Makeup methanol
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: HY
+  title: Hydrogen
+  category: raw_material
+  ports:
+  - id: s6
+    direction: out
+- id: POWER
+  title: Electric drives
+  category: utility
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+- id: HP
+  title: High pressure steam
+  category: utility
+  ports:
+  - id: q4
+    direction: out
+    kind: energy
+  - id: q5
+    direction: out
+    kind: energy
+  - id: q6
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: HP
+    min_approach:
+      provenance: assumed
+      source: D-004
+      value: 10
+    pressure:
+      provenance: assumed
+      source: D-004
+      value: 5500
+    supply_temperature:
+      provenance: assumed
+      source: D-004
+      value: 543
+products:
+- id: CW
+  title: Cooling water
+  category: utility
+  ports:
+  - id: q2
+    direction: in
+    kind: energy
+  - id: q3
+    direction: in
+    kind: energy
+  - id: q7
+    direction: in
+    kind: energy
+  - id: q8
+    direction: in
+    kind: energy
+  - id: q9
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    min_approach:
+      provenance: assumed
+      source: D-004
+      value: 5
+    return_temperature:
+      provenance: assumed
+      source: D-004
+      value: 308.15
+    supply_temperature:
+      provenance: assumed
+      source: D-004
+      value: 298.15
+- id: WW
+  title: Water to treatment
+  category: wastewater
+  ports:
+  - id: s4
+    direction: in
+- id: GAS
+  title: Hydrogen to flare
+  category: off_gas
+  ports:
+  - id: s10
+    direction: in
+  - id: s11
+    direction: in
+- id: LOSS
+  title: Methanol to incineration
+  category: by_product
+  ports:
+  - id: s13
+    direction: in
+- id: RES
+  title: Ester overhead to incineration
+  category: by_product
+  ports:
+  - id: s16
+    direction: in
+- id: PROD
+  title: Molten CHDM bottoms
+  category: product
+  ports:
+  - id: s15
+    direction: in
+blocks:
+- id: BR101
+  title: Esterification and dehydration
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: s5
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+  - id: q7
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: BK101
+  title: Hydrogen compression train
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+  class: Compressing
+- id: BR102
+  title: Ring reduction and gas disengagement
+  ports:
+  - id: s5
+    direction: in
+  - id: s7
+    direction: in
+  - id: s9
+    direction: out
+  - id: s10
+    direction: out
+  - id: q2
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: BR103
+  title: Ester reduction and gas disengagement
+  ports:
+  - id: s8
+    direction: in
+  - id: s9
+    direction: in
+  - id: s11
+    direction: out
+  - id: s12
+    direction: out
+  - id: q3
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: BC101
+  title: Methanol recovery and bleed
+  ports:
+  - id: s3
+    direction: out
+  - id: s12
+    direction: in
+  - id: s13
+    direction: out
+  - id: s14
+    direction: out
+  - id: q5
+    direction: in
+    kind: energy
+  - id: q8
+    direction: out
+    kind: energy
+  class: Distilling
+- id: BC102
+  title: Ester stripping
+  ports:
+  - id: s14
+    direction: in
+  - id: s15
+    direction: out
+  - id: s16
+    direction: out
+  - id: q6
+    direction: in
+    kind: energy
+  - id: q9
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: R101
+  title: Esterification and dehydration
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  - id: q7
+    direction: out
+    kind: energy
+    delegates: q7
+  class: ReactingChemicals
+  block: BR101
+  links:
+  - target: equipment
+    ref: R-101
+  reactions:
+  - RX1
+- id: K101
+  title: Hydrogen compression train
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: Compressing
+  block: BK101
+  links:
+  - target: equipment
+    ref: K-101
+- id: R102
+  title: Ring reduction and gas disengagement
+  ports:
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: q2
+    direction: out
+    kind: energy
+    delegates: q2
+  class: ReactingChemicals
+  block: BR102
+  links:
+  - target: equipment
+    ref: R-102
+  reactions:
+  - RX2
+- id: R103
+  title: Ester reduction and gas disengagement
+  ports:
+  - id: s8
+    direction: in
+    delegates: s8
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  - id: q3
+    direction: out
+    kind: energy
+    delegates: q3
+  class: ReactingChemicals
+  block: BR103
+  links:
+  - target: equipment
+    ref: R-103
+  reactions:
+  - RX3
+- id: C101
+  title: Methanol recovery and bleed
+  ports:
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: s12
+    direction: in
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: q5
+    direction: in
+    kind: energy
+    delegates: q5
+  - id: q8
+    direction: out
+    kind: energy
+    delegates: q8
+  class: Distilling
+  block: BC101
+  links:
+  - target: equipment
+    ref: C-101
+- id: C102
+  title: Ester stripping
+  ports:
+  - id: s14
+    direction: in
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+  - id: s16
+    direction: out
+    delegates: s16
+  - id: q6
+    direction: in
+    kind: energy
+    delegates: q6
+  - id: q9
+    direction: out
+    kind: energy
+    delegates: q9
+  class: Distilling
+  block: BC102
+  links:
+  - target: equipment
+    ref: C-102
+streams:
+- id: S1
+  title: Purified terephthalic acid to Esterification and dehydration
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 298
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 1661.3200000000002
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          PTA: 1.0
+  from: PTA.s1
+  to: R101.s1
+  template: mix
+- id: S2
+  title: Makeup methanol to Esterification and dehydration
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 298
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 22.20574684000002
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          MeOH: 1.0
+  from: MEOH.s2
+  to: R101.s2
+  template: mix
+- id: S3
+  title: Methanol recovery and bleed to Esterification and dehydration
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 618.63425316
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          MeOH: 1.0
+  from: C101.s3
+  to: R101.s3
+  template: mix
+- id: S4
+  title: Esterification and dehydration to Water to treatment
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 313
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 360.3
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: R101.s4
+  to: WW.s4
+  template: mix
+- id: S5
+  title: Esterification and dehydration to Ring reduction and gas disengagement
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 443
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 1941.8600000000001
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          DMT: 1.0
+  from: R101.s5
+  to: R102.s5
+  template: mix
+- id: S6
+  title: Hydrogen to Hydrogen compression train
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 2850
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 145.01773440000002
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+  from: HY.s6
+  to: K101.s6
+  template: mix
+- id: S7
+  title: Hydrogen compression train to Ring reduction and gas disengagement
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 10000
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 62.868960000000015
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+  from: K101.s7
+  to: R102.s7
+  template: mix
+- id: S8
+  title: Hydrogen compression train to Ester reduction and gas disengagement
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 20000
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 82.14877440000001
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+  from: K101.s8
+  to: R103.s8
+  template: mix
+- id: S9
+  title: Ring reduction and gas disengagement to Ester reduction and gas disengagement
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 443
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 10000
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 2001.7352
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          DMT: 0.009700883513463683
+          DMCD: 0.9902991164865363
+  from: R102.s9
+  to: R103.s9
+  template: mix
+- id: S10
+  title: Ring reduction and gas disengagement to Hydrogen to flare
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 2.993760000000006
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+  from: R102.s10
+  to: GAS.s10
+  template: mix
+- id: S11
+  title: Ester reduction and gas disengagement to Hydrogen to flare
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 3.911846400000008
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+  from: R103.s11
+  to: GAS.s11
+  template: mix
+- id: S12
+  title: Ester reduction and gas disengagement to Methanol recovery and bleed
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 370
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 2079.9721280000003
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          DMT: 0.009335990486887874
+          DMCD: 0.01906099195575378
+          CHDM: 0.6726841235826405
+          MeOH: 0.29891889397471766
+  from: R103.s12
+  to: C101.s12
+  template: mix
+- id: S13
+  title: Methanol recovery and bleed to Methanol to incineration
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 310
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 3.108714840000018
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          MeOH: 1.0
+  from: C101.s13
+  to: LOSS.s13
+  template: mix
+- id: S14
+  title: Methanol recovery and bleed to Ester stripping
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-004
+        value: 520.94
+      pressure:
+        provenance: assumed
+        source: D-004
+        value: 40
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 1458.22916
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          DMT: 0.01331656267249513
+          DMCD: 0.027187998352741813
+          CHDM: 0.9594954389747631
+  from: C101.s14
+  to: C102.s14
+  template: mix
+- id: S15
+  title: Ester stripping to Molten CHDM bottoms
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-002
+        value: 373
+      pressure:
+        provenance: assumed
+        source: D-002
+        value: 101
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 1385.17258572
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          CHDM: 1.0
+  from: C102.s15
+  to: PROD.s15
+  template: mix
+- id: S16
+  title: Ester stripping to Ester overhead to incineration
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: D-004
+        value: 445.38
+      pressure:
+        provenance: assumed
+        source: D-004
+        value: 5.3
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 73.05657428
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        basis: mass_fraction
+        values:
+          DMT: 0.26580222507525886
+          DMCD: 0.5426798668118452
+          CHDM: 0.19151790811289596
+  from: C102.s16
+  to: RES.s16
+  template: mix
+- id: Q1
+  title: Electric drives to Hydrogen compression train
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 121.2374568359163
+  from: POWER.q1
+  to: K101.q1
+  kind: energy
+- id: Q2
+  title: Ring reduction and gas disengagement to Cooling water
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 563.75
+  from: R102.q2
+  to: CW.q2
+  kind: energy
+- id: Q3
+  title: Ester reduction and gas disengagement to Cooling water
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 350.35
+  from: R103.q3
+  to: CW.q3
+  kind: energy
+- id: Q4
+  title: High pressure steam to Esterification and dehydration
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 477.77777777777777
+  from: HP.q4
+  to: R101.q4
+  kind: energy
+- id: Q5
+  title: High pressure steam to Methanol recovery and bleed
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 377.3
+  from: HP.q5
+  to: C101.q5
+  kind: energy
+- id: Q6
+  title: High pressure steam to Ester stripping
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 994.1336666666667
+  from: HP.q6
+  to: C102.q6
+  kind: energy
+- id: Q7
+  title: Esterification and dehydration to Cooling water
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 227.77777777777777
+  from: R101.q7
+  to: CW.q7
+  kind: energy
+- id: Q8
+  title: Methanol recovery and bleed to Cooling water
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 377.3
+  from: C101.q8
+  to: CW.q8
+  kind: energy
+- id: Q9
+  title: Ester stripping to Cooling water
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-004'
+        value: 994.1336666666667
+  from: C102.q9
+  to: CW.q9
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

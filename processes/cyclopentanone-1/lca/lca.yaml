@@ -1,0 +1,61 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary foreground inventory for distilled cyclopentanone
+functional_unit:
+  product: PROD
+  amount: 1
+  unit: kg
+  source: D-02 liquid product S12
+boundary: cradle-to-gate
+year: 2026
+location: GLO
+technology: Cyclopentanone by melt ketonisation of adipic acid
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+case: design
+system_model: cutoff
+flows:
+- key: feed:ACID
+  source: D-01 to D-03
+  missing: Supply or treatment of Adipic acid crystals
+- key: feed:POWER
+  source: D-01 to D-03
+  missing: Supply or treatment of Electric heating and drives
+- key: product:VENT
+  source: D-01 to D-03
+  emission: true
+- key: product:WW
+  source: D-01 to D-03
+  missing: Supply or treatment of Aqueous phase
+- key: product:RES
+  source: D-01 to D-03
+  missing: Supply or treatment of Heavy residue
+- key: product:DR
+  source: D-01 to D-03
+  missing: Supply or treatment of Dryer condensate
+- key: product:TOP
+  source: D-01 to D-03
+  missing: Supply or treatment of Wet heads
+- key: product:CW
+  source: D-01 to D-03
+  missing: Supply or treatment of Cooling water
+- key: emission:CO2
+  elementary:
+    compartment: air
+  source: Fossil carbon in adipic acid, D-01
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: ASSUMED D-01
+dataset:
+  version: 0.1.0
+  geography:
+    description: Generic industrial site
+    site: GLO
+  system_model: cutoff
+  technology_level: current
+  classification:
+    isic: '2011'
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: ChemE-as-Code process library

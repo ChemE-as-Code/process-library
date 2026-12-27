@@ -1,0 +1,652 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Expandable polystyrene beads by batch suspension polymerisation
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Annual average
+  default: true
+feeds:
+- id: SM
+  title: styrene
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: PEN
+  title: isopentane
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: W
+  title: water
+  category: raw_material
+  ports:
+  - id: s3
+    direction: out
+- id: INIT
+  title: di-tert-butyl-peroxide
+  category: raw_material
+  ports:
+  - id: s4
+    direction: out
+- id: PVA
+  title: polyvinyl-alcohol
+  category: raw_material
+  ports:
+  - id: s5
+    direction: out
+- id: POWER
+  title: Train electricity
+  category: utility
+  ports:
+  - id: s6
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+- id: COAT
+  title: PVA coating
+  category: raw_material
+  ports:
+  - id: s12
+    direction: out
+products:
+- id: RV
+  title: Reactor gas to oxidation
+  category: off_gas
+  ports:
+  - id: s7
+    direction: in
+- id: WW
+  title: Biological wastewater treatment
+  category: wastewater
+  ports:
+  - id: s9
+    direction: in
+- id: DV
+  title: Dryer gas to oxidation
+  category: off_gas
+  ports:
+  - id: s10
+    direction: in
+- id: REJECT
+  title: Rejects to incineration
+  category: by_product
+  ports:
+  - id: s13
+    direction: in
+- id: SV
+  title: Storage gas to oxidation
+  category: off_gas
+  ports:
+  - id: s15
+    direction: in
+- id: EPS
+  title: Expandable beads
+  category: product
+  ports:
+  - id: s16
+    direction: in
+blocks:
+- id: B1
+  title: Suspension and impregnation
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: in
+  - id: s5
+    direction: in
+  - id: s6
+    direction: in
+    kind: energy
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  class: ReactingChemicals
+- id: B2
+  title: Dewatering and drying
+  ports:
+  - id: s8
+    direction: in
+  - id: s9
+    direction: out
+  - id: s10
+    direction: out
+  - id: s11
+    direction: out
+  class: SeparatingByThermalProcess
+- id: B3
+  title: Screening and coating
+  ports:
+  - id: s11
+    direction: in
+  - id: s12
+    direction: in
+  - id: s13
+    direction: out
+  - id: s14
+    direction: out
+  class: Mixing
+- id: B4
+  title: Bead storage
+  ports:
+  - id: s14
+    direction: in
+  - id: s15
+    direction: out
+  - id: s16
+    direction: out
+  class: Mixing
+steps:
+- id: R101
+  title: Suspension and impregnation
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s6
+    direction: in
+    kind: energy
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  class: ReactingChemicals
+  block: B1
+  links:
+  - target: equipment
+    ref: R-101
+  reactions:
+  - POLY
+  reactor: conversion
+- id: X101
+  title: Dewatering and drying
+  ports:
+  - id: s8
+    direction: in
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  class: SeparatingByThermalProcess
+  block: B2
+  links:
+  - target: equipment
+    ref: X-101
+- id: X102
+  title: Screening and coating
+  ports:
+  - id: s11
+    direction: in
+    delegates: s11
+  - id: s12
+    direction: in
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: s14
+    direction: out
+    delegates: s14
+  class: Mixing
+  block: B3
+  links:
+  - target: equipment
+    ref: X-102
+- id: T101
+  title: Bead storage
+  ports:
+  - id: s14
+    direction: in
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+  - id: s16
+    direction: out
+    delegates: s16
+  class: Mixing
+  block: B4
+  links:
+  - target: equipment
+    ref: T-101
+streams:
+- id: S1
+  title: styrene
+  from: SM.s1
+  to: R101.s1
+  template: mixS1
+  state:
+    design:
+      flow:
+        value: 944
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          SM: 1.0
+        source: DESIGN.md batch balance
+- id: S2
+  title: isopentane
+  from: PEN.s2
+  to: R101.s2
+  template: mixS2
+  state:
+    design:
+      flow:
+        value: 66
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PEN: 1.0
+        source: DESIGN.md batch balance
+- id: S3
+  title: water
+  from: W.s3
+  to: R101.s3
+  template: mixS3
+  state:
+    design:
+      flow:
+        value: 1000
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          W: 1.0
+        source: DESIGN.md batch balance
+- id: S4
+  title: di-tert-butyl-peroxide
+  from: INIT.s4
+  to: R101.s4
+  template: mixS4
+  state:
+    design:
+      flow:
+        value: 1
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          INIT: 1.0
+        source: DESIGN.md batch balance
+- id: S5
+  title: polyvinyl-alcohol
+  from: PVA.s5
+  to: R101.s5
+  template: mixS5
+  state:
+    design:
+      flow:
+        value: 2
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PVA: 1.0
+        source: DESIGN.md batch balance
+- id: S6
+  title: Train electricity
+  from: POWER.s6
+  to: R101.s6
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 80
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+- id: S7
+  title: Reactor gas to oxidation
+  from: R101.s7
+  to: RV.s7
+  template: mixS7
+  state:
+    design:
+      flow:
+        value: 1
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PEN: 1.0
+        source: DESIGN.md batch balance
+- id: S8
+  title: Cooled slurry
+  from: R101.s8
+  to: X101.s8
+  template: mixS8
+  state:
+    design:
+      flow:
+        value: 2012.0
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PS: 0.46893638170974156
+          SM: 0.00024850894632206757
+          PEN: 0.03230616302186879
+          W: 0.4970178926441352
+          INIT: 0.0004970178926441351
+          PVA: 0.0009940357852882703
+        source: DESIGN.md batch balance
+- id: S9
+  title: Biological wastewater treatment
+  from: X101.s9
+  to: WW.s9
+  template: mixS9
+  state:
+    design:
+      flow:
+        value: 1001
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          W: 0.999000999000999
+          PVA: 0.000999000999000999
+        source: DESIGN.md batch balance
+- id: S10
+  title: Dryer gas to oxidation
+  from: X101.s10
+  to: DV.s10
+  template: mixS10
+  state:
+    design:
+      flow:
+        value: 3
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PEN: 1.0
+        source: DESIGN.md batch balance
+- id: S11
+  title: Dry beads
+  from: X101.s11
+  to: X102.s11
+  template: mixS11
+  state:
+    design:
+      flow:
+        value: 1008.0
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PS: 0.9360119047619048
+          SM: 0.000496031746031746
+          PEN: 0.061507936507936505
+          INIT: 0.000992063492063492
+          PVA: 0.000992063492063492
+        source: DESIGN.md batch balance
+- id: S12
+  title: PVA coating
+  from: COAT.s12
+  to: X102.s12
+  template: mixS12
+  state:
+    design:
+      flow:
+        value: 1
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PVA: 1.0
+        source: DESIGN.md batch balance
+- id: S13
+  title: Rejects to incineration
+  from: X102.s13
+  to: REJECT.s13
+  template: mixS13
+  state:
+    design:
+      flow:
+        value: 8
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PS: 0.875
+          PEN: 0.125
+        source: DESIGN.md batch balance
+- id: S14
+  title: Coated beads
+  from: X102.s14
+  to: T101.s14
+  template: mixS14
+  state:
+    design:
+      flow:
+        value: 1001.0
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PS: 0.9355644355644356
+          SM: 0.0004995004995004995
+          PEN: 0.060939060939060936
+          INIT: 0.000999000999000999
+          PVA: 0.001998001998001998
+        source: DESIGN.md batch balance
+- id: S15
+  title: Storage gas to oxidation
+  from: T101.s15
+  to: SV.s15
+  template: mixS15
+  state:
+    design:
+      flow:
+        value: 1
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PEN: 1.0
+        source: DESIGN.md batch balance
+- id: S16
+  title: Expandable beads
+  from: T101.s16
+  to: EPS.s16
+  template: mixS16
+  state:
+    design:
+      flow:
+        value: 1000.0
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED, DESIGN.md batch balance
+      composition:
+        provenance: assumed
+        basis: mass_fraction
+        values:
+          PS: 0.9365
+          SM: 0.0005
+          PEN: 0.06
+          INIT: 0.001
+          PVA: 0.002
+        source: DESIGN.md batch balance

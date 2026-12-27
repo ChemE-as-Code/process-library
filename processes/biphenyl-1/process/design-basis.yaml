@@ -1,0 +1,17 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+schema: cheme/design_basis/v1
+capacity: {basis: Molten biphenyl, product_kg_per_h: 574.4397, operating_time: {value: 8000, unit: h/a, provenance: assumed}}
+feeds:
+  - {name: Liquid benzene, terminal: BZ, source_of_values: "Pure surrogate, 300 K and 150 kPa(a) ASSUMED D-002"}
+products:
+  - {name: Molten biphenyl, terminal: BP, purity: "Pure model cut ASSUMED", use: bulk intermediate}
+  - {name: Mixed terphenyls, terminal: TP, purity: "C18H14 only ASSUMED", use: feed for further processing}
+  - {name: Gas purge, terminal: GAS, use: internal furnace fuel}
+utilities:
+  - {name: Fired heat, use: thermal coupling}
+  - {name: Hot oil, use: reboilers}
+  - {name: Cooling water, use: quench and condensation}
+site: {}
+assumptions:
+  - "US2702307A Example VI at 898 K, 7.45% per pass to biphenyl and 90% overall pure yield. ASSUMED all higher boilers are terphenyls (D-002)."
+  - "ASSUMED generic European site, 8000 h/a, complete recovery and no trace contaminants. See DESIGN.md D-002 and D-003."

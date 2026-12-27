@@ -1,0 +1,122 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps, with
+# the sizes the concept can give. Stage counts are equilibrium stages of scripts/columns_check.py,
+# not trays. All values ASSUMED; design pressures, temperatures and materials are not set yet.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_t101
+    TagName: T-101
+    type: Tank
+    EquipmentDescription: "Reactor feed tank: fresh vinyl acetate and the uninhibited vinyl acetate/methanol recycle"
+    note: "Kept cold, small and nitrogen-blanketed: recycled monomer without inhibitor is the runaway case of D-012."
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: "First polymerisation reactor, 333 K, boiling at atmospheric pressure, reflux condenser on cooling water"
+    note: "About 60 m3 filled for 1.7 h at about 35 m3/h of feed (US 3,278,505 A Example 1: 1.74 h per zone); Q1 1.68 MW; inhibitor shot and dump (D-004, D-012)."
+  - id: eq_r102
+    TagName: R-102
+    type: StirredTankReactor
+    EquipmentDescription: "Second polymerisation reactor, 333 K, reflux condenser on cooling water"
+    note: "As R-101; Q2 1.35 MW; the more viscous of the two (37 wt% polymer) (D-004, D-012)."
+  - id: eq_c101
+    TagName: C-101
+    type: ProcessColumn
+    EquipmentDescription: "Paste stripper with wide-clearance trays for the viscous solution, methanol vapour from the bottom"
+    note: "8 equilibrium stages by scripts/columns_check.py on a polymer-free basis; a low stage efficiency on the paste is expected, not estimated (D-005)."
+  - id: eq_e102
+    TagName: E-102
+    type: Evaporator
+    EquipmentDescription: "Methanol vaporiser, kettle on LP steam with a continuous blowdown that carries the sodium acetate out"
+    note: "Q3 3.77 MW (D-005)."
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: "Stripper overhead condenser on cooling water"
+    note: "Q4 4.00 MW (D-005)."
+  - id: eq_v103
+    TagName: V-103
+    type: Vessel
+    EquipmentDescription: "Overhead receiver with the recycle purge"
+    note: "Uninhibited vinyl acetate: minimum hold-up (D-005, D-012)."
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: "Paste cooler, 338 to 313 K"
+    note: "Q5 0.49 MW; viscous side, scraped-surface or static-mixer type (D-006)."
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: "Methanolysis belt: static mixer for the catalyst, enclosed moving belt on which the solution gels"
+    note: "Residence of the order of 12 min (US 4,948,857 A: 12.5 min at 44 C) to 1 h (US 12,065,517 B2: 40 C) (D-006)."
+  - id: eq_r202
+    TagName: R-202
+    type: Reactor
+    EquipmentDescription: "Gel chopper and mill with neutralisation by acetic acid"
+    note: "Solvent-wet solid, inerted (D-006, D-012)."
+  - id: eq_t202
+    TagName: T-202
+    type: Tank
+    EquipmentDescription: "First reslurry tank"
+    note: "D-007."
+  - id: eq_cf201
+    TagName: CF-201
+    type: Centrifuge
+    EquipmentDescription: "First centrifuge, cake 50 wt% polymer"
+    note: "US 3,541,069 A: 45 to 55 % polymer in the cake (D-007)."
+  - id: eq_t203
+    TagName: T-203
+    type: Tank
+    EquipmentDescription: "Second reslurry tank"
+    note: "D-007."
+  - id: eq_cf202
+    TagName: CF-202
+    type: Centrifuge
+    EquipmentDescription: "Second centrifuge, cake 50 wt% polymer"
+    note: "D-007."
+  - id: eq_d201
+    TagName: D-201
+    type: Dryer
+    EquipmentDescription: "Rotary dryer, steam-heated, closed nitrogen loop with solvent condenser"
+    note: "Polymer to 378 K; Q6 2.42 MW, Q7 2.41 MW; oxygen monitored (D-007, D-012)."
+  - id: eq_t301
+    TagName: T-301
+    type: Tank
+    EquipmentDescription: "Mother liquor tank"
+    note: "D-008."
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: "Azeotrope column: methyl acetate/methanol overhead, methanol with the sodium acetate at the bottom"
+    note: "30 equilibrium stages, reflux 1.7 against a lowest 1.41 (D-008); reboiler 6.14 MW, condenser 5.86 MW."
+  - id: eq_t302
+    TagName: T-302
+    type: Tank
+    EquipmentDescription: "Recovered methanol tank"
+    note: "D-008."
+  - id: eq_c301
+    TagName: C-301
+    type: ProcessColumn
+    EquipmentDescription: "Extractive distillation of methyl acetate with water"
+    note: "18 equilibrium stages, water fed below the top, reflux 0.7 inside the window 0.42 to 0.98 (D-008)."
+  - id: eq_c302
+    TagName: C-302
+    type: ProcessColumn
+    EquipmentDescription: "Methanol/water column"
+    note: "28 equilibrium stages, reflux 2.3 against a lowest 1.86 (D-008); austenitic steel for the acetate-bearing water."
+  - id: eq_t303
+    TagName: T-303
+    type: Tank
+    EquipmentDescription: "Extraction water tank with the salt purge and the make-up"
+    note: "D-008."
+  - id: eq_e302
+    TagName: E-302
+    type: PlateHeatExchanger
+    EquipmentDescription: "Extraction water cooler, to 328 K"
+    note: "Q14 0.90 MW, recoverable against the C-201 feed (D-009)."
+  - id: eq_t304
+    TagName: T-304
+    type: Tank
+    EquipmentDescription: "Clean methanol tank"
+    note: "Fresh and distilled methanol for the cake wash (D-007)."

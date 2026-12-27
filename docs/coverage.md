@@ -112,7 +112,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | rank | id | product or process | family | volume (Mt/a) | GHG and other burdens | variants | feeds | tier | covered |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `ammonia` **next** | Ammonia | ammonia | 100-1000 (iea-ammonia-2021) | high; NOx, natural gas use | smr, smr-ccs, coal-gasification, electrolytic | nitric-acid, urea, ammonium-nitrate, ammonium-sulfate, npk-fertilizers, acrylonitrile, caprolactam | 2 | ammonia-1 (T2) |
-| 2 | `hydrogen` **next** | Hydrogen | hydrogen | 10-100 (iea-ghr-2023) | high | smr, smr-ccs, atr-ccs, coal-gasification, pem, alkaline, soec, by-product | ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda | 2 | hydrogen-1 (T2), hydrogen-pem-electrolysis-1 (T2) |
+| 2 | `hydrogen` **next** | Hydrogen | hydrogen | 10-100 (iea-ghr-2023) | high | smr, smr-ccs, atr-ccs, coal-gasification, pem, alkaline, soec, by-product | ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda, propylene-glycol | 2 | hydrogen-1 (T2), hydrogen-pem-electrolysis-1 (T2) |
 | 3 | `air-separation` | Oxygen, nitrogen and argon by air separation | air-separation | n/a, to be sourced | medium | cryogenic, psa-vsa, membrane | ammonia, ethylene-oxide, iron-steel, e-fuels, methanol | 2 | asu-1 (T2) |
 | 4 | `ethylene` | Ethylene and propylene by steam cracking | olefins | 100-1000 (iea-petchem-2018) | high | naphtha, ethane, lpg, mto, bio-ethanol, ethane-odh | ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx | 1 | ethylene-1 (T2), ethylene-naphtha-1 (T2), bio-ethylene-1 (T2), ethylene-odh-1 (T2) |
 | 5 | `methanol` **next** | Methanol | methanol | n/a, to be sourced | high | natural-gas, coal, e-methanol, biomass | formaldehyde, acetic-acid, mto-olefins, e-fuels | 2 | methanol-1 (T2) |
@@ -161,7 +161,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 48 | `sulfur-recovery` | Sulfur recovery (Claus) | sulfuric-acid | 10-100 (usgs-mcs-2024) | low; SO2 | - | sulfuric-acid | 2 | sulfur-recovery-1 (T2) |
 | 49 | `bio-ethylene` | Bio-ethylene by ethanol dehydration | bio-based-chemicals | n/a, to be sourced | medium | - | polyethylene | 2 | bio-ethylene-1 (T2) |
 | 50 | `waste-incineration` | Waste incineration with energy recovery | waste-treatment | n/a, to be sourced | medium | - | steam-generation | 2 | waste-incineration-1 (T2) |
-| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium; N2O | - | polyamide-6 | 2 | caprolactam-1 (T2) |
+| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium; N2O | conventional, pa6-recycling | polyamide-6 | 2 | caprolactam-1 (T2), caprolactam-pa6-recycling-1 (T2) |
 | 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low; HCN by-product | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
 | 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium; phosgene | - | - | 0 | mdi-1 (T2), tdi-1 (T2) |
 | 54 | `polystyrene` | Polystyrene | polymers | n/a, to be sourced | low | - | - | 0 | polystyrene-1 (T2) |
@@ -183,7 +183,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 70 | `ethanol-synthetic` | Ethanol by direct hydration of ethylene | oxygenates | n/a, to be sourced | n/a | - | - | 2 | ethanol-1 (T2) |
 | 71 | `flaring` | Flaring of waste gas | waste-treatment | n/a, to be sourced | n/a | - | - | 2 | utility-flare (T2) |
 | 72 | `formic-acid` | Formic acid (methyl formate hydrolysis) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | formic-acid-1 (T2) |
-| 73 | `glycerol-refining` | Glycerol refining (from biodiesel crude glycerol) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | glycerol-1 (T2) |
+| 73 | `glycerol-refining` | Glycerol refining (from biodiesel crude glycerol) | bio-based-chemicals | n/a, to be sourced | n/a | - | propylene-glycol | 2 | glycerol-1 (T2) |
 | 74 | `hydrazine` | Hydrazine hydrate | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydrazine-1 (T2) |
 | 75 | `hydrogen-bromide` | Hydrogen bromide and hydrobromic acid | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydrogen-bromide-1 (T2) |
 | 76 | `hydrogen-chloride` | Hydrogen chloride and hydrochloric acid (synthesis) | chlor-alkali | n/a, to be sourced | n/a | - | - | 2 | hydrogen-chloride-1 (T2) |
@@ -261,7 +261,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 148 | `polyamide-6` | Polyamide 6 (nylon 6) | polymers | n/a, to be sourced | n/a | continuous-vk, batch-autoclave | - | 2 | polyamide-6-1 (T2) |
 | 149 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 | 150 | `polycarbonate` | Bisphenol A polycarbonate | polymers | 1-10 (wikipedia-polycarbonate) | n/a | interfacial, melt-transesterification | - | 2 | polycarbonate-1 (T2) |
-| 151 | `propylene-glycol` | Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | - | - | 2 | propylene-glycol-1 (T2) |
+| 151 | `propylene-glycol` | Propylene glycol (MPG) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | hydration, hydrogenolysis | - | 2 | propylene-glycol-1 (T2), propylene-glycol-glycerol-1 (T2) |
 | 152 | `thiamine` | Thiamine chloride hydrochloride (vitamin B1) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | thiamine-1 (T2) |
 | 153 | `aluminium-sulfate` | Aluminium sulfate (solid and liquid alum, from aluminium hydroxide) | inorganic-chemicals | n/a, to be sourced | low | hydroxide, bauxite-clay | - | 2 | aluminium-sulfate-1 (T2) |
 | 154 | `isophorone` | Isophorone (self-condensation of acetone) | oxygenates | n/a, to be sourced | n/a | liquid-phase-alkali, vapour-phase-solid-base | isophorone-diamine | 2 | isophorone-1 (T2) |
@@ -338,7 +338,45 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 225 | `benzoic-acid` | Benzoic acid | aromatics | n/a, to be sourced | n/a | - | benzoyl-chloride | 2 | benzoic-acid-1 (T2) |
 | 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
+| 228 | `anaerobic-wastewater-pretreatment` | High-rate anaerobic pretreatment of industrial wastewater | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | anaerobic-wastewater-pretreatment-1 (T2) |
+| - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
+| - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
+| - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
+| - | `azodicarbonamide` | Azodicarbonamide (chemical blowing agent) | nitrogen-organics | n/a, to be sourced | n/a | chlorine-oxidation, peroxide-oxidation, chlorate-oxidation | - | 2 | - |
+| - | `biphenyl` | Biphenyl by thermal benzene coupling | aromatics | n/a, to be sourced | n/a | - | - | 2 | biphenyl-1 (T2) |
+| - | `butanone` | Butanone (methyl ethyl ketone) from n-butenes via 2-butanol | oxygenates | n/a, to be sourced | low; VOC emissions | - | hydrazine | 2 | butanone-1 (T2) |
+| - | `carbon-disulfide` | Carbon disulfide | sulfur-organics | n/a, to be sourced | low | - | thiamine | 2 | carbon-disulfide-1 (T2) |
+| - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
+| - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
+| - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
+| - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
+| - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
+| - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
+| - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
+| - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
+| - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
+| - | `hydrogen-methanol-reforming` | Hydrogen by methanol steam reforming | hydrogen | n/a, to be sourced | low | - | - | 2 | hydrogen-methanol-reforming-1 (T2) |
+| - | `linear-paraffins` | Linear paraffins from kerosene | refining | n/a, to be sourced | low | molecular-sieve | linear-alkylbenzene | 2 | linear-paraffins-1 (T2) |
+| - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
+| - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
+| - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
+| - | `niacin` | Niacin (nicotinic acid and nicotinamide) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | niacin-1 (T2) |
+| - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
+| - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
+| - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
+| - | `polyester-polyol` | Polyester polyol (aliphatic adipate diol for polyurethanes) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyester-polyols-1 (T2) |
+| - | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2) |
+| - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
+| - | `sodium-bicarbonate` | Sodium bicarbonate (refined) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-bicarbonate-1 (T2) |
+| - | `sodium-sulfite` | Anhydrous sodium sulfite | inorganic-chemicals | n/a, to be sourced | low | - | chlor-alkali, paracetamol | 2 | sodium-sulfite-1 (T2) |
+| - | `sodium-tripolyphosphate` | Sodium tripolyphosphate (STPP) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-tripolyphosphate-1 (T2) |
+| - | `sulfanilic-acid` | Sulfanilic acid | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | sulfanilic-acid-1 (T2) |
+| - | `synthesis-gas-residue` | Synthesis gas (CO-rich, from heavy residue) | syngas | n/a, to be sourced | n/a | - | - | 2 | syngas-residue-pox-1 (T2) |
+| - | `tetrachloroethylene` | Tetrachloroethylene (perchloroethylene), with trichloroethylene | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-oxychlorination, chlorinolysis, edc-chlorination, acetylene | - | 2 | - |
+| - | `trioxane` | 1,3,5-Trioxane | oxygenates | n/a, to be sourced | low | - | - | 2 | trioxane-1 (T2) |
+| - | `uan-solution` | Urea-ammonium nitrate (UAN) solution | fertilizers | n/a, to be sourced | medium | integrated-partial-recycle, blending | - | 2 | - |
+| - | `vinylidene-chloride` | Vinylidene chloride (1,1-dichloroethylene) | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-chlorination-caustic, vcm-chlorination-caustic, gas-phase | - | 2 | - |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

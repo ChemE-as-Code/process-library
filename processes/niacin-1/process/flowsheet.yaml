@@ -1,0 +1,730 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Niacin (nicotinamide and nicotinic acid) by gas-phase ammoxidation of 3-picoline and hydrolysis
+# of the nitrile, about 8 kt/a of the two crystalline vitamins together. Where the values come
+# from (DESIGN.md):
+# - the feeds, the quench water and the dilution water: design specifications that
+#   `cheme process propagate --fill` solves together with the two tears;
+# - R101: the conversions of US 5,719,045 Example 2b with the by-product split of US 8,357,334 B2
+#   Table 1 (D-004); R401, R501, R601: the hydrolysis sources (D-006, D-007); H301: ASSUMED
+#   destruction (D-008);
+# - C201, C501, P401 and X601: component separators with splits from the same patents or ASSUMED;
+# - no energy stream is carried: no duty of this concept is calculated (D-009, L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: Niacin (3-picoline ammoxidation and nitrile hydrolysis), about 8 kt/a
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 500 kg/h of nicotinamide and about 493 kg/h of nicotinic acid, the recovered nitrile split half and half by mass between the two trains (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+specs:
+  - id: SP-RATE
+    vary:
+      stream: S1
+      initial: 856.2
+      with: {S11: 0.02318}
+    target: {stream: S19, quantity: flow, value: 500.0}
+    provenance: assumed
+    source: "D-002: 500 kg/h of nicotinamide, 4000 t/a at 8000 h/a, ASSUMED; the follower is the oxidiser's support fuel, 0.02318 kg per kg of 3-picoline (ASSUMED 0.02 kg per kg of product, D-008)"
+  - id: SP-NH3
+    vary: {stream: S2, initial: 94.4}
+    target: {stream: S4, component: NH3, quantity: ratio, value: 1.48, basis: mole, per: {stream: S4, component: MP}}
+    provenance: given
+    source: "D-004: US 5,719,045 Example 2b feeds 0.84 kg/h of ammonia on 3.1 kg/h of 3-picoline, 1.48 mol/mol; met by the recycle gas, the stripped ammonia of the acid train and the make-up"
+  - id: SP-AIR
+    vary: {stream: S3, initial: 2644.8}
+    target: {stream: S4, component: O2, quantity: ratio, value: 3.08, basis: mole, per: {stream: S4, component: MP}}
+    provenance: given
+    source: "D-004: US 8,357,334 B2 Table 1, streams 20 and 10: 1014 kg/h of oxygen to the reactor against 958 kg/h of 3-picoline derived from its nitrile and methylpyridine, 3.08 mol/mol; 1.89 of it is consumed. NOT the ratio of US 5,719,045 Example 2b, whose own feed gas is 3-picoline:O2:NH3 = 1:1.9:1.5 although its yield and temperature are used: the combination is ASSUMED (D-004)"
+  - id: SP-WATER
+    vary: {stream: S6, initial: 1375.0}
+    target: {stream: S7, component: CP, quantity: fraction, value: 0.296, basis: mass}
+    provenance: given
+    source: "D-005: US 8,357,334 B2 Table 1, stream 14: 954 kg/h of 3-cyanopyridine in 3219 kg/h of eluate, 29.6 wt% (the patent's text says 29.7 %)"
+  - id: SP-DIL
+    vary: {stream: S16, initial: 1445.0}
+    target: {stream: S17, component: CP, quantity: fraction, value: 0.15, basis: mass}
+    provenance: given
+    source: "D-006: US 5,719,045 Example 3b feeds the cascade a 15 % aqueous 3-cyanopyridine solution"
+  - id: SP-NAOH
+    vary: {stream: S21, initial: 338.2, with: {S29: 0.6666667}}
+    target: {stream: S21, component: NAOH, quantity: ratio, value: 1.002, basis: mole, per: {stream: S15, component: CP}}
+    provenance: given
+    source: "D-007: US 4,959,478 Examples 1 and 2 feed 3.85 kg/h of 30 wt% caustic soda (28.88 mol) on 10 kg/h of a 30 % nitrile solution (28.82 mol), which the patent calls equimolar and which is 1.002 mol/mol; the 0.2 % excess leaves unreacted with the mother liquor (D-007)"
+  - id: SP-H2SO4
+    vary: {stream: S25, initial: 210.1, with: {S31: 3.925}}
+    target: {stream: S25, component: H2SO4, quantity: ratio, value: 0.5015, basis: mole, per: {stream: S15, component: CP}}
+    provenance: assumed
+    source: "D-007: 0.5000 mol of sulfuric acid per mole of nicotinate, 0.0010 for the caustic excess of SP-NAOH and 0.0005 over the equivalence point, ASSUMED: US 4,959,478 Example 2 adds its 20 wt% acid to pH 3.9 to 4.0, which is below the equivalence point of the nicotinate, and states no amount. The small excess leaves with the mother liquor."
+  - id: SP-CAIR
+    vary: {stream: S12, initial: 675.0}
+    target: {stream: S13, component: O2, quantity: fraction, value: 0.03, basis: mole}
+    provenance: assumed
+    source: "D-008: 3 vol% oxygen in the flue gas, ASSUMED; no open source gives the oxidiser's excess air"
+
+tears:
+  - stream: S9
+    initial:
+      flow: 14630
+      unit: kg/h
+      basis: mole_fraction
+      composition: {N2: 0.8664, O2: 0.0184, CO2: 0.0416, H2O: 0.0563, HCN: 0.0092, NH3: 0.0078, MP: 0.0003}
+  - stream: S23
+    initial: {flow: 359.3, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.20, H2O: 0.80}}
+convergence: {method: wegstein, max_iterations: 400}
+
+feeds:
+  - {id: MPF, title: "3-Picoline (purchased; the pyridine-base plant is outside the boundary)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: "Ammonia make-up (made by processes/ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRF, title: Process air (dry), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WF, title: Process water to the recovery column, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DWF, title: Dilution water of the biocatalytic cascade, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOHF, title: "Caustic soda, 50 wt% as delivered (made by processes/chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SAF, title: "Sulfuric acid, 98.5 wt% as delivered (made by processes/sulfuric-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: RWF, title: "Water for diluting the delivered caustic soda and sulfuric acid", category: raw_material, ports: [{id: caustic, direction: out}, {id: acid, direction: out}]}
+  - {id: NGF, title: Natural gas support fuel of the thermal oxidiser (taken as methane), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAIRF, title: Combustion air of the thermal oxidiser, category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: NAMP, title: Nicotinamide crystals to packing, category: product, ports: [{id: in, direction: in}]}
+  - {id: NIAP, title: Nicotinic acid crystals to packing, category: product, ports: [{id: in, direction: in}]}
+  - {id: WWA, title: "Condensate and retentate of the amide train to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WWB, title: "Sodium sulfate mother liquor of the acid train to treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Thermal oxidiser flue gas to the stack (atmosphere), category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: FEED
+    title: Feed preparation and preheating
+    class: Mixing
+    ports:
+      - {id: mp, direction: in}
+      - {id: nh3, direction: in}
+      - {id: air, direction: in}
+      - {id: rec, direction: in}
+      - {id: nh3r, direction: in}
+      - {id: out, direction: out}
+  - id: RXN
+    title: Gas-phase ammoxidation
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: REC
+    title: Nitrile recovery and gas recycle
+    class: SeparatingByPhysicalProcess
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: amide, direction: out}
+      - {id: acid, direction: out}
+      - {id: purge, direction: out}
+      - {id: rec, direction: out}
+  - id: OXI
+    title: Thermal oxidation of the purge gas
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: fuel, direction: in}
+      - {id: air, direction: in}
+      - {id: stack, direction: out}
+  - id: AMD
+    title: Biocatalytic hydration to nicotinamide
+    class: ReactingChemicals
+    ports:
+      - {id: nitrile, direction: in}
+      - {id: water, direction: in}
+      - {id: product, direction: out}
+      - {id: ww, direction: out}
+  - id: ACD
+    title: Alkaline hydrolysis and acidification to nicotinic acid
+    class: ReactingChemicals
+    ports:
+      - {id: nitrile, direction: in}
+      - {id: caustic, direction: in}
+      - {id: cwater, direction: in}
+      - {id: acid, direction: in}
+      - {id: awater, direction: in}
+      - {id: nh3, direction: out}
+      - {id: product, direction: out}
+      - {id: liquor, direction: out}
+
+steps:
+  - id: M101
+    block: FEED
+    title: Reactor feed mixing, vaporisation and preheating
+    class: Mixing
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: mp, direction: in, delegates: mp}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: air, direction: in, delegates: air}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: nh3r, direction: in, delegates: nh3r}
+      - {id: out, direction: out, delegates: out}
+  - id: R101
+    block: RXN
+    title: Multitubular ammoxidation reactor in a salt-melt bath
+    class: ReactingChemicals
+    reactions: [AMMOX, MP_HCN, MP_COMB]
+    reactor: conversion
+    catalyst: VTIZRMO
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out, delegates: out}
+  - id: C201
+    block: REC
+    title: Absorption and stripping column with its condenser and condensate return
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        bottoms: {CP: 0.986, H2O: 0.7733}
+      provenance: assumed
+      source: "D-005: US 8,357,334 B2 states a recovery yield above 98 % and strips the ammonia, the carbon dioxide, the hydrogen cyanide and the methylpyridine out with the gas (its Table 1 leaves only traces of them in the eluate); the water split is the one that leaves the off-gas saturated at 308 K and 100 kPa(a) (IAPWS 5.63 kPa), ASSUMED"
+    links: [{target: equipment, ref: C-201}, {target: equipment, ref: E-201}, {target: equipment, ref: V-201}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: water, direction: in, delegates: water}
+      - {id: bottoms, direction: out}
+      - {id: offgas, direction: out}
+  - id: SPG
+    block: REC
+    title: Off-gas purge and recycle blower
+    class: SplittingMaterial
+    split: {purge: 0.139}
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: recycle, direction: out, delegates: rec}
+      - {id: purge, direction: out, delegates: purge}
+  - id: SPN
+    block: REC
+    title: Nitrile solution split to the two hydrolysis trains
+    class: SplittingMaterial
+    split: {amide: 0.5}
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: amide, direction: out, delegates: amide}
+      - {id: acid, direction: out, delegates: acid}
+  - id: H301
+    block: OXI
+    title: Thermal oxidiser with its recuperator
+    class: ReactingChemicals
+    reactions: [TO_HCN, TO_HCN_NO, TO_NH3, TO_NH3_NO, TO_MP, TO_CP, TO_CH4]
+    reactor: conversion
+    links: [{target: equipment, ref: H-301}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: stack}
+  - id: M401
+    block: AMD
+    title: Dilution of the nitrile solution to 15 wt%
+    class: Mixing
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: nitrile, direction: in, delegates: nitrile}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: R401
+    block: AMD
+    title: Three-reactor cascade of immobilised nitrile hydratase cells
+    class: ReactingChemicals
+    reactions: [HYDRAT]
+    reactor: conversion
+    catalyst: NHASE
+    links: [{target: equipment, ref: R-401}, {target: equipment, ref: R-402}, {target: equipment, ref: R-403}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: P401
+    block: AMD
+    title: Carbon and resin treatment, ultrafiltration, falling-film evaporation and spray drying
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        product: {NAM: 0.98}
+      provenance: assumed
+      source: "D-006: 98 % of the nicotinamide isolated over the carbon and resin treatment, the two filtrations, the ultrafiltration, the evaporator and the spray dryer, ASSUMED; US 5,719,045 Example 3b names the steps and the purity above 99.7 % but no isolated yield. The residual nitrile and the lost amide leave with the retentate and the condensate."
+    links: [{target: equipment, ref: D-401}, {target: equipment, ref: E-401}, {target: equipment, ref: F-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: product, direction: out, delegates: product}
+      - {id: ww, direction: out, delegates: ww}
+  - id: M501
+    block: ACD
+    title: Dilution of the delivered caustic soda to 30 wt%
+    class: Mixing
+    links: [{target: equipment, ref: M-501}]
+    ports:
+      - {id: conc, direction: in, delegates: caustic}
+      - {id: water, direction: in, delegates: cwater}
+      - {id: out, direction: out}
+  - id: R501
+    block: ACD
+    title: Alkaline hydrolysis in a pressure flow tube
+    class: ReactingChemicals
+    reactions: [SAPON]
+    reactor: conversion
+    links: [{target: equipment, ref: R-501}]
+    ports:
+      - {id: nitrile, direction: in, delegates: nitrile}
+      - {id: caustic, direction: in}
+      - {id: out, direction: out}
+  - id: C501
+    block: ACD
+    title: Let-down and ammonia stripping
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        vapour: {NH3: 1.0, H2O: 0.21094}
+      provenance: assumed
+      source: "D-007: US 4,959,478 lets the hydrolysate down to ambient pressure and strips the ammonia off in a thin-layer evaporator before acidification, and states no residual ammonia, so all of it is taken overhead; the water that goes with it is set by the ASSUMED 20 wt% ammonia liquor returned to the reactor feed"
+    links: [{target: equipment, ref: C-501}, {target: equipment, ref: E-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out, delegates: nh3}
+      - {id: liquor, direction: out}
+  - id: M601
+    block: ACD
+    title: Dilution of the delivered sulfuric acid to 20 wt%
+    class: Mixing
+    links: [{target: equipment, ref: M-601}]
+    ports:
+      - {id: conc, direction: in, delegates: acid}
+      - {id: water, direction: in, delegates: awater}
+      - {id: out, direction: out}
+  - id: R601
+    block: ACD
+    title: Acidification of the nicotinate at 110 C
+    class: ReactingChemicals
+    reactions: [ACIDIF, NEUTR]
+    reactor: conversion
+    links: [{target: equipment, ref: R-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: acid, direction: in}
+      - {id: out, direction: out}
+  - id: X601
+    block: ACD
+    title: Cooling crystallisation, centrifuge, wash and dryer
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        product: {NIA: 0.948}
+      provenance: given
+      source: "D-007: US 4,959,478 Example 2 isolates 94.8 % of the nitrile fed as pharmacopoeial nicotinic acid with 20 wt% sulfuric acid, cooling to 20 C, centrifuging, washing and drying; the hydrolysis above is taken as complete, so the whole isolated yield sits here"
+    links: [{target: equipment, ref: X-601}, {target: equipment, ref: S-601}, {target: equipment, ref: D-601}]
+    ports:
+      - {id: in, direction: in}
+      - {id: product, direction: out, delegates: product}
+      - {id: liquor, direction: out, delegates: liquor}
+
+streams:
+  - id: S1
+    title: 3-Picoline
+    from: MPF.out
+    to: M101.mp
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: delivered liquid at ambient temperature, ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-003: pumped to the vaporiser, ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-003: taken as pure 3-picoline; the purchased grade's specification is not stated in any open source read (Open)"
+          basis: mass_fraction
+          values: {MP: 1.0}
+        flow: {value: 856.162, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S19 flow kg/h 500)', fingerprint: 20ab1fb02558da1b}
+  - id: S2
+    title: Ammonia make-up
+    from: NH3F.out
+    to: M101.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid ammonia at ambient temperature, ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-003: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-003: anhydrous ammonia taken as pure"
+          basis: mass_fraction
+          values: {NH3: 1.0}
+        flow: {value: 94.372, provenance: calculated, source: 'cheme process propagate: spec SP-NH3 (S4 NH3 per S4 MP (mole) 1.48)', fingerprint: 20ab1fb02558da1b}
+  - id: S3
+    title: Process air
+    from: AIRF.out
+    to: M101.air
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: given, source: "D-004: US 8,357,334 B2 Table 1, stream 19: 20 C"}
+        pressure: {value: 170.0, provenance: given, source: "D-004: US 8,357,334 B2 Table 1, stream 19: 1.70 bar"}
+        composition:
+          provenance: assumed
+          source: "D-003: dry air, argon counted as nitrogen (ASSUMED); the water the air carries is left out"
+          basis: mole_fraction
+          values: {O2: 0.21, N2: 0.79}
+        flow: {value: 2645.09, provenance: calculated, source: 'cheme process propagate: spec SP-AIR (S4 O2 per S4 MP (mole) 3.08)', fingerprint: 20ab1fb02558da1b}
+  - id: S4
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 613.15, provenance: assumed, source: "D-004: the feed is preheated to the bed temperature of US 5,719,045 Example 2b (340 C), ASSUMED; Jubilant preheats to 275 to 425 C (WO 2003/022819 A1)"}
+        pressure: {value: 140.0, provenance: assumed, source: "D-004: ASSUMED, inside the 100 to 400 kPa(a) window of the catalyst"}
+        flow: {value: 18583.8, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S9 S23', fingerprint: f98e04532099f6b2}
+        composition: {basis: mole_fraction, values: {MP: 0.0144658, NH3: 0.0214094, O2: 0.0445546, N2: 0.808582, H2O: 0.0699694, CP: 0.000159554, HCN: 0.00741926, CO2: 0.0334404, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S9 S23', fingerprint: 2999567b965e7c0c}
+  - id: S5
+    title: Reactor effluent
+    from: R101.out
+    to: C201.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 613.15, provenance: assumed, source: "D-004: the salt-melt bath holds the bed at 340 C; the effluent leaves at bed temperature, ASSUMED (US 8,357,334 B2 Table 1 has 350 C at the column inlet)"}
+        pressure: {value: 114.0, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 10: 1.14 bar"}
+        flow: {value: 18583.8, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 23a4f135eeb3d7e8}
+        composition: {basis: mole_fraction, values: {MP: 0.000286888, NH3: 0.00727263, O2: 0.0170232, N2: 0.802243, H2O: 0.112991, CP: 0.0131256, HCN: 0.00854472, CO2: 0.0385131, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: b831a71ff3621a7f}
+  - id: S6
+    title: Process water
+    from: WF.out
+    to: C201.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 21: 20 C"}
+        pressure: {value: 105.0, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 21: 1.05 bar"}
+        composition:
+          provenance: assumed
+          source: "D-005: demineralised water taken as pure"
+          basis: mass_fraction
+          values: {H2O: 1.0}
+        flow: {value: 1375.05, provenance: calculated, source: 'cheme process propagate: spec SP-WATER (S7 CP mass fraction 0.296)', fingerprint: 20ab1fb02558da1b}
+  - id: S7
+    title: Aqueous 3-cyanopyridine (column bottoms)
+    from: C201.bottoms
+    to: SPN.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 14: 40 C, the patent cooling the eluate below 50 C against hydrolysis"}
+        pressure: {value: 115.0, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 14: 1.15 bar"}
+        flow: {value: 2968.5, provenance: calculated, source: 'cheme process propagate: separator C201 from S5 S6', fingerprint: e13466c736fa143e}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.932181, CP: 0.0678192, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S5 S6', fingerprint: e13466c736fa143e}
+  - id: S8
+    title: Column off-gas
+    from: C201.offgas
+    to: SPG.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 17: 35 C after the condenser"}
+        pressure: {value: 100.0, provenance: given, source: "D-005: US 8,357,334 B2 Table 1, stream 17: 1.00 bar"}
+        flow: {value: 16990.4, provenance: calculated, source: 'cheme process propagate: separator C201 from S5 S6', fingerprint: e13466c736fa143e}
+        composition: {basis: mole_fraction, values: {MP: 0.000309742, NH3: 0.00785198, O2: 0.0183793, N2: 0.866151, H2O: 0.0563034, CP: 0.000198397, HCN: 0.0092254, CO2: 0.0415811, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S5 S6', fingerprint: e13466c736fa143e}
+  - id: S9
+    title: Recycle gas
+    from: SPG.recycle
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-005: leaves the blower at the off-gas temperature, the compression heat left out, ASSUMED"}
+        pressure: {value: 170.0, provenance: assumed, source: "D-005: raised to the air pressure, ASSUMED"}
+        flow: {value: 14628.7, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+        composition: {basis: mole_fraction, values: {MP: 0.000309742, NH3: 0.00785196, O2: 0.0183793, N2: 0.866151, H2O: 0.0563032, CP: 0.000198396, HCN: 0.00922541, CO2: 0.0415812, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+  - id: S10
+    title: Purge gas
+    from: SPG.purge
+    to: H301.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: given, source: "D-005: the off-gas temperature"}
+        pressure: {value: 100.0, provenance: given, source: "D-005: the off-gas pressure"}
+        flow: {value: 2361.67, provenance: calculated, source: 'cheme process propagate: splitter SPG from S8', fingerprint: 7c624b5320fb12c8}
+        composition: {basis: mole_fraction, values: {MP: 0.000309742, NH3: 0.00785198, O2: 0.0183793, N2: 0.866151, H2O: 0.0563034, CP: 0.000198397, HCN: 0.0092254, CO2: 0.0415811, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPG from S8', fingerprint: 93da7f8036bd237d}
+  - id: S11
+    title: Natural gas support fuel
+    from: NGF.out
+    to: H301.fuel
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-008: ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-008: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-008: natural gas taken as methane, ASSUMED"
+          basis: mass_fraction
+          values: {CH4: 1.0}
+        flow: {value: 19.8458, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.02318 x S1)', fingerprint: 20ab1fb02558da1b}
+  - id: S12
+    title: Combustion air
+    from: CAIRF.out
+    to: H301.air
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-008: ASSUMED"}
+        pressure: {value: 105.0, provenance: assumed, source: "D-008: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-008: dry air, argon counted as nitrogen (ASSUMED)"
+          basis: mole_fraction
+          values: {O2: 0.21, N2: 0.79}
+        flow: {value: 852.515, provenance: calculated, source: 'cheme process propagate: spec SP-CAIR (S13 O2 mole fraction 0.03)', fingerprint: 20ab1fb02558da1b}
+  - id: S13
+    title: Flue gas to the stack
+    from: H301.out
+    to: STACK.in
+    template: process
+    state:
+      design:
+        temperature: {value: 723.15, provenance: assumed, source: "D-008: 450 C at the stack after the recuperator, ASSUMED"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-008: ASSUMED"}
+        flow: {value: 3234.03, provenance: calculated, source: 'cheme process propagate: reactor H301 from S10 S11 S12', fingerprint: 3dbb0e9c72254819}
+        composition: {basis: mole_fraction, values: {MP: 2.26597e-06, NH3: 5.74425e-05, O2: 0.0299999, N2: 0.842877, H2O: 0.0756696, CP: 1.45141e-06, HCN: 6.749e-05, CO2: 0.0500772, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 1.0779e-05, 'NO': 0.00123683}, provenance: calculated, source: 'cheme process propagate: reactor H301 from S10 S11 S12', fingerprint: 984d5a7a1956920e}
+  - id: S14
+    title: Nitrile solution to the amide train
+    from: SPN.amide
+    to: M401.nitrile
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: given, source: "D-005: the eluate temperature"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006: pumped to the cascade, ASSUMED"}
+        flow: {value: 1484.25, provenance: calculated, source: 'cheme process propagate: splitter SPN from S7', fingerprint: a72709158c469e64}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.932181, CP: 0.0678192, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPN from S7', fingerprint: 6b37c4cda4b37b2e}
+  - id: S15
+    title: Nitrile solution to the acid train
+    from: SPN.acid
+    to: R501.nitrile
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: given, source: "D-005: the eluate temperature"}
+        pressure: {value: 2100.0, provenance: assumed, source: "D-007: pumped to the hydrolysis tube's 2.0 MPa (US 4,959,478), ASSUMED margin"}
+        flow: {value: 1484.25, provenance: calculated, source: 'cheme process propagate: splitter SPN from S7 S14', fingerprint: 8250e054f389e2ad}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.932181, CP: 0.0678192, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPN from S7', fingerprint: 6b37c4cda4b37b2e}
+  - id: S16
+    title: Dilution water
+    from: DWF.out
+    to: M401.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-006: demineralised water taken as pure; the phosphate buffer and the acid and caustic that hold the pH are not modelled (L-4)"
+          basis: mass_fraction
+          values: {H2O: 1.0}
+        flow: {value: 1444.67, provenance: calculated, source: 'cheme process propagate: spec SP-DIL (S17 CP mass fraction 0.15)', fingerprint: 20ab1fb02558da1b}
+  - id: S17
+    title: Diluted nitrile solution, 15 wt%
+    from: M401.out
+    to: R401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 297.15, provenance: given, source: "D-006: US 5,719,045 Example 3b runs the cascade at 24 +/- 2 C"}
+        pressure: {value: 200.0, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 2928.92, provenance: calculated, source: 'cheme process propagate: mixer M401 from S14 S16', fingerprint: 6820e8a838bc0a6e}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.970369, CP: 0.0296308, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S14 S16', fingerprint: 52094be31828709c}
+  - id: S18
+    title: Nicotinamide solution from the cascade
+    from: R401.out
+    to: P401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 297.15, provenance: given, source: "D-006: US 5,719,045 Example 3b: 24 +/- 2 C"}
+        pressure: {value: 150.0, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 2928.92, provenance: calculated, source: 'cheme process propagate: reactor R401 from S17', fingerprint: 8e1e619503e86f17}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.969474, CP: 0.000305263, HCN: 0.0, CO2: 0.0, NAM: 0.030221, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S17', fingerprint: 1d62e59dd5876d2b}
+  - id: S19
+    title: Nicotinamide crystals
+    from: P401.product
+    to: NAMP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooled spray-dried powder, ASSUMED"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 500.001, provenance: calculated, source: 'cheme process propagate: separator P401 from S18', fingerprint: a4eea730d040d478}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.0, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 1.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator P401 from S18', fingerprint: a4eea730d040d478}
+  - id: S20
+    title: Amide-train condensate and retentate
+    from: P401.ww
+    to: WWA.in
+    template: process
+    state:
+      design:
+        temperature: {value: 330.15, provenance: assumed, source: "D-006: the evaporator's condensate, ASSUMED"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 2428.92, provenance: calculated, source: 'cheme process propagate: separator P401 from S18', fingerprint: a4eea730d040d478}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.999063, CP: 0.00031458, HCN: 0.0, CO2: 0.0, NAM: 0.000622867, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator P401 from S18', fingerprint: a4eea730d040d478}
+  - id: S21
+    title: Caustic soda as delivered, 50 wt%
+    from: NAOHF.out
+    to: M501.conc
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007: pumped from the storage tank to the dilution mixer, ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-010: caustic soda bought as the 50 wt% membrane-cell grade that processes/chlor-alkali-1 makes (its product:NAOH), ASSUMED; US 4,959,478 states the strength in the reactor, not the strength as delivered"
+          basis: mass_fraction
+          values: {NAOH: 0.50, H2O: 0.50}
+        flow: {value: 338.238, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (S21 NAOH per S15 CP (mole) 1.002)', fingerprint: 20ab1fb02558da1b}
+  - id: S29
+    title: Dilution water of the caustic soda
+    from: RWF.caustic
+    to: M501.water
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010: ASSUMED"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-010: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-010: demineralised water, taken as pure, ASSUMED"
+          basis: mass_fraction
+          values: {H2O: 1.0}
+        flow: {value: 225.492, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (0.666667 x S21)', fingerprint: 20ab1fb02558da1b}
+  - id: S30
+    title: Caustic soda, 30 wt%
+    from: M501.out
+    to: R501.caustic
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: the heat of dilution is taken out in the mixer's cooler, ASSUMED"}
+        pressure: {value: 2100.0, provenance: assumed, source: "D-007: pumped to the hydrolysis tube, ASSUMED"}
+        flow: {value: 563.73, provenance: calculated, source: 'cheme process propagate: mixer M501 from S21 S29', fingerprint: 5479a25959aad544}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.8382, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.1618, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S21 S29', fingerprint: 8cb2f5dcdcdd92af}
+  - id: S22
+    title: Hydrolysate
+    from: R501.out
+    to: C501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 453.15, provenance: given, source: "D-007: US 4,959,478 Example 1: 180 C in the flow tube"}
+        pressure: {value: 2000.0, provenance: given, source: "D-007: US 4,959,478 Example 1: 2.0 MPa"}
+        flow: {value: 2047.98, provenance: calculated, source: 'cheme process propagate: reactor R501 from S15 S30', fingerprint: f731582f25864ab6}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0501557, O2: 0.0, N2: 0.0, H2O: 0.899588, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0501557, NAOH: 0.000100302, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S15 S30', fingerprint: ef44509ed01aaa53}
+  - id: S23
+    title: Aqueous ammonia returned to the reactor feed
+    from: C501.vapour
+    to: M101.nh3r
+    template: process
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-007: ASSUMED"}
+        pressure: {value: 170.0, provenance: assumed, source: "D-007: raised to the feed pressure, ASSUMED"}
+        flow: {value: 359.485, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.209056, O2: 0.0, N2: 0.0, H2O: 0.790944, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+  - id: S24
+    title: Sodium nicotinate solution
+    from: C501.liquor
+    to: R601.in
+    template: process
+    state:
+      design:
+        temperature: {value: 383.15, provenance: given, source: "D-007: US 4,959,478 precipitates at 110 C"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-007: ASSUMED"}
+        flow: {value: 1688.49, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 779f01eed8589b04}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.933881, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.065987, NAOH: 0.000131962, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator C501 from S22', fingerprint: 779f01eed8589b04}
+  - id: S25
+    title: Sulfuric acid as delivered, 98.5 wt%
+    from: SAF.out
+    to: M601.conc
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ASSUMED"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-007: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-010: sulfuric acid bought as the 98.5 wt% contact-process grade that processes/sulfuric-acid-1 makes (its product:ACID), ASSUMED; US 4,959,478 states the strength added to the nicotinate, not the strength as delivered"
+          basis: mass_fraction
+          values: {H2SO4: 0.985, H2O: 0.015}
+        flow: {value: 210.706, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (S25 H2SO4 per S15 CP (mole) 0.5015)', fingerprint: 20ab1fb02558da1b}
+  - id: S31
+    title: Dilution water of the sulfuric acid
+    from: RWF.acid
+    to: M601.water
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010: ASSUMED"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-010: ASSUMED"}
+        composition:
+          provenance: assumed
+          source: "D-010: demineralised water, taken as pure, ASSUMED"
+          basis: mass_fraction
+          values: {H2O: 1.0}
+        flow: {value: 827.021, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (3.925 x S25)', fingerprint: 20ab1fb02558da1b}
+  - id: S32
+    title: Sulfuric acid, 20 wt%
+    from: M601.out
+    to: R601.acid
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: the heat of dilution is taken out in the mixer's cooler, ASSUMED"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-007: ASSUMED"}
+        flow: {value: 1037.73, provenance: calculated, source: 'cheme process propagate: mixer M601 from S25 S31', fingerprint: 4d6d77a42bbf2c7f}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.956093, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0439066, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S25 S31', fingerprint: ae5761513a1b899e}
+  - id: S26
+    title: Acidified nicotinic acid slurry
+    from: R601.out
+    to: X601.in
+    template: process
+    state:
+      design:
+        temperature: {value: 383.15, provenance: given, source: "D-007: US 4,959,478 Example 2 adds the acid over about 3 h at 110 C"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-007: ASSUMED"}
+        flow: {value: 2726.22, provenance: calculated, source: 'cheme process propagate: reactor R601 from S24 S32', fingerprint: 0f0360cbfaa393ea}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.943503, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0376272, NANIC: 0.0, NAOH: 0.0, H2SO4: 1.88888e-05, NA2SO4: 0.0188512, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R601 from S24 S32', fingerprint: 79402bed1c59db1d}
+  - id: S27
+    title: Nicotinic acid crystals
+    from: X601.product
+    to: NIAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: dried and classified crystals, ASSUMED"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-007: ASSUMED"}
+        flow: {value: 492.495, provenance: calculated, source: 'cheme process propagate: separator X601 from S26', fingerprint: 3103c3cc1e6a46e2}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.0, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 1.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator X601 from S26', fingerprint: 3103c3cc1e6a46e2}
+  - id: S28
+    title: Sodium sulfate mother liquor
+    from: X601.liquor
+    to: WWB.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: given, source: "D-007: US 4,959,478 Example 2 cools the suspension to 20 C"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-007: ASSUMED"}
+        flow: {value: 2233.72, provenance: calculated, source: 'cheme process propagate: separator X601 from S26', fingerprint: 3103c3cc1e6a46e2}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, H2O: 0.978403, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.00202899, NANIC: 0.0, NAOH: 0.0, H2SO4: 1.95875e-05, NA2SO4: 0.0195485, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: separator X601 from S26', fingerprint: 3103c3cc1e6a46e2}
+layout:
+  bfd: {}
+  pfd: {}

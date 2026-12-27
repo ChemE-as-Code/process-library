@@ -1,0 +1,15 @@
+# epoxidized-soybean-oil-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>).
+#
+# Every solution is fed at the strength its library producer sells (DESIGN.md D-005, D-012), so a
+# kg of the exchange is a kg of the producer's product: no scaling factor and no `content`.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:OIL": {use: soybean-oil-refined, source: "Refined soybean oil by mass: the open activity soybean-oil-refined, cradle to gate, EXCLUDING land-use change (a lower bound, +2 to +4 kg CO2e per kg for land-use change), mass allocation 20.6 % to the oil (D-012), as biodiesel-1 links it"}
+  "feed:HPF": {dataset: {path: processes/hydrogen-peroxide-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer hydrogen-peroxide-1, hydrogen peroxide 50 wt%, per kg of solution as this exchange counts it (D-005)"}
+  "feed:FAC": {dataset: {path: processes/formic-acid-1/lca/dataset.yaml, product: "product:FA"}, source: "the Atlas producer formic-acid-1, formic acid 85 wt%, per kg of solution as this exchange counts it (D-005)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-007, D-008)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the sweep needs only a few hundred kPa"}
+  "product:WW": {use: wastewater, source: "The effluent S26 to biological treatment, per kg, AFTER the peroxide polishing it requires downstream of the battery limit (0.09 wt% hydrogen peroxide left, D-008): the service covers the biological step only, the polishing is the dataset's cut-off peroxide-polishing (D-012); a municipal influent, S26's organic load is far above it"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's hot water (Q1), E-301 (Q4) and D-301 (Q5), counted as heat delivered (kWh), D-009"}

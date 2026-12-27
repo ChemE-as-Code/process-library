@@ -1,0 +1,66 @@
+schema: cheme-as-code/process/v1
+id: nitric-acid-concentrated-1
+title: Concentrated nitric acid by magnesium nitrate extractive rectification
+summary: A clean 60 wt% feed yields concentrated liquid acid in a specified-split model with vacuum regeneration
+  of the salt liquor.
+description: The column overhead is condensed and bleached. The vacuum evaporator condensate captures acid fumes
+  before discharge with the salt purge. No electrolyte equilibrium model is qualified.
+families:
+- nitric-acid
+- inorganic-chemicals
+keywords:
+- nitric acid
+- magnesium nitrate
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Specified splits and estimated heat loads. No independent review.
+chemistry:
+  inputs:
+  - chemical: nitric-acid
+    role: feedstock
+    inventory_key: feed:ACID
+    note: feed:ACID Weak nitric acid
+  - chemical: magnesium-nitrate
+    role: feedstock
+    inventory_key: feed:SALT
+    note: feed:SALT Magnesium nitrate
+  outputs:
+  - chemical: nitric-acid/concentrated
+    role: main-product
+    inventory_key: product:PRODUCT
+    note: product:PRODUCT Concentrated acid
+  - chemical: wastewater
+    role: waste
+    inventory_key: product:WW
+    note: product:WW Acidic condensate and purge
+  utilities:
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+    note: feed:POWER Electric power
+  - chemical: cooling-water
+    role: utility
+    inventory_key: product:CW
+    note: product:CW Cooling water return
+  - chemical: steam
+    role: utility
+    note: feed:MPS as heat in kWh
+basis:
+  capacity: 608 kg/h product solution, ASSUMED
+  operating_hours_per_year: 8000
+  location: generic
+references:
+- title: US3106515A, worked example of magnesium nitrate rectification
+  url: https://patents.google.com/patent/US3106515A/en
+lca:
+  source: auto
+maintainers:
+- name: Artur Schweidtmann
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/nitric-acid-concentrated-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

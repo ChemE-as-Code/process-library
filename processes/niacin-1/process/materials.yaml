@@ -1,0 +1,32 @@
+# Components and templates of niacin-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses are the formula with the IUPAC 2021 abridged standard atomic
+# weights; one template carries every component, so each stream lists them all (DESIGN.md D-003).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: MP, name: 3-Methylpyridine (3-picoline), formula: C6H7N, molar_mass: 93.129, cas: 108-99-6}
+  - {id: NH3, name: Ammonia, formula: NH3, molar_mass: 17.031, cas: 7664-41-7}
+  - {id: O2, name: Oxygen, formula: O2, molar_mass: 31.998, cas: 7782-44-7}
+  - {id: N2, name: Nitrogen, formula: N2, molar_mass: 28.014, cas: 7727-37-9}
+  - {id: H2O, name: Water, formula: H2O, molar_mass: 18.015, cas: 7732-18-5}
+  - {id: CP, name: 3-Cyanopyridine (nicotinonitrile), formula: C6H4N2, molar_mass: 104.112, cas: 100-54-9}
+  - {id: HCN, name: Hydrogen cyanide, formula: HCN, molar_mass: 27.026, cas: 74-90-8}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, molar_mass: 44.009, cas: 124-38-9}
+  - {id: NAM, name: Nicotinamide, formula: C6H6N2O, molar_mass: 122.127, cas: 98-92-0}
+  - {id: NIA, name: Nicotinic acid, formula: C6H5NO2, molar_mass: 123.111, cas: 59-67-6}
+  - {id: NANIC, name: Sodium nicotinate, formula: C6H4NNaO2, molar_mass: 145.093, cas: 54-86-4}
+  - {id: NAOH, name: Sodium hydroxide, formula: NaOH, molar_mass: 39.997, cas: 1310-73-2}
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, molar_mass: 98.072, cas: 7664-93-9}
+  - {id: NA2SO4, name: Sodium sulfate, formula: Na2SO4, molar_mass: 142.036, cas: 7757-82-6}
+  - {id: CH4, name: "Methane (natural gas, taken as methane)", formula: CH4, molar_mass: 16.043, cas: 74-82-8}
+  - {id: "NO", name: Nitrogen monoxide, formula: "NO", molar_mass: 30.006, cas: 10102-43-9}
+templates:
+  - id: process
+    title: Process material
+    components: [MP, NH3, O2, N2, H2O, CP, HCN, CO2, NAM, NIA, NANIC, NAOH, H2SO4, NA2SO4, CH4, "NO"]
+# No property package is benchmarked for pyridine bases, nicotinonitrile in ammonia water or an
+# aqueous sodium nicotinate / sodium sulfate liquor (DESIGN.md L-1), so the placeholder stays and
+# no stream property is calculated from one.
+property_method:
+  adapter: thermo
+  status: placeholder

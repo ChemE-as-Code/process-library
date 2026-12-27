@@ -1,0 +1,118 @@
+# Reactions (DESIGN.md D-004, D-006, D-008, D-010). Schema `cheme schema reactions`. Conversion models
+# with yields from patent examples, not kinetics: `conversion` is the share of the key's inlet flow a
+# reaction takes. The by-product reactions are lumps that close the elements exactly; which
+# by-products form is sourced, how the loss divides between them is ASSUMED.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CRACK
+    title: "Acetic acid to ketene"
+    equation: "C2H4O2 -> C2H2O + H2O"
+    stoichiometry: {ACOH: -1, KET: 1, H2O: 1}
+    reversible: false
+    catalyst: "triethyl phosphate, neutralised with ammonia behind the coil"
+    sources: ["US 4,455,439 (SRC-1), Example and description, as read for acetic-anhydride-1 (its D-005)"]
+  - id: DECARB
+    title: "Acetic acid to methane and carbon dioxide"
+    equation: "C2H4O2 -> CH4 + CO2"
+    stoichiometry: {ACOH: -1, CH4: 1, CO2: 1}
+    reversible: false
+    sources: ["US 4,455,439 (SRC-1), Example and description: by-products named, split ASSUMED (D-004)"]
+  - id: KETDEC
+    title: "Ketene to ethylene and carbon monoxide"
+    equation: "2 C2H2O -> C2H4 + 2 CO"
+    stoichiometry: {KET: -2, C2H4: 1, CO: 2}
+    reversible: false
+    sources: ["US 4,455,439 (SRC-1), Example and description: by-products named, split ASSUMED (D-004)"]
+  - id: ENOL
+    title: "Ketene and acetone to isopropenyl acetate"
+    equation: "C3H6O + C2H2O -> C5H8O2"
+    stoichiometry: {ACE: -1, KET: -1, IPAC: 1}
+    reversible: false
+    conversion: {key: KET, value: 0.71, provenance: assumed, source: "D-006: 71 % of the ketene fed, SRC-3's own basis; not multiplied with the 96.9 % conversion (selectivity 0.71 / 0.969 = 73.3 %)"}
+    catalyst: "sulfuric acid (as acetylsulfoacetic acid)"
+    sources: ["US 3,142,700 A (SRC-2), Example 1: 96.9 % of the ketene fed is converted, over ENOL, OLIGO and COND together", "US 2,476,860 A (SRC-3), Example 1: 71 % of the ketene passed in becomes isopropenyl acetate"]
+  - id: OLIGO
+    title: "Ketene oligomers, lumped as dehydroacetic acid"
+    equation: "4 C2H2O -> C8H8O4"
+    stoichiometry: {KET: -4, DHA: 1}
+    reversible: false
+    conversion: {key: KET, value: 0.21055, provenance: assumed, source: "D-006: the rest of the converted ketene, 0.969 - 0.71 - 0.04845, ASSUMED as oligomers"}
+    sources: ["US 3,142,700 A (SRC-2): diketene and ketene polymers named; share ASSUMED (D-006)"]
+  - id: COND
+    title: "Acetone condensation, its water taken up by ketene"
+    equation: "3 C3H6O + 4 C2H2O -> C9H14O + 2 C4H6O3"
+    stoichiometry: {ACE: -3, KET: -4, IPH: 1, AC2O: 2}
+    reversible: false
+    conversion: {key: KET, value: 0.04845, provenance: assumed, source: "D-006: 5 % of the converted ketene, 0.969 x 0.05, ASSUMED share"}
+    sources: ["US 3,142,700 A (SRC-2): isophorone and its precursors named; US 2,481,669 A (SRC-4): some acetic anhydride; share ASSUMED (D-006)"]
+  - id: REARR
+    title: "Isopropenyl acetate to acetylacetone"
+    equation: "C5H8O2 -> C5H8O2"
+    stoichiometry: {IPAC: -1, ACAC: 1}
+    reversible: false
+    conversion: {key: IPAC, value: 0.654, provenance: assumed, source: "D-008: 0.654 on the ester fed"}
+    sources: ["US 6,310,258 B1 (SRC-5), Example 1, Table 1: yield 65.4 % on the ester fed, 85.2 % on the ester converted"]
+  - id: RETRO
+    title: "Isopropenyl acetate back to acetone and ketene"
+    equation: "C5H8O2 -> C3H6O + C2H2O"
+    stoichiometry: {IPAC: -1, ACE: 1, KET: 1}
+    reversible: false
+    conversion: {key: IPAC, value: 0.0383803, provenance: assumed, source: "D-008: 5.0 % of the converted ester, ASSUMED share"}
+    sources: ["US 3,794,686 A (SRC-6), Example: ketene in the gas, acetone in the liquid by-products; share ASSUMED (D-008)"]
+  - id: HEAVY
+    title: "Heavy by-products with acetic acid and anhydride"
+    equation: "3 C5H8O2 -> C9H14O + C4H6O3 + C2H4O2"
+    stoichiometry: {IPAC: -3, IPH: 1, AC2O: 1, ACOH: 1}
+    reversible: false
+    conversion: {key: IPAC, value: 0.0368451, provenance: assumed, source: "D-008: 4.8 % of the converted ester, ASSUMED share"}
+    sources: ["US 3,794,686 A (SRC-6), Example: acetic acid, acetic anhydride and acetone condensation products; share ASSUMED (D-008)"]
+  - id: GASES
+    title: "Heavy by-products with methane and carbon dioxide"
+    equation: "3 C5H8O2 -> C9H14O + C4H6O3 + CH4 + CO2"
+    stoichiometry: {IPAC: -3, IPH: 1, AC2O: 1, CH4: 1, CO2: 1}
+    reversible: false
+    conversion: {key: IPAC, value: 0.0383803, provenance: assumed, source: "D-008: 5.0 % of the converted ester, ASSUMED share"}
+    sources: ["US 3,794,686 A (SRC-6), Example: carbon dioxide and methane in the gas; share ASSUMED (D-008)"]
+  - id: COMB_CH4
+    title: "Combustion of methane"
+    equation: "CH4 + 2 O2 -> CO2 + 2 H2O"
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]
+  - id: COMB_CO
+    title: "Combustion of carbon monoxide"
+    equation: "2 CO + O2 -> 2 CO2"
+    stoichiometry: {CO: -2, O2: -1, CO2: 2}
+    reversible: false
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]
+  - id: COMB_C2H4
+    title: "Combustion of ethylene"
+    equation: "C2H4 + 3 O2 -> 2 CO2 + 2 H2O"
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    reversible: false
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]
+  - id: COMB_KET
+    title: "Combustion of ketene"
+    equation: "C2H2O + 2 O2 -> 2 CO2 + H2O"
+    stoichiometry: {KET: -1, O2: -2, CO2: 2, H2O: 1}
+    reversible: false
+    conversion: {key: KET, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]
+  - id: COMB_ACE
+    title: "Combustion of acetone"
+    equation: "C3H6O + 4 O2 -> 3 CO2 + 3 H2O"
+    stoichiometry: {ACE: -1, O2: -4, CO2: 3, H2O: 3}
+    reversible: false
+    conversion: {key: ACE, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]
+  - id: COMB_IPAC
+    title: "Combustion of isopropenyl acetate"
+    equation: "C5H8O2 + 6 O2 -> 5 CO2 + 4 H2O"
+    stoichiometry: {IPAC: -1, O2: -6, CO2: 5, H2O: 4}
+    reversible: false
+    conversion: {key: IPAC, value: 1.0, provenance: assumed, source: "D-010: complete combustion"}
+    sources: ["stoichiometry"]

@@ -1,0 +1,1348 @@
+# Atlas LCI dataset of anaerobic-wastewater-pretreatment-1, written by scripts/write_dataset.py from the
+# design case of process/flowsheet.yaml (DESIGN.md L-2). Never edit by hand: change the flowsheet
+# or the script and rerun `cheme run scripts/write_dataset.py`; `--check` compares.
+schema: cheme/lci_dataset/v2
+kind: lci_dataset
+id: anaerobic-pretreatment-uasb-per-m3
+title: High-rate anaerobic pretreatment of industrial wastewater, UASB, per m3
+description: 'Per 1 m3 (1000 kg) of concentrated, mainly soluble organic wastewater (brewery type: COD
+  5.34 kg/m3) pretreated in UASB reactors at 35 degC to 79 % COD removal (4.22 kg COD removed per m3;
+  divide by it for the inventory per kg of COD removed), from the concept flowsheet: caustic soda, urea,
+  iron hydroxide, electricity, methane leakage, dissolved methane, flare and boiler slip, combustion emissions,
+  the effluent to aerobic polishing and the excess sludge. The biogas heats the plant itself; the surplus
+  is flared, nothing is exported and no credit is given. Methane follows from a closed COD balance (0.32
+  Nm3 in the biogas per kg COD removed), an upper value: a brewery''s UASB plant measured 0.14 to 0.16.'
+basis: 1 m3 (1000 kg) of high-COD wastewater pretreated
+boundary: 'gate-to-gate: influent pumping, equalisation and preacidification, dosing, heating, UASB reactors,
+  biogas desulfurisation, boiler and flare; the effluent leaves to aerobic polishing (linked), the excess
+  sludge to energy recovery or seeding (cut-off)'
+technology: UASB reactors with granular sludge, mesophilic, 10.7 kg COD/(m3 d), 12 h; biogas boiler for
+  the plant's own heat, enclosed flare
+geography:
+  description: 'Generic: a concept design on the measured influent and COD removal of one South African
+    brewery, no site data.'
+classification:
+  isic: '3700'
+system_boundary:
+  included:
+  - electricity of the influent and feed pumps, mixers, biogas blower and boiler auxiliaries (ASSUMED
+    heads and efficiencies)
+  - caustic soda for the reactor's pH at a low influent alkalinity (an upper estimate), urea for nitrogen,
+    iron hydroxide for desulfurisation
+  - biogas leakage (IPCC 2006 default 5 %), dissolved methane (all released), flare slip and boiler slip
+  - CO2 (biogenic; the urea's fossil), SO2, H2S, N2O, NOx and CO
+  - aerobic polishing of the effluent, linked per kg of its water to the library's wastewater treatment
+  - landfill of the spent desulfurisation bed
+  excluded:
+  - 'the difference in strength between this effluent (1.12 kg COD/m3) and the influent of the linked
+    polishing service (0.38 kg COD/m3): its aeration and sludge are understated'
+  - treatment of the excess sludge (cut-off at energy recovery or reuse as seed)
+  - screening, odour control of the equalisation tank and its ventilation air
+  - 'trace elements (iron, nickel, cobalt), antifoam and phosphorus dosing: not needed by the balance
+    or not quantified'
+  - start-up fuel and seed sludge, water for dissolving the urea, infrastructure
+  cutoff: none applied; the excluded flows are named above
+  infrastructure: excluded
+  non_routine: excluded
+uuid: 97b14a86-522b-5235-b3ba-a74d1bf8199a
+version: 0.1.0
+methodology_version: 1.0.0
+system_model: cutoff
+location: GLO
+year: 2026
+valid_until: 2031
+time:
+  start: 2026
+  description: Concept design of 2026 on wastewater data published in 2015.
+technology_level: current
+modelling:
+  principle: attributional
+  multifunctionality: 'single output (the treatment service): all biogas is used on site or flared, so
+    no allocation and no credit'
+review: unreviewed
+rights: CC-BY-4.0
+data_generator: ChemE-as-Code process library
+parameters:
+- name: ww
+  value: 1000.0
+  unit: kg
+  description: 'Wastewater treated (the basis): 1 m3 at 1000 kg/m3.'
+  source: basis; the LCI convention for water, as utility-wwtp
+- name: q
+  value: 125000.0
+  unit: kg/h
+  description: Wastewater of the design case.
+  source: 'process/flowsheet.yaml, design case: stream S1, 125 m3/h ASSUMED (D-002)'
+- name: f_NAOH
+  value: 88.77515
+  unit: kg/h
+  description: Sodium hydroxide dosed, without its water.
+  source: 'process/flowsheet.yaml, design case: stream S2 (scripts/balance.py: pH 6.8 on an influent alkalinity
+    of 500 g CaCO3/m3), D-005'
+- name: w_NAOH
+  value: 0.5
+  unit: '1'
+  description: NaOH in the caustic soda.
+  source: 'process/flowsheet.yaml, design case: stream S2, commercial 50 wt%'
+- name: f_UREA
+  value: 2.255053
+  unit: kg/h
+  description: Urea dosed.
+  source: 'process/flowsheet.yaml, design case: stream S3 (scripts/balance.py: 10 g N/m3 left in the effluent),
+    D-005'
+- name: f_FEOOH
+  value: 2.822034
+  unit: kg/h
+  description: Iron hydroxide used by the desulfurisation bed, as FeOOH.
+  source: 'process/flowsheet.yaml, design case: stream S13 (scripts/balance.py: half used up, ASSUMED),
+    D-008'
+- name: w_PROT
+  value: 0.00027347
+  unit: '1'
+  description: Mass fraction of PROT in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_SUB
+  value: 0.003298832
+  unit: '1'
+  description: Mass fraction of SUB in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_XS
+  value: 0.001215027
+  unit: '1'
+  description: Mass fraction of XS in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_NH3
+  value: 1.048099e-05
+  unit: '1'
+  description: Mass fraction of NH3 in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_H3PO4
+  value: 2.446497e-05
+  unit: '1'
+  description: Mass fraction of H3PO4 in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_ALK
+  value: 0.0008393382
+  unit: '1'
+  description: Mass fraction of ALK in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_NA2SO4
+  value: 7.393396e-05
+  unit: '1'
+  description: Mass fraction of NA2SO4 in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: w_H2O
+  value: 0.9942645
+  unit: '1'
+  description: Mass fraction of H2O in the wastewater.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on SRC-1 Table I; alkalinity
+    D-005, sulfate D-006 ASSUMED), D-002'
+- name: x_ACID
+  value: 0.4
+  unit: '1'
+  description: Conversion of SUB by reaction ACID.
+  source: 'process/reactions.yaml ACID: D-003: 40 % preacidification in the equalisation tank, ASSUMED;
+    COD is conserved'
+- name: x_NEUT
+  value: 1.0
+  unit: '1'
+  description: Conversion of NAOH by reaction NEUT.
+  source: 'process/reactions.yaml NEUT: D-005: all the caustic soda is neutralised'
+- name: x_HYDR
+  value: 1.0
+  unit: '1'
+  description: Conversion of UREA by reaction HYDR.
+  source: 'process/reactions.yaml HYDR: D-005: complete, ASSUMED'
+- name: x_METS
+  value: 0.5896959
+  unit: '1'
+  description: Conversion of SUB by reaction METS.
+  source: 'process/reactions.yaml METS: scripts/balance.py: the conversion x common to SUB, XS and PROT
+    that gives 79 % total COD removal (Enitan et al. 2015, Table II), less the share GROW takes; D-004'
+- name: x_GROW
+  value: 0.1790697
+  unit: '1'
+  description: Conversion of SUB by reaction GROW.
+  source: 'process/reactions.yaml GROW: scripts/balance.py: 5 kg of biomass per 100 kg COD fed (van Lier
+    2012, slide 6); drawn wholly from SUB; COD is conserved; D-004'
+- name: x_METX
+  value: 0.7687657
+  unit: '1'
+  description: Conversion of XS by reaction METX.
+  source: 'process/reactions.yaml METX: scripts/balance.py: the common conversion x; D-004'
+- name: x_METP
+  value: 0.7687657
+  unit: '1'
+  description: Conversion of PROT by reaction METP.
+  source: 'process/reactions.yaml METP: scripts/balance.py: the common conversion x; D-004'
+- name: x_METH
+  value: 0.8265584
+  unit: '1'
+  description: Conversion of HAC by reaction METH.
+  source: 'process/reactions.yaml METH: scripts/balance.py: 95 % of the acetic acid fed, ASSUMED, less
+    the share SRED takes; D-004'
+- name: x_METN
+  value: 0.95
+  unit: '1'
+  description: Conversion of NAAC by reaction METN.
+  source: 'process/reactions.yaml METN: D-004: 95 %, ASSUMED'
+- name: x_SRED
+  value: 1.0
+  unit: '1'
+  description: Conversion of NA2SO4 by reaction SRED.
+  source: 'process/reactions.yaml SRED: D-006: complete, ASSUMED'
+- name: x_DSUL
+  value: 0.99
+  unit: '1'
+  description: Conversion of H2S by reaction DSUL.
+  source: 'process/reactions.yaml DSUL: D-008: 99 % of the H2S, ASSUMED'
+- name: x_COMB
+  value: 0.99
+  unit: '1'
+  description: Conversion of CH4 by reaction COMB.
+  source: 'process/reactions.yaml COMB: D-008: 99 % of the methane burnt, ASSUMED'
+- name: x_OXSB
+  value: 1.0
+  unit: '1'
+  description: Conversion of H2S by reaction OXSB.
+  source: 'process/reactions.yaml OXSB: D-008: complete, ASSUMED'
+- name: x_COMF
+  value: 0.98
+  unit: '1'
+  description: Conversion of CH4 by reaction COMF.
+  source: 'process/reactions.yaml COMF: D-008: 98 % destruction, US EPA AP-42 section 13.5 for a properly
+    operated flare (as utility-flare)'
+- name: x_OXSF
+  value: 1.0
+  unit: '1'
+  description: Conversion of H2S by reaction OXSF.
+  source: 'process/reactions.yaml OXSF: D-008: complete, ASSUMED'
+- name: g_CH4
+  value: 0.9830677
+  unit: '1'
+  description: Share of CH4 to the biogas.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py: Henry''s law, carbonate
+    equilibrium), D-006, D-007'
+- name: g_CO2
+  value: 0.7898404
+  unit: '1'
+  description: Share of CO2 to the biogas.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py: Henry''s law, carbonate
+    equilibrium), D-006, D-007'
+- name: g_H2S
+  value: 0.3892664
+  unit: '1'
+  description: Share of H2S to the biogas.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py: Henry''s law, carbonate
+    equilibrium), D-006, D-007'
+- name: g_H2O
+  value: 0.0001010544
+  unit: '1'
+  description: Share of H2O to the biogas.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py: Henry''s law, carbonate
+    equilibrium), D-006, D-007'
+- name: s_BIO
+  value: 0.6255362
+  unit: '1'
+  description: Share of BIO to the excess sludge.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py), D-004'
+- name: s_SUB
+  value: 0.004030088
+  unit: '1'
+  description: Share of the dissolved and particulate organics and salts to the excess sludge.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py), D-004'
+- name: s_H2O
+  value: 0.004029681
+  unit: '1'
+  description: Share of H2O to the excess sludge.
+  source: 'process/flowsheet.yaml, design case: separator V101 (scripts/balance.py), D-004'
+- name: leak
+  value: 0.05
+  unit: '1'
+  description: Share of the biogas lost by leakage.
+  source: 'process/flowsheet.yaml, design case: splitter X101, IPCC 2006 Vol. 5 ch. 4 p. 4.4 default for
+    digesters, D-007'
+- name: boil
+  value: 0.7229505
+  unit: '1'
+  description: Share of the desulfurised biogas to the boiler, the rest to the flare.
+  source: 'process/flowsheet.yaml, design case: splitter X302 (scripts/balance.py: the plant''s heat demand),
+    D-009'
+- name: e_el
+  value: 21.575984000000002
+  unit: kW
+  description: Electric power of the plant.
+  source: 'process/flowsheet.yaml, design case: energy streams W1 to W5, ASSUMED heads and efficiencies,
+    D-009'
+- name: lhv
+  value: 50.03
+  unit: MJ/kg
+  description: Lower heating value of methane.
+  source: formation enthalpies of process/materials.yaml, water as vapour
+- name: hhv
+  value: 55.52
+  unit: MJ/kg
+  description: Higher heating value of methane.
+  source: the lower value plus the condensation of 2 mol water, 44.0 kJ/mol
+- name: ef_n2o
+  value: 1.0e-07
+  unit: kg/MJ
+  description: N2O of burnt biogas, per MJ (LHV).
+  source: IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.3, other biogas, 0.1 kg/TJ (range 0.03 to 0.3); taken
+    for the flare too, ASSUMED (D-008)
+- name: ef_nox_b
+  value: 4.215e-05
+  unit: kg/MJ
+  description: NOx of the boiler, as NO2, per MJ (HHV).
+  source: US EPA AP-42 section 1.4 Table 1.4-1, small uncontrolled boilers on natural gas, 100 lb per
+    10^6 scf at 1020 Btu/scf; a proxy for biogas (D-008)
+- name: ef_co_b
+  value: 3.541e-05
+  unit: kg/MJ
+  description: CO of the boiler, per MJ (HHV).
+  source: US EPA AP-42 section 1.4 Table 1.4-1, 84 lb per 10^6 scf at 1020 Btu/scf; a proxy for biogas
+    (D-008)
+- name: ef_nox_f
+  value: 2.923e-05
+  unit: kg/MJ
+  description: NOx of the flare, as NO2, per MJ (HHV).
+  source: US EPA AP-42 section 13.5 Table 13.5-1, 0.068 lb per 10^6 Btu, as utility-flare (D-008)
+- name: ef_co_f
+  value: 0.00013327
+  unit: kg/MJ
+  description: CO of the flare, per MJ (LHV).
+  source: US EPA AP-42 section 13.5 Table 13.5-2, 0.31 lb per 10^6 Btu, as utility-flare (D-008)
+- name: M_H2O
+  value: 18.015
+  unit: g/mol
+  description: Molar mass of H2O (H2O).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_SUB
+  value: 180.156
+  unit: g/mol
+  description: Molar mass of SUB (C6H12O6).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_XS
+  value: 162.141
+  unit: g/mol
+  description: Molar mass of XS (C6H10O5).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_PROT
+  value: 113.116
+  unit: g/mol
+  description: Molar mass of PROT (C5H7NO2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_HAC
+  value: 60.052
+  unit: g/mol
+  description: Molar mass of HAC (C2H4O2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_NAAC
+  value: 82.034
+  unit: g/mol
+  description: Molar mass of NAAC (NaC2H3O2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_BIO
+  value: 113.116
+  unit: g/mol
+  description: Molar mass of BIO (C5H7NO2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_NH3
+  value: 17.031
+  unit: g/mol
+  description: Molar mass of NH3 (H3N).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_UREA
+  value: 60.056
+  unit: g/mol
+  description: Molar mass of UREA (CH4N2O).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_H3PO4
+  value: 97.994
+  unit: g/mol
+  description: Molar mass of H3PO4 (H3PO4).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_ALK
+  value: 84.006
+  unit: g/mol
+  description: Molar mass of ALK (NaCHO3).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_NA2SO4
+  value: 142.036
+  unit: g/mol
+  description: Molar mass of NA2SO4 (Na2SO4).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_NAOH
+  value: 39.997
+  unit: g/mol
+  description: Molar mass of NAOH (NaHO).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_CO2
+  value: 44.009
+  unit: g/mol
+  description: Molar mass of CO2 (CO2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_CH4
+  value: 16.043
+  unit: g/mol
+  description: Molar mass of CH4 (CH4).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_H2S
+  value: 34.076
+  unit: g/mol
+  description: Molar mass of H2S (H2S).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_O2
+  value: 31.998
+  unit: g/mol
+  description: Molar mass of O2 (O2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_N2
+  value: 28.014
+  unit: g/mol
+  description: Molar mass of N2 (N2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_AR
+  value: 39.95
+  unit: g/mol
+  description: Molar mass of AR (Ar).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_SO2
+  value: 64.058
+  unit: g/mol
+  description: Molar mass of SO2 (SO2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_FEOOH
+  value: 88.851
+  unit: g/mol
+  description: Molar mass of FEOOH (FeHO2).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+- name: M_FE2S3
+  value: 207.87
+  unit: g/mol
+  description: Molar mass of FE2S3 (Fe2S3).
+  source: IUPAC 2021 abridged standard atomic weights, as process/materials.yaml
+exchanges:
+- key: product:high-cod-wastewater
+  title: High-COD wastewater pretreated
+  type: product
+  amount: 1000.0
+  unit: kg
+  formula: ww
+  provenance: given
+- key: feed:water
+  title: Water of the wastewater (from the consumer)
+  type: input
+  amount: 994.2645
+  unit: kg
+  formula: ww * w_H2O
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:protein
+  title: Protein of the wastewater, as C5H7NO2 (from the consumer)
+  type: input
+  amount: 0.27347
+  unit: kg
+  formula: ww * w_PROT
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:organics
+  title: Soluble organics of the wastewater, as C6H12O6 (from the consumer)
+  type: input
+  amount: 3.298832
+  unit: kg
+  formula: ww * w_SUB
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:particulates
+  title: Particulate organics of the wastewater, as C6H10O5 (from the consumer)
+  type: input
+  amount: 1.215027
+  unit: kg
+  formula: ww * w_XS
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:ammonia
+  title: Ammonia nitrogen of the wastewater, as H3N (from the consumer)
+  type: input
+  amount: 0.010480989999999999
+  unit: kg
+  formula: ww * w_NH3
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:phosphorus
+  title: Phosphorus of the wastewater, as H3PO4 (from the consumer)
+  type: input
+  amount: 0.024464970000000003
+  unit: kg
+  formula: ww * w_H3PO4
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:alkalinity
+  title: Bicarbonate alkalinity of the wastewater, as NaCHO3 (from the consumer)
+  type: input
+  amount: 0.8393382
+  unit: kg
+  formula: ww * w_ALK
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:sulfate
+  title: Sulfate of the wastewater, as Na2SO4 (from the consumer)
+  type: input
+  amount: 0.07393395999999999
+  unit: kg
+  formula: ww * w_NA2SO4
+  source: 'the producing plant''s wastewater: no burden (stream S1, D-002)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:sodium-hydroxide
+  title: Sodium hydroxide for pH control (counted without its water)
+  type: input
+  amount: 0.7102012
+  unit: kg
+  formula: ww * f_NAOH / q
+  source: 'stream S2: dosed as 50 wt% caustic soda for pH 6.8 on an influent alkalinity of 500 g CaCO3/m3,
+    the lowest measured in SRC-1: an upper estimate, zero for an influent of about 1.7 kg CaCO3/m3 (D-005);
+    linked to chlor-alkali-1 at its NaOH content (lca/mappings.yaml)'
+  provenance: calculated
+  origin: estimate
+  pedigree: &id001
+    scores:
+    - 3
+    - 3
+    - 3
+    - 4
+    - 3
+    reason: 'derived from the concept flowsheet''s balance on one brewery''s measured influent and full-scale
+      COD removal (DESIGN.md): reliability 3, completeness 3 (one influent), temporal 3 (2015), geographical
+      4 (generic plant, South African measurement), technological 3 (reagent doses, split and power ASSUMED
+      or calculated)'
+  basic_uncertainty: 2.0
+- key: feed:caustic-water
+  title: Water of the caustic soda solution
+  type: input
+  amount: 0.7102012
+  unit: kg
+  formula: (ww * f_NAOH / q * (1 / w_NAOH - 1))
+  source: 'stream S2: it comes with the caustic soda and carries no burden of its own'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:urea
+  title: Urea for nitrogen dosing
+  type: input
+  amount: 0.018040424000000003
+  unit: kg
+  formula: ww * f_UREA / q
+  source: 'stream S3: 10 g N/m3 left in the effluent, ASSUMED (D-005); linked to urea-1 (lca/mappings.yaml)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: feed:iron-hydroxide
+  title: Iron hydroxide desulfurisation medium (as FeOOH)
+  type: input
+  amount: 0.022576272
+  unit: kg
+  formula: ww * f_FEOOH / q
+  source: 'stream S13: half of the iron used up when the bed is changed, ASSUMED (D-008). No library producer
+    or background entry: a gap'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: feed:O2
+  title: Oxygen from the combustion air
+  type: input
+  amount: 3.6417440307134004
+  unit: kg
+  formula: (2 * (boil * x_COMB + (1 - boil) * x_COMF) * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww *
+    w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 *
+    x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT
+    * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) + 1.5
+    * (boil * x_OXSB + (1 - boil) * x_OXSF) * (((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 /
+    M_NA2SO4)))) + -1.0 * x_DSUL * ((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4))))))
+    * M_O2
+  source: oxygen the boiler and the flare take (the rest of the air leaves unchanged); ambient air is
+    free
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: feed:electricity
+  title: Influent and feed pumps, mixers, biogas blower, boiler auxiliaries
+  type: input
+  amount: 0.172607872
+  unit: kWh
+  formula: e_el * ww / q
+  link:
+    factor: electricity
+    source: grid electricity, medium voltage
+  carrier:
+    kind: electricity
+  source: energy streams W1 to W5 per m3 (D-009)
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.2
+- key: emission:CH4-leakage
+  title: Methane of the biogas leakage
+  type: emission
+  amount: 0.04866978471028454
+  unit: kg
+  formula: leak * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB))
+    + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0
+    * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0
+    * x_NEUT * (ww * f_NAOH / q / M_NAOH)))) * M_CH4
+  cas: 74-82-8
+  flow: &id002
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8
+    name: Methane, non-fossil
+    categories:
+    - air
+    unit: kg
+  source: 'stream S12: 5 % of the biogas (IPCC 2006 default, range 0 to 10 %), biogenic (D-007); biosphere3
+    name and UUID as lci/mappings.yaml and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped
+    with bw2io 0.9.17, BSD-3-Clause; identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: &id003
+    scores:
+    - 4
+    - 3
+    - 5
+    - 4
+    - 4
+    reason: IPCC 2006 default leakage of solid-waste digesters and an ASSUMED supersaturation, no measurement
+      of a UASB plant (DESIGN.md D-007)
+  basic_uncertainty: 2.0
+- key: emission:CH4-dissolved
+  title: Dissolved methane released from the effluent and the sludge
+  type: emission
+  amount: 0.016765709943474927
+  unit: kg
+  formula: (1 - g_CH4) * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB))
+    + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0
+    * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0
+    * x_NEUT * (ww * f_NAOH / q / M_NAOH))) * M_CH4
+  cas: 74-82-8
+  flow: *id002
+  source: 'streams S10 and S11: 1.5 times the Henry equilibrium (ASSUMED), all counted as released to
+    air in the polishing stage, whose dataset does not count it (D-007); biosphere3 name and UUID as lci/mappings.yaml
+    and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause;
+    identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id003
+  basic_uncertainty: 2.0
+- key: emission:CH4-flare
+  title: Methane slip of the flare
+  type: emission
+  amount: 0.005123897017254955
+  unit: kg
+  formula: (1 - x_COMF) * (1 - boil) * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) +
+    -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT
+    / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q
+    / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4
+  cas: 74-82-8
+  flow: *id002
+  source: 'stream S24: 2 % of the methane flared (US EPA AP-42 section 13.5), D-008; biosphere3 name and
+    UUID as lci/mappings.yaml and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped with
+    bw2io 0.9.17, BSD-3-Clause; identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:CH4-boiler
+  title: Methane slip of the boiler
+  type: emission
+  amount: 0.006685310586326592
+  unit: kg
+  formula: (1 - x_COMB) * boil * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 *
+    x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT /
+    M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q /
+    M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4
+  cas: 74-82-8
+  flow: *id002
+  source: 'stream S23: 1 % of the methane fired, ASSUMED (D-008); biosphere3 name and UUID as lci/mappings.yaml
+    and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause;
+    identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: emission:CO2
+  title: CO2 of the biogas, its combustion and the effluent, biogenic
+  type: emission
+  amount: 4.4781374283285365
+  unit: kg
+  formula: (((1.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + 3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0
+    * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT
+    / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q
+    / M_NAOH))) + (boil * x_COMB + (1 - boil) * x_COMF) * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww
+    * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5
+    * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT
+    * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) - x_HYDR
+    * (ww * f_UREA / q / M_UREA)) * M_CO2
+  cas: 124-38-9
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: eba59fd6-f37e-41dc-9ca3-c7ea22d602c7
+    name: Carbon dioxide, non-fossil
+    categories:
+    - air
+    unit: kg
+  source: 'streams S10, S11, S12, S23, S24: carbon of the wastewater''s food organics, biogenic (D-007);
+    the dissolved CO2 counted as released; biosphere3 name and UUID as lci/mappings.yaml and utility-wwtp
+    use them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause; identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.1
+- key: emission:CO2-urea
+  title: CO2 of the urea dosed, fossil
+  type: emission
+  amount: 0.013220011652724127
+  unit: kg
+  formula: x_HYDR * (ww * f_UREA / q / M_UREA) * M_CO2
+  cas: 124-38-9
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+    name: Carbon dioxide, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'reaction HYDR: the urea''s carbon, from fossil synthesis gas, all counted as released (D-005);
+    biosphere3 name and UUID as lci/mappings.yaml and utility-wwtp use them (ecoinvent elementary flows
+    3.9 as shipped with bw2io 0.9.17, BSD-3-Clause; identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.1
+- key: emission:H2O
+  title: Water vapour of the leakage and the flue gases
+  type: emission
+  amount: 2.155416243873701
+  unit: kg
+  formula: ((g_H2O * ((((ww * w_H2O / M_H2O) + (ww * f_NAOH / q * (1 / w_NAOH - 1)) / M_H2O) + 1.0 * x_NEUT
+    * (ww * f_NAOH / q / M_NAOH) + -1.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + 3.6 * x_GROW * ((ww *
+    w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METX * (ww * w_XS / M_XS) + -3.0
+    * x_METP * (ww * w_PROT / M_PROT) + -1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))
+    * leak + (((1 - leak) * (g_H2O * ((((ww * w_H2O / M_H2O) + (ww * f_NAOH / q * (1 / w_NAOH - 1)) /
+    M_H2O) + 1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH) + -1.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) +
+    3.6 * x_GROW * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METX * (ww
+    * w_XS / M_XS) + -3.0 * x_METP * (ww * w_PROT / M_PROT) + -1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH
+    / q / M_NAOH))))) + 1.3333333333333333 * x_DSUL * ((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4
+    / M_NA2SO4))))) + 2 * (boil * x_COMB + (1 - boil) * x_COMF) * ((1 - leak) * (g_CH4 * (3.0 * x_METS
+    * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS)
+    + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0
+    * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)))))
+    + (boil * x_OXSB + (1 - boil) * x_OXSF) * (((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 /
+    M_NA2SO4)))) + -1.0 * x_DSUL * ((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4))))))
+    * M_H2O
+  cas: 7732-18-5
+  source: 'streams S12, S23, S24: evaporated from the wastewater or formed by combustion; no burden'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: emission:H2S
+  title: Hydrogen sulfide of the biogas leakage
+  type: emission
+  amount: 0.00034523201853264797
+  unit: kg
+  formula: leak * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4))) * M_H2S
+  cas: 7783-06-4
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 20d4d821-f4f7-4017-8810-f822fcdf619e
+    name: Hydrogen sulfide
+    categories:
+    - air
+    unit: kg
+  source: stream S12, before the desulfurisation (D-007, D-008); biosphere3 name and UUID as lci/mappings.yaml
+    and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause;
+    identifiers only)
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: emission:SO2
+  title: Sulfur dioxide of the boiler and the flare
+  type: emission
+  amount: 0.00012330748333728265
+  unit: kg
+  formula: (boil * x_OXSB + (1 - boil) * x_OXSF) * (((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4
+    / M_NA2SO4)))) + -1.0 * x_DSUL * ((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)))))
+    * M_SO2
+  cas: 7446-09-5
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: fd7aa71c-508c-480d-81a6-8052aad92646
+    name: Sulfur dioxide
+    categories:
+    - air
+    unit: kg
+  source: 'streams S23, S24: the 1 % of the H2S the bed leaves (D-008); biosphere3 name and UUID as lci/mappings.yaml
+    and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause;
+    identifiers only)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:N2O
+  title: N2O of the biogas combustion
+  type: emission
+  amount: 4.6264037252055174e-06
+  unit: kg
+  formula: ef_n2o * lhv * (boil * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0
+    * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT
+    / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q
+    / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4 + (1 - boil) *
+    ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB))
+    + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH * (3.0
+    * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN * (1.0
+    * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4)
+  cas: 10024-97-2
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
+    name: Dinitrogen monoxide
+    categories:
+    - air
+    unit: kg
+  source: IPCC 2006 default for biogas on the methane fired; outside the element balance (D-008); biosphere3
+    name and UUID as lci/mappings.yaml and utility-wwtp use them (ecoinvent elementary flows 3.9 as shipped
+    with bw2io 0.9.17, BSD-3-Clause; identifiers only)
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: emission:NOx
+  title: Nitrogen oxides of the biogas combustion
+  type: emission
+  amount: 0.001980240701662941
+  unit: kg
+  formula: hhv * (ef_nox_b * boil * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0
+    * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT
+    / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q
+    / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4 + ef_nox_f * (1
+    - boil) * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB
+    / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0 * x_METH
+    * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0 * x_METN
+    * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4)
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: c1b91234-6f24-417b-8309-46111d09c457
+    name: Nitrogen oxides
+    categories:
+    - air
+    unit: kg
+  source: US EPA AP-42 sections 1.4 (natural gas as a proxy) and 13.5; outside the element balance (D-008);
+    biosphere3 name and UUID as lci/mappings.yaml and utility-wwtp use them (ecoinvent elementary flows
+    3.9 as shipped with bw2io 0.9.17, BSD-3-Clause; identifiers only)
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:CO
+  title: Carbon monoxide of the biogas combustion
+  type: emission
+  amount: 0.0030224861406860024
+  unit: kg
+  formula: hhv * ef_co_b * boil * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0
+    * x_ACID * (ww * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT
+    / M_PROT) + 1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q
+    / M_NAOH)) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4 + lhv * ef_co_f
+    * (1 - boil) * ((1 - leak) * (g_CH4 * (3.0 * x_METS * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww
+    * w_SUB / M_SUB)) + 3.0 * x_METX * (ww * w_XS / M_XS) + 2.5 * x_METP * (ww * w_PROT / M_PROT) + 1.0
+    * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + 1.0
+    * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))))) * M_CH4
+  cas: 630-08-0
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: b821ad93-ba6a-4d74-b6ae-ca12cd9563d7
+    name: Carbon monoxide, non-fossil
+    categories:
+    - air
+    - non-urban air or from high stacks
+    unit: kg
+  source: US EPA AP-42 sections 1.4 (natural gas as a proxy) and 13.5; outside the element balance, its
+    carbon counted as CO2 (D-008); biosphere3 name and UUID as lci/mappings.yaml and utility-wwtp use
+    them (ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, BSD-3-Clause; identifiers only)
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 5.0
+- key: output:effluent
+  title: Pretreated effluent to aerobic polishing (its water; what it carries is listed below)
+  type: output
+  amount: 990.7989423262013
+  unit: kg
+  formula: (1 - g_H2O - s_H2O) * ((((ww * w_H2O / M_H2O) + (ww * f_NAOH / q * (1 / w_NAOH - 1)) / M_H2O)
+    + 1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH) + -1.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + 3.6 *
+    x_GROW * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METX * (ww * w_XS
+    / M_XS) + -3.0 * x_METP * (ww * w_PROT / M_PROT) + -1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH /
+    q / M_NAOH))) * M_H2O
+  link:
+    factor: wastewater
+    source: aerobic polishing, linked per kg to the library's wastewater treatment (lci/mappings.yaml
+      wastewater)
+  source: 'stream S10, 1.12 kg COD per m3: polished in an activated-sludge plant. utility-wwtp''s influent
+    carries 0.38 kg COD per m3, so the link understates the polishing of this effluent about 2.9-fold
+    in COD (D-010)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: output:effluent-organics
+  title: Effluent, soluble organics (as C6H12O6)
+  type: output
+  amount: 0.4558375639428404
+  unit: kg
+  formula: (1 - s_SUB) * (((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METS
+    * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_GROW * ((ww * w_SUB / M_SUB)
+    + -1.0 * x_ACID * (ww * w_SUB / M_SUB))) * M_SUB
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-particulates
+  title: Effluent, particulate organics (as C6H10O5)
+  type: output
+  amount: 0.2798236407531401
+  unit: kg
+  formula: (1 - s_SUB) * ((ww * w_XS / M_XS) + -1.0 * x_METX * (ww * w_XS / M_XS)) * M_XS
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-protein
+  title: Effluent, protein (as C5H7NO2)
+  type: output
+  amount: 0.0629807988108587
+  unit: kg
+  formula: (1 - s_SUB) * ((ww * w_PROT / M_PROT) + -1.0 * x_METP * (ww * w_PROT / M_PROT)) * M_PROT
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-vfa
+  title: Effluent, volatile fatty acids (as C2H4O2)
+  type: output
+  amount: 0.012610351319688408
+  unit: kg
+  formula: (1 - s_SUB) * ((3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + -1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + -1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)) * M_HAC
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-acetate
+  title: Effluent, acetate (as NaC2H3O2)
+  type: output
+  amount: 0.07253775247336394
+  unit: kg
+  formula: (1 - s_SUB) * ((1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + -1.0 * x_METN * (1.0 * x_NEUT
+    * (ww * f_NAOH / q / M_NAOH))) * M_NAAC
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-ammonia
+  title: Effluent, ammonia nitrogen (as H3N)
+  type: output
+  amount: 0.012109924740338672
+  unit: kg
+  formula: (1 - s_SUB) * (((ww * w_NH3 / M_NH3) + 2.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + -1.2 *
+    x_GROW * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 1.0 * x_METP * (ww * w_PROT
+    / M_PROT)) * M_NH3
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-phosphorus
+  title: Effluent, phosphorus (as H3PO4)
+  type: output
+  amount: 0.02436637401798264
+  unit: kg
+  formula: (1 - s_SUB) * (ww * w_H3PO4 / M_H3PO4) * M_H3PO4
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-alkalinity
+  title: Effluent, bicarbonate alkalinity (as NaCHO3)
+  type: output
+  amount: 2.334406386122306
+  unit: kg
+  formula: (1 - s_SUB) * ((ww * w_ALK / M_ALK) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + 2.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)) * M_ALK
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-biomass
+  title: Effluent, biomass washed out (as C5H7NO2)
+  type: output
+  amount: 0.099999988470453
+  unit: kg
+  formula: (1 - s_BIO) * (1.2 * x_GROW * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)))
+    * M_BIO
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:effluent-sulfide
+  title: Effluent and sludge, dissolved sulfide (as H2S)
+  type: output
+  amount: 0.010832930533624828
+  unit: kg
+  formula: (1 - g_H2S) * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)) * M_H2S
+  source: 'in the effluent S10 to aerobic polishing: its burden is that of the polishing service output:effluent
+    links (D-010); taken as oxidised to sulfate there'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge
+  title: Excess sludge, biomass (as C5H7NO2)
+  type: output
+  amount: 0.16704849117017714
+  unit: kg
+  formula: s_BIO * (1.2 * x_GROW * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB))) * M_BIO
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-water
+  title: Excess sludge, water
+  type: output
+  amount: 4.009164470313937
+  unit: kg
+  formula: s_H2O * ((((ww * w_H2O / M_H2O) + (ww * f_NAOH / q * (1 / w_NAOH - 1)) / M_H2O) + 1.0 * x_NEUT
+    * (ww * f_NAOH / q / M_NAOH) + -1.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + 3.6 * x_GROW * ((ww *
+    w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METX * (ww * w_XS / M_XS) + -3.0
+    * x_METP * (ww * w_PROT / M_PROT) + -1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))) *
+    M_H2O
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-organics
+  title: Excess sludge, soluble organics (as C6H12O6)
+  type: output
+  amount: 0.0018444989896394318
+  unit: kg
+  formula: s_SUB * (((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_METS * ((ww
+    * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + -1.0 * x_GROW * ((ww * w_SUB / M_SUB) +
+    -1.0 * x_ACID * (ww * w_SUB / M_SUB))) * M_SUB
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-particulates
+  title: Excess sludge, particulate organics (as C6H10O5)
+  type: output
+  amount: 0.001132277072959952
+  unit: kg
+  formula: s_SUB * ((ww * w_XS / M_XS) + -1.0 * x_METX * (ww * w_XS / M_XS)) * M_XS
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-protein
+  title: Excess sludge, protein (as C5H7NO2)
+  type: output
+  amount: 0.0002548452101413039
+  unit: kg
+  formula: s_SUB * ((ww * w_PROT / M_PROT) + -1.0 * x_METP * (ww * w_PROT / M_PROT)) * M_PROT
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-vfa
+  title: Excess sludge, volatile fatty acids (as C2H4O2)
+  type: output
+  amount: 5.1026466680311144e-05
+  unit: kg
+  formula: s_SUB * ((3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + -1.0 * x_METH * (3.0 * x_ACID * (ww * w_SUB / M_SUB) + -1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + -1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)) * M_HAC
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-acetate
+  title: Excess sludge, acetate (as NaC2H3O2)
+  type: output
+  amount: 0.00029351642280321655
+  unit: kg
+  formula: s_SUB * ((1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH)) + -1.0 * x_METN * (1.0 * x_NEUT * (ww
+    * f_NAOH / q / M_NAOH))) * M_NAAC
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-ammonia
+  title: Excess sludge, ammonia nitrogen (as H3N)
+  type: output
+  amount: 4.900154290699296e-05
+  unit: kg
+  formula: s_SUB * (((ww * w_NH3 / M_NH3) + 2.0 * x_HYDR * (ww * f_UREA / q / M_UREA)) + -1.2 * x_GROW
+    * ((ww * w_SUB / M_SUB) + -1.0 * x_ACID * (ww * w_SUB / M_SUB)) + 1.0 * x_METP * (ww * w_PROT / M_PROT))
+    * M_NH3
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-phosphorus
+  title: Excess sludge, phosphorus (as H3PO4)
+  type: output
+  amount: 9.859598201736002e-05
+  unit: kg
+  formula: s_SUB * (ww * w_H3PO4 / M_H3PO4) * M_H3PO4
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-alkalinity
+  title: Excess sludge, bicarbonate alkalinity (as NaCHO3)
+  type: output
+  amount: 0.00944593109739933
+  unit: kg
+  formula: s_SUB * ((ww * w_ALK / M_ALK) + 1.0 * x_METN * (1.0 * x_NEUT * (ww * f_NAOH / q / M_NAOH))
+    + 2.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)) * M_ALK
+  source: 'in the excess sludge S11 to digestion or incineration with energy recovery, or to seeding:
+    burden-free under the cut-off model (docs/system-model.md section 3), no credit; the route is ASSUMED
+    (D-010)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:spent-bed-sulfide
+  title: Spent desulfurisation bed, iron sulfide (as Fe2S3)
+  type: output
+  amount: 0.013204495559080648
+  unit: kg
+  formula: (0.3333333333333333 * x_DSUL * ((1 - leak) * (g_H2S * (1.0 * x_SRED * (ww * w_NA2SO4 / M_NA2SO4)))))
+    * M_FE2S3
+  source: 'stream S16, year average: landfill as hazardous waste ASSUMED (it can self-heat in air); regeneration
+    or sulfur recovery not taken (D-008)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: output:spent-bed-hydroxide
+  title: Spent desulfurisation bed, unused iron hydroxide (as FeOOH)
+  type: output
+  amount: 0.011288133885602784
+  unit: kg
+  formula: ((ww * f_FEOOH / q / M_FEOOH) + -0.6666666666666666 * x_DSUL * ((1 - leak) * (g_H2S * (1.0
+    * x_SRED * (ww * w_NA2SO4 / M_NA2SO4))))) * M_FEOOH
+  source: 'stream S16, year average: landfill as hazardous waste ASSUMED (it can self-heat in air); regeneration
+    or sulfur recovery not taken (D-008)'
+  provenance: calculated
+  origin: estimate
+  pedigree: *id001
+  basic_uncertainty: 2.0
+provenance:
+  generator: scripts/write_dataset.py from the design case of process/flowsheet.yaml (cheme process propagate)
+    and process/reactions.yaml; amounts are the formulas of the parameters
+  notes: Every parameter is a flowsheet value, a reaction's conversion, an emission factor or a molar
+    mass, each with its source; the flowsheet's inputs are sourced or ASSUMED in DESIGN.md. No value from
+    a licensed database.
+generation:
+  tier: 2
+  method: 'flowsheet-derived: the concept flowsheet''s design case (process/flowsheet.yaml, solved by
+    cheme process propagate) per m3 of wastewater'
+  components:
+    feed:water: H2O
+    feed:protein: C5H7NO2
+    feed:organics: C6H12O6
+    feed:particulates: C6H10O5
+    feed:ammonia: H3N
+    feed:phosphorus: H3PO4
+    feed:alkalinity: NaCHO3
+    feed:sulfate: Na2SO4
+    feed:sodium-hydroxide: NaHO
+    feed:caustic-water: H2O
+    feed:urea: CH4N2O
+    feed:iron-hydroxide: FeHO2
+    feed:O2: O2
+    emission:CH4-leakage: CH4
+    emission:CH4-dissolved: CH4
+    emission:CH4-flare: CH4
+    emission:CH4-boiler: CH4
+    emission:CO2: CO2
+    emission:CO2-urea: CO2
+    emission:H2O: H2O
+    emission:H2S: H2S
+    emission:SO2: SO2
+    output:effluent: H2O
+    output:effluent-organics: C6H12O6
+    output:effluent-particulates: C6H10O5
+    output:effluent-protein: C5H7NO2
+    output:effluent-vfa: C2H4O2
+    output:effluent-acetate: NaC2H3O2
+    output:effluent-ammonia: H3N
+    output:effluent-phosphorus: H3PO4
+    output:effluent-alkalinity: NaCHO3
+    output:effluent-biomass: C5H7NO2
+    output:effluent-sulfide: H2S
+    output:sludge: C5H7NO2
+    output:sludge-water: H2O
+    output:sludge-organics: C6H12O6
+    output:sludge-particulates: C6H10O5
+    output:sludge-protein: C5H7NO2
+    output:sludge-vfa: C2H4O2
+    output:sludge-acetate: NaC2H3O2
+    output:sludge-ammonia: H3N
+    output:sludge-phosphorus: H3PO4
+    output:sludge-alkalinity: NaCHO3
+    output:spent-bed-sulfide: Fe2S3
+    output:spent-bed-hydroxide: FeHO2
+  formulas:
+    feed:water: H2O
+    feed:protein: C5H7NO2
+    feed:organics: C6H12O6
+    feed:particulates: C6H10O5
+    feed:ammonia: H3N
+    feed:phosphorus: H3PO4
+    feed:alkalinity: NaCHO3
+    feed:sulfate: Na2SO4
+    feed:sodium-hydroxide: NaHO
+    feed:caustic-water: H2O
+    feed:urea: CH4N2O
+    feed:iron-hydroxide: FeHO2
+    feed:O2: O2
+    emission:CH4-leakage: CH4
+    emission:CH4-dissolved: CH4
+    emission:CH4-flare: CH4
+    emission:CH4-boiler: CH4
+    emission:CO2: CO2
+    emission:CO2-urea: CO2
+    emission:H2O: H2O
+    emission:H2S: H2S
+    emission:SO2: SO2
+    output:effluent: H2O
+    output:effluent-organics: C6H12O6
+    output:effluent-particulates: C6H10O5
+    output:effluent-protein: C5H7NO2
+    output:effluent-vfa: C2H4O2
+    output:effluent-acetate: NaC2H3O2
+    output:effluent-ammonia: H3N
+    output:effluent-phosphorus: H3PO4
+    output:effluent-alkalinity: NaCHO3
+    output:effluent-biomass: C5H7NO2
+    output:effluent-sulfide: H2S
+    output:sludge: C5H7NO2
+    output:sludge-water: H2O
+    output:sludge-organics: C6H12O6
+    output:sludge-particulates: C6H10O5
+    output:sludge-protein: C5H7NO2
+    output:sludge-vfa: C2H4O2
+    output:sludge-acetate: NaC2H3O2
+    output:sludge-ammonia: H3N
+    output:sludge-phosphorus: H3PO4
+    output:sludge-alkalinity: NaCHO3
+    output:spent-bed-sulfide: Fe2S3
+    output:spent-bed-hydroxide: FeHO2
+  balance:
+    closed: true
+    tolerance: 2.0e-05
+    elements:
+      C:
+      - 2.128439892
+      - 2.128439892
+      Fe:
+      - 0.014189732
+      - 0.014189732
+      H:
+      - 111.69051669
+      - 111.69051669
+      N:
+      - 0.050898637
+      - 0.050898637
+      Na:
+      - 0.661855177
+      - 0.661855177
+      O:
+      - 890.532489033
+      - 890.532489033
+      P:
+      - 0.007732902
+      - 0.007732902
+      S:
+      - 0.016688183
+      - 0.016688183
+    outside:
+    - emission:CO
+    - emission:N2O
+    - emission:NOx
+    - feed:electricity
+    - product:high-cod-wastewater

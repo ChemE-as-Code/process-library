@@ -1,0 +1,60 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Polyvinyl alcohol from vinyl acetate, issue ChemE-as-Code/process-library#1153. Values marked
+# ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Facts come from the patents of its source register, in our own form.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: dried polyvinyl alcohol powder, 98.5 mol% hydrolysed, with 1.5 wt% volatiles and 0.33 wt% sodium acetate, to the silos at the battery limit
+  polyvinyl_alcohol: {value: 50000, unit: t/a, provenance: assumed}   # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002)
+  degree_of_hydrolysis: {value: 98.5, unit: mol%, provenance: assumed}  # D-003, fixed for the whole design
+feeds:
+  - name: Vinyl acetate (vinyl-acetate-1)
+    source_of_values: "D-002: pure monomer in the balance, 1.900 kg per kg of product; its inhibitor is not in the balance"
+    composition: "vinyl acetate 100 wt%"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Methanol (methanol-1)
+    source_of_values: "D-008: 0.678 kg per kg of product; about 1.0 kg/kg of methanol is needed by the reaction and leaves, chemically bound, in the methyl acetate, less what the catalyst solution brings"
+    composition: "methanol 100 wt% in the balance; water at most 0.1 wt% (the catalyst, D-006)"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Sodium methoxide solution (sodium-methoxide-1)
+    source_of_values: "D-006: 0.015 mol per mol of acetate units, 0.059 kg of 30 wt% solution per kg of product"
+    composition: "sodium methoxide 30 wt%, methanol 70 wt%"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Acetic acid (acetic-acid-1)
+    source_of_values: "D-006: equimolar to the sodium methoxide, 0.020 kg per kg of product"
+    composition: "acetic acid 100 wt% in the balance"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Demineralised water (demineralised-water-1)
+    source_of_values: "D-008: replaces the water leaving in the methyl acetate and the salt purge"
+    composition: "water"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Radical initiator (lca/lca.yaml consumable, not a flowsheet stream)
+    source_of_values: "D-004: azobisisobutyronitrile, 0.024 parts per 100 of vinyl acetate in the reactor feed (US 3,278,505 A Example 1)"
+products:
+  - name: Polyvinyl alcohol
+    purity: "98.5 mol% hydrolysed; methanol, methyl acetate and water together 1.5 wt% (ASSUMED, D-007)"
+    delivery: {temperature: {value: 323.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: silos}
+  - name: Methyl acetate, water-wet
+    purity: "94.4 wt% methyl acetate, 4.5 wt% water, 1.0 wt% methanol (ASSUMED specification, D-008)"
+    note: "co-product, sold; mass allocation (D-010)"
+  - name: Vinyl acetate/methanol purge
+    note: "0.3 % of the recycle, to incineration (D-005)"
+  - name: Dryer nitrogen purge
+    note: "0.2 % of the solvent evaporated, to the thermal oxidiser (D-007)"
+  - name: Waste water
+    note: "salt purge of the extraction water with the sodium acetate, to biological treatment (D-008)"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "methanol vaporiser, dryer, the three reboilers (D-009)", note: ASSUMED}
+  - {name: Electric power, use: "agitators, belt and mill, centrifuges, dryer blowers, pumps (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "reactor reflux condensers, all condensers and coolers (D-009)", note: ASSUMED}
+site:
+  location: ASSUMED generic site next to a vinyl acetate plant, with a waste water plant, an incinerator and a thermal oxidiser, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: solution polymerisation in methanol, stripping with methanol vapour, methanolysis with sodium methoxide on a belt, washing, drying, solvent recovery with water as the extraction agent (D-001)."
+  - "Conversions, splits and reflux ratios are design inputs on sourced conditions; no rate law, no molar mass (D-004, D-006, L-1)."
+  - "Column splits checked stage by stage with NRTL fitted to cited azeotropes and with UNIFAC (scripts/columns_check.py, D-008); polymer and salt outside the equilibrium (L-2)."
+  - "No heat integration (D-009). DWSIM was not run (D-011)."

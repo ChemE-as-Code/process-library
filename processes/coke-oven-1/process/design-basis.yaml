@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# By-product coke oven battery with gas recovery, library issue ChemE-as-Code/process-library#970.
+# Values marked ASSUMED are engineering choices of this concept study, not client or licensor data;
+# every decision is in DESIGN.md. Built from open sources only (the EU Iron and Steel BREF 2013, US
+# EPA AP-42 section 12.2, Sciazko et al. 2020 under CC BY 4.0, NASA data shipped with Cantera).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Dry metallurgical coke with its breeze
+  product: {value: 1400000, unit: t/a, provenance: given, source: "size of the example plant of the Iron and Steel BREF (2013), Figure 5.11 (D-002)"}
+  operating_time: {value: 8760, unit: h/a, provenance: assumed}     # ASSUMED (D-002): a battery is kept hot and runs all year; the rate is the year average
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked; longer coking times lower the rate
+feeds:
+  - name: Coking coal blend
+    composition: "our mix of the nine coal analyses of Sciazko et al. (2020), Energies 13:4953 (CC BY 4.0), by the shares of their industrial blend: C 82.5, H 4.4, O 3.3, N 1.3, S 0.6, ash 7.9 wt% dry, normalised; volatile matter 26 % daf (D-003)"
+    origin: "bought hard coal; no library producer, linked to the shared hard-coal entry in the LCI (D-013)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 288.15, unit: K, provenance: assumed}}
+    rate: "213 t/h as charged with 8 wt% moisture, a result of the coke rate and the ASSUMED yields (D-004)"
+  - name: Quench water
+    composition: "raw or recycled plant water, taken as pure water (ASSUMED, D-005)"
+    origin: "surface water, site not chosen"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 288.15, unit: K, provenance: assumed}}
+    rate: "the water the hot coke evaporates (D-005)"
+products:
+  - name: Metallurgical coke
+    purity: "dry coke with its breeze, about 88 wt% C and 10 wt% ash; strength, reactivity and sizing are not modelled (D-005)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 353.15, unit: K, provenance: given, source: "the BREF's coke temperature after wet quenching, section 5.1.2.5"}, battery_limit: "conveyor to the user (outside the boundary); the water held by quenched coke is not carried (L-4)"}
+  - name: Clean coke oven gas
+    use: "half burnt under the ovens, the rest exported to the works' gas network; its use is outside the boundary (D-001, D-007)"
+  - name: Crude tar
+    use: "to a tar distillery, ASSUMED (D-006)"
+  - name: Crude benzole
+    use: "to benzole refining, ASSUMED (D-006)"
+  - name: Sulfur
+    use: "liquid sulfur of the Claus plant, sold, ASSUMED (D-006)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED, the library's cooling tower utility; the last degrees of the gas cooling to 25 degC need colder water, not counted (D-008)"}
+  - {name: LP steam, pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 432.0, unit: K, provenance: assumed}, use: "ammonia and benzole stills", note: "ASSUMED level; amount of the BREF's example plant (D-008)"}
+  - {name: Electric power, use: "battery machines, coal and coke handling, fans, pumps, gas exhauster", note: "amount of the BREF's example plant (D-008)"}
+site:
+  location: ASSUMED generic EU site beside an integrated steelworks, not chosen
+  design_ambient_temperature: {value: 288.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "The carbonisation is a black-box yield step: shares of the coal's elements to methane, C2 hydrocarbons, tar, benzole, CO, CO2, water, H2S, ammonia and nitrogen are ASSUMED and checked against the BREF's ranges; no pyrolysis kinetics (D-004)."
+  - "The charging, coking, pushing and quenching of single ovens are averaged over the year (D-002)."
+  - "The ovens are fired with the plant's own clean gas only; steelworks also use blast furnace gas (D-007)."
+  - "The coke is quenched with water; dry quenching with heat recovery is the rejected alternative (D-005)."
+  - "Crude tar is carried as naphthalene and crude benzole as benzene (D-004)."
+  - "Flushing liquor, wash liquors, wash oil and the quench water basin are internal circuits, not streams (L-3)."
+  - "Coke and gas are stated dry (L-4)."

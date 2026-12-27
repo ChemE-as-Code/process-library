@@ -1,0 +1,25 @@
+schema: cheme-as-code/process/v1
+id: m-phenylenediamine-1
+title: Meta-phenylenediamine via isolated meta-dinitrobenzene
+summary: Mixed-acid dinitration of benzene, crystal recovery and liquid-phase hydrogenation to 771 kg/h of molten diamine on an assumed basis.
+families: [nitrogen-organics]
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:NAF", note: "60 wt% solution"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:SAF", note: "98.5 wt% makeup"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:HF"}
+  outputs:
+    - {chemical: m-phenylenediamine, role: main-product, inventory_key: "product:MPD"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:ACW", note: "Acid purge, generic wastewater proxy excludes neutralization"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:COND", note: "Recovered acid concentrator condensate"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Dewatering overhead"}
+    - {chemical: m-dinitrobenzene, role: waste, inventory_key: "product:REJ", note: "Mixed dry reject represented by the dominant meta component, also contains ortho and para DNB"}
+    - {chemical: m-phenylenediamine, role: waste, inventory_key: "product:HEEL", note: "Lost diamine in still bottoms"}
+basis: {capacity: "770.85 kg/h molten MPD"}
+lca: {source: auto}
+references:
+  - {title: "Dinitrobenzene crystallization, CN102942485A", url: "https://patents.google.com/patent/CN102942485A/en"}
+publication: {status: public, license: CC-BY-4.0}

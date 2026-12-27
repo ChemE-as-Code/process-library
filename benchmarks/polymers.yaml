@@ -1,4 +1,4 @@
-# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6 and interfacial polycarbonate. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6, interfacial polycarbonate and batch polyester polyol. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
@@ -31,6 +31,9 @@
 #   recovered concentrate returned; nothing is fitted to the BREF's range, and it falls 0.3 %
 #   below the range's lower end (out_of_range_reason). The PA6 energy is the flowsheet's process
 #   duties with an ASSUMED evaporator economy and ASSUMED powers, independent of the range.
+# - The polyester polyol's adipic acid (polyester-polyols-1) follows from the charge and end groups of
+#   one patent example (US 4 845 266 A); the range is the weighed product of another company's patent
+#   (US 4 018 815 A), so nothing is fitted to it. It falls 2.4 % below (out_of_range_reason).
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
 # 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
 # for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
@@ -281,6 +284,28 @@ kpis:
           kind: bref
           accessed: "2026-12-03"
 
+  pvoh-specific-vinyl-acetate:
+    title: Vinyl acetate per t of polyvinyl alcohol
+    unit: t/t
+    no_open_reference: >-
+      No open source with a measured vinyl acetate consumption of a polyvinyl alcohol plant found
+      (searched 2026-12-24: the patents of polyvinyl-alcohol-1's source register, which give
+      laboratory and pilot charges but no plant consumption). The stoichiometry of full hydrolysis is
+      1.954 t/t; the dataset's difference from it is explained in polyvinyl-alcohol-1 DESIGN.md D-003.
+  pvoh-specific-steam:
+    title: Steam heat per t of polyvinyl alcohol
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with the steam consumption of a polyvinyl alcohol plant found (searched
+      2026-12-24, as for pvoh-specific-vinyl-acetate). The dataset's value is the flowsheet's duties
+      without heat integration (polyvinyl-alcohol-1 DESIGN.md D-009).
+  pvoh-specific-electricity:
+    title: Electricity per t of polyvinyl alcohol
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with the electricity consumption of a polyvinyl alcohol plant found (searched
+      2026-12-24, as for pvoh-specific-vinyl-acetate). The dataset's value is ASSUMED allowances for
+      the drives (polyvinyl-alcohol-1 DESIGN.md D-009).
   br-specific-butadiene:
     title: Butadiene per t of polybutadiene rubber
     unit: t/t
@@ -327,7 +352,95 @@ kpis:
       (2026-12-13). 40 CFR 63 subpart U sets control requirements for the elastomer group but no
       figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
       (polybutadiene-1 DESIGN.md D-011).
+  # HIPS (high-impact-polystyrene-1), how independent these are: the styrene is not, because the
+  # product's rubber, oil and additives are set from the BREF's own table (Table 13.7) and the
+  # styrene left to supply follows from it; only the losses are the flowsheet's. The rubber, oil,
+  # process water and nitrogen are the BREF's figures by construction and so are not bound. The
+  # energy is independent.
+  hips-specific-styrene:
+    title: Styrene per t of high-impact polystyrene
+    unit: t/t
+    references:
+      - id: bref-pol-hips-styrene
+        range: [0.915, 1.02]
+        basis: unallocated
+        note: "Table 4.12's two values for styrene, 0.915 and 1.020 t/t, read as the top-50 % average (Table 13.7 gives 0.915 t/t as the BAT-associated level) and the maximum. The upper value is that of the source's GPPS table and leaves little room for rubber, so it is a weak bound."
+        conditions: {technology: "HIPS plants in Europe, the variety of technologies used (APME data, 2002)", region: EU, year: 2002}
+        source: &bref-pol-hips
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: "Table 4.12, p. 86 (section 4.3.2), and Table 13.7, p. 264"
+          kind: bref
+          accessed: "2026-12-24"
+  hips-specific-energy:
+    title: Total energy (fuel and power) per t of high-impact polystyrene
+    unit: GJ/t
+    references:
+      - id: bref-pol-hips-energy
+        range: [1.48, 1.8]
+        basis: unallocated
+        note: "Table 4.12's two values for total energy, read like its styrene row; Table 13.7 gives 1.48 GJ/t as the BAT-associated level. The source does not say how it adds fuel and electricity (final or primary energy)."
+        conditions: {technology: "HIPS plants in Europe, the variety of technologies used (APME data, 2002)", region: EU, year: 2002}
+        source: *bref-pol-hips
+  polyester-polyol-specific-adipic-acid:
+    title: Adipic acid per t of adipate polyester polyol
+    unit: t/t
+    references:
+      - id: us-4018815-example-ii
+        range: [0.7947, 0.7954]
+        basis: unallocated
+        note: "Computed by us from the two runs of Example II: 1018 parts of adipic acid for 1281 parts of polyol, and 1143 for 1437. Laboratory batches, so the range is the spread of two runs, not of industrial practice; the weighed products are about 5 % below what the same charges give by stoichiometry and end groups."
+        conditions: {technology: "batch melt polycondensation without catalyst, 180 to 225 C, 10 mm Hg", product: "ethylene glycol/1,4-butanediol adipate diol, hydroxyl number 56, acid number 0.5", year: 1975}
+        source:
+          citation: "Vogt, H. C.; Patton, J. T. (BASF Wyandotte Corp.) US 4 018 815 A, Process for the preparation of polyester polyols (1977)"
+          url: https://patents.google.com/patent/US4018815A/en
+          locator: Example II
+          kind: other
+          accessed: "2026-12-24"
+  polyester-polyol-specific-energy:
+    title: Heat and electricity per t of polyester polyol
+    unit: GJ/t
+    no_open_reference: "No open gate-to-gate energy figure of adipate polyester polyols was found (web searches of 2026-12-24 for eco-profiles, life cycle inventories and patents; the PU Europe eco-profile of 2021 covers aromatic polyester polyols and publishes cradle-to-gate results without a gate-to-gate steam or power figure)."
 
+  paa-acid:
+    title: Glacial acid per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Example 3 gives flask charges but no commercial consumption range including losses (reviewed 2026-12-24)."
+  paa-caustic:
+    title: Caustic soda solution (50 wt%) per tonne of dispersant solution
+    unit: t/t
+    no_open_reference: "US5216099A Examples 1 and 3 use a fixed neutralisation target and give no plant range (reviewed 2026-12-24)."
+
+  eps-specific-styrene:
+    title: Styrene per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-styrene
+        range: [0.939, 0.96]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
+  eps-specific-pentane:
+    title: Pentane per tonne of expandable beads
+    unit: t/t
+    references:
+      - id: bref-pol-eps-pentane
+        range: [0.065, 0.07]
+        basis: unallocated
+        note: European average to maximum, not a minimum or a design limit.
+        conditions: {technology: "European EPS plants, mixed processes", region: EU}
+        source:
+          citation: European Commission (2007) Production of Polymers BREF
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Table 4.14, p. 88
+          kind: bref
+          accessed: "2026-12-26"
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -362,6 +475,16 @@ datasets:
         expression: (feed:POWER + feed:HOTOIL + feed:LPS) / product:PA66
         per: product:PA66
         reference: bref-pol-pa66-batch-energy
+  - process: polyester-polyols-1
+    dataset: adipate-polyester-polyol-by-batch-melt-polycondensation-5000-t-a
+    conditions: {technology: "one-pot batch melt polycondensation at 483 K with 10 ppm of tin(II) 2-ethylhexanoate, glycol return column, then 6 kPa(a)", product: "ethylene glycol/1,4-butanediol (2:1) adipate diol, hydroxyl number 55.2, acid number 0.8", basis: "concept flowsheet: a patent example's charge and end groups, duties of core and a balance script, ASSUMED drives (DESIGN.md D-004 to D-008)"}
+    kpis:
+      polyester-polyol-specific-adipic-acid:
+        expression: feed:AAF / product:POLYOL
+        per: product:POLYOL
+        reference: us-4018815-example-ii
+        out_of_range_reason: "D-012 in processes/polyester-polyols-1/DESIGN.md: 0.776 t/t is the balance's yield, with 5.26 g/kg of glycol as the only loss; the patent weighed about 5 % less product than its own charge and end groups give, which we read as hold-up and handling of laboratory batches. Its charge also holds more butanediol (1:1 molar with ethylene glycol), which lowers its acid per t by about 2.5 % at the same yield."
+      polyester-polyol-specific-energy: {expression: (feed:POWER + feed:HOTOIL) / product:POLYOL, per: product:POLYOL}
   - process: polyamide-6-1
     dataset: polyamide-6-by-hydrolytic-polymerisation-of-caprolactam-in-a-vk-tube-hot-water-extraction-drying-and-caprolactam-recovery-50-kt-a
     conditions: {technology: "continuous VK tube at atmospheric pressure with acetic acid as chain regulator, the melt at 10 wt% extractables, counter-current hot-water extraction, nitrogen drying, three-effect evaporation of the extract water with direct recycle to the tube; no additives", basis: "concept flowsheet (core propagate with a balance script for the heats and drives), conversions hand-calculated from the melt's sourced equilibrium extractables, ASSUMED Mn, residuals, economy and powers (DESIGN.md D-004 to D-008)"}
@@ -445,3 +568,37 @@ datasets:
         out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
       br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
       br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
+  - process: high-impact-polystyrene-1
+    dataset: high-impact-polystyrene-by-continuous-bulk-polymerisation-60-kt-a-concept
+    conditions: {technology: "continuous bulk polymerisation of styrene with dissolved polybutadiene (5.08 wt% in the reactor feed), initiated by heat (stirred prepolymeriser and plug-flow towers), two-stage vacuum devolatilisation, underwater pelletising; 7 wt% polybutadiene, 2 wt% mineral oil and 0.3 wt% antioxidant in the product", basis: concept flowsheet (core propagate with an independent balance script)}
+    kpis:
+      hips-specific-styrene:
+        expression: feed:SM / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hips-styrene
+        out_of_range_reason: "D-012 in processes/high-impact-polystyrene-1/DESIGN.md: 0.9145 t/t is the BREF's lower value, 0.915, at the three decimals it is given with (0.05 % below it). The rubber, oil and additive contents of the product are set from the same table, so the styrene is close to it by construction; what the check tests is the losses (purge, vent, off-spec, 7 kg/t together)."
+      hips-specific-energy:
+        expression: (feed:POWER + feed:HOTOIL) / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hips-energy
+        out_of_range_reason: "D-012 in processes/high-impact-polystyrene-1/DESIGN.md: the dataset counts the process line's electricity (526 kW) and the heat the hot oil delivers to E-101 (589 kW), 0.54 GJ/t, below the BREF's lowest total of 1.48 GJ/t. Not counted: the hot-oil heater's losses and the cooling-water system's power (in their backgrounds), start-ups, tracing, HVAC, nitrogen and buildings, and the BREF does not say how it adds fuel and power; the concept's powers are ASSUMED (D-009)."
+  - process: polyacrylic-acid-1
+    dataset: aqueous-sodium-polyacrylate
+    conditions: {technology: "Semibatch with post-neutralisation", basis: "Solution as discharged, 37.2 wt% polymer repeats (D-001)"}
+    kpis:
+      paa-acid: {expression: feed:ACID / product:SOL, per: product:SOL}
+      paa-caustic: {expression: feed:BASE / product:SOL, per: product:SOL}
+  - process: polyvinyl-alcohol-1
+    dataset: polyvinyl-alcohol-from-vinyl-acetate-by-solution-polymerisation-and-methanolysis-50-kt-a-concept
+    conditions: {technology: "vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled, methanolysis with sodium methoxide to 98.5 mol%, two-stage methanol wash, drying, methanol recovery by azeotrope column, extractive distillation with water and methanol/water column, no heat integration", basis: "concept balance, unallocated, ASSUMED splits, reflux ratios and drive powers (DESIGN.md D-004 to D-009)"}
+    kpis:
+      pvoh-specific-vinyl-acetate: {expression: feed:VAMF / product:PVOHP, per: product:PVOHP}
+      pvoh-specific-steam: {expression: feed:LPS / product:PVOHP, per: product:PVOHP}
+      pvoh-specific-electricity: {expression: feed:POWER / product:PVOHP, per: product:PVOHP}
+
+  - process: expandable-polystyrene-1
+    dataset: expandable-polystyrene-beads-by-batch-suspension-polymerisation
+    conditions: {technology: "Batch suspension with in-reactor isopentane impregnation", basis: "ASSUMED concept balance"}
+    kpis:
+      eps-specific-styrene: {expression: feed:SM / product:EPS, per: product:EPS, reference: bref-pol-eps-styrene}
+      eps-specific-pentane: {expression: feed:PEN / product:EPS, per: product:EPS, reference: bref-pol-eps-pentane}

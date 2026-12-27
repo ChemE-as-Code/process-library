@@ -4,8 +4,7 @@
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
 # Left unmapped on purpose (reported gaps, ADR 0022; DESIGN.md section 4 lists the shared entries
-# the consolidated PR should add): feed:SAND (silica sand: no shared technosphere entry and no
-# registry slug yet), feed:COKE (green petroleum coke by mass: the shared `coke` entry is
+# the consolidated PR should add): feed:COKE (green petroleum coke by mass: the shared `coke` entry is
 # metallurgical coke from a coke oven, a different product), product:SIC and product:MET
 # (silicon carbide has no registry entry yet).
 schema: cheme-as-code/lci-process-mappings/v1
@@ -26,7 +25,7 @@ exchanges:
   # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.
-  "feed:SAND": {atlas: false, chemical: silicon-dioxide, source: "silica sand, 98.5 wt% SiO2, counted 1:1; atlas: false, the library product silicon-dioxide/silica-fume is a furnace by-product, not quarried sand"}
+  "feed:SAND": {dataset: {path: processes/quartz-sand-1/lca/dataset.yaml, product: "product:SAND"}, source: "Washed sand matching the assumed 98.5/0.5/1 mass assay, DESIGN.md #1529."}
   "feed:COKE": {chemical: petroleum-coke, source: "green petroleum coke"}
   # Wave 8A (ADR 0055, #309): the dataset states no particle size (and mostly no compartment); each dust key names
   # the elementary-flow entry of lci/mappings.yaml biosphere that splits it by a cited AP-42 size distribution.

@@ -222,9 +222,10 @@ DESIGN.md D-003), not in the registry, because it is one average waste built fro
 ## Polymers
 
 A polymer (`polyethylene`, `polypropylene`, `polyethylene-terephthalate`, `polystyrene`,
-`polyvinyl-chloride`, `polyvinyl-alcohol`, `polyamide-66`, `polyamide-6`, `polycarbonate`) is a **substance**
+`polyvinyl-chloride`, `polyvinyl-alcohol`, `polyamide-66`, `polyamide-6`, `polycarbonate`,
+`polyester-polyol`) is a **substance**
 described by its repeat unit: `formula` is the repeat unit (C2H4, C3H6, C10H8O4, C8H8, C2H3Cl,
-C2H4O, C12H22N2O2, C6H11NO, C16H14O3;
+C2H4O, C12H22N2O2, C6H11NO, C16H14O3, C26H40O12;
 end groups, catalyst residues and additives neglected), and `molar_mass`, `elemental_composition`
 and `carbon_content` are per repeat unit, so the element balance of a polymerisation dataset can
 read the product. The polymer's own CAS number is recorded, with the `chebi` id of the ChEBI
@@ -234,7 +235,9 @@ whose CAS is then checked against PubChem Substance records and the note says so
 package cannot confirm a polymer's CAS (it maps some to the monomer and lacks others), so each
 polymer is listed in `CHEMICALS_PACKAGE_EXCEPTIONS` in `tests/test_registry.py`, with the reason,
 instead of being checked against it. Grades (HDPE, LDPE, LLDPE; homopolymer and copolymer) are
-not split yet.
+not split yet. High-impact polystyrene is not a grade of `polystyrene` but the mixture
+`high-impact-polystyrene`: it holds rubber and oil beside the homopolymer, so the repeat unit C8H8
+does not describe it.
 
 ## Identities and how they are verified
 

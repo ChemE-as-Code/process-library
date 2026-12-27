@@ -143,14 +143,15 @@ n_caco3 = n_caoh2 / CALC
 m_ls = n_caco3 * MW["CaCO3"] / LIMESTONE["CaCO3"]
 S["S1"] = {k: m_ls * w for k, w in LIMESTONE.items()}
 m_coke = KILN_HEAT * 3600 / COKE_LHV
-S["S2"] = {k: m_coke * w for k, w in COKE.items()}
+S["S2"] = {k: m_coke * w for k, w in COKE.items() if k != "H2O"}   # dry coke (D-005)
+S["S2W"] = {"H2O": m_coke * COKE["H2O"]}                             # its moisture
 n_c = S["S2"]["C"] / MW["C"]
 n_o2 = LAMBDA * n_c
 S["S3"] = mass({"O2": n_o2, "N2": n_o2 * 0.7905 / 0.2095})   # dry air, Ar counted as N2
 S["S4"] = {"CaO": n_caoh2 * MW["CaO"], "CaCO3": (n_caco3 - n_caoh2) * MW["CaCO3"],
            "SiO2": S["S1"]["SiO2"] + S["S2"]["SiO2"]}
 S["S5"] = mass({"CO2": n_caoh2 + n_c, "O2": n_o2 - n_c, "N2": S["S3"]["N2"] / MW["N2"],
-                "H2O": (S["S1"]["H2O"] + S["S2"]["H2O"]) / MW["H2O"]})
+                "H2O": (S["S1"]["H2O"] + S["S2W"]["H2O"]) / MW["H2O"]})
 S["S5B"] = dict(S["S5"])   # cooled kiln gas
 S["S5C"] = dict(S["S5"])   # compressed kiln gas
 m_milk = n_caoh2 * MW["CaOH2"] / MILK_SOLIDS
@@ -259,7 +260,7 @@ Q["QD"] = Q_DIST   # distiller heat delivered by the live steam (information)
 
 # --- checks ---------------------------------------------------------------------------------------
 UNITS = {
-    "KILN": (["S1", "S2", "S3"], ["S4", "S5"]),
+    "KILN": (["S1", "S2", "S2W", "S3"], ["S4", "S5"]),
     "SLAKER": (["S4", "S6"], ["S7"]),
     "SCRUBBER": (["S8", "S12"], ["S8B", "S13"]),
     "ABSORBER": (["S8B", "S9", "S10"], ["S11"]),
@@ -269,7 +270,7 @@ UNITS = {
     "CONDENSER": (["S14"], ["S15", "S22"]),
     "DISTILLER": (["S21", "S22", "S7", "S23"], ["S9", "S24"]),
 }
-PLANT_IN = ["S1", "S2", "S3", "S6", "S8", "S10", "S20", "S23"]
+PLANT_IN = ["S1", "S2", "S2W", "S3", "S6", "S8", "S10", "S20", "S23"]
 PLANT_OUT = ["S13", "S19", "S24"]
 
 
@@ -300,7 +301,7 @@ def main():
     print("# kg per t soda ash: " + json.dumps(spec), file=sys.stderr)
     print("# duties kW: " + json.dumps({k: round(v, 1) for k, v in Q.items()}), file=sys.stderr)
     print(f"# LP steam {m_lps:.0f} kg/h = {m_lps / t:.0f} kg/t; HP steam heat "
-          f"{Q['Q9'] * 3.6 / t / 1000:.2f} GJ/t; coke {m_coke / t:.1f} kg/t; kiln CO2 "
+          f"{Q['Q9'] * 3.6 / t / 1000:.2f} GJ/t; coke as fired {m_coke / t:.1f} kg/t; kiln CO2 "
           f"{S['S5']['CO2'] / t:.0f} kg/t; vent CO2 {S['S13']['CO2'] / t:.0f} kg/t", file=sys.stderr)
     out = {}
     for s, d in S.items():
