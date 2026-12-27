@@ -1,0 +1,135 @@
+From 9c95b2e041738b6ffde7c2891a6e5064b262e9fa Mon Sep 17 00:00:00 2001
+From: Artur Schweidtmann <artur.schweidtmann@googlemail.com>
+Date: Sun, 27 Dec 2026 18:21:17 +0000
+Subject: [PATCH] Correct pickling energy basis and benchmark historical spray
+ regeneration (#1599)
+
+---
+ .../1599-pickling-acid-regeneration.md        | 67 +++++++++++++++----
+ mkdocs.yml                                    |  2 +
+ 2 files changed, 55 insertions(+), 14 deletions(-)
+
+diff --git a/docs/discovery/1599-pickling-acid-regeneration.md b/docs/discovery/1599-pickling-acid-regeneration.md
+index 03fb2c3b7..8f8fd0f51 100644
+--- a/docs/discovery/1599-pickling-acid-regeneration.md
++++ b/docs/discovery/1599-pickling-acid-regeneration.md
+@@ -7,7 +7,7 @@ Fine iron oxide is a conditional co-product. This P3 proposal under #306 and
+ 
+ ## Interfaces and route choice
+ 
+-[Coverage](../../coverage.yaml) has no dedicated regeneration route.
++[Coverage](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml) has no dedicated regeneration route.
+ `iron-steel-1` ends at crude steel production. The [pickling line
+ #1089](https://github.com/ChemE-as-Code/process-library/issues/1089) owns
+ descaling, bath control, rinsing, fresh acid make-up and use of returned acid.
+@@ -23,9 +23,13 @@ Keep these distinctions in any later issue split.
+   chloride from the loop. `ferric-chloride-1` uses scrap. Check oxide
+   acceptance against #1340 and #1208 before crediting substitution.
+ - Spray roasting has a documented rinse-water interface [1] and benchmarks
+-  [2]. Keep fluidised-bed hydrolysis as a future variant of the same
+-  chemistry. Bed inventory, fluidising air, attrition and granular oxide
+-  withdrawal replace droplet drying and powder handling as design concerns.
++  [2]. The ANDRITZ chart [2, PDF p. 3] shows roughly 2750 kJ per litre
++  of waste acid for conventional spray roasting across the plotted range.
++  Fluidised-bed energy per litre rises with Fe concentration (g/L), so
++  the spray advantage widens at higher Fe. Keep the bed as a future
++  variant of the same chemistry. Bed inventory, fluidising air, attrition
++  and granular oxide withdrawal replace droplet drying and powder handling
++  as design concerns.
+ - Give sulfuric liquor a separate future brief. Refrigeration or vacuum
+   evaporation crystallises FeSO4·7H2O for separation (#1053). Return acidic
+   mother liquor after a contaminant bleed and make-up. Determine hydrate
+@@ -75,9 +79,34 @@ stack moisture, combustion water, condensate and bleed balances. Measure
+ net free HCl returned (subtract HCl imported with rinses or additives)
+ against total available HCl, and Fe in accepted oxide against Fe fed.
+ Report dissolved chloride in purge, residual chloride in oxide and stack
+-losses independently. [2] claims **99.5% acid recycling** for both thermal
+-routes. Its denominator and test conditions need verification. This is
+-neither a per-pass conversion nor measured performance for this feed.
++losses independently.
++
++## Historical vendor data and balance comparison
++
++Woodall-Duckham [3, PDF p. 212] reports a spray plant on the adopted
++25.0 wt% FeCl2, 0.5 wt% HCl feed. The 18 wt% return grade falls within
++the reported usual 18–20 wt% range for adiabatic absorption below the
++roughly 21 wt% HCl azeotrope.
++
++- Processing 2900 L/h of liquor yielded 2700 L/h of 18 wt% acid and
++  570 kg/h of Fe2O3 with at most 0.5 wt% Cl.
++- Heat input was 2.20 × 10⁶ kcal/h and power demand was 150 kW.
++  The absorber received 2600 L/h of rinse water. Process water use
++  was 200 L/h.
++- Make-up was 10–20 L/h of 33 wt% HCl, excluding pickling-line losses.
++  Exit gas contained 0.1 g HCl per Nm³ of non-condensibles.
++
++If the reported oxide represents complete Fe recovery as dry Fe2O3,
++570 / 157.49 implies 3.62 t/h of feed (about 1.25 kg/L). The ideal
++return would then be about 2992 kg/h, requiring a solution density of
++1.11 kg/L to match 2700 L/h. These are consistency checks only. Independent
++densities, oxide assay and acid imports are needed to infer recovery.
++
++Woodall-Duckham reports at least 98–99% HCl regeneration for FeCl2
++[3, PDF p. 211]. ANDRITZ claims 99.5% acid recycling for both routes [2].
++On the ideal 148.82 kg HCl/t basis, 98–99% would return 145.84–147.33 kg/t
++and 99.5% would return 148.08 kg/t. Verify denominators, loss boundaries
++and test conditions before treating the difference as a performance gain.
+ 
+ ## Blocks for the next balance
+ 
+@@ -109,9 +138,19 @@ absorption heat, then validate Fe(II)/Fe(III) chloride speciation and boiling
+ point elevation against independent measurements. Obtain spray kinetics,
+ gas–liquid splits and solids capture data. Meter fuel, fan and pump power,
+ atomisation utilities, cooling and any auxiliary steam per tonne of liquor
+-and per tonne of contained HCl returned. [2] relates energy per oxide mass
+-to volumetric Fe concentration. Match density and duty boundary first.
+-Plant fuel, stack tests, purge rates and mixed-acid energy remain open.
++and per tonne of contained HCl returned.
++
++For feed density ρ in kg/L, locate this feed at 110.15ρ g Fe/L on
++the chart [2]. Divide kJ/L by ρ to obtain kJ/kg of liquor, then divide
++by the actual kg of oxide recovered per kg of liquor for kJ/kg of oxide.
++The historical heat input gives about 3174 kJ/L (2.20 × 10⁶ × 4.184 /
++2900), above the spray curve. Confirm comparable heat boundaries before
++attributing the difference to efficiency.
++
++Obtain modern measurements at matched feed conditions for fuel use and
++heating value, electrical loads, rinse flow and acidity, and net HCl
++recovery. Pair stack HCl tests with normalised gas flow to calculate mass
++loss. Purge rates and compositions and mixed-acid energy remain open.
+ 
+ ## Evidence and review
+ 
+@@ -125,12 +164,12 @@ or prose is assumed.
+    for monitoring scope. Full §8.6.5 still to read. Make-up per steel mass
+    cannot establish chloride recovery.
+ 2. [ANDRITZ, hydrochloric acid regeneration systems](https://www.andritz.com/resource/blob/50712/f45b4a97a4f55bba517ee4d21a128021/download-arp-en-metals-data.pdf#page=2),
+-   PDF pp. 2–3, process and efficiency discussion read. Vendor literature,
++   PDF pp. 2–3, process, recycling claims and energy chart read. Vendor literature,
+    revision unverified, useful for screening only.
+ 3. [South Australian archive, RB7200202](https://demstedpprodaue12.blob.core.windows.net/mesac-public/resources/files/4353580/RB7200202.pdf#page=212),
+-   Woodall-Duckham discussion, Applications, PDF p. 212. Read steel
+-   descaling example for liquor composition only. Historical example,
+-   no validation of modern spray performance.
++   Woodall-Duckham, PDF pp. 211–212. Read the regeneration efficiency
++   discussion, absorption limits, steel descaling example and plant
++   operating data. Historical vendor evidence for screening.
+ 4. [AT404031B](https://patents.google.com/patent/AT404031B/en), example 3,
+    English translation excerpt read. Zinc-bearing feed with magnesium
+    addition illustrates oxide contamination. Patent example only, no
+diff --git a/mkdocs.yml b/mkdocs.yml
+index fd0109513..ebd0d39cf 100644
+--- a/mkdocs.yml
++++ b/mkdocs.yml
+@@ -105,6 +105,8 @@ nav:
+       - Process development: process-development.md
+       - Run records: run-records.md
+       - Benchmarks: benchmarks.md
++  - Discovery briefs:
++      - Spent pickling acid regeneration: discovery/1599-pickling-acid-regeneration.md
+   - Architecture decisions:
+       - adr/README.md
+       - "0001 Record architecture decisions": adr/0001-record-architecture-decisions.md
+-- 
+2.53.0
+
