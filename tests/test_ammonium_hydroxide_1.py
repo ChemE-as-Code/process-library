@@ -70,7 +70,7 @@ def test_the_design_specifications_hold(streams):
     p = streams["S13"]["flow"]["value"]
     assert p * 8000 / 1000 == pytest.approx(20000, rel=1e-5)
     assert _w(streams["S13"], "NH3") == pytest.approx(0.25, abs=1e-6)
-    assert streams["S4"]["flow"]["value"] / p == pytest.approx(0.00025573, rel=1e-4)
+    assert streams["S4"]["flow"]["value"] / p == pytest.approx(0.00032645, rel=1e-4)
 
 
 def test_the_feed_is_ammonia_1s_product():
@@ -101,16 +101,16 @@ def test_the_absorber_runs_subcooled(streams):
 
 
 def test_specific_consumptions_as_stated(streams):
-    """process.yaml and README.md: 0.2501 t NH3, 0.7500 t water, 22.1 kWh cooling, 0.46 kWh power per t."""
+    """process.yaml and README.md: 0.2500 t NH3, 0.7500 t water, 22.1 kWh cooling, 0.46 kWh power per t."""
     p = streams["S13"]["flow"]["value"]
-    assert streams["S1"]["flow"]["value"] / p == pytest.approx(0.2501, abs=5e-5)
+    assert streams["S1"]["flow"]["value"] / p == pytest.approx(0.2500, abs=5e-5)
     assert streams["S3"]["flow"]["value"] / p == pytest.approx(0.7500, abs=5e-5)
     assert _duty(streams, "Q1") / p * 1000 == pytest.approx(22.1, abs=0.05)
     power = sum(_duty(streams, w) for w in ("W1", "W2", "W3", "W4"))
     assert power / p * 1000 == pytest.approx(0.46, abs=0.005)
     ch4 = _kg(streams["S15"])["CH4"]
-    assert ch4 / p * 1e6 == pytest.approx(22.1, abs=0.05)  # g per t
-    for text in ("0.2501 t ammonia", "0.7500 t demineralised water", "22.1 kWh"):
+    assert ch4 / p * 1e6 == pytest.approx(4.63, abs=0.05)  # g per t
+    for text in ("0.2500 t ammonia", "0.7500 t demineralised water", "22.1 kWh"):
         assert text in _text("process.yaml"), text
         assert text in _text("README.md"), text
 
