@@ -129,16 +129,32 @@ Check against S1's mixed ore: 18.5 lb/st gross (9.25 kg/t) and 0.517 % Cu at 75 
 3.3 kg/t ore net. S1 states 7 lb/st (3.5 kg/t) and 0.9 kg per kg of copper. The method reproduces it
 within its rounding.
 
-The make-up is a small difference of large numbers, so it is very sensitive to the ore:
+The formula holds only when the gross acid use covers the leaching reaction itself. For the oxide minerals
+that is one mol of acid per mol of copper, so **gross acid use ≥ 1.543 × recovered copper**, and the
+make-up cannot be negative. At this limit the gangue consumes nothing and the make-up is zero.
 
-| Gross acid, kg/t ore | Make-up at 70 % recovery | 78 % | 85 % |
+The make-up is a small difference of large numbers, so it is very sensitive to the ore. The table gives it
+in t/t Cu:
+
+| Gross acid, kg/t ore | 70 % recovery | 78 % recovery | 85 % recovery |
 |---|---|---|---|
-| 5 | −0.17 t/t Cu | −0.31 | −0.41 |
-| 10.25 | 1.27 | 0.98 | 0.78 |
-| 15 | 2.58 | 2.15 | 1.85 |
+| Stoichiometric minimum | 0 (at 5.62 kg/t) | 0 (at 6.26 kg/t) | 0 (at 6.82 kg/t) |
+| 5 (**ASSUMED**) | infeasible | infeasible | infeasible |
+| 7.5 (**ASSUMED**) | 0.52 | 0.31 | 0.15 |
+| 10.25 (S1) | 1.27 | 0.98 | 0.78 |
+| 15 (**ASSUMED**) | 2.58 | 2.15 | 1.85 |
 
-(**Calculated** at 0.52 % Cu.) A negative value means that the ore would leave surplus acid, which must be
-neutralised or bled. Each extra kg of acid per tonne of ore costs 0.25 t/t Cu. S2 forecasts 10 to 19 kg/t
+(Results and minimum **calculated** at 0.52 % Cu, **ASSUMED** as above. The recoveries of 70 % and 85 % are
+**ASSUMED** sensitivity points; 78 % is the S1 oxide figure.)
+
+"Infeasible" means that the ore cannot reach that recovery with that much acid: 5 kg/t dissolves at most
+62 % of the copper (**calculated**), even with an inert gangue. It does not mean surplus acid. The oxide
+reactions above form no acid, so a gross use below the minimum needs another, acid-generating reaction,
+which must then be written into the balance. The oxidation of sulfide sulfur to sulfate is one: it halves the
+acid demand of chalcocite in the second limit above. The oxide base case contains no such reaction.
+A model must therefore reject inputs below the minimum.
+
+At 78 % recovery, each extra kg of acid per tonne of ore costs 0.25 t/t Cu. S2 forecasts 10 to 19 kg/t
 by ore type and year, for its chloride-assisted leach. A calcite-rich ore is unsuitable for acid leaching
 [S3].
 
@@ -152,12 +168,13 @@ specific energy is 843.5 × cell voltage / current efficiency, in kWh/t.
 
 | Case | Cell voltage | Current efficiency | kWh/t Cu |
 |---|---|---|---|
-| Thermodynamic floor | 0.89 V, standard potentials (1.23 V for oxygen [S9], 0.34 V for copper) | 100 % | 751 |
+| Thermodynamic floor | 0.89 V, standard potentials (1.23 V for oxygen [S9], 0.34 V for copper [S16]) | 100 % | 751 |
 | **Design case** | 2.0 V, typical conventional cell [S9] | 92 % [S1] | **1 834** |
 | Low end | 1.9 V [S8] | 92 % | 1 742 |
 | High end | 2.3 V [S8] | 92 % | 2 109 |
 
-The copper potential of 0.34 V is a textbook value. S8 gives 1.9 to 2.3 V, with SX-EW plants at the lower
+The copper potential is 0.339 V at 25 °C in S16, rounded here; S9 prints 0.345 V, which would lower the floor
+by less than 1 %. S8 gives 1.9 to 2.3 V, with SX-EW plants at the lower
 end, and up to 93 to 95 % efficiency after SX. More than half of the design energy covers electrode
 overpotentials, the resistance of electrolyte and contacts, and lost current.
 
@@ -326,6 +343,7 @@ All read on 2026-12-27. Facts and numbers are restated in our own form; no text,
 | S13 | [Commission Implementing Decision (EU) 2016/1032](https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj) | 2016; BAT 34, 50 and 53 | Open; read in the copy at [INERIS](https://aida.ineris.fr/sites/aida/files/documents-bref/NFM_BATC_CELEX_32016D1032_EN_TXT_Corr.pdf) | EU legal text; facts only |
 | S14 | London Metal Exchange, [Copper Grade A composition](https://www.lme.com/-/media/Files/Physical-services/Brands/Chemical-composition/Chemical-composition-Copper.pdf) | Table for BS EN 1978:2022, Cu-CATH-1 | Open; read. The standard itself was not consulted | Facts only |
 | S15 | USGS, [2022 Minerals Yearbook, Copper](https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-copper.pdf) | Advance release, May 2026; production text | Open; those passages read | US government report; facts only |
+| S16 | Bratsch, [Standard Electrode Potentials and Temperature Coefficients in Water at 298.15 K](https://srd.nist.gov/JPCRD/jpcrd355.pdf), J. Phys. Chem. Ref. Data 18(1), 1-21, [doi:10.1063/1.555839](https://doi.org/10.1063/1.555839) | 1989; Table 1, p. 11, Cu2+/Cu (c) | Open copy at NIST; that entry read | Facts only |
 
 **Not read.** The EU reference document for non-ferrous metals (JRC107041, 2017) could not be downloaded on
 that date, so only its legal conclusions (S13) are used. The Ullmann chapters
