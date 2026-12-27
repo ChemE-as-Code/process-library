@@ -1,0 +1,776 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Concentrated nitric acid by magnesium nitrate extractive rectification
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: ASSUMED 1 t/h weak acid
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: ACID
+  title: Weak nitric acid
+  category: raw_material
+  ports:
+  - id: weak
+    direction: out
+- id: SALT
+  title: Magnesium nitrate
+  category: raw_material
+  ports:
+  - id: make
+    direction: out
+- id: POWER
+  title: Electric power
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: work
+    direction: out
+    kind: energy
+- id: MPS
+  title: Steam 1.6 MPa
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure:
+      value: 1600
+      provenance: assumed
+      source: D-007
+    supply_temperature:
+      value: 474.5
+      provenance: assumed
+      source: ASSUMED saturated at 1.6 MPa
+    min_approach:
+      value: 10
+      provenance: assumed
+      source: D-007
+  ports:
+  - id: pre
+    direction: out
+    kind: energy
+  - id: boil
+    direction: out
+    kind: energy
+  - id: evap
+    direction: out
+    kind: energy
+products:
+- id: PRODUCT
+  title: Concentrated acid
+  category: product
+  ports:
+  - id: sale
+    direction: in
+- id: WW
+  title: Acidic condensate and purge
+  category: wastewater
+  ports:
+  - id: drain
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: D-007
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: D-007
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: D-007
+  ports:
+  - id: cool
+    direction: in
+    kind: energy
+  - id: vac
+    direction: in
+    kind: energy
+blocks:
+- id: RECT
+  title: Acid concentration
+  class: Distilling
+  ports:
+  - id: weak
+    direction: in
+  - id: lean
+    direction: in
+  - id: sale
+    direction: out
+  - id: fume
+    direction: out
+  - id: rich
+    direction: out
+  - id: pre
+    direction: in
+    kind: energy
+  - id: boil
+    direction: in
+    kind: energy
+  - id: cool
+    direction: out
+    kind: energy
+- id: LOOP
+  title: Salt regeneration
+  class: Distilling
+  ports:
+  - id: lean
+    direction: out
+  - id: rich
+    direction: in
+  - id: dist
+    direction: out
+  - id: bleed
+    direction: out
+  - id: make
+    direction: in
+  - id: evap
+    direction: in
+    kind: energy
+  - id: work
+    direction: in
+    kind: energy
+  - id: vac
+    direction: out
+    kind: energy
+- id: TAIL
+  title: Tail gas recovery
+  class: Mixing
+  ports:
+  - id: fume
+    direction: in
+  - id: dist
+    direction: in
+  - id: bleed
+    direction: in
+  - id: drain
+    direction: out
+steps:
+- id: E101
+  title: Acid preheater
+  block: RECT
+  class: ExchangingThermalEnergy
+  ports:
+  - id: weak
+    direction: in
+    delegates: weak
+  - id: hot
+    direction: out
+  - id: pre
+    direction: in
+    kind: energy
+    delegates: pre
+- id: C101
+  title: Extractive rectifier and stripper
+  block: RECT
+  class: Distilling
+  ports:
+  - id: hot
+    direction: in
+  - id: lean
+    direction: in
+    delegates: lean
+  - id: top
+    direction: out
+  - id: rich
+    direction: out
+    delegates: rich
+  - id: boil
+    direction: in
+    kind: energy
+    delegates: boil
+- id: E102
+  title: Overhead condensation
+  block: RECT
+  class: Cooling
+  ports:
+  - id: top
+    direction: in
+  - id: cond
+    direction: out
+  - id: cool
+    direction: out
+    kind: energy
+    delegates: cool
+- id: V101
+  title: Product bleaching
+  block: RECT
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: cond
+    direction: in
+  - id: sale
+    direction: out
+    delegates: sale
+  - id: fume
+    direction: out
+    delegates: fume
+- id: E201
+  title: Vacuum evaporator and condenser
+  block: LOOP
+  class: SeparatingByThermalProcess
+  ports:
+  - id: rich
+    direction: in
+    delegates: rich
+  - id: dist
+    direction: out
+    delegates: dist
+  - id: regen
+    direction: out
+  - id: evap
+    direction: in
+    kind: energy
+    delegates: evap
+  - id: work
+    direction: in
+    kind: energy
+    delegates: work
+  - id: vac
+    direction: out
+    kind: energy
+    delegates: vac
+- id: S201
+  title: Salt bleed
+  block: LOOP
+  class: Splitting
+  ports:
+  - id: regen
+    direction: in
+  - id: bleed
+    direction: out
+    delegates: bleed
+  - id: return
+    direction: out
+- id: M201
+  title: Salt replenishment
+  block: LOOP
+  class: Mixing
+  ports:
+  - id: lean
+    direction: out
+    delegates: lean
+  - id: return
+    direction: in
+  - id: make
+    direction: in
+    delegates: make
+- id: T301
+  title: Acid vapour absorption in condensate
+  block: TAIL
+  class: Mixing
+  ports:
+  - id: fume
+    direction: in
+    delegates: fume
+  - id: dist
+    direction: in
+    delegates: dist
+  - id: wash
+    direction: out
+- id: M301
+  title: Effluent collection
+  block: TAIL
+  class: Mixing
+  ports:
+  - id: bleed
+    direction: in
+    delegates: bleed
+  - id: wash
+    direction: in
+  - id: drain
+    direction: out
+    delegates: drain
+streams:
+- id: WEAK
+  title: Weak
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 298
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 1000
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.6
+          H2O: 0.4
+        basis: mass_fraction
+  from: ACID.weak
+  to: E101.weak
+  template: solution
+- id: HOT
+  title: Hot
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 353
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 1000
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.6
+          H2O: 0.4
+        basis: mass_fraction
+  from: E101.hot
+  to: C101.hot
+  template: solution
+- id: LEAN
+  title: Lean
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 413
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 5000.0
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          H2O: 0.265
+          MGN: 0.735
+        basis: mass_fraction
+  from: M201.lean
+  to: C101.lean
+  template: solution
+- id: TOP
+  title: Top
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 358
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 609
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.9835796387520526
+          H2O: 0.016420361247947456
+        basis: mass_fraction
+  from: C101.top
+  to: E102.top
+  template: solution
+- id: COND
+  title: Cond
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 313
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 609
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.9835796387520526
+          H2O: 0.016420361247947456
+        basis: mass_fraction
+  from: E102.cond
+  to: V101.cond
+  template: solution
+- id: SALE
+  title: Sale
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 303
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 608
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.9835526315789473
+          H2O: 0.01644736842105263
+        basis: mass_fraction
+  from: V101.sale
+  to: PRODUCT.sale
+  template: solution
+- id: FUME
+  title: Fume
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 313
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 1
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 1.0
+        basis: mass_fraction
+  from: V101.fume
+  to: T301.fume
+  template: solution
+- id: RICH
+  title: Rich
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 403
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 5391.0
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.0001854943424225561
+          H2O: 0.31812279725468373
+          MGN: 0.6816917084028937
+        basis: mass_fraction
+  from: C101.rich
+  to: E201.rich
+  template: solution
+- id: DIST
+  title: Dist
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 313
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 20
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 390.8674867486749
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.002558411824729216
+          H2O: 0.9974415881752707
+        basis: mass_fraction
+  from: E201.dist
+  to: T301.dist
+  template: solution
+- id: REGEN
+  title: Regen
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 413
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 20
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 5000.132513251325
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          H2O: 0.2650194789317015
+          MGN: 0.7349805210682986
+        basis: mass_fraction
+  from: E201.regen
+  to: S201.regen
+  template: solution
+- id: BLEED
+  title: Bleed
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 413
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 0.5000132513251325
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          H2O: 0.2650194789317015
+          MGN: 0.7349805210682985
+        basis: mass_fraction
+  from: S201.bleed
+  to: M301.bleed
+  template: solution
+- id: RETURN
+  title: Return
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 413
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 4999.6325
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          H2O: 0.26501947893170147
+          MGN: 0.7349805210682986
+        basis: mass_fraction
+  from: S201.return
+  to: M201.return
+  template: solution
+- id: MAKE
+  title: Make
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 298
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 0.3675
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          MGN: 1.0
+        basis: mass_fraction
+  from: SALT.make
+  to: M201.make
+  template: solution
+- id: WASH
+  title: Wash
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 313
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 391.8674867486749
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.0051037661138820245
+          H2O: 0.994896233886118
+        basis: mass_fraction
+  from: T301.wash
+  to: M301.wash
+  template: solution
+- id: DRAIN
+  title: Drain
+  state:
+    design:
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 313
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 101.325
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 392.3675
+        basis: mass
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        values:
+          HNO3: 0.005097262133076771
+          H2O: 0.9939661159499703
+          MGN: 0.0009366219169528566
+        basis: mass_fraction
+  from: M301.drain
+  to: WW.drain
+  template: solution
+- id: PRE
+  title: Pre
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 45.833333333333336
+  from: MPS.pre
+  to: E101.pre
+  kind: energy
+- id: BOIL
+  title: Boil
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 371.5416666666667
+  from: MPS.boil
+  to: C101.boil
+  kind: energy
+- id: EVAP
+  title: Evap
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 289.8616578324499
+  from: MPS.evap
+  to: E201.evap
+  kind: energy
+- id: WORK
+  title: Work
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 12
+  from: POWER.work
+  to: E201.work
+  kind: energy
+- id: COOL
+  title: Cool
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 417.375
+  from: E102.cool
+  to: CW.cool
+  kind: energy
+- id: VAC
+  title: Vac
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: DESIGN.md D-002'
+        value: 301.8616578324499
+  from: E201.vac
+  to: CW.vac
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}
