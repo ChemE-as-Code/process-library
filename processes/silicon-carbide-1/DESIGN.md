@@ -258,3 +258,11 @@ No text, table or figure of these sources is reproduced; facts are restated in o
   chapter for zone yields, energy and emission ranges (exact locators), replace the ASSUMED
   parameters where a source supports them, add `process/reaction-evidence.yaml`, then link the
   backgrounds (electricity, sand, coke, landfill) for a screening carbon footprint.
+
+## #1529 — Sand supply
+
+The Atlas override for feed:SAND now selects quartz-sand-1 product:SAND by wet
+mass. Its 98.5% quartz, 0.5% oxide impurities as alumina and 1% moisture agree with
+D-005. Both are screened sand. Confirm particle size and iron limits with a supplier.
+The link assumes passive cooling without moisture change before charging. Quarry
+operations and freight remain gaps. The local foreground calculation is unchanged.

@@ -1,0 +1,30 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen electric steam demand for recovery of caprolactam from PA6 production waste.
+functional_unit: {product: PROD, amount: 1, unit: kg}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Pressurised steam stripping with electric heating and vacuum purification
+rights: CC-BY-4.0
+case: design
+system_model: cutoff
+# Standalone factors are missing. The library LCI links demineralised water,
+# electricity and both wastewater streams. Only HEEL and PURGE remain gaps.
+flows:
+  - {key: feed:SCRAP, free: true, source: "D-001 sorted waste enters burden-free under cut-off"}
+  - {key: feed:DMW, missing: Demineralised process water supply, source: Stream S2}
+  - {key: feed:POWER, missing: Site grid mix, source: Q1 through Q4}
+  - {key: product:HEEL, missing: Polymer heel disposal including any combustion emissions, source: Stream S5}
+  - {key: product:PURGE, missing: Still bottoms disposal including any combustion emissions, source: Stream S11}
+  - {key: product:TOP, missing: Condenser water treatment, source: Stream S6}
+  - {key: product:WW, missing: Evaporator water treatment, source: Stream S8}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic polymer production site with grid electricity}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: Codex for process-library issue 1468, unreviewed

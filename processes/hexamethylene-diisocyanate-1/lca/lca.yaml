@@ -1,0 +1,50 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of monomeric HDI and joint HCl production for supplier linking
+functional_unit: {product: HDIP, amount: 1, unit: kg, source: "Liquid HDI at the gate, S12"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Gas-phase HMDA phosgenation with chlorobenzene quench and vacuum finishing
+rights: CC-BY-4.0
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [HDIP, HCLG]
+  source: "ASSUMED joint mass split of S12 and S8, see lca/README.md"
+  deviation: "Joint products with no verified comparable price pair or sector allocation key for HDI. Revisit economic allocation when prices are available."
+flows:
+  - key: feed:HMDAF
+    missing: See Atlas supplier mappings or connect site-specific treatment for feed:HMDAF
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: feed:PHF
+    missing: See Atlas supplier mappings or connect site-specific treatment for feed:PHF
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: feed:CBF
+    missing: See Atlas supplier mappings or connect site-specific treatment for feed:CBF
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: feed:POWER
+    missing: See Atlas supplier mappings or connect site-specific treatment for feed:POWER
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: product:CW
+    missing: See Atlas supplier mappings or connect site-specific treatment for product:CW
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: product:VENT
+    treatment: {kind: waste, route: Closed transfer to phosgene destruction and acid neutralisation}
+    missing: See Atlas supplier mappings or connect site-specific treatment for product:VENT
+    source: ASSUMED flowsheet balance from scripts/balance.py
+  - key: product:RES
+    treatment: {kind: waste, route: Hazardous organic residue incineration}
+    missing: See Atlas supplier mappings or connect site-specific treatment for product:RES
+    source: ASSUMED flowsheet balance from scripts/balance.py
+operation: {hours_per_year: 8000, life_years: 25, source: ASSUMED screening case}
+emission_exclusions:
+- {id: leak, method: equipment-leaks, reason: "Phosgene, HDI and solvent leak rates unknown without equipment survey"}
+- {id: vents, method: non-routine, equipment: [R101, C202], reason: "Upset and startup loads to destruction and residual stack phosgene unknown pending treatment design"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic integrated site with adjacent phosgene supply and HCl user}
+  review: {type: none}

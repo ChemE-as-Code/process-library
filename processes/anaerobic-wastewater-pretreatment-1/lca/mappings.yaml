@@ -1,0 +1,12 @@
+# anaerobic-wastewater-pretreatment-1's own exchange overrides for the Atlas LCI build
+# (build_lci.py, ADR 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the
+# exchange keys of lca/datasets/anaerobic-pretreatment-uasb-per-m3.yaml. Everything else links by
+# the dataset's own factor (electricity) or carries its elementary flow.
+# Gap, listed by the build: feed:iron-hydroxide (no library producer, no background entry).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:sodium-hydroxide": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, content: {component: NaOH, fraction: 0.5}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, at its NaOH content: this exchange counts pure NaOH, so the build links 2 kg of solution per kg (ADR 0043); D-005"}
+  "feed:urea": {dataset: {path: processes/urea-1/lca/dataset.yaml, product: "product:UREA"}, source: "the Atlas producer urea-1, prilled urea, kg for kg; D-005"}
+  "output:effluent": {use: wastewater, source: "aerobic polishing by utility-wwtp, per kg of effluent water; its influent carries 0.38 kg COD per m3 against 1.12 here, so the polishing is understated about 2.9-fold in COD (D-010)"}
+  "output:spent-bed-sulfide": {use: hazardous-waste-landfill, source: "spent desulfurisation bed to hazardous-waste landfill, ASSUMED (D-008; ADR 0054)"}
+  "output:spent-bed-hydroxide": {use: hazardous-waste-landfill, source: "unused iron hydroxide of the spent bed, disposed of with it, ASSUMED (D-008; ADR 0054)"}

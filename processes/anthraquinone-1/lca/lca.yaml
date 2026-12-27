@@ -1,0 +1,80 @@
+# Goal and scope of the anthraquinone-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write`; never edit those by hand. Preliminary: the backgrounds are `missing:` here and linked
+# in the Atlas LCI build by lca/mappings.yaml; what is linked to nothing stays a gap (D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary life cycle inventory of anthraquinone from phthalic anhydride and benzene at the
+  concept stage: raw materials, utilities, by-product and wastes of the batch plant per kg of dried
+  anthraquinone at the plant gate, for consumers such as dye intermediates and alkaline pulping.
+functional_unit: {product: AQ, amount: 1, unit: kg, source: "1 kg of dried anthraquinone at the plant gate, stream S36 (D-001)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Batch Friedel-Crafts acylation of benzene with phthalic anhydride over 2.15 mol of aluminium chloride at 333 K, hydrolysis in dilute sulfuric acid, benzene recycle, ring closure in sulfuric acid at 405 K, washing and drying; one dedicated train, 2500 t/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [AQ, HCLAQ]
+  shares: {AQ: 1.0, HCLAQ: 0.0}
+  source: >-
+    D-010 (agent proposal, for the LCA practitioner to confirm): the 30 wt% hydrochloric acid, one mole
+    of HCl per mole acylated, is a by-product. All burdens go to the anthraquinone; the acid leaves
+    without a burden and without a credit, which is conservative for the main product.
+  deviation: >-
+    The library hierarchy (docs/system-model.md) gives no physical relationship here, and economic
+    allocation needs prices, none of which is sourced at the concept stage. Shares 1/0 stand for it, as
+    in benzoyl-chloride-1.
+flows:
+  - {key: feed:PAN, missing: "linked in the Atlas LCI to phthalic-anhydride-1 (lca/mappings.yaml)", source: "flowsheet stream S2 (D-004)"}
+  - {key: feed:BENZ, missing: "linked in the Atlas LCI to btx-1 (lca/mappings.yaml)", source: "flowsheet stream S1 (D-004)"}
+  - {key: feed:ALCL, missing: "linked in the Atlas LCI to aluminium-chloride-anhydrous-1 (lca/mappings.yaml)", source: "flowsheet stream S5 (D-004)"}
+  - {key: feed:ACID, missing: "linked in the Atlas LCI to sulfuric-acid-1, per kg of 98.5 wt% acid (lca/mappings.yaml)", source: "flowsheet streams S11 and S22 (D-004)"}
+  - {key: feed:NAOHF, missing: "linked in the Atlas LCI to chlor-alkali-1, per kg of 50 wt% solution (lca/mappings.yaml)", source: "flowsheet stream S29 (D-006)"}
+  - {key: feed:PW, missing: "linked in the Atlas LCI to process water (lca/mappings.yaml)", source: "flowsheet streams S8, S12, S17, S24, S26, S30 and S33 (D-006, D-007)"}
+  - {key: feed:N2, missing: "linked in the Atlas LCI to asu-1 gaseous nitrogen (lca/mappings.yaml)", source: "flowsheet streams S40, S41 and S42: 100 kg per batch, ASSUMED (D-007)"}
+  - {key: feed:MPS, missing: "linked in the Atlas LCI as heat from steam (lca/mappings.yaml), per kWh of condensing heat", source: "flowsheet energy streams Q5, Q8, Q10, Q12 and Q13 (D-008)"}
+  - {key: feed:POWER, missing: "linked in the Atlas LCI to medium-voltage electricity", source: "flowsheet energy streams P1 to P5 (D-008)"}
+  - {key: product:CW, missing: "linked in the Atlas LCI to the cooling water service, per kWh of heat rejected", source: "flowsheet energy streams Q1, Q3, Q4, Q6, Q7, Q9, Q11 and Q14 (D-008)"}
+  - {key: product:CHW, missing: "linked in the Atlas LCI to the chilled water service, per kWh of heat removed", source: "flowsheet energy stream Q2 (D-008)"}
+  - key: product:ALIQ
+    treatment: {kind: waste, route: "neutralisation with lime and dewatering of the aluminium hydroxide and gypsum sludge to landfill, not designed (D-007)"}
+    missing: "a gap: neutralisation of an acidic aluminium chloride and sulfate liquor (about 13 wt% AlCl3), its lime and its sludge, per kg (D-010)"
+    source: "flowsheet stream S19 (D-007)"
+  - key: product:SPACID
+    treatment: {kind: waste, route: "neutralisation with lime, not designed; re-use in the hydrolysis is a design option (D-007)"}
+    missing: "a gap: neutralisation of dilute sulfuric acid (about 7 wt%), its lime and its gypsum, per kg (D-010)"
+    source: "flowsheet stream S28 (D-007)"
+  - key: product:WW
+    treatment: {kind: waste, route: "the site's wastewater treatment"}
+    missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S38 (D-007)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "thermal oxidation of the nitrogen with its benzene vapour, without heat recovery (D-007)"}
+    missing: "linked in the Atlas LCI to thermal oxidation (lca/mappings.yaml)"
+    source: "flowsheet stream S39, nitrogen included (D-007)"
+  - key: product:BZW
+    treatment: {kind: waste, route: "incineration of the benzene condensed in the absorber, without heat recovery (D-007)"}
+    missing: "linked in the Atlas LCI to incineration (lca/mappings.yaml)"
+    source: "flowsheet stream S43 (D-007)"
+operation:
+  hours_per_year: 7920
+  life_years: 25
+  source: "design basis (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+emission_exclusions:
+  - {id: benzene-fugitive, method: storage-tank, equipment: [R-101, H-101, V-101], reason: "fugitive benzene from storage, charging, filters and seals is not estimated and not claimed zero; the balance sends every loss to the vent or the liquor (D-007)"}
+  - {id: hcl-tail, method: storage-tank, equipment: [A-101], reason: "HCl left in the absorber's tail gas and HCl vapour from the hydrolysis are not estimated, not claimed zero; the balance absorbs or dissolves all of it (D-007)"}
+cutoff:
+  - {id: benzene-drying, title: "Drying of the recycled benzene", unit: kWh, per_year: 0, reason: "not modelled and not claimed zero: the decanted benzene holds little water, but the acylation needs it dry (D-006)", source: D-006}
+  - {id: packaging, title: "Bags and packing line", unit: kg, per_year: 0, reason: "outside the boundary", source: D-001}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic European site, not chosen"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1465, unreviewed"

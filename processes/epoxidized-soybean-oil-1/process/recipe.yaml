@@ -1,0 +1,46 @@
+# The batch recipe of epoxidized-soybean-oil-1 (schema cheme/recipe/v1, `cheme process recipe`,
+# DESIGN.md D-003). One batch makes the dried product of stream S19; the flowsheet's rates are the
+# year averages. R-101 is charged, heated, dosed, held, cooled and settled (one vessel, `units:`),
+# V-201 washes and settles, D-301 dries; R-101 sets the cycle. The dosing and post-reaction take
+# their time from R101's model, the heat-up and cool-down theirs from the jacket and coil; every
+# other duration is ASSUMED. T-401 works continuously from its hold-up and is not in the recipe.
+# `cheme process recipe --svg build/gantt.svg` draws one batch.
+schema: cheme/recipe/v1
+kind: recipe
+title: Epoxidized soybean oil by semi-batch performic acid epoxidation
+batch_size: {value: 7782.6, unit: kg, stream: S19, provenance: assumed, source: "one batch of dried product: 5000 t/a over the batches the cycle allows (D-002, D-003)"}
+hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h (D-002)"}
+unit_procedures:
+  - id: EPOXIDISE
+    units: [M101, E101, R101, E102, V101]
+    title: Charge, heat, epoxidise, cool and settle (R-101)
+    vessel:
+      fill_fraction: 0.75
+      aspect_ratio: 1.2
+      jacket: {u: 300, area: 60, coolant_temperature: 303.15, heating_temperature: 363.15, provenance: assumed, source: "D-009: jacket and internal coils of stainless steel together, U 300 W/(m2 K) (SRC-1 fitted 219 to 283 in glass); cooling water 298 to 308 K at its mean, heating on a hot-water loop at 363 K from LP steam"}
+      metal_heat_capacity: 4000
+      provenance: assumed
+      source: "D-003: a stainless steel stirred vessel filled to 75 % (gas hold-up and freeboard); about 8 t of steel at 0.5 kJ/(kg K), ASSUMED"
+    operations:
+      - {id: charge, kind: charge, title: "Nitrogen sweep on, charge the oil, then the formic acid", duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: heat, kind: heat, title: Heat the charge to 333 K (E101), temperatures: [298.15, 333.15], stream: Q1}
+      - {id: dose, kind: dose, title: Dose the hydrogen peroxide, from: R101}
+      - {id: react, kind: react, title: Post-reaction, from: R101}
+      - {id: cool, kind: cool, title: Cool to 318 K (E102), temperatures: [333.15, 318.15], stream: Q3}
+      - {id: settle, kind: hold, title: Settle (V101), duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: transfer, kind: transfer, title: "Acid water to T-401, crude oil to V-201", duration: {value: 0.75, provenance: assumed, source: D-003}}
+  - id: WASHING
+    units: [M201, R201, V201]
+    title: Wash with dilute caustic soda and settle (V-201)
+    operations:
+      - {id: receive, kind: charge, title: Receive the crude oil and the wash, duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: mix, kind: other, title: Mix and neutralise, duration: {value: 0.5, provenance: assumed, source: D-003}}
+      - {id: settle, kind: hold, title: Settle (V201), duration: {value: 3.0, provenance: assumed, source: "D-003; the epoxidized oil is viscous and close to water in density, D-007"}}
+      - {id: drain, kind: transfer, title: "Wash water to T-401, washed oil to D-301", duration: {value: 1.0, provenance: assumed, source: D-003}}
+  - id: DRYING
+    units: [E301, D301, E302, E303]
+    title: Vacuum drying on the circulating heater, cooling and filtration (D-301)
+    operations:
+      - {id: receive, kind: charge, title: Receive the washed oil, duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: dry, kind: other, title: "Heat to 383 K and strip at 10 kPa(a) (E301, D301)", duration: {value: 5.0, provenance: assumed, source: D-003}}
+      - {id: discharge, kind: transfer, title: "Cool, filter and pump to storage (E303)", duration: {value: 3.0, provenance: assumed, source: D-003}}

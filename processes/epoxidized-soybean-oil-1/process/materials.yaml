@@ -1,0 +1,69 @@
+# Components and templates of epoxidized-soybean-oil-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC abridged standard atomic weights applied to
+# the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The oil is counted per C=C double bond (DESIGN.md D-004): the surrogate is an equimolar mixture of
+# triolein (3 C=C) and trilinolein (6 C=C), on average C57H101O6 with 4.5 C=C, 882.43 kg/kmol;
+# UOIL is that mixture divided by 4.5, so 1 kmol of UOIL holds 1 kmol of C=C and
+# 1000 / 196.0952 = 5.100 mol C=C per kg. Its iodine value is 253.81 x 100 / 196.0952 = 129.4,
+# its product at full epoxidation holds 15.999 / 212.0942 = 7.54 wt% oxirane oxygen. EOIL is the
+# same unit with its C=C epoxidized, HYFO the unit with the epoxide opened by formic acid to a
+# hydroxy formate (the one ring-opened lump). Saturated chains, linolenic acid, free fatty acids
+# and minor lipids are not carried (L-1).
+#
+# Liquid data at about 333 K, for the semi-batch R101:
+# - liquid_heat_capacity, kJ/(kmol K): water 75.39, hydrogen peroxide 89.24, triolein 1844.1 and
+#   trilinolein 1805.4 (mean 1824.7 / 4.5 = 405.5 for UOIL) computed with thermo at 333.15 K
+#   (HEOS_FIT, "Fit 2023", ZABRANSKY_SPLINE_C, DADGOSTAR_SHAW; single values, library ADR 0037);
+#   formic acid 99.0 (CRC standard value bundled by thermo); EOIL and HYFO ASSUMED at the oil's
+#   2.07 kJ/(kg K); performic acid ASSUMED;
+# - liquid_molar_volume, m3/kmol: water, peroxide and formic acid from thermo's densities at
+#   333.15 K (983, 1406, 1170 kg/m3); UOIL, EOIL and HYFO from ASSUMED densities of 894, 967 and
+#   1000 kg/m3; performic acid from an ASSUMED 1300 kg/m3.
+# - normal boiling points: chemicals 1.5.2 (`chemicals.Tb`).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: UOIL
+    name: "Soybean oil, unit with one C=C double bond (surrogate, lump)"
+    formula: C12.6667H22.4444O1.3333
+    elemental_composition: {source: "D-004: the mean of triolein C57H104O6 and trilinolein C57H98O6, C57H101O6, divided by its 4.5 C=C"}
+    molar_mass: 196.0952
+    liquid_molar_volume: 0.21935
+    liquid_heat_capacity: 405.5
+  - id: EOIL
+    name: "Epoxidized soybean oil, unit with one oxirane ring (surrogate, lump)"
+    formula: C12.6667H22.4444O2.3333
+    elemental_composition: {source: "D-004: UOIL plus one oxygen atom"}
+    molar_mass: 212.0942
+    liquid_molar_volume: 0.21933
+    liquid_heat_capacity: 439.0
+  - id: HYFO
+    name: "Ring-opened oil, unit with one hydroxy formate (surrogate, lump)"
+    formula: C13.6667H24.4444O4.3333
+    elemental_composition: {source: "D-004: EOIL plus one formic acid"}
+    molar_mass: 258.1192
+    liquid_molar_volume: 0.25812
+    liquid_heat_capacity: 534.3
+  - {id: HP, name: Hydrogen peroxide, formula: H2O2, cas: 7722-84-1, molar_mass: 34.014, normal_boiling_point: 423.35, liquid_molar_volume: 0.02419, liquid_heat_capacity: 89.24}
+  - {id: FA, name: Formic acid, formula: CH2O2, cas: 64-18-6, molar_mass: 46.025, normal_boiling_point: 374.15, liquid_molar_volume: 0.03935, liquid_heat_capacity: 99.0}
+  - {id: PFA, name: Performic acid, formula: CH2O3, cas: 107-32-4, molar_mass: 62.024, liquid_molar_volume: 0.04771, liquid_heat_capacity: 120.0}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_molar_volume: 0.01832, liquid_heat_capacity: 75.39}
+  - {id: NAOH, name: Sodium hydroxide (dissolved), formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 87.0}
+  - {id: NAFO, name: Sodium formate (dissolved), formula: CHNaO2, cas: 141-53-7, molar_mass: 68.007, liquid_heat_capacity: 100.0}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009, normal_boiling_point: 194.67, liquid_heat_capacity: 38.0}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19, liquid_heat_capacity: 29.5}
+templates:
+  - {id: oil, title: Refined soybean oil, components: [UOIL]}
+  - {id: acid, title: Formic acid 85 wt%, components: [FA, H2O]}
+  - {id: peroxide, title: Hydrogen peroxide 50 wt%, components: [HP, H2O]}
+  - {id: caustic, title: Caustic soda, components: [NAOH, H2O]}
+  - {id: water, title: Process water, components: [H2O]}
+  - {id: batch, title: "R-101 batch: oil and aqueous phase", components: [UOIL, EOIL, HYFO, HP, FA, PFA, H2O, CO2, O2]}
+  - {id: process, title: "Oil and wash streams, effluents", components: [UOIL, EOIL, HYFO, HP, FA, PFA, H2O, NAOH, NAFO, CO2, O2]}
+  - {id: gas, title: "Decomposition gas (dry): CO2 and O2", components: [CO2, O2]}
+# No benchmarked property package of core covers the triglycerides, their epoxides, performic acid
+# or the liquid-liquid split (L-2): the duties are the models' or hand arithmetic (D-009).
+property_method:
+  adapter: thermo
+  status: placeholder

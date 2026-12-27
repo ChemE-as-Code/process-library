@@ -1,0 +1,33 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of thermal biphenyl at the plant gate.
+functional_unit: {product: BP, amount: 1, unit: kg, source: "D-002 molten product"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: Noncatalytic benzene coupling with fuel recovery and vacuum finishing
+rights: CC-BY-4.0
+flows:
+  - {key: feed:BZ, missing: "Atlas btx-1 via local mappings", source: Stream S1}
+  - {key: feed:FUEL, missing: "Atlas natural gas heat including combustion", source: Q11}
+  - {key: feed:HT, missing: "Atlas gas heat proxy for oil heating", source: Q13 and Q15}
+  - {key: product:CW, missing: "Atlas cooling service", source: Q12 and condensers}
+  - key: product:GAS
+    treatment: {kind: waste, route: Internal furnace firing with heat recovered, hazardous: true}
+    missing: "Internal hydrogen firing already reduces Q11. Burner NOx unquantified."
+    source: Stream S6
+allocation:
+  coproducts: [BP, TP]
+  deviation: "ASSUMED price ratio at most five pending comparable prices for both bulk cuts. Giving the cut no value instead raises burdens per kg biphenyl by 11.1 percent. Revisit after assay and price review."
+  source: "D-003 shared plant, mass pending price evidence"
+operation: {hours_per_year: 8000, life_years: 25, source: ASSUMED D-002}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}
+  modelling: {principle: attributional}
+  geography: {description: Generic European site}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: Codex for issue 1483
