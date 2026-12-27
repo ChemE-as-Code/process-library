@@ -1,0 +1,65 @@
+; phosgene-1, caustic scrubber T201: a study in ELECNRTL (DESIGN.md D-014). Not the plant model.
+; Why separate: the plant model's component list must equal process/materials.yaml, which holds
+; no ions, and an electrolyte model needs them (NA+, OH-, CL-, CO3-2, ...).
+; The gas feed holds only the phosgene and chlorine of S8, at their flowsheet flows (0.9256 and
+; 0.00027 kmol/h) and at the scrubber's gas outlet temperature, so the inert gas (CO, N2, O2)
+; and its sensible heat are left out (about 4 kW of cooling it from 253 to 303 K, against the
+; reaction heat below). The liquor is S22: 1234.08 kg/h, 18 wt% NaOH, 303.15 K.
+; Ion-based stoichiometry: ELECNRTL solves the liquor in true species.
+; Two blocks from the same feeds: T201I holds the outlet at 303.15 K (its QCALC is the heat to
+; remove), T201A is adiabatic (its outlet temperature is the liquor's, with its vapour).
+TITLE 'phosgene-1 scrubber T201 ELECNRTL study'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC'
+COMPONENTS
+    CL2 CL2 /
+    COCL2 CCL2O /
+    H2O H2O /
+    NAOH NAOH /
+    NACL NACL /
+    NA2CO3 NA2CO3 /
+    NAOCL NACLO /
+    NA+ NA+ /
+    OH- OH- /
+    CL- CL- /
+    CO3-2 CO3-2 /
+    HCO3- HCO3- /
+    CLO- CLO- /
+    H3O+ H3O+
+CHEMISTRY CH1
+    STOIC 1 H2O -2 / H3O+ 1 / OH- 1
+    STOIC 2 HCO3- -1 / H2O -1 / H3O+ 1 / CO3-2 1
+    DISS NAOH NA+ 1 / OH- 1
+    DISS NACL NA+ 1 / CL- 1
+    DISS NA2CO3 NA+ 2 / CO3-2 1
+    DISS NAOCL NA+ 1 / CLO- 1
+PROPERTIES ELECNRTL CHEMISTRY=CH1
+FLOWSHEET
+    BLOCK T201I IN=G1 L1 OUT=P1
+    BLOCK T201A IN=G2 L2 OUT=P2
+STREAM G1
+    SUBSTREAM MIXED TEMP=303.15 PRES=120000. MOLE-FLOW=0.00025718125
+    MOLE-FRAC CL2 0.00028760143 / COCL2 0.9997124
+STREAM G2
+    SUBSTREAM MIXED TEMP=303.15 PRES=120000. MOLE-FLOW=0.00025718125
+    MOLE-FRAC CL2 0.00028760143 / COCL2 0.9997124
+STREAM L1
+    SUBSTREAM MIXED TEMP=303.15 PRES=400000. MASS-FLOW=0.3428
+    MASS-FRAC NAOH 0.18 / H2O 0.82
+STREAM L2
+    SUBSTREAM MIXED TEMP=303.15 PRES=400000. MASS-FLOW=0.3428
+    MASS-FRAC NAOH 0.18 / H2O 0.82
+BLOCK T201I RSTOIC
+    PARAM TEMP=303.15 PRES=120000.
+    STOIC 1 MIXED COCL2 -1. / OH- -4. / CO3-2 1. / CL- 2. / H2O 2.
+    STOIC 2 MIXED CL2 -1. / OH- -2. / CL- 1. / CLO- 1. / H2O 1.
+    CONV 1 MIXED COCL2 0.9999
+    CONV 2 MIXED CL2 0.9999
+BLOCK T201A RSTOIC
+    PARAM DUTY=0. PRES=120000.
+    STOIC 1 MIXED COCL2 -1. / OH- -4. / CO3-2 1. / CL- 2. / H2O 2.
+    STOIC 2 MIXED CL2 -1. / OH- -2. / CL- 1. / CLO- 1. / H2O 1.
+    CONV 1 MIXED COCL2 0.9999
+    CONV 2 MIXED CL2 0.9999
