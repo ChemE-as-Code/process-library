@@ -44,16 +44,15 @@ ASSUMED India, stand-alone gate to gate, 10,000 t/y acid equivalent over
 prills targeting ≥99 wt% as shipped (ASSUMED technical grade). Confirm water,
 ash, color, residual oil and particle size before specifying polymer service.
 Include receipt of liquid castor oil, aqueous reagents as above and process
-water through bulk storage of prills and crude alcohol, offgas handling and
-segregated waste handoff. Exclude cultivation, extraction, reagent manufacture,
+water through bulk storage of prills, crude 2-octanol and fatty acid residue,
+offgas handling and segregated waste handoff. Exclude cultivation, extraction, reagent manufacture,
 external treatment, freight and use. Obtain oil water, free acidity and acyl
 profile. Pure triricinolein is an ASSUMED limiting surrogate only.
 
 A, Example 1 charges oil, NaOH and water in mass ratio 156/79/100
-to a stirred autoclave at 275 °C for 10 h (reported 1,200 psi,
-confirm pressure reference). The 10 h run recovered 47.9 wt% acid on oil.
-Use its 1 h variation for the yield screen below to examine the penalty
-for shorter residence time. No added catalyst or phenolic diluent proposed. Budget high-temperature
+to a stirred autoclave at 275 °C for 10 h at a reported 1,200 psi.
+A describes usual pressures as gauge but does not repeat the qualifier
+in Example 1. No added catalyst or phenolic diluent proposed. Budget high-temperature
 heat, agitation, dilution and cooling. Following A, dilute hot discharge,
 use sulfuric acid near pH 6 to split fatty acids and alcohol from aqueous
 sebacate, steam-strip the oil cut and collect crude alcohol. A reports
@@ -84,24 +83,38 @@ Thus per 606 kg acid, divide through by 606 for t/t. Oil 1.538,
 water 0.089, NaOH 0.396 and H2SO4 0.485 give the same acid and
 cleavage products plus glycerol 0.152 and sodium sulfate 0.703.
 
-**Oil yield sensitivity.** A, Example 1(a) gives 35.8 wt% acid on oil.
-ASSUMED dry pure recovery, unchanged charge ratio, ideal reaction for
-the productive fraction, remaining oil mass as unresolved organic residue,
-all excess NaOH neutralized to sulfate. This closes a bookkeeping case
-without predicting side chemistry or actual glycerol recovery.
+**Reference balance (10 h).** A, Example 1 reports 47.9 wt% sebacic acid
+and 20.5 wt% fatty acid residue, both on oil. A's description puts
+non-ricinoleic acids at about 15% of castor oil and identifies the fatty
+acid stream as a valuable by-product. Use the measured residue yield
+for the stripped oil cut. The feed composition estimate is not a second output.
 
-    Oil = 1/0.358 = 2.7933 t, residue = 2.7933 − 932/606 = 1.2553 t
-    Base b = 2.7933 × 79/156 = 1.4146 t, charge water = 2.7933 × 100/156 = 1.7906 t
-    Acid = b × 98/80 = 1.7328 t, salt = b × 142/80 = 2.5108 t
-    Net water out = 1.7906 − 54/606 + (b − 80/202) × 36/80 = 2.1598 t
-    In = 2.7933 + 1.4146 + 1.7906 + 1.7328 = 7.7313 t
-    Out ≈ 1 + 390/606 + 6/606 + 92/606 + 1.2553 + 2.5108 + 2.1598 = 7.7313 t
+ASSUMED dry pure acid recovery, ideal reaction for the productive fraction
+and complete neutralization of excess NaOH to sulfate. Deduct the fatty
+acid cut from the oil left after ideal conversion. The remainder is
+unresolved. This accounting does not predict ketone formation or glycerol
+recovery. Masses in tonnes per tonne of sebacic acid, rounded after calculation.
 
-At the supplier concentrations this requires 1.4146/0.50 ≈ 2.829 t
-caustic solution and 1.7328/0.985 ≈ 1.759 t acid solution per tonne.
-Charge water includes caustic carrier, leaving 1.7906 − 1.4146 ≈ 0.376 t
-of separate reactor water. Additional acid carrier, dilution
-and wash water pass through on both sides pending measured splits.
+    Oil o = 1/0.479 = 2.0877
+    NaOH b = o × 79/156 = 1.0572, charge water w = o × 100/156 = 1.3383
+    H2SO4 = b × 98/80 = 1.2951, Na2SO4 = b × 142/80 = 1.8766
+    Fatty acid residue f = o × 0.205 = 0.4280
+    Unresolved remainder = o − 932/606 − f = 0.1218
+    Net water out = w − 54/606 + (b − 80/202) × 36/80 = 1.5467
+    In ≈ 2.0877 + 1.0572 + 1.3383 + 1.2951 = 5.7783
+    Out ≈ 1 + 390/606 + 6/606 + 92/606 + 0.4280 + 0.1218 + 1.8766 + 1.5467
+        ≈ 5.7783 (before rounding individual streams)
+
+Supplier demand is b/0.50 ≈ 2.1144 t of 50 wt% caustic and
+1.2951/0.985 ≈ 1.3148 t of 98.5 wt% sulfuric acid. Caustic carrier
+water counts toward the charge, leaving w − b ≈ 0.2810 t of separate
+reactor water. Acid carrier, dilution and wash water pass through on
+both sides pending measured splits.
+
+**Short residence time sensitivity (1 h).** A, Example 1(a) reports
+35.8 wt% sebacic acid on oil. At unchanged charge ratios, oil demand
+rises to 1/0.358 ≈ 2.7933 t/t and reagent demands scale by
+0.479/0.358 ≈ 1.34 relative to the 10 h reference.
 
 ## Electrochemical comparison
 
@@ -137,11 +150,13 @@ Minor options from #1572, all unscreened beyond identification:
 
 ## Holds before a Tier 2 inventory
 
-- Keep castor-derived carbon biogenic across acid, alcohol, glycerol and waste.
+- Keep castor-derived carbon biogenic across sebacic acid, alcohol, fatty acids,
+  glycerol and waste.
   ASSUMED fossil adipate puts ten carbons in acid and two in vent CO2 per
   coupling. Track fossil methanol losses and utility emissions separately.
   Establish saleability and compare mass and economic allocation for crude
-  alcohol and any recovered glycerol. Assume no displacement credit.
+  2-octanol, fatty acid residue and any recovered glycerol.
+  Assume no displacement credit.
 - Review hydrogen evolution and relief under hot pressurized caustic,
   ignition control, acid dilution heat, corrosion coupons and metallurgy.
   Phenolic variants would add toxic exposure and wastewater monitoring.
