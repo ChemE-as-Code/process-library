@@ -1,16 +1,137 @@
-# Simulation settings. Schema: `cheme schema process-simulation`.
-# Not run: no property package of the DWSIM route is qualified for sulfur vapour and liquid
-# sulfur with H2S and SO2 (DESIGN.md L-3). This file only records the energy mode of the
-# reactors (D-008): the lumped furnace steps R101 and R102 (their heat goes on with the gas to
-# R103, whose waste heat boiler takes it), the converters R201, R202 and R301 and the
-# incinerator R401 are adiabatic (refractory-lined or insulated, heat losses neglected); their
-# outlet temperatures come from scripts/balance.py.
+# The Aspen Plus model of sulfur-recovery-1: the plant's primary simulation (`cheme process
+# simulate`; schema `cheme schema process-simulation`), under core ADR 0122. DESIGN.md D-013
+# gives the reason and the model, D-014 the comparison with scripts/balance.py, D-015 what stays
+# open. Rerunning it needs an AspenTech licence.
+# Reason: no benchmarked DWSIM package for sulfur vapour and liquid sulfur with H2S and SO2
+# (core#623, DESIGN.md L-3); there is no DWSIM model, so no cross-check. The model is reviewed,
+# not benchmarked (library#1941, #2120); the reason can change if a DWSIM box is benchmarked.
+# The model process/aspen/sulfur-recovery-1.bkp is the hand-written input
+# process/aspen/sulfur-recovery-1.inp (`aspen sulfur-recovery-1.inp /mmbackup`, user name removed
+# from the .bkp header): PENG-ROB for every unit of the flowsheet (the blowers, the three furnace
+# steps R101 to R103, the converters R201, R202, R301, the incinerator R401 as RSTOIC with the
+# conversions of the flowsheet, the reheaters as heaters, the four sulfur condensers as FLASH2
+# with S8 liquid, the mixers and the pump). Nothing is excluded. S8 has no critical constants or
+# ideal-gas data in Aspen's databank record; they are typed in the .inp (D-013).
+# The four design specifications of process/flowsheet.yaml (acid gas for 100 t/d of sulfur, the
+# three air flows) stay `propagate`'s: the feeds' flows are fixed in the .inp at the flowsheet's
+# values (compared below, so a change of the flowsheet shows as cheme.aspen-deviation), and the
+# aspen-plus route takes no `specs:`. Aspen therefore does not hold S28 at 4166.67 kg/h (D-014).
+# Every pressure, duty and flow of the flowsheet is ASSUMED or `propagate`'s, which `simulate`
+# never overwrites, and publishing any flow of the stream chain makes `propagate` lose it (its
+# four specs act on the chain, DESIGN.md L-6). The mapped outputs therefore publish only the
+# temperatures of the six streams whose hand value (scripts/balance.py) is a result, not an
+# input: S3, S10, S14, S18, S19, S21 (those cells were cleared for Aspen). `compare` lists each
+# deviation of an assumed value or of `propagate`'s composition as cheme.aspen-deviation.
+# D-014 classifies every one.
+# The adiabatic reactors R101, R102, R201, R202, R301 and R401 are `DUTY=0.` in the Aspen model
+# (the earlier record `specs: {R...: {mode: adiabatic}}` is gone, the route takes no `specs:`).
 schema: cheme/simulation/v1
 kind: simulation
-specs:
-  R101: {mode: adiabatic}
-  R102: {mode: adiabatic}
-  R201: {mode: adiabatic}
-  R202: {mode: adiabatic}
-  R301: {mode: adiabatic}
-  R401: {mode: adiabatic}
+simulator: aspen-plus
+aspen:
+  release: V14
+  timeout_s: 900
+  model: sulfur-recovery-1 Aspen Plus V14, PENG-ROB, hand-written input (DESIGN.md D-013)
+  input: process/aspen/sulfur-recovery-1.bkp
+  files: [process/aspen/sulfur-recovery-1.bkp]
+  components:
+    H2S: H2S
+    SO2: SO2
+    S8: S8
+    H2O: H2O
+    CO2: CO2
+    C2H6: C2H6
+    CH4: CH4
+    N2: N2
+    O2: O2
+    AR: AR
+  writes:
+    - {path: \Data\Streams\S1\Input\TEMP\MIXED, unit: K, from: {stream: S1, quantity: temperature}}
+    - {path: \Data\Streams\S1\Input\PRES\MIXED, unit: N/sqm, from: {stream: S1, quantity: pressure}}
+    - path: \Data\Streams\S1\Input\FLOW\MIXED\{component}
+      basis: mole_fraction
+      require: [{path: \Data\Streams\S1\Input\BASIS\MIXED, token: MOLE-FRAC}]
+      from: {stream: S1, quantity: composition}
+    - {path: \Data\Streams\S2\Input\TEMP\MIXED, unit: K, from: {stream: S2, quantity: temperature}}
+    - {path: \Data\Streams\S2\Input\PRES\MIXED, unit: N/sqm, from: {stream: S2, quantity: pressure}}
+    - path: \Data\Streams\S2\Input\FLOW\MIXED\{component}
+      basis: mole_fraction
+      require: [{path: \Data\Streams\S2\Input\BASIS\MIXED, token: MOLE-FRAC}]
+      from: {stream: S2, quantity: composition}
+    - {path: \Data\Streams\S17\Input\TEMP\MIXED, unit: K, from: {stream: S17, quantity: temperature}}
+    - {path: \Data\Streams\S17\Input\PRES\MIXED, unit: N/sqm, from: {stream: S17, quantity: pressure}}
+    - path: \Data\Streams\S17\Input\FLOW\MIXED\{component}
+      basis: mole_fraction
+      require: [{path: \Data\Streams\S17\Input\BASIS\MIXED, token: MOLE-FRAC}]
+      from: {stream: S17, quantity: composition}
+    - {path: \Data\Streams\S24\Input\TEMP\MIXED, unit: K, from: {stream: S24, quantity: temperature}}
+    - {path: \Data\Streams\S24\Input\PRES\MIXED, unit: N/sqm, from: {stream: S24, quantity: pressure}}
+    - path: \Data\Streams\S24\Input\FLOW\MIXED\{component}
+      basis: mole_fraction
+      require: [{path: \Data\Streams\S24\Input\BASIS\MIXED, token: MOLE-FRAC}]
+      from: {stream: S24, quantity: composition}
+    - {path: \Data\Streams\S25\Input\TEMP\MIXED, unit: K, from: {stream: S25, quantity: temperature}}
+    - {path: \Data\Streams\S25\Input\PRES\MIXED, unit: N/sqm, from: {stream: S25, quantity: pressure}}
+    - path: \Data\Streams\S25\Input\FLOW\MIXED\{component}
+      basis: mole_fraction
+      require: [{path: \Data\Streams\S25\Input\BASIS\MIXED, token: MOLE-FRAC}]
+      from: {stream: S25, quantity: composition}
+  outputs:
+    - path: \Data\Streams\{stream}\Output\RES_TEMP
+      unit: K
+      to: {streams: [S3, S10, S14, S18, S19, S21], quantity: temperature}
+  compare:
+    # compositions of the gas streams stay `propagate`'s (an Aspen composition lists every component,
+    # zeros included, which the stream templates refuse); compared here
+    - path: \Data\Streams\S6\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S6, quantity: composition}
+    - path: \Data\Streams\S10\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S10, quantity: composition}
+    - path: \Data\Streams\S14\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S14, quantity: composition}
+    - path: \Data\Streams\S15\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S15, quantity: composition}
+    - path: \Data\Streams\S21\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S21, quantity: composition}
+    - path: \Data\Streams\S22\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S22, quantity: composition}
+    - path: \Data\Streams\S26\Output\MOLEFRAC\MIXED\{component}
+      basis: mole_fraction
+      tolerance: {absolute: 0.0001}
+      against: {stream: S26, quantity: composition}
+    - {path: \Data\Streams\S4\Output\RES_TEMP, unit: K, tolerance: {absolute: 0.5}, against: {stream: S4, quantity: temperature}}
+    - {path: \Data\Streams\S5\Output\RES_TEMP, unit: K, tolerance: {absolute: 0.5}, against: {stream: S5, quantity: temperature}}
+    - {path: \Data\Streams\S26\Output\RES_TEMP, unit: K, tolerance: {absolute: 0.5}, against: {stream: S26, quantity: temperature}}
+    - {path: \Data\Streams\S28\Output\RES_TEMP, unit: K, tolerance: {absolute: 0.5}, against: {stream: S28, quantity: temperature}}
+    - {path: \Data\Streams\S1\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.0001}, against: {stream: S1, quantity: flow}}
+    - {path: \Data\Streams\S2\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.0001}, against: {stream: S2, quantity: flow}}
+    - {path: \Data\Streams\S17\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.0001}, against: {stream: S17, quantity: flow}}
+    - {path: \Data\Streams\S24\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.0001}, against: {stream: S24, quantity: flow}}
+    - {path: \Data\Streams\S25\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.0001}, against: {stream: S25, quantity: flow}}
+    - {path: \Data\Streams\S8\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.005}, against: {stream: S8, quantity: flow}}
+    - {path: \Data\Streams\S12\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.005}, against: {stream: S12, quantity: flow}}
+    - {path: \Data\Streams\S16\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.005}, against: {stream: S16, quantity: flow}}
+    - {path: \Data\Streams\S23\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.005}, against: {stream: S23, quantity: flow}}
+    - {path: \Data\Streams\S28\Output\RES_MASSFLOW, unit: kg/sec, tolerance: {relative: 0.005}, against: {stream: S28, quantity: flow}}
+    - {path: \Data\Blocks\H201\Output\QCALC, unit: Watt, tolerance: {relative: 0.005}, against: {stream: Q2, quantity: duty}}
+    - {path: \Data\Blocks\H202\Output\QCALC, unit: Watt, tolerance: {relative: 0.005}, against: {stream: Q3, quantity: duty}}
+    - {path: \Data\Blocks\H301\Output\QCALC, unit: Watt, tolerance: {relative: 0.005}, against: {stream: Q4, quantity: duty}}
+    - {path: \Data\Blocks\E101\Output\QCALC, unit: Watt, sign: -1, tolerance: {relative: 0.005}, against: {stream: Q5, quantity: duty}}
+    - {path: \Data\Blocks\E201\Output\QCALC, unit: Watt, sign: -1, tolerance: {relative: 0.005}, against: {stream: Q6, quantity: duty}}
+    - {path: \Data\Blocks\E202\Output\QCALC, unit: Watt, sign: -1, tolerance: {relative: 0.005}, against: {stream: Q7, quantity: duty}}
+    - {path: \Data\Blocks\E301\Output\QCALC, unit: Watt, sign: -1, tolerance: {relative: 0.005}, against: {stream: Q8, quantity: duty}}
+    - {path: \Data\Blocks\K101\Output\BRAKE_POWER, unit: Watt, tolerance: {relative: 0.005}, against: {stream: P1, quantity: duty}}
+    - {path: \Data\Blocks\K301\Output\BRAKE_POWER, unit: Watt, tolerance: {relative: 0.005}, against: {stream: P2, quantity: duty}}
+    - {path: \Data\Blocks\P501\Output\BRAKE_POWER, unit: Watt, tolerance: {relative: 0.005}, against: {stream: P3, quantity: duty}}
