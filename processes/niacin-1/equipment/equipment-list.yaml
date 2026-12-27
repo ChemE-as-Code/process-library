@@ -1,0 +1,207 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet).
+# Design pressures and temperatures are ASSUMED concept values (D-010): the highest operating
+# pressure plus about 2 bar, the highest operating temperature plus about 25 K. No sizes: they
+# come with a bed, a column and a crystalliser design, none of which this stage carries.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- feed preparation (block FEED)
+  - id: eq_m101
+    TagName: M-101
+    type: StaticMixer
+    EquipmentDescription: Reactor feed vaporiser, superheater and mixing nozzle
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 365, unit: Cel}
+    MaterialOfConstructionCode: SS 304 ASSUMED
+    note: "One modelling node for the 3-picoline vaporiser, the ammonia and aqueous-ammonia vaporiser, the air and recycle-gas mixing and the feed superheater to 613 K (D-003). Its duties are not calculated (D-009)."
+  # ---- ammoxidation (block RXN)
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: Multitubular ammoxidation reactor in a salt-melt bath
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 400, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Fixed beds of the vanadium-titanium-zirconium-molybdenum oxide catalyst in tubes cooled by a circulating salt melt; US 5,719,045 Example 2b ran 51 tubes of 21 mm inner diameter and 3 m length with 72 kg of catalyst for 3.1 kg/h of 3-picoline, so this plant's 856 kg/h needs about 280 times that duty. Tube count, bed length and the salt circuit are not sized (D-004, Open)."
+  # ---- nitrile recovery and gas recycle (block REC)
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: Absorption and stripping column for the nitrile (packed)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 380, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "US 8,357,334 B2: ordered packing, an absorber section above a stripping section with the reactor gas entering between them, absorber 50 to 80 C and stripper 100 to 110 C, mean residence time below 1 h to hold the hydrolysis of the nitrile under 2 wt%. Stages, packing height and the stripping steam are not sized (D-005)."
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: Off-gas condenser (cooling water and chilled water)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Cools the column's top gas to 35 C; the condensate returns to the top of the absorber inside step C201 (D-005). Duty not calculated (D-009)."
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Condensate drum of the off-gas condenser
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Separates the condensate returned to the absorber from the recycle gas (D-005)."
+  - id: eq_k201
+    TagName: K-201
+    type: Blower
+    EquipmentDescription: Recycle gas blower
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Returns 14.6 t/h of off-gas to the reactor feed and lets 13.9 % go to the thermal oxidiser as the loop's purge (D-005). Its shaft power is not calculated (D-009, Open)."
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: Nitrile solution buffer tank and split to the two trains
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Holds the 29.6 wt% aqueous 3-cyanopyridine below 40 C and splits it half and half by mass between the amide and the acid train (D-002, D-005). The hold-up time is not set; the nitrile hydrolyses slowly in water (Open)."
+  # ---- purge-gas abatement (block OXI)
+  - id: eq_h301
+    TagName: H-301
+    type: Furnace
+    EquipmentDescription: Thermal oxidiser with recuperator and stack
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1000, unit: Cel}
+    MaterialOfConstructionCode: refractory-lined CS ASSUMED
+    note: "Burns the purge gas with its hydrogen cyanide, ammonia, methylpyridine and nitrile on natural gas support fuel (D-008). Firebox temperature, residence time, the recuperator and any NOx abatement are not designed; the NO of the fuel nitrogen is an estimate (Open)."
+  # ---- biocatalytic hydration to nicotinamide (block AMD)
+  - id: eq_t401
+    TagName: T-401
+    type: Tank
+    EquipmentDescription: Dilution tank of the nitrile solution to 15 wt%
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS 316 ASSUMED
+    note: "Dilutes the eluate with water to the 15 % feed of US 5,719,045 Example 3b; the phosphate buffer, the acid and the caustic that hold pH 7 to 8.5 are dosed here and are not modelled (D-006, L-4)."
+  - id: eq_r401
+    TagName: R-401
+    type: Reactor
+    EquipmentDescription: First reactor of the nitrile hydratase cascade
+    UpperLimitDesignPressure: {value: 2, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Holds most of the immobilised Rhodococcus rhodochrous J1 cells; US 5,719,045 Example 3b ran 150 L with 6 kg dry weight at 25 L/h, so this plant's 2.93 t/h of diluted solution needs about 120 times that volume. Cooling of the hydration heat is not designed (D-006, Open)."
+  - id: eq_r402
+    TagName: R-402
+    type: Reactor
+    EquipmentDescription: Second reactor of the nitrile hydratase cascade
+    UpperLimitDesignPressure: {value: 2, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "45 L with 0.9 kg dry weight of cells in US 5,719,045 Example 3b, scaled as R-401 (D-006)."
+  - id: eq_r403
+    TagName: R-403
+    type: Reactor
+    EquipmentDescription: Third reactor of the nitrile hydratase cascade
+    UpperLimitDesignPressure: {value: 2, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "45 L with 0.9 kg dry weight of cells in US 5,719,045 Example 3b; it polishes the residual nitrile to below 0.1 % (D-006)."
+  - id: eq_f401
+    TagName: F-401
+    type: Filter
+    EquipmentDescription: Carbon and resin treatment, micro- and ultrafiltration train
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Activated carbon (0.5 to 4 %) and Amberlite XAD2 (0.5 to 2 %), 10 to 30 um and 0.2 um filtration and a 10 to 30 kDa ultrafiltration, as US 5,719,045 Example 3b lists them; the carbon and resin consumption is a gap (D-006, D-011)."
+  - id: eq_e401
+    TagName: E-401
+    type: Evaporator
+    EquipmentDescription: Falling-film evaporator of the nicotinamide solution
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Concentrates the 18 to 20 % solution to the 60 to 80 % melt that the spray dryer takes (US 5,719,045 Example 3b). Its steam, the largest heat demand of the plant, is not calculated (D-009, Open)."
+  - id: eq_d401
+    TagName: D-401
+    type: Dryer
+    EquipmentDescription: Fluidised spray dryer and product cooler
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 200, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Spray-dries the concentrate to crystals above 99.7 % (US 5,719,045 Example 3b). Drying air, its dust filter and its energy are not modelled (D-006, L-5)."
+  # ---- alkaline hydrolysis and acidification (block ACD)
+  - id: eq_m501
+    TagName: M-501
+    type: StaticMixer
+    EquipmentDescription: Caustic soda dilution mixer with its cooler
+    UpperLimitDesignPressure: {value: 25, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Dilutes the delivered 50 wt% caustic soda with demineralised water to the 30 wt% that US 4,959,478 feeds the hydrolysis tube (D-010). The heat of dilution and the cooler duty are not calculated (D-009)."
+  - id: eq_r501
+    TagName: R-501
+    type: Reactor
+    EquipmentDescription: Pressure flow tube for the alkaline hydrolysis
+    UpperLimitDesignPressure: {value: 25, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 210, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "US 4,959,478: 180 C, 2.0 MPa, 10 min residence time with an equimolar caustic feed. Tube length, diameter and the preheat are not sized (D-007)."
+  - id: eq_c501
+    TagName: C-501
+    type: Column
+    EquipmentDescription: Ammonia stripper of the hydrolysate
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Takes the ammonia of the hydrolysis overhead as an ASSUMED 20 wt% liquor returned to the reactor feed, so that the acidification starts ammonia-free (D-007). US 4,959,478 names an ammonia recovery unit and gives no recovery, so the return is this design's choice (Open)."
+  - id: eq_e501
+    TagName: E-501
+    type: Evaporator
+    EquipmentDescription: Thin-layer evaporator after the let-down
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Flashes the let-down hydrolysate and drives the ammonia to C-501 (US 4,959,478); one modelling node with the stripper (D-007)."
+  - id: eq_m601
+    TagName: M-601
+    type: StaticMixer
+    EquipmentDescription: Sulfuric acid dilution mixer with its cooler
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: PTFE-lined carbon steel ASSUMED
+    note: "Dilutes the delivered 98.5 wt% sulfuric acid with demineralised water to the 20 wt% that US 4,959,478 Example 2 adds to the nicotinate (D-010). The heat of dilution and the cooler duty are not calculated (D-009)."
+  - id: eq_r601
+    TagName: R-601
+    type: Reactor
+    EquipmentDescription: Stirred acidification vessel with pH control
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 140, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "US 4,959,478 Example 2 adds 20 wt% sulfuric acid over about 3 h at 110 C, holding pH above 3.7 (preferably 3.9 to 4.1), which sets the crystal habit; the flowsheet carries it as one continuous step (D-007, L-3)."
+  - id: eq_x601
+    TagName: X-601
+    type: Crystallizer
+    EquipmentDescription: Cooling crystalliser of nicotinic acid
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 140, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Cools the suspension to 20 C (US 4,959,478 Example 2); over 90 % of the crystals fall between 150 and 300 um. Supersaturation, seeding and the size distribution are not modelled (D-007, Open)."
+  - id: eq_s601
+    TagName: S-601
+    type: Centrifuge
+    EquipmentDescription: Centrifuge and wash of the nicotinic acid crystals
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "US 4,959,478 centrifuges, washes and recycles the wash liquor; the recycle is not modelled, so the 5.2 % of the acid that the modelled mother liquor carries is an upper bound on the loss (D-007)."
+  - id: eq_d601
+    TagName: D-601
+    type: Dryer
+    EquipmentDescription: Dryer and classifier of the nicotinic acid
+    UpperLimitDesignPressure: {value: 1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L ASSUMED
+    note: "Dries and classifies the crystals; the patent grinds the oversize and returns the undersize (D-007). Its energy is not calculated (D-009)."

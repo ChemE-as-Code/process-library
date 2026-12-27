@@ -179,6 +179,7 @@ NO_REGISTRY_IDENTITY = {
     "monoclonal-antibody-1/consumable:polishing-resins": SORBENT,
     "monoclonal-antibody-1/consumable:membranes": ARTICLE,
     "natural-gas-processing-1/consumable:MOLSIEVE": SORBENT,
+    "niacin-1/consumable:ammox-catalyst": CATALYST,
     "nitric-acid-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "oleum-1/feed:CGR": "sulfuric-acid-1's contact gas passing the oleum tower (N2 with O2, Ar, SO2 and SO3), a mixture, not a supply",
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",

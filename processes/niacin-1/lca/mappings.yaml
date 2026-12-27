@@ -1,0 +1,11 @@
+# niacin-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys.
+# Three feeds link to library producers here (DESIGN.md D-010); the water, the wastewater and the
+# natural gas link through process.yaml's chemistry slugs and the shared lci/mappings.yaml, and the
+# 3-picoline stays an honest gap (no library producer; lca/lca.yaml feed:MPF).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous ammonia, kg for kg: this exchange counts the ammonia make-up of the reactor as pure NH3 and that plant sells it anhydrous (D-004, D-010)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, kg for kg: this exchange counts the 50 wt% solution as delivered, the same grade and strength that plant sells, so no content factor applies; the water that dilutes it to the 30 wt% of the hydrolysis is counted apart as feed:RWF (D-007, D-010)"}
+  "feed:NGF": {atlas: false, source: "Natural gas support fuel of the thermal oxidiser: the natural-gas background, not an Atlas biomethane or e-methane plant. The registry slug methane has several Atlas producers (a biogas upgrading plant, an e-methane plant, a hydrodealkylation off-gas), none of them a fuel-gas supply, so the Atlas link is switched off rather than pointed at the wrong one; the exchange stays a declared gap with the background to connect named in lca/lca.yaml (D-008, D-010)."}
+  "feed:SAF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, kg for kg: this exchange counts the 98.5 wt% acid as delivered, the same grade and strength that plant sells, so no content factor applies; the water that dilutes it to the 20 wt% of the acidification is counted apart as feed:RWF (D-007, D-010)"}
