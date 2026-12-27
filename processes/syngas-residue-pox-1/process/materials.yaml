@@ -1,0 +1,112 @@
+# Components and templates of syngas-residue-pox-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol.
+# Gases: ideal-gas and critical data from `cheme chemistry thermo <CAS...> --fit 298.15,2000`
+# (the `chemicals` 1.5.2 and `thermo` 0.6.1 packages). The residue is one pseudo-component whose
+# formula carries its elemental analysis (DESIGN.md D-003); its ash is V2O5 (D-003); the soot is
+# carbon (D-005).
+schema: cheme/process/v1
+kind: materials
+components:
+  # The formula is the elemental analysis of refinery-distillation-1's vacuum residue (C 87.08,
+  # H 10.50, S 1.84, N 0.58 wt%) rounded to whole atoms (C 87.06, H 10.50, S 1.84, N 0.60 wt%),
+  # not a molecule (D-003).
+  - id: RES
+    name: Vacuum residue, ash-free (pseudo-component)
+    formula: C505H726N3S4
+    molar_mass: 6967.624
+    # ASSUMED 2.4 kJ/(kg K) x 6968 kg/kmol, a typical value for a heavy oil near 490 K (the same
+    # constant as RES_CP in scripts/balance.py; D-003).
+    liquid_heat_capacity: 16722.0
+  - id: ASH
+    name: Ash of the residue, taken as vanadium pentoxide
+    formula: V2O5
+    cas: 1314-62-1
+    molar_mass: 181.878
+  - id: C
+    name: Soot (elemental carbon)
+    formula: C
+    cas: 7440-44-0
+    molar_mass: 12.011
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.07185, 0.00153231, -2.12743e-07, -3.07957e-10, 1.08232e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-2000 K (max deviation 0.87%)"}
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.95
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.50001], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-2000 K (max deviation 0.00%)"}
+    critical: {Tc: 150.687, Pc: 4863, omega: -0.00219, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.63923, -0.00119537, 2.87099e-06, -1.72444e-09, 3.37502e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-2000 K (max deviation 0.25%)"}
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [3.95259, -0.000330549, 2.35534e-06, -1.2066e-09, 1.93496e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-2000 K (max deviation 0.16%)"}
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: CO
+    name: Carbon monoxide
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.010
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.54627, -0.00081694, 2.55807e-06, -1.63408e-09, 3.31061e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2000 K (max deviation 0.43%)"}
+    critical: {Tc: 132.86, Pc: 3494, omega: 0.0497, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [3.50982, -7.95931e-05, 7.57219e-08, 2.07688e-10, -7.54348e-14], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2000 K (max deviation 0.87%)"}
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.48861, 0.00840651, -6.47842e-06, 2.50346e-09, -3.85623e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-2000 K (max deviation 0.35%)"}
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: CH4
+    name: Methane
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [2.21154, 0.00601079, 3.19918e-06, -3.46333e-09, 7.84827e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2000 K (max deviation 2.02%)"}
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: H2S
+    name: Hydrogen sulfide
+    formula: H2S
+    cas: 7783-06-4
+    molar_mass: 34.076
+    ideal_gas: {dHf_298: -20600.0, S_298: 205.8, cp_R: [3.82668, -6.25146e-05, 3.91262e-06, -2.58591e-09, 5.14791e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2000 K (max deviation 0.30%)"}
+    critical: {Tc: 373.1, Pc: 9000, omega: 0.1005, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+  - id: COS
+    name: Carbonyl sulfide
+    formula: COS
+    cas: 463-58-1
+    molar_mass: 60.07
+    ideal_gas: {dHf_298: -142000.0, S_298: 231.6, cp_R: [2.9972, 0.00888487, -7.8501e-06, 3.39706e-09, -5.70501e-13], temperature_range: [298.15, 2000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo WEBBOOK_SHOMATE 298.15-2000 K (max deviation 0.87%)"}
+    critical: {Tc: 378.77, Pc: 6370, omega: 0.0978, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+templates:
+  # The gas and water templates list every component of the plant (most at zero): cheme process
+  # propagate writes the full component set downstream of a reactor.
+  - {id: residue, title: "Vacuum residue", components: [RES, ASH]}
+  - {id: oxygen, title: "Oxygen", components: [O2, AR]}
+  - {id: water, title: "Water and steam", components: [H2O]}
+  - {id: gas, title: "Synthesis gas", components: [CO, H2, CO2, H2O, CH4, H2S, COS, N2, AR, O2, C, ASH, RES]}
+  - {id: liquor, title: "Soot water, condensate, filter cake", components: [H2O, C, ASH, CO, H2, CO2, CH4, H2S, COS, N2, AR, O2, RES]}
+# Energies are scripts/balance.py's ideal-gas balances: no property package of core covers the
+# residue pseudo-component or the soot (D-004).
+property_method:
+  adapter: thermo
+  status: placeholder

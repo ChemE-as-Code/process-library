@@ -101,7 +101,7 @@ entries:
       - {id: alkaline, title: Alkaline electrolysis}
       - {id: soec, title: Solid oxide electrolysis}
       - {id: by-product, title: By-product of chlor-alkali and steam cracking, market_mix: true}
-    feeds: [ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda]
+    feeds: [ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda, propylene-glycol]
     open_sources: [iea-ghr-2023, bref-lvic-aaf]
     tier: 2
     covered_by: [{process: hydrogen-1, tier: 2, note: "smr variant with PSA, 100 000 Nm3/h, steam export; concept, unreviewed"}, {process: hydrogen-pem-electrolysis-1, tier: 2, note: "pem variant, differential pressure, 30 bar without compression, 50 t/d, onshore wind; concept, unreviewed"}]
@@ -422,7 +422,7 @@ entries:
     open_sources: [bref-cww, ipcc-2006-v3]
     tier: 2
     covered_by:
-      - {process: utility-wwtp, tier: 2, note: "activated sludge with pre-denitrification, the IWA BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3), lumped reactions fitted to BSM1's steady state, IPCC 2019 N2O and CH4, BSM1's energy conventions (0.236 kWh/m3); simultaneous ferric chloride precipitation to 1 g P/m3, sludge treatment outside (cut-off); the Atlas's wastewater treatment per m3; concept, unreviewed"}
+      - {process: utility-wwtp, tier: 2, note: "activated sludge with pre-denitrification, the IWA BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3), lumped reactions fitted to BSM1's steady state, IPCC 2019 N2O and CH4, BSM1's energy conventions (0.236 kWh/m3); simultaneous ferric chloride precipitation to 1 g P/m3, sludge treatment outside (cut-off); the Atlas's wastewater treatment per m3; concept, calculation maturity balanced, unreviewed"}
       - {process: wwtp-a2o, tier: 2, note: "Generic A2/O flowsheet and dynamic ASM2d simulation; concept, unreviewed, no LCI dataset."}
       - {process: wwtp-mle, tier: 2, note: "Generic MLE flowsheet and dynamic ASM1 simulation; concept, unreviewed, no LCI dataset."}
     next: true
@@ -773,8 +773,11 @@ entries:
     relevance: {ghg: medium, other: [N2O]}
     feeds: [polyamide-6]
     open_sources: [bref-lvoc]
+    variants:
+      - {id: conventional, title: Beckmann rearrangement}
+      - {id: pa6-recycling, title: Steam depolymerisation of PA6 waste}
     tier: 2
-    covered_by: [{process: caprolactam-1, tier: 2, note: "the conventional route: cyclohexanone oximated with hydroxylamine-1's hydroxylammonium sulfate and ammonia, Beckmann rearrangement in oleum, neutralisation with ammonia (2.48 kg ammonium sulfate per kg), benzene extraction and back-extraction, evaporation, vacuum distillation; benzene, water and condensate recycles at tears; 100 kt/a; concept, unreviewed"}]
+    covered_by: [{process: caprolactam-1, tier: 2, note: "the conventional route: cyclohexanone oximated with hydroxylamine-1's hydroxylammonium sulfate and ammonia, Beckmann rearrangement in oleum, neutralisation with ammonia (2.48 kg ammonium sulfate per kg), benzene extraction and back-extraction, evaporation, vacuum distillation; benzene, water and condensate recycles at tears; 100 kt/a; concept, unreviewed"}, {process: caprolactam-pa6-recycling-1, tier: 2, note: "pa6-recycling variant, uncatalysed once-through steam stripping at 5 kg per kg production scrap, 90 wt% lactam condensate and vacuum purification, concept, unreviewed"}]
   - rank: 52
     id: acrylonitrile
     title: Acrylonitrile (propylene ammoxidation)
@@ -806,7 +809,7 @@ entries:
     feeds: []
     open_sources: [bref-pol]
     tier: 0
-    covered_by: [{process: polystyrene-1, tier: 2, note: "general-purpose polystyrene by continuous bulk polymerisation initiated by heat (stirred prepolymeriser boiling under vacuum, tower reactors, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising), 100 kt/a; consumes styrene-1; HIPS and EPS (batch suspension) not covered; concept, unreviewed"}]
+    covered_by: [{process: polystyrene-1, tier: 2, note: "general-purpose polystyrene by continuous bulk polymerisation initiated by heat (stirred prepolymeriser boiling under vacuum, tower reactors, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising), 100 kt/a; consumes styrene-1; HIPS is high-impact-polystyrene-1 (its own entry), EPS (batch suspension) not covered; concept, unreviewed"}]
   - rank: 55
     id: biogas
     title: Biogas and biomethane
@@ -1008,6 +1011,7 @@ entries:
     family: bio-based-chemicals
     volume: {band: "n/a"}
     relevance: {ghg: n/a}
+    feeds: [propylene-glycol]
     tier: 2
     covered_by: [{process: glycerol-1, tier: 2, note: "refined USP glycerol, 10 000 t/a; concept, unreviewed"}]
     note: "Rank provisional: appended with its covering folder, not yet ranked on the criteria."
@@ -2076,15 +2080,18 @@ entries:
       bisphenol-a-1 and a captive consumer of phosgene-1.
   - rank: 151
     id: propylene-glycol
-    title: Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration)
+    title: Propylene glycol (MPG)
     chemical: propylene-glycol
     family: oxygenates
     volume: {band: "1-10", source: wikipedia-propylene-glycol, note: "about 2.2 Mt/a (a 2018 figure)"}
     relevance: {ghg: n/a}
+    variants:
+      - {id: hydration, title: Propylene oxide hydration}
+      - {id: hydrogenolysis, title: Glycerol hydrogenolysis via acetol}
     feeds: []
     open_sources: [bref-lvoc]
     tier: 2
-    covered_by: [{process: propylene-glycol-1, tier: 2, note: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor (423 to 491 K, complete conversion), glycol split 90.5/9.0/0.5 wt% MPG/DPG/TPG from a consecutive-reaction model fitted to EP 2 108 639 A1, four-effect evaporator (steam economy 3.2 after the FDM BREF), vacuum drying column, MPG, DPG and TPG vacuum columns, water recycled with a bleed at a tear; two design specifications, 80 kt/a MPG; DPG and TPG co-products by mass allocation; propylene oxide from propylene-oxide-1; concept, unreviewed"}]
+    covered_by: [{process: propylene-glycol-1, tier: 2, note: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor (423 to 491 K, complete conversion), glycol split 90.5/9.0/0.5 wt% MPG/DPG/TPG from a consecutive-reaction model fitted to EP 2 108 639 A1, four-effect evaporator (steam economy 3.2 after the FDM BREF), vacuum drying column, MPG, DPG and TPG vacuum columns, water recycled with a bleed at a tear; two design specifications, 80 kt/a MPG; DPG and TPG co-products by mass allocation; propylene oxide from propylene-oxide-1; concept, unreviewed"}, {process: propylene-glycol-glycerol-1, tier: 2, note: "Refined glycerol through acetol with copper hydrogenation and vacuum finishing, concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria. Rank
       151, set when batch 9 of the 2026-12-03 overnight wave was integrated (main ended at 149
@@ -3333,6 +3340,21 @@ entries:
     tier: 2
     covered_by: [{process: phosphoric-acid-purified-1, tier: 2, note: "Partial extraction of merchant acid with MIBK, 85 wt% technical target. Concept, unreviewed."}]
     note: "Provisional rank and ASSUMED relevance, issue #1455."
+  - rank: 228
+    id: anaerobic-wastewater-pretreatment
+    title: High-rate anaerobic pretreatment of industrial wastewater
+    chemical: high-cod-wastewater
+    family: wastewater-treatment
+    volume: {band: "n/a"}
+    relevance: {ghg: medium}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: anaerobic-wastewater-pretreatment-1, tier: 2, note: "UASB reactors at 35 C on the mean influent of one brewery (COD 5.34 kg/m3), 79 % COD removal as measured on its full-scale reactor, 3000 m3/d ASSUMED; lumped components and fitted conversions, no kinetics; biogas desulfurised and burnt for the plant's heat, the surplus flared, no export; methane yield an upper value from the COD balance, 5 % leakage (IPCC default) and dissolved methane counted; LCI per m3, effluent linked to utility-wwtp, iron hydroxide a gap; contact, filter, fluidised-bed, EGSB, IC and membrane reactors not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (228,
+      contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
+      Issue #1463. No open world figure of the wastewater treated was read, so the band stays n/a.
   - id: 2-phenylphenol
     title: 2-Phenylphenol (ortho-phenylphenol)
     chemical: 2-phenylphenol
@@ -3349,6 +3371,350 @@ entries:
       library yet, so `feeds` is empty. No open world production figure was read, so the band stays
       n/a; the substance is a biocide and preservative, an intermediate for dyes and resins and a
       dyeing carrier, which puts its volume far below the commodity oxygenates in this list.
+  - id: acetylacetone
+    title: Acetylacetone (2,4-pentanedione)
+    chemical: acetylacetone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: isopropenyl-acetate, title: Thermal rearrangement of isopropenyl acetate made from acetone and ketene}
+      - {id: claisen, title: Claisen condensation of acetone with ethyl acetate}
+      - {id: acetoacetate, title: Acetylation of an acetoacetate and decarboxylation}
+      - {id: metal-acetylacetonates, title: "Metal acetylacetonates from acetylacetone (downstream)"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: acetylacetone-1, tier: 2, note: "isopropenyl-acetate variant, 5 kt/a ASSUMED: acetic acid cracked to ketene inside the boundary, ketene added to acetone with sulfuric acid, isopropenyl acetate rearranged at 803 K in heated tubes, liquid quench, light-ends column and vacuum distillation to 99.86 wt% (calculated); patent yields in series, column splits ASSUMED; preliminary LCI linking acetic-acid-1 and acetone-1; metal acetylacetonates and the Claisen and acetoacetate routes not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1492. The OECD SIDS report of 2003 gives about 10 kt/a worldwide, an old
+      figure, so the band stays n/a; no open route shares were found.
+  - id: activated-carbon
+    title: Granular activated carbon
+    chemical: activated-carbon
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [phosgene, thionyl-chloride]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: activated-carbon-1, tier: 2, note: "Hard coal carbonisation and steam activation with off-gas combustion. Concept, unreviewed."}]
+    note: "Provisional rank and relevance pending market data (#1461)."
+  - id: anthraquinone
+    title: Anthraquinone
+    chemical: anthraquinone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: phthalic-anhydride-benzene, title: Friedel-Crafts acylation of benzene with phthalic anhydride over AlCl3 and ring closure in sulfuric acid}
+      - {id: anthracene-oxidation, title: Oxidation of anthracene}
+      - {id: naphthalene-naphthoquinone, title: "Naphthalene via 1,4-naphthoquinone and butadiene"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: anthraquinone-1, tier: 2, note: "phthalic-anhydride-benzene variant: acylation over 2.15 mol of aluminium chloride at 333 K, hydrolysis in dilute sulfuric acid, benzene recycle, o-benzoylbenzoic acid isolated, ring closure in sulfuric acid at 405 K, washing and drying; 0.93 mol/mol from a patent's industrial figure; 2500 t/a, batch, ASSUMED; neutralisation of the acidic aluminium liquor and the spent acid is an LCI gap; anthracene and naphthalene variants not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1465. No open production figure or route share was sourced, so the
+      band stays n/a and no variant is marked as the market mix.
+  - id: azodicarbonamide
+    title: Azodicarbonamide (chemical blowing agent)
+    chemical: azodicarbonamide
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: chlorine-oxidation, title: "Hydrazodicarbonamide from urea and hydrazine hydrate, oxidised with chlorine"}
+      - {id: peroxide-oxidation, title: "The same intermediate, oxidised with hydrogen peroxide and a halide"}
+      - {id: chlorate-oxidation, title: "The same intermediate, oxidised with sodium chlorate"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1526. Design brief only (processes/azodicarbonamide-1,
+      chlorine variant selected): no flowsheet or dataset, so no tier is credited. No open
+      production figure was found, so the band stays n/a.
+  - id: biphenyl
+    title: Biphenyl by thermal benzene coupling
+    chemical: biphenyl
+    family: aromatics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: biphenyl-1, tier: 2, note: "Thermal benzene dehydrocondensation with mixed terphenyls, concept, unreviewed"}]
+    note: "Provisional rank (#1483). HDA residue recovery, isomer isolation and hydrogenation remain open."
+  - id: butanone
+    title: Butanone (methyl ethyl ketone) from n-butenes via 2-butanol
+    chemical: butanone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low, other: [VOC emissions]}
+    feeds: [hydrazine]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: butanone-1, tier: 2, note: "2-butanol made on site by direct hydration of the n-butenes of a C4 raffinate-2 on acidic resin at 150 degC and 70 bar (US 4,476,333 A: mass balance, water separator, C4 column), then gas-phase dehydrogenation on copper in fired tubes, 543 to 573 K, 85 % per pass and 97 % to butanone (ASSUMED, below the calculated equilibrium); hydrogen washed with cold 2-butanol as a co-product; dewatering by the pressure azeotrope (US 2,647,861 A), a water stripper with its overhead pumped back to the decanter, butanone and 2-butanol recycle columns; 90 kt/a; three design specifications and five tears solved by core, duties from scripts/balance.py, reflux and boil-up above the minimum by scripts/check_columns.py; no process simulation; energy allocation to the hydrogen; preliminary LCI linking butadiene-1's raffinate; the sulfuric acid hydration and the direct oxidation are not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #736. Closes the butanone make-up of hydrazine-1 (feed:MEKF). No open
+      world production figure was read, so the band stays n/a.
+  - id: carbon-disulfide
+    title: Carbon disulfide
+    chemical: carbon-disulfide
+    family: sulfur-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [thiamine]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: carbon-disulfide-1, tier: 2, note: "Methane and sulfur with internal sulfur recycle and external Claus recovery. Charcoal excluded. Concept, unreviewed."}]
+    note: "Provisional rank appended for #891. World production and GHG relevance need review."
+  - id: chloronitrobenzenes
+    title: Chloronitrobenzenes (nitration of chlorobenzene)
+    chemical: 4-chloronitrobenzene
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: chloronitrobenzenes-1, tier: 2, note: "4-chloronitrobenzene with 2-chloronitrobenzene as co-product: adiabatic mixed-acid nitration of chlorobenzene (a Tier 0 estimate in the LCI) with the isomer shares of US 6,586,645 B2 Example 1 (para/ortho 1.64, 0.96 % meta) as a conversion step, sulfuric acid reconcentrated and recycled; isomers separated by two melt crystallisers and vacuum columns after US 3,368,365 A, intermediate cuts recycled, meta-rich cut and dinitro residue incinerated; 20 kt/a para and 12 kt/a ortho isomer ASSUMED; preliminary LCI, mass allocation. NOT covered: 3-chloronitrobenzene as a product (chlorination of nitrobenzene) and 1-chloro-2,4-dinitrobenzene"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1525. No open world production figure was read, so the band stays
+      n/a.
+  - id: cyclohexanedimethanol
+    title: 1,4-Cyclohexanedimethanol
+    chemical: cyclohexanedimethanol
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: cyclohexanedimethanol-1, tier: 2, note: "PTA esterification and two-stage DMT hydrogenation with methanol recovery, concept, unreviewed"}]
+    note: "Not ranked yet (ADR 0073). Relevance ASSUMED pending market evidence (#1426). Excludes recycled PET."
+  - id: cyclopentanone
+    title: Cyclopentanone
+    chemical: cyclopentanone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: cyclopentanone-1, tier: 2, note: "Distilled product from adipic acid by melt ketonisation, concept with assumed yield and liquid splits"}]
+    note: "Unranked for #1491. Volume unknown. Dominant cyclopentene route remains open."
+  - id: divinylbenzene
+    title: Technical divinylbenzene
+    chemical: divinylbenzene
+    family: aromatics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: divinylbenzene-1, tier: 2, note: "Steam-diluted dehydrogenation of mixed diethylbenzene with vacuum recovery and recycle, 54 wt% DVB with EVB, concept, unreviewed"}]
+    note: "Not ranked yet (ADR 0073). No market volume established. Vinyltoluene and feed alkylation remain outside coverage."
+  - id: epoxidized-soybean-oil
+    title: Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer)
+    chemical: epoxidized-soybean-oil
+    family: bio-based-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: epoxidized-soybean-oil-1, tier: 2, note: "solvent-free semi-batch epoxidation of refined soybean oil with performic acid formed in situ from 50 wt% hydrogen peroxide and 85 wt% formic acid at 333 K, settling, dilute caustic wash and vacuum drying, 99 % of the peroxide left destroyed in the effluent (ASSUMED), its polishing before biological treatment required outside the boundary; 5 kt/a, batch recipe on a dedicated train; rate constants fitted to open calorimeter tests on one liquid phase, separations ASSUMED splits; thermal screening with an open runaway finding (no TD24); oxirane oxygen 6.6 wt%, below the 7.0 wt% of 21 CFR 172.723; oil from soybean-oil-refined without land-use change, peroxide from hydrogen-peroxide-1, acid from formic-acid-1; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1475. No open world production figure was read, so the band stays
+      n/a.
+  - id: expandable-polystyrene
+    title: Expandable polystyrene beads
+    chemical: expandable-polystyrene
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: [bref-pol]
+    tier: 2
+    covered_by: [{process: expandable-polystyrene-1, tier: 2, note: "Batch suspension with isopentane impregnation through coated bead storage, concept, unreviewed"}]
+    note: "Not ranked yet (ADR 0073). World production unresolved."
+  - id: fatty-alcohol-ethoxylates
+    title: Fatty alcohol ethoxylates (nonionic surfactants)
+    chemical: fatty-alcohol-ethoxylates
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: base-catalysed-semi-batch, title: "Semi-batch ethoxylation with KOH or NaOH, broad homologue distribution"}
+      - {id: narrow-range, title: "Narrow-range catalysts (alkaline earth, hydrotalcite)"}
+      - {id: lewis-acid, title: Lewis acid catalysis with dioxane removal}
+      - {id: continuous, title: Continuous ethoxylation}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073) and not covered by a process. Issue #1534 has a design brief only
+      (processes/fatty-alcohol-ethoxylates-1: C12-14 alcohol with 7 EO, base-catalysed semi-batch).
+      No open world production figure was read, so the band stays n/a and no variant is marked as the
+      market mix. Ether sulfates (#1252), other hydrophobes and EO-PO block copolymers are outside
+      this entry. lci/open keeps its Tier 0 estimate of a 7 EO ethoxylate.
+  - id: hexamethylene-diisocyanate
+    title: Hexamethylene diisocyanate (HDI)
+    chemical: hexamethylene-diisocyanate
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: hexamethylene-diisocyanate-1, tier: 2, note: "Monomer from HMDA by gas-phase phosgenation with solvent recovery and HCl export. Concept, unreviewed."}]
+    note: "Issue #1488. Not ranked yet. ASSUMED relevance pending a global volume source."
+  - id: high-impact-polystyrene
+    title: High-impact polystyrene (HIPS)
+    chemical: high-impact-polystyrene
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: [bref-pol]
+    tier: 2
+    covered_by: [{process: high-impact-polystyrene-1, tier: 2, note: "continuous bulk polymerisation of styrene (styrene-1) with dissolved polybutadiene (polybutadiene-1), 5.08 wt% in the reactor feed and 7 wt% in the finished pellets: rubber grinding and dissolving, stirred prepolymeriser through phase inversion, plug-flow towers, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising (POL BREF section 4.2.3, US 4,451,612 A); 60 kt/a ASSUMED; grafting, gel content, particle size and phase inversion not modelled; the bulk-suspension variant and styrene-butadiene block copolymers not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1515. An entry of its own beside polystyrene
+      (rank 54), whose chemical it does not make. The POL BREF gives only the EU-15 capacity of
+      GPPS and HIPS together (2000), so the band stays n/a.
+  - id: hydrogen-methanol-reforming
+    title: Hydrogen by methanol steam reforming
+    chemical: hydrogen
+    family: hydrogen
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: hydrogen-methanol-reforming-1, tier: 2, note: "On-site generator with PSA and tail gas firing, 10 kg/h, ideal conversion and splits, unreviewed."}]
+    note: "Unranked route (#1547, ADR 0073). No separate volume estimate. Hydrogen demand remains under hydrogen."
+  - id: linear-paraffins
+    title: Linear paraffins from kerosene
+    chemical: n-paraffins-c10-c13
+    family: refining
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [linear-alkylbenzene]
+    open_sources: []
+    tier: 2
+    variants:
+      - {id: molecular-sieve, title: Liquid molecular sieve adsorption, market_mix: true}
+    covered_by: [{process: linear-paraffins-1, tier: 2, note: "Simulated moving bed with two solvent recovery columns, concept, unreviewed"}]
+    note: "Not ranked yet (ADR 0073). Issue #1484. No global tonnage established."
+  - id: metallurgical-coke
+    title: Metallurgical coke and coke oven gas (by-product coke ovens)
+    chemical: metallurgical-coke
+    family: iron-steel
+    volume: {band: "n/a"}
+    relevance: {ghg: high, note: "fuel and reducing agent of the blast furnace; the coke's own carbon is emitted by its users"}
+    feeds: [iron-steel, soda-ash]
+    open_sources: [bref-is, ipcc-2006-v3]
+    tier: 2
+    covered_by: [{process: coke-oven-1, tier: 2, note: "by-product coke oven battery, 160 t/h (1.4 Mt/a) of dry coke: black-box yields inside the Iron and Steel BREF's ranges, wet quenching, tar separation, H2S and NH3 scrubbing with a Claus plant, benzole wash, underfiring on the plant's own gas, net gas exported; mass, elements and energy balanced, energy allocation; preliminary LCI with the coal on the hard-coal entry (about 16 % low for coking coal); heat-recovery ovens and dry quenching not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #970. No open world production figure was read, so the band stays
+      n/a.
+  - id: morpholine
+    title: Morpholine
+    chemical: morpholine
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: morpholine-1, tier: 2, note: "gas-phase amination of diethylene glycol with ammonia over copper-nickel on alumina under hydrogen (210 C, 8 bar, US 4,739,051 A Example 1), ammonia, hydrogen, glycol and intermediate recycle, atmospheric water column checked stage by stage with NRTL, vacuum morpholine column, 99.6 wt%; 10 kt/a ASSUMED; only the loop's gas side simulated in DWSIM; preliminary LCI linking ethylene-glycol-1, ammonia-1 and hydrogen-1; N-alkylmorpholines not covered; concept, unreviewed"}]
+    note: >-
+      Not yet ranked on the criteria. Issue #1437. No open world production figure was read, so
+      the band stays n/a.
+  - id: n-n-dimethylaniline
+    title: N,N-Dimethylaniline
+    chemical: n-n-dimethylaniline
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [aniline, methanol]
+    open_sources: []
+    tier: 1
+    note: "Issue #1537, design brief only for pressure methylation of aniline with methanol. Tier 1 is provisional."
+  - id: niacin
+    title: Niacin (nicotinic acid and nicotinamide)
+    chemical: nicotinamide
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: niacin-1, tier: 2, note: "gas-phase ammoxidation of purchased 3-picoline with ammonia and air over MoO3-promoted V2O5/TiO2/ZrO2 at 613 K and 140 kPa(a) (US 5,719,045 A Example 2b: 90.4 mol% 3-cyanopyridine; US 8,357,334 B2 Table 1 for the oxygen, the 98 % per-pass conversion and the by-products), water quench recovery of the nitrile with an 86 % gas recycle, then both hydrolysis trains: immobilised Rhodococcus rhodochrous J1 nitrile hydratase to nicotinamide (US 5,719,045 A Example 3b) and equimolar caustic soda at 453 K with sulfuric acid acidification to nicotinic acid (US 4,959,478 A Examples 1 and 2); 500 kg/h nicotinamide and 492 kg/h nicotinic acid, 7.94 kt/a ASSUMED; no duty, no property package and no equipment size (materials-only LCI) linking ammonia-1, chlor-alkali-1 and sulfuric-acid-1, with the 3-picoline a declared gap; the pyridine-base plant that makes the 3-picoline (pyridine-bases, #1225) and the nitric-acid oxidation of 2-methyl-5-ethylpyridine are not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1522. No open world production figure may be reproduced from the
+      sources read (the figures found trace to an encyclopedia), so the band stays n/a.
+  - id: nitric-acid-concentrated
+    title: Concentrated nitric acid
+    chemical: nitric-acid
+    family: nitric-acid
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: nitric-acid-concentrated-1, tier: 2, note: "Magnesium nitrate extractive rectification of 60 wt% acid with vacuum regeneration, concept, unreviewed"}]
+    note: "Provisional rank and ASSUMED relevance, no separate grade tonnage verified (#1500)."
+  - id: phenylenediamines
+    title: Phenylenediamines
+    chemical: m-phenylenediamine
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: m-phenylenediamine-1, tier: 2, note: "Benzene dinitration and hydrogenation of isolated meta-DNB only. Ortho and para diamines and their routes remain uncovered."}]
+    note: "Provisional rank for #1505. Volume unknown."
+
+  - id: polyacrylic-acid
+    title: Sodium polyacrylate dispersant solution
+    chemical: sodium-polyacrylate-solution
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: polyacrylic-acid-1, tier: 2, note: "Aqueous semibatch homopolymerisation and caustic neutralisation, 13.73 kt/a of solution, concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1507. Relevance ASSUMED pending market data. Excludes cross-linked
+      and dried polymers.
+  - id: polyester-polyol
+    title: Polyester polyol (aliphatic adipate diol for polyurethanes)
+    chemical: polyester-polyol
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    open_sources: []
+    tier: 2
+    covered_by: [{process: polyester-polyols-1, tier: 2, note: "poly(ethylene-co-butylene adipate) diol, hydroxyl number 55, by batch melt polycondensation at 483 K with 10 ppm of tin(II) 2-ethylhexanoate: atmospheric esterification with a glycol return column, then 6 kPa(a) (US 4 845 266 A, Comparative Example A); conversions, reaction water and glycol loss from the end groups; one 31.5 m3 reactor, 5000 t/a; monomers from adipic-acid-1, ethylene-glycol-1 and 1-4-butanediol-1; aromatic, recycled-PET and polycaprolactone polyols are not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1511. No open world production figure was read, so the band stays
+      n/a. lci/open keeps its Tier 0 estimate of poly(ethylene adipate) diol.
   - id: polyvinyl-alcohol
     title: Polyvinyl alcohol (98.5 mol% hydrolysed)
     chemical: polyvinyl-alcohol
@@ -3379,3 +3745,147 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #2064. No open world production figure was read, so the band stays
       n/a.
+  - id: quartz-sand
+    title: Industrial silica sand
+    chemical: silicon-dioxide
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [silicon-carbide]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: quartz-sand-1, tier: 2, note: "Wet beneficiation and thermal drying of quarried sand for SiC. Quarry operations and high-purity grades excluded. Concept, unreviewed."}]
+    note: "Not ranked yet (ADR 0073). Global volume of this grade unknown."
+  - id: sodium-bicarbonate
+    title: Sodium bicarbonate (refined)
+    chemical: sodium-bicarbonate
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: sodium-bicarbonate-1, tier: 2, note: "soda ash dissolved in recycled mother liquor at 85 C, filtered, carbonated with concentrated by-product CO2 in a stirred, cooled crystalliser at 75 C and 157 kPa(a) (example of EP 0 005 981 A1), centrifuge with cake wash, air dryer with the crystals at most 60 C, chloride purge; 50 kt/a; balance script, no simulator run, energy on ASSUMED drives; preliminary LCI linking soda-ash-1; crude Solvay bicarbonate, trona and lime kiln gas not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1531. The library also holds a Tier 0 estimate
+      (sodium-bicarbonate-soda-ash-carbon-dioxide). The LVIC-S BREF gives a world capacity of about
+      2.4 Mt/a for 2002, not a current production figure, so the band stays n/a.
+  - id: sodium-sulfite
+    title: Anhydrous sodium sulfite
+    chemical: sodium-sulfite
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: [chlor-alkali, paracetamol]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: sodium-sulfite-1, tier: 2, note: "Soda ash and SO2 from on-site sulfur combustion, specified splits and preliminary inventory."}]
+    note: "Provisional rank pending volume evidence. Part of #1248."
+  - id: sodium-tripolyphosphate
+    title: Sodium tripolyphosphate (STPP)
+    chemical: sodium-tripolyphosphate
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: [bref-lvic-s]
+    tier: 2
+    covered_by: [{process: sodium-tripolyphosphate-1, tier: 2, note: "Technical STPP by spray drying and rotary calcination with caustic soda, merchant acid proxy excludes purification, concept unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1456. No open world production figure was read, so the band stays
+      n/a.
+  - id: sulfanilic-acid
+    title: Sulfanilic acid
+    chemical: sulfanilic-acid
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: sulfanilic-acid-1, tier: 2, note: "Continuous dry baking and precipitation from sodium sulfanilate, concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1466. Relevance ASSUMED; no production estimate verified, so the
+      band stays n/a.
+  - id: synthesis-gas-residue
+    title: Synthesis gas (CO-rich, from heavy residue)
+    chemical: synthesis-gas
+    family: syngas
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: syngas-residue-pox-1, tier: 2, note: "non-catalytic partial oxidation of vacuum residue with oxygen and steam at about 1300 C and 65 bar in the boiler configuration (synthesis gas cooler, HP steam export), soot scrubbing and filtration, COS hydrolysis, selective amine wash as a specified split; H2/CO 0.93; 25 t/h of residue; equilibrium gasifier with an energy balance checked against the example of US 4,483,690 A; no DWSIM; preliminary LCI linking refinery-distillation-1 and asu-1; the quench configuration, shift and hydrogen are not covered; concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1481. An intermediate used where it is made: no open production
+      volume was looked for, so the band stays n/a. The oxo and methanol processes keep their
+      synthesis gas proxies, so feeds is empty.
+  - id: tetrachloroethylene
+    title: Tetrachloroethylene (perchloroethylene), with trichloroethylene
+    chemical: tetrachloroethylene
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [chlorinated emissions]}
+    variants:
+      - {id: edc-oxychlorination, title: "Fluidised-bed oxychlorination of ethylene dichloride, with trichloroethylene"}
+      - {id: chlorinolysis, title: "Chlorinolysis of C1 to C3 hydrocarbons and chlorinated residues, with carbon tetrachloride"}
+      - {id: edc-chlorination, title: "High-temperature chlorination of ethylene dichloride, with trichloroethylene"}
+      - {id: acetylene, title: "Acetylene via tetrachloroethane and pentachloroethane"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1544. processes/tetrachloroethylene-1 is a design brief only,
+      without a flowsheet or a dataset, so it reaches no tier and the entry names no covering
+      process. No open world production figure was read, so the band stays n/a.
+  - id: trioxane
+    title: 1,3,5-Trioxane
+    chemical: trioxane
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: trioxane-1, tier: 2, note: "Acid reactive still, benzene extraction and distillation with weak liquor and solvent recycle. Concept splits, DWSIM condensate cooling only."}]
+    note: "Provisional rank for #1450. Volume unknown. Consumer polyoxymethylene (#808) has no coverage ID yet."
+  - id: uan-solution
+    title: Urea-ammonium nitrate (UAN) solution
+    chemical: urea-ammonium-nitrate-solution
+    family: fertilizers
+    volume: {band: "n/a"}
+    relevance: {ghg: medium, note: "carries the burdens of its ammonia and the N2O of its nitric acid"}
+    variants:
+      - {id: integrated-partial-recycle, title: "Partial-recycle urea unit with its off-gas ammonia neutralised by nitric acid"}
+      - {id: blending, title: "Blending of solid or dissolved urea and ammonium nitrate with water"}
+    feeds: []
+    open_sources: [bref-lvic-aaf]
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073): not judged on the criteria of docs/coverage.md. Issue #1538. Only
+      a design brief exists (processes/uan-solution-1, integrated-partial-recycle variant), without
+      a flowsheet or inventory, so no tier is covered. Relevance ASSUMED; no world production
+      volume from an open source read, so the band stays n/a.
+  - id: vinylidene-chloride
+    title: Vinylidene chloride (1,1-dichloroethylene)
+    chemical: vinylidene-chloride
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [chlorinated emissions]}
+    variants:
+      - {id: edc-chlorination-caustic, title: "1,1,2-trichloroethane from ethylene dichloride and chlorine, dehydrochlorination with caustic soda"}
+      - {id: vcm-chlorination-caustic, title: "1,1,2-trichloroethane from vinyl chloride and chlorine, dehydrochlorination with caustic soda"}
+      - {id: gas-phase, title: "Gas-phase thermal or catalytic dehydrochlorination of 1,1,2-trichloroethane with recovery of hydrogen chloride"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1543. processes/vinylidene-chloride-1 is a design brief only,
+      without a flowsheet or a dataset, so it reaches no tier and covered_by stays empty. No open world
+      production figure was read, so the band stays n/a. The consumer, PVDC (#1213), has no entry yet.

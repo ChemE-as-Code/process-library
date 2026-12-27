@@ -1,0 +1,677 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Sulfanilic acid by continuous dry baking
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  default: true
+  description: Normal operation
+tolerance:
+  abs: 0.01
+  rel: 1.0e-05
+feeds:
+- id: ANI
+  title: Liquid aniline
+  category: raw_material
+  ports:
+  - id: pS1
+    direction: out
+- id: HSA
+  title: Sulfuric acid 98.5 wt%
+  category: raw_material
+  ports:
+  - id: pS2
+    direction: out
+  - id: pS11
+    direction: out
+- id: LYE
+  title: Caustic 50 wt%
+  category: raw_material
+  ports:
+  - id: pS7
+    direction: out
+- id: WATER
+  title: Dissolution water
+  category: raw_material
+  ports:
+  - id: pS8
+    direction: out
+- id: POWER
+  title: Electric heating
+  category: utility
+  ports:
+  - id: pS16
+    direction: out
+    kind: energy
+  - id: pS17
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: ACID
+  title: Technical sulfanilic acid
+  category: product
+  ports:
+  - id: pS14
+    direction: in
+- id: EFF
+  title: Saline mother liquor
+  category: wastewater
+  ports:
+  - id: pS12
+    direction: in
+- id: COND
+  title: Offgas condensate
+  category: wastewater
+  ports:
+  - id: pS5
+    direction: in
+  - id: pS15
+    direction: in
+- id: REC
+  title: Recovered aniline concentrate
+  category: wastewater
+  ports:
+  - id: pS4
+    direction: in
+- id: TAR
+  title: Filter residues
+  category: solid_waste
+  ports:
+  - id: pS9
+    direction: in
+blocks:
+- id: BLMIX
+  title: Salt formation
+  ports:
+  - id: pS1
+    direction: in
+  - id: pS2
+    direction: in
+  - id: pS3
+    direction: out
+  class: ReactingChemicals
+- id: BLOVEN
+  title: Tunnel baking and vapour recovery
+  ports:
+  - id: pS3
+    direction: in
+  - id: pS4
+    direction: out
+  - id: pS5
+    direction: out
+  - id: pS6
+    direction: out
+  - id: pS16
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BLFILTER
+  title: Alkaline dissolution and clarification
+  ports:
+  - id: pS6
+    direction: in
+  - id: pS7
+    direction: in
+  - id: pS8
+    direction: in
+  - id: pS9
+    direction: out
+  - id: pS10
+    direction: out
+  class: ReactingChemicals
+- id: BLCRYST
+  title: Precipitation and filtration
+  ports:
+  - id: pS10
+    direction: in
+  - id: pS11
+    direction: in
+  - id: pS12
+    direction: out
+  - id: pS13
+    direction: out
+  class: ReactingChemicals
+- id: BLDRY
+  title: Electric drying and condensation
+  ports:
+  - id: pS13
+    direction: in
+  - id: pS14
+    direction: out
+  - id: pS15
+    direction: out
+  - id: pS17
+    direction: in
+    kind: energy
+  class: ProcessStep
+steps:
+- id: MIX
+  title: Salt formation
+  block: BLMIX
+  ports:
+  - id: pS1
+    direction: in
+    delegates: pS1
+  - id: pS2
+    direction: in
+    delegates: pS2
+  - id: pS3
+    direction: out
+    delegates: pS3
+  class: ReactingChemicals
+  reactions:
+  - RX0
+- id: OVEN
+  title: Tunnel baking and vapour recovery
+  block: BLOVEN
+  ports:
+  - id: pS3
+    direction: in
+    delegates: pS3
+  - id: pS4
+    direction: out
+    delegates: pS4
+  - id: pS5
+    direction: out
+    delegates: pS5
+  - id: pS6
+    direction: out
+    delegates: pS6
+  - id: pS16
+    direction: in
+    kind: energy
+    delegates: pS16
+  class: ReactingChemicals
+  reactions:
+  - RX1
+  - RX2
+- id: FILTER
+  title: Alkaline dissolution and clarification
+  block: BLFILTER
+  ports:
+  - id: pS6
+    direction: in
+    delegates: pS6
+  - id: pS7
+    direction: in
+    delegates: pS7
+  - id: pS8
+    direction: in
+    delegates: pS8
+  - id: pS9
+    direction: out
+    delegates: pS9
+  - id: pS10
+    direction: out
+    delegates: pS10
+  class: ReactingChemicals
+  reactions:
+  - RX3
+- id: CRYST
+  title: Precipitation and filtration
+  block: BLCRYST
+  ports:
+  - id: pS10
+    direction: in
+    delegates: pS10
+  - id: pS11
+    direction: in
+    delegates: pS11
+  - id: pS12
+    direction: out
+    delegates: pS12
+  - id: pS13
+    direction: out
+    delegates: pS13
+  class: ReactingChemicals
+  reactions:
+  - RX4
+- id: DRY
+  title: Electric drying and condensation
+  block: BLDRY
+  ports:
+  - id: pS13
+    direction: in
+    delegates: pS13
+  - id: pS14
+    direction: out
+    delegates: pS14
+  - id: pS15
+    direction: out
+    delegates: pS15
+  - id: pS17
+    direction: in
+    kind: energy
+    delegates: pS17
+  class: ProcessStep
+streams:
+- id: S1
+  title: Aniline
+  from: ANI.pS1
+  to: MIX.pS1
+  template: mixS1
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 940.613
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          A: 1.0
+        provenance: assumed
+        source: D-002
+- id: S2
+  title: Baking acid
+  from: HSA.pS2
+  to: MIX.pS2
+  template: mixS2
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 995.7360406
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H: 0.985
+          W: 0.015
+        provenance: assumed
+        source: D-002
+- id: S3
+  title: Wet salt
+  from: MIX.pS3
+  to: OVEN.pS3
+  template: mixS3
+  state:
+    design:
+      temperature:
+        value: 353.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 1936.3490406
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          B: 0.9874769269
+          W: 0.0077135063
+          A: 0.0048095668
+        provenance: assumed
+        source: D-002
+- id: S4
+  title: Aniline to reclamation
+  from: OVEN.pS4
+  to: REC.pS4
+  template: mixS4
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 10.313
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          W: 0.0969649956
+          A: 0.9030350044
+        provenance: assumed
+        source: D-002
+- id: S5
+  title: Oven condensate
+  from: OVEN.pS5
+  to: COND.pS5
+  template: mixS5
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 194.1360406
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          W: 1.0
+        provenance: assumed
+        source: D-002
+- id: S6
+  title: Baked solids
+  from: OVEN.pS6
+  to: FILTER.pS6
+  template: mixS6
+  state:
+    design:
+      temperature:
+        value: 503.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 1731.9
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          P: 0.99
+          T: 0.01
+        provenance: assumed
+        source: D-002
+- id: S7
+  title: Caustic
+  from: LYE.pS7
+  to: FILTER.pS7
+  template: mixS7
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 792
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N: 0.5
+          W: 0.5
+        provenance: assumed
+        source: D-002
+- id: S8
+  title: Process water
+  from: WATER.pS8
+  to: FILTER.pS8
+  template: mixS8
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 8000
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          W: 1.0
+        provenance: assumed
+        source: D-002
+- id: S9
+  title: Dry tar equivalent
+  from: FILTER.pS9
+  to: TAR.pS9
+  template: mixS9
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 17.319
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          T: 1.0
+        provenance: assumed
+        source: D-002
+- id: S10
+  title: Clarified sulfanilate
+  from: FILTER.pS10
+  to: CRYST.pS10
+  template: mixS10
+  state:
+    design:
+      temperature:
+        value: 353.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 10506.581
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          D: 0.1839021657
+          W: 0.8160978343
+        provenance: assumed
+        source: D-002
+- id: S11
+  title: Precipitating acid
+  from: HSA.pS11
+  to: CRYST.pS11
+  template: mixS11
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 492.8893401
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H: 0.985
+          W: 0.015
+        provenance: assumed
+        source: D-002
+- id: S12
+  title: Sulfate liquor
+  from: CRYST.pS12
+  to: EFF.pS12
+  template: mixS12
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 9192.2671401
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          S: 0.076487985965
+          P: 0.011681318478
+          W: 0.911830695557
+        provenance: assumed
+        source: D-002
+- id: S13
+  title: Wet cake
+  from: CRYST.pS13
+  to: DRY.pS13
+  template: mixS13
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 1807.2032
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          P: 0.889331758598
+          W: 0.110668241402
+        provenance: assumed
+        source: D-002
+- id: S14
+  title: Cooled dry acid
+  from: DRY.pS14
+  to: ACID.pS14
+  template: mixS14
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 1607.2032
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          P: 1.0
+        provenance: assumed
+        source: D-002
+- id: S15
+  title: Dryer condensate
+  from: DRY.pS15
+  to: COND.pS15
+  template: mixS15
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+      flow:
+        value: 200
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          W: 1.0
+        provenance: assumed
+        source: D-002
+- id: S16
+  title: Bake heat
+  from: POWER.pS16
+  to: OVEN.pS16
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 399.3267
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state
+- id: S17
+  title: Drying heat
+  from: POWER.pS17
+  to: DRY.pS17
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 150
+        provenance: assumed
+        source: DESIGN.md D-002 and D-003, ASSUMED steady state

@@ -241,6 +241,11 @@ NOx, SO2 and dust (no per-gas factors), diffuse dust. Cut-offs without amounts (
 residues (BF and BOF dusts and sludges, mill scale, recycled to the sinter plant or landfilled),
 desulphurisation reagents and slag, refractories, water, compressed air and steam.
 
+2026-12-23 (issue #970): `feed:COKE` now links the library's own producer coke-oven-1 (by-product
+ovens, concept, unreviewed), kg for kg: dry coke of 88 % C here, 88.4 % C there. The breeze stays on
+the shared coke entry. In the open-background build this raises the steel's GWP100 by 0.4 % (1.702 to
+1.709 kg CO2e/kg). README.md and lca/lca.yaml still name the shared entry for the coke: that was the earlier link.
+
 ## D-013 Allocation (2026-12-03)
 
 Four outputs: crude steel, the exported electricity, granulated BF slag (to cement making, SRC-1
@@ -397,7 +402,7 @@ estimate (rating C at best).
 
 - Measured ore, pellet and coal analyses of a real burden (with FeO, MnO, P, S, alkalis, Zn).
 - The coke ovens as their own entry (coal blend, COG, by-products), to replace the shared coke
-  background.
+  background: done for the coke on 2026-12-23 (coke-oven-1, D-012); the breeze is still on it.
 - The degree of indirect reduction and the stove efficiency from a site.
 - Process residues (dusts, sludges, scale): their recycling to the sinter plant and landfill.
 - Backgrounds for iron ore, pellets, injection coal, ferroalloys and argon.

@@ -1,0 +1,94 @@
+# Process Atlas manifest of niacin-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: niacin-1
+title: Niacin (nicotinamide and nicotinic acid) by 3-picoline ammoxidation and nitrile hydrolysis (8 kt/a)
+summary: >-
+  Purchased 3-picoline, ammonia and air react over a vanadia catalyst to 3-cyanopyridine; the
+  nitrile is washed out of the reactor gas with water, the gas recycled, and the solution split
+  between two hydrolysis trains: enzymatic hydration to nicotinamide and alkaline hydrolysis with
+  acidification to nicotinic acid. Concept stage, sourced slates, assumed separations, materials
+  inventory only.
+description: |
+  A continuous plant for 500 kg/h of nicotinamide and 492 kg/h of nicotinic acid, the two vitamin
+  B3 grades, from one shared ammoxidation and recovery front end. The reactor is a conversion step
+  with the product slate of one open patent example (US 5,719,045 Example 2b: 90.4 mol%
+  3-cyanopyridine at 613 K with ammonia 1.48 mol per mol of 3-picoline), not kinetics; the oxygen
+  at 3.08 mol per mol of 3-picoline, the 98 % conversion and the hydrogen cyanide and carbon
+  dioxide by-products come from the stream table of US 8,357,334 B2. Example 2b's own feed gas
+  carries 1.9 mol of oxygen per mol of 3-picoline, so running its slate at the other patent's
+  oxygen ratio is an ASSUMED combined operating basis (DESIGN.md D-004). Design specifications
+  solved by cheme set the 3-picoline
+  for the product rate, the ammonia and air for the reactor's feed ratios, the quench water for
+  the 29.6 wt% eluate, the dilution water for the 15 wt% feed of the biocatalytic cascade, the
+  caustic soda and the sulfuric acid for the hydrolysis stoichiometry and the combustion air for
+  3 vol% oxygen in the flue gas, with two recycles (off-gas, aqueous ammonia) converged. The
+  recovery column, the two product isolations and the thermal oxidiser are component separators or
+  conversion steps with splits from patents or ASSUMED. The nitrile is split half and half by mass
+  between the two trains (ASSUMED): the amide train hydrates it over immobilised Rhodococcus
+  rhodochrous J1 cells (US 5,719,045 Example 3b), the acid train hydrolyses it with equimolar
+  caustic soda at 453 K and 2.0 MPa and acidifies it with sulfuric acid (US 4,959,478 Examples 1
+  and 2). Ammonia comes from ammonia-1, caustic soda from chlor-alkali-1 and sulfuric acid from
+  sulfuric-acid-1; the 3-picoline is purchased and the pyridine-base plant that makes it is outside
+  the boundary. No duty is calculated at this stage, so the inventory carries materials only. The
+  nitric-acid oxidation of 2-methyl-5-ethylpyridine is not covered (DESIGN.md D-001).
+families: [nitrogen-organics]
+keywords: [niacin, nicotinamide, nicotinic acid, vitamin B3, 3-picoline, 3-methylpyridine, 3-cyanopyridine, nicotinonitrile, ammoxidation, nitrile hydratase, biocatalysis, alkaline hydrolysis, vanadium oxide catalyst, feed additive]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, vitamins, feed-additives]
+  unit_operations: [reaction, absorption, stripping, biocatalysis, evaporation, crystallisation, filtration, drying, thermal-oxidation]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept BFD and PFD with closed mass and element balances (cheme validate, cheme process
+    streams, tests/test_niacin_1.py); the reactor and oxidiser outlets are calculated by cheme from
+    the sourced slate and ASSUMED side reactions, the separators from sourced or ASSUMED splits,
+    and the feeds and recycles by cheme's design specifications. No duty, no property package and
+    no equipment size is calculated (DESIGN.md D-009), so the inventory has no steam, power or
+    cooling and is incomplete by construction. The by-product split of the ammoxidation, the
+    oxidiser's conversions, the half-and-half split of the nitrile and the two isolation yields of
+    the amide train are ASSUMED. Emissions of NO, HCN and ammonia are estimates, not measurements.
+    No open LCA or carbon footprint of niacin was found to compare against. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: 3-methylpyridine, role: feedstock, inventory_key: "feed:MPF", note: "0.863 kg per kg of the two products; purchased, the pyridine-base plant is outside the boundary (issue #1225)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "0.095 kg/kg make-up, from ammonia-1; the reactor takes 1.48 mol per mol of 3-picoline and the hydrolysis gives some back"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRF", note: "process air, 3.08 mol O2 per mol of 3-picoline"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WF", note: "quench and wash water of the recovery column"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DWF", note: "dilution water of the biocatalytic cascade, to 15 wt% nitrile"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "0.341 kg/kg of the 50 wt% solution as delivered (0.170 kg of NaOH), from chlor-alkali-1"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:RWF", note: "water that dilutes the delivered caustic soda to 30 wt% and the delivered acid to 20 wt%"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:SAF", note: "0.212 kg/kg of the 98.5 wt% acid as delivered (0.209 kg of H2SO4), from sulfuric-acid-1"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NGF", note: "natural gas support fuel of the thermal oxidiser, taken as methane, ASSUMED"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:CAIRF", note: "combustion air of the thermal oxidiser"}
+  outputs:
+    - {chemical: nicotinamide, role: main-product, inventory_key: "product:NAMP", note: "spray-dried crystals above 99.7 %, 500 kg/h"}
+    - {chemical: nicotinic-acid, role: co-product, inventory_key: "product:NIAP", note: "dried crystals, 492 kg/h; mass-allocated with the nicotinamide (DESIGN.md D-011)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWA", note: "condensate and retentate of the amide train"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWB", note: "sodium sulfate mother liquor of the acid train, 0.30 kg of Na2SO4 per kg of product"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "thermal oxidiser flue gas; 0.255 kg of fossil CO2 per kg of the two products, from the 3-picoline burnt in the reactor, the organics of the purge and the support fuel"}
+basis:
+  capacity: "500 kg/h nicotinamide and 492 kg/h nicotinic acid = 7.94 kt/a of the two together at 8000 h/a (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Lonza, Process for the preparation of nicotinamide (ammoxidation of 3-picoline and biocatalytic hydration of 3-cyanopyridine). US Patent 5,719,045, Examples 2a to 2d and 3b", url: "https://patents.google.com/patent/US5719045A/en"}
+  - {title: "Lonza, Process for the preparation of pyridinecarbonitriles with recovery of the nitrile from the reactor gas. US Patent 8,357,334 B2, Table 1", url: "https://patents.google.com/patent/US8357334B2/en"}
+  - {title: "Degussa, Process for the production of nicotinic acid by alkaline hydrolysis of 3-cyanopyridine. US Patent 4,959,478, Examples 1 to 3", url: "https://patents.google.com/patent/US4959478A/en"}
+  - {title: "Nagasawa, T., Mathew, C. D., Mauger, J., Yamada, H. (1988) Nitrile hydratase-catalyzed production of nicotinamide from 3-cyanopyridine in Rhodococcus rhodochrous J1. Appl. Environ. Microbiol. 54, 1766-1769", doi: 10.1128/aem.54.7.1766-1769.1988}
+  - {title: "Lonza, Preparation of nicotinic acid by nitric-acid oxidation of 2-methyl-5-ethylpyridine (the route not chosen). US Patent 4,001,257", url: "https://patents.google.com/patent/US4001257A/en"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/niacin-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

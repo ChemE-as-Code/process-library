@@ -1,0 +1,790 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Propylene glycol from refined glycerol
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Continuous glycerol dehydration to acetol and copper-catalysed hydrogenation with hydrogen recovery
+    and vacuum glycol fractionation. ASSUMED concept for industrial MPG.
+  default: true
+feeds:
+- id: GLY
+  title: Refined glycerol
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: HYD
+  title: Hydrogen
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: MPS
+  title: MP steam 1500 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure:
+      value: 1500
+      provenance: assumed
+      source: design basis, D-004
+    supply_temperature:
+      value: 471.44
+      provenance: assumed
+      source: saturation at 1500 kPa(a) (thermo 0.6.1, IAPWS), D-004
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+- id: POWER
+  title: Electric power
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+products:
+- id: MPGP
+  title: Industrial MPG
+  category: product
+  ports:
+  - id: s12
+    direction: in
+- id: PURGE
+  title: Purge gas
+  category: off_gas
+  ports:
+  - id: s6
+    direction: in
+- id: LIGHT
+  title: Aqueous lights
+  category: wastewater
+  ports:
+  - id: s8
+    direction: in
+- id: HEAVY
+  title: Glycerol residue
+  category: wastewater
+  ports:
+  - id: s10
+    direction: in
+- id: RES
+  title: EG residue
+  category: wastewater
+  ports:
+  - id: s13
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: design basis, D-004
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: design basis, D-004
+  ports:
+  - id: q5
+    direction: in
+    kind: energy
+  - id: q6
+    direction: in
+    kind: energy
+blocks:
+- id: BR101
+  title: Glycerol dehydration
+  ports:
+  - id: s1
+    direction: in
+  - id: s4
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BR102
+  title: Copper hydrogenation
+  ports:
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: q6
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: BV101
+  title: Gas recovery, purge and compression
+  ports:
+  - id: s3
+    direction: out
+  - id: s5
+    direction: in
+  - id: s6
+    direction: out
+  - id: s7
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+  - id: q5
+    direction: out
+    kind: energy
+  class: Separating
+- id: BC201
+  title: Lights removal
+  ports:
+  - id: s7
+    direction: in
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+  class: Distilling
+- id: BC202
+  title: Glycerol rejection
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: out
+  - id: s11
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+  class: Distilling
+- id: BC203
+  title: MPG finishing
+  ports:
+  - id: s11
+    direction: in
+  - id: s12
+    direction: out
+  - id: s13
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+  class: Distilling
+steps:
+- id: R101
+  title: Glycerol dehydration
+  block: BR101
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: ReactingChemicals
+  reactions:
+  - RX0
+- id: R102
+  title: Copper hydrogenation
+  block: BR102
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: q6
+    direction: out
+    kind: energy
+    delegates: q6
+  class: ReactingChemicals
+  reactions:
+  - RX1
+  - RX2
+  - RX3
+- id: V101
+  title: Gas recovery, purge and compression
+  block: BV101
+  ports:
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  - id: q5
+    direction: out
+    kind: energy
+    delegates: q5
+  class: Separating
+- id: C201
+  title: Lights removal
+  block: BC201
+  ports:
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  class: Distilling
+- id: C202
+  title: Glycerol rejection
+  block: BC202
+  ports:
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  class: Distilling
+- id: C203
+  title: MPG finishing
+  block: BC203
+  ports:
+  - id: s11
+    direction: in
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  class: Distilling
+streams:
+- id: S1
+  title: Refined glycerol to Glycerol dehydration
+  from: GLY.s1
+  to: R101.s1
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-001
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-001
+      flow:
+        value: 923.7111334002005
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          G: 0.997
+          W: 0.003
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-001
+- id: S2
+  title: Hydrogen to Copper hydrogenation
+  from: HYD.s2
+  to: R102.s2
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-001
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-001
+      flow:
+        value: 22.176000000000002
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: vapor
+        provenance: assumed
+        source: D-001
+- id: S3
+  title: Gas recovery, purge and compression to Copper hydrogenation
+  from: V101.s3
+  to: R102.s3
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 38.304
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: vapor
+        provenance: assumed
+        source: D-003
+- id: S4
+  title: Glycerol dehydration to Copper hydrogenation
+  from: R101.s4
+  to: R102.s4
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 450
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 3000
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 923.7111334002007
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          A: 0.7458334917584207
+          G: 0.06978999999999998
+          W: 0.18437650824157928
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-002
+- id: S5
+  title: Copper hydrogenation to Gas recovery, purge and compression
+  from: R102.s5
+  to: V101.s5
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 453
+        provenance: assumed
+        source: D-002
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-002
+      flow:
+        value: 984.1911334002006
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 0.04076281388697158
+          G: 0.01871465752426199
+          PG: 0.695855689772322
+          EG: 0.0315324929750009
+          W: 0.17853761067033483
+          M: 0.01627834213934683
+          I: 0.018318393031761814
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: S6
+  title: Gas recovery, purge and compression to Purge gas
+  from: V101.s6
+  to: PURGE.s6
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 4800
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 1.7136
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: vapor
+        provenance: assumed
+        source: D-003
+- id: S7
+  title: Gas recovery, purge and compression to Lights removal
+  from: V101.s7
+  to: C201.s7
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 4800
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 944.1735334002007
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 0.0001067600355593473
+          G: 0.019507854592862164
+          PG: 0.7253486523114762
+          EG: 0.03286895777330143
+          W: 0.18610470129088164
+          M: 0.01696827906444745
+          I: 0.019094794931471825
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: S8
+  title: Lights removal to Aqueous lights
+  from: C201.s8
+  to: LIGHT.s8
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 209.86573340020058
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          H: 0.0004803070914286937
+          W: 0.8372740540025323
+          M: 0.0763392848390784
+          I: 0.08590635406696064
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: S9
+  title: Lights removal to Glycerol rejection
+  from: C201.s9
+  to: C202.s9
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 420
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 20
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 734.3078
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          G: 0.025083214423161512
+          PG: 0.9326538544190869
+          EG: 0.04226293115775155
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: S10
+  title: Glycerol rejection to Glycerol residue
+  from: C202.s10
+  to: HEAVY.s10
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 450
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 2
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 18.4188
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          G: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: S11
+  title: Glycerol rejection to MPG finishing
+  from: C202.s11
+  to: C203.s11
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 400
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 10
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 715.889
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          PG: 0.956649704074235
+          EG: 0.043350295925765024
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: S12
+  title: MPG finishing to Industrial MPG
+  from: C203.s12
+  to: MPGP.s12
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 678.62713
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          PG: 0.9990853887612775
+          EG: 0.0009146112387225073
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: S13
+  title: MPG finishing to EG residue
+  from: C203.s13
+  to: RES.s13
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 410
+        provenance: assumed
+        source: D-003
+      pressure:
+        value: 12
+        provenance: assumed
+        source: D-003
+      flow:
+        value: 37.26187
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      composition:
+        values:
+          PG: 0.18379512354049862
+          EG: 0.8162048764595012
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003
+- id: Q1
+  title: MP steam 1500 kPa(a) to Glycerol dehydration
+  from: MPS.q1
+  to: R101.q1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 15
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: Q2
+  title: MP steam 1500 kPa(a) to Lights removal
+  from: MPS.q2
+  to: C201.q2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 200
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: Q3
+  title: MP steam 1500 kPa(a) to Glycerol rejection
+  from: MPS.q3
+  to: C202.q3
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 190
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: Q4
+  title: MP steam 1500 kPa(a) to MPG finishing
+  from: MPS.q4
+  to: C203.q4
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 817.6666666666666
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: P1
+  title: Electric power to Gas recovery, purge and compression
+  from: POWER.p1
+  to: V101.p1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 80
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: Q5
+  title: Gas recovery, purge and compression to Cooling water return
+  from: V101.q5
+  to: CW.q5
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1405
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+- id: Q6
+  title: Copper hydrogenation to Cooling water return
+  from: R102.q6
+  to: CW.q6
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 200
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-002 to D-004'

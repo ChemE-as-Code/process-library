@@ -1,0 +1,23 @@
+# Site plan of the notional concept plot plan (DESIGN.md D-015). Schema: `cheme schema site_plan`.
+# x east, y north, metres from the south-west corner. The plot, areas, roads, rack and every
+# separation below are ASSUMED screening choices, not a spacing standard and not a real site.
+schema: cheme/site_plan/v1
+site: {name: "coke-oven-1 notional plot (ASSUMED)", width: 280, depth: 160}
+areas:
+  - {id: A-100, title: "Coke ovens: batteries, quench tower, battery stack", box: [20, 90, 260, 145], kind: process}
+  - {id: A-200, title: "Gas treatment: cooling, tar separation, exhauster, scrubbers, Claus plant", box: [20, 20, 190, 66], kind: process}
+  - {id: A-900, title: "Control room and substation (reserved)", box: [220, 20, 260, 50], kind: reserved}
+roads:
+  - {id: R-1, title: South perimeter road, points: [[0, 8], [280, 8]], width: 6}
+  - {id: R-2, title: "Road between the ovens and the gas treatment", points: [[0, 82], [280, 82]], width: 6}
+racks:
+  - {id: PR-1, title: "Gas main and pipe rack", points: [[20, 72], [190, 72]], width: 6, levels: [6, 8]}
+separations:
+  - {from: S-101, to: PR-1, min_factor_of_height: 0.4, reason: "ASSUMED: stack kept off the gas main; full toppling distance not met", basis: D-015}
+  - {from: C-202, to: A-900, min_m: 45, reason: "ASSUMED: benzene inventory to the control room plot", basis: D-015}
+  - {from: K-101, to: A-900, min_m: 45, reason: "ASSUMED: hydrogen-rich gas compressor to the control room plot", basis: D-015}
+  - {from: B-101B, to: C-202, min_m: 30, reason: "ASSUMED: open flames to the benzole scrubber", basis: D-015}
+notes: >-
+  ASSUMED: notional plot, areas, roads, rack and spacing (D-015); no site, wind rose, risk
+  assessment or owner's spacing standard. Coal yard, coke screening, tar and benzole tanks and the
+  waste water treatment are not placed.

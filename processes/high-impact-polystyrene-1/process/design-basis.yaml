@@ -1,0 +1,59 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# High-impact polystyrene (HIPS) by continuous bulk polymerisation, issue
+# ChemE-as-Code/process-library#1515. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md. BREF facts are from
+# the EU POL BREF (2007), sections 4.1.2, 4.2.3, 4.3.2 and 13.3, in our own form (SRC-1).
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: high-impact polystyrene pellets (7 wt% polybutadiene, 2 wt% mineral oil, 0.3 wt% antioxidant) to the silos at the battery limit
+  high_impact_polystyrene: {value: 60000, unit: t/a, provenance: assumed}   # ASSUMED (D-002): one line whose reactors stay inside the BREF's 3 to 50 m3 for HIPS
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}              # ASSUMED (D-002): continuous operation
+feeds:
+  - name: Styrene monomer (styrene-1)
+    source_of_values: "ASSUMED (D-003): styrene-1's product; 0.915 kg per kg of pellets, solved by the flowsheet (POL BREF Table 13.7: 0.915 t/t)"
+    composition: "styrene 99.85 wt%, ethylbenzene 0.15 wt%; the TBC inhibitor is not in the balance"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
+  - name: Polybutadiene rubber (polybutadiene-1)
+    source_of_values: "ASSUMED (D-002): 7 wt% in the pellets, the POL BREF's 0.07 t/t (Table 13.7)"
+    composition: "counted as pure polybutadiene (D-003); 35 kg bales"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+  - name: White mineral oil
+    source_of_values: "ASSUMED (D-003): 2 wt% in the pellets, the POL BREF's 0.02 t/t (Table 13.7)"
+    composition: "lumped as C28H58"
+  - name: Phenolic antioxidant
+    source_of_values: "ASSUMED (D-003): 0.3 wt% in the pellets (US 4 451 612 A Example 1)"
+    composition: "BHT as the stand-in"
+  - name: Process water (pelletiser water loop make-up)
+    source_of_values: "ASSUMED (D-009): 0.519 kg per kg of pellets, the POL BREF's figure for HIPS (Table 13.7)"
+    composition: "water 100 %"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}}
+  - name: Nitrogen (blanketing and purges)
+    source_of_values: "ASSUMED (D-011): 0.010 kg per kg of pellets, the POL BREF's figure for HIPS (Table 13.7); a consumable of the LCI, not a flowsheet stream"
+products:
+  - name: High-impact polystyrene pellets
+    purity: "about 570 ppm styrene and ethylbenzene left (ASSUMED recoveries, D-007); no impact strength, gel content or particle size is claimed (L-1)"
+    delivery: {temperature: {value: 323.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: silos}
+  - name: Off-spec polymer and scrap
+    note: "0.3 % of the melt, the POL BREF's 3 kg of non-hazardous waste per t (Table 13.7), to material recovery (D-009, D-011)"
+  - name: Recycle purge
+    note: "1.25 % of the recovered monomer, 36 kg/h of styrene and ethylbenzene, to the site's thermal oxidiser or used as fuel (POL BREF section 13.3; D-004)"
+  - name: Vacuum vent
+    note: "about 76 g of volatiles per t with the leak air, to the thermal oxidiser (D-007)"
+  - name: Pelletiser water purge
+    note: "the make-up's water to wastewater treatment (D-009)"
+utilities:
+  - {name: Electric power, use: "rubber grinder, dissolver and reactor agitators, vacuum system, melt gear pump, pelletiser, dryer, conveying and packing (D-009)", note: ASSUMED}
+  - {name: Hot oil, supply_temperature: {value: 553.15, unit: K, provenance: assumed}, return_temperature: {value: 533.15, unit: K, provenance: assumed}, use: "E-101 and the devolatilisers' jackets, from a natural-gas-fired heater (D-008)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101's coils, R-102's oil loop, the vapour condenser E-103, the pelletiser's water loop (D-009)", note: ASSUMED}
+  - {name: Nitrogen, use: "blanketing of the dissolvers, tanks and silos, purges (lca/lca.yaml, D-011)", note: ASSUMED}
+site:
+  location: ASSUMED generic EU petrochemical site with a styrene supply, a thermal oxidiser and wastewater treatment, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: polybutadiene dissolved in styrene, polymerised by heat in a stirred prepolymeriser and three towers, two-stage vacuum devolatilisation, monomer recycle with a purge, underwater pelletising (POL BREF section 4.2.3; D-001)."
+  - "One lumped reaction, styrene -> polystyrene, with the BREF's 710 kJ/kg; conversions per pass 0.34 and 0.64 ASSUMED (D-005). Grafting, crosslinking, gel content, particle size and phase inversion are not modelled (L-1)."
+  - "The devolatilisers and the pelletiser are component separators with ASSUMED recoveries; rubber, oil and antioxidant are taken as non-volatile (D-007, L-3)."
+  - "Constant liquid heat capacities (D-006)."
+  - "The duties and powers are concept estimates; accuracy +/-30 % not demonstrated."
