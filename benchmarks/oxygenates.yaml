@@ -1485,6 +1485,14 @@ kpis:
           kind: manufacturer
           accessed: "2026-12-24"
 
+  pdo-acrolein:
+    title: Delivered aqueous acrolein per tonne of distilled PDO
+    unit: kg/t
+    no_open_reference: CA2056681C examples 11 and 12 give no integrated acrolein recycle balance.
+  pdo-hydrogen:
+    title: Fresh hydrogen per tonne of distilled PDO
+    unit: kg/t
+    no_open_reference: CA2056681C example 12 gives pressure but no net hydrogen consumption including purge.
   chdm-specific-pta:
     title: Fresh PTA per kg of molten CHDM
     unit: kg/kg
@@ -1586,6 +1594,12 @@ kpis:
     unit: kWh/kg
     no_open_reference: "No open source with steam per kg of acetylacetone found (searched 2026-12-27: the patents named above give temperatures, reflux and the reactor's electricity only). The dataset's value is scripts/balance.py's duties on ASSUMED refluxes without heat integration (acetylacetone-1 DESIGN.md D-005 to D-010)."
 datasets:
+  - process: propane-1-3-diol-1
+    dataset: 1-3-propanediol-from-acrolein
+    conditions: {technology: Acid resin hydration and nickel hydrogenation, basis: "DESIGN.md D-002, assumed recycle splits"}
+    kpis:
+      pdo-acrolein: {expression: feed:ACF / product:PROD, per: product:PROD}
+      pdo-hydrogen: {expression: feed:HYD / product:PROD, per: product:PROD}
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
     conditions: {technology: "air oxidation of p-xylene in acetic acid (Co/Mn/Br, 473 K, 2000 kPa(a)) with mother-liquor recycle, azeotropic dehydration, catalytic off-gas oxidation with an expander, and hydropurification over Pd/C at 558 K", basis: "concept balance after AP-42 6.11, US 5 723 656 A, US 5 961 942 A and US 3 584 039 A; conversions ASSUMED to reproduce CN105001073A's p-xylene and acetic acid; separator splits and efficiencies ASSUMED (terephthalic-acid-1 DESIGN.md D-004 to D-008)"}
