@@ -342,9 +342,11 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `2-ethylhexanoic-acid` | 2-Ethylhexanoic acid (oxidation of 2-ethylhexanal) | oxygenates | n/a, to be sourced | n/a | aldehyde-oxidation, alkali-fusion | - | 2 | - |
 | - | `2-naphthol` | 2-Naphthol (with BON acid as a later step) | oxygenates | <1 (oecd-sids-2-naphthol) | n/a; sulfite and sulfate liquor, wastewater | sulfonation-caustic-fusion, isopropylnaphthalene-hydroperoxide, bon-acid | - | 2 | - |
 | - | `2-phenylphenol` | 2-Phenylphenol (ortho-phenylphenol) | oxygenates | n/a, to be sourced | low | - | - | 2 | ortho-phenylphenol-1 (T2) |
+| - | `4-hydroxybenzoic-acid` | 4-Hydroxybenzoic acid and its esters (parabens) | oxygenates | <1 (oecd-sids-4-hydroxybenzoic-acid) | n/a; potassium chloride brine, phenolic wastewater | kolbe-schmitt-potassium, salicylate-isomerisation, cresol-oxidation, esterification | - | 2 | - |
 | - | `acetic-acid-recovery` | Dilute acetic acid recovery (reusable operation) | oxygenates | n/a, to be sourced | n/a | extraction-azeotropic, azeotropic-distillation | - | 2 | - |
 | - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
+| - | `aibn` | Azobisisobutyronitrile (AIBN) | nitrogen-organics | n/a, to be sourced | n/a | chlorine, peroxide | - | 2 | - |
 | - | `alkali-cyanates` | Sodium cyanate and potassium cyanate | inorganic-chemicals | n/a, to be sourced | n/a; ammonia off-gas, cyanide traces | sodium-solid, sodium-melt, potassium-melt | - | 2 | - |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
 | - | `azelaic-acid` | Azelaic acid (with pelargonic acid as co-product, from oleic acid) | bio-based-chemicals | n/a, to be sourced | n/a; ozone-generation electricity, extraction water | ozonolysis-oxygen-cleavage, hydrogen-peroxide-tungsten, nitric-acid-vanadium, permanganate, ruthenium-catalysed, fermentation | - | 2 | - |
