@@ -40,7 +40,16 @@ dose and limits on water, oxygen, acetylenes and peroxides remain open.
 ASSUMED imported refinery C4 cut, vaporized for reaction. Supplier and
 delivery state open. Match A's test gas by volume (ASSUMED ideal gas):
 69.4% n-butane, 9.0% cis-2-butene, 20.0% trans-2-butene and 1.6% 1-butene.
-The mixed stream and both 2-isomers are supply/registry gaps.
+
+The candidate library feed is `c4-raffinate-2`, produced by
+[mtbe-1](../mtbe-1/DESIGN.md) and used as the n-butene feed in
+[butanone-1](../butanone-1/process.yaml). The registry records no composition.
+Butanone-1 assumes 87 wt% n-butenes, much richer than A's 30.6 vol%
+(about 29.9 wt% using the molar masses below). The washed cut in mtbe-1
+retains 0.28 wt% isobutene, 400 ppm by mass of water and about 9 ppm by
+mass of methanol. A lists none of these in the C4 test gas. Verify the
+assay and conditioning needs before substituting raffinate-2.
+Only cis-2-butene and trans-2-butene are registry gaps in A's cut.
 [1-butene-1](../1-butene-1/) could supply only a constituent. Treat butane
 as a carrier pending reactivity data.
 
@@ -71,10 +80,19 @@ consumed / charged, S is diene formed / n-butenes consumed, Y = XS
 per mole charged, consistent within rounding. Isomerization alone does
 not count. Mass X is unchanged, mass S and Y multiply their molar values
 by 54.092 / 56.108, giving about 0.784 kg/kg consumed and 0.743 kg/kg
-charged before recovery. Neither is a yield on total C4. Pressure,
-residence time, catalyst life, loss distribution and overall fresh-feed
-yield remain open. No periodic regeneration assumed for ODH per A's
-discussion after Fig. 6. Verify fouling and any intermittent burn separately.
+charged before recovery. Neither is a yield on total C4.
+
+Use 1b to minimize unconverted n-butenes exported per mole charged on
+the once-through basis. Among A's controls without isomerization (1b–4b,
+360–390 °C), 1b has the highest conversion but the lowest selectivity and
+yield. Control 3b at 360 °C sets the opposite ends of all three ranges
+with 91.6% conversion, 86.8% selectivity and 79.5% yield.
+
+After Fig. 6, A states that the ODH catalyst lasts about three years and
+needs no periodic regeneration. Run 1b does not demonstrate that lifetime.
+Assume no scheduled regeneration and verify fouling and any intermittent
+burn separately. Pressure, residence time, heat of reaction for the selected
+ODH route, loss distribution and overall fresh-feed yield remain open.
 
 ## Proposed battery limits and review holds
 
@@ -120,7 +138,7 @@ offsite treatment and downstream use excluded. Unreviewed brief only.
 
 | Source and year | Locator and access | Reuse here |
 |---|---|---|
-| A [Preparation of butadiene by oxidative dehydrogenation of n-butene after preceding isomerization](https://patents.google.com/patent/US20160318829A1/en), 2016 | Open patent read in part, discussion following Fig. 6, Examples feed, comparative procedure and results 1a/1b | Experimental facts and own calculations only |
+| A [Preparation of butadiene by oxidative dehydrogenation of n-butene after preceding isomerization](https://patents.google.com/patent/US20160318829A1/en), 2016 | Open patent read in part, discussion following Fig. 6, Examples feed, comparative procedure and results 1a and 1b–4b | Experimental facts and own calculations only |
 | B [Process for the oxidative dehydrogenation of n-butenes to butadiene](https://patents.google.com/patent/US20140163291A1/en), 2014 | Open patent read in part, description of residual oxygen, quench, compression and desorption | Process principles only |
 | C [Dehydrogenation process and catalyst](https://patents.google.com/patent/US3835199A/en), 1974 | Open patent read in part, background and Examples 1–3 | Cycle principles only |
 | D [CSB Releases Final TPC Report](https://www.csb.gov/csb-releases-final-tpc-report-/?pg=13), 2022 | Open release, findings on temporary dead leg and isolation read, full report not reviewed | Incident lessons only |
