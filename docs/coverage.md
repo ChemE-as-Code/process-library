@@ -396,6 +396,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `vinylidene-chloride` | Vinylidene chloride (1,1-dichloroethylene) | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-chlorination-caustic, vcm-chlorination-caustic, gas-phase | - | 2 | - |
 | - | `viscose-staple` | Regenerated cellulose fibres (viscose staple reference) | polymers | n/a, to be sourced | n/a; sulfur emissions, zinc in wastewater | viscose, modal, lyocell, cupro | - | 2 | - |
 | - | `water-softening` | Softened make-up water | utilities | n/a, to be sourced | n/a | - | - | 2 | water-softening-1 (T2) |
+| - | `xylidines` | Xylidines (ring-dimethylated anilines) | nitrogen-organics | n/a, to be sourced | n/a | nitration-hydrogenation, xylenol-amination | - | 0 | - |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
