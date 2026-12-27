@@ -6,7 +6,14 @@
 
 Accept a spent catalyst lot for joint recovery of four metals. The competing destinations are regeneration for reuse (#960) and landfill where permitted. The coverage register shows catalyst users but no matching integrated reclamation route. Comparing the related scopes supplied in #1495, leave broader vanadium feed selection to #799, downstream compound manufacture to #1265 and #1095, primary nickel to #786 and cobalt refining to #776. Keep the shared roast and leach together so that separate metal inventories cannot each claim the same waste treatment.
 
-A future dataset could take change-out masses and assays from the CoMo beds of `hydrotreating-1` and the NiMo pretreatment section of `hydrocracking-1`. Exclude the cracking zeolite. Neither oil throughput establishes a discard rate. Report recovered Mo content for a possible supply chain to `ferromolybdenum-1`, which expects technical MoO3. Conversion from calcium molybdate, losses and impurity qualification would need a separate link before crediting substitution.
+Both processes record average **fresh catalyst replacement** from the 2015 REF BREF in DESIGN.md decision D-011 and `lca/lca.yaml`:
+
+- `hydrotreating-1` (Table 3.64) uses 46 t/Mt × 1.5 Mt/a = **69 t/a** of CoMo catalyst.
+- `hydrocracking-1` (§ 3.13.2) uses 57.4 t/Mt × 1.6 Mt/a = **91.84 t/a** across pretreatment and cracking. The NiMo pretreatment share is unknown. Exclude the cracking zeolite.
+
+A future dataset could fill the unmapped metal reclamation route under spent-catalyst disposal in both LCA files. To estimate tonnes sent for reclamation, obtain change-out weights including deposits, bed-specific assays and the fraction diverted to regeneration.
+
+Report recovered Mo content for a possible supply chain to `ferromolybdenum-1`, which expects technical MoO3. Conversion from calcium molybdate, losses and impurity qualification would need a separate link before crediting substitution.
 
 ## Proposed gate-to-gate route
 
@@ -21,11 +28,14 @@ Include water, acids, air, soda ash, ammonium salt, lime, kiln fuel, blower and 
 
 **Pressure alternative.** Wet-air oxidation of a finely divided aqueous soda-ash slurry combines oxidation and dissolution ahead of filtration. Sulfur reporting as sulfate shifts duty to alkali supply and liquor management. Compare compression, slurry pumping, heat removal and pressure-vessel corrosion against kiln and scrubber duties on the same assay.
 
-## Choosing the dissolved-metal split
+## Choosing the metal separations
 
-- **Sequential precipitation** gives two weighable solids using the proposed reagents. Test pH, temperature, ammonium excess, Mo entrainment in the V cake and calcium competition from sulfate. Ideal ionic steps are NH4+ + VO3− → NH4VO3(s) and Ca²⁺ + MoO4²⁻ → CaMoO4(s).
-- **Mo sulfide first** requires strong acid, sulfide addition, enclosed gas handling for H2S and a sulfide filter. Recover V subsequently as hydrated oxide or red cake after liquor conditioning. This changes both product specifications.
-- **Sequential solvent extraction** would need a quaternary ammonium salt and a secondary amine in separate circuits, with pH control, phase separation, stripping and solvent recovery. Require distribution and entrainment measurements before assigning stages or claiming better purity.
+[US 4,495,157 A](https://patents.google.com/patent/US4495157A/en) reports laboratory tests on wet-air oxidation liquor and solids. Verify each split on roast-leach material before transferring the results.
+
+- **Ammonium metavanadate then calcium molybdate** remains an unsourced proposal. It gives two weighable solids using the proposed reagents. Test pH, temperature, ammonium excess, Mo entrainment in the V cake and calcium competition from sulfate. Ideal ionic steps are NH4+ + VO3− → NH4VO3(s) and Ca²⁺ + MoO4²⁻ → CaMoO4(s).
+- **Mo sulfide first** (§§ II–III) needs sulfuric acid to lower pH below about 1, enclosed H2S handling and filtration of MoS3. The tests used H2S at 80 °C. Neutralising the filtrate to pH 6 gave a gelatinous hydrated V oxide, so check filterability. Red cake requires oxidation followed by adjustment to about pH 1.5–3.0. The test used sodium chlorate, adjustment to pH 2.5 and boiling.
+- **Solvent extraction** (§ IV) needs two organic circuits, phase separation, stripping and solvent recycle. Extract V with a quaternary amine at about pH 8.5–9.5, then acidify the raffinate to about pH 2–4 for Mo extraction with a secondary amine. Three simulated counter-current V stages at pH 9.2 left about 0.1 g/L V and 7.0 g/L Mo in the raffinate. The Mo test used pH 3.5. Check entrainment and stage requirements on the proposed liquor.
+- **Caustic digestion of the cake** (§ V) needs hot NaOH and an outlet for dissolved aluminate. At 250 °C, 10% NaOH dissolved 95% of the alumina and left Ni and Co oxides in the solids. Producing the proposed sulfate liquor would still require a metal leach.
 
 ## Screening balance per tonne
 
@@ -65,9 +75,9 @@ These contributions close at 200 + 400 = 600 kg. Add metal oxidation, residual o
 ## Open evidence and next decision
 
 - [US 2026/0337050 A1](https://patents.google.com/patent/US20260337050A1/en), description, worked residue-catalyst run with primary oxidation at 550 °C for five hours through water leaching. Read the indexed passage only. It supports the two-roast sequence through mixed liquor. Its electrolyte endpoint differs from this proposal.
-- [US 4,495,157 A](https://patents.google.com/patent/US4495157A/en), description § I, Wet-Air-Oxidation and Experimental Procedure, read selectively. The reported 300–320 °C and 2,500 psi provide a pressure-route comparison point from batch apparatus. Scale-up remains open.
+- [US 4,495,157 A](https://patents.google.com/patent/US4495157A/en), read selected procedures and results in §§ I–V and the summary ranges for precipitation and extraction. Sections II–V provide the laboratory comparisons above. The reported 300–320 °C and 2,500 psi provide a pressure-route comparison point from batch apparatus. Scale-up remains open.
 - [Journal of MMIJ 128 (2012), DOI 10.2473/journalofmmij.128.633](https://www.jstage.jst.go.jp/article/journalofmmij/128/12/128_633/_article), abstract read only. The synthetic-liquor tertiary-amine study illustrates extraction testing. It does not validate the proposed two-extractant option.
 
-Only factual pointers and original calculations are used. No licence to reproduce source material or determination of patent clearance is implied. Separation alternatives are hypotheses from the issue scope. No integrated plant benchmark or licensed design inputs were used.
+Only factual pointers and original calculations are used. No licence to reproduce source material or determination of patent clearance is implied. No integrated plant benchmark or licensed design inputs were used.
 
-**Next deliverable after review** is a block flow diagram with a sampling plan. Obtain paired feed, gas, cake and liquor assays, including moisture, oil and arsenic. Review self-heating, sulfides, potential arsine formation, nickel dust, waste classification and materials compatibility for the selected jurisdiction. Require measured per-pass conversions, residence times, wash splits, purge rates and energy per tonne before a balanced flowsheet. Test an aqueous electrolyte model against solubility and speciation data and obtain separate roast kinetics. No fresh reaction catalyst is proposed. Service life upstream remains a feed-rate gap. Project acceptance and field updates remain with maintainers. No 3D work is proposed.
+**Next deliverable after review** is a block flow diagram with a sampling plan. Obtain paired feed, gas, cake and liquor assays, including moisture, oil and arsenic. Review self-heating, sulfides, potential arsine formation, nickel dust, waste classification and materials compatibility for the selected jurisdiction. Require measured per-pass conversions, residence times, wash splits, purge rates and energy per tonne before a balanced flowsheet. Test an aqueous electrolyte model against solubility and speciation data and obtain separate roast kinetics. No fresh reaction catalyst is proposed. Project acceptance and field updates remain with maintainers. No 3D work is proposed.
