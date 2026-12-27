@@ -1,0 +1,34 @@
+schema: cheme-as-code/process/v1
+id: ethylene-glycol-syngas-1
+title: Ethylene glycol from synthesis gas by the dimethyl oxalate route
+summary: >-
+  Design brief for coupling carbon monoxide with methyl nitrite to dimethyl oxalate, regenerating
+  the nitrite with oxygen and methanol, and hydrogenating the oxalate to ethylene glycol.
+families: [oxygenates]
+keywords: [ethylene glycol, MEG, synthesis gas, dimethyl oxalate, methyl nitrite, carbonylation, hydrogenation]
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Design brief only. No flowsheet, balance, inventory or engineering approval.
+chemistry:
+  inputs:
+    - {chemical: carbon-monoxide, role: feedstock, note: "Purified gas. No suitable library supply yet (gap, #893)."}
+    - {chemical: hydrogen, role: feedstock, note: "Candidate supply hydrogen-1; poison limits open."}
+    - {chemical: oxygen, role: feedstock, note: "Regenerates methyl nitrite. Candidate supply asu-1."}
+    - {chemical: methanol, role: feedstock, note: "Make-up for losses only; cancels in the net reaction. Candidate supply methanol-1."}
+    - {chemical: nitric-oxide, role: feedstock, note: "Make-up for losses only; cancels in the net reaction. Its form is open, nitric acid is an alternative."}
+  outputs:
+    - {chemical: ethylene-glycol, role: main-product, note: "product:ethylene-glycol-syngas-1 — prospective fiber-grade liquid. No inventory_key: there is no inventory, and ethylene-glycol-1 stays the supplier."}
+    - {chemical: wastewater, role: waste, note: "Reaction water with nitric acid and methanol traces"}
+    - {chemical: nitric-oxide, role: emission, note: "Residual nitrogen oxides of the loop purge after abatement"}
+basis:
+  capacity: "Open. ASSUMED basis per tonne of contained ethylene glycol."
+  location: generic
+references:
+  - {title: "US 4 467 109 A, dimethyl oxalate and methyl nitrite loop", url: "https://patents.google.com/patent/US4467109A/en"}
+  - {title: "US 5 649 322 A, methyl nitrite regeneration", url: "https://patents.google.com/patent/US5649322A/en"}
+  - {title: "US 4 614 728 A, oxalate hydrogenation over copper on silica", url: "https://patents.google.com/patent/US4614728A/en"}
+  - {title: "Li, L., Wu, L., Liu, G. (2024) Aspen Simulation of a Coal-to-Ethylene Glycol Production Process", doi: 10.3303/CET24114030}
+  - {title: "Ma, Y. et al. (2021) Comparative Investigation of Different CO2 Capture Technologies for Coal to Ethylene Glycol Process", doi: 10.3390/pr9020207}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/ethylene-glycol-syngas-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

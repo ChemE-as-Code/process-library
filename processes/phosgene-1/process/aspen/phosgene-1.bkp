@@ -1,0 +1,66 @@
+ ASPEN "40.0" DATETIME "12/27/2026  16:12:06:99" MACHINE "WIN-X64" SITEID ""    
+ USER "              "                                                          
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; phosgene-1, case design: Aspen Plus V14 model written by hand (DESIGN.md D" 
+ "; Reactor, condensation and thermal oxidiser: PENG-ROB. The caustic mixer M2" 
+ "; T201 (an electrolyte part) are not in this flowsheet: the scrubbed vent S2" 
+ "; (aspen: exclude in simulation.yaml). The scrubber is studied in the ELECNR" 
+ "; phosgene-1-scrubber-study.inp (D-014)."                                     
+ "; The four sodium salts are in the component list only because aspen.compone" 
+ "; component of process/materials.yaml; no stream of this model carries them." 
+ ) \ \ TITLE TITLE = "PHOSGENE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ; SI ;  
+ \ BLOCK BLKID = M101 IN = (S1 X S2 X) OUT = (S3 X) \ \ BLOCK BLKID = R101 IN = 
+ (S3 X) OUT = (S4 X) \ \ BLOCK BLKID = E102 IN = (S4 X) OUT = (S5 X) \ \ BLOCK  
+ BLKID = E103 IN = (S5 X) OUT = (S6 X) \ \ BLOCK BLKID = V101 IN = (S6 X) OUT = 
+ (S8 X S7 X) \ \ BLOCK BLKID = K301 IN = (S30 X) OUT = (S31 X) \ \ BLOCK BLKID  
+ = X301 IN = (S23 X S31 X) OUT = (S32 X) \ ? COMPONENTS MAIN ? ; SI ; \         
+ COMPONENTS CID = CO ANAME = "CO" / CID = CL2 ANAME = "CL2" / CID = COCL2 ANAME 
+ = "CCL2O" / CID = N2 ANAME = "N2" / CID = O2 ANAME = "O2" / CID = AR ANAME =   
+ "AR" / CID = H2O ANAME = "H2O" / CID = CO2 ANAME = "CO2" / CID = HCL ANAME =   
+ "HCL" / CID = NAOH ANAME = "NAOH" / CID = NACL ANAME = "NACL" / CID = NA2CO3   
+ ANAME = "NA2CO3" / CID = NAOCL ANAME = "NACLO" \ ? %M PROPERTIES MAIN ? \      
+ GPROPERTIES GOPSETNAME = PENG-ROB \ ? %M DATABANKS ? \ DATABANKS FILE-SYM-NAM  
+ = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC"        
+ NOASPENP ) \ ? REPORT PROPERTY-REP ? ; SI ; \ OPTIONS PARAMS = PARAMS \ ?      
+ SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S1 ? ; SI ;  
+ \ SUBSTREAM SSID = MIXED TEMP = 303.150 <22> <1> PRES = 400000.0 <20> <1>      
+ FLOWBASE = MASS TOTFLOW = 1.4431002780 <-80> <1> BASIS = MOLE-FRAC \ \         
+ MOLE-FLOW SSID1 = MIXED CID = CO FLOW = .9980 <-4> <0> / SSID1 = MIXED CID =   
+ N2 FLOW = .0020 <-4> <0> \ ? STREAM MATERIAL S2 ? ; SI ; \ SUBSTREAM SSID =    
+ MIXED TEMP = 313.150 <22> <1> PRES = 400000.0 <20> <1> FLOWBASE = MASS TOTFLOW 
+ = 3.4737908330 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =   
+ CL2 FLOW = .9990 <-4> <0> / SSID1 = MIXED CID = O2 FLOW = .0010 <-4> <0> \ ?   
+ STREAM MATERIAL S23 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 303.150 <22> <1>  
+ PRES = 120000.0 <20> <1> FLOWBASE = MASS TOTFLOW = .07482833333 <-80> <1>      
+ BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = CO FLOW = .90824908060     
+ <-4> <0> / SSID1 = MIXED CID = CL2 FLOW = 2.700000E-09 <-4> <0> / SSID1 =      
+ MIXED CID = COCL2 FLOW = 9.527800E-06 <-4> <0> / SSID1 = MIXED CID = N2 FLOW = 
+ .03818472250 <-4> <0> / SSID1 = MIXED CID = O2 FLOW = .01816499980 <-4> <0> /  
+ SSID1 = MIXED CID = H2O FLOW = .03539166670 <-4> <0> \ ? STREAM MATERIAL S30 ? 
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 298.150 <22> <1> PRES = 101325.0 <20>   
+ <1> FLOWBASE = MASS TOTFLOW = .70174944440 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = N2 FLOW = .78120 <-4> <0> / SSID1 = MIXED CID =  
+ O2 FLOW = .20950 <-4> <0> / SSID1 = MIXED CID = AR FLOW = .00930 <-4> <0> \ ?  
+ BLOCK MIXER M101 ? ; SI ; \ PARAM PRES = 390000.0 <20> <1> \ ? BLOCK RSTOIC    
+ R101 ? ; SI ; \ PARAM TEMP = 353.150 <22> <1> PRES = 350000.0 <20> <1> \ \     
+ STOIC REACNO = 1 STOIC-CID = CO STOIC-SSID = MIXED COEF = -1.0 <0> <0> \ \     
+ STOIC REACNO = 1 STOIC-CID = CL2 STOIC-SSID = MIXED COEF = -1.0 <0> <0> \ \    
+ STOIC1 REACNO1 = 1 STOIC-CID1 = COCL2 STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0>  
+ \ \ CONVEX EXT-REACNO = 1 KEY-SSID = MIXED KEY-CID = CL2 CONV = .999950 <0>    
+ <0> \ ? BLOCK HEATER E102 ? ; SI ; \ PARAM TEMP = 308.150 <22> <1> PRES =      
+ 345000.0 <20> <1> \ ? BLOCK HEATER E103 ? ; SI ; \ PARAM TEMP = 253.150 <22>   
+ <1> PRES = 340000.0 <20> <1> \ ? BLOCK FLASH2 V101 ? ; SI ; \ PARAM PRES = 0.0 
+ <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK COMPR K301 ? ; SI ; \ PARAM TYPE =      
+ ISENTROPIC PRES = 106300.0 <20> <1> SEFF = .650 <0> <0> MEFF = .950 <0> <0> \  
+ ? BLOCK RSTOIC X301 ? ; SI ; \ PARAM PRES = 101325.0 <20> <1> DUTY = 0.0 <13>  
+ <1> \ \ STOIC REACNO = 1 STOIC-CID = CO STOIC-SSID = MIXED COEF = -1.0 <0> <0> 
+ \ \ STOIC REACNO = 1 STOIC-CID = O2 STOIC-SSID = MIXED COEF = -.50 <0> <0> \ \ 
+ STOIC REACNO = 2 STOIC-CID = COCL2 STOIC-SSID = MIXED COEF = -1.0 <0> <0> \ \  
+ STOIC REACNO = 2 STOIC-CID = H2O STOIC-SSID = MIXED COEF = -1.0 <0> <0> \ \    
+ STOIC1 REACNO1 = 1 STOIC-CID1 = CO2 STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \  
+ \ STOIC1 REACNO1 = 2 STOIC-CID1 = CO2 STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0>  
+ \ \ STOIC1 REACNO1 = 2 STOIC-CID1 = HCL STOIC-SSID1 = MIXED COEF1 =            
+ 2.0 <0> <0> \ \ CONVEX EXT-REACNO = 1 KEY-SSID = MIXED KEY-CID = CO CONV =     
+ .9990 <0> <0> / EXT-REACNO = 2 KEY-SSID = MIXED KEY-CID = COCL2 CONV =         
+ .990 <0> <0> \ "\@"                                                            

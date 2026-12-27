@@ -5516,6 +5516,17 @@ allocation:
       defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
       given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
       gasoline and 1.6 % to the steam.
+  delayed-coking-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Green petroleum coke, coker gas, naphtha, light and heavy gas oil are co-produced fuels and
+      refinery feedstocks, and the steam the gas oil pumparounds raise is an exported utility,
+      allocated by energy or exergy and never credited (docs/system-model.md section 2, ADR 0042),
+      so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006
+      defaults of the matching fuel categories (ASSUMED match for the gas oils), the steam by the
+      heat it carries; given in the study (processes/delayed-coking-1/lca/lca.yaml, DESIGN.md D-009).
+      About 20 % to the coke and 0.5 % to the steam.
   lube-base-oils-1:
     method: energy
     rule: physical-energy
@@ -5726,6 +5737,17 @@ allocation:
       step 2): the ethanol's LHV from formation enthalpies, the electricity at 3.6 MJ/kWh, as the
       study gives them (processes/bioethanol-sugarcane-1/lca/lca.yaml, DESIGN.md D-013). About
       87.6 % to the ethanol and 12.4 % to the electricity.
+  ortho-phenylphenol-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The dehydrogenation of the cyclohexanone dimer co-produces a hydrogen-rich gas (99.9 mol% H2,
+      the registry grade hydrogen/phenylphenol-dehydrogenation-gas) with the 2-phenylphenol. The
+      hierarchy names energy content (LHV) for co-produced hydrogen (step 2, docs/system-model.md
+      section 2). LHVs from the formation enthalpies of the flowsheet's materials, the product as a
+      solid; given in the study (processes/ortho-phenylphenol-1/lca/lca.yaml, DESIGN.md D-011).
+      About 90.9 % to the product and 9.1 % to the hydrogen-rich gas (by mass the gas would carry
+      2.8 %).
   butanone-1:
     method: energy
     rule: physical-energy
@@ -7117,6 +7139,23 @@ pass_through:
     decision: "Declared zero (carbon-black-1: the potassium acetate additive stays in the black; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
   OIL:
     decision: "Declared zero (carbon-black-1: the feedstock oil pseudo-component is fully converted in the reactor; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
+  # ortho-phenylphenol-1: the organics of its one process template, at 0 kg in the flue gas S25 of
+  # the hydrogen-fired heater H-301 (complete combustion, D-008 there; NOx and CO are a declared
+  # exclusion). Its zero H2 shares the H2 entry above.
+  CHN:
+    decision: "Declared zero (ortho-phenylphenol-1: cyclohexanone carried by the fuel gas, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
+  DIM:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-(1-cyclohexenyl)cyclohexanone, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  TRI:
+    decision: "Declared zero (ortho-phenylphenol-1: its lumped condensation heavy C18H26O, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  OPP:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-phenylphenol carried by the fuel gas, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
+  DBF:
+    decision: "Declared zero (ortho-phenylphenol-1: dibenzofuran, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  CHP:
+    decision: "Declared zero (ortho-phenylphenol-1: 2-cyclohexylphenol, a component of the flue-gas template at 0 kg in S25); not exported. A release is an emission with its flow, not free."
+  BIP:
+    decision: "Declared zero (ortho-phenylphenol-1: its biphenyl-lumped light cut, burnt completely in H-301, at 0 kg in the flue gas S25); not exported. A release is an emission with its flow, not free."
   # cellulosic-ethanol-1: its gas, vent and water templates list every component of the plant, so
   # the fermentation vent, the scrubber vent, the enzyme and digester vents, the combustor stack
   # and the surplus treated water carry the non-volatile and solid components at 0 kg (D-004,
