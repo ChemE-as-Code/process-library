@@ -178,8 +178,8 @@ chromite. Materials of construction are unknown.
 
 | Variant | Evidence | Boundary consequence |
 |---|---|---|
-| THFA from FA, nickel | Vapour phase, slightly above atmospheric: about 99 % THFA in the condensate at 81-84 °C and about 95 % at 90-101 °C; more cleavage products above 105 °C (S13, Example 1) | Second reactor, nickel catalyst and hydrogen loop. Feed is purified FA. Own functional unit: 1 t THFA |
-| THFA from furfural in one step | 95 % THFA in the vapour phase (S13, Example 3); 69.5 % yield in the liquid phase (S14) | S15 calls direct use of nickel poor, because furfural poisons it, and reports two steps as commercial practice in 1946 |
+| THFA from FA, nickel | Vapour phase, slightly above atmospheric: condensate purity about 99 % THFA at 81-84 °C; THFA yield about 95 % at 90-101 °C and a higher hydrogen flow. No FA left in either product; more cleavage products above 105 °C (S13, Example 1) | Second reactor, nickel catalyst and hydrogen loop. Feed is purified FA. Own functional unit: 1 t THFA |
+| THFA from furfural in one step | Vapour phase: about 95 % THFA content in the liquid product, yield not stated (S13, Example 3); 69.5 % yield in the liquid phase (S14) | S15 calls direct use of nickel poor, because furfural poisons it, and reports two steps as commercial practice in 1946 |
 | DHP from THFA, alumina | C5H10O2 → C5H8O + H2O. About 90 % at 315 °C (S16); 77 % at 250 °C in a fluidised bed (S17); 82 % crude and 74 % after distillation at about 330 °C with steam as carrier (S18) | Consumes no hydrogen; own reactor, decanter and column. At least 1.21 t THFA per t DHP, and 0.21 t water formed |
 
 The S13 flows mean roughly 100 mol H2 per mol FA in circulation, against 2 mol consumed (own calculation, gas
