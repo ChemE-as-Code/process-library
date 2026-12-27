@@ -1,0 +1,62 @@
+schema: cheme-as-code/process/v1
+id: acid-gas-removal-1
+title: Acid gas removal from synthesis gas by a cold methanol wash (design brief)
+summary: >-
+  Design brief without a flowsheet: a selective cold methanol wash takes hydrogen sulfide,
+  carbonyl sulfide and carbon dioxide out of the raw synthesis gas of syngas-residue-pox-1 and
+  gives an oxo-type clean gas, a Claus feed and a separate carbon dioxide stream.
+families: [syngas]
+keywords: [acid gas removal, AGR, cold methanol wash, Rectisol, physical solvent, synthesis gas, syngas, hydrogen sulfide, carbonyl sulfide, carbon dioxide, Claus feed, solvent selection]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [absorption]
+  region: generic
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/acid-gas-removal-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only, without a flowsheet, simulation or dataset. The feed is a committed stream of
+    syngas-residue-pox-1; the overall split is a hand balance on ASSUMED product targets. Solvent
+    circulation, refrigeration, steam and power are not known. Awaits review by a person.
+chemistry:
+  inputs:
+    - {chemical: synthesis-gas, role: feedstock, note: "Raw gas ahead of the acid gas removal of syngas-residue-pox-1 (its stream S17, not its product): 3.39 mol% CO2, 0.42 mol% H2S, 60 bar(a), 313 K (D-003)"}
+    - {chemical: methanol, role: feedstock, note: "Solvent make-up for losses with the product streams and the effluent; rate open (D-006)"}
+  outputs:
+    # The operation has no product of its own to sell: it cleans a gas that stays inside a site.
+    # The treated gas is therefore the reference flow. It has no inventory_key and no grade, so it
+    # does not become an Atlas supply of synthesis gas while there is no dataset.
+    - chemical: synthesis-gas
+      role: main-product
+      note: "product:acid-gas-removal-1: treated clean gas, the reference flow of an operation without a saleable main product; H2/CO 0.93, total sulfur at most 0.1 ppmv and CO2 at most 0.1 mol% (both ASSUMED targets, D-004). No dataset exists yet."
+    - {chemical: hydrogen-sulfide, role: waste, note: "H2S-rich fraction, 40 mol% H2S with the rest CO2 (ASSUMED, D-005), intended for a Claus unit such as sulfur-recovery-1"}
+    - {chemical: carbon-dioxide, role: emission, note: "Separate low-pressure CO2 stream, at least 98.5 mol% (ASSUMED target, D-005), vented to air: no consumer is chosen (D-005, D-006)"}
+    - {chemical: wastewater, role: waste, note: "Water of the feed gas from the methanol/water column, with residual methanol; rate and content open (D-006)"}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Refrigeration, solvent pumps and flash gas recompression; demand open (D-008)"}
+    - {chemical: steam, role: utility, note: "Hot regeneration and methanol/water column; demand open (D-008)"}
+    - {chemical: cooling-water, role: utility, note: "Regenerator condenser and refrigeration condenser; demand open (D-008)"}
+basis:
+  capacity: "56.1 t/h raw gas (3381 kmol/h), the committed stream S17 of syngas-residue-pox-1"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, as syngas-residue-pox-1 (not chosen)
+references:
+  - {title: "Issue ChemE-as-Code/process-library#1482 (synthesis gas acid-gas removal by solvent washes)", url: "https://github.com/ChemE-as-Code/process-library/issues/1482"}
+  - {title: "Korens, N., Simbeck, D. R., Wilhelm, D. J. (2002) Process Screening Analysis of Alternative Gas Treating and Sulfur Removal for Gasification, revised final report, SFA Pacific for US DOE/NETL, chapters 4, 6 and 7", url: "https://netl.doe.gov/File%20Library/Research/Coal/energy%20systems/gasification/pubs/SFA-Pacific_Process-Screening-Analysis_Dec-2002.pdf"}
+  - {title: "US 4,050,909 A (1977, Linde) Process and apparatus for the production of hydrogen and carbon dioxide (worked example)", url: "https://patents.google.com/patent/US4050909A/en"}
+  - {title: "US 4,324,567 A (1982, Linde) Separation of gaseous components from a gaseous mixture by physical scrubbing (worked example)", url: "https://patents.google.com/patent/US4324567A/en"}
+  - {title: "US 4,430,316 A (1984, Linde) Scrubbing system yielding high concentration of hydrogen sulfide (background, inlet methanol injection, example)", url: "https://patents.google.com/patent/US4430316A/en"}
+  - {title: "US 7,967,895 B2 (2011) Process and device for regenerating the loaded scrubbing agent in a physical gas wash (hydrogen cyanide prewash)", url: "https://patents.google.com/patent/US7967895B2/en"}
+  - {title: "Gatti, M., Marechal, F., Martelli, E., Consonni, S. (2013) Thermodynamic analysis, energy integration and flowsheet improvement of a methanol absorption acid gas removal process. Chemical Engineering Transactions 35, 211-216", doi: 10.3303/CET1335035}
+  - {title: "US 7,935,850 B2 (ExxonMobil Chemical) Process for hydroformylation of propylene (sulfur limits of the propylene feed)", url: "https://patents.google.com/patent/US7935850B2/en"}
+  - {title: "Bell, C. et al. thermo 0.6.1 and chemicals 1.5.2 (Python packages, MIT licence): methanol vapour pressure", url: "https://github.com/CalebBell/thermo"}
+  - {title: "Gas Production, Ullmann's Encyclopedia of Industrial Chemistry, sections 5.4.1, 5.4.2 and 5.4.4 (pointer from the issue, not read here)", doi: 10.1002/14356007.a12_169.pub2}
+  - {title: "Absorption, 1. Fundamentals, Ullmann's Encyclopedia of Industrial Chemistry (pointer from the issue, not read here)", doi: 10.1002/14356007.b03_08.pub3}
+lca:
+  source: none
