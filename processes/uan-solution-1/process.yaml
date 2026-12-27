@@ -1,0 +1,55 @@
+# Process Atlas manifest of uan-solution-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# Manifest-only design brief (issue #1538): no flowsheet, balance, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: uan-solution-1
+title: Urea-ammonium nitrate (UAN) solution, 30 wt% N, from a partial-recycle urea unit and nitric acid (design brief)
+summary: >-
+  Design brief for 1000 t/d of UAN-30 liquid fertiliser from ammonia, carbon dioxide and nitric
+  acid: the ammonia a partial-recycle urea unit leaves unconverted is neutralised to ammonium
+  nitrate and mixed with the urea solution. No flowsheet or inventory exists yet.
+families: [fertilizers]
+keywords: [UAN, urea ammonium nitrate, liquid fertiliser, nitrogen solution, partial recycle, CO2 stripping, neutralisation, design brief]
+facets:
+  product_classes: [fertilizers]
+  region: generic
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only: no balance, simulation or inventory, and no dataset. DESIGN.md holds the
+    source review, the route comparison, the selected boundary and a hand check of the grade.
+    Capacity, hours and feed states are ASSUMED; the open items are listed there. The brief
+    awaits review by a person.
+chemistry:
+  inputs:
+    - {chemical: ammonia, role: feedstock, note: "Liquid ammonia (candidate supplier ammonia-1)"}
+    - {chemical: carbon-dioxide, role: feedstock, note: "CO2 of an ammonia plant's CO2 removal"}
+    - {chemical: nitric-acid, role: feedstock, note: "Weak acid, 60 wt% ASSUMED (candidate supplier nitric-acid-1)"}
+  outputs:
+    - chemical: urea-ammonium-nitrate-solution
+      role: main-product
+      note: "product:uan-solution-1: UAN solution, 30 wt% N. No inventory_key, because no dataset exists yet."
+  utilities:
+    - {chemical: steam, role: utility, note: "Amount unknown (DESIGN.md, open items)"}
+    - {chemical: electricity, role: utility, note: "Amount unknown (DESIGN.md, open items)"}
+    - {chemical: cooling-water, role: utility, note: "Amount unknown (DESIGN.md, open items)"}
+basis:
+  capacity: "1000 t/d of UAN solution, 30 wt% N (ASSUMED, inside the 200 to 2000 t/d of the LVIC-AAF BREF, section 8.1)"
+  operating_hours_per_year: 8000
+  location: generic site beside an ammonia plant and a nitric acid plant, not chosen
+lca: {source: none}
+references:
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007, chapter 8 Urea and UAN: sections 8.1, 8.2.1, 8.2.2, 8.4.14 and 8.5, Tables 8.2 and 8.12", url: "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf"}
+  - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 5 of 8: Production of Urea and Urea Ammonium Nitrate, chapters 6 and 9", url: "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_5_final.pdf"}
+  - {title: "US 10,315,925 B2 Method and plant for producing urea-ammonium nitrate (UAN): description of the known integrated process (figure 1) and of the partial condensation of its off-gas", url: "https://patents.google.com/patent/US10315925B2/en"}
+  - {title: "US 10,550,075 B2 Process for integrated production of urea and urea-ammonium nitrate (Casale SA): partial-recycle and once-through off-gas as ammonia source, pressure pipe reactor", url: "https://patents.google.com/patent/US10550075B2/en"}
+  - {title: "CF Industries (May 2022) Product specification, Urea Ammonium Nitrate Solution (UAN) 28, 30 and 32 %", url: "https://www.cfindustries.com/globalassets/cf-industries/media/documents/product-specification-sheets---may-2022/urea-ammonium-nitrate-solution.pdf"}
+  - {title: "NOAA CAMEO Chemicals, Ammonium nitrate-urea solution (datasheet 8255)", url: "https://cameochemicals.noaa.gov/chemical/8255"}
+  - {title: "Meessen, J.H. Urea. Ullmann's Encyclopedia of Industrial Chemistry, section 4.3.3 (pointer of issue #1538; not read for this brief, no number used)", doi: 10.1002/14356007.a27_333.pub2}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/uan-solution-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
