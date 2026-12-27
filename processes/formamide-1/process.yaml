@@ -1,0 +1,40 @@
+# Manifest-only design brief (issue #1593): no flowsheet, balance, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: formamide-1
+title: Formamide from methyl formate and ammonia, with methanol returned to methyl formate synthesis (design brief)
+summary: >-
+  Design brief for formamide of at least 99.5 wt%: carbon monoxide and recycled methanol form methyl
+  formate, which reacts with ammonia without a catalyst in a cooled loop reactor; methanol is distilled
+  off and returned, formamide is finished under vacuum. No flowsheet and no inventory.
+families: [nitrogen-organics]
+keywords: [formamide, methyl formate, ammonia, aminolysis, ammonolysis, carbon monoxide, methanol recycle, loop reactor, vacuum distillation, solvent, diformamide, design brief]
+references:
+  - {title: "US 4 134 915 (Hohenschutz et al., BASF, 1979) Continuous manufacture of formamide", url: "https://patents.google.com/patent/US4134915A/en", note: "description, example and claims read"}
+  - {title: "US 4 659 866 (Bott et al., BASF, 1987) Continuous preparation of formamide", url: "https://patents.google.com/patent/US4659866A/en", note: "description, example and claims read; reaction column variant"}
+  - {title: "JP H11-124359 A (Mitsubishi Rayon, 1999) Method for producing formamide", url: "https://patents.google.com/patent/JPH11124359A/en", note: "machine translation, paragraphs 0001-0023 read"}
+  - {title: "JP 2002-003458 A (Mitsubishi Gas Chemical, 2002) Method for producing formamide", url: "https://patents.google.com/patent/JP2002003458A/en", note: "machine translation, paragraphs 0001-0016 read"}
+  - {title: "US 2 106 579 (Tanner, Du Pont, 1938) Manufacture of formamide", url: "https://patents.google.com/patent/US2106579A/en", note: "description read; rate and equilibrium statements"}
+  - {title: "DE 199 01 744 A1 (Dahlhaus et al., BASF, 2000) Process for the production of formamide", url: "https://patents.google.com/patent/DE19901744A1/en", note: "description and examples 1-3 read; direct route"}
+  - {title: "NIST Chemistry WebBook, SRD 69, formamide", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75127&Units=SI&Mask=7", note: "single thermochemical and vapour pressure values"}
+  - {title: "ILO/WHO International Chemical Safety Card 0891, Formamide (2013)", url: "https://inchem.org/documents/icsc/icsc/eics0891.htm", note: "read in full"}
+  - {title: "Executive summary of data, formamide, draft report for the US National Toxicology Program (1988)", url: "https://ntp.niehs.nih.gov/ntp/htdocs/chem_background/exsumpdf/formamide_508.pdf", note: "pp. 1-10 read"}
+  - {title: "Eastman Chemical, sales specification T51385-2, Formamide 99,7% (2018)", url: "https://www.eastman.com/supplemental/salespecs/71104437.pdf", note: "read in full"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/formamide-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: carbon-monoxide, role: feedstock, note: "Dry, 99 mol% (ASSUMED, as formic-acid-1); no library process makes merchant CO"}
+    - {chemical: ammonia, role: feedstock, note: "Refrigerated liquid from ammonia-1, vaporised on site"}
+    - {chemical: methanol, role: feedstock, note: "Make-up only, from methanol-1; amount open"}
+    - {chemical: sodium-methoxide, role: reactant, note: "Catalyst of the methyl formate section, 30 wt% in methanol, from sodium-methoxide-1; amount open"}
+  outputs:
+    - {chemical: formamide, role: main-product, note: "product:FAM: liquid, at least 99.5 wt%. No dataset exists yet."}
