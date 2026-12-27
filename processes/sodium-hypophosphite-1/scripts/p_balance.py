@@ -10,16 +10,18 @@ US 4,552,737 A, Example 1 (P4/NaOH/Ca(OH)2/H2O = 1/2.43/1.43/40 by mole, 95-100 
 split of the charged phosphorus is 61.9 % sodium hypophosphite, 18.79 % calcium phosphite and
 19.25 % phosphine, at a reported mass balance of 99.95 %.
 
-The stated reactions make one mole of phosphite per mole of phosphine, so the measured split (0.46
-points more phosphine than phosphite) cannot be reproduced exactly. The three numbers are
-therefore reconciled to a closing split before the balance is run (ASSUMED reconciliation,
-DESIGN.md D-005); both are printed.
+R3, the only reaction of the balance that makes phosphite or phosphine, makes one of each, so the
+balance cannot carry the measured 0.46 points more phosphine than phosphite. The three numbers are
+therefore reconciled to a closing split before the balance is run (ASSUMED simplification, not
+covered by any error the patent states, DESIGN.md D-005); both are printed. R8 below would
+reproduce the measured split; the script prints what leaving it out changes.
 
 Reactions (own numbering, each checked elementwise below):
   R1  P4 + 4 NaOH + 4 H2O  -> 4 NaH2PO2 + 2 H2
   R2  P4 + 2 Ca(OH)2 + 4 H2O -> 2 Ca(H2PO2)2 + 2 H2
   R3  P4 + 2 Ca(OH)2 + 5 H2O -> 2 CaHPO3.1.5H2O + 2 PH3
   R7  Ca(H2PO2)2 + Na2CO3 -> CaCO3 + 2 NaH2PO2            (workup, US 4,552,737 A description)
+  R8  P4 + 3 NaOH + 3 H2O -> 3 NaH2PO2 + PH3              (US 4,379,132 A; comparison only)
 
 R3 lumps the phosphite path: the patent also writes a sodium route (P4 + 4 NaOH + 2 H2O ->
 2 Na2HPO3 + 2 PH3) whose phosphite the excess lime precipitates as calcium phosphite while
@@ -58,6 +60,7 @@ REACTIONS = {
     "R2": {"P4": -1, "Ca(OH)2": -2, "H2O": -4, "Ca(H2PO2)2": 2, "H2": 2},
     "R3": {"P4": -1, "Ca(OH)2": -2, "H2O": -5, "CaHPO3.1.5H2O": 2, "PH3": 2},
     "R7": {"Ca(H2PO2)2": -1, "Na2CO3": -1, "CaCO3": 1, "NaH2PO2": 2},
+    "R8": {"P4": -1, "NaOH": -3, "H2O": -3, "NaH2PO2": 3, "PH3": 1},  # not in the balance
 }
 
 # Recipe and measured split, US 4,552,737 A, Example 1 (moles per mole of P4; fractions of the
@@ -99,8 +102,8 @@ def check_reactions() -> None:
 def reconcile() -> dict[str, float]:
     """Scale the measured split to 1 and give phosphite and phosphine the same value.
 
-    The stated reactions tie the two together; the measured 0.46 points of difference and the
-    0.06 points the assay leaves open are within the patent's own mass balance (99.95 %).
+    R3 ties the two together. This is a modelling simplification: the patent states no measurement
+    error for the example, and its 99.95 % balance is only the sum of the three assays.
     """
     total = sum(MEASURED.values())
     hypo = MEASURED["hypophosphite"] / total
@@ -111,6 +114,22 @@ def reconcile() -> dict[str, float]:
         print(f"  {key:<14} measured {MEASURED[key] * 100:6.2f} %   reconciled {split[key] * 100:6.2f} %")
     print(f"  sum            measured {total * 100:6.2f} %   reconciled 100.00 %")
     return split
+
+
+def compare_with_r8(split: dict[str, float]) -> None:
+    """What the reconciliation changes: fit R8 to the normalised measured split instead."""
+    total = sum(MEASURED.values())
+    hypo, phosphite, phosphine = (MEASURED[k] / total for k in ("hypophosphite", "phosphite", "phosphine"))
+    x8 = 4 * (phosphine - phosphite)            # R8 makes the phosphine that has no phosphite
+    x3 = 2 * phosphite
+    x12 = hypo - 3 * x8 / 4                     # R1 + R2, the hypophosphite that comes with hydrogen
+    assert x12 > 0 and abs(x12 + x3 + x8 - 1.0) < 1e-9, "R1, R2, R3 and R8 must use all the P4"
+    per_kg = 1000.0 / (4 * hypo * mw("NaH2PO2.H2O"))
+    ph3, ph3_used = (4 * f * mw("PH3") * per_kg for f in (phosphine, split["phosphine"]))
+    h2, h2_used = (2 * x * mw("H2") * per_kg for x in (x12, split["hypophosphite"]))
+    print(f"\nWith R8 at {x8:.4f} mol per mole of P4 the normalised measured split is met exactly:")
+    print(f"  phosphine with R8 {ph3:.1f} g/kg, in the balance {ph3_used:.1f} g/kg ({(ph3 / ph3_used - 1) * 100:+.1f} %)")
+    print(f"  hydrogen with R8 {h2:.1f} g/kg, in the balance {h2_used:.1f} g/kg ({(h2 / h2_used - 1) * 100:+.1f} %)")
 
 
 def balance(split: dict[str, float]) -> None:
@@ -201,6 +220,7 @@ def main() -> None:
     print(__doc__)
     check_reactions()
     split = reconcile()
+    compare_with_r8(split)
     balance(split)
 
 

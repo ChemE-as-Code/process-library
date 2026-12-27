@@ -21,12 +21,28 @@ Checked on 2026-12-27 in this repository:
 | consumers | `polyacrylic-acid-1` feeds `feed:CTA`, "Sodium hypophosphite monohydrate", as the chain-transfer agent, counted **at the 36.8/76.8 mass fraction of the solution** (`lca/inventory.csv`, 76.8 kg/h of solution carrying 36.8 kg/h of monohydrate). Its `lca/gaps.csv` lists that feed as `missing`: there is no producer in the library, so the feed is an open gap today. This brief is the first step towards closing it. |
 | issue forms | the four engineering forms list every process folder in their Process dropdown; this change adds `sodium-hypophosphite-1` at its alphabetical place. |
 
-Related issues named by #1458 — #1334 (electroless nickel plating, the main consumer), #1138, #612
-(phosphoric acid, already covered by `phosphoric-acid-1` and `phosphoric-acid-purified-1`) and
-#1167 (the white phosphorus feed, no library entry) — **were not read**: this unattended run has no
-GitHub access. They are taken as the issue body describes them, and the route overlap was checked
-against the files above instead. #1167 remains the open upstream: every phosphorus entry in the
-library buys its white phosphorus.
+**Related issues.** The four issues #1458 names, and the others a search of the library's issues for
+hypophosphite, phosphine, phosphinic, phosphite, white phosphorus, phosphorus trichloride and
+electroless turned up, were read on GitHub on 2026-12-27 (body and comments; state as of that day).
+The encyclopedia notes in their comments are pointers; no number is taken from them.
+
+| issue | state | its scope | overlap with this brief, and the boundary drawn |
+|---|---|---|---|
+| #1334 electroless deposition | open, no entry | the plating process and its product | downstream consumer: hypophosphite is the reductant of its nickel-phosphorus baths. No route overlap. The bath, its spent-bath phosphite and the plated part belong there; the hypophosphite supply belongs here. The trade buys the solid grade, which is outside this boundary (D-003, O-1). |
+| #1138 phosphorus trichloride | open, no entry of its own; `phosphorus-oxychloride-1` makes PCl₃ as an intermediate | chlorination of white phosphorus | sibling on the same feed. No shared reaction, product or co-product, and PCl₃ is not used here. |
+| #612 phosphoric acid | closed as completed, `phosphoric-acid-1` | wet dihydrate process from phosphate rock | no route overlap: its phosphorus never passes through the element. The only contact is the dilute acid from burning phosphine (D-004), an effluent here and not a second acid route. |
+| #1167 white phosphorus | open, no entry | electric-furnace reduction of phosphate rock | upstream: it would supply this brief's main feed. The furnace stays there (D-003), and until it exists the phosphorus feed has no producer in the library. |
+| #1454 thermal phosphoric acid and P₂O₅ | closed, `phosphorus-pentoxide-1` | combustion of white phosphorus | sibling on the same feed; its burning and acid scrubbing are a precedent for the off-gas burner (D-007), not a duplicate. |
+| #1457 phosphorus pentasulfide | closed, `phosphorus-pentasulfide-1` | white phosphorus and sulfur | sibling on the same feed, no shared product. |
+| #1664 red phosphorus | open, no entry | conversion of white phosphorus | sibling on the same feed; it names #1458 as such. No shared product. |
+| #1656 triphenylphosphine and other tertiary phosphines | open, no entry | organic phosphines | possible consumer of **recovered** phosphine, for the trialkylphosphines only. PH₃ itself stays with #1458; this matters only if O-4 is decided for recovery. |
+| #997 flame retardants | open umbrella, no entry | several products | possible consumer of hypophosphite, through aluminium diethylphosphinate. No route overlap. |
+| #963 electronic chemicals | open umbrella, no entry | upgrading commodity chemicals to electronic grade | possible outlet for recovered, highly purified phosphine; the purification would belong there. |
+| #1507 polyacrylic acid | closed, `polyacrylic-acid-1` | polymerisation | existing consumer, see the table above. |
+
+**Result.** No other issue or entry claims hypophosphite or phosphine as its product, so
+the route and boundary of D-001 and D-003 duplicate nothing. The trackers #174 and #306 list
+candidates and add no scope.
 
 ## D-001 Route selected: alkaline disproportionation in caustic soda with hydrated lime (2026-12-27)
 
@@ -39,7 +55,7 @@ bicarbonate and soda ash; phosphine and hydrogen leave the reactor and are burnt
 **Why.** It is the only one of the candidates for which an open source states a full commercial
 recipe *and* a measured phosphorus split, so a later flowsheet can be built without inventing the
 chemistry: US 4,552,737 A and US 4,521,391 A both describe the batch process as commercially
-practised (their "related art" sections) with the recipe P4/NaOH/Ca(OH)₂/H₂O = 1/1.99/1.43/35.4 and
+practised (in their background sections) with the recipe P4/NaOH/Ca(OH)₂/H₂O = 1/1.99/1.43/35.4 and
 a 50-55 wt% hypophosphite yield, and both give laboratory runs of the improved recipes with
 assayed hypophosphite, calcium phosphite and phosphine. US 4,379,132 A independently writes the
 same disproportionation chemistry and the same reason for the lime (calcium phosphite is sparingly
@@ -52,13 +68,13 @@ soluble, calcium hypophosphite is not). The recipe chosen here is Example 1 of U
 |---|---|---|
 | caustic soda alone, no lime | US 5,225,052 A; US 4,379,132 A | faster, but the phosphite reaches up to 50 % of the phosphorus and must then be separated from the hypophosphite in solution. US 5,225,052 A does this by two-stage electrodialysis with univalent-anion-permselective membranes, which needs membrane area, current density and stack data that no open source gives per tonne. It is the attractive *variant* (it makes sodium phosphite as a saleable co-product instead of a cake) and is kept as open item O-7. |
 | lime alone (calcium hypophosphite), acidified to phosphinic acid | US 2,976,117 A (its prior-art discussion); US 4,379,132 A | gives calcium hypophosphite, which must then be converted with sodium sulfate or sulfuric acid, adding a calcium sulfate waste and a second filtration — more steps and a larger solid waste for the same product. The phosphinic-acid variant of issue #1458 hangs on this route and stays out of the brief. |
-| phosphorus emulsion at 40-50 C | US 2,976,117 A | over 70 % of the phosphorus as hypophosphite, the best yield read anywhere, by emulsifying the phosphorus and so lowering the reaction temperature. But below 60 C it also makes a **solid phosphine polymer** that stays in the product and makes it, in the patent's own words, extremely toxic; it has to be destroyed by heating to about 85 C. An emulsifier for molten white phosphorus and that extra step are a plant risk no open source quantifies. Kept as the yield upside, open item O-8. |
+| phosphorus emulsion at 40-50 C | US 2,976,117 A | over 70 % of the phosphorus as hypophosphite, the best yield read anywhere, by emulsifying the phosphorus and so lowering the reaction temperature. But below 60 C it also makes a **solid phosphine polymer** that stays in the product and makes it highly poisonous, as the patent warns; it has to be destroyed by heating to about 85 C. An emulsifier for molten white phosphorus and that extra step are a plant risk no open source quantifies. Kept as the yield upside, open item O-8. |
 | alcohol-modified alkaline route, phosphine as the product | US 4,258,022 A | this is the inverse process: phosphorus, 70 % caustic soda and a C5-C10 alcohol with a surfactant give a continuous stream of 87-95 vol% phosphine with sodium **phosphite** (not hypophosphite) as the salt, 27-34 % of the phosphorus as PH₃. It is the route to pick if phosphine is the wanted product, not hypophosphite. |
 | acid disproportionation to phosphine and phosphoric acid | US 3,371,994 A | phosphorus refluxed with water in boiling phosphoric acid at 275-285 C in a graphite reactor; 94-95 vol% phosphine in the gas and up to the theoretical 62.5 % of the phosphorus as PH₃, the rest as orthophosphoric acid. It makes **no hypophosphite at all**, so it is a route to phosphine, not to this product. The reactor and the stirrer of its examples are graphite and carbon, which says enough about what boiling concentrated phosphoric acid does to metals. Out of scope here; if the library ever wants merchant phosphine, this is the entry point. |
 
 **Assumptions.** That a laboratory batch of US 4,552,737 A represents the industrial batch
-(ASSUMED); the patent itself says its examples "contain minor variations from the commercial
-process". No continuous version of this route was found in an open source.
+(ASSUMED); the patent itself notes that its examples differ slightly from plant practice. No
+continuous version of this route was found in an open source.
 
 ## D-002 Capacity and operating time (2026-12-27)
 
@@ -84,8 +100,8 @@ and this change may not touch `chemicals/chemicals.yaml`. (2) It is the form the
 consumer, `polyacrylic-acid-1`, actually counts (its `feed:CTA` is this solution at 36.8/76.8), so
 a later dataset links straight onto an existing gap. (3) It stops the brief exactly where the
 sourced evidence stops: the patents describe the reaction and the calcium removal in detail and the
-crystallisation only in a clause ("concentrated by evaporation under vacuum, crystallized,
-separated from the liquor and dried").
+crystallisation only in passing, as a list of steps (vacuum evaporation, crystallisation, removal of
+the mother liquor, drying) without conditions or quantities.
 
 **Rejected.** The crystalline monohydrate as the product: the main commercial form, and the form
 the plating trade buys, but it needs a registry entry and grade first (open item O-1) and an
@@ -102,7 +118,7 @@ scrubber**; the brief books them as an off-gas, not as products. Recovery of mer
 a variant, not the base case.
 
 **Why.** It is what the sourced route does: US 4,521,391 A and US 4,552,737 A both say the
-by-product gases are "vented and burned", describe a burner tower and a burner-scrubber, and assay
+by-product gases are sent to combustion, describe a burner tower and a burner-scrubber, and assay
 the scrubber liquor **as P₂O₅** to close the phosphorus balance — that assay is the measurement
 this brief's split rests on. Burning phosphine gives phosphoric acid, so the scrubber liquor is a
 dilute phosphoric acid or phosphate effluent: 98.6 g of PH₃ per kg of monohydrate is 284 g of
@@ -135,31 +151,57 @@ phosphorus as sodium hypophosphite, 18.79 % as calcium phosphite and 19.25 % as 
 reported mass balance of 99.95 %. The balance script reconciles these three to 61.94 / 19.03 /
 19.03 % (ASSUMED reconciliation) and prints both.
 
-**Why the reconciliation.** Every stated reaction that makes phosphine makes exactly one phosphite
-per phosphine, so a split with 0.46 points more phosphine than phosphite cannot be reproduced by
-any combination of them. The difference, and the 0.06 points the assay leaves open, are inside the
-patent's own mass-balance error. Taking the measured numbers and declaring the gap would be the
-alternative; closing it makes the later element balance meaningful.
+**Why the reconciliation.** R3 makes one phosphite per phosphine, and it is the only one of the four
+reactions that makes either, so this reaction set cannot carry the measured 0.46 points more
+phosphine than phosphite. That is a limit of the chosen set, not of the chemistry. US 4,379,132 A
+also writes a reaction that gives phosphine and hypophosphite with **no** phosphite, with caustic
 
-**Why R3 and not the sodium phosphite route.** US 4,379,132 A and US 4,552,737 A also write
-`P4 + 4 NaOH + 2 H2O -> 2 Na2HPO3 + 2 PH3` and the hypophosphite-to-phosphite reaction
-`NaH2PO2 + NaOH -> Na2HPO3 + H2`. In the mixed-alkali recipe the excess lime precipitates any
-sodium phosphite as calcium phosphite and gives the caustic back
-(`Na2HPO3 + Ca(OH)2 -> CaHPO3 + 2 NaOH`), so the net result is R3 with the caustic untouched. The
-measured split supports treating the caustic-consuming phosphite route as negligible: it shows
-*more* phosphine than phosphite, while that route and the hypophosphite decomposition both make
-phosphite without phosphine.
+```
+R8   P4 + 3 NaOH + 3 H2O   -> 3 NaH2PO2 + PH3        (not used in the balance)
+```
+
+and 0.018 mol of R8 per mole of P₄ reproduces the normalised measured split exactly. The brief
+leaves R8 out for simplicity: one split cannot show whether the 0.46 points are R8 or scatter of the
+assays. The price is small and is printed by the script: with R8 the phosphine would be 99.8 g
+instead of 98.6 g per kg of monohydrate (+1.2 %) and the hydrogen 9.3 g instead of 9.5 g (-2.2 %);
+phosphorus, caustic and product are unchanged.
+
+**What is not known about the error.** The patent states no measurement error for Example 1. Its
+99.95 % balance is, to rounding, the sum of the three assays, so it shows that they add up, not how
+accurate each one is, and it cannot justify moving 0.2 points between phosphite and phosphine. The two
+other examples with a full split also have phosphine above phosphite (20.57 against 20.28 % in Example 6
+of US 4,552,737 A, 20.2 against 16.4 % in Example 1 of US 4,521,391 A), so the excess may be real.
+The reconciliation is a modelling assumption; a later entry should fit R8 or find a better assay.
+
+**Why R3 and not the sodium phosphite routes.** The patents write two more reactions, which differ
+in what they do to the split:
+
+```
+R4   P4 + 4 NaOH + 2 H2O   -> 2 Na2HPO3 + 2 PH3      (one phosphite per phosphine, as R3)
+R5   NaH2PO2 + NaOH        -> Na2HPO3 + H2           (phosphite, no phosphine)
+```
+
+In the mixed-alkali recipe the excess lime precipitates sodium phosphite as calcium phosphite and
+gives the caustic back (`Na2HPO3 + Ca(OH)2 -> CaHPO3 + 2 NaOH`; the solid is written as the
+sesquihydrate in R3). R4 followed by this step **is** R3, so the split cannot tell the two apart and
+the balance does not need to. R5 is different: it adds phosphite and hydrogen without phosphine, so
+alone with R3 it would put phosphite *above* phosphine, the opposite of what is measured. R5 is
+therefore left out (ASSUMED), but not shown to be absent: R5 and R8 together could offset each other
+in the split, and US 4,379,132 A expects R5 at high pH above 85 C, which includes this recipe's
+temperature.
 
 **Why the alkali split is what it is.** All the caustic is taken to end as sodium hypophosphite
 (R1). That fixes 2.43/4 = **60.75 %** of the phosphorus, against the **61.9 %** the patent measures
 as hypophosphite — a 1.2-point difference that the brief books as calcium hypophosphite (R2),
-converted to the sodium salt with soda ash (R7), exactly the step the patent describes. That the
-recipe's caustic-to-phosphorus ratio lands within 1.2 points of the measured hypophosphite yield is
-an independent consistency check of the recipe and the split; it was not built in.
+converted to the sodium salt with soda ash (R7), exactly the step the patent describes. The two
+numbers lying so close is **not** evidence for this split: at the lower caustic ratio of 1.99 in
+US 4,521,391 A the caustic covers only 49.75 % of the phosphorus while Examples 2 to 6
+report 55.6 to 60.8 %, so there the calcium salt would carry much more. (Example 1 of that patent,
+65.3 %, is left out of this comparison: its weighed caustic does not match its stated ratio.)
 
-**Assumptions (ASSUMED).** The reconciled split; that no caustic is lost to the phosphite route or
-to free alkali in the filtrate; that R7 converts all the calcium hypophosphite; that the phosphite
-hydrate is the sesquihydrate CaHPO₃·1.5H₂O the patents write.
+**Assumptions (ASSUMED).** The reconciled split; that R5 and R8 are negligible; that
+no caustic is lost to the phosphite route or to free alkali in the filtrate; that R7 converts all the
+calcium hypophosphite; that the phosphite hydrate is the sesquihydrate CaHPO₃·1.5H₂O the patents write.
 
 ## D-006 Hand balance per kg of product, and what closes (2026-12-27)
 
@@ -222,26 +264,37 @@ and nitrogen for the inert blanket.
 
 ## D-008 Hazards named for the later safety screen (2026-12-27)
 
-Named, not assessed; no HAZOP, no consequence modelling, no exposure limits are quoted here because
-none were read from an open source in this round.
+Named, not assessed: no HAZOP and no consequence modelling. The phosphine values below are from the
+NIOSH Pocket Guide (D-009); no other safety data source was read.
 
 - **White phosphorus** ignites in air by itself and is very toxic; the library already carries this
   feed in `phosphorus-pentoxide-1` and `phosphorus-pentasulfide-1`, whose notes say the same.
-- **Phosphine** is very toxic. US 2,976,117 A records that the solid phosphine polymer formed below
-  60 C decomposes slowly in air to the monomer and makes the product "extremely toxic"; the route
+- **Phosphine can ignite by itself on contact with air**, without any ignition source, and is
+  flammable from 1.79 vol% (both NIOSH). Any leak, and any air drawn into the reactor, the off-gas
+  line or the scrubber, must therefore be treated as a possible fire or explosion: removing ignition
+  sources is not a sufficient safeguard. The later design has to answer for inerting and purging
+  before start-up, before opening and after a burner trip, for air ingress when the reactor cools and
+  its pressure falls, and for where the gas goes when the burner is out. The patents read for the
+  route only say that the gas is burnt.
+- **Phosphine is also very toxic**: NIOSH gives 50 ppm as immediately dangerous to life or health and
+  0.3 ppm as the time-weighted recommended limit, so an unburnt release is no safe alternative to a
+  fire. US 2,976,117 A records that the solid phosphine polymer formed below
+  60 C decomposes slowly in air to the monomer and makes the product highly poisonous; the route
   chosen here runs at 95-100 C, above the window in which that polymer forms, which is one more
   reason to prefer it (D-001).
-- **Hydrogen** leaves with the phosphine and is flammable; the off-gas line runs from a reactor at
-  atmospheric pressure to a burner, so flashback and oxygen ingress are design questions.
-- **The reaction itself**: US 4,552,737 A warns that higher caustic levels give a "potentially
-  dangerous vigorous reaction" when the water-to-phosphorus ratio is below 40:1 — the dilution is a
+- **Hydrogen** leaves with the phosphine and is flammable; phosphine that ignites by itself can light
+  the hydrogen with it. The off-gas line runs from a reactor at atmospheric pressure to a burner, so
+  flashback and oxygen ingress are design questions.
+- **The reaction itself**: US 4,552,737 A warns that more caustic can make the reaction
+  dangerously violent when the water-to-phosphorus ratio is below 40:1 — the dilution is a
   safety parameter, not only a yield parameter.
 - **Solids**: the filter cake carries unreacted lime and phosphite and may hold occluded
   phosphorus; its route to disposal or recovery is unknown (O-3).
 
 ## D-009 Sources: what was read, and what may be reused (2026-12-27)
 
-All sources are patents, read in full text at the URL given, on 2026-12-27. Patent text is not
+The sources are patents, read in full text, and one public agency page for the hazards, all read on
+2026-12-27 at the URLs in `process.yaml`. Patent text is not
 copied into this repository: the facts below are restated in our own words with the source, as
 CLAUDE.md and CONTRIBUTING.md require. The encyclopedia article named in issue #1458
 (doi:10.1002/14356007.a19_527) is **not read and not used**; it stays a pointer, and no number in
@@ -257,6 +310,7 @@ this folder comes from it.
 | US 2,938,770 A, La Fonte Electrique, R. Pahud, filed 1958-06-02, granted 1960-05-31 | full text, 2026-12-27 | purification by adding calcium hypophosphite made on a cation exchanger, so no foreign anion enters; that calcium hypophosphite cost about twice sodium hypophosphite then | same |
 | US 4,258,022 A, Hoechst, G. Heymer et al., filed 1979-09-12, granted 1981-03-24 | full text, 2026-12-27 | the alcohol-modified alkaline route: phosphorus, 70 % caustic and C5-C10 alcohols with a surfactant give 87-95 vol% phosphine and sodium phosphite, 27-34 % of the phosphorus as PH₃, in a two-reactor continuous pilot plant | same |
 | US 3,371,994 A, Hooker Chemical, E. J. Lowe and F. A. Ridgway, filed 1963-04-01, granted 1968-03-05 | full text, 2026-12-27 | the acid route: phosphorus and water refluxed in phosphoric acid at 275-285 C in a graphite reactor; 94-95 vol% phosphine; up to the theoretical 62.5 % of the phosphorus as PH₃, the rest as orthophosphoric acid; white phosphorus converts in situ to a reactive red phosphorus | same |
+| NIOSH Pocket Guide to Chemical Hazards, *Phosphine*, US CDC/NIOSH, page last reviewed 2019-10-30, https://www.cdc.gov/niosh/npg/npgd0505.html | full page, 2026-12-27 | phosphine may ignite spontaneously in air; lower explosive limit 1.79 %; IDLH 50 ppm; recommended limit 0.3 ppm (time-weighted average) (D-008) | same |
 | US 5,216,099 A, National Starch, 1993 | not read for this brief | named only because `chemicals/chemicals.yaml` and `polyacrylic-acid-1` take the solution composition 36.8 : 40 from its Example 1 | cited as the registry's source, no new fact taken |
 | Ullmann's *Phosphorus Compounds, Inorganic*, doi:10.1002/14356007.a19_527 | **not read** | nothing | not used; a pointer in issue #1458 only |
 
@@ -272,7 +326,7 @@ this folder comes from it.
 | O-6 | capacity and a production figure from an open source | none found; D-002's 5 kt/a is ASSUMED |
 | O-7 | the caustic-only route with electrodialysis (US 5,225,052 A) as the variant that sells the phosphite | needs membrane area, current and stack data no open source gives per tonne |
 | O-8 | the emulsion route's >70 % yield (US 2,976,117 A) against its phosphine-polymer risk | would change the phosphorus feed by about 15 % |
-| O-9 | a safety screen for white phosphorus, phosphine and hydrogen, with sourced properties and limits | no open safety source was read in this round |
+| O-9 | a safety screen for white phosphorus, phosphine and hydrogen, with sourced properties and limits, including how the spontaneous ignition of phosphine depends on its impurities and concentration | only the NIOSH page on phosphine was read (D-008) |
 | O-10 | coverage, benchmarks and `REFERENCE.md` | a brief reaches no coverage tier and has no KPI, so it is registered nowhere outside the issue forms; the entry that builds the flowsheet does that |
 
 ## Next bounded step

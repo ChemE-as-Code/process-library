@@ -1,7 +1,8 @@
 # Sodium hypophosphite (design brief)
 
 > **AI-generated research output, not engineering advice.** This brief was produced by an AI coding
-> agent (Claude Code) under human direction from open sources only (patents) and is checked by
+> agent (Claude Code) under human direction from open sources only (patents and one public agency
+> page) and is checked by
 > automated tools; it has had no independent human review. It is not approved for construction,
 > operation, procurement or safety decisions and comes with no warranty. Check the design maturity
 > and review status in `process.yaml` before relying on any number.
@@ -46,9 +47,9 @@ phosphine. Reproduce the table with `cheme run scripts/p_balance.py` from this f
 the cake, crystallisation and drying, phosphine recovery or its acid-disproportionation route, and
 every cost or emission. The open items are listed at the end of `DESIGN.md`.
 
-**Hazards (named, not assessed).** White phosphorus ignites in air by itself; phosphine is very
-toxic and ignites readily, the more so with traces of diphosphine, and the hydrogen it leaves with
-is flammable over a wide range in air. No HAZOP, no safety screen: that is part of the next step.
+**Hazards (named, not assessed).** White phosphorus ignites in air by itself. Phosphine is very toxic
+and may also ignite spontaneously on contact with air (NIOSH Pocket Guide, `DESIGN.md` D-008), and the
+hydrogen it leaves with is flammable. No HAZOP, no safety screen: that is part of the next step.
 
 `DESIGN.md` holds the source table with read status, the route comparison, the defined brief, the
 balance and the open items.

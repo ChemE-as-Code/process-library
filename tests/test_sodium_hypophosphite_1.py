@@ -104,6 +104,34 @@ def test_the_sourced_split_is_the_patents_and_the_reconciliation_is_marked(balan
     assert "ASSUMED" in DESIGN and "reconcil" in DESIGN.lower()
 
 
+def test_the_reconciliation_is_quantified_and_not_called_measurement_error(balance: str) -> None:
+    """R8 (phosphine without phosphite) meets the measured split; DESIGN.md quotes what it changes."""
+    assert _value(balance, r"With R8 at ([\d.]+) mol") == pytest.approx(0.018, abs=5e-4)
+    for name in ("phosphine", "hydrogen"):
+        found = re.search(rf"{name} with R8 ([\d.]+) g/kg, in the balance ([\d.]+) g/kg \(([-+][\d.]+) %\)", balance)
+        assert found, name
+        for number in found.groups():
+            assert number in DESIGN, (name, number)
+    for text in (DESIGN, balance):
+        assert "mass-balance error" not in text
+        assert "states no measurement" in text or "not\ncovered by any error" in text
+
+
+def test_the_spontaneous_ignition_of_phosphine_is_named_with_its_source() -> None:
+    hazards = DESIGN.split("## D-008", 1)[1].split("## D-009", 1)[0]
+    assert "Phosphine can ignite by itself on contact with air" in hazards
+    assert "NIOSH" in hazards
+    assert "ignite spontaneously" in README
+    assert any("npgd0505" in ref["url"] for ref in MANIFEST["references"])
+
+
+def test_every_related_issue_of_1458_is_reviewed() -> None:
+    overlap = DESIGN.split("## D-000", 1)[1].split("## D-001", 1)[0]
+    for number in (1334, 1138, 612, 1167):
+        assert re.search(rf"^\| #{number} ", overlap, re.M), number
+    assert "not read" not in overlap
+
+
 def test_the_check_script_declares_itself_and_writes_no_balance_output() -> None:
     source = (PROC / "scripts" / "p_balance.py").read_text(encoding="utf-8")
     assert source.startswith("# check-script:")
