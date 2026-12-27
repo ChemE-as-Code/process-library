@@ -1,0 +1,160 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PRODUCT",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:5f5972f369dca21b7e67272da126aecbc3d3db939834d2782f36db2708f69994",
+    "process/materials.yaml": "sha256:f2dbef21b6b305615230f408b68a818888587c8d1c9308974c243e38201ae0d0",
+    "process/flowsheet.yaml": "sha256:f09230f090d3fca76b6e1af4a41d694b7cd70531251d4ce825ea36de8695b94d",
+    "lca/lca.yaml": "sha256:d071d5a9c4c869d84b46f0952d4453e0b7ecf4b19791e4f7b4d46e93213fb7b3",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:bf3a4d5d7ed1831f5b3925b8a5ccb1a8a117a77018f5b1736def775ddcd22345",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ACID": "gap",
+      "feed:SALT": "gap",
+      "feed:POWER": "gap",
+      "feed:MPS": "gap",
+      "product:PRODUCT": "none",
+      "product:WW": "gap",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "concentrated-nitric-acid-by-magnesium-nitrate-extractive-rectification",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 1000.3675,
+      "out": 1000.3675,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "H": {
+        "in": 54.36086953,
+        "out": 54.3608695,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "Mg": {
+        "in": 0.060224576,
+        "out": 0.060224581,
+        "residual": -5e-09,
+        "relative": 0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 133.4440103,
+        "out": 133.4440104,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "O": {
+        "in": 812.5023956,
+        "out": 812.5023956,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 12.0,
+        "steam": 707.2366578,
+        "heat rejected": 719.2366578
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {}
+  }
+}
