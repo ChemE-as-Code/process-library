@@ -1,0 +1,10 @@
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: core has no model of the Na2CO3-H2O electrolyte and its solids
+# (DESIGN.md D-009). This file only records which reactor steps exchange no heat with a utility:
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  # fired by the natural gas S2, a material feed; shell loss inside the fuel (D-004)
+  R101: {mode: adiabatic}
+  # held at 363 K by the temperature of the returned condensate (D-005)
+  R201: {mode: adiabatic}
