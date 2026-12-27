@@ -89,18 +89,22 @@ def example(name: str, phenolate: float, phenol: float, hba: float) -> dict[str,
       (unreacted phenolate) = phenolate charged, which leaves
       unreacted = phenolate - phenol - HBA and makes the real conversion much higher.
 
-    The second reading is the one the balance below uses; both are printed so the difference
-    from the patents' wording is on the record.
+    The second reading is a **lower bound** on the conversion, because the three weights say
+    nothing about the acid that stays dissolved or goes to salicylic acid: both came from
+    phenolate that did react. balance() below adds those two with the assumed losses of D-005
+    and prints the conversion they imply, which is the one its own feeds rest on. Every reading
+    is printed, so no conversion figure appears without the rule that produced it.
     """
     k, back, acid = phenolate / MW["phenolate"], phenol / MW["phenol"], hba / MW["HBA"]
     gap = k - back - acid  # unreacted phenolate plus the HBA salts that are not isolated
     print(f"{name}: the patent's own reading, phenol counted as unconverted phenolate: "
           f"converted {100 * (1 - back / k):.1f} %, yield on that {100 * acid / (k - back):.1f} %, "
           f"on charged {100 * acid / k:.1f} %")  # fmt: skip
-    print(f"  by the stoichiometry: phenolate converted {100 * (back + acid) / k:.1f} %, isolated yield "
-          f"{100 * acid / k:.1f} % of the phenolate charged and {100 * acid / (back + acid):.1f} % of the "
-          f"phenolate that reacted; the distilled phenol is {100 * back / acid:.1f} % of the HBA, so that "
-          f"much of it is made as the dipotassium salt")  # fmt: skip
+    print(f"  by the stoichiometry, from the weights alone: phenolate converted at least "
+          f"{100 * (back + acid) / k:.1f} %, isolated yield {100 * acid / k:.1f} % of the phenolate charged "
+          f"and {100 * acid / (back + acid):.1f} % of the phenolate that this bound counts as reacted; the "
+          f"distilled phenol is {100 * back / acid:.1f} % of the HBA, so that much of it is made as the "
+          f"dipotassium salt")  # fmt: skip
     print(f"  per mol of isolated HBA: phenolate {k / acid:.4f}, phenol distilled {back / acid:.4f}, "
           f"not isolated {gap / acid:.4f} mol")  # fmt: skip
     return {"K": k / acid, "back": back / acid, "gap": gap / acid}
@@ -125,6 +129,11 @@ def balance(name: str, case: dict[str, float]) -> dict[str, float]:
     print(f"  phenol charged to the neutraliser {per_t('phenol', k):.1f}, returned by the gas loop "
           f"{per_t('phenol', case['back']):.1f}, by extraction {per_t('phenol', freed - lost):.1f}")  # fmt: skip
     print(f"  without the extraction the phenol need is {per_t('phenol', 1 + case['gap']):.1f}")
+    reacted = case["back"] + carboxylated  # phenolate taken by reactions 2 and 3, 2 per dipotassium salt
+    print(f"  phenolate converted {100 * reacted / k:.1f} % on this balance (the weights alone give at least "
+          f"{100 * (case['back'] + 1) / k:.1f} %; the difference is the {1000 * HBA_IN_LIQUOR:.1f} kg/t "
+          f"dissolved and {1000 * SALICYLIC:.1f} kg/t of salicylic acid, both ASSUMED), unreacted "
+          f"{per_t('phenolate', k - reacted):.1f} kg/t, which acidifies back to phenol")  # fmt: skip
     print(f"  water evaporated to dry the phenolate, from 50 wt% KOH {per_t('KOH', k) + per_t('water', k):.0f}")
     return feeds
 

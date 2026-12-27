@@ -17,10 +17,11 @@ hydrochloric acid and crystallises the acid. Three facts decide the design, and 
 from [salicylic-acid-1](../salicylic-acid-1/DESIGN.md): **about 1.7 mol of phenolate are charged
 per mol of acid isolated**, so only 55 to 59 % of the phenolate charged leaves as product
 [calculated from S2 and S3], because the dipotassium salt takes a second potassium from another
-phenolate and gives its ring back as phenol — the phenolate itself reacts almost completely (90
-to 96 % by the potassium balance of the same two examples), and the "65 % conversion" the patents
-state counts that released phenol as unconverted phenolate (D-004); **the potassium leaves the
-plant as a chloride brine**
+phenolate and gives its ring back as phenol — the phenolate itself reacts almost completely (at
+least 90 to 96 % by the potassium balance of the weights of those two examples, 92 to 98 % once
+the acid that stays dissolved and the salicylic acid of D-005 are counted as reacted too), and
+the "65 % conversion" the patents state counts that released phenol as unconverted phenolate
+(D-004); **the potassium leaves the plant as a chloride brine**
 of about 913 kg per t [calculated], which only an electrolysis can turn back into caustic potash
 [S5]; and the para/ortho split is set by temperature, not by a catalyst [S1, S3, S6].
 
@@ -83,7 +84,7 @@ method, no accessible primary figure) — the only production figure in this bri
 | Alkali | Caustic soda 50 wt% | Caustic potash 50 wt% [S5], from potassium-hydroxide-1 |
 | Isomer | Ortho (salicylic) | **Para**: the alkali metal decides, potassium giving the para acid whichever of the Kolbe or Kolbe-Schmitt variants is run [S1] |
 | Temperature | 463 K, one stage | 470 to 505 K. Below about 200 °C salicylic acid forms increasingly, above it decomposition sets in [S2]; S1 puts the window of its own improved variant at 230 to 450 °C |
-| Conversion per pass | 89 % of the phenoxide | **90 to 96 % of the phenolate** [calculated from the potassium balance of S2 and S3]. The "65 % conversion" both patents state is their own convention: it counts the phenol the reaction itself releases as phenolate that did not react (D-004) |
+| Conversion per pass | 89 % of the phenoxide | **at least 90 to 96 % of the phenolate** [calculated from the potassium balance of the weights of S2 and S3; 92 to 98 % on the balance of D-005, which also counts the dissolved acid and the salicylic acid as reacted]. The "65 % conversion" both patents state is their own convention: it counts the phenol the reaction itself releases as phenolate that did not react (D-004) |
 | Yield | 88 % of salicylate on phenol charged | **55 to 59 % of the phenolate charged is isolated as acid** [S2, S3], because the dipotassium salt consumes two phenolate per ring carboxylated; the patents express the same examples as 85 to 93 % "on converted phenolate". About 50 % for the plain solid-gas reaction in general practice [S1] |
 | Phenol handling | Stripped under vacuum, recovered from the liquors | Carried out continuously by a hot CO2/inert gas loop and condensed [S2, S3], plus extraction from the aqueous liquor [S4, S5] |
 | Acid | Sulfuric, sodium sulfate liquor | **Hydrochloric** preferred [S5], chloride brine, so that the potassium can be electrolysed back (D-006) |
@@ -171,13 +172,23 @@ It also settles what the distilled phenol is: its free phenol is 0.96 mol per mo
 salt [calculated], the 1.00 of reaction 2. The phenol taken out of the gas loop is therefore a
 **product of the reaction, not unreacted feed** — it is recycled to the neutraliser, and the
 potassium balance `2 K2(HBA) + K(HBA) + PhOK(unreacted) = PhOK(charged)` then puts the phenolate
-actually converted at 95.6 % in S2 and 90.2 % in S3 [calculated], against the 63.5 % and 65.0 %
-those patents call conversion. What the dipotassium salt limits is not the conversion but the
-acid per phenolate: 59.1 % and 55.2 % of the rings charged are isolated as HBA, which is why
-1.69 to 1.81 mol of phenolate, and so of caustic potash, are charged per mol of acid (D-005).
-The patents' "yield on converted phenolate" of 93.1 % and 84.9 % is their own ratio and is not
-used here. Both readings are printed side by side by the script, so no number is quoted twice
-under two meanings.
+actually converted at **at least** 95.6 % in S2 and 90.2 % in S3 [calculated], against the 63.5 %
+and 65.0 % those patents call conversion.
+
+Those two are lower bounds, and the script says so, because each patent weighs only the acid it
+isolates: the acid left dissolved in the mother liquor and the acid that went to the ortho isomer
+also came from phenolate that reacted, and neither is in the three weights. The balance of D-005
+adds both, as the losses S5's Example 1 measures (22.2 and 11.1 kg per t, **ASSUMED** to apply to
+these charges), and its own conversions are therefore 97.6 % and 92.1 % [calculated], with 38.9
+and 137.7 kg/t of phenolate left unreacted — the phenolate that the acidification turns back into
+phenol, and which the extraction of D-007 recovers. **Patent-derived bound and balance figure are
+printed and quoted apart; neither is the patents' 65 %.**
+
+What the dipotassium salt limits is not the conversion but the acid per phenolate: 59.1 % and
+55.2 % of the rings charged are isolated as HBA — the isolated yields, which are read straight
+from the weights and are the same under every reading above — which is why 1.69 to 1.81 mol of
+phenolate, and so of caustic potash, are charged per mol of acid (D-005). The patents' "yield on
+converted phenolate" of 93.1 % and 84.9 % is their own ratio and is not used here.
 
 Side reactions: salicylic acid below about 200 °C [S2] and 4-hydroxyisophthalic acid at high CO2
 pressure [S1]. S2's product is reported free of salicylic acid; in S5's Example 1 salicylic acid
@@ -188,10 +199,12 @@ strongly exothermic [S2, S3] and that is all this brief can state.
 ### D-005 Material balance per tonne
 
 Computed in the script from S2's charge, with the losses of D-006 and D-007. The reference line
-takes S2's 800 kg of phenolate → 208 kg of phenol condensed → 494 kg of acid: 95.6 % of the
-phenolate converted and 59.1 % of the charge isolated as acid [calculated; the patent's own wording for
-the same three weights is 63.5 % converted at a 93.1 % yield, see D-004]. The totals below are
-the whole balance, so the acid excess appears on both sides:
+takes S2's 800 kg of phenolate → 208 kg of phenol condensed → 494 kg of acid: 59.1 % of the
+charge isolated as acid, and 97.6 % of the phenolate converted on the assumptions of this balance
+[calculated; 95.6 % from the three weights alone, and the patent's own wording for them is 63.5 %
+converted at a 93.1 % yield — D-004 keeps the three apart]. The sensitivity line converts 92.1 %
+of its phenolate and isolates 55.2 % of it. The totals below are the whole balance, so the acid
+excess appears on both sides:
 
 | per t of isolated HBA (100 %) | reference, S2 | sensitivity, S3 |
 |---|---|---|
@@ -216,7 +229,12 @@ input line leaves unreacted in the brine, and listing it is what makes the two t
 The water arriving with the 33 wt% acid, the dissolution water and the crystal wash are carriers
 rather than reactants and stay outside the table; they are treated in D-006 and D-007.
 
-The theoretical minimum is
+The phenolate left unreacted, 38.9 kg/t in the reference line and 137.7 kg/t in the sensitivity,
+takes no carbon dioxide and makes no acid: it comes back as the phenol the acidification frees,
+of which D-007 extracts 95 %, so it appears above only in the phenol lines. The conversion of
+this balance and its assumed liquor loss are therefore one assumption seen twice — count less
+acid as dissolved, and the same kilograms move from converted to unreacted phenolate and out
+again as recovered phenol. The theoretical minimum is
 681.4 kg of phenol and 318.6 kg of CO2 per t; the fresh phenol is only 3.5 % above it because
 the phenol released by reaction 2 is recycled. Internally, 1152.8 kg of phenol per t passes the
 neutraliser: 705.5 fresh, 421.1 condensed from the gas loop and 26.3 extracted from the liquor

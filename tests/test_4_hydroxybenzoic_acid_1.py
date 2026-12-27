@@ -78,11 +78,17 @@ def printed() -> str:
     [
         ("All reactions close on every element.", "closes on C, H, O, K, S and Cl"),
         ("the patent's own reading, phenol counted as unconverted phenolate: converted 63.5 %, yield on that 93.1 %",
-         "63.5 % converted at a 93.1 % yield"),
-        ("phenolate converted 95.6 %, isolated yield 59.1 % of the phenolate charged",
-         "95.6 % of the\nphenolate converted and 59.1 % of the charge isolated as acid"),
+         "the patent's own wording for them is 63.5 %\nconverted at a 93.1 % yield"),
+        ("phenolate converted at least 95.6 %, isolated yield 59.1 % of the phenolate charged",
+         "59.1 % of the\ncharge isolated as acid, and 97.6 % of the phenolate converted"),
+        ("phenolate converted 97.6 % on this balance (the weights alone give at least 95.6 %",
+         "its own conversions are therefore 97.6 % and 92.1 %"),
+        ("unreacted 38.9 kg/t, which acidifies back to phenol", "38.9\nand 137.7 kg/t of phenolate left unreacted"),
+        ("phenolate converted 92.1 % on this balance (the weights alone give at least 90.2 %",
+         "The sensitivity line converts 92.1 %"),
         ("US 3,187,037, stirred autoclave: the patent's own reading", "55 to 59 % of the phenolate charged is isolated as acid"),
-        ("by the stoichiometry: phenolate converted 90.2 %", "95.6 % in S2 and 90.2 % in S3"),
+        ("by the stoichiometry, from the weights alone: phenolate converted at least 90.2 %",
+         "**at least** 95.6 % in S2 and 90.2 % in S3"),
         ("phenol per dipotassium salt 0.96 mol/mol", "0.96 mol per mol of dipotassium"),
         ("phenol 681.4, CO2 318.6", "681.4 kg of phenol and 318.6 kg of CO2"),
         ("in   phenol 705.5, KOH 687.3, CO2 329.2, HCl 468.9; total 2190.9", "| Total in | 2190.9 | 2275.4 |"),
@@ -118,5 +124,5 @@ def test_the_readme_quotes_the_same_balance() -> None:
     for number in ("706 kg of fresh phenol", "687 kg of KOH", "329 kg of CO2", "469 kg of HCl",
                    "the stoichiometric 447 kg plus an assumed 5 % excess", "913 kg of potassium chloride",
                    "22 kg of unreacted acid", "total 2191 kg", "681 kg of phenol and 319 kg of CO2",
-                   "90 to 96 %", "55 to 59 %"):  # fmt: skip
+                   "at least 90 to 96 %", "92 to 98 %", "55 to 59 %"):  # fmt: skip
         assert number in README, number
