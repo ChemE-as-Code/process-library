@@ -1,0 +1,56 @@
+schema: cheme-as-code/process/v1
+id: copper-sx-ew-1
+title: Copper cathode by heap leaching, solvent extraction and electrowinning (design brief)
+summary: >-
+  Design brief for hydrometallurgical copper: heap leaching of a crushed oxide ore with dilute sulfuric
+  acid, solvent extraction with a hydroxyoxime, stripping into the electrolyte and electrowinning to
+  cathode, with raffinate and spent electrolyte recycled. No flowsheet and no inventory.
+families: [electrolysis]
+keywords: [copper, cathode, SX-EW, heap leaching, solvent extraction, electrowinning, hydrometallurgy, hydroxyoxime, chrysocolla, raffinate, design brief]
+facets:
+  feedstock_basis: [mineral]
+  product_classes: [materials]
+  unit_operations: [leaching, solvent-extraction, electrolysis]
+  region: generic
+references:
+  - {title: "M3 Engineering (2025) Cactus Mine Project, NI 43-101 Technical Report, Pre-Feasibility Study", url: "https://minedocs.com/31/Cactus_PFS_10202025.pdf", note: "read in part: sections 1.12, 13.4-13.8, 17 and 20.4; design figures, not plant data"}
+  - {title: "Ausenco (2025) Puquios Project, NI 43-101 Technical Report and Pre-feasibility Study", url: "https://caminocorp.com/wp-content/uploads/2025/04/Camino_Puquios_Project_PFS.pdf", note: "read in part: section 17, Tables 20-5 and 21-30; chloride-assisted leach, design figures"}
+  - {title: "US EPA (1994) Technical Resource Document, Extraction and Beneficiation of Ores and Minerals, Vol. 4: Copper, EPA 530-R-94-031 (first part)", url: "https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/copper1a.pdf", note: "read in part: leaching, solvent extraction and electrowinning"}
+  - {title: "US EPA (1994) Technical Resource Document, Vol. 4: Copper, EPA 530-R-94-031 (second part)", url: "https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/copper1b.pdf", note: "read in part: wastes and releases from leach units"}
+  - {title: "Bleiwas (2011) Estimates of Electricity Requirements for the Recovery of Mineral Commodities, USGS Open-File Report 2011-1253", url: "https://pubs.usgs.gov/of/2011/1253/report/OF11-1253.pdf", note: "Tables 13 and 14 with their notes read"}
+  - {title: "Cochilco (2025) Consumo energetico de la mineria del cobre al ano 2024", url: "https://www.cochilco.cl/web/download/991/2025/15151/consumo-de-energia-en-la-mineria-del-cobre-actualizacion-ano-2024.pdf", note: "Spanish; method, sections 5.3 and 6.3 read; reported by operators"}
+  - {title: "Cochilco (2025) Consumo de agua en la mineria del cobre, actualizacion al ano 2024", url: "https://www.cochilco.cl/web/download/991/2025/15091/consumo-de-agua-en-la-mineria-del-cobre-actualizacion-al-ano-2024.pdf", note: "Spanish; hydrometallurgy figures read"}
+  - {title: "Beukes and Badenhorst (2009) Copper electrowinning: theoretical and practical design, SAIMM Hydrometallurgy Conference 2009, pp. 213-240", url: "https://www.saimm.co.za/Conferences/Hydro2009/213-240_Beukes.pdf", note: "cell potential, current efficiency and practical sections read"}
+  - {title: "US 7 368 049 B2, Method and apparatus for electrowinning copper using the ferrous/ferric anode reaction and a flow-through anode", url: "https://patents.google.com/patent/US7368049B2/en", note: "background section read; conventional cell voltage"}
+  - {title: "US 5 024 821 A (Greenshields and Tetlow, 1991) Solvent extraction process", url: "https://patents.google.com/patent/US5024821A/en", note: "read in part: oxime extraction, crud and entrainment"}
+  - {title: "US 6 139 705 A, Lead electrode", url: "https://patents.google.com/patent/US6139705A/en", note: "read in part: sludge of lead anodes"}
+  - {title: "Fisher and Roman (1971) The dissolution of chalcocite in oxygenated sulfuric acid solution, New Mexico Bureau of Mines Circular 112", url: "https://geoinfo.nmt.edu/publications/monographs/circulars/downloads/112/Circular-112.pdf", note: "abstract and introduction read"}
+  - {title: "Commission Implementing Decision (EU) 2016/1032, BAT conclusions for the non-ferrous metals industries", url: "https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj", note: "BAT 23, 34, 50, 52 and 53 read in a copy of the text"}
+  - {title: "London Metal Exchange, Special Contract Rules for Copper Grade A, chemical composition", url: "https://www.lme.com/-/media/Files/Physical-services/Brands/Chemical-composition/Chemical-composition-Copper.pdf", note: "read"}
+  - {title: "USGS, 2022 Minerals Yearbook, Copper (advance release, May 2026)", url: "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-copper.pdf", note: "SX-EW share of production read"}
+  - {title: "Bratsch (1989) Standard Electrode Potentials and Temperature Coefficients in Water at 298.15 K, J. Phys. Chem. Ref. Data 18(1), 1-21", url: "https://srd.nist.gov/JPCRD/jpcrd355.pdf", doi: "10.1063/1.555839", note: "Table 1, p. 11 read: copper standard potential"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/copper-sx-ew-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+basis:
+  capacity: "20 000 t/a copper cathode (ASSUMED for screening, open for review)"
+  location: generic
+chemistry:
+  inputs:
+    # the copper ore itself has no registry slug yet: a gap, DESIGN.md "Gaps and proposed additions"
+    - {chemical: sulfuric-acid, role: reactant, note: "Make-up to the raffinate; the ore is the feedstock and has no registry entry yet (DESIGN.md)"}
+    - {chemical: water, role: reactant, note: "Make-up for evaporation, ore wetting, electrolysis and bleeds"}
+    - {chemical: kerosene, role: reactant, note: "Stand-in for the solvent-extraction diluent, make-up of losses; the commercial diluent grade is a registry gap"}
+  outputs:
+    - {chemical: copper, role: main-product, note: "product:copper-sx-ew-1: electrowon cathode, LME Grade A target. No inventory key because no dataset exists yet."}
+    - {chemical: oxygen, role: emission, note: "Evolved at the anodes with acid mist, vented; not a product"}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Rectifiers of the electrowinning cells, solution pumping, mixers"}

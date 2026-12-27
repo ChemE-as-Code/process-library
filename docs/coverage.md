@@ -353,6 +353,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
 | - | `delayed-coking` | Delayed coking of vacuum residue (green petroleum coke, coker distillates) | refining | n/a, to be sourced | medium | - | - | 2 | delayed-coking-1 (T2) |
 | - | `diketene` | Diketene and acetoacetates | oxygenates | n/a, to be sourced | n/a | - | - | 0 | - |
+| - | `dioxane` | 1,4-Dioxane | oxygenates | n/a, to be sourced | n/a; wastewater | deg-cyclodehydration, eo-dimerisation, halogenated | - | 2 | - |
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
@@ -385,6 +386,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `synthesis-gas-residue` | Synthesis gas (CO-rich, from heavy residue) | syngas | n/a, to be sourced | n/a | - | - | 2 | syngas-residue-pox-1 (T2) |
 | - | `tetrachloroethylene` | Tetrachloroethylene (perchloroethylene), with trichloroethylene | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-oxychlorination, chlorinolysis, edc-chlorination, acetylene | - | 2 | - |
 | - | `trimellitic-anhydride` | Trimellitic anhydride | oxygenates | n/a, to be sourced | n/a; respiratory sensitiser | pseudocumene-air-oxidation, pseudocumene-nitric-acid | - | 2 | - |
+| - | `trimethylphenol` | 2,3,6-Trimethylphenol | oxygenates | n/a, to be sourced | n/a | cresol-methylation, xylenol-methylation, ketone-condensation | methanol | 2 | - |
 | - | `trioxane` | 1,3,5-Trioxane | oxygenates | n/a, to be sourced | low | - | - | 2 | trioxane-1 (T2) |
 | - | `uan-solution` | Urea-ammonium nitrate (UAN) solution | fertilizers | n/a, to be sourced | medium | integrated-partial-recycle, blending | - | 2 | - |
 | - | `vinylidene-chloride` | Vinylidene chloride (1,1-dichloroethylene) | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-chlorination-caustic, vcm-chlorination-caustic, gas-phase | - | 2 | - |

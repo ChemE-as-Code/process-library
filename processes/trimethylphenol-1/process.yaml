@@ -1,0 +1,31 @@
+schema: cheme-as-code/process/v1
+id: trimethylphenol-1
+title: 2,3,6-Trimethylphenol from m-cresol (design brief)
+summary: >-
+  Vapour-phase ortho-methylation with methanol and steam over modified iron oxide,
+  followed by phenol recovery and isomer separation. No flowsheet or inventory.
+families: [oxygenates]
+keywords: [m-cresol, "2,3,6-trimethylphenol", ortho-methylation, vitamin E precursor, PPE comonomer, design brief]
+references:
+  - {title: "US 4128728 A (1978), Production of 2,3,6-trimethylphenol", url: "https://patents.google.com/patent/US4128728A/en", note: "Description read in part for the ketone route"}
+  - {title: "EP 0419045 A1 (1991), Method for alkylation of phenols, and catalyst therefor", url: "https://patents.google.com/patent/EP0419045A1/en", note: "Example 8 read in part for feed ratio and catalyst performance"}
+  - {title: "Ullmann's Encyclopedia of Industrial Chemistry, Phenol Derivatives", url: "https://doi.org/10.1002/14356007.a19_313", note: "Discovery pointer from issue #1503 only, chapter not accessed for this brief"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/trimethylphenol-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Proposed scope and stoichiometric basis await human review.
+lca: {source: none}
+chemistry:
+  inputs:
+    - {chemical: m-cresol, role: feedstock}
+    - {chemical: methanol, role: feedstock}
+    - {chemical: water, role: feedstock, note: "Steam in the reaction mixture"}
+  outputs:
+    - {chemical: 2-3-6-trimethylphenol, role: main-product, inventory_key: "product:TMP236"}
+    - {chemical: carbon-monoxide, role: by-product, note: "Possible component of decomposition gas"}
+    - {chemical: hydrogen, role: by-product, note: "Possible component of decomposition gas"}
