@@ -65,6 +65,7 @@ sources:
   molecules-2021-npg: "Review of the hydrogenation of hydroxypivaldehyde to neopentyl glycol, Molecules 26 (2021) 5822, doi:10.3390/molecules26195822, section 1 (read 2026-12-10): world neopentyl glycol capacity about 220 kt/a in 2000 and about 400 kt/a in 2008"
   roa-engel-2008-fumaric: "Roa Engel, C. A. et al., Fumaric acid production by fermentation, Appl. Microbiol. Biotechnol. 78 (2008) 379-389, doi:10.1007/s00253-007-1341-x, open access, section Fumaric acid production by petrochemical routes (read 2026-12-17): maleic anhydride capacity about 1.8 Mt/a in 2007, about 3 % of it used for fumaric acid, corresponding to 90 kt/a by the article's own figure"
   oecd-sids-2-naphthol: "OECD/UNEP (2006) SIDS Initial Assessment Report, 2-Naphthol (read 2026-12-27): world production 60 000 t/a (2001), capacity about 100 000 t/a"
+  oecd-sids-4-hydroxybenzoic-acid: "OECD/UNEP (1999) SIDS Initial Assessment Report, 4-Hydroxybenzoic acid, 9th SIAM (read 2026-12-27): about 10 000 t/a produced by one company in Japan in 1995; no world figure stated"
   epa-gcc-2016-ddda: "US EPA, Green Chemistry Challenge 2016 Small Business Award, Verdezyne, archived page (read 2026-12-27): world demand for dodecanedioic acid estimated at 100 million pounds a year, about 45 000 t/a"
   cicad-19-phenylhydrazine: "WHO/IPCS Concise International Chemical Assessment Document 19, Phenylhydrazine (2000), section 4 (read 2026-12-27): production in Germany about 3000-4000 t/a in 1990-1992 and West-European use 6650 t in 1988; no world figure is given"
 
@@ -3411,6 +3412,31 @@ entries:
       library yet, so `feeds` is empty. No open world production figure was read, so the band stays
       n/a; the substance is a biocide and preservative, an intermediate for dyes and resins and a
       dyeing carrier, which puts its volume far below the commodity oxygenates in this list.
+  - id: 4-hydroxybenzoic-acid
+    title: 4-Hydroxybenzoic acid and its esters (parabens)
+    chemical: 4-hydroxybenzoic-acid
+    family: oxygenates
+    volume: {band: "<1", source: oecd-sids-4-hydroxybenzoic-acid}
+    relevance: {ghg: n/a, other: [potassium chloride brine, phenolic wastewater]}
+    variants:
+      - {id: kolbe-schmitt-potassium, title: "Kolbe-Schmitt carboxylation of dry potassium phenolate with carbon dioxide, acidification and crystallisation"}
+      - {id: salicylate-isomerisation, title: "Thermal isomerisation of dipotassium salicylate under carbon dioxide"}
+      - {id: cresol-oxidation, title: "Oxidation of the alkali salt of p-cresol with oxygen over copper oxide"}
+      - {id: esterification, title: "Acid-catalysed esterification to the methyl, ethyl, propyl, butyl and benzyl esters (parabens)"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1597. processes/4-hydroxybenzoic-acid-1 is a design brief only
+      (kolbe-schmitt-potassium variant), without a flowsheet or a dataset, so it reaches no tier and
+      covered_by stays empty. Tier 2 is provisional. The band rests on the only open figure read,
+      10 000 t/a from one Japanese company in 1995 (OECD SIDS initial assessment report, 9th SIAM
+      1999); no world figure was found. The consumer that makes it a feed gap, liquid-crystalline
+      polyesters (#1512), has no entry yet, so feeds is empty. The esters are described in the brief
+      but not designed; the five of them (methylparaben, ethylparaben, propylparaben, butylparaben,
+      benzylparaben) are in chemicals/chemicals.yaml so that the esterification variant has slugs to
+      name, and no process makes them.
   - id: acetic-acid-recovery
     title: Dilute acetic acid recovery (reusable operation)
     chemical: acetic-acid
@@ -3458,6 +3484,20 @@ entries:
     tier: 2
     covered_by: [{process: activated-carbon-1, tier: 2, note: "Hard coal carbonisation and steam activation with off-gas combustion. Concept, unreviewed."}]
     note: "Provisional rank and relevance pending market data (#1461)."
+  - id: aibn
+    title: Azobisisobutyronitrile (AIBN)
+    chemical: azobisisobutyronitrile
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: chlorine, title: Hydrazodiisobutyronitrile oxidation with chlorine}
+      - {id: peroxide, title: Hydrogen peroxide oxidation with bromide catalysis}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: "Unranked (ADR 0073), issue #1604. Volume unknown. processes/aibn-1 is a chlorine route brief only and earns no tier."
   - id: alkali-cyanates
     title: Sodium cyanate and potassium cyanate
     chemical: sodium-cyanate

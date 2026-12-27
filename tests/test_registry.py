@@ -166,7 +166,15 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: 2026-12-24); the package resolves that CAS to the empirical P2S5 (HWVAJUNEPOKXLF-UHFFFAOYSA-N,
 #: CID 16136710) and holds P4S10 under CAS 12066-62-5 (chemicals 1.5.2).
 # Paraformaldehyde is a chain distribution, recorded per CH2O repeat (ICSC 0767).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-12", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+# chemicals 1.5.2 lacks CAS 6869-07-4. Check the PubChem CID 96416 identity directly below.
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydrazodiisobutyronitrile", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-12", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+
+
+def test_aibn_intermediate_identity() -> None:
+    intermediate = reg.load(_yaml(REGISTRY)).chemicals["hydrazodiisobutyronitrile"]
+    assert intermediate["cas"] == "6869-07-4"
+    assert intermediate["inchikey"] == "HOSVESHQDSFAST-UHFFFAOYSA-N"
+    assert intermediate["formula"] == "C8H14N4"
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:
