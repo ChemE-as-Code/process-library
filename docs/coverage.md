@@ -345,6 +345,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `acetic-acid-recovery` | Dilute acetic acid recovery (reusable operation) | oxygenates | n/a, to be sourced | n/a | extraction-azeotropic, azeotropic-distillation | - | 2 | - |
 | - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
+| - | `alkali-cyanates` | Sodium cyanate and potassium cyanate | inorganic-chemicals | n/a, to be sourced | n/a; ammonia off-gas, cyanide traces | sodium-solid, sodium-melt, potassium-melt | - | 2 | - |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
 | - | `azelaic-acid` | Azelaic acid (with pelargonic acid as co-product, from oleic acid) | bio-based-chemicals | n/a, to be sourced | n/a; ozone-generation electricity, extraction water | ozonolysis-oxygen-cleavage, hydrogen-peroxide-tungsten, nitric-acid-vanadium, permanganate, ruthenium-catalysed, fermentation | - | 2 | - |
 | - | `azodicarbonamide` | Azodicarbonamide (chemical blowing agent) | nitrogen-organics | n/a, to be sourced | n/a | chlorine-oxidation, peroxide-oxidation, chlorate-oxidation | - | 2 | - |
