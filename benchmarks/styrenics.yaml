@@ -156,6 +156,15 @@ kpis:
           kind: bref
           accessed: "2026-12-23"
 
+  dvb-specific-deb:
+    title: Fresh diethylbenzene per tonne of technical DVB
+    unit: t/t
+    no_open_reference: "UNIDO 16155 p.18 specifies purity and JPH06184011A gives reactor performance. Neither establishes a net range for this grade with recycle (2026-12-26)."
+  dvb-dilution-steam:
+    title: Reactor dilution steam per tonne of technical DVB
+    unit: t/t
+    no_open_reference: "JPH06184011A relates steam to reactor charge. UNIDO 16155 gives combined services. No separate product-based range identified (2026-12-26)."
+
 datasets:
   - process: ethylbenzene-1
     dataset: ethylbenzene-by-liquid-phase-zeolite-alkylation-400-kt-a
@@ -227,3 +236,9 @@ datasets:
           columns, stripping, losses, tracing and ejector steam are not counted, and the 380 kWh/t of
           the dehydration's heat and the off-gas oxidiser are fired, not steam (D-011 in
           processes/propylene-oxide-sm-1/DESIGN.md).
+  - process: divinylbenzene-1
+    dataset: divinylbenzene-from-diethylbenzene
+    conditions: {technology: Steam-diluted fixed bed, basis: Technical grade with EVB}
+    kpis:
+      dvb-specific-deb: {expression: feed:DEBF / product:GRADE, per: product:GRADE}
+      dvb-dilution-steam: {expression: feed:STEAM / product:GRADE, per: product:GRADE}

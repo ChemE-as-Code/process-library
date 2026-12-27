@@ -561,6 +561,18 @@ kpis:
       1 July 2024) states about 95 kWh/t as an average without its boundary, beside its own
       low-energy method, so it is not bound; the dataset leaves out tank and pipe heating
       (lubricants-1 DESIGN.md D-007).
+  paraffin-feed:
+    title: Kerosene feed per kg of linear paraffins
+    unit: kg/kg
+    no_open_reference: >-
+      Reviewed linear-paraffins-1 DESIGN.md D-001 on 2026-12-26. The S13 composition
+      and patent example inform the design and give no independent feed ratio range.
+  paraffin-power:
+    title: Electricity per t of linear paraffins
+    unit: kWh/t
+    no_open_reference: >-
+      Reviewed linear-paraffins-1 DESIGN.md on 2026-12-26. The concept design
+      provides no independent electricity range for this separation.
 datasets:
   - process: refinery-distillation-1
     dataset: crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a
@@ -788,3 +800,9 @@ datasets:
     kpis:
       lubricant-additive-treat: {expression: ( feed:ZDDP + feed:AOX + feed:MINOR + feed:DEFOAM ) / product:HYD46, per: product:HYD46, reference: us9771540-package}
       lubricant-blending-energy: {expression: ( feed:LPS + feed:POWER ) / product:HYD46, per: product:HYD46}
+  - process: linear-paraffins-1
+    dataset: normal-paraffin-extraction
+    conditions: {technology: "Liquid simulated moving bed with two solvent strippers", basis: "Unallocated concept balance at 30 t/h kerosene", region: GLO}
+    kpis:
+      paraffin-feed: {expression: "feed:K / product:PAR"}
+      paraffin-power: {expression: "feed:POWER / product:PAR", per: "product:PAR"}

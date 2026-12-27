@@ -1,0 +1,116 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage). Design pressures, temperatures and materials are not
+# set. All values ASSUMED or from scripts/balance.py unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: TubularReactor
+    EquipmentDescription: "Adiabatic tube nitrator with dispersing elements"
+    note: "Residence about 180 s (US 6,586,645 B2 Example 1), so about 1.2 m3 for 24 m3/h of both phases (densities ASSUMED); 313 K on mixing, 365 K out (scripts/balance.py); lined or enamelled, tantalum elements to be confirmed. D-005, D-010."
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: "Mixed-acid cooler"
+    note: "276 kW to cooling water (Q1): the nitric acid's water dilutes the acid; 327 to 313 K. D-005."
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: "Nitrator effluent heater on the hot circulating acid"
+    note: "611 kW (Q2): effluent 365 to 393 K against acid 421 to 389 K. D-005."
+  - id: eq_v101
+    TagName: V-101
+    type: Separator
+    EquipmentDescription: "Phase separator, crude from spent acid"
+    note: "About 393 K (US 6,586,645 B2: separation within 90 s at about 120 C); 0.5 wt% acid entrained, ASSUMED. D-005."
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: "Vacuum evaporator for the sulfuric acid"
+    note: "1.98 MW MP steam (Q3); 10 kPa(a), 421 K; 1.56 t/h water, 78.2 to 82.0 wt% H2SO4; the patent names a cascade evaporator with tantalum tubes. D-005."
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: "Acid circulation pump"
+    note: "32.3 t/h of 82 wt% acid from 10 to 550 kPa(a), 4 kW shaft (P1). D-005."
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: "Circulating-acid cooler"
+    note: "1.41 MW to cooling water (Q4), 389 to 313 K; heat recovery is a next-stage option. D-009."
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: "Evaporator condenser with vacuum pump"
+    note: "1.11 MW to cooling water (Q5); water boils at 319 K at 10 kPa(a); the patent sprays chlorobenzene against nitro deposits, not modelled. D-005."
+  - id: eq_e106
+    TagName: E-106
+    type: HeatExchanger
+    EquipmentDescription: "Crude cooler"
+    note: "54 kW to cooling water (Q6), 393 to 363 K; the wall must stay above the crude's freezing range (318 K). D-006."
+  - id: eq_w101
+    TagName: W-101
+    type: Separator
+    EquipmentDescription: "Acid wash (mixer-settler) with the evaporator condensate"
+    note: "1.1 wt% H2SO4 in the wash water. D-006."
+  - id: eq_e107
+    TagName: E-107
+    type: HeatExchanger
+    EquipmentDescription: "Wash water heater"
+    note: "31 kW LP steam (Q7), 298 to 343 K. D-006."
+  - id: eq_w102
+    TagName: W-102
+    type: Separator
+    EquipmentDescription: "Alkaline wash (mixer-settler)"
+    note: "0.33 wt% nitrophenols and 1.0 wt% NaOH in 0.62 t/h of wash water. D-006."
+  - id: eq_w103
+    TagName: W-103
+    type: Separator
+    EquipmentDescription: "Neutral wash (mixer-settler)"
+    note: "600 kg/h demineralised water, its outlet dilutes the caustic. D-006."
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: "Chlorobenzene column under vacuum, with reboiler and condenser"
+    note: "12 kPa(a) top, 15 kPa(a) and 443 K bottom; reboiler 239 kW (Q8), condenser 74 kW (Q9), reflux 1 ASSUMED. D-007."
+  - id: eq_v103
+    TagName: V-103
+    type: Vessel
+    EquipmentDescription: "Overhead decanter of C-101"
+    note: "285 kg/h recycle chlorobenzene from 13 kg/h water. D-007."
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: "Para crystalliser feed cooler"
+    note: "220 kW to cooling water (Q10), 441 to 343 K; tempered circuit, the feed freezes from 327 K. D-008."
+  - id: eq_x201
+    TagName: X-201
+    type: Vessel
+    EquipmentDescription: "Para melt crystalliser with crystal purifier and melt tank"
+    note: "2500 kg/h of 99.0 wt% para; 293 K; 235 kW chilled water (Q11), 193 kW LP steam (Q12); the type (scraped surface with wash column, or falling film with sweating) is not chosen. D-008."
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: "Isomer column, para and meta over ortho, structured packing"
+    note: "5 kPa(a) and 410 K top, 15 kPa(a) and 447 K bottom; reflux 11.5 (1.3 times the ideal minimum); reboiler 2.24 MW (Q13), condenser 1.94 MW (Q14); about 21 t/h vapour. US 3,368,365 A uses 200 trays; the ideal minimum is 18 stages. The plant of SRC-4 has a main column of 3.4 m diameter and 69 m height for 30 kt/a. D-008, D-009."
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: "Meta purge column"
+    note: "5 kPa(a) top, 12 kPa(a) and 435 K bottom; reflux 47; reboiler 365 kW (Q15), condenser 350 kW (Q16); ideal minimum 27 stages. D-008, D-009."
+  - id: eq_c203
+    TagName: C-203
+    type: Vessel
+    EquipmentDescription: "Dinitro still, batch"
+    note: "32 kW MP steam (Q17), 35 kW to cooling water (Q18), year averages; residue kept at 50 wt% dinitro compound and below 423 K. D-008, D-010."
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: "Ortho crystalliser feed cooler"
+    note: "197 kW to cooling water (Q19), 445 to 313 K. D-008."
+  - id: eq_x202
+    TagName: X-202
+    type: Vessel
+    EquipmentDescription: "Ortho melt crystalliser with crystal purifier and melt tank"
+    note: "1523 kg/h of 99.2 wt% ortho; 291 K; 128 kW chilled water (Q20), 112 kW LP steam (Q21). D-008."

@@ -1,0 +1,1066 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Divinylbenzene from diethylbenzene
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Technical grade
+  default: true
+  capacity: 100 kg/h
+  provenance: assumed
+  source: D-002
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: DEBF
+  title: Fresh DEB
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: STEAM
+  title: Dilution steam
+  category: raw_material
+  ports:
+  - id: s3
+    direction: out
+- id: INH
+  title: Process inhibitor
+  category: raw_material
+  ports:
+  - id: s10
+    direction: out
+- id: DOSE
+  title: Product inhibitor
+  category: raw_material
+  ports:
+  - id: s16
+    direction: out
+- id: POWER
+  title: Electric heating and drives
+  category: utility
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  - id: q4
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+- id: LPS
+  title: Reboiler steam
+  category: utility
+  ports:
+  - id: q5
+    direction: out
+    kind: energy
+  - id: q7
+    direction: out
+    kind: energy
+  - id: q9
+    direction: out
+    kind: energy
+  utility:
+    kind: steam
+    level: LP
+    pressure: {value: 450, provenance: assumed, source: D-005}
+    supply_temperature: {value: 421, provenance: assumed, source: D-005}
+products:
+- id: FUEL
+  title: Hydrogen-rich fuel
+  category: by_product
+  ports:
+  - id: s7
+    direction: in
+- id: WW
+  title: Condensate
+  category: wastewater
+  ports:
+  - id: s8
+    direction: in
+- id: LIGHT
+  title: Light aromatics
+  category: by_product
+  ports:
+  - id: s11
+    direction: in
+- id: HEAVY
+  title: Residue
+  category: by_product
+  ports:
+  - id: s14
+    direction: in
+- id: GRADE
+  title: Technical DVB
+  category: product
+  ports:
+  - id: s17
+    direction: in
+- id: CW
+  title: Cooling service
+  category: utility
+  ports:
+  - id: q3
+    direction: in
+    kind: energy
+  - id: q6
+    direction: in
+    kind: energy
+  - id: q8
+    direction: in
+    kind: energy
+  - id: q10
+    direction: in
+    kind: energy
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: D-004}
+    return_temperature: {value: 303.15, provenance: assumed, source: D-004}
+blocks:
+- id: BE101
+  title: Vaporise and superheat
+  class: ExchangingThermalEnergy
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+- id: BR101
+  title: Catalytic dehydrogenation
+  class: ReactingChemicals
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+- id: BE102
+  title: Condensation
+  class: Cooling
+  ports:
+  - id: s5
+    direction: in
+  - id: s6
+    direction: out
+  - id: q3
+    direction: out
+    kind: energy
+- id: BV101
+  title: Three-phase separation
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+- id: BC101
+  title: Light ends
+  class: Distilling
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: in
+  - id: s11
+    direction: out
+  - id: s12
+    direction: out
+  - id: q5
+    direction: in
+    kind: energy
+  - id: q6
+    direction: out
+    kind: energy
+- id: BC102
+  title: DEB recovery
+  class: Distilling
+  ports:
+  - id: s2
+    direction: out
+  - id: s12
+    direction: in
+  - id: s13
+    direction: out
+  - id: q7
+    direction: in
+    kind: energy
+  - id: q8
+    direction: out
+    kind: energy
+- id: BC103
+  title: Heavy ends
+  class: Distilling
+  ports:
+  - id: s13
+    direction: in
+  - id: s14
+    direction: out
+  - id: s15
+    direction: out
+  - id: q9
+    direction: in
+    kind: energy
+  - id: q10
+    direction: out
+    kind: energy
+- id: BV102
+  title: Stabilise and cool
+  class: Mixing
+  ports:
+  - id: s15
+    direction: in
+  - id: s16
+    direction: in
+  - id: s17
+    direction: out
+  - id: q4
+    direction: in
+    kind: energy
+steps:
+- id: E101
+  title: Vaporise and superheat
+  block: BE101
+  links:
+  - target: equipment
+    ref: E-101
+  class: ExchangingThermalEnergy
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+- id: R101
+  title: Catalytic dehydrogenation
+  block: BR101
+  links:
+  - target: equipment
+    ref: R-101
+  class: ReactingChemicals
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  reactions:
+  - R1
+  - R2
+  - R3
+  - R4
+- id: E102
+  title: Condensation
+  block: BE102
+  links:
+  - target: equipment
+    ref: E-102
+  class: Cooling
+  ports:
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: q3
+    direction: out
+    kind: energy
+    delegates: q3
+- id: V101
+  title: Three-phase separation
+  block: BV101
+  links:
+  - target: equipment
+    ref: V-101
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+- id: C101
+  title: Light ends
+  block: BC101
+  links:
+  - target: equipment
+    ref: C-101
+  class: Distilling
+  ports:
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s10
+    direction: in
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  - id: q5
+    direction: in
+    kind: energy
+    delegates: q5
+  - id: q6
+    direction: out
+    kind: energy
+    delegates: q6
+- id: C102
+  title: DEB recovery
+  block: BC102
+  links:
+  - target: equipment
+    ref: C-102
+  class: Distilling
+  ports:
+  - id: s2
+    direction: out
+    delegates: s2
+  - id: s12
+    direction: in
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: q7
+    direction: in
+    kind: energy
+    delegates: q7
+  - id: q8
+    direction: out
+    kind: energy
+    delegates: q8
+- id: C103
+  title: Heavy ends
+  block: BC103
+  links:
+  - target: equipment
+    ref: C-103
+  class: Distilling
+  ports:
+  - id: s13
+    direction: in
+    delegates: s13
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+  - id: q9
+    direction: in
+    kind: energy
+    delegates: q9
+  - id: q10
+    direction: out
+    kind: energy
+    delegates: q10
+- id: V102
+  title: Stabilise and cool
+  block: BV102
+  links:
+  - target: equipment
+    ref: V-102
+  class: Mixing
+  ports:
+  - id: s15
+    direction: in
+    delegates: s15
+  - id: s16
+    direction: in
+    delegates: s16
+  - id: s17
+    direction: out
+    delegates: s17
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+streams:
+- id: S1
+  title: Fresh DEB to Vaporise and superheat
+  to: E101.s1
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 107.44604894226262
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 300
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 101
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DEB: 1.0
+  from: DEBF.s1
+  template: mixture
+- id: S2
+  title: DEB recovery to Vaporise and superheat
+  to: E101.s2
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 33.14868298075422
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 315
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 2
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DEB: 1.0
+  from: C102.s2
+  template: mixture
+- id: S3
+  title: Dilution steam to Vaporise and superheat
+  to: E101.s3
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 562.3789276920674
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 457
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 1100
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: vapor
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          WATER: 1.0
+  from: STEAM.s3
+  template: mixture
+- id: S4
+  title: Vaporise and superheat to Catalytic dehydrogenation
+  to: R101.s4
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 702.9736596150842
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 893
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 65
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: vapor
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DEB: 0.19999999999999998
+          WATER: 0.7999999999999999
+  from: E101.s4
+  template: mixture
+- id: S5
+  title: Catalytic dehydrogenation to Condensation
+  to: E102.s5
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 702.9736596150842
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 893
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 60
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: vapor
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.07681653396454129
+          EVB: 0.05974619308353211
+          DEB: 0.05000000000000001
+          NAP: 0.004125332379577217
+          EB: 0.004609245974929545
+          H2: 0.003484740161236836
+          ETH: 0.001217954436182969
+          WATER: 0.7999999999999999
+  from: R101.s5
+  template: mixture
+- id: S6
+  title: Condensation to Three-phase separation
+  to: V101.s6
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 702.9736596150842
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 308
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 55
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: two-phase
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.07681653396454129
+          EVB: 0.05974619308353211
+          DEB: 0.05000000000000001
+          NAP: 0.004125332379577217
+          EB: 0.004609245974929545
+          H2: 0.003484740161236836
+          ETH: 0.001217954436182969
+          WATER: 0.7999999999999999
+  from: E102.s6
+  template: mixture
+- id: S7
+  title: Three-phase separation to Hydrogen-rich fuel
+  to: FUEL.s7
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 3.3058704312002853
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 308
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 55
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: vapor
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          H2: 0.7410092424774478
+          ETH: 0.2589907575225522
+  from: V101.s7
+  template: mixture
+- id: S8
+  title: Three-phase separation to Condensate
+  to: WW.s8
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 562.3789276920674
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 308
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 55
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          WATER: 1.0
+  from: V101.s8
+  template: mixture
+- id: S9
+  title: Three-phase separation to Light ends
+  to: C101.s9
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 137.28886149181653
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 308
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 55
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.3933312536299153
+          EVB: 0.305924308378823
+          DEB: 0.2560199174122319
+          NAP: 0.021123345102347302
+          EB: 0.023601175476682487
+  from: V101.s9
+  template: mixture
+- id: S10
+  title: Process inhibitor to Light ends
+  to: C101.s10
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 0.05
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 300
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 101
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          TBC: 1.0
+  from: INH.s10
+  template: mixture
+- id: S11
+  title: Light ends to Light aromatics
+  to: LIGHT.s11
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 3.240178511062319
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 305
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 3
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          EB: 1.0
+  from: C101.s11
+  template: mixture
+- id: S12
+  title: Light ends to DEB recovery
+  to: C102.s12
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 134.0986829807542
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 344
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 3
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.4026885186318352
+          EVB: 0.31320218115809406
+          DEB: 0.2621105755811095
+          NAP: 0.021625864889487444
+          TBC: 0.0003728597394739215
+  from: C101.s12
+  template: mixture
+- id: S13
+  title: DEB recovery to Heavy ends
+  to: C103.s13
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 100.95
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 349
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 2
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.5349182763744428
+          EVB: 0.41604754829123325
+          DEB: 0.01981178801386825
+          NAP: 0.028727092620108963
+          TBC: 0.0004952947003467063
+  from: C102.s13
+  template: mixture
+- id: S14
+  title: Heavy ends to Residue
+  to: HEAVY.s14
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 1.05
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 355
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 1
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          NAP: 0.9523809523809523
+          TBC: 0.047619047619047616
+  from: C103.s14
+  template: mixture
+- id: S15
+  title: Heavy ends to Stabilise and cool
+  to: V102.s15
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 99.9
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 310
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 1
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.5405405405405405
+          EVB: 0.4204204204204204
+          DEB: 0.02002002002002002
+          NAP: 0.019019019019019017
+  from: C103.s15
+  template: mixture
+- id: S16
+  title: Product inhibitor to Stabilise and cool
+  to: V102.s16
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 0.1
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 300
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 101
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          TBC: 1.0
+  from: DOSE.s16
+  template: mixture
+- id: S17
+  title: Stabilise and cool to Technical DVB
+  to: GRADE.s17
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 100.0
+      temperature:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 288
+      pressure:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 101
+      phase:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: liquid
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        basis: mass_fraction
+        values:
+          DVB: 0.54
+          EVB: 0.42
+          DEB: 0.02
+          NAP: 0.019
+          TBC: 0.001
+  from: V102.s17
+  template: mixture
+- id: Q1
+  title: Electric heating and drives to Vaporise and superheat
+  to: E101.q1
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 202.23771105281958
+  from: POWER.q1
+  kind: energy
+- id: Q2
+  title: Electric heating and drives to Catalytic dehydrogenation
+  to: R101.q2
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 40.767027837751556
+  from: POWER.q2
+  kind: energy
+- id: Q3
+  title: Condensation to Cooling service
+  to: CW.q3
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 626.5463849743508
+  from: E102.q3
+  kind: energy
+- id: Q4
+  title: Electric heating and drives to Stabilise and cool
+  to: V102.q4
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 10
+  from: POWER.q4
+  kind: energy
+- id: Q5
+  title: Reboiler steam to Light ends
+  to: C101.q5
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 2.428298776426374
+  from: LPS.q5
+  kind: energy
+- id: Q6
+  title: Light ends to Cooling service
+  to: CW.q6
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 2.428298776426374
+  from: C101.q6
+  kind: energy
+- id: Q7
+  title: Reboiler steam to DEB recovery
+  to: C102.q7
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 43.30627056502143
+  from: LPS.q7
+  kind: energy
+- id: Q8
+  title: DEB recovery to Cooling service
+  to: CW.q8
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 43.30627056502143
+  from: C102.q8
+  kind: energy
+- id: Q9
+  title: Reboiler steam to Heavy ends
+  to: C103.q9
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 12.05109529554221
+  from: LPS.q9
+  kind: energy
+- id: Q10
+  title: Heavy ends to Cooling service
+  to: CW.q10
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 to D-005'
+        value: 12.05109529554221
+  from: C103.q10
+  kind: energy

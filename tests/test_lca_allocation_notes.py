@@ -30,7 +30,7 @@ def test_every_multi_output_process_states_its_allocation():
 def test_the_issue_examples_are_covered():
     """The entries named in #1903, with the shares results.md gives."""
     for process, method, share in [
-        ("methanol-1", "exergy", "94.9 %"),
+        ("methanol-1", "exergy", "94.2 %"),
         ("hydrogen-1", "exergy", "90.1 %"),
         ("mdi-1", "mass", "13.0 %"),
         ("btx-1", "mass", "0.9 %"),

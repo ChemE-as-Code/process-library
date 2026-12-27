@@ -1,0 +1,80 @@
+# Reactions of morpholine-1 (DESIGN.md D-004, D-005). Schema: `cheme schema process-reactions`.
+# R101 is a conversion step: each reaction has a conversion of its key on the reactor's inlet
+# flow, not kinetics or equilibrium.
+#
+# Basis: US 4,739,051 A (SRC-1), Example 1: 210 C, 8 bar, ammonia and hydrogen 50/50 by volume,
+# copper-nickel on alumina; the condensate less ammonia and water holds 93 wt% morpholine, 3 wt%
+# methylglycol (2-methoxyethanol) and 4 wt% intermediates. From 100 g of it (scripts/balance.py
+# prints the arithmetic): the 4 wt% taken as 1 wt% ADG and 3 wt% MDEG (ASSUMED), 1.0675 mol
+# morpholine, 0.0394 MOE, 0.0095 ADG and 0.0171 MDEG account for 1.1507 mol DEG: 92.77 % to
+# morpholine, 3.43 % to MOE, 0.83 % to ADG and 2.98 % to MDEG. The DEG conversion is 98 %: the
+# same source gives "less than 2 %" unconverted diol in the product (taken at that limit, ASSUMED).
+#
+# R1 is written without its intermediate ADG (DEG -> ADG -> morpholine). It uses no hydrogen: the
+# hydrogen keeps the catalyst active. The only net hydrogen use is R4.
+# R4: SRC-4 describes the methoxyethanol by-product as a decarbonylation of the glycol, which
+# gives CO and hydrogen; here the CO is ASSUMED methanated over the nickel (CO + 3 H2 -> CH4 +
+# H2O), net DEG + 2 H2 -> MOE + CH4 + H2O.
+# R5 and R6 convert the recycled intermediates (SRC-1: they "are ultimately converted" to the
+# cyclic amine). R5's 97 % is after US 4,647,663 A (SRC-3), Table 2, run 2 (2.4 area % of the
+# aminoethoxyethanol left at 220 C, 250 psig); R6's 50 % is ASSUMED and sets only the size of
+# the recycle, not the yield but for the residue purge.
+#
+# Heats of reaction: ideal gas at 298.15 K from process/materials.yaml, J/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R1
+    title: Diethylene glycol and ammonia to morpholine
+    equation: C4H10O3 + NH3 -> C4H9NO + 2 H2O
+    stoichiometry: {DEG: -1, NH3: -1, MOR: 1, H2O: 2}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: DEG, value: 0.909173, provenance: assumed, source: "D-004: 0.98 x 0.92773 of the converted DEG (US 4,739,051 A, Example 1, header)"}
+    heat_of_reaction: {value: -22886, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["US 4,739,051 A (BASF, 1988), Example 1"]
+  - id: R2
+    title: Diethylene glycol and ammonia to aminodiglycol (what leaves unconverted)
+    equation: C4H10O3 + NH3 -> C4H11NO2 + H2O
+    stoichiometry: {DEG: -1, NH3: -1, ADG: 1, H2O: 1}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: DEG, value: 0.008101, provenance: assumed, source: "D-004: 0.98 x 0.00827 of the converted DEG (1 of the 4 wt% intermediates, ASSUMED)"}
+    heat_of_reaction: {value: 9936, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["US 4,739,051 A, description and Example 1"]
+  - id: R3
+    title: Morpholinyl intermediates, lumped as 2-(2-morpholinoethoxy)ethanol
+    equation: 2 C4H10O3 + NH3 -> C8H17NO3 + 3 H2O
+    stoichiometry: {DEG: -2, NH3: -1, MDEG: 1, H2O: 3}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: DEG, value: 0.029163, provenance: assumed, source: "D-004: 0.98 x 0.02976 of the converted DEG (3 of the 4 wt% intermediates, ASSUMED)"}
+    heat_of_reaction: {value: -33308, temperature: 298.15, provenance: assumed, source: "process/materials.yaml, the MDEG value an estimate"}
+    sources: ["US 4,739,051 A, description: morpholinyldiglycol, morpholinyldiglycolamine, dimorpholinyldiglycol"]
+  - id: R4
+    title: Ether cleavage to 2-methoxyethanol (with methanation, ASSUMED)
+    equation: C4H10O3 + 2 H2 -> C3H8O2 + CH4 + H2O
+    stoichiometry: {DEG: -1, H2: -2, MOE: 1, CH4: 1, H2O: 1}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: DEG, value: 0.033563, provenance: assumed, source: "D-004: 0.98 x 0.03425 of the converted DEG (US 4,739,051 A, Example 1: 3 wt% methylglycol)"}
+    heat_of_reaction: {value: -122355, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["US 4,739,051 A, Example 1", "WO 2011/067199 A1 (BASF, 2011): methoxyethanol by decarbonylation"]
+  - id: R5
+    title: Recycled aminodiglycol to morpholine
+    equation: C4H11NO2 -> C4H9NO + H2O
+    stoichiometry: {ADG: -1, MOR: 1, H2O: 1}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: ADG, value: 0.97, provenance: assumed, source: "D-005: after US 4,647,663 A, Table 2, run 2 (copper chromite, another catalyst)"}
+    heat_of_reaction: {value: -32822, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["US 4,647,663 A (1987), Example 2, Table 2"]
+  - id: R6
+    title: Recycled morpholinyl intermediates to morpholine
+    equation: C8H17NO3 + NH3 -> 2 C4H9NO + H2O
+    stoichiometry: {MDEG: -1, NH3: -1, MOR: 2, H2O: 1}
+    phase: vapor
+    catalyst: CUNI
+    conversion: {key: MDEG, value: 0.50, provenance: assumed, source: "D-005: ASSUMED per pass; US 4,739,051 A states only that the recycled intermediates are ultimately converted"}
+    heat_of_reaction: {value: -12464, temperature: 298.15, provenance: assumed, source: "process/materials.yaml, the MDEG value an estimate"}
+    sources: ["US 4,739,051 A, description"]

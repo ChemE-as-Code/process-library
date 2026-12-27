@@ -1,0 +1,197 @@
+{
+  "schema": "cheme/simulation-run/v1",
+  "kind": "simulation-run",
+  "cases": {
+    "design": {
+      "case": "design",
+      "run_at": "2026-12-26T18:15:28Z",
+      "tool": "cheme-as-code 1.17.0",
+      "simulator": {
+        "name": "dwsim",
+        "version": "9.0.5.0",
+        "method": "Steam Tables (IAPWS-IF97)"
+      },
+      "property_package": "Steam Tables (IAPWS-IF97)",
+      "model_fingerprint": "6239d516f6d1b611",
+      "inputs": {
+        "commit": "573b6efd1b6640460df48459a8a89f2aa0023380",
+        "dirty": [
+          "process/flowsheet.yaml"
+        ],
+        "fingerprints": {
+          "process/flowsheet.yaml": "sha256:a064dab0000738834cabe28b966b75871f30eb8186eaaa9aea29409c10f65b29",
+          "process/materials.yaml": "sha256:236df99ef51943cf1cc7ca846f9783f90370eeb15911594924f6c2d78e9a5f48",
+          "process/reactions.yaml": "sha256:700e026c86df288b55c6cdec637214e52a86f28e05f0df7d61160395c7d04f16",
+          "process/simulation.yaml": "sha256:b17e40df5bc66eb76810db7f57554c71898d11eb543e71e5c9472a86c3c783a9"
+        }
+      },
+      "converged": true,
+      "status": "converged",
+      "iterations": 1,
+      "messages": [],
+      "units": [
+        {
+          "id": "E101",
+          "unit": "heater",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 4161.1170414959115
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "D201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "E201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "R101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        }
+      ],
+      "streams": [
+        {
+          "id": "S3",
+          "values": {
+            "temperature": {
+              "value": 603.0,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1600.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 5000.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "PA6": 0.0,
+                "CL": 0.0,
+                "H2O": 1.0
+              }
+            }
+          },
+          "filled": [],
+          "kept": {
+            "temperature": "assumed",
+            "pressure": "assumed",
+            "flow": "assumed",
+            "composition": "assumed"
+          }
+        },
+        {
+          "id": "Q1",
+          "values": {
+            "duty": {
+              "value": 4161.12,
+              "unit": "kW"
+            }
+          },
+          "filled": [],
+          "kept": {
+            "duty": "assumed"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 528,
+          "level": "warning",
+          "rule": "cheme.process-sim-deviation",
+          "message": "stream Q1 (design): duty simulated 4161.12 kW, assumed 4112.5 kW",
+          "ids": [
+            "Q1"
+          ],
+          "hint": "review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it",
+          "id": "process/flowsheet.yaml#process-sim-deviation:Q1"
+        }
+      ],
+      "energy": {
+        "reference": {
+          "source": "simulator (DWSIM mass enthalpy, kJ/kg, its own reference state)",
+          "formation_enthalpy_included": false,
+          "comparable_with": "values of the same run only",
+          "formation_basis": "reacting units, and the plant with a reactor: plus sum n_i dHf_i (ideal gas, 298.15 K, DWSIM's database) of the reacting components whose flow changes (energy.formation)"
+        },
+        "tolerance": {
+          "abs_kW": 0.1,
+          "rel_duty": 0.01,
+          "rel_enthalpy": 0.0001
+        },
+        "closure": {
+          "units": [
+            {
+              "id": "E101",
+              "unit": "heater",
+              "heat_in_kW": 4161.1170414959115,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 146.91987516433844,
+              "enthalpy_out_kW": 4308.0369235809785,
+              "residual_kW": 6.920728992554359e-06,
+              "tolerance_kW": 42.14197410731722
+            }
+          ],
+          "plant": {
+            "feeds": [
+              "S2"
+            ],
+            "products": [
+              "S3"
+            ],
+            "heat_in_kW": 4161.1170414959115,
+            "work_in_kW": 0.0,
+            "basis": "simulator",
+            "reasons": [],
+            "status": "ok",
+            "enthalpy_in_kW": 146.91987516433844,
+            "enthalpy_out_kW": 4308.0369235809785,
+            "residual_kW": 6.920728992554359e-06,
+            "tolerance_kW": 42.14197410731722
+          }
+        },
+        "formation": null,
+        "exchangers": [],
+        "utility_levels": [],
+        "utilities": {
+          "totals_kW": {
+            "hot_utility": 4161.1170414959115,
+            "cold_utility": 0.0,
+            "power_in": 0.0,
+            "power_out": 0.0,
+            "recovered": 0.0
+          },
+          "duties": [
+            {
+              "id": "E101",
+              "role": "heat",
+              "class": "hot_utility",
+              "kW": 4161.1170414959115,
+              "terminal": "POWER"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

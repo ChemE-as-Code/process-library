@@ -1,0 +1,85 @@
+# Components and templates of high-impact-polystyrene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (IUPAC 2021 abridged standard atomic weights applied
+# to the formula), normal_boiling_point in K at 101.325 kPa, liquid_heat_capacity in kJ/(kmol K),
+# heat_of_vaporization in kJ/kmol at the normal boiling point.
+#
+# Property sources (DESIGN.md source register):
+# - styrene, ethylbenzene, polystyrene and water: the values of processes/polystyrene-1 (its
+#   process/materials.yaml, D-006), which takes them from the CRC tables packaged in `chemicals`
+#   1.5.2 (single facts with the package named, library ADR 0037). Polystyrene is written per
+#   repeat unit C8H8 (the registry's polymer rule), its heat capacity ASSUMED equal to the liquid
+#   monomer's per repeat unit.
+# - polybutadiene rubber (PBD) per repeat unit C4H6; heat capacity 102.8 kJ/(kmol K) per unit
+#   (1.90 kJ/(kg K)), ASSUMED, as in processes/polybutadiene-1. Grafting and crosslinking keep
+#   its formula: every bond formed on it joins units already counted (D-005).
+# - white mineral oil (MO) lumped as C28H58 with 790 kJ/(kmol K) (2.0 kJ/(kg K)), ASSUMED, as in
+#   processes/di-tert-butyl-dicarbonate-1; a real oil is a mixture of naphthenes and paraffins.
+# - antioxidant (AO) as BHT, 440 kJ/(kmol K), as in processes/polybutadiene-1 (ASSUMED stand-in).
+# - PS, PBD, MO and AO never leave with a vapour (ASSUMED, D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: STY
+    name: Styrene
+    formula: C8H8
+    cas: 100-42-5
+    molar_mass: 104.152
+    normal_boiling_point: 418.45
+    liquid_molar_volume: 0.11552
+    liquid_heat_capacity: 182.0
+    heat_of_vaporization: 38700
+  - id: EB
+    name: Ethylbenzene
+    formula: C8H10
+    cas: 100-41-4
+    molar_mass: 106.168
+    normal_boiling_point: 409.35
+    liquid_molar_volume: 0.12308
+    liquid_heat_capacity: 183.2
+    heat_of_vaporization: 35570
+  - id: PS
+    name: Polystyrene, matrix, occluded and grafted (per repeat unit C8H8)
+    formula: C8H8
+    cas: 9003-53-6
+    molar_mass: 104.152
+    liquid_molar_volume: 0.09967
+    liquid_heat_capacity: 182.0
+  - id: PBD
+    name: Polybutadiene rubber (per repeat unit C4H6)
+    formula: C4H6
+    cas: 9003-17-2
+    molar_mass: 54.092
+    liquid_heat_capacity: 102.8
+  - id: MO
+    name: White mineral oil (lumped as C28H58)
+    formula: C28H58
+    molar_mass: 394.772
+    liquid_heat_capacity: 790.0
+  - id: AO
+    name: Phenolic antioxidant (stand-in 2,6-di-tert-butyl-4-methylphenol, BHT)
+    formula: C15H24O
+    cas: 128-37-0
+    molar_mass: 220.356
+    liquid_heat_capacity: 440.0
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_molar_volume: 0.01807
+    liquid_heat_capacity: 75.3
+    heat_of_vaporization: 40650
+templates:
+  - {id: polymer, title: "Rubber solution, polymer solution and melt", components: [STY, EB, PS, PBD, MO, AO]}
+  - {id: monomer, title: "Styrene and ethylbenzene (fresh, vapours, recycle)", components: [STY, EB, PS, PBD, MO, AO]}
+  - {id: rubber, title: Polybutadiene rubber, components: [PBD]}
+  - {id: oil, title: White mineral oil, components: [MO]}
+  - {id: antioxidant, title: Antioxidant, components: [AO]}
+  - {id: water, title: "Process water (traces of styrene and polymer fines not modelled)", components: [H2O, STY, EB, PS, PBD, MO, AO]}
+  - {id: pellets, title: "High-impact polystyrene with residual monomer", components: [PS, PBD, MO, AO, STY, EB, H2O]}
+# property_method is a placeholder: no benchmarked package of core covers styrene, ethylbenzene
+# or a polymer, so no stream property is calculated (DESIGN.md L-3).
+property_method:
+  adapter: thermo
+  status: placeholder

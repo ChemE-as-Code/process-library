@@ -1,0 +1,18 @@
+# Reactions of sodium-bicarbonate-1 (DESIGN.md D-004, D-006). Schema cheme/reactions/v1. The extents
+# are not kinetic: scripts/balance.py sets them from a saturated liquor composition and an ASSUMED
+# decomposition in the dryer.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CARBONATION
+    title: Carbonation of dissolved sodium carbonate, the bicarbonate crystallises
+    equation: "Na2CO3 + CO2 + H2O -> 2 NaHCO3"
+    stoichiometry: {Na2CO3: -1, CO2: -1, H2O: -1, NaHCO3: 2}
+    phase: liquid
+    sources: ["LVIC-S BREF (2007), section 2.3.6.2.2, p. 65"]
+  - id: DECOMPOSITION
+    title: Thermal decomposition of the bicarbonate in the dryer
+    equation: "2 NaHCO3 -> Na2CO3 + CO2 + H2O"
+    stoichiometry: {NaHCO3: -2, Na2CO3: 1, CO2: 1, H2O: 1}
+    phase: mixed   # solid; the schema has no solid phase
+    sources: ["LVIC-S BREF (2007), section 2.3.6.2.2, p. 65"]

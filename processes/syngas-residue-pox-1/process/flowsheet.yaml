@@ -1,0 +1,597 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Synthesis gas by non-catalytic partial oxidation of vacuum residue with oxygen and steam, boiler
+# configuration, with soot scrubbing, COS hydrolysis and acid gas removal (DESIGN.md D-001).
+# Where the values come from:
+# - the residue feed, the steam ratio, pressures and set temperatures: the design basis (D-002 to
+#   D-005); the residue and the oxygen as refinery-distillation-1 and asu-1 deliver them (D-003);
+# - the oxygen feed, the temperatures the energy balances fix, the returned condensate, the duties
+#   and powers: scripts/balance.py (ADR 0027), D-005 to D-010;
+# - every other flow and composition: `cheme process propagate --fill` (the gasifier as conversion
+#   and equilibrium steps, the separators by their recoveries).
+schema: cheme/process/v1
+kind: flowsheet
+title: Synthesis gas from vacuum residue by partial oxidation (one 600 t/d gasifier train)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 25 t/h vacuum residue, 0.40 kg steam and 1.035 kg oxygen per kg, gasifier outlet 1573 K at 6500 kPa(a) (D-002 to D-005)", default: true}
+tolerance: {abs: 1.0, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - id: RES
+    title: "Vacuum residue"
+    category: raw_material
+    ports: [{id: out, direction: out}]
+  - id: OXY
+    title: "Oxygen 99.7 mol%, 30 barg, from the air separation unit"
+    category: raw_material
+    ports: [{id: out, direction: out}]
+  - id: BFW
+    title: "Demineralised boiler feed water for the moderator steam"
+    category: raw_material
+    ports: [{id: out, direction: out}]
+  - id: POWER
+    title: "Electric power"
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: p101, direction: out, kind: energy}, {id: other, direction: out, kind: energy}]
+products:
+  - id: SYN
+    title: "Synthesis gas, CO-rich, desulfurised"
+    category: product
+    ports: [{id: in, direction: in}]
+  - id: ACID
+    title: "H2S-rich acid gas to sulfur recovery"
+    category: off_gas
+    ports: [{id: in, direction: in}]
+  - id: CAKE
+    title: "Soot and ash filter cake (80 wt% water) to metals recovery"
+    category: solid_waste
+    ports: [{id: in, direction: in}]
+  - id: EFF
+    title: "Filtered soot water to grey water and waste water treatment"
+    category: wastewater
+    ports: [{id: in, direction: in}]
+  - id: HPS
+    title: HP steam export 10 000 kPa(a), saturated
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 10000, provenance: assumed, source: "D-007"}
+      supply_temperature: {value: 584.15, provenance: assumed, source: "saturation at 10 000 kPa(a) (IAPWS), D-007"}
+      min_approach: {value: 25, provenance: assumed, source: "D-007"}
+    ports: [{id: whb, direction: in, kind: energy}, {id: eco, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "ASSUMED: the 25/35 C of utility-cooling-tower"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "ASSUMED: the 25/35 C of utility-cooling-tower"}
+      min_approach: {value: 10, provenance: assumed, source: "ASSUMED"}
+    ports: [{id: e202, direction: in, kind: energy}, {id: e203, direction: in, kind: energy}, {id: agr, direction: in, kind: energy}]
+
+blocks:
+  - id: GAS
+    title: "Gasifier with residue preheat, oxygen compression and moderator steam"
+    class: ReactingChemicals
+    ports:
+      - {id: res, direction: in}
+      - {id: oxy, direction: in}
+      - {id: bfw, direction: in}
+      - {id: raw, direction: out}
+      - {id: hmod, direction: in, kind: energy}
+      - {id: hres, direction: in, kind: energy}
+      - {id: pk, direction: in, kind: energy}
+      - {id: pp, direction: in, kind: energy}
+  - id: SGC
+    title: "Synthesis gas cooler (HP steam) and economiser"
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: raw, direction: in}
+      - {id: gas, direction: out}
+      - {id: hmod, direction: out, kind: energy}
+      - {id: hres, direction: out, kind: energy}
+      - {id: hsup, direction: out, kind: energy}
+      - {id: hreb, direction: out, kind: energy}
+      - {id: hps, direction: out, kind: energy}
+      - {id: eco, direction: out, kind: energy}
+  - id: SCR
+    title: "Soot scrubbing and filtration, COS hydrolysis, gas cooling"
+    class: SeparatingMechanically
+    ports:
+      - {id: gas, direction: in}
+      - {id: cold, direction: out}
+      - {id: cake, direction: out}
+      - {id: eff, direction: out}
+      - {id: hsup, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: AGR
+    title: "Acid gas removal (selective amine wash)"
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: syn, direction: out}
+      - {id: acid, direction: out}
+      - {id: hreb, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  - id: P101
+    block: GAS
+    title: "Residue feed pump"
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: res}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pp}
+  - id: E101
+    block: GAS
+    title: "Residue preheater (HP steam)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: hres}
+  - id: K101
+    block: GAS
+    title: "Oxygen compressor"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: oxy}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pk}
+  - id: B101
+    block: GAS
+    title: "Moderator steam, raised in the synthesis gas cooler"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: bfw}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: hmod}
+  - id: R101A
+    block: GAS
+    title: "Gasifier, step 1: residue to CO, H2, soot and CH4"
+    class: ReactingChemicals
+    reactions: [POX, STGAS, SOOT, METH]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: res, direction: in}
+      - {id: oxy, direction: in}
+      - {id: stm, direction: in}
+      - {id: out, direction: out}
+  - id: R101B
+    block: GAS
+    title: "Gasifier, step 2: the remaining oxygen burns hydrogen"
+    class: ReactingChemicals
+    reactions: [H2_COMB]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R101C
+    block: GAS
+    title: "Gasifier, step 3: shift and COS equilibrium"
+    class: ReactingChemicals
+    reactions: [WGS, COSH]
+    reactor: equilibrium
+    approach: -95
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: raw}
+  - id: E102
+    block: SGC
+    title: "Synthesis gas cooler (HP steam boiler)"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: raw}
+      - {id: out, direction: out}
+      - {id: mod, direction: out, kind: energy, delegates: hmod}
+      - {id: res, direction: out, kind: energy, delegates: hres}
+      - {id: sup, direction: out, kind: energy, delegates: hsup}
+      - {id: reb, direction: out, kind: energy, delegates: hreb}
+      - {id: hps, direction: out, kind: energy, delegates: hps}
+  - id: E103
+    block: SGC
+    title: "Feed water economiser"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: gas}
+      - {id: heat, direction: out, kind: energy, delegates: eco}
+  - id: C201
+    block: SCR
+    title: "Soot scrubber (gas saturated with water)"
+    class: Absorbing
+    recovery:
+      outlets:
+        bot: {C: 1.0, ASH: 1.0, H2O: 0.44653723}
+      provenance: assumed
+      source: "scripts/balance.py: all soot and ash to the soot water (ASSUMED); water by saturation of the gas, D-008"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: wash, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+  - id: E201
+    block: SCR
+    title: "Gas superheater (HP steam)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: hsup}
+  - id: R201
+    block: SCR
+    title: "COS hydrolysis reactor"
+    class: ReactingChemicals
+    reactions: [COSH]
+    reactor: equilibrium
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E202
+    block: SCR
+    title: "Gas cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: V202
+    block: SCR
+    title: "Condensate separator"
+    class: Separating
+    recovery:
+      outlets:
+        cond: {H2O: 0.98699649}
+      provenance: assumed
+      source: "scripts/balance.py: gas saturated with water at 313 K, D-008"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: cold}
+      - {id: cond, direction: out}
+  - id: E203
+    block: SCR
+    title: "Soot water cooler"
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: F201
+    block: SCR
+    title: "Soot water filter press"
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        cake: {C: 1.0, ASH: 1.0, H2O: 0.10726803}
+      provenance: assumed
+      source: "scripts/balance.py: cake of 80 wt% water (REF BREF 2015 section 4.10.3.4), D-008"
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: eff, direction: out, delegates: eff}
+  - id: C301
+    block: AGR
+    title: "Selective amine absorber and regenerator"
+    class: Absorbing
+    recovery:
+      outlets:
+        acid: {H2S: 0.999, CO2: 0.15, H2O: 0.32390178}
+      provenance: assumed
+      source: "99.9 % of the H2S and 15 % of the CO2 ASSUMED; water: acid gas saturated at 313 K and 180 kPa(a) (scripts/balance.py), D-009"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: syn, direction: out, delegates: syn}
+      - {id: acid, direction: out, delegates: acid}
+      - {id: reb, direction: in, kind: energy, delegates: hreb}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+  - id: S1
+    title: "Vacuum residue"
+    from: RES.out
+    to: P101.in
+    template: residue
+    state:
+      design:
+        flow: {value: 25000.0, basis: mass, provenance: assumed, source: "600 t/d, one train of the Sannazzaro plant (Shell 2010), D-002"}
+        composition: {basis: mass_fraction, values: {RES: 0.9995, ASH: 0.0005}, provenance: assumed, source: "refinery-distillation-1's analysis as one pseudo-component, 0.05 wt% ash (REF BREF 2015 Table 3.69), D-003"}
+        temperature: {value: 453.15, provenance: assumed, source: "refinery-distillation-1 S33, rundown at 180 C, D-003"}
+        pressure: {value: 500, provenance: assumed, source: "refinery-distillation-1 S33, D-003"}
+  - id: S24
+    title: "Pumped residue"
+    from: P101.out
+    to: E101.in
+    template: residue
+    state:
+      design:
+        temperature: {value: 453.15, provenance: assumed, source: "pump heat neglected, D-007"}
+        pressure: {value: 7500, provenance: assumed, source: "D-005"}
+        flow: {value: 25000.0, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 941b5bf0eb02d2f3}
+        composition: {basis: mass_fraction, values: {RES: 0.9995, ASH: 0.0005}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 941b5bf0eb02d2f3}
+  - id: S2
+    title: "Preheated residue to the burner"
+    from: E101.out
+    to: R101A.res
+    template: residue
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "250 C for atomising, ASSUMED, D-005"}
+        pressure: {value: 7300, provenance: assumed, source: "D-005"}
+        flow: {value: 25000.0, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S24', fingerprint: f3ea83bd8db1741a}
+        composition: {basis: mass_fraction, values: {RES: 0.9995, ASH: 0.0005}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S24', fingerprint: f3ea83bd8db1741a}
+  - id: S3
+    title: "Oxygen"
+    from: OXY.out
+    to: K101.in
+    template: oxygen
+    state:
+      design:
+        flow: {value: 25867.3, basis: mass, provenance: assumed, source: "scripts/balance.py: oxygen that closes the gasifier's adiabatic energy balance at 1573 K, D-005"}
+        composition: {basis: mole_fraction, values: {O2: 0.997115, AR: 0.002885}, provenance: assumed, source: "asu-1 S8 (GOX), D-003"}
+        temperature: {value: 313.15, provenance: assumed, source: "asu-1 S8, D-003"}
+        pressure: {value: 3100, provenance: assumed, source: "asu-1 S8, 30 barg, D-003"}
+  - id: S4
+    title: "Oxygen to the burner"
+    from: K101.out
+    to: R101A.oxy
+    template: oxygen
+    state:
+      design:
+        temperature: {value: 429.9, provenance: assumed, source: "scripts/balance.py: compression at efficiency 0.75 (ASSUMED), D-010"}
+        pressure: {value: 7500, provenance: assumed, source: "D-005"}
+        flow: {value: 25867.3, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 573cab1780fd343c}
+        composition: {basis: mole_fraction, values: {O2: 0.997115, AR: 0.002885}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 573cab1780fd343c}
+  - id: S5
+    title: "Boiler feed water for the moderator steam"
+    from: BFW.out
+    to: B101.in
+    template: water
+    state:
+      design:
+        flow: {value: 10000.0, basis: mass, provenance: assumed, source: "0.40 kg/kg residue, ASSUMED near the 0.39 to 0.40 of US 4,483,690 A, D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water"}
+        temperature: {value: 378.15, provenance: assumed, source: "deaerated, ASSUMED, D-007"}
+        pressure: {value: 11000, provenance: assumed, source: "D-007"}
+  - id: S6
+    title: "Moderator steam"
+    from: B101.out
+    to: R101A.stm
+    template: water
+    state:
+      design:
+        temperature: {value: 584.15, provenance: assumed, source: "saturation at 10 000 kPa(a), D-007"}
+        pressure: {value: 10000, provenance: assumed, source: "D-007"}
+        flow: {value: 10000.0, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through B101 from S5', fingerprint: 8af8b33fca56aa16}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through B101 from S5', fingerprint: 8af8b33fca56aa16}
+  - id: S7
+    title: "Gasifier model stream after step 1 (not a physical state)"
+    from: R101A.out
+    to: R101B.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 1573.15, provenance: assumed, source: "the outlet's; the step is a calculation path, D-005"}
+        pressure: {value: 6500, provenance: assumed, source: "D-005"}
+        flow: {value: 60867.3, provenance: calculated, source: 'cheme process propagate: reactor R101A from S2 S4 S6', fingerprint: 707d9a56357f74cd}
+        composition: {basis: mole_fraction, values: {RES: 3.71987e-21, ASH: 1.8422e-05, O2: 0.0217319, AR: 0.000624699, H2O: 0.0577074, CO: 0.479436, H2: 0.429189, H2S: 0.00384509, N2: 0.00144191, C: 0.00251062, CH4: 0.00349518}, provenance: calculated, source: 'cheme process propagate: reactor R101A from S2 S4 S6', fingerprint: 550cf178f968be4f}
+  - id: S8
+    title: "Gasifier model stream after step 2 (not a physical state)"
+    from: R101B.out
+    to: R101C.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 1573.15, provenance: assumed, source: "the outlet's; the step is a calculation path, D-005"}
+        pressure: {value: 6500, provenance: assumed, source: "D-005"}
+        flow: {value: 60867.3, provenance: calculated, source: 'cheme process propagate: reactor R101B from S7', fingerprint: 09a13a7bddc16d1b}
+        composition: {basis: mole_fraction, values: {CO: 0.490086, H2: 0.394294, CO2: 0.0, H2O: 0.103419, CH4: 0.00357282, H2S: 0.00393051, COS: 0.0, N2: 0.00147394, AR: 0.000638576, O2: 0.0, C: 0.00256639, ASH: 1.88312e-05, RES: 3.8025e-21}, provenance: calculated, source: 'cheme process propagate: reactor R101B from S7', fingerprint: 592b221ebbf86979}
+  - id: S9
+    title: "Raw gas from the gasifier"
+    from: R101C.out
+    to: E102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 1573.15, provenance: assumed, source: "about 1300 C (REF BREF 2015 section 2.10), D-005"}
+        pressure: {value: 6500, provenance: assumed, source: "about 65 bar (REF BREF 2015 section 2.10), D-005"}
+        flow: {value: 60867.3, provenance: calculated, source: 'cheme process propagate: reactor R101C from S8', fingerprint: e3e7a5d7270aa60c}
+        composition: {basis: mole_fraction, values: {CO: 0.458702, H2: 0.425678, CO2: 0.0312102, H2O: 0.0722088, CH4: 0.00357282, H2S: 0.00375697, COS: 0.000173537, N2: 0.00147394, AR: 0.000638576, O2: 0.0, C: 0.00256639, ASH: 1.88312e-05, RES: 3.8025e-21}, provenance: calculated, source: 'cheme process propagate: reactor R101C from S8', fingerprint: 5dfdc2cb1a85c12d}
+  - id: S10
+    title: "Raw gas after the synthesis gas cooler"
+    from: E102.out
+    to: E103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 623.15, provenance: assumed, source: "39 K above the steam, ASSUMED, D-007"}
+        pressure: {value: 6350, provenance: assumed, source: "D-007"}
+        flow: {value: 60867.3, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S9', fingerprint: 74211d52ab9d5236}
+        composition: {basis: mole_fraction, values: {CO: 0.458702, H2: 0.425678, CO2: 0.0312102, H2O: 0.0722088, CH4: 0.00357282, H2S: 0.00375697, COS: 0.000173537, N2: 0.00147394, AR: 0.000638576, O2: 0.0, C: 0.00256639, ASH: 1.88312e-05, RES: 3.8025e-21}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S9', fingerprint: 74211d52ab9d5236}
+  - id: S11
+    title: "Raw gas to the scrubber"
+    from: E103.out
+    to: C201.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "ASSUMED, above the water dew point, D-007"}
+        pressure: {value: 6300, provenance: assumed, source: "D-007"}
+        flow: {value: 60867.3, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S10', fingerprint: 7889537f0d4bd2d8}
+        composition: {basis: mole_fraction, values: {CO: 0.458702, H2: 0.425678, CO2: 0.0312102, H2O: 0.0722088, CH4: 0.00357282, H2S: 0.00375697, COS: 0.000173537, N2: 0.00147394, AR: 0.000638576, O2: 0.0, C: 0.00256639, ASH: 1.88312e-05, RES: 3.8025e-21}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S10', fingerprint: 7889537f0d4bd2d8}
+  - id: S12
+    title: "Soot-free saturated gas"
+    from: C201.top
+    to: E201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 427.74, provenance: assumed, source: "scripts/balance.py: adiabatic saturation, D-008"}
+        pressure: {value: 6200, provenance: assumed, source: "D-008"}
+        flow: {value: 61772.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S11 S18', fingerprint: f21d4bbdd89ba68b}
+        composition: {basis: mole_fraction, values: {CO: 0.452781, H2: 0.420183, CO2: 0.0308073, H2O: 0.0867369, CH4: 0.0035267, H2S: 0.00370847, COS: 0.000171297, N2: 0.00145491, AR: 0.000630333, O2: 0.0, C: 0.0, ASH: 0.0, RES: 3.75342e-21}, provenance: calculated, source: 'cheme process propagate: separator C201 from S11 S18', fingerprint: f21d4bbdd89ba68b}
+  - id: S13
+    title: "Soot water"
+    from: C201.bot
+    to: E203.in
+    template: liquor
+    state:
+      design:
+        temperature: {value: 427.74, provenance: assumed, source: "scripts/balance.py: adiabatic saturation, D-008"}
+        pressure: {value: 6200, provenance: assumed, source: "D-008"}
+        flow: {value: 4786.23, provenance: calculated, source: 'cheme process propagate: separator C201 from S11 S18', fingerprint: f21d4bbdd89ba68b}
+        composition: {basis: mole_fraction, values: {CO: 0.0, H2: 0.0, CO2: 0.0, H2O: 0.964817, CH4: 0.0, H2S: 0.0, COS: 0.0, N2: 0.0, AR: 0.0, O2: 0.0, C: 0.0349263, ASH: 0.000256276, RES: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S11 S18', fingerprint: f21d4bbdd89ba68b}
+  - id: S14
+    title: "Superheated gas to the COS hydrolysis"
+    from: E201.out
+    to: R201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 437.74, provenance: assumed, source: "scripts/balance.py: 10 K above saturation (ASSUMED), D-008"}
+        pressure: {value: 6150, provenance: assumed, source: "D-008"}
+        flow: {value: 61772.1, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S12', fingerprint: ea549f78b84ab265}
+        composition: {basis: mole_fraction, values: {CO: 0.452781, H2: 0.420183, CO2: 0.0308073, H2O: 0.0867369, CH4: 0.0035267, H2S: 0.00370847, COS: 0.000171297, N2: 0.00145491, AR: 0.000630333, O2: 0.0, C: 0.0, ASH: 0.0, RES: 3.75342e-21}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S12', fingerprint: ea549f78b84ab265}
+  - id: S15
+    title: "Hydrolysed gas"
+    from: R201.out
+    to: E202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 437.92, provenance: assumed, source: "scripts/balance.py: adiabatic, D-008"}
+        pressure: {value: 6100, provenance: assumed, source: "D-008"}
+        flow: {value: 61772.1, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: 993b7b2cd34d26bd}
+        composition: {basis: mole_fraction, values: {CO: 0.452781, H2: 0.420183, CO2: 0.0309782, H2O: 0.086566, CH4: 0.0035267, H2S: 0.00387938, COS: 3.87774e-07, N2: 0.00145491, AR: 0.000630333, O2: 0.0, C: 0.0, ASH: 0.0, RES: 3.75342e-21}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: 60469b2317b3cda9}
+  - id: S16
+    title: "Cooled gas and condensate"
+    from: E202.out
+    to: V202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "ASSUMED, D-008"}
+        pressure: {value: 6000, provenance: assumed, source: "D-008"}
+        flow: {value: 61772.1, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S15', fingerprint: 0b21bc6a829a9447}
+        composition: {basis: mole_fraction, values: {CO: 0.452781, H2: 0.420183, CO2: 0.0309782, H2O: 0.086566, CH4: 0.0035267, H2S: 0.00387938, COS: 3.87774e-07, N2: 0.00145491, AR: 0.000630333, O2: 0.0, C: 0.0, ASH: 0.0, RES: 3.75342e-21}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S15', fingerprint: 0b21bc6a829a9447}
+  - id: S17
+    title: "Cold gas to the acid gas removal"
+    from: V202.gas
+    to: C301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 6000, provenance: assumed, source: "D-008"}
+        flow: {value: 56081.1, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 2cdd7d80b1de10bb}
+        composition: {basis: mole_fraction, values: {CO: 0.495081, H2: 0.459438, CO2: 0.0338723, H2O: 0.00123082, CH4: 0.00385617, H2S: 0.0042418, COS: 4.24001e-07, N2: 0.00159083, AR: 0.00068922, O2: 0.0, C: 0.0, ASH: 0.0, RES: 4.10407e-21}, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 2cdd7d80b1de10bb}
+  - id: S18
+    title: "Condensate returned to the scrubber"
+    from: V202.cond
+    to: C201.wash
+    template: liquor
+    state:
+      design:
+        flow: {value: 5691.0, basis: mass, provenance: assumed, source: "scripts/balance.py: the loop closed on the saturated gas, D-008"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "dissolved gases neglected, D-004"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 6400, provenance: assumed, source: "pumped by P-201, D-008"}
+  - id: S19
+    title: "Cooled soot water"
+    from: E203.out
+    to: F201.in
+    template: liquor
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "ASSUMED, below flashing, D-008"}
+        pressure: {value: 400, provenance: assumed, source: "let down, D-008"}
+        flow: {value: 4786.23, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S13', fingerprint: 9581bdd0c4931abc}
+        composition: {basis: mole_fraction, values: {CO: 0.0, H2: 0.0, CO2: 0.0, H2O: 0.964817, CH4: 0.0, H2S: 0.0, COS: 0.0, N2: 0.0, AR: 0.0, O2: 0.0, C: 0.0349263, ASH: 0.000256276, RES: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S13', fingerprint: 9581bdd0c4931abc}
+  - id: S20
+    title: "Filter cake"
+    from: F201.cake
+    to: CAKE.in
+    template: liquor
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 625.001, provenance: calculated, source: 'cheme process propagate: separator F201 from S19', fingerprint: 3ad6ac63750fc04a}
+        composition: {basis: mole_fraction, values: {H2O: 0.746298, C: 0.251854, ASH: 0.00184801, CO: 0.0, H2: 0.0, CO2: 0.0, CH4: 0.0, H2S: 0.0, COS: 0.0, N2: 0.0, AR: 0.0, O2: 0.0, RES: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F201 from S19', fingerprint: 3ad6ac63750fc04a}
+  - id: S21
+    title: "Filtered soot water"
+    from: F201.eff
+    to: EFF.in
+    template: liquor
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 200, provenance: assumed, source: "D-008"}
+        flow: {value: 4161.23, provenance: calculated, source: 'cheme process propagate: separator F201 from S19', fingerprint: 3ad6ac63750fc04a}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, C: 0.0, ASH: 0.0, CO: 0.0, H2: 0.0, CO2: 0.0, CH4: 0.0, H2S: 0.0, COS: 0.0, N2: 0.0, AR: 0.0, O2: 0.0, RES: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F201 from S19', fingerprint: 3ad6ac63750fc04a}
+  - id: S22
+    title: "Synthesis gas"
+    from: C301.syn
+    to: SYN.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 5850, provenance: assumed, source: "D-009"}
+        flow: {value: 54812.4, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 8de0f7477428b9f6}
+        composition: {basis: mole_fraction, values: {CO: 0.499939, H2: 0.463946, CO2: 0.029074, H2O: 0.00084032, CH4: 0.00389401, H2S: 4.28342e-06, COS: 4.28161e-07, N2: 0.00160644, AR: 0.000695983, O2: 0.0, C: 0.0, ASH: 0.0, RES: 4.14434e-21}, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 8de0f7477428b9f6}
+  - id: S23
+    title: "Acid gas"
+    from: C301.acid
+    to: ACID.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 180, provenance: assumed, source: "D-009"}
+        flow: {value: 1268.67, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 8de0f7477428b9f6}
+        composition: {basis: mole_fraction, values: {CO: 0.0, H2: 0.0, CO2: 0.522878, H2O: 0.0410273, CH4: 0.0, H2S: 0.436094, COS: 0.0, N2: 0.0, AR: 0.0, O2: 0.0, C: 0.0, ASH: 0.0, RES: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 8de0f7477428b9f6}
+  # ---- energy
+  - {id: Q1, title: "Moderator steam raised", kind: energy, from: E102.mod, to: B101.heat, state: {design: {duty: {value: 6328.1, provenance: assumed, source: "scripts/balance.py: 10 t/h of feed water from 378 K to saturated steam at 10 000 kPa(a) (IAPWS), D-007"}}}}
+  - {id: Q2, title: "Residue preheat", kind: energy, from: E102.res, to: E101.heat, state: {design: {duty: {value: 1166.7, provenance: assumed, source: "scripts/balance.py: residue 453 to 523 K at 2.4 kJ/(kg K) (ASSUMED), D-005"}}}}
+  - {id: Q3, title: "Gas superheat before the COS hydrolysis", kind: energy, from: E102.sup, to: E201.heat, state: {design: {duty: {value: 310.8, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q4, title: "Amine reboiler", kind: energy, from: E102.reb, to: C301.reb, state: {design: {duty: {value: 1648.8, provenance: assumed, source: "scripts/balance.py: 2250 kg steam per t of acid gas (REF BREF 2015 section 4.23.5.1, midpoint per t H2S), D-009"}}}}
+  - {id: Q5, title: "HP steam export from the synthesis gas cooler", kind: energy, from: E102.hps, to: HPS.whb, state: {design: {duty: {value: 23063.7, provenance: assumed, source: "scripts/balance.py: heat of the synthesis gas cooler less the plant's own steam uses, D-007"}}}}
+  - {id: Q6, title: "HP steam export, feed water heated in the economiser", kind: energy, from: E103.heat, to: HPS.eco, state: {design: {duty: {value: 4675.4, provenance: assumed, source: "scripts/balance.py: D-007"}}}}
+  - {id: Q7, title: "Gas cooler duty", kind: energy, from: E202.cw, to: CW.e202, state: {design: {duty: {value: 7653.7, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q8, title: "Soot water cooler duty", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 594.1, provenance: assumed, source: "scripts/balance.py: D-008"}}}}
+  - {id: Q9, title: "Amine regenerator condenser and lean amine cooler", kind: energy, from: C301.cw, to: CW.agr, state: {design: {duty: {value: 1648.8, provenance: assumed, source: "scripts/balance.py: taken equal to the reboiler duty (ASSUMED), D-009"}}}}
+  - {id: E1, title: "Oxygen compressor", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 824.1, provenance: assumed, source: "scripts/balance.py: 31 to 75 bar(a), efficiencies 0.75 and 0.95 (ASSUMED), D-010"}}}}
+  - {id: E2, title: "Residue feed pump", kind: energy, from: POWER.p101, to: P101.power, state: {design: {duty: {value: 76.9, provenance: assumed, source: "scripts/balance.py: D-010"}}}}
+  - {id: E3, title: "Other drives (feed water, amine and soot water pumps, filters, fans)", kind: energy, from: POWER.other, to: C301.power, state: {design: {duty: {value: 602.3, provenance: assumed, source: "scripts/balance.py: amine 75 kWh per t of acid gas (REF BREF 2015 section 4.23.5.1), feed water pumps, 10 kWh per t of residue (ASSUMED), D-010"}}}}
+layout: {bfd: {}, pfd: {}}

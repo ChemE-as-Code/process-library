@@ -84,6 +84,7 @@ FUEL_RESIDUE = "a residue or off-gas of no fixed composition sent to fuel; no re
 
 #: Feeds and products without a registry identity, each with the reason.
 NO_REGISTRY_IDENTITY = {
+    "water-softening-1/consumable:softening-resin": SORBENT,
     "cyanocobalamin-1/feed:SALF": "the fermentation medium's mineral salts and trace metals (magnesium, potassium, zinc and others), a lump, not one substance",
     "cyanocobalamin-1/consumable:resin-adsorbent": SORBENT,
     "cyanocobalamin-1/consumable:alumina-adsorbent": SORBENT,
@@ -95,6 +96,7 @@ NO_REGISTRY_IDENTITY = {
     "adiponitrile-1/consumable:potassium-phosphate": "the electrolyte's potassium phosphate, which the source names without saying which orthophosphate (mono-, di- or tripotassium), not one substance",
     "adiponitrile-1/consumable:potassium-borate": "the electrolyte's potassium borate, of no stated boron-oxygen composition, not one substance",
     "adiponitrile-1/consumable:quaternary-ammonium-salt": "ethyltributylammonium phosphate, a speciality electrolyte salt of no stated phosphate form; no registry entry",
+    "anaerobic-wastewater-pretreatment-1/feed:iron-hydroxide": "an iron hydroxide desulfurisation medium (hydrated oxides with a binder), counted as FeOOH, not one substance",
     "aniline-1/consumable:hydrogenation-catalyst": CATALYST,
     "asu-1/consumable:lube-oil": ARTICLE,
     "asu-1/consumable:molecular-sieve": SORBENT,
@@ -113,6 +115,9 @@ NO_REGISTRY_IDENTITY = {
     "co2-electrolysis-bpm-1/consumable:membrane-bpm": ARTICLE,
     "cocarboxylase-1/consumable:strong-acid-resin": SORBENT,
     "cocarboxylase-1/consumable:weak-base-resin": SORBENT,
+    "coke-oven-1/consumable:claus-catalyst": CATALYST,
+    "coke-oven-1/consumable:refractories": "silica bricks, repair mass and door seals of the battery, construction materials, not one substance",
+    "coke-oven-1/consumable:wash-oil": "wash oil of the benzole scrubber, a petroleum or coal tar fraction of no fixed composition",
     "cumene-1/product:HEAVY": FUEL_RESIDUE,
     "dimethyl-ether-1/consumable:dehydration-catalyst": CATALYST,
     "ethanol-1/consumable:hydration-catalyst": CATALYST,
@@ -175,6 +180,7 @@ NO_REGISTRY_IDENTITY = {
     "monoclonal-antibody-1/consumable:polishing-resins": SORBENT,
     "monoclonal-antibody-1/consumable:membranes": ARTICLE,
     "natural-gas-processing-1/consumable:MOLSIEVE": SORBENT,
+    "niacin-1/consumable:ammox-catalyst": CATALYST,
     "nitric-acid-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "oleum-1/feed:CGR": "sulfuric-acid-1's contact gas passing the oleum tower (N2 with O2, Ar, SO2 and SO3), a mixture, not a supply",
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",

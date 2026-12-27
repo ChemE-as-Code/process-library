@@ -17,3 +17,4 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2026-10-28 | process/flowsheet.yaml, process/simulation.yaml, scripts/sic_balance.py | ingot cooling heat to ambient (Q5, terminal AMB), burn-off declared adiabatic, flue and dust templates | boundary-utility and unmapped-emission findings of the LCI |
 | 2026-10-28 | process/, plant.yaml, equipment/, piping/, scripts/sic_balance.py | design basis, materials, reactions, balanced BFD/PFD (4 blocks, 7 steps), lists; furnace on a labelled specific-energy basis | concept flowsheet |
 | 2026-10-28 | all | scaffold from cheme init | start of the case |
+| 2026-12-26 | LCA mappings | Select quartz-sand-1 for SAND | Match the D-005 feed assay (#1529) |

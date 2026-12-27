@@ -1,0 +1,35 @@
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+- id: MSR
+  title: Steam reforming
+  equation: MEOH + H2O -> CO2 + 3 H2
+  stoichiometry:
+    MEOH: -1
+    H2O: -1
+    CO2: 1
+    H2: 3
+  phase: vapor
+  reversible: false
+  catalyst: Cu/ZnO/Al2O3
+  conversion:
+    key: MEOH
+    value: 1.0
+    provenance: assumed
+    source: DESIGN.md D-002
+  sources:
+  - doi:10.1039/D0RA06834A
+- id: COMB_H2
+  title: Combustion of the hydrogen in the PSA tail gas
+  equation: 2 H2 + O2 -> 2 H2O
+  stoichiometry:
+    H2: -1
+    O2: -0.5
+    H2O: 1
+  reversible: false
+  phase: vapor
+  conversion:
+    key: H2
+    value: 1.0
+    provenance: assumed
+    source: DESIGN.md D-002
