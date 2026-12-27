@@ -1,0 +1,43 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory per kg distilled PDO, no credits
+functional_unit: {product: PROD, amount: 1, unit: kg}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Acrolein hydration and hydrogenation
+rights: CC-BY-4.0
+case: design
+system_model: cutoff
+allocation: {method: none}
+flows:
+- {key: 'feed:HEAT', missing: Steam heat delivered to the plant (utility boundary) at battery limit, source: DESIGN.md
+    D-004}
+- {key: 'feed:POW', missing: Electric power delivered to the plant (utility boundary) at battery limit, source: DESIGN.md
+    D-004}
+- {key: 'feed:ACF', missing: Inhibited acrolein at battery limit, source: DESIGN.md D-004}
+- {key: 'feed:WAT', missing: Dilution water at battery limit, source: DESIGN.md D-004}
+- {key: 'feed:HYD', missing: Hydrogen at battery limit, source: DESIGN.md D-004}
+- {key: 'product:COOL', missing: Heat rejected to cooling water (utility boundary) at battery limit, source: DESIGN.md
+    D-004}
+- {key: 'product:PUR', missing: Acrolein bleed at battery limit, source: DESIGN.md D-004}
+- {key: 'product:GAS', missing: Hydrogen bleed at battery limit, source: DESIGN.md D-004}
+- {key: 'product:EFF', missing: Aqueous lights at battery limit, source: DESIGN.md D-004}
+- {key: 'product:TAR', missing: Heavy ends at battery limit, source: DESIGN.md D-004}
+operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED}
+carbon_accounting:
+  content:
+    feed:ACF: {biogenic_fraction: 0, source: 'ASSUMED fossil propylene for the oxidation route in acrolein-1/DESIGN.md'}
+  source: 'DESIGN.md D-001 and D-002: acrolein from acrolein-1 supplies all process carbon.'
+dataset:
+  version: 0.1.0
+  classification: {isic: '2011'}
+  modelling: {principle: attributional}
+  geography: {description: 'Generic site for acrolein hydration and hydrogenation (GLO), one design case'}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: 'ChemE-as-Code, issue #1424; written by the maintainer''s assistant, unreviewed'
+consumables:
+  - {id: resin, title: Acid ion exchange resin, unit: kg, per_year: 40000, missing: No qualified resin dataset, source: "ASSUMED D-004"}
+  - {id: nickel-bed, title: Supported nickel catalyst, unit: kg, per_year: 10000, missing: Support and nickel loading unknown, source: "ASSUMED D-004"}
