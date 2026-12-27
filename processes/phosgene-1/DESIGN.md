@@ -187,6 +187,98 @@ Not changed here (shared files are out of this run's scope):
 - chlor-alkali-1: a phosgene-grade chlorine product (liquefaction and re-evaporation, O2
   removal) for this link.
 
+## D-014 Aspen Plus is the primary simulation (2026-12-27)
+Class A under ADR 0122 (library#1941, #2120): the plant goes Aspen-primary now. The reason is
+"no benchmarked DWSIM box" (core#623), not a property gap that is permanent, so the choice can
+switch later. No DWSIM package covers phosgene or the caustic liquor (D-006), so there is no
+cross-check; ADR 0122 replaces it by four checks, all listed here.
+- Model: `process/aspen/phosgene-1.inp` (hand-written, Aspen Plus V14), reviewed input-only
+  `process/aspen/phosgene-1.bkp` (USER empty, no machine or path strings), run record
+  `process/simulation-run.json` (written by `cheme process simulate --fill`; no other command
+  records an Aspen-primary run, so this file is the run record). Re-running needs an AspenTech
+  licence. Blocks: M101 mixer, R101 RSTOIC (CO + Cl2 -> COCl2, Cl2 conversion 0.99995 as in
+  D-005), E102 and E103 heaters (308.15 K, 253.15 K), V101 FLASH2 (adiabatic), K301 compressor
+  (isentropic, efficiencies as in D-010), X301 RSTOIC (CO oxidation 0.999, phosgene hydrolysis
+  0.99, adiabatic as in D-009). The scrubbed vent S23 enters as a boundary feed.
+- Property method PENG-ROB (Peng-Robinson, ADR 0122 class A) with Aspen's own databanks. The
+  binary parameters come from Aspen's EOS-LIT databank; none were typed in or taken from a paper
+  (ADR 0037). Only N2-CO, N2-O2, N2-AR, O2-AR, N2-CO2 and H2O-CO2 have non-zero values.
+- Scrubber M201/T201 are NOT in the mapped model (`exclude`). A caustic liquor needs ions and
+  ELECNRTL, but `aspen.components` must equal materials.yaml, which holds no ions (core#615).
+  A molecular-salt PR scrubber stops with a missing heat of formation for Na2CO3 and NaOCl, so
+  it was not used. The scrubber is studied in `process/aspen/phosgene-1-scrubber-study.inp`
+  (ELECNRTL, not part of the mapped model, not in the .bkp), see D-016.
+- Diagnostics: the run converges; zero errors; one warning (the vapour pressure of NaOH, a
+  component no stream carries). The block mass balance closes exactly (0 difference); the
+  energy balance equals the sum of block duties. Missing binary parameters: every pair with
+  phosgene (CO, Cl2, N2, O2) is zero (no databank value), see D-016.
+- Check (1) hand balance and `propagate --check` stay clean; (2) the diagnostics above;
+  (3) no sourced data was added; (4) no parameter was fitted. Status: reviewed, not
+  benchmarked (`cheme process simulate` reports `process-sim-method-unbenchmarked`).
+- `specs:` is not allowed for aspen-plus, so the earlier record that X301 is adiabatic (it was
+  a spec) is now the `DUTY=0` of X301 in the input; `cheme process energy` therefore flags
+  X301 as a boundary without a utility.
+- Published to the flowsheet: only the mass flows of S3-S6, S31, S32 (provenance calculated,
+  origin simulated). Compositions stay propagate's, because Aspen lists all 13 components with
+  zeros and the stream templates refuse them; Aspen's compositions are compared instead.
+- The four sodium salts are in the component list only to satisfy `aspen.components`; no stream
+  carries them.
+
+## D-015 Aspen against the hand balance (2026-12-27)
+Rule: size on the more demanding value (ADR 0113, kept by 0122). Every Aspen duty is at or below
+the script's, so the script values stay and nothing is resized.
+
+| item | hand balance | Aspen | difference | class |
+|---|---|---|---|---|
+| Q1 R101 | 5180.76 kW | 5177.75 kW | -0.06 % | property data |
+| Q2 E102 | 1078.48 kW | 1077.30 kW | -0.11 % | property data |
+| Q3 E103 | 481.95 kW | 447.30 kW | -7.2 % | model choice (Raoult + Watson against PR EOS, dissolved gases) |
+| Q6 K301 | 4.800 kW | 4.692 kW | -2.2 % | convention |
+| S3 temperature | 308.43 K | 307.35 K | -1.08 K | property data (heat capacity) |
+| S31 temperature | 303.15 K | 304.47 K | +1.32 K | convention (fan heating) |
+| S32 temperature | 1123.15 K | 1123.38 K | +0.23 K | property data |
+| S5 vapour fraction | 0.2071 | 0.2130 | | model choice |
+| S7 liquid mass | 17 346.05 kg/h | 17 363.27 kg/h | +0.10 % | model choice |
+| S8 vent mass | 354.75 kg/h | 337.54 kg/h | -4.9 % | model choice |
+| S8 vent total | 10.297 kmol/h | 9.713 kmol/h | -5.7 % | model choice |
+| S8 phosgene | 0.9256 kmol/h | 0.9145 kmol/h | -1.2 % | model choice |
+| S4-S6 mole fraction CO | 0.0475232 | 0.0475023 | -4.4e-4 relative | convention (molar masses) |
+| S4-S6 mole fraction COCl2 | 0.949481 | 0.949502 | +2e-5 relative | convention (molar masses) |
+
+- Phosgene lost to the vent: 0.5188 % (Aspen) against 0.5251 % (script). Product S7 is 99.904
+  wt% COCl2 (specification above 99.9, so borderline), with dissolved CO 843 ppmwt (14.6 kg/h)
+  that the script assumed insoluble (D-005, not modelled) and Cl2 34.9 ppmwt (script 34.94).
+- The mass flows of S3-S6, S31, S32 agree with propagate to about 1e-6 relative and are now the
+  Aspen values (before -> after): S3-S6 17 700.8 -> 17 700.807996 kg/h; S31 2526.298 ->
+  2526.2979984 kg/h; S32 2795.68 -> 2795.6800008 kg/h. No equipment size changes.
+- The run's compare entries in simulation.yaml keep the script values as the authored side, so
+  `cheme process simulate` reports the differences above as `aspen-deviation` warnings; they are
+  the classified differences of this table, not open errors.
+
+## D-016 Open: scrubber heat, missing phosgene binary parameters, dissolved CO (2026-12-27)
+Critical differences under ADR 0122, left open for engineering judgement (the stop rule: a unit
+of a different type would be needed). To be filed as a plant-repo issue.
+1. **T-201 needs cooling.** The ELECNRTL study (scrubber study input; the phosgene and Cl2 of S8
+   against 0.343 kg/s of 18 wt% NaOH at 303.15 K) gives, from COCl2 + 4 OH- -> CO3-- + 2 Cl- +
+   2 H2O and Cl2 + 2 OH- -> Cl- + ClO- + H2O: an isothermal duty of -115.4 kW (about 449 kJ per
+   mol phosgene). Adiabatically the liquor reaches 383.7 K at 120 kPa with a vapour fraction of
+   0.02, against the 313.15 K assumed for S24. The once-through T-201 without a cooler (D-008) is
+   therefore not viable. Needed: a liquor cooler of about 115 kW plus about 4 kW inert gas heat
+   and the 4.4 kW pump heat, i.e. a new unit and about 1.9 % more cooling water. Not done here;
+   no equipment-list or flowsheet change.
+2. **Phosgene binary parameters are missing** in Aspen's databanks (CO-COCl2, Cl2-COCl2,
+   N2-COCl2, O2-COCl2 = 0). They decide V-101 and E-103 (vent composition, dissolved gas).
+   They cannot be fitted without measured VLE (ADR 0037). Open until sourced data exist.
+3. **Product purity**: the PR model puts 843 ppmwt CO into S7, which leaves 99.904 wt% COCl2
+   against the specification of D-003 (above 99.9 wt%). With the missing parameters of point 2
+   this is uncertain; the purity margin is thin.
+4. Core limits met: the mapped model cannot hold ions (core#615); `specs` is not allowed for
+   aspen-plus; `simulate --fill` writes the stream `design:` mapping as one-line JSON, which
+   `propagate --fill` then refuses, so those six `design:` blocks were reformatted by hand.
+   `cheme validate` also reports `process-calculated-stale` for the six simulated flows
+   (S3-S6, S31, S32), because it rebuilds the model fingerprint without the native-asset hashes
+   that `simulate` includes; `simulate --check` and `propagate --check` are clean.
+
 ## Calculation maturity (2026-10-28)
 `cheme maturity` reaches no level. "Sourced" fails because the feed flows and compositions are
 assumed (no owner-given or sourced feed); "balanced" fails only on the model basis (the
