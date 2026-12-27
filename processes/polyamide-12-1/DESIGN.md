@@ -30,13 +30,21 @@ nitrogen drying, subject to new rheology and drying data.
 ## Evidence and limits
 
 - **[A]** [US5519097A](https://patents.google.com/patent/US5519097A/en),
-  description (catalysts, corrosion and cleavage) and examples 1–3 read.
+  background and examples 1–4. The patent seeks to avoid leaving a catalyst
+  in the product. Its background reports that the phosphoric acid process
+  in SU 1208044 converted only 99% of the lactam, leaving about 1% monomer.
+  Retained acid accelerates hydrolytic degradation during processing and
+  hot service. Acid also increases corrosion of reactors and processing equipment.
+
   Example 1 processes 42 kg/h lactam with 8 kg/h water, reports an 80 bar
   pressure section, 290 °C wall and two hours in the let-down vessel at
-  1.5 bar. Its number-average molar mass is 14,500 g/mol. Example 2 without
+  1.5 bar. It lists no catalyst, so its <0.3% residual lactam result and
+  number-average molar mass of 14,500 g/mol do not establish performance
+  at 100 mg H3PO4/kg lactam. Example 2 without
   circulation gives 0.5% residual lactam. Example 3 uses hypophosphorous
   acid, chemically distinct from the optional phosphoric acid in the
-  description. None validates the proposed acid programme at scale.
+  description. Example 4 adds a second degassing stage at 0.5 bar and
+  reaches 18,700 g/mol, a benchmark for assessing the no-vacuum finish.
 - **[B]** [Polymers 12 (2020), 2928](https://doi.org/10.3390/polym12122928),
   [open text](https://pmc.ncbi.nlm.nih.gov/articles/PMC7762249/), PA12
   discussion around references 105–108 read for reactive processing.
@@ -63,7 +71,8 @@ from [A]. Capacity is 10,000 t/a dry repeat units over 8,000 h/a, hence
 1. Meter neat lactam at 170 °C with demineralised liquid water at 8/42 kg/kg
    lactam ([A], example 1 ratio). Include dissolved H3PO4 at 100 mg/kg
    lactam on a pure acid basis. Count dilution water within the water dose.
-   Test acid acceleration of initial hydrolysis against a catalyst-free control.
+   Keep phosphoric acid as the **ASSUMED** route framed by #1509. Test
+   whether it accelerates initial hydrolysis against a catalyst-free control.
 2. Circulate through a pressure prepolymeriser and tubular hold section at
    280 °C bulk and 80 bar absolute for a combined 3 h. Maintain water contact
    during opening. Check phase behaviour before assuming uniform mixing.
@@ -94,9 +103,15 @@ reaction or lactam carryover, charge 1,000/0.997 = 1,003.01 kg lactam,
 The 3.01 kg unreacted corresponds to 0.30% of lactam-derived mass.
 This estimates only the monomer contribution to extractables. It leaves
 essentially no specification margin. At 0.5% residual as in [A] example 2,
-the proposed pellets would fail.
+the proposed pellets would fail. At 99% conversion as reported for
+SU 1208044 in [A], the same balance leaves 1,000/0.99 − 1,000 = 10.10 kg
+of free lactam, about 1 wt% in dry pellets. This exceeds the 0.30 wt%
+target. Omit extraction only if pellet assays after degassing confirm
+compliance for the selected catalyst condition.
 
-For **ASSUMED** 100 units per linear chain, chain ends retain
+For **ASSUMED** 100 units per linear chain, the molar mass is
+100 × 197.322 + 18.015 ≈ 19,750 g/mol, above the 14,500 g/mol in [A]
+Example 1 and even the 18,700 g/mol in Example 4. Chain ends retain
 5.068/100 × 18.015 = 0.913 kg water equivalent. Remove about 190.14 kg
 as vapour on a dry basis, excluding quench pickup. Dry output including
 ends, acid and residual is about 1,004.02 kg. This is a screening balance,
@@ -109,6 +124,8 @@ not an equilibrium prediction or a tonne of saleable pellets.
    and compare stripping, washing and recovery if residuals exceed limits.
 2. Obtain acid-dependent opening, chain growth, cyclisation and degradation
    kinetics, catalyst fate and lifetime, residence distributions and scale data.
+   Compare molar mass loss from hydrolytic degradation in pellets retaining
+   acid and catalyst-free controls during melt processing and hot, wet ageing.
    Test a polymer activity model such as PC-SAFT against water/lactam/melt
    VLE and liquid phase separation data. Interaction parameters are missing.
 3. Source plant utility benchmarks for thermal oil and heater fuel, steam
