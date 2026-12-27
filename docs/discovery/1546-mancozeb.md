@@ -4,18 +4,19 @@
 ethylenediamine with carbon disulfide and caustic soda to disodium ethylenebis(dithiocarbamate)
 (nabam), precipitating the polymeric manganese salt with manganese(II) sulfate, then taking up
 zinc from a zinc salt, and finishing by filtration, washing, drying and milling.** Mancozeb is
-chosen over maneb and zineb because it is the member with a current FAO specification [1, 2] and
-the one that forms the least ethylenethiourea (ETU) in storage [3]; nabam, maneb, zineb and
-propineb are variants of the same two- or three-step sequence and are recorded as such below.
+chosen over maneb and zineb because it is the only member of the family with a current FAO
+specification and evaluation [1] and the one that forms the least ethylenethiourea (ETU) in
+storage [3]; nabam, maneb, zineb and propineb are variants of the same two- or three-step sequence
+and are recorded as such below.
 
 This is a discovery brief for a P3 research candidate (parents #306 and #174). It reserves no
 process ID, claims no maturity or review, and authorises no plant design. The boundary ends at
-**technical mancozeb at the plant gate**; wettable powders, dusts and water-dispersible granules
-are formulation and stay outside.
+the **technical concentrate (TK) at the plant gate**; wettable powders, dusts and water-dispersible
+granules are formulation and stay outside.
 
-Numbers in square brackets point to the source register at the end. **ASSUMED** marks our own
-choice. Everything else on this page is calculated here from those sources, and the arithmetic is
-shown.
+Numbers in square brackets point to the source register at the end, which also records each
+source's reuse position. **ASSUMED** marks our own choice. Everything else on this page is
+calculated here from those sources, and the arithmetic is shown.
 
 ## Existing coverage and what this would feed on
 
@@ -28,11 +29,11 @@ shown.
 - The manganese feed is the subject of the sibling brief
   [Manganese sulfate (#1629)](1629-manganese-sulfate.md), which proposes feed-grade MnSO4·H2O with
   at least 31 % Mn. That grade would serve here unchanged.
-- The zinc feed has no library process. The cross-reference recorded on #1546 points at
-  zinc sulfate and zinc chloride from acid leaching of zinc-bearing secondary material, and at
-  #1169 for primary zinc. Buy the zinc salt in, with a stated grade and hydrate form.
-- Hexamethylenetetramine, the stabiliser the current FAO specification permits [2], is also a
-  library gap; `glycine-1` already records it as one.
+- The zinc feed has no library process. The cross-reference recorded on #1546 points at zinc
+  sulfate and zinc chloride from acid leaching of zinc-bearing secondary material, and at #1169
+  for primary zinc. Buy the zinc salt in, with a stated grade and hydrate form.
+- Hexamethylenetetramine (HMTA), which the current specification requires as the stabiliser [1],
+  is also a library gap; `glycine-1` already records it as one.
 - Nothing in the library consumes mancozeb, so this would be a terminal product.
 
 ## Why mancozeb and not maneb, zineb or nabam
@@ -49,20 +50,21 @@ shown.
 Two sourced facts decide the order. First, **ETU growth in storage is worst for maneb, then zineb,
 then mancozeb, and products carrying both manganese and zinc form the least** [3]; a measured
 series went from 0.02–2 % ETU to 0.13–14.5 % after 39 days at 49 °C and 80 % relative humidity,
-with maneb reaching up to 14 % [3]. The zinc step is therefore not decoration: it is what makes
-the product storable, and it is the step whose basis the brief most needs. Second, maneb is
-described as liable to spontaneous combustion [6], which makes the maneb-only variant the harder
-one to dry safely.
+with maneb reaching up to 14 % [3]. The zinc step is therefore not decoration: it is part of what
+makes the product storable, and it is the step whose basis the brief most needs. Second, only
+mancozeb has a current FAO specification: the 1980 specifications for mancozeb technical, dusts
+and dispersible powders were recommended for withdrawal when the current one was adopted [1].
 
 ## Proposed basis and boundary
 
 | Item | Proposal | Status |
 |---|---|---|
-| Functional unit | 1 t of technical mancozeb at the plant gate | proposed |
-| Product grade | FAO tentative specification 34/1/ts/9: minimum declared 85 % mancozeb, tolerance ±3 percentage units; Mn at least 20 % and Zn at least 2.0 % of the mancozeb found; water at most 1.0 % [1] | sourced |
-| ETU at manufacture | at most 0.5 % of the mancozeb content [1]; a reported plant average was 0.07 % over 76 lots from six sites [3] | sourced |
-| Stabiliser | hexamethylenetetramine, at most 20 g/kg, permitted by the current specification 34/TK [2] | sourced, quantity open |
-| Capacity | 10 kt/a of technical product over 8000 h/a, so 1.25 t/h | **ASSUMED**; no plant benchmark found |
+| Functional unit | 1 t of technical concentrate (TK) at the plant gate | proposed |
+| Product grade | FAO specification 34/TK (December 2020): declared mancozeb content 850 g/kg, measured average within ±25 g/kg; HMTA at most 20 g/kg; water at most 10 g/kg; a yellowish powder free of added modifying agents other than the diluent and the stabiliser [1] | sourced |
+| Declared content, manufacturer | 865 g/kg ±25 g/kg, as declared for the material the evaluation assessed [1] | sourced; above the specification's 850 |
+| Metal ratio | the specification fixes the complex at x:y = 1 to 0.092, molecular formula (C4H6MnN2S4)x(Zn)y, relative molecular mass 271.3, CAS 8018-01-7, CIPAC 34 [1] | sourced |
+| Stabiliser | HMTA at 20 g/kg, added to prevent ETU formation and counted as a relevant impurity [1] | sourced |
+| Capacity | 10 kt/a of technical concentrate over 8000 h/a, so 1.25 t/h | **ASSUMED**; no plant benchmark found |
 | Campaign mode | batch or semi-batch precipitation | **ASSUMED**; the continuous-flow variant [5] is a later comparison |
 | Geography | not fixed | open; see the regulatory note below |
 | EDA feed | 99.75 wt%, as `ethyleneamines-1` delivers it | matches the library |
@@ -74,53 +76,58 @@ one to dry safely.
 | Crossing the boundary | Stream | State of knowledge |
 |---|---|---|
 | In | ethylenediamine, carbon disulfide, caustic soda | stoichiometric rates below; the CS2 excess is sourced [5] |
-| In | manganese(II) sulfate monohydrate, zinc sulfate | stoichiometric rates below; the excesses are sourced [5, 7] |
-| In | formaldehyde or hexamethylenetetramine as stabiliser | named [2, 7]; quantity open |
+| In | manganese(II) sulfate monohydrate, zinc sulfate | stoichiometric rates below; the excesses are sourced [5, 8] |
+| In | hexamethylenetetramine, and a dispersant and diluent | required by the product specification [1]; quantities open except HMTA's 20 g/kg maximum |
 | In | process water, wash water, electricity, cooling, drying medium | wash water and utilities not estimated |
-| Out | technical mancozeb powder | 85 % minimum, Mn and Zn as above [1] |
-| Out | mother liquor, mainly sodium sulfate (quantified below) | treatment and any sodium sulfate recovery open |
+| Out | technical concentrate powder | composition table below |
+| Out | precipitation mother liquor, mainly sodium sulfate (quantified below) | treatment and any sodium sulfate recovery open |
+| Out | zinc-treatment liquor, a separate and much smaller stream (quantified below) | fate of its residual zinc open |
 | Out | vent gas: carbon disulfide, hydrogen sulfide | named and bounded below; no measured rate found |
-| Out | dryer exhaust with product dust, ETU | dust containment needed [3]; no rate found |
+| Out | dryer exhaust with product dust and ETU | dust containment needed [3]; no rate found |
 
 Inside the boundary are CS2 and caustic make-up, the nabam reactor, the precipitation, the zinc
-step, filtration and washing, the dryer, milling and packing, plus the vent system. Outside are
-the manufacture of the feeds, formulation, and effluent treatment beyond the battery limit.
+step, filtration and washing, the dryer, milling, stabiliser and diluent addition, packing, and
+the vent system. Outside are the manufacture of the feeds, formulation into WP or WG, and effluent
+treatment beyond the battery limit.
 
 ## The reference product: what the formula has to mean
 
-Mancozeb is a polymer, not a molecule, and both the specification and the databases describe it
-by its metal content rather than by a structure. The published formula is
-(C4H6MnN2S4)x(Zn)y with a molar mass of 271.3 g/mol [6]; the FAO cover page describes it as a
-complex of zinc and maneb containing 20 % Mn and 2.5 % Zn [1].
+Mancozeb is a polymer, not a molecule, and the specification describes it by a metal ratio rather
+than by a structure: molecular formula (C4H6MnN2S4)x(Zn)y with **x:y = 1 to 0.092** and a relative
+molecular mass of **271.3** [1].
 
-Working from our own sums of the CIAAW abridged standard atomic weights [11], the ethylenebis-
-(dithiocarbamate) ligand C4H6N2S4 is 210.346 g/mol and maneb is 265.284 g/mol, so pure maneb
-holds 54.938/265.284 = **20.71 % Mn**. The 20 % minimum therefore demands a nearly stoichiometric
-manganese polymer: there is almost no room for a manganese-poor product.
+Working from our own sums of the CIAAW abridged standard atomic weights [11], the
+ethylenebis(dithiocarbamate) ligand C4H6N2S4 is 210.346 g/mol and maneb is 265.284 g/mol, so pure
+maneb holds 54.938/265.284 = **20.71 % Mn**. The specification's ratio then fixes the composition:
 
-Choosing the zinc index **y = 0.092** per manganese reproduces the published molar mass:
+- M = 265.284 + 0.092 × 65.38 = **271.299 g/mol**, which is the published 271.3 exactly
+- Mn = 54.938/271.299 = **20.25 %**, Zn = 6.015/271.299 = **2.22 %**
 
-- 265.284 − 2 × 0.092 × 1.0080 + 0.092 × 65.38 = **271.11 g/mol**
-- Mn = 54.938/271.11 = **20.26 %**, Zn = 0.092 × 65.38/271.11 = **2.22 %**
-
-Both clear the technical minima of 20 % and 2.0 % [1]. Two independent checks agree. The CIPAC
-conversion the specification uses for the assay, 1.00 % carbon disulfide = 1.78 % mancozeb [1],
-implies 1.78 × 2 × 76.131 = **271.03 g/mol**, and the database value is 271.3 [6]. The three
-figures agree to 0.1 %, so **y = 0.092 and M = 271.11 g/mol is the basis of this brief**.
+So the published relative molecular mass is the plain sum of maneb plus 0.092 zinc atoms, with no
+allowance for charge compensation. Two cross-checks bracket it. The same document gives the ratio
+three times and not identically — 1 to 0.092 in the specification, 1 to 0.094 in the supporting
+information, and 1 to 0.091 in a footnote defining it as the ratio of the Mn(II) complex to the
+Zn(II) complex [1] — which spans M = 271.23 to 271.43, Mn 20.24 to 20.26 % and Zn 2.19 to 2.26 %.
+The CIPAC assay conversion of the withdrawn 1980 specification, 1.00 % carbon disulfide = 1.78 %
+mancozeb [2], implies 1.78 × 2 × 76.131 = 271.03 g/mol, 0.1 % below. **The composition is settled
+to about ±0.1 %, and the brief uses y = 0.092.**
 
 Two caveats go with it, and both are real.
 
-1. **The nominal 2.5 % Zn does not fit the same formula.** Solving for 2.5 % zinc gives y = 0.104
-   and M = 271.87 g/mol, with Mn falling to 20.21 %. The 20 % Mn and 2.5 % Zn on the FAO cover
-   page therefore cannot both be exact for this formula; the technical specification's own minima
-   (20 % and 2.0 %) are the consistent pair. A design should treat zinc between y = 0.092 and
-   y = 0.104 as the band to meet, not a point.
-2. **The composition is not charge-balanced as written.** One divalent ligand carries 2 charges,
+1. **The composition is not charge-balanced as written.** One divalent ligand carries 2 charges,
    but 1.092 divalent metal ions carry 2.184. Either the solid holds about 0.09 mol of an extra
-   anion per unit, which neither the published formula nor the molar mass counts, or zinc binds by
-   displacing the two N–H protons of the ligand. This brief adopts the deprotonation convention
-   above, because it reproduces the published molar mass; the convention is written into the third
-   reaction and is flagged as open point **O-1**.
+   anion per unit, which the published formula and molecular mass do not count, or zinc binds by
+   displacing the two N–H protons of the ligand. The second reading costs 0.184 × 1.0080 =
+   0.186 g/mol, so it predicts 271.11 against the published 271.299 — a difference of 0.07 %.
+   **That 0.07 % is the charge imbalance made visible**, and it is why the balance below is carried
+   on 271.11: the deprotonation reading is the only one that lets the third reaction close on
+   mass. This is open point **O-1**.
+2. **The withdrawn specification's metal minima do not both fit the current ratio.** Its technical
+   material required at least 20 % Mn and 2.0 % Zn of the mancozeb found, and its cover page and
+   dusts specification said 2.5 % Zn [2]. At x:y = 1 to 0.092 the zinc content is 2.22 %, which
+   clears 2.0 % but **fails 2.5 %**. The current specification sets no metal minimum at all [1],
+   so nothing in force today is breached; a design should treat 0.091 ≤ y ≤ 0.094 as the band to
+   meet rather than chase the old 2.5 % figure.
 
 ## Route and reactions
 
@@ -134,10 +141,10 @@ R3  C4H6MnN2S4 + 0.092 ZnSO4 + 0.184 NaOH
 ```
 
 R1 and R2 are each exactly balanced (R1: 60.100 + 152.262 + 79.994 = 256.326 + 36.030 = 292.356;
-R2: 256.326 + 150.994 = 265.284 + 142.036 = 407.320). R3 carries the convention of open point O-1:
-the zinc salt's sulfate leaves with sodium, and the alkali removes the two protons the zinc
-displaces. The patent evidence puts the zinc step **after** filtration, as a wash or a reslurry of
-the maneb cake rather than a second reactor [5, 7].
+R2: 256.326 + 150.994 = 265.284 + 142.036 = 407.320). R3 carries the deprotonation convention of
+open point O-1: the zinc salt's sulfate leaves with sodium, and the alkali removes the two protons
+the zinc displaces. The patent evidence puts the zinc step **after** filtration, as a wash or a
+reslurry of the maneb cake rather than a second reactor [5, 8].
 
 Conditions, all sourced:
 
@@ -151,12 +158,14 @@ Conditions, all sourced:
 | R3 | reslurry of the cake in zinc sulfate solution, stir 10 min, filter | [5], examples |
 | Drying | 120 °C to constant weight | [5], examples |
 
-No source read for this brief states a pressure or a pH for any step. Both are open.
+No source read for this brief states a pressure or a pH for either reaction step. The current
+specification does fix the pH of a 1 % dilution of the **wettable powder** at 6 to 8 [1], which is
+a formulation property, not a reactor condition. Both remain open for the process.
 
 ### Stoichiometric balance per tonne of contained mancozeb
 
-At M = 271.11 g/mol, one tonne of contained mancozeb is 1000/271.11 = **3.68849 kmol**. Ideal
-reagent demand, with no excess and no loss:
+This is the balance that closes. At M = 271.11 g/mol, one tonne of contained mancozeb is
+1000/271.11 = **3.68849 kmol**. Ideal reagent demand, with no excess and no loss:
 
 | kg per t contained mancozeb | In | Out |
 |---|---:|---:|
@@ -170,18 +179,35 @@ reagent demand, with no excess and no loss:
 | Water of reaction (2.184 mol) | | 145.12 |
 | **Total** | **1717.22** | **1717.22** |
 
-The balance closes exactly at this precision; the residual is below 0.01 kg, so under 0.001 %,
-which is rounding. As hydrates the salt demand is **623.39 kg MnSO4·H2O** and
-**97.57 kg ZnSO4·7H2O** per tonne of contained mancozeb.
+The residual is below 0.01 kg, so under 0.001 %, which is rounding. As hydrates the salt demand is
+**623.39 kg MnSO4·H2O** and **97.57 kg ZnSO4·7H2O** per tonne of contained mancozeb.
 
-Per tonne of **technical product at the 85 % minimum** [1], multiply by 0.850: EDA 188.43,
-CS2 477.37, NaOH 273.87, MnSO4 473.40 (529.88 as the monohydrate), ZnSO4 46.56 (82.94 as the
-heptahydrate), against 850.00 kg of mancozeb, 486.28 kg of sodium sulfate and 123.35 kg of water
-of reaction. **The remaining 150 kg of the technical tonne is not described by this balance.** At
-most 10 kg is water and at most 20 kg is the stabiliser [1, 2], and at most 4.25 kg is ETU at the
-0.5 % limit [1]; the rest — occluded salts, excess metal, oligomer of the wrong chain length,
-sulfur species — has no sourced composition. This is open point **O-2** and is the single largest
-hole in the balance.
+### Composition of one tonne of technical concentrate
+
+The technical concentrate is not pure mancozeb, and the specification says what else is in it: a
+diluent and a stabiliser are the only added modifying agents permitted [1]. At the declared
+850 g/kg the tonne closes like this, every row but the last taken from the specification or its
+evaluation:
+
+| kg per t technical concentrate | Mass | Basis |
+|---|---:|---|
+| Mancozeb | 850.0 | declared content, 34/TK [1] |
+| Hexamethylenetetramine | 20.0 | maximum, 34/TK [1] |
+| Water | 10.0 | maximum, 34/TK [1] |
+| Unidentified material | 18.0 | the evaluation's batch analyses closed to 98.2–98.9 %, with unknowns of 1.1–1.8 % [1]; the upper end is taken |
+| Diluent and dispersant | 102.0 | **by difference**; the specification permits exactly these two and no other added agent [1] |
+| **Total** | **1000.0** | |
+
+The feed figures of the previous table scale by 0.850 to this tonne: EDA 188.43, CS2 477.37,
+NaOH 273.87, MnSO4 473.40 (529.88 as the monohydrate), ZnSO4 46.56 (82.94 as the heptahydrate),
+against 486.28 kg of sodium sulfate and 123.35 kg of water of reaction. **The diluent, the
+dispersant and the unidentified material are not given feeds**, because neither their identity nor
+their origin is sourced; the HMTA at 20.0 kg/t is a feed in its own right. Closing the input side
+of the technical tonne therefore still needs the diluent and dispersant identified, which is open
+point **O-2**. The first table remains the balance of record.
+
+At the manufacturer's declared 865 g/kg [1] the same rows leave 87.0 kg/t for diluent and
+dispersant instead of 102.0.
 
 ### Reagent excesses the sources actually use
 
@@ -200,7 +226,7 @@ hole in the balance.
 - **Zinc.** The continuous route offers 500 mL of zinc sulfate at 0.294 g/mL, so 147 g per 5 mol
   of nabam, which is 29.4 g of salt per mol [5]. Read as the heptahydrate that is
   29.4/287.541 = **0.102 mol Zn per mol**, an 11 % excess over the y = 0.092 the specification
-  needs, and it matches the patent's own claimed mancozeb-to-zinc-salt mass ratio of 1:0.1 to
+  fixes, and it matches the patent's own claimed mancozeb-to-zinc-salt mass ratio of 1:0.1 to
   1:0.3 [5]. Read as the anhydrous salt it would be 0.182 mol, nearly double what the product can
   hold. The heptahydrate reading is the self-consistent one, and this brief adopts it; the patent
   does not state the basis, so it is open point **O-3**.
@@ -222,82 +248,133 @@ route every later source uses, so it is not decisive, but a brief that goes furt
 it. At 80 % yield on the EBDC-forming reagents, R1's demand rises to 277.10 kg EDA,
 702.02 kg CS2 and 368.75 kg NaOH per tonne of contained mancozeb.
 
-## The liquor, the gases and the solids
+## The liquors, the gases and the solids
 
-**Mother liquor.** The continuous route mixes equal volumes, 3000 mL of nabam solution against
-3000 mL of manganese solution, per 5 mol [5]: 1.2 L per mol, so **4.43 m3 per tonne of contained
-mancozeb** before any wash water. The 572.10 kg of sodium sulfate in it is then about
-**129 g/L**. Sodium sulfate's solubility swings sharply with temperature, so whether this liquor
-is near saturation, and whether a cold filtrate would deposit the decahydrate in the lines, needs
-a sourced solubility curve this brief does not have (**O-4**). The Indian patent says the sodium
+### Three different liquid streams, not one
+
+The sources describe three volumes, and they must not be added together or confused:
+
+| Stream | Volume per t contained mancozeb | Sodium sulfate in it | Derivation |
+|---|---:|---:|---|
+| Combined **feed to the precipitation** (nabam solution plus manganese solution) | 4.43 m3 | — | the continuous route mixes equal volumes, 3000 mL against 3000 mL per 5 mol, so 1.2 L/mol [5] |
+| **Precipitation mother liquor**, after the cake is filtered off | 4.43 m3 less the water held in the cake, which is **not sourced** | 523.90 kg, so about 118 g/L on the un-reduced volume | R2 makes 1.000 mol of Na2SO4 per mol of product |
+| **Zinc-treatment liquor**, from the reslurry of the cake | 0.369 m3 | 48.20 kg, so about 131 g/L | the zinc step uses 500 mL per 5 mol, so 0.1 L/mol [5] |
+| Wash water, on the filter and after the zinc step | not quantified in any source | dilutes both liquors | [5, 8] describe washing without amounts |
+
+So the 4.43 m3 is a **feed volume**, and the mother liquor is smaller than it by the cake moisture;
+the brief does not know the cake moisture, so it does not state a filtrate volume. The zinc liquor
+is a twelfth of the size and carries a twelfth of the sodium sulfate, but it is the stream that
+carries the excess zinc, so it is the one with a discharge-consent question rather than a volume
+question. Sodium sulfate's solubility swings sharply with temperature, so whether either liquor is
+near saturation, and whether a cold filtrate would deposit the decahydrate in the lines, needs a
+sourced solubility curve this brief does not have (**O-4**). The Indian patent says the sodium
 sulfate by-product could be recovered and used, without saying how [4]; `viscose-staple-1` is the
 library's precedent for a sodium sulfate drain from a CS2 process.
 
-**Carbon disulfide and hydrogen sulfide.** Dithiocarbamates revert to the amine and CS2 in acid
-[3], and nabam at pH 5.0 was found to split into roughly equal amounts of carbon disulfide and
-hydrogen sulfide, faster as the pH falls [9]. The reactor and the precipitation must therefore
-stay alkaline, and the vents must assume both gases. An upper bound: if 20 % of the ligand is lost
-(the complement of the 80 % yield) and every lost unit released both of its dithiocarbamate groups
-as CS2, that is 0.2 × 3.68849 × 152.262 = **112.3 kg CS2 per tonne of contained mancozeb**, with
-hydrogen sulfide of the same order on the equal-split finding. That is a bound, not an estimate,
-and it is far too large to vent: a real design needs a measured split between recovered CS2,
-scrubbed H2S and dissolved loss (**O-5**).
+### Carbon disulfide and hydrogen sulfide
+
+Dithiocarbamates revert to the amine and CS2 in acid [3], and Lopatecki and Newton (1952), as
+cited by the US EPA, found that **nabam decomposed at pH 5.0 into approximately equimolar amounts
+of carbon disulfide and hydrogen sulfide**, with the rate rising as the pH falls [9]. The reactor
+and the precipitation must therefore stay alkaline, and the vents must assume both gases. The EPA
+documents cite this in a toxicological argument about metabolism in the gut, not about a reactor,
+so it establishes the pathway and the equimolar split but not a plant rate.
+
+An upper bound follows from the yield. At 80 % yield the ligand fed is 1/0.80 of the ligand in the
+product, so the **loss is 0.25 mol per mol of product, not 0.20** — the loss is a quarter of the
+product, being a fifth of the feed. If every lost unit released both of its dithiocarbamate groups
+as CS2:
+
+- lost ligand = 0.25 × 3.68849 = 0.92212 kmol per tonne of contained mancozeb
+- CS2 = 2 × 0.92212 × 76.131 = **140.40 kg/t**
+- H2S, equimolar with the CS2 on the finding above = 1.84424 × 34.076 = **62.84 kg/t**
+
+That is a bound, not an estimate, and it is far too large to vent: a real design needs a measured
+split between recovered CS2, scrubbed H2S and dissolved loss (**O-5**).
+
+### Drying, stability and the stabiliser
 
 **Drying is where the brief and the sources conflict.** The continuous route dries at 120 °C to
-constant weight [5]. Mancozeb melts at 189 °C and degrades at 210 °C, and maneb degrades at
-198 °C [6], so 120 °C is below decomposition. But ETU forms on heating: formulations went from
-0.02–2 % to as much as 14.5 % ETU after 39 days at only 49 °C with humidity [3], mancozeb converts
-to ETU almost instantly in boiling water [3], and the specification's own heat-stability test runs
-at 54 ± 2 °C [1]. Holding a wet cake at 120 °C is hard to reconcile with a 0.5 % ETU limit [1],
-let alone with the 0.07 % plants reportedly achieved [3]. Either the cake is nearly dry before it
-sees 120 °C, or the residence time is very short, or the laboratory condition does not transfer.
-A brief that goes further must settle the dryer type, the product temperature and the residence
-time together (**O-6**), and `thiamine-1` is the precedent for keeping CS2 steps on tempered hot
-water rather than steam.
+constant weight [5]. The FAO evaluation reports that mancozeb does not melt under the test
+conditions and that decomposition occurs over **169.8 to 216.1 °C** [1], so 120 °C is below
+decomposition. But ETU forms well below that: formulations went from 0.02–2 % to as much as 14.5 %
+ETU after 39 days at only 49 °C with humidity, and mancozeb converts to ETU almost instantly in
+boiling water [3]. Holding a wet cake at 120 °C is hard to reconcile with ETU control. Either the
+cake is nearly dry before it sees 120 °C, or the residence time is very short, or the laboratory
+condition does not transfer. A brief that goes further must settle the dryer type, the product
+temperature and the residence time together (**O-6**), and `thiamine-1` is the precedent for
+keeping CS2 steps on tempered hot water rather than steam.
 
-**Stabilisation.** The current specification permits hexamethylenetetramine up to 20 g/kg,
-explicitly as a stabiliser [2]. The patent line behind it treats nabam with formaldehyde before
-precipitation and washes the cake with a zinc salt: formaldehyde 0.05–5.0 wt% and soluble zinc
-0.05–5.0 wt% as Zn, preferably 0.1–2.5 wt% of each, with the explicit finding that **zinc alone
-can raise ETU in storage, formaldehyde alone lowers it, and the two together give the lowest**
-[8]. A worked example added 40.6 g of 37 % formaldehyde (15.0 g CH2O, 0.50 mol) to 1115 g of 23 %
-nabam (1.00 mol), held 30 min, and reported 1–2 ppm ETU after a day and 1 ppm after 20 days [8].
-That is 0.5 mol of formaldehyde per mol of nabam, which is large — 55.4 kg CH2O per tonne of
-contained mancozeb — and the example is an aqueous flowable formulation, not technical powder, so
-its zinc assay of 1.1 % total is on the suspension and must not be compared with the
-specification's 2.0 % on mancozeb. Whether a technical product needs formaldehyde at all, or only
-the 20 g/kg of hexamethylenetetramine, is open point **O-7**. Formaldehyde would come from
-`formaldehyde-1` at 50 wt%; hexamethylenetetramine is a library gap.
+**The stabiliser is now a specification requirement, not an option.** The current evaluation states
+that technical mancozeb contains HMTA at 20 g/kg to prevent the formation of ETU, and that it is
+the presence of this stabiliser and a dispersant that makes the material a technical concentrate
+(TK) rather than a technical material (TC) [1]. The evaluation also records a tension worth
+carrying forward: under GHS the maximum for HMTA would be 10 g/kg, and the meeting judged the
+higher 20 g/kg not justified on that basis alone, but accepted it because that level is needed to
+prevent significant ETU formation [1]. A design therefore has a stabiliser dose it cannot simply
+reduce.
+
+The current specification sets **no ETU limit at all** and lists no relevant impurity below
+1 g/kg [1]. The 0.5 %-of-mancozeb ETU limit at manufacture comes from the **withdrawn** 1980
+specification [2], and the reported plant average of 0.07 % over 76 lots from six sites comes from
+work summarised in EHC 78 [3]. Both are useful targets and neither is in force; a design should
+state which it is holding to.
+
+The earlier patent line behind HMTA treats nabam with formaldehyde before precipitation and washes
+the cake with a zinc salt: formaldehyde 0.05–5.0 wt% and soluble zinc 0.05–5.0 wt% as Zn,
+preferably 0.1–2.5 wt% of each, with the explicit finding that **zinc alone can raise ETU in
+storage, formaldehyde alone lowers it, and the two together give the lowest** [8]. A worked example
+added 40.6 g of 37 % formaldehyde (15.0 g CH2O, 0.50 mol) to 1115 g of 23 % nabam (1.00 mol), held
+30 min, and reported 1–2 ppm ETU after a day and 1 ppm after 20 days [8]. That is 0.5 mol of
+formaldehyde per mol of nabam, or 55.4 kg CH2O per tonne of contained mancozeb, and the example is
+an aqueous flowable formulation rather than a technical powder, so its zinc assay of 1.1 % total is
+on the suspension and must not be compared with the product's 2.22 %. Whether a modern technical
+concentrate uses formaldehyde in the reactor as well as HMTA in the product is open point **O-7**.
+Formaldehyde would come from `formaldehyde-1` at 50 wt%; HMTA is a library gap.
 
 ## Physical property data available
 
-Measured values, all from the same public database [6]. They are enough to start a property model
-but not to close one.
+Measured values for mancozeb, from the FAO evaluation's property table [1]. They are determined on
+material of 86.30 % purity by OECD, EPA and CIPAC methods, which the evaluation names.
 
-| Property | Mancozeb | Maneb | Zineb | Nabam |
-|---|---|---|---|---|
-| CAS | 8018-01-7 | 12427-38-2 | 12122-67-7 | 142-59-6 |
-| Formula | (C4H6MnN2S4)x(Zn)y | C4H6MnN2S4 | C4H6N2S4Zn | C4H6N2Na2S4 |
-| Molar mass, g/mol (database) | 271.3 | 265.30 | 275.78 | 256.34 |
-| Our sum from [11] | 271.11 | 265.284 | 275.726 | 256.326 |
-| Appearance | grey to yellow powder | yellow powder | greyish white powder | colourless crystals |
-| Melting / degradation, °C | 189 / 210 | decomposes / 198 | decomposes / 157 | decomposes |
-| Density, g/mL | 1.98 | 1.99 | not given | not given |
-| Vapour pressure, mPa at 20 °C | 0.056 | 0.014 | 0.008 | 1.26 × 10⁻⁷ |
-| Water solubility, mg/L at 20 °C, pH 7 | 6.2 | 178 | 10 | 200 000 |
-| Hydrolysis DT50 at pH 7, 20 °C, d | 1.3 | 1.0 | 8.6 | not given |
+| Property | Value | Note |
+|---|---|---|
+| Appearance | yellowish powder | from the specification's description |
+| Melting point | does not melt under the test conditions | |
+| Decomposition | 169.8 to 216.1 °C | |
+| Solubility in water | 0.017 g/L in unbuffered water at pH 6.8 and 20 °C | |
+| Solubility in acetone | 0.008 g/L at 20 °C | |
+| Solubility in methanol | 0.030 g/L at 20 °C | |
+| Solubility in n-heptane | below 0.001 g/L at 20 °C | |
+| Vapour pressure | estimated 5.49 × 10⁻² Pa at 20 °C for the monomer, 4.12 × 10⁻⁴ Pa for the dimer | estimated, not measured |
+| log Pow | 1.75 | |
 
-The solubility column is the separation: nabam is freely soluble and the three metal salts are
-not, which is exactly why the route is a precipitation. Mancozeb's 6.2 mg/L also bounds the
-dissolved product loss in the 4.43 m3 of liquor at about 27 g per tonne, which is negligible — the
-yield loss is chemistry, not solubility.
+The evaluation adds the warning that matters most for a property model: **some physico-chemical
+properties of mancozeb cannot easily be determined, because the compound dissociates on dissolution
+in water, so standard methods such as those for hydrolysis do not apply** [1]. Any hydrolysis
+half-life quoted for mancozeb should therefore be treated as method-dependent, and none is adopted
+here. The same reason explains why the assay itself needs EDTA to solubilise the polymer before
+HPLC [1]. Water content must be determined by oven method MT 30.2 rather than Karl Fischer,
+because mancozeb reacts with the Karl Fischer reagent and gives erroneous results [1] — a detail
+that also bears on any moisture measurement on the dryer.
 
-ETU itself is C3H6N2S at 102.17 g/mol, CAS 96-45-7, a white crystalline solid [3]; our sum from
-[11] gives 102.155, which agrees.
+No equivalent openly reusable property data was found for maneb, zineb, nabam or propineb, and
+none is asserted here (**O-8**). What the route depends on, though, is sourced: nabam is made and
+handled as a concentrated aqueous solution at 0.427 g/mL [5], while the metal complexes used as
+fungicides are insoluble in water [3] and mancozeb's own solubility is 0.017 g/L [1]. That contrast
+of better than four orders of magnitude is the separation, and it is why the route is a
+precipitation. It also bounds the dissolved product loss: 0.017 g/L across the 4.43 m3 of
+precipitation feed is about 75 g per tonne of contained mancozeb, which is negligible, so the
+yield loss is chemistry and not solubility.
 
-Particle size is a product property the specification does not set for the technical material. The
-continuous route reports 1–2 µm at 30 °C and 250 mL/min per feed, falling to 400–500 nm at 40 °C
-and 700 mL/min [5]; the milling step is what a batch route needs to reach the same place.
+Molar masses used on this page are our own sums of the CIAAW abridged standard atomic weights [11]:
+ligand C4H6N2S4 210.346, nabam 256.326, maneb 265.284, MnSO4 150.994, MnSO4·H2O 169.009, ZnSO4
+161.436, ZnSO4·7H2O 287.541, Na2SO4 142.036, EDA 60.100, CS2 76.131, NaOH 39.997, H2O 18.015,
+H2S 34.076, and ETU C3H6N2S 102.155, which agrees with the 102.17 reported for ETU in EHC 78 [3].
+
+Particle size is a property the technical specification does not set. The continuous route reports
+1–2 µm at 30 °C and 250 mL/min per feed, falling to 400–500 nm at 40 °C and 700 mL/min [5]; the
+milling step is what a batch route needs to reach the same place.
 
 ## Regulatory status, recorded as fact
 
@@ -309,15 +386,16 @@ approval expired on 31 January 2021 [10]. Recital 12 records the grounds: classi
 for reproduction category 1B, the endocrine-disruptor criteria met for humans and most likely for
 non-target organisms, and non-dietary exposure above reference values for the representative uses
 [10]. Recital 20 notes that a fresh application is not precluded [10]. The regulation does not
-mention ETU [10]. The same database row reports mancozeb, maneb, zineb and nabam all as not
-approved under Regulation (EC) No 1107/2009, with approval expired [6]; propineb and metiram were
-not checked for this brief.
+mention ETU [10]. The EU approval status of maneb, zineb, nabam, propineb and metiram was **not
+verified for this brief** and no claim is made about it (**O-13**).
 
 **This brief does not decide the library's position.** It records the status so that a later
 decision — whether to model the process at all, and if so for which geography — is made in the
-open. The EU is not the only market: the FAO specification is current [2], and the Indian patent
-reports 4128 t of production against 4000 t of installed capacity in 1994–95 at one national
-scale [4].
+open. The EU is not the only market: the FAO specification is current and was adopted in December
+2020 on data from a manufacturer, which also records that mancozeb is not under patent and that
+the formulations are registered and sold in the USA, Canada, Mexico, Brazil, India, China,
+Australia, South Africa and the European Union [1], and the Indian patent reports 4128 t of
+production against 4000 t of installed capacity in 1994–95 at one national scale [4].
 
 ## Library precedents, read only
 
@@ -333,66 +411,78 @@ effluent carries both sodium sulfate and zinc, which is this process's effluent 
 
 ## Open points
 
-1. **O-1** The charge balance of the product, and whether zinc enters by displacing N–H protons or
-   brings an anion the published formula does not count.
-2. **O-2** The composition of the 150 kg per technical tonne that is not mancozeb, water,
-   stabiliser or ETU.
+1. **O-1** The charge balance of the product. The published formula and molecular mass are the
+   plain sum of maneb and 0.092 zinc, which leaves about 0.09 mol of cation charge per unit
+   uncompensated; the deprotonation reading the balance uses accounts for it at a cost of 0.07 % in
+   molar mass, but is not stated by any source.
+2. **O-2** The identity and origin of the diluent and dispersant that make up about 102 kg of each
+   technical tonne, and of the 11–18 g/kg the manufacturer's own batch analysis could not identify.
+   Until these are known, the input side of the technical tonne cannot be closed.
 3. **O-3** Whether the zinc salt in the continuous route's examples is the anhydrous salt or the
    heptahydrate, which changes the zinc excess by a factor of about two.
-4. **O-4** The solubility of sodium sulfate over the liquor's temperature range, and whether the
-   filtrate must be kept warm; also whether the sodium sulfate is recovered or discharged.
+4. **O-4** The solubility of sodium sulfate over the liquors' temperature range, and whether either
+   liquor must be kept warm; also whether the sodium sulfate is recovered or discharged, and where
+   the excess zinc in the zinc-treatment liquor goes.
 5. **O-5** The measured split of the yield loss between recovered CS2, scrubbed H2S, ETU and
-   dissolved species, and the resulting vent load. The 112.3 kg/t figure above is a bound only.
-6. **O-6** Dryer type, product temperature, residence time and the moisture at which the cake
-   enters, reconciled against the ETU limit; and the handling rules that follow from maneb being
-   liable to spontaneous combustion [6].
-7. **O-7** Whether technical mancozeb needs formaldehyde as well as hexamethylenetetramine, and
-   at what dose, with ETU measured before and after.
-8. **O-8** pH and pressure for every step; no source read here states either.
-9. **O-9** The conflict over yield between the caustic route and the ammonia route [7], tested on
-   the same basis.
-10. **O-10** Capacity, site and operating hours; the ASSUMED 10 kt/a has no benchmark behind it.
-11. **O-11** Property model. The components are ionic and the product is an insoluble polymer, so
-    this is a precipitation problem, not a VLE one: an electrolyte activity model for the
-    Na–Mn–Zn–SO4–EBDC–water system plus a nucleation and growth basis for the precipitate. No
-    parameters for the EBDC ion were looked up, and no solubility product for maneb or mancozeb was
-    found beyond the water solubilities in the table above.
-12. **O-12** Materials of construction, dust containment at the dryer and packing (EBDCs are skin
+   dissolved species, and the resulting vent load. The 140.40 kg/t CS2 figure above is a bound only.
+6. **O-6** Dryer type, product temperature, residence time and the moisture at which the cake enters,
+   reconciled against an ETU target; and the cake moisture itself, without which the precipitation
+   filtrate volume cannot be stated.
+7. **O-7** Whether a modern technical concentrate uses formaldehyde in the reactor as well as the
+   20 g/kg of HMTA in the product, and the ETU measured before and after.
+8. **O-8** Openly reusable property data for maneb, zineb, nabam and propineb; only mancozeb's are
+   sourced here.
+9. **O-9** pH and pressure for every process step; no source read here states either for the
+   reactions.
+10. **O-10** The conflict over yield between the caustic route and the ammonia route [7], tested on
+    the same basis.
+11. **O-11** Capacity, site and operating hours; the ASSUMED 10 kt/a has no benchmark behind it.
+12. **O-12** Property model. The components are ionic and the product is an insoluble polymer that
+    dissociates on dissolution [1], so this is a precipitation problem, not a VLE one: an
+    electrolyte activity model for the Na–Mn–Zn–SO4–EBDC–water system plus a nucleation and growth
+    basis for the precipitate. No parameters for the EBDC ion were looked up, and no solubility
+    product for maneb or mancozeb was found.
+13. **O-13** The EU approval status of the other family members, which this brief does not claim.
+14. **O-14** Materials of construction, dust containment at the dryer and packing (EBDCs are skin
     sensitisers and the dust is an irritant [3]), and the occupational limits, which must come from
     the site's regulator.
-13. **O-13** Whether the library wants this process at all, given the EU status [10], and if so for
+15. **O-15** Whether the library wants this process at all, given the EU status [10], and if so for
     which geography.
 
 ## Next deliverable
 
-A **block flow diagram with a stream register** for technical mancozeb on 1 t of product, closing
-the liquor and the wash water, with the ideal balance above as the backbone and the sourced
-excesses (CS2 1.10, Mn 1.0–1.1, Zn 1.11) as specified inputs rather than predictions. Points O-2,
-O-5 and O-6 should have a sourced or owner-given basis before anything is called a balanced PFD,
-and O-13 should be answered before either. Nothing here authorises a process folder, a coverage
-entry or 3D work.
+A **block flow diagram with a stream register** for the technical concentrate on 1 t of product,
+closing the precipitation liquor, the zinc liquor and the wash water separately, with the
+contained-mancozeb balance above as the backbone and the sourced excesses (CS2 1.10, Mn 1.0–1.1,
+Zn 1.11) as specified inputs rather than predictions. Points O-2, O-5 and O-6 should have a
+sourced or owner-given basis before anything is called a balanced PFD, and O-15 should be answered
+before either. Nothing here authorises a process folder, a coverage entry or 3D work.
 
 ## Sources
 
 All read on 2026-12-27. Every number on this page is restated or recalculated from these sources
-in our own form; no text, table or figure is reproduced.
+in our own form; no text, table or figure is reproduced. The reuse column records what each source
+permits, because the library publishes everything it holds.
 
-| ID | Source | What was read |
-|---|---|---|
-| 1 | [FAO tentative specifications for plant protection products: mancozeb, AGP:CP/85, Rome 1980](https://www.fao.org/fileadmin/templates/agphome/documents/Pests_Pesticides/Specs/Old_specs/Mancozeb.pdf) | cover page; MANCOZEB TECHNICAL, specification 34/1/ts/9, clauses .1, .2.2, .2.3, .2.4 and .3.1 with notes 2 to 5 (pp. 7–8); the dusts specification 34/2/ts/9 (pp. 9–11) for the 2.5 % zinc figure and the heat-stability test |
-| 2 | FAO specification 34/TK (December 2020) for mancozeb, as reported in the current FAO specification listing | minimum 850 g/kg and hexamethylenetetramine at most 20 g/kg as stabiliser. **The specification document itself could not be retrieved** (the FAO knowledge repository refused automated access); treat these two figures as needing confirmation against the primary document |
-| 3 | [IPCS Environmental Health Criteria 78, *Dithiocarbamate pesticides, ethylenethiourea and propylenethiourea: a general introduction*, WHO 1988](https://www.inchem.org/documents/ehc/ehc/ehc78.htm) | Part A §1.1–1.3, §2.1–2.2 (the diamine + CS2 + NaOH scheme, polymerisation, ETU during manufacture, the 0.07 % average over 76 lots), §1.7–1.8 (sensitisation and dust); Part B §3 and §5.1 (ETU growth at 49 °C and 80 % RH, the maneb > zineb > mancozeb order, boiling water), Table 8 (ETU identity) |
-| 4 | [Indian patent 226219, improved process for the preparation of mancozeb](https://allindianpatents.com/patents/226219-improved-process-for-the-preparation-of-mancozeb) | claims 1 to 5 (nabam at 20–50 °C for 2–8 h, the metal step at 20–80 °C), the 80 % yield at 85 % a.i., CS2 recovery, the sodium sulfate by-product note, the 1994–95 production and capacity figures |
-| 5 | [CN 111333557 A, continuous-flow synthesis of mancozeb](https://patents.google.com/patent/CN111333557A/en) | the nabam recipe (5 mol EDA, 11 mol CS2, 10 mol NaOH at 25 %, 40 °C, to 3000 mL at 0.427 g/mL), the manganese feed (845 g MnSO4·H2O to 3000 mL), the zinc reslurry (500 mL at 0.294 g/mL), claims 2 and 4 to 8, examples 1 to 5 (temperature, flow, particle size), the work-up and the 120 °C drying |
-| 6 | Pesticide Properties Database, University of Hertfordshire: [mancozeb](https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/424.htm), [maneb](https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/426.htm), [zineb](https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/683.htm), [nabam](https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/479.htm) | identity, physical and thermal properties, water and solvent solubility, hydrolysis DT50, EU approval status; maneb's spontaneous-combustion remark |
-| 7 | [US 2,855,418 A, heavy metal ethylene-bis-dithiocarbamates](https://patents.google.com/patent/US2855418A/en) | the ammonia route; example 1 (1700 g water, 130 g of 29 % ammonia, 95.5 g ethylenediamine, 160 g CS2, below 45 °C, 2 h), example 2 (zineb, 83.5 % on EDA), example 3 (maneb), and the 83–85 % against 70–75 % comparison with the sodium route |
-| 8 | [US 4,344,890 A, aqueous fungicidal formulations and their preparation](https://patents.google.com/patent/US4344890A/en) | claim 1 and the description (formaldehyde and soluble zinc each 0.05–5.0 wt%, the zinc-alone finding, the dihydrate preference); example 1 quantities and its 1–2 ppm ETU; examples 2, 3 and 8 ETU figures |
-| 9 | [US EPA, *Common mechanism of action of thiocarbamates and dithiocarbamates* (SAP document, archived)](https://archive.epa.gov/scipoly/sap/meetings/web/pdf/dithiofinal_aug17.pdf) and the [EPA 2001 dithiocarbamate memorandum](https://archive.epa.gov/pesticides/reregistration/web/pdf/dithiocarb.pdf) | the finding that nabam at pH 5.0 gives roughly equal carbon disulfide and hydrogen sulfide, faster as the pH falls |
-| 10 | [Commission Implementing Regulation (EU) 2020/2087 of 14 December 2020 concerning the non-renewal of the approval of the active substance mancozeb, OJ L 423, 15.12.2020, pp. 50–52](https://eur-lex.europa.eu/eli/reg_impl/2020/2087/oj) | recitals 3, 12 and 20; Articles 1 to 5 |
-| 11 | [CIAAW, abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | entries H, C, N, O, Na, S, Mn and Zn, used for every molar mass summed on this page |
-| Index | [Fungicides, Agricultural, 2. Individual Fungicides, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.o12_o06), original edition, §5.1 pp. 164–166 and §5.2 pp. 166–168; and [Zinc Compounds](https://doi.org/10.1002/14356007.a28_537.pub2), pub2, §1.2 and §2 pp. 2–4 | indexed through issue #1546 only; not read for this brief and no number taken from either |
+| ID | Source | What was read | Reuse |
+|---|---|---|---|
+| 1 | [FAO specifications and evaluations for agricultural pesticides: mancozeb, 2021 (FAO document cb2801en)](https://www.fao.org/3/cb2801en/cb2801en.pdf), listed on the [FAO new specifications list](https://www.fao.org/agriculture/crops/thematic-sitemap/theme/pests/jmps/ps-new/en/) | MANCOZEB INFORMATION (p. 3 of 39: formula, x:y, relative molecular mass, CAS, CIPAC number); MANCOZEB TECHNICAL CONCENTRATE, specification 34/TK of December 2020 (p. 4 of 39: description, declared content and tolerance, HMTA and water maxima, notes 1 to 3); MANCOZEB WETTABLE POWDER 34/WP (p. 6 of 39: pH of a 1 % dilution); FAO/WHO evaluation report 34/2020 (pp. 10–13 of 39: withdrawal of the 1980 specifications, the TK-versus-TC reasoning, the 865 g/kg declaration, the HMTA and GHS discussion, the assay methods, the dissociation warning); supporting information Table 1 (p. 17 of 39: physico-chemical properties) and Table 2 (p. 18 of 39: mass balances 98.2–98.9 %, unknowns 1.1–1.8 %, relevant impurities). The document gives the number of batches behind those balances as five on p. 11 and as seven in Table 2, so the batch count is not quoted here | openly downloadable from FAO; the file carries no licence statement, so facts and figures are used here in our own words with the citation and nothing is reproduced |
+| 2 | [FAO tentative specifications for plant protection products: mancozeb, AGP:CP/85, Rome 1980](https://www.fao.org/fileadmin/templates/agphome/documents/Pests_Pesticides/Specs/Old_specs/Mancozeb.pdf) | cover page; MANCOZEB TECHNICAL 34/1/ts/9, clauses .2.2 to .3.1 with notes 2 to 5 (pp. 7–8: the 85 % minimum, the Mn and Zn minima, the 1.78 CS2 factor, the 0.5 % ETU statement); the dusts specification 34/2/ts/9 (pp. 9–11: the 2.5 % zinc figure and the 54 °C heat-stability test). **Withdrawn**: source 1 records that the 1980 specifications were recommended for withdrawal | as source 1 |
+| 3 | [IPCS Environmental Health Criteria 78, *Dithiocarbamate pesticides, ethylenethiourea and propylenethiourea: a general introduction*, WHO 1988](https://www.inchem.org/documents/ehc/ehc/ehc78.htm) | Part A §1.1–1.3, §2.1–2.2 (the diamine + CS2 + NaOH scheme, polymerisation, ETU during manufacture, the 0.07 % average over 76 lots, insolubility of the metal complexes), §1.7–1.8 (sensitisation and dust); Part B §3 and §5.1 (ETU growth at 49 °C and 80 % RH, the maneb > zineb > mancozeb order, boiling water), Table 8 (ETU identity) | WHO/IPCS, free to read; facts restated in our own words, nothing reproduced |
+| 4 | [Indian patent 226219, improved process for the preparation of mancozeb](https://allindianpatents.com/patents/226219-improved-process-for-the-preparation-of-mancozeb) | claims 1 to 5 (nabam at 20–50 °C for 2–8 h, the metal step at 20–80 °C), the 80 % yield at 85 % a.i., CS2 recovery, the sodium sulfate by-product note, the 1994–95 production and capacity figures | published patent disclosure; facts cited, no text reproduced |
+| 5 | [CN 111333557 A, continuous-flow synthesis of mancozeb](https://patents.google.com/patent/CN111333557A/en) | the nabam recipe (5 mol EDA, 11 mol CS2, 10 mol NaOH at 25 %, 40 °C, to 3000 mL at 0.427 g/mL), the manganese feed (845 g MnSO4·H2O to 3000 mL), the zinc reslurry (500 mL at 0.294 g/mL), claims 2 and 4 to 8, examples 1 to 5 (temperature, flow, particle size), the work-up and the 120 °C drying | as source 4 |
+| 6 | *(withdrawn)* The Pesticide Properties Database of the University of Hertfordshire was consulted in drafting and its values have been **removed**. Its [terms and conditions of use](https://sitem.herts.ac.uk/aeru/ppdb/en/docs/Conditions_of_use.pdf) (version May 2025) state that data "may not be copied, reproduced, republished, posted, broadcast or transmitted in any way" without written permission and a licence in place, and that duplicating the data in an article or repository "would be a breach of copyright". That is incompatible with publishing this library, so no PPDB figure appears above | — | reproduction prohibited; linked, not used |
+| 7 | [US 2,855,418 A, heavy metal ethylene-bis-dithiocarbamates](https://patents.google.com/patent/US2855418A/en) | the ammonia route; example 1 (1700 g water, 130 g of 29 % ammonia, 95.5 g ethylenediamine, 160 g CS2, below 45 °C, 2 h), example 2 (zineb, 83.5 % on EDA), example 3 (maneb), and the 83–85 % against 70–75 % comparison with the sodium route | as source 4 |
+| 8 | [US 4,344,890 A, aqueous fungicidal formulations and their preparation](https://patents.google.com/patent/US4344890A/en) | claim 1 and the description (formaldehyde and soluble zinc each 0.05–5.0 wt%, the zinc-alone finding, the dihydrate preference); example 1 quantities and its 1–2 ppm ETU; examples 2, 3 and 8 ETU figures | as source 4 |
+| 9 | US EPA, *Determination of whether dithiocarbamate pesticides share a common mechanism of toxicity*, memorandum of 19 December 2001 ([dithiocarb.pdf](https://archive.epa.gov/pesticides/reregistration/web/pdf/dithiocarb.pdf), p. 23 of the file) and the [executive summary for the FIFRA Scientific Advisory Panel meeting of 7 September 2001](https://archive.epa.gov/scipoly/sap/meetings/web/pdf/dithiofinal_aug17.pdf) | the finding of Lopatecki and Newton (1952), as both documents cite it, that nabam decomposes at pH 5.0 into approximately equimolar amounts of carbon disulfide and hydrogen sulfide, with the rate rising as the pH falls. The primary 1952 paper was not read | work of the US government, public domain |
+| 10 | [Commission Implementing Regulation (EU) 2020/2087 of 14 December 2020 concerning the non-renewal of the approval of the active substance mancozeb, OJ L 423, 15.12.2020, pp. 50–52](https://eur-lex.europa.eu/eli/reg_impl/2020/2087/oj) | recitals 3, 12 and 20; Articles 1 to 5 | EU reuse policy, Commission Decision 2011/833/EU |
+| 11 | [CIAAW, abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | entries H, C, N, O, Na, S, Mn and Zn, used for every molar mass summed on this page | values used, sums are our own |
+| Index | [Fungicides, Agricultural, 2. Individual Fungicides, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.o12_o06), original edition, §5.1 pp. 164–166 and §5.2 pp. 166–168; and [Zinc Compounds](https://doi.org/10.1002/14356007.a28_537.pub2), pub2, §1.2 and §2 pp. 2–4 | indexed through issue #1546 only; not read for this brief and no number taken from either | licensed encyclopedia; pointer only |
 
-Patent examples report what the applicant claims, at laboratory scale, and are not a licence to
-operate; patent status was not checked. Source 2 is reported at second hand and is marked as such.
-Issue review and Project acceptance remain pending, calculation maturity is not assessed, and
-nothing on this page authorises plant design or 3D work.
+The EFSA conclusion on mancozeb and the EU renewal assessment report were sought and could not be
+retrieved; the manufacturing process and the full batch-analysis data behind source 1 are held by
+FAO as commercially confidential information and are not available [1]. Patent examples report what
+the applicant claims, at laboratory scale, and are not a licence to operate; patent status was not
+checked beyond source 1's statement that mancozeb is not under patent. Issue review and Project
+acceptance remain pending, calculation maturity is not assessed, and nothing on this page
+authorises plant design or 3D work.
