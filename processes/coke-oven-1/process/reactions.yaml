@@ -1,0 +1,143 @@
+# Reactions of coke-oven-1 (DESIGN.md D-004, D-006, D-007). Schema: `cheme schema process-reactions`.
+# The carbonisation is a yield step, not a mechanism: each "reaction" forms one product of the raw
+# gas from the elements of the coal, with the share of its key element as a conversion. The shares
+# are design inputs (ASSUMED, checked against the BREF's ranges); no pyrolysis kinetics. What is not
+# converted of C, N and S stays in the coke; step SOL splits the hydrogen left between coke and gas. The heats are in scripts/balance.py (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- carbonisation (yield step CARB)
+  - id: YCH4
+    title: Coal carbon and hydrogen to methane
+    equation: C + 2 H2 -> CH4
+    stoichiometry: {C: -1, H2: -2, CH4: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.054, provenance: assumed, source: "D-004: 5.4 % of the coal's carbon, ASSUMED so that the raw gas holds methane inside the BREF's 20 to 42 vol% (Table 5.1)"}
+  - id: YC2H4
+    title: Coal carbon and hydrogen to ethylene
+    equation: 2 C + 2 H2 -> C2H4
+    stoichiometry: {C: -2, H2: -2, C2H4: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.0080, provenance: assumed, source: "D-004: ASSUMED; with ethane inside the BREF's 2.0 to 8.5 vol% CxHy, which it calls mainly ethylene and ethane (Table 5.1)"}
+  - id: YC2H6
+    title: Coal carbon and hydrogen to ethane
+    equation: 2 C + 3 H2 -> C2H6
+    stoichiometry: {C: -2, H2: -3, C2H6: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.0035, provenance: assumed, source: "D-004: ASSUMED, as YC2H4"}
+  - id: YTAR
+    title: Coal carbon and hydrogen to tar (as naphthalene)
+    equation: 10 C + 4 H2 -> C10H8
+    stoichiometry: {C: -10, H2: -4, TAR: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.034, provenance: assumed, source: "D-004: 3.4 % of the coal's carbon, ASSUMED so that the tar lies inside the BREF's 26 to 48 kg/t coke (Table 5.2)"}
+  - id: YBZ
+    title: Coal carbon and hydrogen to crude benzole (as benzene)
+    equation: 6 C + 3 H2 -> C6H6
+    stoichiometry: {C: -6, H2: -3, BZ: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.0107, provenance: assumed, source: "D-004: ASSUMED so that the recovered benzole lies inside the BREF's 9.1 to 14 kg/t coke (Table 5.2)"}
+  - id: YCO
+    title: Coal oxygen to carbon monoxide
+    equation: 2 C + O2 -> 2 CO
+    stoichiometry: {C: -2, O2: -1, CO: 2}
+    phase: mixed
+    conversion: {key: O2, value: 0.36, provenance: assumed, source: "D-004: ASSUMED so that CO lies inside the BREF's 4.0 to 7.0 vol% (Table 5.1)"}
+  - id: YCO2
+    title: Coal oxygen to carbon dioxide
+    equation: C + O2 -> CO2
+    stoichiometry: {C: -1, O2: -1, CO2: 1}
+    phase: mixed
+    conversion: {key: O2, value: 0.19, provenance: assumed, source: "D-004: ASSUMED so that CO2 lies inside the BREF's 1 to 3 vol% (Table 5.1)"}
+  - id: YH2O
+    title: Coal oxygen to water of pyrolysis
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2, O2: -1, H2O: 2}
+    phase: mixed
+    conversion: {key: O2, value: 0.45, provenance: assumed, source: "D-004: the rest of the coal's oxygen (closure; none left in the coke, ASSUMED)"}
+  - id: YH2S
+    title: Coal sulfur to hydrogen sulfide
+    equation: S + H2 -> H2S
+    stoichiometry: {S: -1, H2: -1, H2S: 1}
+    phase: mixed
+    conversion: {key: S, value: 0.27, provenance: assumed, source: "D-004: ASSUMED so that the recovered sulfur lies inside the BREF's 0.9 to 2 kg/t coke (Table 5.2); 2.2 kg H2S per t of coke forms, against about 2.5 in its section 5.1.4.1; the rest of the sulfur stays in the coke"}
+  - id: YNH3
+    title: Coal nitrogen to ammonia
+    equation: N2(coal) + 3 H2 -> 2 NH3
+    stoichiometry: {NB: -1, H2: -3, NH3: 2}
+    phase: mixed
+    conversion: {key: NB, value: 0.15, provenance: assumed, source: "D-004: ASSUMED so that about 3 kg NH3 per t of coke forms (BREF section 5.1.4.1)"}
+  - id: YN2
+    title: Coal nitrogen to nitrogen gas
+    equation: N2(coal) -> N2
+    stoichiometry: {NB: -1, N2: 1}
+    phase: mixed
+    conversion: {key: NB, value: 0.23, provenance: assumed, source: "D-004: ASSUMED; the other 62 % of the coal's nitrogen stays in the coke (about 1.0 wt%)"}
+  # ---------------------------------------------------------------- combustion (underfiring UFB, pushing PSH)
+  - id: BH2
+    title: Combustion of hydrogen
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2, O2: -1, H2O: 2}
+    phase: vapor
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "complete combustion in the heating flues (ASSUMED, D-007)"}
+  - id: BCH4
+    title: Combustion of methane
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-007)"}
+  - id: BC2H4
+    title: Combustion of ethylene
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-007)"}
+  - id: BC2H6
+    title: Combustion of ethane
+    equation: 2 C2H6 + 7 O2 -> 4 CO2 + 6 H2O
+    stoichiometry: {C2H6: -2, O2: -7, CO2: 4, H2O: 6}
+    phase: vapor
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-007)"}
+  - id: BCO
+    title: Combustion of carbon monoxide
+    equation: 2 CO + O2 -> 2 CO2
+    stoichiometry: {CO: -2, O2: -1, CO2: 2}
+    phase: vapor
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-007); the stack's measured CO is an estimate in lca/lca.yaml"}
+  - id: BBZ
+    title: Combustion of the benzole left in the clean gas (as benzene)
+    equation: 2 C6H6 + 15 O2 -> 12 CO2 + 6 H2O
+    stoichiometry: {BZ: -2, O2: -15, CO2: 12, H2O: 6}
+    phase: vapor
+    conversion: {key: BZ, value: 1.0, provenance: assumed, source: "complete combustion (ASSUMED, D-007)"}
+  - id: BH2S
+    title: Combustion of the hydrogen sulfide left in the clean gas
+    equation: 2 H2S + 3 O2 -> 2 SO2 + 2 H2O
+    stoichiometry: {H2S: -2, O2: -3, SO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: H2S, value: 1.0, provenance: assumed, source: "all sulfur of the fuel gas leaves as SO2 (ASSUMED, D-007)"}
+  - id: BNH3
+    title: Combustion of the ammonia left in the clean gas
+    equation: 4 NH3 + 3 O2 -> 2 N2 + 6 H2O
+    stoichiometry: {NH3: -4, O2: -3, N2: 2, H2O: 6}
+    phase: vapor
+    conversion: {key: NH3, value: 1.0, provenance: assumed, source: "burnt to nitrogen (ASSUMED, D-007); the stack's NOx is an estimate in lca/lca.yaml"}
+  - id: BC
+    title: Coke burnt in air at pushing
+    equation: C + O2 -> CO2
+    stoichiometry: {C: -1, O2: -1, CO2: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.0033, provenance: assumed, source: "the step sets it from AP-42's CO2 of pushing (D-005)"}
+  # ---------------------------------------------------------------- Claus plant with ammonia destruction (CLS)
+  - id: CNH3
+    title: Ammonia destroyed in the Claus furnace
+    equation: 4 NH3 + 3 O2 -> 2 N2 + 6 H2O
+    stoichiometry: {NH3: -4, O2: -3, N2: 2, H2O: 6}
+    phase: vapor
+    conversion: {key: NH3, value: 1.0, provenance: assumed, source: "D-006: complete, ASSUMED (the BREF gives close to 99.9 % for an optimised OxyClaus plant, section 5.3.12.4)"}
+  - id: CH2S
+    title: Hydrogen sulfide to elemental sulfur (overall Claus reaction)
+    equation: 2 H2S + O2 -> 2 S + 2 H2O
+    stoichiometry: {H2S: -2, O2: -1, S: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: H2S, value: 0.96, provenance: assumed, source: "D-006: 96 % in the converters, ASSUMED; the rest returns with the tail gas to the coke oven gas"}

@@ -1,0 +1,648 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A by-product coke oven battery with its gas treatment (DESIGN.md D-001): coal carbonised in
+# slot ovens (yield step), wet quenching, primary cooling with tar separation, H2S and NH3
+# scrubbing with a Claus plant, benzole scrubbing, and underfiring on the plant's own clean gas.
+#
+# Where the values come from:
+# - the coal S1: the industrial blend of Sciazko et al. (2020, CC BY 4.0, NOTICE.md), our mix of
+#   their coal analyses by their blend shares, 8 wt% moisture (D-003);
+# - the raw gas, tar, benzole and coke: the yield step CARB and the split SOL, element shares
+#   ASSUMED (D-004); `cheme process propagate --fill` calculates every stream from them;
+# - coal feed, underfiring gas and the air streams: design specifications (core ADR 0070). The
+#   underfiring gas (spec underfiring) and the quench water (spec quench-water) take their targets
+#   from the heat balance of scripts/balance.py, iterated with propagate (D-007, D-008);
+# - duties and powers: scripts/balance.py (balance-output contract, library ADR 0027).
+# The internal circuits (flushing liquor, wash liquors, wash oil, quench water basin) are not
+# streams (L-3). Coke and gas are stated dry (L-4).
+schema: cheme/process/v1
+kind: flowsheet
+title: Metallurgical coke from coking coal in a by-product coke oven battery with gas treatment (160 t/h, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 160 t/h of dry coke, 8760 h/a (D-002)"
+    default: true
+    capacity: 160 t/h dry metallurgical coke (1.4 Mt/a)
+    provenance: assumed
+    source: "D-002: 1.4 Mt/a, the size of the example plant of the Iron and Steel BREF (2013), Figure 5.11"
+tolerance: {abs: 1.0, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 213000}
+    target: {stream: S8, quantity: flow, value: 160000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 160 t/h of dry coke; the coal charge sets the rate"
+  - id: underfiring
+    vary: {node: SPG, port: uf, initial: 0.48, high: 0.95}
+    target: {stream: S21, quantity: flow, value: 13691, unit: kg/h}
+    provenance: assumed
+    source: "scripts/balance.py: D-007: the clean gas whose lower heating value covers the heat of carbonisation, the wall losses and the waste gas"
+  - id: underfiring-air
+    vary: {stream: S22, initial: 460000}
+    target: {stream: S23, component: O2, quantity: fraction, basis: mole, value: 0.04}
+    provenance: assumed
+    source: "D-007: 4 vol% O2 in the wet waste gas (ASSUMED), about 5 % dry, the reference oxygen of the BREF's stack data (Table 5.5)"
+  - id: pushing-air
+    vary: {stream: S5, initial: 8000}
+    target: {stream: S5, quantity: ratio, basis: mass, per: {stream: S4}, value: 0.05}
+    provenance: assumed
+    source: "D-005: only the air that reacts, with a small excess (ASSUMED); the air drawn through the pushing hood and the quench tower is not counted"
+  - id: quench-water
+    vary: {stream: S6, initial: 90000}
+    target: {stream: S6, quantity: ratio, basis: mass, per: {stream: S4}, value: 0.6253}
+    provenance: assumed
+    source: "scripts/balance.py: D-005: the water evaporated by the hot coke"
+  - id: claus-air
+    vary: {stream: S16, initial: 4000}
+    target: {stream: S17, component: O2, quantity: fraction, basis: mole, value: 0.001}
+    provenance: assumed
+    source: "D-006: air for the ammonia and hydrogen sulfide with 0.1 mol% O2 left (ASSUMED)"
+
+feeds:
+  - {id: COAL, title: "Coking coal blend, as charged (8 wt% moisture)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAIR, title: "Air reacting with the hot coke at pushing", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: QW, title: "Quench water make-up (evaporated)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAIR, title: "Air to the Claus plant", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: UAIR, title: "Combustion air of the underfiring", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: Steam for the ammonia and benzole stills
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 600, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 432.0, provenance: assumed, source: "saturation at 600 kPa(a) (IAPWS-IF97), D-008"}
+    ports: [{id: cln, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: bat, direction: out, kind: energy}
+      - {id: exh, direction: out, kind: energy}
+products:
+  - {id: COKE, title: "Metallurgical coke with its breeze, dry", category: product, ports: [{id: in, direction: in}]}
+  - {id: COG, title: "Clean coke oven gas exported to the works", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: TARP, title: "Crude tar", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: BENZ, title: "Crude benzole", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: SULF, title: "Liquid sulfur from the Claus plant", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Surplus gas condensate to the biological waste water treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Battery stack (underfiring waste gas)", category: emission, ports: [{id: in, direction: in}]}
+  - {id: PLUME, title: "Pushing fume and quench tower plume", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: gcl, direction: in, kind: energy}
+      - {id: cln, direction: in, kind: energy}
+
+blocks:
+  - id: BAT
+    title: Coke oven battery (charging, carbonisation in slot ovens)
+    class: ReactingChemicals
+    ports:
+      - {id: coal, direction: in}
+      - {id: coke, direction: out}
+      - {id: gas, direction: out}
+      - {id: q, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: QCH
+    title: Coke pushing and wet quenching
+    class: RemovingThermalEnergy
+    ports:
+      - {id: coke, direction: in}
+      - {id: air, direction: in}
+      - {id: water, direction: in}
+      - {id: out, direction: out}
+      - {id: plume, direction: out}
+  - id: GCT
+    title: Gas cooling and tar separation (flushing liquor, primary coolers, tar precipitator, exhauster)
+    class: RemovingThermalEnergy
+    ports:
+      - {id: raw, direction: in}
+      - {id: tar, direction: out}
+      - {id: water, direction: out}
+      - {id: gas, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: GCL
+    title: Gas cleaning (H2S and NH3 scrubbing, Claus plant, benzole scrubbing)
+    class: Separating
+    ports:
+      - {id: gas, direction: in}
+      - {id: liq, direction: in}
+      - {id: air, direction: in}
+      - {id: ben, direction: out}
+      - {id: sul, direction: out}
+      - {id: ww, direction: out}
+      - {id: uf, direction: out}
+      - {id: exp, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: UFR
+    title: Oven underfiring (heating flues and regenerators)
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+      - {id: q, direction: out, kind: energy}
+
+steps:
+  - id: CARB
+    block: BAT
+    title: Oven chambers (coal carbonised, yield step)
+    class: ReactingChemicals
+    reactions: [YCH4, YC2H4, YC2H6, YTAR, YBZ, YCO, YCO2, YH2O, YH2S, YNH3, YN2]
+    reactor: conversion
+    ports:
+      - {id: coal, direction: in, delegates: coal}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: q}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: SOL
+    block: BAT
+    title: Hot coke pushed out, raw gas to the collecting main
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        coke: {C: 1.0, ASH: 1.0, S: 1.0, NB: 1.0, H2: 0.16}
+      provenance: assumed
+      source: "D-004: 16 % of the hydrogen that no other product takes stays bound in the coke, ASSUMED (about 0.4 wt% H in the coke)"
+    ports:
+      - {id: in, direction: in}
+      - {id: coke, direction: out, delegates: coke}
+      - {id: gas, direction: out, delegates: gas}
+  - id: PSH
+    block: QCH
+    title: Pushing into the quench car and wet quenching
+    class: ReactingChemicals
+    reactions: [BC]
+    reactor: conversion
+    conversion: {BC: 0.0033}   # AP-42 Table 12.2-9: 8.00 kg CO2 per t of coal charged (D-005)
+    ports:
+      - {id: coke, direction: in, delegates: coke}
+      - {id: air, direction: in, delegates: air}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: QTW
+    block: QCH
+    title: Quench tower with baffles (plume), wharf and screening
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        coke: {C: 1.0, ASH: 1.0, S: 1.0, NB: 1.0, H2: 1.0}
+      provenance: assumed
+      source: "D-005: the solids are the coke product; every gas and the evaporated water leave with the plume. The coke's dust is an LCI estimate"
+    ports:
+      - {id: in, direction: in}
+      - {id: coke, direction: out, delegates: out}
+      - {id: gas, direction: out, delegates: plume}
+  - id: E101
+    block: GCT
+    title: Gooseneck spray, primary coolers and exhauster (raw gas cooled, condensate and tar formed)
+    class: RemovingThermalEnergy
+    ports:
+      - {id: in, direction: in, delegates: raw}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: V101
+    block: GCT
+    title: Tar decanter and tar precipitator
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        tar: {TAR: 1.0}
+        water: {H2O: 1.0}
+      provenance: assumed
+      source: "D-006: all tar to the decanter and the precipitator, all water condensed (ASSUMED; the gas is stated dry, L-4)"
+    ports:
+      - {id: in, direction: in}
+      - {id: tar, direction: out, delegates: tar}
+      - {id: water, direction: out, delegates: water}
+      - {id: gas, direction: out, delegates: gas}
+  - id: C201
+    block: GCL
+    title: H2S and NH3 scrubbers with stripper (acid gas to the Claus plant)
+    class: Absorbing
+    symbol: box
+    recovery:
+      outlets:
+        acid: {H2S: 0.97, NH3: 0.99}
+      provenance: assumed
+      source: "D-006: 97 % of the H2S and 99 % of the NH3, ASSUMED; the BREF gives above 95 % for absorption-stripping circuits (section 5.1.4.4)"
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: acid, direction: out}
+      - {id: gas, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: CLS
+    block: GCL
+    title: Claus plant with ammonia destruction
+    class: ReactingChemicals
+    reactions: [CNH3, CH2S]
+    reactor: conversion
+    ports:
+      - {id: acid, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: V201
+    block: GCL
+    title: Sulfur condenser and tail gas cooler
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        sul: {S: 1.0}
+        water: {H2O: 1.0}
+      provenance: assumed
+      source: "D-006: all sulfur condensed and the water of the tail gas condensed after its return to the raw gas (ASSUMED)"
+    ports:
+      - {id: in, direction: in}
+      - {id: sul, direction: out, delegates: sul}
+      - {id: water, direction: out}
+      - {id: tail, direction: out}
+  - id: MWW
+    block: GCL
+    title: Surplus condensate (stripped)
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: liq}
+      - {id: b, direction: in}
+      - {id: out, direction: out, delegates: ww}
+  - id: C202
+    block: GCL
+    title: Benzole scrubber and wash oil still
+    class: Absorbing
+    symbol: box
+    recovery:
+      outlets:
+        ben: {BZ: 0.95}
+      provenance: given
+      source: "AP-42 (2008) section 12.2.1.4: the wash oil removes about 95 % of the light oil from the gas (D-006)"
+    ports:
+      - {id: in, direction: in}
+      - {id: ben, direction: out, delegates: ben}
+      - {id: gas, direction: out}
+  - id: MTG
+    block: GCL
+    title: Claus tail gas returned to the coke oven gas
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: tail, direction: in}
+      - {id: out, direction: out}
+  - id: SPG
+    block: GCL
+    title: Clean gas to the underfiring and to export
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: uf, direction: out, delegates: uf}
+      - {id: exp, direction: out, delegates: exp}
+  - id: UFB
+    block: UFR
+    title: Heating flues with regenerators
+    class: ReactingChemicals
+    reactions: [BH2, BCH4, BC2H4, BC2H6, BCO, BBZ, BH2S, BNH3]
+    reactor: conversion
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+      - {id: q, direction: out, kind: energy, delegates: q}
+
+streams:
+  - id: S1
+    title: Coking coal blend, as charged
+    from: COAL.out
+    to: CARB.coal
+    template: coalcoke
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design ambient (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        composition: {basis: mass_fraction, values: {C: 0.75868, H2: 0.04036, O2: 0.030617, NB: 0.012328, S: 0.005722, ASH: 0.072293, H2O: 0.08}, provenance: given, source: "D-003: our mix of the nine coal analyses of Sciazko et al. (2020), Energies 13:4953 (CC BY 4.0), Table 2, by the shares of their industrial blend, Table 6: dry C 82.47, H 4.39, O 3.33, N 1.34, S 0.62, ash 7.86 wt%, normalised to 1; with 8 wt% moisture as charged (Table 3: 7.9 to 8.2)"}
+        flow: {value: 213396.0, provenance: calculated, source: 'cheme process propagate: spec rate (S8 flow kg/h 160000)', fingerprint: 0be484a6430ced49}
+  - id: S2
+    title: Coke and raw gas in the oven chambers
+    from: CARB.out
+    to: SOL.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 1323.15, provenance: assumed, source: "D-004: final coke temperature 1050 degC, the average of the industrial oven of Sciazko et al. (2020), section 4.4; inside the BREF's 1000 to 1100 degC"}
+        pressure: {value: 101.4, provenance: assumed, source: "D-004: slightly above atmospheric"}
+        flow: {value: 213396.0, provenance: calculated, source: 'cheme process propagate: reactor CARB from S1', fingerprint: 5223b3e9670c0595}
+        composition: {basis: mole_fraction, values: {C: 0.713502, H2: 0.129676, O2: 0.0, NB: 0.00351814, S: 0.00168001, ASH: 0.0155149, H2O: 0.0683653, CH4: 0.0439823, C2H4: 0.00325794, C2H6: 0.00142535, TAR: 0.00276925, BZ: 0.0014525, CO: 0.00888335, CO2: 0.00234422, H2S: 0.000621373, NH3: 0.00170233, N2: 0.00130512}, provenance: calculated, source: 'cheme process propagate: reactor CARB from S1', fingerprint: c2521fbb26da2de2}
+  - id: S3
+    title: Raw coke oven gas
+    from: SOL.gas
+    to: E101.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 1123.15, provenance: assumed, source: "D-004: 850 degC, the average gas temperature of the industrial oven of Sciazko et al. (2020), section 4.4"}
+        pressure: {value: 101.4, provenance: assumed, source: "D-004: slightly above atmospheric (collecting main)"}
+        flow: {value: 52928.1, provenance: calculated, source: 'cheme process propagate: separator SOL from S2', fingerprint: c1c0f261fe508d0c}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.444537, O2: 0.0, N2: 0.00532622, AR: 0.0, H2O: 0.279, CH4: 0.179493, C2H4: 0.0132957, C2H6: 0.00581688, CO: 0.0362531, CO2: 0.00956681, H2S: 0.00253583, NH3: 0.00694724, BZ: 0.00592768, TAR: 0.0113014, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SOL from S2', fingerprint: c1c0f261fe508d0c}
+  - id: S4
+    title: Hot coke
+    from: SOL.coke
+    to: PSH.coke
+    template: plant
+    state:
+      design:
+        temperature: {value: 1323.15, provenance: assumed, source: "D-004: 1050 degC, as S2"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        flow: {value: 160468.0, provenance: calculated, source: 'cheme process propagate: separator SOL from S2', fingerprint: c1c0f261fe508d0c}
+        composition: {basis: mole_fraction, values: {C: 0.945082, ASH: 0.0205505, S: 0.00222529, NB: 0.00466002, H2: 0.0274823, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SOL from S2', fingerprint: c1c0f261fe508d0c}
+  - id: S5
+    title: Air reacting at pushing
+    from: PAIR.out
+    to: PSH.air
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design ambient (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934) normalised without its CO2, as iron-steel-1"}
+        flow: {value: 8023.4, provenance: calculated, source: 'cheme process propagate: spec pushing-air (S5 per S4 (mass) 0.05)', fingerprint: 0be484a6430ced49}
+  - id: S6
+    title: Quench water make-up
+    from: QW.out
+    to: PSH.water
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design ambient (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: ASSUMED"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "clean water, its dissolved solids not carried (D-005)"}
+        flow: {value: 100341.0, provenance: calculated, source: 'cheme process propagate: spec quench-water (S6 per S4 (mass) 0.6253)', fingerprint: 0be484a6430ced49}
+  - id: S7
+    title: Quenched coke with the plume
+    from: PSH.out
+    to: QTW.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-005: steam at atmospheric pressure"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        flow: {value: 268832.0, provenance: calculated, source: 'cheme process propagate: reactor PSH from S4 S5 S6', fingerprint: 430fa2587a59733a}
+        composition: {basis: mole_fraction, values: {C: 0.643044, ASH: 0.0140291, S: 0.00151912, NB: 0.00318122, H2: 0.0187612, O2: 0.00104296, N2: 0.011824, AR: 0.000141429, H2O: 0.304328, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.00212907, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor PSH from S4 S5 S6', fingerprint: de6adebb13a7bf10}
+  - id: S8
+    title: Metallurgical coke with its breeze, dry
+    from: QTW.coke
+    to: COKE.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-005: 80 degC, the BREF's coke temperature after wet quenching (section 5.1.2.5)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        flow: {value: 160000.0, provenance: calculated, source: 'cheme process propagate: separator QTW from S7', fingerprint: e4b382c1eccad567}
+        composition: {basis: mole_fraction, values: {C: 0.94491, ASH: 0.0206148, S: 0.00223224, NB: 0.00467459, H2: 0.0275683, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator QTW from S7', fingerprint: e4b382c1eccad567}
+  - id: S9
+    title: Pushing fume and quench tower plume
+    from: QTW.gas
+    to: PLUME.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-005: steam at atmospheric pressure"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        flow: {value: 108832.0, provenance: calculated, source: 'cheme process propagate: separator QTW from S7', fingerprint: e4b382c1eccad567}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0032647, N2: 0.0370118, AR: 0.000442705, H2O: 0.952616, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.00666448, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator QTW from S7', fingerprint: e4b382c1eccad567}
+  - id: S10
+    title: Cooled raw gas with tar and condensate
+    from: E101.out
+    to: V101.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: 25 degC, ASSUMED (the BREF: below 20 degC possible with cold water, section 5.1.4.2)"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: exhauster discharge, ASSUMED"}
+        flow: {value: 52928.1, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 863e7a679ef28230}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.444537, O2: 0.0, N2: 0.00532622, AR: 0.0, H2O: 0.279, CH4: 0.179493, C2H4: 0.0132957, C2H6: 0.00581688, CO: 0.0362531, CO2: 0.00956681, H2S: 0.00253583, NH3: 0.00694724, BZ: 0.00592768, TAR: 0.0113014, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 863e7a679ef28230}
+  - id: S11
+    title: Crude tar
+    from: V101.tar
+    to: TARP.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 5874.15, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 1.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+  - id: S12
+    title: Gas condensate (surplus liquor)
+    from: V101.water
+    to: MWW.a
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 20382.2, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 1.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+  - id: S13
+    title: Detarred gas
+    from: V101.gas
+    to: C201.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: exhauster discharge, ASSUMED"}
+        flow: {value: 26671.7, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.626374, O2: 0.0, N2: 0.0075049, AR: 0.0, H2O: 0.0, CH4: 0.252914, C2H4: 0.0187343, C2H6: 0.00819626, CO: 0.0510823, CO2: 0.0134801, H2S: 0.0035731, NH3: 0.00978899, BZ: 0.00835238, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S10', fingerprint: 22d7f5b1e6388589}
+  - id: S14
+    title: Acid gas to the Claus plant
+    from: C201.acid
+    to: CLS.acid
+    template: plant
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-006: ASSUMED; its water vapour is not carried (L-3)"}
+        pressure: {value: 120, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 814.909, provenance: calculated, source: 'cheme process propagate: separator C201 from S13', fingerprint: b8531be3cf527352}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.263427, NH3: 0.736573, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S13', fingerprint: b8531be3cf527352}
+  - id: S15
+    title: Gas without H2S and NH3
+    from: C201.gas
+    to: C202.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 108, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 25856.8, provenance: calculated, source: 'cheme process propagate: separator C201 from S13', fingerprint: b8531be3cf527352}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.634725, O2: 0.0, N2: 0.00760496, AR: 0.0, H2O: 0.0, CH4: 0.256286, C2H4: 0.0189841, C2H6: 0.00830553, CO: 0.0517633, CO2: 0.0136598, H2S: 0.000108622, NH3: 9.9195e-05, BZ: 0.00846373, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S13', fingerprint: b8531be3cf527352}
+  - id: S16
+    title: Air to the Claus plant
+    from: CAIR.out
+    to: CLS.air
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design ambient (D-008)"}
+        pressure: {value: 130, provenance: assumed, source: "D-006: blower, ASSUMED"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934) normalised without its CO2, as iron-steel-1"}
+        flow: {value: 3576.6, provenance: calculated, source: 'cheme process propagate: spec claus-air (S17 O2 mole fraction 0.001)', fingerprint: 0be484a6430ced49}
+  - id: S17
+    title: Claus reaction gas
+    from: CLS.out
+    to: V201.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 115, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 4391.51, provenance: calculated, source: 'cheme process propagate: reactor CLS from S14 S16', fingerprint: bf796344274a51aa}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0553112, NB: 0.0, H2: 0.0, O2: 0.00100039, N2: 0.637756, AR: 0.00666485, H2O: 0.296962, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.00230463, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor CLS from S14 S16', fingerprint: a2850113ff53f6f4}
+  - id: S18
+    title: Liquid sulfur
+    from: V201.sul
+    to: SULF.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-006: ASSUMED, liquid sulfur"}
+        pressure: {value: 115, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 307.001, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 1.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+  - id: S19
+    title: Water of the Claus tail gas
+    from: V201.water
+    to: MWW.b
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 926.186, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 1.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+  - id: S24
+    title: Claus tail gas to the coke oven gas
+    from: V201.tail
+    to: MTG.tail
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 108, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 3158.32, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.00154447, N2: 0.984608, AR: 0.0102896, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.00355803, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 63a2181ec93fa71e}
+  - id: S25
+    title: Surplus condensate to waste water treatment
+    from: MWW.out
+    to: WW.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 21308.4, provenance: calculated, source: 'cheme process propagate: mixer MWW from S12 S19', fingerprint: 990eba9228a1db14}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 1.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MWW from S12 S19', fingerprint: 6499f9d65dcbca21}
+  - id: S26
+    title: Crude benzole
+    from: C202.ben
+    to: BENZ.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 108, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 1783.82, provenance: calculated, source: 'cheme process propagate: separator C202 from S15', fingerprint: dc65b3cea15b37d8}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, H2O: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.0, H2S: 0.0, NH3: 0.0, BZ: 1.0, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S15', fingerprint: dc65b3cea15b37d8}
+  - id: S27
+    title: Gas after the benzole scrubber
+    from: C202.gas
+    to: MTG.gas
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 106, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 24073.0, provenance: calculated, source: 'cheme process propagate: separator C202 from S15', fingerprint: dc65b3cea15b37d8}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.63987, O2: 0.0, N2: 0.0076666, AR: 0.0, H2O: 0.0, CH4: 0.258363, C2H4: 0.019138, C2H6: 0.00837285, CO: 0.0521829, CO2: 0.0137705, H2S: 0.000109502, NH3: 9.9999e-05, BZ: 0.000426617, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S15', fingerprint: dc65b3cea15b37d8}
+  - id: S20
+    title: Clean coke oven gas
+    from: MTG.out
+    to: SPG.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 106, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 27231.3, provenance: calculated, source: 'cheme process propagate: mixer MTG from S24 S27', fingerprint: df371aac2d821b3b}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.615376, O2: 5.91224e-05, N2: 0.0450639, AR: 0.000393886, H2O: 0.0, CH4: 0.248473, C2H4: 0.0184054, C2H6: 0.00805234, CO: 0.0501853, CO2: 0.0132434, H2S: 0.000241512, NH3: 9.6171e-05, BZ: 0.000410286, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MTG from S24 S27', fingerprint: e6c8478c7fa96ce7}
+  - id: S21
+    title: Clean gas to the underfiring
+    from: SPG.uf
+    to: UFB.gas
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 106, provenance: assumed, source: "D-006: ASSUMED"}
+        flow: {value: 13691.0, provenance: calculated, source: 'cheme process propagate: splitter SPG from S20', fingerprint: 39ae4bdb7e4a4abe}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.615376, O2: 5.91224e-05, N2: 0.0450639, AR: 0.000393886, H2O: 0.0, CH4: 0.248473, C2H4: 0.0184054, C2H6: 0.00805234, CO: 0.0501853, CO2: 0.0132434, H2S: 0.000241512, NH3: 9.6171e-05, BZ: 0.000410286, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPG from S20', fingerprint: 348ea659307502a1}
+  - id: S28
+    title: Clean gas exported
+    from: SPG.exp
+    to: COG.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 106, provenance: assumed, source: "D-006: ASSUMED; the pressure of the works' gas network is outside the boundary"}
+        flow: {value: 13540.3, provenance: calculated, source: 'cheme process propagate: splitter SPG from S20 S21', fingerprint: 00ef22d3e90ec053}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.615376, O2: 5.91224e-05, N2: 0.0450639, AR: 0.000393886, H2O: 0.0, CH4: 0.248473, C2H4: 0.0184054, C2H6: 0.00805234, CO: 0.0501853, CO2: 0.0132434, H2S: 0.000241512, NH3: 9.6171e-05, BZ: 0.000410286, TAR: 0.0, SO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SPG from S20', fingerprint: 348ea659307502a1}
+  - id: S22
+    title: Combustion air
+    from: UAIR.out
+    to: UFB.air
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "design ambient (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934) normalised without its CO2, as iron-steel-1"}
+        flow: {value: 237339.0, provenance: calculated, source: 'cheme process propagate: spec underfiring-air (S23 O2 mole fraction 0.04)', fingerprint: 0be484a6430ced49}
+  - id: S23
+    title: Underfiring waste gas
+    from: UFB.out
+    to: STACK.in
+    template: plant
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-007: 250 degC after the regenerators, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (D-008)"}
+        flow: {value: 251030.0, provenance: calculated, source: 'cheme process propagate: reactor UFB from S21 S22', fingerprint: bf7d47d0d4b06676}
+        composition: {basis: mole_fraction, values: {C: 0.0, ASH: 0.0, S: 0.0, NB: 0.0, H2: 0.0, O2: 0.0399998, N2: 0.704247, AR: 0.00840028, H2O: 0.188415, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, CO: 0.0, CO2: 0.058899, H2S: 0.0, NH3: 0.0, BZ: 0.0, TAR: 0.0, SO2: 3.87303e-05}, provenance: calculated, source: 'cheme process propagate: reactor UFB from S21 S22', fingerprint: bb49df3be6648be2}
+  # energy streams: every duty and power from scripts/balance.py (D-007, D-008)
+  - {id: Q1, title: "Heat through the oven walls", kind: energy, from: UFB.q, to: CARB.q, state: {design: {duty: {value: 145747.7, provenance: assumed, source: "scripts/balance.py: D-007: the heat of the hot coke, the raw gas and the evaporated moisture with the surface losses of the battery"}}}}
+  - {id: Q2, title: "Raw gas cooling and condensation", kind: energy, from: E101.cw, to: CW.gcl, state: {design: {duty: {value: 53197.1, provenance: assumed, source: "scripts/balance.py: D-008: the raw gas from 850 to 25 degC with its water condensed"}}}}
+  - {id: Q3, title: "Steam to the ammonia and benzole stills", kind: energy, from: LPS.cln, to: C201.stm, state: {design: {duty: {value: 8355.6, provenance: assumed, source: "scripts/balance.py: D-008: 188 MJ per t of coke, the steam input of the BREF example plant (Figure 5.11), inside 60 to 800 MJ/t (Table 5.2)"}}}}
+  - {id: Q4, title: "Heat rejected by the gas cleaning and the Claus plant", kind: energy, from: C201.cw, to: CW.cln, state: {design: {duty: {value: 12026.9, provenance: assumed, source: "scripts/balance.py: D-008: the steam heat Q3 and the heat of the Claus reactions"}}}}
+  - {id: P1, title: "Battery, coal and coke handling, pumps and fans", kind: energy, from: POWER.bat, to: CARB.pw, state: {design: {duty: {value: 2401.3, provenance: assumed, source: "scripts/balance.py: D-008: 63 MJ per t of coke, the electricity of the BREF example plant (Figure 5.11), less the exhauster P2"}}}}
+  - {id: P2, title: "Exhauster", kind: energy, from: POWER.exh, to: E101.pw, state: {design: {duty: {value: 398.7, provenance: assumed, source: "scripts/balance.py: D-008: the cooled gas raised by 15 kPa, isentropic efficiency 0.70, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}
