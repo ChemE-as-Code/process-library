@@ -16,6 +16,19 @@ Hydrogen-bromide-1 burns hydrogen with bromine. Review their bromine handling,
 absorption and distillation concepts for reuse without importing their yields
 or assuming an acid co-product. Follow benzyl-bromide-1's taxonomy convention.
 
+Route screening (engineering judgements unless cited):
+
+- **Select direct liquid-phase addition.** EPA §E.1.1 documents this route.
+  It uses the two available feed types directly and permits cooling in the
+  liquid reaction zone.
+- **Defer gas-phase contact.** It would require vaporising the assumed liquid
+  bromine feed without a demonstrated heat-removal advantage.
+- **Defer HBr addition to vinyl bromide or successive addition to acetylene.**
+  Both need evidence of selectivity for 1,2- over 1,1-dibromoethane before
+  the separation burden can be assessed.
+- **Exclude bromine extraction from brine into tetrabromoethane.** US3095459A
+  integrates upstream bromine recovery and adds a solvent separation.
+
 ## D2. Normalise to one tonne of contained EDB
 
 Generic site, no annual capacity or hourly rate selected. ASSUMED pure gaseous
@@ -43,6 +56,8 @@ and zero for elemental bromine in its liquid reference state, gives
     Heat released = 132.8 MJ/kmol × 5.323 kmol/t ≈ 707 MJ/t
 
 This screening estimate excludes mixing, sensible and phase-change duties.
+EPA §E.1.1 describes internal cooling coils. The jacket and external loop
+below are engineering alternatives proposed here.
 Local gas absorption can concentrate heat release. Compare a jacketed contactor
 (limited by vessel area) with recirculating EDB through an external cooler
 (more area available, additional leak points and dependence on circulation).
@@ -53,6 +68,11 @@ and cooling or circulation failure analysis before sizing or setting feed limits
 
 Proposed sequence after reaction is residual bromine washing or neutralisation,
 aqueous phase separation, drying and distillation to closed product storage.
+US3095459A Example 1 describes a soda wash followed by vacuum distillation
+to separate EDB from tetrabromoethane. This supports the order of those
+operations by analogy only. The full sequence, including phase separation
+and drying, is ASSUMED pending impurity and product specifications.
+
 Track wash water and reagent, cooling water for reaction and condensation,
 electricity for circulation and gas handling, and reboiler steam. Utility
 grades, consumption and waste treatment destinations remain open.
@@ -81,6 +101,10 @@ recycle, heat sinks and all loss paths. No tier, inventory or 3D progression.
 
 ## Evidence and reuse
 
+- [US EPA, Final Scope of the Risk Evaluation for Ethylene Dibromide](https://www.epa.gov/sites/default/files/2020-09/documents/casrn_106-93-4_ethylene_dibromide_finalscope.pdf)
+  Read Appendix E §E.1.1 and Figure_Apx E-1 for liquid-phase addition and internal coils. Factual summary only. No figure or operating limits adopted.
+- [US3095459A, Production of ethylene dibromide](https://patents.google.com/patent/US3095459A/en)
+  Read Description, Example 1 for solvent extraction, washing and distillation. Qualitative comparison only. No text, conditions or yields reproduced.
 - Ullmann's *Bromine Compounds*, pub2, [DOI](https://doi.org/10.1002/14356007.a04_405.pub2),
   §1.4.1 pp. 8–9, exposure discussion p. 18 and §1.6 p. 19. Read status
   reported by #1587 only. Citation and scope pointer only.
