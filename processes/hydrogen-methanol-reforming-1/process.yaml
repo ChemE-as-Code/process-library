@@ -1,0 +1,50 @@
+schema: cheme-as-code/process/v1
+id: hydrogen-methanol-reforming-1
+title: On-site hydrogen by methanol steam reforming and PSA
+summary: Continuous small generator with condensate recycle and PSA tail gas fired in the thermal oil heater. Ideal
+  component splits and complete conversion.
+families:
+- hydrogen
+maturity: concept
+validation:
+  status: unreviewed
+chemistry:
+  inputs:
+  - chemical: methanol
+    role: feedstock
+    inventory_key: feed:M
+  - chemical: water/demineralised
+    role: feedstock
+    inventory_key: feed:W
+  - chemical: air
+    role: feedstock
+    inventory_key: feed:AIR
+  outputs:
+  - chemical: hydrogen
+    role: main-product
+    inventory_key: product:H2P
+  - chemical: carbon-dioxide
+    role: emission
+    note: Stack component of product:FLUE
+  utilities:
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+  - chemical: cooling-water
+    role: utility
+    inventory_key: product:CW
+basis:
+  capacity: 10 kg/h hydrogen
+  location: Generic industrial site
+references:
+- title: Modelling of packed bed and coated wall microreactors for methanol steam reforming for hydrogen production
+  url: https://doi.org/10.1039/D0RA06834A
+lca:
+  source: auto
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/hydrogen-methanol-reforming-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

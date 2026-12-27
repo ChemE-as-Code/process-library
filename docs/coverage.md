@@ -342,20 +342,25 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `acetylacetone` | Acetylacetone (2,4-pentanedione) | oxygenates | n/a, to be sourced | n/a | isopropenyl-acetate, claisen, acetoacetate, metal-acetylacetonates | - | 2 | acetylacetone-1 (T2) |
 | - | `activated-carbon` | Granular activated carbon | inorganic-chemicals | n/a, to be sourced | low | - | phosgene, thionyl-chloride | 2 | activated-carbon-1 (T2) |
 | - | `anthraquinone` | Anthraquinone | oxygenates | n/a, to be sourced | n/a | phthalic-anhydride-benzene, anthracene-oxidation, naphthalene-naphthoquinone | - | 2 | anthraquinone-1 (T2) |
+| - | `azodicarbonamide` | Azodicarbonamide (chemical blowing agent) | nitrogen-organics | n/a, to be sourced | n/a | chlorine-oxidation, peroxide-oxidation, chlorate-oxidation | - | 2 | - |
 | - | `biphenyl` | Biphenyl by thermal benzene coupling | aromatics | n/a, to be sourced | n/a | - | - | 2 | biphenyl-1 (T2) |
 | - | `butanone` | Butanone (methyl ethyl ketone) from n-butenes via 2-butanol | oxygenates | n/a, to be sourced | low; VOC emissions | - | hydrazine | 2 | butanone-1 (T2) |
 | - | `carbon-disulfide` | Carbon disulfide | sulfur-organics | n/a, to be sourced | low | - | thiamine | 2 | carbon-disulfide-1 (T2) |
 | - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
 | - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
+| - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
+| - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
+| - | `hydrogen-methanol-reforming` | Hydrogen by methanol steam reforming | hydrogen | n/a, to be sourced | low | - | - | 2 | hydrogen-methanol-reforming-1 (T2) |
 | - | `linear-paraffins` | Linear paraffins from kerosene | refining | n/a, to be sourced | low | molecular-sieve | linear-alkylbenzene | 2 | linear-paraffins-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
 | - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
+| - | `niacin` | Niacin (nicotinic acid and nicotinamide) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | niacin-1 (T2) |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
@@ -368,8 +373,10 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `sodium-tripolyphosphate` | Sodium tripolyphosphate (STPP) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-tripolyphosphate-1 (T2) |
 | - | `sulfanilic-acid` | Sulfanilic acid | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | sulfanilic-acid-1 (T2) |
 | - | `synthesis-gas-residue` | Synthesis gas (CO-rich, from heavy residue) | syngas | n/a, to be sourced | n/a | - | - | 2 | syngas-residue-pox-1 (T2) |
+| - | `tetrachloroethylene` | Tetrachloroethylene (perchloroethylene), with trichloroethylene | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-oxychlorination, chlorinolysis, edc-chlorination, acetylene | - | 2 | - |
 | - | `trioxane` | 1,3,5-Trioxane | oxygenates | n/a, to be sourced | low | - | - | 2 | trioxane-1 (T2) |
 | - | `uan-solution` | Urea-ammonium nitrate (UAN) solution | fertilizers | n/a, to be sourced | medium | integrated-partial-recycle, blending | - | 2 | - |
+| - | `vinylidene-chloride` | Vinylidene chloride (1,1-dichloroethylene) | chlorinated-organics | n/a, to be sourced | n/a; chlorinated emissions | edc-chlorination-caustic, vcm-chlorination-caustic, gas-phase | - | 2 | - |
 | - | `water-softening` | Softened make-up water | utilities | n/a, to be sourced | n/a | - | - | 2 | water-softening-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
