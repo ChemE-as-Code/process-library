@@ -115,7 +115,7 @@ the library. 10 wt% is the upper end of S1's range and the value of S11. S8 pref
 | Geography | Generic site, Europe, beside a chlor-alkali and EDC plant | ASSUMED |
 | EDC | ethylene-dichloride-1 product, 99.7 mol% (0.09 mol% chloroethane, 0.02 mol% TCE), liquid, 300 kPa(a), 313 K | Library, process.yaml of that entry |
 | Chlorine | chlor-alkali-1 dry gas, 400 kPa(a), 0.81 wt% O2 | Library. **Oxygen inhibits step 1 (S2)**; S3 tolerates minor amounts. The effect is unknown |
-| Ethylene | Polymer grade (ethylene-1), 0.22 mol per mol Cl2* | S2 example |
+| Ethylene | Polymer grade (ethylene-1), 0.22 mol per mol Cl2* (feed balance in section 5) | S2 example |
 | Caustic soda | 50 wt% from chlor-alkali-1, diluted to 10 wt%, 3-10 % molar excess | S7* (3 %), S11 (10 %), D-003 |
 | Step 1 | 391 K, 343 kPa(a), reactor liquid about 18 wt% TCE and 81 wt% EDC, EDC recycled | S2 example |
 | Step 2 | About 373 K, 25 psig (274 kPa(a)), TCE recycled, nitrogen purge | S7 example; purge S1 (p. 11) |
@@ -150,26 +150,56 @@ Main reactions:
 - R1: C2H4Cl2 + Cl2 → C2H3Cl3 + HCl
 - R2: C2H4 + 2 Cl2 → C2H3Cl3 + HCl (the ethylene feed, overall)
 - R3: C2H3Cl3 + NaOH → C2H2Cl2 + NaCl + H2O
-- R1 + R3: C2H4Cl2 + Cl2 + NaOH → C2H2Cl2 + HCl + NaCl + H2O
+- R1 + R3, without ethylene: C2H4Cl2 + Cl2 + NaOH → C2H2Cl2 + HCl + NaCl + H2O
 
 Side reactions: C2H3Cl3 + Cl2 → C2H2Cl4 + HCl; C2H2Cl4 + Cl2 → C2HCl5 + HCl; tetrachloroethanes with caustic,
 C2H2Cl4 + NaOH → C2HCl3 + NaCl + H2O; then C2HCl3 + NaOH → C2Cl2 + NaCl + H2O, the origin of dichloroacetylene
 according to S9.
 
-**Theoretical minimum per kg VDC, not a plant consumption.** All TCE by R1, complete conversion, no losses. Molar
-masses from the IUPAC 2021 atomic weights (g/mol): VDC 96.938, TCE 133.396, EDC 98.954, Cl2 70.90,
-NaOH 39.997, HCl 36.458, NaCl 58.440, H2O 18.015. Each entry is M / 96.938.
+**Theoretical minimum per kg VDC, not a plant consumption.** Complete conversion, no side reactions, no losses, NaOH
+without excess. Molar masses from the IUPAC 2021 atomic weights (g/mol): VDC 96.938, TCE 133.396, EDC 98.954,
+C2H4 28.054, Cl2 70.90, NaOH 39.997, HCl 36.458, NaCl 58.440, H2O 18.015.
 
-| In | kg/kg | Out | kg/kg |
+*Design case: ethylene co-feed at the section 4 ratio, 0.22 mol C2H4 per mol Cl2.* Of each mole of TCE, x comes from
+ethylene by R2 and 1 − x from EDC by R1. The chlorine used is (1 − x) + 2x = 1 + x, so
+
+x / (1 + x) = 0.22, x = 0.22 / 0.78 = 0.2821.
+
+Overall, (1 − x) R1 + x R2 + R3:
+
+0.7179 C2H4Cl2 + 0.2821 C2H4 + 1.2821 Cl2 + NaOH → C2H2Cl2 + HCl + NaCl + H2O
+
+Atoms on each side: C 2, H 5, Cl 4, Na 1, O 1. Each mass is mol × M / 96.938.
+
+| Stream | mol/mol VDC | kg/kg VDC | kt/a at 20 kt/a VDC |
 |---|---|---|---|
-| EDC | 1.0208 | VDC | 1.0000 |
-| Cl2 | 0.7314 | HCl | 0.3761 |
-| NaOH (100 %) | 0.4126 | NaCl | 0.6029 |
-| | | H2O | 0.1858 |
-| **Sum** | **2.1648** | **Sum** | **2.1648** |
+| **In:** EDC | 0.7179 | 0.7329 | 14.7 |
+| Ethylene | 0.2821 | 0.0816 | 1.6 |
+| Cl2 | 1.2821 | 0.9377 | 18.8 |
+| NaOH (100 %) | 1 | 0.4126 | 8.3 |
+| **Sum in** | | **2.1648** | **43.3** |
+| **Out:** VDC | 1 | 1.0000 | 20.0 |
+| HCl | 1 | 0.3761 | 7.5 |
+| NaCl | 1 | 0.6029 | 12.1 |
+| H2O | 1 | 0.1858 | 3.7 |
+| **Sum out** | | **2.1648** | **43.3** |
 
-The intermediate is 1.3761 kg TCE/kg. At 20 kt/a this is, in kt/a: EDC 20.4, Cl2 14.6, NaOH 8.3, TCE 27.5,
-HCl 7.5, NaCl 12.1.
+The intermediate is 1.3761 kg TCE per kg VDC (27.5 kt/a), 28 % of it from ethylene. All ethylene fed is taken as
+reacted to TCE. In the S2 example some leaves with the HCl (section 7): with only the reacted part, 0.195 mol per mol Cl2,
+the feeds would be 15.5 kt/a EDC, 1.4 kt/a ethylene and 18.2 kt/a Cl2, plus the 0.2 kt/a of ethylene lost.
+
+*Reference case: EDC only.* All TCE by R1 (x = 0), not the selected feed.
+
+| In | kg/kg | kt/a | Out | kg/kg | kt/a |
+|---|---|---|---|---|---|
+| EDC | 1.0208 | 20.4 | VDC | 1.0000 | 20.0 |
+| Cl2 | 0.7314 | 14.6 | HCl | 0.3761 | 7.5 |
+| NaOH (100 %) | 0.4126 | 8.3 | NaCl | 0.6029 | 12.1 |
+| | | | H2O | 0.1858 | 3.7 |
+| **Sum** | **2.1648** | **43.3** | **Sum** | **2.1648** | **43.3** |
+
+The co-feed replaces 5.8 kt/a of EDC by 1.6 kt/a of ethylene and 4.1 kt/a of chlorine. TCE, NaOH, HCl, NaCl and water
+stay the same, so the brine below holds for both cases.
 
 **Brine at 10 wt% NaOH and 10 % excess.** NaOH 0.4126 × 1.1 = 0.4539 kg, in 4.539 kg of solution. Brine =
 4.539 + 1.3761 (TCE) − 1.0000 (VDC) = 4.915 kg/kg with 0.6029 / 4.915 = 12.3 wt% NaCl. S11 reports 13 wt% NaCl for the
@@ -177,11 +207,15 @@ same concentration and ratio; part of the water leaves with the VDC there. With 
 
 ## 6. Links, utilities and wastes
 
+Feed quantities and supplier shares are the theoretical minimum of the design case of section 5 at 20 kt/a VDC; real
+consumption will be higher.
+
 | Stream | Link or treatment | State of knowledge |
 |---|---|---|
-| EDC | ethylene-dichloride-1, 5 % of its 400 kt/a | Grade fits; TCE in it is harmless |
-| Chlorine | chlor-alkali-1, 15 % of its 100 kt/a | Oxygen content to be checked against step 1 |
-| Caustic soda | chlor-alkali-1, 50 wt% | Dilution water needed: 4 kg per kg of 50 wt% solution |
+| EDC | ethylene-dichloride-1: 14.7 kt/a, 3.7 % of its 400 kt/a (EDC only: 20.4 kt/a, 5.1 %) | Grade fits; TCE in it is harmless |
+| Chlorine | chlor-alkali-1: 18.8 kt/a, 19 % of its 100 kt/a (EDC only: 14.6 kt/a, 15 %) | Oxygen content to be checked against step 1 |
+| Ethylene | ethylene-1: 1.6 kt/a, 0.16 % of its 1000 kt/a (EDC only: none) | Polymer grade fits; oxygen limit to be checked against step 1 |
+| Caustic soda | chlor-alkali-1, 50 wt%: 8.3 kt/a NaOH, 7.3 % of its 113 kt/a (14 104 kg/h, 8000 h/a); 9.1 kt/a, 8.0 %, at 10 % excess. The same in both cases | Dilution water needed: 4 kg per kg of 50 wt% solution |
 | HCl gas | Candidates: oxychlorination as in vcm-1 (which is balanced and buys none today), chlorine-from-hcl-1, absorption to acid | S2 gives 89 mol% HCl, 7 % EDC, 3 % ethylene after its condenser. Organics must be removed for most uses |
 | Brine | Steam stripped, then to wastewater treatment, or to a chlor-alkali brine system after removal of organics | S11: 0.07 wt% NaOH left. No open limit for reuse was read |
 | Reactor purge and column vents | Incineration with HCl scrubbing; chlorinated-residue-incineration-1 as a pattern | S1 Table 2, uncontrolled: 6.2 and 0.7 kg VDC per t VDC; at least 98 % reduction by incineration |
@@ -201,6 +235,9 @@ moisture makes leaking chlorinated streams corrosive.
 - **S2 example** (lb/h): EDC 1492 / 98.954 = 15.08 lbmol; ethylene 163 / 28.054 = 5.81; chlorine 1844 / 70.90 =
   26.01; TCE about 2400 / 133.396 = 17.99. TCE on C2 fed: 17.99 / (15.08 + 5.81) = 86 %. Ethylene per chlorine:
   5.81 / 26.01 = 0.22. The roughly 2 mol% ethane in the ethylene is neglected.
+  Ethylene lost: the gas has 3.16 mol ethylene per 89.11 mol HCl, 0.0355. With s mol of HCl formed, chlorine used is
+  s + (5.81 − 0.0355 s) = 26.01, so s = 20.94, and 0.74 of the 5.81 lbmol leave unreacted. Reacted ethylene per chlorine:
+  5.07 / 26.01 = 0.195.
   Reactor liquid: 18.0 wt% TCE, 1.06 wt% tetra- and 0.02 wt% pentachloroethane, in mol 0.1349 : 0.0063 : 0.0001,
   so 95 % TCE. **The example does not close**: 15 377 lb/h × 0.18 = 2768 lb/h TCE leave the reactor against 2400
   recovered plus at most about 126 in the EDC recycle. The 86 % is therefore a low estimate.
