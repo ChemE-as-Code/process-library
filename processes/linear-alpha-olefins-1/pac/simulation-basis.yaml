@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:5f6a6080617176da6f2c9185739144b12debdcb10b64fb0b4ae7340a92acf95a
-# cheme-derived-from: process/flowsheet.yaml sha256:a0e00b0a529872d918e04747a5ffd6db529e0850275e35937e6b2b9810d9879e
+# cheme-derived-from: process/simulation.yaml sha256:317ff9852f0924091869ff4359d9ab7d2ccd388e1a21ced9aca6bffee7b4f7c9
+# cheme-derived-from: process/flowsheet.yaml sha256:ced616db4e12439cf970cb8f95c5a0974e164dd65d4a30dbc4bec7134d1d6f4f
 # cheme-derived-from: process/materials.yaml sha256:622c295125313f4e27e2be97b256521f3ec279e31630cb3bf3adc36f94ad2bab
 #
 # The header of process/simulation.yaml:
@@ -47,6 +47,8 @@ specs:
   R101:
     outlet_temperature: {value: 363.15, unit: K, source: 'D-004: isothermal at 90 C, heat removed by the loop cooler'}
     pressure_drop: {value: 200, unit: kPa, source: 'D-004: 8200 kPa(a) at the outlet'}
+  # Keep the S7 state calculation. Q4 is given (D-018), so --fill preserves it
+  # and the DWSIM duty discrepancy is expected.
   E102:
     outlet_temperature: {value: 340.0, unit: K, source: 'D-006: cooled with cooling water before the letdown'}
     pressure_drop: {value: 100, unit: kPa, source: D-006}
