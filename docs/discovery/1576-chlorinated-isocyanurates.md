@@ -131,8 +131,11 @@ The main effluent is about 12 m³ per t TCCA, near 68 g/L NaCl on the feed volum
 - **Upper estimate of the dissolved product.** If the 8 % of cyanuric acid not recovered stays in the brine as TCCA, that is 87 kg/t, or 7.2 g/L.
   It holds 80 kg/t available chlorine. TCCA dissolves to 12 g/L in water at 25 °C [12], so solubility alone could
   explain the yield loss. Solubility in cold brine is **open**.
-- **Where the chlorine goes.** The 89 % yield leaves 113 kg/t chlorine unrecovered. The brine explains at most 80 kg of it.
-  The rest would be chlorate, ring destruction, vent and handling losses.
+- **Where the chlorine goes: open.** The 89 % yield leaves 113 kg/t chlorine outside the product. The 80 kg/t is an upper estimate only for
+  available chlorine in dissolved TCCA, under the assumption above. It does not limit the total chlorine in the brine, which also holds chloride
+  and may hold dissolved Cl2, hypochlorous acid or hypochlorite, partly chlorinated cyanurates, chloramines and chlorate. No
+  plant brine analysis was found. The split of the 113 kg/t between these species, ring destruction, vent and handling losses stays
+  **open** until a brine and vent analysis or a second plant source is found.
 - **Treatment.** Acidify with HCl and strip: C3Cl3N3O3 + 3 HCl → C3H3N3O3 + 3 Cl2. This returns chlorine and solid cyanuric acid [13]. For 87 kg/t
   TCCA the reaction takes 41 kg/t HCl. [13] prefers 1 to 1.5 times that amount, then adsorbs the remaining cyanuric acid on
   carbon. An online available-chlorine monitor confirms the result [8].
@@ -210,12 +213,12 @@ and 202 kg/h NaOH, about 3.0 % and 1.4 % of that plant's output.
 ## Next deliverable and open points
 
 **Next: a block flow diagram with a stream register** for route A, closing C, N, Na, Cl and water per tonne and carrying
-NCl3, dissolved TCCA and wash water as explicit ranges. No balanced PFD, inventory or 3D follows automatically.
+NCl3, dissolved TCCA, other dissolved chlorine species and wash water as explicit ranges. No balanced PFD, inventory or 3D follows automatically.
 
 1. Acceptance of this brief, the TCCA choice and the capacity by a person.
 2. A second plant source to settle the yield conflict in [1].
 3. First-stage pH, with a specialist review of NCl3 formation, purge rate and scrubber destruction.
-4. TCCA and cyanuric acid solubility in cold NaCl brine.
+4. TCCA and cyanuric acid solubility in cold NaCl brine, and a brine analysis by chlorine species.
 5. Heat of reaction by calorimetry or from formation enthalpies.
 6. Cyanuric acid grade, and an open inventory for it.
 7. Brine outlet: discharge limits, or return to electrolysis.
