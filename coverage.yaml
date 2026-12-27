@@ -385,7 +385,9 @@ entries:
     feeds: []
     open_sources: [bref-lvic-s]
     tier: 1
-    covered_by: [{process: soda-ash-1, tier: 2, note: "solvay variant, 1000 t/d light ash; concept, unreviewed"}]
+    covered_by:
+      - {process: soda-ash-1, tier: 2, note: "solvay variant, 1000 t/d light ash; concept, unreviewed"}
+      - {process: soda-ash-trona-1, tier: 2, note: "trona variant: monohydrate process on dry-mined trona ore, 100 t/h dense ash; solution mining, the sesquicarbonate process and lake brines not covered; mining a gap; concept, unreviewed"}
   - rank: 20
     id: terephthalic-acid
     title: Purified terephthalic acid
@@ -3373,6 +3375,23 @@ entries:
       Not ranked yet (ADR 0073). Issue #1496. processes/2-naphthol-1 is a design brief only
       (sulfonation-caustic-fusion variant), without a flowsheet or a dataset, so it reaches no tier
       and the entry names no covering process. BON acid is deferred to a later entry.
+  - id: acetic-acid-recovery
+    title: Dilute acetic acid recovery (reusable operation)
+    chemical: acetic-acid
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: extraction-azeotropic, title: "Solvent extraction, heteroazeotropic distillation and raffinate stripping"}
+      - {id: azeotropic-distillation, title: "Azeotropic distillation with an entrainer, without extraction"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1459. An operation that recovers acid for other processes, not
+      a production route (entry acetic-acid). processes/acetic-acid-recovery-1 is a design brief only,
+      without a flowsheet or a dataset, so it reaches no tier and the entry names no covering
+      process. No open figure of the acid recovered was read, so the band stays n/a.
   - id: acetylacetone
     title: Acetylacetone (2,4-pentanedione)
     chemical: acetylacetone
@@ -3510,6 +3529,16 @@ entries:
     tier: 2
     covered_by: [{process: cyclopentanone-1, tier: 2, note: "Distilled product from adipic acid by melt ketonisation, concept with assumed yield and liquid splits"}]
     note: "Unranked for #1491. Volume unknown. Dominant cyclopentene route remains open."
+  - id: diketene
+    title: Diketene and acetoacetates
+    chemical: methyl-acetoacetate
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 0
+    note: "Unranked (#1489, ADR 0073). Brief only for methyl acetoacetate via captive diketene."
   - id: divinylbenzene
     title: Technical divinylbenzene
     chemical: divinylbenzene
@@ -3566,6 +3595,16 @@ entries:
       No open world production figure was read, so the band stays n/a and no variant is marked as the
       market mix. Ether sulfates (#1252), other hydrophobes and EO-PO block copolymers are outside
       this entry. lci/open keeps its Tier 0 estimate of a 7 EO ethoxylate.
+  - id: glutaraldehyde
+    title: Glutaraldehyde (50 wt% in water)
+    chemical: glutaraldehyde
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: "Unranked (ADR 0073). Volume unknown. Brief only (#1427), acrolein and methyl vinyl ether via hydrolysis. Cyclopentene oxidation remains open."
   - id: hexamethylene-diisocyanate
     title: Hexamethylene diisocyanate (HDI)
     chemical: hexamethylene-diisocyanate
@@ -3616,6 +3655,18 @@ entries:
       - {id: molecular-sieve, title: Liquid molecular sieve adsorption, market_mix: true}
     covered_by: [{process: linear-paraffins-1, tier: 2, note: "Simulated moving bed with two solvent recovery columns, concept, unreviewed"}]
     note: "Not ranked yet (ADR 0073). Issue #1484. No global tonnage established."
+  - id: malononitrile
+    title: Malononitrile (propanedinitrile)
+    chemical: malononitrile
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [toxic nitriles]}
+    variants:
+      - {id: acetonitrile-cyanogen-chloride, title: Gas-phase reaction of acetonitrile with cyanogen chloride}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: "Unranked (ADR 0073), #1462. Design brief only in processes/malononitrile-1. World volume unknown, relevance ASSUMED."
   - id: metallurgical-coke
     title: Metallurgical coke and coke oven gas (by-product coke ovens)
     chemical: metallurgical-coke
@@ -3678,6 +3729,24 @@ entries:
     tier: 2
     covered_by: [{process: nitric-acid-concentrated-1, tier: 2, note: "Magnesium nitrate extractive rectification of 60 wt% acid with vacuum regeneration, concept, unreviewed"}]
     note: "Provisional rank and ASSUMED relevance, no separate grade tonnage verified (#1500)."
+  - id: nox-n2o-abatement
+    title: Tail-gas NOx and N2O abatement
+    family: waste-treatment
+    volume: {band: "n/a"}
+    relevance: {ghg: high, other: [N2O, NOx], note: "decides the N2O of nitric acid, 7 kg/t unabated at medium pressure (IPCC 2006 Vol. 3, 3.3)"}
+    variants:
+      - {id: tertiary-fe-zeolite, title: "N2O decomposition and SCR with ammonia over iron zeolite, upstream of the expander"}
+      - {id: scr-vanadia-titania, title: "SCR of NOx with ammonia over vanadia-titania"}
+      - {id: nscr, title: "Non-selective catalytic reduction with fuel"}
+      - {id: secondary-den2o, title: "N2O decomposition below the ammonia oxidation gauze"}
+    feeds: []
+    open_sources: [bref-lvic-aaf, ipcc-2006-v3]
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1554. A treatment service, so no production volume.
+      processes/nox-n2o-abatement-1 is a design brief only, without a flowsheet or a dataset, so it
+      reaches no tier and the entry names no covering process. nitric-acid-1 and adipic-acid-1 carry
+      their own lumped N2O abatement.
   - id: phenylenediamines
     title: Phenylenediamines
     chemical: m-phenylenediamine
@@ -3704,6 +3773,16 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #1507. Relevance ASSUMED pending market data. Excludes cross-linked
       and dried polymers.
+  - id: polyamide-12
+    title: Polyamide 12 moulding pellets
+    chemical: polyamide-12
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: "Unranked (ADR 0073). Issue #1509 defines a hydrolytic laurolactam route only. No model yet."
   - id: polyester-polyol
     title: Polyester polyol (aliphatic adipate diol for polyurethanes)
     chemical: polyester-polyol
@@ -3845,6 +3924,23 @@ entries:
       Not ranked yet (ADR 0073). Issue #1544. processes/tetrachloroethylene-1 is a design brief only,
       without a flowsheet or a dataset, so it reaches no tier and the entry names no covering
       process. No open world production figure was read, so the band stays n/a.
+  - id: trimellitic-anhydride
+    title: Trimellitic anhydride
+    chemical: trimellitic-anhydride
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [respiratory sensitiser]}
+    variants:
+      - {id: pseudocumene-air-oxidation, title: "Liquid-phase air oxidation of pseudocumene in acetic acid over Co/Mn/Br, then thermal dehydration"}
+      - {id: pseudocumene-nitric-acid, title: "Nitric acid oxidation of pseudocumene, then thermal dehydration"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1562. processes/trimellitic-anhydride-1 is a design brief only,
+      without a flowsheet or a dataset, so it reaches no tier. No open world production figure was
+      read, so the band stays n/a. Its feed, pseudocumene, has no library producer. Pyromellitic
+      dianhydride is compared in the brief but is another product and not covered here.
   - id: trioxane
     title: 1,3,5-Trioxane
     chemical: trioxane
@@ -3891,3 +3987,17 @@ entries:
       Not ranked yet (ADR 0073). Issue #1543. processes/vinylidene-chloride-1 is a design brief only,
       without a flowsheet or a dataset, so it reaches no tier and covered_by stays empty. No open world
       production figure was read, so the band stays n/a. The consumer, PVDC (#1213), has no entry yet.
+  - id: water-softening
+    title: Softened make-up water
+    chemical: water
+    family: utilities
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: water-softening-1, tier: 2, note: "Strong-acid sodium cycle with brine regeneration, concept, unreviewed"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1453. Condensate polishing, lime and weak-acid routes remain
+      open. No open world production figure applies, so the band stays n/a.

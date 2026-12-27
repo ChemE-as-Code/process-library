@@ -1,0 +1,51 @@
+# Reactions and phase changes of the monohydrate process (D-004 to D-008). Schema: `cheme schema
+# process-reactions`. Heats of reaction at 298.15 K from the formation enthalpies of Robie and
+# Hemingway (1995), USGS Bulletin 2131 (kJ/mol: trona -2682.1, thermonatrite -1429.7, Na2CO3
+# -1129.2, CO2 -393.5, H2O(g) -241.8, H2O(l) -285.8, CH4 -74.8, Na+ -240.3, CO3(2-) -675.2); the
+# dissolved soda is taken at its 1 molal standard state (ASSUMED for the 30 wt% liquor). The
+# conversions are design specifications, not kinetics.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CAL
+    title: Trona calcination
+    equation: 2 Na2CO3.NaHCO3.2H2O(s) -> 3 Na2CO3(s) + CO2 + 5 H2O(g)
+    stoichiometry: {TRONA: -2, NA2CO3: 3, CO2P: 1, H2O: 5}
+    phase: mixed
+    conversion: {key: TRONA, value: 1.0, provenance: assumed, source: "D-004: complete decomposition at 448 K (ASSUMED)"}
+    heat_of_reaction: {value: 374100, provenance: assumed, source: "formation enthalpies of USGS Bulletin 2131, water as vapour: 374.1 kJ per 2 mol of trona"}
+  - id: COMB
+    title: Natural gas combustion in the calciner
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O(g)
+    stoichiometry: {CH4: -1, O2: -2, CO2F: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-004: complete combustion; CO and NOx not estimated"}
+    heat_of_reaction: {value: -802300, provenance: assumed, source: "formation enthalpies of USGS Bulletin 2131 (the LHV)"}
+  - id: DIS
+    title: Dissolution of the calcined soda ash
+    equation: Na2CO3(s) -> Na2CO3(aq)
+    stoichiometry: {NA2CO3: -1, NA2CO3_L: 1}
+    phase: mixed
+    conversion: {key: NA2CO3, value: 1.0, provenance: assumed, source: "D-005: complete dissolution (ASSUMED); the soda lost with the tailings is dissolved"}
+    heat_of_reaction: {value: -26600, provenance: assumed, source: "formation enthalpies of USGS Bulletin 2131, 1 molal standard state"}
+  - id: CRY
+    title: Crystallisation of sodium carbonate monohydrate
+    equation: Na2CO3(aq) + H2O(l) -> Na2CO3.H2O(s)
+    stoichiometry: {NA2CO3_L: -1, H2O: -1, MONO: 1}
+    phase: mixed
+    conversion: {key: NA2CO3_L, value: 0.74883, provenance: assumed, source: "scripts/monohydrate_balance.py: crystallised share of the soda of the fresh and recycled liquor, from the mother liquor at 31.4 wt% (D-006)"}
+    heat_of_reaction: {value: 11900, provenance: assumed, source: "formation enthalpies of USGS Bulletin 2131, 1 molal standard state"}
+  - id: DEH
+    title: Dehydration of the monohydrate to dense soda ash
+    equation: Na2CO3.H2O(s) -> Na2CO3(s) + H2O(g)
+    stoichiometry: {MONO: -1, NA2CO3: 1, H2O: 1}
+    phase: mixed
+    conversion: {key: MONO, value: 1.0, provenance: assumed, source: "D-008: complete dehydration at 423 K (ASSUMED)"}
+    heat_of_reaction: {value: 58700, provenance: assumed, source: "formation enthalpies of USGS Bulletin 2131, water as vapour"}
+  - id: DRY
+    title: Soda left by the cake's liquor when it dries
+    equation: Na2CO3(aq) -> Na2CO3(s)
+    stoichiometry: {NA2CO3_L: -1, NA2CO3: 1}
+    phase: mixed
+    conversion: {key: NA2CO3_L, value: 1.0, provenance: assumed, source: "D-008: the cake's liquor dries on the crystals"}
+    heat_of_reaction: {value: 26600, provenance: assumed, source: "reverse of DIS; the evaporation of the water is counted in the dryer's duty"}

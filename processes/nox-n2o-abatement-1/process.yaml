@@ -1,0 +1,59 @@
+# Design brief of issue #1554: no plant.yaml, flowsheet or LCI dataset. Schema: schemas/process.schema.json
+schema: cheme-as-code/process/v1
+id: nox-n2o-abatement-1
+title: Tail-gas NOx and N2O abatement (SCR DeNOx and catalytic DeN2O)
+summary: >-
+  Design brief for the tertiary treatment of nitric acid tail gas: N2O decomposed and NOx reduced
+  with ammonia over two iron-zeolite beds in one vessel, upstream of the tail-gas expander. No
+  flowsheet or dataset.
+families: [waste-treatment, nitric-acid]
+keywords: [tail gas, nitric acid, nitrous oxide, N2O abatement, tertiary abatement, NOx, DeNOx, SCR, selective catalytic reduction, iron zeolite, ammonia slip, ammonium nitrate deposition]
+facets:
+  unit_operations: [reaction]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Design brief only, without a flowsheet, simulation or LCI dataset. Removal, ammonia dose and slip
+    are set values, cited or ASSUMED (DESIGN.md section 5), not predictions of a reactor model.
+    Acceptance by a person is open.
+chemistry:
+  inputs:
+    - {chemical: nitrous-oxide, role: feedstock, note: "In the absorber tail gas, 1103 ppmv (7.0 kg/t HNO3). The tail gas itself, mostly nitrogen, has no registry entry (DESIGN.md, open point 9)"}
+    - {chemical: nitric-oxide, role: feedstock, note: "Tail-gas NOx, 500 ppmv in all; about half of it is expected to be nitrogen dioxide, which has no registry entry"}
+    - {chemical: ammonia, role: reactant, note: "Reducing agent, 1.0 mol per mol of incoming NOx (ASSUMED): 1.23 kg/t HNO3"}
+  outputs:
+    - {chemical: nitrogen, role: main-product, note: "product:nox-n2o-abatement-1: stands for the treated tail gas; the functional output is the treatment service. No dataset exists yet. No inventory_key on purpose: this is not a supply of nitrogen"}
+    - {chemical: nitrous-oxide, role: emission, note: "Design outlet 55 ppmv, 0.35 kg/t HNO3 (95 % removal, ASSUMED)"}
+    - {chemical: nitric-oxide, role: emission, note: "Design outlet at most 50 ppmv NOx, 0.33 kg/t HNO3 counted as NO2"}
+    - {chemical: ammonia, role: emission, note: "Slip below 5 ppmv, 0.012 kg/t HNO3"}
+basis:
+  capacity: "134 700 Nm3/h of tail gas (6009 kmol/h) from 1000 t/d HNO3, the case of nitric-acid-1"
+  operating_hours_per_year: 8000
+  location: generic EU site, not chosen
+references:
+  - {title: "European Commission JRC, Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), edition dated December 2006: sections 3.2.5, 3.3, 3.4.4, 3.4.6 to 3.4.11, 3.5, 3.6.1", url: "https://aida.ineris.fr/sites/aida/files/documents-bref/lvic_bref_1206.pdf"}
+  - {title: "US EPA (2010) Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry: Tables 1, 3, 6 and 7, section IV", url: "https://19january2021snapshot.epa.gov/sites/static/files/2015-12/documents/nitricacid.pdf"}
+  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 3, ch. 3, section 3.3 and Table 3.3 (as recorded in nitric-acid-1; not re-read)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"}
+  - {title: "Kim, C. (2026) Toward Near-Zero Industrial Nitrous Oxide Emissions, NRDC white paper R 26-06-A: pp. 11 to 15", url: "https://www.nrdc.org/sites/default/files/2026-07/Industrial_Abating_N2O_Emissions_R_26-06-A_03_locked.pdf"}
+  - {title: "US EPA, AP-42, 5th ed., Vol. I, section 8.8 Nitric Acid", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.8_nitric_acid.pdf"}
+  - {title: "Melian-Cabrera, I. et al. (2017) Tail gas catalyzed N2O decomposition over Fe-beta zeolite. Applied Catalysis B: Environmental (accepted manuscript)", doi: 10.1016/j.apcatb.2016.10.019}
+  - {title: "US 4,115,516 A, Method of treating exhaust gas discharged from nitric acid plant", url: "https://patents.google.com/patent/US4115516A/en"}
+  - {title: "US 7,485,276 B2, Method for the removal of NOx and N2O from the tail gas in nitric acid production", url: "https://patents.google.com/patent/US7485276B2/en"}
+  - {title: "US 11,202,992 B2, Process for the production of nitric acid with tertiary abatement of N2O and NOx", url: "https://patents.google.com/patent/US11202992B2/en"}
+  - {title: "US 11,925,900 B2, Process for reducing the content of NOx and N2O from a tail gas of a nitric acid process", url: "https://patents.google.com/patent/US11925900B2/en"}
+  - {title: "US 11,752,467 B2, Method for removing nitrogen oxides from a gas", url: "https://patents.google.com/patent/US11752467B2/en"}
+  - {title: "US 11,179,674 B2, Process for the removal of dinitrogen oxide in process off-gas", url: "https://patents.google.com/patent/US11179674B2/en"}
+lca:
+  source: none
+  notes: Design brief; no inventory yet.
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/nox-n2o-abatement-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -462,16 +462,17 @@ def test_constant_problems(tmp_path: Path, change, message: str) -> None:
 
 @needs_core
 def test_ammonia_energy_kpis_are_bound_with_their_constants() -> None:
-    """#272: the four energy KPIs of ammonia-1 reproduce the blind run's values
-    (processes/ammonia-1/runs/benchmark-kpis.md) and report the constants they use."""
+    """#272: the four energy KPIs of ammonia-1 and the constants they use. The expressions are the
+    blind run's (processes/ammonia-1/runs/benchmark-kpis.md: 26.97, 30.13, 28.01, 3.16); the values
+    are those of the design after the purge split of its D-062."""
     registry, problems = bm.load(KIT / "benchmarks", SCHEMA, FAMILIES)
     assert problems == []
     dataset = yaml.safe_load((KIT / "processes" / "ammonia-1" / "lca" / "dataset.yaml").read_text(encoding="utf-8"))
     results, warnings = bm.evaluate(registry, "ammonia-1", dataset)
     assert warnings == []
     kpis = {r["kpi"]: r for r in results}
-    blind = {"specific-energy-net": 26.97, "specific-energy-gross": 30.13, "natural-gas-feed-plus-fuel": 28.01, "steam-net-export": 3.16}
-    for kid, value in blind.items():
+    expected = {"specific-energy-net": 26.943, "specific-energy-gross": 30.309, "natural-gas-feed-plus-fuel": 28.164, "steam-net-export": 3.366}
+    for kid, value in expected.items():
         assert kpis[kid]["value"] == pytest.approx(value, abs=0.005), kid
         assert kpis[kid]["status"] == "explained", kid
     assert set(kpis["specific-energy-net"]["constants"]) == {"ng-lhv", "mp-steam-enthalpy"}

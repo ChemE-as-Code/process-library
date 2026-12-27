@@ -62,7 +62,7 @@ P_ATM = 101.325
 T_SCRUB_WATER = 298.15  # K, the demineralised water to C-101's top (D-003)
 SCRUBBER_STAGES = 2  # theoretical stages of C-101 (D-007)
 PUMP_EFF = 0.5  # small centrifugal pumps, wire to fluid (D-008; the Tier 0 entry's value)
-X_INERT = 9.38756e-05 + 9.40e-05  # CH4 + AR (with H2 and N2) per mol of feed, ammonia-1 S60 (D-003)
+X_INERT = 1.965e-05 + 1.92e-06  # CH4 + AR (with H2 and N2) per mol of feed, ammonia-1 S60 (D-003)
 AIR = {"N2": 0.78084, "O2": 0.20946, "AR": 0.0097}  # dry air, mole fractions (D-007)
 DP = {"P101": 340.0, "P102": 100.0, "P103": 346.7, "P104": 297.7}  # pressure rises, kPa (D-008)
 
