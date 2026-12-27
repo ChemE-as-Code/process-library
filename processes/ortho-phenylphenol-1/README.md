@@ -39,7 +39,7 @@ Headline numbers and their caveats:
 - **0.029 kg of net hydrogen per kg of product** exported (0.031 kg/kg of gas, 94.6 wt% H2),
   against the stoichiometric 0.0474
   kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
-- Per kg of product: 0.989 kWh HP steam (4000 kPa(a)), 1.363 kWh to cooling water, 0.0034 kWh
+- Per kg of product: 0.987 kWh HP steam (4000 kPa(a)), 1.361 kWh to cooling water, 0.0034 kWh
   electricity, 0.226 kg of residue to off-site incineration and 0.141 kg of reaction water to
   treatment. Raising the dehydration vapour takes 67 kW of that steam and condensing it 99 kW of
   the cooling water, and both move with the ASSUMED take-off vapour (D-004, open item O-9).

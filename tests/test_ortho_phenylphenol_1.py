@@ -22,6 +22,9 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
   streams the flowsheet connects to it, the feed at its own temperature;
 - the vacuum columns' bottoms stay below the HP steam's saturation temperature, and the
   dehydration loop carries both its duties (the take-off's steam and E-102's cooling water);
+- no column sends a smaller share of a component overhead than of a less volatile one, and in
+  C-402 dibenzofuran -- the more volatile of the two at that column's temperatures, although it
+  boils higher at 1 atm -- goes overhead at least as completely as the product;
 - the coverage entry, the benchmarks, docs/coverage.md and REFERENCE.md name the entry, the
   cyclohexanone is linked to cyclohexanone-1, the hydrogen grade is in the registry and the
   process is public with CC-BY-4.0.
@@ -373,6 +376,50 @@ def test_each_column_closes_on_the_enthalpy_its_feed_stream_brings(name, sheet, 
     assert abs(former[0] - former[1] - needed) > 5.0
 
 
+def _psat_kpa(c: str, t: float, comps) -> float:
+    """Vapour pressure, kPa, from the boiling point and critical constants of materials.yaml.
+
+    Clausius-Clapeyron from the normal boiling point with chemicals' Morgan-Kobayashi heat of
+    vaporisation there: neither scripts/balance.py's thermo correlations nor the critical-constant
+    Ambrose-Walton of the flash above, so the volatility order it gives is an independent check.
+    """
+    from chemicals.phase_change import MK
+    crit = comps[c]["critical"]
+    tb = comps[c]["normal_boiling_point"]
+    h = MK(tb, crit["Tc"], crit["omega"])
+    return 101.325 * math.exp(-h / 8.314462618 * (1.0 / t - 1.0 / tb))
+
+
+@pytest.mark.parametrize("name", COLUMNS)
+def test_no_column_split_reverses_the_volatility_order(name, sheet, streams, comps):
+    """A component more volatile than another everywhere in a column cannot leave less overhead."""
+    feed, top, bottom, _, _, _ = COLUMNS[name]
+    t_top, t_bot = streams[top]["temperature"]["value"], streams[bottom]["temperature"]["value"]
+    f, d, b = (_kmol(streams[s], comps) for s in (feed, top, bottom))
+    share = {c: d.get(c, 0.0) / (d.get(c, 0.0) + b.get(c, 0.0)) for c in f if f[c] > 0}
+    for light in share:
+        for heavy in share:
+            alpha = min(_psat_kpa(light, t, comps) / _psat_kpa(heavy, t, comps)
+                        for t in (t_top, 0.5 * (t_top + t_bot), t_bot))
+            if alpha > 1.0:
+                assert share[light] >= share[heavy] - 1e-4, (name, light, heavy, alpha)
+
+
+def test_dibenzofuran_leaves_c402_with_the_product(streams, comps):
+    """It boils 4 K higher at 1 atm but is the more volatile of the two in the column (D-007)."""
+    assert comps["DBF"]["normal_boiling_point"] > comps["OPP"]["normal_boiling_point"]
+    t_top = streams["S28"]["temperature"]["value"]
+    t_bot = streams["S29"]["temperature"]["value"]
+    for t in (t_top, t_bot):
+        assert _psat_kpa("DBF", t, comps) > _psat_kpa("OPP", t, comps)
+    feed, top = _kmol(streams["S27"], comps), _kmol(streams["S28"], comps)
+    assert top["DBF"] / feed["DBF"] >= top["OPP"] / feed["OPP"]
+    assert top["DBF"] / feed["DBF"] == pytest.approx(0.9995, abs=5e-4)
+    # so the crystalliser, not the column, is what takes the dibenzofuran out
+    melt = _kmol(streams["S30"], comps)
+    assert melt["DBF"] / top["DBF"] < 0.05
+
+
 def test_the_hp_steam_can_reach_every_reboiler(streams):
     saturation = 523.5          # 4000 kPa(a), design-basis.yaml
     for bottoms in ("S10", "S12", "S27", "S29"):
@@ -383,12 +430,12 @@ def test_quoted_utilities_follow_from_the_duties(streams):
     q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
     prod = streams["S32"]["flow"]["value"]
     steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"] + q["Q19"]) / prod
-    assert steam == pytest.approx(0.989, abs=2e-3)             # process.yaml, README.md
+    assert steam == pytest.approx(0.987, abs=2e-3)             # process.yaml, README.md
     power = (q["P1"] + q["P2"] + q["P3"] + q["P4"]) / prod
     assert power == pytest.approx(0.0034, abs=5e-5)
     cooling = sum(q[k] for k in ("Q2", "Q18", "Q4", "Q6", "Q9", "Q11",
                                  "Q13", "Q14", "Q15")) / prod
-    assert cooling == pytest.approx(1.363, abs=2e-3)
+    assert cooling == pytest.approx(1.361, abs=2e-3)
 
 
 def test_registry_coverage_benchmarks_and_docs_name_the_entry():

@@ -24,6 +24,9 @@ It stops with an error when the reactor's gas streams S13, S15 or S16, whose ent
 as those of a gas, are not entirely vapour in the Raoult flash at their own temperature and
 pressure (D-006), and prints their dew points and superheat.
 
+It also stops when a column's `recovery:` sends less of a component overhead than of one that is
+less volatile over the whole column (D-007).
+
 It also prints, as cross-checks that no flowsheet value depends on:
 
 - the Raoult flash of S17 at 353.15 K and 110 kPa(a), the basis of V301's ASSUMED `recovery:`,
@@ -37,6 +40,8 @@ It also prints, as cross-checks that no flowsheet value depends on:
   thermal condition q in which each feed stream really arrives (no feed heater or cooler is
   modelled, so its enthalpy is the one at the feed stream's own temperature), and the
   temperature difference each reboiler has against the HP steam;
+- the overhead shares of the columns' non-key components in the flowsheet and in the Fenske
+  distribution on the keys, the basis of C402's dibenzofuran share (D-007);
 - the fired heat of the fuel share of the net gas (lower heating value) against the heater's
   absorbed duty, which is how the split SP302 was sized;
 - the mass, carbon, hydrogen and oxygen balances of the whole plant, and its energy balance,
@@ -294,6 +299,36 @@ def feed_condition(f, t_feed, p_feed):
     return {"q": 1.0 - flashed(t)[0], "t_bubble": t_bub, "t_flash": t}
 
 
+def split_check(name, S, t_top, t_bot):
+    """Refuse a column split that contradicts the volatilities, and give the Fenske shares.
+
+    A component more volatile than another at the top, at the bottom and at their mean cannot
+    have the smaller overhead share. The Fenske distribution d/b = (d/b)_hk alpha^N on the
+    column's two keys, at the mean and at the bottoms volatilities, says what a non-key does
+    (D-007).
+    """
+    lk, hk, top, bot, feed = COLS[name]
+    share = {c: S[top].get(c, 0.0) / (S[top].get(c, 0.0) + S[bot].get(c, 0.0)) for c in S[feed]}
+    t_m = 0.5 * (t_top + t_bot)
+    for a in share:
+        for b in share:
+            alpha = min(psat(a, t) / psat(b, t) for t in (t_top, t_m, t_bot))
+            if alpha > 1.0 and share[a] < share[b] - 1e-4:
+                raise SystemExit(f"{name}: {a} is at least {alpha:.2f} times as volatile as {b} "
+                                 f"throughout, but its overhead share {share[a]:.4f} is below "
+                                 f"{share[b]:.4f} (D-007)")
+
+    def fenske(t):
+        r_hk = share[hk] / (1.0 - share[hk])
+        n = (math.log(share[lk] / (1.0 - share[lk]) / r_hk)
+             / math.log(psat(lk, t) / psat(hk, t)))
+        r = {c: r_hk * (psat(c, t) / psat(hk, t)) ** n for c in share if c not in (lk, hk)}
+        return {c: round(v / (1.0 + v), 6) for c, v in r.items()}
+
+    return {"flowsheet": {c: round(v, 6) for c, v in share.items() if c not in (lk, hk)},
+            "fenske_mean": fenske(t_m), "fenske_bottoms": fenske(t_bot)}
+
+
 def column(name, S, T, P):
     """Fenske / Underwood check and the duties of a two-product column.
 
@@ -400,6 +435,7 @@ def main() -> None:
     q["Q17"] = (h_gas(S["S34"], T["S34"], True) + h_liq(S["S35"], T["S35"], True)
                 - h_liq(S["S6"], T["S6"], True))
     q["Q18"] = h_gas(S["S34"], T["S34"], True) - h_liq(S["S36"], T["S36"], True)
+    splits = {n: split_check(n, S, T[c[2]], T[c[3]]) for n, c in COLS.items()}
     cols = {name: column(name, S, T, P) for name in COLS}
     q["Q3"], q["Q4"] = cols["C201"]["qr"], cols["C201"]["qc"]
     q["Q5"], q["Q6"] = cols["C202"]["qr"], cols["C202"]["qc"]
@@ -541,6 +577,7 @@ def main() -> None:
             "reactor_gas_vapour_fraction": {s: round(v, 6) for s, v in vapour.items()},
             "reactor_gas_dew_point_K": {s: round(v, 2) for s, v in dew_T.items()},
             "reactor_gas_superheat_K": {s: round(T[s] - v, 2) for s, v in dew_T.items()},
+            "nonkey_top_share": splits,
             "V301_T_K": T_FLASH,
             "crude_freezing_T_K": round(freezing_point(S["S19"], "OPP"), 2),
             "crude_freezing_margin_K": round(T_FLASH - freezing_point(S["S19"], "OPP"), 2),

@@ -236,12 +236,28 @@ plant has only the one header (D-010), so it is counted there.
 Reason: SRC-7 is the open description of this duty: distillation first (its Example 2, part a),
 then the three-stage melt crystallisation with the liquor recycled between stages whose second and
 third stages its general description puts at 99.9 wt%. Distillation alone
-cannot do it -- 2-phenylphenol and 2-cyclohexylphenol differ by a relative volatility of 1.60
-(SRC-8 vapour pressures), which is why C-402 is the plant's largest duty, and dibenzofuran is
-closer still.
+cannot do it -- 2-phenylphenol and 2-cyclohexylphenol differ by a relative volatility of 1.61
+(SRC-8 vapour pressures), which is why C-402 is the plant's largest duty; dibenzofuran is the more
+volatile of the two and cannot be held back from the product at all, which is what the crystalliser
+is for.
 
 Rejected: the caustic extraction of US 3,997,615 A, which would add a sodium salt loop and a salt
 effluent; and distillation to product purity, which the volatilities refuse.
+
+Dibenzofuran's overhead share in C-402 (corrected 2026-12-27; it was 0.98, below the product's
+0.995): dibenzofuran boils 4 K **above** 2-phenylphenol at 1 atm (558.4 against 554.2 K, SRC-8), and
+the first version of this entry read that as "harder to take overhead". At the column's own 446 to
+470 K it is the other way round -- on the same vapour pressures dibenzofuran is 1.69 times as
+volatile as the product at the top and still 1.16 times at the bottom -- so a column cannot send a
+smaller share of it overhead than of the product. Its share is now the Fenske distribution on the
+two keys at the bottoms volatilities, the least favourable end of the column: **0.9995** (0.99999 at
+the mean temperature; `scripts/balance.py` prints both as `nonkey_top_share`, and stops on any split
+that puts a more volatile component below a less volatile one anywhere in a column). Dibenzofuran
+therefore leaves C-402 almost entirely with the product, as SRC-7's sequence implies in making melt
+crystallisation and not distillation the purification step. The crystalliser's dibenzofuran share
+follows (0.0263 -> 0.0258) to hold the 99.9 wt% melt, which puts 1.3 % more dibenzofuran in the
+mother liquor and 0.5 kg/h more residue; C-402's bottoms loses its dibenzofuran (2.4 -> 0.06 mol%)
+and so runs 0.5 K hotter, and its duties fall by about 1 kW.
 
 Assumptions: the column pressures, the component recoveries, the crystalliser's 95 % recovery and
 its stage temperatures are ASSUMED; stage counts are not calculated (SRC-7's 30 plates at a reflux
@@ -298,14 +314,14 @@ minimum reflux:
 | C-201 | 20 / 30 | 374 / 484 | 432 (S8) | 0.81 | 18.4 | 4.2 | 0.13 | 0.17 | 67 | 74 | 40 |
 | C-202 | 2.5 / 4 | 404 / 444 | 484 (S10) | 0.50 | 3.59 | 7.7 | 0.40 | 0.52 | 96 | 59 | 80 |
 | C-401 | 8 / 12 | 345 / 476 | 353 (S19) | 1.43 | 11.0 | 3.8 | 2.58 | 3.35 | 12 | 59 | 48 |
-| C-402 | 3 / 6 | 446 / 469 | 476 (S27) | 0.88 | 1.60 | 19.5 | 1.62 | 2.11 | 238 | 226 | 54 |
+| C-402 | 3 / 6 | 446 / 470 | 476 (S27) | 0.88 | 1.61 | 19.4 | 1.61 | 2.09 | 237 | 225 | 54 |
 
 Feed enthalpy of the columns (corrected 2026-12-27; earlier versions put every feed at its bubble
 point at the mean column pressure, which no equipment brings about): there is no heater or cooler
 on any column feed, so each reboiler is the condenser plus the products less the enthalpy of the
 feed **stream as the flowsheet delivers it**. S8, S10 and S27 arrive hotter than their bubble point
 in the column (399, 412 and 453 K) and flash as they are let down, which takes load off the
-reboilers: C-201 97 -> 74 kW, C-202 92 -> 59 kW, C-402 235 -> 226 kW. S19 arrives from V-301 at
+reboilers: C-201 97 -> 74 kW, C-202 92 -> 59 kW, C-402 235 -> 225 kW. S19 arrives from V-301 at
 353 K, 89 K below its bubble point of 443 K, and C-401's reboiler has to heat it: 24 -> 59 kW. The
 same state sets the q of the Underwood step (q is 1 less the vapour share of the adiabatic flash):
 the flashed feeds raise the minimum reflux a little and the three condensers by 3 kW in all. For
@@ -337,12 +353,12 @@ stages and the minimum reflux, not a stage count (O-3).
 
 Decision: HP steam at 4000 kPa(a) (523.5 K saturated) for the preheater, the dehydration take-off
 of R-101, all four reboilers and the crystalliser's remelt; cooling water 298/308 K; electric power
-for three pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 0.989 kWh HP steam
-(618 kW), 1.363 kWh to cooling water (852 kW), 0.0034 kWh electricity; 0.031 kg of hydrogen-rich
+for three pumps and one compressor. Per kg of product: 1.423 kg cyclohexanone, 0.987 kWh HP steam
+(617 kW), 1.361 kWh to cooling water (850 kW), 0.0034 kWh electricity; 0.031 kg of hydrogen-rich
 gas exported and 0.226 kg of residue.
 
 Reason: the 4000 kPa(a) header is the one `cyclohexanone-1` (SRC-11) already uses, so a site that
-has both plants has it; C-402's 469 K bottoms needs it.
+has both plants has it; C-402's 470 K bottoms needs it.
 
 Rejected: a lower steam level (C-402 and C-201 would not reach their bottoms temperatures).
 
@@ -408,8 +424,8 @@ the by-product split of the dehydrogenation; the carrier-gas and fuel-gas split 
 353 K and the ideal-solution freezing point behind it; the vaporiser's 573 K outlet and P-301's
 200 kPa(a) discharge; the crystalliser's recovery and
 temperatures; 3 mol% O2, the 523 K stack and the heater's 1.6 % casing
-loss; the utility levels and the machine efficiencies. Of the 618 kW of HP steam, the four
-reboilers (419 kW, or 68 %) rest on ASSUMED splits and the reflux factor, the dehydration
+loss; the utility levels and the machine efficiencies. Of the 617 kW of HP steam, the four
+reboilers (418 kW, or 68 %) rest on ASSUMED splits and the reflux factor, the dehydration
 take-off (67 kW, 11 %) on the ASSUMED take-off vapour of D-004 and the crystalliser's remelt
 (28 kW, 5 %) on its ASSUMED stage temperatures; the preheater (105 kW) and the
 condensers are calculated from SRC-8 data at sourced or stated conditions, as are the two reactor
@@ -463,7 +479,7 @@ duties.
   in core's conversion step, or a duty from `scripts/balance.py` in its place.
 - O-15 No heat integration of the column feeds: C-401's 59 kW reboiler spends 35 kW on heating the
   353 K crude to its bubble point with HP steam. An interchanger against a hot stream (C-402's
-  condenser at 446 K rejects 238 kW) would save most of it.
+  condenser at 446 K rejects 237 kW) would save most of it.
 
 ## Limits
 

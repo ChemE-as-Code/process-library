@@ -134,3 +134,29 @@ same state (D-009).
 - `tests/test_ortho_phenylphenol_1.py`: each column's energy balance closed on its own stream
   enthalpies, calculated without the script or thermo, and the former duties refused by it.
 
+
+## 2026-12-27 C-402 sends the dibenzofuran overhead with the product (fifth review of #1502)
+
+C-402's `recovery:` took 98 % of the dibenzofuran overhead against 99.5 % of the 2-phenylphenol,
+although the entry's own vapour pressures make dibenzofuran the **more** volatile of the two
+everywhere in that column (1.69 times at the 446 K top, 1.16 at the 470 K bottom). It boils 4 K
+higher at 1 atm, which is what the first version of the split read, and that reversal is
+physically impossible for a column. Its overhead share is now the Fenske distribution on the two
+keys at the bottoms volatilities, the least favourable end: **0.9995** (D-007).
+
+- `scripts/balance.py`: `split_check` stops on any `recovery:` that sends a smaller share of a
+  component overhead than of one less volatile at the top, the bottom and their mean, and prints
+  every non-key's flowsheet share beside its Fenske distribution (`nonkey_top_share`). It refuses
+  the former 0.98 split.
+- X-401's dibenzofuran share follows, 0.0263 -> 0.0258, so the melt stays 99.9 wt%: 1.3 % more
+  dibenzofuran goes to the mother liquor (0.06 t/h, 41 wt% dibenzofuran) and the residue rises by
+  0.5 kg/h within the quoted 0.226 kg/kg. C-402's bottoms loses nearly all its dibenzofuran
+  (2.4 -> 0.06 mol%) and runs 0.5 K hotter at 470 K; its reboiler falls 226 -> 225 kW and its
+  condenser 238 -> 237 kW, and the minimum reflux with them (1.62 -> 1.61).
+- Utilities per kg of product: HP steam 0.989 -> 0.987 kWh (617 kW), cooling water 1.363 -> 1.361
+  kWh (850 kW); the product grade, the cyclohexanone use, the co-product gas and the climate
+  result are unchanged. `lca/` rewritten by `cheme assess lca --write`; BFD and PFD rebuilt.
+- `tests/test_ortho_phenylphenol_1.py`: no column split reverses the volatility order (all four
+  columns, on a Clausius-Clapeyron vapour pressure from the boiling points and critical constants
+  of `process/materials.yaml`, so independent of the script's thermo correlations), and
+  dibenzofuran leaves C-402 with the product while the crystalliser is what removes it.

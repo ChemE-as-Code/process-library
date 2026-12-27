@@ -91,9 +91,10 @@ D-012).
 
 **Normal operation.** C-401 takes the water, the cyclohexanone and the light aromatic cut overhead
 under vacuum; C-402 takes 2-phenylphenol overhead and leaves the 2-cyclohexylphenol cut in its
-bottoms. The distillate, still largely dibenzofuran-bearing, goes to a three-stage melt crystalliser
-whose drawn crystallizate is remelted and whose last mother liquor joins the residue. Freezing and
-remelting are two services and are counted as two: cooling water takes the sensible heat of the
+bottoms. The distillate carries nearly all of the dibenzofuran, which is the more volatile of the
+two at this column's temperatures and cannot be rejected by it, and goes to a three-stage melt
+crystalliser whose drawn crystallizate is remelted and whose last mother liquor joins the
+residue. Freezing and remelting are two services and are counted as two: cooling water takes the sensible heat of the
 feed and the heat of fusion of the product that crystallises, and HP steam puts that heat of fusion
 back to lift the crystallizate into a melt; the cooling side leaves below the melting point, so it
 cannot serve the remelt and no recovery between them is claimed. Outside the crystalliser the
@@ -103,7 +104,7 @@ broken into flakes for bagging.
 **Assumptions and open points.** Both columns are component splits with ASSUMED recoveries; their
 duties and their minimum stages and minimum reflux come from a Fenske-Underwood check in
 scripts/balance.py, not from a rigorous column model, and C-402 separates two close boilers
-(relative volatility 1.60), which makes it by far the largest duty in the plant. The crystalliser's
+(relative volatility 1.61), which makes it by far the largest duty in the plant. The crystalliser's
 recovery and stage temperatures are ASSUMED, and it is modelled as a steady split with two steady
 duties, not as the cyclic unit it really is (open item O-10). The residue goes to a hazardous-waste incinerator and is
 counted as a burden in the LCI (D-007, D-012).
