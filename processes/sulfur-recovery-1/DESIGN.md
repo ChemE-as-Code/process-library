@@ -142,7 +142,7 @@ ASSUMED (SRC-3 only says in excess).
 Every condenser takes all the sulfur vapour (recovery 1.0); the gas leaves at 433 K (SRC-3: about
 160 degC). Reheats: R-201 to 513 K, R-202 and R-301 to 483 K (SRC-3: 200 to 250 degC; AP-42: the
 converters at 200 to 315 degC); the adiabatic outlets are 591, 496 and 559 K. The margin of
-R-202's outlet (496 K) to the sulfur dew point is not checked (open input).
+R-202's outlet (496 K) to the sulfur dew point was not checked here (an open input; Aspen's gas gives 29.6 K, D-014).
 
 ## D-007 Incinerator and stack (2026-12-03)
 
@@ -297,14 +297,214 @@ exported" to 2.91 t exported (D-008); cooling water 10 m3 to none; SO2 30.4 kg b
 Allocation: shares 1/0 to exergy (D-010). The H2S feed was a reported gap; it is now free, and
 the refineries' H2S outputs are no longer gaps.
 
+## D-013 Aspen Plus is the primary simulation (2026-12-27)
+
+Class A under ADR 0122 (library#1941, #2120): the plant goes Aspen-primary now. The reason is "no
+benchmarked DWSIM box" (core#623: no DWSIM package is qualified for sulfur vapour and liquid
+sulfur with H2S and SO2, L-3), not a permanent property gap, so the choice can switch later.
+There is no DWSIM model, so no cross-check; ADR 0122's four checks stand in for it and are
+listed here. The model is reviewed, not benchmarked: `cheme process simulate` reports
+`process-sim-method-unbenchmarked` for PENG-ROB. Rerunning it needs an AspenTech licence.
+
+- **Files.** `process/aspen/sulfur-recovery-1.inp` (hand-written, Aspen Plus V14), the input-only
+  backup `process/aspen/sulfur-recovery-1.bkp` made from it with `aspen sulfur-recovery-1.inp
+  /mmbackup` (USER line emptied, no path or machine name in it), the mapping in
+  `process/simulation.yaml`, and the run record `process/simulation-run.json` written by
+  `cheme process simulate --fill` (no other command records an Aspen-primary run). The Aspen
+  model has no `specs:`, so the adiabatic mode of R101, R102, R201, R202, R301 and R401 that
+  `simulation.yaml` recorded (D-008) is `DUTY=0.` in the input.
+- **Property method PENG-ROB** (class A of the triage: Peng-Robinson for the gas, no liquid
+  other than the sulfur). At 0.1 to 0.2 MPa and 298 to 1670 K the process gas is close to ideal,
+  as core's ideal-gas hand balance assumes; the method adds Aspen's enthalpy of vaporization
+  and vapour-liquid equilibrium of sulfur, which the hand balance has to take from outside
+  (L-3). Binary parameters are Aspen's own (EOS-LIT, retrieved by the batch engine): non-zero
+  for H2S-H2O, H2S-CO2, H2S-C2H6, H2S-N2, H2O-CO2, SO2-CH4, SO2-N2, CO2 and the light gases;
+  none was typed in or taken from a paper (ADR 0037). Every pair with S8 is zero (no databank
+  value), see D-015.
+- **Sulfur species: one component, S8**, as in materials.yaml (D-004), in the vapour and as the
+  liquid of the condensers. S2 and S6 are Aspen components too, but their records hold a
+  molecular weight only, and a Claus equilibrium would need both with COS and CS2 (L-1, L-4),
+  which materials.yaml does not list. RGIBBS is therefore not used: the furnace and the
+  converters are RSTOIC steps with the conversions of D-005 and D-006, so that Aspen is the same
+  model as the hand balance on Aspen's thermodynamics. A Gibbs furnace and converters with S2,
+  S6, S8, COS and CS2 are the next model (D-015), needing materials.yaml to grow.
+- **The databank gap and what was typed in.** Aspen's record of S8 holds a molecular weight, a
+  formation enthalpy of 0 and nothing else (no critical constants, ideal-gas heat capacity,
+  acentric factor or critical volume): the first run stopped on missing parameters. The input
+  therefore has `PROP-DATA` for S8: TC 1313 K, PC 18.208 MPa, VC 0.158 m3/kmol and ZC 0.264,
+  which are the values of Aspen's own databank record for sulfur (component S); DHFORM 106.8
+  MJ/kmol and CPIG, the formation enthalpy and the heat capacity polynomial of process/
+  materials.yaml (the same ideal-gas data as the hand balance, cp/R times 8314.462618, 298.15 to
+  2200 K); and OMEGA **0.1008, fitted** to the vapour pressure of the thermo 0.6.1 package for
+  sulfur (VDI_PPDS correlation, 433 to 623 K: Peng-Robinson within -10 to +15 %). The databank's
+  own omega, 0.2463, gives a vapour pressure about 12 times too low at 433 K (5 Pa against
+  62 Pa), which (its vapour pressure too low) made R-202's outlet two-phase. This is ADR 0122 check 4 (a parameter fitted to published data; one parameter,
+  one source, no paper's coefficient set). The fit is a model choice and a property-data
+  choice of this entry. The heat of vaporization it gives at 433 K is about 71 kJ/mol of S8 (the
+  Clapeyron slope of that vapour pressure curve); materials.yaml's formation enthalpy of S8
+  vapour with thermo's liquid sulfur data (L-3) implies 85.2 kJ/mol, see D-014.
+- **Blocks.** K101, K301 COMPR (isentropic efficiency 0.75, drive 0.95, D-008); R101 to R103
+  RSTOIC (HC_OX; H2S_BURN keyed on O2; CLAUS 0.70, outlet 623.15 K); H201, H202, H301 HEATER to
+  the flowsheet's outlet temperatures; R201, R202 RSTOIC (CLAUS 0.85) and R301 (SOX 0.722 and
+  H2S_OX 0.05 of the inlet H2S), adiabatic; E101, E201, E202, E301 FLASH2 at 433.15 K (the
+  sulfur condenses as S8 liquid by equilibrium, not by the hand balance's recovery 1.0); M301
+  and M501 MIXER; R401 RSTOIC (H2S_OX, S_OX, CH4_OX all 1.0), adiabatic; P501 PUMP (efficiency
+  0.5). The conversions are the flowsheet's and reactions.yaml's, written as they are (not
+  predicted). Pressures are the flowsheet's.
+- **Feeds and the four design specifications.** The aspen-plus route takes no `specs:`, and the
+  feed flows S1, S2, S17 and S25 are `propagate`'s (calculated cells; the mapping refuses to
+  write a flow that is not authored). The input therefore fixes the five feeds (S1, S2, S17,
+  S24, S25) at the flowsheet's values, the temperatures, pressures and compositions are written
+  from the flowsheet, and the model flows are compared with the flowsheet's (a change of the
+  flowsheet shows as `cheme.aspen-deviation`). Aspen does not hold the four targets itself:
+  they are results of the model (D-014: S28, S26's O2). The `propagate` specs stay as they
+  were.
+- **What `simulate --fill` publishes**: the temperatures of the six streams whose hand value is a
+  result of scripts/balance.py, not an input: S3, S10, S14, S18, S19, S21 (calculated, origin
+  simulated; before -> after K: 365.39 -> 365.197, 591.41 -> 591.331, 495.73 -> 495.701,
+  332.23 -> 332.091, 426.87 -> 427.04, 559.37 -> 559.38). No flow can be published: the flows
+  of the stream chain are `propagate`'s and its four specs act on the chain, so a simulated flow
+  in it makes `propagate` lose the chain ("no longer derivable"; tried with S4 to S6, with S6,
+  S10, S14, S21 and with S26 alone, which also unbalances R-401 because Aspen's S26 carries S8
+  vapour that the recovery-1.0 condensers of `propagate` do not). The pressures, duties, the
+  other temperatures and every flow are assumed or `propagate`'s and are compared, not written.
+  `simulate --fill` writes the stream `design:` mapping as one-line JSON, which `propagate`
+  refuses; the six blocks were reformatted by hand to the file's style, and `cheme validate`
+  shows six `process-calculated-stale` warnings on the simulated temperatures (core#624, known
+  and accepted). The hand balance's values for these six temperatures are no longer the file's:
+  they stay in scripts/balance.py and D-014 (a difference of at most 0.2 K).
+- **Diagnostics of the run** (the batch engine's `.his` and `.rep`, read by a person, core#614):
+  converged, 0 errors, 0 warnings (the first versions failed on the missing S8 parameters, see
+  above). The flowsheet's mass balance closes to 1e-14 relative. The energy balance closes
+  to 0.05 kW: the enthalpy of the feeds against the flue gas and the sulfur plus the block duties
+  (R103 -6007.0 kW, condensers -2496.9 kW, reheaters +699.6 kW) and the blower and pump work
+  taken into the gas (178.5 kW). `cheme process simulate` reports `converged`.
+- **Four checks (ADR 0122).** (1) The hand balance (scripts/balance.py) and `propagate --check`
+  stay clean; D-014 compares the Aspen numbers with them. (2) The diagnostics above. (3) The
+  sourced data of the plant: the BREF's and AP-42's recoveries, D-014's recovery line and
+  D-015's first item. (4) The one fitted parameter, OMEGA of S8.
+
+## D-014 Aspen against the hand balance (2026-12-27)
+
+Classes as ADR 0113: model choice, property data, convention. Rule: size on the more demanding
+of the two (ADR 0113, kept by 0122). Differences below the flowsheet's balance tolerance (0.5 %,
+`tolerance:` of process/flowsheet.yaml) are not acted on. Result: every duty that sets a size
+is at or below the script's, except the three reheaters, which are +0.05 to +0.08 % (inside the
+tolerance), so **no equipment value or duty of the hand balance changes**; the only cells the run
+writes are the six temperatures of D-013 (changes of at most 0.2 K). The values are those of
+the committed model, D-013.
+
+| item | hand balance | Aspen | difference | class |
+|---|---|---|---|---|
+| Q1 R103 gross (Q1 + Q2 + Q3 + Q4) | 6023.8 kW | 6007.0 kW | -0.28 % | property data |
+| Q1 net HP export (gross less the Aspen reheaters) | 5324.5 kW | 5307.2 kW | -0.32 % | property data |
+| Q2 H-201 | 302.5 kW | 302.7 kW | +0.08 % | property data |
+| Q3 H-202 | 181.0 kW | 181.1 kW | +0.04 % | property data |
+| Q4 H-301 | 215.8 kW | 216.0 kW | +0.07 % | property data |
+| Q5 E-101 | 1091.7 kW | 1061.2 kW | -2.8 % | property data |
+| Q6 E-201 | 706.3 kW | 696.3 kW | -1.4 % | property data |
+| Q7 E-202 | 241.6 kW | 239.6 kW | -0.8 % | property data |
+| Q8 E-301 | 502.4 kW | 499.8 kW | -0.5 % | property data |
+| P1 K-101 | 179.4 kW | 179.3 kW | -0.07 % | convention |
+| P2 K-301 | 8.41 kW | 8.41 kW | 0 | convention |
+| P3 P-501 | 0.516 kW | 0.175 kW | -66 % | property data (below) |
+| S3 temperature | 365.39 K | 365.20 K | -0.19 K | property data |
+| S4 temperature (lumped state) | 418.65 K | 414.38 K | -4.27 K | property data |
+| S5 temperature (lumped state) | 1661.42 K | 1666.29 K | +4.87 K | property data |
+| S10, S14, S21 temperature | 591.41, 495.73, 559.37 K | 591.33, 495.70, 559.38 K | -0.08, -0.03, +0.01 K | property data |
+| S18, S19 temperature | 332.23, 426.87 K | 332.09, 427.04 K | -0.14, +0.17 K | property data |
+| S26 temperature at the script's fuel (235.24 kg/h) | 973.15 K | 995.09 K | +21.9 K | model choice (below) |
+| S6, S10, S14, S21, S26 flow (compared, not written) | 14376.1, 11539.1, 10505.6, 11193.3, 16926.9 kg/h | 14376.07, 11561.57, 10524.00, 11214.80, 16956.70 kg/h | 0, +0.19, +0.18, +0.19, +0.18 % | model choice (the vapour of S8 at the condensers) |
+| liquid sulfur S8, S12, S16, S23 | 2837.0, 1033.5, 155.0, 141.2 kg/h | 2814.5, 1037.5, 151.9, 132.9 kg/h | -0.8, +0.4, -2.0, -5.9 % | model choice |
+| S28 (4115.0 kg/h S8 + 21.7 kg/h H2O) | 4166.67 kg/h | 4136.8 kg/h | -0.7 %; sulfur -1.2 % | model choice |
+| sulfur recovered | 98.50 % | 97.28 % | -1.22 points | model choice (D-015 item 1) |
+| SO2 to the stack | 1.98 kmol/h (127 kg/h) | 3.59 kmol/h (230 kg/h) | +81 % | model choice (D-015 item 1) |
+| S26 O2 (spec 2 mol%) | 0.0200 | 0.0175 | -0.0025 | model choice |
+| S22 S8 vapour | 0 | 0.046 mol% (1.22 % of the sulfur) | | model choice |
+
+- **Condenser duties (Q5 to Q8, -0.5 to -2.8 %).** The hand balance condenses all the sulfur and
+  uses thermo 0.6.1's liquid sulfur enthalpy (L-3). Together with the formation enthalpy of S8
+  vapour in materials.yaml (106.8 MJ/kmol) that gives a heat of vaporization of 85.2 kJ/mol of S8
+  at 433 K, while the vapour pressure curve of the same package (the slope Aspen's model is
+  fitted to, D-013) gives 71 kJ/mol. On the 10.9 kmol/h of S8 that E-101 condenses that is
+  about 43 kW, which is most of the 30 kW difference to Aspen; E-201, E-202 and E-301 follow
+  with their sulfur. Aspen also leaves 0.1 to 0.2 kmol/h of S8 vapour in each condenser's gas
+  instead of none, and (D-015 item 2) condenses about 15 kW of water into the sulfur, so its
+  duties would be lower still. Aspen is lower for all four, so the hand duties stay (more
+  demanding, ADR 0113). The hand data are the less consistent here: whether materials.yaml's
+  dHf of S8 vapour (TRC) or thermo's liquid sulfur data is the one to change is a data question
+  for the next stage.
+- **Pump P-501 (-66 %).** Peng-Robinson's liquid density of S8 (Rackett with the critical
+  volume of Aspen's sulfur record) is 5230 kg/m3 against the 1790 kg/m3 of balance.py (and 1773
+  from thermo at 433 K): property data, not fitted here. The hand value stays (more demanding).
+- **Furnace states S4 and S5.** They are lumped intermediate states (L-2), not temperatures of
+  the real flame. S5 is 4.9 K higher and S4 4.3 K lower in Aspen: the same conversions on Aspen's heat
+  capacities and heats of reaction (property data); the check of D-004 (about 1600 K with S2) is
+  unchanged.
+- **Incinerator (S26 +21.9 K at the script's fuel).** Aspen's tail gas carries 1.2 % of the sulfur
+  as S8 vapour (S22, equilibrium at 433 K and 115 kPa), which burns to SO2 (about 140 kW at the heat of reaction of S_OX). At 973.15 K
+  the fuel would be about 4 % lower (about 226 kg/h, an estimate from the flue gas heat
+  capacity, not run); the script's 235.24 kg/h is more demanding and stays; the temperature
+  of 995 K is the more demanding refractory and the larger SO2 duty is carried to D-015.
+- **Dew point margins (the open input of D-006), computed with thermo 0.6.1's vapour pressure of
+  sulfur at Aspen's S8 pressures.** Outlet of R-201 (591.3 K): 73 K above the dew point of
+  518 K; R-202 outlet (495.7 K, 0.19 mol% S8): 29.6 K above 466 K; R-202 inlet (483.15 K): 54 K;
+  R-301 inlet (483.15 K): 56 K, outlet (559.4 K): 99 K; R-201 inlet (513.15 K): 84 K. No bed is
+  near its dew point. The old open input is closed for these states.
+
+## D-015 Open: what Aspen shows and the hand balance hides (2026-12-27)
+
+For engineering judgement; nothing here is changed in the plant's values. To be filed as a
+plant-repo issue (ADR 0122).
+
+1. **Sulfur recovery 97.28 % in Aspen against 98.50 % assumed (D-006), SO2 to the stack +81 %
+   (127 -> 230 kg/h; per t of sulfur 30.4 -> 55.6 kg).** The hand balance condenses all the sulfur
+   (recovery 1.0) and lumps the vapour and mist that real condensers pass into the selective
+   oxidation's 72.2 %. Aspen condenses by equilibrium at 433.15 K: the last condenser E-301
+   passes 1.22 % of the acid gas sulfur as S8 vapour (62 Pa of vapour pressure in 115 kPa), which
+   burns to SO2 in F-401. So the model counts that loss twice (in the 72.2 % and in the
+   condenser), which is a model choice, and shows that 160 degC at the last condenser costs
+   more than the 1 to 2 % the figure's original source gave for the excess H2S. Not a spec
+   break (97.28 % is inside the BREF's 95.5 to 99.3 % observed for direct oxidation, Table 4.89, but
+   below its median of 98.5 %). Options: (a) keep the hand balance as the design figure and
+   treat Aspen's loss as already inside the lumped 72.2 %, changing nothing (the Aspen SO2 is
+   then an upper bound); (b) lower E-301's outlet: a sensitivity run of this model with E-301 at
+   403.15 K gives recovery 98.26 %, S22 S8 0.24 % of the sulfur, stack SO2 2.30 kmol/h and
+   E-301's duty 618.6 kW (+117 kW, to a level below the LP steam's 421 K, so not as LP steam, a
+   new service); (c) re-tune the stage conversions so that Aspen's chain, not the hand
+   balance, lands on 98.5 %; the selective oxidation alone cannot (it would need 98.6 % of the
+   inlet H2S, above the 95 % its two reactions allow). Which one is the design intent?
+2. **Water dissolves in the liquid sulfur (0.5 % by mass of S28, 21.7 kg/h).** With zero
+   H2O-S8 binary parameter (none in the databank) Peng-Robinson lets water into the sulfur
+   liquid (about 7 mol% of the S8 liquid at the first condenser). Sulfur and liquid water are practically
+   immiscible. It affects S28's mass (+0.5 %) and adds about 15 kW (the condensation heat of that water) to the
+   condenser duties. A binary parameter needs measured solubility data
+   (ADR 0037); a free-water (immiscible) treatment of the sulfur liquid in the condensers is the
+   alternative. Which one?
+3. **Missing binary parameters:** every pair with S8 is zero (H2S, SO2, H2O, CO2, N2, O2, Ar,
+   the hydrocarbons). They decide the condensers (the vapour pressure and the dissolved
+   gases): H2S in the sulfur liquid is 6 ppm by weight in Aspen against the BREF's 200 to 500 ppm by
+   weight (SRC-1); that is chemical (polysulfides), which Peng-Robinson does not carry, so the
+   dissolved H2S (and the pit's degassing, D-009) is not a result of this model.
+4. **Aspen does not solve the four specs** (aspen-plus takes no `specs:`): S28 is 4136.8 kg/h
+   (of which 4115.0 kg/h sulfur) against the 4166.67 target of `propagate` and S26's O2 is 1.75
+   mol% against 2.00. A feed flow change would follow from item 1's decision (S1 +1.2 % for 100
+   t/d of sulfur at this recovery).
+5. **A Gibbs model** (RGIBBS with S2, S6, S8, COS, CS2, H2, CO) of the furnace and the converters
+   would predict the conversions that D-006 only assumes (L-1, L-4); it needs these components
+   in materials.yaml and a decision whether the plant model then replaces the assumed conversions.
+6. **Aspen's duty of the waste heat boiler** is 0.28 % below the hand value (D-014); the
+   difference is within property data and is not acted on.
+
 ## Method and dependency table
 
 | value | from | depends on |
 |---|---|---|
 | every flow and composition but the feeds' compositions and S24 | `cheme process propagate --fill` (four specs, conversion steps, component splits) | the conversions, the specs, the feeds' compositions |
 | Q1 | propagate: conversion duty of R103, elements basis | the temperatures of S5 and S6, Q2 to Q4, the ideal-gas data |
-| S3, S4, S5, S10, S14, S18, S19, S21 temperatures; Q2 to Q8; P1 to P3; S24 flow | scripts/balance.py | the propagated streams (rerun the script after propagate, write its values, propagate again for Q1, S25 and S26) |
+| S4, S5 temperatures; Q2 to Q8; P1 to P3; S24 flow | scripts/balance.py | the propagated streams (rerun the script after propagate, write its values, propagate again for Q1, S25 and S26) |
 | the exergies of lca/lca.yaml | scripts/allocation_exergy.py | S28's temperature, the steam levels |
+| S3, S10, S14, S18, S19, S21 temperatures | `cheme process simulate --fill` (Aspen Plus, D-013) | the flowsheet's feeds, the .bkp (the hand values stay in scripts/balance.py) |
 
 ## Core features used (core 1.13.0)
 
@@ -331,6 +531,16 @@ and a recorded deviation, `cheme chemistry thermo --fit` for heat capacities to 
   column duties are (its L-1, core#400 on column models).
 - **L-4: no COS and CS2.** The side reactions of the furnace (SRC-2) and their hydrolysis in R-201
   are not modelled; their sulfur is in the lumped selective oxidation figure (D-006).
+- **L-6: no Aspen specs, no flows for calculated feeds.** The aspen-plus route takes no `specs:`
+  and refuses to write a feed flow that is not authored, so Aspen cannot solve the four design
+  specifications of this flowsheet and the feeds' flows are fixed in the .inp (D-013). Every
+  flow of the chain is `propagate`'s and publishing one breaks its specs ("no longer
+  derivable"), and `outputs:` only write cells that are empty, so the run can publish only
+  temperatures (D-013). `simulate --fill` writes one-line JSON into the stream `design:`
+  mapping.
+- **L-7: Aspen's databank has no usable record of S8** (molecular weight only; S2 and S6 as
+  well): its critical constants, heat capacity and the fitted omega are typed in the input
+  (D-013), a limit of the databank, not of core.
 - **L-5: the adiabatic temperatures** of R101, R102, R201, R202, R301 and M301 are computed by the
   script; core writes a conversion step's duty from given temperatures but not an adiabatic outlet
   temperature for a conversion step, even with full ideal-gas data (core#399, liquid basis;
@@ -339,8 +549,8 @@ and a recorded deviation, `cheme chemistry thermo --fit` for heat capacities to 
 ## Open inputs
 
 - Sour water stripper gas (NH3) in the feed; the furnace temperature for its destruction.
-- A Claus equilibrium model with S2/S6/S8, COS and CS2 (L-1, L-4), and the dew point margins of the
-  converters.
+- A Claus equilibrium model with S2/S6/S8, COS and CS2 (L-1, L-4, D-015 item 5); the converters' dew
+  point margins are computed in D-014.
 - The selective oxidation's real yield over its catalyst cycle against the lumped 72.2 %.
 - The steam the unit uses itself (pit, jacketing, degassing), boiler blowdown, the feed water
   pumps; heat losses of the furnace and boiler.
