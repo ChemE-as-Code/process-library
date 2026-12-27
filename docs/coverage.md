@@ -353,6 +353,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
 | - | `delayed-coking` | Delayed coking of vacuum residue (green petroleum coke, coker distillates) | refining | n/a, to be sourced | medium | - | - | 2 | delayed-coking-1 (T2) |
 | - | `diketene` | Diketene and acetoacetates | oxygenates | n/a, to be sourced | n/a | - | - | 0 | - |
+| - | `dioxane` | 1,4-Dioxane | oxygenates | n/a, to be sourced | n/a; wastewater | deg-cyclodehydration, eo-dimerisation, halogenated | - | 2 | - |
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
