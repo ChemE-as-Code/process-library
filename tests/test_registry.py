@@ -109,6 +109,16 @@ def test_registry_identifiers_are_unique() -> None:
         assert {k: v for k, v in owners.items() if len(v) > 1} == {}, field
 
 
+def test_laurolactam_and_pa12_have_distinct_identities() -> None:
+    # chemicals 1.5.2 resolves the polymer CAS to the monomer (#1509).
+    chemicals = reg.load(_yaml(REGISTRY)).chemicals
+    lactam, polymer = chemicals["laurolactam"], chemicals["polyamide-12"]
+    assert lactam["formula"] == polymer["formula"] == "C12H23NO"
+    assert lactam["cas"] == "947-04-6"
+    assert polymer["cas"] == "25038-74-8"
+    assert lactam["inchikey"] and not polymer.get("inchikey")
+
+
 def test_every_identified_substance_has_a_formula_and_cas() -> None:
     for slug, chem in reg.load(_yaml(REGISTRY)).chemicals.items():
         if chem.get("inchikey") or chem.get("chebi") or chem.get("pubchem_cid"):
@@ -156,7 +166,7 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: 2026-12-24); the package resolves that CAS to the empirical P2S5 (HWVAJUNEPOKXLF-UHFFFAOYSA-N,
 #: CID 16136710) and holds P4S10 under CAS 12066-62-5 (chemicals 1.5.2).
 # Paraformaldehyde is a chain distribution, recorded per CH2O repeat (ICSC 0767).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-12", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:
