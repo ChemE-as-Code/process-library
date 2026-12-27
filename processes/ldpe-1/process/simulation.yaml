@@ -1,0 +1,11 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run (DESIGN.md D-008): DWSIM's cubic equations are not suited to ethylene at 27 to 250 MPa,
+# where this plant's compression power and reactor heat balance lie, and no package of that route
+# carries the polymer. scripts/balance.py calculates those duties on the reference equation of
+# state of ethylene (Smukala et al. 2000). This file only records the energy mode of one step
+# (D-007): the flare R401 burns the purge in the open, so it has no energy stream; its flue gas
+# temperature is the adiabatic flame temperature of scripts/balance.py.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R401: {mode: adiabatic}

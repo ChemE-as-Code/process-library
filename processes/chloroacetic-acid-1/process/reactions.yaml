@@ -1,0 +1,73 @@
+# Reactions of chloroacetic-acid-1 (DESIGN.md D-004 to D-007). Schema cheme/reactions/v1.
+#
+# Model basis: conversion specifications from patent examples, not kinetics. The rates are set on
+# the steps (`selectivity:` in process/flowsheet.yaml), not here:
+# - CHL and DCL in the chlorinator R-101: chlorine converted to monochloroacetic acid and, in
+#   series, to dichloroacetic acid. The reaction runs through the acid chlorides (acetyl chloride
+#   is chlorinated and exchanges its chlorine with acetic acid), which leaves the net reactions
+#   below; trichloroacetic acid is not modelled (D-004);
+# - ACY makes the catalyst from acetic anhydride with the plant's own HCl (scrubber C-101);
+# - HYD is what water does to it (feed drum V-102, hydrolyser R-102);
+# - HDC, ORD and HVY in the hydrodechlorination reactor R-201.
+#
+# Heats of reaction at 298.15 K, liquid basis with HCl, Cl2 and H2 as gases, kJ/kmol, negative =
+# exothermic. Liquid formation enthalpies as chemicals 1.5.2 packages them (DESIGN.md SRC-9),
+# kJ/mol: acetic acid -483.58, acetic anhydride -624.40, acetyl chloride -272.12, dichloroacetic
+# acid -496.30, water -285.825 (as packaged); monochloroacetic acid -497.42, its solid's -509.70
+# plus the heat of fusion 12.28 (thermo 0.6.1), the solid/liquid heat capacity difference left
+# out; HCl gas -92.173.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CHL
+    title: Chlorination of acetic acid to monochloroacetic acid
+    equation: C2H4O2 + Cl2 -> C2H3ClO2 + HCl
+    stoichiometry: {HAC: -1, CL2: -1, MCA: 1, HCL: 1}
+    phase: liquid
+    catalyst: "acetyl chloride and chloroacetyl chloride, dissolved, about 4 mol% (US 10,494,325 B2)"
+    heat_of_reaction: {value: -106010, temperature: 298.15, provenance: calculated, source: "header: -497.42 - 92.173 + 483.58 kJ/mol"}
+    sources: ["US 10,494,325 B2 (PCC MCAA, 2019) Method of industrially producing monochloroacetic acid, https://patents.google.com/patent/US10494325B2/en", "US 4,281,184 A (1981) Monochloroacetic acid process, https://patents.google.com/patent/US4281184A/en"]
+  - id: DCL
+    title: Over-chlorination to dichloroacetic acid (series reaction)
+    equation: C2H3ClO2 + Cl2 -> C2H2Cl2O2 + HCl
+    stoichiometry: {MCA: -1, CL2: -1, DCA: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -91050, temperature: 298.15, provenance: calculated, source: "header: -496.30 - 92.173 + 497.42 kJ/mol"}
+    sources: ["US 10,538,474 B2 (PCC MCAA, 2020), Example 1: composition of a chlorinator product, https://patents.google.com/patent/US10538474B2/en"]
+  - id: ACY
+    title: Acetyl chloride from acetic anhydride and hydrogen chloride
+    equation: C4H6O3 + HCl -> C2H3ClO + C2H4O2
+    stoichiometry: {AAN: -1, HCL: -1, ACCL: 1, HAC: 1}
+    phase: liquid
+    heat_of_reaction: {value: -39130, temperature: 298.15, provenance: calculated, source: "header: -272.12 - 483.58 + 624.40 + 92.173 kJ/mol"}
+    sources: ["US 4,281,184 A (1981): acetic anhydride converted almost completely by the plant's hydrogen chloride below 35 degC in a packed column"]
+  - id: HYD
+    title: Hydrolysis of the acid chloride
+    equation: C2H3ClO + H2O -> C2H4O2 + HCl
+    stoichiometry: {ACCL: -1, H2O: -1, HAC: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: -17810, temperature: 298.15, provenance: calculated, source: "header: -483.58 - 92.173 + 272.12 + 285.825 kJ/mol"}
+    sources: ["US 10,538,474 B2, Example 2: residual acid chlorides and anhydrides destroyed with a small excess of water at 130 degC in 2 h"]
+  - id: HDC
+    title: Hydrodechlorination of dichloroacetic acid to monochloroacetic acid
+    equation: C2H2Cl2O2 + H2 -> C2H3ClO2 + HCl
+    stoichiometry: {DCA: -1, H2: -1, MCA: 1, HCL: 1}
+    phase: liquid
+    catalyst: "1 wt% palladium on activated carbon extrudates, trickle bed (US 9,505,693 B2)"
+    heat_of_reaction: {value: -93290, temperature: 298.15, provenance: calculated, source: "header: -497.42 - 92.173 + 496.30 kJ/mol"}
+    sources: ["US 9,505,693 B2 (Akzo Nobel, 2016), Example 2, https://patents.google.com/patent/US9505693B2/en"]
+  - id: ORD
+    title: Over-hydrogenation of monochloroacetic acid back to acetic acid (side reaction)
+    equation: C2H3ClO2 + H2 -> C2H4O2 + HCl
+    stoichiometry: {MCA: -1, H2: -1, HAC: 1, HCL: 1}
+    phase: liquid
+    catalyst: "same catalyst"
+    heat_of_reaction: {value: -78330, temperature: 298.15, provenance: calculated, source: "header: -483.58 - 92.173 + 497.42 kJ/mol"}
+    sources: ["CN 104058947 A (2014): 2 to 5 % of the monochloroacetic acid hydrogenated to acetic acid, https://patents.google.com/patent/CN104058947A/en", "US 5,414,116 A (Elf Atochem, 1995): reversion 1.4 to 3.4 times the theoretical chlorine removal, https://patents.google.com/patent/US5414116A/en"]
+  - id: HVY
+    title: Heavy by-products, as the ester of glycolic and chloroacetic acid
+    equation: 2 C2H3ClO2 -> C4H5ClO4 + HCl
+    stoichiometry: {MCA: -2, GAMA: 1, HCL: 1}
+    phase: liquid
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "ASSUMED thermoneutral: no open formation enthalpy of the ester; 0.05 kmol per kmol of dichloroacetic acid converted, so its share of R-201's heat is small (D-007)"}
+    sources: ["US 10,538,474 B2, Example 1: the ester of chloroacetic and glycolic acid and tar in the hydrogenated product; net of the hydrolysis of one acid and the esterification with a second"]

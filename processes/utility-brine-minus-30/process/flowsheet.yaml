@@ -105,7 +105,7 @@ steps:
     block: RC
     title: "Open flash intercooler: saturated vapour to the high stage, saturated liquid to the evaporator"
     class: SplittingMaterial
-    split: {vap: 0.5778827}
+    split: {vap: 0.5794523}
     links: [{target: equipment, ref: D-102}]
     ports:
       - {id: in, direction: in}
@@ -143,7 +143,7 @@ steps:
     block: RC
     title: "Refrigerant losses, lumped (leaks from joints, seals and service, annualised)"
     class: SplittingMaterial
-    split: {leak: 4.756862e-07}
+    split: {leak: 4.726337e-07}
     links: [{target: equipment, ref: D-101}]
     ports:
       - {id: in, direction: in}
@@ -168,7 +168,7 @@ steps:
 
 tears:
   - stream: S3
-    initial: {flow: 7093.7, unit: kg/h, basis: mass_fraction, composition: {NH3: 1.0}}
+    initial: {flow: 7120.2, unit: kg/h, basis: mass_fraction, composition: {NH3: 1.0}}
 
 streams:
   - id: S1
@@ -181,8 +181,8 @@ streams:
         temperature: {value: 238.15, provenance: assumed, source: "D-003: evaporating at -35 degC, 5 K below the -30 degC brine leaving (ASSUMED approach)"}
         pressure: {value: 93.042, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at -35 degC (CoolProp 8.0.0)"}
         phase: {value: vapor, provenance: assumed, source: "D-003: saturated vapour from the surge drum, no superheat (ASSUMED)"}
-        flow: {value: 2994.37, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 0c40a3331c618a03}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 0c40a3331c618a03}
+        flow: {value: 2994.38, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: b6bb2a4effdd62ae}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: b6bb2a4effdd62ae}
   - id: S2
     title: Low-stage discharge gas
     from: K101.out
@@ -190,11 +190,11 @@ streams:
     template: refrigerant
     state:
       design:
-        temperature: {value: 354.572, provenance: assumed, source: "scripts/balance.py: at the intermediate pressure with the low stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler (D-003)"}
+        temperature: {value: 358.74, provenance: assumed, source: "scripts/balance.py: at the intermediate pressure with the low stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler (D-003)"}
         pressure: {value: 364.658, provenance: assumed, source: "scripts/balance.py: the geometric mean of the evaporating and condensing pressures, equal stage pressure ratios of 3.92 (D-003)"}
         phase: {value: vapor, provenance: assumed, source: "D-003: superheated vapour"}
-        flow: {value: 2994.37, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: 3448fad9e60a34da}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: 3448fad9e60a34da}
+        flow: {value: 2994.38, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: bf0e5b28101010f7}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: bf0e5b28101010f7}
   - id: S3
     title: "Intercooler content (the tear: low-stage gas and flashed condensate mixed)"
     from: M102.out
@@ -205,8 +205,8 @@ streams:
         temperature: {value: 268.866, provenance: assumed, source: "scripts/balance.py: saturation at the intermediate pressure, -4.3 degC"}
         pressure: {value: 364.658, provenance: assumed, source: "scripts/balance.py: the intermediate pressure (D-003)"}
         phase: {value: two-phase, provenance: assumed, source: "D-003: the intercooler holds saturated liquid and vapour"}
-        flow: {value: 7093.7, provenance: assumed, source: "scripts/balance.py: the low stage's 2994.4 kg/h (evaporator duty 1027.74 kW over h1 - h7) plus the high stage's 4099.3 kg/h (the intercooler's energy balance) (D-003)"}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle M102 from S11 S2 (tear, wegstein)', fingerprint: 2837c6723c30b386}
+        flow: {value: 7120.2, provenance: assumed, source: "scripts/balance.py: the low stage's 2994.4 kg/h (evaporator duty 1027.74 kW over h1 - h7) plus the high stage's 4125.8 kg/h (the intercooler's energy balance) (D-003)"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle M102 from S11 S2 (tear, wegstein)', fingerprint: d9ff4fb30a769e17}
   - id: S4
     title: High-stage suction gas (saturated vapour)
     from: SP102.vap
@@ -217,8 +217,8 @@ streams:
         temperature: {value: 268.866, provenance: assumed, source: "D-003: saturated vapour at -4.3 degC"}
         pressure: {value: 364.658, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 2c73f7ce4e10f438}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 4390cf541fb39517}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 975959e90f4db442}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: c749d77ebd959b10}
   - id: S5
     title: High-stage discharge gas
     from: K102.out
@@ -226,11 +226,11 @@ streams:
     template: refrigerant
     state:
       design:
-        temperature: {value: 393.165, provenance: assumed, source: "scripts/balance.py: at the condensing pressure with the high stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler, lumped with E-102 (D-003)"}
+        temperature: {value: 397.234, provenance: assumed, source: "scripts/balance.py: at the condensing pressure with the high stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler, lumped with E-102 (D-003)"}
         pressure: {value: 1429.194, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at 37 degC (CoolProp 8.0.0)"}
         phase: {value: vapor, provenance: assumed, source: "D-003: superheated vapour"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: 079d2a087a966d8f}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: 079d2a087a966d8f}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: fe3a2d2caeda5e3e}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: fe3a2d2caeda5e3e}
   - id: S6
     title: Condensed refrigerant (saturated liquid)
     from: E102.out
@@ -241,8 +241,8 @@ streams:
         temperature: {value: 310.15, provenance: assumed, source: "D-003: condensing at 37 degC, 2 K above the 35 degC cooling water leaving (ASSUMED approach); no subcooling (ASSUMED)"}
         pressure: {value: 1429.194, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at 37 degC"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 292fc3b43d2e7ffb}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 292fc3b43d2e7ffb}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 8981d96019a19dfa}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 8981d96019a19dfa}
   - id: S7
     title: Ammonia make-up
     from: NH3.out
@@ -265,8 +265,8 @@ streams:
         temperature: {value: 310.15, provenance: assumed, source: "D-003"}
         pressure: {value: 1429.194, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: 07bdc50112307c12}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: f5631d45670b837c}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: 1463335c9f5a4520}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: f2cb60a1573b50b9}
   - id: S10
     title: Liquid to the intercooler's expansion valve
     from: SP101.circ
@@ -277,8 +277,8 @@ streams:
         temperature: {value: 310.15, provenance: assumed, source: "D-003"}
         pressure: {value: 1429.194, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9 S8', fingerprint: b9a58c8765bacb4f}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: f7e1b311553cc71e}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9 S8', fingerprint: 51d9b8d72d2b57d2}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: c82b0c0505eecfe2}
   - id: S11
     title: Condensate flashed into the intercooler
     from: V102.out
@@ -289,8 +289,8 @@ streams:
         temperature: {value: 268.866, provenance: assumed, source: "D-003: isenthalpic expansion to -4.3 degC"}
         pressure: {value: 364.658, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
         phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: vapour quality 0.153 after the valve"}
-        flow: {value: 4099.33, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 8928000bf9c31fdd}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 8928000bf9c31fdd}
+        flow: {value: 4125.82, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 9bdf94c73a3ffcf4}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 9bdf94c73a3ffcf4}
   - id: S12
     title: Intercooler liquid (saturated) to the evaporator's expansion valve
     from: SP102.liq
@@ -301,8 +301,8 @@ streams:
         temperature: {value: 268.866, provenance: assumed, source: "D-003: saturated liquid at -4.3 degC"}
         pressure: {value: 364.658, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
-        flow: {value: 2994.37, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3 S4', fingerprint: f76643ea598b38e0}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 4390cf541fb39517}
+        flow: {value: 2994.38, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3 S4', fingerprint: b7e784516fbdf855}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: c749d77ebd959b10}
   - id: S13
     title: Expanded refrigerant to the evaporator
     from: V101.out
@@ -313,8 +313,8 @@ streams:
         temperature: {value: 238.15, provenance: assumed, source: "D-003: isenthalpic expansion to -35 degC"}
         pressure: {value: 93.042, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at -35 degC"}
         phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: vapour quality 0.101 after the valve"}
-        flow: {value: 2994.37, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: d557e7cf95b0913c}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: d557e7cf95b0913c}
+        flow: {value: 2994.38, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: 13594b2df1f1f3b2}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: 13594b2df1f1f3b2}
   - id: S8
     title: Ammonia lost to the atmosphere
     from: SP101.leak
@@ -325,8 +325,8 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-005: released as gas at ambient temperature"}
         pressure: {value: 101.325, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 0.00194999, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: 906d42c8a984a123}
-        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: f7e1b311553cc71e}
+        flow: {value: 0.00195, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: 18076775e28cdd9c}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: c82b0c0505eecfe2}
   # Energy streams (D-003, D-004): duties from scripts/balance.py
   - id: E1
     title: Low-stage compressor power
@@ -335,7 +335,7 @@ streams:
     to: K101.power
     state:
       design:
-        duty: {value: 203.6, provenance: assumed, source: "scripts/balance.py: isentropic work from -35 degC to the intermediate pressure over the overall efficiency 0.7449, which gives 0.628 kW/ton (SRC-2, ASHRAE 90.1 Path A full-load minimum) on the ammonia cycle at AHRI 550/590 conditions (D-003)"}
+        duty: {value: 211.553, provenance: assumed, source: "scripts/balance.py: isentropic work from -35 degC to the intermediate pressure over the overall efficiency 0.7169 corrected for undercompression (D-003)"}
   - id: E5
     title: High-stage compressor power
     kind: energy
@@ -343,7 +343,7 @@ streams:
     to: K102.power
     state:
       design:
-        duty: {value: 300.615, provenance: assumed, source: "scripts/balance.py: isentropic work from the intermediate pressure to 37 degC condensing over the same overall efficiency 0.7449 (D-003)"}
+        duty: {value: 314.374, provenance: assumed, source: "scripts/balance.py: isentropic work from the intermediate pressure to 37 degC condensing over the same overall efficiency 0.7169 (D-003)"}
   - id: E2
     title: "Brine pump power (its work ends as heat in the brine, removed in E-101)"
     kind: energy
@@ -367,5 +367,5 @@ streams:
     to: heat-rejected.e102
     state:
       design:
-        duty: {value: 1531.954, provenance: assumed, source: "scripts/balance.py: the evaporator duty (1027.74 kW) plus both compressors' electric input (504.22 kW), first law (D-003)"}
+        duty: {value: 1553.666, provenance: assumed, source: "scripts/balance.py: the evaporator duty (1027.74 kW) plus both compressors' electric input (525.93 kW), first law (D-003)"}
 layout: {bfd: {}, pfd: {}}

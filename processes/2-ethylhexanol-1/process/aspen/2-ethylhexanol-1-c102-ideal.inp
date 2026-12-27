@@ -1,0 +1,26 @@
+; 2-ethylhexanol-1, C-102 study: the n/iso-butanal column as an Aspen Plus RADFRAC (ADR 0118, 0119; DESIGN.md D-015; the same column with an ideal liquid).
+; The dry, degassed feed of C-102: process/flowsheet.yaml S15 + S17 (the water S16 and the vent S14 leave ahead of the
+; column, as in n-butyraldehyde-1 C102V), at S13's temperature and pressure (373.4 K, 5080 kPa(a): a liquid, let down to the feed stage).
+; Not drafted by cheme process aspen-input: C-102 is excluded from this plant's models, so the study has its own input.
+TITLE '2-ethylhexanol-1 C-102 study'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG'
+COMPONENTS
+    NBAL C4H8O-1 /
+    IBAL C4H8O-2 /
+    BUBU C8H16O2-D1
+PROPERTIES IDEAL
+FLOWSHEET
+    BLOCK C102 IN=S13D OUT=S15 S17
+STREAM S13D
+    SUBSTREAM MIXED TEMP=373.4 PRES=5080000. MASS-FLOW=5.027033611
+    MOLE-FRAC NBAL 0.944074382 / IBAL 0.05074789340 / BUBU 0.005177724564
+BLOCK C102 RADFRAC
+    PARAM NSTAGE=94
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S13D 78 ON-STAGE
+    PRODUCTS S15 1 L / S17 94 L
+    P-SPEC 1 100000.0 / 94 170000.0
+    COL-SPECS MOLE-RR=100 MOLE-B=0.06596904976

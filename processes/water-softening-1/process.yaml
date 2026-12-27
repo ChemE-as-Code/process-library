@@ -1,0 +1,27 @@
+schema: cheme-as-code/process/v1
+id: water-softening-1
+title: Make-up water softening by sodium-cycle ion exchange
+summary: Twin strong-acid cation beds soften about 10 m3/h of hard make-up water with salt regeneration and a combined saline drain.
+families: [utilities]
+keywords: [softening, ion exchange, hardness, regeneration, brine]
+facets:
+  feedstock_basis: [water, electricity]
+  unit_operations: [filtration, ion-exchange]
+  region: generic
+maturity: concept
+validation: {status: unreviewed, notes: "ASSUMED exchange and leakage, cycle-average component recoveries. Resin replacement and saline disposal remain open."}
+chemistry:
+  inputs:
+    - {chemical: water, role: feedstock, inventory_key: "resource:H2O", note: "feed:RAW raw river water with dissolved calcium, magnesium and sodium chlorides"}
+    - {chemical: sodium-chloride, role: feedstock, inventory_key: "feed:SALT"}
+  outputs:
+    - {chemical: water/softened, role: main-product, inventory_key: "product:SOFT"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Saline regeneration waste including backwash and rinses"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis: {capacity: "10 m3/h nominal product (ASSUMED)", operating_hours_per_year: 8000, location: generic}
+references:
+  - {title: "US4722797A, Method for regeneration of a water softener", url: "https://patents.google.com/patent/US4722797A/en"}
+lca: {source: auto}
+repository: {url: https://github.com/ChemE-as-Code/process-library, path: processes/water-softening-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

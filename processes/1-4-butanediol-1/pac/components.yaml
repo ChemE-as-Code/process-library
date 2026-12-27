@@ -1,7 +1,7 @@
 # Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/materials.yaml sha256:cb30d9a7387d082a896816e81119a6a06e03b0a346a50ca6a66fc105b577ae2d
+# cheme-derived-from: process/materials.yaml sha256:299e674360f4bcd1fb41cdaf471bc7f66fa6ee121b8c453aa8b7b59c7272b112
 #
 # The header of process/materials.yaml:
 # Components and templates of 1-4-butanediol-1. Schema cheme/process/v1 (`cheme schema
@@ -34,6 +34,11 @@
 #   modelled: that formaldehyde is hydrogenated to methanol instead (D-005, L-4).
 # - The copper acetylide and the nickel catalysts are retained in their reactors (filters) and
 #   are not stream components; the buffer of the ethynylation (sodium salts) is not modelled.
+# - process/simulation.yaml (D-011): propargyl alcohol, butynediol and the acetal carry simulator_compound:
+#   user-defined (ADR 0106) because DWSIM's database lacks them; their critical constants, ideal-gas cp and
+#   (PA, BYD) vapour pressure come from chemicals/thermo estimates as the run reports, and the acetal's
+#   Antoine is our own fit to thermo's Ambrose-Walton estimate (ASSUMED). This works with a cubic
+#   equation of state only: the DWSIM model is a partial Peng-Robinson one (6 of 17 steps).
 schema: pac/components/0.1
 provenance: given
 

@@ -1,0 +1,620 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Phosphorus pentasulfide (P4S10) from molten white phosphorus and molten sulfur: a loop reactor
+# whose reaction heat distils the product, after the worked example of US 5,198,202 A (Atochem);
+# condensation on a hot nitrogen loop, chill roll, flake cooler, milling and packing under
+# nitrogen, caustic scrubbing of the vent (DESIGN.md D-001 to D-008). Where the values come from:
+# - every flow, composition, duty and power comes from scripts/balance.py (library ADR 0027, run
+#   in CI): no property package of the toolchain covers these substances (D-006);
+# - temperatures and pressures are the cited patents' or ASSUMED, each with its source.
+# The condensate returned to the reactor (S11) follows from the reactor's heat balance.
+schema: cheme/process/v1
+kind: flowsheet
+title: Phosphorus pentasulfide from white phosphorus and sulfur, product distilled by the reaction heat (18 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 2250 kg/h of packed P4S10 powder (18 kt/a in 8000 h), reactor at 520 C and atmospheric pressure (D-002, D-004)", default: true}
+tolerance: {abs: 0.01, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: P4F, title: "White phosphorus, molten", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SULF, title: "Sulfur, molten (sulfur-recovery-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NIT, title: "Nitrogen, gaseous (asu-1)", category: utility, ports: [{id: sweep, direction: out}, {id: inert, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: "Process water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: w1, direction: out, kind: energy}
+      - {id: w2, direction: out, kind: energy}
+      - {id: w3, direction: out, kind: energy}
+      - {id: w4, direction: out, kind: energy}
+      - {id: w5, direction: out, kind: energy}
+      - {id: w6, direction: out, kind: energy}
+      - {id: w7, direction: out, kind: energy}
+      - {id: w8, direction: out, kind: energy}
+      - {id: w9, direction: out, kind: energy}
+products:
+  - {id: P4S10, title: "Phosphorus pentasulfide powder, packed under nitrogen", category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Reactor residue to hazardous-waste incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: SCRAP, title: "Off-spec product and dust to hazardous-waste incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: EFF, title: "Scrubber effluent to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Scrubbed vent to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: q1, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+      - {id: q3, direction: in, kind: energy}
+      - {id: q4, direction: in, kind: energy}
+
+blocks:
+  - id: REA
+    title: Reaction with distillation of the product, condensation and condensate return
+    class: ReactingChemicals
+    ports:
+      - {id: p, direction: in}
+      - {id: s, direction: in}
+      - {id: n2, direction: in}
+      - {id: melt, direction: out}
+      - {id: vent, direction: out}
+      - {id: res, direction: out}
+      - {id: w1, direction: in, kind: energy}
+      - {id: w2, direction: in, kind: energy}
+      - {id: w3, direction: in, kind: energy}
+      - {id: w4, direction: in, kind: energy}
+      - {id: q1, direction: out, kind: energy}
+  - id: SOL
+    title: Solidification on a chill roll, cooling, milling and packing under nitrogen
+    class: ReducingParticleSize
+    ports:
+      - {id: melt, direction: in}
+      - {id: n2, direction: in}
+      - {id: prod, direction: out}
+      - {id: scrap, direction: out}
+      - {id: purge, direction: out}
+      - {id: w5, direction: in, kind: energy}
+      - {id: w6, direction: in, kind: energy}
+      - {id: w7, direction: in, kind: energy}
+      - {id: w8, direction: in, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+      - {id: q3, direction: out, kind: energy}
+      - {id: q4, direction: out, kind: energy}
+  - id: SCR
+    title: Caustic scrubbing of the vents
+    class: ReactingChemicals
+    ports:
+      - {id: vent, direction: in}
+      - {id: purge, direction: in}
+      - {id: naoh, direction: in}
+      - {id: pw, direction: in}
+      - {id: gas, direction: out}
+      - {id: eff, direction: out}
+      - {id: w9, direction: in, kind: energy}
+
+steps:
+  - id: P101
+    block: REA
+    title: Phosphorus feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: p}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w1}
+  - id: P102
+    block: REA
+    title: Sulfur feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in, delegates: s}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w2}
+  - id: R101
+    block: REA
+    title: Loop reactor with packed column (520 C; the reaction heat distils the product)
+    class: ReactingChemicals
+    reactions: [SYN]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: C-101}]
+    ports:
+      - {id: p, direction: in}
+      - {id: s, direction: in}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: refl, direction: in}
+      - {id: vap, direction: out}
+      - {id: res, direction: out, delegates: res}
+      - {id: w, direction: in, kind: energy, delegates: w3}
+  - id: E101
+    block: REA
+    title: Product condenser on a pressurised nitrogen loop (vapour 520 C to liquid 335 C)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}, {target: equipment, ref: K-101}, {target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w4}
+      - {id: q, direction: out, kind: energy, delegates: q1}
+  - id: V101
+    block: REA
+    title: Condensate drum
+    class: SeparatingByPhaseSeparation
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: vent}
+      - {id: liq, direction: out}
+  - id: X101
+    block: REA
+    title: Condensate split (return to the packed column and product)
+    class: SplittingMaterial
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: refl, direction: out}
+      - {id: prod, direction: out, delegates: melt}
+  - id: F201
+    block: SOL
+    title: Chill roll with scraper (melt at 335 C to flakes at 208 C)
+    class: Cooling
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in, delegates: melt}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w5}
+      - {id: q, direction: out, kind: energy, delegates: q2}
+  - id: E201
+    block: SOL
+    title: Flake cooler (208 to 80 C, under nitrogen)
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w6}
+      - {id: q, direction: out, kind: energy, delegates: q3}
+  - id: M201
+    block: SOL
+    title: Mill, swept with nitrogen
+    class: Milling
+    links: [{target: equipment, ref: M-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w7}
+  - id: B201
+    block: SOL
+    title: Bag filter and packing
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: B-201}, {target: equipment, ref: X-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: scrap, direction: out, delegates: scrap}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: gas, direction: out}
+  - id: E202
+    block: SOL
+    title: Fan and cooler of the mill's nitrogen loop (50 to 35 C)
+    class: Cooling
+    links: [{target: equipment, ref: K-201}, {target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: w, direction: in, kind: energy, delegates: w8}
+      - {id: q, direction: out, kind: energy, delegates: q4}
+  - id: C301
+    block: SCR
+    title: Caustic vent scrubber
+    class: ReactingChemicals
+    reactions: [ABS, SLP]
+    reactor: conversion
+    links: [{target: equipment, ref: C-301}, {target: equipment, ref: P-301}, {target: equipment, ref: K-301}]
+    ports:
+      - {id: vent, direction: in, delegates: vent}
+      - {id: purge, direction: in, delegates: purge}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: pw, direction: in, delegates: pw}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: eff, direction: out, delegates: eff}
+      - {id: w, direction: in, kind: energy, delegates: w9}
+
+streams:
+  - id: S1
+    title: "White phosphorus, molten"
+    from: P4F.out
+    to: P101.in
+    template: p4
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-003: battery limit"}
+        temperature: {value: 333.15, provenance: given, source: "US 5,198,202 A example: phosphorus fed at 60 C (D-003)"}
+        flow: {value: 629.6407, provenance: assumed, source: "scripts/balance.py: stoichiometry on the P4S10 made, product plus losses (D-005)"}
+        composition: {basis: mass_fraction, values: {P4: 1.0}, provenance: assumed, source: "scripts/balance.py: stoichiometry on the P4S10 made, product plus losses (D-005)"}
+  - id: S2
+    title: "Phosphorus to the reactor"
+    from: P101.out
+    to: R101.p
+    template: p4
+    state:
+      design:
+        pressure: {value: 650, provenance: assumed, source: "D-008: P-101 discharge"}
+        temperature: {value: 333.15, provenance: given, source: "US 5,198,202 A example (D-003)"}
+        flow: {value: 629.6407, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S3
+    title: "Sulfur, molten"
+    from: SULF.out
+    to: P102.in
+    template: s8
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-003: battery limit"}
+        temperature: {value: 413.15, provenance: given, source: "US 5,198,202 A example: sulfur fed at 140 C (D-003)"}
+        flow: {value: 1629.292, provenance: assumed, source: "scripts/balance.py: stoichiometry on the P4S10 made (D-005)"}
+        composition: {basis: mass_fraction, values: {S8: 1.0}, provenance: assumed, source: "scripts/balance.py: stoichiometry on the P4S10 made (D-005)"}
+  - id: S4
+    title: "Sulfur to the reactor"
+    from: P102.out
+    to: R101.s
+    template: s8
+    state:
+      design:
+        pressure: {value: 650, provenance: assumed, source: "D-008: P-102 discharge"}
+        temperature: {value: 413.15, provenance: given, source: "US 5,198,202 A example (D-003)"}
+        flow: {value: 1629.292, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {S8: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S5
+    title: "Nitrogen sweep to the reactor"
+    from: NIT.sweep
+    to: R101.n2
+    template: n2
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007: let down from the site grid"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        flow: {value: 22.5, provenance: assumed, source: "scripts/balance.py: 10 kg per t of product (D-007)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: 10 kg per t of product (D-007)"}
+  - id: S6
+    title: "Reactor residue"
+    from: R101.res
+    to: RES.in
+    template: melt
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005: drained at atmospheric pressure"}
+        temperature: {value: 793.15, provenance: assumed, source: "D-005: at the reactor temperature; removed at shutdowns in practice, here its year average"}
+        flow: {value: 0.51746, provenance: assumed, source: "scripts/balance.py: 0.23 g per kg of product, from US EPA (2000) table 3.2 and appendix A (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: 0.23 g per kg of product, from US EPA (2000) table 3.2 and appendix A (D-005)"}
+  - id: S7
+    title: "Product vapour with nitrogen"
+    from: R101.vap
+    to: E101.in
+    template: vapour
+    state:
+      design:
+        pressure: {value: 101.325, provenance: given, source: "US 5,198,202 A example: about 1 bar absolute (D-004)"}
+        temperature: {value: 793.15, provenance: given, source: "US 5,198,202 A example: vapour leaves at 520 C (D-004)"}
+        flow: {value: 3731.165, provenance: assumed, source: "scripts/balance.py: product, vent loss and returned condensate, with the nitrogen sweep"}
+        composition: {basis: mass_fraction, values: {P4S10: 0.9939697, N2: 0.006030288}, provenance: assumed, source: "scripts/balance.py: product, vent loss and returned condensate, with the nitrogen sweep"}
+  - id: S8
+    title: "Condensate with vent gas"
+    from: E101.out
+    to: V101.in
+    template: vapour
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-004: pressure drop neglected"}
+        temperature: {value: 608.15, provenance: given, source: "US 5,198,202 A example: condensate at 335 C (D-004)"}
+        flow: {value: 3731.165, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 0.9939697, N2: 0.006030288}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S9
+    title: "Condenser vent (nitrogen with product vapour)"
+    from: V101.gas
+    to: C301.vent
+    template: vapour
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        temperature: {value: 608.15, provenance: assumed, source: "D-004: at the condensate temperature"}
+        flow: {value: 24.42325, provenance: assumed, source: "scripts/balance.py: nitrogen sweep saturated with product vapour at 335 C (D-005)"}
+        composition: {basis: mass_fraction, values: {N2: 0.9212533, P4S10: 0.07874665}, provenance: assumed, source: "scripts/balance.py: nitrogen sweep saturated with product vapour at 335 C (D-005)"}
+  - id: S10
+    title: "Condensate"
+    from: V101.liq
+    to: X101.in
+    template: melt
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        temperature: {value: 608.15, provenance: given, source: "US 5,198,202 A example (D-004)"}
+        flow: {value: 3706.742, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S11
+    title: "Condensate returned to the packed column"
+    from: X101.refl
+    to: R101.refl
+    template: melt
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-004: by gravity"}
+        temperature: {value: 608.15, provenance: assumed, source: "D-004"}
+        flow: {value: 1450.25, provenance: assumed, source: "scripts/balance.py: the condensate that takes up the reactor's surplus heat (D-006)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: the condensate that takes up the reactor's surplus heat (D-006)"}
+  - id: S12
+    title: "Molten product to the chill roll"
+    from: X101.prod
+    to: F201.in
+    template: melt
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        temperature: {value: 608.15, provenance: assumed, source: "D-004: at the condensate temperature, inside the 300-350 C of US 2,794,705 A"}
+        flow: {value: 2256.492, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S13
+    title: "Flakes off the chill roll"
+    from: F201.out
+    to: E201.in
+    template: solid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        temperature: {value: 481.15, provenance: given, source: "US 4,419,104 A example 1: scale off the cooling cylinder at 208 C (D-005)"}
+        flow: {value: 2256.492, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S14
+    title: "Cooled flakes"
+    from: E201.out
+    to: M201.in
+    template: solid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: given, source: "US 4,419,104 A example 1: cooled to about 80 C before grinding (D-005)"}
+        flow: {value: 2256.492, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S15
+    title: "Nitrogen make-up of the solids section"
+    from: NIT.inert
+    to: M201.n2
+    template: n2
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007: let down from the site grid"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        flow: {value: 112.5, provenance: assumed, source: "scripts/balance.py: 50 kg per t of product (D-007)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: 50 kg per t of product (D-007)"}
+  - id: S16
+    title: "Powder in nitrogen"
+    from: M201.out
+    to: B201.in
+    template: powder
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: held by the nitrogen loop, sized for it (D-006)"}
+        flow: {value: 12974.55, provenance: assumed, source: "scripts/balance.py: solids, make-up and circulated nitrogen (D-006)"}
+        composition: {basis: mass_fraction, values: {P4S10: 0.1739168, N2: 0.8260832}, provenance: assumed, source: "scripts/balance.py: solids, make-up and circulated nitrogen (D-006)"}
+  - id: S17
+    title: "Phosphorus pentasulfide powder, packed"
+    from: B201.prod
+    to: P4S10.in
+    template: solid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-002"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-005"}
+        flow: {value: 2250.0, provenance: assumed, source: "scripts/balance.py: 18 kt/a in 8000 h (D-002)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: 18 kt/a in 8000 h (D-002)"}
+  - id: S18
+    title: "Off-spec product and dust"
+    from: B201.scrap
+    to: SCRAP.in
+    template: solid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-005"}
+        flow: {value: 6.492207, provenance: assumed, source: "scripts/balance.py: 2.9 g per kg of product, from US EPA (2000) table 3.3 and appendix A (D-005)"}
+        composition: {basis: mass_fraction, values: {P4S10: 1.0}, provenance: assumed, source: "scripts/balance.py: 2.9 g per kg of product, from US EPA (2000) table 3.3 and appendix A (D-005)"}
+  - id: S19
+    title: "Purge of the inert gas loop"
+    from: B201.purge
+    to: C301.purge
+    template: n2
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-007"}
+        flow: {value: 112.5, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-005)"}
+  - id: S20
+    title: "Caustic soda 50 wt%"
+    from: NAOH.out
+    to: C301.naoh
+    template: caustic
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        flow: {value: 7.43463, provenance: assumed, source: "scripts/balance.py: 20 % over the stoichiometric need of the scrubbed P4S10 (D-007)"}
+        composition: {basis: mass_fraction, values: {NaOH: 0.5, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: 20 % over the stoichiometric need of the scrubbed P4S10 (D-007)"}
+  - id: S21
+    title: "Process water to the scrubber"
+    from: PW.out
+    to: C301.pw
+    template: water
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        flow: {value: 204.3779, provenance: assumed, source: "scripts/balance.py: closes the effluent at 93 g per kg of product, from US EPA (2000) table 3.5 and appendix A (D-007)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/balance.py: closes the effluent at 93 g per kg of product, from US EPA (2000) table 3.5 and appendix A (D-007)"}
+  - id: S22
+    title: "Scrubbed vent to atmosphere"
+    from: C301.gas
+    to: STACK.in
+    template: stack
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-007"}
+        flow: {value: 140.1227, provenance: assumed, source: "scripts/balance.py: nitrogen saturated with water at 35 C, 1 % of the vent sulfur as H2S (D-007)"}
+        composition: {basis: mass_fraction, values: {N2: 0.963441, H2S: 0.0001052223, H2O: 0.03645377}, provenance: assumed, source: "scripts/balance.py: nitrogen saturated with water at 35 C, 1 % of the vent sulfur as H2S (D-007)"}
+  - id: S23
+    title: "Scrubber effluent"
+    from: C301.eff
+    to: EFF.in
+    template: effluent
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-007"}
+        flow: {value: 208.613, provenance: assumed, source: "scripts/balance.py: 93 g per kg of product, US EPA (2000) table 3.5 (D-007)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.9737422, NaOH: 0.002969865, Na2HPO4: 0.01177731, NaHS: 0.01151063}, provenance: assumed, source: "scripts/balance.py: 93 g per kg of product, US EPA (2000) table 3.5 (D-007)"}
+  - id: S24
+    title: "Circulated nitrogen from the bag filter"
+    from: B201.gas
+    to: E202.in
+    template: n2
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: leaves with the powder"}
+        flow: {value: 10605.56, provenance: assumed, source: "scripts/balance.py: carries the mill's power and the solids' heat between 35 and 50 C (D-006)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: carries the mill's power and the solids' heat between 35 and 50 C (D-006)"}
+  - id: S25
+    title: "Cooled nitrogen to the mill"
+    from: E202.out
+    to: M201.gas
+    template: n2
+    state:
+      design:
+        pressure: {value: 111.325, provenance: assumed, source: "D-008: 10 kPa over the loop"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: 10 K above the cooling water supply"}
+        flow: {value: 10605.56, provenance: assumed, source: "scripts/balance.py: mass balance (D-006)"}
+        composition: {basis: mass_fraction, values: {N2: 1.0}, provenance: assumed, source: "scripts/balance.py: mass balance (D-006)"}
+  # ---- energy
+  - id: Q1
+    title: "Condenser heat through the nitrogen loop to cooling water"
+    kind: energy
+    from: E101.q
+    to: CW.q1
+    state:
+      design:
+        duty: {value: 424.6744, provenance: assumed, source: "scripts/balance.py: vapour at 520 C to liquid at 335 C with the returned condensate, and the loop fan (D-006)"}
+  - id: Q2
+    title: "F-201 chill roll heat to cooling water"
+    kind: energy
+    from: F201.q
+    to: CW.q2
+    state:
+      design:
+        duty: {value: 143.8472, provenance: assumed, source: "scripts/balance.py: melt at 335 C solidified and cooled to 208 C, and the drives (D-006)"}
+  - id: Q3
+    title: "E-201 flake cooler heat to cooling water"
+    kind: energy
+    from: E201.q
+    to: CW.q3
+    state:
+      design:
+        duty: {value: 61.52964, provenance: assumed, source: "scripts/balance.py: flakes from 208 to 80 C, and the conveying power (D-006)"}
+  - id: Q4
+    title: "E-202 inert gas cooler heat to cooling water"
+    kind: energy
+    from: E202.q
+    to: CW.q4
+    state:
+      design:
+        duty: {value: 92.43318, provenance: assumed, source: "scripts/balance.py: powder from 80 to 50 C with the mill and gas fan power, less the make-up nitrogen's warming (D-006)"}
+  - id: W1
+    title: "P-101 phosphorus pump power"
+    kind: energy
+    from: POWER.w1
+    to: P101.w
+    state:
+      design:
+        duty: {value: 0.1256467, provenance: assumed, source: "scripts/balance.py: 500 kPa, efficiency 0.4 (D-008); density 1740 kg/m3 ASSUMED (D-006)"}
+  - id: W2
+    title: "P-102 sulfur pump power"
+    kind: energy
+    from: POWER.w2
+    to: P102.w
+    state:
+      design:
+        duty: {value: 0.3164018, provenance: assumed, source: "scripts/balance.py: 500 kPa, efficiency 0.4 (D-008); density 1788 kg/m3 (D-006)"}
+  - id: W3
+    title: "R-101 electric heating of the reactor legs power"
+    kind: energy
+    from: POWER.w3
+    to: R101.w
+    state:
+      design:
+        duty: {value: 56.25, provenance: assumed, source: "scripts/balance.py: 25 kW per 1000 kg/h, the heating power of the example of US 5,198,202 A, taken as running and as covering the wall losses (D-008)"}
+  - id: W4
+    title: "K-101 loop nitrogen fan power"
+    kind: energy
+    from: POWER.w4
+    to: E101.w
+    state:
+      design:
+        duty: {value: 30.86212, provenance: assumed, source: "scripts/balance.py: 10 kPa at 400 kPa(a) and 320 C, efficiency 0.65 (D-008)"}
+  - id: W5
+    title: "F-201 chill roll and scraper drives power"
+    kind: energy
+    from: POWER.w5
+    to: F201.w
+    state:
+      design:
+        duty: {value: 6.75, provenance: assumed, source: "scripts/balance.py: 3 kWh/t (D-008)"}
+  - id: W6
+    title: "E-201 flake cooler conveying power"
+    kind: energy
+    from: POWER.w6
+    to: E201.w
+    state:
+      design:
+        duty: {value: 2.25, provenance: assumed, source: "scripts/balance.py: 1 kWh/t (D-008)"}
+  - id: W7
+    title: "M-201 mill drive power"
+    kind: energy
+    from: POWER.w7
+    to: M201.w
+    state:
+      design:
+        duty: {value: 33.75, provenance: assumed, source: "scripts/balance.py: 15 kWh/t (D-008)"}
+  - id: W8
+    title: "K-201 inert gas fan power"
+    kind: energy
+    from: POWER.w8
+    to: E202.w
+    state:
+      design:
+        duty: {value: 46.47575, provenance: assumed, source: "scripts/balance.py: circulated nitrogen S24 at 50 C, 10 kPa, efficiency 0.6 (D-006, D-008)"}
+  - id: W9
+    title: "P-301 scrubber pump and K-301 vent fan power"
+    kind: energy
+    from: POWER.w9
+    to: C301.w
+    state:
+      design:
+        duty: {value: 2.166667, provenance: assumed, source: "scripts/balance.py: 10 m3/h at 300 kPa, efficiency 0.5, and 0.5 kW (D-008)"}
+layout: {bfd: {}, pfd: {}}

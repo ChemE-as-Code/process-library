@@ -1,0 +1,41 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen polymer comonomer supply for polyethylene from selective ethylene dimerisation.
+functional_unit: {product: C4, amount: 1, unit: kg, source: "S7 at the unit gate, DESIGN.md"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: Homogeneous titanium catalysis with ethylene recycle and C4 finishing
+rights: CC-BY-4.0, original concept design
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [C4, C6]
+  source: Shared reaction and recovery, similar olefin energy content per kg (DESIGN.md).
+  deviation: No dated price pair for technical C6+ and polymer comonomer. Recheck mass against the WBCSD ratio when prices are available.
+flows:
+  - {key: feed:ETHYLENE, missing: "Polymer ethylene from ethylene-1 in Atlas", source: S1 design feed}
+  - {key: feed:POWER, missing: Medium voltage grid electricity, source: P1 recycle drive}
+  - {key: feed:LPS, missing: Steam as delivered heat, source: Q3 reboiler}
+  - {key: product:CW, missing: Recirculating water heat removal, source: Q1 Q2 Q4 cooling}
+consumables:
+  - id: ti-system
+    title: Titanium alkoxide and aluminium alkyl solution
+    unit: kg
+    per_year: 4000
+    source: "ASSUMED 0.1 kg/t fresh feed, DESIGN.md"
+    missing: "Specific homogeneous catalyst formulation unknown"
+    disposal: {kind: waste, route: Spent catalyst residue, source: "ASSUMED same mass as make-up", missing: "Treatment of deactivated organometallic residues"}
+emission_exclusions:
+  - {id: voc, method: equipment-leaks, reason: No equipment count for fugitive hydrocarbon emissions at concept.}
+operation: {hours_per_year: 8000, life_years: 25, source: ASSUMED campaign and plant lifetime}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic EU cracker site}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: Codex for issue 879

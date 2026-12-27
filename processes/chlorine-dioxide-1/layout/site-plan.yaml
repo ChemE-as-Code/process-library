@@ -1,0 +1,21 @@
+# Site plan (schema: cheme schema site_plan). DESIGN.md D-010; every dimension ASSUMED.
+# x east, y north, metres from the south-west corner of the plot inside the mill.
+site: {name: chlorine-dioxide-1 plot, width: 60, depth: 44}
+areas:
+  - {id: A-100, title: Chlorate dissolving, box: [8, 26, 20, 36], kind: process}
+  - {id: A-110, title: Methanol dilution, box: [8, 8, 20, 18], kind: process}
+  - {id: A-200, title: Generator and salt cake filter, box: [24, 26, 50, 36], kind: process}
+  - {id: A-300, title: "Gas cooling, absorption and vacuum", box: [24, 8, 50, 18], kind: process}
+roads:
+  - {id: R-1, title: South road, points: [[0, 3], [60, 3]], width: 6}
+  - {id: R-2, title: North road, points: [[0, 41], [60, 41]], width: 6}
+  - {id: R-3, title: West road, points: [[3, 0], [3, 44]], width: 6}
+  - {id: R-4, title: East road, points: [[57, 0], [57, 44]], width: 6}
+racks:
+  - {id: PR-1, title: Main pipe rack to the mill, points: [[8, 22], [52, 22]], width: 4, levels: [5, 7]}
+separations:
+  - {from: T-101, to: M-102, min_m: 10, reason: "chlorate kept apart from methanol (safety/hazards.md)", basis: D-010}
+  - {from: A-100, to: A-110, min_m: 5, reason: "a spill of one must not reach the other", basis: D-010}
+  - {from: R-201, to: M-102, min_m: 10, reason: "explosion relief of the generator to the methanol line-up", basis: D-010}
+  - {from: R-201, to: site-boundary, min_m: 8, reason: "explosion relief of the generator to the plot limit", basis: D-010}
+notes: ASSUMED - notional plot and spacing chosen for this concept (D-010); no site, no spacing standard, no gas dispersion study.

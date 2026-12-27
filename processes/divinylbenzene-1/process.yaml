@@ -1,0 +1,35 @@
+schema: cheme-as-code/process/v1
+id: divinylbenzene-1
+title: Technical divinylbenzene by steam-diluted dehydrogenation (800 t/a)
+summary: Mixed diethylbenzene gives a liquid cross-linker containing 54 wt% divinylbenzene and 42 wt% ethylvinylbenzene after inhibited vacuum fractionation.
+description: |
+  A heated fixed bed dehydrogenates both ethyl groups in sequence. Condensation and a three-phase separator recover a fuel gas and process water. Three vacuum columns reject ethylbenzene, return diethylbenzene and remove a heavy purge. The distillate receives fresh inhibitor before dispatch. The balance assumes conversions and sharp splits. Column checks are binary estimates.
+families: [styrenics, aromatics]
+keywords: [divinylbenzene, DVB, ethylvinylbenzene, diethylbenzene, cross-linker]
+facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [reaction, distillation], region: generic}
+maturity: concept
+validation: {status: unreviewed, notes: "Script balance only. Isomer kinetics, inhibitor effectiveness and vapour pressures remain unverified."}
+chemistry:
+  inputs:
+    - {chemical: diethylbenzene, role: feedstock, inventory_key: "feed:DEBF"}
+    - {chemical: steam, role: feedstock, inventory_key: "feed:STEAM"}
+    - {chemical: 4-tert-butylcatechol, role: feedstock, inventory_key: "feed:INH"}
+    - {chemical: 4-tert-butylcatechol, role: feedstock, inventory_key: "feed:DOSE"}
+  outputs:
+    - {chemical: divinylbenzene/technical-54, role: main-product, inventory_key: "product:GRADE"}
+    - {chemical: refinery-fuel-gas, role: waste, inventory_key: "product:FUEL", note: "Hydrogen-rich gas containing ethylene, sent to waste fuel combustion"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+    - {chemical: ethylbenzene, role: waste, inventory_key: "product:LIGHT"}
+    - {chemical: heavy-aromatics, role: waste, inventory_key: "product:HEAVY", note: Naphthalene with process inhibitor}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW"}
+basis: {capacity: "800 t/a technical grade (ASSUMED)", operating_hours_per_year: 8000, location: Generic}
+references:
+  - {title: "UNIDO 16155, Technologies from developing countries, India and Yugoslavia, PDF p.18, technical DVB specification", url: "https://downloads.unido.org/ot/48/13/4813253/15001-20000_16155.pdf#page=18"}
+  - {title: "JPH06184011A, abstract and claims, steam dilution and reduced pressure", url: "https://patents.google.com/patent/JPH06184011A/en"}
+  - {title: "Bell et al., chemicals 1.5.2, gas formation enthalpies", url: "https://github.com/CalebBell/chemicals"}
+lca: {source: auto}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/divinylbenzene-1, access: public}
+publication: {status: public, license: CC-BY-4.0}

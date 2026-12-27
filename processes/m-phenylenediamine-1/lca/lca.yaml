@@ -1,0 +1,53 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening material inventory for the meta isomer only, excluding utilities and catalyst.
+functional_unit:
+  product: MPD
+  amount: 1
+  unit: kg
+boundary: gate-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Meta-phenylenediamine via isolated meta-dinitrobenzene
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+flows:
+- key: feed:BZF
+  missing: Atlas supply via mappings.yaml
+  source: D-2 net balance S1
+- key: feed:NAF
+  missing: Atlas supply via mappings.yaml
+  source: D-2 net balance S2
+- key: feed:SAF
+  missing: Atlas supply via mappings.yaml
+  source: D-2 net balance S3
+- key: product:ACW
+  missing: Treatment of Acid purge
+  source: D-2 net balance S5
+- key: product:COND
+  missing: Treatment of Process condensate
+  source: D-2 net balance S6
+- key: product:REJ
+  missing: Treatment of DNB rejects
+  source: D-2 net balance S8
+- key: feed:HF
+  missing: Atlas supply via mappings.yaml
+  source: D-2 net balance S10
+- key: product:WW
+  missing: Treatment of Aqueous overhead
+  source: D-2 net balance S12
+- key: product:HEEL
+  missing: Treatment of Still residue
+  source: D-2 net balance S14
+dataset:
+  version: 0.1.0
+  geography:
+    description: One generic concept design; no site chosen, no country-specific data
+  classification:
+    isic: '2011'
+  system_model: cutoff
+  technology_level: current
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: Process library MPD concept

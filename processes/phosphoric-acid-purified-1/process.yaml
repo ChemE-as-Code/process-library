@@ -1,0 +1,26 @@
+schema: cheme-as-code/process/v1
+id: phosphoric-acid-purified-1
+title: Technical phosphoric acid by MIBK extraction of merchant wet acid
+summary: Countercurrent partial extraction followed by solvent scrubbing, water stripping, solvent recovery, defluorination and concentration to 85 wt% acid. Unsold internal fertiliser by-product carries the remaining phosphate and dissolved MIBK at cut-off.
+families: [phosphoric-acid]
+maturity: concept
+validation: {status: unreviewed, notes: "ASSUMED component splits and duties. Model exceeds sulfate target. Grade unverified."}
+chemistry:
+  inputs:
+    - {chemical: phosphoric-acid, role: feedstock, inventory_key: "feed:MGA"}
+    - {chemical: methyl-isobutyl-ketone, role: feedstock, inventory_key: "feed:SOL"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WW"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:SW"}
+  outputs:
+    - {chemical: phosphoric-acid/purified-85, role: main-product, inventory_key: "product:PPA"}
+    - {chemical: phosphoric-acid, role: by-product, inventory_key: "product:RAF"}
+basis:
+  capacity: "ASSUMED 10 t/h merchant solution feed"
+  operating_hours_per_year: 8000
+  location: Generic fertiliser complex
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "US3914382A, MIBK countercurrent extraction and scrubbing", url: "https://patents.google.com/patent/US3914382A/en"}
+  - {title: "CN114653095A, extraction example yielding purified acid 14", url: "https://patents.google.com/patent/CN114653095A/en"}
+lca: {source: auto}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/phosphoric-acid-purified-1, access: public}

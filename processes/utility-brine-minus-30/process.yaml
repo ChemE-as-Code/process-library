@@ -8,7 +8,7 @@ title: "Glycol brine at -30 degC from a two-stage ammonia plant"
 summary: >-
   Utility: cold as 55 wt% ethylene glycol brine at -30 degC (return -25 degC) from a water-cooled
   two-stage ammonia (R-717) plant with an open flash intercooler, 1000 kW, condenser on cooling
-  water at 25/35 degC. COP 2.04 from the ASHRAE 90.1 Path A full-load minimum taken on each stage;
+  water at 25/35 degC. COP 1.95 with an assumed correction for undercompression (D-003);
   ammonia losses counted as ammonia to air. Concept stage.
 description: |
   The plant delivers 1000 kW of cold to the site's consumers as 55 wt% ethylene glycol brine
@@ -21,11 +21,8 @@ description: |
   the site's cooling tower (utility-cooling-tower). A brine pump inside the boundary circulates the
   loop; its work ends as heat in the brine and is removed by the evaporator.
 
-  Each stage is given the overall compressor efficiency (0.745) that the ASHRAE 90.1 Path A
-  full-load minimum of a water-cooled positive-displacement chiller of 150 to 300 tons (0.628
-  kW/ton, as US DOE FEMP tabulates it) gives on an ammonia chiller's cycle at AHRI 550/590 rating
-  conditions. The stages here work across a pressure ratio of 3.92, above the rating cycle's 2.81,
-  so the efficiency, and the electricity, lean optimistic (DESIGN.md D-003). The refrigerant
+  Both stages use an estimated overall efficiency of 0.7169, correcting the ASHRAE 90.1
+  Path A rating for a pressure ratio of 3.92 versus 2.81 (ASSUMED, DESIGN.md D-003). The refrigerant
   losses (200 kg charge, 7 %/a leakage, installation and end-of-life losses annualised over 20
   years, from the IPCC good practice ranges for industrial refrigeration) are replaced by make-up
   and leave as ammonia to air: 1.95 g per 1000 kWh of cold. All values are concept estimates; the
@@ -43,7 +40,7 @@ validation:
     Concept PFD of the two-stage refrigeration circuit with a closed mass balance (cheme validate,
     propagate --check: the circuit torn at the intercooler, the intercooler's split, the make-up
     mixer and the lumped leak split solved by core). The cycle's states, the compressors' power
-    from a sourced full-load efficiency, the intercooler's energy balance, the condenser duty and
+    from the corrected rating efficiency, the intercooler's energy balance, the condenser duty and
     the brine pump come from scripts/balance.py (first law closed). The preliminary gate-to-gate
     LCI is generated from the flowsheet; its electricity, condenser heat, ammonia make-up and
     compressor oil link in the Atlas build, and the ammonia lost is an emission to air. Not
@@ -54,8 +51,8 @@ chemistry:
   outputs:
     - {chemical: chilled-water, role: main-product, inventory_key: "product:cold", note: "kWh of cold delivered as glycol brine at -30 degC (return -25 degC)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "532.0 kWh per 1000 kWh of cold: low-stage compressor 203.6, high-stage compressor 300.6, brine pump 27.7"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:heat-rejected", note: "1532.0 kWh of condenser and oil-cooler heat per 1000 kWh of cold, to cooling water at 25/35 degC"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "553.7 kWh per 1000 kWh of cold: low-stage compressor 211.6, high-stage compressor 314.4, brine pump 27.7"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:heat-rejected", note: "1553.7 kWh of condenser and oil-cooler heat per 1000 kWh of cold, to cooling water at 25/35 degC"}
 basis:
   capacity: "1000 kW of cold; one hour of operation is the 1000 kWh basis of the dataset (ASSUMED size)"
   operating_hours_per_year: 8000

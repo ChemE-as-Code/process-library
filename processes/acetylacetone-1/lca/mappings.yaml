@@ -1,0 +1,15 @@
+# Exchange links of acetylacetone-1 for the Atlas LCI build (build_lci.py, ADR 0022). Electricity and
+# cooling water are linked by the shared lci/mappings.yaml. Reasons: DESIGN.md D-012.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:AA": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid by methanol carbonylation (D-003)"}
+  "feed:ACEF": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:ACETONE"}, source: "the Atlas producer acetone-1, with that dataset's allocation (D-003)"}
+  "feed:H2SO4F": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1; the flow is counted as H2SO4, about 2 % less than its concentrated acid (D-006)"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia (D-004)"}
+  "feed:TEPF": {chemical: triethyl-phosphate, source: "triethyl phosphate (D-004)"}
+  "feed:NG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to a producer of the slug methane", atlas: false}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as heat delivered (kWh), D-010"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a), counted as heat delivered (kWh), D-010"}
+  "product:BRINE": {use: brine-minus-15c, source: "heat taken at -5 C into brine supplied at -10 C, the next colder level of the shared entries (D-010)"}
+  "product:WW": {use: wastewater, source: "reaction water of the acid cracking by mass (1 m3 = 1000 kg); 0.65 wt% acetic acid and 0.8 wt% triethyl phosphate equivalent, so the load is understated (D-005)"}
+  "product:RES": {use: incineration-c60, source: "incineration of the liquid organic residue; 57 wt% fossil carbon by the stream's composition, the nearest level c60 (ADR 0054); its 3.6 wt% sulfuric acid is not represented (D-010)"}

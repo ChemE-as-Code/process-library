@@ -1,0 +1,910 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Low-density polyethylene (LDPE) by high-pressure radical polymerisation in a tubular reactor,
+# 300 kt/a (D-001, D-002). Where the values come from:
+# - the reactor R101 is a conversion step (31 % of the ethylene per pass, D-004); its preheating,
+#   four temperature peaks and jacket duty are closed in scripts/balance.py;
+# - the separators V101 (high pressure), V102 (wax) and V201 (low pressure) are component splits
+#   with sourced or ASSUMED shares (D-006);
+# - four design specifications (core ADR 0070) with one tear, the hyper compressor's suction S8:
+#   ethylene for 300 kt/a, propionaldehyde for the molar mass, the purge for the ethane level and
+#   the flare air;
+# - temperatures behind compressors and valves, powers and cooling duties: scripts/balance.py on the
+#   reference equation of state of ethylene (D-008). No process simulator was run.
+schema: cheme/process/v1
+kind: flowsheet
+title: Low-density polyethylene by high-pressure radical polymerisation in a tubular reactor (300 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 300 kt/a of LDPE pellets in 8000 h (D-002)"
+    default: true
+    capacity: 37.5 t/h LDPE
+    provenance: assumed
+    source: "D-002: 300 kt/a, the POL BREF's largest tubular plant (Table 3.4); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S8
+    initial: {flow: 127000, unit: kg/h, basis: mole_fraction, composition: {C2H4: 0.956, C2H6: 0.04, PA: 0.004, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 38200, with: {S25: 0.098, S29: 0.196}}
+    target: {stream: S30, quantity: annual, value: 300000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 300 kt/a of pellets in 8000 h. Per kg of fresh ethylene: 0.098 kg of pellet water make-up (100 kg per t of pellets, ASSUMED, D-006) and 0.196 kg of silo air (0.2 kg per kg, ASSUMED, D-006)"
+  - id: molar-mass
+    vary: {stream: S2, initial: 110}
+    target: {stream: S30, component: PAEND, quantity: fraction, basis: mass, value: 0.0026521}
+    provenance: assumed
+    source: "D-005: Mn 21 900 g/mol, a published value for tubular LDPE (Azmi and Aziz 2017, after Asteasuain et al. 2001), as 58.08 g of propionaldehyde per mol of chains; every chain made by transfer to propionaldehyde ASSUMED"
+  - id: ethane
+    vary: {node: S101, port: purge, initial: 0.035}
+    target: {stream: S8, component: C2H6, quantity: fraction, basis: mole, value: 0.04}
+    provenance: assumed
+    source: "D-006: 4 mol% ethane at the hyper compressor's suction, ASSUMED: the purge that holds the inert is the plant's main monomer loss"
+  - id: flare-air
+    vary: {stream: S32, initial: 14000}
+    target: {stream: S34, component: O2, quantity: fraction, basis: mole, value: 0.08}
+    provenance: assumed
+    source: "D-007: the air the flare flame draws in, taken as 8 mol% O2 left in the flue gas, ASSUMED"
+
+feeds:
+  - {id: ETH, title: "Polymer-grade ethylene (ethylene-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAF, title: "Propionaldehyde (chain-transfer agent)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water, pellet water make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Air (silo degassing, flare)", category: raw_material, ports: [{id: silo, direction: out}, {id: flare, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k102, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: x301, direction: out, kind: energy}
+      - {id: t401, direction: out, kind: energy}
+products:
+  - {id: PE, title: "LDPE pellets to the product silos", category: product, ports: [{id: in, direction: in}]}
+  - {id: WAX, title: "Oligomer wax to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: PWASTE, title: "Polymer waste (lumps, purges, fines) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Pellet water blowdown to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: SVENT, title: "Silo and pellet dryer air to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: FLUE, title: "Flare flue gas to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: LPS
+    title: LP steam export 400 kPa(a) (recycle gas waste-heat boiler)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 400, provenance: assumed, source: "D-008"}
+      supply_temperature: {value: 416.8, provenance: assumed, source: "saturation at 400 kPa(a), D-008"}
+      min_approach: {value: 6, provenance: assumed, source: "D-008"}
+    ports: [{id: e102, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: k101, direction: in, kind: energy}
+      - {id: k102, direction: in, kind: energy}
+      - {id: r101, direction: in, kind: energy}
+      - {id: e101, direction: in, kind: energy}
+      - {id: e103, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: k201, direction: in, kind: energy}
+      - {id: x301, direction: in, kind: energy}
+
+blocks:
+  - id: CMP
+    title: Ethylene compression (primary and hyper compressor)
+    class: Compressing
+    ports:
+      - {id: eth, direction: in}
+      - {id: pa, direction: in}
+      - {id: lpr, direction: in}
+      - {id: hpr, direction: in}
+      - {id: out, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: RXN
+    title: "Tubular reactor, let-down and product cooler"
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: SEP
+    title: "High- and low-pressure separation, recycle gas cooling, booster"
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: hpr, direction: out}
+      - {id: lpr, direction: out}
+      - {id: purge, direction: out}
+      - {id: wax, direction: out}
+      - {id: melt, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: st, direction: out, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: FIN
+    title: "Extrusion, pelletising and silos"
+    class: Pelletizing
+    ports:
+      - {id: melt, direction: in}
+      - {id: water, direction: in}
+      - {id: air, direction: in}
+      - {id: pellets, direction: out}
+      - {id: waste, direction: out}
+      - {id: ww, direction: out}
+      - {id: vent, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: FLR
+    title: Flare
+    class: ReactingChemicals
+    ports:
+      - {id: purge, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+
+steps:
+  # ---------------------------------------------------------------- compression (D-003)
+  - id: M101
+    block: CMP
+    title: "Primary compressor suction (fresh ethylene, propionaldehyde, low-pressure recycle)"
+    class: Mixing
+    ports:
+      - {id: eth, direction: in, delegates: eth}
+      - {id: pa, direction: in, delegates: pa}
+      - {id: lpr, direction: in, delegates: lpr}
+      - {id: out, direction: out}
+  - id: K101
+    block: CMP
+    title: "Primary compressor K-101 (1900 to 27 000 kPa(a), two stages, intercooled and aftercooled)"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: M102
+    block: CMP
+    title: "Hyper compressor suction (primary discharge and high-pressure recycle)"
+    class: Mixing
+    ports:
+      - {id: mu, direction: in}
+      - {id: hpr, direction: in, delegates: hpr}
+      - {id: out, direction: out}
+  - id: K102
+    block: CMP
+    title: "Hyper compressor K-102 (27 to 250 MPa, two stages, intercooled)"
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- reactor (D-004, D-005)
+  - id: R101
+    block: RXN
+    title: "Tubular reactor R-101 (preheater, four peroxide injections, water jackets, 250 to 215 MPa)"
+    class: ReactingChemicals
+    reactions: [POL, CT]
+    reactor: conversion
+    conversion: {POL: 0.31, CT: 0.115}
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: VV101
+    block: RXN
+    title: "Reactor let-down valve (215 to 28 MPa)"
+    class: SteeringFlow
+    links: [{target: equipment, ref: VV-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E101
+    block: RXN
+    title: "Product cooler E-101"
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- separation and recycles (D-006)
+  - id: V101
+    block: SEP
+    title: "High-pressure separator V-101 (28 MPa)"
+    class: SeparatingByFlash
+    recovery:
+      outlets:
+        liq: {PEU: 0.999, PAEND: 0.999, C2H4: 0.15, C2H6: 0.15, PA: 0.15}
+      provenance: assumed
+      source: "D-006: ASSUMED; 15 % of the unreacted gas stays in the melt, which then holds about 25 wt% of gas, inside the 20 to 40 wt% US 9,908,954 B2 gives for a first separator at 15 to 50 MPa; 0.1 % of the polymer leaves with the gas as wax (about 1 kg per t)"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: E102
+    block: SEP
+    title: "Recycle gas waste-heat boiler E-102 (LP steam)"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: st, direction: out, kind: energy, delegates: st}
+  - id: E103
+    block: SEP
+    title: "Recycle gas coolers E-103 (cooling water)"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: V102
+    block: SEP
+    title: "Wax separators V-102"
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        wax: {PEU: 1.0, PAEND: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED complete; the waxy oligomers are taken out behind the recycle gas coolers (POL BREF section 3.2.2). The wax of both loops is lumped here"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: hpr}
+      - {id: wax, direction: out, delegates: wax}
+  - id: VV102
+    block: SEP
+    title: "Melt let-down valve (28 MPa to 150 kPa(a))"
+    class: SteeringFlow
+    links: [{target: equipment, ref: VV-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V201
+    block: SEP
+    title: "Low-pressure separator V-201 (150 kPa(a), on the extruder)"
+    class: SeparatingByFlash
+    recovery:
+      outlets:
+        liq: {PEU: 1.0, PAEND: 1.0, C2H4: 0.0024, C2H6: 0.0024, PA: 0.0024}
+      provenance: assumed
+      source: "D-006: ASSUMED; the melt keeps about 0.8 kg of gas per t, which leaves in the silos: inside the 0.7 to 1.1 kg/t of VOC the POL BREF associates with BAT for new plants (Table 13.2)"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out, delegates: melt}
+  - id: E201
+    block: SEP
+    title: "Low-pressure recycle gas cooler E-201"
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: K201
+    block: SEP
+    title: "Booster compressor K-201 (140 to 1900 kPa(a), three stages, intercooled and aftercooled)"
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: S101
+    block: SEP
+    title: "Purge take-off (holds the ethane)"
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: rec, direction: out, delegates: lpr}
+  # ---------------------------------------------------------------- extrusion and silos (D-006)
+  - id: X301
+    block: FIN
+    title: "Extruder X-301 with underwater pelletiser, pellet water loop and dryer"
+    class: Pelletizing
+    recovery:
+      outlets:
+        pellets: {PEU: 0.998, PAEND: 0.998, C2H4: 1.0, C2H6: 1.0, PA: 1.0}
+        waste: {PEU: 0.002, PAEND: 0.002}
+      provenance: assumed
+      source: "D-006: ASSUMED; 0.2 % of the polymer leaves as lumps, start-up and changeover purges and fines; with the wax 3 kg per t, the top of the POL BREF's 1.8 to 3 kg/t of hazardous waste (Table 13.2)"
+    links: [{target: equipment, ref: X-301}]
+    ports:
+      - {id: melt, direction: in, delegates: melt}
+      - {id: water, direction: in, delegates: water}
+      - {id: pellets, direction: out}
+      - {id: waste, direction: out, delegates: waste}
+      - {id: ww, direction: out, delegates: ww}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: T401
+    block: FIN
+    title: "Blending and degassing silos T-401 (air sweep) with pneumatic conveying"
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        prod: {PEU: 1.0, PAEND: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED; the pellets' last hydrocarbons are swept out by air and leave to atmosphere (POL BREF section 3.2.2)"
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: prod, direction: out, delegates: pellets}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  # ---------------------------------------------------------------- flare (D-007)
+  - id: VV401
+    block: FLR
+    title: "Purge let-down to the flare header"
+    class: SteeringFlow
+    ports:
+      - {id: in, direction: in, delegates: purge}
+      - {id: out, direction: out}
+  - id: M401
+    block: FLR
+    title: "Flare header gas and the air the flame draws"
+    class: Mixing
+    ports:
+      - {id: purge, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: R401
+    block: FLR
+    title: "Elevated flare X-401"
+    class: ReactingChemicals
+    reactions: [FC2, FC2A, FPA]
+    reactor: conversion
+    conversion: {FC2: 0.98, FC2A: 0.98, FPA: 0.98}
+    links: [{target: equipment, ref: X-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: flue}
+
+streams:
+  - id: S1
+    title: "Polymer-grade ethylene from ethylene-1"
+    from: ETH.out
+    to: M101.eth
+    template: ethylene
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-003: ethylene-1 delivers at 243 K, warmed to ambient, ASSUMED"}
+        pressure: {value: 1900, provenance: given, source: "ethylene-1's product stream S505 (D-003)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: given, source: "ethylene-1's polymer-grade product (its stream S505), D-003"}
+        flow: {value: 37845.6, provenance: calculated, source: 'cheme process propagate: spec rate (S30 t/a 300000)', fingerprint: a539e0a1313483d9}
+  - id: S2
+    title: "Propionaldehyde"
+    from: PAF.out
+    to: M101.pa
+    template: modifier
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1900, provenance: assumed, source: "D-005: dosed into the primary compressor suction; its pump is negligible"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {PA: 1.0}, provenance: assumed, source: "D-005: taken as pure"}
+        flow: {value: 102.624, provenance: calculated, source: 'cheme process propagate: spec molar-mass (S30 PAEND mass fraction 0.0026521)', fingerprint: a539e0a1313483d9}
+  - id: S3
+    title: "Low-pressure recycle to the primary compressor"
+    from: S101.rec
+    to: M101.lpr
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: as S22"}
+        pressure: {value: 1900, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13117.7, provenance: calculated, source: 'cheme process propagate: splitter S101 from S21 S22', fingerprint: d997403d2956fe81}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S101 from S21', fingerprint: 5ae0ab5fa1cf8222}
+  - id: S4
+    title: "Primary compressor suction"
+    from: M101.out
+    to: K101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.29, provenance: assumed, source: "scripts/balance.py: the mass-weighted enthalpy of S1 and S3 on the ethylene equation of state; the propionaldehyde, 0.2 wt%, is taken as ethylene (D-008)"}
+        pressure: {value: 1900, provenance: assumed, source: "D-003"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        flow: {value: 51065.9, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: ee761cf1a1f181c4}
+        composition: {basis: mole_fraction, values: {C2H4: 0.983051, C2H6: 0.0149101, PA: 0.00203934, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 16d19224c5e6d49f}
+  - id: S5
+    title: "Primary compressor discharge"
+    from: K101.out
+    to: M102.mu
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: after the aftercooler"}
+        pressure: {value: 27000, provenance: assumed, source: "D-003: inside the 20 to 30 MPa of the POL BREF (section 3.2.2)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 51065.9, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S4', fingerprint: 5b4308b1e445570d}
+        composition: {basis: mole_fraction, values: {C2H4: 0.983051, C2H6: 0.0149101, PA: 0.00203934, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S4', fingerprint: 5b4308b1e445570d}
+  - id: S6
+    title: "High-pressure recycle gas"
+    from: V102.gas
+    to: M102.hpr
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 27000, provenance: assumed, source: "D-006: 1 MPa lost in the coolers and wax separators, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 76234.2, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: 90a1faf5c3c265af}
+        composition: {basis: mole_fraction, values: {C2H4: 0.938935, C2H6: 0.0568953, PA: 0.0041697, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: 90a1faf5c3c265af}
+  - id: S8
+    title: "Hyper compressor suction"
+    from: M102.out
+    to: K102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: both streams arrive at 313 K"}
+        pressure: {value: 27000, provenance: assumed, source: "D-003"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 127300.0, provenance: calculated, source: 'cheme process propagate: recycle M102 from S5 S6 (tear, broyden)', fingerprint: e3b26e32beba133e}
+        composition: {basis: mole_fraction, values: {C2H4: 0.956688, C2H6: 0.04, PA: 0.00331242, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M102 from S5 S6 (tear, broyden)', fingerprint: e3b26e32beba133e}
+  - id: S9
+    title: "Reactor feed"
+    from: K102.out
+    to: R101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 369.3, provenance: assumed, source: "scripts/balance.py: second stage discharge of K-102 (D-003, D-008)"}
+        pressure: {value: 250000, provenance: given, source: "D-004: 250 MPa, inside the 200 to 350 MPa of the POL BREF for tubular reactors (Table 3.4)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 127300.0, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S8', fingerprint: 9e9017c3c909bb49}
+        composition: {basis: mole_fraction, values: {C2H4: 0.956688, C2H6: 0.04, PA: 0.00331242, PEU: 0.0, PAEND: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S8', fingerprint: 9e9017c3c909bb49}
+  - id: S10
+    title: "Reactor outlet (polymer dissolved in ethylene)"
+    from: R101.out
+    to: VV101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 513.15, provenance: assumed, source: "D-004: cooled by the last jacket zone, ASSUMED"}
+        pressure: {value: 215000, provenance: assumed, source: "D-004: 35 MPa lost along the tube, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 127300.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S9', fingerprint: 97e918959e1b6184}
+        composition: {basis: mole_fraction, values: {C2H4: 0.660114, C2H6: 0.04, PA: 0.00293149, PEU: 0.296573, PAEND: 0.000380928, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S9', fingerprint: f5fd2438b1319a9b}
+  - id: S11
+    title: "Let-down reaction mixture"
+    from: VV101.out
+    to: E101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 559.66, provenance: assumed, source: "scripts/balance.py: isenthalpic let-down of S10 (reverse Joule-Thomson effect, D-004)"}
+        pressure: {value: 28000, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 127300.0, provenance: calculated, source: 'cheme process propagate: pass-through VV101 from S10', fingerprint: d762ec81d07e9f6b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.660114, C2H6: 0.04, PA: 0.00293149, PEU: 0.296573, PAEND: 0.000380928, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through VV101 from S10', fingerprint: d762ec81d07e9f6b}
+  - id: S12
+    title: "Cooled reaction mixture"
+    from: E101.out
+    to: V101.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006: ASSUMED"}
+        pressure: {value: 28000, provenance: assumed, source: "D-006: inside the 15 to 30 MPa of the POL BREF (section 3.2.2); the drop of the cooler is in the valve"}
+        flow: {value: 127300.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S11', fingerprint: 0baa8d78aa4eeb29}
+        composition: {basis: mole_fraction, values: {C2H4: 0.660114, C2H6: 0.04, PA: 0.00293149, PEU: 0.296573, PAEND: 0.000380928, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S11', fingerprint: 0baa8d78aa4eeb29}
+  - id: S13
+    title: "High-pressure separator gas"
+    from: V101.vap
+    to: E102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 28000, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 76271.8, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: 0e4ee0e0c0fa5a91}
+        composition: {basis: mole_fraction, values: {PEU: 0.000496036, PAEND: 6.37125e-07, C2H4: 0.938469, C2H6: 0.0568671, PA: 0.00416763, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: 0e4ee0e0c0fa5a91}
+  - id: S14
+    title: "Recycle gas behind the waste-heat boiler"
+    from: E102.out
+    to: E103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-008: 6 K above the LP steam"}
+        pressure: {value: 28000, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 76271.8, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S13', fingerprint: 60e02dcc7d07edf2}
+        composition: {basis: mole_fraction, values: {PEU: 0.000496036, PAEND: 6.37125e-07, C2H4: 0.938469, C2H6: 0.0568671, PA: 0.00416763, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S13', fingerprint: 60e02dcc7d07edf2}
+  - id: S15
+    title: "Cooled recycle gas with wax"
+    from: E103.out
+    to: V102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooling water 298 to 308 K"}
+        pressure: {value: 27000, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: supercritical, above the critical point of ethylene (282.35 K, 5.04 MPa)"}
+        flow: {value: 76271.8, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S14', fingerprint: 1805374e41dc60c1}
+        composition: {basis: mole_fraction, values: {PEU: 0.000496036, PAEND: 6.37125e-07, C2H4: 0.938469, C2H6: 0.0568671, PA: 0.00416763, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S14', fingerprint: 1805374e41dc60c1}
+  - id: S16
+    title: "Oligomer wax"
+    from: V102.wax
+    to: WAX.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 37.6126, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: 90a1faf5c3c265af}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, PA: 0.0, PEU: 0.998717, PAEND: 0.00128279, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S15', fingerprint: 90a1faf5c3c265af}
+  - id: S17
+    title: "Melt with dissolved gas"
+    from: V101.liq
+    to: VV102.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 28000, provenance: assumed, source: "D-006"}
+        flow: {value: 51028.2, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: 0e4ee0e0c0fa5a91}
+        composition: {basis: mole_fraction, values: {PEU: 0.736797, PAEND: 0.000946367, C2H4: 0.246242, C2H6: 0.0149212, PA: 0.00109353, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S12', fingerprint: 0e4ee0e0c0fa5a91}
+  - id: S18
+    title: "Let-down melt and gas"
+    from: VV102.out
+    to: V201.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 517.16, provenance: assumed, source: "scripts/balance.py: isenthalpic let-down of S17 (D-006, D-008)"}
+        pressure: {value: 150, provenance: given, source: "POL BREF section 3.2.2: down to 0.15 MPa"}
+        flow: {value: 51028.2, provenance: calculated, source: 'cheme process propagate: pass-through VV102 from S17', fingerprint: edeac853e4df3de3}
+        composition: {basis: mole_fraction, values: {PEU: 0.736797, PAEND: 0.000946367, C2H4: 0.246242, C2H6: 0.0149212, PA: 0.00109353, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through VV102 from S17', fingerprint: edeac853e4df3de3}
+  - id: S19
+    title: "Low-pressure separator gas"
+    from: V201.vap
+    to: E201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 517.16, provenance: assumed, source: "scripts/balance.py: as S18, the separator is adiabatic"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13420.8, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: ebc632f778eca2a9}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: ebc632f778eca2a9}
+  - id: S20
+    title: "Cooled low-pressure gas"
+    from: E201.out
+    to: K201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 140, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13420.8, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S19', fingerprint: 49f53160dbfdb615}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S19', fingerprint: 49f53160dbfdb615}
+  - id: S21
+    title: "Boosted low-pressure gas"
+    from: K201.out
+    to: S101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: after the aftercooler"}
+        pressure: {value: 1900, provenance: assumed, source: "D-006: the supply pressure of the fresh ethylene (POL BREF section 3.2.2)"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13420.8, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S20', fingerprint: f7f9450cfff18494}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S20', fingerprint: f7f9450cfff18494}
+  - id: S22
+    title: "Purge"
+    from: S101.purge
+    to: VV401.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 1900, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 303.133, provenance: calculated, source: 'cheme process propagate: splitter S101 from S21', fingerprint: f8445cee21e1295d}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S101 from S21', fingerprint: 5ae0ab5fa1cf8222}
+  - id: S23
+    title: "Melt to the extruder"
+    from: V201.liq
+    to: X301.melt
+    template: polymer
+    state:
+      design:
+        temperature: {value: 517.16, provenance: assumed, source: "scripts/balance.py: as S18, the separator is adiabatic"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        flow: {value: 37607.4, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: ebc632f778eca2a9}
+        composition: {basis: mole_fraction, values: {PEU: 0.997866, PAEND: 0.00128169, C2H4: 0.000800383, C2H6: 4.84997e-05, PA: 3.5544e-06, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: ebc632f778eca2a9}
+  - id: S25
+    title: "Demineralised water"
+    from: DMW.out
+    to: X301.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 3708.87, provenance: calculated, source: 'cheme process propagate: spec rate (0.098 x S1)', fingerprint: a539e0a1313483d9}
+  - id: S26
+    title: "Pellets to the silos"
+    from: X301.pellets
+    to: T401.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 37532.2, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+        composition: {basis: mole_fraction, values: {PEU: 0.997864, PAEND: 0.00128169, C2H4: 0.000801986, C2H6: 4.85968e-05, PA: 3.56152e-06, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+  - id: S27
+    title: "Polymer waste to incineration"
+    from: X301.waste
+    to: PWASTE.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 75.1502, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+        composition: {basis: mole_fraction, values: {PEU: 0.998717, PAEND: 0.00128278, C2H4: 0.0, C2H6: 0.0, PA: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+  - id: S28
+    title: "Pellet water blowdown"
+    from: X301.ww
+    to: WW.in
+    template: blowdown
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 3708.87, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.0, C2H6: 0.0, PA: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S23 S25', fingerprint: 3b089dc57d517759}
+  - id: S29
+    title: "Silo degassing air"
+    from: AIR.silo
+    to: T401.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 110, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, ASSUMED composition"}
+        flow: {value: 7417.74, provenance: calculated, source: 'cheme process propagate: spec rate (0.196 x S1)', fingerprint: a539e0a1313483d9}
+  - id: S30
+    title: "LDPE pellets to the product silos"
+    from: T401.prod
+    to: PE.in
+    template: polymer
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 37499.9, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S29', fingerprint: f2adab621c1d6f06}
+        composition: {basis: mole_fraction, values: {PEU: 0.998717, PAEND: 0.00128279, C2H4: 0.0, C2H6: 0.0, PA: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S29', fingerprint: f2adab621c1d6f06}
+  - id: S31
+    title: "Silo air to atmosphere"
+    from: T401.vent
+    to: SVENT.in
+    template: flare
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 7450.03, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S29', fingerprint: f2adab621c1d6f06}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.00414895, C2H6: 0.000251408, PA: 1.8425e-05, N2: 0.786509, O2: 0.209072, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S29', fingerprint: f2adab621c1d6f06}
+  - id: S32
+    title: "Air drawn into the flare flame"
+    from: AIR.flare
+    to: M401.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, ASSUMED composition"}
+        flow: {value: 7262.69, provenance: calculated, source: 'cheme process propagate: spec flare-air (S34 O2 mole fraction 0.08)', fingerprint: a539e0a1313483d9}
+  - id: S24
+    title: "Flare header gas"
+    from: VV401.out
+    to: M401.purge
+    template: gas
+    state:
+      design:
+        temperature: {value: 295.58, provenance: assumed, source: "scripts/balance.py: isenthalpic let-down of S22 (D-007)"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 303.133, provenance: calculated, source: 'cheme process propagate: pass-through VV401 from S22', fingerprint: ada13a6148902ea9}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PAEND: 0.0, C2H4: 0.938935, C2H6: 0.0568954, PA: 0.00416969, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through VV401 from S22', fingerprint: ada13a6148902ea9}
+  - id: S33
+    title: "Flare gas with its air"
+    from: M401.out
+    to: R401.in
+    template: flare
+    state:
+      design:
+        temperature: {value: 298.0, provenance: assumed, source: "scripts/balance.py: S24 and S32 mixed adiabatically as ideal gases (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 7565.82, provenance: calculated, source: 'cheme process propagate: mixer M401 from S32 S24', fingerprint: 22760657672d0ae8}
+        composition: {basis: mole_fraction, values: {N2: 0.75775, O2: 0.201427, C2H4: 0.0383295, C2H6: 0.0023226, PA: 0.000170216, PEU: 0.0, PAEND: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S32 S24', fingerprint: 1e525019485abcb4}
+  - id: S34
+    title: "Flare flue gas"
+    from: R401.out
+    to: FLUE.in
+    template: flare
+    state:
+      design:
+        temperature: {value: 1807.7, provenance: assumed, source: "scripts/balance.py: adiabatic flame temperature of S33 burnt to S34 on the ideal-gas data (materials.yaml), no radiation loss (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 7565.82, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 8aa9809a8128bbcd}
+        composition: {basis: mole_fraction, values: {N2: 0.756763, O2: 0.0800002, CO2: 0.0800741, H2O: 0.0823473, C2H4: 0.000765592, C2H6: 4.63915e-05, PA: 3.39989e-06, PEU: 0.0, PAEND: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 6f7f25a6d4457b16}
+  # ---------------------------------------------------------------- energy (scripts/balance.py, D-008)
+  - id: P1
+    title: "Primary compressor"
+    kind: energy
+    from: POWER.k101
+    to: K101.pw
+    state:
+      design:
+        duty: {value: 3732.3, provenance: assumed, source: "scripts/balance.py: two stages of equal pressure ratio on the ethylene equation of state, 313 K between them, isentropic efficiency 0.82, drive 0.95 (ASSUMED)"}
+  - id: Q1
+    title: "Primary compressor intercooler and aftercooler (cooling water)"
+    kind: energy
+    from: K101.cw
+    to: CW.k101
+    state:
+      design:
+        duty: {value: 7093.1, provenance: assumed, source: "scripts/balance.py: enthalpy balance of K-101 to S5"}
+  - id: P2
+    title: "Hyper compressor"
+    kind: energy
+    from: POWER.k102
+    to: K102.pw
+    state:
+      design:
+        duty: {value: 19031.3, provenance: assumed, source: "scripts/balance.py: 27 to 110 to 250 MPa on the ethylene equation of state, 313 K between the stages, isentropic efficiency 0.85, drive 0.95 (ASSUMED)"}
+  - id: Q2
+    title: "Hyper compressor intercooler (cooling water)"
+    kind: energy
+    from: K102.cw
+    to: CW.k102
+    state:
+      design:
+        duty: {value: 5349.4, provenance: assumed, source: "scripts/balance.py: first stage discharge cooled to 313 K at 110 MPa"}
+  - id: P3
+    title: "Jacket water circulation pumps"
+    kind: energy
+    from: POWER.r101
+    to: R101.pw
+    state:
+      design:
+        duty: {value: 517.0, provenance: assumed, source: "scripts/balance.py: the jackets' water with a 20 K rise at 1 MPa of head, pump efficiency 0.75, drive 0.95 (ASSUMED)"}
+  - id: Q3
+    title: "Tubular reactor, net jacket heat (cooling water)"
+    kind: energy
+    from: R101.cw
+    to: CW.r101
+    state:
+      design:
+        duty: {value: 24058.5, provenance: assumed, source: "scripts/balance.py: enthalpy balance S9 to S10 with the heat of polymerisation, on the ethylene equation of state and the polymer enthalpy; the preheating to 423 K is supplied by the jackets of the peaks (D-004)"}
+  - id: Q4
+    title: "Product cooler (cooling water)"
+    kind: energy
+    from: E101.cw
+    to: CW.e101
+    state:
+      design:
+        duty: {value: 3551.7, provenance: assumed, source: "scripts/balance.py: S11 to S12"}
+  - id: Q5
+    title: "Recycle gas waste-heat boiler (LP steam export)"
+    kind: energy
+    from: E102.st
+    to: LPS.e102
+    state:
+      design:
+        duty: {value: 5975.1, provenance: assumed, source: "scripts/balance.py: S13 to S14"}
+  - id: Q6
+    title: "Recycle gas coolers (cooling water)"
+    kind: energy
+    from: E103.cw
+    to: CW.e103
+    state:
+      design:
+        duty: {value: 6589.1, provenance: assumed, source: "scripts/balance.py: S14 to S15"}
+  - id: Q7
+    title: "Low-pressure recycle gas cooler (cooling water)"
+    kind: energy
+    from: E201.cw
+    to: CW.e201
+    state:
+      design:
+        duty: {value: 1477.7, provenance: assumed, source: "scripts/balance.py: S19 to S20"}
+  - id: P4
+    title: "Booster compressor"
+    kind: energy
+    from: POWER.k201
+    to: K201.pw
+    state:
+      design:
+        duty: {value: 1256.2, provenance: assumed, source: "scripts/balance.py: three stages of equal pressure ratio on the ethylene equation of state, 313 K between them, isentropic efficiency 0.80, drive 0.95 (ASSUMED)"}
+  - id: Q8
+    title: "Booster compressor coolers (cooling water)"
+    kind: energy
+    from: K201.cw
+    to: CW.k201
+    state:
+      design:
+        duty: {value: 1294.4, provenance: assumed, source: "scripts/balance.py: enthalpy balance of K-201 to S21"}
+  - id: P5
+    title: "Extruder drive, pelletiser, pellet water pumps and dryer"
+    kind: energy
+    from: POWER.x301
+    to: X301.pw
+    state:
+      design:
+        duty: {value: 2550.0, provenance: assumed, source: "scripts/balance.py: 60 kWh per t for the hot-melt extruder (POL BREF Table 12.8: EUR 3 per t at EUR 0.05 per kWh) and 300 kW for the pelletiser, water pumps and dryer (ASSUMED)"}
+  - id: Q9
+    title: "Pellet water cooler (cooling water)"
+    kind: energy
+    from: X301.cw
+    to: CW.x301
+    state:
+      design:
+        duty: {value: 8484.7, provenance: assumed, source: "scripts/balance.py: the melt solidified and cooled to the 323 K pellets with the extruder's work, less the heat the blowdown takes"}
+  - id: P6
+    title: "Silo blowers and pneumatic conveying"
+    kind: energy
+    from: POWER.t401
+    to: T401.pw
+    state:
+      design:
+        duty: {value: 750.0, provenance: assumed, source: "scripts/balance.py: 10 kWh per t for the silo venting (POL BREF Table 12.8: EUR 0.5 per t at EUR 0.05 per kWh) and 10 kWh per t for conveying and blending (ASSUMED)"}
+layout: {bfd: {}, pfd: {}}

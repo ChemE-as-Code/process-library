@@ -33,7 +33,8 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
 - **Product recovery.** The effluent is cooled, compressed in three stages to 1.3 MPa(a), dried
   and chilled in a cold box. Part of the hydrogen-rich gas returns to the reactors; a PSA
   recovers 88 % of the hydrogen in the rest for export.
-- **Fractionation.** A deethaniser sends the C2s to the fuel gas; a heat-pumped propane-propylene
+- **Fractionation.** A deethaniser (100 equilibrium stages, reflux 19 per mol of its vapour
+  distillate, checked stage by stage) sends the C2s to the fuel gas; a heat-pumped propane-propylene
   splitter (175 equilibrium stages, reflux 20.5, checked stage by stage) makes 99.6 mol%
   propylene and returns the propane to the reactors.
 - **Heaters.** The PSA tail gas and the deethaniser off-gas fire the heaters. The reactors need 68
@@ -45,13 +46,13 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
 | | |
 |---|---|
 | propane | 1188 kg (yield 0.842 kg/kg; the Ceyhan design's two figures give 0.822 to 0.863, the licensor 0.85) |
-| hydrogen exported | 39.7 kg (PSA) |
-| electricity | 809 kWh (effluent compressor 357, cold box refrigeration 228, splitter heat pump 209); the Ceyhan design's PDH unit 847 kWh |
-| fired heat | 7.45 GJ (LHV) of the plant's own fuel gas, no natural gas |
-| HP steam exported | 300 kWh |
-| cooling water | 1538 kWh removed |
-| fossil CO2 | 419 kg (heaters 413, regenerator 6), before allocation |
-| allocation by energy | propylene 88.7 %, hydrogen 9.2 %, steam 2.1 % |
+| hydrogen exported | 39.8 kg (PSA) |
+| electricity | 862 kWh (effluent compressor 357, cold box refrigeration 228, splitter heat pump 209, deethaniser condenser refrigeration 55); the Ceyhan design's PDH unit 847 kWh |
+| fired heat | 7.46 GJ (LHV) of the plant's own fuel gas, no natural gas |
+| HP steam exported | 209 kWh |
+| cooling water | 1731 kWh removed |
+| fossil CO2 | 419 kg (heaters 414, regenerator 6), before allocation |
+| allocation by energy | propylene 89.2 %, hydrogen 9.3 %, steam 1.5 % |
 
 ## How it is built
 
@@ -60,7 +61,7 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
 | `process/flowsheet.yaml`, `process/materials.yaml`, `process/reactions.yaml` | the flowsheet with four design specifications, two recycles, an equilibrium step and conversion steps; `cheme process propagate` solves it, `cheme process build` draws the BFD and PFD |
 | `scripts/balance.py` | the dehydrogenation heat, the exchanger, compressor, refrigeration and heat-pump duties and the temperatures core does not derive (ideal-gas enthalpies, Raoult's law), with cross-checks of core's duties and the equilibrium |
 | `lca/lca.yaml`, `lca/mappings.yaml` | the preliminary gate-to-gate LCI, its allocation and its links; `cheme assess lca --write` writes `lca/dataset.yaml` |
-| `DESIGN.md` | every decision, source and assumption (D-001 to D-013), the core limits (L-1 to L-7) and the open inputs |
+| `DESIGN.md` | every decision, source and assumption (D-001 to D-015), the core limits (L-1 to L-7) and the open inputs |
 | `equipment/equipment-list.yaml` | the items of the PFD with their duties |
 
 ## What is weak
@@ -68,9 +69,10 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
 - The by-product split and the coke make are assumed, set for the 90 % selectivity of an open
   review; the per-pass conversion follows from an assumed outlet temperature, pressure and
   approach to equilibrium. No kinetics and no bed-by-bed profile.
-- The cold box, PSA, deethaniser and splitter are component splits; their duties rest on Raoult's
-  law and ideal-gas enthalpies, and the refrigeration and heat-pump powers on assumed
-  efficiencies.
+- The cold box, PSA, deethaniser and splitter are component splits. The two columns are checked
+  stage by stage with Peng-Robinson in our own scripts, and the deethaniser's duties come from
+  that check. The other duties rest on Raoult's law and ideal-gas enthalpies, and the
+  refrigeration and heat-pump powers on assumed efficiencies.
 - The feed is pure propane: no depropaniser, no selective hydrogenation, no C4+.
 - Heater emissions other than CO2, the sulfur of the DMDS injection and the regenerator's
   chloride are not quantified; propane, the catalyst, alumina, DMDS and phosphate are LCI gaps.

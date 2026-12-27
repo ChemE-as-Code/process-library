@@ -9,6 +9,35 @@ schema: cheme-as-code/benchmarks/v1
 family: hydrogen
 
 kpis:
+  methanol-per-hydrogen:
+    title: Methanol per tonne of PSA hydrogen
+    unit: t/t
+    references:
+      - id: aspen-methanol-4026
+        range: [5.96, 5.96]
+        basis: unallocated
+        conditions: {technology: "Aspen Plus methanol steam reforming optimum, 240 °C, 1.5 MPa, water/methanol 1.8 mol/mol, PSA hydrogen yield 90%"}
+        source:
+          citation: "Analysis of energy consumption and economy of hydrogen production from methanol steam reforming, Petroleum Processing and Petrochemicals"
+          url: http://www.sylzyhg.com/EN/abstract/abstract4026.shtml
+          locator: English abstract, optimum case
+          kind: peer-reviewed
+          accessed: "2026-12-27"
+      - id: caloric-methanol
+        range: [7.23, 7.23]
+        basis: unallocated
+        conditions: {technology: "On-site copper-zinc methanol steam reforming at 250–300 °C and up to 25 bar with PSA", product: "Typically 99.999 vol% hydrogen", year: 2003}
+        note: "Approximate vendor consumption at STP. Assuming 0 °C and 1 atm, 0.65 kg/m³ × 22.414 m³/kmol / 2.016 kg/kmol ≈ 7.23 t/t. The general PSA efficiency of about 80% appears under high-temperature reforming."
+        source:
+          citation: "P. Neumann and F. von Linde, Options for economical supply of hydrogen, Caloric (2003)"
+          url: https://www.caloric.com/wp-content/uploads/2016/09/Caloric-Downloads-OptionenWasserstoffVersorgung.pdf
+          locator: PDF p. 1 (STP and methanol reforming), p. 2 (PSA)
+          kind: manufacturer
+          accessed: "2026-12-27"
+  makeup-water-per-hydrogen:
+    title: Fresh process water per tonne of PSA hydrogen
+    unit: t/t
+    no_open_reference: "RSC Advances D0RA06834A and open patent search (2026-12-27) gave no comparable net water range after condensate recovery."
   ammonia-per-hydrogen:
     title: Ammonia consumed (feed and fuel) per t of hydrogen from ammonia cracking
     unit: t/t
@@ -146,3 +175,13 @@ datasets:
         per: product:H2
         reference: irena-2020-water
         out_of_range_reason: "13.1 t/t against 18-24: the plant is cooled by air (no cooling-water make-up), and the demineralised water's own reject (demineralised-water-1, 1.40 kg of raw water per kg) is the only loss beside the 9.35 t/t of demineralised water (9.00 split in the stacks, 0.36 vapour in the vents, DESIGN.md D-009); the source does not say what its range includes."
+  - process: hydrogen-methanol-reforming-1
+    dataset: on-site-hydrogen-by-methanol-steam-reforming-and-psa
+    conditions: {technology: "Methanol steam reforming, complete conversion and condensate recycle, 70% PSA recovery", product: "Ideal hydrogen at 900 kPa(a)", capacity: 10 kg/h, basis: "Concept design"}
+    kpis:
+      methanol-per-hydrogen:
+        expression: "feed:M / product:H2P"
+        per: "product:H2P"
+        reference: aspen-methanol-4026
+        out_of_range_reason: "D-002 reserves hydrogen for firing at 70% PSA recovery. Consumption reaches 7.57 t/t versus 5.96 at 90% PSA yield and approximately 7.23 for caloric-methanol."
+      makeup-water-per-hydrogen: {expression: "feed:W / product:H2P", per: "product:H2P"}

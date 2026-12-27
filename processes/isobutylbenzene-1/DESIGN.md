@@ -250,6 +250,18 @@ An Aspen Plus V14 model of the DWSIM flowsheet (`process/aspen/isobutylbenzene-1
 Peng-Robinson (PENG-ROB) as in DWSIM, R-101 an RSTOIC with the conversions in parallel on the inlet (as `process/reactions.yaml` defines them). Converged with no error or warning. Of 145 values, every flow agrees within 0.1 %, every temperature within 1.6 K, every mole fraction within 1e-4, and every duty within 5 % but one:
 - **C-201's condenser (Q8), model choice:** 9.7 against 8.6 kW (+12.6 %), from the higher reflux above; the reboiler (Q7) is +2.6 %. The minimum reflux of the hexene/toluene split differs by a factor of almost 3 between the two Underwood calculations; the cause was not traced. Not critical (below 10 kW); C-201's condenser is sized for 9.7 kW.
 
+## D-016 The catalyst by a screening proxy (2026-12-24)
+Decision: `consumable:alkylation-catalyst` links the shared screening proxy
+`sodium-potassium-carbonate-catalyst`, per kg of catalyst: 0.05 kg of sodium (rock salt and
+electrolysis power) and 0.95 kg of potassium carbonate (potassium hydroxide, carbon dioxide, steam
+heat, power). This supersedes the gap of D-012; the disposal link is unchanged.
+Reason: 0.133 kg of catalyst per kg of product is too much to leave uncounted, and both
+components have open estimates in the library.
+Assumptions: 10 kWh per kg of sodium and the carbonate's energy have no source; the electrolysis is
+charged to the sodium alone, its chlorine takes no share. Not counted: the Dy2O3 promoter (its mass
+counts as carrier; a rare earth, so the omission may matter), calcination, dispersion, inert gas.
+The result scales with the ASSUMED once-through use (D-006), its largest uncertainty.
+
 ## Open items for the reviewer
 - I-01 Recommendation, to be decided and merged on its own (a decision record and a PR, as it
   changes the published footprint of ibuprofen-1; not done here): link ibuprofen-1's

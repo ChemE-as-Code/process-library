@@ -1,0 +1,29 @@
+# Components and templates of lubricants-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol.
+#
+# Every component is a commercial mixture carried as ONE stand-in (DESIGN.md D-003, L-2): only the
+# mass balance uses them. The base oils are cycloparaffins near the molar mass of a 6 and a 10 cSt
+# neutral oil (ASSUMED); the zinc dithiophosphate is the bis(di-octyl) salt, whose formula gives
+# 8.5 wt% Zn and 8.0 wt% P against the 9.0 and 8.2 the source states for its mixed-alkyl product;
+# the antioxidants are the dioctyl diphenylamine and the octyl ester of the hindered
+# phenylpropionic acid. MINOR lumps four additives as supplied, carrier oil included; it has no
+# formula, and its molar mass is a placeholder (ASSUMED) that no result uses. PDMS is its repeat
+# unit; the source's defoamer is 10 % siloxane in a carrier.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: BOM, name: "Medium neutral base oil, API Group II (stand-in C30H58)", formula: C30H58, molar_mass: 418.79}
+  - {id: BOH, name: "Heavy neutral base oil, API Group II (stand-in C38H72)", formula: C38H72, molar_mass: 528.99}
+  - {id: ZDDP, name: "Zinc dialkyldithiophosphate (stand-in: dioctyl)", formula: C32H68O4P2S4Zn, molar_mass: 772.46}
+  - {id: ADPA, name: "Alkylated diphenylamine (stand-in: dioctyl)", formula: C28H43N, molar_mass: 393.66}
+  - {id: HPAO, name: "Hindered phenolic ester (stand-in: octyl 3-(3,5-di-tert-butyl-4-hydroxyphenyl)propionate)", formula: C25H42O3, molar_mass: 390.61}
+  - {id: MINOR, name: "Rust inhibitor, metal deactivator, demulsifier and pour point depressant, as supplied", molar_mass: 400}
+  - {id: PDMS, name: "Polydimethylsiloxane defoamer in carrier (stand-in: repeat unit)", formula: C2H6OSi, molar_mass: 74.15}
+templates:
+  - {id: oil, title: Base oil, components: [BOM, BOH]}
+  - {id: antioxidant, title: Antioxidants, components: [ADPA, HPAO]}
+  - {id: additive, title: "Anti-wear, minor additives and defoamer", components: [ZDDP, MINOR, PDMS]}
+  - {id: blend, title: Finished oil, components: [BOM, BOH, ZDDP, ADPA, HPAO, MINOR, PDMS]}
+property_method:
+  adapter: thermo
+  status: placeholder

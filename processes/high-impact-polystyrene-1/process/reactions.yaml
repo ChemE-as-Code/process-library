@@ -1,0 +1,27 @@
+# The reaction of high-impact-polystyrene-1. Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`).
+#
+# Thermally initiated free-radical bulk polymerisation of styrene in the presence of dissolved
+# polybutadiene (DESIGN.md D-001, D-005). Initiation, propagation, transfer and termination are
+# lumped into one reaction per repeat unit. Grafting of polystyrene on the rubber and the
+# rubber's crosslinking in the devolatilisers are NOT modelled (L-1): they join units that are
+# already counted and change neither the mass nor the element balance; their heat is neglected.
+#
+# The conversion per pass is a design input on each reactor step (process/flowsheet.yaml).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: POLY
+    equation: n C8H8 (styrene, l) -> (C8H8)n (polystyrene, melt), per kmol of repeat units
+    stoichiometry: {STY: -1, PS: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: STY, value: 0.7624, provenance: assumed, source: "D-005: the train's conversion of the styrene fed, 1 - 0.66 x 0.36 (POL BREF Table 4.6, HIPS: 60 to 90 %); each reactor step gives its own per-pass conversion"}
+    heat_of_reaction:
+      # 710 kJ/kg x 104.152 kg/kmol = 73 948 kJ/kmol of repeat units, released (negative).
+      value: -73948
+      temperature: 298.15
+      provenance: given
+      source: "POL BREF (2007) section 4.2.1.1 (p. 72): about 710 kJ/kg released as the vinyl bond reacts; taken at 298.15 K (temperature ASSUMED: the BREF states none), D-005"
+    sources:
+      - "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, sections 4.2.1.1 and 4.2.3"

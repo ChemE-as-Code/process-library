@@ -35,6 +35,7 @@ feeds:
     category: utility
     utility: {kind: electricity}
     ports:
+      - {id: cond, direction: out, kind: energy}
       - {id: k101, direction: out, kind: energy}
       - {id: p101, direction: out, kind: energy}
       - {id: p102, direction: out, kind: energy}
@@ -66,6 +67,8 @@ products:
       return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
       min_approach: {value: 5, provenance: assumed, source: D-010}
     ports:
+      - {id: balance, direction: in, kind: energy}
+      - {id: hp, direction: in, kind: energy}
       - {id: k101, direction: in, kind: energy}
       - {id: e201, direction: in, kind: energy}
       - {id: e303, direction: in, kind: energy}
@@ -75,6 +78,9 @@ blocks:
     title: HP synthesis loop (CO2 stripping, 14 MPa)
     class: ReactingChemicals
     ports:
+      - {id: hp, direction: out, kind: energy}
+      - {id: balance, direction: out, kind: energy}
+      - {id: lps4, direction: out, kind: energy}
       - {id: nh3, direction: in}
       - {id: co2, direction: in}
       - {id: air, direction: in}
@@ -117,6 +123,8 @@ blocks:
     title: Process condensate treatment (desorption, hydrolysis)
     class: SeparatingByThermalProcess
     ports:
+      - {id: supplement, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
       - {id: feed, direction: in}
       - {id: vap, direction: out}
       - {id: abs, direction: out}
@@ -177,6 +185,7 @@ steps:
     reactor: conversion
     links: [{target: equipment, ref: R-101}]
     ports:
+      - {id: cw, direction: out, kind: energy, delegates: hp}
       - {id: in, direction: in}
       - {id: out, direction: out}
   - id: E101
@@ -197,6 +206,8 @@ steps:
     class: RemovingThermalEnergy
     links: [{target: equipment, ref: E-102}]
     ports:
+      - {id: lps4, direction: out, kind: energy, delegates: lps4}
+      - {id: balance, direction: out, kind: energy, delegates: balance}
       - {id: gas, direction: in}
       - {id: nh3, direction: in}
       - {id: carb, direction: in}
@@ -297,6 +308,7 @@ steps:
     class: Distilling
     links: [{target: equipment, ref: C-401}]
     ports:
+      - {id: heat, direction: in, kind: energy, delegates: supplement}
       - {id: feed, direction: in, delegates: feed}
       - {id: vap_in, direction: in}
       - {id: vap, direction: out, delegates: vap}
@@ -309,6 +321,7 @@ steps:
     reactor: conversion
     links: [{target: equipment, ref: R-401}]
     ports:
+      - {id: power, direction: in, kind: energy, delegates: power}
       - {id: in, direction: in}
       - {id: out, direction: out}
       - {id: steam, direction: in, kind: energy, delegates: steam}
@@ -773,8 +786,12 @@ streams:
   - {id: Q7, title: Hydrolyser MP steam, kind: energy, from: MPS.r401, to: R401.steam, state: {design: {duty: {value: 1000, provenance: assumed, source: "scripts/urea_balance.py, net after feed/effluent exchange, ASSUMED (D-010)"}}}}
   - {id: Q8, title: LP steam from E-102 to the LP rectifier heater, kind: energy, from: E102.lps1, to: C201.heat, state: {design: {duty: {value: 12086, provenance: assumed, source: "scripts/urea_balance.py, carbamate decomposition 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"}}}}
   - {id: Q9, title: LP steam from E-102 to the 1st evaporator, kind: energy, from: E102.lps2, to: E301.heat, state: {design: {duty: {value: 18963, provenance: assumed, source: "scripts/urea_balance.py, water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"}}}}
-  - {id: Q10, title: LP steam from E-102 to the desorbers, kind: energy, from: E102.lps3, to: C402.heat, state: {design: {duty: {value: 4186, provenance: assumed, source: "scripts/urea_balance.py, overhead water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"}}}}
+  - {id: Q10, title: LP steam from E-102 to second desorber, kind: energy, from: E102.lps3, to: C402.heat, state: {design: {duty: {value: 797, provenance: assumed, source: "scripts/urea_balance.py, desorber total less C401 supplement (D-016)"}}}}
   - {id: Q11, title: K-101 intercoolers, kind: energy, from: K101.cw, to: CW.k101, state: {design: {duty: {value: 6172, provenance: assumed, source: "scripts/urea_balance.py, 0.9 x shaft power (D-010)"}}}}
   - {id: Q12, title: LP carbamate condenser, kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 15973, provenance: assumed, source: "scripts/urea_balance.py, carbamate 120 MJ/kmol CO2 + water 2300 kJ/kg (D-010)"}}}}
   - {id: Q13, title: Evaporator condensers, kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 21549, provenance: assumed, source: "scripts/urea_balance.py, water 2300 kJ/kg + carbamate 120 MJ/kmol CO2 (D-010)"}}}}
+  - {id: Q14, title: HP loop surplus, kind: energy, from: R101.cw, to: CW.hp, state: {design: {duty: {value: 11227, provenance: assumed, source: "scripts/urea_balance.py, net after LP and feed heating (D-016)"}}}}
+  - {id: Q15, title: Unlocated plant cooling, kind: energy, from: E102.balance, to: CW.balance, state: {design: {duty: {value: 12002, provenance: assumed, source: "scripts/urea_balance.py, plant residual booked here only for accounting (D-016)"}}}}
+  - {id: Q16, title: Condensate pumping, kind: energy, from: POWER.cond, to: R401.power, state: {design: {duty: {value: 20, provenance: assumed, source: "scripts/urea_balance.py, S38 pressure lift at efficiency 0.65 (D-016)"}}}}
+  - {id: Q17, title: LP supplement to first desorber, kind: energy, from: E102.lps4, to: C401.heat, state: {design: {duty: {value: 3389, provenance: assumed, source: "scripts/urea_balance.py, S32 less S42 (D-016)"}}}}
 layout: {bfd: {}, pfd: {}}

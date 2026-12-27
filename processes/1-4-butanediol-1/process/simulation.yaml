@@ -1,0 +1,95 @@
+# DWSIM model of 1-4-butanediol-1 (`cheme process simulate --check`; schema `cheme schema
+# process-simulation`), DESIGN.md D-011. THIS IS A PARTIAL MODEL AND IT FILLS NO PLANT VALUE.
+#
+# Coverage: 6 of 17 steps (M101, M102, M201, K201, C301, M301) and 4.08 of 39.08 MW of duty and
+# power (10.4 %: the dewatering column's reboiler Q9 2267 kW and condenser Q10 1760 kW, and K-201's
+# power P3 51 kW). The two reactors, the ethynylation off-gas, the cycle-gas separator, both
+# purges, the stripper, the evaporator, the butanediol column and the product cooler are NOT
+# simulated; their streams keep the values of process/flowsheet.yaml (propagate, scripts/balance.py)
+# or are feeds to the simulated part. No run record exists (`--fill` has never been run and must
+# not be: it would write calculated values over a flowsheet whose duties come from
+# scripts/balance.py). This file is the plant's primary simulation slot, not an ADR 0110 labelled
+# cross-check; `cheme process crosscheck` does not exist in the pinned core.
+#
+# Property package: Peng-Robinson, a SUBSTITUTION (see method_selection). Propargyl alcohol,
+# butynediol and the acetal are not in DWSIM's database and are registered from their constants
+# (materials.yaml, simulator_compound: user-defined, ADR 0106), which works only with a cubic
+# equation of state. A cubic with kij = 0 represents water / diol / alcohol mixtures badly (no
+# hydrogen-bond association, no formaldehyde hydration), so every aqueous result here is a
+# screening figure: C301's reboiler is 13.8 % below the independent thermo-property balance of
+# scripts/check_columns.py and its bottoms 6.8 K colder than the entry's Raoult bubble point.
+#
+# Binary parameters (core#566 check): the package is Peng-Robinson, not NRTL or UNIQUAC, so the silent
+# activity-model parameter estimation does not apply; no "Estimated ... IP set" line is surfaced by
+# `--check`. Pairs with a user-defined compound (propargyl alcohol, butynediol, acetal) have kij 0
+# (reported by the run); the kij of the database pairs (water, methanol, butanol, butanediol) were
+# not inspected in the worker output. Known weak spot: no pair here is a fitted aqueous-diol pair, so
+# C301 agreeing or disagreeing with the hand balance is not validation of the water-diol energies.
+# Left out, with the simulator's own message where it gave one (each unit tried on its own):
+#   R101 (conversion_reactor): "2 material stream(s) in, 1 out; the unit takes 1 in and 1 to 2 out"
+#   R201 (conversion_reactor): the same message.
+#   EV301 (flash): "has more than one energy energy stream (Q5, Q8) -- keep one energy stream per duty"
+#   C302 (shortcut_column): "has more than one reboiler energy stream (Q11, P5) -- keep one energy stream per duty"
+#   C101: a rigorous column (10 stages, reflux 0.5) did not converge: "Error calculating bubble point
+#     temperature for stage 7 with P = 127777.77777777778 Pa and molar composition {...}" (PR with water
+#     and the user-defined butynediol). The shortcut column with the split's own keys (water light,
+#     propargyl alcohol heavy) returns "Invalid value for Distillate Rate: NaN (Parameter 'D')" (the
+#     heavy key is more volatile-bound than the light one: the split is not reachable, see
+#     scripts/check_columns.py). With methanol and water as keys it refuses the entry's reflux: "Defined
+#     Reflux Ratio (0.5) lower than calculated minimum (1.1150941718611704)". C101 is therefore not
+#     simulated at 0.5; DWSIM's minimum 1.115 is the figure to compare with the Underwood 0.55-0.77 of
+#     scripts/check_columns.py (HCHO left out there).
+#   C301 as a rigorous column (8, 14 and 20 stages, reflux 1) did not converge: "Failed to fulfill mass
+#     balance for Water: Relative Error = 0.006777129634807254 [Tolerance = 0.001]", then "Solver reached
+#     the maximum number of iterations without converging.", and with a distillate-flow and a bottoms-water
+#     specification "PR EOS: Unable to calculate compressility factor at given conditions." The shortcut
+#     column below converges and is what is simulated.
+#   E302 (heater): runs, but gives 3970.5 kW against the hand 834.2 kW because DWSIM puts S25 (the
+#     entry's Raoult bubble point, 421.3 K at 5 kPa(a)) inside the two-phase region (the cubic's butanediol
+#     is more volatile than the measured Landolt fit: bubble point 416.8 K on that basis in
+#     scripts/check_columns.py). A saturation-edge artefact of the stream, not a check: left out.
+#   K101: left out by choice, not refused. The liquid-ring compressor is seal-water cooled and close to
+#     isothermal (S4 318 K); DWSIM's compressor is adiabatic and would not represent it.
+#   V101, V201, X101, X201: left out by choice. V101 and V201 each deliver gas and liquid at different
+#     temperatures from one vessel (class Separating "maps to no unit operation" without a spec) and as a
+#     component_separator they would reproduce only the recoveries the flowsheet specifies; the purge
+#     splitters X101 (0.03) and X201 (0.02) would reproduce only the fraction specified. None is a check.
+# Also outside every DWSIM unit: the liquid-liquid and solid questions (VLE flash only), the
+# methylene-glycol equilibrium of aqueous formaldehyde, and the dissolved acetylene and hydrogen.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 31
+    pressure_unit: bar(a)
+    is_polar: true
+    is_electrolyte: false
+    has_pseudocomponents: false
+    interaction_parameters_available: false  # kij = 0 for every pair with the three user-defined compounds
+  substitution: >-
+    Peng-Robinson for an aqueous mixture of diols, alcohols and formaldehyde that the selection
+    tree would give an activity-coefficient model: the user-defined compounds (propargyl alcohol,
+    butynediol, the acetal) work only with a cubic equation of state (ADR 0106) and no
+    activity-coefficient parameters for them are in DWSIM. The simulated units are the mixers, the
+    hydrogen compressor and the dewatering column C301 (water, light alcohols and butanediol at
+    20-25 kPa(a)), where the vapour is near ideal and the water / butanediol relative volatility is
+    large (50 to several hundred), so the split is insensitive to the model; the energies are not
+    (C301's reboiler 13.8 % below the independent balance). Proposed by the agent, not accepted by
+    the owner.
+exclude: [C101, EV301, K101, R101, V101, X101, R201, V201, X201, C302, E302]
+specs:
+  K201:
+    efficiency: {value: 0.75, provenance: assumed, source: "scripts/balance.py ETA_COMPRESSOR (D-008): isentropic efficiency of K-201, ASSUMED"}
+  C301:
+    unit: shortcut_column
+    light_key: NBUOH
+    heavy_key: BDO
+    light_key_in_bottoms: 1.94508e-05  # process/flowsheet.yaml S24: mole fraction of n-butanol in the bottoms (propagate, D-007)
+    heavy_key_in_distillate: 0.00190434  # process/flowsheet.yaml S23: mole fraction of butanediol in the distillate (propagate, D-007)
+    reflux_ratio: 1.0  # scripts/balance.py C301_REFLUX (D-007), ASSUMED
+    condenser: total
+    condenser_pressure: {value: 20, provenance: assumed, source: "D-007: top 20 kPa(a)"}
+    reboiler_pressure: {value: 25, provenance: assumed, source: "D-007: bottoms S24 at 25 kPa(a)"}
+    outlets: {top: distillate, bot: bottoms}

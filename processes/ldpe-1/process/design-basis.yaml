@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Low-density polyethylene homopolymer by high-pressure radical polymerisation of ethylene in a
+# tubular reactor (issue ChemE-as-Code/process-library#1513). The arrangement follows the POL BREF
+# (2007) section 3.2.2 (DESIGN.md source register); values marked ASSUMED are engineering choices of
+# this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # the study's requirements; a value marked otherwise says so
+capacity:
+  basis: LDPE pellets from the blending and degassing silos T-401 to the product silos
+  product: {value: 900, unit: t/d}                  # 37.5 t/h
+  product_kg_per_h: 37500               # 300 kt/a, the POL BREF's largest tubular plant (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Polymer-grade ethylene
+    terminal: ETH
+    source_of_values: "ethylene-1's product (99.95 mol% ethylene, 0.05 mol% ethane, 1900 kPa(a)); flow solved for 300 kt/a of pellets"
+    composition_mol_percent: {ethylene: 99.95, ethane: 0.05}
+  - name: Propionaldehyde (chain-transfer agent)
+    terminal: PAF
+    source_of_values: "flow solved for a number-average molar mass of 21 900 g/mol (D-005), taken as pure"
+    composition_mol_percent: {propionaldehyde: 100}
+  - name: Demineralised water (pellet water make-up)
+    terminal: DMW
+    source_of_values: "100 kg per t of polymer, leaving as blowdown, ASSUMED (D-006)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+  - name: Air (silo degassing and flare)
+    terminal: AIR
+    source_of_values: "silo air 0.2 kg per kg of pellets, ASSUMED; flare air solved for 8 mol% O2 in the flue gas, ASSUMED (D-006, D-007)"
+    composition: {basis: mole, unit: "%", values: {oxygen: 21, nitrogen: 79}}
+products:
+  - name: LDPE pellets
+    terminal: PE
+    purity: "general-purpose LDPE homopolymer, number-average molar mass 21 900 g/mol, density 915 to 935 kg/m3 (POL BREF section 3.1.1.1); melt index, branching and additives not modelled (D-002, D-005)"
+  - name: LP steam
+    terminal: LPS
+    purity: "saturated at 400 kPa(a), from the recycle gas waste-heat boiler (D-008)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); compressor coolers, the jackets' closed water loop, product and recycle gas coolers, pellet water cooler"}
+  - {name: Electric power, use: "primary, hyper and booster compressors, jacket water pumps, extruder and pelletiser, silo blowers and conveying (D-008)"}
+site:
+  location: ASSUMED generic site next to an ethylene cracker (ethylene by pipeline), with cooling water, a flare system and a user for LP steam, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Tubular reactor at 250 MPa inlet (POL BREF Table 3.4: 200 to 350 MPa), 35 MPa pressure loss (ASSUMED), four peroxide injections, 31 % of the ethylene polymerised per pass (ASSUMED, POL BREF: up to 36 %; US 9,908,954 B2: 31.3 %) (D-004)."
+  - "Chain transfer to propionaldehyde makes every chain (Cs 0.33, US 10,494,457 B2) (D-005)."
+  - "Separator shares, wax, polymer waste and residual gas in the pellets ASSUMED inside open ranges (D-006); the purge holds 4 mol% ethane at the hyper compressor's suction (ASSUMED)."
+  - "The flare burns 98 % of the hydrocarbons (ASSUMED) (D-007)."
+  - "Ethylene on its reference equation of state, extrapolated above 450 K; polymer enthalpy with a 45 % crystallinity, 2.3 and 2.6 kJ/(kg K) (ASSUMED) and a published specific volume relation (D-008)."
+  - "Isentropic efficiencies 0.82, 0.85 and 0.80 of the primary, hyper and booster compressors, drives 0.95 (ASSUMED) (D-008)."

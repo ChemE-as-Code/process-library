@@ -1,0 +1,77 @@
+# Reactions of ethylene-odh-1. Schema: `cheme schema process-reactions`.
+#
+# ODH_* (reactor R101): a lumped conversion model, NOT kinetics (DESIGN.md D-004): one formation
+# reaction from ethane per product; the extents follow from the step's `selectivity:`
+# (flowsheet.yaml): conversion and all four main selectivities of one window of one pilot run
+# (US 12 454 500 B2, SRC-6, and US 12 829 514 B2 / WO 2022/194793 A1, SRC-1).
+# TRT_* (raw gas treatment R201A, R201B): acetylene, a little ethylene and the residual oxygen
+# removed by oxidation, chiefly of the CO (D-007); conversions ASSUMED inside the ranges of
+# EP 4 778 909 A1 (SRC-5). TRT_CO is keyed on the oxygen: the CO is in excess.
+# CAUSTIC: the CO2 polish (D-008). BURN_*: complete combustion of the tail gas and purge (D-011).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ODH_C2H4
+    equation: C2H6 + 1/2 O2 -> C2H4 + H2O
+    stoichiometry: {C2H6: -1, O2: -0.5, C2H4: 1, H2O: 1}
+    heat_of_reaction: {value: -105482.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    sources: ["https://patents.google.com/patent/US12829514B2/en"]
+  - id: ODH_ACOH
+    equation: C2H6 + 3/2 O2 -> CH3COOH + H2O
+    stoichiometry: {C2H6: -1, O2: -1.5, ACOH: 1, H2O: 1}
+    heat_of_reaction: {value: -590242.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    sources: ["https://patents.google.com/patent/US12829514B2/en"]
+  - id: ODH_CO
+    equation: C2H6 + 5/2 O2 -> 2 CO + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -2.5, CO: 2, H2O: 3}
+    heat_of_reaction: {value: -862736.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+  - id: ODH_CO2
+    equation: C2H6 + 7/2 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    heat_of_reaction: {value: -1428634.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+  - id: ODH_C2H2
+    equation: C2H6 + O2 -> C2H2 + 2 H2O
+    stoichiometry: {C2H6: -1, O2: -1, C2H2: 1, H2O: 2}
+    heat_of_reaction: {value: -171544.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+  - id: TRT_C2H2
+    equation: C2H2 + 5/2 O2 -> 2 CO2 + H2O
+    stoichiometry: {C2H2: -1, O2: -2.5, CO2: 2, H2O: 1}
+    heat_of_reaction: {value: -1257090.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: C2H2, value: 0.9995, provenance: assumed, source: "D-007: acetylene below 1 ppm(mol) in the ethylene (SRC-5's particular limit is 1 ppm by volume)"}
+    sources: ["https://patents.google.com/patent/EP4778909A1/en"]
+  - id: TRT_C2H4
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    heat_of_reaction: {value: -1323152.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: C2H4, value: 0.002, provenance: assumed, source: "D-007: 0.2 % of the ethylene lost, ASSUMED inside SRC-5's particular limit of below 0.5 %; 0.5 % would need more oxygen than the gas holds"}
+    sources: ["https://patents.google.com/patent/EP4778909A1/en"]
+  - id: TRT_CO
+    equation: CO + 1/2 O2 -> CO2
+    stoichiometry: {CO: -1, O2: -0.5, CO2: 1}
+    heat_of_reaction: {value: -282949.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: O2, value: 0.9999, provenance: assumed, source: "D-007: the residual oxygen removed to below 1 ppm(mol) by the excess CO"}
+    sources: ["https://patents.google.com/patent/EP4778909A1/en"]
+  - id: CAUSTIC
+    equation: CO2 + 2 NaOH -> Na2CO3 + H2O
+    stoichiometry: {CO2: -1, NAOH: -2, NA2CO3: 1, H2O: 1}
+    conversion: {key: CO2, value: 0.995, provenance: assumed, source: "D-008: CO2 to about 1 ppm(mol) behind the amine wash"}
+  - id: BURN_CO
+    equation: CO + 1/2 O2 -> CO2
+    stoichiometry: {CO: -1, O2: -0.5, CO2: 1}
+    heat_of_reaction: {value: -282949.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "D-011: complete combustion"}
+  - id: BURN_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    heat_of_reaction: {value: -802584.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-011: complete combustion"}
+  - id: BURN_C2H4
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    heat_of_reaction: {value: -1323152.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-011: complete combustion"}
+  - id: BURN_C2H6
+    equation: C2H6 + 7/2 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    heat_of_reaction: {value: -1428634.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-011: complete combustion"}

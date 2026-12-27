@@ -74,7 +74,21 @@ validation:
     are the gaps. The ethynylation and hydrogenation catalysts' replacement are open inputs (no
     open rate). No thermal screening by core applies to continuous conversion steps without
     kinetics; the acetylene, copper acetylide, formaldehyde and hydrogen hazards are in
-    DESIGN.md D-009. Not reviewed. Needs cheme-as-code 1.13.0.
+    DESIGN.md D-009. Open-data checks (scripts/check_reactions.py, scripts/check_columns.py, D-011;
+    need thermo and chemicals, no CI job runs them, issue #1878): the heats of reaction are on a
+    liquid basis and reproduce the published R-101 and R-201 duties to 0.0 kW (a gas-phase basis
+    would add 10 %); C-101's split (95 % of the propargyl alcohol overhead with 15 % of the water)
+    is not reachable on Raoult or UNIFAC and its reflux 0.5 is below the Underwood minimum
+    0.55-0.77 (DWSIM: 1.115); R-201's balance omits 0.41 MW of water latent heat in the hydrogen
+    gas (reallocated between Q6 and Q7); the butynediol hydrogenation enthalpy rests on an
+    estimated heat of vaporization (+9.6 % on R-201's duty if corrected). process/simulation.yaml
+    is a PARTIAL DWSIM model (Peng-Robinson, a substitution; user-defined compounds): 6 of 17
+    steps (M101, M102, M201, K201, C301, M301) and 4.08 of 39.08 MW of duty and power (10.4 %),
+    filling no value and with no run record; the reactors, EV-301, C-101, C-302, E-302 and the
+    separators are not simulated (reasons quoted in the file and in D-011). It is the primary
+    simulation slot, not ADR 0110's cross-check (cheme process crosscheck does not exist in the
+    pinned core); never run --fill against it. Not reviewed. Needs cheme-as-code 1.13.0 (the
+    simulation file needs a core with ADR 0106, run with 1.17.0).
 chemistry:
   inputs:
     - {chemical: acetylene, role: feedstock, inventory_key: "feed:ACET", note: "Acetylene 99.55 mol% at 120 kPa(a) (acetylene-1), 0.307 kg/kg; 94.5 % of it ends in the product (the purge takes 1.7 %; an upper bound, D-010)"}

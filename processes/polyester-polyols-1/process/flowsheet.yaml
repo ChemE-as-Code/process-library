@@ -1,0 +1,510 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# An aliphatic polyester polyol, poly(ethylene-co-butylene adipate) diol of hydroxyl number 55, by
+# batch melt polycondensation in one stirred reactor R-101 (DESIGN.md D-001): adipic acid, ethylene
+# glycol and 1,4-butanediol are charged (M101), melted and heated to 413 K (H101), esterified at
+# atmospheric pressure while the mass is heated to 483 K (R101) and the water boils off (X101)
+# through the glycol return column C-101, whose liquid goes back to the mass (S9). From an acid
+# number of 30 the pressure is 6 kPa(a) and the acid is brought down to 0.8 (R102); the last water
+# and the excess glycol leave under vacuum (X102) to the condenser E-103. The polyol is cooled in
+# the reactor (H102) and filtered to storage (F101). The two condensates go to wastewater
+# treatment together (M103).
+# The flows are the year averages of the batch recipe (process/recipe.yaml, D-003). The column
+# return is a recycle in these averages; in the batch it flows back during the same phase.
+# Where the values come from:
+# - charge, temperatures, vacuum, catalyst, time and the polyol's analysis: US 4 845 266 A,
+#   Comparative Example A (SRC-1); the distillate's glycol content: CS 200 893 B1 (SRC-4);
+# - the conversions and separator fractions: scripts/balance.py from those data (D-004 to D-006);
+# - the feeds: one design specification, 5000 t/a of polyol with the charge's fixed ratios (D-002);
+# - streams and R101's duty: `cheme process propagate --fill`;
+# - the other duties: scripts/balance.py (library ADR 0027, D-008); drives: ASSUMED (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Adipate polyester polyol by batch melt polycondensation (5000 t/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 5000 t/a of polyester polyol, year averages of the batch recipe in 7920 h (D-002, D-003)", default: true}
+tolerance: {abs: 0.05, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S9
+    initial: {flow: 70.0, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.18, EG: 0.61, BDO: 0.21}}
+specs:
+  - id: rate
+    vary:
+      stream: S1
+      initial: 490.0
+      with: {S2: 0.313611, S3: 0.227460}
+    target: {stream: S17, quantity: annual, value: 5000, unit: t}
+    provenance: assumed
+    source: "5000 t/a of polyol, ASSUMED (D-002); per kg of adipic acid 0.313611 kg of ethylene glycol and 0.227460 kg of 1,4-butanediol, the charge of US 4 845 266 A, Comparative Example A (28.94 and 20.99 parts on 92.28; 1.107 mol of glycol per mol of acid) (D-004)"
+
+feeds:
+  - {id: AAF, title: Adipic acid (adipic-acid-1), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: EGF, title: Ethylene glycol (ethylene-glycol-1), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: BDOF, title: "1,4-Butanediol (1-4-butanediol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: e103, direction: out, kind: energy}
+      - {id: f101, direction: out, kind: energy}
+  - id: HOTOIL
+    title: Hot oil 553/533 K (natural-gas-fired heater)
+    category: utility
+    utility:
+      kind: hot_oil
+      level: hot-oil circuit 553/533 K
+      supply_temperature: {value: 553.15, provenance: assumed, source: "D-008: 70 K above the mass's 483.15 K (SRC-1: 210 C)"}
+      return_temperature: {value: 533.15, provenance: assumed, source: D-008}
+      min_approach: {value: 20, provenance: assumed, source: D-008}
+    ports:
+      - {id: h101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: x101, direction: out, kind: energy}
+      - {id: x102, direction: out, kind: energy}
+products:
+  - {id: POLYOL, title: Polyester polyol to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Reaction water with its glycol, to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis (D-008)"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis (D-008)"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+      - {id: h102, direction: in, kind: energy}
+  - id: CWV
+    title: Cooling water return from the vacuum condenser (5 K rise)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis (D-008): the site's cooling water, as CW"}
+      return_temperature: {value: 303.15, provenance: assumed, source: "design basis (D-008): half of CW's rise, so that the water leaves 6.2 K below water's saturation at 6 kPa(a), 309.3 K (IAPWS-95); CW's 308.15 K would leave 1.2 K"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008; checked in scripts/balance.py"}
+    ports:
+      - {id: e103, direction: in, kind: energy}
+
+blocks:
+  - id: ESTER
+    title: Esterification with glycol return (atmospheric)
+    class: ReactingChemicals
+    ports:
+      - {id: acid, direction: in}
+      - {id: eg, direction: in}
+      - {id: bdo, direction: in}
+      - {id: mass, direction: out}
+      - {id: dist, direction: out}
+      - {id: oil1, direction: in, kind: energy}
+      - {id: oil2, direction: in, kind: energy}
+      - {id: oil3, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: q1, direction: out, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+  - id: VACUUM
+    title: Vacuum polycondensation
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: dist, direction: in}
+      - {id: out, direction: out}
+      - {id: water, direction: out}
+      - {id: oil, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: q, direction: out, kind: energy}
+  - id: FINISH
+    title: Cooling and filtration
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: product, direction: out}
+      - {id: q, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+
+steps:
+  - id: M101
+    block: ESTER
+    title: "Charge: adipic acid, ethylene glycol and butanediol (R-101)"
+    class: Mixing
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: acid, direction: in, delegates: acid}
+      - {id: eg, direction: in, delegates: eg}
+      - {id: bdo, direction: in, delegates: bdo}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: H101
+    block: ESTER
+    title: "Charge melted and heated to 413 K (R-101, hot oil)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: oil, direction: in, kind: energy, delegates: oil1}
+  - id: M102
+    block: ESTER
+    title: "Column return to the mass (R-101)"
+    class: Mixing
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: mass, direction: in}
+      - {id: ret, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: ESTER
+    title: "Esterification at atmospheric pressure, to 483 K and an acid number of 30 (R-101)"
+    class: ReactingChemicals
+    reactions: [EST]
+    reactor: conversion
+    conversion: {EST: 0.948924}   # acid number 30 (SRC-1), scripts/balance.py (D-004)
+    energy_port: oil
+    hazard:
+      mtt: 523.15
+      provenance: assumed
+      source: "MTT ASSUMED at 250 C: below the 300 C upper end of the esterification range US 3 907 863 A gives for these polyols; no decomposition data were read. The hot oil's 553.15 K supply lies above it, so a high-temperature trip on the oil is required (open input) (D-010)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: oil, direction: in, kind: energy, delegates: oil2}
+  - id: X101
+    block: ESTER
+    title: "Water and glycol boiled off the mass (R-101)"
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets: {vap: {H2O: 0.989960, EG: 0.679846, BDO: 0.402137}}
+      provenance: assumed
+      source: "scripts/balance.py: the water boiled off so that 0.2 wt% stays in the mass (ASSUMED), and the glycols that evaporate with it, from Raoult's law over the free glycol of a random esterification, averaged over the phase as the mass is heated from 413 to 483 K (D-006); shares of R101's outlet, whose glycols include the bound chain ends"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: out, direction: out, delegates: mass}
+      - {id: oil, direction: in, kind: energy, delegates: oil3}
+  - id: C101
+    block: ESTER
+    title: "Glycol return column C-101 with its reflux condenser E-101"
+    class: Distilling
+    recovery:
+      outlets: {dist: {H2O: 0.897432, EG: 0.003671}}
+      provenance: assumed
+      source: "scripts/balance.py: a distillate with 0.15 wt% of ethylene glycol, the reaction water of CS 200 893 B1, Example 3 (the same three monomers, column head at 105 C); the reflux 1.5 times the minimum reflux (ASSUMED) over the mean vapour gives the water that returns with the glycol (D-006)"
+    links: [{target: equipment, ref: C-101}, {target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: dist, direction: out}
+      - {id: ret, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: q1}
+  - id: E102
+    block: ESTER
+    title: "Distillate condenser E-102 (cooling water)"
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: dist}
+      - {id: q, direction: out, kind: energy, delegates: q2}
+  - id: R102
+    block: VACUUM
+    title: "Polycondensation at 6 kPa(a), 483 K, to an acid number of 0.8 (R-101)"
+    class: ReactingChemicals
+    reactions: [EST]
+    reactor: conversion
+    conversion: {EST: 0.973711}   # of the acid left by R101: acid number 0.8 (SRC-1), scripts/balance.py (D-004)
+    energy_port: q
+    hazard:
+      mtt: 523.15
+      provenance: assumed
+      source: "MTT ASSUMED at 250 C as for R101; the little free glycol boils off by design under the vacuum, so its boiling point bounds nothing here (D-010)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy}
+  - id: X102
+    block: VACUUM
+    title: "Last water and excess glycol drawn off under vacuum (R-101)"
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets: {vap: {H2O: 0.965350, EG: 0.210749}}
+      provenance: assumed
+      source: "scripts/balance.py: the glycol that must leave for the hydroxyl number of 55.2 (SRC-1) after the distillate's share, taken as ethylene glycol, the more volatile of the two (ASSUMED), and the water down to 0.04 wt% in the polyol (US 3 907 863 A, Examples 1 and 2) (D-004, D-005)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: out, direction: out, delegates: out}
+      - {id: oil, direction: in, kind: energy, delegates: oil}
+      - {id: heat, direction: in, kind: energy}
+  - id: E103
+    block: VACUUM
+    title: "Vacuum condenser E-103 (cooling water) with vacuum pump P-101"
+    class: Cooling
+    links: [{target: equipment, ref: E-103}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: q}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M103
+    block: VACUUM
+    title: "Condensate tank T-101"
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: a, direction: in, delegates: dist}
+      - {id: b, direction: in}
+      - {id: out, direction: out, delegates: water}
+  - id: H102
+    block: FINISH
+    title: "Polyol cooled to 358 K (R-101, cooling water)"
+    class: Cooling
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: q}
+  - id: F101
+    block: FINISH
+    title: "Polyol pump and filter F-101 to storage"
+    class: Pumping
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: product}
+      - {id: power, direction: in, kind: energy, delegates: power}
+
+streams:
+  - id: S1
+    title: "Adipic acid"
+    from: AAF.out
+    to: M101.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "crystals from the silo (D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "adipic acid of adipic-acid-1, impurities not modelled (D-004)"}
+        flow: {value: 489.922, provenance: calculated, source: 'cheme process propagate: spec rate (S17 t/a 5000)', fingerprint: ce23c33242464fa5}
+  - id: S2
+    title: "Ethylene glycol"
+    from: EGF.out
+    to: M101.eg
+    template: meg
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {EG: 1.0}, provenance: assumed, source: "ethylene glycol of ethylene-glycol-1, impurities not modelled (D-004)"}
+        flow: {value: 153.645, provenance: calculated, source: 'cheme process propagate: spec rate (0.313611 x S1)', fingerprint: ce23c33242464fa5}
+  - id: S3
+    title: "1,4-Butanediol"
+    from: BDOF.out
+    to: M101.bdo
+    template: bdo
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis; butanediol melts at 293 K, so the tank is kept warm (D-004)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {BDO: 1.0}, provenance: assumed, source: "1,4-butanediol of 1-4-butanediol-1, impurities not modelled (D-004)"}
+        flow: {value: 111.438, provenance: calculated, source: 'cheme process propagate: spec rate (0.22746 x S1)', fingerprint: ce23c33242464fa5}
+  - id: S4
+    title: "Charge"
+    from: M101.out
+    to: H101.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "the feeds at 298.15 K, the acid as a slurry"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 755.005, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 1cfe8e5c8d360c60}
+        composition: {basis: mole_fraction, values: {AA: 0.474549, EG: 0.350413, BDO: 0.175038}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: bd509a3b93ec24f8}
+  - id: S5
+    title: "Molten charge at 413 K"
+    from: H101.out
+    to: M102.mass
+    template: mass
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "US 4 018 815 A, Example I: water starts to distil at about 140 C (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 755.005, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S4', fingerprint: d319ffd93e9ec870}
+        composition: {basis: mole_fraction, values: {AA: 0.474549, EG: 0.350413, BDO: 0.175038}, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S4', fingerprint: d319ffd93e9ec870}
+  - id: S6
+    title: "Mass with the column return"
+    from: M102.out
+    to: R101.in
+    template: mass
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        temperature: {value: 411.149, provenance: calculated, source: 'cheme process propagate: mixer M102 from S5 S9', fingerprint: 4bcfac0b549a9c56}
+        flow: {value: 824.849, provenance: calculated, source: 'cheme process propagate: mixer M102 from S5 S9', fingerprint: 86c17334af3b6b05}
+        composition: {basis: mole_fraction, values: {AA: 0.387719, EG: 0.372409, BDO: 0.156713, H2O: 0.0831588, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S5 S9', fingerprint: 2a09af8cffad8084}
+  - id: S7
+    title: "Esterified mass before the water boils off"
+    from: R101.out
+    to: X101.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 483.15, provenance: given, source: "SRC-1: 210 C (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 824.849, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: fc1fb5c5177126b3}
+        composition: {basis: mole_fraction, values: {AA: 0.0176398, EG: 0.113244, BDO: 0.0303521, H2O: 0.729523, EBA: 0.109241}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: d0265256dbd2094f}
+  - id: S8
+    title: "Water and glycol vapour to the column"
+    from: X101.vap
+    to: C101.in
+    template: vapour
+    state:
+      design:
+        temperature: {value: 483.15, provenance: assumed, source: "the final mass temperature, an upper bound: the water leaves between 413 and 483 K (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 183.351, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: a33bec049112b071}
+        composition: {basis: mole_fraction, values: {AA: 0.0, EG: 0.0948844, BDO: 0.0150429, H2O: 0.890073, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: a33bec049112b071}
+  - id: S9
+    title: "Glycol return to the reactor"
+    from: C101.ret
+    to: M102.ret
+    template: vapour
+    state:
+      design:
+        temperature: {value: 395.7, provenance: assumed, source: "its bubble point, scripts/balance.py (D-006)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 69.844, provenance: calculated, source: 'cheme process propagate: recycle C101 from S8 (tear, broyden)', fingerprint: 9ff7b2c4e90ad0b5}
+        composition: {basis: mole_fraction, values: {H2O: 0.454485, EG: 0.470629, BDO: 0.0748865, AA: 0.0, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S8 (tear, broyden)', fingerprint: 9ff7b2c4e90ad0b5}
+  - id: S10
+    title: "Mass at an acid number of 30"
+    from: X101.out
+    to: R102.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 483.15, provenance: given, source: "SRC-1: 210 C (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 641.498, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: a33bec049112b071}
+        composition: {basis: mole_fraction, values: {AA: 0.0935267, EG: 0.192228, BDO: 0.0962127, H2O: 0.0388342, EBA: 0.579199}, provenance: calculated, source: 'cheme process propagate: separator X101 from S7', fingerprint: a33bec049112b071}
+  - id: S11
+    title: "Water vapour from the column head"
+    from: C101.dist
+    to: E102.in
+    template: vapour
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "water boiling at 101.325 kPa(a), 0.15 wt% glycol (D-006)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 113.506, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 799a307abe32b52e}
+        composition: {basis: mole_fraction, values: {H2O: 0.999564, EG: 0.000435876, BDO: 0.0, AA: 0.0, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 799a307abe32b52e}
+  - id: S12
+    title: "Distillate"
+    from: E102.out
+    to: M103.a
+    template: vapour
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "condensate cooled to 313 K (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vented to atmosphere under nitrogen (SRC-1: normal pressure)"}
+        flow: {value: 113.506, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S11', fingerprint: 1735e1c5b0d8233c}
+        composition: {basis: mole_fraction, values: {H2O: 0.999564, EG: 0.000435876, BDO: 0.0, AA: 0.0, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S11', fingerprint: 1735e1c5b0d8233c}
+  - id: S13
+    title: "Polycondensed mass"
+    from: R102.out
+    to: X102.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 483.15, provenance: given, source: "SRC-1: 210 C (D-005)"}
+        pressure: {value: 6.0, provenance: assumed, source: "SRC-1: 60 mbar"}
+        flow: {value: 641.498, provenance: calculated, source: 'cheme process propagate: reactor R102 from S10', fingerprint: 6efb42c0948e2b25}
+        composition: {basis: mole_fraction, values: {AA: 0.00238628, EG: 0.127641, BDO: 0.0639164, H2O: 0.21446, EBA: 0.591596}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S10', fingerprint: 043e98e770ae5d02}
+  - id: S14
+    title: "Vapour drawn off under vacuum"
+    from: X102.vap
+    to: E103.in
+    template: vapour
+    state:
+      design:
+        temperature: {value: 483.15, provenance: assumed, source: "at the mass temperature (D-005)"}
+        pressure: {value: 6.0, provenance: assumed, source: "SRC-1: 60 mbar"}
+        flow: {value: 10.1849, provenance: calculated, source: 'cheme process propagate: separator X102 from S13', fingerprint: 1d76c0bfbbe9013b}
+        composition: {basis: mole_fraction, values: {AA: 0.0, EG: 0.114993, BDO: 0.0, H2O: 0.885007, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X102 from S13', fingerprint: 1d76c0bfbbe9013b}
+  - id: S15
+    title: "Polyol at 483 K"
+    from: X102.out
+    to: H102.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 483.15, provenance: given, source: "SRC-1: 210 C (D-005)"}
+        pressure: {value: 101.325, provenance: assumed, source: "vacuum broken with nitrogen"}
+        flow: {value: 631.313, provenance: calculated, source: 'cheme process propagate: separator X102 from S13', fingerprint: 1d76c0bfbbe9013b}
+        composition: {basis: mole_fraction, values: {AA: 0.00311496, EG: 0.131503, BDO: 0.0834341, H2O: 0.0097002, EBA: 0.772247}, provenance: calculated, source: 'cheme process propagate: separator X102 from S13', fingerprint: 1d76c0bfbbe9013b}
+  - id: S16
+    title: "Cooled polyol"
+    from: H102.out
+    to: F101.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 358.15, provenance: given, source: "SRC-1: cooled to a filling temperature of 85 C (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "under nitrogen"}
+        flow: {value: 631.313, provenance: calculated, source: 'cheme process propagate: pass-through H102 from S15', fingerprint: e1a91db9c662d7f4}
+        composition: {basis: mole_fraction, values: {AA: 0.00311496, EG: 0.131503, BDO: 0.0834341, H2O: 0.0097002, EBA: 0.772247}, provenance: calculated, source: 'cheme process propagate: pass-through H102 from S15', fingerprint: e1a91db9c662d7f4}
+  - id: S17
+    title: "Polyester polyol"
+    from: F101.out
+    to: POLYOL.in
+    template: mass
+    state:
+      design:
+        temperature: {value: 358.15, provenance: given, source: "SRC-1: filling temperature of 85 C (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 631.313, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S16', fingerprint: ecb0b3543ed4646e}
+        composition: {basis: mole_fraction, values: {AA: 0.00311496, EG: 0.131503, BDO: 0.0834341, H2O: 0.0097002, EBA: 0.772247}, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S16', fingerprint: ecb0b3543ed4646e}
+  - id: S18
+    title: "Vacuum condensate"
+    from: E103.out
+    to: M103.b
+    template: vapour
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "condensed on cooling water at 6 kPa(a), below water's 309.3 K there (IAPWS-95) (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "pumped out of the vacuum receiver"}
+        flow: {value: 10.1849, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S14', fingerprint: 3f7279f9548db801}
+        composition: {basis: mole_fraction, values: {AA: 0.0, EG: 0.114993, BDO: 0.0, H2O: 0.885007, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S14', fingerprint: 3f7279f9548db801}
+  - id: S19
+    title: "Reaction water with its glycol"
+    from: M103.out
+    to: WW.in
+    template: vapour
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        temperature: {value: 312.4, provenance: calculated, source: 'cheme process propagate: mixer M103 from S12 S18', fingerprint: 49c84f775e2d8899}
+        flow: {value: 123.691, provenance: calculated, source: 'cheme process propagate: mixer M103 from S12 S18', fingerprint: ccd439288d51da15}
+        composition: {basis: mole_fraction, values: {H2O: 0.992059, EG: 0.00794134, BDO: 0.0, AA: 0.0, EBA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S12 S18', fingerprint: ba7f9c6f7fdd18b3}
+  - {id: Q1, title: "Charge heated and melted (hot oil)", kind: energy, from: HOTOIL.h101, to: H101.oil, state: {design: {duty: {value: 78.7194, provenance: assumed, source: "scripts/balance.py: the charge from 298.15 to 413.15 K and the acid's heat of fusion (D-008)"}}}}
+  - {id: Q2, title: "Mass heated during the esterification (hot oil)", kind: energy, from: HOTOIL.r101, to: R101.oil, state: {design: {duty: {value: 29.6389, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: f29941ed62849e8c}}}}
+  - {id: Q3, title: "Water and glycol evaporated (hot oil)", kind: energy, from: HOTOIL.x101, to: X101.oil, state: {design: {duty: {value: 83.4207, provenance: assumed, source: "scripts/balance.py: the water and the glycols of S8 evaporated, water by IAPWS-95 from liquid at 413.15 K less the liquid heating that Q2 counts (D-008)"}}}}
+  - {id: Q4, title: "Column reflux condenser E-101 to cooling water", kind: energy, from: C101.q, to: CW.c101, state: {design: {duty: {value: 32.3925, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-101, vapour S8 in, return S9 and vapour S11 out (D-006, D-008)"}}}}
+  - {id: Q5, title: "Distillate condenser E-102 to cooling water", kind: energy, from: E102.q, to: CW.e102, state: {design: {duty: {value: 79.0114, provenance: assumed, source: "scripts/balance.py: S11 condensed and cooled to 313.15 K (D-008)"}}}}
+  - {id: Q6, title: "Evaporation under vacuum (hot oil)", kind: energy, from: HOTOIL.x102, to: X102.oil, state: {design: {duty: {value: 4.2662, provenance: assumed, source: "scripts/balance.py: the water and glycol of S14 evaporated at 483.15 K, less the heat of reaction Q9 (D-008)"}}}}
+  - {id: Q7, title: "Vacuum condenser E-103 to cooling water", kind: energy, from: E103.q, to: CWV.e103, state: {design: {duty: {value: 6.6389, provenance: assumed, source: "scripts/balance.py: S14 condensed and cooled to 303.15 K, in E-103 and in the seal circuit of P-101 (D-008)"}}}}
+  - {id: Q8, title: "Polyol cooling to cooling water", kind: energy, from: H102.q, to: CW.h102, state: {design: {duty: {value: 39.5824, provenance: assumed, source: "scripts/balance.py: the polyol from 483.15 to 358.15 K (D-007, D-008)"}}}}
+  - {id: P1, title: "Reactor agitator", kind: energy, from: POWER.m101, to: M101.power, state: {design: {duty: {value: 9.5, provenance: assumed, source: "ASSUMED 10 kW (0.5 kW per m3 of charge) over 28.5 h of the 30 h cycle; its heat is not credited to the hot oil (D-008)"}}}}
+  - {id: P2, title: "Vacuum pump", kind: energy, from: POWER.e103, to: E103.power, state: {design: {duty: {value: 4.0, provenance: assumed, source: "ASSUMED 7.5 kW liquid-ring pump over the 16 h under vacuum of the 30 h cycle (D-008)"}}}}
+  - {id: P3, title: "Polyol pump, filter, condensate and feed pumps", kind: energy, from: POWER.f101, to: F101.power, state: {design: {duty: {value: 2.0, provenance: assumed, source: "ASSUMED year average of the small drives (D-008)"}}}}
+  - {id: Q9, title: "Heat of reaction under vacuum, taken up by the evaporation", kind: energy, from: R102.q, to: X102.heat, state: {design: {duty: {value: 0.418202, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S10 S13', fingerprint: 4a90919cd74c3f11}}}}

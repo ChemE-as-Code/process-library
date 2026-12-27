@@ -1,0 +1,580 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Chlorine dioxide water for pulp bleaching: sodium chlorate reduced with methanol in about 9 N
+# sulfuric acid in a vacuum generator-evaporator-crystalliser, the sodium sesquisulfate filtered
+# off, the gas cooled and absorbed in chilled water (DESIGN.md D-001). Every stream value and duty
+# is from scripts/balance.py (D-004 to D-007): the liquor is an electrolyte core cannot
+# calculate. Core checks the mass, component and element balance of each block and step.
+schema: cheme/process/v1
+kind: flowsheet
+title: Chlorine dioxide water from sodium chlorate and methanol in a vacuum generator (10 t/d ClO2)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 10 t/d ClO2 as 10 g/kg water, 8400 h/a (D-002)"
+    default: true
+    capacity: 10 t/d chlorine dioxide
+    provenance: assumed
+    source: "D-002: the chlorine dioxide water of kraft-pulp-1 (1000 ADt/d, 10 kg ClO2/ADt)"
+tolerance: {abs: 0.05, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: CHLF, title: "Sodium chlorate crystal (sodium-chlorate-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEOHF, title: "Methanol (methanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACF, title: "Sulfuric acid 98.5 wt% (sulfuric-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Air bled into the generator", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: PW
+    title: Process water
+    category: raw_material
+    ports:
+      - {id: dis, direction: out}
+      - {id: dil, direction: out}
+      - {id: wash, direction: out}
+      - {id: absw, direction: out}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a), D-007"}
+      min_approach: {value: 10, provenance: assumed, source: "D-007"}
+    ports:
+      - {id: t101, direction: out, kind: energy}
+      - {id: r201, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: r201, direction: out, kind: energy}
+      - {id: f201, direction: out, kind: energy}
+      - {id: k301, direction: out, kind: energy}
+      - {id: p301, direction: out, kind: energy}
+products:
+  - {id: CLO2W, title: "Chlorine dioxide water, 10 g/kg, to the bleach plant", category: product, ports: [{id: in, direction: in}]}
+  - {id: SALT, title: "Sodium sesquisulfate cake to the mill's chemical recovery", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Tail gas to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: EFF, title: "Vacuum pump condensate to the mill's effluent treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
+      min_approach: {value: 5, provenance: assumed, source: "D-007"}
+    ports: [{id: e301, direction: in, kind: energy}]
+  - id: ICW
+    title: Ice water return
+    category: utility
+    utility:
+      kind: refrigerant
+      level: ice water
+      supply_temperature: {value: 274.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 279.15, provenance: assumed, source: "design basis, D-007"}
+      min_approach: {value: 4, provenance: assumed, source: "D-007"}
+    ports: [{id: e302, direction: in, kind: energy}]
+
+blocks:
+  - id: PREP
+    title: Feed preparation (chlorate dissolving, methanol dilution)
+    class: Mixing
+    ports:
+      - {id: chl, direction: in}
+      - {id: w1, direction: in}
+      - {id: meoh, direction: in}
+      - {id: w2, direction: in}
+      - {id: chls, direction: out}
+      - {id: meohs, direction: out}
+      - {id: stm, direction: in, kind: energy}
+  - id: GEN
+    title: Generation and salt separation (vacuum generator-crystalliser, salt cake filter)
+    class: ReactingChemicals
+    ports:
+      - {id: chls, direction: in}
+      - {id: meohs, direction: in}
+      - {id: acid, direction: in}
+      - {id: air, direction: in}
+      - {id: wash, direction: in}
+      - {id: gas, direction: out}
+      - {id: cake, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: ABS
+    title: Gas cooling, absorption in chilled water, vacuum and tail-gas scrubbing
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: vent, direction: out}
+      - {id: eff, direction: out}
+      - {id: prod, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: icw, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+
+steps:
+  - id: T101
+    block: PREP
+    title: Chlorate dissolving tank T-101 (steam-heated)
+    class: Mixing
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: chl, direction: in, delegates: chl}
+      - {id: w, direction: in, delegates: w1}
+      - {id: out, direction: out, delegates: chls}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: M102
+    block: PREP
+    title: In-line methanol dilution to 50 wt%
+    class: Mixing
+    links: [{target: equipment, ref: M-102}]
+    ports:
+      - {id: meoh, direction: in, delegates: meoh}
+      - {id: w, direction: in, delegates: w2}
+      - {id: out, direction: out, delegates: meohs}
+  - id: R201
+    block: GEN
+    title: Chlorine dioxide generator R-201 (generator-evaporator-crystalliser with circulation pump P-201 and reboiler E-201)
+    class: ReactingChemicals
+    reactions: [FORMIC, CARBONIC, CHLORINE, CHLORIDE]
+    links: [{target: equipment, ref: R-201}, {target: equipment, ref: E-201}, {target: equipment, ref: P-201}]
+    ports:
+      - {id: chls, direction: in, delegates: chls}
+      - {id: meohs, direction: in, delegates: meohs}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: air, direction: in, delegates: air}
+      - {id: ml, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: slurry, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: F201
+    block: GEN
+    title: Salt cake filter F-201 (rotary drum, washed; mother liquor and wash back to R-201)
+    class: Filtering
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: slurry, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: ml, direction: out}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: E301
+    block: ABS
+    title: Generator gas cooler E-301 (most of the steam condensed)
+    class: RemovingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: E302
+    block: ABS
+    title: Absorption water chiller E-302
+    class: RemovingThermalEnergy
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in, delegates: water}
+      - {id: out, direction: out}
+      - {id: icw, direction: out, kind: energy, delegates: icw}
+  - id: SP301
+    block: ABS
+    title: Chilled water to the absorber and the tail-gas scrubber
+    class: SplittingMaterial
+    split: {scr: 0.1}
+    ports:
+      - {id: in, direction: in}
+      - {id: abs, direction: out}
+      - {id: scr, direction: out}
+  - id: C301
+    block: ABS
+    title: Chlorine dioxide absorber C-301 (packed, under vacuum)
+    class: Absorbing
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: w, direction: in}
+      - {id: scr, direction: in}
+      - {id: tail, direction: out}
+      - {id: liq, direction: out}
+  - id: K301
+    block: ABS
+    title: Liquid-ring vacuum pump K-301
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cond, direction: out, delegates: eff}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: C302
+    block: ABS
+    title: Tail-gas scrubber C-302 (chilled water, about atmospheric)
+    class: Absorbing
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: w, direction: in}
+      - {id: liq, direction: out}
+      - {id: vent, direction: out, delegates: vent}
+  - id: P301
+    block: ABS
+    title: Chlorine dioxide water pump P-301
+    class: Pumping
+    links: [{target: equipment, ref: P-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+
+streams:
+  - id: S1
+    title: Sodium chlorate crystal
+    from: CHLF.out
+    to: T101.chl
+    template: chlorate
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 690.26104, basis: mass, provenance: assumed, source: "scripts/balance.py: 1.65 kg NaClO3 per kg ClO2, BREF 2015 Table 3.2 (D-004)"}
+        composition: {basis: mass_fraction, values: {NaClO3: 0.996, NaCl: 0.0028, H2O: 0.0012}, provenance: assumed, source: "scripts/balance.py: the crystal of sodium-chlorate-1 (D-003)"}
+  - id: S2
+    title: Water to the dissolving tank
+    from: PW.dis
+    to: T101.w
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 946.64372, basis: mass, provenance: assumed, source: "scripts/balance.py: for a 42 wt% chlorate solution (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S3
+    title: Chlorate solution 42 wt%
+    from: T101.out
+    to: R201.chls
+    template: chlorate
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 1636.9048, basis: mass, provenance: assumed, source: "scripts/balance.py: S1 and S2"}
+        composition: {basis: mass_fraction, values: {NaClO3: 0.42, NaCl: 0.00118072, H2O: 0.57881928}, provenance: assumed, source: "scripts/balance.py: 42 wt% NaClO3, about 5.2 M (D-003)"}
+  - id: S4
+    title: Methanol
+    from: MEOHF.out
+    to: M102.meoh
+    template: methanol
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 70.833333, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.17 kg per kg ClO2, BREF 2015 Table 3.2 (D-005)"}
+        composition: {basis: mass_fraction, values: {CH3OH: 1}, provenance: assumed, source: "scripts/balance.py: methanol-1's product as pure methanol (D-003)"}
+  - id: S5
+    title: Methanol dilution water
+    from: PW.dil
+    to: M102.w
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 70.833333, basis: mass, provenance: assumed, source: "scripts/balance.py: for 50 wt% methanol, US 4,473,540 A (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S6
+    title: Methanol 50 wt%
+    from: M102.out
+    to: R201.meohs
+    template: methanol
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 141.66667, basis: mass, provenance: assumed, source: "scripts/balance.py: S4 and S5"}
+        composition: {basis: mass_fraction, values: {CH3OH: 0.5, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: 50 wt%, US 4,473,540 A (D-003)"}
+  - id: S7
+    title: Sulfuric acid 98.5 wt%
+    from: ACF.out
+    to: R201.acid
+    template: acid
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 432.25592, basis: mass, provenance: assumed, source: "scripts/balance.py: stoichiometry of the four reactions and the free acid of the cake (D-004)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1's strength (D-003)"}
+  - id: S8
+    title: Air bleed
+    from: AIR.out
+    to: R201.air
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 62.485573, basis: mass, provenance: assumed, source: "scripts/balance.py: sets 8.5 kPa of ClO2 behind E-301 (D-006)"}
+        composition: {basis: mass_fraction, values: {O2: 0.23290922, N2: 0.76709078}, provenance: assumed, source: "scripts/balance.py: 21 mol% oxygen"}
+  - id: S9
+    title: Generator gas
+    from: R201.gas
+    to: E301.in
+    template: gas
+    state:
+      design:
+        pressure: {value: 18.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 347.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 1933.5504, basis: mass, provenance: assumed, source: "scripts/balance.py: reaction products, unreacted methanol, air and the evaporated water (D-004 to D-006)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.21551471, Cl2: 0.00568458, CO2: 0.0092643, CH3OH: 0.00881014, HCOOH: 0.03027714, H2O: 0.69813263, O2: 0.00752681, N2: 0.02478969}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S10
+    title: Slurry to the filter
+    from: R201.slurry
+    to: F201.slurry
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 347.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 2831.3546, basis: mass, provenance: assumed, source: "scripts/balance.py: crystals at 20 wt% of the slurry, ASSUMED (D-004)"}
+        composition: {basis: mass_fraction, values: {NaClO3: 0.06042875, H2SO4: 0.22040512, SESQ: 0.28, H2O: 0.43916613}, provenance: assumed, source: "scripts/balance.py: liquor of 9.3 N acid and 1.1 M chlorate, US 4,081,520 A run 3, with 10 wt% dissolved salt ASSUMED (D-004)"}
+  - id: S11
+    title: Cake wash water
+    from: PW.wash
+    to: F201.wash
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 283.13546, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.5 kg per kg dry cake, ASSUMED (D-004)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S12
+    title: Mother liquor and wash filtrate
+    from: F201.ml
+    to: R201.ml
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 2491.592, basis: mass, provenance: assumed, source: "scripts/balance.py: the recycle, solved as a tear (D-004)"}
+        composition: {basis: mass_fraction, values: {NaClO3: 0.06849736, H2SO4: 0.24983421, SESQ: 0.09068182, H2O: 0.59098661}, provenance: assumed, source: "scripts/balance.py: S10 and S11 less S13"}
+  - id: S13
+    title: Sodium sesquisulfate cake
+    from: F201.cake
+    to: SALT.in
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 622.89801, basis: mass, provenance: assumed, source: "scripts/balance.py: the salt the reactions make, with 10 % liquid (D-004)"}
+        composition: {basis: mass_fraction, values: {SESQ: 0.91, NaClO3: 0.00068669, H2SO4: 0.0025046, H2O: 0.08680871}, provenance: assumed, source: "scripts/balance.py: cake liquid 90 % washed, ASSUMED (D-004)"}
+  - id: S14
+    title: Cooled gas and condensate
+    from: E301.out
+    to: C301.gas
+    template: gas
+    state:
+      design:
+        pressure: {value: 16.5, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 303.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 1933.5504, basis: mass, provenance: assumed, source: "scripts/balance.py: as S9"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.21551471, Cl2: 0.00568458, CO2: 0.0092643, CH3OH: 0.00881014, HCOOH: 0.03027714, H2O: 0.69813263, O2: 0.00752681, N2: 0.02478969}, provenance: assumed, source: "scripts/balance.py: as S9"}
+  - id: S15
+    title: Absorption water
+    from: PW.absw
+    to: E302.in
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 39816.321, basis: mass, provenance: assumed, source: "scripts/balance.py: for 10 g ClO2 per kg of product (D-002)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S16
+    title: Chilled water
+    from: E302.out
+    to: SP301.in
+    template: water
+    state:
+      design:
+        pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 39816.321, basis: mass, provenance: assumed, source: "scripts/balance.py: as S15"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S17
+    title: Chilled water to the absorber
+    from: SP301.abs
+    to: C301.w
+    template: water
+    state:
+      design:
+        pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 35834.689, basis: mass, provenance: assumed, source: "scripts/balance.py: 90 % of S16 (D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S18
+    title: Chilled water to the scrubber
+    from: SP301.scr
+    to: C302.w
+    template: water
+    state:
+      design:
+        pressure: {value: 250.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 3981.6321, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 % of S16, ASSUMED (D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water"}
+  - id: S19
+    title: Absorber tail gas
+    from: C301.tail
+    to: K301.in
+    template: tailgas
+    state:
+      design:
+        pressure: {value: 14.5, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 86.723503, basis: mass, provenance: assumed, source: "scripts/balance.py: 99.5 % of the ClO2 and 90 % of the Cl2 absorbed, ASSUMED (D-006)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.02414342, Cl2: 0.01392757, CO2: 0.20655286, O2: 0.16781455, N2: 0.55270032, H2O: 0.03486128}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S20
+    title: Tail gas, compressed
+    from: K301.out
+    to: C302.gas
+    template: tailgas
+    state:
+      design:
+        pressure: {value: 105.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 84.479936, basis: mass, provenance: assumed, source: "scripts/balance.py: S19 less the condensate S25 (D-012)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.02478461, Cl2: 0.01429745, CO2: 0.21203837, O2: 0.17227127, N2: 0.56737859, H2O: 0.00922971}, provenance: assumed, source: "scripts/balance.py: saturated with water at 288 K and 105 kPa(a) (D-012)"}
+  - id: S21
+    title: Scrubber liquid
+    from: C302.liq
+    to: C301.scr
+    template: solution
+    state:
+      design:
+        pressure: {value: 102.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 3985.1506, basis: mass, provenance: assumed, source: "scripts/balance.py: 98 % of the ClO2 and 90 % of the Cl2 of S20 absorbed, ASSUMED (D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.99921233, ClO2: 0.00051489, Cl2: 0.00027278}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S22
+    title: Tail gas to atmosphere
+    from: C302.vent
+    to: VENT.in
+    template: tailgas
+    state:
+      design:
+        pressure: {value: 102.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 278.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 80.961513, basis: mass, provenance: assumed, source: "scripts/balance.py: S18 and S20 less S21 (D-006)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.00051723, Cl2: 0.00149188, CO2: 0.22125312, O2: 0.17975783, N2: 0.59203572, H2O: 0.00494422}, provenance: assumed, source: "scripts/balance.py: as the flow"}
+  - id: S23
+    title: Chlorine dioxide water
+    from: C301.liq
+    to: P301.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 16.5, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 280.78, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 41666.667, basis: mass, provenance: assumed, source: "scripts/balance.py: 416.67 kg/h ClO2 at 10 g/kg (D-002)"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.01, Cl2: 0.0002609, CH3OH: 0.00040884, HCOOH: 0.00140502, H2O: 0.98792524}, provenance: assumed, source: "scripts/balance.py: 10 g/kg ClO2 with the chlorine, methanol and formic acid of the gas (D-005)"}
+  - id: S24
+    title: Chlorine dioxide water to the bleach plant
+    from: P301.out
+    to: CLO2W.in
+    template: solution
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 280.78, provenance: assumed, source: "scripts/balance.py: D-007"}
+        flow: {value: 41666.667, basis: mass, provenance: assumed, source: "scripts/balance.py: as S23"}
+        composition: {basis: mass_fraction, values: {ClO2: 0.01, Cl2: 0.0002609, CH3OH: 0.00040884, HCOOH: 0.00140502, H2O: 0.98792524}, provenance: assumed, source: "scripts/balance.py: as S23"}
+  - id: S25
+    title: Vacuum pump condensate to effluent
+    from: K301.cond
+    to: EFF.in
+    template: water
+    state:
+      design:
+        pressure: {value: 105.0, provenance: assumed, source: "scripts/balance.py: D-006"}
+        temperature: {value: 288.15, provenance: assumed, source: "scripts/balance.py: as S20"}
+        flow: {value: 2.2435676, basis: mass, provenance: assumed, source: "scripts/balance.py: the water of S19 above saturation at 288 K and 105 kPa(a) (D-012)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "scripts/balance.py: water; about 1.2 g/kg of dissolved ClO2 not counted (D-012)"}
+  - id: Q1
+    title: T-101 steam
+    kind: energy
+    from: LPS.t101
+    to: T101.stm
+    state:
+      design:
+        duty: {value: 69.1571, provenance: assumed, source: "scripts/balance.py: heat of solution of the chlorate and heating to 313 K (D-007)"}
+  - id: Q2
+    title: E-201 reboiler steam
+    kind: energy
+    from: LPS.r201
+    to: R201.stm
+    state:
+      design:
+        duty: {value: 750.216, provenance: assumed, source: "scripts/balance.py: energy balance of R-201 and F-201 with 3 % loss (D-007)"}
+  - id: Q3
+    title: E-301 heat to cooling water
+    kind: energy
+    from: E301.cw
+    to: CW.e301
+    state:
+      design:
+        duty: {value: 931.792, provenance: assumed, source: "scripts/balance.py: cooling to 303 K and condensing (D-007)"}
+  - id: Q4
+    title: E-302 heat to ice water
+    kind: energy
+    from: E302.icw
+    to: ICW.e302
+    state:
+      design:
+        duty: {value: 462.312, provenance: assumed, source: "scripts/balance.py: S15 from 288 to 278 K (D-007)"}
+  - id: P1
+    title: P-201 circulation pump
+    kind: energy
+    from: POWER.r201
+    to: R201.pw
+    state:
+      design:
+        duty: {value: 2.44019, provenance: assumed, source: "scripts/balance.py: 5 m head, 8 K rise in E-201, ASSUMED (D-007)"}
+  - id: P2
+    title: Filter, agitators and small drives
+    kind: energy
+    from: POWER.f201
+    to: F201.pw
+    state:
+      design:
+        duty: {value: 20.0, provenance: assumed, source: "scripts/balance.py: 20 kW lump, ASSUMED (D-007)"}
+  - id: P3
+    title: K-301 power
+    kind: energy
+    from: POWER.k301
+    to: K301.pw
+    state:
+      design:
+        duty: {value: 10.1334, provenance: assumed, source: "scripts/balance.py: isothermal work at 35 % efficiency (D-007)"}
+  - id: P4
+    title: P-301 power
+    kind: energy
+    from: POWER.p301
+    to: P301.pw
+    state:
+      design:
+        duty: {value: 5.04808, provenance: assumed, source: "scripts/balance.py: 65 % efficiency (D-007)"}

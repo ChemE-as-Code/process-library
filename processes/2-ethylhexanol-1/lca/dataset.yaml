@@ -203,21 +203,24 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 7182.4
+  amount: 8741.1
   unit: kWh
   link:
-    source: flowsheet energy streams Q8 (E-301), Q10, Q12 and Q15 (the reboilers of C-401 to C-403), 0.479
-      kWh/kg before allocation (D-009)
+    source: flowsheet energy streams Q8 (E-301), Q10, Q12 and Q15 (the reboilers of C-401 to C-403) and
+      Q19 (the part of C-102's reboiler that R-101's heat does not cover, D-015), 0.583 kWh/kg before
+      allocation (D-009)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
   streams:
+  - Q19
   - Q8
   - Q10
   - Q12
   - Q15
-  source: flowsheet energy streams Q8 (E-301), Q10, Q12 and Q15 (the reboilers of C-401 to C-403), 0.479
-    kWh/kg before allocation (D-009)
+  source: flowsheet energy streams Q8 (E-301), Q10, Q12 and Q15 (the reboilers of C-401 to C-403) and
+    Q19 (the part of C-102's reboiler that R-101's heat does not cover, D-015), 0.583 kWh/kg before allocation
+    (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -477,11 +480,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 20822.6
+  amount: 22381.3
   unit: kWh
   link:
     source: 'flowsheet energy streams Q5, Q6, Q7, Q9, Q11, Q13, Q14, Q16 and Q18: the condensers and coolers
-      and R-101''s trim cooler, 1.39 kWh/kg (D-009)'
+      and R-101''s trim cooler (no duty at the design reflux of C-102, D-015), 1.49 kWh/kg (D-009)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
@@ -496,7 +499,7 @@ exchanges:
   - Q14
   - Q16
   source: 'flowsheet energy streams Q5, Q6, Q7, Q9, Q11, Q13, Q14, Q16 and Q18: the condensers and coolers
-    and R-101''s trim cooler, 1.39 kWh/kg (D-009)'
+    and R-101''s trim cooler (no duty at the design reflux of C-102, D-015), 1.49 kWh/kg (D-009)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -568,9 +571,9 @@ provenance:
   plant: 2-Ethylhexanol by propylene hydroformylation, aldol condensation and hydrogenation (120 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:2801afc78cf2cd08b598b997e0867e51fc5275b4b246a7736ad374a89db3e594
-    lca/lca.yaml: sha256:4b1740cb3ef8e8468787b809f32e5248b6f962ad125ac066a57d6523b7d4cebb
-    process.yaml: sha256:130077ea087e0ee87c75ef86a60c58c29f77dfd9aa193dd57c3279f5c7244328
-    process/flowsheet.yaml: sha256:58452ec2980339d72f1befc40e6d4edfa58295e6b16aeeb60407dcf886a498de
+    equipment/equipment-list.yaml: sha256:f89b3189820c47e89ef080f67312db5e1e7bc8fffb34a0cd96d3d9f2655faf7d
+    lca/lca.yaml: sha256:6abeace38999bbe3563f43425a71ff7d45bb970af1d206af20228e0b142a1b94
+    process.yaml: sha256:1be5814f04f73c5d1a4acad70e4c9787ff6ad02ef84a0cd2763f0fb8eb242718
+    process/flowsheet.yaml: sha256:d52e2ad3599a1749668ab778782a6368ed87fc60abacb7f9cb28a3054652137c
     process/materials.yaml: sha256:441a94111e8e084308a739fa9913a4d643a8b910ff416b2cb2d1218ab4e1907a
     process/simulation.yaml: sha256:72a9be0884e2e0e75d0852b4d8c1ad208dbf6d583679ea33186ac9cbf383cab0

@@ -1,0 +1,90 @@
+# Process Atlas manifest of coke-oven-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: coke-oven-1
+title: Metallurgical coke in a by-product coke oven battery with gas recovery (160 t/h, concept)
+summary: >-
+  Coking coal to 160 t/h of dry metallurgical coke in slot ovens fired with their own cleaned gas:
+  wet quenching, gas cooling, tar separation, H2S and NH3 scrubbing with a Claus plant, benzole
+  wash. Black-box yields checked against the EU Iron and Steel BREF; open sources. Concept.
+description: |
+  A blend of coking coals (26 % volatile matter on a dry ash-free basis, 8 % moisture) is
+  carbonised without air in slot ovens to a final temperature of about 1050 C. The hot coke is
+  pushed, quenched with water and leaves as dry coke with its breeze. The raw gas is cooled by
+  flushing liquor and primary coolers, which condense the water and the tar; an exhauster moves it
+  through scrubbers for hydrogen sulfide and ammonia, whose acid gas goes to a Claus plant with
+  ammonia destruction, and through a wash-oil scrubber for the crude benzole. Half of the cleaned
+  gas is burnt under the ovens; the rest is exported. Its use in a steelworks is outside the
+  boundary.
+
+  The carbonisation is a yield step: the share of each coal element that goes to each product is
+  ASSUMED and checked against the ranges of the EU Iron and Steel BREF (2013); there is no
+  pyrolysis kinetics. The coal analysis is a blend from Sciazko et al. (2020, CC BY 4.0,
+  NOTICE.md). Mass and the elements C, H, O, N, S and the ash close from the coal to all outlets
+  within 0.001 %. Per tonne of dry coke: 1227 kg of dry coal, 410 Nm3 of clean gas of 17.8 MJ/Nm3,
+  37 kg of tar, 11 kg of benzole, 3.7 GJ of underfiring and 160 kg of direct CO2.
+families: [iron-steel]
+keywords: [coke, metallurgical coke, coke oven, coal carbonization, coal carbonisation, coking coal, coke oven gas, coal tar, crude benzole, light oil, by-product coke plant, wet quenching, underfiring, Claus, blast furnace]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [materials, fuels, chemicals]
+  unit_operations: [reaction, combustion, absorption, condensation, heat-exchange]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. The yields of gas, tar, benzole and
+    water are ASSUMED element shares tuned into the BREF's ranges, so those ranges check
+    plausibility and do not validate the model; the coke yield and the underfiring heat follow from
+    the element balance and the heat balance. Tar is carried as naphthalene and benzole as benzene.
+    Three results lie just outside a BREF range: water of pyrolysis (1.7 against 3 to 5 % of the
+    coal), raw gas density (0.41 against 0.42 kg/Nm3) and direct CO2 (159.5 against 160 kg/t), D-009.
+    No property package covers coal, coke and tar (L-1), and HCN, phenols, organic sulfur and
+    chlorine are not carried (L-2). The energy balance leaves 2 % of the input unaccounted for
+    (D-010). Neither Aspen nor DWSIM was run.
+chemistry:
+  inputs:
+    - {chemical: coking-coal, role: feedstock, inventory_key: "feed:COAL", note: "Coal blend with 8 wt% moisture, 1.334 t per t of coke (1.227 t dry); in the LCI on the shared hard-coal entry, a lower bound (D-013)"}
+    # Quench water without inventory_key: the slug water links deionised water, which this is not.
+    - {chemical: water, role: feedstock, note: "feed:QW: quench water evaporated, 0.627 t per t of coke, counted as the water resource resource:H2O"}
+    - {chemical: water, role: feedstock, note: "consumable:process-water: process water make-up of the gas treatment, 0.107 t per t of coke (D-008); leaves with product:WW"}
+    # No inventory_key: the amount is unknown, and a link at 0 kg would hide the gap (D-008).
+    - {chemical: sodium-hydroxide, role: feedstock, note: "consumable:caustic-soda: alkali of the ammonia still, no open figure found, a reported gap (D-008)"}
+    - {chemical: air, role: reactant, inventory_key: "feed:UAIR", note: "feed:UAIR, feed:CAIR, feed:PAIR: combustion air of the underfiring, air to the Claus plant and the air that burns coke at pushing; free in the inventory"}
+  outputs:
+    - {chemical: metallurgical-coke, role: main-product, inventory_key: "product:COKE", note: "Coke with its breeze, dry: 88.4 wt% C, 9.6 wt% ash, 0.56 wt% S, 29.5 MJ/kg"}
+    - {chemical: coke-oven-gas, role: co-product, inventory_key: "product:COG", note: "Net clean gas after the underfiring, 84.6 kg per t of coke: 61.5 vol% H2, 24.8 % CH4, 5.0 % CO, 17.8 MJ/Nm3, 0.37 g/Nm3 H2S"}
+    - {chemical: coal-tar, role: co-product, inventory_key: "product:TARP", note: "Crude tar, 36.7 kg per t of coke, carried as naphthalene"}
+    - {chemical: crude-benzole, role: co-product, inventory_key: "product:BENZ", note: "Crude benzole (light oil), 11.2 kg per t of coke, carried as benzene"}
+    - {chemical: sulfur, role: co-product, inventory_key: "product:SULF", note: "Liquid sulfur of the Claus plant, 1.9 kg per t of coke; the ammonia is destroyed there"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Surplus gas condensate, 0.133 t per t of coke, to biological treatment"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Coke oven gas burnt under the ovens and coke burnt at pushing, 159.5 kg per t of coke before allocation"}
+  utilities:
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "feed:LPS: LP steam to the ammonia and benzole stills, 188 MJ per t of coke; heat delivered"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Battery machines, handling, fans and the gas exhauster, 63 MJ (17.5 kWh) per t of coke"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "65 MW removed: gas cooling, stills and Claus plant"}
+basis:
+  capacity: "160 t/h of dry coke (1.4 Mt/a), the size of the BREF's example plant (DESIGN.md D-002)"
+  operating_hours_per_year: 8760
+  location: generic EU site (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 970 (candidate: coal carbonization and coke-oven gas recovery)", url: "https://github.com/ChemE-as-Code/process-library/issues/970"}
+  - {title: "Remus, Aguado Monsonet, Roudier, Delgado Sancho (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production, JRC EUR 25521 EN, chapter 5 Coke oven plants", doi: 10.2791/97469, url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf"}
+  - {title: "US EPA (2008) AP-42, Compilation of Air Pollutant Emission Factors, Volume I, section 12.2 Coke Production, May 2008", url: "https://www.epa.gov/sites/default/files/2020-11/documents/c12s02_may08.pdf"}
+  - {title: "Sciazko, Mertas, Kosyrczyk, Sobolewski (2020) coal analyses, coking yields and coking heat of industrial coals and their blend, Energies 13:4953, CC BY 4.0", doi: 10.3390/en13184953}
+  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 ch. 1 (coke oven gas 44.4 kg CO2/GJ) and Vol. 3 ch. 4 (coke 0.56 t CO2/t), as recorded in the library, not re-read", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/"}
+  - {title: "Cantera (BSD licence), NASA Glenn thermodynamic data files nasa_gas.yaml and nasa_condensed.yaml", url: "https://cantera.org"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/coke-oven-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

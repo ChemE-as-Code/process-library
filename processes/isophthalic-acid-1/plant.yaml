@@ -1,0 +1,17 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Purified isophthalic acid"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.17
+description: "Concept design of a purified isophthalic acid plant (50 kt/a): liquid-phase air oxidation of m-xylene in acetic acid over a Co/Mn/Br catalyst, crystallisation, filtration and drying of the crude acid, mother-liquor recycle and purge, solvent recovery by azeotropic dehydration, off-gas treatment with expander, hydropurification of the crude acid in water over Pd/C with part of the mother liquor recycled. Open sources only; see DESIGN.md."
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# P&ID sheets, DEXPI 2.0.1 XML. The block and process flow diagrams are generated from
+# process/flowsheet.yaml by `cheme process build` (skill `process-design`), never edited by hand.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram, generator: flowsheet}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram, generator: flowsheet}

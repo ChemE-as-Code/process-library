@@ -8,8 +8,9 @@
 #   --fill`), as are the flows through the mixers, splitters and heaters outside the simulated
 #   part; the reformer outlet (S9) and the HT shift outlet (S11), calculated the same way until
 #   D-016, are now simulated (below);
-# - the boundary feed rates and the steam drum outlets come from the independent balance
-#   scripts/h2_balance.py (D-006), given here as ASSUMED;
+# - the boundary feeds and the steam drum outlets are `given` as the design specification of this
+#   study (D-020): ASSUMED choices of the design basis and the flows that follow from them in the
+#   independent balance scripts/h2_balance.py (D-006); not measured, vendor or owner data;
 # - since D-016 (2026-11-01) the process side (FPT, REF, SFT, PSA, the fuel mixer M301 and the
 #   fans) is simulated in DWSIM (`cheme process simulate`, Peng-Robinson, not qualified for this
 #   mixture): its temperatures, flows, compositions and duties are `calculated` with
@@ -387,8 +388,8 @@ streams:
       design:
         pressure: {value: 4000, provenance: assumed, source: "design basis, D-004"}
         temperature: {value: 288.15, provenance: assumed, source: "design basis, D-004"}
-        flow: {value: 29303.44, basis: mass, provenance: assumed, source: "scripts/h2_balance.py: the feedstock that gives 100 000 Nm3/h product (D-002, D-006)"}
-        composition: {basis: mole_fraction, values: {CH4: 0.930, C2H6: 0.035, C3H8: 0.007, CO2: 0.013, N2: 0.015}, provenance: assumed, source: "design basis, D-004"}
+        flow: {value: 29303.44, basis: mass, provenance: given, source: "scripts/h2_balance.py: design specification of this study, the feedstock that gives the 100 000 Nm3/h design capacity (D-002, itself ASSUMED) in the concept balance (D-006); the simulated product is 0.35 % lower (D-016, D-020)"}
+        composition: {basis: mole_fraction, values: {CH4: 0.930, C2H6: 0.035, C3H8: 0.007, CO2: 0.013, N2: 0.015}, provenance: given, source: "design specification of this study: the natural gas of process/design-basis.yaml (D-004, itself an ASSUMED lean pipeline gas), within 0.4 mol% per component of the natural gas of DOE/NETL-2022/3241, Exhibit 2-6 (D-020)"}
   - id: S2
     title: Recycle hydrogen to feed
     from: K101.out
@@ -600,8 +601,8 @@ streams:
       design:
         pressure: {value: 4000, provenance: assumed, source: "design basis, D-004"}
         temperature: {value: 288.15, provenance: assumed, source: "design basis, D-004"}
-        flow: {value: 5619.33, basis: mass, provenance: assumed, source: "scripts/h2_balance.py: closes the radiant section balance at the 1273 K bridgewall (D-009)"}
-        composition: {basis: mole_fraction, values: {CH4: 0.930, C2H6: 0.035, C3H8: 0.007, CO2: 0.013, N2: 0.015}, provenance: assumed, source: "design basis, D-004"}
+        flow: {value: 5619.33, basis: mass, provenance: given, source: "scripts/h2_balance.py: design specification of this study, the trim fuel that closes the radiant section balance at the ASSUMED 1273 K bridgewall (D-009) for the design capacity (D-002); closed on the script's reformer duty, 270 kW below the simulated Q4 (D-016, D-020)"}
+        composition: {basis: mole_fraction, values: {CH4: 0.930, C2H6: 0.035, C3H8: 0.007, CO2: 0.013, N2: 0.015}, provenance: given, source: "design specification of this study: the same natural gas as S1 (D-004, itself ASSUMED; D-020)"}
   - id: S21
     title: Fuel gas to burners
     from: M301.out
@@ -622,8 +623,8 @@ streams:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "design basis, D-009"}
         temperature: {value: 288.15, provenance: assumed, source: "design basis, D-009"}
-        flow: {value: 281390.39, basis: mass, provenance: assumed, source: "scripts/h2_balance.py: 10 % excess air (D-009)"}
-        composition: {basis: mole_fraction, values: {N2: 0.7812, O2: 0.2095, AR: 0.0093}, provenance: assumed, source: "dry air (D-009)"}
+        flow: {value: 281390.39, basis: mass, provenance: given, source: "scripts/h2_balance.py: design specification of this study, 10 % excess air (D-009, itself ASSUMED) on the script's tail gas and trim fuel at the design capacity (D-002, D-020)"}
+        composition: {basis: mole_fraction, values: {N2: 0.7812, O2: 0.2095, AR: 0.0093}, provenance: given, source: "dry air: the ambient air of DOE/NETL-2022/3241, Exhibit 3-4, stream 1, without its water, its CO2 (0.03 mol%) counted as N2 (D-020)"}
   - id: S23
     title: Combustion air to burners
     from: K301.out
@@ -678,8 +679,8 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: "design basis, D-010"}
         temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
-        flow: {value: 142569.83, basis: mass, provenance: assumed, source: "D-016: boiler feed water S28 (scripts/h2_balance.py, D-010) less the water of the simulated process condensate S15 (49 052.17 kg/h)"}
-        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "demineralised water (D-010)"}
+        flow: {value: 142569.83, basis: mass, provenance: given, source: "design specification of this study (D-010, D-016, D-020): the boiler feed water S28 that scripts/h2_balance.py finds at the design capacity (D-002) less the water of the simulated process condensate S15 (49 052.17 kg/h)"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: given, source: "design specification of this study: demineralised water taken as pure water (D-010, ASSUMED; dissolved solids not modelled; D-020)"}
   - id: S28
     title: Boiler feed water to pump
     from: M401.out
@@ -733,8 +734,8 @@ streams:
       design:
         pressure: {value: 4300, provenance: assumed, source: "design basis, D-010"}
         temperature: {value: 673.15, provenance: assumed, source: "design basis, D-010"}
-        flow: {value: 189705.70, basis: mass, provenance: assumed, source: "scripts/h2_balance.py: WHB and convection coil duties over the IAPWS-IF97 enthalpy rise (D-010)"}
-        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-010}
+        flow: {value: 189705.70, basis: mass, provenance: given, source: "scripts/h2_balance.py: calculated split of the boiler feed water, 99 % to steam (the rest is the 1 % blowdown of S34); the feed water itself is the concept balance's WHB and convection coil duties over the IAPWS-IF97 enthalpy rise (D-010), not re-derived from the simulated duties (D-016, D-020)"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: given, source: "pure water as the drum feed S31: dissolved solids and carryover not modelled (D-010, D-020)"}
   - id: S33
     title: Export steam
     from: SPL401.ex
@@ -755,8 +756,8 @@ streams:
       design:
         pressure: {value: 4500, provenance: assumed, source: D-010}
         temperature: {value: 530.59, provenance: assumed, source: "saturation at 4500 kPa(a), IAPWS-IF97 (D-010)"}
-        flow: {value: 1916.22, basis: mass, provenance: assumed, source: "scripts/h2_balance.py: 1 % of the feed water (D-010)"}
-        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-010: dissolved solids not modelled"}
+        flow: {value: 1916.22, basis: mass, provenance: given, source: "scripts/h2_balance.py: blowdown 1 % of the feed water (D-010), the lower end of the 1 to 8 % of US DOE Steam Tip Sheet 23, p. 2, and the design value for NGCC steam systems of NETL-PUB-22478 (2019), Exhibit 5-5, p. 46 (D-020)"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: given, source: "pure water as the drum feed S31: dissolved solids not modelled (D-010, D-020)"}
   - id: S35
     title: Deaerator vent (gases dissolved in the process condensate)
     from: M401.vent

@@ -1,0 +1,99 @@
+# Process Atlas manifest of sodium-hypophosphite-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). This entry is a sourced design brief for library issue #1458: it has
+# no flowsheet, no engineering project and no LCI dataset, so there is no plant.yaml, process/ or
+# lca/ folder. DESIGN.md holds the route comparison, the sources and the hand balance.
+schema: cheme-as-code/process/v1
+id: sodium-hypophosphite-1
+title: Sodium hypophosphite solution by alkaline disproportionation of white phosphorus (design brief)
+summary: >-
+  Design brief only: white phosphorus disproportionates in a caustic soda and hydrated lime slurry
+  at 95-100 C to sodium hypophosphite, a calcium phosphite cake and a phosphine/hydrogen off-gas
+  that is burnt. Route, boundary, recipe and phosphorus split are sourced from open patents; no
+  flowsheet, no balance model and no LCI dataset exist yet.
+description: |
+  **This entry is a design brief, not a plant design.** It answers the discovery questions of
+  library issue #1458: which production route the library should model for sodium hypophosphite,
+  where the process boundary runs, and what is still missing before a flowsheet can be built. It
+  carries no flowsheet, no simulation, no equipment list and no LCI dataset; `maturity` is
+  `concept` and the review status is `unreviewed`.
+
+  Selected route (DESIGN.md D-001): batch alkaline disproportionation of molten white phosphorus in
+  a stirred slurry of 50 wt% caustic soda and hydrated lime in water at 95-100 C and atmospheric
+  pressure, the recipe P4/NaOH/Ca(OH)2/H2O = 1/2.43/1.43/40 by mole of US 4,552,737 A (Stauffer,
+  1985). The phosphite formed with the hypophosphite precipitates as calcium phosphite and is
+  filtered off; the dissolved calcium is converted with sodium bicarbonate and soda ash; the
+  solution is concentrated by evaporation. The phosphine and hydrogen leaving the reactor go to an
+  incinerator with a scrubber, as the same patents describe.
+
+  Boundary of the brief (D-003): from white phosphorus, caustic soda, hydrated lime, soda ash,
+  sodium bicarbonate and water at the battery limit to a purified sodium hypophosphite solution of
+  47.9 wt% monohydrate, the form `polyacrylic-acid-1` consumes. Crystallisation and drying to the
+  solid monohydrate, the production of the white phosphorus itself (library issue #1167) and the
+  recovery of the phosphine as a saleable product are outside it and listed as open items.
+
+  Hand balance (D-006, `scripts/p_balance.py`), per kg of NaH2PO2.H2O contained in the product
+  solution: 0.472 kg of white phosphorus, 0.370 kg of caustic soda (100 % basis), 0.403 kg of
+  hydrated lime, 9.6 g of soda ash and 2.74 kg of water in; 2.09 kg of product solution, 0.617 kg
+  of filter cake, 98.6 g of phosphine, 9.5 g of hydrogen and 1.19 kg of evaporated water out. The
+  phosphorus splits 61.9 / 19.0 / 19.0 % over hypophosphite, phosphite and phosphine. The split and
+  the recipe are from US 4,552,737 A Example 1; the alkali split, the excess lime and the water
+  removed are ASSUMED.
+
+  Open items that a later entry must close: a registry grade and an inventory key for the
+  crystalline monohydrate and for phosphine (neither is in `chemicals/chemicals.yaml` today), the
+  reagent use of the calcium-removal step, the fate and treatment of the calcium phosphite cake,
+  the utilities (steam, electricity, cooling water, nitrogen), a capacity from an open source, and
+  the safety screen for white phosphorus, phosphine and hydrogen.
+families: [inorganic-chemicals]
+keywords: [sodium hypophosphite, hypophosphorous acid, phosphinate, white phosphorus, alkaline disproportionation, calcium phosphite, phosphine, electroless nickel plating, reducing agent, design brief, candidate]
+facets:
+  feedstock_basis: [mineral]
+  product_classes: [chemicals]
+  unit_operations: [reaction, filtration, evaporation, absorption]
+  region: generic
+# Honest claim: a sourced brief, the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    A design brief without a flowsheet, a balance model or an LCI dataset: nothing here is
+    calculated by core, and no simulator was run. The only computed numbers are the hand balance of
+    scripts/p_balance.py, which closes on P, Na, Ca and C as a check and on H and O by
+    construction. Route, recipe, phosphorus split, operating window and workup come from open
+    patents read for this brief (DESIGN.md, source table); the capacity, the alkali split, the
+    excess lime, the water evaporated and the product concentration are ASSUMED and marked as
+    such. Acceptance of the brief by a person is still open.
+chemistry:
+  inputs:
+    - {chemical: phosphorus, role: feedstock, note: "White phosphorus (P4), molten, 0.472 kg per kg of NaH2PO2.H2O (D-006). No inventory key: this brief has no LCI dataset."}
+    - {chemical: sodium-hydroxide, role: reactant, note: "Caustic soda, fed as a 50 wt% solution; 0.370 kg per kg of NaH2PO2.H2O on a 100 % basis (D-006)."}
+    - {chemical: calcium-hydroxide, role: reactant, note: "Hydrated lime, slurried; 0.403 kg per kg of NaH2PO2.H2O on a 100 % basis, of which 45 % is excess that leaves with the cake (ASSUMED, D-006)."}
+    - {chemical: sodium-carbonate, role: reactant, note: "Soda ash, converts the calcium hypophosphite to the sodium salt; 9.6 g per kg of NaH2PO2.H2O (D-006). The sodium bicarbonate that precipitates the dissolved lime is not quantified (open item O-3)."}
+    - {chemical: sodium-bicarbonate, role: reactant, note: "Precipitates the dissolved lime as calcium carbonate before the evaporator (US 4,552,737 A). Not quantified: the dissolved calcium after filtration is open item O-3, so this feed carries no number."}
+    - {chemical: water, role: feedstock, note: "Process water, 2.74 kg per kg of NaH2PO2.H2O including the water of the caustic and the lime slurry (D-006)."}
+  outputs:
+    - {chemical: sodium-hypophosphite-solution, role: main-product, note: "product:sodium-hypophosphite-1 - purified solution, 47.9 wt% NaH2PO2.H2O (36.8 parts monohydrate in 40 parts water, the registry composition polyacrylic-acid-1 counts). No LCI dataset exists for this entry yet, so there is no inventory key and no functional unit; the crystalline monohydrate grade has no registry entry (open item O-1)."}
+    - {chemical: hydrogen, role: by-product, note: "9.5 g per kg of NaH2PO2.H2O, burnt in the off-gas incinerator with the phosphine, not recovered (D-004). Phosphine itself (98.6 g per kg) has no registry entry yet and is named in DESIGN.md only (open item O-2)."}
+  utilities:
+    - {chemical: steam, role: utility, note: "Reactor heating and the evaporation of 1.19 kg of water per kg of NaH2PO2.H2O; not quantified at brief stage (open item O-5)."}
+    - {chemical: electricity, role: utility, note: "Agitation, filtration, pumps and the vacuum of the evaporator; not quantified at brief stage (open item O-5)."}
+    - {chemical: nitrogen, role: utility, note: "Inert purge of the reactor and the phosphorus system (US 4,552,737 A); not quantified at brief stage (open item O-5)."}
+basis:
+  capacity: "Not fixed: no open production figure was found. 5 kt/a of NaH2PO2.H2O contained (about 10.4 kt/a of solution) is the ASSUMED placeholder of DESIGN.md D-002 for sizing a later flowsheet; the batch recipe itself is capacity-independent."
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1458: sodium hypophosphite and phosphine, source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1458"}
+  - {title: "Stauffer Chemical (Estes; 1985) US 4,552,737 A: commercial batch recipe P4/NaOH/Ca(OH)2/H2O = 1/2.43/1.43/40, 95-100 C, workup with bicarbonate and soda ash, Example 1 phosphorus split 61.9 / 18.79 / 19.25 %", url: "https://patents.google.com/patent/US4552737A/en"}
+  - {title: "Stauffer Chemical (Estes; 1985) US 4,521,391 A: the same process at H2O/P4 35.4 to 76 with its yields, and the prior-art recipe 1/1.99/1.43/35.4", url: "https://patents.google.com/patent/US4521391A/en"}
+  - {title: "FMC (Annarelli and Hall; 1983) US 4,379,132 A: the disproportionation equations, the lime-in-caustic route from phosphorus sludge or yellow phosphorus, and calcium removal by phosphoric acid and ion exchange", url: "https://patents.google.com/patent/US4379132A/en"}
+  - {title: "Rinkagaku Kogyo (Takeuti et al.; 1993) US 5,225,052 A: caustic-only route with up to 50 % phosphite, continuous reactor with unreacted phosphorus recycled, hypophosphite and phosphite separated by electrodialysis", url: "https://patents.google.com/patent/US5225052A/en"}
+  - {title: "La Fonte Electrique (Pahud; 1961) US 2,976,117 A: phosphorus emulsion at 40-50 C, over 70 % of the phosphorus as hypophosphite, and the solid phosphine polymer that this makes", url: "https://patents.google.com/patent/US2976117A/en"}
+  - {title: "La Fonte Electrique (Pahud; 1960) US 2,938,770 A: phosphite precipitated with calcium hypophosphite made by ion exchange, so that no foreign anion enters", url: "https://patents.google.com/patent/US2938770A/en"}
+  - {title: "Hoechst (Heymer et al.; 1981) US 4,258,022 A: the alcohol-modified alkaline route, phosphine as the product and sodium phosphite as the co-product, 87-95 vol% PH3 in the gas", url: "https://patents.google.com/patent/US4258022A/en"}
+  - {title: "Hooker Chemical (Lowe and Ridgway; 1968) US 3,371,994 A: phosphine from phosphorus and water in boiling phosphoric acid at 275-285 C in a graphite reactor, 94-95 vol% PH3, up to 62.5 % of the phosphorus", url: "https://patents.google.com/patent/US3371994A/en"}
+  - {title: "National Starch (Chen et al.; 1993) US 5,216,099 A: the hypophosphite solution composition (36.8 parts monohydrate in 40 parts water) that chemicals/chemicals.yaml and polyacrylic-acid-1 use", url: "https://patents.google.com/patent/US5216099A/en"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards, Phosphine (US CDC/NIOSH, last reviewed 2019-10-30): may ignite spontaneously in air, lower explosive limit, exposure limits (hazards, DESIGN.md D-008)", url: "https://www.cdc.gov/niosh/npg/npgd0505.html"}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/sodium-hypophosphite-1, access: public}
+lca: {source: none, notes: "No LCI dataset: a design brief with no flowsheet and no balance model (issue #1458)."}
+publication: {status: public, license: CC-BY-4.0}

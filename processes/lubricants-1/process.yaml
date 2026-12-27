@@ -1,0 +1,75 @@
+# Process Atlas manifest of lubricants-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). Sheets and results are derived from the ChemE-as-Code files by the
+# catalog builder and not repeated here. Issue #1071.
+schema: cheme-as-code/process/v1
+id: lubricants-1
+title: Hydraulic oil ISO VG 46 by batch blending of API Group II base oils with additives (25 kt/a)
+summary: >-
+  Finished anti-wear mineral hydraulic oil (ISO VG 46) from two API Group II base oils and 1.06 wt%
+  of additives: base oil heating, additive dosing, batch blending at 60 C, 2 um filtration and
+  cooling to bulk storage. Concept stage, 25 kt/a, preliminary LCI linked to lube-base-oils-1.
+description: |
+  A lubricant blending plant mixes, it does not react: medium and heavy neutral base oils (72:28 by
+  mass) are metered through a steam heater into an agitated 20 t vessel, a zinc dithiophosphate,
+  two antioxidants and minor additives are dosed, and the released batch is filtered at 2 um and
+  cooled to bulk storage. The formulation is the virgin-oil reference blend of an open study (CC BY
+  4.0); the capacity, batch size, most step times, oil loss, pressure rises and agitator power are
+  ASSUMED.
+
+  Per tonne of product: 991.4 kg of base oil, 10.6 kg of additives, 21.8 kWh of steam heat, 2.3 kWh
+  of electricity and 2.0 kg of waste oil. The heat covers the oil that is blended only; storage
+  heating, packaging and grade-change flushing are outside. Zinc dithiophosphate and the defoamer,
+  0.46 % of the product mass, are unlinked gaps in the LCI.
+families: [refining]
+keywords: [lubricant, lubricating oil, hydraulic oil, ISO VG 46, HM, blending, additives, base oil, zinc dialkyldithiophosphate, ZDDP, API Group II]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [lubricants]
+  unit_operations: [mixing, heat-exchange, filtration]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Closed mass balance (cheme validate; mixers and filter split solved by cheme process propagate),
+    heat and power by scripts/balance.py, batch recipe by cheme process recipe. The additive total
+    lies in the preferred range of an independent patent. Viscosity is screened with a blending
+    rule, not predicted; the same rule puts the source's own base oils below ISO VG 46 at its 72:28
+    ratio (DESIGN.md D-003). No simulator run: nothing to simulate in a blend of undefined oils.
+    Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: lubricant-base-oil, role: feedstock, inventory_key: "feed:BO150", note: "medium neutral, about 6 cSt at 100 C, 713.8 kg/t; linked to lube-base-oils-1"}
+    - {chemical: lubricant-base-oil, role: feedstock, inventory_key: "feed:BO500", note: "heavy neutral, about 10 cSt at 100 C, 277.6 kg/t; linked to lube-base-oils-1"}
+    - {chemical: zinc-dialkyldithiophosphate, role: feedstock, inventory_key: "feed:ZDDP", note: "anti-wear additive, 4.5 kg/t; a gap in the LCI"}
+    - {chemical: lubricant-additives, role: feedstock, inventory_key: "feed:AOX", note: "aminic and phenolic antioxidants, 4.0 kg/t"}
+    - {chemical: lubricant-additives, role: feedstock, inventory_key: "feed:MINOR", note: "rust inhibitor, metal deactivator, demulsifier and pour point depressant, 2.1 kg/t"}
+    - {chemical: lubricant-additives, role: feedstock, inventory_key: "feed:DEFOAM", note: "siloxane defoamer in carrier, 0.05 kg/t; a gap in the LCI"}
+  outputs:
+    - {chemical: hydraulic-oil, role: main-product, inventory_key: "product:HYD46", note: "finished ISO VG 46 anti-wear hydraulic oil in bulk"}
+    - {chemical: waste-oil, role: waste, inventory_key: "product:WASTE", note: "oil lost with filter elements, samples and drains, 2.0 kg/t (ASSUMED), to re-refining"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam as heat, 21.8 kWh/t"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "pumps and agitator, 2.3 kWh/t"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "product cooler, 11.1 kWh/t of heat"}
+basis:
+  capacity: "25 kt/a of finished oil, 1250 batches of 20 t (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic European site, not chosen
+references:
+  - {title: "Gund, V. (2026) Performance evaluation and development of hydraulic oil formulated with re-refined base oil for industrial applications. IJERT 15(10), CC BY 4.0", doi: 10.5281/zenodo.23877973}
+  - {title: "Cragoe, C.S. (1929) Thermal properties of petroleum products. NBS Miscellaneous Publication 97, section VII", doi: 10.6028/NBS.MP.97}
+  - {title: "ExxonMobil Research and Engineering, US 9,771,540 B2, Hydraulic oil compositions with improved hydraulic motor efficiency", url: "https://patents.google.com/patent/US9771540B2/en"}
+  - {title: "Chodyniecki, A. (2024) Cold Blending Is a Step Toward Sustainability. Lubes'n'Greases, 1 July 2024 (vendor-contributed article)", url: "https://www.lubesngreases.com/?p=209406"}
+  - {title: "North Atlantic, Lubricants North Atlantic (Gravenchon blending plant)", url: "https://northatlantic.fr/notre-groupe/produits/lubricants-north-atlantic/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/lubricants-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

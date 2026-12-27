@@ -267,8 +267,13 @@ steam.
 Decided: a preliminary gate-to-gate inventory from the flowsheet (`cheme assess lca --write`), per
 kg of dried glycine.
 - Links (lca/mappings.yaml): ammonia to ammonia-1, methanol to methanol-1, LP steam as heat;
-  shared entries for electricity, cooling water and wastewater. Gaps: the MCA solution (no
-  producer, #911) and HMT (no producer). A correct gap is kept rather than a doubtful proxy.
+  shared entries for electricity, cooling water and wastewater. HMT has no
+  library producer: the shared mappings' background entry stands for it.
+  The MCA solution had none either until 2026-12-23 (#911). The shared entry, which counts 100 %
+  acid, stood for it kg for kg and so overstated the 75 wt% solution. It now
+  links chloroacetic-acid-1, whose product is the same 75 wt% solution, kg for kg. That solution
+  holds 0.12 wt% dichloroacetic and 0.04 wt% acetic acid, which this flowsheet does not model
+  (L-3); the flowsheet's numbers did not change.
   The chilled water (7 degC) was a gap too until the library added the shared treatment entry
   `chilled-water` (2026-12-12, library ADR 0048): it now links the Atlas utility-chiller (6 degC
   supply, inside its range).
@@ -334,5 +339,5 @@ kg of dried glycine.
 - Salt grade (washing or recrystallising) against a buyer's specification (D-007).
 - Food or pharmacopoeia grade: recrystallisation from water with activated carbon (D-005).
 - Open prices of glycine and ammonium chloride for the WBCSD allocation test (D-011).
-- A library producer of MCA (#911) and of HMT for the LCI links.
+- A library producer of HMT for the LCI link (MCA: chloroacetic-acid-1 since 2026-12-23).
 - Strecker / hydantoin route entries as separate processes (D-001).

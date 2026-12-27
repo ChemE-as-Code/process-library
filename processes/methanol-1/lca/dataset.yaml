@@ -49,7 +49,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 871365600.0
+  amount: 875901600.0
   unit: kg/a
   source: product:MEOH per hour x operation.hours_per_year (8400 h/a)
 classification:
@@ -59,10 +59,10 @@ modelling:
   multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-015: the MP steam
     raised in the converter and the fuel gas are exported steam and fuel, so co-products of the methanol,
     never credited in the cut-off build (docs/system-model.md section 2). The burdens are shared by exergy:
-    methanol 94.9 %, MP steam 3.7 %, fuel gas 1.3 %. The purge is not a co-product: it returns to the
+    methanol 94.2 %, MP steam 3.8 %, fuel gas 2.0 %. The purge is not a co-product: it returns to the
     plant''s own reformer fuel and leaves for no third party (owner''s decision, I-09). Alternatives:
     unallocated (none, computed in the comparison) and exergy with the purge as a co-product (methanol
-    81.5 %, purge 14.2 %, MP steam 3.2 %, fuel gas 1.1 %; printed by scripts/allocation_exergy.py, because
+    81.9 %, purge 13.1 %, MP steam 3.3 %, fuel gas 1.7 %; printed by scripts/allocation_exergy.py, because
     core''s comparison can only compute the listed co-products).'
 review:
 - type: none
@@ -110,7 +110,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 18946.85
+  amount: 18701.44
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -133,7 +133,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 101158.8
+  amount: 100706.6
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -161,7 +161,7 @@ exchanges:
 - key: product:MEOH
   title: Methanol Grade AA to storage
   type: product
-  amount: 103734.0
+  amount: 104274.0
   unit: kg
   provenance: calculated
   origin: simulated
@@ -181,10 +181,10 @@ exchanges:
     fractions:
       H2: 0.0
       CO: 0.0
-      CO2: 1.7e-06
-      CH4: 0.0
+      CO2: 1.704e-06
+      CH4: 6.0e-09
       N2: 0.0
-      CH3OH: 0.999498302
+      CH3OH: 0.999498292
       H2O: 0.000499999
     formulas:
       H2: H2
@@ -198,7 +198,7 @@ exchanges:
 - key: product:PURGE
   title: Loop purge to reformer fuel
   type: output
-  amount: 10366.1
+  amount: 10147.9
   unit: kg
   provenance: calculated
   origin: simulated
@@ -214,13 +214,13 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2: 0.127828094
-      CO: 0.076203373
-      CO2: 0.200356654
-      CH4: 0.422250179
-      N2: 0.150124296
-      CH3OH: 0.022532692
-      H2O: 0.000704712
+      H2: 0.120809305
+      CO: 0.079697306
+      CO2: 0.226124718
+      CH4: 0.396453802
+      N2: 0.152882866
+      CH3OH: 0.023238334
+      H2O: 0.000793669
     formulas:
       H2: H2
       CO: CO
@@ -233,7 +233,7 @@ exchanges:
 - key: product:FUELGAS
   title: LP flash gas and topping-column off-gas to fuel gas
   type: product
-  amount: 3586.96
+  amount: 3024.64
   unit: kg
   provenance: calculated
   origin: simulated
@@ -246,13 +246,13 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2: 0.007524746
-      CO: 0.00625942
-      CO2: 0.729221488
-      CH4: 0.087605117
-      N2: 0.023124867
-      CH3OH: 0.14443255
-      H2O: 0.001831813
+      H2: 0.014368414
+      CO: 0.008247414
+      CO2: 0.592480913
+      CH4: 0.221895715
+      N2: 0.029590289
+      CH3OH: 0.130652639
+      H2O: 0.002764616
     formulas:
       H2: H2
       CO: CO
@@ -265,7 +265,7 @@ exchanges:
 - key: product:WW
   title: Refining column bottoms water
   type: output
-  amount: 13831.8
+  amount: 14078.0
   unit: kg
   link:
     source: 'Refining column bottoms water (S19, 100 ppm(wt) methanol, ASSUMED, D-008): connect to treatment
@@ -293,7 +293,7 @@ exchanges:
 - key: product:MPS
   title: MP steam raised in the converter (2800 kPa(a))
   type: product
-  amount: 65355.5
+  amount: 66746.6
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -317,7 +317,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 169441.7
+  amount: 167602.7
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -365,7 +365,7 @@ allocation:
         heat at the saturation temperature) that the generated dataset records on the product:MPS exchange:
         this one counts the feed water heating in the duty'
     FUELGAS:
-      exergy: 9067.7
+      exergy: 16490.5
       source: 'scripts/allocation_exergy.py: S14 and S16 by flow, as ideal-gas mixtures at 600 and 150
         kPa(a): chemical exergy (Szargut et al. 1988, model II, core''s table), mixing term and pressure
         exergy'
@@ -373,10 +373,10 @@ allocation:
   - none
   source: 'D-015: the MP steam raised in the converter and the fuel gas are exported steam and fuel, so
     co-products of the methanol, never credited in the cut-off build (docs/system-model.md section 2).
-    The burdens are shared by exergy: methanol 94.9 %, MP steam 3.7 %, fuel gas 1.3 %. The purge is not
+    The burdens are shared by exergy: methanol 94.2 %, MP steam 3.8 %, fuel gas 2.0 %. The purge is not
     a co-product: it returns to the plant''s own reformer fuel and leaves for no third party (owner''s
     decision, I-09). Alternatives: unallocated (none, computed in the comparison) and exergy with the
-    purge as a co-product (methanol 81.5 %, purge 14.2 %, MP steam 3.2 %, fuel gas 1.1 %; printed by scripts/allocation_exergy.py,
+    purge as a co-product (methanol 81.9 %, purge 13.1 %, MP steam 3.3 %, fuel gas 1.7 %; printed by scripts/allocation_exergy.py,
     because core''s comparison can only compute the listed co-products).'
   deviation: 'Neither curated physical rule fits: the products do not come from one separation, and LHV
     cannot apply because the steam has no heating value. The WBCSD price ratio does not apply either:
@@ -388,9 +388,9 @@ provenance:
   plant: Methanol synthesis loop and purification (2500 t/d Grade AA)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:35eaea03f1f416a1e77762c2c5b2b8696789c9d9832edf6d90071335b2aa8fc9
-    lca/lca.yaml: sha256:7077230a164d6a430553a93853b5447811e95687a1bd33009e9d3e0afb9d9ca6
+    equipment/equipment-list.yaml: sha256:6604d134517d0214478363535f5440aa2f6efd6285a383c6c00ea1e4b89166f7
+    lca/lca.yaml: sha256:cae4bb63f6e964a763591d66057752137c4648eebbbc312be7fad3f4bc7afee6
     process.yaml: sha256:374bdbdffed10f34293b9ee58a9bbcd934c75e7142f9160b6f04b5fd4b4847db
-    process/flowsheet.yaml: sha256:33dffce85c1387788c3dcfcda35f7667212d651fd2e7a4c539f223de01a42f12
+    process/flowsheet.yaml: sha256:30aceb125df0ca3cb835e4cadb6637ebbe225356afe929632c9d4434b8213f4d
     process/materials.yaml: sha256:4ffa73372b3e1f2ffd8417285e785a80a582d4c2df3a5ec6e796b6904e0c3f24
-    process/simulation.yaml: sha256:8d3b6292dc505bf76fcd6fd50ca6a5949d9e83fc4aadd5645a2c22f6990670f7
+    process/simulation.yaml: sha256:109a2ed99dc9a7b1b8b91e2b765b7d95d2f3b2a74d0f5de96a56c18a509b5f78

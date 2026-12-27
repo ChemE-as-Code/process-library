@@ -1,0 +1,152 @@
+# Components and templates. Schema cheme/process/v1 (`cheme schema process-materials`); molar_mass in
+# kg/kmol, normal_boiling_point in K. Single values of the `chemicals` package (library ADR 0037), as
+# acetic-anhydride-1 takes them for the shared components. IPH and DHA are lumps (DESIGN.md D-006,
+# D-008): isophorone for the acetone condensation products, dehydroacetic acid for the ketene
+# oligomers. TEP and NH3 are carried unchanged to the wastewater, H2SO4 to the residue (D-004, D-006).
+# IPAC and IPH have no ideal-gas entry: the package has no entropy or heat-capacity fit for them;
+# scripts/balance.py states the values it uses.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: ACOH
+    name: "Acetic acid"
+    formula: C2H4O2
+    cas: 64-19-7
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    critical: {Tc: 590.7, Pc: 5780, omega: 0.4218, provenance: "given", source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [0.902392, 0.0239812, -1.77221e-06, -1.21707e-08, 5.80576e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)"}
+  - id: KET
+    name: "Ketene"
+    formula: C2H2O
+    cas: 463-51-4
+    molar_mass: 42.037
+    normal_boiling_point: 223.45
+    critical: {Tc: 370, Pc: 5810, omega: 0.126, provenance: "given", source: "chemicals: Tc PINAMARTINES, Pc PINAMARTINES, omega YAWS"}
+    ideal_gas: {dHf_298: -48570.0, S_298: 247.6, cp_R: [1.91469, 0.0198372, -2.20078e-05, 1.45009e-08, -4.06274e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.02%)"}
+  - id: H2O
+    name: "Water"
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.15003, -0.00172022, 5.79411e-06, -4.78197e-09, 1.52313e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)"}
+  - id: CH4
+    name: "Methane"
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [3.87724, -0.00434078, 2.5411e-05, -2.33069e-08, 7.11402e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%)"}
+  - id: CO2
+    name: "Carbon dioxide"
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.13892, 0.0106487, -1.14951e-05, 7.22349e-09, -1.98484e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)"}
+  - id: CO
+    name: "Carbon monoxide"
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.010
+    normal_boiling_point: 81.64
+    critical: {Tc: 132.86, Pc: 3494, omega: 0.0497, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.84311, -0.00252932, 5.88227e-06, -4.23869e-09, 1.03122e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.09%)"}
+  - id: C2H4
+    name: "Ethylene"
+    formula: C2H4
+    cas: 74-85-1
+    molar_mass: 28.054
+    normal_boiling_point: 169.38
+    critical: {Tc: 282.35, Pc: 5041.8, omega: 0.0866, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 52560.0, S_298: 219.3, cp_R: [1.05836, 0.0132234, 5.07662e-06, -1.47783e-08, 6.72658e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.85%)"}
+  - id: ACE
+    name: "Acetone"
+    formula: C3H6O
+    cas: 67-64-1
+    molar_mass: 58.080
+    normal_boiling_point: 329.22
+    critical: {Tc: 508.1, Pc: 4692.4, omega: 0.3071, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -216070.0, S_298: 295.3, cp_R: [2.76199, 0.0181828, 1.62368e-05, -2.95148e-08, 1.18352e-11], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.28%)"}
+  - id: IPAC
+    name: "Isopropenyl acetate"
+    formula: C5H8O2
+    cas: 108-22-5
+    molar_mass: 100.117
+    normal_boiling_point: 370.55
+  - id: ACAC
+    name: "Acetylacetone (2,4-pentanedione)"
+    formula: C5H8O2
+    cas: 123-54-6
+    molar_mass: 100.117
+    normal_boiling_point: 413.85
+    critical: {Tc: 646.65, Pc: 3960, omega: 0.211, provenance: "given", source: "chemicals: Tc YAWS, Pc YAWS, omega YAWS"}
+    ideal_gas: {dHf_298: -382000.0, S_298: 404.4, cp_R: [1.57088, 0.050856, -2.53534e-05, 3.63463e-09], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-1000 K (max deviation 0.00%)"}
+  - id: AC2O
+    name: "Acetic anhydride"
+    formula: C4H6O3
+    cas: 108-24-7
+    molar_mass: 102.089
+    normal_boiling_point: 412.65
+    critical: {Tc: 606, Pc: 4000, omega: 0.4419, provenance: "given", source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -572500.0, S_298: 389.95, cp_R: [-1.37051, 0.0511663, -1.77002e-05, -1.57359e-08, 1.08695e-11], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.11%)"}
+  - id: IPH
+    name: "Isophorone (lump of the acetone condensation products)"
+    formula: C9H14O
+    cas: 78-59-1
+    molar_mass: 138.210
+    normal_boiling_point: 487.95
+  - id: DHA
+    name: "Dehydroacetic acid (lump of the ketene oligomers)"
+    formula: C8H8O4
+    cas: 520-45-6
+    molar_mass: 168.148
+  - id: TEP
+    name: "Triethyl phosphate"
+    formula: C6H15O4P
+    cas: 78-40-0
+    molar_mass: 182.156
+  - id: NH3
+    name: "Ammonia"
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.6904, -0.000341543, 1.07847e-05, -1.12444e-08, 3.90876e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.17%)"}
+  - id: H2SO4
+    name: "Sulfuric acid"
+    formula: H2SO4
+    cas: 7664-93-9
+    molar_mass: 98.072
+  - id: N2
+    name: "Nitrogen"
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.73705, -0.00162221, 3.30033e-06, -1.59601e-09, 1.12428e-13], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.07%)"}
+  - id: O2
+    name: "Oxygen"
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: "given", source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.77947, -0.00302881, 1.00439e-05, -9.9971e-09, 3.39951e-12], temperature_range: [298.15, 1000], provenance: "given", source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.06%)"}
+templates:
+  - {id: crack, title: "Acid cracking and dilute acid", components: [ACOH, KET, H2O, CH4, CO2, CO, C2H4, TEP, NH3]}
+  - {id: process, title: "Ketene gas, enolisation, purification and vent streams (zeros where absent)", components: [KET, CH4, CO2, CO, C2H4, ACE, IPAC, AC2O, IPH, DHA, H2SO4, ACOH, ACAC, H2O, TEP, NH3]}
+  - {id: fuel, title: "Natural gas (as methane)", components: [CH4]}
+  - {id: air, title: "Dry combustion air", components: [N2, O2]}
+  - {id: burner, title: "Burner fuel and air", components: [CH4, CO, C2H4, KET, ACE, IPAC, CO2, N2, O2]}
+  - {id: flue, title: "Flue gas (complete combustion)", components: [CO2, H2O, N2, O2]}
+# No packaged property method covers ketene, isopropenyl acetate and acetylacetone together (D-011).
+property_method:
+  adapter: thermo
+  status: placeholder

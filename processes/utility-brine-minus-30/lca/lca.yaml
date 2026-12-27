@@ -25,19 +25,19 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Water-cooled two-stage ammonia (R-717) refrigeration plant with oil-injected open-drive screw compressors, an open flash intercooler, a flooded shell-and-tube evaporator and a shell-and-tube condenser; 1000 kW of cold, 55 wt% ethylene glycol brine -25 to -30 degC, cooling water 25 to 35 degC; evaporating -35 degC, intermediate -4.3 degC, condensing 37 degC; each stage at the overall efficiency ASHRAE 90.1 Path A's full-load minimum (0.628 kW/ton at AHRI 550/590 conditions) gives on the ammonia cycle, COP 2.04; brine pump inside the boundary; 200 kg charge, 7 %/a leakage, 1 % lost at installation and 15 % at end of life over 20 a"
+technology: "Water-cooled two-stage ammonia (R-717) refrigeration plant with oil-injected open-drive screw compressors, an open flash intercooler, a flooded shell-and-tube evaporator and a shell-and-tube condenser; 1000 kW of cold, 55 wt% ethylene glycol brine -25 to -30 degC, cooling water 25 to 35 degC; evaporating -35 degC, intermediate -4.3 degC, condensing 37 degC; overall efficiency 0.7169 per stage after correcting the ASHRAE 90.1 Path A rating for undercompression (ASSUMED, D-003), COP 1.95; brine pump inside the boundary; 200 kg charge, 7 %/a leakage, 1 % lost at installation and 15 % at end of life over 20 a"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
   - key: feed:electricity
     missing: "linked to the shared grid entry `electricity` in the Atlas build (process.yaml inventory_key): electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams E1 (low-stage compressor, 203.6 kW), E5 (high-stage compressor, 300.6 kW) and E2 (brine pump, 27.7 kW), D-003, D-004"
+    source: "flowsheet energy streams E1 (low-stage compressor, 211.6 kW), E5 (high-stage compressor, 314.4 kW) and E2 (brine pump, 27.7 kW), D-003, D-004"
   - key: feed:NH3
     missing: "linked to the library's ammonia (ammonia-1, or the shared technosphere entry `ammonia`) in the Atlas build (process.yaml inventory_key): anhydrous liquid ammonia, per kg"
     source: "flowsheet stream S7: 1.95 g/h, the annualised losses replaced (D-005)"
   - key: product:heat-rejected
     missing: "linked to processes/utility-cooling-tower in the Atlas build (process.yaml inventory_key, registry slug cooling-water): heat rejected to cooling water at 25/35 degC, per kWh"
-    source: "flowsheet energy stream E4: 1532.0 kW, the evaporator duty plus both compressors' electric input (D-003)"
+    source: "flowsheet energy stream E4: 1553.7 kW, the evaporator duty plus both compressors' electric input (D-003)"
   - {key: product:LEAK, emission: true, source: "flowsheet stream S8: the ammonia lost to the atmosphere, 1.95 g per 1000 kWh of cold (D-005)"}
   - key: emission:NH3
     elementary: {compartment: air, subcompartment: unspecified}

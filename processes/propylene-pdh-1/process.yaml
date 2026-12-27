@@ -32,9 +32,10 @@ description: |
   specifications (480 kt/a, the hydrogen ratio, the combustion and regeneration air) with two
   tears. Core writes the heaters' convection-section steam and the regenerator's duty; a balance
   script gives the dehydrogenation heat (core writes none for an equilibrium step), the
-  exchangers, compressors, refrigeration and heat pump on ideal-gas enthalpies and Raoult's law.
-  Per kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.809 kWh electricity, 0.30
-  kWh of HP steam exported, 0.419 kg of fossil CO2 from the heaters and the regenerator (before
+  exchangers, compressors, refrigeration and heat pump on ideal-gas enthalpies and Raoult's law;
+  the deethaniser's duties and both columns' refluxes come from stage-by-stage Peng-Robinson
+  scripts. Per kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.862 kWh
+  electricity, 0.21 kWh of HP steam exported, 0.419 kg of fossil CO2 from the heaters and the regenerator (before
   allocation). Propylene, hydrogen and steam are allocated by energy content. See DESIGN.md for
   every assumption.
 families: [olefins]
@@ -62,7 +63,10 @@ validation:
     contract) gives the dehydrogenation heat (core#403), the exchangers, the compressors, the
     refrigeration and the heat pump on the ideal-gas data of process/materials.yaml, thermo 0.6.1's
     heats of vaporization and Raoult's law (no property package of core covers these hydrocarbons
-    with hydrogen, L-2). Preliminary gate-to-gate LCI, allocated by energy between propylene,
+    with hydrogen, L-2). The deethaniser and the C3 splitter are checked stage by stage with
+    Peng-Robinson in our own scripts (scripts/c401_column.py, scripts/c402_column.py; D-014,
+    D-015): their refluxes, and the deethaniser's reboiler and condenser, come from there.
+    Preliminary gate-to-gate LCI, allocated by energy between propylene,
     hydrogen and the exported steam: caustic soda and chlorine linked to chlor-alkali-1,
     electricity and cooling water through the shared entries; propane, the catalyst, alumina,
     DMDS and phosphate are gaps. cheme maturity reaches no level (assumed splits); the claim
@@ -77,12 +81,12 @@ chemistry:
   outputs:
     - {chemical: propylene, role: main-product, inventory_key: "product:propylene", note: "Polymer-grade propylene, 99.6 mol% (0.39 mol% propane), 60 t/h; allocated about 89 % of the burdens by energy content (D-011)"}
     - {chemical: hydrogen, role: co-product, inventory_key: "product:H2", note: "PSA hydrogen at 1150 kPa(a), counted as pure, 0.040 kg/kg; allocated about 9 % by energy content (D-011)"}
-    - {chemical: steam, role: co-product, note: "HP steam raised in the heaters' convection sections and exported (product:HPS), 0.30 kWh/kg; allocated about 2 % by energy (D-011)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "from the fired heaters (0.413 kg/kg) and the coke burn (0.006 kg/kg), before allocation"}
+    - {chemical: steam, role: co-product, note: "HP steam raised in the heaters' convection sections and exported (product:HPS), 0.21 kWh/kg; allocated 1.5 % by energy (D-011, D-015)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "from the fired heaters (0.414 kg/kg) and the coke burn (0.006 kg/kg), before allocation"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.809 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.209 (reflux 20.5, D-014), pumps, fans, blower and the deethaniser's condenser 0.015"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.54 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.862 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.209 (reflux 20.5, D-014), the deethaniser condenser's refrigeration 0.055 (reflux 19, D-015), pumps, fans and blower 0.013"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.73 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
 basis:
   capacity: "480 kt/a of polymer-grade propylene (60 t/h in 8000 h), ASSUMED (DESIGN.md D-002), the scale of the one open design read"
   operating_hours_per_year: 8000

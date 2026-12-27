@@ -45,11 +45,11 @@ allocation:
     The library's hierarchy (docs/system-model.md section 2) names energy content for co-produced
     hydrogen and allocates exported steam by energy or exergy, never by credit; lci/mappings.yaml
     holds the curated rule (physical-energy) for the Atlas build. Propylene carries about 89 %
-    of the burdens, hydrogen about 9 % and the steam about 2 %. Mass allocation between propylene
+    of the burdens, hydrogen about 9 % and the steam 1.5 % (2.1 % before D-015). Mass allocation between propylene
     and hydrogen alone would give the hydrogen about 4 %. The unallocated result is kept in the
-    comparison. The hydrogen (stream S19, PSA product at 1150 kPa(a), 0.0397 kg/kg, D-008) goes
+    comparison. The hydrogen (stream S19, PSA product at 1150 kPa(a), 0.0398 kg/kg, D-008) goes
     to a hydrogen user outside the boundary; the HP steam (energy stream Q6, core's firebox duty,
-    0.300 kWh/kg, D-007) would, under substitution, avoid steam from a natural-gas boiler.
+    0.209 kWh/kg, D-007, D-015) would, under substitution, avoid steam from a natural-gas boiler.
 flows:
   # --- raw materials
   - key: feed:propane
@@ -64,10 +64,10 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 (K-201, 0.357 kWh/kg), P2 (cold box refrigeration, 0.228 kWh/kg), P3 (pumps, fans, blower, deethaniser condenser) and P4 (splitter heat pump, 0.209 kWh/kg, D-014), 0.809 kWh/kg in all (D-010)"
+    source: "flowsheet energy streams P1 (K-201, 0.357 kWh/kg), P2 (cold box refrigeration, 0.228 kWh/kg), P3 (the deethaniser condenser's refrigeration, 0.055 kWh/kg, D-015; pumps, fans, blower) and P4 (splitter heat pump, 0.209 kWh/kg, D-014), 0.862 kWh/kg in all (D-010)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q7, Q8, Q9, Q10, Q11 and Q12, 1.54 kWh/kg (D-010)"
+    source: "flowsheet energy streams Q7, Q8, Q9, Q10, Q11 and Q12, 1.73 kWh/kg (D-010)"
   - key: product:AMBIENT
     free: true
     source: "the heaters' casing loss Q5, 1.5 % of the fired heat (D-007): warm air leaves without a burden and is no emission of any category used here"

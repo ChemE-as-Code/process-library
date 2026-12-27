@@ -8,6 +8,9 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+import yaml
+
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "scripts"))
 
@@ -217,6 +220,15 @@ def test_slow_plants_first_and_in_parts(tmp_path, monkeypatch):
     ]
 
 
+def test_matrix_reserves_space_for_every_plant(monkeypatch):
+    monkeypatch.setattr(ci_scope, "SLOW", {"slow": 20, "next": 6})
+    plants = ["slow", "next", *(str(i) for i in range(252))]
+    jobs = ci_scope.validate_matrix(plants)
+    assert len(jobs) == 256
+    assert [job["part"] for job in jobs[:3]] == list(ci_scope.PARTS)
+    assert jobs[3:] == [{"plant": plant, "part": "all"} for plant in plants[1:]]
+
+
 def test_marker_inside_a_string_does_not_count(tmp_path):
     lib = _library(tmp_path)
     (lib / "tests" / "test_scope.py").write_text("FIXTURE = 'x = pytest.mark.engineering'\n")
@@ -227,10 +239,31 @@ def test_marker_inside_a_string_does_not_count(tmp_path):
     assert ci_scope.scope(lib, ["tests/test_mod.py"])["engineering"] is True
 
 
-def test_library_matrix_fits_one_github_matrix():
-    """GitHub expands at most 256 jobs from one matrix; a full run must stay below it."""
-    every = ci_scope.scope(KIT, None)["plants"]
-    assert len(ci_scope.validate_matrix(every)) <= 256, "split the validate matrix (two jobs)"
+def test_library_matrix_fits_the_matrix_jobs():
+    """GitHub expands at most 256 jobs from one matrix; a full run is split over validate and
+    validate-2 (ADR 0072), each within the limit, together all the jobs in order."""
+    jobs = ci_scope.validate_matrix(ci_scope.scope(KIT, None)["plants"])
+    first, rest = ci_scope.matrix_halves(jobs)
+    assert len(first) <= 256 and len(rest) <= 256, "add a matrix job to validate.yml (ADR 0072)"
+    assert first + rest == jobs
+
+
+def test_matrix_halves_split_after_the_limit():
+    jobs = [{"plant": f"processes/p-{i}", "part": "all"} for i in range(300)]
+    first, rest = ci_scope.matrix_halves(jobs)
+    assert (len(first), len(rest)) == (256, 44) and first[0]["plant"] == "processes/p-0"
+    assert ci_scope.matrix_halves(jobs[:10]) == (jobs[:10], [])
+    with pytest.raises(SystemExit):
+        ci_scope.matrix_halves(jobs * 2)
+
+
+def test_workflow_second_matrix_job_runs_the_same_steps():
+    """validate-2 runs validate's steps on matrix2 (one YAML anchor), and only when it has jobs."""
+    jobs = yaml.safe_load((KIT / ".github" / "workflows" / "validate.yml").read_text())["jobs"]
+    assert jobs["validate-2"]["steps"] == jobs["validate"]["steps"]
+    assert "matrix2" in jobs["validate-2"]["strategy"]["matrix"]["include"]
+    assert "matrix2" in jobs["validate-2"]["if"]
+    assert jobs["discover"]["outputs"]["matrix2"]
 
 
 def test_this_repository_engineering_trigger():

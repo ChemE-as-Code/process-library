@@ -30,20 +30,17 @@ Headline numbers and their caveats:
 - Per kg of 2-ethylhexanol: 0.713 kg propylene, 0.530 kg synthesis gas (H2/CO about 1:1),
   0.034 kg hydrogen, 3.9 g caustic soda 50 wt%; 0.059 kg isobutanal co-produced, 0.023 kg light
   ends and 0.018 kg heavies to fuel, 0.039 kg off-gas to the fuel gas, 0.154 kg aqueous
-  effluent; 0.479 kWh MP steam imported, 0.249 kWh LP steam exported, 1.39 kWh to cooling water,
+  effluent; 0.583 kWh MP steam imported, 0.249 kWh LP steam exported, 1.49 kWh to cooling water,
   0.031 kWh of electricity (with the vacuum pumps of C-401 to C-403; the n/iso column runs at
   100-170 kPa(a), its pressure set by its temperatures, D-004).
 - The per-pass propylene conversion (90 %), the gas composition and the purges are ASSUMED: no
   open source read gives them (D-004). The crude's n/iso/heavies split, the column's purities,
   the aldol's caustic strength and the overall yield are the patent's.
-- The n/iso column runs at a reflux of 50 (1.1 x Underwood's minimum at the head's relative
-  volatility of 1.43), only its organic overhead refluxed; R-101's heat covers its 5.2 MW reboiler, as
-  US 4 523 036 A does, and the rest of R-101's 8.7 MW goes to cooling water (D-009).
-  **QUESTIONED, not a feasible point (D-013):** the volatility falls to 1.376 at the column's
-  bottom, where Underwood's minimum, 52.0, exceeds 50 (1.03 x the minimum at the mean volatility, not 1.1),
-  and a DWSIM cross-check (n-butyraldehyde-1's run, a dried degassed feed) gives a minimum reflux of
-  63.6. The 5.2 MW reboiler, the 5.3 MW condenser and the R-101 heat split here are unachievable at 50;
-  the column is to be sized for a reflux of 70 (about 7.3 MW), and the plant is not final.
+- The n/iso column runs at a reflux of 100 on a rigorous Aspen Plus RADFRAC design (D-015: 94 stages,
+  feed stage 78, both keys met on two property bases; the earlier reflux of 50 was 1.1 x Underwood's
+  minimum at the head's relative volatility of 1.43 and had no margin, D-013), only its organic
+  overhead refluxed. Its reboiler is 10.3 MW: all of R-101's heat (8.7 MW, as US 4 523 036 A does)
+  and 1.6 MW on MP steam (Q19); the condenser is 10.4 MW; R-101's trim cooler has no duty.
   The same cross-check settles E-401 at 1.24 MW and E-302 at 4.52 MW (above the balance's 1.18 and
   4.45 MW) and leaves C-401 to C-403's duties open (D-012).
 - No property package of core covers these liquids: every duty comes from `scripts/balance.py`

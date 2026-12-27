@@ -422,3 +422,5 @@ Not counted still: fugitives, the flare's NOx, CO and soot.
 - The flash and condenser splits from an equation of state (L-2); a heavies column.
 - The purge's destination (flare, fuel gas or cracker) and the flare's emissions.
 - A library producer of 1-butene; a treatment entry for plastic waste.
+
+2026-12-25 — For #879 the Atlas link for feed:C4E now takes 1-butene-1 S7 kg for kg, treating its 21.5 ppm(wt) ethylene as comonomer. This supersedes the D-010 gap in the linked inventory only. Trace purity and delivery pumping remain outside that link.

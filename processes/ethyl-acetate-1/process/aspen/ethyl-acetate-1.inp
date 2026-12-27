@@ -15,7 +15,8 @@ COMPONENTS
     EAC C4H8O2-3 /
     H2O H2O
 PROPERTIES NRTL
-; NRTL binary parameters as retrieved from APV140 VLE-IG (PROPERTY-REP PARAMS); written out because a COM run does not retrieve them
+; NRTL binary parameters as retrieved from APV140 VLE-IG (ETOH/EAC, ETOH/H2O) and APV140 LLE-ASPEN (EAC/H2O, valid 273.15 to 343.55 K), PROPERTY-REP PARAMS; the acid pairs stay ideal
+; (neither databank holds them). DESIGN.md D-014: VLE-IG has no ester/water pair, which left that liquid ideal in the first cross-check; written out because a COM run does not retrieve parameters (ADR 0120)
 PROP-DATA NRTL-1
     IN-UNITS SI
     PROP-LIST NRTL
@@ -23,6 +24,8 @@ PROP-DATA NRTL-1
     BPVAL EAC ETOH -0.2431 282.956 0.3 0. 0. 0. 313.15 351.6
     BPVAL ETOH H2O -0.8009 246.18 0.3 0. 0. 0. 298.14 373.15
     BPVAL H2O ETOH 3.4578 -586.081 0.3 0. 0. 0. 298.14 373.15
+    BPVAL EAC H2O -3.7198 1286.14 0.2 0. 0. 0. 273.15 343.55
+    BPVAL H2O EAC 9.4632 -1705.68 0.2 0. 0. 0. 273.15 343.55
 FLOWSHEET
     BLOCK P101 IN=S3 OUT=S4
     BLOCK E101 IN=S4 OUT=S5
@@ -60,7 +63,7 @@ BLOCK E103 HEATER
 BLOCK P103 PUMP
     PARAM PRES=140000. EFF=0.65
 BLOCK C103 RADFRAC
-    PARAM NSTAGE=10
+    PARAM NSTAGE=10 ALGORITHM=NEWTON MAXOL=100
     COL-CONFIG CONDENSER=TOTAL
     FEEDS S9 4 ON-STAGE
     PRODUCTS S13 1 L / S14 10 L

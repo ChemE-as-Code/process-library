@@ -237,3 +237,13 @@ With the mark, those consumers keep linking to the ammonia markets (which stand 
 plant gate to consumer) and the ammonia market does not list the terminal as a supplier, so the
 ammonia is not counted twice. A user who wants the terminal's ammonia (a ship-loaded supply
 chain) pins it with `link.dataset`. The dataset, its flows and its gaps are unchanged.
+
+## D-015 The aqueous ammonia leaves at the cut-off (2026-12-24)
+Decision: `product:AQ` (25 wt% aqueous ammonia, 6.2 g per kg loaded) goes to the cut-off exclusion
+`material-recovery`: no burden leaves with it and no credit is given.
+Reason: the first route the study states is sale or use as aqueous ammonia, and ADR 0054 and ADR
+0056 send a by-product by its first route. An output may not link to the ammonium hydroxide
+supply (ADR 0042). All burdens stay with the loaded ammonia, as in D-013.
+Rejected: wastewater treatment. The shared entry models a dilute sewage influent and would not
+represent a 25 wt% ammonia solution.
+Assumes that a user is found; none is named. Without one, its treatment has to be counted.

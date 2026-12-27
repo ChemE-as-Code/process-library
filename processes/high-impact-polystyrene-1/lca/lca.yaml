@@ -1,0 +1,101 @@
+# Goal and scope of the high-impact-polystyrene-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json,
+# results); never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011) per kg of pellets, from the
+# balanced flowsheet, plus the nitrogen as a consumable. The backgrounds are left unmapped here
+# (`missing:`); the library's LCI build links what lca/mappings.yaml and the shared
+# lci/mappings.yaml name. A gap is never zero, and no values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of high-impact polystyrene pellets made by
+  continuous bulk polymerisation of styrene with dissolved polybutadiene (rubber grinding and
+  dissolving, stirred prepolymeriser, plug-flow towers, two-stage vacuum devolatilisation with
+  monomer recycle, underwater pelletising) at the concept stage: which raw materials, utilities
+  and wastes the plant exchanges per kg of pellets (D-011).
+functional_unit: {product: PELLETS, amount: 1, unit: kg, source: "1 kg of high-impact polystyrene pellets (7 wt% polybutadiene, 2 wt% mineral oil, 0.3 wt% antioxidant, about 570 ppm residual styrene and ethylbenzene) at the plant gate to the silos, stream S18 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as polystyrene-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER   # EU technology of the POL BREF; generic site, country not chosen
+technology: "Continuous bulk (mass) polymerisation of styrene initiated by heat with 7 wt% (of the product) polybutadiene rubber ground and dissolved in the feed: a stirred prepolymeriser at 400 K (34 % conversion), three plug-flow towers to 433 K (76 % overall), 7 wt% ethylbenzene in the feed, the solution heated to 503 K on hot oil and devolatilised at 4 and 1 kPa(a), the vapours condensed and recycled with a 1.25 % purge, the melt pelletised under water; 60 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+# system_model unset (cut-off, the Atlas default). One product: no allocation.
+flows:
+  # raw materials
+  - key: feed:SM
+    missing: "linked to processes/styrene-1 (lca/mappings.yaml): styrene monomer, per kg (D-003)"
+    source: "flowsheet stream S1, 0.915 kg per kg (D-003, D-012)"
+  - key: feed:RUB
+    missing: "linked to processes/polybutadiene-1 (lca/mappings.yaml): polybutadiene rubber, per kg of polybutadiene in the bale (D-003)"
+    source: "flowsheet stream S3, 0.0702 kg per kg (D-002)"
+  - key: feed:OIL
+    missing: "background: white mineral oil, per kg; the shared entry `white-mineral-oil` links it, a proxy by a Group II base oil (D-011)"
+    source: "flowsheet stream S5, 0.0201 kg per kg (D-003)"
+  - key: feed:AOX
+    missing: "background: hindered phenol antioxidant, per kg; linked to the shared generic organic additive (lca/mappings.yaml), ASSUMED (D-011)"
+    source: "flowsheet stream S6, 3.0 g per kg (D-003)"
+  - key: feed:PW
+    missing: "background: process water for the pelletiser's water loop, per kg; the shared entry `water` links it (deionised: a conservative proxy, ASSUMED, D-011)"
+    source: "flowsheet stream S17, 0.519 kg per kg (D-009)"
+  # utilities
+  - key: feed:POWER
+    missing: "background: electricity, medium voltage, market for the site's grid (site not chosen), per kWh; the shared entry `electricity` links it"
+    source: "flowsheet energy streams P1 to P7, 526 kW (D-009)"
+  - key: feed:HOTOIL
+    missing: "linked as heat from natural gas (lca/mappings.yaml), per kWh absorbed by the oil (the heater's efficiency and combustion emissions in the background)"
+    source: "flowsheet energy stream Q3 (E-101 and the devolatilisers' jackets, scripts/hips_balance.py), D-008"
+  - key: product:CW
+    missing: "background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed; the shared entry `cooling-water` links it"
+    source: "flowsheet energy streams Q1 and Q2 (the reactors, core's conversion duties), Q4 (E-103) and Q5 (the pelletiser's water loop), D-008, D-009"
+  # wastes
+  - key: product:OFFSPEC
+    treatment: {kind: waste, route: "off-spec polymer, scrap and sweepings collected and sold as off-grade for mechanical recycling; cut-off at the point of recovery, no credit (D-011)"}
+    missing: "cut-off at the point of recovery (lca/mappings.yaml, material-recovery): the recycler carries the recovery"
+    source: "flowsheet stream S19, 3.0 g per kg (D-009)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "thermal oxidation of the recycle purge (styrene, ethylbenzene) in the site's thermal oxidiser, or its use as fuel (POL BREF section 13.3); under cut-off an energy recovery stays a waste treatment of the producer (D-004)"}
+    missing: "linked in the library's build (lca/mappings.yaml): incineration of a liquid hydrocarbon waste, per kg, with its fossil CO2"
+    source: "flowsheet stream S25, 4.7 g per kg (D-004)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "the vacuum pumps' vent with its styrene and ethylbenzene to the site's thermal oxidiser (POL BREF section 13.3; D-007)"}
+    missing: "linked in the library's build (lca/mappings.yaml): thermal oxidation of a VOC-bearing vent gas, per kg of VOC"
+    source: "flowsheet stream S23, 76 mg per kg (D-007)"
+  - key: product:WW
+    missing: "background: wastewater treatment, per kg; the shared entry `wastewater` links it (processes/utility-wwtp in the Atlas)"
+    source: "flowsheet stream S20, 0.519 kg per kg (D-009)"
+# What the plant uses and the flowsheet does not carry.
+consumables:
+  - id: nitrogen
+    title: "Nitrogen for blanketing the dissolvers, the styrene and recycle tanks and the pellet silos, and the purges"
+    unit: kg
+    per_year: 600000
+    source: "0.010 kg per kg of pellets x 60 000 t/a, the POL BREF's nitrogen for HIPS (Table 13.7; Table 4.12: up to 0.050), ASSUMED for this plant (D-011)"
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit"
+    disposal:
+      kind: waste
+      route: "with the dissolver, tank, silo and vacuum vents through the site's thermal oxidiser to air, unchanged (D-011)"
+      source: "the blanket and purge nitrogen leaves with the vents (D-011)"
+      missing: "linked in the library's build (lca/mappings.yaml): the thermal oxidiser's throughput of inert gas"
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_time 8000 (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+emission_exclusions:
+  - {id: fugitive, method: equipment-leaks, equipment: [R-101, R-102, T-201, P-201], reason: "No P&ID yet: fugitive styrene from flanges, seals and valves is not estimated; the POL BREF's total VOC for HIPS, 85 to 1000 g/t (Table 4.12), covers the vents, fugitives and fumes together (D-007)."}
+  - {id: dissolver-vents, method: storage-tank, equipment: [X-101, D-101], reason: "The styrene in the nitrogen displaced when the dissolvers are filled goes to the thermal oxidiser (POL BREF section 13.3, BAT 5) and is not estimated: a loss this inventory leaves out (D-007)."}
+  - {id: reactor-vents, method: storage-tank, equipment: [R-101], reason: "The prepolymeriser does not boil (D-005); the nitrogen of its head space goes to the thermal oxidiser (POL BREF section 13.3, BAT 2) and its styrene is not estimated separately from the vent S23 (D-007)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [T-101, T-201], reason: "The breathing of the nitrogen-blanketed styrene and recycle tanks, vented to the thermal oxidiser (POL BREF section 13.3, BAT 1), is not estimated (D-007)."}
+  - {id: pellet-dust, method: effluent, equipment: [X-301], reason: "Dust from grinding, conveying and packing, 2 to 7 g/t in the POL BREF (Table 4.12), and the pelletiser's water traces are not in the balance (D-009)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU petrochemical site, not chosen (RER); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1515, unreviewed"

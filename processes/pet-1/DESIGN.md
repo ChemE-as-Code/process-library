@@ -343,6 +343,10 @@ dataset.
 - **Not counted:** polymer waste (SRC-1: 140-18 000 g/t for the melt phase, up to 667 g/t for
   SSP; the Tier 1 dataset took 9.7 kg/t), the HTM make-up (SRC-1 gives none for the TPA
   process), the gas cleaning's catalyst and the dryer's sieve (cut off with amounts), fugitives.
+- **Updated 2026-12-23 (#733):** `feed:IPA` is no longer a gap in the Atlas build; it links
+  `isophthalic-acid-1` (`product:PIA`, kg for kg, polyester comonomer grade), which closes the last
+  open input below. That producer's m-xylene is itself a reported gap, so the isophthalic acid's
+  burden in this resin is incomplete.
 
 No other library plant consumes this resin: `bhet-pet-glycolysis-1` takes washed post-consumer
 flake (burden-free waste under cut-off) and keeps it a gap; no plant maps PET to a proxy. The

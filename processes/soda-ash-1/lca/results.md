@@ -40,7 +40,8 @@ Sensitivity, Climate change (kg CO2-eq) (Spearman rank correlation with the tota
 | flow | phase | per functional unit | provenance | background |
 |---|---|---|---|---|
 | feed:LST (input) | operation | 1.08178 kg | assumed | missing: no background linked yet. Connect: limestone, crushed and screened, kiln grade, from a quarry (market for limestone), per kg as charged (1 % moisture) |
-| feed:COKE (input) | operation | 0.0875519 kg | assumed | missing: no background linked yet. Connect: metallurgical coke (from coking coal in a coke oven plant), market for coke, per kg as fired (89 % C, D-005) |
+| feed:COKE (input) | operation | 0.0857999 kg | assumed | missing: linked in the Atlas LCI to the library's coke producer coke-oven-1 (lca/mappings.yaml); connect to: metallurgical coke (from coking coal in a coke oven plant), per kg dry |
+| feed:COKEW (input) | operation | 0.001752 kg | assumed | free |
 | feed:AIR (input) | operation | 0.982679 kg | assumed | free |
 | feed:BRINE (input) | operation | 5.78139 kg | assumed | missing: no background linked yet. Connect: purified sodium chloride brine (26 wt% NaCl) at the plant, i.e. rock salt solution mining or salt dissolution, including brine purification (Ca/Mg removal with lime and soda ash, D-003); per kg of brine solution, or per kg NaCl with the water as process water |
 | feed:NH3 (input) | operation | 0.0019992 kg | assumed | missing: no background linked yet. Connect: ammonia, anhydrous, liquid (market for ammonia), per kg NH3 |
@@ -59,7 +60,7 @@ Sensitivity, Climate change (kg CO2-eq) (Spearman rank correlation with the tota
 | emission:O2 (output) | operation | 0.0207591 kg | assumed | free |
 
 Co-products are listed with what is made alongside one functional unit.
-Without burden (free): feed:AIR, emission:H2O, emission:N2, emission:O2.
+Without burden (free): feed:COKEW, feed:AIR, emission:H2O, emission:N2, emission:O2.
 
 ## Gaps (baseline)
 
@@ -68,7 +69,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | category | flow | quantity | why |
 |---|---|---|---|
 | climate-change | feed:LST | 1.08178 kg | declared missing: no background available (no background linked yet. Connect: limestone, crushed and screened, kiln grade, from a quarry (market for limestone), per kg as charged (1 % moisture)) |
-| climate-change | feed:COKE | 0.0875519 kg | declared missing: no background available (no background linked yet. Connect: metallurgical coke (from coking coal in a coke oven plant), market for coke, per kg as fired (89 % C, D-005)) |
+| climate-change | feed:COKE | 0.0857999 kg | declared missing: no background available (linked in the Atlas LCI to the library's coke producer coke-oven-1 (lca/mappings.yaml); connect to: metallurgical coke (from coking coal in a coke oven plant), per kg dry) |
 | climate-change | feed:BRINE | 5.78139 kg | declared missing: no background available (no background linked yet. Connect: purified sodium chloride brine (26 wt% NaCl) at the plant, i.e. rock salt solution mining or salt dissolution, including brine purification (Ca/Mg removal with lime and soda ash, D-003); per kg of brine solution, or per kg NaCl with the water as process water) |
 | climate-change | feed:NH3 | 0.0019992 kg | declared missing: no background available (no background linked yet. Connect: ammonia, anhydrous, liquid (market for ammonia), per kg NH3) |
 | climate-change | feed:PW | 3.47992 kg | declared missing: no background available (no background linked yet. Connect: process water (decarbonised or tap water from the site's supply), per kg; or, if drawn from a river or well, an elementary water resource) |

@@ -53,18 +53,21 @@ secondary brine loop of ethylene glycol in water.**
   (ASSUMED as `utility-chiller`); intermediate saturation at the geometric mean of the pressures,
   364.7 kPa, -4.3 degC (ASSUMED). The cycle and its assumptions are those of
   `utility-brine-minus-15` D-003 (open flash intercooler, saturated states, isenthalpic valves).
-  Low-stage flow 2994.38 kg/h, high-stage 4099.34 kg/h.
-- **Efficiency**: the same overall compressor efficiency, **0.7449**, from the ASHRAE 90.1 Path A
-  minimum (SRC-2) on the ammonia cycle at AHRI conditions (`utility-ice-water` D-003), ASSUMED for
-  each stage. Low stage 203.60 kW, high stage 300.62 kW, together 504.22 kW for the 1027.74 kW
-  evaporator duty: **COP 2.038**, 62 % of the Carnot COP between -35 and 37 degC (3.31).
-- **Caveat: the pressure ratio.** Each stage works across 3.92, well above the rating cycle's
-  2.81. A screw compressor's efficiency falls away from its built-in volume ratio and with a
-  rising ratio, so the electricity here leans optimistic (no open efficiency map of ammonia
-  screws was found; benchmarks/utilities.yaml records no_open_reference). A study sensitive to
-  this level's electricity should vary it.
-- Discharge 81.4 degC (low) and 120.0 degC (high stage) on the isentropic-efficiency path; oil
-  injection takes much of it to the oil coolers. Condenser and oil-cooler duty 1531.95 kW.
+  Low-stage flow 2994.38 kg/h, high-stage 4125.81 kg/h.
+- **Pressure correction (2026-12-25, ASSUMED).** SRC-2 gives 0.628 kW/ton at AHRI conditions,
+  equivalent to overall efficiency 0.7449 on the rating cycle. Assume a fixed screw port matched
+  to that ratio b = 2.806. For an ideal gas with effective exponent k = 1.30 (ASSUMED),
+  a = (k-1)/k, matched isentropic work in suction pV units is W(r) = (r^a-1)/a.
+  Opening early at volume fraction b^(-1/k) adds discharge work against the pressure
+  difference, giving W(b) + (r-b)b^(-1/k). Scale rating efficiency by matched over
+  fixed-port work at r = 3.919, holding other losses proportional. This gives **0.7169**
+  on both stages. Only the penalty uses ideal gas properties. Real port settings and oil
+  cooling need a vendor map. ASSUMED sensitivity 0.69 to 0.74 (roughly double to near-zero
+  penalty) gives COP 1.873 to 2.024 on repeating the intercooler balance.
+- Low stage 211.553 kW, high stage 314.374 kW, total 525.927 kW for 1027.739 kW evaporator
+  duty, **COP 1.954**, 59 % of Carnot (3.31).
+- Discharge 85.6 degC (low) and 124.1 degC (high stage) on the isentropic-efficiency path; oil
+  injection takes much of it to the oil coolers. Condenser and oil-cooler duty 1553.67 kW.
 
 ## D-004 Brine and its pump (2026-12-12)
 
@@ -87,12 +90,12 @@ not changed for it (ASSUMED).
 ## D-006 Flowsheet, what core solves, LCI (2026-12-12)
 
 - The flowsheet of `utility-brine-minus-15` D-006 with this level's values: vapour fraction of the
-  intercooler's content 0.5779 by mass, tear S3 7093.7 kg/h, leak split 4.76e-7.
+  intercooler's content 0.5795 by mass, tear S3 7120.2 kg/h, leak split 4.73e-7.
 - Energy streams: E1 low-stage power, E5 high-stage power, E2 pump power into E101, E3 the cold
   delivered (the functional unit), E4 condenser heat to cooling water.
 - `cheme assess lca --write` derives `lca/dataset.yaml` (id
   `ammonia-brine-chiller-brine-at-minus-30c`, per 1 h = 1000 kWh of cold). Per 1000 kWh of
-  cold: electricity 531.95 kWh, heat to cooling water 1531.95 kWh, ammonia make-up and ammonia
+  cold: electricity 553.67 kWh, heat to cooling water 1553.67 kWh, ammonia make-up and ammonia
   to air 1.95 g, compressor oil 2.5 g (`lube-oil`, as `utility-brine-minus-15`). Not counted: the
   glycol make-up (TODO), infrastructure.
 - Links in the Atlas build as `utility-brine-minus-15`. **Consumers:** the shared entry
@@ -129,3 +132,33 @@ full-load case and one carrier per product terminal).
 - A vendor rating of a two-stage ammonia plant of about 1 MW at -30/-25 and 30/35 degC (power
   per stage at this ratio, volume ratios, charge); the brine network's head at -30 degC; the
   glycol make-up and the leakage record.
+
+## Agent check (2026-12-25, issue #1786)
+
+Concept remains unreviewed. Independently evaluated CoolProp saturated states and
+constant-entropy discharge enthalpies, dividing ideal work by D-003 efficiency.
+
+For the open flash balance, divide evaporator duty by suction vapour minus intermediate
+liquid enthalpy for low flow. Divide evaporator duty plus booster power by intermediate
+vapour minus condenser liquid enthalpy for high flow (eliminating the internal liquid stream).
+
+At -35 and 37 degC the pressures are 93.04 and 1429.19 kPa with
+364.66 kPa intermediate. With D-003 corrected, flows are 2994.38 and 4125.81 kg/h,
+COP 1.954. Rejection closes at 1000 + 553.666 = 1553.666 kW.
+
+Charge, life, assembly, leakage and recovery fit SRC-3 Table 2 industrial refrigeration
+ranges (HFC defaults used by analogy, ASSUMED for ammonia). Annual replacement
+200 × (0.07 + (0.01 + 0.15)/20) = 15.6 kg/a gives 1.95 g/MWh over 8000 h/a.
+At 20 kg oil per screw and half replaced annually (ASSUMED, no vendor data),
+two compressors give 2.5 g/MWh. Both inventories agree.
+
+### Strict LCI build (#1786)
+
+Electricity per kWh delivered rises from 531.954 Wh to 553.666 Wh including the pump.
+Adding 1 % of rejected heat for cooling water gives 0.56920 kWh in the proxy.
+
+- Proxy with Atlas alternative — benzyl-chloroformate-1, ethylene-dichloride-1,
+  mdi-1, methanesulfonyl-chloride-1, methylchlorosilanes-1 and tdi-1.
+- Proxy only — benzyl-chloride-1, phosgene-1, thionyl-chloride-1 and titanium-dioxide-1.
+
+All ten consumer inventories passed the LCA freshness check. The change enters at linking.

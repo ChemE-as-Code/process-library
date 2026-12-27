@@ -1,0 +1,128 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet). Design
+# pressures and temperatures are ASSUMED concept values: about 10 % above the operating pressure,
+# and the highest operating temperature plus 25 K or more.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Residue feed pump'
+    UpperLimitDesignPressure: {value: 90, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 230, unit: Cel}
+    MaterialOfConstructionCode: 'CS, ASSUMED'
+    note: '25 t/h, 5 -> 75 bar(a), 77 kW at efficiency 0.70 (scripts/balance.py, ASSUMED); heat traced.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Residue preheater (HP steam)'
+    UpperLimitDesignPressure: {value: 120, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 335, unit: Cel}
+    MaterialOfConstructionCode: 'CS, ASSUMED'
+    note: 'Residue 453 -> 523 K, 1.17 MW (D-005).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Oxygen compressor'
+    UpperLimitDesignPressure: {value: 85, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 200, unit: Cel}
+    MaterialOfConstructionCode: 'oxygen-compatible alloys, to be selected with the vendor (open input)'
+    note: '25.9 t/h, 31 -> 75 bar(a), 824 kW, outlet 430 K at efficiency 0.75 (ASSUMED, D-010). Oxygen service: cleanliness, velocity and material limits not checked.'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Gasifier: burner and empty refractory-lined vessel'
+    UpperLimitDesignPressure: {value: 75, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1500, unit: Cel}
+    MaterialOfConstructionCode: 'refractory-lined low-alloy steel shell, ASSUMED'
+    note: 'Outlet 1573 K at 65 bar(a) (REF BREF 2015 section 2.10). Design temperature is that of the refractory hot face. Not sized: no kinetics (D-005).'
+  - id: eq_e102
+    TagName: E-102
+    type: Boiler
+    EquipmentDescription: 'Synthesis gas cooler (HP steam boiler, fire-tube type)'
+    UpperLimitDesignPressure: {value: 110, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 340, unit: Cel}
+    MaterialOfConstructionCode: 'low-alloy steel, ASSUMED'
+    note: '32.5 MW, gas 1573 -> 623 K, steam 100 bar(a) saturated (D-007). Design pressure is the steam side. Vanadium and soot deposits and metal dusting not assessed.'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Feed water economiser'
+    UpperLimitDesignPressure: {value: 120, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 375, unit: Cel}
+    MaterialOfConstructionCode: 'CS, ASSUMED'
+    note: '4.68 MW, gas 623 -> 473 K (D-007).'
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: 'Soot scrubber'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: 'CS clad with stainless steel, ASSUMED'
+    note: 'Gas saturated at 428 K; 5.7 t/h returned condensate, 4.8 t/h soot water with 2.7 wt% solids (D-008).'
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Gas superheater (HP steam)'
+    UpperLimitDesignPressure: {value: 110, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 335, unit: Cel}
+    MaterialOfConstructionCode: 'CS, ASSUMED'
+    note: '0.31 MW, 10 K above saturation (D-008).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'COS hydrolysis reactor (fixed bed)'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: 'CS, ASSUMED'
+    note: 'COS 38 -> 0.09 kg/h at equilibrium at 438 K (D-008). Bed not sized; catalyst not counted (open item O-6).'
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Gas cooler (cooling water)'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: 'stainless steel, ASSUMED'
+    note: '7.65 MW, gas 438 -> 313 K with 5.7 t/h of condensate (D-008).'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Condensate separator'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: 'CS clad with stainless steel, ASSUMED'
+    note: 'Condensate back to C-201 by P-201 (D-008).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'Condensate return pump'
+    UpperLimitDesignPressure: {value: 80, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: 'stainless steel, ASSUMED'
+    note: '5.7 t/h, 60 -> 64 bar(a); its power is in the other drives (D-010).'
+  - id: eq_e203
+    TagName: E-203
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Soot water cooler'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: 'stainless steel, ASSUMED'
+    note: '0.59 MW, 428 -> 323 K (D-008).'
+  - id: eq_f201
+    TagName: F-201
+    type: LiquidFilter
+    EquipmentDescription: 'Soot water filter press'
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 80, unit: Cel}
+    MaterialOfConstructionCode: 'CS, polypropylene plates, ASSUMED'
+    note: '125 kg/h dry solids to a cake of 80 wt% water (D-008); toxic dust when dry (vanadium).'
+  - id: eq_c301
+    TagName: C-301
+    type: ProcessColumn
+    EquipmentDescription: 'Acid gas removal: selective amine absorber with its regenerator (one item at concept stage)'
+    UpperLimitDesignPressure: {value: 72, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: 'CS, stainless steel in the lean and rich hot sections, ASSUMED'
+    note: '0.63 t/h H2S and 0.98 t/h CO2 kept as a specified split; 1.65 MW reboiler (D-009).'

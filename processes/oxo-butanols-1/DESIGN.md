@@ -183,6 +183,38 @@ ADR 0118 and 0119: C-202 takes its rigorous design from Aspen RADFRAC, because D
 
 Update 2026-12-20, C-202 re-tuned with the retrieved parameters: the design above (120 stages, feed stage 84, reflux 45) was tuned against the ideal liquid. With the NRTL binary parameters in the input it still met the keys (isobutanol in the bottoms 0.00249, n-butanol in the distillate 1.6e-11) but with a reflux the separation no longer needs, so it was re-tuned (never relaxing a purity): at 120 stages and feed stage 84 reflux 33 misses (isobutanol in the bottoms 0.0033, n-butanol in the distillate 0.0085), **34 meets** (0.0027 and 0.0024), 35 and 40 hold with margin; the seed's 80 stages and feed stage 56 do not meet them even at reflux 37 (isobutanol 0.0039, n-butanol 0.0146; 27.2: 0.0133 and 0.111). The new design is **120 stages, feed stage 84, reflux ratio 36** (1.06 x the 34 that is just enough), total condenser, 100 / 140 kPa(a), bottoms 169.941 kmol/h unchanged. Keys in the plant run: isobutanol in the bottoms (S29) 0.002487 (limit 0.003; unchanged, it is fixed by the bottoms flow), n-butanol in the distillate (S27) 2.6e-10 (limit 0.005). Duties: reboiler (Q9) 7 102 kW and condenser (Q10) 7 110 kW against 5 154 and 5 065 kW of DWSIM's shortcut, +37.8 % and +40.4 % (they were 8 873 / 8 837 kW, +72 % and +74 %, at reflux 45). The difference stays **model choice** (a shortcut at reflux 27.2 against a stage-by-stage column), and the conclusion of this entry holds: the shortcut's reflux of 27.2 is below what the separation needs in Aspen (34, and the seed's stage count does not do it at all), but by a smaller margin than the ideal liquid said; Aspen's minimum of 29.91 (D-011) stays above 27.2. Sizing and costing take Aspen's new duties, the 120 stages and feed stage 84. The Aspen warning about the feed pressure (125 against about 128 kPa(a) at the feed stage) is unchanged: convention.
 
+## D-014 The heavies stand-in and the C-201 volatility (2026-12-24, issue #1946 items 2 and 3)
+
+**Heavies.** One stand-in for both simulators: **n-hexyl acetate** (CAS 142-92-7). DWSIM 9.0.5's database holds it and does not hold n-butyl butyrate (CAS 109-21-7: "not in the DWSIM database", checked in the `cheme-dwsim` image); Aspen's `APV140 PURE40` holds both (alias `C8H16O2-D4` N-HEXYL-ACETATE, `C8H16O2-D1` N-BUTYL-N-BUTYRATE). The DWSIM values fill the plant, so Aspen moved to DWSIM's compound and nothing in DWSIM or in the flowsheet changes. The databank has no NRTL pair for hexyl acetate, so its pairs are ideal in Aspen (the four butyl butyrate rows of `PROP-DATA NRTL-1` are gone from the input); DWSIM estimates its own pair for hexyl acetate/n-butanol (-55.8/806.7, alpha 0.2). The plant's own component list (`process/materials.yaml`, n-butyl butyrate, CAS 109-21-7, with the properties of `scripts/balance.py`) is unchanged: it describes the heavies, the simulators' stand-in is a property surrogate for about 0.5 mol% of the crude (L-7). Effect on the cross-check (ADR 0113): S32 composition now agrees (BUBU +0.0016, it was -0.0043), the duties moved by at most 0.2 % (Q7 1 360, Q9 7 102, Q12 4 949 kW against DWSIM's 1 165, 5 154, 4 568 kW: +16.8 %, +37.8 %, +8.4 %), the flows and other temperatures by 0.3 K at most. The difference that remains is **S32's temperature, 422.96 K (DWSIM) against 450.80 K (Aspen)**: the stand-in is no longer the reason. At S32's composition (hexyl acetate 0.99835, n-butanol 0.00165) and 120 kPa(a) DWSIM's own flash gives a bubble point of 449.7 K (pure hexyl acetate 450.3 K), so DWSIM's reported 422.96 K is inconsistent with its own package (a column-output artefact, cause not found; it feeds nothing but the fuel-gas heavy-ends stream); Aspen's 450.8 K is consistent with it. Classified a DWSIM result to be checked in core, not property data; not critical (no duty or sizing depends on it), the flowsheet value stays.
+
+**C-201 volatility.** The open question of #1946 (which n-butanal/isobutanol volatility to trust) was settled by D-012's update of 2026-12-20: the ideal-liquid Aspen runs were an artefact of the missing binary parameters (ADR 0120), and with them Aspen meets both keys at DWSIM's design. D-014 adds the independent view and the margin. Relative volatility of the pairs of C-201 (mole-fraction basis, 83 to 125 kPa, 350 to 397 K):
+
+| | n-butanal/isobutanol | n-butanal/n-butanol | isobutanol/n-butanol |
+|---|---|---|---|
+| Antoine fits (NIST WebBook, Seprakova 1959 for n-butanal, extrapolated above 347 K; Biddiscombe et al. 1963 for the butanols) and `thermo`, 350 to 396 K | 3.8 to 2.1 (`thermo` 3.8 to 2.3) | 5.7 to 2.9 (`thermo` 5.7 to 3.2) | 1.51 to 1.40 |
+| Aspen, ideal liquid (flash, 350 to 397 K) | 3.82 to 2.20 | 5.73 to 3.11 | 1.50 to 1.42 |
+| Aspen, NRTL with the databank pairs (same flashes) | 2.6 to 3.2 | 3.7 to 5.4 | 1.38 to 1.81 |
+| DWSIM NRTL (bubble points at 100 / 125 kPa, same liquids) | 3.23 to 2.81 / 2.93 to 2.63 | 4.92 to 4.08 / 4.42 to 3.78 | 1.52 to 1.45 / 1.51 to 1.44 |
+
+(Ranges over the four liquids; the NRTL runs of Aspen are at their flash temperature, the DWSIM ones at the bubble point of the same liquid, so the rows agree to the effect of temperature, not to the digit.) Reading: Aspen's ideal-liquid alpha reproduces the pure-component vapour pressures, which is how the published Antoine fits independently confirm that run was a correct ideal liquid. Both simulators' NRTL give a **higher** n-butanal/isobutanol volatility in the dilute end (2.6 to 2.8 at 385 to 397 K against 2.2 to 2.5 ideal) and agree with each other within about 0.2 (Aspen 2.64 at 397 K, DWSIM 2.63 at 396 K, 125 kPa): n-butanal is a polar solute in an associating alcohol, activity coefficients above 1 are expected (ASSUMED expectation: no measured n-butanal/butanol VLE was found for this study). Aspen's volatility of the pair is not lower than DWSIM's. The ideal liquid is therefore the **less favourable bound** and NRTL (two simulators, Aspen's pairs from its VLE databank) the trusted basis.
+
+RADFRAC C-201 (Aspen, feed S22, bottoms 186.52 kmol/h, 110/125 kPa(a); keys: n-butanal in the bottoms 2e-05, isobutanol in the distillate 0.02; `process/aspen/volatility-study/c201-scan-*.inp`):
+
+| basis | stages / feed | reflux | n-butanal in bottoms | isobutanol in distillate | reboiler kW | keys |
+|---|---|---|---|---|---|---|
+| NRTL | 36 / 10 | 15 (design) | 2.8e-06 | 0.0182 | 1 360 | met |
+| NRTL | 36 / 10 | 10 | 1.2e-05 | 0.0189 | 1 278 | met |
+| NRTL | 36 / 10 | 8 | 2.5e-05 | 0.0200 | 1 245 | n-butanal missed |
+| NRTL | 36 / 10 | 5 | 1.2e-04 | 0.0281 | 1 196 | missed |
+| NRTL | 30 / 8 | 10 | 4.5e-05 | 0.0190 | 1 278 | n-butanal missed |
+| ideal | 36 / 10 | 15 | 3.8e-04 | 0.0434 | 1 308 | missed (the D-012 finding) |
+| ideal | 36 / 10 | 30 | 1.9e-05 | 0.0173 | 1 549 | just met |
+| ideal | 36 / 10 | 40 | 3.8e-06 | 0.0163 | 1 713 | met |
+| ideal | 50 / 14 | 20 | 2.7e-05 | 0.0212 | 1 384 | missed |
+| ideal | 50 / 14 | 30 | 1.9e-06 | 0.0190 | 1 548 | met |
+
+**Decision (classified property data, ADR 0113, settled with the trusted basis): C-201 stays 36 stages, feed stage 10, reflux 15, bottoms 186.52 kmol/h.** On NRTL the column needs a reflux of about 9 to 10 at 36 stages (the design is 1.5 times that, n-butanal six times inside its limit, isobutanol 9 % inside, which the bottoms flow fixes, D-012), and 36 stages are needed (30 miss at 10). On the ideal liquid it would need reflux 30 to 40 at 36 stages or 50 stages at 30: not designed to, because two simulators with fitted pairs agree and the pure-component vapour pressures bound the pair from below; an ideal-liquid C-201 would cost a reboiler of 1.7 MW (+26 %). No flowsheet, balance, equipment or LCA value changes (the plant values are DWSIM's); the sizing duties of D-012 (Aspen's, the larger) hold. Open for a person: measured VLE of n-butanal/n-butanol would confirm the activity coefficients (L-9); and DWSIM's S32 temperature above.
+
 ## Limitations
 
 - **L-1** The oxo loop is sensitive. The CO partial pressure in the reactor feed (about 15
@@ -194,10 +226,10 @@ Update 2026-12-20, C-202 re-tuned with the retrieved parameters: the design abov
 - **L-4** No water is modelled: no decanter, no hydrogenation water, no acid by-products.
 - **L-5** E-201 and V-201 (evaporator and condenser) and the reactor heat are not integrated.
 - **L-6** The C-203 specification is tuned to DWSIM's solver (sum of the outlet fractions).
-- **L-7** n-Hexyl acetate stands in for the heavies; the purity of n-butanol with the real
-  heavies is not known.
+- **L-7** n-Hexyl acetate stands in for the heavies in both simulators (D-014); the purity of
+  n-butanol with the real heavies is not known.
 - **L-8** The propylene benchmark is 3.6 % below the derived range; the hydrogen has none.
-- **L-9** Concept only: no P&IDs, layout, HAZOP, TEA, datasheets.
+- **L-9** No measured n-butanal/butanol VLE was used for C-201 (D-014). Concept only: no P&IDs, layout, HAZOP, TEA, datasheets.
 
 ## Core features used and limits
 

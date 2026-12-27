@@ -112,11 +112,11 @@ does not make results publishable.
 <!-- written by scripts/lca_allocation_notes.py from lca/results.md, lca/lca.yaml and
 lca/inventory.csv; after cheme assess lca --write run it again, do not edit by hand -->
 
-This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): MEOH 94.9 %, FUELGAS 1.3 %, MPS 3.7 %. The functional unit, 1 kg MEOH, carries **94.9 %** (factor 0.9495 in `inventory.csv`).
+This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): MEOH 94.2 %, FUELGAS 2.0 %, MPS 3.8 %. The functional unit, 1 kg MEOH, carries **94.2 %** (factor 0.9423 in `inventory.csv`).
 
 The `quantity` column of `inventory.csv` (per 1 kg MEOH) holds two bases:
 
-- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg MEOH times 0.9495. Divide it by 0.9495 for the physical flow.
+- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg MEOH times 0.9423. Divide it by 0.9423 for the physical flow.
 - **unallocated**: the co-product rows (MEOH, FUELGAS, MPS) are the physical amounts that leave the plant with 1 kg MEOH.
 
 The `plant` column (the plant's flow per hour, or over its life) and `dataset.yaml` (per hour of operation) are unallocated.

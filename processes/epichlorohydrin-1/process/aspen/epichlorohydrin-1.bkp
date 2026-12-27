@@ -1,0 +1,55 @@
+ ASPEN "40.0" DATETIME "12/26/2026  00:57:21:21" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                       
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; epichlorohydrin-1, case design: drafted by cheme process aspen-input from"  
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model aa4882" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ "; Hand-edited draft (ADR 0109, 0110). Aliases checked in Aspen's component t" 
+ ";   D23 C3H6CL2O-D2 = 2,3-dichloro-1-propanol (Aspen Tb 457.2 K, plant 449.1" 
+ ";   TCP = 1,2,3-trichloropropane (430.0 K, 431.1 K), ECH = alpha-epichlorohy" 
+ ";   HCL, CAOH2 ('CA(OH)2'), CAO, CACL2, CL2, H2O are databank compounds with" 
+ ) \ \ TITLE TITLE = "EPICHLOROHYDRIN-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ?  
+ ; SI ; \ BLOCK BLKID = C302 IN = (S22 X) OUT = (S26 X S24 X) \ ?               
+ COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID = D23 ANAME = "C3H6CL2O-D2" / CID =  
+ D13 ANAME = "C3H6CL2O-D1" / CID = TCP ANAME = "C3H5CL3" / CID = BCE ANAME =    
+ "BCE" / CID = ECH ANAME = "C3H5CLO" / CID = ALC ANAME = "C3H5CL" / CID = CL2   
+ ANAME = "CL2" / CID = H2O ANAME = "H2O" / CID = HCL ANAME = "HCL" / CID = MCH  
+ ANAME = "C3H7CLO2" / CID = CAO ANAME = "CAO" / CID = CAOH2 ANAME = "CA(OH)2" / 
+ CID = CACL2 ANAME = "CACL2" \ ? %M PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME  
+ = PENG-ROB \ ? %M DATABANKS ? \ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40"     
+ "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC" NOASPENP ) \ ? %M          
+ PROPERTIES PROP-DATA PARAMS UDC ? ; SI ; \ PROP-LIST PARAMNAME = MW \ \ PVAL   
+ PARAMNAME2 = MW CID = BCE VALUE = 239.9450 <0> <0> \ \ PROP-LIST PARAMNAME =   
+ TB \ \ PVAL PARAMNAME2 = TB CID = BCE VALUE = 508.140 <0> <0> \ \ PROP-LIST    
+ PARAMNAME = TC \ \ PVAL PARAMNAME2 = TC CID = BCE VALUE = 708.320 <0> <0> \ \  
+ PROP-LIST PARAMNAME = PC \ \ PVAL PARAMNAME2 = PC CID = BCE VALUE =            
+ 2648830.0 <0> <0> \ \ PROP-LIST PARAMNAME = OMEGA \ \ PVAL PARAMNAME2 = OMEGA  
+ CID = BCE VALUE = .54940 <0> <0> \ \ PROP-LIST PARAMNAME = DHFORM \ \ PVAL     
+ PARAMNAME2 = DHFORM CID = BCE VALUE = -3.72910E+08 <0> <0> \ \ PROP-LIST       
+ PARAMNAME = ZC \ \ PVAL PARAMNAME2 = ZC CID = BCE VALUE = .2470 <0> <0> \ \    
+ PROP-LIST PARAMNAME = VC \ \ PVAL PARAMNAME2 = VC CID = BCE VALUE =            
+ .54920 <0> <0> \ ? %M PROPERTIES PROP-DATA CORRS UDC ? ; SI ; \ PROP-LIST      
+ PARAMNAME = PLXANT \ \ PVAL PARAMNAME2 = PLXANT CID = BCE VAL1 =               
+ 24.43530 <0> <0> VAL2 = -6549.560 <0> <0> VAL3 = 0.0 <0> <0> VAL4 = 0.0 <0>    
+ <0> VAL5 = 0.0 <0> <0> VAL6 = 0.0 <0> <0> VAL7 = 0.0 <0> <0> VAL8 =            
+ 400.0 <0> <0> VAL9 = 520.0 <0> <0> \ ? %M PROPERTIES PROP-DATA CORRS UDC ? ;   
+ SI ; \ PROP-LIST PARAMNAME = CPIG \ \ PVAL PARAMNAME2 = CPIG CID = BCE         
+ VAL1 = 71134.0 <0> <0> VAL2 = 549.60 <0> <0> VAL3 = -.27960040 <0> <0>         
+ VAL4 = .00004074090 <0> <0> VAL5 = 0.0 <0> <0> VAL6 = 0.0 <0> <0> VAL7 =       
+ 250.0 <0> <0> VAL8 = 1000.0 <0> <0> \ \ COMMENTS COMMENTS = (                  
+ "; BCE (C6H10Cl4O, no CAS number, in no databank) is user-defined with the pl" 
+ ";   PLXANT: ln P/Pa = 24.4353 - 6549.56/T from the plant's log10 P/bar = 5.6" 
+ ) \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S22 ?  
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 391.050 <22> <1> PRES = 150000.0 <20>   
+ <1> FLOWBASE = MASS TOTFLOW = 1.7427527780 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = D23 FLOW = .00029785797 <-4> <0> / SSID1 = MIXED 
+ CID = D13 FLOW = 6.382649E-06 <-4> <0> / SSID1 = MIXED CID = TCP FLOW =        
+ .00081327393 <-4> <0> / SSID1 = MIXED CID = BCE FLOW = .00003556599 <-4> <0> / 
+ SSID1 = MIXED CID = ECH FLOW = .99884691940 <-4> <0> \ ? BLOCK RADFRAC C302 ?  
+ ; SI ; \ PARAM NSTAGE = 24 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =            
+ .630 <-1> <0> B-BASIS = MOLE BASIS-B = .00005915611 <-89> <1> \ \ FEEDS        
+ FEED-SID = S22 FEED-STAGE = 16 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE =  
+ 1 STAGE-PRES = 40000.0 <20> <1> / PRES-STAGE = 24 STAGE-PRES = 45000.0 <20>    
+ <1> \ \ PRODUCTS PROD-STREAM = S26 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM 
+ = S24 PROD-STAGE = 24 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ "\@"   

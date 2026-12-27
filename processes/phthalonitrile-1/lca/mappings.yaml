@@ -1,0 +1,17 @@
+# phthalonitrile-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# Linked here: o-xylene and ammonia to their Atlas producers (DESIGN.md D-003, D-011), the bought
+# steam counted as heat delivered (kWh), and the phosphate and catalyst make-ups. Electricity,
+# cooling water and wastewater link through process.yaml's chemistry slugs and the shared
+# lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:OXF": {dataset: {path: processes/p-xylene-1/lca/dataset.yaml, product: "product:OX"}, source: "the Atlas producer p-xylene-1, whose o-xylene column makes 99.3 wt% o-xylene as a co-product, allocated there; by mass (D-003, D-011)"}
+  "feed:AMMF": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia, by mass (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "steam 1000 kPa(a) bought for the ammonia stripper, the vaporisers and the dryer (Q7 to Q10), counted as heat delivered (kWh), D-009"}
+  "feed:NG": {atlas: false, source: "Natural gas support fuel of the oxidiser: the natural-gas background, not an Atlas biomethane or e-methane plant (the slug methane has several Atlas producers, none a fuel gas supply)."}
+  "consumable:ammox-catalyst": {use: vanadium-antimony-alumina-catalyst, source: "V-Sb oxide on alumina of EP 0 222 249 B1 Example 1 as vanadium, antimony and alumina (screening proxy), amount ASSUMED (D-011)"}
+  "consumable:ammonium-phosphate": {use: diammonium-hydrogen-phosphate, source: "phosphate make-up of the ammonia absorption solution counted as diammonium hydrogen phosphate, amount ASSUMED (D-011)"}
