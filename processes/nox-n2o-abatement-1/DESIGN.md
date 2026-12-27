@@ -75,8 +75,9 @@ Some patents may still be in force. They are cited for technical facts, not as f
 | R9 | 3 NO2 + H2O -> 2 HNO3 + NO | absorption |
 | R10 | NO + NO2 + 2 NaOH -> 2 NaNO2 + H2O | caustic scrubbing |
 | R11 | NH3 + HNO3 -> NH4NO3 | unwanted deposit |
+| R12 | 2 NO2 + CH4 -> N2 + CO2 + 2 H2O | NSCR of NO2 |
 
-R1 to R11 balance by element. R2 to R4 follow S1 (p. 132). R5 to R11 are standard stoichiometry
+R1 to R12 balance by element. R2 to R4 follow S1 (p. 132). R5 to R12 are standard stoichiometry
 written out here.
 
 ### 3.2 Comparison
@@ -85,7 +86,7 @@ written out here.
 |---|---|---|---|---|
 | Extended or optimised absorption (R9) | 100 to 150 ppm is economic at high pressure, 40 to 50 ppm the technical limit (S1, p. 119) | none | cooling or refrigeration, a larger column; absorber above 9 bar for the chilled version (S1) | Belongs to the acid plant: it sets the inlet NOx, not this unit. |
 | Chemical scrubbing (R10); H2O2 in the last absorber | 500 to 150 ppm with H2O2 (S1, pp. 135 to 136) | none | caustic scrubbing leaves a spent solution (S5) | Only where the tail gas is too cold for ammonia (section 4.4). |
-| NSCR with fuel (R6 to R8) | to 100 to 150 ppm | at least 95 % (S1, p. 130) | natural gas needs 450 to 575 °C preheat; above 2.8 % oxygen one stage exceeds about 800 °C; CO, CO2 and unburnt fuel | Rejected, section 4.2. |
+| NSCR with fuel (R6 to R8, R12) | to 100 to 150 ppm | at least 95 % (S1, p. 130) | natural gas needs 450 to 575 °C preheat; above 2.8 % oxygen one stage exceeds about 800 °C; CO, CO2 and unburnt fuel | Rejected, section 4.2. |
 | SCR over vanadia-titania (R2 to R4) | 80 to 97 % at 200 to 350 °C, slip usually below 10 ppm (S1, pp. 132 to 133) | none to speak of, within ±5 % (S2, p. 16) | usually kept below 350 to 400 °C to avoid making N2O; S9 claims use above 400 °C under restricted conditions | Mature and cheaper, but needs a separate N2O measure. Fallback for the second bed. |
 | SCR over Fe zeolite (R2 to R4) | over 99 % at 430 °C, 7 bar and 13 000 per hour with 1.4 to 1.5 mol NH3 per mol NOx; no slip detected (S11) | also decomposes N2O above 400 °C (S10) | more expensive catalyst (S9, S10) | **Selected for the second bed.** |
 | Secondary, below the gauze (R1) | none | 130 to 325 ppm reached at the better sites, 0.8 to 2.0 kg/t (S1, Table 3.12); 70 to 90 % in practice (S4) | basket height, pressure drop, bypass, loss of activity (S1, S4, S9) | Cheap retrofit; does not treat NOx. Can precede this unit and shrink its N2O load. |
@@ -113,10 +114,12 @@ temperature (S9).
 ### 4.2 Reducing agent
 
 **Ammonia.** The host already has it, and it reacts selectively. NSCR must first burn all free
-oxygen. For the feed of section 5 (3.0 % O2) the stoichiometric methane is:
+oxygen. For the feed of section 5 (3.0 % O2, NOx half NO and half NO2) the stoichiometric methane is
+1/2 mol per mol O2 (R6), 1/4 per mol NO (R7), 1/2 per mol NO2 (R12) and 1/4 per mol N2O (R8):
 
-    n(CH4) = 6009 kmol/h x (0.0300/2 + 0.000500/4 + 0.001103/4) = 92.5 kmol/h = 1485 kg/h
-           = 35.6 kg CH4/t HNO3, giving 97.7 kg CO2/t HNO3
+    n(CH4) = 6009 kmol/h x (0.0300/2 + 0.000250/4 + 0.000250/2 + 0.001103/4)
+           = 6009 x 0.015463 = 92.9 kmol/h = 1491 kg/h
+           = 35.8 kg CH4/t HNO3, giving 98.1 kg CO2/t HNO3
 
 The oxygen takes 97 % of it. S1 adds a surplus of about 0.5 vol% CH4. At 3.0 % O2 the unit would also
 need two stages with cooling. One example in S1 (p. 131) burns only about 0.6 vol% of natural gas,
@@ -176,7 +179,7 @@ gas or per kg of N2O destroyed are alternatives for other users. A person should
 | Inlet temperature, pressure | 703 K (430 °C), 1070 kPa(a) | S13; within S1's 420 to 480 °C |
 | Temperature window | 420 to 480 °C for full N2O removal | S1, p. 127; upper mechanical limit of the expander not known |
 | Pressure drop | 30 kPa | S13, ASSUMED; S1 reports about 5 kPa extra when an SCR was replaced |
-| N2O out, required | at most 100 ppmv and 0.6 kg/t | upper end of BAT for new plants, 20 to 100 ppmv (S1, Table 3.14) |
+| N2O out, required | at most 100 ppmv and 0.6 kg/t; needs at least 92 % removal (section 6.2) | upper end of BAT for new plants, 20 to 100 ppmv (S1, Table 3.14) |
 | N2O out, design | 55 ppmv, 0.35 kg/t (95 % removal) | ASSUMED, between S2's average of 94 % and S1's 98 to 99 % |
 | NOx out, required | at most 50 ppmv, 0.33 kg/t as NO2 (90 % removal) | S13's value; BAT for new plants 5 to 75 ppmv (S1, Table 3.15) |
 | NH3 slip | below 5 ppmv | S1, Table 3.15 |
@@ -232,14 +235,23 @@ GWP100 of N2O 273 (IPCC AR6, the factor nitric-acid-1 uses).
 | N2O removal | left, ppmv | left, kg/t | avoided, kg CO2e/t HNO3 |
 |---|---|---|---|
 | 64 % (nitric-acid-1, inventory default) | 394 | 2.5 | 1229 |
-| 90 % | 110 | 0.70 | 1720 |
+| 90 % (misses both limits) | 110 | 0.70 | 1720 |
+| 92 % (minimum, end of catalyst life) | 88 | 0.56 | 1758 |
 | **95 % (design)** | 55 | 0.35 | 1815 |
 | 98 % (Linz, S1) | 22 | 0.14 | 1873 |
 
-At 90 % the required 100 ppmv is missed, so the unit needs at least 91 % at the end of the catalyst's
-life. The 7.0 kg/t is uncertain by ±20 % (S3), which moves the avoided amount in proportion. The
-reagent hardly counts: even at 3 kg CO2e per kg of ammonia (ASSUMED) it adds 3.7 kg CO2e/t. N2O passing
-during start-up or an outage is not deducted.
+Both outlet limits of section 5 must hold, and the specific emission is the tighter one:
+
+    100 ppmv       1 - 100/1103                     = 90.93 % removal
+    0.6 kg/t       1 - 0.6/7.0                      = 91.43 % removal (governs)
+
+So the unit needs at least 91.43 % removal at the end of the catalyst's life, set here as 92 %
+(rounded up): 88 ppmv and 0.56 kg/t. At 91 % the outlet would meet 100 ppmv but leave 0.63 kg/t.
+
+The 7.0 kg/t is uncertain by ±20 % (S3), which moves the avoided amount in proportion. At the upper
+end, 8.4 kg/t, the limit of 0.6 kg/t would need 92.9 % removal; the design value of 95 % still meets
+it with 0.42 kg/t. The reagent hardly counts: even at 3 kg CO2e per kg of ammonia (ASSUMED) it adds
+3.7 kg CO2e/t. N2O passing during start-up or an outage is not deducted.
 
 *Check.* S1 (Table 3.7) pairs 7 kg/t with 1140 ppm; here 7.0 kg/t is 1103 ppm.
 
