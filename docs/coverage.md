@@ -362,6 +362,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
 | - | `niacin` | Niacin (nicotinic acid and nicotinamide) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | niacin-1 (T2) |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
+| - | `nox-n2o-abatement` | Tail-gas NOx and N2O abatement | waste-treatment | n/a, to be sourced | high; N2O, NOx | tertiary-fe-zeolite, scr-vanadia-titania, nscr, secondary-den2o | - | 2 | - |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
 | - | `polyacrylic-acid` | Sodium polyacrylate dispersant solution | polymers | n/a, to be sourced | low | - | - | 2 | polyacrylic-acid-1 (T2) |
 | - | `polyester-polyol` | Polyester polyol (aliphatic adipate diol for polyurethanes) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyester-polyols-1 (T2) |
