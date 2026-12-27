@@ -576,6 +576,14 @@ kpis:
     unit: kg/kg
     no_open_reference: "Searched Google Patents DE4038285A1 on 2026-12-25 for sulfuric acid consumption. No plant range found for baking plus re-acidification at this concentration."
 
+  mpd-specific-benzene:
+    title: Net benzene per kg molten meta-phenylenediamine
+    unit: kg/kg
+    no_open_reference: "No independent plant benzene intensity found in the patent search (2026-12-24). US4740621A co-produces aniline and CN102942485A processes the mother liquor separately, unlike this boundary."
+  mpd-specific-hydrogen:
+    title: Net hydrogen per kg molten meta-phenylenediamine
+    unit: kg/kg
+    no_open_reference: "No independent plant hydrogen intensity found in the patent search (2026-12-24). US4740621A co-produces aniline and CN102942485A processes the mother liquor separately, unlike this boundary."
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -792,3 +800,9 @@ datasets:
     kpis:
       sulfanilic-aniline: {expression: feed:ANI / product:ACID, per: product:ACID}
       sulfanilic-acid-solution: {expression: feed:HSA / product:ACID, per: product:ACID}
+  - process: m-phenylenediamine-1
+    dataset: meta-phenylenediamine-via-isolated-meta-dinitrobenzene
+    conditions: {technology: "Mixed acid nitration, crystallization, palladium slurry reduction", basis: "ASSUMED recovery, DESIGN D-2"}
+    kpis:
+      mpd-specific-benzene: {expression: feed:BZF / product:MPD, per: product:MPD}
+      mpd-specific-hydrogen: {expression: feed:HF / product:MPD, per: product:MPD}

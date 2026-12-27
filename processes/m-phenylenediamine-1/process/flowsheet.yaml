@@ -1,0 +1,666 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Meta-phenylenediamine via isolated meta-dinitrobenzene
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: BZF
+  title: Benzene
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: NAF
+  title: Nitric acid 60 wt%
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: SAF
+  title: Sulfuric acid 98.5 wt%
+  category: raw_material
+  ports:
+  - id: s3
+    direction: out
+- id: HF
+  title: Hydrogen
+  category: raw_material
+  ports:
+  - id: s10
+    direction: out
+products:
+- id: ACW
+  title: Acid purge
+  category: wastewater
+  ports:
+  - id: s5
+    direction: in
+- id: COND
+  title: Process condensate
+  category: wastewater
+  ports:
+  - id: s6
+    direction: in
+- id: REJ
+  title: DNB rejects
+  category: solid_waste
+  ports:
+  - id: s8
+    direction: in
+- id: WW
+  title: Aqueous overhead
+  category: wastewater
+  ports:
+  - id: s12
+    direction: in
+- id: HEEL
+  title: Still residue
+  category: solid_waste
+  ports:
+  - id: s14
+    direction: in
+- id: MPD
+  title: Molten meta diamine
+  category: product
+  ports:
+  - id: s15
+    direction: in
+blocks:
+- id: BR101
+  title: Mixed acid nitration
+  class: ReactingChemicals
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+- id: BV101
+  title: Acid recovery and concentration
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  - id: s7
+    direction: out
+- id: BV102
+  title: Crystallization and filtration
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s7
+    direction: in
+  - id: s8
+    direction: out
+  - id: s9
+    direction: out
+- id: BR201
+  title: Slurry hydrogenation and catalyst retention
+  class: ReactingChemicals
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: in
+  - id: s11
+    direction: out
+- id: BC201
+  title: Dewatering
+  class: Distilling
+  ports:
+  - id: s11
+    direction: in
+  - id: s12
+    direction: out
+  - id: s13
+    direction: out
+- id: BC202
+  title: Vacuum finishing
+  class: Distilling
+  ports:
+  - id: s13
+    direction: in
+  - id: s14
+    direction: out
+  - id: s15
+    direction: out
+steps:
+- id: R101
+  title: Mixed acid nitration
+  class: ReactingChemicals
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  block: BR101
+  links:
+  - target: equipment
+    ref: R-101
+  reactions:
+  - RXM
+  - RXO
+  - RXP
+  reactor: conversion
+- id: V101
+  title: Acid recovery and concentration
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  block: BV101
+  links:
+  - target: equipment
+    ref: V-101
+- id: V102
+  title: Crystallization and filtration
+  class: SeparatingByPhaseSeparation
+  ports:
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+    delegates: s9
+  block: BV102
+  links:
+  - target: equipment
+    ref: V-102
+- id: R201
+  title: Slurry hydrogenation and catalyst retention
+  class: ReactingChemicals
+  ports:
+  - id: s9
+    direction: in
+    delegates: s9
+  - id: s10
+    direction: in
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  block: BR201
+  links:
+  - target: equipment
+    ref: R-201
+  reactions:
+  - RXA
+  reactor: conversion
+- id: C201
+  title: Dewatering
+  class: Distilling
+  ports:
+  - id: s11
+    direction: in
+    delegates: s11
+  - id: s12
+    direction: out
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  block: BC201
+  links:
+  - target: equipment
+    ref: C-201
+- id: C202
+  title: Vacuum finishing
+  class: Distilling
+  ports:
+  - id: s13
+    direction: in
+    delegates: s13
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+  block: BC202
+  links:
+  - target: equipment
+    ref: C-202
+streams:
+- id: S1
+  title: Benzene
+  from: BZF.s1
+  to: R101.s1
+  template: process
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 781.1400000000001
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          BZ: 1.0
+- id: S2
+  title: Nitric acid 60 wt%
+  from: NAF.s2
+  to: R101.s2
+  template: process
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 2100.4
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          NA: 0.6
+          W: 0.39999999999999997
+- id: S3
+  title: Sulfuric acid 98.5 wt%
+  from: SAF.s3
+  to: R101.s3
+  template: process
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 10.0
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          SA: 0.985
+          W: 0.015
+- id: S4
+  title: Net nitration discharge
+  from: R101.s4
+  to: V101.s4
+  template: process
+  state:
+    design:
+      temperature:
+        value: 373
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 150
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 2891.54
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          M: 0.5232409027715335
+          O: 0.03488272685143557
+          P: 0.02325515123429038
+          SA: 0.00340648927561092
+          W: 0.4152147298671296
+- id: S5
+  title: Acid purge
+  from: V101.s5
+  to: ACW.s5
+  template: process
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 27.865000000000002
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          SA: 0.3534900412704109
+          W: 0.646509958729589
+- id: S6
+  title: Process condensate
+  from: V101.s6
+  to: COND.s6
+  template: process
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 1182.5949999999998
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          W: 1.0
+- id: S7
+  title: Mixed DNB
+  from: V101.s7
+  to: V102.s7
+  template: process
+  state:
+    design:
+      temperature:
+        value: 383
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 1681.08
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          M: 0.9
+          O: 0.060000000000000005
+          P: 0.04
+- id: S8
+  title: DNB rejects
+  from: V102.s8
+  to: REJ.s8
+  template: process
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 470.7024
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          M: 0.6428571428571429
+          O: 0.21428571428571427
+          P: 0.14285714285714285
+- id: S9
+  title: Meta crystals
+  from: V102.s9
+  to: R201.s9
+  template: process
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 1210.3776
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          M: 1.0
+- id: S10
+  title: Hydrogen
+  from: HF.s10
+  to: R201.s10
+  template: process
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 2000
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 87.0912
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          H: 1.0
+- id: S11
+  title: Wet diamine
+  from: R201.s11
+  to: C201.s11
+  template: process
+  state:
+    design:
+      temperature:
+        value: 393
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 2000
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 1297.4688
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          A: 0.6001198641539589
+          W: 0.3998801358460411
+- id: S12
+  title: Aqueous overhead
+  from: C201.s12
+  to: WW.s12
+  template: process
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 518.832
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          W: 1.0
+- id: S13
+  title: Dry melt
+  from: C201.s13
+  to: C202.s13
+  template: process
+  state:
+    design:
+      temperature:
+        value: 423
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 20
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 778.6368000000001
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          A: 1.0
+- id: S14
+  title: Still residue
+  from: C202.s14
+  to: HEEL.s14
+  template: process
+  state:
+    design:
+      temperature:
+        value: 473
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 5
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 7.7863679999999995
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          A: 1.0
+- id: S15
+  title: Molten meta diamine
+  from: C202.s15
+  to: MPD.s15
+  template: process
+  state:
+    design:
+      temperature:
+        value: 373
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+      flow:
+        value: 770.8504320000001
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass
+      composition:
+        provenance: assumed
+        source: DESIGN D-2 ideal balance and screening states
+        basis: mass_fraction
+        values:
+          A: 1.0
+layout:
+  bfd: {}
+  pfd: {}
