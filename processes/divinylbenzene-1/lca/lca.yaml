@@ -1,0 +1,33 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory per kg of inhibited technical divinylbenzene from mixed diethylbenzene
+functional_unit: {product: GRADE, amount: 1, unit: kg}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Steam dilution, fixed bed and vacuum fractionation with DEB recycle
+rights: "CC-BY-4.0, original concept for issue 1485"
+system_model: cutoff
+flows:
+  - {key: feed:DEBF, missing: Mixed diethylbenzene supply, source: D-003}
+  - {key: feed:STEAM, missing: Boiler steam by mass, source: D-004}
+  - {key: feed:INH, missing: Process TBC, source: D-005}
+  - {key: feed:DOSE, missing: Product TBC, source: D-002}
+  - {key: feed:POWER, missing: Grid power, source: D-004}
+  - {key: feed:LPS, missing: Steam heat, source: D-005}
+  - {key: product:CW, missing: Cooling tower service, source: D-004}
+  - {key: product:WW, treatment: {kind: waste, route: Industrial wastewater treatment}, missing: Condensate treatment, source: D-006}
+  - {key: product:LIGHT, treatment: {kind: waste, route: Combustion with energy recovery}, missing: Waste fuel combustion, source: D-006}
+  - {key: product:HEAVY, treatment: {kind: waste, route: Combustion with energy recovery}, missing: Waste fuel combustion, source: D-006}
+  - {key: product:FUEL, treatment: {kind: waste, route: Combustion with energy recovery}, missing: Waste fuel combustion, source: D-006}
+operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED screening life and uptime}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic site}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: ChemE-as-Code concept study for issue 1485

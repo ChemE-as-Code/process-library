@@ -29,6 +29,14 @@ schema: cheme-as-code/benchmarks/v1
 family: bio-based-chemicals
 
 kpis:
+  mpg-specific-glycerol:
+    title: Refined glycerol per tonne of industrial MPG
+    unit: t/t
+    no_open_reference: No independent open consumption figure verified for refined feed including vacuum recovery losses in the issue 1519 discovery references.
+  mpg-specific-hydrogen:
+    title: Fresh hydrogen per tonne of industrial MPG
+    unit: t/t
+    no_open_reference: No independent open hydrogen makeup including purge and dissolved losses verified for the acetol route in the issue 1519 discovery references.
   bioethylene-specific-ethanol:
     title: Ethanol (counted as ethanol) per t of bio-ethylene
     unit: t/t
@@ -256,3 +264,9 @@ datasets:
         per: product:ESBO
         reference: us4584390-formic-acid
         out_of_range_reason: "0.0512 against 0.040 kg/kg, 28 % above: 0.218 mol per mol of double bonds, the ratio of the laboratory test, against 0.17 in the reference; no acid is recovered in either (DESIGN.md D-005, D-008)."
+  - process: propylene-glycol-glycerol-1
+    dataset: propylene-glycol-from-refined-glycerol
+    conditions: {technology: "Glycerol dehydration and copper hydrogenation via acetol", basis: "ASSUMED concept, industrial MPG at plant gate including separation losses"}
+    kpis:
+      mpg-specific-glycerol: {expression: feed:GLY / product:MPGP, per: product:MPGP}
+      mpg-specific-hydrogen: {expression: feed:HYD / product:MPGP, per: product:MPGP}
