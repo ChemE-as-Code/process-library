@@ -63,7 +63,8 @@
 # BREF, which the dataset misses, with the reason; the producer's newer range, which it meets, is
 # recorded beside it. The BREF itself was not read for this entry (its site was not available): the
 # range is the one lci/open/inorganics-gases-fertilisers.yaml cites. The insolubles follow from the
-# dataset's ore grade, which is not from the DOE profile. The process CO2 (0.138 kg/kg Na2CO3, the
+# dataset's ore grade, which is not from the DOE profile. The electricity is a sum of loads, compared
+# with the sector's average, which is not used in the dataset. The process CO2 (0.138 kg/kg Na2CO3, the
 # IPCC factor) is stoichiometry, not a range of plants, so it is not a KPI.
 schema: cheme-as-code/benchmarks/v1
 family: inorganic-chemicals
@@ -722,6 +723,21 @@ kpis:
           locator: "PDF p. 8: 4 to 6 MMBtu per ton, converted by us as short tons (1.05506 GJ/MMBtu, 0.90718 t)"
           kind: manufacturer
           accessed: "2026-12-25"
+  trona-soda-ash-electricity:
+    title: Electricity per kg of soda ash from trona
+    unit: kWh/kg
+    references:
+      - id: doe-2002-sector-electricity
+        range: [0.0907, 0.1316]
+        basis: unallocated
+        conditions: {technology: "whole US potash, soda ash and borate sector, mines included", region: US, year: 1997}
+        source:
+          citation: "BCS for the US Department of Energy (2002) Energy and Environmental Profile of the U.S. Mining Industry, chapter 3 Potash, Soda Ash and Borates"
+          url: https://www.energy.gov/sites/default/files/2013/11/f4/potash_soda_borate.pdf
+          locator: "Table 3-1, p. 3-14: purchased electricity over production, 1300 GWh and 15.8 M short tons in 1997, 1600 GWh and 13.4 M short tons in 1992, converted by us (0.90718 t per short ton)"
+          kind: government
+          accessed: "2026-12-25"
+        note: "A comparison, not a range of refineries: it includes mining and two other products and leaves out self-generated power. No refinery's own figure was found."
   trona-ore-per-soda-ash:
     title: Trona ore per kg of soda ash
     unit: kg/kg
@@ -1055,7 +1071,12 @@ datasets:
         expression: ( feed:NG * const:methane-lhv + ( feed:LPS + feed:HPS ) / 0.85 + feed:POWER ) / product:SODA
         per: product:SODA
         reference: lvic-s-miyata-1983-natural
-        out_of_range_reason: "5.2 GJ/t, 0.9 below the range and inside the producer's 4.65 to 6.98 GJ/t of 2016 (ciner-2016-trona). The range dates from 1983 or before, may count electricity as primary energy and may include mining; the concept is an ideal steady state without start-ups, blowdown, vacuum ejectors or building heat. The boiler efficiency of 0.85 is ASSUMED. Not tuned to the range: D-011 in processes/soda-ash-trona-1/DESIGN.md."
+        out_of_range_reason: "4.9 GJ/t, 1.2 below the range and inside the producer's 4.65 to 6.98 GJ/t of 2016 (ciner-2016-trona). The range dates from 1983 or before, may count electricity as primary energy and may include mining; the concept is an ideal steady state without start-ups, blowdown, the boiler house's own power or building heat. The boiler efficiency of 0.85 is ASSUMED. Not tuned to the range: D-011 in processes/soda-ash-trona-1/DESIGN.md."
+      trona-soda-ash-electricity:
+        expression: feed:POWER / product:SODA
+        per: product:SODA
+        reference: doe-2002-sector-electricity
+        out_of_range_reason: "0.033 kWh/kg, about a third of the range's lower end: the sum of the refinery's own loads, without the mine, crushing, boiler house and cooling water that the sector's purchased electricity includes, and with steam-driven evaporators where part of the sector uses mechanical vapour recompression. The loads rest on ASSUMED heads, pressure drops and efficiencies: D-013 in processes/soda-ash-trona-1/DESIGN.md."
       trona-ore-per-soda-ash: {expression: feed:ORE / product:SODA, per: product:SODA, reference: ciner-2016-ore-to-ash}
       trona-insolubles-per-soda-ash: {expression: product:TAIL * const:tailings-insolubles / product:SODA, per: product:SODA, reference: doe-2002-ore-insolubles}
   - process: sodium-bicarbonate-1

@@ -8,6 +8,8 @@ imported.
 
 from __future__ import annotations
 
+import math
+import re
 from pathlib import Path
 
 import pytest
@@ -149,8 +151,96 @@ def test_energy_from_reaction_heats_and_latent_heat(sheet, kg, duty):
     # D-011: the total with boiler losses, GJ/t
     t = sum(kg["S22"].values()) / 1000
     total = (fired + (duty["Q1"] + duty["Q4"]) * 3600 / 0.85 + duty["P1"] * 3600) / 1e6 / t
-    assert total == pytest.approx(5.17, abs=0.01)
-    assert "5.17 GJ/t" in (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+    assert total == pytest.approx(4.88, abs=0.01)
+    assert "**4.88 GJ/t**" in (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def load_table() -> dict[str, float]:
+    """kW by load of DESIGN.md D-013's table."""
+    text = (PROCESS / "DESIGN.md").read_text(encoding="utf-8").split("### D-013")[1].split("**Boundary.**")[0]
+    return {n.strip("* "): float(x) for n, x in re.findall(r"^\| ([^|]+) \| \**([\d.]+)\** \|", text, re.M)}
+
+
+def _m3_s(stream: dict[str, float], temp: float) -> float:
+    """Gas volume from the molar volume at 273.15 K and 1 atm; the dust takes none."""
+    return sum(m / MW[c] for c, m in stream.items() if c != "NA2CO3") * 22.414 * temp / 273.15 / 3600
+
+
+def _drum_kw(kg_h: float, arm: float, rpm: float) -> float:
+    """Half an hour's bed, its centre of mass `arm` m off the axis: torque times angular speed."""
+    return kg_h * 0.5 * 9.81 * arm * (rpm * math.pi / 30) / 1000 / 0.85
+
+
+def test_electric_loads_recomputed_from_the_streams(kg, duty, load_table):
+    """D-013: every load again from the flowsheet's streams and the parameters DESIGN.md states."""
+    flow = {s: sum(c.values()) for s, c in kg.items()}
+    gas = _m3_s(kg["S5"], 473.15)
+
+    def lift(metres: dict[str, float]) -> float:  # kW, 1 t/h over 367 m is 1 kW
+        return sum(flow[s] / 1000 * m for s, m in metres.items()) / 367.1
+
+    # heat into the effects' liquor by the first law on their vapour: the latent heat at the mean
+    # effect temperature (2.32 MJ/kg at 348 K), the liquor warmed or cooled to it, and the
+    # heat of crystallisation of process/reactions.yaml
+    heat = {x["id"]: x["heat_of_reaction"]["value"] for x in _load("process/reactions.yaml")["reactions"]}
+    boiled = kg["S15"]["H2O"] * 2320
+    sensible = flow["S12"] * 3.4 * (348 - 363)
+    crystals = heat["CRY"] * kg["S18"]["MONO"] / MW["MONO"]
+    effects = (boiled + sensible + crystals) / 3600  # kW
+    cp = sum(kg["S17"][c] * x for c, x in {"MONO": 1.2, "NA2CO3_L": 1.7, "H2O": 4.19}.items()) / flow["S17"]
+    circulation = effects / (cp * 3.0)  # kg/s
+
+    expected = {
+        "Kiln drive": _drum_kw(flow["S1"] + flow["S6"], 1.15, 2.5),
+        "Combustion air blower": _m3_s(kg["S3"], 298.15) * 2.5 / 0.65,
+        "Kiln induced-draught fan": gas * 3.0 / 0.65,
+        # EPA: 35,144 ft2 for 50,000 acfm, 1.94 W/ft2; 1 m3/s is 2118.9 acfm
+        "Electrostatic precipitator": gas * 2118.9 * 35144 / 50000 * 1.94e-3,
+        "Dissolver agitator": flow["S9"] / 1300 * 0.5 * 0.5 / 0.95,
+        "Clarifier and thickener rakes": 30.0,
+        "Process pumps": lift({"S11": 50, "S13": 40, "S15": 30, "S17": 25, "S20": 25, "S21": 25,
+                               "S8": 20, "S9": 20, "S10": 20}) / (0.70 * 0.95),
+        "Crystallizer circulation pumps": circulation * 9.81 * 4 / 1000 / (0.75 * 0.95),
+        "Vacuum pump": 200 / 3600 * 0.28705 * 313.15 * math.log(101.325 / 9) / 0.35,
+        "Centrifuges": 3 * flow["S18"] / 1000,
+        "Dryer drive": _drum_kw(flow["S18"], 1.0, 4.0),
+        "Dryer exhaust fan": _m3_s(kg["S23"], 393.15) * 2.5 / 0.65,
+        "Conveyors": lift({"S1": 40, "S22": 30, "S4": 20, "S6": 20, "S18": 15}) / 0.50,
+    }  # fmt: skip
+    expected["Auxiliaries"] = 0.10 * sum(expected.values())
+    assert set(load_table) == {*expected, "Sum"}
+    for name, kw in expected.items():
+        # the circulation, and through it the auxiliaries, rests on the coarser heat balance above
+        rel = {"Crystallizer circulation pumps": 0.03, "Auxiliaries": 0.02}.get(name, 0.003)
+        assert load_table[name] == pytest.approx(kw, rel=rel), name
+    assert duty["P1"] == pytest.approx(sum(expected.values()), rel=0.015)
+
+
+def test_electricity_closes_from_the_loads_to_the_inventory(sheet, kg, duty, load_table):
+    parts = sum(kw for name, kw in load_table.items() if name != "Sum")
+    assert load_table["Sum"] == pytest.approx(parts, abs=0.5)
+    assert load_table["Sum"] == pytest.approx(duty["P1"], abs=0.5)
+    # one electricity stream, so nothing is counted beside the sum
+    assert [s["id"] for s in sheet["streams"] if s["from"].startswith("POWER.")] == ["P1"]
+    amount = {x["key"]: x["amount"] for x in _load("lca/dataset.yaml")["exchanges"]}
+    assert amount["feed:POWER"] == pytest.approx(duty["P1"], rel=1e-5)
+    per_kg = amount["feed:POWER"] / amount["product:SODA"]
+    assert per_kg == pytest.approx(0.0326, abs=5e-5)
+    # the sector's purchased electricity (DOE 2002, Table 3-1) stays a comparison, not an input
+    sector = [1600 / (13.4 * 0.90718), 1300 / (15.8 * 0.90718)]  # kWh/t, 1992 and 1997
+    assert sum(sector) / 2 == pytest.approx(111.1, abs=0.1)
+    assert per_kg * 1000 < 0.5 * min(sector)
+    kpi = _load("benchmarks/inorganic-chemicals.yaml", KIT)["kpis"]["trona-soda-ash-electricity"]
+    assert kpi["references"][0]["range"] == pytest.approx([min(sector) / 1000, max(sector) / 1000], abs=1e-4)
+
+
+def test_cooling_water_pumping_is_left_to_its_utility():
+    """D-013: the linked cooling-tower dataset holds the pumps and fans, so P1 must not."""
+    tower = {x["key"]: x for x in _load("lca/dataset.yaml", KIT / "processes" / "utility-cooling-tower")["exchanges"]}
+    assert tower["feed:POWER"]["amount"] > 0
+    boundary = (PROCESS / "DESIGN.md").read_text(encoding="utf-8").split("**Boundary.**")[1].split("**Comparison")[0]
+    assert "cooling-water pumps and tower fans" in " ".join(boundary.split())
 
 
 def test_inventory_per_kg_follows_the_streams(kg):

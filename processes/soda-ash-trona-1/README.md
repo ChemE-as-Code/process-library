@@ -22,7 +22,7 @@ Per t of dense soda ash, in the design case:
 | trona ore (92.5 wt% trona) | 1.596 t |
 | natural gas to the calciner | 1.79 GJ (LHV) |
 | steam to the evaporators and the dryer | 1.74 and 0.79 GJ |
-| electricity (ASSUMED) | 111 kWh |
+| electricity (sum of the refinery's loads, D-013) | 33 kWh |
 | make-up water | 0.456 t |
 | CO2 from the trona, from the fuel | 144 kg, 98 kg |
 | tailings slurry (dry insolubles), purge liquor | 295 kg (118 kg), 111 kg |
@@ -31,8 +31,10 @@ What to know before using them:
 
 - Every stream comes from `scripts/monohydrate_balance.py`, a heat and material balance on sourced
   and ASSUMED parameters. No electrolyte model or property package covers the liquor (D-009).
-- The total, 5.2 GJ/t with boiler losses, is inside a producer's published range and below the older
+- The total, 4.9 GJ/t with boiler losses, is inside a producer's published range and below the older
   range of the LVIC-S BREF (D-011).
+- Electricity is calculated load by load, mostly on ASSUMED heads, pressure drops and efficiencies. The
+  US sector's average, 111 kWh/t with mines and other products, is only a comparison (D-013).
 - The LCI is preliminary: the ore, the tailings, the purge, the dust and the filter materials are gaps (D-010).
 - The Solvay counterpart is `soda-ash-1`. It makes light soda ash, this plant dense (D-011).
 

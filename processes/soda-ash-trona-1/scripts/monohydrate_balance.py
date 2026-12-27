@@ -4,7 +4,7 @@ An independent sequential balance. Core has no electrolyte model of Na2CO3-H2O (
 support covers aqueous NaCl) and its furnace route refuses trona, so this script supplies every
 stream and duty of process/flowsheet.yaml, which carries them as ASSUMED with this script as
 their source. Each parameter below names its source or says ASSUMED; DESIGN.md D-002 to D-008
-give the reasons. Enthalpies are formation enthalpies plus constant heat capacities, so that the
+and D-013 give the reasons. Enthalpies are formation enthalpies plus constant heat capacities, so that the
 heats of decomposition, dissolution, crystallisation and dehydration are inside one balance.
 
 Run: cheme run scripts/monohydrate_balance.py            the balances and figures per t
@@ -16,6 +16,7 @@ Standard library only.
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -40,10 +41,10 @@ MW = {k: sum(AW[e] * n for e, n in v.items()) for k, v in ELEMENTS.items()}
 
 # --- basis (D-002) ---------------------------------------------------------------------------
 PRODUCT = 100000.0      # kg/h dense soda ash (ASSUMED)
-P_POWER = 111.1         # kWh/t: US potash, soda ash and borate industry, purchased electricity
-                        # over production, mean of 1992 (1600 GWh, 13.4 M short tons) and 1997
-                        # (1300 GWh, 15.8 M short tons), DOE mining profile Table 3-1; ASSUMED
-                        # for this plant (D-008)
+P_SECTOR = 111.1        # kWh/t, for comparison only, used in no stream: US potash, soda ash and
+                        # borate industry, purchased electricity over production, mean of 1992
+                        # (1600 GWh, 13.4 M short tons) and 1997 (1300 GWh, 15.8 M short tons),
+                        # DOE mining profile Table 3-1; mines and other products included (D-013)
 
 # --- ore (D-003), mass fractions -------------------------------------------------------------
 ORE = {"TRONA": 0.925,  # middle of the 90-95 % of US 4,160,812 A
@@ -84,6 +85,32 @@ LOSS_EVAP = 0.03        # heat loss of each effect over the heat supplied to it 
 T_PROD, T_VAP = 423.15, 393.15    # K, dense ash and dryer vapour (ASSUMED)
 LOSS_DRYER = 0.05       # over the steam heat (ASSUMED)
 ETA_BOILER = 0.85       # only for the fuel-equivalent total compared with the literature (ASSUMED)
+
+# --- electric loads (D-013), at the motor terminals; ASSUMED unless a source is named ---------
+G, R_GAS, P_ATM = 9.80665, 8.314463, 101.325        # m/s2, kJ/(kmol K), kPa
+ETA_FAN = 0.65          # fan and motor together, EPA cost manual eq. 3.46
+DP_FAN = {"air": 2.5, "gas": 3.0, "dryer": 2.5}     # kPa. gas: 1.12 kPa of ducts and precipitator
+                        # (4.48 in. H2O, EPA cost manual 3.4.5.5), the rest cyclones and kiln
+ACFM = 0.3048**3 / 60   # m3/s
+ESP_AREA = 35144.0 / (50000 * ACFM)  # ft2 of plate per m3/s, worked example of the EPA manual
+ESP_POWER = 1.94e-3     # kW/ft2 of plate, rectifiers and rappers, EPA cost manual eq. 3.48
+DRUM = {"kiln": (0.5, 1.15, 2.5), "dryer": (0.5, 1.0, 4.0)}  # h residence, m horizontal offset of
+                        # the bed's centre of mass, rpm
+ETA_DRUM = 0.85         # gear, rollers and motor
+DT_CIRC, H_CIRC = 3.0, 4.0  # K rise of the magma per pass through an effect's heater, m head
+ETA_CIRC, ETA_PUMP, ETA_MOTOR = 0.75, 0.70, 0.95
+HEAD = {"slurry": 20, "weak": 20, "under": 20, "clear": 50, "tail": 40, "cond": 30, "mag": 25,
+        "recycle": 25, "purge": 25}  # m; `clear` through the carbon beds and the filter. The
+                        # make-up water arrives at 300 kPa(a) and needs no pump
+AIR_LEAK, P_VAC, T_VAC, ETA_VAC = 200.0, 9.0, 313.15, 0.35  # kg/h of air, kPa(a), K, isothermal
+                        # efficiency of the liquid-ring pump with its motor
+E_CENTRIFUGE = 3.0      # kWh/t of cake
+AGITATION, RHO_SLURRY, TAU_DISS = 0.5, 1300.0, 0.5  # kW/m3, kg/m3, h in the dissolver
+RAKES = 30.0            # kW, clarifier and thickener together
+LIFT = {"ore": 40, "ash": 20, "cake": 15, "product": 30, "dust_return": 20}  # m of conveying
+ETA_CONVEYOR = 0.50
+AUXILIARY = 0.10        # over the loads above: instrument air, lighting, controls, building
+                        # ventilation, transformer losses
 
 # --- enthalpies ------------------------------------------------------------------------------
 # kJ/mol at 298.15 K, Robie and Hemingway (1995) USGS Bulletin 2131, first tables; dissolved
@@ -277,6 +304,9 @@ def solve():
         t_slurry = new
     d["q_evap"] = hi / 3600
     d["q_condenser"] = q_cond / 3600
+    # heat into the liquor of the three effects together: slurry and vapour out less the feed in
+    d["q_effects"] = sum(f * (h(slurry, t) + h({"H2O": v}, t, True) - h_feed)
+                         for f, t in zip(shares, T_EFF, strict=True)) / 3600
     temp["slurry"] = t_slurry
     temp["cond"] = sum(f * t for f, t in zip(shares, sat, strict=True))
     d["loss_evap"] = (hi + h_feed - h(slurry, t_slurry) - h(s["cond"], temp["cond"]) - q_cond) / 3600
@@ -298,8 +328,45 @@ def solve():
     q = h(s["product"], T_PROD) + h(s["dryer_vent"], T_VAP, True) - h(s["cake"], t_slurry)
     d["q_dryer"] = q / (1 - LOSS_DRYER) / 3600
     d["loss_dryer"] = d["q_dryer"] * LOSS_DRYER
-    d["power"] = P_POWER * PRODUCT / 1000
+    loads = electric_loads(s, d["q_effects"])
+    d["power"] = sum(loads.values())
     return s, d, temp
+
+
+def electric_loads(s, q_effects: float) -> dict[str, float]:
+    """kW at the motor terminals of the refinery's principal drives (D-013). The cooling-water
+    pumps and tower fans belong to the cooling-water utility, crushing to the mine."""
+    def volume(stream: dict[str, float], temp: float) -> float:  # m3/s of ideal gas, without dust
+        n = sum(m / MW[c] for c, m in stream.items() if c != "NA2CO3")
+        return n * R_GAS * temp / P_ATM / 3600
+
+    def drum(name: str, feed: float) -> float:
+        hours, arm, rpm = DRUM[name]
+        return feed * hours * G * arm * rpm * 2 * math.pi / 60 / 1000 / ETA_DRUM
+
+    def lifting(metres: dict[str, float]) -> float:
+        return sum(total(s[k]) / 3600 * G * m / 1000 for k, m in metres.items())
+
+    gas = volume(s["raw_gas"], T_GAS)
+    magma_cp = sum(m * CP[c] for c, m in s["mag"].items()) / total(s["mag"])
+    circulation = q_effects / (magma_cp * DT_CIRC)  # kg/s, three effects together
+    loads = {
+        "Kiln drive": drum("kiln", total(s["ore"]) + total(s["dust_return"])),
+        "Combustion air blower": volume(s["air"], T0) * DP_FAN["air"] / ETA_FAN,
+        "Kiln induced-draught fan": gas * DP_FAN["gas"] / ETA_FAN,
+        "Electrostatic precipitator": gas * ESP_AREA * ESP_POWER,
+        "Dissolver agitator": AGITATION * TAU_DISS * total(s["slurry"]) / RHO_SLURRY / ETA_MOTOR,
+        "Clarifier and thickener rakes": RAKES,
+        "Process pumps": lifting(HEAD) / (ETA_PUMP * ETA_MOTOR),
+        "Crystallizer circulation pumps": circulation * G * H_CIRC / 1000 / (ETA_CIRC * ETA_MOTOR),
+        "Vacuum pump": AIR_LEAK / 28.96 / 3600 * R_GAS * T_VAC * math.log(P_ATM / P_VAC) / ETA_VAC,
+        "Centrifuges": E_CENTRIFUGE * total(s["cake"]) / 1000,
+        "Dryer drive": drum("dryer", total(s["cake"])),
+        "Dryer exhaust fan": volume(s["dryer_vent"], T_VAP) * DP_FAN["dryer"] / ETA_FAN,
+        "Conveyors": lifting(LIFT) / ETA_CONVEYOR,
+    }
+    loads["Auxiliaries"] = AUXILIARY * sum(loads.values())
+    return loads
 
 
 def write_balance_output(cases) -> None:
@@ -348,7 +415,7 @@ def energy(d):
         ("Q2", "Surface condenser of the third effect", "X301.cw", "CW.x301", d["q_condenser"], "D-007"),
         ("Q3", "Condensate cooler", "E202.cw", "CW.e202", d["q_cooler"], "surplus heat of the dissolving section, D-005"),
         ("Q4", "HP steam to the steam-tube dryer", "HPS.dr401", "DR401.heat", d["q_dryer"], "dehydration and drying, 5 % loss, D-008"),
-        ("P1", "Electric power (all drives, lumped)", "POWER.aux", "X301.power", d["power"], "111.1 kWh/t, DOE mining profile Table 3-1, D-008"),
+        ("P1", "Electric power (all drives, lumped)", "POWER.aux", "X301.power", d["power"], "sum of the refinery's principal loads, D-013"),
     ]
 
 
@@ -399,8 +466,13 @@ def report(s, d, temp) -> None:
     print(f"plant enthalpy balance: residual {heat_in - heat_out:.3f} kW")
     fuel = s["fuel"]["CH4"] * d["lhv"] / 1e6 / t
     evap, dry = d["q_evap"] * 3.6 / 1000 / t, d["q_dryer"] * 3.6 / 1000 / t
-    power = P_POWER * 3.6 / 1000
+    power = d["power"] * 3.6 / 1000 / t
     tot = fuel + (evap + dry) / ETA_BOILER + power
+    for name, kw in electric_loads(s, d["q_effects"]).items():
+        print(f"  {name:32s}{kw:8.1f} kW {kw / t:7.2f} kWh/t {kw / d['power']:7.1%}")
+    print(f"electricity {d['power'] / t:.2f} kWh/t; US sector figure, for comparison only, "
+          f"{P_SECTOR} kWh/t (ratio {d['power'] / t / P_SECTOR:.2f}); with it the fuel equivalent "
+          f"below would be {tot - power + P_SECTOR * 3.6 / 1000:.3f} GJ/t")
     soda = s["ash"]["NA2CO3"] + s["stack_dust"]["NA2CO3"]
     print(f"per t: ore {total(s['ore']) / t:.1f} kg, trona {s['ore']['TRONA'] / t:.1f}, water "
           f"{total(s['pw']) / t:.1f}, methane {total(s['fuel']) / t:.2f} kg = {fuel:.3f} GJ (LHV "

@@ -4,7 +4,7 @@
 # Dense soda ash from crushed trona ore by the monohydrate process (D-001), 100 t/h. Every stream
 # value and duty below `streams:` is written by `cheme run scripts/monohydrate_balance.py --write`
 # and ASSUMED: the script is an independent heat and material balance on sourced and assumed
-# parameters (D-002 to D-008), because core has no model of the Na2CO3-H2O liquor and its furnace
+# parameters (D-002 to D-008, D-013), because core has no model of the Na2CO3-H2O liquor and its furnace
 # route refuses trona (D-009). Do not edit the streams by hand; change the script.
 schema: cheme/process/v1
 kind: flowsheet
@@ -487,5 +487,5 @@ streams:
   - {id: Q2, title: "Surface condenser of the third effect", kind: energy, from: X301.cw, to: CW.x301, state: {design: {duty: {value: 48472.52, provenance: assumed, source: "scripts/monohydrate_balance.py: D-007"}}}}
   - {id: Q3, title: "Condensate cooler", kind: energy, from: E202.cw, to: CW.e202, state: {design: {duty: {value: 1792.09, provenance: assumed, source: "scripts/monohydrate_balance.py: surplus heat of the dissolving section, D-005"}}}}
   - {id: Q4, title: "HP steam to the steam-tube dryer", kind: energy, from: HPS.dr401, to: DR401.heat, state: {design: {duty: {value: 21947.84, provenance: assumed, source: "scripts/monohydrate_balance.py: dehydration and drying, 5 % loss, D-008"}}}}
-  - {id: P1, title: "Electric power (all drives, lumped)", kind: energy, from: POWER.aux, to: X301.power, state: {design: {duty: {value: 11110.00, provenance: assumed, source: "scripts/monohydrate_balance.py: 111.1 kWh/t, DOE mining profile Table 3-1, D-008"}}}}
+  - {id: P1, title: "Electric power (all drives, lumped)", kind: energy, from: POWER.aux, to: X301.power, state: {design: {duty: {value: 3259.75, provenance: assumed, source: "scripts/monohydrate_balance.py: sum of the refinery's principal loads, D-013"}}}}
 layout: {bfd: {}, pfd: {}}
