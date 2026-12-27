@@ -27,7 +27,7 @@ validation:
 chemistry:
   inputs:
     - {chemical: synthesis-gas, role: feedstock, note: "Raw gas ahead of the acid gas removal of syngas-residue-pox-1 (its stream S17, not its product): 3.39 mol% CO2, 0.42 mol% H2S, 60 bar(a), 313 K (D-003)"}
-    - {chemical: methanol, role: reactant, note: "Solvent make-up for losses with the product streams and the effluent; rate open (D-006)"}
+    - {chemical: methanol, role: feedstock, note: "Solvent make-up for losses with the product streams and the effluent; rate open (D-006)"}
   outputs:
     # The operation has no product of its own to sell: it cleans a gas that stays inside a site.
     # The treated gas is therefore the reference flow. It has no inventory_key and no grade, so it
@@ -36,7 +36,7 @@ chemistry:
       role: main-product
       note: "product:acid-gas-removal-1: treated clean gas, the reference flow of an operation without a saleable main product; H2/CO 0.93, total sulfur at most 0.1 ppmv and CO2 at most 0.1 mol% (both ASSUMED targets, D-004). No dataset exists yet."
     - {chemical: hydrogen-sulfide, role: waste, note: "H2S-rich fraction, 40 mol% H2S with the rest CO2 (ASSUMED, D-005), intended for a Claus unit such as sulfur-recovery-1"}
-    - {chemical: carbon-dioxide, role: by-product, note: "Separate low-pressure CO2 stream, at least 98.5 mol% (ASSUMED target, D-005); no consumer chosen, vented until there is one"}
+    - {chemical: carbon-dioxide, role: emission, note: "Separate low-pressure CO2 stream, at least 98.5 mol% (ASSUMED target, D-005), vented to air: no consumer is chosen (D-005, D-006)"}
     - {chemical: wastewater, role: waste, note: "Water of the feed gas from the methanol/water column, with residual methanol; rate and content open (D-006)"}
   utilities:
     - {chemical: electricity, role: utility, note: "Refrigeration, solvent pumps and flash gas recompression; demand open (D-008)"}
