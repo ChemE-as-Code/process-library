@@ -79,12 +79,33 @@ Thus 1001 = 0.20 + 0.80 + 1000 kg Mo, or 99.90% saleable recovery.
 Reacting 1000.80 kg Mo equivalent scales both stages by 1.0008, giving
 563.71 kg water and 701.36 Nm³ H2 consumed.
 
-**Hydrogen sensitivity (ASSUMED).** Feed each stage twice its theoretical
-requirement (100% excess), remove all water and purge 5% of unused dry gas.
-Combined furnace feed is 1402.73 Nm³ per tonne shipped. Of the unused gas,
-35.07 Nm³ leaves in purge and 666.29 Nm³ recycles. Fresh supply equals
-consumption plus purge, **736.43 Nm³/t**. Values rounded independently.
-Neither circulation nor purge is a measured operating requirement.
+**Metal-stage equilibrium.** For MoO2 + 2 H2 → Mo + 2 H2O with pure solids
+and ideal gases, the equilibrium pressure ratio is
+r = p(H2O)/p(H2) = √K = exp(−ΔG°/(2RT)). NIST Shomate data [4] give
+ΔG° of +4.07 and −1.35 kJ/mol Mo at 1000 and 1100 °C, respectively,
+so r is 0.825 and 1.061. Reduction requires a local ratio below r.
+
+With dry inlet gas and complete conversion, feeding λ times stoichiometric
+H2 gives an outlet molar ratio of 1/(λ − 1). Keeping the outlet reducing
+requires λ > 1 + 1/r. The threshold falls from 2.212× at 1000 °C to
+1.943× at 1100 °C (about 1034 and 908 Nm³ H2/t shipped in the loss case).
+At 2× the ratio is 1, above the cold-end limit.
+
+**Hydrogen sensitivity (ASSUMED).** For the loss case, feed the dioxide
+stage 2× stoichiometric H2 and the metal stage 4× (300% excess), giving
+a metal-stage outlet ratio of 0.333. Remove all water and purge 5% of
+each stage’s unused dry gas. All flows below are Nm³ H2 per tonne shipped.
+
+| Flow | Calculation | Nm³/t |
+|---|---|---:|
+| Combined furnace feed | 467.58 + 1870.30 | 2337.88 |
+| Unused gas | Feed less consumption | 1636.51 |
+| Purge | 5% of unused gas | 81.83 |
+| Recycle | 95% of unused gas | 1554.69 |
+| Fresh supply | Consumption plus purge | **783.19** |
+
+Values rounded independently. Neither circulation nor purge is a measured
+operating requirement.
 
 ## Source register
 
@@ -98,6 +119,13 @@ Neither circulation nor purge is a measured operating requirement.
 3. [Ullmann’s, Molybdenum and Molybdenum Compounds, pub2](https://doi.org/10.1002/14356007.a16_655.pub2),
    §§4.2 and 4.4–5, pp. 9–16. Issue author reports reading production sections.
    Licensed discovery pointer only, not independently accessed or used for numbers.
+4. NIST Chemistry WebBook, Chase (1998), Shomate coefficients for solid
+   [MoO2](https://webbook.nist.gov/cgi/cbook.cgi?ID=C18868434&Mask=2) and
+   [Mo](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7439987&Mask=2), gaseous
+   [H2](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1) and
+   [H2O](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1).
+   Calculated ΔG° from formation enthalpies at 298.15 K, enthalpy increments
+   and standard entropies at 1273.15 and 1373.15 K.
 
 Public patent access implies no assumed reuse licence or freedom to operate.
 Only factual citations, original scope notes and calculations are used here.
