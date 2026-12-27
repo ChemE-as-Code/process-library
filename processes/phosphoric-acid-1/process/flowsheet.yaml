@@ -178,10 +178,8 @@ steps:
     block: GRD
     title: Ball mill (rock grinding)
     class: Milling
-    recovery:
-      outlets: {out: {FAP: 1.0, CAF2: 1.0, CACO3: 1.0, SIO2: 1.0, GANG: 1.0}}
-      provenance: assumed
-      source: "D-003: the mill passes the rock unchanged (a pass-through written as a full recovery, L-5); dust from grinding is left out (lca/lca.yaml cut-off)"
+    # core refuses `recovery:` on a pass-through class (the class already passes everything on):
+    # D-003: the mill passes the rock unchanged; dust from grinding is left out (lca/lca.yaml cut-off)
     links: [{target: equipment, ref: G-101}]
     ports:
       - {id: in, direction: in, delegates: rock}
@@ -464,7 +462,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {FAP: 0.7911, CAF2: 0.0210, CACO3: 0.1023, SIO2: 0.0190, GANG: 0.0666}, provenance: assumed, source: "D-003: a mineral model of the Khouribga analysis (SRC-1, Table 5.2; SRC-2, Table 1): fluorapatite for its 33.4 % P2O5, fluorite for the rest of its 4.0 % F, calcite for its 4.5 % CO2, quartz for its 1.9 % SiO2, the other 6.66 % (Al, Fe, Mg, Na, K oxides, 1.6 % SO3, organics) one inert lump; 51.2 % CaO against the analysis's 50.6 %; dry"}
-        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: spec rate (S33 H3PO4 flow kg/h 57531.3)', fingerprint: 46a8b483f711ddf1}
+        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: spec rate (S33 H3PO4 flow kg/h 57531.3)', fingerprint: 3221c37753793bb6}
   - id: S2
     title: Ground rock
     from: G101.out
@@ -473,8 +471,8 @@ streams:
     state:
       design:
         temperature: {value: 298.15, provenance: assumed, source: "D-008: the mill's heat left out"}
-        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: separator G101 from S1', fingerprint: c32ee1ab9724e9b8}
-        composition: {basis: mole_fraction, values: {FAP: 0.366137, CAF2: 0.0627786, CACO3: 0.238562, SIO2: 0.0738076, GANG: 0.258715}, provenance: calculated, source: 'cheme process propagate: separator G101 from S1', fingerprint: c32ee1ab9724e9b8}
+        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: pass-through G101 from S1', fingerprint: a83c26c901ae62ee}
+        composition: {basis: mass_fraction, values: {FAP: 0.7911, CAF2: 0.021, CACO3: 0.1023, SIO2: 0.019, GANG: 0.0666}, provenance: calculated, source: 'cheme process propagate: pass-through G101 from S1', fingerprint: a83c26c901ae62ee}
   - id: S3
     title: Sulfuric acid 98.5 wt%
     from: ACID.out
@@ -485,7 +483,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis"}
         pressure: {value: 400, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "the product of sulfuric-acid-1, 98.5 wt% (D-004)"}
-        flow: {value: 112623.0, provenance: calculated, source: 'cheme process propagate: spec acid (S14 H2SO4 mass fraction 0.02)', fingerprint: 46a8b483f711ddf1}
+        flow: {value: 112623.0, provenance: calculated, source: 'cheme process propagate: spec acid (S14 H2SO4 mass fraction 0.02)', fingerprint: 3221c37753793bb6}
   - id: S4
     title: Return acid to the attack tanks
     from: M302.out
@@ -494,8 +492,8 @@ streams:
     state:
       design:
         temperature: {value: 343.15, provenance: assumed, source: "D-008: the filtrates leave the filter 5 K below the slurry (ASSUMED)"}
-        flow: {value: 431987.0, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 962518cf9f6f2294}
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0582499, H2SO4: 0.00301096, H2O: 0.936477, H2SIF6: 0.00226264, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+        flow: {value: 431987.0, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 5a5ce01169f1e8a7}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0582499, H2SO4: 0.00301096, H2O: 0.936477, H2SIF6: 0.00226264, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 5a5ce01169f1e8a7}
   - id: S5
     title: Attack tank feed
     from: M201.out
@@ -503,8 +501,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.00999328, CAF2: 0.00171347, CACO3: 0.00651127, SIO2: 0.00201449, GANG: 0.00706132, H2SO4: 0.0581913, H2O: 0.859287, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0531627, H2SIF6: 0.00206503, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: 81419660d6114b3e}
-        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: 3b089ffe56bf3126}
+        composition: {basis: mole_fraction, values: {FAP: 0.00999328, CAF2: 0.00171347, CACO3: 0.00651128, SIO2: 0.00201449, GANG: 0.00706133, H2SO4: 0.0581913, H2O: 0.859287, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0531627, H2SIF6: 0.00206503, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: 7972661688ae4a04}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: a88b7f3a49e0ffa3}
   - id: S6
     title: Attacked slurry
     from: R201.out
@@ -512,8 +510,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000108125, CAF2: 0.00185393, CACO3: 0.0, SIO2: 0.00217963, GANG: 0.00764018, GYP: 0.0595937, DCPD: 0.000973124, H3PO4: 0.0886607, H2SO4: 0.00336785, H2O: 0.815639, H2SIF6: 0.00223431, HF: 0.0107044, SIF4: 0.0, CO2: 0.00704504}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: af8a1505ba6224b1}
-        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: 349f55676d35a88a}
+        composition: {basis: mole_fraction, values: {FAP: 0.000108125, CAF2: 0.00185393, CACO3: 0.0, SIO2: 0.00217963, GANG: 0.00764019, GYP: 0.0595937, DCPD: 0.000973124, H3PO4: 0.0886607, H2SO4: 0.00336784, H2O: 0.815639, H2SIF6: 0.00223431, HF: 0.0107044, SIF4: 0.0, CO2: 0.00704505}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: 17e3b85383097395}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: fd52140c59178d11}
   - id: S7
     title: Attack tank slurry
     from: R202.out
@@ -522,8 +520,8 @@ streams:
     state:
       design:
         temperature: {value: 348.15, provenance: given, source: "D-004: 75 C, the middle of the dihydrate's 70-80 C (SRC-1, 5.4.1; SRC-2, 2.3.1)"}
-        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: e412ca5a41673443}
-        composition: {basis: mole_fraction, values: {FAP: 0.000108518, CAF2: 0.00308004, CACO3: 0.0, SIO2: 0.00097356, GANG: 0.00766796, GYP: 0.0585911, DCPD: 0.000976663, H3PO4: 0.0889831, H2SO4: 0.00459947, H2O: 0.823472, H2SIF6: 0.00345643, HF: 0.00102062, SIF4: 0.0, CO2: 0.00707066}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: 4cd41768adf1a803}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: 67e59ff6917864c2}
+        composition: {basis: mole_fraction, values: {FAP: 0.000108518, CAF2: 0.00308004, CACO3: 0.0, SIO2: 0.00097356, GANG: 0.00766797, GYP: 0.0585911, DCPD: 0.000976663, H3PO4: 0.0889831, H2SO4: 0.00459946, H2O: 0.823472, H2SIF6: 0.00345643, HF: 0.00102062, SIF4: 0.0, CO2: 0.00707067}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: 1bb5be6d51aeb3e6}
   - id: S8
     title: Attack tank off-gas
     from: V201.gas
@@ -531,8 +529,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.093469, SIF4: 0.0, CO2: 0.906531}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
-        flow: {value: 6120.26, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.0934688, SIF4: 0.0, CO2: 0.906531}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: bd4a59b961b80938}
+        flow: {value: 6120.27, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: bd4a59b961b80938}
   - id: S9
     title: Slurry to the flash cooler
     from: V201.liq
@@ -540,8 +538,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000109371, CAF2: 0.00310425, CACO3: 0.0, SIO2: 0.000981213, GANG: 0.00772824, GYP: 0.0590517, DCPD: 0.00098434, H3PO4: 0.0896826, H2SO4: 0.00463563, H2O: 0.829945, H2SIF6: 0.0034836, HF: 0.000293883, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
-        flow: {value: 668457.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+        composition: {basis: mole_fraction, values: {FAP: 0.000109371, CAF2: 0.00310425, CACO3: 0.0, SIO2: 0.000981213, GANG: 0.00772825, GYP: 0.0590517, DCPD: 0.00098434, H3PO4: 0.0896826, H2SO4: 0.00463562, H2O: 0.829945, H2SIF6: 0.0034836, HF: 0.000293883, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: bd4a59b961b80938}
+        flow: {value: 668457.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: bd4a59b961b80938}
   - id: S10
     title: Flash cooler vapour
     from: V202.vap
@@ -550,8 +548,8 @@ streams:
     state:
       design:
         temperature: {value: 348.15, provenance: assumed, source: "D-008: leaves at the slurry's temperature"}
-        flow: {value: 36732.6, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.997312, H2SIF6: 0.0, HF: 0.00268758, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+        flow: {value: 36732.6, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 2295f88ae0329adc}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.997312, H2SIF6: 0.0, HF: 0.00268758, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 2295f88ae0329adc}
   - id: S11
     title: Cooled slurry
     from: V202.liq
@@ -560,8 +558,8 @@ streams:
     state:
       design:
         temperature: {value: 348.15, provenance: assumed, source: "D-008: the attack tanks held at 75 C by the flash cooler (the slurry's cooling in the cooler and its return to the tanks are not modelled)"}
-        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
-        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867707, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520476, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 2295f88ae0329adc}
+        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867708, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520475, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 2295f88ae0329adc}
   - id: S12
     title: Slurry to the filter
     from: P201.out
@@ -569,8 +567,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867707, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520476, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 2aadf832e4c027a9}
-        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 2aadf832e4c027a9}
+        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867708, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520475, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: d70eb9634a42597b}
+        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: d70eb9634a42597b}
   - id: S13
     title: First filtrate
     from: F301.filtrate
@@ -578,8 +576,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
-        flow: {value: 319760.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566222, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: e67e89c81b010dee}
+        flow: {value: 319760.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: e67e89c81b010dee}
   - id: S14
     title: Filter acid (28 % P2O5) to concentration
     from: S301.prod
@@ -588,8 +586,8 @@ streams:
     state:
       design:
         temperature: {value: 343.15, provenance: assumed, source: "D-008: the filtrates leave the filter 5 K below the slurry (ASSUMED)"}
-        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13 S15', fingerprint: 0670f78ad1a10e4a}
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 8b16c21263942160}
+        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13 S15', fingerprint: c9a0d393e24aea9e}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566222, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 010ddf4ac9251dab}
   - id: S15
     title: First filtrate returned
     from: S301.ret
@@ -597,8 +595,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 8b16c21263942160}
-        flow: {value: 170951.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 4f9434dedb623a5c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566222, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 010ddf4ac9251dab}
+        flow: {value: 170951.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 95973ddf4189be0f}
   - id: S16
     title: Filter cake after filtration
     from: F301.cake
@@ -606,8 +604,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000400822, CAF2: 0.0113764, CACO3: 0.0, SIO2: 0.00359594, GANG: 0.0283224, GYP: 0.216412, DCPD: 0.0036074, H3PO4: 0.0806552, H2SO4: 0.00416902, H2O: 0.648328, H2SIF6: 0.00313295, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
-        flow: {value: 311964.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+        composition: {basis: mole_fraction, values: {FAP: 0.000400822, CAF2: 0.0113764, CACO3: 0.0, SIO2: 0.00359594, GANG: 0.0283224, GYP: 0.216412, DCPD: 0.0036074, H3PO4: 0.0806552, H2SO4: 0.00416901, H2O: 0.648328, H2SIF6: 0.00313295, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: e67e89c81b010dee}
+        flow: {value: 311964.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: e67e89c81b010dee}
   - id: S17
     title: First wash filtrate
     from: F302.filtrate
@@ -615,8 +613,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0329105, H2SO4: 0.00170112, H2O: 0.96411, H2SIF6: 0.00127837, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
-        flow: {value: 261036.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0329105, H2SO4: 0.00170112, H2O: 0.96411, H2SIF6: 0.00127837, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: 13cd9b5cec40dddc}
+        flow: {value: 261036.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: 13cd9b5cec40dddc}
   - id: S18
     title: Cake after the first wash
     from: F302.cakeout
@@ -624,8 +622,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000313763, CAF2: 0.00890544, CACO3: 0.0, SIO2: 0.0028149, GANG: 0.0221707, GYP: 0.169407, DCPD: 0.00282387, H3PO4: 0.00120045, H2SO4: 6.20511e-05, H2O: 0.792255, H2SIF6: 4.663e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
-        flow: {value: 301565.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+        composition: {basis: mole_fraction, values: {FAP: 0.000313763, CAF2: 0.00890544, CACO3: 0.0, SIO2: 0.0028149, GANG: 0.0221707, GYP: 0.169407, DCPD: 0.00282387, H3PO4: 0.00120045, H2SO4: 6.2051e-05, H2O: 0.792255, H2SIF6: 4.663e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: 13cd9b5cec40dddc}
+        flow: {value: 301565.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: 13cd9b5cec40dddc}
   - id: S19
     title: Second wash filtrate to the first wash
     from: F303.filtrate
@@ -633,8 +631,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.000555866, H2SO4: 2.8733e-05, H2O: 0.999394, H2SIF6: 2.15919e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 962518cf9f6f2294}
-        flow: {value: 250637.0, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.000555866, H2SO4: 2.8733e-05, H2O: 0.999394, H2SIF6: 2.15919e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 5a5ce01169f1e8a7}
+        flow: {value: 250637.0, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 5a5ce01169f1e8a7}
   - id: S20
     title: Wash water
     from: WW.out
@@ -645,7 +643,7 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-008: hot wash water, 60 C (ASSUMED)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-004)"}
-        flow: {value: 225680.0, provenance: calculated, source: 'cheme process propagate: spec wash (S14 H3PO4 mass fraction 0.386611)', fingerprint: 46a8b483f711ddf1}
+        flow: {value: 225680.0, provenance: calculated, source: 'cheme process propagate: spec wash (S14 H3PO4 mass fraction 0.386611)', fingerprint: 3221c37753793bb6}
   - id: S21
     title: Phosphogypsum cake to the stack
     from: F303.cakeout
@@ -653,8 +651,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.000395833, CAF2: 0.0112348, CACO3: 0.0, SIO2: 0.00355118, GANG: 0.0279698, GYP: 0.213718, DCPD: 0.0035625, H3PO4: 1.70972e-05, H2SO4: 8.83752e-07, H2O: 0.739549, H2SIF6: 6.6412e-07, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: b98644052cc8e04e}
-        flow: {value: 276608.0, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: b98644052cc8e04e}
+        composition: {basis: mole_fraction, values: {FAP: 0.000395833, CAF2: 0.0112348, CACO3: 0.0, SIO2: 0.00355118, GANG: 0.0279698, GYP: 0.213718, DCPD: 0.0035625, H3PO4: 1.70972e-05, H2SO4: 8.8375e-07, H2O: 0.739549, H2SIF6: 6.6412e-07, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: 75eea9e4b0479a3e}
+        flow: {value: 276608.0, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: 75eea9e4b0479a3e}
   - id: S22
     title: Scrubber water
     from: SW.out
@@ -665,7 +663,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water; recycled pond water in a closed-loop plant (D-007)"}
-        flow: {value: 2599.34, provenance: calculated, source: 'cheme process propagate: spec rate (0.02 x S1)', fingerprint: 46a8b483f711ddf1}
+        flow: {value: 2599.34, provenance: calculated, source: 'cheme process propagate: spec rate (0.02 x S1)', fingerprint: 3221c37753793bb6}
   - id: S23
     title: Scrubbed off-gas to the stack
     from: T201.gasout
@@ -673,8 +671,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.000659445, SIF4: 0.0, CO2: 0.999341}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
-        flow: {value: 5847.99, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.000659443, SIF4: 0.0, CO2: 0.999341}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: 39b0c4f9ad421b85}
+        flow: {value: 5848.0, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: 39b0c4f9ad421b85}
   - id: S24
     title: Off-gas scrubber liquor to the pond
     from: T201.liq
@@ -682,8 +680,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.91381, H2SIF6: 0.0, HF: 0.0861904, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
-        flow: {value: 2871.61, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.91381, H2SIF6: 0.0, HF: 0.0861903, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: 39b0c4f9ad421b85}
+        flow: {value: 2871.61, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: 39b0c4f9ad421b85}
   - id: S25
     title: Flash cooler condensate to the pond
     from: C201.out
@@ -701,8 +699,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.108894, H2SO4: 0.0056287, H2O: 0.875325, H2SIF6: 0.00126897, HF: 0.00592185, SIF4: 0.00296093, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 358bfad3d92a6738}
-        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 3f6810e88f86b18c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.108894, H2SO4: 0.00562869, H2O: 0.875325, H2SIF6: 0.00126897, HF: 0.00592185, SIF4: 0.00296093, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: df45d3cc1dca18b6}
+        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 9eaf969de5a83d69}
   - id: S27
     title: Acid without its water
     from: E401.liq
@@ -710,8 +708,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.94043, H2SO4: 0.0486106, H2O: 0.0, H2SIF6: 0.0109591, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
-        flow: {value: 61492.8, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.94043, H2SO4: 0.0486105, H2O: 0.0, H2SIF6: 0.0109591, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
+        flow: {value: 61492.8, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
   - id: S28
     title: Water off the acid
     from: E401.water
@@ -719,8 +717,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 1.0, H2SIF6: 0.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
-        flow: {value: 85016.1, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 1.0, H2SIF6: 0.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
+        flow: {value: 85016.1, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
   - id: S29
     title: SiF4 and HF released
     from: E401.fgas
@@ -728,8 +726,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.666666, SIF4: 0.333334, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
-        flow: {value: 2300.15, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.666666, SIF4: 0.333334, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
+        flow: {value: 2300.15, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: e8e88f28efa3b89e}
   - id: S30
     title: Water left in the acid
     from: S401.back
@@ -756,8 +754,8 @@ streams:
     state:
       design:
         temperature: {value: 358.15, provenance: assumed, source: "D-008: the evaporator boils the 54 % acid at 85 C under vacuum (ASSUMED)"}
-        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: eb2b746820ad3352}
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203128, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: 3681a0d1fc1f430c}
+        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: c0238091f5c3fe37}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203127, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: 1e2446616b6ef863}
   - id: S33
     title: Merchant-grade phosphoric acid (54 % P2O5)
     from: E402.out
@@ -767,8 +765,8 @@ streams:
       design:
         temperature: {value: 318.15, provenance: assumed, source: "D-008: cooled to 45 C for storage (ASSUMED)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
-        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: e1f6c0e42b63139d}
-        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203128, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: e1f6c0e42b63139d}
+        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: 5122fa03af32559c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203127, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: 5122fa03af32559c}
   - id: S34
     title: Evaporator vapour to the fluorine scrubber
     from: M402.out
@@ -807,7 +805,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-007)"}
-        flow: {value: 7774.48, provenance: calculated, source: 'cheme process propagate: spec fsa (S38 H2SIF6 mass fraction 0.2)', fingerprint: 46a8b483f711ddf1}
+        flow: {value: 7774.48, provenance: calculated, source: 'cheme process propagate: spec fsa (S38 H2SIF6 mass fraction 0.2)', fingerprint: 3221c37753793bb6}
   - id: S38
     title: Fluosilicic acid 20 wt%
     from: M403.out
