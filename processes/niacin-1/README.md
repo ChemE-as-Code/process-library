@@ -43,10 +43,13 @@ the decisions and the limits.
 Headline numbers and their caveats, all from `process/flowsheet.yaml` (checked against it by
 `tests/test_niacin_1.py`):
 
-- The reactor follows one patent example (US 5,719,045 Example 2b: 90.4 mol% 3-cyanopyridine,
-  ammonia 1.48 and oxygen 3.08 mol per mol of 3-picoline), not kinetics; the 98 % per-pass
-  conversion and the by-product load come from the stream table of US 8,357,334 B2 (D-004). The
-  split of the remaining 9.6 mol% between cyanide and combustion is ASSUMED.
+- The reactor follows one patent example (US 5,719,045 Example 2b: 90.4 mol% 3-cyanopyridine at
+  613 K with ammonia 1.48 mol per mol of 3-picoline), not kinetics; the oxygen of 3.08 mol per mol,
+  the 98 % per-pass conversion and the by-product load come from the stream table of
+  US 8,357,334 B2 (D-004). **That oxygen is not Example 2b's own**: its feed gas carries
+  1.9 mol O2 per mol of 3-picoline, and running Example 2b's slate at the other patent's oxygen is
+  an ASSUMED combined operating basis (D-004). The split of the remaining 9.6 mol% between cyanide
+  and combustion is ASSUMED too.
 - Per kg of the two products together: **0.863 kg 3-picoline**, 0.095 kg ammonia make-up, 2.67 kg
   process air, 0.170 kg NaOH and 0.209 kg H2SO4 (bought as 0.341 kg of 50 wt% caustic and 0.212 kg
   of 98.5 wt% acid and diluted on site, D-010), 3.90 kg water in all and 0.020 kg natural gas.

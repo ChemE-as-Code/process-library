@@ -42,7 +42,7 @@ specs:
     vary: {stream: S3, initial: 2644.8}
     target: {stream: S4, component: O2, quantity: ratio, value: 3.08, basis: mole, per: {stream: S4, component: MP}}
     provenance: given
-    source: "D-004: US 8,357,334 B2 Table 1, streams 20 and 10: 1014 kg/h of oxygen to the reactor against 958 kg/h of 3-picoline derived from its nitrile and methylpyridine, 3.08 mol/mol; 1.89 of it is consumed"
+    source: "D-004: US 8,357,334 B2 Table 1, streams 20 and 10: 1014 kg/h of oxygen to the reactor against 958 kg/h of 3-picoline derived from its nitrile and methylpyridine, 3.08 mol/mol; 1.89 of it is consumed. NOT the ratio of US 5,719,045 Example 2b, whose own feed gas is 3-picoline:O2:NH3 = 1:1.9:1.5 although its yield and temperature are used: the combination is ASSUMED (D-004)"
   - id: SP-WATER
     vary: {stream: S6, initial: 1375.0}
     target: {stream: S7, component: CP, quantity: fraction, value: 0.296, basis: mass}
@@ -343,7 +343,7 @@ streams:
           source: "D-003: taken as pure 3-picoline; the purchased grade's specification is not stated in any open source read (Open)"
           basis: mass_fraction
           values: {MP: 1.0}
-        flow: {value: 856.162, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S19 flow kg/h 500)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 856.162, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S19 flow kg/h 500)', fingerprint: 20ab1fb02558da1b}
   - id: S2
     title: Ammonia make-up
     from: NH3F.out
@@ -358,7 +358,7 @@ streams:
           source: "D-003: anhydrous ammonia taken as pure"
           basis: mass_fraction
           values: {NH3: 1.0}
-        flow: {value: 94.372, provenance: calculated, source: 'cheme process propagate: spec SP-NH3 (S4 NH3 per S4 MP (mole) 1.48)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 94.372, provenance: calculated, source: 'cheme process propagate: spec SP-NH3 (S4 NH3 per S4 MP (mole) 1.48)', fingerprint: 20ab1fb02558da1b}
   - id: S3
     title: Process air
     from: AIRF.out
@@ -373,7 +373,7 @@ streams:
           source: "D-003: dry air, argon counted as nitrogen (ASSUMED); the water the air carries is left out"
           basis: mole_fraction
           values: {O2: 0.21, N2: 0.79}
-        flow: {value: 2645.09, provenance: calculated, source: 'cheme process propagate: spec SP-AIR (S4 O2 per S4 MP (mole) 3.08)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 2645.09, provenance: calculated, source: 'cheme process propagate: spec SP-AIR (S4 O2 per S4 MP (mole) 3.08)', fingerprint: 20ab1fb02558da1b}
   - id: S4
     title: Reactor feed
     from: M101.out
@@ -410,7 +410,7 @@ streams:
           source: "D-005: demineralised water taken as pure"
           basis: mass_fraction
           values: {H2O: 1.0}
-        flow: {value: 1375.05, provenance: calculated, source: 'cheme process propagate: spec SP-WATER (S7 CP mass fraction 0.296)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 1375.05, provenance: calculated, source: 'cheme process propagate: spec SP-WATER (S7 CP mass fraction 0.296)', fingerprint: 20ab1fb02558da1b}
   - id: S7
     title: Aqueous 3-cyanopyridine (column bottoms)
     from: C201.bottoms
@@ -442,8 +442,8 @@ streams:
       design:
         temperature: {value: 308.15, provenance: assumed, source: "D-005: leaves the blower at the off-gas temperature, the compression heat left out, ASSUMED"}
         pressure: {value: 170.0, provenance: assumed, source: "D-005: raised to the air pressure, ASSUMED"}
-        flow: {value: 14628.7, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: b05f38827d6f5aca}
-        composition: {basis: mole_fraction, values: {MP: 0.000309742, NH3: 0.00785196, O2: 0.0183793, N2: 0.866151, H2O: 0.0563032, CP: 0.000198396, HCN: 0.00922541, CO2: 0.0415812, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: b05f38827d6f5aca}
+        flow: {value: 14628.7, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+        composition: {basis: mole_fraction, values: {MP: 0.000309742, NH3: 0.00785196, O2: 0.0183793, N2: 0.866151, H2O: 0.0563032, CP: 0.000198396, HCN: 0.00922541, CO2: 0.0415812, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SPG from S8 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
   - id: S10
     title: Purge gas
     from: SPG.purge
@@ -469,7 +469,7 @@ streams:
           source: "D-008: natural gas taken as methane, ASSUMED"
           basis: mass_fraction
           values: {CH4: 1.0}
-        flow: {value: 19.8458, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.02318 x S1)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 19.8458, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.02318 x S1)', fingerprint: 20ab1fb02558da1b}
   - id: S12
     title: Combustion air
     from: CAIRF.out
@@ -484,7 +484,7 @@ streams:
           source: "D-008: dry air, argon counted as nitrogen (ASSUMED)"
           basis: mole_fraction
           values: {O2: 0.21, N2: 0.79}
-        flow: {value: 852.515, provenance: calculated, source: 'cheme process propagate: spec SP-CAIR (S13 O2 mole fraction 0.03)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 852.515, provenance: calculated, source: 'cheme process propagate: spec SP-CAIR (S13 O2 mole fraction 0.03)', fingerprint: 20ab1fb02558da1b}
   - id: S13
     title: Flue gas to the stack
     from: H301.out
@@ -532,7 +532,7 @@ streams:
           source: "D-006: demineralised water taken as pure; the phosphate buffer and the acid and caustic that hold the pH are not modelled (L-4)"
           basis: mass_fraction
           values: {H2O: 1.0}
-        flow: {value: 1444.67, provenance: calculated, source: 'cheme process propagate: spec SP-DIL (S17 CP mass fraction 0.15)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 1444.67, provenance: calculated, source: 'cheme process propagate: spec SP-DIL (S17 CP mass fraction 0.15)', fingerprint: 20ab1fb02558da1b}
   - id: S17
     title: Diluted nitrile solution, 15 wt%
     from: M401.out
@@ -591,7 +591,7 @@ streams:
           source: "D-010: caustic soda bought as the 50 wt% membrane-cell grade that processes/chlor-alkali-1 makes (its product:NAOH), ASSUMED; US 4,959,478 states the strength in the reactor, not the strength as delivered"
           basis: mass_fraction
           values: {NAOH: 0.50, H2O: 0.50}
-        flow: {value: 338.238, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (S21 NAOH per S15 CP (mole) 1.002)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 338.238, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (S21 NAOH per S15 CP (mole) 1.002)', fingerprint: 20ab1fb02558da1b}
   - id: S29
     title: Dilution water of the caustic soda
     from: RWF.caustic
@@ -606,7 +606,7 @@ streams:
           source: "D-010: demineralised water, taken as pure, ASSUMED"
           basis: mass_fraction
           values: {H2O: 1.0}
-        flow: {value: 225.492, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (0.666667 x S21)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 225.492, provenance: calculated, source: 'cheme process propagate: spec SP-NAOH (0.666667 x S21)', fingerprint: 20ab1fb02558da1b}
   - id: S30
     title: Caustic soda, 30 wt%
     from: M501.out
@@ -638,8 +638,8 @@ streams:
       design:
         temperature: {value: 373.15, provenance: assumed, source: "D-007: ASSUMED"}
         pressure: {value: 170.0, provenance: assumed, source: "D-007: raised to the feed pressure, ASSUMED"}
-        flow: {value: 359.485, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: b05f38827d6f5aca}
-        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.209056, O2: 0.0, N2: 0.0, H2O: 0.790944, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: b05f38827d6f5aca}
+        flow: {value: 359.485, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
+        composition: {basis: mole_fraction, values: {MP: 0.0, NH3: 0.209056, O2: 0.0, N2: 0.0, H2O: 0.790944, CP: 0.0, HCN: 0.0, CO2: 0.0, NAM: 0.0, NIA: 0.0, NANIC: 0.0, NAOH: 0.0, H2SO4: 0.0, NA2SO4: 0.0, CH4: 0.0, 'NO': 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C501 from S22 (tear, broyden)', fingerprint: eb3910a1ed48c83e}
   - id: S24
     title: Sodium nicotinate solution
     from: C501.liquor
@@ -665,7 +665,7 @@ streams:
           source: "D-010: sulfuric acid bought as the 98.5 wt% contact-process grade that processes/sulfuric-acid-1 makes (its product:ACID), ASSUMED; US 4,959,478 states the strength added to the nicotinate, not the strength as delivered"
           basis: mass_fraction
           values: {H2SO4: 0.985, H2O: 0.015}
-        flow: {value: 210.706, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (S25 H2SO4 per S15 CP (mole) 0.5015)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 210.706, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (S25 H2SO4 per S15 CP (mole) 0.5015)', fingerprint: 20ab1fb02558da1b}
   - id: S31
     title: Dilution water of the sulfuric acid
     from: RWF.acid
@@ -680,7 +680,7 @@ streams:
           source: "D-010: demineralised water, taken as pure, ASSUMED"
           basis: mass_fraction
           values: {H2O: 1.0}
-        flow: {value: 827.021, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (3.925 x S25)', fingerprint: 8291d4285c2092f1}
+        flow: {value: 827.021, provenance: calculated, source: 'cheme process propagate: spec SP-H2SO4 (3.925 x S25)', fingerprint: 20ab1fb02558da1b}
   - id: S32
     title: Sulfuric acid, 20 wt%
     from: M601.out

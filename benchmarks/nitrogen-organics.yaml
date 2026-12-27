@@ -125,8 +125,10 @@
 # product grade from it). No open plant figure for the ammonia make-up.
 #
 # Niacin (niacin-1, #1522): benchmarks must be independent of the dataset (docs/benchmarks.md).
-# The dataset takes its reactor slate from US 5,719,045 A Example 2b, its per-pass conversion and
-# by-product load from US 8,357,334 B2 Table 1 and its hydrolysis ratios from US 4,959,478 A
+# The dataset takes its reactor slate from US 5,719,045 A Example 2b, its oxygen ratio, per-pass
+# conversion and by-product load from US 8,357,334 B2 Table 1 (Example 2b's own feed gas carries
+# 1.9 mol O2 per mol of 3-picoline; running its slate at 3.08 is ASSUMED, DESIGN.md D-004) and its
+# hydrolysis ratios from US 4,959,478 A
 # Examples 1 and 2, so none of those three may be bound to it. No other open source gives a
 # plant's 3-picoline or ammonia use per kg of niacin, and no open LCA or carbon footprint of
 # niacin was found at all. The stoichiometric floor of the 3-picoline is a limit, not a range:
@@ -611,7 +613,7 @@ kpis:
   niacin-specific-ammonia:
     title: Ammonia make-up per kg of the two niacin grades together
     unit: kg/kg
-    no_open_reference: "No open source gives a plant's ammonia make-up per kg of niacin (searched 2026-12-27, the same sources as niacin-specific-3-picoline). US 5,719,045 A Example 2b states the ammonia fed to the reactor (1.48 mol per mol of 3-picoline), which the dataset uses, and US 4,959,478 A recovers ammonia from the hydrolysis without quantifying the plant's net use; neither is an independent figure for the make-up after that recovery. The stoichiometric floor is one mole of nitrogen per mole of nitrile less what the hydrolysis returns, which depends on the split of D-006 and is not a range."
+    no_open_reference: "No open source gives a plant's ammonia make-up per kg of niacin (searched 2026-12-27, the same sources as niacin-specific-3-picoline). US 5,719,045 A Example 2b states the ammonia fed to the reactor (0.84 kg/h on 3.1 kg/h of 3-picoline, 1.48 mol per mol, which the patent's own ratio rounds to 1.5), which the dataset uses, and US 4,959,478 A recovers ammonia from the hydrolysis without quantifying the plant's net use; neither is an independent figure for the make-up after that recovery. The stoichiometric floor is one mole of nitrogen per mole of nitrile less what the hydrolysis returns, which depends on the split of D-006 and is not a range."
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -830,7 +832,7 @@ datasets:
       sulfanilic-acid-solution: {expression: feed:HSA / product:ACID, per: product:ACID}
   - process: niacin-1
     dataset: niacin-3-picoline-ammoxidation-and-nitrile-hydrolysis-about-8-kt-a
-    conditions: {technology: "gas-phase ammoxidation of 3-picoline with ammonia and air (1/1.48/3.08 mol O2) over MoO3-promoted V2O5/TiO2/ZrO2 at 613 K, water quench recovery with an 86 % gas recycle, the nitrile split half and half by mass between enzymatic hydration to nicotinamide and alkaline hydrolysis with acidification to nicotinic acid, purge gas to a thermal oxidiser", basis: "concept balance; the reactor slate of US 5,719,045 A Example 2b, the conversion and by-products of US 8,357,334 B2 Table 1, the hydrolysis of US 4,959,478 A, side reactions and separator splits ASSUMED (processes/niacin-1/DESIGN.md D-004 to D-008); the two grades at the purity of those patents"}
+    conditions: {technology: "gas-phase ammoxidation of 3-picoline with ammonia and air (1/1.48/3.08 mol O2) over MoO3-promoted V2O5/TiO2/ZrO2 at 613 K, water quench recovery with an 86 % gas recycle, the nitrile split half and half by mass between enzymatic hydration to nicotinamide and alkaline hydrolysis with acidification to nicotinic acid, purge gas to a thermal oxidiser", basis: "concept balance; the reactor slate of US 5,719,045 A Example 2b, the oxygen ratio, the conversion and the by-products of US 8,357,334 B2 Table 1 (that oxygen is not Example 2b's own 1.9 mol/mol: the combination is ASSUMED), the hydrolysis of US 4,959,478 A, side reactions and separator splits ASSUMED (processes/niacin-1/DESIGN.md D-004 to D-008); the two grades at the purity of those patents"}
     kpis:
       niacin-specific-3-picoline: {expression: "feed:MPF / (product:NAMP + product:NIAP)", per: product:NAMP}
       niacin-specific-ammonia: {expression: "feed:NH3F / (product:NAMP + product:NIAP)", per: product:NAMP}

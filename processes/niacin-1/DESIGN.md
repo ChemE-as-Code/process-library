@@ -19,8 +19,23 @@ licensed database.
 | SRC-6 | IAPWS-IF97 saturation pressure of water | The water vapour the off-gas carries out of the recovery column at 308 K and 100 kPa(a) (D-005) |
 | SRC-7 | Lonza, *Process for the production of nicotinic acid by oxidation of 2-methyl-5-ethylpyridine with nitric acid*, US Patent 4,001,257 (1977). <https://patents.google.com/patent/US4001257A/en> | The route rejected in D-001 |
 | SRC-8 | `docs/system-model.md` of this library | The allocation hierarchy applied in D-011 |
+| SRC-9 | *Pyridine and Pyridine Derivatives*, Ullmann's Encyclopedia of Industrial Chemistry, Wiley-VCH (original edition, 34 pp.), [doi:10.1002/14356007.a22_399](https://doi.org/10.1002/14356007.a22_399), as cited by issue #1522 (authors not recorded here: the article was not opened). Cited parts: Section 3.7 (ammoxidation of the methylpyridines with its flow sheet and catalyst table, hydrolysis of the nitriles to the amides and acids, nitric-acid oxidation of MEP), Sections 2.2.2 and 2.2.6 (the 3-picoline and MEP syntheses that supply the feeds), Table 14 (physical data of the nitriles, amides and acids, p. 572-575) | **Route identity only, and that only as the issue's pointer.** See the read status and reuse limits below: nothing in this folder is taken from it |
 
-Not used as a source of values, although the route itself is common knowledge in them:
+**SRC-9 read status and reuse limits.** The article is licensed (Wiley, all rights reserved) and
+was **not read in this work**; no copy was opened and no page of it was consulted for any file
+here. Issue #1522 records that its author read it for the production and process sections and
+carried no numerical design input into the brief, and the issue carries the label
+`source:ullmann` with the meaning "discovery/reference lead; not design evidence". It is listed
+because the issue names it as the pointer that identifies the two candidate routes (a) 3-picoline
+ammoxidation with nitrile hydrolysis and (b) nitric-acid oxidation of MEP, which D-001 chooses
+between; that pairing is common knowledge and is also in SRC-1, SRC-2, SRC-3 and SRC-7, each of
+which is open and is what every number here actually rests on. **Reuse limits:** no text, table,
+figure, flow sheet or value of SRC-9 may be reproduced in this library or used as a design input,
+and none is; its section and page numbers above are a citation, not content. If a later stage
+needs a figure that only SRC-9 carries (its catalyst table or its Table 14 physical data), the
+value must be re-sourced from an open publication or marked ASSUMED, never copied from it.
+
+Not used as a source of values either, although the route is common knowledge in them: other
 encyclopedia articles on niacin and pyridine chemistry. Their capacity figures and their nitrous
 oxide figure are not reproduced here; no open source read in this work gives a plant capacity, a
 niacin LCA or a niacin carbon footprint (Open).
@@ -97,17 +112,38 @@ SRC-2. The feed carries ammonia at 1.48 and oxygen at 3.08 mol per mol of 3-pico
 at 613 K and 140 kPa(a), and the catalyst (`process/catalysts.yaml` `VTIZRMO`) is the
 MoO3-promoted V2O5 on TiO2 and ZrO2 of SRC-1 Examples 2a to 2d.
 
+Which number comes from which source, since the two disagree about the oxygen:
+
+| reactor input | value here | source |
+|---|---|---|
+| catalyst, bed temperature (613 K), nitrile yield 90.4 mol% | as stated | SRC-1 Example 2b |
+| ammonia per 3-picoline | 1.48 mol/mol | SRC-1 Example 2b, from its 0.84 kg/h of ammonia on 3.1 kg/h of 3-picoline; the patent rounds the same feed gas to 1.5 |
+| **oxygen per 3-picoline** | **3.08 mol/mol** | **SRC-2 Table 1** (streams 20 and 10), **not SRC-1**: Example 2b's own feed gas is 3-picoline:O2:NH3 = 1:1.9:1.5 |
+| per-pass conversion 98 %, HCN and CO2 load | as stated | SRC-2 Table 1 |
+
 **Reason:** SRC-1 Example 2b reports a 600 h pilot run with its ammonia rate, its bed temperature
-and its nitrile yield; SRC-2's stream table gives the oxygen, the conversion and the by-product
-load that the yield alone does not. Together they fix the reactor outlet without any kinetic
+and its nitrile yield; SRC-2's stream table gives the conversion and the by-product load that the
+yield alone does not, and it is the only one of the two that reports an industrial unit's whole
+reactor inlet, recycle gas included. Together they fix the reactor outlet without any kinetic
 model, which no open source provides for this catalyst.
 
 **Rejected:** a kinetic reactor (no open rate data); the oxygen-based feed of other examples (the
 library has no oxygen plant on this boundary and air is what the recovery section's stream table
-implies).
+implies); running at Example 2b's own 1.9 mol of oxygen (it would leave the recovery section, the
+gas recycle and the purge of SRC-2, which this entry models, on a reactor inlet they were not
+reported with).
 
-**Assumptions:** **ASSUMED** - the split of the 9.6 mol% that is not nitrile between the cyanide
-and the combustion path. It is set so that the hydrogen cyanide and the carbon dioxide per kg of
+**Assumptions:** **ASSUMED, the combined operating basis itself.** No single open source gives
+this reactor: SRC-1 Example 2b's yield, catalyst and temperature are carried over to an oxygen
+ratio 1.6 times its own (3.08 against 1:1.9:1.5), taken from SRC-2's industrial unit. Neither
+patent reports a yield at the other's oxygen, so nothing here says the 90.4 mol% survives the
+richer gas; a real reactor would be re-measured at its own ratio. This slate consumes 1.89 mol of
+oxygen per mol of 3-picoline fed (spec `SP-AIR`), so the 3.08 leaves 1.19 mol unreacted in the
+off-gas, which the gas loop recycles and the purge carries away, while Example 2b's 1.9 would
+leave the bed with no oxygen excess at all - another reason the two numbers are not
+interchangeable here. The assumption therefore moves the air feed, the gas loop and the purge, not
+the product rate. Also **ASSUMED** - the
+split of the 9.6 mol% that is not nitrile between the cyanide and the combustion path. It is set so that the hydrogen cyanide and the carbon dioxide per kg of
 nitrile match what SRC-2's stream table implies; the individual stoichiometries of the two side
 reactions are a modelling choice, not a measurement. The ammonia that the side reactions consume
 is in them.
@@ -307,6 +343,10 @@ exists to apply it with.
 - An open plant capacity, an open LCA and an open carbon footprint for niacin: none was found. The
   entry has nothing to benchmark its inventory against (`benchmarks/nitrogen-organics.yaml` records
   this as `no_open_reference` for both KPIs).
+- An open source that reports one reactor at one oxygen ratio with its yield: this entry runs
+  SRC-1 Example 2b's slate at SRC-2's oxygen (D-004), and neither patent measures the other's
+  point. A licensor paper or patent that states conversion and selectivity against the O2 ratio
+  would replace that assumption.
 - The destruction efficiencies, the support-fuel rate and the fuel-nitrogen conversion of the
   thermal oxidiser (D-008).
 - Energy: every duty of the plant (D-009), starting with the falling-film evaporator of the amide
