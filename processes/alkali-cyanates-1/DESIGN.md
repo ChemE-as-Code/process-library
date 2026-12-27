@@ -15,8 +15,8 @@ separate entry then.
 
 ### D-002 Reference route: urea on solid soda ash, below the melting point of the cyanate
 
-Urea melts at about 133 °C and sodium cyanate at 550 °C (S12). In between, liquid urea reacts on solid soda ash and the
-product stays a powder. This route is selected because:
+Urea melts at about 135 °C (S1), while the sodium cyanate reaction mass needs more than 550 °C to fuse (S6). Well below that,
+liquid urea reacts on solid soda ash and the product stays a powder. This route is selected because:
 
 - S1 gives a run in a commercial mixer (771 kg* of soda ash), the largest sodium batch found.
 - It reports no detectable cyanide, while the sodium melts of S4 contained 0.5-1.4 wt% sodium cyanide.
@@ -46,20 +46,20 @@ patent clearance is implied. Patents were read as Google Patents text, not check
 
 | Id | Source | Read status | Used for |
 |---|---|---|---|
-| S1 | [US 4 000 249](https://patents.google.com/patent/US4000249A/en), 1976 | Description, Examples 1-3, claims | Reference route: ratios, temperature, water step, purity |
+| S1 | [US 4 000 249](https://patents.google.com/patent/US4000249A/en), 1976 | Description, Examples 1-3, claims | Reference route: ratios, temperature, water step, purity; urea melting point |
 | S2 | [US 3 197 275](https://patents.google.com/patent/US3197275A/en), 1965 | Description and kettle example; text partly garbled | Preheated soda ash route, side products, urea losses |
 | S3 | [CS 202 893 B1](https://patents.google.com/patent/CS202893B1/cs), 1979 | Czech text and machine translation | Continuous melt for both salts, dust and off-gas handling |
 | S4 | [US 2 690 956](https://patents.google.com/patent/US2690956A/en), 1954 | Description, Examples I, II, IV; the table of Example III is garbled and not used | Sodium melt: residence time, cyanide, materials |
 | S5 | [US 2 690 957](https://patents.google.com/patent/US2690957A/en), 1954 | Description, in part | Lowest melt temperature for potassium |
-| S6 | [US 2 770 525](https://patents.google.com/patent/US2770525A/en), 1956 | Description, Examples 1-3 | Titanium vessel, low cyanide |
+| S6 | [US 2 770 525](https://patents.google.com/patent/US2770525A/en), 1956 | Description, Examples 1-3 | Titanium vessel, low cyanide; fusion temperature of the sodium mass |
 | S7 | [US 5 453 109](https://patents.google.com/patent/US5453109A/en), 1995 | Description, Examples 1-3 | Potassium melt at plant scale, ammonia recovery |
 | S8 | [US 3 935 300](https://patents.google.com/patent/US3935300A/en), 1976 | Description, Tables 1-2 | Potassium hydroxide route |
 | S9 | [US 4 495 107](https://patents.google.com/patent/US4495107A/en), 1985 | Description, in part | Overall equation R1, solvent route |
 | S10 | [US 4 006 043](https://patents.google.com/patent/US4006043A/en), 1977 | Description, in part | Cyanide formation in cyanate melts, salt-bath use |
 | S11 | Wagman et al., [NBS tables](https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf), J. Phys. Chem. Ref. Data 11, Suppl. 2, 1982 | Single values read on the scan | Formation enthalpies and heat capacities (section 5) |
-| S12 | `chemicals` 1.5.2 (MIT licence), queried in Python | Package queried; the CRC Handbook behind it was not read | Urea formation enthalpy; melting points |
-| S13 | Molekula, [sodium cyanate product page](https://molekula.com/product/sodium-cyanate) | Page read in part | One supplier's limits |
-| - | Ullmann's, Cyanates, Inorganic Salts, [doi:10.1002/14356007.a08_157.pub2](https://doi.org/10.1002/14356007.a08_157.pub2) | Licensed, **not read here**; #1589 points to Sections 2-4, pp. 669-671 | Pointer only. No value, text or figure taken |
+| S12 | Johnson, [The Enthalpies of Combustion and Formation of Acetanilide and Urea](https://nvlpubs.nist.gov/nistpubs/jres/79A/jresv79An3p487_A1b.pdf), J. Res. Natl. Bur. Stand. 79A (3), 487-491, 1975 | Read in full, open PDF | Urea formation enthalpy (p. 487 and Table 4) |
+| S13 | Molekula, sodium cyanate, product 90037223: [specification sheet](https://molekula.com/specification/90037223.pdf), v1, 6 October 2026, and [product page](https://molekula.com/product/sodium-cyanate) | Sheet read in full, page in part | One supplier's limits |
+| - | Schalke, Cyanates, Inorganic Salts, Ullmann's Encyclopedia of Industrial Chemistry, 2006, [doi:10.1002/14356007.a08_157.pub2](https://doi.org/10.1002/14356007.a08_157.pub2) | Licensed, **not read here**; #1589 points to Sections 2-4, pp. 669-671 | Pointer only. No value, text or figure taken |
 
 ### Inconsistencies found in the sources
 
@@ -146,13 +146,13 @@ least three* such mixers.
 
 Method: Hess's law with formation enthalpies at 298.15 K, all gases as ideal gas and water as vapour. Values in kJ/mol: NaOCN
 -405.39, Na2CO3 -1130.68, KOCN -418.65, K2CO3 -1151.02, NH3 -46.11, CO2 -393.509, H2O(g) -241.818 (S11, pp. 2-317, 2-313, 2-342,
-2-340, 2-64, 2-83, 2-38); urea(s) -333.1 (S12, CRC).
+2-340, 2-64, 2-83, 2-38); urea(s) -333.39 ± 0.17 (S12).
 
 | Item | Result* |
 |---|---|
-| R1, sodium | +258.6 kJ per mol Na2CO3, or 1.99 GJ/t NaOCN |
-| R1, potassium | +252.4 kJ per mol K2CO3, or 1.56 GJ/t KOCN |
-| R3 | +89.2 kJ per mol urea |
+| R1, sodium | +259.1 kJ per mol Na2CO3, or 1.99 GJ/t NaOCN |
+| R1, potassium | +253.0 kJ per mol K2CO3, or 1.56 GJ/t KOCN |
+| R3 | +89.5 kJ per mol urea |
 | Proposed basis, R1 + R3 at 298 K | 1.79 + 0.24 = 2.03 GJ/t product |
 | Products and gases heated from 298 to 423 K | 0.31 GJ/t (constant 298 K heat capacities of S11) |
 | **Reactor heat, proposed basis** | **about 2.3 GJ/t, 0.65 kWh/kg** |
@@ -204,7 +204,9 @@ isocyanic acid from overheated urea; hot melts in contact with water. Classifica
 - **Residence time**: only the batch and small-scale values of section 3. No rate law for R1 or R5 was found.
 - **Rheology**: the mixture melts, turns to paste and sets hard (S2, S4). No torque, viscosity or heat-transfer coefficient.
 - **Specific energy**: no measured fuel, steam or power figure.
-- **Property data**: heat of fusion and liquid heat capacity of the cyanates; the cyanate-carbonate phase diagram.
+- **Property data**: a measured melting point of pure sodium cyanate (S6 gives only a lower limit for the reaction mass; S4
+  reports a clear melt of urea and soda ash at about 525 °C); heat of fusion and liquid heat capacity of the cyanates;
+  the cyanate-carbonate phase diagram.
 - **Off-gas**: composition over the batch, isocyanic acid, dust load.
 - **Product**: a cyanide limit from a buyer; the unnamed 4-7 % in S1.
 - **Market**: open production figure and producer list.
