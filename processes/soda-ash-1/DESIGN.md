@@ -77,6 +77,10 @@ from the carbon (32.76 MJ/kg C from the CO2 formation enthalpy) less the moistur
 Reason: no quarry assay or coke analysis exists. ASSUMED. Consequence: SO2 is not estimated
 (D-010), and MgCO3 of a real limestone is not carried.
 
+2026-12-24 (issue #970): the flowsheet states the 3648 kg/h of coke as fired as two feeds: dry coke S2,
+0.98 kg per kg (3575 kg/h, 90.8 % C and 9.2 % ash), and its moisture S2W (73 kg/h). The coke producer
+sells dry coke, so the LCI must count dry coke; the kiln's heat, air and gas are unchanged.
+
 ## D-006 Material balance model (2026-10-27)
 Decision: an independent sequential balance, `scripts/solvay_balance.py`, sets every stream;
 the flowsheet carries its values as ASSUMED and cheme checks them (block, step and reactive
@@ -155,6 +159,12 @@ and lca/dataset.yaml). Kiln CO, NOx, SO2 and dust are declared excluded (not est
 zero. No allocation (one product). No construction, transport or end of life at this stage.
 Open: lime BREF emission ranges for the kiln pollutants, an elementary representation of the
 CaCl2/NaCl discharge, ISIC/CPC classification, site and grid.
+
+2026-12-23 (issue #970): in the Atlas build `feed:COKE` now links the library's own producer coke-oven-1
+(by-product ovens, concept, unreviewed) instead of the shared coke entry. Since 2026-12-24 both sides count
+dry coke: 0.98 kg per kg as fired (D-005); the moisture `feed:COKEW` is free. The dry coke holds 90.8 % C here
+and 88.4 % C there, not corrected. In the open-background build the link raises the soda ash's GWP100 by
+0.1 % (1.008 to 1.009 kg CO2e/kg).
 
 ## 3. Stream table
 
