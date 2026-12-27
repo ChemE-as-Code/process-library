@@ -168,8 +168,8 @@ All are component separators with ASSUMED splits; only the water share is derive
 - **Drying column C-301**: the water leaves overhead as the azeotrope with 0.3 % of the
   epichlorohydrin, to wastewater treatment with the brine; the dry crude at 391 K.
 - **Finishing column C-302** at 40 kPa(a): 99.8 % of the epichlorohydrin overhead (relative
-  volatility to trichloropropane 3.4, 1.3 times the minimum reflux), with 0.068 % of the
-  trichloropropane (DWSIM, D-012; first ASSUMED 1 %); the heavy ends (0.0038 kg per kg of product) are mostly epichlorohydrin and
+  volatility to trichloropropane 3.4, 1.3 times the minimum reflux), with 0.368 % of the
+  trichloropropane (ASSUMED from Aspen, D-013); the heavy ends (0.0038 kg per kg of product) are mostly epichlorohydrin and
   2,3-dichlorohydrin and go to the thermal oxidiser. The vacuum keeps the column below the
   temperature at which the epoxide polymerises (ASSUMED reason, not sourced here).
 The overall yield on allyl chloride is 84.1 mol%; the losses are the 10 % not to dichlorohydrin
@@ -330,7 +330,7 @@ thermo for epichlorohydrin (C -44.2); the two-constant form has none (reported t
 which 0.633 mol fraction epichlorohydrin and 0.259 trichloropropane. Compared with scripts/balance.py:
 - the flowsheet's assumed 1 % of the trichloropropane overhead (8.2 ppm in the product) becomes
   0.068 % (0.55 ppm): the rigorous column separates it more sharply; the recovery in
-  `process/flowsheet.yaml` is set to DWSIM's 0.00068 (ASSUMED, from this run); the epichlorohydrin
+  `process/flowsheet.yaml` was initially set to DWSIM's 0.00068 (ASSUMED, superseded by D-013). The epichlorohydrin
   recovery 0.998 and the heavy-ends flow are the specs, so they agree;
 - the top temperature is 363.2 K (script 360.3 K), the bottoms 372.6 K (script 373.8 K, now
   DWSIM's); DWSIM's minimum reflux is 0.484 (the script's Underwood: 0.411, relative volatility 3.43);
@@ -352,7 +352,8 @@ The product cooler E301 duty (Q9, 191 kW) takes the heat capacity of 2.0 kJ/(kg 
 ## D-013 Aspen Plus cross-check of the finishing column C-302 (2026-12-26)
 
 Decided: the scope of D-012 (C-302 only, on the dry crude S22) is also solved in Aspen Plus V14 as
-a cross-check (core ADR 0110, 0113). It fills no plant value; DWSIM stays the primary simulator.
+a cross-check (core ADR 0110, 0113). DWSIM remains the primary simulator. The balance uses
+Aspen's TCP carry-over as described below.
 `process/aspen/epichlorohydrin-1.inp` and `.bkp` (input only, no user or machine name) hold the
 model, `process/simulation.aspen-plus.yaml` the mapping, `process/simulation-run.aspen-plus.json`
 and `.md` the comparison (34 values, converged, no block warning but the chloroether not being in
@@ -360,7 +361,7 @@ a databank). The model is a RADFRAC with DWSIM's specs (24 stages, feed on 16, t
 reflux ratio 0.63, bottoms 0.212962 kmol/h, 40 and 45 kPa(a)) and PENG-ROB. Not reviewed by an
 engineer: a cross-check.
 
-**Components.** Aspen databank (PURE40/SOLIDS/INORGANIC): epichlorohydrin (alpha-isomer, Tb 391.7 K
+**Components at the time of the run.** Aspen databank (PURE40/SOLIDS/INORGANIC): epichlorohydrin (alpha-isomer, Tb 391.7 K
 against 391.1 K in `materials.yaml`), 1,2,3-trichloropropane (430.0 against 431.1 K),
 1,3-dichloro-2-propanol (`C3H6CL2O-D1`, 447.5 against 444.1 K), 2,3-dichloro-1-propanol
 (`C3H6CL2O-D2`, 457.2 against 449.1 K), 3-chloro-1,2-propanediol (486.2 against 494.1 K), allyl
@@ -397,24 +398,25 @@ pressures, Joback heat capacities); Aspen uses its databank correlations for the
 - *Temperatures* (top 2.2 K lower, bottom 2.2 K higher in Aspen): property data, the vapour
   pressures of epichlorohydrin, trichloropropane and the chloroether (fitted, partly estimated,
   in DWSIM); the spread between top and bottom is 13.8 K in Aspen against 9.4 K in DWSIM.
-- *Product purity*: the same within 2e-6 in epichlorohydrin; the trichloropropane in S26 is 3.0 ppm
-  in Aspen, 0.55 ppm in DWSIM (the flowsheet's recovery 0.00068 is DWSIM's): property data, the
-  trichloropropane to epichlorohydrin vapour-pressure ratio, the one thing the separation rests
-  on (D-012). Both are far below the 1 % first assumed. Aspen's 3.0 ppm is the working reference
-  for the product's trichloropropane until measured vapour pressures exist (ADR 0113); no
-  product value is sized from it, so `process/flowsheet.yaml` is not changed (its calculated
-  cells are DWSIM's). Open question: library #2068.
+- *Product purity* (library #2068, 2026-12-27). Under ADR 0113 we adopt Aspen's higher
+  TCP carry-over of 3.0 mol ppm in S26 pending measured vapour pressures. DWSIM gave
+  0.55 mol ppm. With only ECH and TCP overhead, the ASSUMED TCP recovery is
+  `0.998 × (ECH/TCP molar ratio in S22) × 3e-6 / (1 - 3e-6)`.
+  The cooled product S23 is 99.99952 wt% ECH, above the 99.9 wt% specification.
+  At fixed ECH recovery, sending more TCP overhead raises the S24 ECH mole fraction
+  from DWSIM's 0.6333 to 0.6346 in the balance. This explains the simulation deviation.
 - *Epichlorohydrin in the bottoms*: convention, not a result: the bottoms flow is a spec (0.2 % of
   the epichlorohydrin) in both models, so the loss is the same; only its composition differs by
   0.0001.
-- 2,3-dichloropropanol's normal boiling point is 449.1 K in `materials.yaml` and 457.2 K in
-  Aspen's databank: property data of the plant's own record (a trace component here, 0.03 mol%).
+- The revised normal boiling points in `materials.yaml` use Lecat's measurements via the
+  NIST Chemistry WebBook for [D23](https://webbook.nist.gov/cgi/cbook.cgi?ID=C616239&Mask=4)
+  and [D13](https://webbook.nist.gov/cgi/cbook.cgi?ID=C96231&Mask=4). With the original
+  vapour-pressure fits, rerunning DWSIM gave the same duties to the precision shown.
 
 **Sizing.** The more demanding duties are Aspen's (reboiler 1019.5, condenser 1100.7 kW), 0.5 % and
 1.0 % above DWSIM's. No equipment record holds a duty or area sized from C-302's duties
 (`equipment/` lists none) and the utilities in D-008 are the concept estimate; no sizing value
-changes and nothing in `process/flowsheet.yaml` or `scripts/balance.py` is touched. Whoever sizes
-the column's condenser and reboiler takes the most demanding of the three results, the
+changes. Whoever sizes the column's condenser and reboiler takes the most demanding of the three results, the
 ideal-liquid case below: 1.14 MW and 1.05 MW at least. The utilities of D-008, a concept
 estimate, are not changed.
 
