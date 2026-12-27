@@ -1,0 +1,176 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PAR",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:5dca7fce48e159c0328cdeb991c6cbd395e3ca14f3b9eb0083a07e414d38183f",
+    "process/materials.yaml": "sha256:6782cdf33edec0ac42cde7bfe8bcd04fcb5693155b730f48ca4965f1c406075b",
+    "process/flowsheet.yaml": "sha256:a794d7c38a0399f0c71a64904716f231f529ce073c6237b3d3b84e14e411d63e",
+    "lca/lca.yaml": "sha256:5cc2b4dfff8acf7907c3bf39a892e219229713e1b54a897e66daf7ea980e8d57",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:8594c6adb8bef491461dff8ce43fefd8da5d65c23ac3f3cfc7e0f2f00c91f25b",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 5,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:K": "gap",
+      "feed:D": "gap",
+      "feed:POWER": "gap",
+      "feed:FUEL": "gap",
+      "product:PAR": "none",
+      "product:RAF": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 5
+  },
+  "balance": {
+    "dataset": "normal-paraffin-extraction",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 30003.94987,
+      "out": 30003.94987,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 26115.33016,
+        "out": 26115.33019,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 3873.617575,
+        "out": 3873.617578,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "S": {
+        "in": 15.00210474,
+        "out": 15.00210785,
+        "residual": -3.113e-06,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 26115.33016,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 26115.33019
+      },
+      "declared_outputs": {},
+      "in": 26115.33016,
+      "out": 26115.33019,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 80.12357603,
+        "heat": 18971.20875,
+        "heat rejected": 19142.99899
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:combustion": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:effluent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:equipment-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tank": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Estimate foreground requirements per kg of concentrated nitric acid solution for an unreviewed generic concept.
+  Missing backgrounds remain gaps.
+functional_unit:
+  product: PRODUCT
+  amount: 1
+  unit: kg
+  source: Saleable solution, stream SALE
+boundary: cradle-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Concentrated nitric acid by magnesium nitrate extractive rectification
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+flows:
+- key: feed:ACID
+  missing: Weak acid from nitric-acid-1 per kg solution outside core inventory
+  source: DESIGN.md D-002, Weak acid from nitric-acid-1 per kg solution
+- key: feed:SALT
+  missing: Anhydrous magnesium nitrate equivalent outside core inventory
+  source: DESIGN.md D-002, Anhydrous magnesium nitrate equivalent
+- key: feed:MPS
+  missing: MP steam by heat delivered outside core inventory
+  source: DESIGN.md D-002, MP steam by heat delivered
+- key: feed:POWER
+  missing: Site electricity outside core inventory
+  source: DESIGN.md D-002, Site electricity
+- key: product:CW
+  missing: Cooling service outside core inventory
+  source: DESIGN.md D-002, Cooling service
+- key: product:WW
+  missing: Nitrate wastewater treatment outside core inventory
+  source: DESIGN.md D-002, Nitrate wastewater treatment
+  treatment:
+    kind: waste
+    route: Neutralisation and nitrate treatment
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory
+    at this stage (no take-off)
+dataset:
+  version: 0.1.0
+  geography:
+    description: Generic integrated site
+  system_model: cutoff
+  technology_level: current
+  classification:
+    isic: '2012'
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
