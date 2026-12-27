@@ -91,17 +91,22 @@ nitrogen oxides. No open heating value of foam was read, so none is given.
 
 Selected for the model, **not because it is the established route**. Reasons:
 
-- It is the only route read that separates the scrap's own polyol. In A half of the product is purchased DEG (S4); in C
-  at least 0.88 kg of virgin polyol per kg of scrap goes into the product (S7). Both products are blends whose recovered
-  share is hard to define.
-- S1 gives the foam recipe, weighs every stream of the reaction and phase split at 57 kg of foam, and closes. No example of
-  A or C read here states a product mass, so their yields would be assumptions.
+- It separates the scrap's own polyol by settling, without an added solvent. **It is not the only route that isolates this polyol:**
+  S10 (C) does so after acidolysis with maleic acid and no virgin polyol, and S11 (D) after glycolysis with steam, by phase
+  split and vacuum distillation (Examples 1 and 2). In A about half of the charge, and so of the product, is purchased DEG (S4). The
+  acidolysis examples of S7 and S8 add virgin polyol (0.88* and 0.60 kg/kg scrap) and give blends whose recovered share is hard to
+  define; that is a choice of these recipes, not a requirement of acidolysis.
+- S1 gives the foam recipe, weighs the condensed streams of the reaction and phase split at 57 kg of foam, and closes. S10 also reports a
+  yield (polyol 66-68 % of the foam mass) and a 98 % mass balance, but on 3 g of foam, without itemising all products in the text
+  read, and its work-up uses ethyl acetate or toluene and excess caustic soda. S11 weighs the polyol but not the other
+  streams. The examples of A, S7 and S8 read here state no product mass.
 - It uses the unit operations #1518 asks about: reactor, phase split, glycol stripping, with the amines in a stream
   of their own.
 
 Price: a large glycol recycle, a residue with aromatic amines (section 5), a washing step without a good basis
 (D-003) and no operating plant. **Alternatives to revisit:** A, with S4 Example 3 as the basis, if the reviewer prefers a route
-in commercial use for rigid foam; C, if an open mass balance of a mattress plant appears.
+in commercial use for rigid foam; C, if an open mass balance of a mattress plant appears, or S10's route without virgin polyol
+if it is shown at larger scale; D as in S11, if its other streams become known.
 
 ### D-002 Scrap: clean MDI-based flexible production scrap
 
@@ -110,7 +115,9 @@ examples (S2, S3) state no phase masses. Contaminated, post-consumer and mixed f
 
 ### D-003 Washing agent: open
 
-S1 washes with DEG ten times and loses about half of the polyol* (section 5). S2 washes once with acidified water (pH 5, 1:1, room
+S1 washes with DEG ten times. After the first seven washes the weighed product corresponds to an **apparent recovery of at most
+49 %** of the polyol in the scrap* (section 5). This bound comes from an incomplete balance: most washings were not weighed, and samples
+or transfers are not accounted for. It is **not an established washing loss**. S2 washes once with acidified water (pH 5, 1:1, room
 temperature) and raises the polyol content from 83 to 90 %, on TDI foam. S14 reports above 96 % after washing with
 water in a pilot, with glycerol as the agent. None gives the polyol lost to water. The BFD should show "wash" without
 an agent until one source gives purity **and** loss.
@@ -170,15 +177,15 @@ difference. The distillate's composition is not given.
 and reaction products. It is **not** 842 kg of product. The compositions of the phases are not reported.
 
 **Washing in the same example.** 70 kg of upper phase (from more than one batch) took 168.4 kg of DEG in seven washes and
-left 28.2 kg after distillation: 0.403 kg/kg. Applied to the table this is 339 kg/t scrap, at most **49 % of the polyol in the scrap***.
-Of the later washings only the first drained layer (75.5 kg) was weighed, so this step cannot be closed, and samples or
-transfers may explain part of the loss. Three more washes with 74.5 kg on 24.5 kg followed; the final mass is not given. All
+left 28.2 kg after distillation: 0.403 kg/kg. Applied to the table this is 339 kg/t scrap, an **apparent recovery of at most 49 % of the polyol in the scrap***.
+Of the later washings only the first drained layer (75.5 kg) was weighed, so this step cannot be closed. Where the
+rest of the polyol went is unknown: washings, samples and transfers are all possible, so the figure is no measured washing loss. Three more washes with 74.5 kg on 24.5 kg followed; the final mass is not given. All
 washes together would need about 3.1 t DEG per t scrap*, three times the reaction charge.
 
 | Per t of scrap | S1 basis | For comparison, not combined with S1 |
 |---|---|---|
 | Crude polyol phase | 842 kg | - |
-| Washed polyol | Below 339 kg (three washes and a filtration follow) | S3, DEG: 64 % of the polyol in TDI foam reached the upper phase. S11: 533-550 kg* |
+| Washed polyol | Apparent, incomplete balance: at most 339 kg after seven washes (three washes and a filtration follow) | S10: 660-680 kg, acidolysis of TDI foam. S3, DEG: 64 % of the polyol in TDI foam reached the upper phase. S11: 533-550 kg* |
 | DEG consumed by reaction | About 154 kg*, if each urethane and urea group reacts once | S13: 60 kg/t, for TDI foam |
 | DEG to recover | About 0.9 t* from the reaction, plus the washes | S2: 80 % of its lower phase distilled over as DEG |
 | Amine potential | 253 kg MDA-equivalents*, as free amine and carbamates | - |
@@ -246,8 +253,8 @@ Atomic weights IUPAC 2021. Molar masses (g/mol): 4,4'-MDI 250.257, MDA 198.269, 
 - **Purity limit**: 694 / 841.8 = 82 %.
 - **Amine potential**: 0.2500 / 2 x 198.269 / 97.86 = 0.253 kg MDA-equivalents per kg, all isocyanate counted as two-ring MDA.
 - **DEG consumed**: one per urethane (0.0341) and one per urea (0.1080): 0.1420 x 106.121 / 97.86 = 0.154 kg/kg. Remaining 1.056 − 0.154 = 0.90 kg/kg.
-- **Washing**: 49.8 + 39.9 + 23.4 + 11.6 + 11.5 + 21.5 + 10.7 = 168.4 kg, 2.41 kg/kg upper phase; 841.8 x 28.2 / 70 = 339 kg/t; 339 / 694 = 49 %, an upper limit
-  since the 28.2 kg still holds DEG. DEG: 841.8 x 2.41 = 2.03 t, then 339 x 74.5 / 24.5 = 1.03 t, together 3.06 t/t. As the washes are successive, the DEG could be reused
+- **Washing**: 49.8 + 39.9 + 23.4 + 11.6 + 11.5 + 21.5 + 10.7 = 168.4 kg, 2.41 kg/kg upper phase; 841.8 x 28.2 / 70 = 339 kg/t; 339 / 694 = 49 %, an upper limit of the
+  apparent recovery since the 28.2 kg still holds DEG; not a loss, as the washings and any samples are not all weighed. DEG: 841.8 x 2.41 = 2.03 t, then 339 x 74.5 / 24.5 = 1.03 t, together 3.06 t/t. As the washes are successive, the DEG could be reused
   counter-currently.
 - **OHN**: triol 3 x 56 106 / 6000 = 28; DEG 2 x 56 106 / 106.121 = 1057, times 0.004 = 4.
 - **Cycle time**: 0.25 + 2.5 + 0.25 + 0.75 + 0.75 = 4.5 h, without charging, heating and cleaning. **Volume**: 5000 / 26 = 192 m3.

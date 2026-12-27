@@ -8,5 +8,6 @@ yet to accept it.
 Proposed reference case: clean MDI-based flexible foam scrap is dissolved in about its own weight of diethylene
 glycol at 200 °C. On cooling the liquid splits into a polyol phase and a phase that holds the glycol and the
 aromatic amines and carbamates. The polyol is washed and stripped of glycol. The reaction and phase split are
-traced to a weighed example that closes to 0.04 %; the washing in the same example loses about half of the polyol
-and is **not** a design basis. The aromatic amine (MDA) is a quality and safety issue throughout.
+traced to a weighed example that closes to 0.04 %; the washing in the same example is not fully weighed. Its
+incomplete balance gives only an apparent recovery of at most 49 % of the polyol in the scrap, not an established
+washing loss, and is **not** a design basis. The aromatic amine (MDA) is a quality and safety issue throughout.
