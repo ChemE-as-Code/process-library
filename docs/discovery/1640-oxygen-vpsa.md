@@ -43,13 +43,17 @@ One functional unit exports 940 Nm³ O₂. Feed O₂ is 940 / 0.50 = 1,880 Nm³,
 
 Mass in kg = (32 V(O₂) + 28 V(N₂) + 40 V(Ar)) / 22.414 using unrounded volumes and ASSUMED rounded molar masses in kg/kmol. Relative residual = |11,566.92 − 1,440.53 − 10,126.39| / 11,566.92 = 0%, within 0.5%. This checks arithmetic only. Water, condensate and captured traces need a separate wet balance.
 
-Argon follows oxygen closely [1]. With equal fractional passage and complete nitrogen removal, the assumed air gives 21 / (21 + 1) = 95.45 vol% O₂. Residual nitrogen lowers this practical ceiling. The assumed argon recovery is 44 / 89.52 ≈ 49%, close to the oxygen recovery.
+The authors identify argon as the main impurity [1, §4]. We infer that argon follows oxygen closely in this balance. With equal fractional passage and complete nitrogen removal, the assumed air gives 21 / (21 + 1) = 95.45 vol% O₂. Residual nitrogen lowers this practical ceiling. The assumed argon recovery is 44 / 89.52 ≈ 49%, close to the oxygen recovery.
 
 ## Electricity and inventory
 
-The 100 Nm³/h VPSA pilot [1, §3] measured 3,200 MJ/t O₂ at 94% purity, or **889 kWh/t O₂** after division by 3.6. ASSUMED interpretation as contained oxygen gives 940 × 32 / 22.414 / 1,000 = 1.342 t O₂ and about 1,193 kWh per functional unit. Verify the tonne convention, metering boundary and discharge pressure before scaling. The pilot includes peripheral loads and gives no verified machine split for this case.
+Use **540–670 kWh per functional unit** for screening the assumed 1,000 Nm³/h plant if peripheral loads are reduced. The authors report about 1,450 MJ/t O₂ (403 kWh/t) for large optimised systems [1, §4]. They estimate that reducing peripheral energy use could achieve 1,450–1,800 MJ/t O₂ at 95% purity. We use this projection as a proxy for our 94% target. Performance at the assumed scale remains unverified.
 
-For a first split of **gas machinery work only**, ASSUMED isothermal compression, equal efficiencies, 1.0 bar ambient, 1.5 bar adsorption and 0.5 bar evacuation (absolute), with all exhaust pumped from the low pressure. Work scales with normal volume times log pressure ratio. The blower share is 8,952.38 ln(1.5) / [8,952.38 ln(1.5) + 7,952.38 ln(2)] ≈ 40%, leaving 60% for vacuum. Integrate actual suction conditions over the cycle and meter auxiliaries separately before allocating the pilot total.
+The **small-scale, part-load upper case** comes from the pilot measurements [1, §3]. At 44.5 m³ O₂/h, under half the nominal 100 Nm³/h capacity, the pilot achieved 94.0% purity at 3,211 MJ/t O₂. At 100 m³/h, the two runs yielded 74.0% at 1,303 MJ/t O₂ and 75.5% at 1,418 MJ/t O₂.
+
+Both cases assume a tonne of contained oxygen. Multiply MJ/t by 940 × 32 / 22.414 / 1,000 ≈ 1.342 t O₂ per functional unit and divide by 3.6 to obtain kWh. The rounded pilot figure of 3,200 MJ/t O₂ [1, §4] gives about **1,193 kWh per functional unit** (1,197 kWh using the §3 measurement). Verify the tonne convention, metering boundary and discharge pressure before scaling.
+
+For a first split of **gas machinery work only**, use the pilot pressures of 1.5 bar absolute for adsorption and 0.5 bar absolute for evacuation [1, §3]. Assume isothermal compression, equal efficiencies, 1.0 bar ambient and all exhaust pumped from the low pressure. Work scales with normal volume times log pressure ratio. The blower share is 8,952.38 ln(1.5) / [8,952.38 ln(1.5) + 7,952.38 ln(2)] ≈ 40%, leaving 60% for vacuum. Integrate actual suction conditions over the cycle and meter auxiliaries separately before allocating the pilot total.
 
 - **Utilities.** Reuse gas compression, heat exchange, knock-out, valve and receiver operations. Quantify electricity mix, cooling duty, water and guard regeneration. ASSUMED electric drives and no direct fuel or steam.
 - **LCA.** Record the vent above without nitrogen credit, plus condensate, fines and spent guard and sieve. Initial fill needs bed volume and bulk density by layer. Allocate replacement mass per change over functional units between changes. Fill, attrition, service life, disposal and supplier burdens remain open.
