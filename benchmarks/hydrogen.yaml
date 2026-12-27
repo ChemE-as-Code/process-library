@@ -9,6 +9,14 @@ schema: cheme-as-code/benchmarks/v1
 family: hydrogen
 
 kpis:
+  methanol-per-hydrogen:
+    title: Methanol per tonne of PSA hydrogen
+    unit: t/t
+    no_open_reference: "RSC Advances D0RA06834A and open patent search (2026-12-27) did not establish plant consumption including PSA losses at this scale."
+  makeup-water-per-hydrogen:
+    title: Fresh process water per tonne of PSA hydrogen
+    unit: t/t
+    no_open_reference: "RSC Advances D0RA06834A and open patent search (2026-12-27) gave no comparable net water range after condensate recovery."
   ammonia-per-hydrogen:
     title: Ammonia consumed (feed and fuel) per t of hydrogen from ammonia cracking
     unit: t/t
@@ -146,3 +154,9 @@ datasets:
         per: product:H2
         reference: irena-2020-water
         out_of_range_reason: "13.1 t/t against 18-24: the plant is cooled by air (no cooling-water make-up), and the demineralised water's own reject (demineralised-water-1, 1.40 kg of raw water per kg) is the only loss beside the 9.35 t/t of demineralised water (9.00 split in the stacks, 0.36 vapour in the vents, DESIGN.md D-009); the source does not say what its range includes."
+  - process: hydrogen-methanol-reforming-1
+    dataset: on-site-hydrogen-by-methanol-steam-reforming-and-psa
+    conditions: {technology: "Methanol steam reforming, complete conversion and condensate recycle, 70% PSA recovery", product: "Ideal hydrogen at 900 kPa(a)", capacity: 10 kg/h, basis: "Concept design"}
+    kpis:
+      methanol-per-hydrogen: {expression: "feed:M / product:H2P", per: "product:H2P"}
+      makeup-water-per-hydrogen: {expression: "feed:W / product:H2P", per: "product:H2P"}
