@@ -144,3 +144,19 @@ def test_text_files_are_lf():
         and b"\r\n" in p.read_bytes()
     ]
     assert crlf == []
+
+
+def test_column_sizing_uses_rigorous_aspen_duties():
+    equipment = _load("equipment/equipment-list.yaml")["equipment"]
+    notes = {item["TagName"]: item.get("note", "") for item in equipment}
+    run = _load("process/simulation-run.aspen-plus.json")["cases"]["design"]
+    duties = {v["stream"]: round(v["crosscheck"]) for v in run["values"] if v["quantity"] == "duty"}
+    for tag, stages, feed, reflux, heat, cool in [
+        ("C-201", 36, 10, 15, "Q7", "Q8"),
+        ("C-202", 120, 84, 36, "Q9", "Q10"),
+        ("C-203", 34, 19, 1.5, "Q12", "Q13"),
+    ]:
+        assert f"{stages} stages, feed stage {feed}, reflux ratio {reflux}." in notes[tag]
+        assert f"{duties[heat]} kW on MP steam ({heat})" in notes[tag]
+        assert f"{duties[cool]} kW ({cool})" in notes[tag]
+    assert "450 K" in notes["C-203"]
