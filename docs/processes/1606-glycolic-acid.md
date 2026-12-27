@@ -4,10 +4,9 @@ P3 discovery brief for review under #306 and #174, child of #1037. `glycolic-aci
 process folder, flowsheet or inventory. Calculation maturity and review are not assessed.
 
 **Proposed decision (provisional).** Take the hydrolysis of monochloroacetic acid (MCA) with caustic soda as the
-reference route, desalted with acetone and sold as a 70 wt% solution. It is chosen because
-open sources give enough to balance it from MCA to desalted solution, because the desalting step has independent
-support, and because the library already makes both feeds. It is **not**
-chosen as the largest route: S1 calls formaldehyde carbonylation the dominant one worldwide. n-Butyl glycolate is a
+reference route, desalted with acetone and sold as a 70 wt% solution. It is chosen because open sources
+give enough to balance it from MCA to desalted solution, because the desalting step has independent support, and
+because the library already makes both feeds. It is **not** chosen as the largest route: S1 calls formaldehyde carbonylation the dominant one worldwide. n-Butyl glycolate is a
 separate downstream step.
 
 All amounts below are per t of **100 % glycolic acid** (GA) unless a solution is named.
@@ -27,7 +26,7 @@ Checked on 2026-12-27 in `coverage.yaml`, the process folders, the chemicals reg
 | `oxalic-acid-1` | Oxalic acid dihydrate | Feed of the historical route |
 | `ethylene-glycol-syngas-1` | Methyl glycolate as a trace intermediate | No product overlap |
 | #1037 (open) | Hydroxycarboxylic acids in general | Umbrella issue; this brief covers one product of it |
-| #1414 | Acetic acid by oxidation | Two steps upstream, no overlap |
+| #1414 (closed) | Acetic acid by oxidation | Two steps upstream, no overlap |
 
 ## Product and boundary
 
@@ -103,11 +102,11 @@ or oxalic routes was found; S7 was withdrawn as an application.
 - *Acidic hydrolysis* avoids the salt, but S7's example distils 7.3 t of water and acid per t GA. The HCl leaves at about 7 wt% on
   average. That is below the 20.2 wt% azeotrope noted in `chlorine-from-hcl-1`, so it is no saleable acid without more work.
 - *Nitrile routes* add HCN and give 0.87 t of ammonium sulfate, or a salt-splitting step.
-- *Oxalic reduction* starts from a dearer oxidised intermediate; keep it as history only.
+- *Oxalic reduction* is described as historical in #1606, and no operating data were collected; keep it as history only.
 
 ## Reference route
 
-1. **Hydrolysis.** MCA solution and caustic at 90 °C, atmospheric (S6). A hotter reactor under slight pressure is the alternative (S2).
+1. **Hydrolysis.** MCA solution and caustic at 90 °C (S6); atmospheric pressure is ASSUMED. A hotter reactor under slight pressure is the alternative (S2).
 2. **Acidification.** Hydrochloric acid turns the glycolate left by the caustic excess into free acid.
 3. **First salt separation.** Centrifuge, with a wash to recover GA from the cake.
 4. **Evaporation.** Vacuum, 60 °C, removing 85-95 % of the water. Oligomers form here.
